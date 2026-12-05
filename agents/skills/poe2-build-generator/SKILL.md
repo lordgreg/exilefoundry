@@ -32,10 +32,11 @@ or mechanics into a PoE 2 build.
 - PoB2 proves the measured configuration only. It does not prove campaign or
   quest timing, vendor availability, drops, item acquisition, live-client
   behaviour or gameplay quality. Source those separately or mark them `UNKNOWN`.
-- Treat as invalid and do not proceed on: rejected code, unresolved enabled gems,
+- Treat as technically invalid: rejected code, unresolved enabled gems,
   unparsed required modifiers, unmet attributes or resources, Spirit
-  over-reservation, missing measurements or a mismatch between the authored and
-  measured state. Correct the configuration; never fabricate a valid input.
+  over-reservation, or a mismatch between authored and measured state. Correct
+  the configuration; never fabricate a valid input. Missing measurement means
+  `UNMEASURED`, not a fabricated pass; it is not a performance threshold.
 - A low measured damage, life or defence value is a finding and a prioritized
   recommendation. It is not by itself a reason to stop the build, hide the
   number or refuse to compile it.

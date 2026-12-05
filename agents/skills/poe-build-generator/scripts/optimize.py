@@ -241,6 +241,14 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
 
 
 def main(argv=None):
+    print(
+        "optimize.py is deprecated under Build Generation v3; its gate-regression "
+        "rejection loop is disabled. Use bounded PoB comparisons without "
+        "performance pass/fail criteria.",
+        file=sys.stderr,
+    )
+    return 2
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--step", required=True, help="step id, e.g. 5")
     parser.add_argument("--run-dir", default=DEFAULT_RUN_DIR,
