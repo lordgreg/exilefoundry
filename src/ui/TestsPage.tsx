@@ -8,11 +8,13 @@ import {
   type AuditVariant,
 } from '../core/audit/report.ts';
 import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
+import { DEFAULT_THEME, type ThemeId } from '../core/filter/themes.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import { AuditCardGrid, AuditOutcomeCard } from './audit/AuditCards.tsx';
+import { ThemeSelector } from './ThemeSelector.tsx';
 const Poe2AuditPage = lazy(() =>
   import.meta.env.DEV || __BUILD_ENV__ === 'development'
     ? import('./poe2/Poe2AuditPage.tsx')
@@ -54,8 +56,15 @@ function cellClass(shown: boolean, decidedBy: 'rule' | 'default'): string {
   return 'bg-emerald-950/60 hover:bg-emerald-900/70';
 }
 
+function cssColor(color: readonly number[] | undefined): string | undefined {
+  if (!color || (color.length !== 3 && color.length !== 4)) return undefined;
+  const [red, green, blue, alpha = 255] = color;
+  return `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
+}
+
 function Poe1TestsPage() {
-  const report = useMemo(() => buildAuditReport(), []);
+  const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
+  const report = useMemo(() => buildAuditReport({ theme }), [theme]);
   const [kind, setKind] = useState<Kind>('all');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -126,6 +135,7 @@ function Poe1TestsPage() {
       </header>
 
       <section className="mt-8 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
+        <ThemeSelector theme={theme} onChange={setTheme} id="poe1-audit-theme" />
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex gap-1 rounded-lg border border-ink-700 p-0.5 text-xs">
             {(['all', 'family', 'ascendancy', 'meta'] as Kind[]).map((value) => (
@@ -299,6 +309,11 @@ function Poe1TestsPage() {
                             }
                             title={`${auditCase.label} · ${auditCase.category} · ${cell.caseId}`}
                             className={`${cellClass(provenance.shown, provenance.decidedBy)} ring-1 ring-ink-700`}
+                            style={{
+                              color: cssColor(provenance.style?.textColor),
+                              backgroundColor: cssColor(provenance.style?.backgroundColor),
+                              borderColor: cssColor(provenance.style?.borderColor),
+                            }}
                             selected={isSelected}
                             onClick={() => select(build, variant, cell.caseId)}
                           />
