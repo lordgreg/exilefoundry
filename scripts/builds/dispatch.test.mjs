@@ -28,10 +28,10 @@ test('unsupported game/operation combinations fail instead of falling back to Po
   assert.throws(() => resolveBuildCommand('build', 'poe3'), /unsupported game/);
 });
 
-test('PoE 2 sign and publish commands fail closed with game-specific preconditions', () => {
+test('PoE 2 sign and publish commands use game-specific preconditions and require production inputs', () => {
   for (const [operation, script, expected] of [
     ['sign', 'sign.mjs', /usage:/],
-    ['publish', 'publish.mjs', /reviewed production registry and specialist adapter/],
+    ['publish', 'publish.mjs', /No production PoE 2 build seeds found/],
   ]) {
     const result = spawnSync(process.execPath, [
       resolve(ROOT, 'scripts/builds/dispatch.mjs'), operation, '--game=poe2',

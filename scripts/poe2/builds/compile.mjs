@@ -10,6 +10,9 @@ import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 import { createPoe2AscendancyAllocationContract } from '../../../src/poe2/builds/ascendancy-allocation.ts';
 import { validHumanEvidence } from './human-evidence.mjs';
+import { validatePoe2Progression } from '../../../src/poe2/builds/progression.ts';
+import { createPoe2ProgressionAdapter } from '../../../src/poe2/builds/progression-provider.ts';
+import { POE2_SCOPE_OBLIGATIONS } from '../../../src/poe2/builds/scope-obligations.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DEFAULT_SEEDS = resolve(ROOT, 'src/poe2/builds/seeds');
@@ -199,7 +202,7 @@ export async function compilePoe2Seeds({
     }
     // Even an otherwise eligible old report cannot turn --drafts into a
     // verification path. Draft artifacts carry no checkpoint measurements.
-    const verified = !allowDrafts && hasCompleteInputs &&
+    const oracleVerified = !allowDrafts && hasCompleteInputs &&
       isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash, humanEvidence) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
@@ -213,6 +216,19 @@ export async function compilePoe2Seeds({
           JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments) &&
           checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
       });
+    let verified = oracleVerified;
+    let progression;
+    if (verified) {
+      const progressionResult = validatePoe2Progression(seed, {
+        registry: POE2_SCOPE_OBLIGATIONS,
+        adapter: createPoe2ProgressionAdapter(seed, report, POE2_SCOPE_OBLIGATIONS),
+      });
+      if (progressionResult.status !== 'validated' || !progressionResult.result) {
+        verified = false;
+        errors.push(`${filename}: canonical PoE 2 progression validation failed: ${progressionResult.errors.join('; ')}`);
+      }
+      else progression = progressionResult.result;
+    }
     const ascendancyOrder = seed.presentation?.ascendancyOrder;
     const ascendancyAllocation = Array.isArray(ascendancyOrder)
       ? createPoe2AscendancyAllocationContract({
@@ -236,6 +252,8 @@ export async function compilePoe2Seeds({
           oracleSha256: report.oracleSha256,
           review: humanEvidence.review,
           ratings: humanEvidence.ratings,
+          progression: progression?.evidence ?? [],
+          progressionUncertainties: progression?.uncertainties ?? [],
         } : {}),
       },
     };

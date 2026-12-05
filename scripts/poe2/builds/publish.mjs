@@ -6,11 +6,16 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'no
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { compilePoe2Seeds } from './compile.mjs';
 import { checkPoe2Seeds } from './check.mjs';
+import { validatePoe2Progression } from '../../../src/poe2/builds/progression.ts';
+import { createPoe2ProgressionAdapter } from '../../../src/poe2/builds/progression-provider.ts';
+import { POE2_SCOPE_OBLIGATIONS } from '../../../src/poe2/builds/scope-obligations.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
 export async function publishPoe2({
-  validatePoe2Progression, registry, adapter,
+  validatePoe2Progression: validateProgression = validatePoe2Progression,
+  registry = POE2_SCOPE_OBLIGATIONS,
+  adapter,
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   outputDir = resolve(ROOT, 'src/generated/poe2/builds'),
   verificationDir = resolve(ROOT, 'src/poe2/builds/verification'),
@@ -21,7 +26,7 @@ export async function publishPoe2({
   roundTrip = checkPoe2Seeds,
   renamePath = rename,
 } = {}) {
-  if (typeof validatePoe2Progression !== 'function' || !registry || !adapter ||
+  if (typeof validateProgression !== 'function' || !registry ||
       typeof roundTrip !== 'function') {
     throw new Error(
       'PoE 2 publication blocked: reviewed production progression registry and specialist adapter are unavailable; no artifact was written.',
@@ -37,7 +42,9 @@ export async function publishPoe2({
       throw new Error(`${name}: production seed id is missing or duplicated; no artifact was written`);
     }
     productionIds.add(seed.id);
-    const validation = validatePoe2Progression(seed, { registry, adapter });
+    const report = adapter ? undefined : JSON.parse(await readFile(join(verificationDir, name), 'utf8'));
+    const specialist = adapter ?? createPoe2ProgressionAdapter(seed, report, registry);
+    const validation = validateProgression(seed, { registry, adapter: specialist });
     if (validation?.status !== 'validated' || !validation.result) {
       throw new Error(`${name}: canonical PoE 2 progression validation did not return validated`);
     }
@@ -106,9 +113,7 @@ export async function publishPoe2({
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     holdPipelineLock('poe2:builds:publish', { game: 'poe2' });
-    throw new Error(
-      'PoE 2 publication blocked: no reviewed production registry and specialist adapter provider is installed; no artifact was written.',
-    );
+    await publishPoe2();
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { validatePoe2Progression } from './progression.ts';
 import type { Poe2BuildSeed } from './types.ts';
 import type { ProgressionAdapter, ScopeObligationRegistry } from '../../core/builds/progression.ts';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { POE2_SCOPE_OBLIGATIONS } from './scope-obligations.ts';
+import { createPoe2ProgressionAdapter } from './progression-provider.ts';
 
 const legacyDraft = {
   schemaVersion: 1,
@@ -94,6 +98,38 @@ const singleStateSeed = (): Poe2BuildSeed => ({
 } as Poe2BuildSeed);
 
 describe('PoE 2 progression adapter', () => {
+  it('validates pinned structural evidence while preserving unknown availability as uncertainty', () => {
+    const seed = JSON.parse(readFileSync(resolve('src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json'), 'utf8')) as Poe2BuildSeed;
+    const report = JSON.parse(readFileSync(resolve('src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json'), 'utf8'));
+    const result = validatePoe2Progression(seed, {
+      registry: POE2_SCOPE_OBLIGATIONS,
+      adapter: createPoe2ProgressionAdapter(seed, report, POE2_SCOPE_OBLIGATIONS),
+    });
+    expect(result.status).toBe('validated');
+    expect(result.status === 'validated' && result.result.uncertainties.length).toBeGreaterThan(0);
+    const unknownAvailability = result.status === 'validated'
+      ? result.result.uncertainties.find(({ id }) => id.endsWith(':availability'))
+      : undefined;
+    expect(unknownAvailability).toMatchObject({
+      actionId: expect.any(String),
+      source: expect.stringContaining('docs/poe2/guides/spark-sorceress-chronomancer-draft.md'),
+      fallback: expect.stringContaining('actually'),
+    });
+    expect(result.status === 'validated' && result.result.evidence.length).toBeGreaterThan(0);
+  });
+
+  it('rejects a checkpoint report whose measured-code hash contradicts its PoB code', () => {
+    const seed = JSON.parse(readFileSync(resolve('src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json'), 'utf8')) as Poe2BuildSeed;
+    const report = JSON.parse(readFileSync(resolve('src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json'), 'utf8'));
+    report.checkpoints[0].codeSha256 = '0'.repeat(64);
+    const result = validatePoe2Progression(seed, {
+      registry: POE2_SCOPE_OBLIGATIONS,
+      adapter: createPoe2ProgressionAdapter(seed, report, POE2_SCOPE_OBLIGATIONS),
+    });
+    expect(result.status).toBe('invalid');
+    expect(result.errors.join('\n')).toContain('binding evidence is missing, unsupported, or mismatched');
+  });
+
   it('keeps legacy drafts explicitly unvalidated when they have no transitions', () => {
     expect(validatePoe2Progression(legacyDraft)).toMatchObject({
       status: 'legacy-draft-unvalidated',
