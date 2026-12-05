@@ -85,21 +85,63 @@ PoE 1/Atlas `data.json` embeds absolute `web.poecdn.com` URLs for sprite sheets,
 
 **Local cache and dev route:**
 
-After cloning the three official repositories at the pinned tags above, validate
-and import them with:
+The pinned exports can be checked out and imported into any external directory;
+neither the bootstrap nor the build depends on an OpenCode cache:
 
 ```bash
+set -eu
+ASSET_ROOT="${ASSET_ROOT:-$HOME/.local/share/exilefoundry/tree-assets}"
+SOURCE_ROOT="${SOURCE_ROOT:-$HOME/.local/share/exilefoundry/tree-sources}"
+mkdir -p "$SOURCE_ROOT"
+git clone --depth 1 --branch 3.30.0 \
+  https://github.com/grindinggear/skilltree-export.git \
+  "$SOURCE_ROOT/poe1-passive"
+git clone --depth 1 --branch 3.30.0 \
+  https://github.com/grindinggear/atlastree-export.git \
+  "$SOURCE_ROOT/poe1-atlas"
+git clone --depth 1 --branch 0.5.0 \
+  https://github.com/grindinggear/poe2-skilltree-export.git \
+  "$SOURCE_ROOT/poe2-passive"
 node scripts/assets/import-official-tree.mjs \
-  --source poe1-passive=/path/to/skilltree-export-3.30.0 \
-  --source poe1-atlas=/path/to/atlastree-export-3.30.0 \
-  --source poe2-passive=/path/to/poe2-skilltree-export-0.5.0
-EXILEFOUNDRY_OFFICIAL_ASSETS=1 npm run dev
+  --cache-root "$ASSET_ROOT" \
+  --source "poe1-passive=$SOURCE_ROOT/poe1-passive" \
+  --source "poe1-atlas=$SOURCE_ROOT/poe1-atlas" \
+  --source "poe2-passive=$SOURCE_ROOT/poe2-passive"
+EXILEFOUNDRY_OFFICIAL_ASSETS_DIR="$ASSET_ROOT" \
+  EXILEFOUNDRY_OFFICIAL_ASSETS=1 npm run dev
 ```
 
-Add `--check` to validate the pinned checkouts and current cache without writing.
-The client uses local node/spritesheet metadata only while both Vite development
-and the explicit environment switch are active; production and ordinary local
-development keep the existing neutral node visuals.
+The importer accepts `--cache-root <dir>`; this is independent of OpenCode and
+is the directory containing `sources/`. `EXILEFOUNDRY_OFFICIAL_ASSETS_DIR`
+selects the same root for the Vite server or build. If unset, local development
+uses the default external cache below. Add `--check` to validate the pinned
+checkouts without writing.
+
+The shared asset resolver supports both static deployment outputs. An explicit
+build opt-in emits manifest-listed, hash-verified files under the existing
+`/__official-assets/<sourceId>/...` URLs:
+
+```bash
+EXILEFOUNDRY_OFFICIAL_ASSETS_DIR=/external/tree-assets \
+EXILEFOUNDRY_OFFICIAL_ASSETS=1 \
+DEPLOY_ENV=development npm run build
+
+EXILEFOUNDRY_OFFICIAL_ASSETS_DIR=/external/tree-assets \
+EXILEFOUNDRY_OFFICIAL_ASSETS=1 \
+DEPLOY_ENV=production npm run build
+```
+
+These are transport examples only, not authorization to publish official
+artwork. No applicable permission for DEV or public production hosting has
+been established. Keep actual official imports local and outside the
+repository, CI, deployment inputs and public builds. Builds without the exact
+`EXILEFOUNDRY_OFFICIAL_ASSETS=1` opt-in—including normal DEV and PROD builds—
+retain the neutral tree visuals and do not read the external directory.
+Synthetic, explicitly permitted fixtures exercise both static build modes in
+tests; they are not deployment artwork. To enable real artwork later, first
+establish source-specific permission for caching, conversion/serving, and the
+target hosting surface, obtain owner authorization for that operation, and
+provide an authorized external root to the same build mechanism.
 
 ```text
 ${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets/
@@ -113,7 +155,7 @@ ${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets/
   .backup/         transient; retained only when rollback fails
 ```
 
-The manifest is deterministic and local-use-only. It records `schemaVersion`, the pinned source identity, `permissions`, present/absent categories, inventory counts, and a sorted `files` list of `{ path, bytes, sha256 }` for every cached source file. It contains no timestamp. The dev route is `/__official-assets/<sourceId>/<path-from-manifest>`; for example `/__official-assets/poe1-passive/data.json` and `/__official-assets/poe2-passive/assets/frame.webp`. `manifest.json` is not listed in its own `files` array and is not served; consumers read it from the cache root. The route is enabled only by `EXILEFOUNDRY_OFFICIAL_ASSETS=1` during `vite dev`, is not registered in `vite build`, and rejects traversal, symlinks, unmanifested files and hash/size mismatches.
+The manifest is deterministic and local-use-only. It records `schemaVersion`, the pinned source identity, `permissions`, present/absent categories, inventory counts, and a sorted `files` list of `{ path, bytes, sha256 }` for every cached source file. It contains no timestamp. The dev route and static-build output use `/__official-assets/<sourceId>/<path-from-manifest>`; for example `/__official-assets/poe1-passive/data.json` and `/__official-assets/poe2-passive/assets/frame.webp`. `manifest.json` is not copied to the static output. Both modes reject traversal, symlinks, unmanifested files and hash/size mismatches. Static output uses the same absolute URLs for Cloudflare DEV and GitHub Pages PROD (`base: /`) and only runs after the exact explicit opt-in.
 
 ## 2. Source/use matrix
 

@@ -9,6 +9,7 @@ import {
   AscendancyLegendMarker,
   classifyWeaponSetAssignments,
   isAscendancyNode,
+  passiveTreeGeometry,
   passiveNodeClassification,
   StageLegend,
   WeaponSetLegend,
@@ -195,6 +196,33 @@ describe('passiveNodeClassification', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('filters ascendancy nodes, incident edges and their outlying bounds from passive topology', () => {
+    const ascendancy = geometry.nodes.find((node) =>
+      node.x !== null && node.y !== null && node.ascendancyName)!;
+    const ordinary = positioned[0]!;
+    const fixture = {
+      bounds: {
+        minX: Math.min(ordinary.x!, ascendancy.x!),
+        minY: Math.min(ordinary.y!, ascendancy.y!),
+        maxX: Math.max(ordinary.x!, ascendancy.x!),
+        maxY: Math.max(ordinary.y!, ascendancy.y!),
+      },
+      nodes: [...geometry.nodes],
+      edges: [...geometry.edges, [ordinary.id, ascendancy.id] as const],
+      unpositionedNodes: [],
+    };
+    const filtered = passiveTreeGeometry(fixture);
+
+    expect(filtered.nodes.some((node) => node.id === ascendancy.id)).toBe(false);
+    expect(filtered.edges.some(([from, to]) => from === ascendancy.id || to === ascendancy.id)).toBe(false);
+    expect(filtered.bounds).toEqual({
+      minX: Math.min(...positioned.map((node) => node.x!)),
+      minY: Math.min(...positioned.map((node) => node.y!)),
+      maxX: Math.max(...positioned.map((node) => node.x!)),
+      maxY: Math.max(...positioned.map((node) => node.y!)),
+    });
+  });
+
   it('derives and renders Spark’s ordered ordinary-tree extension from the pinned geometry', async () => {
     const previous = sparkReport.checkpoints.find((step) => step.id === 'endgame-level-90')!;
     const current = sparkReport.checkpoints.find((step) => step.id === 'endgame-level-100')!;
