@@ -6,6 +6,8 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_ORIGIN } from './src/core/site.ts';
+import { officialAssetsDevEnabled } from './src/core/assets/official-tree/cache.ts';
+import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(
@@ -21,6 +23,9 @@ if (rawDeployEnv && rawDeployEnv !== 'production' && rawDeployEnv !== 'developme
 const deployEnv: 'production' | 'development' =
   rawDeployEnv === 'development' ? 'development' : 'production';
 const commitSha = process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || '';
+const officialAssetsPlugin = officialAssetsDevPlugin({
+  enabled: officialAssetsDevEnabled(process.env),
+});
 
 const PAGE_FILES = {
   main: 'index.html',
@@ -103,12 +108,18 @@ function deployEnvironmentPlugin(env: 'production' | 'development'): Plugin {
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), deployEnvironmentPlugin(deployEnv)],
+  plugins: [
+    react(),
+    tailwindcss(),
+    deployEnvironmentPlugin(deployEnv),
+    ...(officialAssetsPlugin ? [officialAssetsPlugin] : []),
+  ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
     __COMMIT_SHA__: JSON.stringify(commitSha),
   },
+  envPrefix: ['VITE_', 'EXILEFOUNDRY_OFFICIAL_ASSETS'],
   build: {
     rollupOptions: {
       input: Object.fromEntries(

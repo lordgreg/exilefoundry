@@ -1,0 +1,332 @@
+import { describe, expect, it } from 'vitest';
+import ascendancies from '../../generated/ascendancies-full.json';
+import poe1AscendancyNodeIds from './poe1-ascendancy-node-ids.json';
+import {
+  applyPoe2ExportGeometry,
+  buildPoe1AscendancyPortrait,
+  buildPoe1AscendancyTopology,
+  buildPoe1TreeBackgrounds,
+  buildPoe1TreeArtMap,
+  buildPoe2AscendancyTopology,
+  buildPoe2TreeArtMap,
+} from './officialTreeArtwork.ts';
+
+const rect = { x: 2, y: 3, w: 12, h: 13 };
+
+function poe1Sheet(filename: string, coords: Record<string, typeof rect>) {
+  return { filename, w: 64, h: 64, coords };
+}
+
+function poe2Sheet(image: string, keys: readonly string[]) {
+  return {
+    frames: Object.fromEntries(keys.map((key) => [key, { frame: rect }])),
+    meta: { image, size: { w: 64, h: 64 } },
+  };
+}
+
+describe('official tree-art metadata adapters', () => {
+  it('covers every authored PoE 1 ascendancy notable with a reviewed pinned skill ID', () => {
+    const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
+    for (const [ascendancyId, ascendancy] of Object.entries(ascendancies.ascendancies)) {
+      const notableIds = ascendancy.nodes.filter((node) => node.notable).map((node) => node.id);
+      expect(Object.keys(mapping[ascendancyId] ?? {}).sort()).toEqual(notableIds.sort());
+      expect(new Set(Object.values(mapping[ascendancyId] ?? {})).size)
+        .toBe(notableIds.length);
+    }
+    expect(poe1AscendancyNodeIds.source)
+      .toContain('550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3');
+  });
+
+  it('resolves a class portrait through the exact exported ascendancy name and ID', () => {
+    const data = {
+      nodes: {},
+      classes: [{
+        ascendancies: [
+          { id: 'Elementalist', name: 'Elementalist' },
+          { id: 'Raider', name: 'Warden' },
+        ],
+      }],
+      sprites: {
+        ascendancy: {
+          '0.5': poe1Sheet('https://web.poecdn.com/image/ascendancy-4.webp', {
+            ClassesElementalist: rect,
+            ClassesRaider: { x: 16, y: 17, w: 12, h: 13 },
+            ClassesSlayer: { x: 30, y: 30, w: 12, h: 13 },
+          }),
+        },
+      },
+    } as unknown as Parameters<typeof buildPoe1AscendancyPortrait>[0];
+
+    expect(buildPoe1AscendancyPortrait(data, 'Elementalist')).toMatchObject({
+      href: '/__official-assets/poe1-passive/assets/ascendancy-4.webp',
+      x: 2,
+      y: 3,
+      width: 12,
+      height: 13,
+    });
+    expect(buildPoe1AscendancyPortrait(data, 'Warden')).toMatchObject({
+      x: 16,
+      y: 17,
+    });
+    expect(buildPoe1AscendancyPortrait(data, 'unknown-name')).toBeUndefined();
+  });
+
+  it('maps PoE 1 active, inactive and mastery frames only to local file routes', () => {
+    const icon = 'Art/Skill.png';
+    const activeMastery = 'Art/MasteryActive.png';
+    const inactiveMastery = 'Art/MasteryInactive.png';
+    const sheet = (name: string, icons: string[]) =>
+      poe1Sheet(`https://web.poecdn.com/image/passive-skill/${name}.jpg?digest=ignored`,
+        Object.fromEntries(icons.map((key) => [key, rect])));
+    const data = {
+      nodes: {
+        '10': { icon, isNotable: true, isBlighted: true },
+        '11': {
+          icon: 'Art/Mastery.png',
+          isMastery: true,
+          activeIcon: activeMastery,
+          inactiveIcon: inactiveMastery,
+        },
+      },
+      sprites: {
+        notableActive: { '0.5': sheet('skills-4', [icon]) },
+        notableInactive: { '0.5': sheet('skills-disabled-4', [icon]) },
+        masteryActiveSelected: { '0.5': sheet('mastery-active-selected-4', [activeMastery]) },
+        masteryInactive: { '0.5': sheet('mastery-disabled-4', [inactiveMastery]) },
+        frame: {
+          '0.5': sheet('frames-4', [
+            'BlightedNotableFrameAllocated',
+            'BlightedNotableFrameUnallocated',
+            'PSSkillFrameActive',
+            'PSSkillFrame',
+          ]),
+        },
+      },
+    } as unknown as Parameters<typeof buildPoe1TreeArtMap>[0];
+
+    const frames = buildPoe1TreeArtMap(data);
+    expect(frames.get('10')?.active).toMatchObject({
+      href: '/__official-assets/poe1-passive/assets/skills-4.jpg',
+      x: 2,
+      y: 3,
+      width: 12,
+      height: 13,
+    });
+    expect(frames.get('10')?.inactive?.href)
+      .toBe('/__official-assets/poe1-passive/assets/skills-disabled-4.jpg');
+    expect(frames.get('10')?.active?.overlay?.href)
+      .toBe('/__official-assets/poe1-passive/assets/frames-4.jpg');
+    expect(frames.get('10')?.active?.overlay?.x).toBe(2);
+    expect(frames.get('11')?.active?.href)
+      .toBe('/__official-assets/poe1-passive/assets/mastery-active-selected-4.jpg');
+    expect(frames.get('11')?.active?.overlay).toBeDefined();
+    expect([...frames.values()].flatMap((node) => [node.active?.href, node.inactive?.href])
+      .filter(Boolean).join(' ')).not.toContain('web.poecdn.com');
+  });
+
+  it('derives PoE 1 ascendancy positions, edges, and group backgrounds from pinned metadata', () => {
+    const sheet = {
+      filename: 'https://cdn.invalid/group.webp',
+      w: 32,
+      h: 32,
+      coords: { PSGroupBackground1: { x: 0, y: 0, w: 12, h: 8 } },
+    };
+    const data = {
+      nodes: {
+        '7': {
+          skill: 7, name: 'Ascendancy Start', stats: [], ascendancyName: 'Example',
+          group: 4, orbit: 0, orbitIndex: 0, out: ['8'],
+        },
+        '8': {
+          skill: 8, name: 'Example Notable', stats: ['A pinned stat'],
+          ascendancyName: 'Example', group: 4, orbit: 1, orbitIndex: 1,
+          isNotable: true, out: ['7'],
+        },
+        '9': {
+          skill: 9, name: 'Other Ascendancy', ascendancyName: 'Other',
+          group: 4, orbit: 1, orbitIndex: 2,
+        },
+      },
+      groups: {
+        '4': {
+          x: 100,
+          y: 200,
+          background: { image: 'PSGroupBackground1', isHalfImage: true },
+        },
+      },
+      constants: { skillsPerOrbit: [1, 4], orbitRadii: [0, 10] },
+      sprites: { groupBackground: { '0.5': sheet } },
+    } as unknown as Parameters<typeof buildPoe1AscendancyTopology>[0];
+
+    expect(buildPoe1AscendancyTopology(data, 'Example')).toMatchObject({
+      nodes: [
+        { id: 7, x: 100, y: 200 },
+        { id: 8, x: 110, y: 200, notable: true },
+      ],
+      edges: [[7, 8]],
+    });
+    expect(buildPoe1TreeBackgrounds(data)).toEqual([{
+      x: 100,
+      y: 200,
+      frame: {
+        href: '/__official-assets/poe1-passive/assets/group.webp',
+        sheetWidth: 32,
+        sheetHeight: 32,
+        x: 0,
+        y: 0,
+        width: 12,
+        height: 8,
+      },
+      half: true,
+    }]);
+  });
+
+  it('maps PoE 2 regular and mastery states by exact icon key', () => {
+    const skill = 'Art/skill.png';
+    const mastery = 'Art/mastery.png';
+    const data = {
+      nodes: {
+        'internal-notable': { skill: 20, icon: skill, isNotable: true },
+        'internal-mastery': { skill: 21, isMastery: true, activeEffectImage: mastery },
+        'internal-unmapped': { skill: 22, icon: 'Art/not-exported.png' },
+        'internal-ascendancy': {
+          skill: 23, icon: skill, isNotable: true, ascendancyId: 'Sorceress2',
+        },
+      },
+    } as unknown as Parameters<typeof buildPoe2TreeArtMap>[0];
+    const activeSkills = poe2Sheet('skills.webp', [`notableActive:${skill}`]);
+    const inactiveSkills = poe2Sheet('skills-disabled.webp', [`notableInactive:${skill}`]);
+    const activeMasteries = poe2Sheet('mastery-effect-active.webp', [`masteryEffectActive:${mastery}`]);
+    const inactiveMasteries = poe2Sheet('mastery-effect-disabled.webp', [`masteryEffectInactive:${mastery}`]);
+    const frameAtlas = poe2Sheet('frame.webp', [
+      'frame:NotableFrameAllocated',
+      'frame:NotableFrameUnallocated',
+      'frame:AscendancyFrameNotableAllocated',
+      'frame:AscendancyFrameNotableUnallocated',
+      'frame:PSSkillFrameActive',
+      'frame:PSSkillFrame',
+    ]);
+
+    const frames = buildPoe2TreeArtMap(
+      data,
+      activeSkills,
+      inactiveSkills,
+      activeMasteries,
+      inactiveMasteries,
+      frameAtlas,
+    );
+    expect(frames.get('20')?.active?.href)
+      .toBe('/__official-assets/poe2-passive/assets/skills.webp');
+    expect(frames.get('20')?.inactive?.href)
+      .toBe('/__official-assets/poe2-passive/assets/skills-disabled.webp');
+    expect(frames.get('20')?.active?.overlay?.href)
+      .toBe('/__official-assets/poe2-passive/assets/frame.webp');
+    expect(frames.get('23')?.active?.overlay?.href)
+      .toBe('/__official-assets/poe2-passive/assets/frame.webp');
+    expect(frames.get('21')?.active?.href)
+      .toBe('/__official-assets/poe2-passive/assets/mastery-effect-active.webp');
+    expect(frames.has('22')).toBe(false);
+  });
+
+  it('builds PoE 2 ascendancy topology from exact exported class and node IDs', () => {
+    const data = {
+      classes: [{ ascendancies: [{ id: 'Sorceress2', name: 'Chronomancer' }] }],
+      nodes: {
+        '10': {
+          skill: 100,
+          name: 'Chronomancer',
+          ascendancyId: 'Sorceress2',
+          isAscendancyStart: true,
+          x: 1,
+          y: 2,
+          out: ['101', '201'],
+        },
+        'internal-11': {
+          skill: 101,
+          name: 'Time Manipulation',
+          ascendancyId: 'Sorceress2',
+          x: 3,
+          y: 4,
+          isNotable: true,
+          stats: ['A measured effect'],
+          out: ['10'],
+        },
+        'internal-20': {
+          skill: 201,
+          name: 'Other Ascendancy',
+          ascendancyId: 'Sorceress1',
+          x: 5,
+          y: 6,
+        },
+      },
+    } as unknown as Parameters<typeof buildPoe2AscendancyTopology>[0];
+
+    expect(buildPoe2AscendancyTopology(data, 'Chronomancer')).toEqual({
+      nodes: [
+        {
+          id: '100',
+          x: 1,
+          y: 2,
+          name: 'Chronomancer',
+          stats: [],
+          notable: false,
+          keystone: false,
+          ascendancyName: 'Chronomancer',
+        },
+        {
+          id: '101',
+          x: 3,
+          y: 4,
+          name: 'Time Manipulation',
+          stats: ['A measured effect'],
+          notable: true,
+          keystone: false,
+          ascendancyName: 'Chronomancer',
+        },
+      ],
+      edges: [['100', '101']],
+    });
+  });
+
+  it('uses PoE 2 `skill` IDs for official main-tree positions and edges', () => {
+    const data = {
+      classes: [{ ascendancies: [{ id: 'Sorceress2', name: 'Chronomancer' }] }],
+      nodes: {
+        'normal-internal': {
+          skill: 7,
+          name: 'Official node name',
+          x: 101,
+          y: 202,
+          stats: ['Official stat'],
+          out: ['8'],
+        },
+        'asc-internal': {
+          skill: 8,
+          name: 'Chronomancer',
+          x: 303,
+          y: 404,
+          ascendancyId: 'Sorceress2',
+          out: ['7'],
+        },
+      },
+    } as unknown as Parameters<typeof applyPoe2ExportGeometry>[0];
+    const fallback = {
+      bounds: { minX: 0, minY: 0, maxX: 20, maxY: 20 },
+      nodes: [
+        { id: '7', x: 10, y: 10, name: 'Old name', stats: [], notable: false, keystone: false },
+        { id: '8', x: 20, y: 20, name: 'Old ascendancy', stats: [], notable: false, keystone: false },
+      ],
+      edges: [['7', '8']] as const,
+      unpositionedNodes: [],
+    };
+
+    expect(applyPoe2ExportGeometry(data, fallback)).toMatchObject({
+      bounds: { minX: 101, minY: 202, maxX: 303, maxY: 404 },
+      nodes: [
+        { id: '7', x: 101, y: 202, name: 'Official node name', stats: ['Official stat'] },
+        { id: '8', x: 303, y: 404, ascendancyName: 'Chronomancer' },
+      ],
+      edges: [['7', '8']],
+    });
+  });
+});

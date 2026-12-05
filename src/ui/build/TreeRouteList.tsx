@@ -1,4 +1,5 @@
 import type { RouteLimb } from '../../core/builds/tree-route.ts';
+import TreeSprite, { type TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 
 /**
  * One colour per direction, in spending order. Deliberately not gold: gold is
@@ -44,6 +45,7 @@ export default function TreeRouteList({
   onHover,
   onPin,
   showSingle = false,
+  treeArt,
 }: {
   limbs: readonly RouteLimb[];
   /** Points the step adds in total, for the heading. */
@@ -54,6 +56,8 @@ export default function TreeRouteList({
   onPin: (index: number) => void;
   /** PoE 2 has no per-step prose, so one named direction is still listed. */
   showSingle?: boolean;
+  /** Optional game-scoped artwork resolved by the payoff's exact node ID. */
+  treeArt?: (nodeId: number, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
   const named = limbs.filter((limb) => limb.payoff !== null);
   const loose = limbs.filter((limb) => limb.payoff === null);
@@ -73,6 +77,9 @@ export default function TreeRouteList({
         {named.map((limb) => {
           const index = limbs.indexOf(limb);
           const active = hovered === index || (hovered === null && pinned === index);
+          const payoffArt = limb.payoff
+            ? treeArt?.(limb.payoff.id, true)
+            : undefined;
           return (
             <li key={`${limb.entry}-${limb.rank}`}>
               <button
@@ -94,6 +101,15 @@ export default function TreeRouteList({
                 >
                   {limb.rank}
                 </span>
+                {payoffArt && (
+                  <TreeSprite
+                    frame={payoffArt}
+                    centerX={12}
+                    centerY={12}
+                    displayWidth={24}
+                    displayHeight={24}
+                  />
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[12px] text-zinc-200">
                     {limb.payoff!.name}

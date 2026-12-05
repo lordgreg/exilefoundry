@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
 import { stepRoute, type StepRoute } from '../../core/builds/tree-route.ts';
 import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
+import TreeSprite, { type TreeSpriteFrame } from '../assets/TreeSprite.tsx';
+import {
+  applyPoe2ExportGeometry,
+  buildPoe2AscendancyTopology,
+  loadLocalPoe2PassiveExport,
+  useOfficialTreeArtwork,
+} from '../assets/officialTreeArtwork.ts';
 import {
   fitTreeView,
   panTreeView,
@@ -28,6 +35,22 @@ interface TreeGeometry {
   nodes: readonly TreeNodeGeometry[];
   edges: readonly (readonly [string, string])[];
   unpositionedNodes: readonly { id: string; name: string }[];
+}
+
+const spriteImages = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
+  let pending = spriteImages.get(url);
+  if (!pending) {
+    pending = new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => resolve(null);
+      image.src = url;
+    });
+    spriteImages.set(url, pending);
+  }
+  return pending;
 }
 
 export interface WeaponSetAssignment {
@@ -139,24 +162,44 @@ export function AscendancyLegendMarker() {
 /** Pinned PoB2 ascendancy nodes with checkpoint-selected nodes highlighted. */
 export function Poe2AscendancyPanel({
   ascendancy,
+  checkpointId,
   selectedNodeIds = [],
   order,
+  awardAvailability = 'unknown',
   pointCap = 8,
 }: {
   ascendancy: string;
-  selectedNodeIds?: readonly number[];
+  checkpointId?: string;
+  selectedNodeIds?: readonly (number | string)[];
   /** Authored spending order, as PoB2 node ids. */
   order?: readonly string[];
+  awardAvailability?: 'established' | 'unknown';
   pointCap?: number;
 }) {
+  const treeArt = useOfficialTreeArtwork('poe2-passive');
   const [nodes, setNodes] = useState<readonly TreeNodeGeometry[]>();
   const [edges, setEdges] = useState<TreeGeometry['edges']>([]);
   const [loadError, setLoadError] = useState(false);
+  const [officialTopology, setOfficialTopology] = useState(false);
   useEffect(() => {
     let active = true;
     setNodes(undefined);
     setEdges([]);
     setLoadError(false);
+    setOfficialTopology(false);
+    const official = loadLocalPoe2PassiveExport();
+    if (official) {
+      void official.then((data) => {
+        if (!active) return;
+        const topology = buildPoe2AscendancyTopology(data, ascendancy);
+        setNodes(topology.nodes);
+        setEdges(topology.edges);
+        setOfficialTopology(true);
+      }, () => {
+        if (active) setLoadError(true);
+      });
+      return () => { active = false; };
+    }
     void loadGeometry().then((geometry) => {
       if (active) {
         const ascendancyNodes = geometry.nodes.filter((node) => node.ascendancyName === ascendancy);
@@ -176,6 +219,17 @@ export function Poe2AscendancyPanel({
     node.name === ascendancy && !node.notable && node.stats.length === 0);
   const chosen = (nodes ?? []).filter((node) => selected.has(node.id) && node.id !== start?.id);
   const orderIndex = new Map((order ?? []).map((id, index) => [id, index]));
+  const chosenPath = [
+    ...(start ? [start.id] : []),
+    ...[...chosen].sort((a, b) =>
+      (orderIndex.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
+        (orderIndex.get(b.id) ?? Number.MAX_SAFE_INTEGER))
+      .map((node) => node.id),
+  ];
+  const routeEdges = new Set(chosenPath.slice(1).map((id, index) => {
+    const previousId = chosenPath[index];
+    return previousId < id ? `${previousId}:${id}` : `${id}:${previousId}`;
+  }));
   // Duplicate names are disambiguated by the node-type label beside each name.
   const displayName = (node: TreeNodeGeometry) => node.name;
   const orderedChosen = [...chosen].sort((a, b) =>
@@ -202,17 +256,23 @@ export function Poe2AscendancyPanel({
   if (!nodes) return <p role="status" className="text-xs text-zinc-500">Loading pinned ascendancy nodes…</p>;
   if (nodes.length === 0) return <p className="text-xs text-zinc-500">No {ascendancy} node data is present in the pinned PoB2 tree.</p>;
   return (
-    <div className="rounded-lg border border-ink-700 bg-ink-900/30 p-3" data-ascendancy={ascendancy}>
+    <div
+      className="rounded-lg border border-ink-700 bg-ink-900/30 p-3"
+      data-ascendancy={ascendancy}
+      data-checkpoint-id={checkpointId}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-sm font-medium text-gold-200">{ascendancy}</h4>
-        <span className="text-[10px] text-zinc-600">
-          {chosen.length} / {pointCap} ascendancy points allocated · pinned PoB2 tree
+         <span className="text-[10px] text-zinc-600">
+          {chosen.length} / {pointCap} ascendancy points allocated · pinned{' '}
+          {officialTopology ? 'official PoE 2 export' : 'PoB2 tree'}
         </span>
       </div>
       {start && (
         <p className="mt-1 text-[10px] text-zinc-600">
-          {start.name} is the ascendancy start and is not counted as a spent point. Points are
-          awarded in four two-point trial sets, for a maximum of {pointCap}.
+          {start.name} is the ascendancy start and is not counted as a spent point. This is the
+          measured PoB2 allocation for checkpoint {checkpointId ?? 'unknown'}; it does not assert
+          that a trial was completed. Award availability is {awardAvailability}.
         </p>
       )}
       {orderedChosen.length > 0 && (
@@ -247,7 +307,7 @@ export function Poe2AscendancyPanel({
             const b = nodesById.get(to);
             if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
                 a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
-            const allocatedEdge = selected.has(from) && selected.has(to);
+            const allocatedEdge = routeEdges.has(from < to ? `${from}:${to}` : `${to}:${from}`);
             return (
               <line
                 key={`${from}-${to}`}
@@ -255,8 +315,10 @@ export function Poe2AscendancyPanel({
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke={allocatedEdge ? '#d4a84f' : '#3f3f46'}
-                strokeWidth={Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) * 0.004}
+                stroke={allocatedEdge ? '#f2c86e' : '#55545a'}
+                strokeOpacity={allocatedEdge ? 1 : 0.58}
+                strokeWidth={Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
+                  (allocatedEdge ? 0.006 : 0.004)}
               />
             );
           })}
@@ -264,10 +326,20 @@ export function Poe2AscendancyPanel({
             const allocated = selected.has(node.id) && node.id !== start?.id;
             const size = Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
               (node.keystone ? 0.018 : node.notable ? 0.014 : 0.009);
+            const art = treeArt?.(node.id, allocated);
             return (
               <g key={node.id}>
+                {art && (
+                  <TreeSprite
+                    frame={art}
+                    centerX={node.x!}
+                    centerY={node.y!}
+                    displayWidth={Math.max(art.width, size * 2.2)}
+                    displayHeight={Math.max(art.height, size * 2.2)}
+                  />
+                )}
                 <circle cx={node.x!} cy={node.y!} r={size}
-                  fill={allocated ? '#d4a84f' : '#52525b'}
+                  fill={art ? 'none' : allocated ? '#d4a84f' : '#52525b'}
                   stroke={allocated ? '#fef3c7' : '#a1a1aa'}
                   strokeWidth={size * 0.25}>
                   <title>{displayName(node)}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
@@ -329,12 +401,15 @@ export default function Poe2TreeThumbnail({
   previousNodes,
   weaponSetAssignments,
   onSettled,
+  treeArt,
 }: {
   nodes: readonly string[];
   label: string;
   previousNodes?: readonly string[];
   weaponSetAssignments?: readonly WeaponSetAssignment[];
   onSettled?: () => void;
+  /** Optional opt-in local tree art; omitted in production and by default. */
+  treeArt?: (nodeId: string, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
@@ -343,6 +418,8 @@ export default function Poe2TreeThumbnail({
   const previous = useMemo(() => new Set(previousNodes ?? []), [previousNodes]);
   const [activeNode, setActiveNode] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const artCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const drag = useRef<{ x: number; y: number } | null>(null);
   const weaponSetByNode = useMemo(
     () => classifyWeaponSetAssignments(weaponSetAssignments ?? []),
@@ -353,17 +430,32 @@ export default function Poe2TreeThumbnail({
 
   useEffect(() => {
     let active = true;
-    void loadGeometry().then(
-      (data) => {
+    const official = loadLocalPoe2PassiveExport();
+    void Promise.all([
+      loadGeometry(),
+      official?.catch(() => undefined) ?? Promise.resolve(undefined),
+    ]).then(
+      ([data, exportData]) => {
         if (active) {
-          setGeometry(data);
-          setView(treeBounds(data.bounds));
+          const resolved = exportData ? applyPoe2ExportGeometry(exportData, data) : data;
+          setGeometry(resolved);
+          setView(treeBounds(resolved.bounds));
         }
       },
       () => { if (active) setLoadError(true); },
     );
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !treeArt) return;
+    const update = () => setCanvasSize({ width: svg.clientWidth, height: svg.clientHeight });
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [geometry, treeArt]);
 
   const full = useMemo(() => geometry ? treeBounds(geometry.bounds) : null, [geometry]);
 
@@ -447,6 +539,23 @@ export default function Poe2TreeThumbnail({
   const { minX, minY, maxX, maxY } = geometry?.bounds ?? { minX: 0, minY: 0, maxX: 1, maxY: 1 };
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
+  const artworkNodes = useMemo(() => treeArt
+    ? positioned.flatMap((node) => {
+      const frame = treeArt(node.id, allocated.has(node.id));
+      return frame ? [{
+        node,
+        frame,
+        allocated: allocated.has(node.id),
+        radius: Math.max(width, height) *
+          (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115),
+      }] : [];
+    })
+    : [], [positioned, treeArt, allocated, width, height]);
+  const artworkUrls = useMemo(
+    () => [...new Set(artworkNodes.flatMap(({ frame }) =>
+      [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]))],
+    [artworkNodes],
+  );
   const allocatedOrdinary = positioned.filter((node) =>
     allocated.has(node.id) && !(node.classesStart?.length));
   const allocatedNotables = allocatedOrdinary.filter((node) =>
@@ -529,40 +638,126 @@ export default function Poe2TreeThumbnail({
           return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
             stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
         })}
-        {positioned.map((node) => (
-          <g key={node.id} data-node-id={node.id}>
-            {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
-              <rect
-                x={node.x! - Math.max(width, height) * 0.0017}
-                y={node.y! - Math.max(width, height) * 0.0017}
-                width={Math.max(width, height) * 0.0034}
-                height={Math.max(width, height) * 0.0034}
-                transform={`rotate(45 ${node.x} ${node.y})`}
-                fill={stageFill(node.id)}
-                stroke={weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.00055}
-              >
-                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
-              </rect>
-            ) : (
-              <circle
-                cx={node.x!}
-                cy={node.y!}
-                r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
-                fill={stageFill(node.id)}
-                stroke={weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.0004}
-              >
-                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
-              </circle>
-            )}
-          </g>
-        ))}
+        {positioned.map((node) => {
+          const isAllocated = allocated.has(node.id);
+          const art = treeArt?.(node.id, isAllocated);
+          const radius = Math.max(width, height) *
+            (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115);
+          return (
+            <g key={node.id} data-node-id={node.id}>
+              {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
+                <rect
+                  x={node.x! - Math.max(width, height) * 0.0017}
+                  y={node.y! - Math.max(width, height) * 0.0017}
+                  width={Math.max(width, height) * 0.0034}
+                  height={Math.max(width, height) * 0.0034}
+                  transform={`rotate(45 ${node.x} ${node.y})`}
+                  fill={art ? 'none' : stageFill(node.id)}
+                  stroke={weaponStroke(node.id)}
+                  strokeDasharray={weaponDash(node.id)}
+                  strokeWidth={Math.max(width, height) * 0.00055}
+                >
+                  <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+                </rect>
+              ) : (
+                <circle
+                  cx={node.x!}
+                  cy={node.y!}
+                  r={radius}
+                  fill={art ? 'none' : stageFill(node.id)}
+                  stroke={weaponStroke(node.id)}
+                  strokeDasharray={weaponDash(node.id)}
+                  strokeWidth={Math.max(width, height) * 0.0004}
+                >
+                  <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+                </circle>
+              )}
+            </g>
+          );
+        })}
       </>
     );
-  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height]);
+  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height, treeArt]);
+
+  useEffect(() => {
+    const canvas = artCanvasRef.current;
+    if (!canvas || !treeArt || !view || canvasSize.width <= 0 || canvasSize.height <= 0) return;
+    let cancelled = false;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(canvasSize.width * dpr);
+    canvas.height = Math.round(canvasSize.height * dpr);
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    void Promise.all(artworkUrls.map(async (url) => [url, await loadSpriteImage(url)] as const))
+      .then((loaded) => {
+        if (cancelled) return;
+        const images = new Map(loaded);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        context.clearRect(0, 0, canvasSize.width, canvasSize.height);
+        const pixelsPerUnit = Math.min(
+          canvasSize.width / view.w,
+          canvasSize.height / view.h,
+        );
+        const offsetX = (canvasSize.width - view.w * pixelsPerUnit) / 2;
+        const offsetY = (canvasSize.height - view.h * pixelsPerUnit) / 2;
+        const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
+        const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
+        for (const { node, frame, allocated: isAllocated, radius } of artworkNodes) {
+          const centerX = x(node.x!);
+          const centerY = y(node.y!);
+          const diameter = Math.max(frame.width, radius * 2.4) * pixelsPerUnit;
+          if (centerX + diameter / 2 < 0 || centerX - diameter / 2 > canvasSize.width ||
+              centerY + diameter / 2 < 0 || centerY - diameter / 2 > canvasSize.height) continue;
+          const drawCrop = (
+            crop: TreeSpriteFrame,
+            destinationWidth: number,
+            destinationHeight: number,
+            rounded: boolean,
+          ) => {
+            const image = images.get(crop.href);
+            if (!image) return;
+            const left = centerX - destinationWidth / 2;
+            const top = centerY - destinationHeight / 2;
+            if (rounded) {
+              context.save();
+              context.beginPath();
+              context.roundRect(
+                left,
+                top,
+                destinationWidth,
+                destinationHeight,
+                Math.min(destinationWidth, destinationHeight) * 0.42,
+              );
+              context.clip();
+            }
+            context.drawImage(
+              image,
+              crop.x,
+              crop.y,
+              crop.width,
+              crop.height,
+              left,
+              top,
+              destinationWidth,
+              destinationHeight,
+            );
+            if (rounded) context.restore();
+          };
+          context.globalAlpha = isAllocated ? 1 : 0.64;
+          drawCrop(frame, diameter, diameter, true);
+          if (frame.overlay) {
+            drawCrop(
+              frame.overlay,
+              diameter * (frame.overlay.width / frame.width),
+              diameter * (frame.overlay.height / frame.height),
+              false,
+            );
+          }
+          context.globalAlpha = 1;
+        }
+      });
+    return () => { cancelled = true; };
+  }, [artCanvasRef, artworkNodes, artworkUrls, canvasSize, treeArt, view]);
 
   if (!geometry) {
     return (
@@ -576,14 +771,24 @@ export default function Poe2TreeThumbnail({
 
   return (
     <figure className="relative space-y-2">
-      <Tooltip asChild content={tooltipContent} className="max-w-72">
+      <div className="relative">
+        {treeArt && (
+          <canvas
+            ref={artCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
+        )}
+        <Tooltip asChild content={tooltipContent} className="max-w-72">
         <svg
         ref={svgRef}
         viewBox={view ? `${view.x} ${view.y} ${view.w} ${view.h}` : undefined}
         role="group"
         tabIndex={0}
         aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations. Drag to pan and use the mouse wheel to zoom.`}
-        className="max-h-[34rem] w-full touch-none cursor-grab select-none rounded-lg border border-ink-700 bg-ink-950 active:cursor-grabbing"
+        className={`relative max-h-[34rem] w-full touch-none cursor-grab select-none rounded-lg border border-ink-700 ${
+          treeArt ? 'bg-transparent' : 'bg-ink-950'
+        } active:cursor-grabbing`}
         onPointerDown={(event) => {
           drag.current = { x: event.clientX, y: event.clientY };
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -679,7 +884,8 @@ export default function Poe2TreeThumbnail({
           />
         )}
         </svg>
-      </Tooltip>
+        </Tooltip>
+      </div>
       <div className="absolute left-3 top-12 rounded border border-ink-600 bg-ink-900/85 px-2 py-1 text-[10px] uppercase tracking-wide text-zinc-400 sm:top-3">
         <span className="text-zinc-200">{allocatedOrdinary.length}</span> ordinary points
         <span className="mx-1 text-zinc-700">·</span>
@@ -762,6 +968,9 @@ export default function Poe2TreeThumbnail({
             onHover={setRouteHovered}
             onPin={(index) => setRoutePinned((current) => current === index ? null : index)}
             showSingle
+            treeArt={treeArt
+              ? (nodeId, allocated) => treeArt(String(nodeId), allocated)
+              : undefined}
           />
           <p className="text-[10px] leading-relaxed text-zinc-600">
             {removedNodes.length > 0
