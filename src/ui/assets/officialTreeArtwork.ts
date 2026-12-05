@@ -86,6 +86,7 @@ interface Poe2Node {
   isJewelSocket?: boolean;
   isAscendancyStart?: boolean;
   ascendancyId?: string;
+  classStartIndex?: readonly number[];
   x?: number;
   y?: number;
   stats?: readonly string[];
@@ -97,6 +98,7 @@ interface Poe2Node {
 interface Poe2Export {
   nodes: Record<string, Poe2Node>;
   classes?: readonly {
+    name: string;
     ascendancies?: readonly { id: string; name: string | null }[];
   }[];
 }
@@ -108,6 +110,7 @@ export interface Poe2GeometryNode {
   name: string;
   stats: readonly string[];
   ascendancyName?: string | null;
+  classesStart?: readonly string[];
   notable: boolean;
   keystone: boolean;
 }
@@ -427,10 +430,10 @@ export function buildPoe2AscendancyTopology(
 }
 
 /** Uses the pinned export's exact `skill` IDs for coordinates and topology. */
-export function applyPoe2ExportGeometry<T extends Poe2GeometryNode>(
+export function applyPoe2ExportGeometry(
   data: Poe2Export,
-  fallback: Poe2GeometryData<T>,
-): Poe2GeometryData<T> {
+  fallback: Poe2GeometryData,
+): Poe2GeometryData {
   const ascendancyNames = new Map(
     (data.classes ?? []).flatMap((characterClass) =>
       (characterClass.ascendancies ?? [])
@@ -440,36 +443,41 @@ export function applyPoe2ExportGeometry<T extends Poe2GeometryNode>(
   );
   const officialBySkill = new Map<string, Poe2Node>();
   for (const node of Object.values(data.nodes)) {
-    if (Number.isInteger(node.skill) && Number.isFinite(node.x) && Number.isFinite(node.y)) {
+    if (Number.isInteger(node.skill)) {
       officialBySkill.set(String(node.skill), node);
     }
   }
-  const nodes = fallback.nodes.map((node) => {
-    const official = officialBySkill.get(node.id);
-    if (!official) return node;
+  const classNames = (data.classes ?? []).map((characterClass) => characterClass.name);
+  const nodes = [...officialBySkill].map(([id, official]) => {
     return {
-      ...node,
-      x: official.x!,
-      y: official.y!,
-      name: official.name ?? node.name,
-      stats: official.stats ?? node.stats,
+      id,
+      x: Number.isFinite(official.x) ? official.x! : null,
+      y: Number.isFinite(official.y) ? official.y! : null,
+      name: official.name ?? '',
+      stats: official.stats ?? [],
       ascendancyName: official.ascendancyId
-        ? ascendancyNames.get(official.ascendancyId) ?? node.ascendancyName
+        ? ascendancyNames.get(official.ascendancyId) ?? null
         : null,
+      classesStart: (official.classStartIndex ?? [])
+        .map((index) => classNames[index])
+        .filter((name): name is string => typeof name === 'string'),
       notable: official.isNotable === true,
       keystone: official.isKeystone === true,
     };
   });
-  const nodeIds = new Set(nodes.map((node) => node.id));
+  const officialIds = new Set(officialBySkill.keys());
+  // Keep old/unknown allocated IDs discoverable, but do not place them or
+  // connect them using topology from a different tree snapshot.
+  const fallbackOnlyNodes = fallback.nodes
+    .filter((node) => !officialIds.has(node.id))
+    .map((node) => ({ ...node, x: null, y: null }));
+  const allNodes = [...nodes, ...fallbackOnlyNodes];
   const edges = new Map<string, readonly [string, string]>();
   const addEdge = (from: string, to: string) => {
-    if (!nodeIds.has(from) || !nodeIds.has(to) || from === to) return;
+    if (!officialIds.has(from) || !officialIds.has(to) || from === to) return;
     const edge = from < to ? [from, to] as const : [to, from] as const;
     edges.set(`${edge[0]}:${edge[1]}`, edge);
   };
-  for (const [from, to] of fallback.edges) {
-    if (!officialBySkill.has(from) || !officialBySkill.has(to)) addEdge(from, to);
-  }
   for (const node of Object.values(data.nodes)) {
     if (!Number.isInteger(node.skill)) continue;
     const from = String(node.skill);
@@ -486,8 +494,11 @@ export function applyPoe2ExportGeometry<T extends Poe2GeometryNode>(
       maxX: Math.max(...xs),
       maxY: Math.max(...ys),
     },
-    nodes,
+    nodes: allNodes,
     edges: [...edges.values()],
+    unpositionedNodes: allNodes
+      .filter((node) => node.x === null || node.y === null)
+      .map(({ id, name }) => ({ id, name })),
   };
 }
 

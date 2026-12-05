@@ -329,4 +329,99 @@ describe('official tree-art metadata adapters', () => {
       edges: [['7', '8']],
     });
   });
+
+  it('uses the complete official node set and omits unverifiable fallback edges', () => {
+    const data = {
+      classes: [
+        { name: 'Witch', ascendancies: [{ id: 'Sorceress2', name: 'Chronomancer' }] },
+        { name: 'Sorceress', ascendancies: [] },
+      ],
+      nodes: {
+        start: {
+          skill: 7,
+          name: 'WITCH',
+          x: 100,
+          y: 200,
+          classStartIndex: [0, 1],
+          out: ['10'],
+        },
+        ascendancy: {
+          skill: 8,
+          name: 'Chronomancer',
+          x: 300,
+          y: 400,
+          ascendancyId: 'Sorceress2',
+          out: ['7'],
+        },
+        officialOnly: {
+          skill: 10,
+          name: 'Added in official tree',
+          x: 50,
+          y: 60,
+          out: ['7', '10'],
+        },
+      },
+    } as unknown as Parameters<typeof applyPoe2ExportGeometry>[0];
+    const fallback = {
+      bounds: { minX: 0, minY: 0, maxX: 500, maxY: 500 },
+      nodes: [
+        { id: '7', x: 10, y: 10, name: 'Old start', stats: [], notable: false, keystone: false },
+        { id: '8', x: 20, y: 20, name: 'Old ascendancy', stats: [], notable: false, keystone: false },
+        { id: '99', x: 30, y: 30, name: 'Fallback-only', stats: [], notable: false, keystone: false },
+      ],
+      // Neither stale common-node links nor fallback-only links are canonical
+      // once the pinned official export is loaded.
+      edges: [['7', '8'], ['7', '99']] as const,
+      unpositionedNodes: [],
+    };
+
+    const result = applyPoe2ExportGeometry(data, fallback);
+    expect(result.bounds).toEqual({ minX: 50, minY: 60, maxX: 300, maxY: 400 });
+    expect(result.nodes).toEqual([
+      {
+        id: '7',
+        x: 100,
+        y: 200,
+        name: 'WITCH',
+        stats: [],
+        ascendancyName: null,
+        classesStart: ['Witch', 'Sorceress'],
+        notable: false,
+        keystone: false,
+      },
+      {
+        id: '8',
+        x: 300,
+        y: 400,
+        name: 'Chronomancer',
+        stats: [],
+        ascendancyName: 'Chronomancer',
+        classesStart: [],
+        notable: false,
+        keystone: false,
+      },
+      {
+        id: '10',
+        x: 50,
+        y: 60,
+        name: 'Added in official tree',
+        stats: [],
+        ascendancyName: null,
+        classesStart: [],
+        notable: false,
+        keystone: false,
+      },
+      {
+        id: '99',
+        x: null,
+        y: null,
+        name: 'Fallback-only',
+        stats: [],
+        notable: false,
+        keystone: false,
+      },
+    ]);
+    expect(result.edges).toEqual([['10', '7'], ['7', '8']]);
+    expect(result.unpositionedNodes).toEqual([{ id: '99', name: 'Fallback-only' }]);
+  });
 });

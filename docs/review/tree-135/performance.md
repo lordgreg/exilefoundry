@@ -133,15 +133,17 @@ source/operation rights review in #112.
   without changing the selected checkpoint or zoom. Desktop/mobile browser
   smoke tests passed at 1365×900 and 375×812; focused component tests cover
   keyboard activation and both game renderers.
-- **A19 — adjacency:** a read-only comparison of the pinned PoB2 geometry with
-  the locally cached official 0.5.0 export found eight edges whose two endpoint
-  IDs exist in both sources but are not adjacent in the official export. There
-  are also fallback-only endpoint IDs, so the comparison does not certify every
-  fallback edge. No edge or authored allocation was changed: publishing
-  topology derived from the local-only export is outside the approved use, and
-  the source-version discrepancy needs owner review before a safe correction.
-  Treat A19 as **unresolved**, not as a completed validation.
+- **A19 — adjacency:** official-export mode now uses the pinned export's complete
+  skill-ID node set, coordinates and `out` adjacency. PoB-only fallback nodes are
+  retained as unpositioned records, but fallback edges are not drawn in this
+  mode. All eight previously reported common-ID fallback edges are absent from
+  official adjacency; none of their endpoint IDs occurs in any Spark checkpoint.
+  The 51 fallback-only IDs (42 occur in 44 fallback edges) are absent from
+  Spark's authored allocations. See `docs/review/window1-handoff.md` for the
+  per-edge audit and exact unpositioned-ID list.
 
 The browser smoke updated the neutral PoE 1/PoE 2 screenshots above; no
-restricted artwork is stored in this repository. A production build completed
-without an official-assets route or export files in `dist/`.
+restricted artwork is stored in this repository. Representative Arc and Spark
+progression screenshots using the explicitly enabled local official-art mode
+remain in the external visual-review cache. Production output contains no
+byte-identical official-cache files; the Vite asset-serving plugin is dev-only.
