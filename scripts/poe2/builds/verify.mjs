@@ -8,7 +8,7 @@ import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateAscendancyAwardOrder, validateProgression } from '../tree/progression.mjs';
-import { createPointAccounting } from '../tree/points.mjs';
+import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 import { treeAllocationDelta } from '../../../src/core/builds/tree-route.ts';
@@ -102,9 +102,29 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
   if (hasAscendancyPoints && !Array.isArray(seed?.presentation?.ascendancyOrder)) {
     blockers.push('ascendancy award order with major-notable milestones is not established');
   }
-  // Point availability and reward completion remain unknown without
-  // authoritative patch-specific evidence. Unknowns stay in the report; they
-  // are not demonstrated illegal allocations and cannot block verification.
+  for (const checkpoint of checkpoints) {
+    const accounting = checkpoint.pointAccounting;
+    const ordinary = assessOrdinaryPointLegality(
+      accounting?.observedLevel,
+      accounting?.counts?.ordinary,
+    );
+    if (ordinary.status === 'fail') {
+      blockers.push(`${checkpoint.id}: ordinary allocation ${ordinary.allocated} exceeds the level cap ${ordinary.available}`);
+    }
+
+    const weaponSetPoints = (accounting?.counts?.weaponSet1 ?? 0) +
+      (accounting?.counts?.weaponSet2 ?? 0);
+    if (weaponSetPoints > 0) {
+      const modeledCap = accounting?.estimate?.weaponSetCap;
+      if (!Number.isSafeInteger(modeledCap)) {
+        blockers.push(`${checkpoint.id}: weapon-set point cap is unknown`);
+      } else if (weaponSetPoints > modeledCap) {
+        // PoB2's cap is a model observation, not accepted game-rule evidence.
+        // Keep this conditional rather than claiming a game-rule failure.
+        blockers.push(`${checkpoint.id}: weapon-set allocation exceeds the modeled cap; game legality remains unknown`);
+      }
+    }
+  }
   return blockers;
 }
 
