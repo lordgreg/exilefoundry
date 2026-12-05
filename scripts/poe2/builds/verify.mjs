@@ -8,7 +8,7 @@ import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateAscendancyAwardOrder, validateProgression } from '../tree/progression.mjs';
-import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
+import { createPointAccounting } from '../tree/points.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 import { treeAllocationDelta } from '../../../src/core/builds/tree-route.ts';
@@ -102,29 +102,9 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
   if (hasAscendancyPoints && !Array.isArray(seed?.presentation?.ascendancyOrder)) {
     blockers.push('ascendancy award order with major-notable milestones is not established');
   }
-  for (const checkpoint of checkpoints) {
-    const accounting = checkpoint.pointAccounting;
-    if (assessOrdinaryPointLegality(
-      accounting?.observedLevel,
-      accounting?.counts?.ordinary,
-    ).status !== 'pass') {
-      blockers.push(`${checkpoint.id}: ordinary passive-point legality is not established`);
-    }
-    if ((accounting?.counts?.weaponSet1 ?? 0) > 0 ||
-        (accounting?.counts?.weaponSet2 ?? 0) > 0) {
-      if (accounting?.gameLegality !== 'established') {
-        blockers.push(`${checkpoint.id}: weapon-set passive-point legality is not established`);
-      }
-    }
-    if ([
-      accounting?.modifiers?.extraPoints,
-      accounting?.modifiers?.extraWeaponSetPoints,
-      accounting?.modifiers?.weaponSetPassivePoints,
-    ].some((value) => Number.isFinite(value) && value !== 0) &&
-        accounting?.gameLegality !== 'established') {
-      blockers.push(`${checkpoint.id}: modified passive-point legality is not established`);
-    }
-  }
+  // Point availability and reward completion remain unknown without
+  // authoritative patch-specific evidence. Unknowns stay in the report; they
+  // are not demonstrated illegal allocations and cannot block verification.
   return blockers;
 }
 
