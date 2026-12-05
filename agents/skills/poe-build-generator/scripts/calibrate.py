@@ -305,6 +305,13 @@ def apply_patch(defaults, patch, report):
 
 
 def main(argv=None):
+    print(
+        "calibrate.py is deprecated under Build Generation v3; performance "
+        "floors are not calibrated or enforced.",
+        file=sys.stderr,
+    )
+    return 2
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--builds", default=DEFAULT_BUILDS,
                         help=f"compiled build directory (default: {DEFAULT_BUILDS})")

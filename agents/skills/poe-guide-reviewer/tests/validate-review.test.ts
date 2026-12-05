@@ -213,7 +213,7 @@ describe('review schema', () => {
     expectInvalid(badSeverity, /must be equal to one of the allowed values/);
   });
 
-  it('requires each finding to carry its evidence and decision fields', () => {
+  it('requires each finding to carry evidence and actionable review fields', () => {
     const duplicate = clone(readJson(individualPath));
     duplicate.findings.push(clone(duplicate.findings[0]));
     expectInvalid(duplicate, /duplicate finding id/);
@@ -223,7 +223,6 @@ describe('review schema', () => {
       'playerImpact',
       'recommendation',
       'confidence',
-      'blocksPublication',
       'severity',
       'category',
     ]) {
@@ -416,7 +415,6 @@ describe('incomplete evidence', () => {
         },
       ];
     }
-    review.overallVerdict = 'INSUFFICIENT_EVIDENCE';
     review.findings = [];
     review.limitations = [
       'No PoB measurement, economy snapshot or gameplay observation was available.',
