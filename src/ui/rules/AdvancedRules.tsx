@@ -20,6 +20,12 @@ import {
 } from '../../core/rules/chips.ts';
 import AdvancedRulesShell from './AdvancedRulesShell.tsx';
 import AdvancedRuleRowActions from './AdvancedRuleRowActions.tsx';
+import {
+  RuleActionSelect,
+  RuleEditorActions,
+  RuleEditorCard,
+  RuleEditorField,
+} from './RuleEditorPrimitives.tsx';
 import { usePersistedOpen } from '../usePersistedOpen.ts';
 const SECTION_LABELS: Record<RuleSection, string> = {
   gear: 'Build gear',
@@ -842,29 +848,15 @@ export default function AdvancedRules({
             </h3>
           </div>
 
-          <div
-            ref={editorRef}
-            className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 p-3"
-          >
+          <RuleEditorCard ref={editorRef} className="mt-2">
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="text-[10px] uppercase tracking-wide text-zinc-500">
-                Action
-                <select
-                  value={draft.action}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      action: event.target.value as 'Show' | 'Hide',
-                    })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-                >
-                  <option value="Show">Show</option>
-                  <option value="Hide">Hide</option>
-                </select>
-              </label>
-              <label className="text-[10px] uppercase tracking-wide text-zinc-500">
-                Rarity
+              <RuleEditorField label="Action">
+                <RuleActionSelect
+                  action={draft.action}
+                  onChange={(action) => setDraft({ ...draft, action })}
+                />
+              </RuleEditorField>
+              <RuleEditorField label="Rarity">
                 <select
                   value={draft.rarity}
                   onChange={(event) =>
@@ -881,7 +873,7 @@ export default function AdvancedRules({
                     </option>
                   ))}
                 </select>
-              </label>
+              </RuleEditorField>
             </div>
             <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
               Item classes
@@ -1077,14 +1069,14 @@ export default function AdvancedRules({
               />
               Continue to later rules
             </label>
-            <button
-              type="button"
-              onClick={addDraft}
-              className="mt-3 rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300"
-            >
-              Add to My rules
-            </button>
-          </div>
+            <div className="mt-3">
+              <RuleEditorActions
+                saveLabel="Add to My rules"
+                saveType="button"
+                onSave={addDraft}
+              />
+            </div>
+          </RuleEditorCard>
 
           <div className="mt-3">
             <p className="text-[10px] uppercase tracking-wide text-zinc-600">
@@ -1162,18 +1154,12 @@ export default function AdvancedRules({
                   <span className="w-7 text-[10px] text-zinc-600">
                     #{index + 1}
                   </span>
-                  <select
-                    value={rule.action}
-                    onChange={(event) =>
-                      updateRule(index, {
-                        action: event.target.value as 'Show' | 'Hide',
-                      })
-                    }
+                  <RuleActionSelect
+                    action={rule.action}
+                    ariaLabel={`Rule ${index + 1} action`}
+                    onChange={(action) => updateRule(index, { action })}
                     className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[11px] text-zinc-200"
-                  >
-                    <option value="Show">Show</option>
-                    <option value="Hide">Hide</option>
-                  </select>
+                  />
                   <label className="flex items-center gap-1 text-[10px] text-zinc-500">
                     <input
                       type="checkbox"

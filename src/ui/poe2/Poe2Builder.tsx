@@ -29,6 +29,8 @@ import {
   savePoe2Build,
   type Poe2SavedBuild,
 } from './savedBuilds.ts';
+import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import type { FilterFileInfo } from '../../sync/fileSystem.ts';
 import Poe2SavePanel, {
   downloadValidatedPoe2Artifact,
 } from '../save/Poe2SavePanel.tsx';
@@ -118,7 +120,9 @@ export function Poe2Builder({
   const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
     listPoe2SavedBuilds(ids),
   );
+  const folder = usePoe2FiltersFolder();
   const [buildName, setBuildName] = useState('');
+  const [savingBuild, setSavingBuild] = useState(false);
   const [shareCode, setShareCode] = useState('');
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -306,26 +310,60 @@ export function Poe2Builder({
     }
   };
 
-  const saveBuild = () => {
+  const saveBuild = async () => {
     if (!state || !summary) return;
-    const saved = savePoe2Build(
-      {
-        name: buildName.trim() || summary.title,
-        state,
-        rules,
-        presetVersion,
-      },
-      ids,
-    );
-    if (!saved) {
-      setError('Could not save this PoE 2 build.');
-      return;
+    setSavingBuild(true);
+    try {
+      const saved = savePoe2Build(
+        {
+          name: buildName.trim() || summary.title,
+          state,
+          rules,
+          presetVersion,
+        },
+        ids,
+      );
+      if (!saved) {
+        setError('Could not save this PoE 2 build.');
+        return;
+      }
+      setBuilds(listPoe2SavedBuilds(ids));
+      setBuildName('');
+      commitCurrent();
+      setError(null);
+      if (folder.handle && compiled?.ok && compiled.artifact) {
+        const written = await folder.write(compiled.artifact);
+        setNotice(`Saved ${saved.name} in the PoE 2 build scope. ${written.message}`);
+      } else {
+        setNotice(
+          folder.supported
+            ? `Saved ${saved.name} locally. Choose a filters folder to write the .filter file.`
+            : `Saved ${saved.name} locally. Download the filter to keep a copy.`,
+        );
+      }
+    } finally {
+      setSavingBuild(false);
     }
-    setBuilds(listPoe2SavedBuilds(ids));
+  };
+
+  const loadFolderFilter = (
+    file: FilterFileInfo,
+    nextState: Poe2CandidateState,
+    nextRules: readonly Record<string, unknown>[],
+  ): boolean => {
+    if (
+      dirty &&
+      !window.confirm(
+        `Restore ${file.name} and discard the current unsaved changes?`,
+      )
+    ) return false;
+    const savedRules = savePoe2Rules(nextState, nextRules);
+    applyState(nextState, `Restored ${file.name}.`);
+    setRules(nextRules);
+    setRuleNotices(savedRules.ok ? [] : [savedRules.message]);
+    setCommitted({ state: nextState, rules: nextRules });
     setBuildName('');
-    commitCurrent();
-    setError(null);
-    setNotice(`Saved ${saved.name} in the PoE 2 build scope.`);
+    return true;
   };
 
   const loadBuild = (build: Poe2SavedBuild) => {
@@ -478,12 +516,16 @@ export function Poe2Builder({
                 dirty={dirty}
                 artifact={compiled.artifact}
                 onWritten={commitCurrent}
+                folder={folder}
+                catalogueIds={ids}
+                onLoadFile={loadFolderFilter}
               >
                 <Poe2SavedBuildsPanel
                   name={buildName}
                   onNameChange={setBuildName}
-                  onSave={saveBuild}
+                  onSave={() => void saveBuild()}
                   fileName={compiled.artifact.fileName}
+                  busy={savingBuild || folder.busy}
                 />
                 <Poe2SavedBuildList
                   builds={builds}

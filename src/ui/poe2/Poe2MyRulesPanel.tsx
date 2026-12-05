@@ -4,6 +4,12 @@ import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
 import AdvancedRulesShell from '../rules/AdvancedRulesShell.tsx';
 import AdvancedRuleRowActions from '../rules/AdvancedRuleRowActions.tsx';
 import {
+  RuleActionSelect,
+  RuleEditorActions,
+  RuleEditorCard,
+  RuleEditorField,
+} from '../rules/RuleEditorPrimitives.tsx';
+import {
   poe2PresetRuleToMyRule,
   poe2RuleSignature,
   type Poe2MyRule,
@@ -39,6 +45,7 @@ function RuleEditor({
   const [conditionType, setConditionType] = useState<'Class' | 'BaseType'>(
     initialRule?.Class ? 'Class' : 'BaseType',
   );
+  const [action, setAction] = useState<'Show' | 'Hide'>(initialRule?.action ?? 'Show');
   const [value, setValue] = useState(initialRule?.Class ?? initialRule?.BaseType ?? '');
   const [appearance, setAppearance] = useState(initialRule?.appearance ?? '');
   const [error, setError] = useState<string | null>(null);
@@ -46,7 +53,7 @@ function RuleEditor({
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const rule: Poe2MyRule = {
-      action: 'Show',
+      action,
     };
     if (conditionType === 'Class') {
       rule.Class = value.trim();
@@ -69,77 +76,86 @@ function RuleEditor({
   const placeholder = conditionType === 'Class' ? 'Select a class…' : 'Select a base type…';
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 space-y-2 p-3 rounded border border-ink-600 bg-ink-900/40">
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="text-[11px] text-zinc-400">Condition</label>
-        <select
-          value={conditionType}
-          onChange={(e) => setConditionType(e.target.value as 'Class' | 'BaseType')}
-          className="flex-1 min-w-[140px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200"
-        >
-          <option value="Class">Class</option>
-          <option value="BaseType">BaseType</option>
-        </select>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="poe2-rule-appearance" className="text-[11px] text-zinc-400">
-          Candidate style
-        </label>
-        <select
-          id="poe2-rule-appearance"
-          value={appearance}
-          onChange={(event) => setAppearance(event.target.value)}
-          className="flex-1 min-w-[180px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200"
-        >
-          <option value="">Default priority style</option>
-          {POE2_CANDIDATE_APPEARANCES.map(({ id, label }) => (
-            <option key={id} value={id}>{label}</option>
-          ))}
-        </select>
-      </div>
-      <p className="text-[10px] leading-relaxed text-amber-300/80">
-        Style arguments occur in probe fixtures. Their use on this item rule,
-        visual result, sound and minimap behavior are not client-verified.
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="text-[11px] text-zinc-400">Value</label>
-        <select
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          className="flex-1 min-w-[140px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200"
-        >
-          <option value="" disabled>
-            {placeholder}
-          </option>
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-              {registry.matched.includes(option) ? ' - target matched' : ''}
+    <form onSubmit={handleSubmit} className="mt-3 space-y-2">
+      <RuleEditorCard>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <RuleEditorField label="Action">
+            <RuleActionSelect
+              action={action}
+              onChange={(nextAction) => {
+                setAction(nextAction);
+                if (nextAction === 'Hide') setAppearance('');
+              }}
+            />
+          </RuleEditorField>
+          <RuleEditorField label="Condition">
+            <select
+              value={conditionType}
+              onChange={(e) => setConditionType(e.target.value as 'Class' | 'BaseType')}
+              className="mt-1 block w-full min-w-[140px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+            >
+              <option value="Class">Class</option>
+              <option value="BaseType">BaseType</option>
+            </select>
+          </RuleEditorField>
+        </div>
+        {action === 'Hide' && (
+          <p className="text-[10px] leading-relaxed text-amber-300/80">
+            Offline candidate only: Hide is limited to Waystones from an observed
+            probe. Its in-game effect has not been independently match-tested.
+          </p>
+        )}
+        {action === 'Show' && (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              <RuleEditorField label="Candidate style" className="flex-1">
+              <select
+                id="poe2-rule-appearance"
+                value={appearance}
+                onChange={(event) => setAppearance(event.target.value)}
+                className="mt-1 block w-full min-w-[180px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+              >
+                <option value="">Default priority style</option>
+                {POE2_CANDIDATE_APPEARANCES.map(({ id, label }) => (
+                  <option key={id} value={id}>{label}</option>
+                ))}
+              </select>
+              </RuleEditorField>
+            </div>
+            <p className="text-[10px] leading-relaxed text-amber-300/80">
+              Style arguments occur in probe fixtures. Their use on this item rule,
+              visual result, sound and minimap behavior are not client-verified.
+            </p>
+          </>
+        )}
+        <RuleEditorField label="Value">
+          <select
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            className="mt-1 block w-full min-w-[140px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+          >
+            <option value="" disabled>
+              {placeholder}
             </option>
-          ))}
-        </select>
-      </div>
-      <p className="text-[10px] leading-relaxed text-zinc-500">
-        Only names marked "target matched" have a positive match on the target
-        client. Unmarked names loaded without a rejected filter but were not
-        match-tested.
-      </p>
-      {error && <p className="text-[10px] text-red-400">{error}</p>}
-      <div className="flex gap-2 pt-1">
-        <button
-          type="submit"
-          className="flex-1 rounded bg-gold-400 px-2 py-1 text-[11px] font-semibold text-ink-950 hover:bg-gold-300"
-        >
-          {initialRule ? 'Save changes' : 'Add rule'}
-        </button>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="flex-1 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 hover:border-ink-500"
-        >
-          Cancel
-        </button>
-      </div>
+            {options.map((option) => (
+              <option key={option} value={option}>
+                {option}
+                {registry.matched.includes(option) ? ' - target matched' : ''}
+              </option>
+            ))}
+          </select>
+        </RuleEditorField>
+        <p className="text-[10px] leading-relaxed text-zinc-500">
+          Only names marked "target matched" have a positive match on the target
+          client. Unmarked names loaded without a rejected filter but were not
+          match-tested.
+        </p>
+        {error && <p className="text-[10px] text-red-400">{error}</p>}
+        <RuleEditorActions
+          saveLabel={initialRule ? 'Save changes' : 'Add rule'}
+          onCancel={onCancel}
+        />
+      </RuleEditorCard>
     </form>
   );
 }
@@ -161,6 +177,7 @@ function RuleItem({
     ({ id }) => id === rule.appearance,
   )?.label;
   const label = [
+    rule.action === 'Hide' ? 'Hide' : 'Show',
     className ? `Class: "${className}"` : baseType ? `BaseType: "${baseType}"` : 'Invalid rule',
     appearance,
   ].filter(Boolean).join(' · ');
@@ -299,6 +316,7 @@ export function Poe2MyRulesPanel({
     { label: 'Waystones', rule: { action: 'Show', Class: 'Waystones' } },
     { label: 'Gold', rule: { action: 'Show', BaseType: 'Gold' } },
     { label: 'Divine Orb', rule: { action: 'Show', BaseType: 'Divine Orb' } },
+    { label: 'Hide Waystones', rule: { action: 'Hide', Class: 'Waystones' } },
   ].filter(({ rule }) =>
     validatePoe2MyRule(rule).ok &&
     !rules.some((existing) => poe2RuleSignature(existing) === poe2RuleSignature(rule)),
@@ -340,11 +358,11 @@ export function Poe2MyRulesPanel({
       description="My rules are evaluated before locked preset rules. Copy from the preset only when the rule is exactly representable by the reviewed PoE 2 My rule contract."
     >
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Only <code className="font-mono text-zinc-300">Show</code> rules with a single{' '}
+        Rules use one{' '}
         <code className="font-mono text-zinc-300">Class</code> or{' '}
         <code className="font-mono text-zinc-300">BaseType</code> from the reviewed PoE 2 registry
-        are available. Styling uses only exact probe arguments and remains an
-        unverified candidate when applied to a new condition.
+        condition. Hide is limited to the exact Waystones probe; styling uses
+        exact probe arguments. All remain offline candidate behavior.
       </p>
       {notices.map((notice) => (
         <p key={notice} className="mt-2 text-[11px] text-amber-300">

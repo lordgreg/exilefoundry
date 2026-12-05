@@ -44,8 +44,8 @@ export function isValidPoe2BaseType(name: string): boolean {
 }
 
 /**
- * Validates a single PoE 2 My Rule. Only Show rules with a single Class or BaseType
- * condition from the reviewed registry are accepted.
+ * Validates a single PoE 2 My Rule. Show accepts one reviewed Class/BaseType;
+ * Hide accepts only the exact, unstyled Waystones candidate probe.
  */
 export interface Poe2RuleValidation {
   ok: boolean;
@@ -58,11 +58,10 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     return { ok: false, message: 'Rule must be a plain object.' };
   }
 
-  // Action must be Show (Hide is not supported in PoE 2 beta)
-  if (rule.action !== 'Show') {
+  if (rule.action !== 'Show' && rule.action !== 'Hide') {
     return {
       ok: false,
-      message: 'Only "Show" action is supported. "Hide" is not available in the PoE 2 beta.',
+      message: 'Action must be Show or Hide.',
     };
   }
 
@@ -96,6 +95,17 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     }
     if (!isValidPoe2BaseType(baseType)) {
       return { ok: false, message: `BaseType "${baseType}" is not in the reviewed PoE 2 registry.` };
+    }
+  }
+
+  // The offline starter candidate permits only the exact Hide Waystones
+  // variant present in the reviewed target probe. Do not generalize Hide.
+  if (rule.action === 'Hide') {
+    if (!hasClass || rule.Class !== 'Waystones' || 'appearance' in rule) {
+      return {
+        ok: false,
+        message: 'Offline Hide is limited to Class == "Waystones" with no style; other Hide variants are not verified.',
+      };
     }
   }
 

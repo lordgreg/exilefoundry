@@ -6,11 +6,13 @@ export function Poe2SavedBuildsPanel({
   onNameChange,
   onSave,
   fileName,
+  busy = false,
 }: {
   name: string;
   onNameChange: (value: string) => void;
   onSave: () => void;
   fileName: string;
+  busy?: boolean;
 }) {
   return (
     <>
@@ -19,7 +21,7 @@ export function Poe2SavedBuildsPanel({
         placeholder="Filter name (auto)"
         onNameChange={onNameChange}
         onSave={onSave}
-        busy={false}
+        busy={busy}
         buttonLabel="Save build"
         description="Saves this selection and its My rules in PoE 2 storage."
         fileName={fileName}

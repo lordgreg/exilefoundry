@@ -334,6 +334,16 @@ export default function LootSimulator({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
         {visible.map(({ item, result }, index) => {
           const style = result.shown ? result.rule?.style : undefined;
+          const hiddenByRule = !result.shown && result.rule?.action === 'Hide';
+          const outcome = game === 'poe2'
+            ? result.shown
+              ? 'candidate match'
+              : hiddenByRule
+                ? 'hidden by Hide rule'
+                : 'no candidate match'
+            : result.shown
+              ? 'shown'
+              : 'hidden';
           const { x, y } = positions[index] ?? { x: 50, y: 50 };
           const labelStyle = {
             left: `clamp(10rem, ${x}%, calc(100% - 10rem))`,
@@ -363,7 +373,7 @@ export default function LootSimulator({
               onFocus={() => setHoveredId(item.id)}
               onBlur={() => setHoveredId(null)}
               style={labelStyle}
-              title={`${item.name} - ${game === 'poe2' ? result.shown ? 'candidate match' : 'no candidate match' : result.shown ? 'shown' : 'hidden'}: ${result.reason} - click for the preview cue`}
+              title={`${item.name} - ${outcome}: ${result.reason} - click for the preview cue`}
               className={cx(
                 'demo-label absolute -translate-x-1/2 -translate-y-1/2',
                 LOOT_LABEL_CLASS,
@@ -379,7 +389,11 @@ export default function LootSimulator({
               )}
               {!result.shown && (
                 <span className="ml-2 text-[9px] uppercase tracking-wide opacity-70">
-                  {game === 'poe2' ? 'no match' : 'hidden'}
+                  {game === 'poe2'
+                    ? hiddenByRule
+                      ? 'hidden'
+                      : 'no match'
+                    : 'hidden'}
                 </span>
               )}
             </button>

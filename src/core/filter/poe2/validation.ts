@@ -15,7 +15,7 @@ import type {
   Poe2StyleAction,
 } from './types.ts';
 
-const HEADER_LINE = /^# [A-Za-z0-9][A-Za-z0-9 ._:/=-]{0,100}$/;
+const HEADER_LINE = /^# [A-Za-z0-9][A-Za-z0-9 ._:/=?&%+-]{0,16382}$/;
 const COLORS = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Grey', 'Orange', 'Pink', 'Purple'];
 const SHAPES = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Kite', 'Moon', 'Pentagon'];
 const CAPABILITY: Record<Poe2Condition['condition'], CapabilityId> = {

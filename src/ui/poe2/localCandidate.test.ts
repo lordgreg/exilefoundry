@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { compileLocalPoe2Filter } from './localCandidate.ts';
 import { themeColors } from '../../core/filter/themes.ts';
+import { parsePoe2FilterMetadata } from './filterMetadata.ts';
+import { POE2_LOCAL_CATALOGUE_IDS } from './localCatalogue.ts';
+import { encodePoe2CandidateHash } from './candidateState.ts';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
 
@@ -36,10 +39,39 @@ describe('local PoE 2 filter candidate', () => {
 
   it('exposes read-only preset order separately from user rules', () => {
     const compiled = compileLocalPoe2Filter({ state, rules: [] });
-    expect(compiled.ok).toBe(true);
+    expect(compiled.ok, JSON.stringify(compiled)).toBe(true);
     if (!compiled.ok) return;
     expect(compiled.rules).toEqual(compiled.presetRules);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
+  });
+
+  it('compiles and previews only the exact offline Hide Waystones variant', () => {
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [{ action: 'Hide', Class: 'Waystones' }],
+    });
+    expect(compiled.ok, JSON.stringify(compiled)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.artifact.text).toContain('Hide');
+    expect(compiled.evaluate({ className: 'Waystones', waystoneTier: 1 })).toMatchObject({
+      status: 'matched',
+      index: 0,
+      action: 'Hide',
+    });
+    expect(compiled.evaluate({ className: 'Stackable Currency', baseType: 'Divine Orb' }))
+      .toMatchObject({ status: 'matched', action: 'Show' });
+    expect(POE2_LOCAL_CATALOGUE_IDS).toBeDefined();
+    const restored = parsePoe2FilterMetadata(
+      compiled.artifact.text,
+      POE2_LOCAL_CATALOGUE_IDS!,
+    );
+    expect(restored).toEqual({
+      state,
+      rules: [{ action: 'Hide', Class: 'Waystones' }],
+    });
+    expect(compiled.artifact.text).toContain(
+      `# Selection: ${encodePoe2CandidateHash(state).slice(1)}`,
+    );
   });
 
   it('sanitizes an edited filename while preserving PoE 2 artifact ownership', () => {

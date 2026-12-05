@@ -58,7 +58,7 @@ describe('PoE 2 share decoding', () => {
   it('rejects a code with registry-invalid customRules', async () => {
     const customRules = [
       { action: 'Show' as const, Class: 'Crossbows' },
-      { action: 'Hide' as const, Class: 'Waystones' },
+      { action: 'Hide' as const, Class: 'Crossbows' },
     ];
     const { code } = await encodeShare({
       v: 2,

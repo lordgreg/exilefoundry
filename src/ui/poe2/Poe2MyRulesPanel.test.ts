@@ -17,9 +17,9 @@ const presets: Poe2Rule[] = [
   },
 ];
 
-function render() {
+function render(rules: Record<string, unknown>[] = [{ action: 'Show', Class: 'Crossbows' }]) {
   return renderToStaticMarkup(createElement(Poe2MyRulesPanel, {
-    rules: [{ action: 'Show', Class: 'Crossbows' }],
+    rules,
     notices: ['Legacy notice'],
     onChange: () => undefined,
     onClear: () => undefined,
@@ -51,5 +51,10 @@ describe('PoE 2 shared advanced rules panel', () => {
     expect(html).toContain('Copy exact rule into My rules');
     expect(html).toContain('This condition is not available in PoE 2 My rules.');
     expect(html).toContain('disabled=""');
+  });
+
+  it('labels candidate Hide rules as Hide rather than obscuring their action', () => {
+    const html = render([{ action: 'Hide', Class: 'Waystones' }]);
+    expect(html).toContain('Hide · Class: &quot;Waystones&quot;');
   });
 });

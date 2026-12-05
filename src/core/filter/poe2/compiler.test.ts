@@ -513,10 +513,10 @@ describe('isolated PoE 2 offline candidate', () => {
       expect(result.ok).toBe(true);
     });
 
-    it('rejects Hide action', () => {
+    it('rejects unreviewed Hide action variants', () => {
       const invalid = {
         rules: [
-          { action: 'Hide', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [] },
+          { action: 'Hide', conditions: [{ condition: 'Class', operator: '==', value: 'Crossbows' }], styles: [] },
           { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
         ],
       };

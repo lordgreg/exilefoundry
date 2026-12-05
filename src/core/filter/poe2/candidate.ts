@@ -183,8 +183,10 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       return 'Starter candidate does not allow WaystoneTier conditions';
     },
     authorizeRuleAction(rule: Poe2Rule) {
-      if (rule.action !== 'Show') {
-        return 'Starter candidate only allows Show action';
+      if (rule.action === 'Hide') {
+        return ruleVariant(rule) === 'Hide|Class==Waystones||false'
+          ? null
+          : 'Starter candidate only allows the exact unstyled Hide Class == "Waystones" probe';
       }
       if (rule.continue) {
         return 'Starter candidate does not allow Continue';
@@ -242,7 +244,7 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
     notices(filter: Poe2Filter) {
       const notices = new Set<string>([
         'OFFLINE STARTER CANDIDATE ONLY. Test-only, not verified, no production or site/runtime enablement.',
-        'These Show-only rules combine reviewed filter names and style arguments. The combinations still need target-client testing.',
+        'Show rules combine reviewed names and styles; Hide is limited to the exact Waystones probe. Candidate interactions still need target-client testing.',
       ]);
       let hasFallback = false;
       for (const rule of filter.rules) {
@@ -253,8 +255,9 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
             notices.add('Unconditional fallback must use the magenta border (255,0,255,255)');
           }
         }
-        if (rule.action !== 'Show') {
-          notices.add('Starter candidate only allows Show rules');
+        if (rule.action === 'Hide' &&
+            ruleVariant(rule) === 'Hide|Class==Waystones||false') {
+          notices.add('Hide Class == "Waystones" is the exact observed probe variant; its effect was not independently match-tested on the target client.');
         }
         if (rule.continue) {
           notices.add('Starter candidate does not allow Continue');

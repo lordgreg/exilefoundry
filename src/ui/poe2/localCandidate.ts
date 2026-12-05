@@ -17,6 +17,8 @@ import {
   POE2_PRESET_VERSION,
 } from './localCatalogue.ts';
 import { validatePoe2CandidateState, type Poe2CandidateState } from './candidateState.ts';
+import { encodePoe2CandidateHash } from './candidateState.ts';
+import { encodePoe2FilterMetadata } from './filterMetadata.ts';
 import { getPoe2Registry, validatePoe2MyRules } from './poe2Registry.ts';
 
 const sparkSkill = sparkDraft.skills.find(({ name }) => name === 'Spark');
@@ -86,13 +88,24 @@ export function compileLocalPoe2Filter(input: {
     { action: 'SetBackgroundColor', values: [...(defaultRuleColors.backgroundColor ?? [0, 0, 0, 255])] as [number, number, number, number] },
   ];
   const custom: Poe2Rule[] = rules.validRules.map((rule) => ({
-    action: 'Show',
+    action: rule.action as 'Show' | 'Hide',
     conditions: typeof rule.Class === 'string'
       ? [{ condition: 'Class', operator: '==', value: rule.Class }]
       : [{ condition: 'BaseType', operator: '==', value: rule.BaseType as string }],
-    styles: [...(getPoe2CandidateAppearance(rule.appearance) ?? defaultRuleStyles)],
+    styles: rule.action === 'Hide'
+      ? []
+      : [...(getPoe2CandidateAppearance(rule.appearance) ?? defaultRuleStyles)],
   }));
-  const header = poe2CandidateHeader(APP_VERSION, POE2_PRESET_VERSION);
+  const metadata = encodePoe2FilterMetadata(state, rules.validRules);
+  if (!metadata) {
+    return failure('PoE 2 restore metadata is invalid or too large to include in this local candidate.');
+  }
+  const header = poe2CandidateHeader(
+    APP_VERSION,
+    POE2_PRESET_VERSION,
+    encodePoe2CandidateHash(state).slice(1),
+    metadata,
+  );
   const prepared = preparePoe2StarterFilter(
     state,
     custom,

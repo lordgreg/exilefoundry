@@ -13,16 +13,20 @@ export const POE2_CANDIDATE_FORMAT_VERSION = 1;
 export function poe2CandidateHeader(
   appVersion: string,
   presetVersion: string,
+  selection?: string,
+  metadata?: string,
 ): string[] {
   return [
     `# ${SITE_NAME} ${appVersion} - filter format ${POE2_CANDIDATE_FORMAT_VERSION}`,
     '# Game: poe2',
     `# Presets: ${presetVersion}`,
     '# Candidate: local-only',
+    ...(selection ? [`# Selection: ${selection}`] : []),
+    ...(metadata ? [metadata] : []),
   ];
 }
 
-/** Composes and checks the same Show-only rules for local export and preview. */
+/** Composes and checks the same reviewed rules for local export and preview. */
 export function preparePoe2StarterFilter(
   selection: Poe2PresetSelection,
   rules: readonly Poe2Rule[],

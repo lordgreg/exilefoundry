@@ -26,7 +26,7 @@ describe('PoE 2 shared advanced rules model', () => {
   });
 
   it.each([
-    ['Hide', rule({ action: 'Hide' })],
+    ['unsupported Hide', rule({ action: 'Hide' })],
     ['tier condition', rule({ conditions: [{ condition: 'WaystoneTier', operator: '>=', value: 15 }] })],
     ['unconditional', rule({ conditions: [] })],
     ['multiple conditions', rule({ conditions: [
@@ -46,5 +46,20 @@ describe('PoE 2 shared advanced rules model', () => {
   it('treats identical conditions as duplicates even when appearances differ', () => {
     expect(poe2RuleSignature({ action: 'Show', Class: 'Crossbows', appearance: 'teal-border' }))
       .toBe(poe2RuleSignature({ action: 'Show', Class: 'Crossbows', appearance: 'blue-border' }));
+  });
+
+  it('distinguishes Show and Hide rules with the same condition', () => {
+    expect(poe2RuleSignature({ action: 'Show', Class: 'Waystones' }))
+      .not.toBe(poe2RuleSignature({ action: 'Hide', Class: 'Waystones' }));
+  });
+
+  it('copies the exact reviewed Hide Waystones block without inventing styles', () => {
+    expect(poe2PresetRuleToMyRule(rule({
+      action: 'Hide',
+      conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }],
+    }))).toEqual({
+      ok: true,
+      rule: { action: 'Hide', Class: 'Waystones' },
+    });
   });
 });

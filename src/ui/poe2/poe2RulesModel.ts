@@ -6,7 +6,7 @@ import {
 import { getPoe2Registry, validatePoe2MyRule } from './poe2Registry.ts';
 
 export interface Poe2MyRule extends Record<string, unknown> {
-  action: 'Show';
+  action: 'Show' | 'Hide';
   Class?: string;
   BaseType?: string;
   appearance?: Poe2CandidateAppearanceId;
@@ -26,7 +26,7 @@ function stable(value: unknown): string {
 }
 
 export function poe2RuleSignature(rule: Record<string, unknown>): string {
-  return stable([rule.Class ?? null, rule.BaseType ?? null]);
+  return stable([rule.action ?? 'Show', rule.Class ?? null, rule.BaseType ?? null]);
 }
 
 export function poe2RuleProblem(rule: Record<string, unknown>): string | null {
@@ -38,9 +38,6 @@ export function poe2RuleProblem(rule: Record<string, unknown>): string | null {
 export function poe2PresetRuleToMyRule(
   rule: Poe2Rule,
 ): { ok: true; rule: Poe2MyRule } | { ok: false; message: string } {
-  if (rule.action !== 'Show') {
-    return { ok: false, message: 'Only Show preset rules can be copied.' };
-  }
   if (rule.continue) {
     return { ok: false, message: 'Continue rules cannot be represented as a My rule.' };
   }
@@ -48,6 +45,17 @@ export function poe2PresetRuleToMyRule(
     return { ok: false, message: 'Only one exact Class or BaseType condition can be copied.' };
   }
   const condition = rule.conditions[0]!;
+  if (rule.action === 'Hide' &&
+      (condition.condition !== 'Class' || condition.value !== 'Waystones' ||
+       rule.styles.length > 0)) {
+    return {
+      ok: false,
+      message: 'Only the exact unstyled Hide Class == "Waystones" probe can be copied.',
+    };
+  }
+  if (rule.action !== 'Show' && rule.action !== 'Hide') {
+    return { ok: false, message: 'This action is unavailable in PoE 2 My rules.' };
+  }
   if (
     condition.condition !== 'Class' &&
     condition.condition !== 'BaseType'
@@ -73,7 +81,7 @@ export function poe2PresetRuleToMyRule(
     }
   }
   const result: Poe2MyRule = {
-    action: 'Show',
+    action: rule.action,
     [condition.condition]: condition.value,
     ...(appearance ? { appearance } : {}),
   };
