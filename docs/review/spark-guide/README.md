@@ -28,13 +28,13 @@ remains checked for the absence of the draft ID and its checkpoint content.
 The runner reads expected checkpoint gems, equipment, requirements and
 measurements from the compiled draft, authored seed, PoB2 inputs and matching
 draft report. It waits for the guide and validated draft badge rather than
-capturing the initial loading state, then checks all eight saved states:
+capturing the initial loading state, then checks all ten saved states:
 
 - authored short labels, Campaign/Maps/Endgame roots and the two phase metrics;
 - authored pros, cons, overview, playstyle tags and gear priorities;
 - gem groups, roles, levels and verified colour metadata;
 - equipment rarity and any source-supplied requirements;
-- every reported measurement and the collapsed Gate report state;
+- every reported measurement and the collapsed measurement-report state;
 - exact passive/ascendancy highlights, ordinary/ascendancy/weapon-set counters;
 - numbered allocation-order markers, node names, point costs and the refund note;
 - the incoming transition binding and the compact availability warning;
@@ -103,7 +103,7 @@ site uses a sized placeholder instead of restricted Path of Exile 2 artwork.
 | GUIDE-03 | FIXED | Campaign/Maps/Endgame roots and short labels; level-42 trial states remain distinct saved checkpoints; Spark acquisition stays conditional. |
 | GUIDE-04 | FIXED | Same short labels in both selectors; no overflow at 375 px. |
 | GUIDE-05 | FIXED | Verbose transition cards replaced by concise This Step changes and one availability warning; transition id remains bound. |
-| GUIDE-06 | FIXED | Authored slot-specific priorities are separate from the measured Gate report; no invented gates. |
+| GUIDE-06 | FIXED | Authored slot-specific priorities are separate from measured evidence; no invented thresholds. |
 | TREE-01 | FIXED | Tree shows an allocated-points/notables badge and a clear whole-tree control. |
 | TREE-02 | FIXED | Ordinary, ascendancy, weapon-set 1 and weapon-set 2 counters show allocations against their separate budgets. |
 | TREE-03 | FIXED | Compact single-line legend with PoE 2 semantics. |
@@ -137,19 +137,22 @@ were added.
 Accepted inventory design and the clearer PoE 2 tree connection lines are
 preserved. POE1-01, POE1-02 and POE1-03 remain separate follow-up work.
 
-## Independent production-readiness review
+## Historical independent production-readiness review (#264)
 
-**Verdict: STOP** — one independent review on 2026-12-05, against master
+**Historical verdict: STOP** — this review was recorded on 2026-12-05 against master
 `6e5c476647a3b72210205242d33cc3f90376e9fd`. This decision keeps the guide
-draft-only; it is not publication approval.
+draft-only at that revision; it is not publication approval. The verdict is
+historical, not an active performance or publication gate; Build Generation v3
+supersedes blanket GO/FIX/STOP decisions. The guide remains a development draft
+unless the owner explicitly authorizes publication.
 
-- **#67 trial award evidence is missing.** The eight PoB2 snapshots show modeled
+- **#67 trial award evidence is missing.** The ten PoB2 snapshots show modeled
   ascendancy allocations, not player-completed trials or award timing. The
   ordinary-point check from #254 is a separate, source-backed rule: every
-  checkpoint in this report is at or below `level - 1` (35/35 at level 36,
-  41/41 at level 42, 65/65 at level 66, 74/74 at level 75, and 89/89 at level
-  90; the level-1 snapshot is 0/0). This does not establish trial awards,
-  weapon-set awards or complete live-client legality.
+  checkpoint in this report is at or below `level - 1`: 8/8 at level 9, 9/9 at
+  level 10, 35/35 at level 36, 41/41 at level 42, 65/65 at level 66, 74/74 at
+  level 75, 89/89 at level 90, and 99/99 at level 100. This does not establish
+  trial awards, weapon-set awards or complete live-client legality.
 - **#69 patch-specific availability evidence is missing.** Spark/support
   acquisition timing, exact gear availability, trial access, campaign
   completion and campaign-to-maps access remain unverified for 0.5.0. The
