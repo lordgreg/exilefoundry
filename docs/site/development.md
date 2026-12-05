@@ -77,7 +77,7 @@ The README shows three GitHub Actions badges at the top:
 
 - **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request; its `Core validation` job runs the suite and `Required validation` is the required check.
 - **Validate builds** (`.github/workflows/validate-builds.yml`) — the PoB drift and build-pipeline checks, run when a build input changes.
-- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) — the reusable publish workflow. It has no branch trigger, so the badge does not track `master`; a production deployment is the `deploy.yml` run inside the latest `v*` tag release (`.github/workflows/release.yml`). A red production state therefore means the newest tag run failed, not that a merge is unreleased.
+- **Release** (`.github/workflows/release.yml`) — the tag-triggered production signal. A `v*` tag validates the version and `master` ancestry, runs the reusable `.github/workflows/deploy.yml`, and publishes to GitHub Pages. The badge tracks release runs, not a `master` push.
 
 All three are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
 

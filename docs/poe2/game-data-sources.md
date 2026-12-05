@@ -197,10 +197,13 @@ until its required facts have source-specific evidence.
 
 ## Maintenance
 
-- The existing `economy-poe2.yml` workflow refreshes only the configured
-  poe.ninja currency economy daily. It skips if `POE2_LEAGUE` is unset, writes
-  only `src/generated/poe2/economy.json`, validates before atomic replacement,
-  and proposes changes through its own rolling PR.
+- `refresh-economy.yml` (04:23 UTC, `workflow_dispatch`) refreshes the PoE 1 and
+  PoE 2 poe.ninja economy tiers independently; there is no separate PoE 2
+  economy workflow. Its PoE 2 leg covers only the configured poe.ninja currency
+  economy, skips if `POE2_LEAGUE` is unset, writes only
+  `src/generated/poe2/economy.json`, validates before atomic replacement, and
+  proposes changes through its rolling `automation/refresh-economy` PR against
+  `develop`.
 - `validate-poe2-builds.yml` runs weekly and on manual dispatch. It rechecks the
   pinned PoB2 runtime, RePoE-derived development registry and maintenance
   extract, PoE 2 patch facts and tree geometry, draft measurement/round-trip,
