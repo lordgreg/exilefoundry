@@ -5,7 +5,7 @@
 <p align="center">Forged by AI. Validated by data.</p>
 
 <p align="center">
-  <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status"></a>
+  <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml/badge.svg?branch=develop" alt="CI status"></a>
   <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/validate-builds.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/validate-builds.yml/badge.svg?branch=master" alt="Validate builds status"></a>
   <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/release.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/release.yml/badge.svg" alt="Release status"></a>
 </p>

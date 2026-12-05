@@ -143,21 +143,35 @@ jobs:
           POE2_BUILDS: ${{ needs.poe2_builds.result }}
           SKILL: ${{ needs.skill.result }}
           ASSETS: ${{ needs.assets.result }}
+          BUILDS_SELECTED: ${{ needs.changes.outputs.builds }}
+          POE2_BUILDS_SELECTED: ${{ needs.changes.outputs.poe2_builds }}
+          SKILL_SELECTED: ${{ needs.changes.outputs.skill }}
+          ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
         run: |
           set -euo pipefail
           failed=0
-          for entry in \
-            "changes:$CHANGES" \
-            "validate:$VALIDATE" \
-            "builds:$BUILDS" \
-            "poe2_builds:$POE2_BUILDS" \
-            "skill:$SKILL" \
-            "assets:$ASSETS"; do
-            name="${entry%%:*}"
-            result="${entry#*:}"
+          check_always() {
+            local name="$1" result="$2"
             case "$result" in
-              success|skipped) ;;
+              success) ;;
               *) echo "::error::$name finished as $result"; failed=1 ;;
             esac
-          done
+          }
+          check_selected() {
+            local name="$1" result="$2" selected="$3"
+            if [ "$selected" = "true" ]; then
+              check_always "$name" "$result"
+            else
+              case "$result" in
+                success|skipped) ;;
+                *) echo "::error::$name finished as $result"; failed=1 ;;
+              esac
+            fi
+          }
+          check_always changes "$CHANGES"
+          check_always validate "$VALIDATE"
+          check_selected builds "$BUILDS" "$BUILDS_SELECTED"
+          check_selected poe2_builds "$POE2_BUILDS" "$POE2_BUILDS_SELECTED"
+          check_selected skill "$SKILL" "$SKILL_SELECTED"
+          check_selected assets "$ASSETS" "$ASSETS_SELECTED"
           exit "$failed"

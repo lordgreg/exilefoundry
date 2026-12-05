@@ -19,9 +19,6 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,6 +59,8 @@ jobs:
           EOF
       - name: Propose the upstream status refresh
         if: steps.upstream.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/ci/propose-refresh.mjs \
             --category assets \

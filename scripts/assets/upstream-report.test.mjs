@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildUpstreamState,
   compareUpstreamStates,
+  createGithubClient,
   parseGithubRepository,
   parseUpstreamState,
   selectLatestTag,
@@ -192,4 +193,26 @@ test('repository URLs are parsed only for canonical GitHub links', () => {
   });
   assert.equal(parseGithubRepository('https://gitlab.com/grindinggear/skilltree-export'), null);
   assert.equal(parseGithubRepository('git@github.com:grindinggear/skilltree-export.git'), null);
+});
+
+test('the GitHub token is only sent to api.github.com', async () => {
+  const calls = [];
+  const client = createGithubClient({
+    token: 'secret-token',
+    fetchImpl: async (url, init) => {
+      calls.push({ url, authorization: init.headers.authorization ?? null });
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => null },
+        text: async () => '{}',
+      };
+    },
+  });
+  await client.get('/repos/example/project');
+  await client.get('https://api.github.com/repos/example/project/tags');
+  await client.get('https://evil.example/redirect');
+  assert.equal(calls[0].authorization, 'Bearer secret-token');
+  assert.equal(calls[1].authorization, 'Bearer secret-token');
+  assert.equal(calls[2].authorization, null);
 });

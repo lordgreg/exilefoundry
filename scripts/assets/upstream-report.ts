@@ -497,7 +497,9 @@ export function createGithubClient(options: GithubClientOptions = {}): GithubCli
         'x-github-api-version': '2022-11-28',
         'user-agent': 'exilefoundry-asset-upstream-report',
       };
-      if (options.token) headers.authorization = `Bearer ${options.token}`;
+      if (options.token && new URL(url).host === 'api.github.com') {
+        headers.authorization = `Bearer ${options.token}`;
+      }
       const response = await fetchImpl(url, { headers });
       const text = await response.text();
       let body: unknown = null;

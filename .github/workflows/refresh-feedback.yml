@@ -22,8 +22,6 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,7 +34,10 @@ jobs:
       - run: npm ci
       # Creates a labelled issue for a verified build that has none, then reads
       # the 👍/👎 reactions. The site only ever reads the committed JSON.
-      - run: npm run feedback:refresh
+      - name: Refresh feedback counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run feedback:refresh
       - name: Did any vote change?
         id: votes
         run: |
@@ -62,6 +63,8 @@ jobs:
           - CI is dispatched explicitly because pushes made with `GITHUB_TOKEN` do not trigger workflows.
           EOF
       - name: Propose the refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/ci/propose-refresh.mjs \
             --category feedback \

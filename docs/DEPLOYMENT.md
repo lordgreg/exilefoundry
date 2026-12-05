@@ -134,6 +134,12 @@ These steps require repository admin / Cloudflare account access and are not aut
 2. In GitHub **Settings → Rules → Rulesets**, protect `master` and `develop`:
    require pull requests, and require the `Required validation` status check.
    On `develop`, use the strict latest-base policy.
+3. Create a tag ruleset for `refs/tags/v*` that restricts creation, update and
+   deletion to the owner/maintainer bypass list. This tag ruleset is the
+   owner-authorization mechanism for production; repository code cannot verify
+   who pushed a tag.
+4. Optionally add the owner as a required reviewer on the `github-pages`
+   environment. The deploy job pauses for that approval before publishing.
 
 ### 2. Cloudflare Pages Project (`dev.exilefoundry.app`)
 

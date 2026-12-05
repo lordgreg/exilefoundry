@@ -344,7 +344,9 @@ function findOrCreatePullRequest({ branch, title, bodyFile }) {
     '--state', 'open', '--json', 'number']));
   const open = listed ? JSON.parse(listed) : [];
   if (open.length > 0) {
-    console.log(`propose-refresh: open pull request already tracks ${branch}.`);
+    const number = String(open[0].number);
+    run('gh', ['pr', 'edit', number, '--title', title, '--body-file', bodyFile]);
+    console.log(`propose-refresh: updated open pull request #${number} for ${branch}.`);
     return;
   }
   run('gh', [

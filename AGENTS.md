@@ -444,6 +444,10 @@ tag, never a push, produces a release.
    Release is created from the matching `CHANGELOG.md` section once the deploy
    succeeds.
 
+Owner-only authorization is enforced by the `v*` tag ruleset described in
+[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md#owner-side-setup-one-time); optionally,
+a required reviewer on the `github-pages` environment gates the deploy itself.
+
 There is no manual-dispatch production bypass: a plain `master` push, a branch
 push or a local build never deploys production.
 
