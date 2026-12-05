@@ -31,15 +31,6 @@ export function compiledBuildFiles(outDir) {
     .sort();
 }
 
-/** The gate of a checkpoint band, or a migrated step's gate. */
-function gateForBand(build, band) {
-  if (build.gates?.[band]) return build.gates[band];
-  const step = (build.steps ?? [])
-    .flatMap((root) => root.sub)
-    .find((entry) => entry.measure && entry.band === band);
-  return step ? build.gates?.[step.id] : undefined;
-}
-
 /** The band a measured step belongs to, or undefined for a checkpoint id. */
 function stepBand(build, id) {
   return (build.steps ?? [])
@@ -73,8 +64,7 @@ function noteChipFor(build) {
 /**
  * Catalogue chips. SSF is the gate for every published build; the playstyle
  * comes from the family, with Totems layered on when the guide is built around
- * a totem skill; Hardcore is only claimed when the measured defensive
- * thresholds at red maps and pinnacle are met, Boss killer only for a signed
+ * a totem skill; Boss killer only for a signed
  * non-provisional single-target record.
  *
  * The note chip follows the published ratings, not the family alone: a bow
@@ -121,24 +111,6 @@ export function chipsFor(build) {
       label: 'Totems',
       kind: 'playstyle',
       title: 'The damage comes from summoned totems, not from self-casting.',
-    });
-  }
-  const red = gateForBand(build, 'maps-red');
-  const pinnacle = gateForBand(build, 'pinnacle');
-  if (
-    red?.pass &&
-    pinnacle?.pass &&
-    red.metrics.maxHit >= 10000 &&
-    pinnacle.metrics.maxHit >= 10000 &&
-    red.metrics.ehp >= 25000 &&
-    pinnacle.metrics.ehp >= 30000 &&
-    pinnacle.metrics.chaosResist >= 75
-  ) {
-    chips.push({
-      label: 'Hardcore',
-      kind: 'defence',
-      title:
-        'Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee.',
     });
   }
   if (build.dad) {
@@ -190,7 +162,6 @@ export function buildCatalogueIndex(builds) {
       status: build.status,
       seedHash: build.seedHash,
       editorialHash: editorialHashById.get(build.id),
-      ...(build.pipeline ? { calibrated: build.pipeline.calibrated } : {}),
       ...(build.pipeline?.checkedAt ? { verifiedAt: build.pipeline.checkedAt } : {}),
       ...(build.stale ? { stale: build.stale } : {}),
       ...(build.ratings ? { ratings: build.ratings } : {}),
@@ -202,14 +173,13 @@ export function buildCatalogueIndex(builds) {
       ...(build.meta ? { meta: true } : {}),
       chips: chipsFor(build),
       // The catalogue page reads the index only (no per-build fetch), so each
-      // checkpoint's pass flag and damage travel with it.
-      ...(build.gates
+      // measured damage travels with it; no performance verdict is published.
+      ...(build.measurements
         ? {
-            gateSteps: Object.entries(build.gates).map(([id, gate]) => ({
+            measuredSteps: Object.entries(build.measurements).map(([id, measurement]) => ({
               id,
-              pass: gate.pass,
-              level: gate.level,
-              dps: gate.metrics.dps,
+              level: measurement.level,
+              dps: measurement.metrics.dps,
               ...(stepBand(build, id) ? { band: stepBand(build, id) } : {}),
             })),
           }

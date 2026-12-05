@@ -716,7 +716,7 @@ class ValidateTest(FixtureRun):
         self.assertTrue(report["ok"])
         self.assertEqual(report["failed_checks"], [])
         self.assertEqual(report["unmeasured_checks"], [])
-        self.assertEqual(len(report["checks"]), 13)
+        self.assertEqual(len(report["checks"]), 11)
 
     def test_missing_gem_source_fails(self):
         build = self.build()
@@ -736,14 +736,15 @@ class ValidateTest(FixtureRun):
         failed = {item["id"] for item in self.report("validation.json")["failed_checks"]}
         self.assertIn("attributes_met", failed)
 
-    def test_hard_resist_gate_fails(self):
+    def test_low_resistance_is_reported_without_a_gate(self):
         metrics = self.metrics()
         metrics["metrics"]["lightningResist"] = 40
         write_json(self.path("pob-metrics.json"), metrics)
         result = self.validate()
-        self.assertEqual(result.returncode, 2)
-        failed = {item["id"] for item in self.report("validation.json")["failed_checks"]}
-        self.assertIn("resists", failed)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        report = self.report("validation.json")
+        self.assertEqual(report["failed_checks"], [])
+        self.assertNotIn("resists", {item["id"] for item in report["checks"]})
 
     def test_ascendancy_points_cannot_exceed_labs(self):
         build = self.build()
@@ -791,8 +792,10 @@ class ValidateTest(FixtureRun):
         report = self.report("validation.json")
         self.assertTrue(report["ok"])
         unmeasured = {item["id"] for item in report["unmeasured_checks"]}
-        for check_id in ("passive_budget", "attributes_met", "resists", "unresolved_ids"):
+        for check_id in ("attributes_met", "unresolved_ids"):
             self.assertIn(check_id, unmeasured)
+        self.assertNotIn("passive_budget", {item["id"] for item in report["checks"]})
+        self.assertNotIn("resists", {item["id"] for item in report["checks"]})
 
     def test_missing_blueprint_exits_1(self):
         os.remove(os.path.join(self.build_dir, "build.json"))
@@ -1319,66 +1322,6 @@ def compiled_build_count(directory):
     skipped = {"index.json", "calibration.json", "pob-links.json"}
     return len([name for name in os.listdir(directory)
                 if name.endswith(".json") and name not in skipped])
-
-
-class CalibrateTest(unittest.TestCase):
-    def setUp(self):
-        self.root = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = repo_root()
-        self.builds = os.path.join(self.repo, "src", "generated", "builds")
-        self.defaults = os.path.join(os.path.dirname(SCRIPTS), "references",
-                                     "gates.default.json")
-
-    def test_calibrates_from_the_verified_builds(self):
-        out = os.path.join(self.root, "report.json")
-        result = run("calibrate.py", "--builds", self.builds,
-                     "--defaults", self.defaults, "--out", out)
-        self.assertEqual(result.returncode, 0, result.stdout)
-        report = read_json(out)
-        self.assertEqual(report["builds"], compiled_build_count(self.builds))
-        self.assertEqual(report["inconsistent"], [])
-        self.assertEqual(report["suggested"]["life-pool"],
-                         {"1": 700, "2": 2000, "3": 3000, "4": 4500, "5": 5000})
-        self.assertEqual(report["suggested"]["dps"]["5"], 125000)
-        self.assertEqual(report["suggested"]["resists"]["1"], -60)
-
-    def test_write_updates_the_defaults(self):
-        defaults = os.path.join(self.root, "gates.default.json")
-        shutil.copy(self.defaults, defaults)
-        out = os.path.join(self.root, "report.json")
-        result = run("calibrate.py", "--builds", self.builds,
-                     "--defaults", defaults, "--out", out, "--write")
-        self.assertEqual(result.returncode, 0, result.stdout)
-        updated = read_json(defaults)
-        self.assertEqual(updated["gates"]["life-pool"]["by_step"]["5"], 5000)
-        self.assertEqual(updated["gates"]["ehp"]["by_step"]["4"], 12000)
-        self.assertEqual(updated["profiles"]["dad"]["life-pool"]["by_step"]["5"], 3500)
-        self.assertIn("calibration", updated)
-        self.assertEqual(updated["calibration"]["builds"],
-                         compiled_build_count(self.builds))
-
-        # The template honours the calibrated Dad and pool-profile rules.
-        template = os.path.join(self.root, "gates.json")
-        result = run("gates.py", "--template", "--step", "5", "--profile", "dad",
-                     "--defaults", defaults, "--out", template)
-        self.assertEqual(result.returncode, 0, result.stdout)
-        gates = {gate["id"]: gate for gate in read_json(template)}
-        self.assertEqual(gates["life-pool"]["threshold"], 3500)
-        self.assertEqual(gates["dps"]["threshold"], 8000)
-
-        result = run("gates.py", "--template", "--step", "5", "--profile", "dad",
-                     "--pool-profile", "CI_ES", "--defaults", defaults, "--out", template)
-        gates = {gate["id"]: gate for gate in read_json(template)}
-        self.assertEqual(gates["life-pool"]["metric"], "energyShield")
-        self.assertEqual(gates["life-pool"]["threshold"], 7000)
-
-    def test_missing_builds_exits_1(self):
-        result = run("calibrate.py", "--builds", os.path.join(self.root, "nope"),
-                     "--defaults", self.defaults,
-                     "--out", os.path.join(self.root, "report.json"))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("missing input", result.stderr)
 
 
 class BridgeTest(unittest.TestCase):

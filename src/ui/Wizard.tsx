@@ -925,12 +925,12 @@ function Poe1Wizard({
                     >
                       Read the guide
                     </a>{' '}
-                    — gate report, leveling, ascendancy order and pantheon.
+                    — measured setups, leveling, ascendancy order and pantheon.
                   </p>
                 )}
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {buildOptions.map((entry) => {
-                    const damage = entry.gateSteps?.length
+                    const damage = entry.measuredSteps?.length
                       ? `${dpsLabel(catalogueDps(entry))} red-map DPS`
                       : 'not measured';
                     return (

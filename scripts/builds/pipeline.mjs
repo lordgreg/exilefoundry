@@ -2,10 +2,8 @@
 /**
  * Shared build-pipeline primitives.
  *
- * The verifier, the calibration runner and the PoB-code checker all have to
- * agree on what a checkpoint means. Keeping gear synthesis, gem levels, the
- * oracle call and gate evaluation here is what stops them drifting: a
- * calibration fixture and a published seed are measured by the same code.
+ * The verifier and the PoB-code checker share gear synthesis, gem levels and
+ * the oracle call so measurements and exported codes cannot drift.
  *
  * Nothing here touches the browser. PoB remains a dev/CI dependency only
  * (PLAN-BUILDS.md D6).
@@ -17,7 +15,6 @@ import { deflateSync, inflateSync } from 'node:zlib';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { evaluateGate as evaluateGatePure } from '../../src/core/builds/gates.ts';
 import { bandFor as bandForPure, resolveMeasuredStep } from '../../src/core/builds/steps.ts';
 import {
   notableTargetPriorities,
@@ -40,7 +37,6 @@ export const budgets = readYaml(resolve(seedsDir, 'gear/budgets.yaml'));
 export const profileDefs = readYaml(resolve(seedsDir, 'gear/profiles.yaml'));
 export const eldritchDefs = readYaml(resolve(seedsDir, 'gear/eldritch.yaml'));
 export const checkpoints = readYaml(resolve(seedsDir, 'config/checkpoints.yaml'));
-export const gates = readYaml(resolve(root, 'scripts/builds/gates.yaml'));
 // Gems the published level-90 builds cannot equip. The verifier fails on any
 // unmet requirement that is not listed here, and on a listed gem that is no
 // longer short, so the list can only shrink. See the file's own comment.
@@ -48,28 +44,6 @@ export const gemAttributeExceptions = readYaml(
   resolve(seedsDir, 'config/gem-attribute-exceptions.yaml'),
 );
 
-/**
- * Hash only the thresholds, never the `calibrated` flag: flipping the flag is
- * the result of a green calibration, not a reason to invalidate its report.
- */
-/**
- * Hash the thresholds and the checkpoint inputs they are measured against.
- * Quality, gem caps, levels and budgets are part of the test condition: moving
- * them changes a must-pass result, so the calibration report must invalidate.
- */
-export function gateThresholdsHash() {
-  return createHash('sha256')
-    .update(
-      JSON.stringify({
-        resistanceFloor: gates.resistanceFloor,
-        checkpoints: gates.checkpoints,
-        profiles: gates.profiles ?? {},
-        checkpointConfig: checkpoints,
-      }),
-    )
-    .digest('hex')
-    .slice(0, 12);
-}
 export const knownBases = new Set(
   JSON.parse(
     readFileSync(resolve(root, 'src/core/data/known-base-types.json'), 'utf8'),
@@ -88,7 +62,7 @@ export const gemLevels = JSON.parse(
  * PoB's config defaults put a level-83 monster in front of every checkpoint,
  * including a level-12 one: `enemyLevel` moves the enemy's accuracy and life,
  * but evasion is a separate input that stays at 10k. Read the oracle's own
- * table so the early gates face the monster a character that level fights.
+ * table so early-level measurements use a level-appropriate enemy.
  */
 export const monsterEvasion = (() => {
   const path = resolve(pobDir, 'Data/Misc.lua');
@@ -178,7 +152,7 @@ export function affixValue(key, tier) {
 
 /**
  * Budget constraints -> one concrete item per slot. Deterministic: the same
- * budget and profile always produce the same text, so a gate report is
+ * budget and profile always produce the same text, so a measurement report is
  * reproducible.
  *
  * The budget is the test condition and is shared; the profile is what the
@@ -186,9 +160,8 @@ export function affixValue(key, tier) {
  * slot or the jewel carry, and anything it leaves out stays as the budget's
  * shared slot.
  *
- * `options` is for calibration and repair only. A verified seed never reaches
- * it: `links` and `stripAffixes` exist so a must-fail fixture can be measured
- * by the same synthesiser instead of by a hand-written item.
+  * Optional overrides support bounded technical experiments without changing
+  * authored seed data.
  */
 export function synthesizeGear(budgetId, profileId = 'caster', options = {}) {
   const budget = budgets[budgetId];
@@ -274,7 +247,7 @@ export function synthesizeGear(budgetId, profileId = 'caster', options = {}) {
 /**
  * The flasks the guide tells you to carry are part of the build, so the oracle
  * equips them and PoB treats an equipped flask as active (the seed declares the
- * uptime). Without this the gate measured a build the reader never plays.
+ * uptime). This keeps the measured configuration aligned with the authored guide.
  */
 export function synthesizeFlasks(flasks, budget) {
   return (flasks ?? []).slice(0, 5).map((flask, index) => ({
@@ -318,7 +291,7 @@ export function runOracleSpawn(specPath, xmlOut) {
 let oracle;
 /**
  * One warm PoB process per Node process: headless boot costs ~1.6 s and a
- * measurement ~0.3 s, so a checkpoint and its repair trials share the boot.
+ * measurement ~0.3 s, so all checkpoints in a run share the boot.
  * Requests stay serialised, so nothing about a seed's order of evaluation
  * changes; `ORACLE=spawn` restores the cold per-call process for debugging.
  */
@@ -343,19 +316,6 @@ export async function runOracle(spec, { xmlOut } = {}) {
   writeFileSync(specPath, JSON.stringify(spec, null, 2));
   if (process.env.ORACLE === 'spawn') return runOracleSpawn(specPath, xmlOut);
   return oracleServer().run(`${specPath}\t${xmlOut ?? '-'}`);
-}
-
-export function gateThresholds(checkpoint, profile = 'standard') {
-  // A measured sub-step applies the thresholds of the checkpoint band it sits
-  // in, so adding a step never invents a bar of its own (D37).
-  const band = typeof checkpoint === 'string' ? checkpoint : (checkpoint.band ?? checkpoint.id);
-  const base = gates.checkpoints[band];
-  const overlay = profile === 'standard' ? undefined : gates.profiles?.[profile]?.[band];
-  return overlay ? { ...base, ...overlay } : base;
-}
-
-export function evaluateGate(checkpoint, metrics, profile = 'standard') {
-  return evaluateGatePure(metrics, gateThresholds(checkpoint, profile), 0);
 }
 
 /** PoB drops unparseable item lines silently, so compare against what we wrote. */
@@ -409,16 +369,18 @@ export function bracketFor(seed, level) {
  * The checkpoint bands, as the pure step resolver reads them: `checkpoints.yaml`
  * is the only source of the budgets, points and labs a step inherits.
  */
-function checkpointBands() {
-  return Object.entries(checkpoints.checkpoints).map(([id, checkpoint]) => ({
-    id,
-    ...checkpoint,
-  }));
+function checkpointBands(seed) {
+  return Object.entries(checkpoints.checkpoints)
+    .filter(([id]) => id !== 'level-100' || seed.treeAllocationDeltas === true)
+    .map(([id, checkpoint]) => ({
+      id,
+      ...checkpoint,
+    }));
 }
 
 /**
  * The checkpoint band a level sits in (PLAN-BUILDS.md §9.3). Re-exported so the
- * verifier and the calibration runner agree with the compiler.
+ * verifier and compiler use the same band rules.
  */
 export function bandFor(level) {
   return bandForPure(level, checkpointBands()).id;
@@ -444,7 +406,7 @@ export function allSteps(steps) {
  *
  * A seed that declares `steps` is measured on its measured sub-steps. A seed
  * that has not migrated is measured on the six checkpoints, which is exactly
- * what the committed gate reports hold, so migrating a seed is what changes the
+ * what the committed historical reports hold, so migrating a seed is what changes the
  * report - not compiling this file.
  */
 export function measuredCheckpointsFor(seed) {
@@ -460,7 +422,7 @@ export function measuredCheckpointsFor(seed) {
       };
     });
   }
-  const bands = checkpointBands();
+  const bands = checkpointBands(seed);
   return allSteps(seed.steps)
     .filter((step) => step.measure === true)
     .map((step) => resolveMeasuredStep(step, bands));
@@ -546,13 +508,12 @@ function notablePrioritiesFor(targets, scope) {
 }
 
 /**
- * Build the oracle spec for one checkpoint. Every caller (verify, calibration,
- * repair) goes through this, so a mutation is the only difference between a
- * published seed and a calibration fixture.
+ * Build the oracle spec for one checkpoint. Verification and code checks share
+ * this path so both use the same authored configuration.
  */
 export function buildCheckpointSpec(seed, checkpointId, options = {}) {
   // A step is either a measured sub-step or one of the six checkpoints; the
-  // latter still resolve by id because that is what calibration fixtures name.
+  // latter still resolve by id for compatibility with the checkpoint config.
   const checkpoint =
     options.checkpoint ?? measuredCheckpointsFor(seed).find((entry) => entry.id === checkpointId);
   if (!checkpoint) throw new Error(`unknown step "${checkpointId}"`);
@@ -675,7 +636,6 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
     ...(options.endgameNodes ? { endgameNodes: options.endgameNodes } : {}),
     ...(options.allocatedNodes ? { allocatedNodes: options.allocatedNodes } : {}),
     ...(options.pruneTo ? { pruneTo: options.pruneTo } : {}),
-    ...(options.repairInfo ? { repairInfo: true } : {}),
     ...(uniques.length > 0 ? { uniques } : {}),
   };
   return { spec, gear, bracket, groups, checkpoint };

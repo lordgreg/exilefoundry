@@ -6,7 +6,7 @@ export interface Poe2MeasuredStage {
   dps: number;
 }
 
-export type Poe2GuideRootId = 'campaign' | 'maps' | 'endgame';
+export type Poe2GuideRootId = 'leveling' | 'maps' | 'endgame';
 
 /**
  * PoE 1-style short stage label. Authored triggers that do not match the
@@ -25,36 +25,31 @@ export function poe2StepLabel(
 }
 
 /**
- * Player-facing roots: campaign, maps and endgame. The authored phase decides
- * the group; kind is only a fallback for seeds without a phase.
+ * The three player-facing roots. `phase` is their stable authored ID; `kind`
+ * remains a fallback only for legacy single-state drafts.
  */
 export function poe2GuideRoots(build: Poe2BuildArtifact): {
   id: Poe2GuideRootId;
   label: string;
   steps: { id: string; label: string }[];
 }[] {
-  const order: Poe2GuideRootId[] = ['campaign', 'maps', 'endgame'];
+  const order: Poe2GuideRootId[] = ['leveling', 'maps', 'endgame'];
   const label: Record<Poe2GuideRootId, string> = {
-    campaign: 'Campaign',
+    leveling: 'Leveling / Campaign',
     maps: 'Maps',
     endgame: 'Endgame',
   };
   const grouped = new Map<Poe2GuideRootId, { id: string; label: string }[]>();
   for (const step of [...build.progression].sort((a, b) => a.order - b.order)) {
     const phase = (step as { phase?: string }).phase;
-    const root: Poe2GuideRootId = phase === 'campaign-endgame-handoff'
-      ? 'maps'
-      : phase?.startsWith('endgame') || step.kind === 'endgame'
-        ? 'endgame'
-        : 'campaign';
+    const root: Poe2GuideRootId = phase === 'leveling' || phase === 'maps' || phase === 'endgame'
+      ? phase
+      : step.kind === 'endgame' ? 'endgame' : 'leveling';
     const entries = grouped.get(root) ?? [];
     entries.push({ id: step.id, label: poe2StepLabel(build, step) });
     grouped.set(root, entries);
   }
-  return order.flatMap((id) => {
-    const steps = grouped.get(id);
-    return steps?.length ? [{ id, label: label[id], steps }] : [];
-  });
+  return order.map((id) => ({ id, label: label[id], steps: grouped.get(id) ?? [] }));
 }
 
 /**

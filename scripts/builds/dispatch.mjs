@@ -17,7 +17,6 @@ const commands = {
     poe1: 'patch-facts.mjs',
     poe2: '../poe2/builds/patch-facts.mjs',
   },
-  calibrate: { poe1: 'calibrate.mjs' },
   check: { poe1: 'check-pob-code.mjs', poe2: '../poe2/builds/check.mjs' },
   sign: { poe1: 'sign-guide.mjs', poe2: '../poe2/builds/sign.mjs' },
   publish: { poe1: 'publish-pobs.mjs', poe2: '../poe2/builds/publish.mjs' },
@@ -49,7 +48,7 @@ function parseArgs(args) {
       forwarded.push(arg);
     }
   }
-  if (!operation) throw new Error('expected a build operation (build, verify, patch-facts, calibrate, check, sign, publish)');
+  if (!operation) throw new Error('expected a build operation (build, verify, patch-facts, check, sign, publish)');
   if (!game) throw new Error('--game requires a value');
   return { operation, game, forwarded };
 }

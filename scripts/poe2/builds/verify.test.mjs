@@ -12,12 +12,43 @@ import {
   matchesAuthoredIdentity,
   productionLegalityBlockers,
   validateMeasuredTreeEvidence,
+  validateMeasuredCharacterRequirements,
   validateMeasuredSkillSupports,
   verifyPoe2Seeds,
 } from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+
+test('PoE 2 verification rejects gem and equipment level or attribute shortfalls', () => {
+  const args = {
+    file: 'spark.json',
+    step: { id: 'level-10' },
+    level: 10,
+    metrics: { strength: 7, dexterity: 7, intelligence: 15, unreservedSpirit: 100 },
+    gemRequirements: [
+      { name: 'Spark', str: 0, dex: 0, int: 21, requiredLevel: 10, support: false },
+    ],
+    equipmentRequirements: [
+      { name: 'Lapis Amulet', str: 0, dex: 0, int: 0, level: 8 },
+    ],
+  };
+  assert.throws(
+    () => validateMeasuredCharacterRequirements(args),
+    /Spark requires 21 intelligence; character has 15/,
+  );
+  assert.throws(
+    () => validateMeasuredCharacterRequirements({ ...args, level: 9, metrics: { ...args.metrics, intelligence: 25 } }),
+    /Spark requires character level 10; character is level 9/,
+  );
+  assert.throws(
+    () => validateMeasuredCharacterRequirements({ ...args, metrics: { ...args.metrics, intelligence: 25 }, equipmentRequirements: [{ ...args.equipmentRequirements[0], int: 26 }] }),
+    /Lapis Amulet requires 26 intelligence; character has 25/,
+  );
+  assert.doesNotThrow(
+    () => validateMeasuredCharacterRequirements({ ...args, metrics: { ...args.metrics, intelligence: 25 } }),
+  );
+});
 const LIFECYCLE_SEED_PATH = join(ROOT, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
 const LIFECYCLE_INPUT_PATH = join(ROOT, 'src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json');
 const EVIDENCE_SIDECAR_PATH = join(ROOT, 'src/poe2/builds/experiments/spark-sorceress-corrected-candidate-evidence.json');
@@ -143,7 +174,6 @@ test('verification rejects checkpoint code that differs from the authored step c
     await mkdir(inputsDir);
     const seed = JSON.parse(await readFile(join(ROOT, 'scripts/poe2/builds/fixtures/valid-campaign.json'), 'utf8'));
     for (const step of seed.progression) {
-      step.gates = [{ metric: 'life', category: 'survivability', minimum: 1 }];
       step.expectedNodeIds = [1];
       step.expectedWeaponSetAssignments = [
         { weaponSet: 1, nodeIds: [] },
@@ -262,83 +292,54 @@ test('draft measurement checks pinned code identity and loadout without evaluati
       },
     ]);
     assert.match(report.checkpoints[0].pointAccounting.sourceModelSha256, /^[a-f0-9]{64}$/);
-    assert.deepEqual(report.checkpoints.map(({ passed, draftMeasured, gateChecks }) => ({
-      passed, draftMeasured, gateChecks,
+    assert.deepEqual(report.checkpoints.map(({ id, measurements }) => ({
+      id, measured: Object.keys(measurements).length > 0,
     })), [
-      { passed: false, draftMeasured: true, gateChecks: [] },
-      { passed: false, draftMeasured: true, gateChecks: [] },
+      { id: 'campaign-level-42', measured: true },
+      { id: 'endgame-level-90', measured: true },
     ]);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
 });
 
-test('production verification blocks unknown game point awards after measuring checkpoints', async () => {
-  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
-    seed.lifecycle = 'production';
-    for (const step of seed.progression) {
-      step.gates = [{ metric: 'life', category: 'survivability', minimum: 1 }];
-    }
-  });
-  try {
-    await assert.rejects(
-      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
-      /production legality is not established: .*campaign-level-42: ascendancy trial award timing is not established/,
-    );
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'known-unascended',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'established',
-          ascendancyTrialAwards: 'unknown',
-          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
-        },
-      },
-    ]), []);
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'weapon-set-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
-        },
-      },
-    ]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'secondary-ascendancy-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          counts: { ordinary: 41, ascendancy: 0, secondaryAscendancy: 1 },
-        },
-      },
-      {
-        id: 'modified-point-budget-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
-          counts: { ordinary: 41, ascendancy: 0 },
-        },
-      },
-    ]), [
-      'secondary-ascendancy-unknown: secondary ascendancy trial award timing is not established',
-      'modified-point-budget-unknown: modified passive-point legality is not established',
-    ]);
-    assert.deepEqual(productionLegalityBlockers([{
-      id: 'ascendancy-without-order',
-      pointAccounting: {
-        observedLevel: 3,
-        ascendancyTrialAwards: 'established',
-        counts: { ordinary: 2, ascendancy: 2 },
-      },
-    }]), ['ascendancy award order with major-notable milestones is not established']);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
+test('unknown trial timing is recorded, not treated as a production legality blocker', () => {
+  const checkpoints = [{
+    id: 'chronomancer-first-award',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      ascendancyTrialAwards: 'unknown',
+      counts: { ordinary: 41, ascendancy: 2, weaponSet1: 0, weaponSet2: 0 },
+    },
+  }];
+  const seed = { presentation: { ascendancyOrder: ['54194', '10987'] } };
+  assert.deepEqual(productionLegalityBlockers(checkpoints, seed), []);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'weapon-set-unknown',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+    },
+  }]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'modified-point-budget-unknown',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
+      counts: { ordinary: 41, ascendancy: 0 },
+    },
+  }]), ['modified-point-budget-unknown: modified passive-point legality is not established']);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'ascendancy-without-order',
+    pointAccounting: {
+      observedLevel: 3,
+      ascendancyTrialAwards: 'established',
+      counts: { ordinary: 2, ascendancy: 2 },
+    },
+  }]), ['ascendancy award order with major-notable milestones is not established']);
 });
 
 test('measured Spark guide tree matches each ordered two-point notable award', () => {
@@ -384,6 +385,21 @@ test('measured Spark supports must resolve and apply to the authored active skil
     file: SPARK_SEED, step, seed: sparkSeed,
     gemRequirements: gemRequirements.filter(({ name }) => name !== 'Rapid Casting I'),
   }), /measured support gems do not match the authored skills/);
+  assert.doesNotThrow(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED,
+    step: { ...step, expectedSupports: [] },
+    seed: sparkSeed,
+    gemRequirements: [{ name: 'Spark', support: false }],
+  }));
+  assert.throws(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED,
+    step: { ...step, expectedSupports: ['Not an authored support'] },
+    seed: sparkSeed,
+    gemRequirements: [
+      { name: 'Spark', support: false },
+      { name: 'Not an authored support', support: true, compatibleSkills: ['Spark'] },
+    ],
+  }), /is not declared for an authored skill/);
 });
 
 test('draft verification rejects a missing recorded boot equipment requirement', async () => {

@@ -31,6 +31,7 @@ interface TreeNodeGeometry {
   notable: boolean;
   keystone: boolean;
   classesStart?: readonly string[];
+  connections?: readonly string[];
 }
 
 interface TreeGeometry {
@@ -543,13 +544,32 @@ export default function Poe2TreeThumbnail({
     }));
     if (usable.some((node) => !Number.isSafeInteger(node.id))) return null;
     const usableIds = new Set(usable.map((node) => String(node.id)));
+    // PoB2's exported edge list omits class-start spokes even though the pinned
+    // node records retain them in `connections`. Include those connections for
+    // route legality; keep the rendered edge list untouched.
+    const routeEdges = new Map<string, [number, number]>();
+    for (const [from, to] of geometry.edges) {
+      if (!usableIds.has(from) || !usableIds.has(to)) continue;
+      const a = Number(from);
+      const b = Number(to);
+      routeEdges.set([Math.min(a, b), Math.max(a, b)].join(':'), [a, b]);
+    }
+    for (const node of positioned) {
+      if (!usableIds.has(node.id)) continue;
+      for (const connection of node.connections ?? []) {
+        if (!usableIds.has(connection)) continue;
+        const a = Number(node.id);
+        const b = Number(connection);
+        routeEdges.set([Math.min(a, b), Math.max(a, b)].join(':'), [a, b]);
+      }
+    }
     return stepRoute({
       nodes: usable,
-      edges: geometry.edges
-        .filter(([from, to]) => usableIds.has(from) && usableIds.has(to))
-        .map(([from, to]) => [Number(from), Number(to)] as [number, number]),
-      previous: previousNodes.map(Number).filter((id) => Number.isSafeInteger(id)),
-      current: nodes.map(Number).filter((id) => Number.isSafeInteger(id)),
+      edges: [...routeEdges.values()],
+      previous: previousNodes.map(Number)
+        .filter((id) => Number.isSafeInteger(id) && usableIds.has(String(id))),
+      current: nodes.map(Number)
+        .filter((id) => Number.isSafeInteger(id) && usableIds.has(String(id))),
     });
   }, [geometry, positioned, previousNodes, nodes]);
   const removedNodes = useMemo(() => (previousNodes ?? [])

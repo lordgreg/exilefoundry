@@ -3,7 +3,7 @@
  *
  * `builds:build` writes these fields; `builds:verify` re-derives them after a
  * mechanics edit so the normal edit → verify → sign order cannot sign or index
- * against stale seed data. PoB-measured fields (gates, tree, PoB, pipeline) stay
+ * against stale seed data. PoB-measured fields (measurements, tree, PoB, pipeline) stay
  * owned by verify.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -34,6 +34,10 @@ const checkpointConfig = parse(
   readFileSync(resolve(seedsDir, 'config/checkpoints.yaml'), 'utf8'),
 ).checkpoints ?? {};
 const checkpointIds = Object.keys(checkpointConfig);
+const checkpointBandsFor = (seed) =>
+  checkpointIds
+    .filter((id) => id !== 'level-100' || seed.treeAllocationDeltas === true)
+    .map((id) => ({ id, ...checkpointConfig[id] }));
 const visceraByName = new Map((viscera.items ?? []).map((item) => [item.name, item]));
 const WICKERMAN_STEPS = ['leveling', 'maps', 'bossing'];
 const WICKERMAN_SLOTS = ['head', 'torso', 'upperLimb', 'lowerLimb'];
@@ -86,7 +90,7 @@ const DEFENCE_TAGS = new Set([
 ]);
 
 /**
- * A build's filter is generated from the gear the PoB gates measured, not from
+ * A build's filter is generated from the gear the PoB measurements used, not from
  * the ascendancy default. The seed may still override a slot (D15), but a slot
  * the seed leaves out is derived from the same profiles and budgets the
  * verifier used, so a build can never publish a filter that hides its own gear.
@@ -333,7 +337,7 @@ function resolveStepPlans(seed) {
   const plans = {};
   if (seed.steps) {
     for (const root of Object.values(seed.steps)) {
-      const bands = checkpointIds.map((id) => ({ id, ...checkpointConfig[id] }));
+      const bands = checkpointBandsFor(seed);
       for (const step of root.sub ?? []) {
         const key = profile[step.id] ? step.id : bandFor(step.level, bands).id;
         plans[step.id] = planFor(profile, profileId, key);
@@ -342,6 +346,9 @@ function resolveStepPlans(seed) {
     return plans;
   }
   for (const checkpoint of checkpointIds) {
+    // Level 100 is a staged migration: legacy checkpoint-only seeds do not
+    // gain a synthetic endpoint merely because the shared budget is defined.
+    if (checkpoint === 'level-100' && !profile[checkpoint]) continue;
     plans[checkpoint] = planFor(profile, profileId, checkpoint);
   }
   return plans;
@@ -423,7 +430,7 @@ function describeGems(seed) {
 /**
  * Everything a seed determines that is not measured by PoB. `mechanics` is the
  * exact object the compiler hashes; `output` is the subset verify may refresh on
- * an existing build without touching measured gates/tree/PoB.
+ * an existing build without touching measured data/tree/PoB.
  */
 export function compileSeedFields(seed, file = seed.id) {
   try {
@@ -438,7 +445,7 @@ export function compileSeedFields(seed, file = seed.id) {
       ? resolveSteps(seed.steps, {
           requiredLevel: gemLevel1,
           knownBudgets: Object.keys(budgets),
-          bands: checkpointIds.map((id) => ({ id, ...checkpointConfig[id] })),
+          bands: checkpointBandsFor(seed),
         })
       : null;
     if (steps?.errors.length) throw new Error(steps.errors.join('\n  '));

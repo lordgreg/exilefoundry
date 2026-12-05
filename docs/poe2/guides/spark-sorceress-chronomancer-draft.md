@@ -3,12 +3,13 @@
 **Draft for PoE 2 0.5.0 · PoB2 v0.23.1. Not a verified or production guide.**
 
 This is a no-trade, level-1-to-endgame draft built around the existing Spark
-Sorceress candidate. It now has eight meaningful, reproducible PoB2 scenarios:
+Sorceress candidate. It now has nine meaningful, reproducible PoB2 scenarios:
 level 1, Spark level-10 eligibility, pre-ascendancy and ascendancy milestones,
 the level-42 campaign scenario, a campaign-to-maps handoff, the level-75
-endgame-glove requirement, and the level-90 Spark level-20 endpoint.
+endgame-glove requirement, the level-90 Spark level-20 endpoint, and an
+aspirational level-100 tree extension.
 
-**These are calculator checkpoints, not eight proven playable milestones.**
+**These are calculator checkpoints, not nine proven playable milestones.**
 The first Spark/support gem sources, the player's trial completion, campaign
 completion/map unlock timing, and exact item availability are not established
 for 0.5.0. The ordinary-point budget is one point per character level after
@@ -17,32 +18,34 @@ the client has actually granted. A checkpoint marked unverified must not be
 read as a claim that its full PoB2 tree, gem group, or items can be assembled
 at that time.
 
-The shared draft guide renders all eight exact PoB2 snapshots, their tree,
+The shared draft guide renders all nine exact PoB2 snapshots, their tree,
 skills, gear, attributes and measured values at the PoE 2 Builds page in a
 local development build. The branch does not add the draft to the verified
 catalogue.
 
 Player-facing navigation groups the snapshots under **Campaign**, **Maps** and
-**Endgame**. Short labels ("Start", "Spark 10 gate", "Pre-trial tree", "First
-trial", "Second trial", "Maps handoff", "Endgame gear", "Level 90") keep the
+**Endgame**. Short labels ("Start", "Spark level 10", "Pre-trial tree", "First
+trial", "Second trial", "Maps handoff", "Endgame gear", "Level 90", "Level 100
+optimization") keep the
 internal evidence ids but do not expose them in the reading flow. Each step
 carries an authored goal, concise changes, a trial note where a Chronomancer
-award set is required, and slot-specific gear priorities. Measured gate values
-remain in the collapsed Gate report; internal node ids, hashes and the exact
+award set is required, and slot-specific gear priorities. Measurements
+remain in the collapsed Measurements report; internal node ids, hashes and the exact
 code stay available for verification when diagnostics are explicitly enabled.
 
-## The eight progression checkpoints
+## The nine progression checkpoints
 
 | # | Checkpoint | Why this landmark | Status |
 |---:|---|---|---|
 | 1 | Character creation, level 1 | Starting state; no passive spend or equipment assumed | **Unverified Spark setup** |
-| 2 | Level 36, Spark level 10 gate | Pinned PoB2 records the character-level requirement; all 35 level-based ordinary points are allocated | **Spark/support acquisition and gear availability unknown** |
+| 2 | Level 36, Spark level 10 requirement | Pinned PoB2 records the character-level requirement; all 35 level-based ordinary points are allocated | **Spark/support acquisition and gear availability unknown** |
 | 3 | Level 42, before an Ascension Trial award set | Uses all 41 level-based ordinary points and no paid Chronomancer nodes | **Trial completion remains player-specific** |
 | 4 | First two-point Chronomancer award set received | Event-driven milestone after a qualifying trial completion | **0.5.0 trial availability/completion unverified** |
 | 5 | Second two-point award set received | Adds two more modeled Chronomancer nodes to the same level-42 scenario | **0.5.0 trial availability/completion unverified** |
 | 6 | Campaign-to-maps handoff, level-66 scenario | Uses all 65 level-based ordinary points; 66 is not a map-unlock claim | **Campaign completion/map access unknown** |
 | 7 | Second trial award set plus level 75 and 94 Intelligence | Uses all 74 level-based ordinary points; pinned Vaal Gloves base requirements | **Exact items unavailable/unverified** |
-| 8 | All four trial award sets, level 90 and 157 Intelligence | Uses all 89 level-based ordinary points; pinned Spark level-20 requirements | **Player trial completion and exact gear unknown** |
+| 8 | Endgame min-max target, all four trial award sets, level 90 and 157 Intelligence | Uses all 89 level-based ordinary points; pinned Spark level-20 requirements | **Aspirational rares; trial completion and exact acquisition unknown** |
+| 9 | Level 100 optimization, all four trial award sets | Uses all 99 level-based ordinary points; adds a measured ten-point route while keeping the level-90 gear and skill setup fixed | **Optional tree comparison; trial completion and exact acquisition unknown** |
 
 ### Skills used throughout
 
@@ -80,9 +83,9 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Do:** use an actually available starter skill until Spark and the support
   gems are in your inventory. Do not follow the empty-slot calculator tree as
   proof of a playable level-1 Spark setup.
-- **PoB2:** hit DPS 8.05; modeled EHP 56.35. No gates were run.
+- **PoB2:** hit DPS 8.05; modeled EHP 56.35.
 
-### 2. Spark level-10 gate — character level 36 (`spark-level-10-unlock`)
+### 2. Spark level-10 requirement — character level 36 (`spark-level-10-unlock`)
 
 - **Main/supports:** Spark level 10 with Rapid Casting I and Controlled
   Destruction. Pinned PoB2 records level 36 and 65 Intelligence for Spark 10;
@@ -100,7 +103,7 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Do:** if Spark level 10 or either support is not actually available, keep
   your usable lower gem/support setup. Do not treat the item-level-42 rares or
   20-node allocation as a level-36 availability claim.
-- **PoB2:** Spark hit DPS 121.285; modeled EHP 2,517.81. No gates were run.
+- **PoB2:** Spark hit DPS 121.285; modeled EHP 2,517.81.
 
 ### 3. Campaign tree before paid ascendancy — level 42
 (`ordinary-tree-before-ascendancy`)
@@ -120,7 +123,7 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Do:** keep the lower gem level if you cannot meet its requirements. Skip
   any equipment recommendation that is not in your inventory; no trade or
   crafting step is required.
-- **PoB2:** Spark hit DPS 121.285; modeled EHP 2,809.22. No gates were run.
+- **PoB2:** Spark hit DPS 121.285; modeled EHP 2,809.22.
 
 ### 4. First Chronomancer trial award set — two points
 (`chronomancer-first-point`)
@@ -194,7 +197,7 @@ code stay available for verification when diagnostics are explicitly enabled.
 (`endgame-gear-requirements-level-75`)
 
 - **Main/supports:** Spark stays level 10 in this code with both supports; the
-  character is below Spark level 20's level-90 gate.
+  character is below Spark level 20's level-90 requirement.
 - **Tree change:** spend all 74 ordinary points available by the level-based
   rule, adding lightning penetration, Overload, attribute support and Energy
   Shield recoup to the level-66 tree. Keep the four-point ascendancy state
@@ -216,7 +219,7 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **PoB2:** Spark hit DPS 313.221; modeled EHP 6,170.30; physical maximum hit
   3,273.
 
-### 8. Spark level-20 endgame — level 90 (`endgame-level-90`)
+### 8. Endgame min-max target — level 90 (`endgame-level-90`)
 
 - **Main/supports:** Spark 20 + Rapid Casting I + Controlled Destruction.
   The tree grants Inevitable Agony, but it is not a socketed support and no
@@ -228,34 +231,71 @@ code stay available for verification when diagnostics are explicitly enabled.
   of Effect and **Inevitability**. Each pair reaches a major notable. The
   committed source table lists Sekhemas floor 4 for the final award set. Actual
   completion remains unverified.
-- **Gear:** the exact profile is a strong measurement scenario, not a shopping
-  list. Frigid Wand (+3 spell levels, mana regeneration and Intelligence) and
-  rare Life/resistance armour/jewellery are illustrative. Use usable found
-  items; do not wait for a particular base or roll.
+- **Gear:** this is an aspirational rare-gear min-max target, not a proven
+  best-in-slot claim or starter requirement. The Frigid Wand (+3 spell levels,
+  mana regeneration and Intelligence) and rare Life/resistance
+  armour/jewellery are measurement assumptions. Use usable found items; do not
+  wait for a particular base or roll.
 - **Requirements/resources:** Spark 20 requires level 90 and 157 Intelligence;
   this code measures 172. Life/ES 2,027/474; elemental resistances 75/75/75;
   mana regeneration/spend 123.4/93.03; Spirit 100 unreserved.
 - **Do:** make the level-20 gem change only after both requirements are met.
   If Intelligence is short, keep the lower Spark level and replace one
   available item at a time.
+- **What to work on next:** finish any unearned trial sets; continue the legal
+  ordered tree toward the final cast-speed and projectile allocations; keep
+  Spark's Intelligence requirement met; improve life, Energy Shield and
+  elemental resistances on usable rares; compare mana regeneration against
+  actual sustain needs. These are priorities, not prerequisites to keep playing.
 - **PoB2:** Spark hit DPS 1,081.29; modeled EHP 6,775.29; physical maximum hit
   3,573.
 
+### 9. Level-100 min-max endpoint (`endgame-level-100`)
+
+- **Main/supports:** retain Spark 20, Rapid Casting I and Controlled
+  Destruction from the level-90 scenario. Inevitable Agony remains granted by
+  the tree, not socketed.
+- **Tree change:** spend the ten additional level-based ordinary points through
+  Skill Speed, Flow State, Cast Speed, Elemental Damage, Energy Shield and
+  Energy Shield Recharge. The added node IDs are 1543, 4748, 14725, 32545,
+  34006, 34058, 34233, 56935, 59376 and 60230; the three Attribute nodes and
+  both Skill Speed nodes are included. The complete added allocation is connected in the
+  pinned tree and uses 99 ordinary points plus the same eight modeled
+  Chronomancer points. This is the required measured level-100 endpoint, not
+  proof of global optimality or automatic trial/item acquisition.
+- **Gear:** deliberately retain the exact level-90 equipment profile to isolate
+  the tree extension. It remains an aspirational rare setup, not a proven
+  best-in-slot claim. Use available upgrades only when their requirements are
+  met, and remeasure the resulting configuration.
+- **Requirements/resources:** Spark 20 requires level 90 and 157 Intelligence;
+  this code measures 172. Life/ES 2,153/504; elemental resistances 75/75/75;
+  mana regeneration/spend 134.5/102.01; Spirit 100 unreserved; chaos resistance
+  0%.
+- **Do:** compare the extra allocations with your current tree and respec cost.
+  Leave trial nodes unallocated until those points are actually awarded, and
+  replace the modeled gear only with usable items you have obtained.
+- **What to work on next:** preserve Spark's Intelligence requirement; keep
+  elemental resistances capped; improve chaos resistance and life/ES on real
+  gear; compare mana sustain after each equipment or support change. The
+  level-100 tree is one measured candidate, not an exhaustive optimization.
+- **PoB2:** Spark hit DPS 1,223.16; modeled EHP 7,224.72; physical maximum hit
+  3,796.
+
 All measurements above are exact pinned PoB2 outputs for the attached code and
 configuration. They are not gameplay results, thresholds, or proof that
-checkpoint gear, quest rewards or points are obtainable. The draft has no
-calibrated gates or pinnacle-boss configuration.
+checkpoint gear, quest rewards or points are obtainable. No pinnacle-boss
+configuration was measured.
 
-## Evidence and concrete blockers
+## Evidence limits and unknowns
 
-| Topic | What this draft can support | What still blocks production |
+| Topic | What this draft can support | What remains unknown |
 |---|---|---|
 | Gem use | Pinned PoB2 resolves Spark and both supports and supplies their modeled requirements. GGG documents uncut gems as the skill/support access object. | No version-appropriate source establishes the first campaign quest/vendor/drop source for Spark, Rapid Casting I or Controlled Destruction. |
-| Passive tree | All eight exact allocations pass the bounded pinned-tree topology/progression check. Ordinary allocations are exactly level minus one: 0/35/41/41/41/65/74/89. The route is nested and removes no prior nodes. | The ordinary budget is source-backed; actual Chronomancer trial completion remains player-specific. The committed #254 route table records four two-point reward sets and their trial routes, but does not prove 0.5.0 availability or a character's completion. |
+| Passive tree | All nine exact allocations pass the bounded pinned-tree topology/progression check. Ordinary allocations are exactly level minus one: 0/35/41/41/41/65/74/89/99. The level-100 tree extends the prior allocation without removing nodes. | The ordinary budget is source-backed; actual Chronomancer trial completion remains player-specific. The committed #254 route table records four two-point reward sets and their trial routes, but does not prove 0.5.0 availability or a character's completion. |
 | Gear | The pinned PoB2 code resolves the supplied bases/modifiers and measures the exact items. The #69 audit records base requirements and exported modifier tiers. | RePoE's available export is 0.5.5.10, not the 0.5.0 pin, and neither it nor PoB proves actual campaign/endgame drops, crafting access or checkpoint availability. |
 | Respecs | The authored level-42 nodes are a subset of the level-90 nodes; this transition removes none. | NPC availability and respec price are not needed for this route, but remain unknown if the player deviates. |
-| Progression coverage | Eight exact calculator checkpoints and seven authored transitions now render through the shared draft page. | The level-1 Spark/support setup, the campaign-to-maps unlock and all unverified availability claims still need patch-0.5.0 evidence; full gameplay continuity is not established. |
-| Gameplay and ratings | No gameplay-quality or editorial rating claim is made. | One human playthrough/review, rating evidence and the production sign-off lifecycle are still absent. |
+| Progression coverage | Nine exact calculator checkpoints and eight authored transitions now render through the shared draft page. | The level-1 Spark/support setup, the campaign-to-maps unlock and all unverified availability claims still need patch-0.5.0 evidence; full gameplay continuity is not established. |
+| Gameplay and ratings | No gameplay-quality or editorial rating claim is made. | Human playthrough and editorial rating evidence are absent; no rating is inferred from PoB2. |
 
 ### Sources
 
@@ -281,6 +321,5 @@ Run the draft verifier with the repository's pinned PoB2 runtime:
 scripts/spikes/pob2/run-docker.sh node scripts/poe2/builds/verify.mjs --drafts
 ```
 
-The report remains `draft`, with no production gates evaluated. This command
-does not validate campaign availability, make a gameplay claim, or promote the
-guide.
+The report remains `draft`. This command does not validate campaign availability,
+make a gameplay claim, or promote the guide.

@@ -1,12 +1,12 @@
 /**
- * What belongs in a build's mechanics hash (the `seedHash` the gates were
- * measured against).
+ * What belongs in a build's mechanics hash (the `seedHash` the measurements
+ * were produced against).
  *
  * Editorial fields are deliberately absent: a rating, its evidence, the guide
  * prose, a season tag or a Wickerman note never changes what Path of Building
  * measured. `legacyMechanicsOf` reproduces the pre-ratings-schema hash so a
- * catalogue compiled before this split can keep its existing gates instead of
- * forcing a re-measurement.
+ * catalogue compiled before this split can keep its existing measurements
+ * instead of forcing a re-measurement.
  */
 export const EDITORIAL_SEED_KEYS = [
   'guide',
@@ -46,7 +46,7 @@ export function mechanicsOf(seed: SeedRecord): SeedRecord {
  * The mechanics half as the compiler hashed it before ratings left the hash:
  * the seed's ratings are put back where they were, with the ratings the last
  * compiled catalogue published. A rating-only edit therefore reproduces the
- * published hash exactly and keeps its gates.
+ * published hash exactly and keeps its measurements.
  *
  * Assigning an existing key preserves its position; a seed without ratings
  * falls back to appending them, which only affects a catalogue that never had
@@ -60,7 +60,7 @@ export function legacyMechanicsOf(seed: SeedRecord, publishedRatings: unknown): 
   }
   copy.ratings = publishedRatings;
   // The old compiler always hashed a `leveling` key, even when a steps seed
-  // had none (as `{}`). Reproduce that so a steps build keeps its gates too.
+  // had none (as `{}`). Reproduce that so a steps build keeps its measurements too.
   copy.leveling = withoutSwaps(copy.leveling) ?? {};
   return copy;
 }

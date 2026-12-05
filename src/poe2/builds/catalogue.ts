@@ -1,4 +1,9 @@
 import type { Poe2ProgressionTransition, Poe2RespecEvidence } from './types.ts';
+import type { Poe2AscendancyAllocationContract } from './ascendancy-allocation.ts';
+export type {
+  Poe2AscendancyAllocationCheckpoint,
+  Poe2AscendancyAllocationContract,
+} from './ascendancy-allocation.ts';
 
 export const POE2_PRODUCTION_VERSION = '0.5.0';
 export const POE2_POB_COMMIT = '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41';
@@ -15,11 +20,9 @@ export const POE2_SUPPORTED_CLASSES = [
 
 export interface Poe2CheckpointEvidence {
   id: string;
-  passed: boolean;
   measurements?: Readonly<Record<string, number>>;
   allocatedNodeIds?: readonly number[];
   weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
-  gateChecks?: readonly { metric: string; minimum: number; actual: number | null; passed: boolean }[];
   pointAccounting?: {
     counts?: {
       ordinary?: number;
@@ -43,12 +46,13 @@ export interface Poe2Presentation {
   cons?: readonly { text: string; weight?: 1 | 2 | 3 }[];
   playNotes?: { leveling?: string; maps?: string; bossing?: string };
   /** Authored spending order for ascendancy nodes, as PoB2 node ids. */
-  ascendancyOrder?: readonly string[];
+  ascendancyOrder?: Poe2AscendancyAllocationContract['orderedNodeIds'];
   steps?: Readonly<Record<string, {
     label?: string;
     goal?: string;
     trial?: string;
     changes?: readonly string[];
+    nextActions?: readonly string[];
     gearPriorities?: readonly string[];
   }>>;
   changelog?: readonly {
@@ -67,6 +71,11 @@ export interface Poe2BuildArtifact {
   id: string;
   name: string;
   presentation?: Poe2Presentation;
+  /**
+   * Shared Window 1/Window 2 contract. It is derived from the authored order
+   * and exact checkpoint evidence; it never supplies tree topology.
+   */
+  ascendancyAllocation?: Poe2AscendancyAllocationContract;
   scope?: 'campaign' | 'campaign-to-endgame' | 'endgame' | 'single-state';
   acquisitionMode?: 'league-start' | 'trade' | 'any';
   class: string;
@@ -117,7 +126,6 @@ export interface Poe2BuildArtifact {
     kind: 'campaign' | 'endgame';
     trigger: string;
     description: string;
-    gates?: readonly { metric: string; category: string; minimum: number }[];
     expectedNodeIds?: readonly number[];
     expectedGemNames?: readonly string[];
     expectedEquipmentNames?: readonly string[];
@@ -269,24 +277,9 @@ function isEligibleArtifact(
     evidence.checkpoints.length === value.progression?.length &&
     evidence.checkpoints.every((checkpoint) => {
       if (!isRecord(checkpoint)) return false;
-      const step = value.progression?.find((candidate: any) => candidate.id === checkpoint.id);
-      return checkpoint.passed === true &&
-      Array.isArray(checkpoint.allocatedNodeIds) &&
+      return Array.isArray(checkpoint.allocatedNodeIds) &&
       Array.isArray(checkpoint.weaponSetAssignments) &&
       isRecord(checkpoint.measurements) &&
-      Array.isArray(checkpoint.gateChecks) && checkpoint.gateChecks.length > 0 &&
-      checkpoint.gateChecks.length === step?.gates?.length &&
-      checkpoint.gateChecks.every((gate: any, gateIndex: number) => {
-        const requirement = step?.gates?.[gateIndex];
-        const actual = checkpoint.measurements[gate.metric];
-        return typeof gate.metric === 'string' &&
-          gate.metric === requirement?.metric &&
-          gate.minimum === requirement?.minimum &&
-          Number.isFinite(actual) &&
-          gate.actual === actual &&
-          gate.passed === (actual >= requirement.minimum) &&
-          gate.passed === true;
-      }) &&
       isHash(checkpoint.inputSha256) && isHash(checkpoint.codeSha256) &&
       typeof checkpoint.pobCode === 'string' &&
       checkpoint.pobCode.length > 0;
@@ -301,7 +294,6 @@ function isEligibleArtifact(
     value.progression.every((step, index) => isRecord(step) &&
       typeof step.id === 'string' && typeof step.description === 'string' &&
       evidence.checkpoints[index]?.id === step.id &&
-      Array.isArray(step.gates) && step.gates.length > 0 &&
       Array.isArray(step.expectedNodeIds) &&
       Array.isArray(step.expectedWeaponSetAssignments) &&
       typeof step.pobCode === 'string' &&

@@ -18,7 +18,7 @@ export const STEP_ROOT_LABELS: Record<StepRootId, string> = {
 };
 
 /**
- * Which root each pre-`steps` checkpoint belongs to. The order of the gate
+ * Which root each pre-`steps` checkpoint belongs to. The order of the measurement
  * report is the reading order, so the projection keeps it.
  */
 const LEGACY_ROOTS: Record<string, StepRootId> = {
@@ -37,10 +37,10 @@ export interface StepViewStep {
   level: number;
   /** First level it covers; equals `level` outside Leveling. */
   from: number;
-  /** False for an editorial step: no gate report, no numbers of its own. */
+  /** False for an editorial step: no measurement or numbers of its own. */
   measured: boolean;
-  /** Key into the build's gates, when measured. */
-  gateKey?: string;
+  /** Key into the build's measurements, when measured. */
+  measurementKey?: string;
   /** What changes at this step. Authored on a migrated seed. */
   watch?: string;
   /** Why an editorial step is unmeasured. */
@@ -56,7 +56,7 @@ export interface StepViewRoot {
 /** The minimum a build needs to expose for the page to group its steps. */
 export interface StepViewSource {
   steps?: BuildStepRoot[];
-  gates?: Record<string, { level: number }>;
+  measurements?: Record<string, { level: number }>;
 }
 
 /** Group a build's steps by root, in Leveling, Maps, Endgame order. */
@@ -71,28 +71,28 @@ export function stepView(build: StepViewSource): StepViewRoot[] {
         level: step.level,
         from: step.from,
         measured: step.measure,
-        ...(step.measure ? { gateKey: step.id } : {}),
+        ...(step.measure ? { measurementKey: step.id } : {}),
         ...(step.watch ? { watch: step.watch } : {}),
         ...(step.reason ? { reason: step.reason } : {}),
       })),
     }));
   }
 
-  // A seed that has not migrated: its gate report is its step list.
+  // A seed that has not migrated: its measurement report is its step list.
   const byRoot = new Map<StepRootId, StepViewStep[]>();
   let previous: number | undefined;
-  for (const [id, gate] of Object.entries(build.gates ?? {})) {
+  for (const [id, measurement] of Object.entries(build.measurements ?? {})) {
     const root = LEGACY_ROOTS[id] ?? 'endgame';
     const entry: StepViewStep = {
       id,
       root,
-      level: gate.level,
+      level: measurement.level,
       from: (previous ?? 0) + 1,
       measured: true,
-      gateKey: id,
+      measurementKey: id,
     };
     byRoot.set(root, [...(byRoot.get(root) ?? []), entry]);
-    previous = gate.level;
+    previous = measurement.level;
   }
   return STEP_ROOTS.filter((id) => byRoot.has(id)).map((id) => ({
     id,

@@ -2,8 +2,8 @@
 /**
  * One writer at a time for `src/generated/builds`.
  *
- * `builds:build`, `builds:verify`, `builds:calibrate`, `builds:no-flasks`,
- * `builds:check`, `builds:publish-pobs`, `builds:patch-facts` and `builds:sign`
+ * `builds:build`, `builds:verify`, `builds:check`, `builds:publish-pobs`,
+ * `builds:patch-facts` and `builds:sign`
  * all rewrite the same directory. Two of them at once do not fail: the faster
  * one's output is simply overwritten, so the committed report ends up a mix of
  * two runs and looks legitimate. This is a pid file that turns that race into a

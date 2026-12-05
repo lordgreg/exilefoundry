@@ -115,16 +115,20 @@ const stages = report.checkpoints.map((checkpoint) => {
   const activeSkillSet = [...skillsMatch[2].matchAll(/<SkillSet\b([^>]*)>([\s\S]*?)<\/SkillSet>/g)]
     .find(([, attributes]) => /\bid="([^"]+)"/.exec(attributes)?.[1] === activeSkillSetId);
   assert(activeSkillSet, `PoB2 code has no active skill set for ${checkpoint.id}`);
-  const gems = [...activeSkillSet[2].matchAll(/<Skill\b([^>]*)>([\s\S]*?)<\/Skill>/g)]
-    .flatMap(([, skillAttributes, skillXml]) => {
-      if (/\benabled="false"/.test(skillAttributes)) return [];
-      return [...skillXml.matchAll(/<Gem\b([^>]*?)\/?>/g)].flatMap(([, attributes]) => {
-        const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
-        const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
-        const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
-        return name && level && enabled !== 'false' ? [{ name, level }] : [];
-      });
-    });
+   const gems = [...activeSkillSet[2].matchAll(/<Skill\b([^>]*)>([\s\S]*?)<\/Skill>/g)]
+     .flatMap(([, skillAttributes, skillXml], groupIndex) => {
+       if (/\benabled="false"/.test(skillAttributes)) return [];
+       const gemTags = [...skillXml.matchAll(/<Gem\b([^>]*?)\/?>/g)];
+       const mainIndex = Number(/\bmainActiveSkill="(\d+)"/.exec(skillAttributes)?.[1] ?? '1');
+       return gemTags.flatMap(([, attributes], index) => {
+         const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
+         const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
+         const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
+         return name && level && enabled !== 'false'
+           ? [{ name, level, role: index + 1 === mainIndex ? 'main' : 'support', group: groupIndex + 1 }]
+           : [];
+       });
+     });
   assert(gems.length > 0, `PoB2 code has no enabled gems for ${checkpoint.id}`);
   const itemXml = xml.match(/<Items\b[^>]*>([\s\S]*?)<\/Items>/)?.[0] ?? '';
   assert(itemXml, `PoB2 code has no item set for ${checkpoint.id}`);
@@ -149,9 +153,9 @@ const stages = report.checkpoints.map((checkpoint) => {
   assert(spark && Number.isFinite(checkpoint.measurements.hitDps),
     `Incomplete checkpoint data for ${checkpoint.id}`);
   const presentation = seed.presentation?.steps?.[checkpoint.id] ?? {};
-  const root = step.phase === 'campaign-endgame-handoff'
-    ? 'Maps'
-    : step.phase?.startsWith('endgame') || step.kind === 'endgame' ? 'Endgame' : 'Campaign';
+  const root = step.phase === 'leveling'
+    ? 'Leveling / Campaign'
+    : step.phase === 'maps' ? 'Maps' : 'Endgame';
   return {
     id: checkpoint.id,
     trigger: step.trigger,
@@ -163,8 +167,8 @@ const stages = report.checkpoints.map((checkpoint) => {
     label: presentation.label ?? step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
     characterLevel: step.state.fields.characterLevel,
     skillLevel: Number(spark.level),
-    mainGems: gems.filter(({ name }) => name === 'Spark'),
-    supports: gems.filter(({ name }) => name !== 'Spark').map(({ name, level }) => ({ name, level })),
+     mainGems: gems.filter(({ role }) => role === 'main'),
+     supports: gems.filter(({ role }) => role === 'support'),
     equipment,
     nodeIds: checkpoint.allocatedNodeIds.map(String).sort(),
     ordinaryPoints: checkpoint.pointAccounting.counts.ordinary,
@@ -181,19 +185,19 @@ const stages = report.checkpoints.map((checkpoint) => {
 });
 
 assert.equal(seed.id, buildId);
-assert.equal(stages.length, 8, 'The browser proof covers exactly the authored eight checkpoints.');
+assert.equal(stages.length, 10, 'The browser proof covers all ten authored checkpoints.');
 assert.deepEqual(
   stages.map(({ id }) => id),
   seed.progression.map(({ id }) => id),
   'Every progression checkpoint has measured browser evidence.',
 );
 assert.equal(draftCompilation.id, buildId);
-assert.equal(draftCompilation.progression.length, 8);
+assert.equal(draftCompilation.progression.length, 10);
   assert.equal(draftCompilation.evidence?.status, 'draft');
 assert.deepEqual(draftCompilation.evidence?.checkpoints, [],
   'Draft compilation must not promote or synthesize checkpoint evidence.');
 assert.equal(report.status, 'draft');
-assert.equal(report.checkpoints.length, 8);
+assert.equal(report.checkpoints.length, 10);
 for (const [index, stage] of stages.entries()) {
   const expected = seed.progression[index].state.fields;
   assert.equal(stage.ordinaryPoints, expected.ordinaryPassivePoints,
@@ -279,8 +283,14 @@ async function assertStage(page, stage, index) {
   assert(mainGem, `No main gem expectation for ${stage.id}`);
   const mainEntry = skillSection.getByText(mainGem.name, { exact: true }).first();
   await mainEntry.waitFor({ state: 'visible' });
-  assert((await mainEntry.locator('xpath=..').innerText()).includes(`Main skill · L${mainGem.level}`),
-    `Main gem level/role differs from PoB2 code at ${stage.id}`);
+   assert((await mainEntry.locator('xpath=..').innerText()).includes(`Main skill · L${mainGem.level}`),
+     `Main gem level/role differs from PoB2 code at ${stage.id}`);
+   for (const utility of stage.mainGems.filter(({ name }) => name !== mainGem.name)) {
+     const utilityEntry = skillSection.getByText(utility.name, { exact: true }).first();
+     await utilityEntry.waitFor({ state: 'visible' });
+     assert((await utilityEntry.locator('xpath=..').innerText()).includes(`Main skill · L${utility.level}`),
+       `${utility.name} role/level differs from PoB2 code at ${stage.id}`);
+   }
   for (const support of stage.supports) {
     const supportName = skillSection.getByText(support.name, { exact: true }).first();
     await supportName.waitFor({ state: 'visible' });
@@ -335,12 +345,12 @@ async function assertStage(page, stage, index) {
     assert((await gearContent.innerText()).includes('No equipment is modeled for this saved state'),
       `Empty start displays modeled equipment at ${stage.id}`);
   }
-  const gateReport = page.locator('#gates');
-  if (await gateReport.getAttribute('open') === null) await gateReport.locator('summary').click();
-  const measurements = gateReport.locator('[data-testid="poe2-measured-values"]');
+  const measurementReport = page.locator('#measurements');
+  if (await measurementReport.getAttribute('open') === null) {
+    await measurementReport.locator('summary').click();
+  }
+  const measurements = measurementReport.locator('[data-testid="poe2-measured-values"]');
   await measurements.waitFor({ state: 'visible' });
-  assert.equal(await measurements.getAttribute('data-gate-state'), 'not-evaluated',
-    `Draft measurements must not imply gates at ${stage.id}`);
   for (const [key, value] of Object.entries(stage.measurements)) {
     const displayed = metricFormatters[key]?.(value) ?? String(Math.round(value * 100) / 100);
     const row = measurements.locator(`tr[data-metric="${key}"]`);
@@ -555,7 +565,8 @@ try {
       });
       await page.goto(new URL(`poe2-builds.html#build=${encodeURIComponent(buildId)}`, address).href);
       await page.getByRole('heading', { name: /Spark Sorceress/i }).waitFor({ state: 'visible' });
-      await page.getByText(/Uncalibrated draft · local review only/i).waitFor({ state: 'visible' });
+      await page.getByText(/Draft · local review only · not in the verified catalogue/i)
+        .waitFor({ state: 'visible' });
       assert.equal(await page.getByRole('heading', { name: /Spark Sorceress/i }).count(), 1);
       assert.equal(await page.getByText('Loading draft evidence...', { exact: true }).count(), 0);
       for (const fragment of expectedRequestFragments) {
@@ -581,22 +592,24 @@ try {
       // The tree viewport must survive step switches, as it does in PoE 1.
       const treeFor = (label) => page.locator(`svg[aria-label*="${label} passive tree"]`).first();
       const viewBoxOf = async (locator) => (await locator.getAttribute('viewBox'))?.trim();
-      const fullViewBox = await viewBoxOf(treeFor('Level 90'));
-      assert(fullViewBox, 'Tree has no initial viewBox at the level-90 step');
+      const focusedTreeStage = stages.at(-1);
+      const focusedTreeLabel = focusedTreeStage.label;
+      const fullViewBox = await viewBoxOf(treeFor(focusedTreeLabel));
+      assert(fullViewBox, 'Tree has no initial viewBox at the level-100 step');
       const fullWidth = Number(fullViewBox.split(/\s+/)[2]);
       assert(Number.isFinite(fullWidth) && fullWidth > 0,
         `Tree initial viewBox is invalid: ${fullViewBox}`);
       await page.getByRole('button', { name: 'Zoom in' }).click();
       await page.getByRole('button', { name: 'Zoom in' }).click();
-      const zoomed = await viewBoxOf(treeFor('Level 90'));
+      const zoomed = await viewBoxOf(treeFor(focusedTreeLabel));
       assert(Number(zoomed.split(/\s+/)[2]) < fullWidth, 'Zoom control did not narrow the tree viewBox');
-      const box = await treeFor('Level 90').boundingBox();
+      const box = await treeFor(focusedTreeLabel).boundingBox();
       assert(box, 'Tree has no bounding box for panning');
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
       await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2 + 35);
       await page.mouse.up();
-      const panned = await viewBoxOf(treeFor('Level 90'));
+      const panned = await viewBoxOf(treeFor(focusedTreeLabel));
       assert.notEqual(panned, zoomed, 'Drag did not pan the tree viewBox');
 
       const stepsNav = page.getByLabel('Guide steps');
@@ -610,17 +623,17 @@ try {
         'Tree viewport reset when moving two steps back');
       await stepsNav.getByRole('button', { name: /^Endgame/ }).click();
       await treeFor('Endgame gear').waitFor({ state: 'visible' });
-      await stepsNav.getByRole('button', { name: 'Level 90', exact: true }).click();
-      await treeFor('Level 90').waitFor({ state: 'visible' });
-      assert.equal(await viewBoxOf(treeFor('Level 90')), panned,
+      await stepsNav.getByRole('button', { name: focusedTreeLabel, exact: true }).click();
+      await treeFor(focusedTreeLabel).waitFor({ state: 'visible' });
+      assert.equal(await viewBoxOf(treeFor(focusedTreeLabel)), panned,
         'Tree viewport reset when returning to the endgame step');
 
       await page.getByRole('button', { name: 'Show the whole passive tree' }).click();
-      const resetView = await viewBoxOf(treeFor('Level 90'));
+      const resetView = await viewBoxOf(treeFor(focusedTreeLabel));
       assert.equal(Number(resetView.split(/\s+/)[2]), fullWidth,
         'All control did not restore the whole-tree view');
       await page.getByRole('button', { name: 'Zoom in' }).click();
-      assert(Number((await viewBoxOf(treeFor('Level 90'))).split(/\s+/)[2]) < fullWidth,
+      assert(Number((await viewBoxOf(treeFor(focusedTreeLabel))).split(/\s+/)[2]) < fullWidth,
         'Zoom control stopped working after a step switch');
 
       await page.getByRole('button', { name: 'Compare passive tree stages', exact: true }).click();
@@ -628,12 +641,12 @@ try {
         page.getByRole('combobox', { name: 'First tree stage' }),
         page.getByRole('combobox', { name: 'Second tree stage' }),
       ];
-      await treeSelectors[0].selectOption('endgame-level-90');
+      await treeSelectors[0].selectOption(focusedTreeStage.id);
       await treeSelectors[1].selectOption('campaign-level-42');
       const comparison = page.locator('[aria-label*="passive tree comparison"]').first();
       await comparison.waitFor({ state: 'visible' });
       assert((await comparison.getAttribute('aria-label'))
-        .includes('Level 90 to Second trial passive tree comparison'),
+        .includes(`${focusedTreeLabel} to Second trial passive tree comparison`),
       'Tree comparison does not reflect the selected first and second stages');
       assert.equal(
         await page.getByLabel('Guide steps')

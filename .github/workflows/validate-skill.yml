@@ -3,8 +3,7 @@ name: Validate skill
 # The poe-build-generator skill ships its own scripts, so it gets its own
 # checks. The offline job needs nothing but Python: it runs the acceptance
 # tests, decodes every published guide, maps the compiled guides into the
-# skill's blueprint schema and validates them, and proves the calibrated gate
-# defaults still match the builds. The PoB job is manual because it needs
+# skill's blueprint schema and validates them. The PoB job is manual because it needs
 # LuaJIT, lua-utf8 and the pinned PoB checkout.
 
 on:
@@ -47,14 +46,6 @@ jobs:
           python3 agents/skills/poe-build-generator/scripts/bridge.py \
             --builds src/generated/builds --out-dir .cache/skill-bridge \
             --validate --strict
-      - name: Gate defaults are calibrated
-        # A build change that moves a threshold must update the committed
-        # defaults in the same change. The writer is deterministic.
-        run: |
-          python3 agents/skills/poe-build-generator/scripts/calibrate.py \
-            --out .cache/gate-calibration.json --write
-          git diff --exit-code -- agents/skills/poe-build-generator/references/gates.default.json
-
   pob:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

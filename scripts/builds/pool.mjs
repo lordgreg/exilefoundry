@@ -3,8 +3,6 @@
  * Proves the seeds several at a time.
  *
  *   node scripts/builds/pool.mjs verify [--workers=6] [--build=<id>]
- *   node scripts/builds/pool.mjs no-flasks [--workers=6]
- *   node scripts/builds/pool.mjs calibrate [--workers=6] [--build=<id>]
  *
  * A seed is an independent measurement: its own spec, its own oracle process,
  * its own report file. One oracle call costs ~1.9 s of which ~1.6 s is PoB
@@ -17,29 +15,18 @@
  * seed's numbers sit next to its name instead of interleaving with a dozen
  * others. The exit status is non-zero if any seed failed.
  *
- * `no-flasks` and `calibrate` write one report each, so their children write
- * shards under `.cache/builds/<task>/` and a final child merges them in the
- * order the report expects (`--merge`). The report assembly, its completeness
- * checks and its schema stay in the script that owns them.
  */
 import { spawn } from 'node:child_process';
-import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
 import { holdPipelineLock } from './lock.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const seedsDir = resolve(root, 'src/builds');
 const scriptsDir = resolve(root, 'scripts/builds');
-const scratchDir = resolve(root, '.cache/builds');
 
-/** A shard that is not a seed: the hand-written must-fail and probe fixtures. */
-const FIXTURES = '_fixtures';
-
-const shardDir = resolve(scratchDir, 'no-flasks');
-const calibrationDir = resolve(scratchDir, 'calibration');
 const buildsDir = resolve(root, 'src/generated/builds');
 
 const seedIds = readdirSync(seedsDir)
@@ -61,15 +48,6 @@ function buildIds() {
     .sort();
 }
 
-/** Must-pass shards follow the seeds config/calibration.yaml names, not the folder. */
-function calibrationSeeds() {
-  const path = resolve(seedsDir, 'config/calibration.yaml');
-  const calibration = parse(readFileSync(path, 'utf8'));
-  return calibration.mustPass?.seeds === 'all'
-    ? seedIds
-    : (calibration.mustPass?.seeds ?? []);
-}
-
 const TASKS = {
   verify: {
     script: 'verify.mjs',
@@ -78,26 +56,6 @@ const TASKS = {
     // The index is shared by all children; rebuild it once even when a local
     // `--build=<id>` run measured only one seed.
     alwaysAfter: true,
-  },
-  'no-flasks': {
-    script: 'no-flasks.mjs',
-    items: () => seedIds,
-    args: (id) => [
-      `--build=${id}`,
-      `--shard-out=${resolve(shardDir, `${id}.json`)}`,
-    ],
-    before: () => rmSync(shardDir, { recursive: true, force: true }),
-    after: { script: 'no-flasks.mjs', args: [`--merge=${shardDir}`] },
-  },
-  calibrate: {
-    script: 'calibrate.mjs',
-    items: () => [...calibrationSeeds(), FIXTURES],
-    args: (id) =>
-      id === FIXTURES
-        ? ['--fixtures', `--shard-out=${resolve(calibrationDir, `${FIXTURES}.json`)}`]
-        : [`--seed=${id}`, `--shard-out=${resolve(calibrationDir, `${id}.json`)}`],
-    before: () => rmSync(calibrationDir, { recursive: true, force: true }),
-    after: { script: 'calibrate.mjs', args: [`--merge=${calibrationDir}`] },
   },
   check: {
     script: 'check-pob-code.mjs',
@@ -198,11 +156,8 @@ await Promise.all(
   }),
 );
 
-// `verify` writes every report itself; the sharded tasks (`no-flasks`,
-// `calibrate`) need one merge pass before the committed report is whole again.
-// A failed task means its shard is missing, so merging would publish a report
-// that silently omits a build: keep the previous report and let the non-zero
-// exit speak.
+// The pooled `check` task has no merge step; keep the conditional for task
+// definitions that explicitly declare one.
 if (task.after && (task.alwaysAfter || !onlyBuild)) {
   if (failures.length > 0) {
     console.error('pool: merge skipped because a task failed');

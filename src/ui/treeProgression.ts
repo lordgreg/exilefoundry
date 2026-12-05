@@ -1,10 +1,10 @@
 import { STEP_ROOT_LABELS, stepRangeLabel } from '../core/builds/stepView.ts';
 import type { StepViewStep } from '../core/builds/stepView.ts';
-import type { GateResult, TreeView } from '../core/builds/types.ts';
+import type { CheckpointMeasurement, TreeView } from '../core/builds/types.ts';
 
 export type TreeNodeChange = 'new' | 'retained' | 'refunded';
 
-/** Compare only authored gate allocations; tree artwork is never a data source. */
+/** Compare only authored allocations; tree artwork is never a data source. */
 export function treeProgression(
   current: TreeView,
   previous?: TreeView,
@@ -25,16 +25,16 @@ export function treeProgression(
 
 /** One earlier checkpoint a reader can compare the displayed tree against. */
 export interface TreeComparisonOption {
-  /** Gate key, stable inside the build and unique per measured checkpoint. */
-  gateKey: string;
+  /** Measurement key, stable inside the build and unique per measured step. */
+  measurementKey: string;
   tree: TreeView;
-  /** Readable step label at the level the gate was actually measured at. */
+  /** Readable step label at the level the setup was measured at. */
   label: string;
 }
 
 /**
  * "Leveling · Lv 13–28" or "Maps · Lv 90": the authored root and range, with
- * the gate's own level rather than a level inferred from the step.
+ * the measurement's own level rather than a level inferred from the step.
  */
 export function checkpointTreeLabel(
   step: StepViewStep,
@@ -44,24 +44,23 @@ export function checkpointTreeLabel(
 }
 
 /**
- * Earlier passing checkpoints whose recorded tree can be the comparison base,
+ * Earlier measured steps whose recorded tree can be the comparison base,
  * nearest first. Eligibility is anchored on the displayed measured checkpoint,
- * not the rail step: an editorial step that falls back to a gate must not offer
- * that same gate as its own comparison. Steps that share a gate key collapse to
- * one option, and a checkpoint without a passing gate and a recorded tree is
- * skipped rather than shown as an empty comparison.
+ * not the rail step: an editorial step that falls back to a measurement must not offer
+ * that same measurement as its own comparison. Steps that share a measurement key collapse to
+ * one option, and a step without a recorded tree is skipped rather than shown empty.
  */
 export function checkpointTreeOptions(
   steps: readonly StepViewStep[],
-  displayedGateKey: string | undefined,
-  gates: Readonly<Record<string, GateResult>> | undefined,
+  displayedMeasurementKey: string | undefined,
+  measurements: Readonly<Record<string, CheckpointMeasurement>> | undefined,
 ): TreeComparisonOption[] {
-  if (!displayedGateKey || !gates) return [];
-  const displayed = gates[displayedGateKey];
-  if (!displayed?.pass || !displayed.tree) return [];
+  if (!displayedMeasurementKey || !measurements) return [];
+  const displayed = measurements[displayedMeasurementKey];
+  if (!displayed?.tree) return [];
 
   const displayedIndex = steps.findIndex(
-    (step) => (step.gateKey ?? step.id) === displayedGateKey,
+    (step) => (step.measurementKey ?? step.id) === displayedMeasurementKey,
   );
   if (displayedIndex <= 0) return [];
 
@@ -70,15 +69,15 @@ export function checkpointTreeOptions(
   for (let index = displayedIndex - 1; index >= 0; index -= 1) {
     const step = steps[index]!;
     if (!step.measured) continue;
-    const gateKey = step.gateKey ?? step.id;
-    if (seen.has(gateKey)) continue;
-    seen.add(gateKey);
-    const gate = gates[gateKey];
-    if (!gate?.pass || !gate.tree) continue;
+    const measurementKey = step.measurementKey ?? step.id;
+    if (seen.has(measurementKey)) continue;
+    seen.add(measurementKey);
+    const measurement = measurements[measurementKey];
+    if (!measurement?.tree) continue;
     options.push({
-      gateKey,
-      tree: gate.tree,
-      label: checkpointTreeLabel(step, gate.level),
+      measurementKey,
+      tree: measurement.tree,
+      label: checkpointTreeLabel(step, measurement.level),
     });
   }
   return options;
@@ -86,14 +85,14 @@ export function checkpointTreeOptions(
 
 /**
  * The chosen comparison when it is still eligible, otherwise the nearest
- * earlier passing checkpoint. A stale choice from another build or gate is
+ * earlier measured step. A stale choice from another build or measurement is
  * ignored instead of silently comparing against a tree that is no longer listed.
  */
 export function resolveCheckpointTree(
   options: readonly TreeComparisonOption[],
-  selectedGateKey: string | null | undefined,
+  selectedMeasurementKey: string | null | undefined,
 ): TreeComparisonOption | undefined {
   return (
-    options.find((option) => option.gateKey === selectedGateKey) ?? options[0]
+    options.find((option) => option.measurementKey === selectedMeasurementKey) ?? options[0]
   );
 }

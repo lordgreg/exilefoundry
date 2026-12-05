@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import treeGeometryJson from '../../generated/poe2/tree-geometry.json';
+import sparkReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json';
 import {
   AscendancyLegendMarker,
   classifyWeaponSetAssignments,
@@ -194,6 +195,22 @@ describe('passiveNodeClassification', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('derives and renders Spark’s ordered ordinary-tree extension from the pinned geometry', async () => {
+    const previous = sparkReport.checkpoints.find((step) => step.id === 'endgame-level-90')!;
+    const current = sparkReport.checkpoints.find((step) => step.id === 'endgame-level-100')!;
+    const ordinaryIds = (ids: number[]) => ids
+      .map(String)
+      .filter((id) => !geometry.nodes.find((node) => node.id === id)?.ascendancyName);
+    const host = await mountTree({
+      nodes: ordinaryIds(current.allocatedNodeIds),
+      previousNodes: ordinaryIds(previous.allocatedNodeIds),
+    });
+
+    expect(host.textContent).toContain('10 points this step · spend them in this order');
+    expect(host.querySelectorAll('[aria-label^="Allocation order "]').length).toBeGreaterThan(0);
+    expect(host.textContent).toContain('Attribute');
+  });
+
   it('keeps the zoomed viewport when the selected checkpoint allocation changes', async () => {
     const host = await mountTree({ nodes: [first!.id] });
     const root = mounted.at(-1)!.root;

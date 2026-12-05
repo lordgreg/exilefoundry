@@ -19,6 +19,7 @@ import {
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { chipsFor, FAST_CLEAR_MIN, TANKY_MIN } from '../../scripts/builds/index.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
+import { getPobLink } from './pob-links.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 
@@ -188,13 +189,13 @@ describe('compiled build seeds', () => {
         readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
       ) as {
         steps?: { sub: TestStep[] }[];
-        gates?: Record<string, { gems?: { gems: { name: string; quality?: number }[] }[] }>;
+        measurements?: Record<string, { gems?: { gems: { name: string; quality?: number }[] }[] }>;
       };
       const bands = new Map(stepsOf(full).map((step) => [step.id, step.band]));
-      for (const [checkpoint, gate] of Object.entries(full.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(full.measurements ?? {})) {
         // The band decides, so a renamed step cannot quietly gain quality.
         const band = bands.get(checkpoint) ?? checkpoint;
-        const endgame = band === 'maps-red' || band === 'pinnacle';
+        const endgame = band === 'maps-red' || band === 'pinnacle' || band === 'level-100';
         const expected = endgame || seed.gemQualityFrom === 'leveling' ? 20 : 0;
         for (const group of gate.gems ?? []) {
           for (const gem of group.gems) {
@@ -306,14 +307,14 @@ describe('compiled build seeds', () => {
     }
   });
 
-  it('ships each checkpoint result in the index for the catalogue page', () => {
+  it('ships each measured checkpoint in the index for the catalogue page', () => {
     // `builds.html` must not fetch three detail files to draw three cards.
     const committed = JSON.parse(
       readFileSync(resolve(root, 'src/generated/builds/index.json'), 'utf8'),
     ) as {
       builds: {
         id: string;
-        gateSteps?: { id: string; pass: boolean; level: number; dps: number }[];
+        measuredSteps?: { id: string; level: number; dps: number }[];
       }[];
     };
     for (const entry of committed.builds) {
@@ -321,19 +322,18 @@ describe('compiled build seeds', () => {
         readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
       ) as {
         steps?: { sub: TestStep[] }[];
-        gates?: Record<string, { pass: boolean; level: number; metrics: { dps: number } }>;
+        measurements?: Record<string, { level: number; metrics: { dps: number } }>;
       };
-      if (!full.gates) {
-        expect(entry.gateSteps, entry.id).toBeUndefined();
+      if (!full.measurements) {
+        expect(entry.measuredSteps, entry.id).toBeUndefined();
         continue;
       }
       // The band travels with the index step so the catalogue never matches on
       // a seed-chosen id.
       const bands = new Map(stepsOf(full).map((step) => [step.id, step.band]));
-      expect(entry.gateSteps, entry.id).toEqual(
-        Object.entries(full.gates).map(([id, gate]) => ({
+      expect(entry.measuredSteps, entry.id).toEqual(
+        Object.entries(full.measurements).map(([id, gate]) => ({
           id,
-          pass: gate.pass,
           level: gate.level,
           dps: gate.metrics.dps,
           ...(bands.get(id) ? { band: bands.get(id) } : {}),
@@ -385,13 +385,11 @@ describe('published build data', () => {
             flasks?: { name: string; slot: string }[];
           }[];
         };
-        gates?: Record<
+        measurements?: Record<
           string,
           {
-            pass: boolean;
             level: number;
             metrics: { dps: number; life: number; resists: number[]; manaUnreserved: number };
-            failures: string[];
             tree?: { nodes: { id: number; x: number; y: number }[]; edges: [number, number][]; notables: string[] };
             gear?: { slot: string; base: string; mods: string[]; ilvl: number }[];
             gems?: {
@@ -421,7 +419,7 @@ describe('published build data', () => {
 
   it('does not overreserve mana at published checkpoints', () => {
     for (const build of compiled.filter((entry) => entry.status === 'verified')) {
-      for (const [step, gate] of Object.entries(build.gates ?? {})) {
+      for (const [step, gate] of Object.entries(build.measurements ?? {})) {
         expect(gate.metrics.manaUnreserved, `${build.id}/${step}`).toBeGreaterThanOrEqual(0);
       }
     }
@@ -469,7 +467,7 @@ describe('published build data', () => {
   it('carries Eldritch implicits on the endgame armour', () => {
     for (const build of compiled) {
       for (const checkpoint of ['maps-red', 'pinnacle']) {
-        const gate = build.gates?.[checkpoint];
+        const gate = build.measurements?.[checkpoint];
         if (!gate?.gear) continue;
         for (const slot of ['Body Armour', 'Helmet', 'Gloves', 'Boots']) {
           const item = gate.gear.find((entry) => entry.slot === slot);
@@ -491,7 +489,7 @@ describe('published build data', () => {
 
   it('gives every gem group the gear slot it references', () => {
     for (const build of compiled) {
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         const slots = new Set((gate.gear ?? []).map((item) => item.slot));
         for (const group of gate.gems ?? []) {
           // PoB calls a shield or quiver Weapon 2; the guide's gem table keeps
@@ -503,14 +501,13 @@ describe('published build data', () => {
     }
   });
 
-  it('carries a tree view and named failures for every measured checkpoint', () => {
+  it('carries trees, gear and gems for every measured checkpoint', () => {
     for (const build of compiled) {
-      if (!build.gates) continue;
-      for (const [checkpoint, gate] of Object.entries(build.gates)) {
-        expect(gate.pass, checkpoint).toBe(gate.failures.length === 0);
+      if (!build.measurements) continue;
+      for (const [checkpoint, gate] of Object.entries(build.measurements)) {
         // Level 12 has a dozen points; later steps have far more.
         expect(gate.tree?.nodes.length ?? 0, checkpoint).toBeGreaterThan(5);
-        // The guide shows the gear and gems the gate was measured against.
+        // The guide shows the gear and gems used for this snapshot.
         expect(gate.gear?.length ?? 0, checkpoint).toBeGreaterThan(5);
         for (const item of gate.gear ?? []) {
           expect(item.base.trim(), item.slot).not.toBe('');
@@ -530,9 +527,9 @@ describe('published build data', () => {
     }
   });
 
-  it('draws every gate tree as one connected constellation', () => {
+  it('draws every measured tree as one connected constellation', () => {
     for (const build of compiled) {
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         const nodes = gate.tree?.nodes ?? [];
         const edges = gate.tree?.edges ?? [];
         if (nodes.length < 2) continue;
@@ -698,7 +695,7 @@ describe('published build data', () => {
 
   it('caps gems the seed says must not be levelled', () => {
     for (const build of compiled) {
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         for (const group of gate.gems ?? []) {
           for (const gem of group.gems) {
             if (gem.maxLevel === undefined) continue;
@@ -709,13 +706,15 @@ describe('published build data', () => {
     }
   });
 
-  it('publishes a build as verified only when it passes everything', () => {
+  it('does not make measured performance a publication prerequisite', () => {
+    let lowDamage = 0;
     for (const build of compiled) {
       if (build.status !== 'verified') continue;
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
-        expect(gate.pass, `${build.status} ${checkpoint}`).toBe(true);
+      for (const measurement of Object.values(build.measurements ?? {})) {
+        if (measurement.level < 40 && measurement.metrics.dps < 1_000) lowDamage += 1;
       }
     }
+    expect(lowDamage).toBeGreaterThan(0);
   });
 });
 
@@ -727,7 +726,7 @@ describe('leveling tree derivation', () => {
       ) as {
         id: string;
         tree?: { endgame: number[]; checkpoints: Record<string, number[]> };
-        gates?: Record<
+        measurements?: Record<
           string,
           {
             tree?: { nodes: { id: number }[]; edges: [number, number][]; start?: number };
@@ -746,7 +745,7 @@ describe('leveling tree derivation', () => {
             true,
           );
         }
-        const reported = (build.gates?.[checkpoint]?.tree?.nodes ?? []).map((node) => node.id);
+        const reported = (build.measurements?.[checkpoint]?.tree?.nodes ?? []).map((node) => node.id);
         expect([...nodes].sort((a, b) => a - b), `${build.id}/${checkpoint}`).toEqual(
           reported.sort((a, b) => a - b),
         );
@@ -771,7 +770,7 @@ describe('leveling tree derivation', () => {
   it('pins every required jewel to a socket in the checkpoint tree', () => {
     for (const build of compiled) {
       for (const [checkpoint, nodes] of Object.entries(build.tree!.checkpoints)) {
-        const tree = (build.gates?.[checkpoint]?.tree ?? {}) as {
+        const tree = (build.measurements?.[checkpoint]?.tree ?? {}) as {
           nodes: { id: number }[];
           jewels?: { node: number; label: string; base: string }[];
         };
@@ -780,7 +779,7 @@ describe('leveling tree derivation', () => {
           expect(ids.has(jewel.node), `${build.id}/${checkpoint}: ${jewel.label}`).toBe(true);
           expect(jewel.base.trim(), `${build.id}/${checkpoint}: ${jewel.label}`).not.toBe('');
         }
-        const gearJewels = (build.gates?.[checkpoint] as { gear?: { slot: string }[] })?.gear ?? [];
+        const gearJewels = (build.measurements?.[checkpoint] as { gear?: { slot: string }[] })?.gear ?? [];
         expect(tree.jewels?.length ?? 0).toBe(
           gearJewels.filter((item) => item.slot.startsWith('Jewel')).length,
         );
@@ -792,7 +791,7 @@ describe('leveling tree derivation', () => {
   it('draws every checkpoint as a valid order from the class start', () => {
     for (const build of compiled) {
       for (const [checkpoint, nodes] of Object.entries(build.tree!.checkpoints)) {
-        const tree = build.gates?.[checkpoint]?.tree;
+        const tree = build.measurements?.[checkpoint]?.tree;
         expect(tree?.start, `${build.id}/${checkpoint} has no start node`).toBeDefined();
         const edges = new Map<number, number[]>();
         for (const [from, to] of tree!.edges) {
@@ -901,7 +900,7 @@ describe('labs and ascendancy points', () => {
       ) as {
         id: string;
         ascendancyOrder: { node: string; lab: number }[];
-        gates?: Record<string, { level: number }>;
+        measurements?: Record<string, { level: number }>;
       },
   );
   const checkpointConfig = parse(
@@ -916,7 +915,7 @@ describe('labs and ascendancy points', () => {
         expect(point.lab, `${build.id}/${point.node}`).toBeGreaterThanOrEqual(1);
         expect(point.lab, `${build.id}/${point.node}`).toBeLessThanOrEqual(4);
       }
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         const labs = checkpointConfig.checkpoints[checkpoint]?.labs ?? 0;
         const assumed = build.ascendancyOrder.filter((point) => point.lab <= labs).length;
         expect(assumed, `${build.id}/${checkpoint} at level ${gate.level}`).toBeLessThanOrEqual(
@@ -924,42 +923,6 @@ describe('labs and ascendancy points', () => {
         );
         // A level-28 character cannot have finished the level-33 normal lab.
         if (gate.level < 33) expect(labs, `${build.id}/${checkpoint}`).toBe(0);
-      }
-    }
-  });
-});
-
-describe('bounded repair', () => {
-  const compiled = BUILDS.map(
-    (entry) =>
-      JSON.parse(
-        readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
-      ) as {
-        id: string;
-        gates?: Record<
-          string,
-          {
-            repair?: {
-              added: number[];
-              removed: number[];
-              evals: number;
-              nodeDelta: number;
-              status: string;
-            };
-          }
-        >;
-      },
-  );
-
-  it('records a bounded, reproducible repair decision at every checkpoint', () => {
-    for (const build of compiled) {
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
-        expect(gate.repair, `${build.id}/${checkpoint}`).toBeDefined();
-        expect(gate.repair!.evals, `${build.id}/${checkpoint}`).toBeGreaterThan(0);
-        expect(gate.repair!.evals, `${build.id}/${checkpoint}`).toBeLessThanOrEqual(200);
-        expect(gate.repair!.nodeDelta, `${build.id}/${checkpoint}`).toBeGreaterThanOrEqual(0);
-        expect(gate.repair!.nodeDelta, `${build.id}/${checkpoint}`).toBeLessThanOrEqual(10);
-        expect(gate.repair!.status, `${build.id}/${checkpoint}`).toBe('within-bound');
       }
     }
   });
@@ -1033,8 +996,11 @@ describe('guide prose', () => {
         expect(section.factsHash, `${build.id}/${id}`).toBe(factsHash(build, section.facts));
         expect(section.factsHash.length, `${build.id}/${id}`).toBe(16);
       }
-      expect(['signed', 'auto-breadth']).toContain(build.guide!.summary.status);
+      expect(['signed', 'auto-breadth', 'stale']).toContain(build.guide!.summary.status);
       if (build.guide!.summary.status === 'signed') {
+        expect(build.guide!.summary.signed?.by, build.id).toBeTruthy();
+      }
+      if (build.guide!.summary.status === 'stale') {
         expect(build.guide!.summary.signed?.by, build.id).toBeTruthy();
       }
     }
@@ -1086,30 +1052,7 @@ describe('catalogue chips', () => {
       const labels = entry.chips?.map((chip) => chip.label) ?? [];
       expect(new Set(labels).size, entry.id).toBe(labels.length);
 
-      const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
-      ) as {
-        steps?: { sub: TestStep[] }[];
-        gates?: Record<
-          string,
-          { pass: boolean; metrics: { maxHit: number; ehp: number; chaosResist: number } }
-        >;
-      };
-      const gateForBand = (band: string) =>
-        build.gates?.[band] ??
-        build.gates?.[
-          stepsOf(build).find((step) => step.measure && step.band === band)?.id ?? ''
-        ];
-      const red = gateForBand('maps-red');
-      const pinnacle = gateForBand('pinnacle');
-      const measuredHc =
-        Boolean(red?.pass && pinnacle?.pass) &&
-        red!.metrics.maxHit >= 10000 &&
-        pinnacle!.metrics.maxHit >= 10000 &&
-        red!.metrics.ehp >= 25000 &&
-        pinnacle!.metrics.ehp >= 30000 &&
-        pinnacle!.metrics.chaosResist >= 75;
-      expect(labels.includes('Hardcore'), `${entry.id} Hardcore`).toBe(measuredHc);
+      expect(labels.includes('Hardcore'), `${entry.id} has no threshold-derived claim`).toBe(false);
       // A legacy high single-target number is carried, not proven: only a
       // signed REVIEWED/VERIFIED record may advertise a Boss killer.
       const opinion = entry.ratingSummary?.singleTarget;
@@ -1286,75 +1229,25 @@ describe('gem level caps', () => {
   });
 });
 
-describe('gate calibration', () => {
-  const calibration = JSON.parse(
-    readFileSync(resolve(root, 'src/generated/builds/calibration.json'), 'utf8'),
-  ) as {
-    gatesHash: string;
-    verified: boolean;
-    mustPass: { id: string; pass: boolean }[];
-    mustFail: {
-      id: string;
-      pass: boolean;
-      expectedFailures: string[];
-      causedByExpectedDefect: boolean;
-    }[];
-    uniqueProbe: { id: string; parsedMods: number; ablationDrop: number | null }[];
-  };
-  const gateConfig = parse(
-    readFileSync(resolve(root, 'scripts/builds/gates.yaml'), 'utf8'),
-  ) as {
-    calibrated: boolean;
-    resistanceFloor: number;
-    checkpoints: Record<string, unknown>;
-    profiles?: Record<string, unknown>;
-  };
-  const checkpointConfig = parse(
-    readFileSync(resolve(root, 'src/builds/config/checkpoints.yaml'), 'utf8'),
-  ) as Record<string, unknown>;
-
-  it('publishes a green report for the current thresholds', () => {
-    const hash = createHash('sha256')
-      .update(
-        JSON.stringify({
-          resistanceFloor: gateConfig.resistanceFloor,
-          checkpoints: gateConfig.checkpoints,
-          profiles: gateConfig.profiles ?? {},
-          checkpointConfig,
-        }),
-      )
-      .digest('hex')
-      .slice(0, 12);
-    expect(calibration.gatesHash).toBe(hash);
-    expect(calibration.verified).toBe(true);
-    expect(gateConfig.calibrated).toBe(true);
-  });
-
-  it('proves the gates in both directions', () => {
-    expect(calibration.mustPass.length).toBeGreaterThanOrEqual(10);
-    expect(calibration.mustFail.length).toBeGreaterThanOrEqual(10);
-    expect(calibration.mustPass.filter((entry) => !entry.pass)).toEqual([]);
-    expect(calibration.mustFail.filter((entry) => entry.pass)).toEqual([]);
-    for (const entry of calibration.mustFail) {
-      expect(entry.causedByExpectedDefect, entry.id).toBe(true);
-      expect(entry.expectedFailures.length, entry.id).toBeGreaterThan(0);
-    }
-  });
-
-  it('proves leave-one-out ablation resolves a real unique', () => {
-    expect(calibration.uniqueProbe.length).toBeGreaterThanOrEqual(1);
-    for (const entry of calibration.uniqueProbe) {
-      expect(entry.parsedMods, entry.id).toBeGreaterThan(0);
-      expect(entry.ablationDrop, entry.id).not.toBeNull();
-    }
-  });
-
-  it('marks every published build calibrated from that report', () => {
+describe('measured snapshots', () => {
+  it('stores measurements without performance verdicts or calibration metadata', () => {
     for (const entry of BUILDS) {
       const build = JSON.parse(
         readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
-      ) as { pipeline?: { calibrated: boolean } };
-      expect(build.pipeline?.calibrated, entry.id).toBe(true);
+      ) as {
+        measurements?: Record<string, Record<string, unknown>>;
+        gates?: unknown;
+        pipeline?: { calibrated?: unknown; patchHash?: string };
+      };
+      expect(build.gates, entry.id).toBeUndefined();
+      expect(build.pipeline?.calibrated, entry.id).toBeUndefined();
+      expect(build.pipeline?.patchHash, entry.id).toBeTruthy();
+      expect(Object.keys(build.measurements ?? {}).length, entry.id).toBeGreaterThan(0);
+      for (const [step, measurement] of Object.entries(build.measurements ?? {})) {
+        expect(measurement.pass, `${entry.id}/${step}`).toBeUndefined();
+        expect(measurement.thresholds, `${entry.id}/${step}`).toBeUndefined();
+        expect(measurement.failures, `${entry.id}/${step}`).toBeUndefined();
+      }
     }
   });
 });
@@ -1439,9 +1332,10 @@ describe('published PoB code', () => {
           ref: string;
           checkpoint: string;
           code: string;
+          codeHash: string;
           steps?: string[];
         };
-        gates?: Record<
+        measurements?: Record<
           string,
           {
             level: number;
@@ -1477,7 +1371,7 @@ describe('published PoB code', () => {
     )!;
     const item = (step: string, slot: string) =>
       (
-        build.gates![step].gear as {
+        build.measurements![step].gear as {
           slot: string;
           base?: string;
           mods?: string[];
@@ -1506,7 +1400,7 @@ describe('published PoB code', () => {
     }
   });
 
-  it('has one matching pobb.in link per build', () => {
+  it('keeps current local PoB codes and hides stale public paste links', () => {
     const links = JSON.parse(
       readFileSync(resolve(root, 'src/generated/builds/pob-links.json'), 'utf8'),
     ) as {
@@ -1514,10 +1408,15 @@ describe('published PoB code', () => {
     };
     for (const build of compiled) {
       const link = links.links[build.id];
-      expect(link, `${build.id} has no pobb.in link`).toBeDefined();
-      expect(link.url, build.id).toBe(`https://pobb.in/${link.id}`);
-      const hash = createHash('sha256').update(build.pob!.code).digest('hex').slice(0, 16);
-      expect(link.codeHash, `${build.id} paste is stale`).toBe(hash);
+      const currentHash = createHash('sha256').update(build.pob!.code).digest('hex');
+      expect(build.pob!.codeHash, `${build.id} local code hash`).toBe(currentHash);
+      if (link) expect(link.url, build.id).toBe(`https://pobb.in/${link.id}`);
+      const currentLink = getPobLink(build.id, currentHash);
+      if (link?.codeHash === currentHash.slice(0, 16)) {
+        expect(currentLink, build.id).toEqual(link);
+      } else {
+        expect(currentLink, `${build.id} stale paste must not appear current`).toBeUndefined();
+      }
     }
   });
 
@@ -1532,7 +1431,7 @@ describe('published PoB code', () => {
 
   it('decodes the full code to every measured step and opens on maps-red', () => {
     for (const build of compiled) {
-      const gate = build.gates?.[build.pob!.checkpoint];
+      const gate = build.measurements?.[build.pob!.checkpoint];
       expect(gate, `${build.id} has no maps-red gate`).toBeDefined();
       const xml = decode(build.pob!.code);
       const label = build.id;

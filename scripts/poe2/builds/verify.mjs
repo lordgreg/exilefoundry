@@ -9,9 +9,9 @@ import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateAscendancyAwardOrder, validateProgression } from '../tree/progression.mjs';
 import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
-import { evaluatePoe2Gates } from './gates.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
+import { treeAllocationDelta } from '../../../src/core/builds/tree-route.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -62,9 +62,39 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
   return result;
 }
 
-// PoB2's source-derived player-progress estimate is not evidence that the game
-// awarded the points needed by a checkpoint. Do not let passing measurements
-// or gates silently turn that unknown into production eligibility.
+function ordinaryAllocationTopology(treeSource, className) {
+  const entries = Object.entries(treeSource.nodes)
+    .filter(([, node]) => !node.ascendancyName)
+    .map(([id, node]) => [Number(id), node]);
+  const ids = new Set(entries.map(([id]) => id));
+  const nodes = entries.map(([id, node]) => ({
+    id,
+    name: node.name ?? '',
+    x: 0,
+    y: 0,
+    notable: node.notable === true,
+    keystone: false,
+  }));
+  const edges = [];
+  const seenEdges = new Set();
+  for (const [id, node] of entries) {
+    for (const connection of node.connections ?? []) {
+      const other = Number(connection.id);
+      if (!ids.has(other) || id === other) continue;
+      const key = `${Math.min(id, other)}:${Math.max(id, other)}`;
+      if (seenEdges.has(key)) continue;
+      seenEdges.add(key);
+      edges.push([id, other]);
+    }
+  }
+  const start = entries.find(([, node]) => node.classesStart?.includes(className))?.[0];
+  if (start === undefined) throw new Error(`No passive-tree start node for ${className}`);
+  return { nodes, edges, start };
+}
+
+// Check independently verifiable point-budget correctness. Unknown trial
+// acquisition timing remains an explicit player-facing condition, not a
+// performance or publication blocker.
 export function productionLegalityBlockers(checkpoints, seed = null) {
   const blockers = [];
   const hasAscendancyPoints = checkpoints.some((checkpoint) =>
@@ -86,14 +116,6 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
         blockers.push(`${checkpoint.id}: weapon-set passive-point legality is not established`);
       }
     }
-    if ((accounting?.counts?.secondaryAscendancy ?? 0) > 0 &&
-        accounting?.secondaryAscendancyTrialAwards !== 'established') {
-      blockers.push(`${checkpoint.id}: secondary ascendancy trial award timing is not established`);
-    }
-    if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
-        accounting?.ascendancyTrialAwards !== 'established') {
-      blockers.push(`${checkpoint.id}: ascendancy trial award timing is not established`);
-    }
     if ([
       accounting?.modifiers?.extraPoints,
       accounting?.modifiers?.extraWeaponSetPoints,
@@ -107,26 +129,64 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
 }
 
 export function validateMeasuredSkillSupports({ file, step, seed, gemRequirements }) {
-  const expectedSupports = seed.skills.flatMap(({ supports }) => supports).sort();
+  const expectedSupports = (step.expectedSupports ??
+    seed.skills.flatMap(({ supports }) => supports)).sort();
   const measuredSupports = gemRequirements.filter(({ support }) => support).map(({ name }) => name).sort();
   if (stable(measuredSupports) !== stable(expectedSupports)) {
     throw new Error(`${file}/${step.id}: measured support gems do not match the authored skills`);
   }
+  const supportedSkills = new Map(
+    seed.skills.flatMap((skill) => skill.supports.map((support) => [support, skill.name])),
+  );
   for (const skill of seed.skills) {
     if (!gemRequirements.some(({ name, support }) => name === skill.name && support === false)) {
       throw new Error(`${file}/${step.id}: authored skill "${skill.name}" was not measured as an active gem`);
     }
-    for (const supportName of skill.supports) {
-      const support = gemRequirements.find(({ name, support: isSupport }) =>
-        name === supportName && isSupport === true);
-      if (!support) {
-        throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
-      }
-      if (!support.compatibleSkills?.includes(skill.name)) {
-        throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skill.name}"`);
-      }
+  }
+  for (const supportName of expectedSupports) {
+    const skillName = supportedSkills.get(supportName);
+    if (!skillName) {
+      throw new Error(`${file}/${step.id}: support "${supportName}" is not declared for an authored skill`);
+    }
+    const support = gemRequirements.find(({ name, support: isSupport }) =>
+      name === supportName && isSupport === true);
+    if (!support) {
+      throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
+    }
+    if (!support.compatibleSkills?.includes(skillName)) {
+      throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skillName}"`);
     }
   }
+}
+
+export function validateMeasuredCharacterRequirements({
+  file = 'PoE 2 build',
+  step,
+  level,
+  metrics,
+  gemRequirements = [],
+  equipmentRequirements = [],
+}) {
+  const check = ({ name, str = 0, dex = 0, int = 0, requiredLevel = 0, level: itemLevel = 0 }) => {
+    if (requiredLevel > level || itemLevel > level) {
+      const required = Math.max(requiredLevel, itemLevel);
+      throw new Error(
+        `${file}/${step.id}: ${name} requires character level ${required}; character is level ${level}`,
+      );
+    }
+    for (const [attribute, required, actual] of [
+      ['strength', str, metrics.strength],
+      ['dexterity', dex, metrics.dexterity],
+      ['intelligence', int, metrics.intelligence],
+    ]) {
+      if (required > actual) {
+        throw new Error(
+          `${file}/${step.id}: ${name} requires ${required} ${attribute}; character has ${actual}`,
+        );
+      }
+    }
+  };
+  for (const requirement of [...gemRequirements, ...equipmentRequirements]) check(requirement);
 }
 
 export async function verifyPoe2Seeds({
@@ -183,13 +243,11 @@ export async function verifyPoe2Seeds({
       throw new Error(`${file}: checkpoint inputs must cover every authored step exactly once in authored order`);
     }
     const checkpoints = [];
+    const allocationTopology = ordinaryAllocationTopology(tree.source, seed.class);
+    let previousOrdinaryNodeIds = [];
     for (const [index, step] of seed.progression.entries()) {
-      if ((!draftsOnly && (!Array.isArray(step.gates) || !step.gates.length)) ||
-          (draftsOnly && (step.gates?.length ?? 0) > 0) ||
-          !Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
-        throw new Error(draftsOnly
-          ? `${file}/${step.id}: draft measurement requires no authored gates and complete allocation expectations`
-          : `${file}/${step.id}: publication requires authored gates and allocation expectations`);
+      if (!Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
+        throw new Error(`${file}/${step.id}: measurement requires complete allocation expectations`);
       }
       if (!Number.isInteger(step.order) || step.order < 1 ||
           (index > 0 && step.order <= seed.progression[index - 1].order)) {
@@ -203,19 +261,21 @@ export async function verifyPoe2Seeds({
       if (!matchesAuthoredIdentity(result, seed)) {
         throw new Error(`${file}/${step.id}: PoB2 code class, ascendancy, or tree mismatch`);
       }
-      const gates = draftsOnly
-        ? { passed: false, checks: [] }
-        : evaluatePoe2Gates(result.metrics, step.gates);
       const gemNames = result.gemRequirements?.map(({ name }) => name).sort();
       const equipmentNames = result.equipmentRequirements?.map(({ name }) => name).sort();
-      if (!draftsOnly && !gates.passed) {
-        throw new Error(`${file}/${step.id}: gate verification failed`);
-      }
       if (Array.isArray(step.expectedGemNames) &&
           stable(gemNames) !== stable([...step.expectedGemNames].sort())) {
         throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
       }
       validateMeasuredSkillSupports({ file, step, seed, gemRequirements: result.gemRequirements ?? [] });
+      validateMeasuredCharacterRequirements({
+        file,
+        step,
+        level: result.level,
+        metrics: result.metrics,
+        gemRequirements: result.gemRequirements ?? [],
+        equipmentRequirements: result.equipmentRequirements ?? [],
+      });
       if (Array.isArray(step.expectedEquipmentNames) &&
           stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) {
         throw new Error(`${file}/${step.id}: measured equipment names do not match the authored expectations`);
@@ -224,15 +284,31 @@ export async function verifyPoe2Seeds({
           stable(result.weaponSetAssignments) !== stable(step.expectedWeaponSetAssignments)) {
         throw new Error(`${file}/${step.id}: measured passive-tree allocation does not match the authored expectations`);
       }
+      const ordinaryNodeIds = result.allocatedNodeIds
+        .filter((id) => !tree.source.nodes[String(id)]?.ascendancyName)
+        .sort((a, b) => a - b);
+      let allocationDelta;
+      try {
+        allocationDelta = treeAllocationDelta({
+          ...allocationTopology,
+          previous: previousOrdinaryNodeIds,
+          current: ordinaryNodeIds,
+        });
+      } catch (error) {
+        throw new Error(
+          `${file}/checkpoint ${step.id}: ordinary allocation tree is not connected: ${error.message}`,
+        );
+      }
       checkpoints.push({
-        id: step.id, passed: !draftsOnly, pobCode: authored.pobCode,
-        ...(draftsOnly ? { draftMeasured: true } : {}),
+        id: step.id, pobCode: authored.pobCode,
         allocatedNodeIds: result.allocatedNodeIds,
+        allocationDelta,
         weaponSetAssignments: result.weaponSetAssignments,
         pointAccounting: createPointAccounting(result),
-        measurements: result.metrics, gateChecks: draftsOnly ? [] : gates.checks,
+        measurements: result.metrics,
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });
+      previousOrdinaryNodeIds = ordinaryNodeIds;
     }
     validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
     if (!draftsOnly) {
@@ -251,7 +327,7 @@ export async function verifyPoe2Seeds({
     };
     const oracleSha256 = sha256(stable(oracleFacts));
     const report = {
-      ...oracleFacts, status: draftsOnly ? 'draft' : 'pass', oracleSha256,
+      ...oracleFacts, status: draftsOnly ? 'draft' : 'measured', oracleSha256,
       review: null,
       ratings: [],
     };
@@ -264,7 +340,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const draftsOnly = process.argv.includes('--drafts');
   verifyPoe2Seeds({ draftsOnly }).then(() => console.log(
     draftsOnly
-      ? 'PoE 2 draft checkpoint measurements complete; no gates were evaluated.'
+      ? 'PoE 2 draft checkpoint measurements complete.'
       : 'PoE 2 checkpoint verification complete.',
   ))
     .catch((error) => { console.error(error.message); process.exitCode = 1; });

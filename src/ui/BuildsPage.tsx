@@ -76,13 +76,11 @@ function cardModel(build: BuildIndexEntry): CatalogueCardModel {
         label: 'red maps',
         value: red ? `${dps(red.dps)} DPS` : 'not measured',
         compactValue: red ? dps(red.dps) : '—',
-        passed: red?.pass,
       },
       {
         label: 'pinnacle',
         value: pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured',
         compactValue: pinnacle ? dps(pinnacle.dps) : '—',
-        passed: pinnacle?.pass,
       },
     ],
   };

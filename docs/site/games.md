@@ -6,8 +6,8 @@ ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work i
 
 | Game | Loot filters | Verified build guides |
 |---|---|---|
-| **Path of Exile 1** | Live | Live (pinned PoB oracle + calibrated gates) |
-| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Gated on [PoB2 feasibility check](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) and a dedicated PoE 2 verification pipeline |
+| **Path of Exile 1** | Live | Live (pinned PoB oracle measurements and technical validation) |
+| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Dedicated pinned PoB2 measurement and technical-validation pipeline; Spark Chronomancer remains an isolated draft |
 
 No dates or unimplemented features are promised for Path of Exile 2 verified guides.
 
@@ -41,16 +41,16 @@ Path of Exile 2 filter readiness is tracked in [`docs/poe2/readiness.md`](https:
 
 This pairing is a validation reference for beta work rather than proven release equivalence (`releaseEquivalenceProven: false`). Any beta surface that emits an assumed capability must state clearly that it is assumed rather than verified.
 
-## Path of Exile 2 guide gate
+## Path of Exile 2 guide validation
 
 Per the multi-game architecture decision in [Architecture plan](./plan.html) and [Build guides plan](./plan-builds.html), a Path of Exile 2 guide can only be published as verified when:
 
 - A pinned Path of Building 2 verifier exists and reproduces measurements within documented tolerances.
 - Current PoE 2 patch facts are hashed and committed.
-- Calibrated PoE 2 gates pass at every measured checkpoint.
+- Technical correctness is checked for each measured checkpoint, including code identity, tree connectivity, point accounting, requirements and supported mechanics.
 - The published PoE 2 build code round-trips through the verifier with matching configuration.
 
-The [PoB2 feasibility spike](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) recorded a bounded feasibility GO for offline fixtures but a **production NO-GO** for publishing PoE 2 player guides from that evidence. A PoE 2 NO-GO blocks verified Path of Exile 2 guides only: PoE 1 guides and PoE 2 filter work are unaffected. Path of Exile 1 data, thresholds, or measurements are never substituted for Path of Exile 2.
+Measurements inform guide improvements; no performance floor or calibration verdict determines progression or catalogue eligibility. Drafts remain isolated until reviewed and explicitly authorized for promotion. Path of Exile 1 data or measurements are never substituted for Path of Exile 2.
 
 ## Further reading
 
