@@ -29,13 +29,13 @@
             "recommended": 10,
             "confidence": "medium",
             "status": "VERIFIED",
-            "rationale": "Committed gates support the current tankiness rating at the reviewed snapshot.",
+            "rationale": "Committed measurements support the current tankiness rating at the reviewed snapshot.",
             "evidence": [
               {
                 "type": "Repository-derived",
                 "status": "VERIFIED",
                 "confidence": "high",
-                "source": "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics"
+                "source": "src/generated/builds/arc-elementalist.json step measurement"
               }
             ]
           },
@@ -50,7 +50,7 @@
                 "type": "Repository-derived",
                 "status": "VERIFIED",
                 "confidence": "high",
-                "source": "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics.dps"
+                "source": "src/generated/builds/arc-elementalist.json step measurement DPS"
               }
             ]
           },
@@ -112,13 +112,13 @@
             "recommended": 10,
             "confidence": "medium",
             "status": "VERIFIED",
-            "rationale": "Committed gates support the retained tankiness rating at the reviewed snapshot.",
+            "rationale": "Committed measurements support the retained tankiness rating at the reviewed snapshot.",
             "evidence": [
               {
                 "type": "Repository-derived",
                 "status": "VERIFIED",
                 "confidence": "high",
-                "source": "src/generated/builds/crushing-fist-gladiator.json gates.endgame-pinnacle.metrics"
+                "source": "src/generated/builds/crushing-fist-gladiator.json step measurement"
               }
             ]
           },
@@ -187,7 +187,6 @@
     ]
   },
   "regression": null,
-  "overallVerdict": "PASS_WITH_FINDINGS",
   "findings": [
     {
       "id": "CATALOGUE-001",
@@ -206,8 +205,7 @@
       ],
       "playerImpact": "Players cannot compare campaign smoothness across builds.",
       "recommendation": "Add a scoped campaign playtest log before publishing a campaign dimension.",
-      "confidence": "high",
-      "blocksPublication": false
+      "confidence": "high"
     }
   ],
   "limitations": [
