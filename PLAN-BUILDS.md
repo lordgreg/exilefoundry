@@ -42,7 +42,24 @@ Historical context only; the binding cross-game v3 policy above and post-consoli
 
 ## Post-consolidation execution (2026-12-05)
 
-The three-window schedule is retired: #268, #269, #270 and #271 are merged. Follow the current issue-by-issue priorities and evidence in [docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical overnight plan. The integrated baseline does not authorize production publication or close outstanding issues. #67/#69/#267 and Spark owner review (#74) remain the build priorities; #272/#273 are P1 renderer follow-ups; #259 remains an isolated candidate pending client/UX evidence; #112/#122 retain local-only artwork safeguards and unresolved sourcing. #229 and #258 remain deferred until Spark reference acceptance. Preserve the approved catalogue below/in PLAN-BUILDS.md, and the v3 contract above. Use the live Project and AGENTS.md status policy.
+Delivery mechanics are fixed by the
+[permanent delivery policy (#282)](./AGENTS.md#permanent-delivery-policy-282-2026-12-05):
+`develop` is the integration and DEV branch, `master` is the production
+baseline, and only an owner-authorized `v*` tag on validated `master` ancestry
+deploys production.
+
+The three-window schedule is retired: #268, #269, #270 and #271 are merged.
+Follow the current issue-by-issue priorities and evidence in
+[docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical
+overnight plan, and the approved order in
+[PLAN.md §8](./PLAN.md#remaining-delivery-order-282). The integrated baseline
+does not authorize production publication or close outstanding issues.
+#67/#69/#267 and Spark owner review (#74) remain the build priorities; #272/#273
+are P1 renderer follow-ups; #259 remains an isolated candidate pending
+client/UX evidence; #112/#122 retain local-only artwork safeguards and
+unresolved sourcing. #229 and #258 remain deferred until Spark reference
+acceptance. Preserve the approved catalogue below, and the v3 contract above.
+Use the live Project and AGENTS.md status policy.
 
 
 
@@ -550,7 +567,7 @@ counts actual PoB evaluations, so the S1 budget (8 builds × 5 checkpoints × 20
 is the worst case and the recorded number explains any run that hit it.
 
 **Commit discipline** — `verifiedAt` and gate values are written only when a
-value moves (D22), through a rolling PR, exactly like `chore/economy`.
+value moves (D22), through a rolling PR, exactly like `automation/refresh-economy`.
 
 **Leveling checkpoints** — derived by reverse-topological pruning of `endgame`
 (drop a node once nothing depends on it) until the allocated count equals the
@@ -768,7 +785,10 @@ carries a gate summary, and `steps` now means the guide tree everywhere.
 The site is **ExileFoundry** at `https://exilefoundry.app/` with `base: '/'`.
 D11 and D13 recorded the earlier in-place rename; the repository,
 `package.json`, all page titles, workflows and docs now carry ExileFoundry (see
-[docs/REBRANDING.md](./docs/REBRANDING.md)). One Pages deploy.
+[docs/REBRANDING.md](./docs/REBRANDING.md)). One production surface: GitHub
+Pages, published only from an owner-authorized `v*` tag. Integrated work is
+reviewed on `https://dev.exilefoundry.app` (Cloudflare Pages, `develop`) first;
+see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
 - `builds.html` — the catalogue: verified builds with the per-step pass/fail
   strip, red-map and pinnacle damage, and links to the guide and its filter. It

@@ -1,5 +1,171 @@
 # AGENTS.md
 
+## Permanent delivery policy (#282, 2026-12-05)
+
+Owner-approved and binding for every agent and development window. It
+supersedes every conflicting delivery, PR evidence, review-loop, environment
+and release instruction in earlier sections, historical plans and
+[docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md); those sections stay as
+historical evidence. Technical correctness, licensing, pinned-patch and
+publication-authorization rules below are unaffected.
+
+### Autonomous execution
+
+- Orchestration is mandatory when the work splits into real parts: explicit
+  file ownership and dependency order, never two writers in one worktree, and
+  one responsible integrator who assembles the parts, runs the verification and
+  owns the PR.
+- No model prescriptions. Use the assigned models and do not add model,
+  provider or fallback policy unless the owner asks for one.
+- No intermediate confirmation for ordinary implementation decisions. Decide,
+  implement and report; stop only for a material scope or architecture change,
+  a destructive or irreversible action, or missing access.
+- Reuse existing components, adapters, scripts, schemas, workflows and
+  validators before adding new ones.
+- One focused independent review only where a review is actually required. No
+  repeated review loops, and no new approval gate that blocks shipping.
+- Fix critical defects in the current PR. Track noncritical improvements as
+  focused follow-up issues instead of growing the PR.
+- Ship usable features and bug fixes; treat speculative infrastructure as
+  lower priority than working product surface.
+- Agents own worktree setup, dependency installation, app startup, fixture
+  generation, browser execution, automated tests, screenshots, CI monitoring
+  and troubleshooting. Never require the owner to locate an OpenCode worktree,
+  run `npm`, start a dev server or download a screenshot archive. The owner's
+  part is reviewing the PR in GitHub and testing the merged result on
+  `https://dev.exilefoundry.app`.
+
+### Mandatory visual evidence for visual and design changes
+
+1. Capture the existing implementation **before** modifying it.
+2. Capture the completed implementation at the **final tested revision**.
+3. Use comparable data, states, themes and viewports on both sides.
+4. Include desktop **and** mobile.
+5. Embed the before/after images directly in the GitHub PR description.
+6. Verify that they render in GitHub, not only in a local viewer.
+7. Add a concise caption stating what changed.
+8. State the exact tested commit SHA and the hosted DEV acceptance URL.
+
+Use durable GitHub-accessible references (images uploaded to the PR, or
+committed files served from the repository). Local paths, session temp files
+and expiring CI artifact URLs are not primary evidence. No credentials, private
+data or unauthorized artwork in screenshots. Keep evidence out of production
+bundles.
+
+### Every PR
+
+- Related issue references (`Refs #123`; closing keywords only once closure is
+  authorized).
+- A concise implementation summary.
+- Expected user-visible changes.
+- Before/after images for visual changes.
+- Test and CI results — the `Required validation` job plus any specialist
+  check, with the run link.
+- Known noncritical follow-ups.
+- Concrete remaining blockers.
+- Exact hosted DEV acceptance steps to run after merge.
+
+[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) documents the environments and
+release mechanics; the PR body follows
+[.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md).
+
+### Branch, environment and release flow
+
+```
+feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.app
+                          │                       │ owner acceptance
+                          ▼                       ▼
+                   (no production)   authorized promotion PR ──▶ master
+                                                                     │
+                                                owner-authorized v* tag
+                                                                     ▼
+                                   release.yml ──▶ deploy.yml (reusable workflow)
+                                                                     │
+                                                                     ▼
+                                       GitHub Release + production GitHub Pages
+```
+
+- Feature branches target `develop`; the owner merges the green PR.
+- `develop` deploys automatically to Cloudflare DEV.
+- **Merging to `master` must not deploy production.** Production deploy and the
+  GitHub Release are triggered only by an owner-authorized `v*` tag on
+  validated `master` ancestry.
+- No automatic PR preview deployments, and no second hosting environment or
+  worker.
+- The required PR check is the stable `CI` workflow job named
+  `Required validation`, which depends on the `Core validation` job that runs the
+  test suite, typecheck, build and generated-data check. The owner adds it once
+  as a required status check on `develop` and `master`, with the strict
+  latest-base policy on `develop`.
+
+### CI inventory (final design)
+
+One required workflow, `ci.yml`, runs on every pull request. Its `Core validation`
+job runs unit tests, the standalone compatibility typecheck (no duplicate `tsc`
+pass), cross-game compatibility, the application build and generated-data
+integrity. `Required validation` is the stable required status check that
+depends on it; rename either only together with the ruleset.
+
+Specialist checks are reusable workflows invoked on matching path changes:
+
+| Workflow | Scope |
+|---|---|
+| `validate-builds.yml` | PoE 1 build compilation and verification chain |
+| `validate-poe2-builds.yml` | PoE 2 build compilation and verification chain |
+| `validate-skill.yml` | Skill and guide authoring changes |
+| `validate-assets.yml` | Asset registry, licensing and provenance changes |
+
+They also run comprehensively for promotion PRs targeting `master`. Unknown or
+shared changes fall back conservatively to running the specialist checks rather
+than skipping them. `validate-meta.yml` is consolidated into `ci.yml`, which
+already ran the same tests and build; the behaviour-audit artifact is retained
+from `ci.yml` when relevant. Historical references to `validate-meta.yml` are
+superseded, not evidence of a current workflow.
+
+### Scheduled automation and activation
+
+| Workflow | Schedule (UTC) | Branch | Owned branch |
+|---|---|---|---|
+| `refresh-assets.yml` | 02:17 | `develop` | `automation/refresh-assets` |
+| `refresh-economy.yml` | 04:23 | `develop` | `automation/refresh-economy` |
+| `refresh-feedback.yml` | 05:37 | `develop` | `automation/refresh-feedback` |
+
+- Every refresh has `workflow_dispatch`, targets `develop` explicitly and owns
+  exactly one automation branch and PR.
+- `refresh-economy.yml` covers both games independently (PoE 1 and PoE 2 tiers
+  in separate snapshots). There is no separate PoE 2 economy workflow.
+- Each run updates against the latest `develop`, has no auto-merge, keeps the
+  last known good data on failure and produces no timestamp-only churn.
+- The nightly/weekly validation schedules and the monthly meta reminder stay.
+- A `GITHUB_TOKEN` push does not trigger workflows, so each refresh job
+  dispatches `ci.yml` on its own head branch with the least-privilege
+  `actions:write` permission. A stricter GitHub App setup is optional if the
+  owner wants it later.
+- **Initial activation:** scheduled workflows only run once their definitions
+  are on the repository default branch. They explicitly check out `develop`, so
+  the owner must merge or promote the workflow definitions before the cron
+  fires.
+
+### Remaining delivery order
+
+`#282` delivers this policy and infrastructure only; it does not implement the
+feature tickets below. The approved order is recorded in
+[PLAN.md](./PLAN.md#remaining-delivery-order-282) and summarised here:
+
+- **Phase 0 — #282:** CI/CD, environments and delivery policy (this work).
+- **Window 1 — #275, #272, #273, #281, #279, #135, #112, #122:** assets and
+  guide experience.
+- **Window 2 — #280** (including **#278**), then **#259**: filter website
+  optimisation.
+- **Window 3 — #69, #67, #267, #74:** game data, essential correctness and the
+  Spark reference guide.
+- **After owner acceptance of Spark — #229, #258:** existing PoE 1 guide
+  migration, then approved PoE 2 catalogue expansion.
+
+Preserve the Build Generation v3 policy, the approved catalogue candidates, the
+pinned patches (PoE 2 0.5.0 / PoB2 v0.23.1), the licensing restrictions and the
+rule that publication requires explicit owner authorization.
+
 ## Build Generation v3 — binding policy (2026-12-05)
 
 Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflicting GATE, calibrated floor, gate grade, GO/FIX/STOP review and publication requirement in earlier sections and historical plans.
@@ -68,6 +234,10 @@ valid `.filter` without using a guide.
 
 - Filters are generated client-side; no account or runtime network calls.
 - Static site on GitHub Pages at `https://exilefoundry.app/` (base `/`).
+- Integration and acceptance happen on `develop` / `https://dev.exilefoundry.app`
+  (Cloudflare Pages); production is published only from an owner-authorized
+  `v*` tag. See the
+  [permanent delivery policy](#permanent-delivery-policy-282-2026-12-05).
 - Positioning, non-goals and the "why" behind every constraint live in
   [PLAN.md](./PLAN.md). Do not re-litigate recorded decisions.
 
@@ -160,7 +330,8 @@ holder's name instead of silently overwriting its output. A pooled run holds the
 lock once for all its children; a lock left by a killed run is taken over.
 
 `validate-builds.yml` runs the offline chain in CI; `builds:build` is also chained into
-`npm test` and `npm run build`, so committed build JSON can never go stale.
+`npm test` and `npm run build`, so committed build JSON can never go stale. The same
+command runs inside the `Core validation` job of the required `CI` workflow and for promotion PRs.
 
 `npm test` and `npm run build` both run `presets:build` first, so the compiled
 presets are always fresh before tests or a build.
@@ -240,30 +411,60 @@ scripts/       YAML compiler and data extractors
   `tests.html`. Regenerate the golden with `AUDIT_WRITE=1 npm test`.
 - Ascendancy registry (`ascendancies.expected.ts`) pins the ladder list; the
   YAML must match it exactly.
-- CI runs `npm test` before every deploy (`.github/workflows/deploy.yml`).
+- CI runs the `Core validation` job in `.github/workflows/ci.yml` on every pull
+  request and exposes `Required validation` as the required check; specialist
+  `validate-*.yml` checks run on path changes and comprehensively for promotion
+  PRs.
 
 ## Release workflow
 
-1. Bump `package.json` version.
-2. Add the release to **both** `src/changelog.ts` and `CHANGELOG.md`.
-3. Run `builds:patch-facts` and `builds:verify`, then review the resulting
+Branch and environment behaviour is fixed by the
+[permanent delivery policy](#permanent-delivery-policy-282-2026-12-05): `develop`
+is the integration and DEV branch, and `master` is the production baseline. A
+tag, never a push, produces a release.
+
+1. Merge the feature PR into `develop` and accept the change on
+   `https://dev.exilefoundry.app`.
+2. Open an authorized promotion PR from `develop` to `master`. The specialist
+   checks run comprehensively for that PR.
+3. Bump `package.json` version.
+4. Add the release to **both** `src/changelog.ts` and `CHANGELOG.md`.
+5. Run `builds:patch-facts` and `builds:verify`, then review the resulting
    measurements and technical validation. Public paste creation is a separate,
    explicitly authorized release action; the site hides a paste whose recorded
    code hash no longer matches the current local code. Re-sign guide sections
    only after reviewing changed declared facts.
-4. Commit, tag `v<version>`, then push the commit **and the tag**
-   (`git push origin master --follow-tags`). An unpushed tag is invisible to
-   GitHub.
-5. The release workflow (`.github/workflows/release.yml`) creates the GitHub
-   Release from the matching `CHANGELOG.md` section when the tag is pushed.
-6. The deploy workflow runs `npm test` + `npm run build` and publishes to Pages.
+6. After the promotion PR is merged, the owner creates and pushes an annotated
+   tag `v<version>` on the validated `master` commit
+   (`git push origin v<version>`). An unpushed tag is invisible to GitHub.
+7. `.github/workflows/release.yml` validates the tag, the version in
+   `package.json` and the commit's `master` ancestry, then calls the reusable
+   `.github/workflows/deploy.yml`, which re-runs `npm test` + `npm run build`
+   with `DEPLOY_ENV=production` and publishes to GitHub Pages; the GitHub
+   Release is created from the matching `CHANGELOG.md` section once the deploy
+   succeeds.
+
+Owner-only authorization is enforced by the `v*` tag ruleset described in
+[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md#owner-side-setup-one-time); optionally,
+a required reviewer on the `github-pages` environment gates the deploy itself.
+
+There is no manual-dispatch production bypass: a plain `master` push, a branch
+push or a local build never deploys production.
 
 Related workflows:
 
-- `economy.yml` — daily cron refreshes tiers, regenerates the golden filters
-  when tiers move, and opens a PR if anything changed.
-- `validate-meta.yml` — runs `npm test` on PRs touching presets/meta.
+- `ci.yml` — the single required workflow on every PR (`Core validation` core
+  job, `Required validation` required check).
+- `validate-builds.yml`, `validate-poe2-builds.yml`, `validate-skill.yml`,
+  `validate-assets.yml` — specialist reusable checks.
+- `refresh-assets.yml` — 02:17 UTC, `automation/refresh-assets`.
+- `refresh-economy.yml` — 04:23 UTC, `automation/refresh-economy` (refreshes
+  both games' tiers independently and regenerates the golden filters when tiers
+  move).
+- `refresh-feedback.yml` — 05:37 UTC, `automation/refresh-feedback`.
 - `meta-reminder.yml` — monthly issue to remind about a snapshot refresh.
+
+`validate-meta.yml` is superseded: its test/build work is covered by `ci.yml`.
 
 ## Where to look
 
@@ -282,11 +483,14 @@ Related workflows:
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
 | Behaviour audit page / report | `src/core/audit/`, `src/ui/TestsPage.tsx` |
-| Visitor feedback (GitHub reactions, baked counts) | `scripts/feedback/refresh.mjs`, `.github/workflows/feedback.yml`, `src/core/feedback.ts` |
+| Visitor feedback (GitHub reactions, baked counts) | `scripts/feedback/refresh.mjs`, `.github/workflows/refresh-feedback.yml`, `src/core/feedback.ts` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | Wizard / UI / URL state / shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`, `TreeThumbnail.tsx`) |
 | Folder writing / download | `src/sync/` |
 | Add a league snapshot | `npm run meta:add`, `src/presets/leagues/` |
+| CI, environments and release mechanics | `docs/DEPLOYMENT.md`, [permanent delivery policy](#permanent-delivery-policy-282-2026-12-05) |
+| PR body and required evidence | `.github/PULL_REQUEST_TEMPLATE.md` |
+| Remaining delivery order | [PLAN.md](./PLAN.md#remaining-delivery-order-282) |
 
 ## Legal
 

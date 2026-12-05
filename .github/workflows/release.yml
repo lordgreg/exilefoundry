@@ -1,16 +1,82 @@
 name: Release
 
+# Production publish path. An owner-authorized v* tag on validated master
+# history is the only trigger. The job order is release notes after deployment:
+# a failed validation or deployment must not create a GitHub release.
+#
+# There is deliberately no workflow_dispatch trigger, so production cannot be
+# bypassed from an arbitrary branch or commit.
+
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-pages
+  cancel-in-progress: false
 
 jobs:
+  authorize:
+    name: Authorize release tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Verify version, changelog and master ancestry
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          package_version="$(node -p "require('./package.json').version")"
+
+          if [ "$package_version" != "$version" ]; then
+            echo "::error::Tag $tag does not match package.json version $package_version"
+            exit 1
+          fi
+          if [[ "$version" == *-* ]]; then
+            echo "::error::Pre-release tag $tag cannot publish production"
+            exit 1
+          fi
+
+          git fetch --no-tags origin master
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::Tag $tag must point at a commit on master history"
+            exit 1
+          fi
+
+          notes="$(mktemp)"
+          awk -v ver="$version" '
+            index($0, "## " ver " ") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "$notes"
+          if [ ! -s "$notes" ]; then
+            echo "::error::No CHANGELOG.md section found for $version"
+            exit 1
+          fi
+          echo "Tag $tag is an authorized release of master commit $GITHUB_SHA."
+
+  deploy:
+    name: Deploy production
+    needs: authorize
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
   release:
+    name: Create GitHub release
+    needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - name: Create GitHub release from CHANGELOG.md

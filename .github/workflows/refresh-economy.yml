@@ -1,0 +1,253 @@
+name: Refresh economy
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "PoE 2 poe.ninja league id (overrides vars.POE2_LEAGUE)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+# Refresh and propose are deliberately not cancelled mid-run: a half-written
+# snapshot must never replace the last-known-good files.
+concurrency:
+  group: refresh-economy
+  cancel-in-progress: false
+
+jobs:
+  # PoE 1 and PoE 2 refresh independently: one game failing must not block the
+  # other from proposing an already validated snapshot.
+  poe1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.detect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # ETags and last bodies per endpoint; an unchanged endpoint answers 304.
+      - uses: actions/cache@v5
+        with:
+          path: .cache/economy
+          key: economy-cache-${{ github.run_id }}
+          restore-keys: |
+            economy-cache-
+      - run: npm ci
+      # The refresh script writes only when the snapshot actually changes and
+      # exits nonzero on failure, so a failed run leaves the checkout untouched.
+      - run: npm run economy:refresh
+      - name: Did the PoE 1 tiers move?
+        id: detect
+        run: |
+          if git status --porcelain --untracked-files=all -- src/generated/economy.json | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No PoE 1 economy changes; last-known-good snapshot left untouched."
+          fi
+      # Golden filters and the behaviour summary embed economy-derived tiers, so
+      # a tier change rewrites them. Both diffs travel with this proposal.
+      - if: steps.detect.outputs.changed == 'true'
+        name: Regenerate golden filters and behaviour summary
+        run: GOLDEN_WRITE=1 AUDIT_WRITE=1 npm test
+      - if: steps.detect.outputs.changed == 'true'
+        run: npm test
+      - if: steps.detect.outputs.changed == 'true'
+        name: Reject changes outside the validated snapshot
+        run: |
+          allowed=(src/generated/economy.json src/generated/presets.json src/core/filter/__golden__ src/core/audit/__golden__)
+          status=0
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            ok=0
+            for entry in "${allowed[@]}"; do
+              if [ "$path" = "$entry" ] || [[ "$path" == "$entry/"* ]]; then
+                ok=1
+                break
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              echo "::error::Unexpected change outside the PoE 1 economy refresh: $path"
+              status=1
+            fi
+          done < <(git status --porcelain --untracked-files=all | sed -E 's/^.. //')
+          exit "$status"
+      - if: steps.detect.outputs.changed == 'true'
+        name: Package the validated PoE 1 snapshot
+        run: |
+          tar -czf "$RUNNER_TEMP/economy-poe1.tar.gz" \
+            src/generated/economy.json \
+            src/generated/presets.json \
+            src/core/filter/__golden__ \
+            src/core/audit/__golden__
+      - if: steps.detect.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: economy-poe1
+          path: ${{ runner.temp }}/economy-poe1.tar.gz
+          if-no-files-found: error
+
+  poe2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      configured: ${{ steps.league.outputs.configured }}
+      changed: ${{ steps.detect.outputs.changed }}
+    steps:
+      - name: Require an explicitly configured league
+        id: league
+        env:
+          LEAGUE: ${{ inputs.league || vars.POE2_LEAGUE }}
+        run: |
+          if [ -z "$LEAGUE" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "No PoE 2 league configured (set vars.POE2_LEAGUE or dispatch with league); skipping."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+      - if: steps.league.outputs.configured == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+      - if: steps.league.outputs.configured == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # ETags and last bodies are isolated from the PoE 1 cache.
+      - if: steps.league.outputs.configured == 'true'
+        uses: actions/cache@v5
+        with:
+          path: .cache/poe2-economy
+          key: poe2-economy-cache-${{ github.run_id }}
+          restore-keys: |
+            poe2-economy-cache-
+      - if: steps.league.outputs.configured == 'true'
+        run: npm ci
+      - if: steps.league.outputs.configured == 'true'
+        env:
+          POE2_LEAGUE: ${{ inputs.league || vars.POE2_LEAGUE }}
+        run: npm run economy:refresh:poe2
+      - name: Did the PoE 2 snapshot change?
+        if: steps.league.outputs.configured == 'true'
+        id: detect
+        run: |
+          # Include untracked output (the first successful refresh) as a change.
+          if git status --porcelain --untracked-files=all -- src/generated/poe2/economy.json | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No PoE 2 economy changes; last-known-good snapshot left untouched."
+          fi
+      - if: steps.detect.outputs.changed == 'true'
+        run: npm test
+      - if: steps.detect.outputs.changed == 'true'
+        run: npm run test:compat:poe2
+      - if: steps.detect.outputs.changed == 'true'
+        name: Reject changes outside the validated snapshot
+        run: |
+          unexpected="$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' | grep -Fxv 'src/generated/poe2/economy.json' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "::error::Validation changed files outside the PoE 2 economy snapshot:"
+            printf '%s\n' "$unexpected"
+            exit 1
+          fi
+      - if: steps.detect.outputs.changed == 'true'
+        name: Package the validated PoE 2 snapshot
+        run: |
+          tar -czf "$RUNNER_TEMP/economy-poe2.tar.gz" src/generated/poe2/economy.json
+      - if: steps.detect.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: economy-poe2
+          path: ${{ runner.temp }}/economy-poe2.tar.gz
+          if-no-files-found: error
+
+  propose:
+    # Run even when one game failed: only validated artifacts are downloaded,
+    # so the failed game keeps its last-known-good snapshot and is not proposed.
+    needs: [poe1, poe2]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Download the PoE 1 artifact
+        if: needs.poe1.result == 'success' && needs.poe1.outputs.changed == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: economy-poe1
+          path: ${{ runner.temp }}/economy-poe1
+      - name: Download the PoE 2 artifact
+        if: needs.poe2.result == 'success' && needs.poe2.outputs.changed == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: economy-poe2
+          path: ${{ runner.temp }}/economy-poe2
+      - name: Extract validated artifacts
+        run: |
+          if [ -f "$RUNNER_TEMP/economy-poe1/economy-poe1.tar.gz" ]; then
+            tar -xzf "$RUNNER_TEMP/economy-poe1/economy-poe1.tar.gz" -C "$GITHUB_WORKSPACE"
+          fi
+          if [ -f "$RUNNER_TEMP/economy-poe2/economy-poe2.tar.gz" ]; then
+            tar -xzf "$RUNNER_TEMP/economy-poe2/economy-poe2.tar.gz" -C "$GITHUB_WORKSPACE"
+          fi
+      - name: Verify only expected paths changed
+        run: |
+          allowed=(src/generated/economy.json src/generated/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json)
+          status=0
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            ok=0
+            for entry in "${allowed[@]}"; do
+              if [ "$path" = "$entry" ] || [[ "$path" == "$entry/"* ]]; then
+                ok=1
+                break
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              echo "::error::Unexpected path extracted from the artifacts: $path"
+              status=1
+            fi
+          done < <(git status --porcelain --untracked-files=all | sed -E 's/^.. //')
+          exit "$status"
+      - name: Write the pull request body
+        run: |
+          cat > "$RUNNER_TEMP/refresh-economy-body.md" <<'EOF'
+          Automated poe.ninja economy refresh for both games.
+
+          - **PoE 1**: poe.ninja economy tiers; golden filters, the behaviour summary and the compiled presets are regenerated to match.
+          - **PoE 2**: poe.ninja PoE 2 currency snapshot, refreshed only when `vars.POE2_LEAGUE` or the dispatch `league` input configures a league.
+          - Each game refreshes independently. A failed refresh leaves the last-known-good snapshot untouched and is never proposed.
+          - The refresh scripts only write when the data changes, so a timestamp-only run produces no diff and no PR.
+          - One rolling branch (`automation/refresh-economy`) and one rolling PR are updated by later runs; no new PR is opened per day.
+          - No auto-merge: review the tier changes and the regenerated golden/preset diffs before merging.
+          - CI is dispatched explicitly because pushes made with `GITHUB_TOKEN` do not trigger workflows.
+          EOF
+      - name: Propose the refresh
+        run: |
+          node scripts/ci/propose-refresh.mjs \
+            --category economy \
+            --branch automation/refresh-economy \
+            --title "chore(economy): refresh tiers" \
+            --paths "src/generated/economy.json,src/generated/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json" \
+            --body-file "$RUNNER_TEMP/refresh-economy-body.md"
