@@ -24,6 +24,15 @@ Delivery mechanics are binding per the [permanent delivery policy (#282)](../AGE
 - `__COMMIT_SHA__`: from `CF_PAGES_COMMIT_SHA`, falling back to `GITHUB_SHA`, or `''`
 - `__APP_VERSION__`: from `package.json`
 
+Official tree assets use the same validated Vite build plugin and URL namespace
+for Cloudflare Pages DEV and GitHub Pages PROD. Builds are neutral by default.
+Enabling asset packaging requires both `EXILEFOUNDRY_OFFICIAL_ASSETS=1` and an
+external `EXILEFOUNDRY_OFFICIAL_ASSETS_DIR`; the static build fails closed if
+the external root is missing. This mechanism is currently exercised with
+synthetic fixtures only. The existing permission record does not authorize
+hosting official artwork on either environment. See
+[`ASSET-LICENSING.md`](./ASSET-LICENSING.md) before changing that scope.
+
 `tests.html` always keeps `<meta name="robots" content="noindex" />` in production and is excluded from `sitemap.xml`.
 
 ---
