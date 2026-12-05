@@ -29,11 +29,17 @@ npm run feedback:refresh                # create missing issues, fetch counts
 - Missing issues are created only for verified builds. A build that later
   becomes stale keeps its issue but drops out of the JSON.
 - `fetchedAt` moves only when a count or the set of builds changed, so a quiet
-  week produces no diff.
+  day produces no diff.
 
-The weekly [feedback workflow](../.github/workflows/feedback.yml) runs the
-refresh, tests, builds, and opens/updates one rolling `chore/feedback` PR. It
-uses `GITHUB_TOKEN`; no extra secret is needed.
+The scheduled [`refresh-feedback.yml`](../.github/workflows/refresh-feedback.yml)
+workflow runs at 05:37 UTC (and on `workflow_dispatch`). It checks out
+`develop`, runs the refresh, and opens or updates exactly one PR on its
+`automation/refresh-feedback` branch against the latest `develop`. There is no
+auto-merge: the owner merges when the counts look right. On failure the committed
+`feedback.json` keeps its last known good values. A pushed count change cannot
+trigger CI on its own (`GITHUB_TOKEN` pushes do not start workflows), so the job
+dispatches `ci.yml` on its head branch with the least-privilege `actions:write`
+permission. No extra secret is needed.
 
 ## Files
 

@@ -51,10 +51,11 @@ feature/* ──(PR)──▶ develop ──(auto)──▶ dev.exilefoundry.app
 ### Required CI check
 
 The required PR check is the stable `CI` workflow (`ci.yml`) job named
-**`Required validation`**. It runs on every pull request and covers unit tests,
-the standalone compatibility typecheck (no duplicate `tsc` pass), cross-game
-compatibility, the application build, and generated-data integrity. The job name
-is the status-check context, so rename it only together with the ruleset.
+**`Required validation`**, which depends on the `Core validation` job. That core
+job runs unit tests, the standalone compatibility typecheck (no duplicate `tsc`
+pass), cross-game compatibility, the application build, and generated-data
+integrity. The job names are the status-check contexts, so rename them only
+together with the ruleset.
 
 Specialist reusable checks run on matching path changes: `validate-builds.yml`,
 `validate-poe2-builds.yml`, `validate-skill.yml`, `validate-assets.yml`. They
@@ -74,13 +75,14 @@ repository.
 2. The owner creates and pushes an annotated `v<version>` tag on the validated
    `master` commit.
 3. `.github/workflows/release.yml` validates the tag format, the version in
-   `package.json`, and that the tagged commit is on `master` ancestry, then
-   creates the GitHub Release from the matching `CHANGELOG.md` section.
+   `package.json`, and that the tagged commit is on `master` ancestry.
 4. `release.yml` calls the reusable `.github/workflows/deploy.yml`, whose
    `build` job runs `npm test`, `npm run build` (`presets:build`,
    `builds:build`, `tsc -b`, `vite build` with `DEPLOY_ENV=production`) and the
    committed-generated-data check, and whose `deploy` job has `needs: build`.
    A failed build therefore never reaches `deploy`.
+5. After the deploy succeeds, `release.yml` creates the GitHub Release from the
+   matching `CHANGELOG.md` section.
 
 There is no manual-dispatch production bypass. A plain `master` push, a branch
 push or a local build never publishes production. Re-tagging an already released
@@ -94,6 +96,8 @@ version is not a deployment mechanism; a new release needs a new version.
 `automation/refresh-feedback`), explicitly check out `develop`, update against
 the latest `develop`, open or update exactly one PR with no auto-merge, keep the
 last known good data on failure and avoid timestamp-only churn.
+`refresh-economy.yml` refreshes both games' tiers independently; there is no
+separate PoE 2 economy workflow.
 
 Scheduled workflows only run once their definitions exist on the repository
 default branch. The owner must merge or promote the workflow definitions before

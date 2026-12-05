@@ -93,14 +93,18 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 - No automatic PR preview deployments, and no second hosting environment or
   worker.
 - The required PR check is the stable `CI` workflow job named
-  `Required validation`. The owner adds it once as a required status check on
-  `develop` and `master`, with the strict latest-base policy on `develop`.
+  `Required validation`, which depends on the `Core validation` job that runs the
+  test suite, typecheck, build and generated-data check. The owner adds it once
+  as a required status check on `develop` and `master`, with the strict
+  latest-base policy on `develop`.
 
 ### CI inventory (final design)
 
-One required workflow, `ci.yml`, runs on every pull request: unit tests,
-standalone compatibility typecheck (no duplicate `tsc` pass), cross-game
-compatibility, the application build, and generated-data integrity.
+One required workflow, `ci.yml`, runs on every pull request. Its `Core validation`
+job runs unit tests, the standalone compatibility typecheck (no duplicate `tsc`
+pass), cross-game compatibility, the application build and generated-data
+integrity. `Required validation` is the stable required status check that
+depends on it; rename either only together with the ruleset.
 
 Specialist checks are reusable workflows invoked on matching path changes:
 
@@ -128,6 +132,8 @@ superseded, not evidence of a current workflow.
 
 - Every refresh has `workflow_dispatch`, targets `develop` explicitly and owns
   exactly one automation branch and PR.
+- `refresh-economy.yml` covers both games independently (PoE 1 and PoE 2 tiers
+  in separate snapshots). There is no separate PoE 2 economy workflow.
 - Each run updates against the latest `develop`, has no auto-merge, keeps the
   last known good data on failure and produces no timestamp-only churn.
 - The nightly/weekly validation schedules and the monthly meta reminder stay.
@@ -325,7 +331,7 @@ lock once for all its children; a lock left by a killed run is taken over.
 
 `validate-builds.yml` runs the offline chain in CI; `builds:build` is also chained into
 `npm test` and `npm run build`, so committed build JSON can never go stale. The same
-command runs inside the required `CI` / `Required validation` job and for promotion PRs.
+command runs inside the `Core validation` job of the required `CI` workflow and for promotion PRs.
 
 `npm test` and `npm run build` both run `presets:build` first, so the compiled
 presets are always fresh before tests or a build.
@@ -405,9 +411,10 @@ scripts/       YAML compiler and data extractors
   `tests.html`. Regenerate the golden with `AUDIT_WRITE=1 npm test`.
 - Ascendancy registry (`ascendancies.expected.ts`) pins the ladder list; the
   YAML must match it exactly.
-- CI runs the `Required validation` job in `.github/workflows/ci.yml` on every
-  pull request; specialist `validate-*.yml` checks run on path changes and
-  comprehensively for promotion PRs.
+- CI runs the `Core validation` job in `.github/workflows/ci.yml` on every pull
+  request and exposes `Required validation` as the required check; specialist
+  `validate-*.yml` checks run on path changes and comprehensively for promotion
+  PRs.
 
 ## Release workflow
 
@@ -431,22 +438,25 @@ tag, never a push, produces a release.
    tag `v<version>` on the validated `master` commit
    (`git push origin v<version>`). An unpushed tag is invisible to GitHub.
 7. `.github/workflows/release.yml` validates the tag, the version in
-   `package.json` and the commit's `master` ancestry, creates the GitHub Release
-   from the matching `CHANGELOG.md` section, and calls the reusable
+   `package.json` and the commit's `master` ancestry, then calls the reusable
    `.github/workflows/deploy.yml`, which re-runs `npm test` + `npm run build`
-   with `DEPLOY_ENV=production` and publishes to GitHub Pages.
+   with `DEPLOY_ENV=production` and publishes to GitHub Pages; the GitHub
+   Release is created from the matching `CHANGELOG.md` section once the deploy
+   succeeds.
 
 There is no manual-dispatch production bypass: a plain `master` push, a branch
 push or a local build never deploys production.
 
 Related workflows:
 
-- `ci.yml` — the single required workflow on every PR (`Required validation`).
+- `ci.yml` — the single required workflow on every PR (`Core validation` core
+  job, `Required validation` required check).
 - `validate-builds.yml`, `validate-poe2-builds.yml`, `validate-skill.yml`,
   `validate-assets.yml` — specialist reusable checks.
 - `refresh-assets.yml` — 02:17 UTC, `automation/refresh-assets`.
-- `refresh-economy.yml` — 04:23 UTC, `automation/refresh-economy` (regenerates
-  the golden filters when tiers move).
+- `refresh-economy.yml` — 04:23 UTC, `automation/refresh-economy` (refreshes
+  both games' tiers independently and regenerates the golden filters when tiers
+  move).
 - `refresh-feedback.yml` — 05:37 UTC, `automation/refresh-feedback`.
 - `meta-reminder.yml` — monthly issue to remind about a snapshot refresh.
 

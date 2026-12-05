@@ -677,9 +677,9 @@ Mechanism — one source of truth:
 Deployment: generate the report at build time and deploy it as part of the
 Pages site. It is a view over `src/core`, so it stays offline
 and always matches the deployed version, and a cell can be deep-linked from an
-issue. The same generator also runs in the required `ci.yml` /
-`Required validation` job and uploads `tests.html` as an artifact, so a
-pre-merge report exists without a second site. Only the behaviour golden is
+issue. The same generator also runs in the required `ci.yml` workflow (`Core validation`
+job) and uploads `tests.html` as an artifact, so a pre-merge report exists
+without a second site. Only the behaviour golden is
 committed; the full report is not (too noisy).
 
 ---

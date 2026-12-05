@@ -23,14 +23,16 @@ Before requesting review, verify that:
 
 1. `npm test` and `npm run typecheck` pass cleanly.
 2. `npm run build` succeeds with no uncommitted changes left in `src/generated/`.
-3. Any new or modified build seeds include updated verification and calibration outputs.
-4. Any prose or documentation changes use accurate repository paths and British spelling where matching existing docs.
+3. The `Required validation` check (`.github/workflows/ci.yml`) is green, plus any `validate-*.yml` specialist check whose paths your change touched.
+4. Any new or modified build seeds include updated verification and calibration outputs.
+5. Any prose or documentation changes use accurate repository paths and British spelling where matching existing docs.
 
 ## Branch and release flow
 
-- Open feature pull requests against `develop`, which deploys to the development environment (`https://dev.exilefoundry.app/`).
-- Releases promote from `develop` to `master`, which deploys to production (`https://exilefoundry.app/`) only after CI build and test gates pass.
-- Automated workflows also refresh daily economy tiers (`economy.yml`) and validate meta/preset changes (`validate-meta.yml`).
+- Open feature pull requests against `develop`, which deploys to the development environment (`https://dev.exilefoundry.app/`). The owner accepts a merged change there.
+- Promotion into `master` is an authorized pull request. **Merging to `master` does not deploy production.** Production (`https://exilefoundry.app/`) is published only by an owner-authorized `v*` tag: `.github/workflows/release.yml` validates the tag, the `package.json` version and `master` ancestry, calls the reusable `.github/workflows/deploy.yml` (which re-runs `npm test` and `npm run build` before publishing to Pages), and then creates the GitHub Release from the matching `CHANGELOG.md` section.
+- The required pull-request check is the `CI` workflow job named `Required validation`. Specialist `validate-*.yml` checks run on matching path changes and comprehensively for promotion PRs.
+- Scheduled automation refreshes assets, economy tiers (both games, independently) and feedback through `refresh-assets.yml` (02:17 UTC), `refresh-economy.yml` (04:23 UTC) and `refresh-feedback.yml` (05:37 UTC).
 - See [Deployment](./deployment.html) for the full branch promotion flow, CI gates, and rollback runbook.
 
 ## Build and rating reviews
@@ -41,7 +43,7 @@ Before requesting review, verify that:
 
 ## Review expectations
 
-Pull requests are checked by CI (`.github/workflows/ci.yml`) for unit tests, typechecking, build compilation, and PoE 2 compatibility. Reviewers check:
+Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, the compatibility typecheck, build compilation and the PoE 2 compatibility gate on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-builds.yml`, `validate-poe2-builds.yml`, `validate-skill.yml`, `validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
 
 1. **Boundary compliance** — no React imports in `src/core/`, no runtime network calls, and no PoE 1 fallback for PoE 2.
 2. **Evidence and reproducibility** — gate or build changes include updated calibration/verification outputs rather than hand-edited numbers.
