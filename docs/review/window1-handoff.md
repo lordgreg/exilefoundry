@@ -4,30 +4,52 @@
 
 | ID | Acceptance surface | Status | Evidence / owner |
 |---|---|---|---|
-| A01 | Historical acceptance definition unavailable in the checked-in review material | **Not assessed** | Do not infer the original criterion from this handoff. Recover the approved definition from the owner/Window 1 issue history before certifying. |
-| A02 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A03 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A04 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A05 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A06 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A07 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A08 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A09 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A10 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A11 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A12 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A13 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A14 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A15 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A16 | Historical acceptance definition unavailable | **Not assessed** | Same evidence gap; no inferred pass claim. |
-| A17 | PoE 2 node art, frames, clipping radius and hit targets use export proportions | **Passed** | `nodeArtworkSize.test.ts`; representative local official-art review. |
-| A18 | Numbered progression focuses the exact node while preserving step and viewport state | **Passed** | `TreeRouteList`, `TreeThumbnail`, and `Poe2TreeThumbnail` tests; browser review. |
-| A19 | PoE 2 local official mode uses only canonical export nodes, coordinates and adjacency | **Passed** | Full-node/topology adapter test and pinned-source audit below. Unknown fallback-only nodes remain unpositioned and have no rendered edges. |
+| A01 | Authentic official passive-tree assets are visible in local development | **PASS** | Arc, Boneshatter and Spark show pinned tree art/backgrounds in local-dev mode. 18 desktop/mobile checkpoint renders had no browser errors. Local cache and license limits remain in force. |
+| A02 | Authentic node frames and rounded presentation replace square sprite appearance | **PASS** | Arc/Boneshatter sprite frames and Spark official frame proportions are visible in checkpoint renders; `nodeArtworkSize.test.ts` covers sizes and frames. |
+| A03 | Allocated connections are clearly readable | **PASS** | Gold allocated and green newly allocated paths remain distinguishable in all reviewed campaign/maps/endgame views. |
+| A04 | Authentic passive-tree group backgrounds render | **PASS** | Pinned group/background art is visible for both games in desktop and mobile captures. |
+| A05 | Allocated and unallocated nodes have sufficient contrast | **PASS** | Allocated frames/path colors stand out from subdued inactive nodes in reviewed checkpoints. |
+| A06 | Ordered progression entries show corresponding art and numbered allocation overlays | **PASS** | Arc and Boneshatter full-page captures and Spark progression view show numbered route entries; numbered nodes are overlaid on their tree positions. |
+| A07 | Zoom and pan are smooth without significant rendering degradation | **PASS** | Browser regression exercised fit, zoom, desktop drag and mobile touch-pan in all 18 renders (3 guides × 3 phases/checkpoints × 2 viewports); all changed the view and completed without console errors or visible stalls. This is a qualitative smoke check, not an FPS guarantee. |
+| A08 | Authentic ascendancy portrait, topology, placement, frames and connections; no invented radial layout | **TRANSFERRED** | PoE 1 portrait and topology are from the pinned export. Both games use pinned node IDs/topology rather than an invented radial layout. The permitted PoE 2 export/cache has no authentic Chronomancer portrait; keep the neutral portrait fallback. Track asset/source/rights work under #112/#122; no fabricated portrait was added. |
+| A09 | Connections render behind node artwork | **PASS** | Render order places background/static and connection layers before node art, jewel art and hit targets in `src/ui/TreeThumbnail.tsx` and `src/ui/poe2/Poe2TreeThumbnail.tsx`; reviewed paths terminate at node frames rather than crossing their centers. |
+| A10 | Active connection thickness is balanced | **PASS** | Shared `TREE_CONNECTION` uses a 2.4 px active core with a 4.25 px casing, trimmed at node boundaries; reviewed paths remain readable without obscuring node art. |
+| A11 | Inactive connection thickness is consistent | **PASS** | Both games and ascendancy trees use the shared 1 px inactive connection style in `src/ui/treeConnectionStyle.ts`. |
+| A12 | Ascendancy allocation reflects the selected checkpoint, not future allocations | **PASS** | Checkpoint-specific allocation tests pass; Spark campaign, maps handoff and endgame render 4-, 4- and 8-point Chronomancer states respectively, not the final allocation at every step. |
+| A13 | Backgrounds and node tooltips render correctly | **PASS** | Backgrounds are present in all captures. Browser hover displayed Arc “Mine Mastery” and Boneshatter “Evasion” node tooltips; Spark’s 4,672 positioned-node groups expose node titles. |
+| A14 | Progression icons combine artwork, frame and allocation-number overlay | **PASS** | Full-page Arc/Boneshatter captures and Spark guide show numbered progression entries with node art/frame treatment; route-list tests cover ordering and exact payoff IDs. |
+| A15 | Jewel sockets and allocated jewels use appropriate artwork where available | **PASS** | PoE 1 checkpoints render socket markers and checkpoint-bound jewel labels/tooltips (0/2/6 jewels across campaign/maps/endgame samples). Spark has no authored jewel allocation in these sampled checkpoints. No unsupported item sprite is fabricated. |
+| A16 | Missing artwork uses honest neutral fallbacks, without broken images/fabricated assets | **PASS** | Spark labels unavailable guide/header art; neutral fallback remains. Browser found no broken `<img>` elements or console errors. Production asset exclusion was verified at `46aeb7b`; local official export is dev-only. |
+| A17 | PoE 2 notables and larger passives use balanced, authentic proportions | **PASS** | Pinned export crop sizing is shared by icon, frame, clipping and hit-target radii; `nodeArtworkSize.test.ts` covers representative types. |
+| A18 | Clicking a progression entry focuses its corresponding node in both games | **PASS** | Browser focus checks passed for map/endgame entries in Arc, Boneshatter and Spark on desktop/mobile. The selected checkpoint/label and viewBox scale remained unchanged; page scroll only moves as needed to bring the tree into view. |
+| A19 | PoE 2 allocated paths use canonical pinned topology; no invented edges/placements | **PASS** | Adapter/runtime audit below: all 5,101 official nodes and 6,013 drawable official adjacency pairs match exactly. Fallback-only IDs are unpositioned and unconnected. |
 
-This matrix does not reconstruct missing historical A01–A16 wording. Those
-items remain unassessed until their approved definitions are recovered. It
-records the final A17–A19 verification and does not clear public artwork use or
-mark the broader #69, #112, #122 or #135 issues complete.
+No renderer defect was found in this acceptance pass. **TRANSFERRED** applies
+only to the missing authentic PoE 2 ascendancy portrait; it is not permission
+to invent or redistribute art. This review does not close #69, #112, #122 or
+#135.
+
+## Desktop/mobile checkpoint review
+
+The local Vite application was inspected at `http://127.0.0.1:5173/` with the
+local-only official asset route enabled. Each checkpoint was loaded on
+1365×900 desktop and 375×812 mobile. The browser check verified a populated
+tree, no horizontal overflow or broken `<img>`, no console/page errors, and
+working fit, zoom, drag/touch pan; route focus preserved the selected tree and
+scale. Full-page and tree captures remain outside the repository at
+`$HOME/.cache/opencode/exilefoundry/visual-review/window1-final-acceptance-2026-12-05/`.
+
+| Guide / phase | Selected checkpoint | Local review URL |
+|---|---|---|
+| Arc Elementalist — campaign | `leveling-12-28` | `http://127.0.0.1:5173/build.html#build=arc-elementalist&step=leveling-12-28` |
+| Arc Elementalist — maps | `maps-white` | `http://127.0.0.1:5173/build.html#build=arc-elementalist&step=maps-white` |
+| Arc Elementalist — endgame | `endgame-pinnacle` | `http://127.0.0.1:5173/build.html#build=arc-elementalist&step=endgame-pinnacle` |
+| Boneshatter Juggernaut — campaign | `leveling-28-38` | `http://127.0.0.1:5173/build.html#build=boneshatter-juggernaut&step=leveling-28-38` |
+| Boneshatter Juggernaut — maps | `maps-yellow` | `http://127.0.0.1:5173/build.html#build=boneshatter-juggernaut&step=maps-yellow` |
+| Boneshatter Juggernaut — endgame | `endgame-pinnacle` | `http://127.0.0.1:5173/build.html#build=boneshatter-juggernaut&step=endgame-pinnacle` |
+| Spark Chronomancer — campaign | `campaign-level-42` | `http://127.0.0.1:5173/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=campaign-level-42` |
+| Spark Chronomancer — maps handoff | `campaign-to-maps-level-66` | `http://127.0.0.1:5173/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=campaign-to-maps-level-66` |
+| Spark Chronomancer — endgame | `endgame-level-90` | `http://127.0.0.1:5173/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=endgame-level-90` |
 
 ## A19 topology audit
 
@@ -119,6 +141,46 @@ The renderer consumes exact checkpoint evidence and never derives current
 allocations from the final planned tree. The v3 contracts below are in draft
 PR #269 (`feat/build-generation-v3-267`); consume them after that contract is
 integrated. Do not duplicate its schema in Window 1.
+
+### Integration instructions
+
+1. Keep guide step IDs stable and use the exact ID to bind each complete tree,
+   allocation delta, ascendancy checkpoint, and jewel binding. Do not infer the
+   selected state from the guide's final tree, step order, character level, or
+   equipment at another checkpoint.
+2. Resolve ordinary allocations and topology by canonical game-specific node
+   ID. Window 1 owns geometry, adjacency, art and presentation; Window 2 owns
+   authored IDs, measured checkpoint evidence and legal spend/refund order.
+   Never remap a missing ID by name or join edges from two tree snapshots.
+3. For PoE 1, use the compiled `BuildTree.allocations[stepId]` ordering and
+   `measurements[stepId].tree.nodes` as the complete measured ordinary tree.
+   Use `ascendancyAllocations[stepId]` / `ascendancyNodeIds` for only the
+   checkpoint's allocated ascendancy nodes. Pass the same measurement's exact
+   `TreeJewel.node` socket binding and matching gear item to the jewel layer.
+4. For PoE 2, use `evidence.checkpoints[].allocatedNodeIds` for the complete
+   ordinary allocation and preserve `weaponSetAssignments`. Expose the
+   verification report's `allocationDelta` in the renderer-facing artifact
+   before rendering ordered additions/refunds; do not reconstruct an order
+   from sorted IDs or infer it from topology.
+5. Render PoE 2 ascendancy from
+   `ascendancyAllocation.checkpoints[].allocatedNodeIds` for the selected
+   checkpoint. Use `orderedNodeIds` only for progression order and retain
+   `awardAvailability: 'unknown'` as unknown; do not award points from level.
+6. If a node ID is absent from the pinned tree, keep the allocation visible as
+   an explicit unresolved/unpositioned record and report the exact step ID and
+   node ID to Window 2. Do not draw fallback topology for it.
+7. PoE 2 has no checkpoint-specific jewel socket-to-item binding in the current
+   contract. Window 2 must add that evidence before a jewel is represented as
+   allocated at a checkpoint. Do not infer it from the final gear list.
+8. Keep asset resolution behind the local-development opt-in. Production must
+   continue using neutral fallbacks and must not bundle the external official
+   cache. Public use remains subject to #112/#122 rights review.
+
+This acceptance pass found no Spark allocation ID absent from the pinned
+official tree and no renderer-induced allocation change in the reviewed Arc,
+Boneshatter or Spark checkpoints. No authored build data was edited. Any
+future data discrepancy should be transferred with the exact guide ID,
+checkpoint ID and node ID(s); do not change renderer topology to compensate.
 
 ### PoE 1 ordinary tree, refunds, ascendancy and jewels
 
