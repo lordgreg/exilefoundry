@@ -842,6 +842,8 @@ export function BuildGuide({
                   previousNodes={previousCheckpoint?.allocatedNodeIds}
                   ascendancy={build.ascendancy}
                   ascendancyOrder={build.presentation?.ascendancyOrder}
+                  ascendancyAllocation={(build as unknown as Record<string, unknown>)
+                    .ascendancyAllocation}
                   requirements={build.requirements}
                   comparing={comparing}
                   anchorId={anchorId}

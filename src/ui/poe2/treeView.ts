@@ -69,6 +69,18 @@ export function panTreeView(
   }, full);
 }
 
+export function centerTreeView(
+  point: TreePoint,
+  current: Poe2TreeView,
+  full: Poe2TreeView,
+): Poe2TreeView {
+  return clampTreeView({
+    ...current,
+    x: point.x - current.w / 2,
+    y: point.y - current.h / 2,
+  }, full);
+}
+
 export function fitTreeView(points: readonly TreePoint[], full: Poe2TreeView): Poe2TreeView {
   if (points.length === 0) return full;
   let minX = Infinity;
