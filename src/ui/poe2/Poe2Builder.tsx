@@ -1,27 +1,26 @@
 import { useMemo, useState } from 'react';
 import { copyText } from '../download.ts';
 import {
-  POE2_MODES,
   defaultPoe2State,
   describePoe2Selection,
   poe2CatalogueIds,
+  poe2BuildIds,
   updatePoe2State,
   type Poe2Catalogue,
+  type Poe2BuildFilterOption,
   type Poe2StatePatch,
 } from './catalogue.ts';
 import { Poe2Controls } from './Poe2Controls.tsx';
-import { Poe2BetaNoticePanel } from './Poe2BetaNotice.tsx';
-import { Poe2EconomyPanel } from './Poe2EconomyPanel.tsx';
+import type { Poe2EconomySnapshot } from './economy.ts';
 import { Poe2MyRulesPanel } from './Poe2MyRulesPanel.tsx';
-import { Poe2SharePanel } from './Poe2SharePanel.tsx';
-import { Poe2SavedBuildsPanel } from './Poe2SavedBuildsPanel.tsx';
 import { getPoe2BetaNotice } from './beta.ts';
 import {
   validatePoe2CandidateState,
   encodePoe2CandidateShare,
+  encodePoe2CandidateHash,
   type Poe2CandidateState,
 } from './candidateState.ts';
-import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
+import { POE2_ECONOMY } from './economy.ts';
 import { decodePoe2Share } from './share.ts';
 import { clearPoe2Rules, loadPoe2Rules, savePoe2Rules } from './rules.ts';
 import {
@@ -31,9 +30,15 @@ import {
   type Poe2SavedBuild,
 } from './savedBuilds.ts';
 import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
+import { Poe2SharePanel } from './Poe2SharePanel.tsx';
+import { Poe2SavedBuildsPanel } from './Poe2SavedBuildsPanel.tsx';
+import { Poe2EconomyPanel } from './Poe2EconomyPanel.tsx';
+import PresetSummaryCard from '../PresetSummaryCard.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
-import type { Poe2CompileResult, Poe2ExportAdapter } from './export.ts';
+import type { Poe2ExportAdapter } from './export.ts';
+import CollapseChevron from '../CollapseChevron.tsx';
+import Poe2CandidatePreview from '../demo/poe2/Poe2CandidatePreview.tsx';
 
 const BETA_NOTICE = getPoe2BetaNotice();
 
@@ -49,19 +54,25 @@ export interface Poe2BuilderProps {
   /** Deterministic clock for the economy freshness notice in tests. */
   now?: number;
   onStateChange?: (state: Poe2CandidateState) => void;
+  /** Development-only guide/build fixtures; never loaded from production catalogues. */
+  buildProfiles?: readonly Poe2BuildFilterOption[];
 }
 
 function initialSelection(
   catalogue: Poe2Catalogue,
   initialState: Poe2CandidateState | undefined,
-): Poe2CandidateState {
+  builds: readonly Poe2BuildFilterOption[],
+): Poe2CandidateState | null {
   if (
     initialState &&
-    validatePoe2CandidateState(initialState, poe2CatalogueIds(catalogue))
+    validatePoe2CandidateState(initialState, {
+      ...poe2CatalogueIds(catalogue),
+      builds: poe2BuildIds(builds),
+    })
   ) {
     return initialState;
   }
-  return defaultPoe2State(catalogue);
+  return null;
 }
 
 export function Poe2Builder({
@@ -73,12 +84,19 @@ export function Poe2Builder({
   initialRules,
   now,
   onStateChange,
+  buildProfiles = [],
 }: Poe2BuilderProps) {
-  const ids = useMemo(() => poe2CatalogueIds(catalogue), [catalogue]);
-  const [state, setState] = useState<Poe2CandidateState>(() =>
-    initialSelection(catalogue, initialState),
+  const ids = useMemo(
+    () => ({ ...poe2CatalogueIds(catalogue), builds: poe2BuildIds(buildProfiles) }),
+    [catalogue, buildProfiles],
   );
-  const [initialLoaded] = useState(() => loadPoe2Rules(state));
+  const [state, setState] = useState<Poe2CandidateState | null>(() =>
+    initialSelection(catalogue, initialState, buildProfiles),
+  );
+  const [pendingMode, setPendingMode] = useState<Poe2CandidateState['mode'] | null>(null);
+  const [initialLoaded] = useState(() =>
+    state ? loadPoe2Rules(state) : { rules: [], notices: [] },
+  );
   const [rules, setRules] = useState<readonly Record<string, unknown>[]>(
     initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
   );
@@ -96,24 +114,50 @@ export function Poe2Builder({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [compiled, setCompiled] = useState<Poe2CompileResult | null>(null);
-  const summary = describePoe2Selection(catalogue, state);
-  const modeLabel =
-    POE2_MODES.find((mode) => mode.id === state.mode)?.label ?? state.mode;
+  const compiled = useMemo(
+    () => state ? compile.compile({ state, rules }) : null,
+    [compile, rules, state],
+  );
+  const summary = state
+    ? describePoe2Selection(catalogue, state, buildProfiles)
+    : null;
 
   const applyState = (next: Poe2CandidateState, message?: string) => {
     setState(next);
+    setPendingMode(null);
     const loaded = loadPoe2Rules(next);
     setRules(loaded.rules);
     setRuleNotices(loaded.notices);
-    setCompiled(null);
     setError(null);
     setNotice(message ?? null);
     onStateChange?.(next);
   };
 
   const change = (patch: Poe2StatePatch) => {
-    const next = updatePoe2State(state, patch, catalogue);
+    if (!state) {
+      if (patch.mode) {
+        const next = updatePoe2State(
+          defaultPoe2State(catalogue),
+          patch,
+          catalogue,
+          buildProfiles,
+        );
+        if (next) applyState(next);
+        else setPendingMode(patch.mode);
+        return;
+      }
+      if (!pendingMode) return;
+      const next = updatePoe2State(
+        defaultPoe2State(catalogue),
+        { mode: pendingMode, ...patch },
+        catalogue,
+        buildProfiles,
+      );
+      if (!next) return;
+      applyState(next);
+      return;
+    }
+    const next = updatePoe2State(state, patch, catalogue, buildProfiles);
     if (!next) {
       setError('That selection combination is not supported by the PoE 2 beta.');
       return;
@@ -122,27 +166,28 @@ export function Poe2Builder({
   };
 
   const handleRulesChange = (nextRules: readonly Record<string, unknown>[]) => {
+    if (!state) return;
     const saved = savePoe2Rules(state, nextRules);
     setRules(nextRules);
-    setCompiled(null);
     setRuleNotices(saved.ok ? [] : [saved.message]);
   };
 
   const clearRules = () => {
+    if (!state) return;
     clearPoe2Rules(state);
     setRules([]);
     setRuleNotices([]);
-    setCompiled(null);
     setNotice('Cleared My rules for this selection.');
   };
 
   const copyShare = async () => {
+    if (!state || !summary) return;
     setBusy(true);
     setError(null);
     try {
       const { code, tooLarge } = await encodePoe2CandidateShare(
-        {
-          label: summary.title,
+      {
+          label: summary?.title ?? 'PoE 2 filter',
           presetVersion: presetVersion ?? 'poe2-beta',
           state,
           customRules: rules,
@@ -194,6 +239,7 @@ export function Poe2Builder({
   };
 
   const saveBuild = () => {
+    if (!state || !summary) return;
     const saved = savePoe2Build(
       {
         name: buildName.trim() || summary.title,
@@ -231,29 +277,6 @@ export function Poe2Builder({
     setNotice(`Deleted ${build.name} from the PoE 2 build scope.`);
   };
 
-  const compileFilter = () => {
-    setBusy(true);
-    setError(null);
-    try {
-      const result = compile.compile({ state, rules });
-      setCompiled(result);
-      if (!result.ok) {
-        setError('The PoE 2 compiler rejected this filter.');
-      } else {
-        setNotice('Compiled the PoE 2 beta filter.');
-      }
-    } catch (caught) {
-      setCompiled(null);
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : 'The PoE 2 compiler could not run.',
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
     <div className="min-h-dvh">
       <SiteHeader active="filter" game="poe2" />
@@ -269,110 +292,127 @@ export function Poe2Builder({
               </>
             }
             title="Filter builder"
-            description="Pick a PoE 2 family, ascendancy profile or From Scratch selection, then choose the phase and strictness. This beta validates the selection and My rules. Compile runs the game-specific beta compiler; diagnostics and notices are shown here."
+            description="Choose a filter focus, then tune its phase, strictness and rules."
           />
         </header>
 
         <main className="mt-6 flex-1 space-y-5">
-          <Poe2BetaNoticePanel notice={BETA_NOTICE} />
-
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
             <div className="min-w-0 space-y-5">
-              <section className="rounded-xl border border-gold-400/25 bg-ink-800/70 p-4">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-gold-400">
-                  {summary.eyebrow}
+              <Poe2Controls
+                catalogue={catalogue}
+                state={state}
+                onChange={change}
+                builds={buildProfiles}
+                pendingMode={pendingMode}
+              />
+              {!state && (
+                <p className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
+                  Nothing is selected yet. Choose a way to build to generate a
+                  filter. No family, phase or strictness is preselected.
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
-                  {summary.title}
-                </h2>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                  {summary.summary}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {modeLabel}
-                  </span>
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {catalogue.phases.find((phase) => phase.id === state.phase)?.name ??
-                      state.phase}
-                  </span>
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {catalogue.strictness.find(
-                      (strictness) => strictness.id === state.strictness,
-                    )?.name ?? state.strictness}
-                  </span>
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {rules.length} My rules
-                  </span>
-                </div>
-              </section>
-
-              <Poe2Controls catalogue={catalogue} state={state} onChange={change} />
+              )}
             </div>
 
             <div className="min-w-0 space-y-5">
-              <Poe2EconomyPanel economy={economy} now={now} />
-              <Poe2MyRulesPanel
-                rules={rules}
-                notices={ruleNotices}
-                onChange={handleRulesChange}
-                onClear={clearRules}
-              />
-              <Poe2SharePanel
-                code={shareCode}
-                onCodeChange={setShareCode}
-                onCopy={() => void copyShare()}
-                onImport={() => void importShare()}
-                busy={busy}
-              />
-              <Poe2SavedBuildsPanel
-                builds={builds}
-                name={buildName}
-                onNameChange={setBuildName}
-                onSave={saveBuild}
-                onLoad={loadBuild}
-                onDelete={removeBuild}
-              />
-              <section className="rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-                <h3 className="text-sm font-semibold text-zinc-200">
-                  PoE 2 filter
-                </h3>
-                <button
-                  type="button"
-                  className="mt-3 rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 disabled:opacity-40"
-                  disabled={busy}
-                  onClick={compileFilter}
+              {state && summary && compiled && (
+                <PresetSummaryCard
+                  eyebrow={summary.eyebrow}
+                  title={summary.title}
+                  description={summary.summary}
                 >
-                  Compile filter
-                </button>
-                {compiled && !compiled.ok && (
-                  <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
-                    {(compiled.diagnostics ?? []).map((diagnostic) => (
-                      <p key={`${diagnostic.line}:${diagnostic.message}`}>
-                        {diagnostic.line > 0 ? `Line ${diagnostic.line}: ` : ''}
-                        {diagnostic.message}
-                      </p>
-                    ))}
+                  <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">{state.mode}</span>
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                      {catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
+                    </span>
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                      {catalogue.strictness.find((strictness) => strictness.id === state.strictness)?.name ?? state.strictness}
+                    </span>
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">{rules.length} My rules</span>
+                    {compiled.ok && compiled.metrics && (
+                      <>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {compiled.metrics.ruleCount} rules
+                        </span>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {compiled.metrics.baseTypeCount} base types
+                        </span>
+                      </>
+                    )}
                   </div>
-                )}
-                {compiled?.ok && (
-                  <div className="mt-3 space-y-1 text-xs text-zinc-400">
-                    {(compiled.notices ?? []).map((message) => (
-                      <p key={message}>{message}</p>
-                    ))}
-                  </div>
-                )}
-              </section>
-              <Poe2SavePanel
-                artifact={compiled?.ok ? compiled.artifact ?? null : null}
-                unavailableNote={
-                  compiled
-                    ? 'Compile the filter again after fixing the diagnostics.'
-                    : 'Compile the PoE 2 filter before downloading or writing it.'
-                }
-              />
+                  <details className="mt-3 text-xs text-amber-200/80">
+                    <summary className="cursor-pointer">Candidate verification details</summary>
+                    <div className="mt-2 space-y-1 leading-relaxed">
+                      <p>{BETA_NOTICE.summary}</p>
+                      <p>{BETA_NOTICE.guide.message}</p>
+                      <p>Patch equivalence: {BETA_NOTICE.target?.releaseEquivalenceProven ? 'proven' : 'not proven'}; client matching is not verified.</p>
+                    </div>
+                  </details>
+                  {!compiled.ok && (
+                    <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
+                      {(compiled.diagnostics ?? []).map((diagnostic) => (
+                        <p key={`${diagnostic.line}:${diagnostic.message}`}>{diagnostic.message}</p>
+                      ))}
+                    </div>
+                  )}
+                  {compiled.ok && compiled.artifact && (
+                    <Poe2SavePanel artifact={compiled.artifact} unavailableNote="The local candidate compiler has not validated this filter.">
+                      <div className="mt-4 space-y-3">
+                        <Poe2SharePanel
+                          embedded
+                          code={shareCode}
+                          onCodeChange={setShareCode}
+                          onCopy={() => void copyShare()}
+                          onImport={() => void importShare()}
+                          busy={busy}
+                        />
+                        <Poe2SavedBuildsPanel
+                          builds={builds}
+                          name={buildName}
+                          onNameChange={setBuildName}
+                          onSave={saveBuild}
+                          onLoad={loadBuild}
+                          onDelete={removeBuild}
+                        />
+                      </div>
+                    </Poe2SavePanel>
+                  )}
+                </PresetSummaryCard>
+              )}
+              {state && compiled?.ok && compiled.evaluate && (
+                <Poe2CandidatePreview
+                  evaluator={compiled.evaluate}
+                  href={`./demo.html${encodePoe2CandidateHash(state)}`}
+                />
+              )}
+              {state && (
+                <>
+                  <Poe2EconomyPanel economy={economy} now={now} />
+                  <Poe2MyRulesPanel
+                    rules={rules}
+                    notices={ruleNotices}
+                    onChange={handleRulesChange}
+                    onClear={clearRules}
+                    presetRules={compiled?.ok ? compiled.presetRules : undefined}
+                    evaluate={compiled?.ok ? compiled.evaluate : undefined}
+                  />
+                </>
+              )}
             </div>
           </div>
+
+          <details className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm">
+            <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
+              <CollapseChevron open={false} />
+              How to install
+            </summary>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-400">
+              <li>Download the candidate file.</li>
+              <li>Place it in the Path of Exile 2 filter folder.</li>
+              <li>Choose it in the game&apos;s Options → UI → Item Filter menu.</li>
+            </ol>
+          </details>
 
           {notice && (
             <p role="status" className="text-[11px] text-amber-300">

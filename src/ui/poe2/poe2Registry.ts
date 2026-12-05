@@ -1,5 +1,6 @@
 import registry from '../../../docs/poe2/filter-registry.json';
 import evidence from '../../../docs/poe2/registry-review.json';
+import { isPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 
 export interface Poe2Registry {
   classes: readonly string[];
@@ -99,10 +100,13 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
   }
 
   // No other conditions allowed
-  const allowedKeys = ['action', 'Class', 'BaseType'];
+  const allowedKeys = ['action', 'Class', 'BaseType', 'appearance'];
   const extraKeys = Object.keys(rule).filter((key) => !allowedKeys.includes(key));
   if (extraKeys.length > 0) {
-    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, and BaseType are allowed.` };
+    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, and an exact-probe appearance are allowed.` };
+  }
+  if ('appearance' in rule && !isPoe2CandidateAppearance(rule.appearance)) {
+    return { ok: false, message: 'Appearance is not an exact reviewed PoE 2 probe variant.' };
   }
 
   return { ok: true };

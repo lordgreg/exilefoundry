@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { AUDIT_CASES } from '../core/audit/cases.ts';
 import {
   AUDIT_PHASES,
@@ -11,6 +11,9 @@ import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import { PageHeading } from './PageHeading.tsx';
+import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+const poe2AuditModule = '/src/ui/poe2/Poe2AuditPage.tsx';
+const Poe2AuditPage = lazy(() => import(/* @vite-ignore */ poe2AuditModule));
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 
@@ -47,7 +50,7 @@ function cellClass(shown: boolean, decidedBy: 'rule' | 'default'): string {
   return 'bg-emerald-950/60 hover:bg-emerald-900/70';
 }
 
-export default function TestsPage() {
+function Poe1TestsPage() {
   const report = useMemo(() => buildAuditReport(), []);
   const [kind, setKind] = useState<Kind>('all');
   const [query, setQuery] = useState('');
@@ -323,6 +326,32 @@ export default function TestsPage() {
         calls the network.
       </p>
       </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export default function TestsPage() {
+  const isPoe2 = typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.hash.slice(1)).get('game') === 'poe2';
+  if (!isPoe2) return <Poe1TestsPage />;
+  if (POE2_LOCAL_CANDIDATE) {
+    return (
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <Poe2AuditPage />
+      </Suspense>
+    );
+  }
+  return (
+    <div className="min-h-dvh">
+      <SiteHeader active="tests" game="poe2" />
+      <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
+        <PageHeading
+          eyebrow="Path of Exile 2"
+          title="Behaviour audit unavailable"
+          description="The PoE 2 audit requires the local development candidate flag. Production does not expose candidate matching or Spark draft fixtures."
+        />
+      </main>
       <SiteFooter />
     </div>
   );

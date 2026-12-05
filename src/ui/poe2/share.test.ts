@@ -113,7 +113,7 @@ describe('PoE 2 share decoding', () => {
       state: {
         mode: 'family',
         familyId: 'poe1-minion',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       },
       customRules: [],

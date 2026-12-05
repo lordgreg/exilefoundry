@@ -1,0 +1,36 @@
+import { describePoe2Selection, defaultPoe2State } from './catalogue.ts';
+import type { Poe2CandidateState } from './candidateState.ts';
+import {
+  POE2_LOCAL_BUILDS,
+  POE2_LOCAL_CATALOGUE,
+  compileLocalPoe2Filter,
+} from './localCandidate.ts';
+import Poe2ClipboardView from '../demo/poe2/Poe2ClipboardView.tsx';
+import { encodePoe2CandidateHash } from './candidateState.ts';
+
+export default function Poe2LocalDemo({
+  state,
+  rules = [],
+}: {
+  state?: Poe2CandidateState;
+  rules?: readonly Record<string, unknown>[];
+}) {
+  if (!POE2_LOCAL_CATALOGUE) {
+    return <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6 text-sm text-red-300">The local PoE 2 starter catalogue is unavailable.</main>;
+  }
+  const activeState = state ?? defaultPoe2State(POE2_LOCAL_CATALOGUE);
+  const compiled = compileLocalPoe2Filter({ state: activeState, rules });
+  if (!compiled.ok) {
+    return <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6 text-sm text-red-300">The local PoE 2 preview could not compile: {compiled.diagnostics[0]?.message}</main>;
+  }
+  const summary = describePoe2Selection(POE2_LOCAL_CATALOGUE, activeState, POE2_LOCAL_BUILDS);
+  return (
+    <Poe2ClipboardView
+      evaluator={compiled.evaluate}
+      rules={compiled.rules}
+      builderHash={encodePoe2CandidateHash(activeState)}
+      label={summary.title}
+      fileName={compiled.artifact.fileName}
+    />
+  );
+}

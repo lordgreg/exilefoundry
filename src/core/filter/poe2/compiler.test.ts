@@ -553,10 +553,17 @@ describe('isolated PoE 2 offline candidate', () => {
       expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
     });
 
-    it('rejects non-teal styles', () => {
-      const invalid = {
+    it('allows exact probe style arguments but rejects unprobed values', () => {
+      const exactProbeStyle = {
         rules: [
           { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [{ action: 'SetBorderColor', values: [0, 255, 0, 255] }] },
+          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
+        ],
+      };
+      expect(compilePoe2StarterCandidate(exactProbeStyle).ok).toBe(true);
+      const invalid = {
+        rules: [
+          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [{ action: 'SetBorderColor', values: [23, 45, 67, 255] }] },
           { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
         ],
       };

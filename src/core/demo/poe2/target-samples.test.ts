@@ -55,11 +55,11 @@ Can be used in a Map Device, allowing you to enter a Map. Waystones can only be 
 const campaign = buildPoe2Preset({
   mode: 'family',
   familyId: 'crossbow',
-  phase: 'leveling',
+  phase: 'campaign',
   strictness: 'soft',
 });
 const prepared = preparePoe2StarterFilter(
-  { mode: 'family', familyId: 'crossbow', phase: 'leveling', strictness: 'soft' },
+  { mode: 'family', familyId: 'crossbow', phase: 'campaign', strictness: 'soft' },
   [],
   poe2CandidateHeader('test', 'test'),
 );

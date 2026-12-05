@@ -14,7 +14,7 @@ describe('PoE 2 starter preset rule composition', () => {
   it('keeps valuable and unlisted items visible at every supported setting', () => {
     for (const selection of selections) {
       const variants = new Set<string>();
-      for (const phase of ['leveling', 'endgame'] as const) {
+      for (const phase of ['campaign', 'maps', 'endgame'] as const) {
         for (const strictness of ['soft', 'strict', 'uber'] as const) {
           const filter = buildPoe2Preset({ ...selection, phase, strictness });
           const { rules } = filter;
@@ -52,12 +52,12 @@ describe('PoE 2 starter preset rule composition', () => {
           variants.add(compiled.value!);
         }
       }
-      expect(variants.size).toBe(6);
+      expect(variants.size).toBe(9);
     }
   });
 
   it('uses the selected family for gear focus instead of guessing', () => {
-    const settings = { phase: 'leveling', strictness: 'soft' } as const;
+    const settings = { phase: 'campaign', strictness: 'soft' } as const;
     const amazon = buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'amazon' });
     const spears = buildPoe2Preset({ ...settings, mode: 'family', familyId: 'spear-shield' });
     expect(amazon).toEqual(spears);

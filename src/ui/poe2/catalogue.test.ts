@@ -36,7 +36,7 @@ describe('PoE 2 catalogue', () => {
 
     const missingPhase = {
       ...testCatalogue,
-      phases: [{ id: 'leveling', name: 'Leveling' }],
+      phases: [{ id: 'campaign', name: 'Campaign' }, { id: 'maps', name: 'Maps' }],
     };
     expect(validatePoe2Catalogue(missingPhase).ok).toBe(false);
 
@@ -99,7 +99,7 @@ describe('PoE 2 catalogue', () => {
     const scratch = defaultPoe2State(testCatalogue);
     expect(scratch).toEqual({
       mode: 'from-scratch',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     });
 
@@ -107,7 +107,7 @@ describe('PoE 2 catalogue', () => {
     expect(family).toEqual({
       mode: 'family',
       familyId: 'spear-shield',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     });
 
@@ -155,10 +155,10 @@ describe('PoE 2 catalogue', () => {
       describePoe2Selection(testCatalogue, {
         mode: 'family',
         familyId: 'crossbow',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       }),
-    ).toMatchObject({ title: 'Crossbow', eyebrow: 'Family preset / Leveling / Soft' });
+    ).toMatchObject({ title: 'Crossbow', eyebrow: 'Family preset / Campaign / Soft' });
     expect(
       describePoe2Selection(testCatalogue, {
         mode: 'ascendancy',
@@ -171,7 +171,7 @@ describe('PoE 2 catalogue', () => {
     expect(
       describePoe2Selection(testCatalogue, {
         mode: 'from-scratch',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       }).title,
     ).toBe('From Scratch');

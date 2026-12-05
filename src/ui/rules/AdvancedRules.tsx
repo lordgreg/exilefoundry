@@ -18,7 +18,8 @@ import {
   type ChipId,
   unionChipBases,
 } from '../../core/rules/chips.ts';
-import CollapseChevron from '../CollapseChevron.tsx';
+import AdvancedRulesShell from './AdvancedRulesShell.tsx';
+import AdvancedRuleRowActions from './AdvancedRuleRowActions.tsx';
 import { usePersistedOpen } from '../usePersistedOpen.ts';
 const SECTION_LABELS: Record<RuleSection, string> = {
   gear: 'Build gear',
@@ -797,25 +798,17 @@ export default function AdvancedRules({
   };
 
   return (
-    <details
+    <AdvancedRulesShell
       open={open}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-      className="min-w-0 rounded-xl border border-ink-700 bg-ink-800/40 p-4 sm:p-5"
-    >
-      <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span className="flex items-center gap-2 text-sm font-medium text-white">
-          <CollapseChevron open={open} />
-          Advanced rules
-        </span>
-        <span className="text-xs text-zinc-500">
-          {lockedCount} locked preset {lockedCount === 1 ? 'rule' : 'rules'},{' '}
-          {customRules.length} My {customRules.length === 1 ? 'rule' : 'rules'}
-        </span>
-      </summary>
-      <p className="mt-2 text-xs text-zinc-500">
+      onToggle={setOpen}
+      counts={`${lockedCount} locked preset ${lockedCount === 1 ? 'rule' : 'rules'}, ${customRules.length} My ${customRules.length === 1 ? 'rule' : 'rules'}`}
+      description={
+        <>
         The preset is locked. My rules are evaluated first, so a copied preset
         rule overrides it until you remove the copy.
-      </p>
+        </>
+      }
+    >
 
       {message && (
         <p className="mt-3 rounded-lg border border-ink-600 bg-ink-900/60 px-3 py-2 text-xs text-zinc-300">
@@ -1192,34 +1185,13 @@ export default function AdvancedRules({
                     placeholder="comment"
                     className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-0.5 text-[11px] text-zinc-200"
                   />
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => move(index, -1)}
-                  >
-                    up
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => move(index, 1)}
-                  >
-                    down
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => duplicate(index)}
-                  >
-                    copy
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-red-300"
-                    onClick={() => remove(index)}
-                  >
-                    del
-                  </button>
+                  <AdvancedRuleRowActions
+                    index={index}
+                    count={customRules.length}
+                    onMove={move}
+                    onDuplicate={duplicate}
+                    onDelete={remove}
+                  />
                 </div>
                 <p className="mt-1 pl-7 text-[11px] text-zinc-600">
                   {ruleSummary(rule)}
@@ -1400,6 +1372,6 @@ export default function AdvancedRules({
           )}
         </div>
       </div>
-    </details>
+    </AdvancedRulesShell>
   );
 }

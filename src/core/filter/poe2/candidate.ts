@@ -12,6 +12,7 @@ import { compilePoe2WithPolicy } from './compiler.ts';
 import { matchPoe2WithPolicy } from './match.ts';
 import { isPoe2RegistryName } from './registry.ts';
 import { validatePoe2TextWithPolicy } from './parser.ts';
+import { POE2_CANDIDATE_STYLE_VARIANTS } from './appearance.ts';
 
 /**
  * Exact forms from the reviewed probe fixtures in `docs/poe2/filter-probes/`.
@@ -24,17 +25,8 @@ const CONDITION_VARIANTS = new Set([
   'WaystoneTier >= 15',
 ]);
 const STYLE_VARIANTS = new Set([
-  'SetFontSize:42',
-  'SetTextColor:0,240,190,255',
-  'SetBorderColor:0,240,190,255',
-  'SetBorderColor:0,255,0,255',
-  'SetBorderColor:0,0,255,255',
+  ...POE2_CANDIDATE_STYLE_VARIANTS,
   'SetBorderColor:255,0,255,255',
-  'SetBackgroundColor:0,75,30,255',
-  'SetBackgroundColor:0,0,255,255',
-  'PlayAlertSound:3,300',
-  'PlayEffect:Blue',
-  'MinimapIcon:0,Blue,Diamond',
 ]);
 
 function exactVariant(style: Poe2StyleAction): string {
@@ -160,13 +152,13 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
  */
 function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
   // Teal color observed in probes: 0,240,190,255
-  const TEAL_BORDER = 'SetBorderColor:0,240,190,255';
-  const TEAL_TEXT = 'SetTextColor:0,240,190,255';
-  const FONT_SIZE_42 = 'SetFontSize:42';
   const MAGENTA_FALLBACK = 'SetBorderColor:255,0,255,255';
 
-  const allowedStyles = new Set([TEAL_BORDER, TEAL_TEXT, FONT_SIZE_42, MAGENTA_FALLBACK]);
-  const tealStyles = new Set([TEAL_BORDER, TEAL_TEXT, FONT_SIZE_42]);
+  const allowedStyles = new Set([
+    ...POE2_CANDIDATE_STYLE_VARIANTS,
+    MAGENTA_FALLBACK,
+  ]);
+  const candidateStyles = POE2_CANDIDATE_STYLE_VARIANTS;
   const allowedRegistryNames = new Set([
     ...review.classes.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
     ...review.bases.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
@@ -218,8 +210,8 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       }
       // Non-fallback rules: must use only teal styles
       for (const style of rule.styles) {
-        if (!tealStyles.has(exactVariant(style))) {
-          return `Non-fallback rule must use only teal border/text or font size 42; got ${exactVariant(style)}`;
+        if (!candidateStyles.has(exactVariant(style))) {
+          return `Non-fallback rule must use an exact reviewed candidate style; got ${exactVariant(style)}`;
         }
       }
       return null;
@@ -272,8 +264,8 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
         }
         for (const style of rule.styles) {
           const variant = exactVariant(style);
-          if (tealStyles.has(variant)) {
-            notices.add(`Style ${variant} is a starter-candidate allowed teal variant; other arguments are not enabled.`);
+          if (candidateStyles.has(variant)) {
+            notices.add(`Style ${variant} uses an exact probe argument; its rule combination and target behavior remain unverified.`);
           } else if (variant === MAGENTA_FALLBACK) {
             notices.add('Style SetBorderColor:255,0,255,255 is the required magenta fallback for the unconditional rule.');
           }

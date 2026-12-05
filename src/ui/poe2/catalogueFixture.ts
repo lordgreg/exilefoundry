@@ -29,7 +29,8 @@ export const testCatalogue: Poe2Catalogue = {
     },
   ],
   phases: [
-    { id: 'leveling', name: 'Leveling' },
+    { id: 'campaign', name: 'Campaign' },
+    { id: 'maps', name: 'Maps' },
     { id: 'endgame', name: 'Endgame' },
   ],
   strictness: [

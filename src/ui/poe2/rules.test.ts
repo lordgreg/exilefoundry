@@ -128,7 +128,7 @@ describe('PoE 2 My rules', () => {
   it('clears only the current selection and does not touch PoE 1', () => {
     savePoe2Rules(crossbow, [{ action: 'Show' as const, Class: 'Crossbows' }]);
     savePoe2Rules(
-      { mode: 'from-scratch', phase: 'leveling', strictness: 'soft' },
+      { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' },
       [{ action: 'Show' as const, BaseType: 'Gold' }],
     );
     saveCustomRules('same', [{ action: 'Show', id: 'poe1' }]);
@@ -136,7 +136,7 @@ describe('PoE 2 My rules', () => {
     clearPoe2Rules(crossbow);
     expect(loadPoe2Rules(crossbow).rules).toEqual([]);
     expect(
-      loadPoe2Rules({ mode: 'from-scratch', phase: 'leveling', strictness: 'soft' })
+      loadPoe2Rules({ mode: 'from-scratch', phase: 'campaign', strictness: 'soft' })
         .rules,
     ).toHaveLength(1);
     expect(loadCustomRules('same')).toHaveLength(1);

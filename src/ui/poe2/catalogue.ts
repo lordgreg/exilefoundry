@@ -29,6 +29,13 @@ export interface Poe2StrictnessOption {
   name: string;
 }
 
+export interface Poe2BuildFilterOption {
+  id: string;
+  name: string;
+  summary: string;
+  phaseNotice?: Partial<Record<Poe2Phase, string>>;
+}
+
 /** The catalogue data the candidate UI may render. It never includes guides. */
 export interface Poe2Catalogue {
   version: string;
@@ -46,6 +53,7 @@ export interface Poe2StatePatch {
   mode?: Poe2CandidateState['mode'];
   familyId?: string;
   ascendancyId?: string;
+  buildId?: string;
   phase?: Poe2Phase;
   strictness?: Poe2Strictness;
 }
@@ -68,6 +76,11 @@ export const POE2_MODES = [
     hint: 'Descriptive beta profile; availability is not target-verified.',
   },
   {
+    id: 'build',
+    label: 'By build',
+    hint: 'Development fixture priorities from authored build inputs.',
+  },
+  {
     id: 'from-scratch',
     label: 'From scratch',
     hint: 'Blank priority filter; My rules decide what changes.',
@@ -78,7 +91,7 @@ export const POE2_MODES = [
   hint: string;
 }[];
 
-const PHASES: readonly Poe2Phase[] = ['leveling', 'endgame'];
+const PHASES: readonly Poe2Phase[] = ['campaign', 'maps', 'endgame'];
 const STRICTNESS: readonly Poe2Strictness[] = ['soft', 'strict', 'uber'];
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -334,6 +347,12 @@ export function poe2CatalogueIds(catalogue: Poe2Catalogue): Poe2CatalogueIds {
   };
 }
 
+export function poe2BuildIds(
+  builds: readonly Poe2BuildFilterOption[] = [],
+): readonly string[] {
+  return builds.map(({ id }) => id);
+}
+
 export function getPoe2Family(
   catalogue: Poe2Catalogue,
   id: string,
@@ -351,7 +370,7 @@ export function getPoe2Ascendancy(
 export function defaultPoe2State(catalogue: Poe2Catalogue): Poe2CandidateState {
   return {
     mode: 'from-scratch',
-    phase: catalogue.phases[0]?.id ?? 'leveling',
+    phase: catalogue.phases[0]?.id ?? 'campaign',
     strictness: catalogue.strictness[0]?.id ?? 'soft',
   };
 }
@@ -364,6 +383,7 @@ export function updatePoe2State(
   current: Poe2CandidateState,
   patch: Poe2StatePatch,
   catalogue: Poe2Catalogue,
+  builds: readonly Poe2BuildFilterOption[] = [],
 ): Poe2CandidateState | null {
   const mode = patch.mode ?? current.mode;
   const phase = patch.phase ?? current.phase;
@@ -379,7 +399,7 @@ export function updatePoe2State(
         ? current.familyId
         : catalogue.families[0]?.id);
     candidate = { mode, familyId, phase, strictness };
-  } else {
+  } else if (mode === 'ascendancy') {
     const ascendancyId =
       patch.ascendancyId ??
       (current.mode === 'ascendancy' ? current.ascendancyId : catalogue.ascendancies[0]?.id);
@@ -400,17 +420,28 @@ export function updatePoe2State(
       phase,
       strictness,
     };
+  } else {
+    const buildId =
+      patch.buildId ??
+      (current.mode === 'build' && builds.some(({ id }) => id === current.buildId)
+        ? current.buildId
+        : builds[0]?.id);
+    candidate = { mode, buildId, phase, strictness };
   }
 
-  return validatePoe2CandidateState(candidate, poe2CatalogueIds(catalogue));
+  return validatePoe2CandidateState(candidate, {
+    ...poe2CatalogueIds(catalogue),
+    builds: poe2BuildIds(builds),
+  });
 }
 
 export function describePoe2Selection(
   catalogue: Poe2Catalogue,
   state: Poe2CandidateState,
+  builds: readonly Poe2BuildFilterOption[] = [],
 ): Poe2SelectionSummary {
   const phase = catalogue.phases.find((option) => option.id === state.phase)?.name ??
-    (state.phase === 'endgame' ? 'Endgame' : 'Leveling');
+    (state.phase === 'campaign' ? 'Campaign' : state.phase === 'maps' ? 'Maps' : 'Endgame');
   const strictness =
     catalogue.strictness.find((option) => option.id === state.strictness)?.name ??
     state.strictness;
@@ -436,6 +467,15 @@ export function describePoe2Selection(
       summary: family
         ? `${family.name} focus. Ascendancy availability is not target-verified.`
         : 'Descriptive beta profile. Ascendancy availability is not target-verified.',
+    };
+  }
+  if (state.mode === 'build') {
+    const build = builds.find(({ id }) => id === state.buildId);
+    const phaseNotice = build?.phaseNotice?.[state.phase];
+    return {
+      title: build?.name ?? state.buildId,
+      eyebrow: `Build candidate / ${phase} / ${strictness}`,
+      summary: [build?.summary, phaseNotice].filter(Boolean).join(' '),
     };
   }
   return {

@@ -152,8 +152,8 @@ try {
       await page.getByLabel('Site').getByRole('link', { name: 'Filter', exact: true }).click();
       await page.waitForURL((url) => url.pathname.endsWith('/filter.html') && url.hash === '#game=poe2');
       await page.getByRole('heading', { name: 'Filter builder', exact: true }).waitFor();
-      await page.getByRole('button', { name: 'Compile filter', exact: true }).click();
-      await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
+      await page.getByRole('tab', { name: /From scratch/ }).click();
+      await page.getByRole('button', { name: 'Download .filter', exact: true }).waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
       await assertNoOverflow(page, viewport.width);
 

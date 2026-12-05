@@ -1,7 +1,7 @@
 import { encodeShare, type SharePayload } from '../../core/share/codec.ts';
 import { validatePoe2MyRules } from './poe2Registry.ts';
 
-export type Poe2Phase = 'leveling' | 'endgame';
+export type Poe2Phase = 'campaign' | 'maps' | 'endgame';
 export type Poe2Strictness = 'soft' | 'strict' | 'uber';
 
 interface Poe2StateBase {
@@ -12,11 +12,13 @@ interface Poe2StateBase {
 export type Poe2CandidateState =
   | (Poe2StateBase & { mode: 'from-scratch' })
   | (Poe2StateBase & { mode: 'family'; familyId: string })
-  | (Poe2StateBase & { mode: 'ascendancy'; ascendancyId: string; familyId?: string });
+  | (Poe2StateBase & { mode: 'ascendancy'; ascendancyId: string; familyId?: string })
+  | (Poe2StateBase & { mode: 'build'; buildId: string });
 
 export interface Poe2CatalogueIds {
   families: readonly string[];
   ascendancies: readonly string[];
+  builds?: readonly string[];
 }
 
 export type Poe2SharePayload = Extract<SharePayload, { v: 2; game: 'poe2' }>;
@@ -45,9 +47,10 @@ export function validatePoe2CandidateState(
   catalogue: Poe2CatalogueIds,
 ): Poe2CandidateState | null {
   if (!isRecord(value)) return null;
-  const { mode, phase, strictness } = value;
+  const { mode, strictness } = value;
+  const phase = value.phase === 'leveling' ? 'campaign' : value.phase;
   if (
-    (phase !== 'leveling' && phase !== 'endgame') ||
+    (phase !== 'campaign' && phase !== 'maps' && phase !== 'endgame') ||
     (strictness !== 'soft' && strictness !== 'strict' && strictness !== 'uber')
   ) return null;
 
@@ -77,6 +80,14 @@ export function validatePoe2CandidateState(
       phase,
       strictness,
     };
+  }
+  if (
+    mode === 'build' &&
+    hasOnlyKeys(value, ['mode', 'buildId', 'phase', 'strictness']) &&
+    typeof value.buildId === 'string' &&
+    (catalogue.builds ?? []).includes(value.buildId)
+  ) {
+    return { mode, buildId: value.buildId, phase, strictness };
   }
   return null;
 }
@@ -181,6 +192,7 @@ export function encodePoe2CandidateHash(state: Poe2CandidateState): string {
     params.set('ascendancy', state.ascendancyId);
     if (state.familyId) params.set('family', state.familyId);
   }
+  if (state.mode === 'build') params.set('build', state.buildId);
   params.set('phase', state.phase);
   params.set('strictness', state.strictness);
   return `#${params.toString()}`;
@@ -197,6 +209,8 @@ export function poe2SelectionKey(state: Poe2CandidateState): string {
       ? state.familyId
       : state.mode === 'ascendancy'
         ? `${state.ascendancyId}${state.familyId ? `@${state.familyId}` : ''}`
-        : 'from-scratch';
+        : state.mode === 'build'
+          ? state.buildId
+          : 'from-scratch';
   return `poe2:${state.mode}:${selector}:${state.phase}:${state.strictness}`;
 }

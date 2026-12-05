@@ -147,5 +147,7 @@ export function poe2BuildName(
   fallback = 'PoE 2 beta filter',
 ): string {
   if (state.mode === 'from-scratch') return fallback;
-  return state.mode === 'family' ? state.familyId : state.ascendancyId;
+  if (state.mode === 'family') return state.familyId;
+  if (state.mode === 'ascendancy') return state.ascendancyId;
+  return state.buildId;
 }

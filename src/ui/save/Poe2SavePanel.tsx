@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { SITE_NAME } from '../../core/site.ts';
 import {
   BRAVE_FILE_ACCESS_FLAG,
@@ -22,6 +23,7 @@ export interface Poe2SavePanelProps {
   unavailableNote?: string;
   /** Called after a successful folder write. */
   onWritten?: () => void;
+  children?: ReactNode;
 }
 
 /**
@@ -33,6 +35,7 @@ export default function Poe2SavePanel({
   artifact,
   unavailableNote,
   onWritten,
+  children,
 }: Poe2SavePanelProps) {
   const folder = usePoe2FiltersFolder();
   const [status, setStatus] = useState<string | null>(null);
@@ -99,12 +102,16 @@ export default function Poe2SavePanel({
       className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
     >
       <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-        Path of Exile 2 filter file
+        Save build and filters folder
         <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-500">
           {connection}
         </span>
       </summary>
 
+      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
+        This unverified candidate is isolated from production filter generation.
+        Test downloaded files in the local development workflow only.
+      </p>
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
         Target: the folder Path of Exile 2 reads for{' '}
         <code className="rounded bg-ink-900 px-1 text-zinc-300">.filter</code>{' '}
@@ -161,6 +168,8 @@ export default function Poe2SavePanel({
           </>
         )}
       </div>
+
+      {children}
 
       {!folder.supported && (
         <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">

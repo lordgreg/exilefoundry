@@ -31,9 +31,10 @@ const PAGE_FILES = {
   build: 'build.html',
   builds: 'builds.html',
   poe2builds: 'poe2-builds.html',
+  poe2filter: 'poe2-filter.html',
 } as const;
 
-const NOINDEX_PAGES = new Set<string>(['tests.html']);
+const NOINDEX_PAGES = new Set<string>(['tests.html', 'poe2-filter.html']);
 
 function deployEnvironmentPlugin(env: 'production' | 'development'): Plugin {
   return {

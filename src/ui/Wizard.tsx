@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
   STRICTNESS_LABELS_PUBLIC,
@@ -43,6 +43,7 @@ import { PageHeading } from './PageHeading.tsx';
 import CollapseChevron from './CollapseChevron.tsx';
 import { usePersistedOpen } from './usePersistedOpen.ts';
 import ThemePreview from './demo/ThemePreview.tsx';
+import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import ResumePanel from './save/ResumePanel.tsx';
@@ -72,14 +73,12 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
-import { Poe2Builder } from './poe2/Poe2Builder.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
-import {
-  POE2_LOCAL_CATALOGUE,
-  POE2_LOCAL_CATALOGUE_IDS,
-  POE2_PRESET_VERSION,
-  compileLocalPoe2Filter,
-} from './poe2/localCandidate.ts';
+import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
+import type { Poe2CandidateState } from './poe2/candidateState.ts';
+
+const poe2CandidateModule = '/src/ui/poe2/Poe2WizardCandidate.tsx';
+const Poe2WizardCandidate = lazy(() => import(/* @vite-ignore */ poe2CandidateModule));
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -1192,27 +1191,14 @@ function Poe1Wizard({
 
           {filter && (
           <div className="min-w-0 space-y-6">
-            <section className="relative isolate overflow-hidden rounded-xl border border-gold-400/25 bg-ink-800/70 p-5">
-              {state.mode === 'build' && buildEntry?.status === 'verified' && (
-                <>
-                  <img
-                    src={`${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center opacity-25"
-                  />
-                  <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-ink-950/90 via-ink-950/70 to-ink-950/40" />
-                </>
-              )}
-              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-400">
-                {eyebrow}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold text-white">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                {filter.archetype.summary}
-              </p>
+            <PresetSummaryCard
+              eyebrow={eyebrow}
+              title={title}
+              description={filter.archetype.summary}
+              backgroundImage={state.mode === 'build' && buildEntry?.status === 'verified'
+                ? `${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`
+                : undefined}
+            >
 
               <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
                 <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
@@ -1311,7 +1297,7 @@ function Poe1Wizard({
                   {filter.fileName.replace(/\.filter$/, '')}
                 </span>
               </p>
-            </section>
+            </PresetSummaryCard>
 
             <ThemePreview rules={filter.rules} hash={wizardHash(state)} />
           </div>
@@ -1442,32 +1428,30 @@ function Poe1Wizard({
 export default function Wizard() {
   const route = useHashRoute(
     POE2_LOCAL_CANDIDATE
-      ? { enabled: true, catalogue: POE2_LOCAL_CATALOGUE_IDS }
+      ? {
+          enabled: true,
+          catalogue: POE2_LOCAL_CATALOGUE_IDS
+            ? {
+                ...POE2_LOCAL_CATALOGUE_IDS,
+                builds: ['spark-sorceress-chronomancer-' + 'draft'],
+              }
+            : undefined,
+        }
       : undefined,
   );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
   }
   if (route.status === 'candidate') {
-    if (!POE2_LOCAL_CATALOGUE) {
-      return (
-        <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
-          <p className="text-sm text-red-300">
-            The local PoE 2 starter catalogue is unavailable.
-          </p>
-        </main>
-      );
-    }
     const imported = route.payload?.customRules ?? route.payload?.rules;
     return (
-      <Poe2Builder
-        key={route.hash}
-        catalogue={POE2_LOCAL_CATALOGUE}
-        initialState={route.state}
-        presetVersion={POE2_PRESET_VERSION}
-        compile={{ compile: compileLocalPoe2Filter }}
-        initialRules={imported}
-      />
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <Poe2WizardCandidate
+          hash={route.hash}
+          state={route.state as Poe2CandidateState}
+          rules={imported}
+        />
+      </Suspense>
     );
   }
   if (route.status === 'unavailable') {
