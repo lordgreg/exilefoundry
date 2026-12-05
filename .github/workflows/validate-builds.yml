@@ -8,15 +8,9 @@ name: Validate builds
 # numbers, no diff.
 
 on:
-  pull_request:
-    paths:
-      - 'src/builds/**'
-      - 'src/generated/builds/**'
-      - 'src/core/builds/**'
-      - 'src/meta/builds.ts'
-      - 'scripts/builds/**'
-      - 'package.json'
-      - '.github/workflows/validate-builds.yml'
+  # Called by ci.yml only for changed build inputs or a promotion PR. The
+  # nightly schedule re-proves the committed reports on the default branch.
+  workflow_call:
   schedule:
     # Nightly, per D12. The run must leave src/generated/builds untouched; if a
     # number moves, the drift step fails and a human re-verifies and commits.
