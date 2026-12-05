@@ -2,29 +2,11 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, posix, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
+import { readDeployEnv } from '../deploy-env.mjs';
 
 const SITE_ORIGIN = 'https://exilefoundry.app';
 const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 const REPO_BLOB_BASE = `${REPO_URL}/blob/master`;
-
-/**
- * Same contract as vite.config.ts: default to production, accept only the two
- * known environment names, and fail loudly on anything else. Read per call so
- * tests can run the generator under a different environment.
- */
-function readDeployEnv() {
-  const rawDeployEnv = process.env.DEPLOY_ENV;
-  if (
-    rawDeployEnv &&
-    rawDeployEnv !== 'production' &&
-    rawDeployEnv !== 'development'
-  ) {
-    throw new Error(
-      `Invalid DEPLOY_ENV "${rawDeployEnv}": expected "production" or "development".`,
-    );
-  }
-  return rawDeployEnv === 'development' ? 'development' : 'production';
-}
 
 function escapeHtml(value) {
   return String(value)

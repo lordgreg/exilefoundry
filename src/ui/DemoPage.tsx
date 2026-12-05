@@ -141,12 +141,15 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
   );
 }
 
-const poe2DemoModule = '/src/ui/poe2/Poe2LocalDemo.tsx';
-const Poe2DemoPage = lazy(() => import(/* @vite-ignore */ poe2DemoModule));
+const Poe2DemoPage = lazy(() =>
+  import.meta.env.DEV || __BUILD_ENV__ === 'development'
+    ? import('./poe2/Poe2LocalDemo.tsx')
+    : Promise.reject(new Error('PoE 2 candidate unavailable')),
+);
 const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS
   ? {
       ...POE2_LOCAL_CATALOGUE_IDS,
-       builds: import.meta.env.DEV ? ['spark-sorceress-chronomancer-' + 'draft'] : [],
+       builds: (import.meta.env.DEV || __BUILD_ENV__ === 'development') ? ['spark-sorceress-chronomancer-' + 'draft'] : [],
     }
   : undefined;
 

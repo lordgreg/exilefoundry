@@ -74,8 +74,11 @@ import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
 
-const poe2CandidateModule = '/src/ui/poe2/Poe2WizardCandidate.tsx';
-const Poe2WizardCandidate = lazy(() => import(/* @vite-ignore */ poe2CandidateModule));
+const Poe2WizardCandidate = lazy(() =>
+  import.meta.env.DEV || __BUILD_ENV__ === 'development'
+    ? import('./poe2/Poe2WizardCandidate.tsx')
+    : Promise.reject(new Error('PoE 2 candidate unavailable')),
+);
 const POE2_CANDIDATE_ROUTE_OPTIONS =
   POE2_LOCAL_CANDIDATE && POE2_LOCAL_CATALOGUE_IDS
     ? {

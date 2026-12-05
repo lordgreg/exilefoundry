@@ -1,6 +1,6 @@
 # Deployment & Environments
 
-ExileFoundry is a static multi-page application built with Vite. A single build pipeline produces both the production and development artifacts from `DEPLOY_ENV` without duplicating generated data or running any runtime network calls.
+ExileFoundry is a static multi-page application built with Vite. A single build pipeline produces both the production and development artifacts from the build environment without duplicating generated data or running any runtime network calls.
 
 > **Base-path fix:** The live site at `https://exilefoundry.app/` was previously broken because `vite.config.ts` used `base: '/buildpath/'`, causing HTML on the custom domain to request `/buildpath/assets/...` (404). Setting `base: '/'` fixes asset resolution on the custom domain while preserving deep links and legacy hash forwarding.
 
@@ -12,14 +12,14 @@ ExileFoundry is a static multi-page application built with Vite. A single build 
 |---|---|---|---|---|---|
 | **Production** | `https://exilefoundry.app` | GitHub Pages | `master` | `production` (default) | Indexed; `<link rel="canonical">` per page; ships `sitemap.xml` and `robots.txt` (`Allow: /`); no dev banner |
 | **Development** | `https://dev.exilefoundry.app` | Cloudflare Pages | `develop` | `development` | `<meta name="robots" content="noindex, nofollow">` on every page; `robots.txt` (`Disallow: /`); no `sitemap.xml`; no canonical links; `DevBanner` shown |
-| **PR Previews** | `*.pages.dev` | Cloudflare Pages | Pull requests | `development` | Same protections as Development (`noindex, nofollow`, no `sitemap.xml`, `DevBanner` shown) |
+| **PR Previews** | — | Cloudflare Pages | Disabled | — | Owner reviews approved changes on develop |
 
 ### Build-time Environment Contract
 
-`vite.config.ts` reads `DEPLOY_ENV` (`production` | `development`, defaulting to `production`) and exposes:
+`vite.config.ts` and the documentation generator detect Cloudflare’s built-in `CF_PAGES_BRANCH=develop`. No custom deployment variable is required. Non-develop Cloudflare branches default to production; explicit `DEPLOY_ENV=production` remains a release safeguard, and `DEPLOY_ENV=development` remains available for local simulation. Vite exposes:
 
 - `__BUILD_ENV__`: `'production' | 'development'`
-- `__COMMIT_SHA__`: from `GITHUB_SHA`, falling back to `CF_PAGES_COMMIT_SHA`, or `''`
+- `__COMMIT_SHA__`: from `CF_PAGES_COMMIT_SHA`, falling back to `GITHUB_SHA`, or `''`
 - `__APP_VERSION__`: from `package.json`
 
 `tests.html` always keeps `<meta name="robots" content="noindex" />` in production and is excluded from `sitemap.xml`.
@@ -73,8 +73,7 @@ These steps require repository admin / Cloudflare account access and are not aut
    - **Build output directory:** `dist`
    - **Environment variables** (set for **both** Production and Preview deployments):
      - `NODE_VERSION` = `22`
-     - `DEPLOY_ENV` = `development`
-3. Under **Settings → Builds & deployments**, ensure **Preview deployments** are enabled for pull requests.
+3. Under **Settings → Builds & deployments**, keep **Preview deployments** disabled for pull requests.
 4. Under **Custom domains**, add `dev.exilefoundry.app`.
 5. Add the DNS record in Cloudflare DNS for `exilefoundry.app`:
    - **Type:** `CNAME`
@@ -97,10 +96,10 @@ These steps require repository admin / Cloudflare account access and are not aut
 
 ```bash
 # Production build check (root assets, canonical links, sitemap.xml, no noindex on index.html)
-npx vite build --outDir dist-prod --emptyOutDir
+npm run build
 
 # Development build check (noindex, nofollow, DevBanner, no sitemap.xml, no canonical)
-DEPLOY_ENV=development npx vite build --outDir dist-dev --emptyOutDir
+CF_PAGES_BRANCH=develop CF_PAGES_COMMIT_SHA="$(git rev-parse HEAD)" npm run build
 ```
 
 ### Live URL Checks

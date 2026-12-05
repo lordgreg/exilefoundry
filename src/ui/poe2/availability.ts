@@ -1,3 +1,4 @@
-/** Local validation only. Production builds ignore the candidate flag. */
+/** Hosted development includes candidates; production never does. */
 export const POE2_LOCAL_CANDIDATE =
-  import.meta.env.DEV && import.meta.env.VITE_POE2_BETA_CANDIDATE === '1';
+  __BUILD_ENV__ === 'development' ||
+  (import.meta.env.DEV && import.meta.env.VITE_POE2_BETA_CANDIDATE === '1');
