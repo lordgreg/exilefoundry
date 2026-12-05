@@ -101,7 +101,7 @@ Evaluate realistic boss damage and the conditions required to achieve it.
 - Whether the number is sustained or an idealized burst window.
 
 Report every configuration assumption. A window number divided by a known
-multiplier may be used as a derived floor only when the multiplier and the
+multiplier may be used as a derived comparison only when the multiplier and the
 calculation are stated.
 
 ## 5. Map clear
@@ -168,7 +168,7 @@ high campaign score, and a smooth campaign does not raise an endgame axis.
 
 Rate the **whole route**. A route that levels with one skill and swaps later is
 judged on the route, not on the endgame skill at low level. Endgame checkpoint
-DPS and gate counts are not campaign evidence.
+DPS and technical validation counts are not campaign evidence.
 
 ## 8. High-score bar
 
@@ -196,7 +196,8 @@ be unsupported; report it as a finding rather than inventing support.
 
 ## 8a. What never establishes a score
 
-- Single-target DPS, EHP, gate pass, checkpoint count or the six-category grade.
+- Single-target DPS, EHP, legacy gate status, checkpoint count or legacy
+  generator grade.
 - An archetype label, a skill name or a class stereotype. Mechanics matter, not
   the category.
 - A campaign impression generalised to endgame, or an endgame measurement read

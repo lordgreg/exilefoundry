@@ -486,6 +486,13 @@ def step_status(grade, hard_failures):
 
 
 def main(argv=None):
+    print(
+        "grade.py is deprecated under Build Generation v3; no gate-derived "
+        "checkpoint grade is produced.",
+        file=sys.stderr,
+    )
+    return 2
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--step", required=True, help="step id, e.g. 5")
     parser.add_argument("--run-dir", default="runs/%(step)s",

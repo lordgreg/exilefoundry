@@ -11,7 +11,7 @@ independent fields:
 
 They are not interchangeable. A `VERIFIED` repository fact can still have low
 confidence for a gameplay claim; a gameplay observation can be direct evidence
-with medium confidence and no gate status at all.
+with medium confidence.
 
 ## 1. Rating status vocabulary
 
@@ -38,19 +38,19 @@ Do not redefine them.
 | `VERIFIED` | Directly confirmed by a reliable source, reproducible calculation or repository artifact |
 | `PROPOSED` | A recommendation or design choice not yet validated |
 | `UNMEASURED` | No relevant measurement is available |
-| `UNCALIBRATED` | A measurement exists but its interpretation or calibration is not established |
-| `FAILED` | A defined requirement or validation has failed |
+| `UNCALIBRATED` | Historical status only; not used by active v3 review |
+| `FAILED` | Historical status only; active review reports the specific technical defect |
 
-These mirror `poe-build-generator/SKILL.md` §2. A reviewer must not turn a
-passing gate into `VERIFIED` for a different claim, and must not use `FAILED`
-for a preference.
+Active v3 review uses `VERIFIED`, `PROPOSED` and `UNMEASURED` for evidence. A
+reviewer must never convert a measured metric into an editorial rating or treat
+a preference as a technical defect.
 
 ## 2. Evidence type
 
 | Type | Use for |
 |---|---|
 | `PoB-measured` | A number produced by the pinned PoB oracle or an existing committed measurement |
-| `Script-validated` | A deterministic repository script check (bridge, schema, decode, calibration) |
+| `Script-validated` | A deterministic repository check (schema, decode, compilation or verification) |
 | `Mechanically-researched` | Game mechanics established from authoritative game data or documented skill text |
 | `Repository-derived` | A value read directly from a seed, compiled JSON, index or config file |
 | `Gameplay-observed` | A direct observation with level, gear, content and revision stated |
@@ -91,11 +91,10 @@ scope.
 - Never claim in-game testing that did not occur.
 - Never infer clear speed solely from DPS.
 - Never infer survivability solely from EHP.
-- Never infer campaign smoothness from endgame checkpoint DPS or gate count.
+- Never infer campaign smoothness from endgame checkpoint DPS.
 - Never treat an archetype label, class or skill name as a rating.
-- Never treat a passing gate as proof of overall quality.
-- Never treat the generator's six-category grade as a substitute for the five
-  player-facing ratings.
+- Legacy gate and six-category grade data, if encountered, is historical only
+  and is not an active quality or acceptance criterion.
 - Record configuration assumptions and conditional effects.
 - State when evidence is missing, stale or from a different revision.
 - Separate facts, interpretations and recommendations.
@@ -114,15 +113,12 @@ scope.
 | Ratings and medal | `index.json` `ratings`, `ratingSummary`, `medal`; build JSON `ratings`, `ratingEvidence`; `src/core/builds/ratings.ts` |
 | Rating policy | `docs/RATINGS.md`; sign-off hashes in `ratingEvidence.<axis>.signed` |
 | Campaign leveling | build JSON `ratings.leveling` (integer or `null`) and `ratingEvidence.leveling` |
-| Gate pass and failures | build JSON `gates.<checkpoint>.pass`, `.failures` |
-| Measured metrics | build JSON `gates.<checkpoint>.metrics` |
-| Gate floors | `scripts/builds/gates.yaml` and the seed's `gateProfile` |
-| Calibration | `src/generated/builds/calibration.json` `verified`, `gatesHash`, `mustPass`, `mustFail` |
+| Measured metrics | Compiled step measurements and exact provenance |
 | Flasks-off | `src/generated/builds/validation/no-flasks.json` |
 | Gem attribute debt | `src/builds/config/gem-attribute-exceptions.yaml` |
 | Leveling steps | build JSON `steps`, seed `steps` |
 | Gem acquisition | `src/generated/gem-levels.json`, `src/builds/config/gem-sources.yaml` |
-| Gear and budgets | `src/builds/gear/*.yaml`, `gates.<checkpoint>.gear` |
+| Gear and budgets | `src/builds/gear/*.yaml` and step-plan guidance |
 | Patch identity | `src/generated/patch-facts.json`, build JSON `pipeline` |
 | PoB code | `public/builds/<id>.pob`, build JSON `pob.byStep` |
 | Guide claim | build JSON `guide.<section>.text` |
@@ -158,7 +154,7 @@ verified everything in scope. Typical entries:
 ## 9. What not to do
 
 - Do not cite a guide sentence as proof of its own number.
-- Do not compare a red-map number with a pinnacle floor.
+- Do not compare measurements from different stages or configurations.
 - Do not mix profiles (`standard`, `dad`, `league-start`) without naming it.
 - Do not quote a private chat, video timestamp or screenshot as the only source
   for a required number.
