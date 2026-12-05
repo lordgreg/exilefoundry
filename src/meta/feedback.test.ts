@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUILDS } from './builds.ts';
 import { FEEDBACK_FETCHED_AT, getFeedback } from './feedback.ts';
-import type { FeedbackData } from '../core/feedback.ts';
+import { FEEDBACK_REPO, type FeedbackData } from '../core/feedback.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const data = JSON.parse(
@@ -24,7 +24,7 @@ describe('baked feedback', () => {
       expect(ids.has(id), `${id} is not a compiled build`).toBe(true);
       expect(Number.isInteger(entry.issue) && entry.issue > 0, id).toBe(true);
       expect(entry.url, id).toBe(
-        `https://github.com/lordgreg/buildpath/issues/${entry.issue}`,
+        `https://github.com/${FEEDBACK_REPO}/issues/${entry.issue}`,
       );
       expect(Number.isInteger(entry.up) && entry.up >= 0, id).toBe(true);
       expect(Number.isInteger(entry.down) && entry.down >= 0, id).toBe(true);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  FEEDBACK_REPO,
   feedbackIssueBody,
   feedbackIssueMarker,
   feedbackIssueTitle,
@@ -17,6 +18,10 @@ describe('feedback reactions', () => {
 });
 
 describe('feedback issue text', () => {
+  it('pins the canonical repository identity', () => {
+    expect(FEEDBACK_REPO).toBe('lordgreg/exilefoundry');
+  });
+
   it('carries a stable build marker and links the guide', () => {
     const body = feedbackIssueBody({ id: 'boneshatter-juggernaut', name: 'Boneshatter' });
     expect(body).toContain(feedbackIssueMarker('boneshatter-juggernaut'));
