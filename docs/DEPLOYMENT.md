@@ -2,6 +2,8 @@
 
 ExileFoundry is a static multi-page application built with Vite. A single build pipeline produces both the production and development artifacts from the build environment without duplicating generated data or running any runtime network calls.
 
+Delivery mechanics are binding per the [permanent delivery policy (#282)](../AGENTS.md#permanent-delivery-policy-282-2026-12-05) in `AGENTS.md`.
+
 > **Base-path fix:** The live site at `https://exilefoundry.app/` was previously broken because `vite.config.ts` used `base: '/buildpath/'`, causing HTML on the custom domain to request `/buildpath/assets/...` (404). Setting `base: '/'` fixes asset resolution on the custom domain while preserving deep links and legacy hash forwarding.
 
 ---
@@ -10,9 +12,9 @@ ExileFoundry is a static multi-page application built with Vite. A single build 
 
 | Environment | URL | Hosting | Source Branch | `DEPLOY_ENV` | Indexing & Protections |
 |---|---|---|---|---|---|
-| **Production** | `https://exilefoundry.app` | GitHub Pages | `master` | `production` (default) | Indexed; `<link rel="canonical">` per page; ships `sitemap.xml` and `robots.txt` (`Allow: /`); no dev banner |
+| **Production** | `https://exilefoundry.app` | GitHub Pages | `master` at a `v*` tag | `production` (default) | Indexed; `<link rel="canonical">` per page; ships `sitemap.xml` and `robots.txt` (`Allow: /`); no dev banner |
 | **Development** | `https://dev.exilefoundry.app` | Cloudflare Pages | `develop` | `development` | `<meta name="robots" content="noindex, nofollow">` on every page; `robots.txt` (`Disallow: /`); no `sitemap.xml`; no canonical links; `DevBanner` shown |
-| **PR Previews** | — | Cloudflare Pages | Disabled | — | Owner reviews approved changes on develop |
+| **PR Previews** | — | None | Disabled | — | Owner reviews approved changes on develop |
 
 ### Build-time Environment Contract
 
@@ -29,23 +31,87 @@ ExileFoundry is a static multi-page application built with Vite. A single build 
 ## Branch Flow & CI Gate
 
 ```
-feature/* ──(PR)──▶ develop ──(PR)──▶ master
-                       │                 │
-                       ▼                 ▼
-              dev.exilefoundry.app  exilefoundry.app
-               (Cloudflare Pages)   (GitHub Pages)
+feature/* ──(PR)──▶ develop ──(auto)──▶ dev.exilefoundry.app (Cloudflare Pages)
+                       │                          │ owner acceptance
+                       │                          ▼
+                       └──(promotion PR)──▶ master
+                                               │  owner-authorized v* tag only
+                                               ▼
+                                  release.yml ──▶ deploy.yml (reusable)
+                                               ▼
+                          exilefoundry.app (GitHub Pages) + GitHub Release
 ```
 
 - **Feature branches** open pull requests targeting `develop`.
-- **`develop`** deploys automatically to `https://dev.exilefoundry.app` via Cloudflare Pages.
-- **`master`** is the only branch that deploys to production (`https://exilefoundry.app`) via `.github/workflows/deploy.yml`.
+- **`develop`** deploys automatically to `https://dev.exilefoundry.app` via Cloudflare Pages. This is where the owner accepts the change.
+- **Promotion** into `master` is an authorized pull request from `develop`.
+- **Merging to `master` does not deploy production.** `.github/workflows/deploy.yml` is a reusable workflow that is invoked by `.github/workflows/release.yml`, which runs only for a pushed `v*` tag.
+- **No PR preview deployments** and no second hosting environment or worker. Only one Cloudflare Pages project (`develop`) and one GitHub Pages site (production).
 
-### Why Production Cannot Be Promoted by a Failed CI Run
+### Required CI check
 
-1. In `.github/workflows/deploy.yml`, the `deploy` job has `needs: build`.
-2. The `build` job runs `npm test`, `npm run build` (`presets:build`, `builds:build`, `tsc -b`, `vite build` with `DEPLOY_ENV=production`), and verifies `src/generated` has no uncommitted or untracked diff.
-3. If any test, typecheck, build step, or generated-data check fails, the `build` job fails and GitHub Actions **does not run** `deploy`.
-4. Pull requests are additionally gated by `.github/workflows/ci.yml` (which runs `npm test`, `npm run test:compat:poe2`, `npx tsc -p scripts/compat/tsconfig.json`, and `npm run build`).
+The required PR check is the stable `CI` workflow (`ci.yml`) job named
+**`Required validation`**. It runs on every pull request and covers unit tests,
+the standalone compatibility typecheck (no duplicate `tsc` pass), cross-game
+compatibility, the application build, and generated-data integrity. The job name
+is the status-check context, so rename it only together with the ruleset.
+
+Specialist reusable checks run on matching path changes: `validate-builds.yml`,
+`validate-poe2-builds.yml`, `validate-skill.yml`, `validate-assets.yml`. They
+also run comprehensively for promotion PRs targeting `master`; unknown or shared
+changes fall back conservatively to running them. `validate-meta.yml` is
+consolidated into `ci.yml`; its test and build work was already covered there.
+
+**Owner-only step (ruleset):** in GitHub **Settings → Rules → Rulesets**, add
+`Required validation` as a required status check on both `develop` and
+`master`. On `develop` enable the strict latest-base policy (the branch must be
+up to date with `develop` before merge). This cannot be committed to the
+repository.
+
+### Release and production deploy
+
+1. The owner merges the green promotion PR into `master`.
+2. The owner creates and pushes an annotated `v<version>` tag on the validated
+   `master` commit.
+3. `.github/workflows/release.yml` validates the tag format, the version in
+   `package.json`, and that the tagged commit is on `master` ancestry, then
+   creates the GitHub Release from the matching `CHANGELOG.md` section.
+4. `release.yml` calls the reusable `.github/workflows/deploy.yml`, whose
+   `build` job runs `npm test`, `npm run build` (`presets:build`,
+   `builds:build`, `tsc -b`, `vite build` with `DEPLOY_ENV=production`) and the
+   committed-generated-data check, and whose `deploy` job has `needs: build`.
+   A failed build therefore never reaches `deploy`.
+
+There is no manual-dispatch production bypass. A plain `master` push, a branch
+push or a local build never publishes production. Re-tagging an already released
+version is not a deployment mechanism; a new release needs a new version.
+
+### Scheduled automation activation
+
+`refresh-assets.yml` (02:17 UTC), `refresh-economy.yml` (04:23 UTC) and
+`refresh-feedback.yml` (05:37 UTC) each own one automation branch
+(`automation/refresh-assets`, `automation/refresh-economy`,
+`automation/refresh-feedback`), explicitly check out `develop`, update against
+the latest `develop`, open or update exactly one PR with no auto-merge, keep the
+last known good data on failure and avoid timestamp-only churn.
+
+Scheduled workflows only run once their definitions exist on the repository
+default branch. The owner must merge or promote the workflow definitions before
+the cron activates; the jobs themselves always check out `develop`, not the
+default branch.
+
+A `GITHUB_TOKEN` push does not trigger workflows, so each refresh job dispatches
+`ci.yml` on its own head branch with the least-privilege `actions:write`
+permission. A stricter GitHub App token is optional if the owner later wants
+automation PRs to trigger CI without an explicit dispatch.
+
+### Historical: master-push deployment (superseded)
+
+The earlier design deployed production directly from a `master` push
+(`deploy.yml` on `on: push: branches: [master]`) and ran `npm test`/CI inside
+the deploy job. That wording is retained here as history only. It is superseded
+by the tag-triggered release flow above; do not reintroduce a branch-push
+production deploy, and do not treat a `master` merge as a release.
 
 ---
 
@@ -53,7 +119,7 @@ feature/* ──(PR)──▶ develop ──(PR)──▶ master
 
 These steps require repository admin / Cloudflare account access and are not automated in git:
 
-### 1. Create `develop` Branch & Branch Protection
+### 1. Create `develop` Branch & Required Checks
 
 1. Create and push the `develop` branch from `master`:
    ```bash
@@ -61,7 +127,9 @@ These steps require repository admin / Cloudflare account access and are not aut
    git checkout -b develop
    git push -u origin develop
    ```
-2. In GitHub **Settings → Branches**, protect `master` (require pull requests and passing CI checks before merge) and `develop` (require PRs from feature branches).
+2. In GitHub **Settings → Rules → Rulesets**, protect `master` and `develop`:
+   require pull requests, and require the `Required validation` status check.
+   On `develop`, use the strict latest-base policy.
 
 ### 2. Cloudflare Pages Project (`dev.exilefoundry.app`)
 
@@ -73,7 +141,7 @@ These steps require repository admin / Cloudflare account access and are not aut
    - **Build output directory:** `dist`
    - **Environment variables** (set for **both** Production and Preview deployments):
      - `NODE_VERSION` = `22`
-3. Under **Settings → Builds & deployments**, keep **Preview deployments** disabled for pull requests.
+3. Under **Settings → Builds & deployments**, keep **Preview deployments** disabled. There is no PR preview environment; the owner reviews on `develop`.
 4. Under **Custom domains**, add `dev.exilefoundry.app`.
 5. Add the DNS record in Cloudflare DNS for `exilefoundry.app`:
    - **Type:** `CNAME`
@@ -120,8 +188,11 @@ CF_PAGES_BRANCH=develop CF_PAGES_COMMIT_SHA="$(git rev-parse HEAD)" npm run buil
 
 ### Production (GitHub Pages)
 
-1. **Fast rollback via workflow re-run:** In GitHub **Actions → Deploy to GitHub Pages**, open the last known-good run on `master` and click **Re-run all jobs** (re-deploys the verified artifact from that commit).
-2. **Code rollback:** Revert the offending commit on `master` via PR (or `git revert <sha>`) so CI re-runs `npm test` + `npm run build` and deploys the reverted state.
+Production is only ever the artifact built by a `v*` tag run.
+
+1. **Fast rollback via workflow re-run:** In GitHub **Actions → Release**, open the last known-good tag run and use **Re-run all jobs** so the reusable deploy runs again from that verified commit.
+2. **Code rollback:** Revert the offending commit on `master` through a promotion PR (never a direct push), wait for `Required validation`, then push a new `v*` tag. A reverted commit alone changes nothing in production.
+3. `deploy.yml` is reusable and has no manual production dispatch; do not add one.
 
 ### Development (Cloudflare Pages)
 
