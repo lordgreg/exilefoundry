@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
+import type { AddressInfo } from 'node:net';
 import {
   mkdir,
   mkdtemp,
@@ -11,11 +12,13 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { build } from 'vite';
+import { build, preview } from 'vite';
 import type { Plugin } from 'vite';
 import {
   OFFICIAL_ASSETS_URL_PREFIX,
+  OFFICIAL_ASSETS_DIR_ENV,
   officialAssetsManifestPath,
+  officialAssetsCacheRoot,
   parseOfficialAssetRequestPath,
 } from './cache.ts';
 import {
@@ -23,7 +26,11 @@ import {
   serializeOfficialTreeManifest,
   type OfficialTreeManifest,
 } from './manifest.ts';
-import { requireOfficialTreeSource } from './sources.ts';
+import {
+  officialTreeSources,
+  requireOfficialTreeSource,
+  type OfficialTreeSource,
+} from './sources.ts';
 import { serveOfficialAssetRequest } from '../../../../scripts/assets/official-tree/serve.ts';
 import { officialAssetsDevPlugin } from '../../../../scripts/assets/official-tree/vite-plugin.ts';
 
@@ -67,6 +74,43 @@ function fixtureManifest(assetBytes: string, assetPath = 'assets/ok.png'): Offic
     groups: 1,
     classes: 1,
     spriteSheets: 1,
+  });
+}
+
+function syntheticSource(source: OfficialTreeSource): OfficialTreeSource {
+  const data = JSON.stringify({ fixture: source.id });
+  return {
+    ...source,
+    sourceFiles: [{ path: 'data.json', sha256: hash(data) }],
+    dataFile: 'data.json',
+  };
+}
+
+async function writeSyntheticSource(
+  root: string,
+  source: OfficialTreeSource,
+  assetName: string,
+): Promise<void> {
+  const data = JSON.stringify({ fixture: source.id });
+  const assetBytes = `synthetic-fixture:${source.id}`;
+  const manifest = buildOfficialTreeManifest(source, {
+    files: [
+      { path: 'data.json', bytes: Buffer.byteLength(data), sha256: hash(data) },
+      {
+        path: `assets/${assetName}`,
+        bytes: Buffer.byteLength(assetBytes),
+        sha256: hash(assetBytes),
+      },
+    ],
+    nodes: 1,
+    groups: 1,
+    classes: 1,
+    spriteSheets: 1,
+  });
+  await writeFiles(root, {
+    [`sources/${source.id}/manifest.json`]: serializeOfficialTreeManifest(manifest),
+    [`sources/${source.id}/data.json`]: data,
+    [`sources/${source.id}/assets/${assetName}`]: assetBytes,
   });
 }
 
@@ -163,19 +207,38 @@ describe('official asset dev serving', () => {
 });
 
 describe('official assets Vite plugin', () => {
-  it('is absent without the exact switch and has no build or emit hooks', () => {
+  it('is absent unless explicitly enabled', () => {
     expect(officialAssetsDevPlugin({ enabled: false })).toBeNull();
-    const plugin = officialAssetsDevPlugin({ enabled: true, cacheRoot: '/tmp/does-not-need-to-exist' });
-    expect(plugin).not.toBeNull();
-    const resolved = plugin as Plugin;
-    expect(resolved.apply).toBe('serve');
-    expect(resolved.generateBundle).toBeUndefined();
-    expect(resolved.writeBundle).toBeUndefined();
-    expect(resolved.transform).toBeUndefined();
-    expect(resolved.load).toBeUndefined();
   });
 
-  it('does not leak cached assets into a production build', async () => {
+  it('resolves an external assets directory without an OpenCode cache', () => {
+    expect(officialAssetsCacheRoot({
+      [OFFICIAL_ASSETS_DIR_ENV]: '/authorized/assets',
+      HOME: '/unused',
+    })).toBe('/authorized/assets');
+  });
+
+  it('refuses to build from the implicit local cache', async () => {
+    const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-build-config-'));
+    try {
+      const project = join(temp, 'project');
+      await writeFiles(project, {
+        'index.html': '<!doctype html><html><body></body></html>\n',
+      });
+      const plugin = officialAssetsDevPlugin({ enabled: true, projectRoot: project });
+      await expect(build({
+        root: project,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [plugin as Plugin],
+        build: { outDir: join(project, 'dist') },
+      })).rejects.toThrow(`Static official-asset builds require an explicit ${OFFICIAL_ASSETS_DIR_ENV}`);
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the production output neutral by default', async () => {
     const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-build-'));
     try {
       const project = join(temp, 'project');
@@ -185,8 +248,8 @@ describe('official assets Vite plugin', () => {
         'index.html': '<!doctype html><html><body><script type="module" src="/main.js"></script></body></html>\n',
         'main.js': 'document.body.dataset.synthetic = "true";\n',
       });
-      const plugin = officialAssetsDevPlugin({ enabled: true, cacheRoot });
-      expect(plugin).not.toBeNull();
+      const plugin = officialAssetsDevPlugin({ enabled: false, cacheRoot });
+      expect(plugin).toBeNull();
       await build({
         root: project,
         configFile: false,
@@ -203,4 +266,63 @@ describe('official assets Vite plugin', () => {
       await rm(temp, { recursive: true, force: true });
     }
   });
+
+  it.each(['development', 'production'] as const)(
+    'emits only manifest-verified assets into an explicitly enabled %s static build',
+    async (deployEnvironment) => {
+      const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-static-'));
+      try {
+        const project = join(temp, 'project');
+        const cacheRoot = join(temp, 'assets');
+        const sources = officialTreeSources.map(syntheticSource);
+        for (const [index, source] of sources.entries()) {
+          await writeSyntheticSource(cacheRoot, source, `fixture-${index}.webp`);
+        }
+        await writeFiles(project, {
+          'index.html': '<!doctype html><html><body><script type="module" src="/main.js"></script></body></html>\n',
+          'main.js': 'document.body.dataset.synthetic = "true";\n',
+        });
+        const plugin = officialAssetsDevPlugin({ enabled: true, cacheRoot, sources });
+        await build({
+          root: project,
+          configFile: false,
+          mode: deployEnvironment,
+          logLevel: 'silent',
+          plugins: [plugin as Plugin],
+          build: { outDir: join(project, 'dist'), emptyOutDir: true, write: true },
+        });
+        const outputRoot = join(project, 'dist');
+        for (const [index, source] of sources.entries()) {
+          const assetPath = `__official-assets/${source.id}/assets/fixture-${index}.webp`;
+          expect(await readFile(join(outputRoot, assetPath), 'utf8'))
+            .toBe(`synthetic-fixture:${source.id}`);
+          expect(await readFile(join(outputRoot, `__official-assets/${source.id}/data.json`), 'utf8'))
+            .toContain(source.id);
+        }
+        const output = await listFiles(outputRoot);
+        expect(output.some((path) => path.endsWith('manifest.json'))).toBe(false);
+        const server = await preview({
+          root: project,
+          configFile: false,
+          logLevel: 'silent',
+          build: { outDir: 'dist' },
+          preview: { host: '127.0.0.1', port: 0 },
+        });
+        try {
+          const address = server.httpServer.address() as AddressInfo;
+          for (const [index, source] of sources.entries()) {
+            const response = await fetch(
+              `http://127.0.0.1:${address.port}/__official-assets/${source.id}/assets/fixture-${index}.webp`,
+            );
+            expect(response.status).toBe(200);
+            expect(await response.text()).toBe(`synthetic-fixture:${source.id}`);
+          }
+        } finally {
+          await server.close();
+        }
+      } finally {
+        await rm(temp, { recursive: true, force: true });
+      }
+    },
+  );
 });
