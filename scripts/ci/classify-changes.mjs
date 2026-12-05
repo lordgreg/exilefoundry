@@ -11,7 +11,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 const SHARED = /^(\.github\/workflows\/|package(-lock)?\.json$|tsconfig|vite\.config|src\/core\/|src\/ui\/|src\/meta\/|src\/sync\/)/;
 const PATTERNS = {
   builds: /^(src\/builds\/|src\/generated\/builds\/|src\/core\/builds\/|src\/meta\/builds\.ts|scripts\/builds\/|scripts\/compat\/)/,
-  poe2_builds: /^(src\/poe2\/builds\/|src\/generated\/poe2\/builds\/|src\/generated\/poe2\/tree-geometry\.json|scripts\/poe2\/|scripts\/spikes\/pob2\/|scripts\/extract-repoe-poe2\.mjs|docs\/poe2\/(registry-review|filter-registry)\.json|docs\/poe2\/game-data-sources\.md|docs\/site\/validation\.md)/,
+  poe2_builds: /^(src\/poe2\/builds\/|src\/generated\/poe2\/builds\/|src\/generated\/poe2\/tree-geometry\.json|scripts\/poe2\/|scripts\/spikes\/pob2\/|scripts\/extract-repoe-poe2\.mjs|docs\/poe2\/(registry-review|filter-registry)\.json|docs\/poe2\/game-data-sources\.md|docs\/site\/validation\.md|scripts\/builds\/)/,
   skill: /^(agents\/skills\/poe-build-generator\/|src\/generated\/builds\/|public\/builds\/)/,
   meta: /^(src\/presets\/|src\/generated\/|src\/meta\/|src\/core\/audit\/|scripts\/build-presets\.mjs|scripts\/meta-add\.mjs)/,
   assets: /^(src\/core\/assets\/|scripts\/assets\/|src\/core\/data\/|src\/core\/games\/|scripts\/extract-repoe)/,

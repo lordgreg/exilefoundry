@@ -33,6 +33,12 @@ test('PoE 2 build inputs select the PoE 2 build suite', () => {
   assert.equal(result.builds, false);
 });
 
+test('shared build pipeline changes select both build suites', () => {
+  const result = classifyChangedFiles(['scripts/builds/dispatch.mjs']);
+  assert.equal(result.builds, true);
+  assert.equal(result.poe2_builds, true);
+});
+
 test('workflow, lockfile and shared source changes select every suite', () => {
   for (const file of ['.github/workflows/ci.yml', 'package-lock.json', 'src/core/filter/generate.ts', 'src/ui/BuildsPage.tsx']) {
     assert.deepEqual(classifyChangedFiles([file]), all, file);
