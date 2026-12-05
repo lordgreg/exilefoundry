@@ -20,6 +20,10 @@ import BuildIntroduction from './BuildIntroduction.tsx';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
+import {
+  useOfficialPoe1TreeBackgrounds,
+  useOfficialTreeArtwork,
+} from './assets/officialTreeArtwork.ts';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
 import StepPlanPanel from './StepPlanPanel.tsx';
 import FeedbackPanel from './FeedbackPanel.tsx';
@@ -154,6 +158,8 @@ const SECTION_IDS = [
 ] as const;
 
 function Poe1BuildPage() {
+  const treeArt = useOfficialTreeArtwork('poe1-passive');
+  const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
   const [id, setId] = useState(currentId);
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
@@ -416,6 +422,8 @@ function Poe1BuildPage() {
                       previousTree={gate.pass ? comparisonTree?.tree : undefined}
                       label={measuredStep ? stepRangeLabel(measuredStep) : step}
                       route={build.tree?.route?.[gateKey]}
+                      treeArt={treeArt}
+                      treeBackgrounds={treeBackgrounds}
                     />
                   </div>
                 </section>
@@ -726,14 +734,14 @@ function Poe1BuildPage() {
                   Ascendancy
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                  The full ascendancy, with every notable and path passive. Gold nodes
-                  are the four this build takes; the lab cards under the circle say when
-                  each one becomes available.
+                  The full ascendancy, with every notable and path passive. This build’s
+                  authored final choices are listed below; checkpoint-specific allocations
+                  are not available in the current evidence, so the topology stays neutral.
                 </p>
                 <div className="mt-3">
                   <AscendancyPanel
                     ascendancyId={build.ascendancyId}
-                    selected={build.ascendancyOrder}
+                    selected={[]}
                   />
                 </div>
               </section>

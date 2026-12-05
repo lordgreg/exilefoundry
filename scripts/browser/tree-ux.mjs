@@ -58,13 +58,13 @@ async function sample(page, game, viewport, outputDirectory, urls) {
   await page.setViewportSize(viewport);
   const url = game === 'poe1'
     ? '/build.html#build=absolution-guardian&step=endgame-pinnacle'
-    : '/poe2-builds.html#build=spark-sorceress-chronomancer-draft';
+    : '/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=endgame-level-90';
   await page.goto(`${game === 'poe1' ? urls.poe1 : urls.poe2}${url}`, {
     waitUntil: 'load',
   });
   const tree = game === 'poe1'
     ? page.locator('svg[aria-label^="Passive tree at "]')
-    : page.locator('svg[aria-label*="passive tree"]');
+    : page.locator('svg[aria-label*="allocated passive nodes"]');
   await tree.waitFor({ state: 'visible', timeout: 30_000 });
   await page.waitForFunction((selector) => {
     const element = document.querySelector(selector);
@@ -94,7 +94,7 @@ async function sample(page, game, viewport, outputDirectory, urls) {
   await fitButton.click();
   const fittedViewBox = await tree.getAttribute('viewBox');
   await tree.screenshot({ path: path.join(outputDirectory, `${game}-${viewportName}-fit.png`) });
-  await page.getByRole('button', { name: /^all$/i }).click();
+  await page.locator('button').filter({ hasText: /^all$/i }).click();
 
   const startFrameSampling = async () => tree.evaluate((svg) => {
     const samples = [];

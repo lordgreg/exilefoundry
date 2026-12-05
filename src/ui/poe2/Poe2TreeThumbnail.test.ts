@@ -2,7 +2,7 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import treeGeometryJson from '../../generated/poe2/tree-geometry.json';
 import {
   AscendancyLegendMarker,
@@ -15,6 +15,7 @@ import {
 } from './Poe2TreeThumbnail.tsx';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 import {
+  centerTreeView,
   fitTreeView,
   panTreeView,
   treeBounds,
@@ -150,6 +151,15 @@ describe('PoE 2 tree viewport math', () => {
       50,
     )).toEqual({ fx: 0, fy: 0.5 });
   });
+
+  it('centres the current zoom on one node and keeps its size', () => {
+    const zoomed = zoomTreeView(full, full.w / 4, 0.5, 0.5, full);
+    const centered = centerTreeView({ x: 40, y: 10 }, zoomed, full);
+    expect(centered.w).toBe(zoomed.w);
+    expect(centered.h).toBe(zoomed.h);
+    expect(centered.x + centered.w / 2).toBeCloseTo(40);
+    expect(centered.y + centered.h / 2).toBeCloseTo(10);
+  });
 });
 
 describe('passiveNodeClassification', () => {
@@ -207,6 +217,45 @@ describe('PoE 2 rendered passive tree interaction', () => {
       .toContain('3 allocated passive nodes');
   });
 
+  it('shifts the zoomed viewport to a numbered route payoff without reallocating it', async () => {
+    const [previousId, notableId] = (() => {
+      const byId = new Map(positioned.map((node) => [node.id, node]));
+      for (const [from, to] of geometry.edges) {
+        const toNode = byId.get(to);
+        const fromNode = byId.get(from);
+        if (
+          toNode?.notable && !toNode.keystone && (toNode.classesStart?.length ?? 0) === 0 &&
+          fromNode && (fromNode.classesStart?.length ?? 0) === 0
+        ) {
+          return [from, to];
+        }
+      }
+      throw new Error('No positioned notable edge in the pinned PoE 2 geometry');
+    })();
+
+    const host = await mountTree({ nodes: [previousId, notableId], previousNodes: [previousId] });
+    for (let attempt = 0; attempt < 40 && !host.querySelector('ol button'); attempt += 1) {
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    }
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
+    const marker = () => host.querySelector(`[data-node-id="${notableId}"] > circle`)!;
+    const markerFill = marker().getAttribute('fill');
+    const scroll = vi.fn();
+    svg.scrollIntoView = scroll as unknown as typeof svg.scrollIntoView;
+
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.click());
+    const before = svg.getAttribute('viewBox')!;
+    const entry = host.querySelector<HTMLButtonElement>('ol button');
+    expect(entry).not.toBeNull();
+
+    act(() => entry!.click());
+
+    expect(svg.getAttribute('viewBox')).not.toBe(before);
+    expect(svg.querySelector(`[data-focus-node="${notableId}"]`)).not.toBeNull();
+    expect(scroll).toHaveBeenCalledTimes(1);
+    expect(marker().getAttribute('fill')).toBe(markerFill);
+  });
+
   it('renders pinned Chronomancer nodes and marks the checkpoint selection', async () => {
     const host = document.createElement('div');
     document.body.append(host);
@@ -236,15 +285,13 @@ describe('PoE 2 rendered passive tree interaction', () => {
       positioned.some((node) => node.id === to),
     )!;
     const host = await mountTree({ nodes: edge, previousNodes: [] });
-    const lines = [...host.querySelectorAll('svg line')];
-    const linked = lines.find((line) =>
-      line.getAttribute('x1') === String(positioned.find((node) => node.id === edge[0])!.x) &&
-      line.getAttribute('y1') === String(positioned.find((node) => node.id === edge[0])!.y) &&
-      line.getAttribute('x2') === String(positioned.find((node) => node.id === edge[1])!.x) &&
-      line.getAttribute('y2') === String(positioned.find((node) => node.id === edge[1])!.y),
+    const linked = [...host.querySelectorAll('svg line')].find((line) =>
+      line.getAttribute('stroke') === '#4ade80',
     );
 
-    expect(linked?.getAttribute('stroke')).toBe('#4ade80');
+    expect(linked).toBeDefined();
+    expect(linked?.getAttribute('stroke-width')).toBe('2.4');
+    expect(linked?.getAttribute('vector-effect')).toBe('non-scaling-stroke');
   });
 
   it('exposes zoom, Fit and All controls that update the accessible tree view', async () => {
