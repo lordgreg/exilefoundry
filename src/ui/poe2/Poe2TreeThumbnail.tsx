@@ -112,6 +112,27 @@ export function isAscendancyNode(node: Pick<TreeNodeGeometry, 'ascendancyName'>)
   return Boolean(node.ascendancyName);
 }
 
+export function passiveTreeGeometry(geometry: TreeGeometry): TreeGeometry {
+  const nodes = geometry.nodes.filter((node) => !isAscendancyNode(node));
+  const ids = new Set(nodes.map((node) => node.id));
+  const positioned = nodes.filter((node) => node.x !== null && node.y !== null);
+  const xs = positioned.map((node) => node.x!);
+  const ys = positioned.map((node) => node.y!);
+  return {
+    ...geometry,
+    nodes,
+    edges: geometry.edges.filter(([from, to]) => ids.has(from) && ids.has(to)),
+    bounds: positioned.length > 0
+      ? {
+        minX: Math.min(...xs),
+        minY: Math.min(...ys),
+        maxX: Math.max(...xs),
+        maxY: Math.max(...ys),
+      }
+      : { minX: 0, minY: 0, maxX: 1, maxY: 1 },
+  };
+}
+
 type AllocationStatus = 'allocated' | 'unallocated' | 'new' | 'retained' | 'refunded';
 
 function allocationStatus(
@@ -467,7 +488,7 @@ export default function Poe2TreeThumbnail({
         if (active) {
           const resolved = exportData ? applyPoe2ExportGeometry(exportData, data) : data;
           setGeometry(resolved);
-          setView(treeBounds(resolved.bounds));
+          setView(treeBounds(passiveTreeGeometry(resolved).bounds));
         }
       },
       () => { if (active) setLoadError(true); },
@@ -485,7 +506,14 @@ export default function Poe2TreeThumbnail({
     return () => observer.disconnect();
   }, [geometry, treeArt]);
 
-  const full = useMemo(() => geometry ? treeBounds(geometry.bounds) : null, [geometry]);
+  const passiveGeometry = useMemo(
+    () => geometry ? passiveTreeGeometry(geometry) : null,
+    [geometry],
+  );
+  const full = useMemo(
+    () => passiveGeometry ? treeBounds(passiveGeometry.bounds) : null,
+    [passiveGeometry],
+  );
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -512,8 +540,8 @@ export default function Poe2TreeThumbnail({
   // Ascendancy trees are separate trees in-game; keep their nodes exclusively
   // in the dedicated ascendancy panel rather than duplicating them at the rim.
   const passiveNodes = useMemo(
-    () => (geometry?.nodes ?? []).filter((node) => !isAscendancyNode(node)),
-    [geometry],
+    () => passiveGeometry?.nodes ?? [],
+    [passiveGeometry],
   );
   const allNodesById = useMemo(
     () => new Map((geometry?.nodes ?? []).map((node) => [node.id, node])),
@@ -525,8 +553,8 @@ export default function Poe2TreeThumbnail({
     [passiveNodes],
   );
   const passiveEdges = useMemo(
-    () => (geometry?.edges ?? []).filter(([from, to]) => byId.has(from) && byId.has(to)),
-    [geometry, byId],
+    () => passiveGeometry?.edges ?? [],
+    [passiveGeometry],
   );
   // Reuse the PoE 1 route derivation on the pinned PoE 2 geometry. Ascendancy
   // nodes are excluded: they are a separate tree and have no place in the
@@ -583,7 +611,7 @@ export default function Poe2TreeThumbnail({
       id,
       name: byId.get(id)?.name ?? geometry?.unpositionedNodes.find((node) => node.id === id)?.name ?? '',
     }));
-  const { minX, minY, maxX, maxY } = geometry?.bounds ?? { minX: 0, minY: 0, maxX: 1, maxY: 1 };
+  const { minX, minY, maxX, maxY } = passiveGeometry?.bounds ?? { minX: 0, minY: 0, maxX: 1, maxY: 1 };
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
   const artworkNodes = useMemo(() => treeArt
