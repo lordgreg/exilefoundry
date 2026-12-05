@@ -886,7 +886,7 @@ caches the ETag and last body per endpoint in `.cache/economy`, persisted by
 `actions/cache`. Responses are validated before anything is computed, so a bad
 payload leaves the committed snapshot (the last good one) untouched. Tier keys
 are sorted and the file is only written when a tier moved, so a quiet day
-produces no diff. Results go to one rolling PR (`chore/economy`) that is
+produces no diff. Results go to one rolling PR (`automation/refresh-economy`) that is
 force-updated instead of spawning a daily PR. `meta:add` keeps fields it is not
 told to change, the audit artifact uploads the whole build so it runs, and a
 test holds `CHANGELOG.md` and `src/changelog.ts` together from 0.20.0 on. Since

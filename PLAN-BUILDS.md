@@ -567,7 +567,7 @@ counts actual PoB evaluations, so the S1 budget (8 builds × 5 checkpoints × 20
 is the worst case and the recorded number explains any run that hit it.
 
 **Commit discipline** — `verifiedAt` and gate values are written only when a
-value moves (D22), through a rolling PR, exactly like `chore/economy`.
+value moves (D22), through a rolling PR, exactly like `automation/refresh-economy`.
 
 **Leveling checkpoints** — derived by reverse-topological pruning of `endgame`
 (drop a node once nothing depends on it) until the allocated count equals the
