@@ -16,7 +16,7 @@ Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflictin
 
 ### v3 progression, notes and passive tree contract
 
-- Exactly three ROOT phases in both games: Leveling / Campaign, Maps, Endgame. ROOTs organize navigation, not artificial measured checkpoints. Each contains meaningful playable substeps; at least five total excluding ROOTs, normally 8–12 where useful. No padding to reach a count. Include a final realistic min-max / best-in-slot setup; distinguish aspirational gear from starter requirements.
+- Exactly three ROOT phases in both games: Leveling / Campaign, Maps, Endgame. ROOTs organize navigation, not artificial measured checkpoints. Each contains meaningful playable substeps; at least five total excluding ROOTs, normally 8–12 where useful. No padding to reach a count. Include a measured level-100 final realistic min-max / best-in-slot setup using the legal point budget; distinguish aspirational gear from starter requirements.
 - Create substeps for meaningful skill unlocks/swaps, build-enabling ascendancy or equipment, core mapping setup, defensive transitions, major upgrades and endgame optimization. Use patch-supported level or acquisition conditions; do not imply trade-dependent items unlock automatically at a level.
 - Each playable substep is a complete character snapshot: tree, ascendancy, skills/supports, equipment, requirements, PoB/PoB2 configuration and measured damage/life/relevant defenses, transition rationale and prioritized next actions. Keep measured checkpoints distinct from player-facing steps; no arbitrary performance thresholds.
 - Passive tree progression is the primary guide feature. Every substep displays its complete tree and the ordered legal allocation delta from the previous step, including refunds/reallocations, keystones/masteries and weapon-set points where applicable. Explain unchanged trees explicitly. Validate connected intermediate allocations, point budgets, actual requirements and ascendancy major-notable-per-two-point award. Use meaningful node names and distinguish previous/new/refunded allocations visually; preserve existing markers, tooltips, legends, zoom, viewport and scroll. Compare useful alternative paths in PoB at equivalent budgets and configurations, considering leveling smoothness and respec costs.
@@ -27,9 +27,9 @@ Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflictin
 
 
 
-## Reset v2 — current PoE 2 delivery policy (2026-12-04)
+## Reset v2 — historical PoE 2 delivery policy (2026-12-04)
 
-This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
+Historical context only; the binding cross-game v3 policy above and post-consolidation execution below supersede conflicting gate and scheduling instructions. Preserve completed work and release safeguards.
 
 - KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
 - Completed: #70 generator/reviewer and #71 shared website/navigation. Remaining: #69 game data/lifecycle, #67 essential correctness, #74 first production guide, #258 catalogue expansion, #259 filters/page, #112 permitted assets, #122 asset UI, #135 tree visuals/performance, #233/#234 filter fixes.
@@ -40,18 +40,15 @@ This section supersedes conflicting PoE 2 phased delivery and broad calibration 
 - Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
 - Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
 
-## Approved overnight execution (2026-12-05)
+## Post-consolidation execution (2026-12-05)
 
-- Window 1: #69 game data/lifecycle → #112 permitted assets → #122 asset UI (P0) → #135 tree visuals (P1). Own extractors, refresh workflows, registry and asset UI. Preserve #255 tooltips and #251 viewport/performance. Rights per operation; no unauthorized artwork or automated GGG API calls.
-- Window 2: #67 essential validation → #74 Spark Chronomancer release candidate → #258 eight additional drafts in PLAN-BUILDS.md priority order. Own validators, PoB2, skills, seeds and guide evidence. #70/#71 completed; reuse them. Critical unknowns block production; draft work continues independently. No patch upgrade or broad calibration.
-- Window 3: #233 gem icons → #234 gold thresholds → #259 general/build-specific filters and dedicated PoE2 filter page (P0). Own filter engine/presets/UI; Spark first, later guides as available. PoE1 visual/interaction parity, supported PoE2 controls, navigation, customization, preview, download, desktop/mobile. Preserve PoE1 and draft exclusion; client verification required for PoE2 gold rollout.
-- All windows: fresh sessions, separate worktrees from current origin/master, autonomous execution, existing Luna/DeepSeek Flash smart routing, one independent review where required, focused PRs with explicit dependencies, full tests/typecheck/production build and specialist verification, monitor CI and fix material failures. Continue independent work after blockers; no merge or publication overnight. Coordinate shared files, do not overwrite other work. Stop when backlog exhausted.
-- #69/#67 are production prerequisites, not draft blockers. Assets are not a filter prerequisite. Keep #258/#259 under #151; #112/#122/#135 under #111. Preserve existing issue priorities and release safeguards.
+The three-window schedule is retired: #268, #269, #270 and #271 are merged. Follow the current issue-by-issue priorities and evidence in [docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical overnight plan. The integrated baseline does not authorize production publication or close outstanding issues. #67/#69/#267 and Spark owner review (#74) remain the build priorities; #272/#273 are P1 renderer follow-ups; #259 remains an isolated candidate pending client/UX evidence; #112/#122 retain local-only artwork safeguards and unresolved sourcing. #229 and #258 remain deferred until Spark reference acceptance. Preserve the approved catalogue below/in PLAN-BUILDS.md, and the v3 contract above. Use the live Project and AGENTS.md status policy.
+
 
 
 ### Initial PoE 2 catalogue backlog (2026-12-05)
 
-Prioritize first-guide readiness (#74), then expand incrementally under #258 using the same generator, reviewer and verification workflow. If production is blocked, continue independent drafts without promotion. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
+Prioritize first-guide readiness (#74), then expand incrementally under #258 using the same generator, reviewer and verification workflow. Do not start catalogue expansion until owner acceptance of the Spark reference; thereafter draft independently of production promotion where appropriate. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
 
 | Priority | Build | Class | Ascendancy |
 |---|---|---|---|
