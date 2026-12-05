@@ -47,7 +47,7 @@ const files = Object.fromEntries(
     .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
 );
 
-const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-guide-draft' : '';
+const localDraftBuildId = (import.meta.env.DEV || __BUILD_ENV__ === 'development') ? 'spark-sorceress-chronomancer-guide-draft' : '';
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
 
 export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null; stepId: string | null } {
@@ -514,7 +514,7 @@ export function Poe2Catalogue({
           ))}
         </ul>
       )}
-      {import.meta.env.DEV && draftBuild && (
+      {(import.meta.env.DEV || __BUILD_ENV__ === 'development') && draftBuild && (
         <section aria-label="Additional build" className="mt-8">
           <ul className={`mt-3 ${view === 'list' ? 'flex flex-col gap-2' : 'grid gap-4 md:grid-cols-2 xl:grid-cols-3'}`}>
             <li>
@@ -948,7 +948,7 @@ export default function Poe2GuidesPage() {
     document.title = selected ? buildGuideTitle(selected.name) : 'Builds · ExileFoundry';
   }, [selected]);
   useEffect(() => {
-    if (!import.meta.env.DEV) {
+    if (!import.meta.env.DEV && __BUILD_ENV__ !== 'development') {
       setLocalDraftBuild(undefined);
       setDraftLoading(false);
       return;

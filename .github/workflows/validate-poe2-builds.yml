@@ -1,24 +1,8 @@
 name: Validate PoE 2 build artifacts
 
 on:
-  pull_request:
-    paths:
-      - 'src/poe2/builds/**'
-      - 'src/generated/poe2/builds/**'
-      - 'src/generated/poe2/tree-geometry.json'
-      - 'scripts/poe2/**'
-      - 'scripts/spikes/pob2/**'
-      - 'scripts/extract-repoe-poe2.mjs'
-      - 'docs/poe2/registry-review.json'
-      - 'docs/poe2/filter-registry.json'
-      - 'docs/poe2/game-data-sources.md'
-      - 'scripts/builds/dispatch.mjs'
-      - 'scripts/builds/dispatch.test.mjs'
-      - 'scripts/builds/lock.mjs'
-      - 'scripts/builds/lock.test.mjs'
-      - 'docs/site/validation.md'
-      - 'package.json'
-      - '.github/workflows/validate-poe2-builds.yml'
+  # Called by ci.yml only when PoE 2 inputs change or for a promotion PR.
+  workflow_call:
   workflow_dispatch:
   # Re-check the pinned PoE 2 facts and derived tree geometry weekly. This is
   # deliberately a validation-only refresh; a changed upstream pin needs a

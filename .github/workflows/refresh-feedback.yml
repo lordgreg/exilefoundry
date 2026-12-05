@@ -1,0 +1,74 @@
+name: Refresh guide feedback
+
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  # The refresh creates the missing guide-feedback issues before reading votes.
+  issues: write
+
+# A refresh must finish before the next one starts; never cancel a run that is
+# halfway through reading reactions.
+concurrency:
+  group: refresh-feedback
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Creates a labelled issue for a verified build that has none, then reads
+      # the 👍/👎 reactions. The site only ever reads the committed JSON.
+      - name: Refresh feedback counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run feedback:refresh
+      - name: Did any vote change?
+        id: votes
+        run: |
+          if git status --porcelain --untracked-files=all -- src/generated/feedback.json | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No feedback changes; last-known-good counts left untouched."
+          fi
+      - if: steps.votes.outputs.changed == 'true'
+        run: npm test
+      - name: Write the pull request body
+        run: |
+          cat > "$RUNNER_TEMP/refresh-feedback-body.md" <<'EOF'
+          Automated guide feedback refresh.
+
+          - Source: 👍/👎 reactions on the per-build `guide-feedback` issues.
+          - Counts are written to `src/generated/feedback.json`; the site makes no network call.
+          - Votes are feedback, not a ranking: catalogue order and editorial ratings are untouched.
+          - `fetchedAt` moves only when a count or the set of builds changes, so a quiet run produces no diff and no PR.
+          - One rolling branch (`automation/refresh-feedback`) and one rolling PR are updated by later runs.
+          - No synthetic votes are created and no auto-merge is performed.
+          - CI is dispatched explicitly because pushes made with `GITHUB_TOKEN` do not trigger workflows.
+          EOF
+      - name: Propose the refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/ci/propose-refresh.mjs \
+            --category feedback \
+            --branch automation/refresh-feedback \
+            --title "chore(feedback): refresh guide votes" \
+            --paths "src/generated/feedback.json" \
+            --body-file "$RUNNER_TEMP/refresh-feedback-body.md"

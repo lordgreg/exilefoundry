@@ -1,0 +1,70 @@
+name: Refresh official assets
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+# One rolling automation branch and PR; a run already in flight finishes first.
+concurrency:
+  group: refresh-assets
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the offline asset permission and validation tests
+        run: npx vitest run src/core/assets
+      - name: Emit the synthetic inventory coverage report
+        run: npm run assets:report:synthetic
+      - name: Check the pinned official exports for upstream metadata movement
+        id: upstream
+        env:
+          # Repository metadata only. The token is the workflow's own; no new
+          # secret is created and no asset bytes are requested.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run assets:upstream:refresh
+      - name: Write the refresh PR body
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          cat > "$RUNNER_TEMP/body.md" <<'EOF'
+          Automated upstream official asset metadata refresh.
+
+          This PR updates `docs/review/asset-upstream-state.json` only.
+
+          - Repositories checked (public metadata only): `grindinggear/skilltree-export`, `grindinggear/atlastree-export`, `grindinggear/poe2-skilltree-export`
+          - Only upstream metadata changed: default-branch head commits and tag names/commits
+          - Pins in `src/core/assets/official-tree/sources.ts` are unchanged
+          - No artwork or asset bytes were fetched, committed or published
+          - Adopting a newer tag or commit is a separate, manually reviewed licensing and manifest validation change (see `docs/ASSET-LICENSING.md`)
+          - `updateAvailable` records upstream movement for review; it does not enable or adopt an upstream export
+
+          Review the state diff, then approve or close. This workflow never auto-merges.
+          EOF
+      - name: Propose the upstream status refresh
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/ci/propose-refresh.mjs \
+            --category assets \
+            --branch automation/refresh-assets \
+            --title "chore(assets): update upstream export status" \
+            --paths docs/review/asset-upstream-state.json \
+            --body-file "$RUNNER_TEMP/body.md"

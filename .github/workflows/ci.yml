@@ -1,5 +1,14 @@
 name: CI
 
+# One stable required check: `Required validation`. It always runs on every
+# pull request, including automated data-refresh PRs and PRs that only touch
+# documentation. Specialist validation is selected by changed paths on develop
+# PRs and is always comprehensive for promotion PRs targeting master.
+#
+# Automated refresh branches dispatch this workflow explicitly after a bot push
+# (GITHUB_TOKEN pushes do not trigger workflows). A dispatch validates every
+# category conservatively.
+
 on:
   pull_request:
   workflow_dispatch:
@@ -8,13 +17,49 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  check:
+  changes:
+    name: Detect affected areas
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    outputs:
+      builds: ${{ steps.filter.outputs.builds }}
+      poe2_builds: ${{ steps.filter.outputs.poe2_builds }}
+      skill: ${{ steps.filter.outputs.skill }}
+      meta: ${{ steps.filter.outputs.meta }}
+      assets: ${{ steps.filter.outputs.assets }}
+      promotion: ${{ steps.filter.outputs.promotion }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Select specialist validation
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" != "pull_request" ] || [ "$BASE_REF" = "master" ]; then
+            node scripts/ci/classify-changes.mjs --comprehensive
+            echo "Running comprehensive validation for $EVENT_NAME ($BASE_REF)."
+            exit 0
+          fi
+
+          git fetch --no-tags origin "$BASE_REF"
+          files="$RUNNER_TEMP/changed-files.txt"
+          git diff --name-only "$BASE_SHA" HEAD > "$files"
+          node scripts/ci/classify-changes.mjs --files "$files"
+
+  validate:
+    name: Core validation
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,16 +68,110 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # Offline, sub-second PoE 1 baseline and cross-game isolation gate. Runs
-      # on every PR, not path-filtered, because shared code can regress it.
+      # Offline PoE 1 baseline and cross-game isolation gate. Runs on every PR,
+      # not path-filtered, because shared code can regress it.
       - run: npm run test:compat:poe2
-      # tsc -b covers src and vite.config.ts only.
+      # tsc -b in `npm run build` covers src and vite.config.ts only.
       - name: Typecheck the compatibility gate
         run: npx tsc -p scripts/compat/tsconfig.json
-      # Build runs tsc -b before vite build.
       - run: npm run build
+      # The DEV artifact is what the owner accepts on dev.exilefoundry.app.
+      # Validate it on promotion PRs without duplicating it on every develop PR.
+      - name: Build the development artifact
+        if: needs.changes.outputs.promotion == 'true'
+        run: DEPLOY_ENV=development npx vite build --outDir dist-dev --emptyOutDir
       # Fails on changed and on new untracked generated files alike.
       - name: Committed generated data matches the sources
         run: |
           git status --porcelain -- src/generated
           test -z "$(git status --porcelain -- src/generated)"
+      - name: Upload the behaviour audit report
+        if: needs.changes.outputs.meta == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: behaviour-audit
+          # The whole build, so tests.html loads its own scripts and styles.
+          path: dist
+          if-no-files-found: error
+
+  builds:
+    name: Validate builds
+    needs: changes
+    if: needs.changes.outputs.builds == 'true'
+    uses: ./.github/workflows/validate-builds.yml
+    permissions:
+      contents: read
+
+  poe2_builds:
+    name: Validate PoE 2 build artifacts
+    needs: changes
+    if: needs.changes.outputs.poe2_builds == 'true'
+    uses: ./.github/workflows/validate-poe2-builds.yml
+    permissions:
+      contents: read
+
+  skill:
+    name: Validate skill
+    needs: changes
+    if: needs.changes.outputs.skill == 'true'
+    uses: ./.github/workflows/validate-skill.yml
+    permissions:
+      contents: read
+
+  assets:
+    name: Validate synthetic asset workflow
+    needs: changes
+    if: needs.changes.outputs.assets == 'true'
+    uses: ./.github/workflows/validate-assets.yml
+    permissions:
+      contents: read
+
+  required:
+    # This is the stable branch-protection check. It succeeds only when every
+    # selected specialist job succeeded (or was deliberately skipped).
+    name: Required validation
+    if: always()
+    needs: [changes, validate, builds, poe2_builds, skill, assets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify every required job succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          VALIDATE: ${{ needs.validate.result }}
+          BUILDS: ${{ needs.builds.result }}
+          POE2_BUILDS: ${{ needs.poe2_builds.result }}
+          SKILL: ${{ needs.skill.result }}
+          ASSETS: ${{ needs.assets.result }}
+          BUILDS_SELECTED: ${{ needs.changes.outputs.builds }}
+          POE2_BUILDS_SELECTED: ${{ needs.changes.outputs.poe2_builds }}
+          SKILL_SELECTED: ${{ needs.changes.outputs.skill }}
+          ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
+        run: |
+          set -euo pipefail
+          failed=0
+          check_always() {
+            local name="$1" result="$2"
+            case "$result" in
+              success) ;;
+              *) echo "::error::$name finished as $result"; failed=1 ;;
+            esac
+          }
+          check_selected() {
+            local name="$1" result="$2" selected="$3"
+            if [ "$selected" = "true" ]; then
+              check_always "$name" "$result"
+            else
+              case "$result" in
+                success|skipped) ;;
+                *) echo "::error::$name finished as $result"; failed=1 ;;
+              esac
+            fi
+          }
+          check_always changes "$CHANGES"
+          check_always validate "$VALIDATE"
+          check_selected builds "$BUILDS" "$BUILDS_SELECTED"
+          check_selected poe2_builds "$POE2_BUILDS" "$POE2_BUILDS_SELECTED"
+          check_selected skill "$SKILL" "$SKILL_SELECTED"
+          check_selected assets "$ASSETS" "$ASSETS_SELECTED"
+          exit "$failed"

@@ -7,19 +7,8 @@ name: Validate skill
 # LuaJIT, lua-utf8 and the pinned PoB checkout.
 
 on:
-  pull_request:
-    paths:
-      - 'agents/skills/poe-build-generator/**'
-      - 'src/generated/builds/**'
-      - 'public/builds/**'
-      - '.github/workflows/validate-skill.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'agents/skills/poe-build-generator/**'
-      - 'src/generated/builds/**'
-      - 'public/builds/**'
-      - '.github/workflows/validate-skill.yml'
+  # Called by ci.yml only for changed skill/guide inputs or a promotion PR.
+  workflow_call:
   workflow_dispatch:
 
 permissions:

@@ -12,8 +12,11 @@ import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
-const poe2AuditModule = '/src/ui/poe2/Poe2AuditPage.tsx';
-const Poe2AuditPage = lazy(() => import(/* @vite-ignore */ poe2AuditModule));
+const Poe2AuditPage = lazy(() =>
+  import.meta.env.DEV || __BUILD_ENV__ === 'development'
+    ? import('./poe2/Poe2AuditPage.tsx')
+    : Promise.reject(new Error('PoE 2 candidate unavailable')),
+);
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 

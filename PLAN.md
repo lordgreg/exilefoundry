@@ -45,7 +45,22 @@ Historical context only; the binding cross-game v3 policy above and post-consoli
 
 ## Post-consolidation execution (2026-12-05)
 
-The three-window schedule is retired: #268, #269, #270 and #271 are merged. Follow the current issue-by-issue priorities and evidence in [docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical overnight plan. The integrated baseline does not authorize production publication or close outstanding issues. #67/#69/#267 and Spark owner review (#74) remain the build priorities; #272/#273 are P1 renderer follow-ups; #259 remains an isolated candidate pending client/UX evidence; #112/#122 retain local-only artwork safeguards and unresolved sourcing. #229 and #258 remain deferred until Spark reference acceptance. Preserve the approved catalogue below/in PLAN-BUILDS.md, and the v3 contract above. Use the live Project and AGENTS.md status policy.
+Delivery mechanics are fixed by the
+[permanent delivery policy (#282)](./AGENTS.md#permanent-delivery-policy-282-2026-12-05) in
+AGENTS.md: `develop` is the integration and DEV branch, `master` is the
+production baseline, and only an owner-authorized `v*` tag deploys production.
+
+The three-window schedule is retired: #268, #269, #270 and #271 are merged.
+Follow the current issue-by-issue priorities and evidence in
+[docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical
+overnight plan. The integrated baseline does not authorize production
+publication or close outstanding issues. The remaining order is recorded in
+[§8 Remaining delivery order](#remaining-delivery-order-282): assets and guide
+experience first, filter website optimisation second, then game data,
+essential correctness and the Spark reference guide. #229 and #258 remain
+deferred until Spark reference acceptance. Preserve the approved catalogue
+below/in PLAN-BUILDS.md, and the v3 contract above. Use the live Project and
+AGENTS.md status policy.
 
 
 
@@ -416,8 +431,9 @@ cannot be an on-site button that posts to a counter. Feedback is instead a
 - One labelled issue per verified build (`guide-feedback`), created by the
   refresh script; the issue body carries a hidden build marker and a link to the
   guide.
-- The weekly `feedback` Action reads the reactions and commits
-  `src/generated/feedback.json`; the build page only reads that file.
+- The `refresh-feedback.yml` Action (daily, 05:37 UTC) reads the reactions and
+  commits `src/generated/feedback.json` to its `automation/refresh-feedback`
+  branch; the build page only reads that file.
 - Votes are **feedback, not a ranking**: they never change the catalogue order
   or the editorial ratings, and every page that shows them says so.
 - Voting needs a GitHub account and is public; ExileFoundry stores nothing about
@@ -661,10 +677,10 @@ Mechanism — one source of truth:
 Deployment: generate the report at build time and deploy it as part of the
 Pages site. It is a view over `src/core`, so it stays offline
 and always matches the deployed version, and a cell can be deep-linked from an
-issue. The same generator also runs on PRs in `validate-meta.yml` and uploads
-`tests.html` as an artifact, so a pre-merge report exists without a second
-site. Only the behaviour golden is committed; the full report is not (too
-noisy).
+issue. The same generator also runs in the required `ci.yml` workflow (`Core validation`
+job) and uploads `tests.html` as an artifact, so a pre-merge report exists
+without a second site. Only the behaviour golden is
+committed; the full report is not (too noisy).
 
 ---
 
@@ -678,10 +694,12 @@ noisy).
 - No secrets, no analytics
 - Conventional Commits
 - On every release: bump `package.json`, add the release to
-  `src/changelog.ts` and `CHANGELOG.md`, tag `v<version>`, then deploy
+  `src/changelog.ts` and `CHANGELOG.md`, merge to `master` by promotion PR, then
+  push an owner-authorized `v<version>` tag; the tag triggers the release and
+  the production deploy.
 - The poe.ninja skill snapshot is captured by hand with `meta:add`; never scrape
   the builds API
-- Meta changes land by PR; the validation Action must pass
+- Meta changes land by PR; the `Required validation` check must pass
 - Presets are YAML sources; compiled JSON is committed and validated
 - The behaviour audit page renders the same `src/core` report the tests assert;
   its data is never hand-written
@@ -700,7 +718,7 @@ noisy).
 |---|---|
 | Matrix goes stale each league | `verifiedFor` + changelog + checklist per league |
 | Meta snapshot misses a new meta skill | `capturedAt`, family-only fallback, manual refresh each league |
-| Manual meta edits drift or break the schema | `meta:add` CLI, schema test in CI, validation Action on PRs |
+| Manual meta edits drift or break the schema | `meta:add` CLI, schema test in `ci.yml` |
 | League snapshots accumulate with old schemas | migration test and a schema version field per snapshot |
 | Skill → class/ascendancy mapping is wrong | resolver tests; UI only offers allowed classes |
 | Old share links break after the selection rewrite | compatibility adapter and a migration test |
@@ -728,6 +746,35 @@ noisy).
 ---
 
 ## 8. Open items
+
+### Remaining delivery order (#282)
+
+Owner-approved order, recorded 2026-12-05. Delivery mechanics come from the
+[permanent delivery policy (#282)](./AGENTS.md#permanent-delivery-policy-282-2026-12-05) in
+AGENTS.md: feature branch → green PR → owner merge into `develop` → automatic
+Cloudflare DEV deploy → owner acceptance on `https://dev.exilefoundry.app` →
+authorized promotion PR to `master` → owner-authorized `v*` tag → production
+GitHub Pages deploy and GitHub Release. `#282` delivers that infrastructure and
+policy only; it does **not** implement any feature ticket listed here.
+
+| Phase | Tickets | Theme |
+|---|---|---|
+| **Phase 0** | #282 | CI/CD, environments and delivery policy (this work) |
+| **Window 1** | #275, #272, #273, #281, #279, #135, #112, #122 | Assets and guide experience |
+| **Window 2** | #280 (including #278), then #259 | Filter website optimisation |
+| **Window 3** | #69, #67, #267, #74 | Game data, essential correctness and the Spark reference guide |
+| **After Spark acceptance** | #229, then #258 | Existing PoE 1 guide migration, then approved PoE 2 catalogue expansion |
+
+Windows are ordered, not exclusive: an asset ticket may land while a filter
+ticket is in review, but a window does not start by skipping the one before it
+without owner authorization. #258 (PoE 2 catalogue expansion) starts only after
+the owner accepts the Spark reference implementation, and #229 (PoE 1 guide
+migration) keeps stable IDs and links for existing guides.
+
+Unchanged by this order: the Build Generation v3 policy, the approved catalogue
+candidates in PLAN-BUILDS.md, the pinned patches (PoE 2 0.5.0 / PoB2 v0.23.1),
+the asset licensing restrictions in [docs/ASSET-LICENSING.md](./docs/ASSET-LICENSING.md),
+and the rule that publication requires explicit owner authorization.
 
 ### Data capture (highest priority)
 
@@ -839,7 +886,7 @@ caches the ETag and last body per endpoint in `.cache/economy`, persisted by
 `actions/cache`. Responses are validated before anything is computed, so a bad
 payload leaves the committed snapshot (the last good one) untouched. Tier keys
 are sorted and the file is only written when a tier moved, so a quiet day
-produces no diff. Results go to one rolling PR (`chore/economy`) that is
+produces no diff. Results go to one rolling PR (`automation/refresh-economy`) that is
 force-updated instead of spawning a daily PR. `meta:add` keeps fields it is not
 told to change, the audit artifact uploads the whole build so it runs, and a
 test holds `CHANGELOG.md` and `src/changelog.ts` together from 0.20.0 on. Since

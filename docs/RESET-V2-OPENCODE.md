@@ -1,5 +1,32 @@
 # OpenCode execution prompts — reset v2
 
+## Permanent delivery policy (#282, 2026-12-05)
+
+Delivery is fixed by the
+[permanent delivery policy](./AGENTS.md#permanent-delivery-policy-282-2026-12-05)
+in AGENTS.md and the order in
+[PLAN.md §8](./PLAN.md#remaining-delivery-order-282). It supersedes the delivery
+and review-loop instructions in the historical prompts below; those prompts are
+retained as evidence, not as active rules.
+
+- Base all work on `develop`, not `master`. Feature branch → green PR → owner
+  merge into `develop` → automatic Cloudflare DEV deploy → owner acceptance on
+  `https://dev.exilefoundry.app` → authorized promotion PR to `master` →
+  owner-authorized `v*` tag → production GitHub Pages deploy and GitHub Release.
+- Merging to `master` does not deploy production. Only the tag does.
+- Agents run their own worktree, install, dev server, fixtures, browser,
+  screenshots, tests and CI follow-up. The owner reviews the PR in GitHub and
+  tests the merged result on DEV.
+- Every visual change ships before/after desktop and mobile images embedded in
+  the PR description, with the tested commit SHA and the DEV acceptance URL.
+- Orchestrate with explicit file ownership and one integrator when work splits;
+  one focused independent review where required; no review loops.
+
+Approved remaining order: **Phase 0** #282; **Window 1** #275, #272, #273, #281,
+#279, #135, #112, #122; **Window 2** #280 (including #278), then #259;
+**Window 3** #69, #67, #267, #74; **after Spark acceptance** #229, then #258.
+#282 does not implement any of those feature tickets.
+
 ## Post-consolidation execution (2026-12-05)
 
 The three-window implementation schedule is retired. The owner merged #270 (local tree assets/rendering), #269 (Build Generation v3 measurement runtime and reference guides), #268 (isolated PoE2 filter candidate), and #271 (GitHub/Project synchronization policy). This is an integrated development baseline, not acceptance of every issue or a production release. Historical evidence remains intact.
@@ -11,7 +38,7 @@ The three-window implementation schedule is retired. The owner merged #270 (loca
 - **P0 — #112/#122:** local official tree export artwork is implemented with neutral fallback; remaining permitted portrait and other gem/equipment/currency assets, source-specific rights and refresh/integration are deferred pending actionable evidence. Keep both tickets open and retain P0 priority; no restricted art in the repository, CI or production. Assets are not prerequisites for filters or draft guides.
 - **Deferred — #229/#258:** after owner acceptance of the Spark reference, migrate remaining PoE1 guides with stable IDs and verified evidence, then expand the exact approved PoE2 catalogue in PLAN-BUILDS.md priority order, one guide at a time. No automatic promotion. #70/#71 and #233/#234 remain completed; do not reopen them.
 
-Use the live [Project 5](https://github.com/users/lordgreg/projects/5) and AGENTS.md synchronization policy (#271). Start from current master, select one scoped issue and use a focused PR, KISS, existing components, relevant tests/typecheck/build and specialist/browser evidence. Optional orchestration only for disjoint work with one integrator; one independent review where required, no repetitive review loops. No agent merges, issue closures or publication without authorization. Preserve PoE2 0.5.0 / PoB2 v0.23.1, rights and artifact integrity.
+Use the live [Project 5](https://github.com/users/lordgreg/projects/5) and AGENTS.md synchronization policy (#271). Start from current `develop`, select one scoped issue and use a focused PR, KISS, existing components, relevant tests/typecheck/build and specialist/browser evidence. Orchestration only for disjoint work with one integrator; one independent review where required, no repetitive review loops. No agent merges, issue closures or publication without authorization. Preserve PoE2 0.5.0 / PoB2 v0.23.1, rights and artifact integrity.
 
 ## Build Generation v3 — binding policy (2026-12-05)
 

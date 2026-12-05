@@ -4,8 +4,11 @@ import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import { POE2_LOCAL_CANDIDATE } from './availability.ts';
 
-const candidateModule = '/src/ui/poe2/Poe2FilterCandidate.tsx';
-const CandidatePage = lazy(() => import(/* @vite-ignore */ candidateModule));
+const CandidatePage = lazy(() =>
+  import.meta.env.DEV || __BUILD_ENV__ === 'development'
+    ? import('./Poe2FilterCandidate.tsx')
+    : Promise.reject(new Error('PoE 2 candidate unavailable')),
+);
 
 export default function Poe2FilterPage() {
   if (POE2_LOCAL_CANDIDATE) {
@@ -23,15 +26,14 @@ export default function Poe2FilterPage() {
         <PageHeading
           eyebrow="Path of Exile 2"
           title="Filter candidate unavailable"
-          description="The PoE 2 filter builder is a local development candidate, not a production feature."
+          description="The PoE 2 filter builder is a development candidate, not a production feature."
         />
         <section
           aria-label="Production restriction"
           className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-relaxed text-amber-100"
         >
           <p>
-            Candidate compilation and downloads require a development server
-            with <code>VITE_POE2_BETA_CANDIDATE=1</code>. Production builds keep
+            Candidate compilation and downloads are available on the development site. Production builds keep
             the PoE 2 candidate disabled.
           </p>
           <p className="mt-2 text-xs text-amber-200/70">

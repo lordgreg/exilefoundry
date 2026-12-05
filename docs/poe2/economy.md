@@ -41,17 +41,21 @@ tests: `node --test scripts/refresh-economy-poe2.test.mjs`; these are also run
 by the repository `npm test` command.
 
 The fixtures are synthetic test data, not market observations. Artifact
-publication is proposed by `.github/workflows/economy-poe2.yml`, independently
-of the PoE 1 economy workflow. Its daily schedule reads the repository variable
-`POE2_LEAGUE`; when unset, the scheduled run reports a skip rather than guessing
-a league. A manual dispatch may provide an exact league ID to override that
-variable. The script confirms the ID against the returned league registry.
+publication is proposed by `.github/workflows/refresh-economy.yml`, the same
+scheduled workflow that refreshes PoE 1 tiers; the two games are refreshed
+independently and there is no separate PoE 2 economy workflow. It runs daily at
+04:23 UTC and on `workflow_dispatch`. Its PoE 2 leg reads the repository variable
+`POE2_LEAGUE`; when unset, it reports a skip for PoE 2 rather than guessing a
+league, and the PoE 1 leg is unaffected. A manual dispatch may provide an exact
+PoE 2 league ID to override that variable. The script confirms the ID against
+the returned league registry.
 
-The workflow keeps its ETag/body cache in `.cache/poe2-economy`, writes only
-`src/generated/poe2/economy.json`, and uses the rolling branch
-`chore/economy-poe2` for a single review PR. To roll back, disable the PoE 2
-workflow or unset `POE2_LEAGUE`, then close its bot PR; the PoE 1 cache,
-snapshot and workflow are separate and unaffected.
+The workflow keeps the PoE 2 ETag/body cache in `.cache/poe2-economy`, writes
+only `src/generated/poe2/economy.json`, and targets the latest `develop` through
+its rolling branch `automation/refresh-economy` for a single review PR with no
+auto-merge. To roll back the PoE 2 side, unset `POE2_LEAGUE` so the PoE 2 leg
+skips, then close its bot PR; the PoE 1 cache, snapshot and tiers are
+independent and unaffected.
 
 ## Public UI documentation gap
 

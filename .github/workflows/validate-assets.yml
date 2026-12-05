@@ -1,6 +1,8 @@
 name: Validate synthetic asset workflow
 
 on:
+  # Called by ci.yml when asset inputs change or for a promotion PR.
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: '23 7 * * 1'

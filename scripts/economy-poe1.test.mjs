@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import {
+  POE1_ECONOMY_OUTPUT,
   cachePath,
   calculatePoe1Tiers,
   createCachedFetcher,
@@ -286,4 +288,9 @@ test('ETag cache only replays validated bodies for the matching endpoint', async
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('resolves repository data paths inside the checkout', () => {
+  assert.match(POE1_ECONOMY_OUTPUT, /\/src\/generated\/economy\.json$/);
+  assert.equal(existsSync(resolve(dirname(POE1_ECONOMY_OUTPUT), '../core/data/known-base-types.json')), true);
 });

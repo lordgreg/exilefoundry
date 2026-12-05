@@ -64,18 +64,20 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 
 ## Release workflow
 
-1. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
-2. Run `builds:patch-facts` and `builds:verify`. Measurements inform guide improvements but impose no performance floors. Creating public `pobb.in` pastes is a separate release action. Re-sign guide sections only after their declared facts have been reviewed.
-3. Commit, tag `v<version>` (annotated), and push both the commit and tag with `git push origin master --follow-tags`. An unpushed tag is not visible to GitHub.
-4. The release workflow (`.github/workflows/release.yml`) creates the GitHub Release from the matching `CHANGELOG.md` section. The deploy workflow runs `npm test` and `npm run build`, then publishes to Pages.
+1. Merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
+2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
+3. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
+4. Run `builds:patch-facts` and `builds:verify`. Measurements inform guide improvements but impose no performance floors. Creating public `pobb.in` pastes is a separate release action. Re-sign guide sections only after their declared facts have been reviewed.
+5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
+6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm test` and `npm run build` with `DEPLOY_ENV=production` and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 
 ## Repository status badges
 
 The README shows three GitHub Actions badges at the top:
 
-- **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request.
+- **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request; its `Core validation` job runs the suite and `Required validation` is the required check.
 - **Validate builds** (`.github/workflows/validate-builds.yml`) — the PoB drift and build-pipeline checks, run when a build input changes.
-- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) — the publish run for `master`. It reflects the last deployment from `master`, not the last pull request, so a red badge means the live site is behind its source.
+- **Release** (`.github/workflows/release.yml`) — the tag-triggered production signal. A `v*` tag validates the version and `master` ancestry, runs the reusable `.github/workflows/deploy.yml`, and publishes to GitHub Pages. The badge tracks release runs, not a `master` push.
 
 All three are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
 
