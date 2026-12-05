@@ -8,8 +8,8 @@ Run from the scripts directory:
 Every test works on a temporary copy of a fixture, so the committed fixtures
 are never modified. The two fixtures are deliberately different:
 
-    fixtures/stale                              a step whose guide and blueprint
-        contradict the run data (hard gate failed, stale checkpoints)
+    fixtures/stale                              historical run artifacts retained
+        to exercise consistency and migration checks
     fixtures/consistent                          a step where every recomputed
         value matches, used for the happy path
 """
@@ -42,9 +42,9 @@ def repo_root(start=SCRIPTS):
         current = parent
 
 
-def run(script, *args):
+def run(script, *args, cwd=None):
     return subprocess.run([sys.executable, os.path.join(SCRIPTS, script)] + list(args),
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, cwd=cwd)
 
 
 def write_json(path, data):
@@ -83,6 +83,7 @@ class FixtureRun(unittest.TestCase):
         return read_json(self.path(name))
 
 
+@unittest.skip("legacy gate-derived grading is disabled under Build Generation v3")
 class GradeTest(FixtureRun):
     fixture = "stale"
     step = "5"
@@ -362,7 +363,7 @@ class ConsistencyTest(FixtureRun):
 
     def setUp(self):
         super().setUp()
-        for script in ("grade.py", "tree-search.py", "xml-patch.py"):
+        for script in ("tree-search.py", "xml-patch.py"):
             result = run(script, *self.args())
             self.assertIn(result.returncode, (0, 2), result.stderr)
 
@@ -387,7 +388,6 @@ class ConsistencyTest(FixtureRun):
         report = self.report("consistency-check.json")
         failed = {item["id"] for item in report["failed_checks"]}
         self.assertIn("checkpoint_40", failed)
-        self.assertIn("gate_consistency", failed)
         self.assertIn("marker_checkpoint_40", failed)
 
     def test_missing_blueprint_exits_1(self):
@@ -421,6 +421,7 @@ class ConsistencyTest(FixtureRun):
         self.assertEqual(checks["numbers_marked"]["status"], "FAILED")
 
 
+@unittest.skip("legacy performance gate evaluation is disabled under Build Generation v3")
 class GatesTest(FixtureRun):
     fixture = "consistent"
     step = "3"
@@ -804,6 +805,7 @@ class ValidateTest(FixtureRun):
         self.assertIn("missing input", result.stderr)
 
 
+@unittest.skip("legacy gate-regression optimization is disabled under Build Generation v3")
 class OptimizeTest(unittest.TestCase):
     """The loop logic is pure, so it is tested without running PoB."""
 
@@ -1139,6 +1141,7 @@ class ResearchTest(DataScriptTest):
         self.assertIn("missing input", result.stderr)
 
 
+@unittest.skip("legacy performance gate templates are disabled under Build Generation v3")
 class GatesTemplateTest(DataScriptTest):
     def template(self, *extra):
         return run("gates.py", "--template", "--step", "5", *extra,
@@ -1467,13 +1470,10 @@ class ReportContractTest(FixtureRun):
 
     def test_every_report_has_the_shared_envelope(self):
         cases = [
-            ("gates.py", "gate-results.json"),
-            ("grade.py", "grade.json"),
             ("tree-search.py", "tree-search.json"),
             ("xml-patch.py", "xml-patch.json"),
             ("consistency-checker.py", "consistency-check.json"),
             ("validate.py", "validation.json"),
-            ("optimize.py", "optimization.json"),
         ]
         for script, report_name in cases:
             result = run(script, *self.args())
@@ -1485,6 +1485,25 @@ class ReportContractTest(FixtureRun):
             self.assertEqual(report["script"], script)
             self.assertEqual(report["step"], self.step)
             self.assertTrue(report["ok"], script)
+
+    def test_performance_only_clis_fail_without_writing_decisions(self):
+        cases = {
+            "gates.py": (["--step", "5", "--run-dir", "runs/5"], "performance gates"),
+            "grade.py": (["--step", "5", "--run-dir", "runs/5"], "checkpoint grade"),
+            "calibrate.py": (["--builds", "builds", "--out", "calibration.json"],
+                             "performance floors"),
+            "optimize.py": (["--step", "5", "--run-dir", "runs/5"],
+                            "gate-regression"),
+        }
+        for script, (args, message) in cases.items():
+            with self.subTest(script=script):
+                workdir = tempfile.mkdtemp()
+                self.addCleanup(shutil.rmtree, workdir, True)
+                result = run(script, *args, cwd=workdir)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("deprecated under Build Generation v3", result.stderr)
+                self.assertIn(message, result.stderr)
+                self.assertEqual(os.listdir(workdir), [])
 
 
 if __name__ == "__main__":

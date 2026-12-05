@@ -26,13 +26,13 @@
         "recommended": 10,
         "confidence": "medium",
         "status": "VERIFIED",
-        "rationale": "The committed pinnacle gate records capped chaos, high EHP and a physical maximum hit above the floor; the rating is retained.",
+        "rationale": "The committed pinnacle measurements record capped chaos, high EHP and a physical maximum hit; the rating is retained.",
         "evidence": [
           {
             "type": "Repository-derived",
             "status": "VERIFIED",
             "confidence": "high",
-            "source": "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics"
+            "source": "src/generated/builds/arc-elementalist.json step measurement"
           }
         ]
       },
@@ -47,7 +47,7 @@
             "type": "Repository-derived",
             "status": "VERIFIED",
             "confidence": "high",
-            "source": "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics.dps"
+            "source": "src/generated/builds/arc-elementalist.json step measurement DPS"
           }
         ]
       },
@@ -108,7 +108,6 @@
   },
   "catalogue": null,
   "regression": null,
-  "overallVerdict": "PASS_WITH_FINDINGS",
   "findings": [
     {
       "id": "ARC-ELEMENTALIST-001",
@@ -128,8 +127,7 @@
       ],
       "playerImpact": "A player cannot tell how rough the campaign route is from an estimated rating presented without a playtest.",
       "recommendation": "Ask the owner for a scoped playtest log before treating the campaign score as reviewed.",
-      "confidence": "high",
-      "blocksPublication": false
+      "confidence": "high"
     }
   ],
   "limitations": [

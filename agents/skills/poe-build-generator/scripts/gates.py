@@ -344,6 +344,13 @@ def freeze(gates, path, force):
 
 
 def main(argv=None):
+    print(
+        "gates.py is deprecated under Build Generation v3; performance gates "
+        "cannot determine progression or acceptance.",
+        file=sys.stderr,
+    )
+    return 2
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--step", required=True, help="step id, e.g. 5")
     parser.add_argument("--run-dir", default=DEFAULT_RUN_DIR,

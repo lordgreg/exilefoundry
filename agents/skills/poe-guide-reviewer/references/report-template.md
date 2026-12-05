@@ -33,7 +33,7 @@ single most important finding. No hedging.>
 | Class / ascendancy / family | |
 | Main skill | |
 | Intended content and budget | |
-| Profile | standard / dad / league-start |
+| Profile | advertised playstyle / budget / content |
 | In scope | |
 | Out of scope | |
 
@@ -41,8 +41,7 @@ single most important finding. No hedging.>
 
 | Evidence | Value / path | Status | Confidence |
 |---|---|---|---|
-| Gates | `src/generated/builds/<id>.json` `gates.*` | VERIFIED | high |
-| Calibration | `calibration.json` | | |
+| Exact measurement input / code / report | | | |
 | Flasks-off | `validation/no-flasks.json` | | |
 | PoB code | `public/builds/<id>.pob` | | |
 | Gameplay | none | UNMEASURED | low |
@@ -94,8 +93,8 @@ dated or marked unknown.>
 | Cost | | | | | |
 | Campaign leveling | integer or null | | | | |
 
-Status is editorial (`VERIFIED`, `REVIEWED`, `ESTIMATED`, `UNMEASURED`), not the
-generator's `PROPOSED`/`UNCALIBRATED`/`FAILED`. A newly asserted 9/10 also names
+Status is editorial (`VERIFIED`, `REVIEWED`, `ESTIMATED`, `UNMEASURED`), not a
+technical evidence status. A newly asserted 9/10 also names
 a comparator, limitations and a human sign-off in the JSON.
 
 The medal is derived and unchanged.
@@ -121,10 +120,10 @@ is not a measurement.>
 
 <What is missing, what it would change, and what would resolve it.>
 
-## 17. Final verdict
+## 17. Handoff
 
-<PASS | PASS_WITH_FINDINGS | NEEDS_CHANGES | FAIL | INSUFFICIENT_EVIDENCE, with
-one paragraph of honest prose.>
+<Prioritized findings, optimization suggestions, evidence limits and
+uncertainties. Do not decide publication or promotion.>
 ```
 
 ## 2. `review.md` - catalogue
@@ -294,7 +293,6 @@ Add these sections to the individual skeleton:
   },
   "catalogue": null,
   "regression": null,
-  "overallVerdict": "PASS_WITH_FINDINGS",
   "findings": [
     {
       "id": "<BUILD-ID>-001",
@@ -308,14 +306,13 @@ Add these sections to the individual skeleton:
           "type": "Repository-derived",
           "status": "VERIFIED",
           "confidence": "high",
-          "source": "src/generated/builds/<id>.json gates.maps-red",
+            "source": "src/generated/builds/<id>.json step measurement",
           "detail": "<field or value>"
         }
       ],
       "playerImpact": "<what a player may wrongly expect>",
       "recommendation": "<specific action for a human>",
-      "confidence": "medium",
-      "blocksPublication": false
+      "confidence": "medium"
     }
   ],
   "limitations": ["No in-game playtest was performed."],
