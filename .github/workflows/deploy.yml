@@ -1,9 +1,12 @@
 name: Deploy to GitHub Pages
 
+# Reusable production deployment. It is called only by release.yml after an
+# owner-authorized v* tag has passed ancestry, version and changelog checks.
+# There is deliberately no push or manual-dispatch trigger: a merge to master
+# must never publish production on its own.
+
 on:
-  push:
-    branches: [master]
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
