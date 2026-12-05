@@ -3,7 +3,7 @@ import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const POE1_ECONOMY_OUTPUT = resolve(ROOT, 'src/generated/economy.json');
 export const POE1_ECONOMY_CACHE = resolve(ROOT, process.env.ECONOMY_CACHE ?? '.cache/economy');
 const KNOWN_BASE_TYPES = resolve(ROOT, 'src/core/data/known-base-types.json');
