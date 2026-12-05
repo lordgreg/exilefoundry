@@ -120,6 +120,26 @@ export function focusPoint(
 }
 
 /**
+ * Centres the current zoom on one node. Unlike `focusPoint`, the view keeps its
+ * width and height, so following a named direction never throws away a zoom the
+ * reader chose; the clamp still keeps the constellation in frame.
+ */
+export function centerView(
+  point: { x: number; y: number },
+  current: View,
+  full: View,
+): View {
+  return clampView(
+    {
+      ...current,
+      x: point.x - current.w / 2,
+      y: point.y - current.h / 2,
+    },
+    full,
+  );
+}
+
+/**
  * Converts a client point to a fraction of the drawn tree.
  *
  * The SVG preserves aspect ratio and centres the content, so a pointer at the

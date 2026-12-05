@@ -2,6 +2,16 @@ import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../core/builds/types.ts';
 import { getFullAscendancy, type FullAscendancyNode } from '../meta/ascendancies-full.ts';
 import { LAB_MILESTONES } from './labs.ts';
+import TreeSprite from './assets/TreeSprite.tsx';
+import {
+  useOfficialAscendancyPortrait,
+  useOfficialPoe1AscendancyTopology,
+  useOfficialTreeArtwork,
+  type OfficialPoe1AscendancyTopology,
+} from './assets/officialTreeArtwork.ts';
+import type { TreeSpriteFrame } from './assets/TreeSprite.tsx';
+import poe1AscendancyNodeIds from './assets/poe1-ascendancy-node-ids.json';
+import { trimConnectionToNodes, TREE_CONNECTION } from './treeConnectionStyle.ts';
 
 function shortLabel(node: FullAscendancyNode): string {
   if (node.notable) return node.name;
@@ -17,6 +27,125 @@ function position(radius: number, angle: number): CSSProperties {
   };
 }
 
+function OfficialAscendancyGraph({
+  ascendancy,
+  selected,
+  topology,
+  art,
+  ascendancyId,
+}: {
+  ascendancy: NonNullable<ReturnType<typeof getFullAscendancy>>;
+  ascendancyId: string;
+  selected: AscendancyPoint[];
+  topology?: OfficialPoe1AscendancyTopology;
+  art?: (nodeId: number | string, allocated: boolean) => TreeSpriteFrame | undefined;
+}) {
+  if (!topology?.nodes.length) return null;
+  const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
+  const selectedIds = new Set<number>();
+  const unresolved: string[] = [];
+  const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
+  for (const point of selected) {
+    const authored = ascendancy.nodes.find((node) => node.id === point.node);
+    const officialId = mapping[ascendancyId]?.[point.node];
+    const node = officialId === undefined
+      ? undefined
+      : topology.nodes.find((candidate) =>
+        candidate.id === officialId && candidate.notable && candidate.name === authored?.name);
+    if (node) selectedIds.add(node.id);
+    else unresolved.push(point.node);
+  }
+  const positions = topology.nodes;
+  const minX = Math.min(...positions.map((node) => node.x));
+  const maxX = Math.max(...positions.map((node) => node.x));
+  const minY = Math.min(...positions.map((node) => node.y));
+  const maxY = Math.max(...positions.map((node) => node.y));
+  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
+  return (
+    <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
+      <svg
+        role="img"
+        aria-label={`${ascendancy.name} official ascendancy topology`}
+        viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
+        className="h-72 w-full"
+      >
+        {topology.edges.map(([from, to]) => {
+          const a = bySkill.get(from);
+          const b = bySkill.get(to);
+          if (!a || !b) return null;
+          const chosen = selectedIds.has(from) && selectedIds.has(to);
+          const line = trimConnectionToNodes(
+            { x: a.x, y: a.y },
+            { x: b.x, y: b.y },
+            a.notable ? 24 : 17,
+            b.notable ? 24 : 17,
+          );
+          if (!line) return null;
+          return (
+            <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
+              {chosen && (
+                <line
+                  x1={line.from.x}
+                  y1={line.from.y}
+                  x2={line.to.x}
+                  y2={line.to.y}
+                  stroke={TREE_CONNECTION.active.casingColor}
+                  strokeWidth={TREE_CONNECTION.active.casingWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={chosen ? TREE_CONNECTION.colors.ascendancyAllocated : TREE_CONNECTION.inactive.color}
+                strokeOpacity={TREE_CONNECTION.inactive.opacity}
+                strokeWidth={chosen ? TREE_CONNECTION.active.coreWidth : TREE_CONNECTION.inactive.width}
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
+          );
+        })}
+        {positions.map((node) => {
+          const chosen = selectedIds.has(node.id);
+          const diameter = node.notable ? 48 : 34;
+          const frame = art?.(node.id, chosen);
+          return (
+            <g key={node.id}>
+              {frame && (
+                <TreeSprite
+                  frame={frame}
+                  centerX={node.x}
+                  centerY={node.y}
+                  displayWidth={diameter}
+                  displayHeight={diameter}
+                />
+              )}
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={diameter * 0.16}
+                fill={chosen ? '#e5be68' : '#25232a'}
+                stroke={chosen ? '#fff0bd' : '#81765e'}
+                strokeWidth={diameter * 0.035}
+              >
+                <title>{node.name}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
+              </circle>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-500">
+        Node positions and connections come from the pinned PoE 1 export. Selected major nodes
+        resolve by exact exported name; intermediate allocation IDs are not part of the current
+        authored checkpoint evidence.
+        {unresolved.length > 0 && ` Unresolved authored IDs: ${unresolved.join(', ')}.`}
+      </p>
+    </div>
+  );
+}
+
 /**
  * The whole ascendancy, not just the four points the build takes: notables on
  * the outer ring, the small path passives inside, the chosen notables lit gold
@@ -30,6 +159,9 @@ export default function AscendancyPanel({
   selected: AscendancyPoint[];
 }) {
   const ascendancy = getFullAscendancy(ascendancyId);
+  const portrait = useOfficialAscendancyPortrait(ascendancy?.name ?? '');
+  const topology = useOfficialPoe1AscendancyTopology(ascendancy?.name ?? '');
+  const treeArt = useOfficialTreeArtwork('poe1-passive');
   if (!ascendancy) {
     return <p className="text-sm text-zinc-500">No ascendancy data for {ascendancyId}.</p>;
   }
@@ -39,7 +171,15 @@ export default function AscendancyPanel({
 
   return (
     <div>
-      <div
+      {topology?.nodes.length ? (
+        <OfficialAscendancyGraph
+          ascendancy={ascendancy}
+          ascendancyId={ascendancyId}
+          selected={selected}
+          topology={topology}
+          art={treeArt}
+        />
+      ) : <div
         className="relative mx-auto aspect-square w-full max-w-[28rem] overflow-hidden rounded-full border border-[#4a3f27]"
         style={{
           backgroundImage:
@@ -50,6 +190,21 @@ export default function AscendancyPanel({
         <div className="absolute inset-[21%] rounded-full border border-[#2d2a22]" />
         <div className="absolute inset-[34%] rounded-full border border-[#2d2a22]" />
         <div className="absolute inset-0 flex items-center justify-center">
+          {portrait && (
+            <svg
+              className="pointer-events-none absolute inset-[20%] h-[60%] w-[60%] opacity-35"
+              viewBox={`${portrait.x} ${portrait.y} ${portrait.width} ${portrait.height}`}
+              aria-hidden="true"
+            >
+              <image
+                href={portrait.href}
+                x={0}
+                y={0}
+                width={portrait.sheetWidth}
+                height={portrait.sheetHeight}
+              />
+            </svg>
+          )}
           <div className="text-center">
             <p className="text-[9px] uppercase tracking-[0.24em] text-[#8d7a4c]">
               {ascendancy.class}
@@ -100,7 +255,7 @@ export default function AscendancyPanel({
             </div>
           </div>
         ))}
-      </div>
+      </div>}
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {LAB_MILESTONES.map((milestone) => {

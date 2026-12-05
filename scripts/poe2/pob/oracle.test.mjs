@@ -102,7 +102,8 @@ test('measurement result must be in the pinned game, class and mechanic scope', 
   assert.throws(() => assertResultInScope({ ...data, tree: '0_6' }), { code: 'UNSUPPORTED_BUILD_SCOPE' });
   assert.throws(() => assertResultInScope({ ...data, unsupportedMechanics: ['unknown mod'] }), { code: 'UNSUPPORTED_MECHANICS' });
   assert.throws(() => assertResultInScope({ ...data, errors: ['bad build'] }), { code: 'UNSUPPORTED_MECHANICS' });
-  assert.throws(() => assertResultInScope({ ...data, metrics: { life: 0 } }), { code: 'INVALID_MEASUREMENTS' });
+  assert.equal(assertResultInScope({ ...data, metrics: { life: 0, hitDps: 0 } }).metrics.hitDps, 0);
+  assert.throws(() => assertResultInScope({ ...data, metrics: { life: 0, hitDps: Number.NaN } }), { code: 'INVALID_MEASUREMENTS' });
 });
 
 test('mkdtempSync creates distinct request directories', () => {

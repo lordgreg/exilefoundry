@@ -73,7 +73,6 @@ const endgameCode = draftReport.checkpoints[1].pobCode;
 const checkpoints: Poe2CheckpointEvidence[] = [
   {
     id: 'campaign-level-42',
-    passed: false,
     measurements: {
       hitDps: 112.66,
       life: 1107,
@@ -93,7 +92,6 @@ const checkpoints: Poe2CheckpointEvidence[] = [
   },
   {
     id: 'endgame-level-90',
-    passed: false,
     measurements: { hitDps: 1081.29, life: 2027, intelligence: 172 },
     allocatedNodeIds: [144, 1579],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] as number[] }, { weaponSet: 2 as const, nodeIds: [] as number[] }],
@@ -151,8 +149,8 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain("Hexer's Robe");
     expect(text).toContain('+1 to Level of all Spell Skills');
     expect(text).toContain('+80 to maximum Life');
-    expect(text).toContain('Gate report');
-    expect(host.querySelector<HTMLDetailsElement>('#gates')?.open).toBe(false);
+    expect(text).toContain('Measurements');
+    expect(host.querySelector<HTMLDetailsElement>('#measurements')?.open).toBe(false);
     expect(text).toContain('112.66');
     expect(text).toContain('1107');
     expect(text).toContain('95');
@@ -165,11 +163,9 @@ describe('PoE 2 stage panel', () => {
     expect(text).not.toContain('Raw campaign metrics and node IDs');
     expect(text).toContain('Copy PoB2 code');
     expect(text).not.toContain('Checkpoint provenance');
-    // A draft checkpoint has no gate checks: it is not gate-evaluated, not failed.
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
-    expect(measured?.getAttribute('data-gate-state')).toBe('not-evaluated');
-    expect(text).toContain('not gate-evaluated');
-    expect(text).toContain('this is not a gate failure');
+    expect(measured?.getAttribute('data-gate-state')).toBeNull();
+    expect(text).toContain('not a required target');
     // Known attributes are not discarded from the measured table.
     expect(measured?.querySelector('[data-metric="intelligence"]')?.textContent).toContain('95');
     expect(measured?.querySelector('[data-metric="ehp"]')?.textContent).toContain('2786');
@@ -177,16 +173,12 @@ describe('PoE 2 stage panel', () => {
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('Maximum life');
   });
 
-  it('renders checkpoint gate targets and measured values from the selected checkpoint only', async () => {
+  it('renders only measurements from the selected checkpoint', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: campaignCode },
       progression: steps,
       checkpoint: {
         ...checkpoints[0],
-        gateChecks: [
-          { metric: 'life', minimum: 1000, actual: 1107, passed: true },
-          { metric: 'hitDps', minimum: 200, actual: 112.66, passed: false },
-        ],
       },
       inflate: (bytes) => inflateSync(bytes),
     }));
@@ -195,21 +187,16 @@ describe('PoE 2 stage panel', () => {
     });
     const text = host.textContent ?? '';
     expect(text).toContain('Maximum life');
-    expect(text).toContain('>= 1000');
     expect(text).toContain('Hit DPS');
-    expect(text).toContain('>= 200');
-    expect(text).toContain('fail');
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
-    expect(measured?.getAttribute('data-gate-state')).toBe('fail');
+    expect(measured?.getAttribute('data-gate-state')).toBeNull();
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('1107');
-    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('>= 1000');
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('112.66');
-    expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('>= 200');
-    // The gate report is a collapsed PoE 1-style section, not an open panel.
-    const gateReport = host.querySelector('#gates');
-    expect(gateReport?.tagName).toBe('DETAILS');
-    expect(gateReport?.hasAttribute('open')).toBe(false);
-    expect(gateReport?.querySelector('summary')?.textContent).toContain('Gate report');
+    expect(text).not.toContain('>=');
+    const section = host.querySelector('#measurements');
+    expect(section?.tagName).toBe('DETAILS');
+    expect(section?.hasAttribute('open')).toBe(false);
+    expect(section?.querySelector('summary')?.textContent).toContain('Measurements');
   });
 
   it('keeps DPS out of the stage header and shows it only in the measured table', async () => {
@@ -560,7 +547,7 @@ describe('PoE 2 checkpoint diagnostics', () => {
   it('renders nothing when there are no diagnostics', () => {
     const markup = renderToStaticMarkup(createElement(Poe2PobCodeDiagnostics, {
       step: { id: 'campaign-level-42', pobCode: undefined },
-      checkpoint: { id: 'campaign-level-42', passed: false },
+      checkpoint: { id: 'campaign-level-42' },
     }));
     expect(markup).not.toContain('Developer diagnostics');
   });

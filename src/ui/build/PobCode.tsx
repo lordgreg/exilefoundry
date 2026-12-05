@@ -16,7 +16,7 @@ export default function PobCode({
 }) {
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const code = pob.code;
-  const link = getPobLink(buildId);
+  const link = getPobLink(buildId, pob.codeHash);
   return (
     <section aria-labelledby="pob">
       <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
@@ -26,7 +26,7 @@ export default function PobCode({
         One code, every step: each measured step is its own passive tree, item set and
         skill set, and the notes carry the introduction and what changes at each step.
         PoB opens on the red-map step; switch tree, item set or skill set to read another
-        step. The gate report above is the source of the per-step numbers.
+        step. Measurements above are bound to each exact step setup.
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button
@@ -47,7 +47,7 @@ export default function PobCode({
           </a>
         ) : (
           <span className="text-[10px] text-zinc-600">
-            PoB paste not published yet; copy the code instead.
+            No current public paste; copy this locally importable code instead.
           </span>
         )}
         <span className="text-[10px] text-zinc-600">{(code.length / 1024).toFixed(1)} KB</span>

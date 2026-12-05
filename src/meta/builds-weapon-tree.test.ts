@@ -32,7 +32,7 @@ interface Gate {
 }
 
 interface CompiledBuild {
-  gates?: Record<string, Gate>;
+  measurements?: Record<string, Gate>;
 }
 
 interface SeedTree {
@@ -91,7 +91,7 @@ describe('weapon-compatible tree notables', () => {
     it(`${entry.id} allocates no notable its build cannot use`, () => {
       const build = readBuild(entry.id);
       const seed = readSeed(entry.id);
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         const scope = scopeFor(seed, gate);
         if (!scope) continue;
         for (const node of gate.tree.nodes) {
@@ -107,7 +107,7 @@ describe('weapon-compatible tree notables', () => {
 
   it('keeps Boneshatter off one-hand and mace notables', () => {
     const build = readBuild('boneshatter-juggernaut');
-    for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+    for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
       expect(gate.tree.notables, checkpoint).not.toContain('Strong Arm');
       expect(gate.tree.notables, checkpoint).not.toContain('Spinecruncher');
     }
@@ -115,7 +115,7 @@ describe('weapon-compatible tree notables', () => {
 
   it('gears Boneshatter with bases it can equip at every checkpoint', () => {
     const build = readBuild('boneshatter-juggernaut');
-    for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+    for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
       for (const item of gate.gear) {
         const base = baseByName.get(item.base);
         expect(base, `${checkpoint}: ${item.base}`).toBeDefined();
@@ -128,7 +128,7 @@ describe('weapon-compatible tree notables', () => {
 
   it('gives Boneshatter enough Dexterity for its axe', () => {
     const build = readBuild('boneshatter-juggernaut');
-    for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+    for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
       const weapon = baseByName.get(
         gate.gear.find((item) => item.slot === 'Weapon 1')?.base ?? '',
       );
@@ -164,7 +164,7 @@ describe('weapon-compatible tree notables', () => {
   it('never puts an offhand next to a two-handed weapon', () => {
     for (const entry of BUILDS) {
       const build = readBuild(entry.id);
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         const weapon = baseByName.get(
           gate.gear.find((item) => item.slot === 'Weapon 1')?.base ?? '',
         );

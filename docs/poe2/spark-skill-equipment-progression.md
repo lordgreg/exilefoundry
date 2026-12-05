@@ -205,3 +205,33 @@ requirements only when the decoded PoB2 item text supplies them. The Spark
 inputs remain unchanged in this respect: no requirement strings were invented
 for their modeled items. The #69 RePoE base-requirement audit remains an export
 fact, not a 0.5.0 drop/acquisition claim.
+
+## Bounded Spark acquisition and skill check (2026-12-05)
+
+This update is limited to the Spark reference draft on #269. It does not replace
+the historical source audit above or establish live-client availability.
+
+- Current PoE2DB pages list Spark and Flame Wall as Tier 1 Sorceress gems.
+  These pages are live references, not immutable 0.5.0 snapshots.
+- Pinned PoB2 v0.23.1 confirms Spark level 3 requires character level 6 and
+  14 Intelligence; level 4 requires character level 10 and 21 Intelligence;
+  level 10 requires character level 36 and 65 Intelligence. The measured
+  level-9 snapshot has 15 Intelligence. At level 10, the modeled plain Lapis
+  Amulet brings Intelligence to 25.
+- From level 36, the measured setup includes Flame Wall as a separate active
+  projectile utility and Arctic Armour as a separate defensive skill. Flame
+  Wall and Arctic Armour progress at gem levels 10/11/13/17/20, bounded by the
+  checkpoint's character-level and Intelligence requirements. Arctic Armour
+  reserves 30 of the modeled 100 Spirit, leaving 70 unreserved. Pinned PoB2
+  verification checks each enabled gem's character level and attributes;
+  unavailable gem acquisition remains conditional.
+- Exact 0.5.0 Uncut Skill Gem reward, vendor, drop, or first-access timing for
+  Spark, Flame Wall, or Arctic Armour remains unknown. Until Spark is actually
+  offered, use the equipped weapon's basic attack; do not infer availability
+  from gem tier, `crafting_level`, or character-level eligibility.
+
+Sources: [Spark](https://poe2db.tw/us/Spark),
+[Flame Wall](https://poe2db.tw/us/Flame_Wall), pinned PoB2
+[`act_int.lua`](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/Skills/act_int.lua),
+and exact checkpoint evidence in
+`src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json`.

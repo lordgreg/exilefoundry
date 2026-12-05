@@ -16,10 +16,9 @@ const artifact = (
   measuredPatchHash = patchHash,
 ): Poe2BuildArtifact => {
   const checkpoint = {
-    id: 'campaign', passed: true, allocatedNodeIds: [1],
+    id: 'campaign', allocatedNodeIds: [1],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] }, { weaponSet: 2 as const, nodeIds: [] }],
     measurements: { life: 1 },
-    gateChecks: [{ metric: 'life', minimum: 1, actual: 1, passed: true }],
     inputSha256: 'a'.repeat(64),
     codeSha256: hash('AA'),
     pobCode: 'AA',
@@ -50,7 +49,6 @@ const artifact = (
   equipment: [],
   progression: [{
     id: 'campaign', order: 1, kind: 'campaign', trigger: 'level', description: 'Step',
-    gates: [{ metric: 'life', category: 'survivability', minimum: 1 }],
     expectedNodeIds: [1],
     expectedGemNames: ['Spark'],
     expectedEquipmentNames: ['Sapphire Ring'],
@@ -134,11 +132,10 @@ describe('selectVerifiedPoe2Builds', () => {
     ['newer patch', artifact('0.5.5h')],
     ['unsupported class', artifact('0.5.0', 'Marauder')],
     ['draft state', { ...artifact(), evidence: { ...artifact().evidence, status: 'draft' } }],
-    ['failed checkpoint', { ...artifact(), evidence: { ...artifact().evidence, checkpoints: [{ id: 'campaign', passed: false }] } }],
-    ['altered metrics with self-consistent gate checks but stale digest', (() => {
+    ['incomplete checkpoint', { ...artifact(), evidence: { ...artifact().evidence, checkpoints: [{ id: 'campaign' }] } }],
+    ['altered metrics with stale digest', (() => {
       const value = artifact();
-      const cp = { ...value.evidence.checkpoints[0], measurements: { life: 99 },
-        gateChecks: [{ metric: 'life', minimum: 1, actual: 99, passed: true }] };
+      const cp = { ...value.evidence.checkpoints[0], measurements: { life: 99 } };
       return { ...value, evidence: { ...value.evidence, checkpoints: [cp] } };
     })()],
     ['changed code with stale code digest', (() => {

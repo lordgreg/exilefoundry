@@ -479,6 +479,7 @@ end
 -- PoB drops an unconnected notable without saying so, so the path is bought too.
 local ascendNodes = {}
 local ascendancySkipped = {}
+local ascendStart
 if spec.ascendancyClass then
   local bySlug = {}
   for id, node in pairs(nodes) do
@@ -486,7 +487,6 @@ if spec.ascendancyClass then
       bySlug[slug(node.name)] = tonumber(id)
     end
   end
-  local ascendStart
   for id, node in pairs(nodes) do
     if node.isAscendancyStart and node.ascendancyName == spec.ascendancyClass then ascendStart = tonumber(id) end
   end
@@ -539,6 +539,13 @@ if spec.ascendancyClass then
   end
   for id in pairs(taken) do ascendNodes[#ascendNodes + 1] = id end
   table.sort(ascendNodes)
+end
+local allocatedAscendancyNodeIds = {}
+for _, id in ipairs(ascendNodes) do
+  local node = nodes[id] or nodes[tostring(id)]
+  if node and not node.isAscendancyStart then
+    allocatedAscendancyNodeIds[#allocatedAscendancyNodeIds + 1] = id
+  end
 end
 
 -- The endgame plan is the input to every checkpoint's derivation. Returning it
@@ -984,6 +991,7 @@ local result = {
   specNodes = (function() local n = 0 for _ in pairs(build.spec.allocNodes or {}) do n = n + 1 end return n end)(),
   sockets = #socketIds,
   ascendancy = #ascendNodes,
+  ascendancyNodeIds = allocatedAscendancyNodeIds,
   ascendancySkipped = ascendancySkipped,
   notables = #planned,
   skipped = skipped,

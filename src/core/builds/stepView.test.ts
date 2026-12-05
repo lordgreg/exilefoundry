@@ -10,7 +10,7 @@ import {
 import type { BuildStepRoot } from './steps.ts';
 
 const legacy: StepViewSource = {
-  gates: {
+  measurements: {
     'until-12': { level: 12 },
     'until-28': { level: 28 },
     'until-68': { level: 68 },
@@ -78,14 +78,14 @@ describe('step view of an unmigrated build', () => {
     ]);
   });
 
-  it('keeps the gate key and the level window the checkpoint had', () => {
+  it('keeps the measurement key and level window from a legacy checkpoint', () => {
     const [leveling] = stepView(legacy);
     expect(leveling!.steps[1]).toMatchObject({
       id: 'until-28',
       level: 28,
       from: 13,
       measured: true,
-      gateKey: 'until-28',
+      measurementKey: 'until-28',
     });
   });
 
@@ -103,7 +103,7 @@ describe('step view of a migrated build', () => {
       from: 1,
       level: 12,
       measured: true,
-      gateKey: 'leveling-1-12',
+      measurementKey: 'leveling-1-12',
       watch: 'Cleave carries the first acts.',
     });
   });
@@ -111,7 +111,7 @@ describe('step view of a migrated build', () => {
   it('marks an editorial step and keeps its reason', () => {
     const step = stepView({ steps: authored })[0]!.steps[1]!;
     expect(step).toMatchObject({ id: 'leveling-12-28', measured: false });
-    expect(step.gateKey).toBeUndefined();
+    expect(step.measurementKey).toBeUndefined();
     expect(step.reason).toBe('No gear change; the swap is the only news.');
   });
 });

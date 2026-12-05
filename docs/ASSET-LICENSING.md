@@ -1,12 +1,12 @@
 # Asset Licensing — Source Provenance and Permissions
 
-**Reviewed:** 2026-12-04. This is factual source-policy documentation, not legal advice. It records source terms and project uses; it is not a legal opinion or a claim that attribution or public availability grants permission.
+**Reviewed:** 2026-12-05. This is factual source-policy documentation, not legal advice. It records source terms and project uses; it is not a legal opinion or a claim that attribution or public availability grants permission.
 
 **Scope:** Data and assets used by ExileFoundry, assessed separately for Path of Exile 1 (PoE 1) and Path of Exile 2 (PoE 2). Software licenses apply to software, not automatically to bundled or derived game data, images, icons, or other artwork. Brand assets are covered separately in `docs/BRAND.md` and `docs/site/licensing.md`.
 
 **Project context:** At the repository snapshot reviewed, PoE 1 is the published game. The PoE 2 build catalogue/status page is also public; candidate-generation tooling and other gated PoE 2 development tools remain local. Project data is generally compiled and bundled at build time; there are no runtime browser network calls. Existing uses are recorded for review, not approved by virtue of being in use. The conclusions below apply to the named source and operation; they do not declare every existing data use either permitted or prohibited. In particular, an applicable grant for software, documented API access, or compliant API-client caching does not automatically grant a separate right to publish derived data or artwork. This review does not direct removal or disabling of existing functionality. The owner confirms that both provider responses below were genuine direct emails and retains the original correspondence privately. This is owner verification, not independent verification by this review; private email publication is not required.
 
-**Permission request status (updated 2026-12-04):** The owner verifies direct written responses from GGG and poe.ninja; the original emails are retained privately by the owner and are not independently verified here. GGG said it could not provide additional information or permissions. This grants no additional artwork permission. The requested artwork use remains unresolved; do not acquire, resize, convert, host, display, or redistribute such artwork. Rasmus at poe.ninja affirmatively approved the specifically requested derived-tier use; see §2. That scoped approval does not clear unrelated GGG assets or other sources. The issue #112 visual-category assessment below records no newly cleared art source and no asset acquisition. ASSET-01 is partially satisfied and remains open.
+**Permission request status (updated 2026-12-05):** The owner verifies direct written responses from GGG and poe.ninja; the original emails are retained privately by the owner and are not independently verified here. GGG said it could not provide additional information or permissions. No public artwork permission was granted. Under the owner-approved #265 local-development policy, the pinned official tree exports listed below may be acquired, cached and rendered **locally for personal, noncommercial development only**; they must stay outside the repository, CI artifacts and public builds. Public hosting/display, redistribution and commercial use remain unresolved and **NO-GO**. Rasmus at poe.ninja affirmatively approved the specifically requested derived-tier use; see §2. That scoped approval does not clear unrelated GGG assets or other sources. The issue #112 visual-category assessment below records the exact exports, categories actually present, absent categories and the operations supported locally. ASSET-01 remains partially satisfied and open.
 
 ## Operational policy clarification — official developer resources
 
@@ -38,7 +38,7 @@ The mutable [Data Exports page, “Game data”](https://www.pathofexile.com/dev
 
 No standalone GGG fan-site or artwork license was located in the official sources checked on 2026-12-02. This is limited to the cited sources and is not a claim that no policy exists elsewhere. This review relies on the cited official Developer Docs and Terms, not forum discussions.
 
-**Owner-verified GGG response (2026-12-03):** The owner confirms receiving a direct email in response to a request concerning public display, hosting, resizing, and conversion of original PoE 1 and PoE 2 artwork. GGG said: “All information we have regarding this can be found here: https://www.pathofexile.com/developer/docs. We cannot provide any additional information or permissions.” The owner retains the original email privately; this review has not independently verified it. No additional permission was granted. Artwork caching, conversion, public display, and redistribution remain **NO-GO** absent another applicable grant. Follow documented APIs and official exports only within their applicable terms. Do not extract assets from game files, use undocumented APIs, or bypass existing permission safeguards. Access to an official export is not itself a license to cache, modify, display, or redistribute its artwork.
+**Owner-verified GGG response (2026-12-03):** The owner confirms receiving a direct email in response to a request concerning public display, hosting, resizing, and conversion of original PoE 1 and PoE 2 artwork. GGG said: “All information we have regarding this can be found here: https://www.pathofexile.com/developer/docs. We cannot provide any additional information or permissions.” The owner retains the original email privately; this review has not independently verified it. No additional public permission was granted. Public artwork display, hosting and redistribution remain **NO-GO** absent another applicable grant. The #265 local personal, noncommercial development policy below is the only supported exception for the pinned official tree exports; conversion beyond a byte-for-byte copy is not authorized. Follow documented APIs and official exports only within their applicable terms. Do not extract assets from game files, use undocumented APIs, or bypass existing permission safeguards. Access to an official export is not itself a license to cache, modify, display publicly, or redistribute its artwork.
 
 ### Official tree export repositories
 
@@ -48,7 +48,72 @@ GGG links these repositories as official exports:
 - [grindinggear/atlastree-export](https://github.com/grindinggear/atlastree-export) — PoE 1 Atlas tree.
 - [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export) — PoE 2 passive tree.
 
-The repositories expose README/data/assets, but no root `LICENSE` file was present when checked. Their official availability and linked status do not themselves state an explicit reuse license. Treat access to the repositories as allowed; local caching, conversion, hosted display, redistribution and commercial use of their contents remain unresolved absent an applicable explicit grant. Tree data and associated art are separate questions. An ordinary hyperlink to an official export repository is not copying or rehosting its contents.
+The repositories expose README/data/assets, but no root `LICENSE` file was present when checked. Their official availability and linked status do not themselves state an explicit reuse license. Treat access to the repositories as allowed. Under the #265 local-development policy, **local acquisition, caching and rendering for personal, noncommercial development** are supported for the three pinned exports below, subject to exact tag/commit, external storage and non-public use. Copying is byte-for-byte only; resizing, re-encoding, URL rewriting and other transformation beyond the applicable terms remain unresolved and are not performed. Public hosting/display, redistribution and commercial use remain unresolved and **NO-GO**. An ordinary hyperlink to an official export repository is not copying or rehosting its contents.
+
+#### Pinned local development imports (issue #112 / #265)
+
+The local import tool supports exactly these official exports. Pins are immutable tags/commits and the root data-file SHA-256 values are recorded in `src/core/assets/official-tree/sources.ts`; changing a pin requires a new review of this section.
+
+| Source ID | Game / export | Official repository | Tag | Commit | Root data files |
+|---|---|---|---|---|---|
+| `poe1-passive` | PoE 1 passive tree | `grindinggear/skilltree-export` | `3.30.0` | `550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3` | `data.json`, `alternate.json`, `ruthless.json`, `ruthless-alternate.json` |
+| `poe1-atlas` | PoE 1 Atlas tree | `grindinggear/atlastree-export` | `3.30.0` | `d225501d7a3e52c991309116473908c284075e89` | `data.json`, `league.json`, `ruthless.json`, `ruthless-league.json` |
+| `poe2-passive` | PoE 2 passive tree | `grindinggear/poe2-skilltree-export` | `0.5.0` | `8d9b16743be1a43faa3cb150673a2335e66335a2` | `data.json` |
+
+**Categories actually present:**
+
+| Source ID | Present | Absent (no local file supplied by the export) |
+|---|---|---|
+| `poe1-passive` | Passive tree data; node/ascendancy/bloodline sprite sheets; tree frames, lines, backgrounds, group backgrounds, mastery effects, jewel sockets, tattoo effects and class-start backgrounds. | Item icons; gem and support icons; currency icons; standalone class illustrations; character portraits. |
+| `poe1-atlas` | Atlas tree data; atlas node sprite sheets; atlas frames, lines, backgrounds, group backgrounds, mastery effects and wormhole icons. | Item icons; gem and support icons; currency icons; standalone class illustrations; character portraits. |
+| `poe2-passive` | Passive tree data; spritesheet manifests plus node, frame, line, background, class-background, group-background, mastery-effect and jewel graphics. | Item icons; gem and support icons; currency icons; standalone class illustrations; character portraits; standalone skill icons. |
+
+PoE 1/Atlas `data.json` embeds absolute `web.poecdn.com` URLs for sprite sheets, and PoE 2 `data.json` embeds CDN item/skill icon URLs. The importer never requests those URLs. For PoE 1/Atlas it uses only the final path segment to match a local file of the same name; PoE 2 graphics come from the local `assets/*.json` spritesheet manifests and `assets/*.webp` files. A consumer must ignore embedded absolute URLs and map local sprite names to the development route below. Official expansion artwork, item icons, gem icons, currency icons and character portraits are not supplied by these exports and remain **NO-GO**.
+
+**Operations supported by the local import:**
+
+| Operation | Decision | Scope |
+|---|---|---|
+| Access official export repository | Allowed | Official GGG export only, pinned tag/commit. |
+| Local cache outside the repository | Allowed | Personal, noncommercial development; `${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets`; never committed, uploaded to CI or bundled. |
+| Local development display | Allowed | `vite dev` only, explicit `EXILEFOUNDRY_OFFICIAL_ASSETS=1`, served from the external cache; not production. |
+| Byte-for-byte copy into the external cache | Allowed | Import validation/copy only; no modification of source bytes. |
+| Conversion (resize, re-encode, rewrite, strip URLs) | Unresolved | Not performed; keep agent/brush transformation out until separately supported. |
+| Public hosting or display | **NO-GO** | No public-use basis established. |
+| Redistribution | **NO-GO** | No redistribution grant. |
+| Commercial use | **NO-GO** | Local personal, noncommercial development only. |
+
+**Local cache and dev route:**
+
+After cloning the three official repositories at the pinned tags above, validate
+and import them with:
+
+```bash
+node scripts/assets/import-official-tree.mjs \
+  --source poe1-passive=/path/to/skilltree-export-3.30.0 \
+  --source poe1-atlas=/path/to/atlastree-export-3.30.0 \
+  --source poe2-passive=/path/to/poe2-skilltree-export-0.5.0
+EXILEFOUNDRY_OFFICIAL_ASSETS=1 npm run dev
+```
+
+Add `--check` to validate the pinned checkouts and current cache without writing.
+The client uses local node/spritesheet metadata only while both Vite development
+and the explicit environment switch are active; production and ordinary local
+development keep the existing neutral node visuals.
+
+```text
+${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets/
+  sources/
+    poe1-passive/  manifest.json  data.json  alternate.json  ruthless.json
+                   ruthless-alternate.json  assets/*.{png,jpg,webp}
+    poe1-atlas/    manifest.json  data.json  league.json  ruthless.json
+                   ruthless-league.json  assets/*.{webp,png}
+    poe2-passive/  manifest.json  data.json  assets/*.json  assets/*.webp
+  .staging/        transient import transaction
+  .backup/         transient; retained only when rollback fails
+```
+
+The manifest is deterministic and local-use-only. It records `schemaVersion`, the pinned source identity, `permissions`, present/absent categories, inventory counts, and a sorted `files` list of `{ path, bytes, sha256 }` for every cached source file. It contains no timestamp. The dev route is `/__official-assets/<sourceId>/<path-from-manifest>`; for example `/__official-assets/poe1-passive/data.json` and `/__official-assets/poe2-passive/assets/frame.webp`. `manifest.json` is not listed in its own `files` array and is not served; consumers read it from the cache root. The route is enabled only by `EXILEFOUNDRY_OFFICIAL_ASSETS=1` during `vite dev`, is not registered in `vite build`, and rejects traversal, symlinks, unmanifested files and hash/size mismatches.
 
 ## 2. Source/use matrix
 
@@ -58,7 +123,7 @@ The repositories expose README/data/assets, but no root `LICENSE` file was prese
 |---|---|---|---|---|---|---|
 | **GGG Terms; game data and artwork (both games)** | Conditional: the Terms license access/use for personal, non-commercial purposes, subject to all conditions. | NO-GO absent an applicable exception/approval: storage is expressly restricted outside the limited Licence. | NO-GO absent applicable approval: adaptation/derivative works restricted. | NO-GO for public display absent applicable permission; the personal/non-commercial Licence is not a public-site grant. | NO-GO absent applicable permission; reproduction, distribution and publication are restricted. | Only a limited personal, non-commercial license is stated. Developer Docs additionally say GGG generally cannot allow its IP to generate commercial revenue. |
 | **GGG supported APIs (both games)** | Conditional: documented API resources only; new application registration reported unavailable in the docs on 2026-12-02 and may change. | Conditional: Developer Docs recommend broader web-app caching to reduce API calls; respect each API policy, Terms and cache/rate guidance. This is API response handling guidance, not game-content redistribution permission. | Unresolved: no general data transformation/republication grant found. | Unresolved/NO-GO for game-IP content absent a specific permission; API functionality does not override the Terms. | Unresolved/NO-GO absent explicit permission. | Developer Docs say GGG cannot generally allow its IP to generate commercial revenue. |
-| **Official tree export repositories (PoE 1 passive/Atlas; PoE 2 passive)** | Allowed: official links/data exports provided by GGG. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification, especially for included artwork. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. No explicit reuse license located. | Unresolved; official publication is not commercial-use permission. |
+| **Official tree export repositories (PoE 1 passive/Atlas; PoE 2 passive)** | Allowed: official links/data exports provided by GGG. | **Allowed for local personal, noncommercial development** only, under #265: pinned tag/commit, external cache, never committed or bundled. Public caching remains unresolved/NO-GO. | Unresolved: the local importer copies bytes without transformation; resizing, re-encoding, URL rewriting and other conversion remain NO-GO pending applicable support. | **NO-GO for public display**; local `vite dev` display from the external cache is supported for personal noncommercial development only. | **NO-GO**: no redistribution grant; public availability is not redistribution permission. | **NO-GO for commercial use;** local personal, noncommercial development is the only supported scope. No explicit reuse license located. |
 | **RePoE source software (`repoe-fork/repoe`), both games where applicable** | MIT permits obtaining/using the software, subject to the MIT notice. | MIT permits software copying and modification with the required notice. | MIT permits software modification; not a license to transform game-derived `data` content. | MIT permits hosting the software with notices; does not cover GGG game content in generated data. | MIT permits software distribution, with copyright and permission notice. | MIT allows use, including sale, of the software subject to notice; the GGG-data condition below remains separate. |
 | **RePoE generated `data` content, PoE 1 and PoE 2** | Repository access is available; access is not a data-use grant. | Existing PoE 1 production snapshot is recorded below; its rights remain unresolved, and this review does not direct removal. For proposed or expanded uses, precautionary NO-GO unless GGG Terms or another applicable grant supports the operation. | Same scope: the existing PoE 1 pipeline is recorded, not cleared; no new or expanded conversion is authorized by this review. Proposed or expanded conversion remains NO-GO absent applicable support. | Existing PoE 1 production data is recorded below and its publication rights remain unresolved; this review does not direct disabling it. Proposed or expanded public display is precautionary NO-GO absent applicable support. | Existing production presence is not a redistribution grant. Proposed or expanded redistribution remains precautionary NO-GO absent applicable support. | RePoE's `LICENSE.md` says generated `data` contents are owned by GGG and “shall not be used or published without being in accordance with their terms of use.” This is a condition to assess for each operation, not a blanket determination about all production data. |
 | **RePoE export site (`repoe-fork/repoe-fork.github.io`), data (both games)** | Publicly accessible; access alone is not a data-use grant. | The existing PoE 1 item/base-type pipeline uses a pinned export snapshot, as recorded below; its rights remain unresolved and this review does not direct removal. Proposed or expanded caching is precautionary NO-GO absent applicable support. | Existing pipeline is recorded but not cleared by this review. Proposed or expanded conversion is precautionary NO-GO absent source-specific support. | Existing PoE 1 production use is recorded as unresolved, not authorized by presence in the site; this review does not direct disabling it. Proposed or expanded public display is precautionary NO-GO absent applicable support. | Existing production presence does not establish a redistribution grant. Proposed or expanded redistribution is precautionary NO-GO absent applicable support. No `LICENSE.md` found at the repository root; the source repo MIT license does not apply to this export site's data or art. | Unresolved; no commercial grant found. The existing pipeline is separately recorded and is not presumed either permitted or prohibited by this finding. |
@@ -82,16 +147,21 @@ independently verify private correspondence or establish a new license.
 | Skill and support gem icons | GGG game artwork; poe.ninja website materials or API responses | GGG's owner-reported response provides no additional permission. poe.ninja's owner-verified approval is limited to derived economy tiers; its website terms restrict copying and public display of website images. No permission for API icon fields or raw responses was established. | **NO-GO** to download, cache, convert, hotlink, display, or redistribute. |
 | Equipment and item-base icons | GGG game artwork; RePoE exports; poe.ninja website materials or API responses | RePoE software licensing does not license generated GGG-owned data or artwork. The export's public availability is not an asset-use grant. poe.ninja's scoped tier approval does not cover icons. | **NO-GO** for the same operations; do not treat an MIT license on extractor software as a license to its output. |
 | Currency icons | GGG game artwork; poe.ninja website materials or API responses | The poe.ninja approval covers derived currency values/tiers for filters, not currency images, website materials, or raw API-response redistribution. GGG granted no additional artwork permission. | **NO-GO** for image acquisition or publication. The separately approved derived-tier refresh remains allowed within its documented scope. |
-| Passive-tree node icons and graphical assets | Official GGG PoE 1/PoE 2 tree export repositories | GGG identifies these as official exports, but the reviewed repositories had no explicit reuse license. Official access does not establish permission to cache, convert, display, or redistribute associated art. | Access/linking to the official export is distinct from asset reuse. **NO-GO** for asset acquisition and publication pending applicable permission. |
-| Class and ascendancy artwork | GGG game artwork; poe.ninja website materials | GGG's response grants no additional permission; poe.ninja website terms do not allow public display or mirroring of its artwork. | **NO-GO** for download, cache, conversion, hotlink, display, or redistribution. |
+| Passive-tree node icons and graphical assets | Official GGG PoE 1/PoE 2 tree export repositories at the pinned refs above | #265 permits local, personal, noncommercial acquisition, caching and rendering from these official exports. The repositories still had no explicit reuse license, and official availability is not a public-use grant. | **Local dev GO** for the categories actually present, from the pinned exports and external cache only. **NO-GO** for public hosting, public display, redistribution, commercial use, and any conversion beyond the byte-for-byte import. |
+| Class and ascendancy artwork | Official GGG tree exports (ascendancy sprites and class-start backgrounds); GGG game artwork; poe.ninja website materials | The pinned official exports include ascendancy sprites and class-start backgrounds, but not standalone class illustrations or character portraits. #265 supports local personal, noncommercial development for the supplied export categories. GGG's response grants no public-artwork permission; poe.ninja website terms do not allow public display or mirroring of its artwork. | **Local dev GO** only for ascendancy sprites and class-start backgrounds actually present in the pinned exports. **NO-GO** for standalone class illustrations, character portraits, public display, hotlinking, redistribution or commercial use. |
 
-No requested visual category currently has a source/use combination cleared for
-production. Do not populate production locators or enable source refresh for
-these images. Keep the existing per-game placeholders and fail-closed resolver.
-The current asset sync is fixture-only and dry-run; it is not authorization or
-a production acquisition mechanism. Reassess a source only when traceable,
-source-specific permission covers each intended operation. This finding does
-not block the separately approved poe.ninja derived-tier use described below.
+No requested visual category is cleared for **production or public** use. Local
+personal, noncommercial development from the three pinned official exports is
+supported for the categories actually present, under the external-cache,
+dev-only constraints above. Item, gem/support, currency, standalone class
+illustration and character-portrait artwork remains **NO-GO** and is not
+supplied by these exports. Do not populate production locators or enable source
+refresh from these local files. Keep the existing per-game placeholders and
+fail-closed resolver. The current asset sync remains fixture-only and dry-run;
+the local importer is not a production acquisition or publication mechanism.
+Reassess a source only when traceable, source-specific permission covers each
+intended operation. This finding does not block the separately approved
+poe.ninja derived-tier use described below.
 
 ### poe.ninja API / Terms scope
 
@@ -111,21 +181,21 @@ The PoE 1 site includes compiled item/base-type data sourced from the pinned ReP
 - **RePoE export repository:** [repoe-fork/repoe-fork.github.io](https://github.com/repoe-fork/repoe-fork.github.io) has a README but no root `LICENSE.md` was found. The source software MIT license does not flow through to the export repo's game data or artwork.
 - **Path of Building Community:** [LICENSE.md on `dev`](https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/dev/LICENSE.md) includes MIT for Path of Building Community software and separate third-party software notices. That license does not automatically cover GGG artwork/data bundled with or derived from PoB.
 - **External links:** A normal text hyperlink to an official page or repository is not itself copying or hosting the linked content. Linking is the preferred alternative where reuse rights are unclear, subject to not implying endorsement. **Hotlinking** an image embeds another server's asset into the page; it is not equivalent to a text link and remains unresolved/prohibited where the source Terms restrict display. Downloading, copying, bundling or rehosting images/data requires its own applicable permission.
-- **GGPK-exposed, LocalIdentity/poe2-data and other source links** are references to third-party tools/datasets, not grants. No asset was downloaded or acquired for this review.
+- **GGPK-exposed, LocalIdentity/poe2-data and other source links** are references to third-party tools/datasets, not grants. This review did not download or acquire assets; the separate #265 local import uses only owner-provided local official-export clones.
 
 ## 4. Decision summary and open questions
 
 | Matter | Finding |
 |---|---|
 | Ordinary links to official docs/repositories | Appropriate external-reference alternative; no asset copy is involved. Avoid framing that implies GGG endorsement. |
-| Official GGG tree exports | Officially made available for PoE 1 passive + Atlas trees and PoE 2 passive tree. Reuse license for local cache, conversion, public hosting/display, redistribution and commercial use was not found in the cited sources. These uses are unresolved; ExileFoundry's precautionary policy is not to use them publicly pending a grant or clarification. |
+| Official GGG tree exports | Officially made available for PoE 1 passive + Atlas trees and PoE 2 passive tree. **Local personal, noncommercial acquisition/caching/dev display is supported under #265** at the pinned tag/commit, external-cache only. Conversion beyond byte-for-byte copy, public hosting/display, redistribution and commercial use remain unresolved/NO-GO. |
 | Other GGG game data/artwork | No general data or artwork reuse license identified in the checked official policy. Rights remain subject to the Terms; each proposed public use remains unresolved and under ExileFoundry's precautionary NO-GO pending applicable authorization. |
 | RePoE data / site exports | Software MIT terms do not clear game data. RePoE source license expressly conditions generated-data use/publication on GGG Terms. The existing PoE 1 pipeline is recorded above and remains unresolved; this review neither authorizes it nor directs its removal. Proposed or expanded public uses without applicable support remain precautionary NO-GO. |
 | poe.ninja economy | **Scoped GO:** owner-verified direct written approval for deriving item/currency value tiers from documented PoE 1 and PoE 2 economy endpoints and publicly publishing those tiers in ExileFoundry loot filters. The owner retains the email privately; the review has not independently verified it. Raw-response redistribution, website artwork, undocumented endpoints, and unrelated use remain outside scope. |
 | PoB code | MIT applies to licensed software with notices; bundled/derived GGG content and other components need separate assessment. |
 | GGG original artwork | **No additional permission granted.** The owner verifies a direct email from GGG referring to its Developer Docs and stating it could not provide additional information or permissions. The owner retains the email privately; this review has not independently verified it. Unresolved artwork caching, conversion, display, and redistribution remain **NO-GO**; no rights are inferred. |
 
-Unresolved, use-specific questions remain for GGG game data and artwork, including whether official tree exports or their associated art may be cached, modified, publicly displayed, or redistributed. GGG's owner-verified response grants no additional permission. poe.ninja's owner-verified email is a scoped GO for the derived-tier use above, subject to documented API conditions; it does not clear unrelated sources or artwork. **ASSET-01 is partially satisfied and remains open.** Keep the artwork-dependent operations NO-GO, but do not apply that unresolved artwork gate as a blanket blocker to this separately authorized economy functionality. Where an applicable existing grant supports an operation, do not require a separate individual permission.
+Unresolved, use-specific questions remain for GGG game data and artwork beyond the local development scope above, including whether official tree exports or their associated art may be converted, publicly displayed or redistributed. GGG's owner-verified response grants no additional public permission. poe.ninja's owner-verified email is a scoped GO for the derived-tier use above, subject to documented API conditions; it does not clear unrelated sources or artwork. **ASSET-01 remains partially satisfied and open.** Keep public artwork-dependent operations NO-GO. Do not apply that unresolved public-use gate as a blanket blocker to the separately authorized local development, the pinned official-export import, or the separately authorized economy functionality. Where an applicable existing grant or the #265 local-development policy supports an operation, do not require a separate individual permission.
 
 ---
 *Reviewed for GitHub issue #112. ExileFoundry is not affiliated with or endorsed by Grinding Gear Games.*

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MIN_FRACTION,
   boundsOf,
+  centerView,
   clampView,
   fitView,
   focalPoint,
@@ -53,6 +54,27 @@ describe('focusPoint', () => {
     const view = focusPoint({ x: 100, y: 100 }, full, 0.22);
     expect(inside(view, full)).toBe(true);
     expect(view.x + view.w).toBeLessThanOrEqual(full.x + full.w);
+  });
+});
+
+describe('centerView', () => {
+  it('centres the current zoom on one node without changing it', () => {
+    const zoomed: View = { x: -50, y: -50, w: 40, h: 40 };
+    const view = centerView({ x: 0, y: 0 }, zoomed, full);
+    expect(view.w).toBe(zoomed.w);
+    expect(view.h).toBe(zoomed.h);
+    expect(view.x + view.w / 2).toBeCloseTo(0);
+    expect(view.y + view.h / 2).toBeCloseTo(0);
+  });
+
+  it('pulls an edge node back inside the constellation', () => {
+    const view = centerView({ x: 100, y: 100 }, { x: 0, y: 0, w: 40, h: 40 }, full);
+    expect(inside(view, full)).toBe(true);
+    expect(view.x + view.w).toBeLessThanOrEqual(full.x + full.w);
+  });
+
+  it('leaves a whole-tree view on the whole tree', () => {
+    expect(centerView({ x: 20, y: 20 }, full, full)).toEqual(full);
   });
 });
 

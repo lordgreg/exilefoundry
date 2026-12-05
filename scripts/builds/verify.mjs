@@ -6,21 +6,14 @@
  *
  * For every checkpoint in src/builds/config/checkpoints.yaml this plans one
  * endgame tree, derives the checkpoint by pruning it, synthesises the budget
- * gear, asks the PoB oracle (scripts/builds/pob/verify.lua) for the numbers,
- * evaluates the gates, and repairs a failing checkpoint inside the published
- * bounds. Nothing here is invented: a build either passes every checkpoint or
- * is published as a draft with the failures named.
+ * gear, and asks the PoB oracle (scripts/builds/pob/verify.lua) for measurements.
+ * Performance never blocks compilation; technically invalid setups still fail.
  *
  * Not shipped: PoB is a dev/CI dependency only (PLAN-BUILDS.md D6).
  */
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import {
-  hashString,
-  repairBound,
-  repairScore,
-  seededShuffle,
-} from '../../src/core/builds/repair.ts';
 import { resolveGuide } from './guide.mjs';
 import { holdPipelineLock } from './lock.mjs';
 import { withRoute } from './route.mjs';
@@ -45,10 +38,6 @@ import {
   checkpoints,
   decodePobCode,
   encodePobCode,
-  evaluateGate,
-  gates,
-  gateThresholds,
-  gateThresholdsHash,
   gemAttributeExceptions,
   measuredCheckpointsFor,
   outDir,
@@ -74,22 +63,19 @@ function codeStepFor(seed) {
   return red ?? steps.at(-1);
 }
 
-const planStepFor = (seed) => measuredCheckpointsFor(seed).at(-1);
-const MAX_EVALS = 200;
+const planStepFor = (seed) =>
+  measuredCheckpointsFor(seed).filter((step) => !step.treeExtensionNodeIds).at(-1);
 
 function treeIds(metrics) {
   return (metrics.tree?.nodes ?? []).map((node) => node.id).sort((a, b) => a - b);
 }
 
-function makeReport({ seed, checkpointId, checkpoint, metrics, scaled, gate, gear, bracket, groups, unmetAttributes = [] }) {
+function makeMeasurement({ seed, checkpoint, metrics, scaled, gear, bracket, groups, unmetAttributes = [] }) {
   return {
-    pass: gate.pass,
     level: checkpoint.level,
     budget: gear.budget.links
       ? `${gear.budgetId ?? checkpoint.budget} (${gear.budget.links}-link)`
       : (gear.budgetId ?? checkpoint.budget),
-    gateProfile: seed.gateProfile ?? 'standard',
-    thresholds: gateThresholds(checkpoint, seed.gateProfile ?? 'standard'),
     metrics: {
       dps: Math.round(scaled.dps),
       minionCount: scaled.minionCount,
@@ -126,9 +112,11 @@ function makeReport({ seed, checkpointId, checkpoint, metrics, scaled, gate, gea
         required: shortfall.required,
       })),
     },
-    failures: gate.failures,
     tree: metrics.tree ?? undefined,
-    // The guide shows what the gate measured against, not a different set. The
+    ...(seed.treeAllocationDeltas
+      ? { ascendancyNodeIds: [...(metrics.ascendancyNodeIds ?? [])].sort((a, b) => a - b) }
+      : {}),
+    // The guide shows what the oracle measured against, not a different set. The
     // oracle's item report is the source, so a unique resolved from PoB's data
     // appears with the mods PoB actually applied.
     gear: [
@@ -173,7 +161,6 @@ async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, prune
     endgameNodes: plan.endgame,
     allocatedNodes: nodes,
     pruneTo,
-    repairInfo: true,
   });
   const rawMetrics = await runOracle(spec, { xmlOut });
   assertNodeCount(seed.id, checkpointId, rawMetrics);
@@ -186,7 +173,6 @@ async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, prune
       : undefined,
   };
   const scaled = scaledMetrics(seed, metrics);
-  const gate = evaluateGate(checkpoint, scaled, seed.gateProfile ?? 'standard');
   const itemFailures = checkItemParsing(metrics, gear.items);
   const uniqueFailures = (spec.uniques ?? []).flatMap((unique) => {
     const reported = (metrics.items ?? []).find((item) => item.slot === unique.slot);
@@ -194,15 +180,17 @@ async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, prune
     if (reported.parsed === 0) return [`${unique.slot}: PoB parsed no mods from ${unique.name}`];
     return [];
   });
-  if (itemFailures.length > 0 || uniqueFailures.length > 0) {
-    gate.pass = false;
-    gate.failures.push(...itemFailures, ...uniqueFailures);
+  const failures = [...itemFailures, ...uniqueFailures];
+  if ((metrics.manaCost ?? 0) > (metrics.manaUnreserved ?? 0)) {
+    failures.push(
+      `mana: ${Math.round(metrics.manaUnreserved ?? 0)} unreserved for a ${Math.round(metrics.manaCost)} cost`,
+    );
   }
+  if (failures.length > 0) throw new Error(`${seed.id} ${checkpointId}: ${failures.join('; ')}`);
   return {
     nodes: treeIds(metrics),
     metrics,
     scaled,
-    gate,
     gear,
     bracket,
     groups,
@@ -210,100 +198,19 @@ async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, prune
 }
 
 async function evaluateCheckpoint({ seed, checkpointId, checkpoint, plan, xmlOut }) {
+  const extension = checkpoint.treeExtensionNodeIds ?? [];
+  const endpointPlan = extension.length > 0
+    ? { ...plan, endgame: [...new Set([...plan.endgame, ...extension])].sort((a, b) => a - b) }
+    : plan;
   return evaluateTree({
     seed,
     checkpointId,
     checkpoint,
-    plan,
-    nodes: null,
-    pruneTo: Math.max(1, checkpoint.points - 1),
+    plan: endpointPlan,
+    nodes: extension.length > 0 ? endpointPlan.endgame : null,
+    pruneTo: extension.length > 0 ? undefined : Math.max(1, checkpoint.points - 1),
     xmlOut,
   });
-}
-
-/**
- * Bounded deterministic hill-climb (PLAN-BUILDS.md §7.5).
- *
- * Only a single swap is possible per evaluation: one removable leaf leaves the
- * tree, one adjacent endgame node joins it. Every candidate is measured by PoB,
- * so the record is what was actually tried. `nodeDelta` counts distinct nodes
- * touched and must stay inside 10 and 8% of the allocated points.
- */
-async function repairCheckpoint({ seed, checkpointId, checkpoint, plan, initial }) {
-  // Repair scores against the band's base thresholds, not the Dad overlay: the
-  // climb is about the tree, and changing its scoring rule is a gate decision,
-  // not a refactor.
-  const thresholds = gates.checkpoints[checkpoint.band];
-  let current = initial;
-  let added = [];
-  let removed = [];
-  let evals = 1;
-  let round = 0;
-  const initialTree = initial.metrics.tree;
-  const initialScore = repairScore(initial.gate.failures, initial.scaled, thresholds);
-  let currentScore = initialScore;
-
-  while (!current.gate.pass && evals < MAX_EVALS) {
-    const info = current.metrics.repair;
-    if (!info) break;
-    const swaps = [];
-    for (const removal of info.removable) {
-      for (const addition of info.addable) {
-        if (!addition.via?.length) continue;
-        if (addition.via.every((id) => id === removal.id)) continue;
-        swaps.push([removal, addition]);
-      }
-    }
-    if (swaps.length === 0) break;
-    const allowance = Math.max(1, Math.min(24, MAX_EVALS - evals));
-    const batch = seededShuffle(swaps, hashString(`${seed.id}|${checkpointId}`), round).slice(
-      0,
-      allowance,
-    );
-    const bound = repairBound(current.nodes.length);
-    let best;
-    for (const [removal, addition] of batch) {
-      if (evals >= MAX_EVALS) break;
-      const trialNodes = current.nodes.filter((id) => id !== removal.id);
-      if (!trialNodes.includes(addition.id)) trialNodes.push(addition.id);
-      trialNodes.sort((a, b) => a - b);
-      const trialAdded = [...added, addition.id];
-      const trialRemoved = [...removed, removal.id];
-      const trialDelta = new Set([...trialAdded, ...trialRemoved]).size;
-      if (trialDelta > bound) continue;
-      const trial = await evaluateTree({
-        seed,
-        checkpointId,
-        checkpoint,
-        plan,
-        nodes: trialNodes,
-      });
-      evals += 1;
-      const score = repairScore(trial.gate.failures, trial.scaled, thresholds);
-      if (!best || score < best.score) {
-        best = { score, trial, added: trialAdded, removed: trialRemoved, delta: trialDelta };
-      }
-    }
-    if (!best || best.score >= currentScore) break;
-    current = best.trial;
-    added = best.added;
-    removed = best.removed;
-    currentScore = best.score;
-    round += 1;
-  }
-
-  const nodeDelta = new Set([...added, ...removed]).size;
-  const bound = repairBound(current.nodes.length);
-  const status = nodeDelta > bound ? 'exceeded' : 'within-bound';
-  const repair = {
-    added: added.sort((a, b) => a - b),
-    removed: removed.sort((a, b) => a - b),
-    evals,
-    nodeDelta,
-    status,
-    ...(nodeDelta > 0 && initialTree ? { seedTree: initialTree } : {}),
-  };
-  return { ...current, repair };
 }
 
 async function planEndgame(seed) {
@@ -321,11 +228,14 @@ async function verifySeed(seed, attributeExceptions = []) {
   if (!plan.endgame?.length) {
     throw new Error(`${seed.id}: the planner produced no endgame tree`);
   }
+  const finalExtension = measuredCheckpointsFor(seed).at(-1)?.treeExtensionNodeIds ?? [];
+  const endpointPlan = finalExtension.length > 0
+    ? { ...plan, endgame: [...new Set([...plan.endgame, ...finalExtension])].sort((a, b) => a - b) }
+    : plan;
   const report = {};
   const checkpointTrees = {};
   const stepXmls = {};
   const unmetGems = new Set();
-  let allPass = true;
 
   for (const checkpoint of measuredCheckpointsFor(seed)) {
     const id = checkpoint.id;
@@ -337,27 +247,8 @@ async function verifySeed(seed, attributeExceptions = []) {
       plan,
       xmlOut: xmlPath,
     });
-    const repaired = await repairCheckpoint({
-      seed,
-      checkpointId: id,
-      checkpoint,
-      plan,
-      initial,
-    });
-    // Repair trials do not write XML; re-run the final tree once so the
-    // published code for this step is the tree the report measured.
-    if (repaired.repair.nodeDelta > 0) {
-      await evaluateTree({
-        seed,
-        checkpointId: id,
-        checkpoint,
-        plan,
-        nodes: repaired.nodes,
-        xmlOut: xmlPath,
-      });
-    }
     stepXmls[id] = readFileSync(xmlPath, 'utf8');
-    const { metrics, scaled, gate, gear, bracket, groups } = repaired;
+    const { metrics, scaled, gear, bracket, groups } = initial;
     // The game refuses a gem the character cannot equip; PoB does not. Fail the
     // checkpoint unless every shortfall is a recorded legacy exception.
     const shortfalls = checkAttributeRequirements(metrics);
@@ -366,44 +257,39 @@ async function verifySeed(seed, attributeExceptions = []) {
       (shortfall) => !attributeExceptions.includes(shortfall.gem),
     );
     if (unmet.length > 0) {
-      gate.pass = false;
-      gate.failures.push(...unmet.map(formatAttributeShortfall));
+      throw new Error(
+        `${seed.id} ${id}: ${unmet.map(formatAttributeShortfall).join('; ')}`,
+      );
     }
     // A requested ascendancy point the planner could not reach is a guide that
     // promises a node the build does not have. Fail rather than publish it.
-    for (const name of metrics.ascendancySkipped ?? []) {
-      gate.pass = false;
-      gate.failures.push(`ascendancy: ${name} could not be allocated`);
+    if ((metrics.ascendancySkipped ?? []).length > 0) {
+      throw new Error(
+        `${seed.id} ${id}: ascendancy ${metrics.ascendancySkipped.join(', ')} could not be allocated`,
+      );
     }
-    allPass = allPass && gate.pass;
-    checkpointTrees[id] = repaired.nodes;
-    const entry = makeReport({
+    checkpointTrees[id] = initial.nodes;
+    const entry = makeMeasurement({
       seed,
-      checkpointId: id,
       checkpoint,
       metrics,
       scaled,
-      gate,
       gear,
       bracket,
       groups,
       unmetAttributes: shortfalls,
     });
-    entry.repair = repaired.repair;
     report[id] = entry;
     console.log(
-      `${seed.id} ${id}: ${gate.pass ? 'pass' : 'FAIL'} ` +
+      `${seed.id} ${id}: measured ` +
         `dps=${Math.round(scaled.dps).toLocaleString('en-US')} ` +
         `life=${Math.round(metrics.life)} ehp=${Math.round(metrics.ehp)} ` +
         `hit=${Math.round(metrics.physicalMaxHit)} ` +
         `res=${[metrics.fireResist, metrics.coldResist, metrics.lightningResist]
           .map((value) => Math.round(value))
           .join('/')}` +
-        (repaired.repair.nodeDelta
-          ? ` repair=-${repaired.repair.removed.length}+${repaired.repair.added.length}`
-          : ''),
+        '',
     );
-    if (!gate.pass) console.log(`  ${gate.failures.join('; ')}`);
   }
   const stale = attributeExceptions.filter((gem) => !unmetGems.has(gem));
   if (stale.length > 0) {
@@ -419,10 +305,10 @@ async function verifySeed(seed, attributeExceptions = []) {
   return {
     report,
     tree: {
-      endgame: [...plan.endgame].sort((a, b) => a - b),
+      endgame: [...endpointPlan.endgame].sort((a, b) => a - b),
       checkpoints: checkpointTrees,
     },
-    status: allPass ? 'verified' : 'draft',
+    status: 'verified',
     pob: {
       ref: process.env.POB_REF ?? 'v2.69.0',
       checkpoint: codeStep.id,
@@ -443,23 +329,10 @@ const treeGeometry = (() => {
   }
 })();
 
-const calibrationPath = resolve(outDir, 'calibration.json');
-const calibration = existsSync(calibrationPath)
-  ? JSON.parse(readFileSync(calibrationPath, 'utf8'))
-  : null;
 const patchFacts = JSON.parse(
   readFileSync(resolve(root, 'src/generated/patch-facts.json'), 'utf8'),
 );
 const ratingLegacy = readYaml(resolve(seedsDir, 'config/rating-legacy.yaml')).builds ?? {};
-const calibrated =
-  gates.calibrated === true &&
-  calibration?.verified === true &&
-  calibration?.gatesHash === gateThresholdsHash();
-if (gates.calibrated === true && !calibrated) {
-  console.warn(
-    'calibration report is missing, failed, or out of date; publishing as uncalibrated',
-  );
-}
 
 // `--build=<id>` proves one seed while iterating on it; CI runs every seed.
 const onlyBuild = process.argv
@@ -501,10 +374,10 @@ function buildPobNotes(build) {
   lines.push('Step by step');
   const steps = build.steps
     ? build.steps.flatMap((root) => root.sub)
-    : Object.entries(build.gates ?? {}).map(([id, gate]) => ({
+    : Object.entries(build.measurements ?? {}).map(([id, measurement]) => ({
         id,
-        level: gate.level,
-        from: gate.level,
+        level: measurement.level,
+        from: measurement.level,
         root: 'maps',
         measure: true,
         main: '',
@@ -544,11 +417,23 @@ for (const file of files) {
   );
   // D22: a verification stamp only moves when a measured value moves, so a
   // nightly re-run that proves the same numbers produces no diff and no PR.
-  const unchanged = JSON.stringify(build.gates) === JSON.stringify(report);
-  build.gates = report;
+  const unchanged = JSON.stringify(build.measurements) === JSON.stringify(report);
+  build.measurements = report;
   build.tree = withRoute({
-    tree,
-    gates: report,
+    // The oracle returns the measured tree, not the existing player-facing
+    // route. Until a seed opts into the reviewed allocation-delta migration,
+    // keep the route already attached to its generated artifact.
+    tree: seed.treeAllocationDeltas === true
+      ? tree
+      : {
+          ...tree,
+          ...(build.tree?.route ? { route: build.tree.route } : {}),
+          ...(build.tree?.allocations ? { allocations: build.tree.allocations } : {}),
+          ...(build.tree?.ascendancyAllocations
+            ? { ascendancyAllocations: build.tree.ascendancyAllocations }
+            : {}),
+        },
+    measurements: report,
     seed,
     geometry: treeGeometry,
     treeVersion: checkpoints.treeVersion,
@@ -568,10 +453,10 @@ for (const file of files) {
   }
   const measured = build.steps
     ? build.steps.flatMap((root) => root.sub).filter((step) => step.measure)
-    : Object.entries(build.gates ?? {}).map(([id, gate]) => ({
+    : Object.entries(build.measurements ?? {}).map(([id, measurement]) => ({
         id,
-        level: gate.level,
-        from: gate.level,
+        level: measurement.level,
+        from: measurement.level,
         root: 'maps',
         measure: true,
         main: '',
@@ -608,6 +493,7 @@ for (const file of files) {
   build.pob = {
     ...pob,
     code,
+    codeHash: createHash('sha256').update(code).digest('hex'),
     steps: measured.map((step) => step.id),
   };
   // A one-click pob.cool link needs a URL whose body is the code, not our JSON.
@@ -620,7 +506,6 @@ for (const file of files) {
     pobRef: process.env.POB_REF ?? 'v2.69.0',
     treeVersion: checkpoints.treeVersion,
     patchHash: patchFacts.patchHash,
-    calibrated,
     checkedAt:
       unchanged && build.pipeline?.checkedAt
         ? build.pipeline.checkedAt
@@ -644,7 +529,6 @@ for (const file of files) {
   build.ratingEvidence = records;
   build.medal = medalFor(build.ratings);
   build.status = buildPublishStatus({
-    gates: build.gates,
     guideStatus: build.guide?.summary?.status,
     records: build.ratingEvidence,
   });

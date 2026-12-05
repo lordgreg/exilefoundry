@@ -842,6 +842,21 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance."
+    level-100:
+      goals:
+        - "Use the measured level-100 endpoint as an optional tree extension; compare its damage and defences with pinnacle."
+        - "Keep the six-link Arc, capped resistances and the mana flask unless a measured replacement preserves sustain."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Spell damage", "Cast speed", "Lightning damage"]
+          note: "Compare any trade upgrade at the same configuration before replacing Cerberus Limb."
+        - slot: "Amulet"
+          mods: ["+1 to Level of all Lightning Skill Gems", "Life", "Chaos resistance"]
+          note: "Gem levels and capped chaos resistance remain priorities."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance if the suffix is open."
   arc-totem:
     until-12:
       goals:
@@ -1100,6 +1115,21 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance."
+    level-100:
+      goals:
+        - "Use the measured level-100 endpoint as an optional tree extension; compare its damage and defences with pinnacle."
+        - "Keep the weapon's mana leech, capped resistances and six-link unless a measured replacement preserves them."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed", "Mana leech"]
+          note: "Compare any weapon upgrade at the same configuration; do not lose the mana sustain."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed", "Physical damage"]
+          note: "Prefer life and usable damage without assuming a specific trade item."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Physical damage %"]
+          note: "Use a free prefix only when the resulting weapon is measured."
   # META staff Cyclone of Tumult. Splitting Steel and Static Strike carry the
   # campaign, Cyclone starts after the first lab, and the staff crit swap waits
   # for the transfigured gem. The trade goals add The Stampede and block.
@@ -2070,6 +2100,21 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Attributes"]
           note: "Bench chaos resistance if the flask is not enough."
+    level-100:
+      goals:
+        - "Use the measured level-100 tree as an aspirational min-max snapshot; keep only allocations you can legally refund and afford."
+        - "Retain the pinnacle gear priorities and improve the rare slots only when the replacement keeps requirements and resistances covered."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of Lightning Skill Gems", "Spell damage", "Cast speed", "Critical strike multiplier"]
+          note: "Compare a replacement against the measured totem setup before changing it."
+        - slot: "Jewellery"
+          mods: ["Life", "Chaos resistance", "Attributes"]
+          note: "Preserve Anathema and Ashes unless a measured alternative is better."
+      crafting:
+        - slot: "Jewellery"
+          mods: ["Chaos resistance", "Attributes"]
+          note: "Craft whichever requirement or resistance is still missing."
 
   # Self-cast crit Ice Nova. The nova wants you close, so the goals pair the
   # damage links with freeze and a life floor instead of pure glass-cannon.

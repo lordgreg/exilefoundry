@@ -7,7 +7,6 @@
   "family": "caster",
   "mainSkill": "Righteous Fire",
   "flagship": true,
-  "gateProfile": "standard",
   "dad": true,
   "summary": "Righteous Fire on the Chieftain shell: a tanky fire aura that burns enemies while you walk, backed by armour, life regeneration and fire resistance. Fire Trap levels the character, then Righteous Fire comes online at red maps with Purity of Fire, Vitality and Enduring Cry making the self-burn net positive. Malevolence and Flammability carry the damage; the legal jewel caps keep the single-target and clear numbers modest, but the build is cheap, forgiving and has no required unique.",
   "pros": [
@@ -1707,17 +1706,10 @@
     "optional": []
   },
   "status": "verified",
-  "gates": {
+  "measurements": {
     "leveling-1-12": {
-      "pass": true,
       "level": 12,
       "budget": "starting (3-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 250,
-        "dps": 25
-      },
       "metrics": {
         "dps": 29,
         "minionCount": 1,
@@ -1744,7 +1736,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -2034,25 +2025,11 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-12-28": {
-      "pass": true,
       "level": 28,
       "budget": "early (4-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 700,
-        "dps": 350
-      },
       "metrics": {
         "dps": 428,
         "minionCount": 1,
@@ -2079,7 +2056,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -2598,25 +2574,11 @@
           "name": "Granite Flask",
           "note": "Armour."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-28-38": {
-      "pass": true,
       "level": 38,
       "budget": "early (4-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 700,
-        "dps": 350
-      },
       "metrics": {
         "dps": 1013,
         "minionCount": 1,
@@ -2643,7 +2605,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -3296,25 +3257,11 @@
           "name": "Granite Flask",
           "note": "Armour."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-38-68": {
-      "pass": true,
       "level": 68,
       "budget": "ssf-start (5-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 2000,
-        "maxHit": 2000,
-        "dps": 8000
-      },
       "metrics": {
         "dps": 30347,
         "minionCount": 1,
@@ -3341,7 +3288,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -4463,26 +4409,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "maps-white": {
-      "pass": true,
       "level": 80,
       "budget": "ssf-start (5-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 3000,
-        "ehp": 8000,
-        "maxHit": 4000,
-        "dps": 20000
-      },
       "metrics": {
         "dps": 40705,
         "minionCount": 1,
@@ -4509,7 +4440,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -5764,26 +5694,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "maps-red": {
-      "pass": true,
       "level": 90,
       "budget": "ssf-week1 (6-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 4500,
-        "ehp": 12000,
-        "maxHit": 6000,
-        "dps": 80000
-      },
       "metrics": {
         "dps": 122106,
         "minionCount": 1,
@@ -5810,7 +5725,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -7379,27 +7293,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "endgame-pinnacle": {
-      "pass": true,
       "level": 96,
       "budget": "trade (6-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "chaosResist": 75,
-        "life": 5000,
-        "ehp": 14000,
-        "maxHit": 7000,
-        "dps": 125000
-      },
       "metrics": {
         "dps": 212000,
         "minionCount": 1,
@@ -7426,7 +7324,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -9087,14 +8984,7 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     }
   },
   "patch": "3.30.0",
@@ -9102,6 +8992,7 @@
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
     "code": "eJztXdty2sjWvh6eoouqqdm7ImydD4mTv_DZGTt2jJ3EuUk1UgMdC4moW2ByNe8wbzhP8le3BAhoGmFjY2fPjcuIPq3V3_rWoYW083933RD0UUJwHL2taltqFaDIjwMctd9Wr68Oa271_95Vdi4g7Zy3dlMcsm_eVXb4vyBEfRS-rXpqFVCYtBH9NBrJ-KZWgR9CQj7ALnpbPYMJTAOUVAEkPoqCvclXex2MWhTiqAq6EEeN2L9F9CiJ097bqlYFTRgFmL6tfogjVAU9GNEOiqMz-D1OjuLgbTVMI5hgUvgKR_lX7SSlnds0rII-RoOzOGCz1U_3GtV3ld9-27kI4RAlDQopIBTSt9W9uNvEEQr2LxpV0Idhit5WNV3XVGvL1RzbMGy9ui3uehVTGN6j3yluoXEfx1SNRQ0PIpS0h40ORmEw6SBfz8Hxxbipbhumu2Uamm55ruou6nfRGRLsw_AM3uFu2j3G9AreomgilqZ62qLOhzhBl4hgQsftXXVR4704DGYaO9ZiNbU7NMJRu3SPvQ6MyUzrhco9gxHciwstF66atbyOEkRQ0kdBQS2LOjR6qNAuG3dnm5vPu8rOVYIQgD7FfdToIf9t1a6-q-ywfwFNECqYkzGyp5OAm0XBjNgVtQqiOEDkbdX2XE3xLE1TdMN1NUU3HdVUdNvSDcXQbN1VDNsyDcU0bdVWTEdzLMX0TE1XLNVTTcVyTdOrAoppiN5WT_tAq2k6N5jfdq4vT_k_v3Uo7ZHX29uDwWCrB2knbqE7HKItP-5u9yAhuI9q5BaHYY2JsV2v1-u77YP6Xocevm8EQeMzaiJzeN63zdrg49WRfn55Wa_X3_JJtvNZdraZHh6qDt3TuNyOYpumrUy0o1mmaim6almaouu6a4n0pdqephia6qrTujMMx1RM09S9kR5NT3XH2tQcd6xT1x5r1tA0V7EMxzMUy7JNL9O1Ymua5yq2btjGlN6Nmu6uSfHHddrZP3S_nvIN8N3TT7vHnwYa34ig9sGCx-nZ96TWa_7QPyTf7X7zrA7ZxiSkefPTcBonQdixDo_7-_3z5iNtlOnYSmGzDMtbccdM17byfdNtR2f_u7at6K7pWKKd1DxDUwzD5n8dU1UMU1W9ZTtse5r6wH1WNWd-t3WvZqxrt_-sH_t7-sHZl7vvX44aZvOycR1d7GkfLzX_w5frsHPyGTXh0afY7brOaPdbp-n-F_PirPOhe963wzS50dOLHx6hP536ETk4uPvhHOlnXk3Fx19v0OWlM3CGH1uPigbNYJs4hoRhm6Zi6YahWLZpMA2qRZg4tlnEiqoa7K9uuIqmWo6laJpreYpmeobK_nq2olmqbeao0myHtXEcw1I011D1Ec40UzMkaNM8ewZzDElF5Ome5nmK7nmGkE9yFOquI8KiyaQwTMdSFcPyrBH_GLZneorheJ6nmKrFcKmZjl4Ota5puOyvq84g2PYkODY13VEsy3StEaYt27EVy_JUW7FsVdUYylV9GuuaYVmKrZmOVsS9YhueYyu2pRpm0QYMr2avywau28f-bkM9vfl419r_Prj2L29Ojw5vbrS72_SoO-A28X7oRt9weHEantnX339cn9O2e3p9dHx5HRy3wt3ja_vTl_1P2vubxmH301FmM8HR92HzJx3uG1e0YDt7u-aHVtsdHug3V_2OY58Fsf3t9vDzddMy3bi9N2HWU7_Wv4LeTc6wu2cwvaPfL1r0pKPq3276QdjRv_yENzTZtfZOb6-Re-7Y_cHxt_e7rtW37Avzzzmb-20ni5pJprL8E7clZlbMVKoAU9Rlnywni1Xm23E4FxrmUSIz6cnw67Nv17UyG9ccQ1tm6LrrCa3ddR1P8QzXzuze8xyJ8RvMqDRTtRxFM03tV6QDw7NNVzFV3dMUUzVs-x4EwWZ_IppQDU4T9yALV10TU9zUj_26cX14-rG5z73mwHQPjw8-7911Ph-9Pygwxp_993_G4fth82eBOYbqVbN3fviYDJK0o8_nQdITMMn7mvch0dqD3WR39-ym6KWvmh729M_HX1sfelgnx7cn6eWlXXP6-2ktcXe_ce9dQ99re-16_f5s4pgl2WSUqj0qm3C7X0Qppuaaiml4ToFcLGcpwzie4ZamGVNXH0Y2jqtrM5RjGKqQeAzdfCD9mIYnJCGXRcyLqMhwLGuGkGz76WjJsPVHJSedtV8PRXnroqjmgFPUwe7gmu6Ss1FQ8_Hz7gHNqOprnwU3t5c84IfNXXp4PDjBybDx433D77pDv__-m9m7Gg59CWUdRtdB7foguLoOz0OeHn5yDxZSVxoYphHGyLxz28bQabcRTyDaXppRmP75uB_f6d-T2sdPXy_73XQvuLH0NPo-xPU_iwmG7UbOzx9lgyJTTx6JykaFraVU5umLGzq6VWhoLGzIrLHQcCGLctMrNLQWNeToLjS0_8foVvN0c0S6hmUtoF7DfhgBa4zeHkTDjq4aJcnYtPWNUzLfxJdFzJqrmqXo2V4TPQfrpec03D-9_HDh6_ZV5-o8PLE_70to2v_KI8wvg8vOyeev118tGn_93FHhxfsfH3XX8due6nxpRlmkmXTvTdfvMf0OzVqiD42LZNjqn_8oG3l-h-lHbB0eJ046ymUPiXt7_LP7LYq_tWOWzj4gn9U0CR1P8bamLebjaeLWtMVh7TRza9pCRp6hbk2zS3K3pjlS8t5mxwaMxBkUyej8gH1oIDo6Q8g_ApyR-Vw9P2sBUASbIQreVmmSoiogYUzfVnfjYAjqSTdOk-xQrj6Zgo2Wre0IdUE7W_EZojCAFG6fUNQl20fsD299hLqXcRjiqH0G211YBdx8lnXhbc-TZhVEsJufjOTDgHyc_OjRqoIfKQwxHXIHlf_Pxt9HLZiGtDoroUCc7ZXkaaS9XpzQehCggJ147cMubKNlkmWdjlB3rt9ERP4VYN-B0Ze5mPrmxEx8GKFGmqwiYrFPQTx-GeTX176BO9nS5cj-jGAvjoD2cFgfhrCL9iHplMR0of1EJfwiyK7mCtGefqsPoiBNcNTeS4YlhZnqMRFndBnw62sXqNQOH6Owi-jD93cvhAmmZRUybj1RxvjSI-phe0Tzs4yvi04Sn4zyGYVdJbBX1jTGzQuWwVgwu7hxqj8IURdFFIaHsZ-S0jQ4261gJ6NvQP5VLqKxORFbLexDfyncJ8KNOxTEGl_L5bE3Js9eHPkoogmkKDhotZBPS0sm6lqw6sK3YPT12rfvF_FlG4zOHjls8X41L_3Ecdi6vPQZDFE_DlHkL93nvEcWWZ_3UXKFu6ieJrCom6nx1h58l1LNURj3EVmPUXdhE4flo5jpLtOmPbn-iGpZGM8I75V52fGMuzFy3E0Tdi_lionrSeQnCBIUzHSfyJh_MZu8mr9-4OZsTMTGALdovdUKsU9xHJWW8RL2cLCPfDhl6Hw0UBxu7Xv4i4Q2m7Pexw5ttF-uArG-vfrlYpsnDvteSmzzGGpZGNsI74F82bGNtoH8aDPBzQYlfbLoZoMyPlF4s0EJN1KpWqO8v0g8t0EEPHpA98sVq54avi8pontq3byUkO5R9LIwprPmblV_2QGdrv6vBHQblPTJAroNyvhEAd0GJdxIQLdGeX-RgG6DCHjsgG4Toj1uQPfU8H1JAd1T6-alBHSPopeFAZ0998Oep7uBlj38BMUpYWFZSU3O9CncRjv6AmTfiJSpPy1dsmfg0OXx6pgqx-0nUo0vPQNxNhHhPLGImwzJn1jUzcTkTyzk5kPWBwr8K8as_7Lwcw9UnwK0LzZSfar9vkjZXfbnrRWCo8lz6malygYDcesZREefMIUrxM6T5hNxJtdGRVDzieH7IpOJf5l3xeTImftZ7a-VHGm_Fjg2KM5TJUcbFPGpk6MNivp0ydEGhdxMcrRGgX-V5OhfFn7uydFTg_ZFJUeb2O8nSY42Idi_ydFTJkf_Mu9qyVH2P8kf8P4JowH4GcfdL_yciv13M_7vdPTTYf5c-FHzd5UdLl3-bBf2_-TRLuxT_liXd5VL_pCB1-CsfnSyV2kM2TsQCCYoAAPu0Sv7CW7RQRwHoOGjHk1Qhffn874Gml75mEn_GqiVk24vxD6mhH3QrN8BHkWlxaeScLHZIMW16NK1dDhRV_biCIGMtMuu4pVuARqDbvY-AsD2Uji_IZ2_GQfDyl4HEdoLIZWpIH_ezmuwW9ut7d5vLaZ0LW1u9ZWLkMd9RzCNaIgoWbdCrCUKiSmpNChCIThKEGQresACprFyFvd5GA_4yw-Eq7Plq0MhrZwiSDsoAbvsw5qV40inh9005GhNYAjq2YeyC9D039kKxi-sAJkvhZEvXokrXQkLsbTKSRJH4BJH7Yeo4ZXLLp1EFIUhbqNF6_GWrke_x3pyrbB3fixTiKZKVxC3Wh0YBZXLmDLzuYzTKADZa1HWDRJNzq8hbiHQCiG5rZyhAOcjgUN-peRShNPKqbQLI5hP2-jCMATslSRrmFVOoCnlIUE-8ccU-7cEh32UrGFmOV2WcmOmtXBKQ13kxrziF3uQyPhKk9Np7t8uGZEmIg8nWeArW503Vk3nF7MqqXhFSyiUebxGGoGLOYc3vZZphzfn8u65ODnB5i7wKIUJe5_UAie4ss6sUgynySk384z1iOIfKRL6xhXXpasr-kZNzsFy5_hIStPlrJx7zPNoeCdymPdb1D66o4jNKF6RnJ0zz3k1iGsNyqLOOXf1KGuSU3fmPe-5JsZjJV2oLufykQs9xVGAIvAnpkjkQR8LSXK6L3jVIwwjusipSlYnnFXO3wWnyiyeomSRW111XjlLT7vVRhr2OqnIpa46q5x-p2c9SmDEIPDwWeXE-jwcuS4n1w04ckNOrZt15IacZTfqyA05227ekRtLihKbcOSGnH434MgNOTVvxJEbctp-KkduyHl8s47ckNP9IzlyQ87fj-bITTlLP5IjN-X0-0iO3CrC7rJ-eTA16Xc0QCHQKnsJ7pI4Au_Z56npHH16DrvIm5K6YdGnv7K4lWSfQMy8MTtpA2dpSHEvxCipvNJM3oZ3W2JJlrtcJP1liWTqMpHyaOu8B0NhoOUUijTaDCbMhZHWK11dKoNwrYZsrSMeqyd-J17MY7Ilv3IFRGaqQmWOrpdhYNOULTyPFg8oSiIYgt00acfRjMtcedW6WgzKVhUiL24uZW_TkgnGg86jME4wuxluPvKcEWo29JwLPsvLKSycP1hYWyZsHsQ2eviWHchkn9YBvLnlLthL4ZKlHJzFtleYwkgY2cpWrMvOau4jTumzDlNKwvJweG3GnzMYfz_40gV7sgUviZXvu2KpBcyLUyKatVSZGEsD7HXzrljAUoJoywSRRuXrtuMHCCJPXQux8z7u4wgtCp5lEgnnXeWUZ3EUu_K08qSzbBi78rTyzHJ62l1IYEjXMesqJb96F9HOkKxjXkcaqrzIqN2RBikvMmq3pC7leUXtttRvPOOo3Zb6iRcctdvSnO8Xi9ptadL4LKN2W8rBLzNqt-WZ4vOL2m1ptvdionZbmgG-oKjdlqZ9Lyhqt-W150eL2p311J5XnnY9xeeVp5XnRo8UtTurZEZrjNo9aaiyPGp3n1-I60mDlOVR-3MUSRqKZCIZL0ykEumi-cJEKpEuWi9MJGksk4lkvyyRHKlIyzJgt8Cv-qNnwI40BiuZAcuW_FgZsCONuSY_x_mRoiRO_iCiW50Wr1uvnOEIxxEBHdhH4D-6UdOt_y6G1vSNM-w8_hIRlPQh-9E-4K-NxCjy-W8Ls59OPWKSLY_xHGl9hmfYp6jNlj2fX88obD6_ns6w9cp_NK-mq1OKQ_x34EwR560WYsExqbz6j8Ze2v1fLhW75X_yM_mJeCup7D75ulxvrrRWNPrNU4L8NCFxsuBGsTKICxAMRYgbWbr7O_A7bN1szex3gQkihOXJYThp8zjZvyuN5bLsf5dRNU90rhIEg_Lyu5L8f9rAeNZxidooQklmYewRAxusILjyqpW0grA28lxUQSiHbmn8t6SkIBVBUAu7d5mhjGNwpWFfVlXgzncuD1-3GysPH2lYl9UP1rvkhyNefgZUulIgE0A47yo3fi-uFKw8rfxWwLKVgpWnlddjSlYKVp3VW6UaI6kUrDqvppXIq6WlAnt6EmdxwGYvDKTtErmAVdpjalqJxFpaK3iOMpXIrKXFgucoU4nUWloteI4ylcitpeWC5yhTiVt3pfWC5yeTJxUprxd8irH4B0WuvZhlLUm9YHnNQ7hWadpdtl4gWbI9teSDCCXt4WiMV5oqCmms0rGhJ81986IBv5mfhHAo_n3U4sXPFQ3cmu5Jigb6PYoGQg0YMymwGHqLFPXKVJfnB5oqTX952eAyHsJQVDWwV60asOTXLFM1sGqavbRqsILOFmQfD1KcNGfO6wanqI8h7bBjc3HdoATo8rrBHOhGFs9y6KWFg1UsbBHQxGpYcmMHKx0UtCC4eUCmA032y7VpQ1tQPDBkI9xLLaVzKU2VxohLygcSLpUue44ejBXuQNBUaQi4rF4gW3NmVNP1ApkcYpNdTZil-ffCksHatL9GaaRRn7SacF9pVjKBFaWRJ_zlCw0S2cQTr5LySyoNK8-7Ss4vKTWsOu-SxxKVrTWsPO0q92DIig3lJx491FsrPtSbnT9UQUpQA_lxFGRPi-WPpGvBkKD8eYWNMKb8wXvF58limj3sb_wAwEKr0QM8R210QZupx4WPGhqChqPHKY7amMLBYlpoYomaoLCwIlvQIuPsSRtH0IaxR1F6d1EbfdLGE7TJ9VhopamCZnzHp7StVfOHB-aPMFzUpziyXrKPUehjiPpkgMoehljElD6FKaOmuw8FlWiTZ1GlCbdZBCtNtN2zuNJE-z0DLE2039PI0kTbPQstXbTZs9jSRaY1Cy5dZFvz6NJFljWHLt1cHV26tTq6dLtkH7PQx1kFkUYRkbpXMx6KSF2083M8J9p7MdGJADCLSEMEgBlEGkJunUKkIdr7WUQaIoubRaQhsrhZRBoiY5tHpCEytzlEsn1bFZGGtzoiTXV1RJpCLl6ESLOISMOr2Q9FpFnO8k3R7s8C1xQ7VQFwTREE5ly0CAIzwDWFdDsFXFNkc7PANUU2NwtcayHfFjRlicxtDpFWWW9aHFnoTeWItMpycQGRVlkutgp9hFy8CMWzL0B_GIStcqGRLdq9WQjbYrIUQNgWGc4shG2R2cxA2BZazXScKTKXWQjbInOZhbC9MBwtakpkMXMQtssSZGFkpyxBFiDslA1WCxB2yppXAcLOSsHq7CtfHwZhp5y3c0S7NwthRxhdiiDsiAxnFsKuyGxmIOwKrWYKwq7IXGYh7IrMZS5ZWhhjFDTliixmDsJu2QiyOLIwgpRD2C0bfxQg7JY1rwKEPaF5LYLw7Iu5HgZhT4TNeQh7ZSJgr3QEzM5WSiRlaokYmJXZl6ZlapkomFV4l-OYlU6XA5mVJMtk9GpZWE6NXRaXxZxeLQvMAphZhWxlNGviMkURztlrHt5VdvbiqIXb_OuTqJeOxkQR6g55lasKorTbRMmEZOYbHvQh4S8KGzV13FHQMNU4JYi_4oZVXvc6MGkzrDXjOEQwmlppsRM7Jk5wIOg5mi1b1872SJadDzFF5N30e-fAXgejFoU4AjWwF_dRRICxZahbaqWysCUmAIIwHtTqF2egxb6DaQJBM8VhAGgH0uztFwQMMO2AyzgMGQrPYLsLFUA7KMoGvEpgTwEwCgAZYOp3EGG16JlZIQUJP67tkS1wQkEXQZImiABN17e0W7B_0Si24cPpmr6ljr_q4SiCfoi2wPRLZRQweisLW1SCECi-aIidzzF98gFpB2XnYn_wKnctKZ5Z4by-CW4R6vGmBIWtWjNNIhAhCnoxwQx0b6bG_4OAqVFgEBDQhUkbR2DQwSHiIw1g4idD0ExbLab1tLcFCu_74WsrvkUF-DBJhvlyCWFTBfw0MVNzFIM04k-oxGz2HylOULBVqXBEsxOI0zi-Ba04mTrzAXHER0QwCYfZdpFWjVCYUNBGMOEdZjZ5vL9_EDDznjU-Qj3xYYRAI03aaAtcdRDbwFoX9gBBlEuBEZkc5wKStlr4DpHRWtght5LfJcAHZCdzb_hXNIEB4sOw_SDsWrfYjTfPe8ZROFRAE_kwJQhgSvg4gFA4ZBBPxgci_CU6W-AqbiN-9kc7aAi68BaB2dcC8uGLexSiNgwzGVs4IRT4HeTf9mIcFcBsmlZ2fsLh6zHoKmPkEe5EC411l2ObW9dY01uTf8cKZL192O1B3M4WNuiwIwpmKG-4lEwxmII0ojjkrYvbgAnw424vRBS9zhaC72ohjm4V4MNeDwWZ7U-0JLMjZdqQBHZU2JdkcvNFDU1uvhhZGsnUGeawBT0YoRDEPUZebIYZCmkmkN3mAJqoFScoIyiC6BsQxCCKac4-uRLwlNxb4DOmnTilmSpzSuBSMPPGhFt4hNows3C-JQxxygzZcOlGfJMhh40SMAUAkhLGq-wlQJma1kEUlcoZ7JFKvcCN2boZSYtYlK9dt7eM2_wWD9xHE1BqGmvX6wwJ9mHIzh5BBzOT6MQETa5nzocASEjaRWV4NcSEvVyDnyqRzISnz5aYPAO2Z5k9-_yssmCaI34FHZSgCcxyEYMx_zPQAkLZG7JSgghgqxe8FpFNl20NfzsTYIB_A8gA9hg2MnIc3ZtQTxBkO5z3HDDXNoxTMGDPIIVggAOUcN-oMEfEIRQTfusM-180eUbXj-WqDsIg4Vgv67MU0MyxnyOOKwdHW-uAqAJIDBLks4doY0bGwI_jMIgH0Zspc4PMfEIS84tjpPG7wvgQuRmHiGZkHyRxL2OIjE748iZ3cwkIha2nx_xZvjNj7PC4psWQkr_YC_SYa2AomLw1Upn2waNdyOR9A3Dmey4POZSYpH4c9VFCyQQRNOa7laGX-aFunKBaBoaxxpiQwlVmRpeTYjzIHkzbhAkIYpR1IzTOtjmMR7oZ9_ZD5sSzMdg03ThAJHemXH62pmMcods4gUzZXLg4ud0CfzL0TEFxLiJJe_xavjmghUP2nNwODlDubwjdqlR2s2ilcjGy1TFBFWI5TlAm_zhNUArQjC1znp34zI71-xxnbIEG5ZqOxlIqmSlMrX0cNZDcfXXjPuKbzy0mhF1SoBt2Qxf2SeZfBnEaBoC_jm8Yp28Y42SdKAchTIZggKMgHhAehGTUkSmo3eFYJqzjzFblgBhvK478MA0QuIRdeBv_QYrDZypSmAH6HeDDCIxShikh_yDci9cKhMp-NofYrVhZpAO5QTOIYlq0Nz9OI264kAB0Rxk2cvKaWvOEWHJvOeZrvp9PRHSPSmTroqtxYx5kTwhZ5FNHs_0n4xCW4o03-A1PzyK2hwkCPBcFJO2xW4kJoIP4vzLnO6K8fLqMpMoSaUm8siFHhMrUmHWbd_tCtpsLAGbTv3wzYsI9fiEDHEd8TOUjbz6CbaYEkEYhuxWTjcGTGw4BPj_OEqp5LpmGO47aIapRtju0wKpNxJg5CywC7HOfz4glC8jIVqVykcSk8qoQxeOIpcOH7FqctNktVe0JKiqvwId4nMTleV3lFWAvUs0oPUu_WewKcZeR6yvQ6EC-RpqgqE07XMIK-2k2qdTAKaTcS2XhcKUG9sKYoFoCo3bGgSip1CYxLI--mYYrNdBgsvFJKzVwcMcCcWbgKArazEm2UZdU2AsAe6A5BISiXoXdkvHPX39r-uvp1JF_Yfzz19-6-3qiigo_L__nr78N9zWYfjc53_G5JCxBvRD6KLtzG_qZXxIGeznrxmnCU5tRotaincxdDyBzxwwotjvJyPAd7fCL49pEhR-g_vPX3_bswl115oKnvp5JUfhVe_bqznZWsansbF9A2jlv7TKo4Kj9rvL_tLXyJg==",
+    "codeHash": "323228733c7ff6b10ec01cebb134e296eb326df76ad967bcc4d11385f73ced41",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9116,8 +9007,7 @@
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
-    "calibrated": true,
-    "checkedAt": "2026-11-30T21:05:47.050Z"
+    "checkedAt": "2026-12-05T09:20:15.638Z"
   },
   "ratings": {
     "tankiness": 8,
@@ -10040,7 +9930,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "1f120a63724d",
+  "seedHash": "73dc01473419",
   "guide": {
     "summary": {
       "text": "Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps. It measures 122.1k DPS at red maps and 212.0k DPS at pinnacle. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn net positive; Enduring Cry's regeneration adds margin while the warcry buff is up. Malevolence and Flammability carry the bossing damage, and no unique is required.",

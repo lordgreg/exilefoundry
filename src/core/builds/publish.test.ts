@@ -3,13 +3,18 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { buildPublishStatus } from './publish.ts';
+import { buildPublishStatus, type PublishInput } from './publish.ts';
 import {
   ratingClaimHash,
   ratingFactsHash,
   resolveRatingRecords,
 } from './ratingEvidence.ts';
-import type { RatingAxis, RatingEvidenceInput, RatingValues } from './ratings.ts';
+import type {
+  BuildRatingEvidence,
+  RatingAxis,
+  RatingEvidenceInput,
+  RatingValues,
+} from './ratings.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const buildsDir = resolve(root, 'src/generated/builds');
@@ -75,11 +80,29 @@ function records(overrides: Record<string, RatingEvidenceInput>) {
   return result.records;
 }
 
+const allSigned = records({
+  singleTarget: signed('singleTarget', high),
+  clear: signed('clear', high),
+});
+
+interface BuildSnapshot {
+  measurements?: Record<string, { metrics: Record<string, number> }>;
+  guide?: { summary?: { status?: string } };
+  ratingEvidence?: BuildRatingEvidence;
+}
+
+/** Mirrors the callers: guide status and signed claims decide, measurements do not. */
+function publishInput(build: BuildSnapshot): PublishInput {
+  return {
+    guideStatus: build.guide?.summary?.status,
+    records: build.ratingEvidence,
+  };
+}
+
 describe('publish status', () => {
   it('keeps a fresh unsigned REVIEWED high score in draft', () => {
     expect(
       buildPublishStatus({
-        gates: { 'maps-red': { pass: true } },
         guideStatus: 'signed',
         records: records({}),
       }),
@@ -92,42 +115,63 @@ describe('publish status', () => {
     });
     expect(
       buildPublishStatus({
-        gates: { 'maps-red': { pass: true } },
         guideStatus: 'signed',
         records: partially,
       }),
     ).toBe('draft');
 
-    const allSigned = records({
-      singleTarget: signed('singleTarget', high),
-      clear: signed('clear', high),
-    });
     expect(
       buildPublishStatus({
-        gates: { 'maps-red': { pass: true } },
         guideStatus: 'signed',
         records: allSigned,
       }),
     ).toBe('verified');
   });
 
-  it('does not publish through gate or guide failure', () => {
-    const signedRecords = records({
-      singleTarget: signed('singleTarget', high),
-      clear: signed('clear', high),
-    });
+  it('publishes a signed guide whose build has no measurements yet', () => {
+    expect(
+      buildPublishStatus(
+        publishInput({
+          guide: { summary: { status: 'signed' } },
+          ratingEvidence: allSigned,
+        }),
+      ),
+    ).toBe('verified');
+  });
+
+  it('publishes a signed guide independently of low measured performance', () => {
+    expect(
+      buildPublishStatus(
+        publishInput({
+          measurements: { 'maps-red': { metrics: { dps: 1 } } },
+          guide: { summary: { status: 'signed' } },
+          ratingEvidence: allSigned,
+        }),
+      ),
+    ).toBe('verified');
+  });
+
+  it('does not accept measurements as publication input', () => {
+    const input: PublishInput = {
+      guideStatus: 'signed',
+      records: allSigned,
+      // @ts-expect-error performance measurements are evidence, not publication input
+      measurements: { 'maps-red': { metrics: { dps: 1 } } },
+    };
+    expect(buildPublishStatus(input)).toBe('verified');
+  });
+
+  it('does not publish an unpublishable guide with signed claims', () => {
     expect(
       buildPublishStatus({
-        gates: { 'maps-red': { pass: false } },
-        guideStatus: 'signed',
-        records: signedRecords,
+        guideStatus: 'auto-retry',
+        records: allSigned,
       }),
     ).toBe('draft');
     expect(
       buildPublishStatus({
-        gates: { 'maps-red': { pass: true } },
-        guideStatus: 'auto-retry',
-        records: signedRecords,
+        guideStatus: undefined,
+        records: allSigned,
       }),
     ).toBe('draft');
   });
@@ -151,11 +195,7 @@ describe('publish status', () => {
     expect(builds).toHaveLength(baselineIds.size);
     for (const build of builds) {
       expect(build.status, build.id).toBe('verified');
-      const status = buildPublishStatus({
-        gates: build.gates,
-        guideStatus: build.guide?.summary?.status,
-        records: build.ratingEvidence,
-      });
+      const status = buildPublishStatus(publishInput(build));
       expect(status, build.id).toBe('verified');
     }
   });

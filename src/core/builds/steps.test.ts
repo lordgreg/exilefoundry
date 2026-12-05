@@ -222,7 +222,7 @@ describe('measurement', () => {
       }),
     );
     expect(errors).toContain(
-      'steps.leveling.sub[0] (a): an unmeasured step needs a reason (set measure: true to give it a gate)',
+      'steps.leveling.sub[0] (a): an unmeasured step needs a reason (set measure: true to record a PoB checkpoint)',
     );
   });
 

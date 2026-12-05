@@ -8,7 +8,7 @@ import {
 
 const build = {
   mainSkill: 'Cyclone',
-  gates: { 'maps-red': { metrics: { dps: 1_500_000 } } },
+  measurements: { 'maps-red': { metrics: { dps: 1_500_000 } } },
 };
 
 describe('guide prose rules', () => {
@@ -24,11 +24,15 @@ describe('guide prose rules', () => {
   });
 
   it('resolves declared paths and reports misses', () => {
+    expect(resolveProse('{{measurements.maps-red.metrics.dps|dps}}', build)).toEqual({
+      text: '1.50M',
+      errors: [],
+    });
+    expect(resolveProse('{{measurements.nope.dps|dps}}', build).errors).toHaveLength(1);
     expect(resolveProse('{{gates.maps-red.metrics.dps|dps}}', build)).toEqual({
       text: '1.50M',
       errors: [],
     });
-    expect(resolveProse('{{gates.nope.dps|dps}}', build).errors).toHaveLength(1);
   });
 
   it('allows only the closed digit token set', () => {

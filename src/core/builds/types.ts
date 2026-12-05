@@ -8,23 +8,22 @@ import type {
 } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
-import type { StepRoute } from './tree-route.ts';
+import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
 import type { FamilyId } from '../../meta/types.ts';
 
 /** What a build seed compiles to on the site. */
-export type BuildStatus = 'draft' | 'verified' | 'rejected' | 'stale';
+export type BuildStatus = 'draft' | 'verified' | 'stale';
 
 /**
  * The list entry `builds.html` and the builder read. Everything here is small:
  * the detailed build lives in its own JSON file (see `Build`).
  */
-/** One checkpoint's result, small enough to ship in the catalogue index. */
+/** One measured build step, small enough to ship in the catalogue index. */
 export interface BuildStepSummary {
   id: string;
-  pass: boolean;
   level: number;
   dps: number;
-  /** Checkpoint band the step inherits, so the catalogue never matches on id. */
+  /** Progression band the step belongs to, when applicable. */
   band?: string;
 }
 
@@ -116,8 +115,8 @@ export interface BuildIndexEntry {
   status: BuildStatus;
   /** Hash of the seed it was compiled from; changes when the seed changes. */
   seedHash: string;
-  /** Gate results per checkpoint, so `builds.html` needs only the index. */
-  gateSteps?: BuildStepSummary[];
+  /** Measured damage per step, so `builds.html` needs only the index. */
+  measuredSteps?: BuildStepSummary[];
   /** Differentiators for the catalogue: SSF, playstyle, measured defence. */
   chips?: BuildChip[];
   /** Editorial 1–10 ratings and the derived medal. */
@@ -129,8 +128,6 @@ export interface BuildIndexEntry {
   editorialHash?: string;
   /** The league this guide was created for, or last updated for. */
   season?: BuildSeason;
-  /** True when the committed calibration report covers the current gates. */
-  calibrated?: boolean;
   /** A META build mirrors a current poe.ninja ladder build. */
   meta?: boolean;
   /** Checkpoint-band gear budget overrides, e.g. maps-red -> trade. */
@@ -145,7 +142,7 @@ export interface BuildIndexEntry {
   stale?: Staleness;
   /**
    * Filter slots for the build. The compiler derives the equipment slots from
-   * the gear profile the gates measured; a seed may override any slot (D15),
+   * the gear profile used for the pinned measurements; a seed may override any slot (D15),
    * and a null slot removes the default, e.g. a two-handed build has no
    * offhand.
    */
@@ -302,28 +299,16 @@ export interface GemGroup {
 /**
  * What bounded repair changed at one checkpoint (PLAN-BUILDS.md §7.5, R12).
  * `seedTree` is the tree before repair. It stays in the data as provenance;
- * the page draws only the tree the gate measured (R12 was narrowed).
+ * the page draws the complete tree attached to this measurement.
  */
-export interface GateRepair {
-  added: number[];
-  removed: number[];
-  evals: number;
-  nodeDelta: number;
-  status: 'within-bound' | 'exceeded';
-  seedTree?: TreeView;
-}
-
-export interface GateResult {
-  pass: boolean;
+export interface CheckpointMeasurement {
   level: number;
   budget: string;
-  /** The gate profile used, e.g. standard, dad or league-start. */
-  gateProfile?: string;
-  /** The thresholds this checkpoint was evaluated against. */
-  thresholds?: Record<string, number | boolean>;
   gear?: GearItem[];
   gems?: GemGroup[];
   flasks?: FlaskChoice[];
+  /** Exact allocated ascendancy path nodes; excludes the free ascendancy start. */
+  ascendancyNodeIds?: number[];
   metrics: Omit<CheckpointMetrics, 'physicalMaxHit' | 'fireResist' | 'coldResist' | 'lightningResist'> & {
     maxHit: number;
     minionCount?: number;
@@ -331,8 +316,6 @@ export interface GateResult {
     sockets?: number;
   };
   tree?: TreeView;
-  repair?: GateRepair;
-  failures: string[];
 }
 
 export interface BuildPipelineInfo {
@@ -340,7 +323,6 @@ export interface BuildPipelineInfo {
   treeVersion: string;
   /** Content hash of the patch facts this build was verified against. */
   patchHash?: string;
-  calibrated: boolean;
   checkedAt: string;
 }
 
@@ -389,14 +371,16 @@ export interface TreeView {
 export interface BuildTree {
   endgame: number[];
   checkpoints: Record<string, number[]>;
-  /** Initial tree before bounded repair, when repair touched a checkpoint. */
-  seed?: Record<string, number[]>;
   /**
-   * Which direction each step spends its points in, keyed by gate id
-   * (`docs/STEPS.md`). Derived at compile time from the gate trees, so the page
+   * Which direction each step spends its points in, keyed by stable step id
+   * (`docs/STEPS.md`). Derived at compile time from the ordered trees, so the page
    * can say "go this way first" without the tree's stats or full geometry.
    */
   route?: Record<string, StepRoute>;
+  /** Exact node additions/refunds between measured steps, keyed by stable step id. */
+  allocations?: Record<string, TreeAllocationDelta>;
+  /** Exact allocated ascendancy path nodes by measured step, not the full planned route. */
+  ascendancyAllocations?: Record<string, number[]>;
 }
 
 export interface Build extends BuildIndexEntry {
@@ -405,18 +389,20 @@ export interface Build extends BuildIndexEntry {
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */
   gemInfo?: Record<string, GemAvailability>;
-  gates?: Record<string, GateResult>;
+  measurements?: Record<string, CheckpointMeasurement>;
   tree?: BuildTree;
   pipeline?: BuildPipelineInfo;
   /**
    * The published Path of Building code (D19). It is the `checkpoint` gear set
    * serialised by the same writer the oracle measured, so importing it shows
-   * what the gate saw. Generated by `npm run builds:verify`, never in the app.
+    * what the oracle measured. Generated by `npm run builds:verify`, never in the app.
    */
   pob?: {
     ref: string;
     checkpoint: string;
     code: string;
+    /** Full SHA-256 of local code; public-link hashes can lag. */
+    codeHash: string;
     /** Measured step ids included as tree, item and skill sets. */
     steps?: string[];
   };
@@ -446,8 +432,6 @@ export interface Build extends BuildIndexEntry {
   stale?: Staleness;
   /** A flagship requires a signed summary; breadth pages may auto-publish. */
   flagship?: boolean;
-  /** The gate profile this seed is judged against. Defaults to standard. */
-  gateProfile?: 'standard' | 'dad' | 'league-start';
   /** Tanky, low-APM, forgiving build; tagged Dad in the catalogue. */
   dad?: boolean;
   /** PoB spectre metadata ids, for a Raise Spectre build. */

@@ -15,7 +15,7 @@ interface GateGear {
 }
 
 interface CompiledBuild {
-  gates?: Record<string, { gear: GateGear[] }>;
+  measurements?: Record<string, { gear: GateGear[] }>;
 }
 
 const SLOT_KEYS: Record<string, ItemSlot> = {
@@ -50,7 +50,7 @@ describe('build filters match the measured gear', () => {
       ) as CompiledBuild;
       const archetype = resolveSelection({ mode: 'build', buildId: entry.id });
 
-      for (const [checkpoint, gate] of Object.entries(build.gates ?? {})) {
+      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
         for (const item of gate.gear) {
           const key = slotKey(item.slot);
           if (!key) continue;

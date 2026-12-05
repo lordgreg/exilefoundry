@@ -32,6 +32,10 @@
     { "required": ["steps"] }
   ],
   "properties": {
+    "treeAllocationDeltas": {
+      "type": "boolean",
+      "description": "Emit measured per-step allocation deltas only for guides whose routes have been reviewed."
+    },
     "schemaVersion": {
       "const": 1
     },
@@ -137,10 +141,6 @@
         "enum": ["starting", "early", "leveling", "ssf-start", "ssf-week1", "trade"]
       },
       "description": "Checkpoint-band budget overrides, e.g. { maps-red: trade, pinnacle: trade } for a META build."
-    },
-    "gateProfile": {
-      "enum": ["standard", "dad", "league-start"],
-      "description": "The gate profile; dad and league-start lower the damage floor but keep the defensive gates."
     },
     "ratings": {
       "$ref": "#/$defs/ratings"
@@ -539,7 +539,7 @@
         "id": {
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-          "description": "Stable step id; the URL, the PoB paste key and the gate report all use it."
+          "description": "Stable step id; the URL, PoB paste key and measurement report use it."
         },
         "level": {
           "type": "integer",
@@ -565,12 +565,12 @@
         },
         "measure": {
           "type": "boolean",
-          "description": "True when the step gets a PoB checkpoint and a gate report."
+          "description": "True when this step records a pinned PoB measurement."
         },
         "reason": {
           "type": "string",
           "minLength": 8,
-          "description": "Why an unmeasured step is editorial only. Required when `measure` is not true."
+          "description": "Why this authored transition has no PoB measurement. Required when `measure` is not true."
         },
         "trigger": { "$ref": "#/$defs/stepTrigger" },
         "aliases": {
@@ -584,11 +584,11 @@
         "gemQuality": { "type": "integer", "minimum": 0, "maximum": 40 },
         "labs": { "type": "integer", "minimum": 0, "maximum": 4 },
         "points": { "type": "integer", "minimum": 1, "maximum": 130 },
-        "grade": {
-          "enum": ["S", "A", "B", "C", "D"],
-          "description": "How the step plays, authored for the guide: S is a power spike or a very smooth stretch, D is the slog. Editorial, so it never invalidates the measured gates."
-        },
-        "enemyLevel": { "type": "integer", "minimum": 1, "maximum": 100 }
+        "enemyLevel": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "treeExtensionNodeIds": {
+          "$ref": "#/$defs/passiveNodeIds",
+          "description": "Explicit additional PoE 1 node IDs appended to the preceding tree for a measured level-100 Endgame extension."
+        }
       }
     },
     "skillGroup": {
@@ -685,7 +685,7 @@
         "facts": {
           "type": "array",
           "items": { "type": "string", "minLength": 3 },
-          "description": "Scalar game fact paths the claim is bound to, e.g. gates.maps-red.metrics.ehp. Scope these: ratings, evidence, guide prose and PoB codes are rejected; do not bind a rating to every volatile economy timestamp."
+          "description": "Scalar game fact paths the claim is bound to, e.g. measurements.maps-red.metrics.ehp. Scope these: ratings, evidence, guide prose and PoB codes are rejected; do not bind a rating to every volatile economy timestamp."
         },
         "comparator": {
           "type": "object",

@@ -9,7 +9,7 @@
  * claim declares. Editing any of them invalidates the stamp, so the next
  * `builds:build` fails until the axis is reviewed and signed again.
  *
- * Facts resolve against the committed build JSON, because gates and metrics
+ * Facts resolve against the committed build JSON, because measurements and metrics
  * only exist there. Run `npm run builds:build` first when the seed changed.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -88,7 +88,7 @@ const ratingLegacy =
   parse(readFileSync(resolve(seedsDir, 'config/rating-legacy.yaml'), 'utf8')).builds ?? {};
 
 // Sign only against the build the compiler currently describes. A seed edit
-// that moves mechanics, or a patch-fact refresh, makes the committed gates
+// that moves mechanics, or a patch-fact refresh, makes the committed measurements
 // obsolete; signing an old fact would bind the new claim to the wrong numbers.
 const currentSeedHash = seedHashFor(seed, profileDefs.profiles ?? {}, budgets);
 if (compiled.seedHash !== currentSeedHash) {
@@ -100,9 +100,9 @@ if (compiled.seedHash !== currentSeedHash) {
 const patchFacts = JSON.parse(
   readFileSync(resolve(root, 'src/generated/patch-facts.json'), 'utf8'),
 );
-if (!compiled.gates) {
+if (!compiled.measurements) {
   console.error(
-    `${build}: the draft has no measurements yet. Run \`npm run builds:verify\` before signing, so the claim binds to the current gates.`,
+    `${build}: the draft has no current measurements yet. Run \`npm run builds:verify\` before signing, so the claim binds to the current setup.`,
   );
   process.exit(1);
 }

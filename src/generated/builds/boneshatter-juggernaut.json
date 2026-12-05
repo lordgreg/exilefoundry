@@ -8,7 +8,6 @@
   "mainSkill": "Boneshatter",
   "summary": "League-start melee build. Boneshatter trades a little life for stacks, so the gear is armour and resistances, the axe is a rare with attack speed, and the ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe into damage, and no unique is required, which is what a strength build needs on day one of a solo league.",
   "dad": true,
-  "gateProfile": "standard",
   "pros": [
     {
       "weight": 3,
@@ -119,10 +118,13 @@
       "offhand": null
     }
   },
+  "treeAllocationDeltas": true,
   "tree": {
     "endgame": [
+      476,
       1031,
       2454,
+      2913,
       3167,
       3644,
       4397,
@@ -154,6 +156,7 @@
       16756,
       16775,
       17821,
+      18302,
       20018,
       20551,
       21330,
@@ -168,6 +171,7 @@
       26523,
       26725,
       26740,
+      26866,
       27140,
       27203,
       27301,
@@ -177,6 +181,7 @@
       29353,
       30251,
       30380,
+      30691,
       31080,
       31628,
       31875,
@@ -186,6 +191,7 @@
       33631,
       33740,
       33755,
+      34009,
       34171,
       34207,
       35436,
@@ -196,15 +202,18 @@
       38777,
       39648,
       40653,
+      41472,
       42800,
       43374,
       44202,
+      44908,
       46897,
       46910,
       47175,
       47251,
       48287,
       48362,
+      48438,
       49178,
       49412,
       49571,
@@ -224,6 +233,7 @@
       60398,
       60472,
       61198,
+      61471,
       62021,
       62429,
       63282,
@@ -701,6 +711,129 @@
         60398,
         60472,
         61198,
+        62021,
+        62429,
+        63282,
+        63723,
+        63976,
+        64210,
+        64816,
+        65034
+      ],
+      "endgame-level-100": [
+        476,
+        1031,
+        2454,
+        2913,
+        3167,
+        3644,
+        4397,
+        4940,
+        5233,
+        5743,
+        6113,
+        6230,
+        6289,
+        6359,
+        6446,
+        6712,
+        6981,
+        7388,
+        7440,
+        7938,
+        9511,
+        9976,
+        10221,
+        10490,
+        11420,
+        12407,
+        12702,
+        14606,
+        14930,
+        15073,
+        15405,
+        15438,
+        16756,
+        16775,
+        17821,
+        18302,
+        20018,
+        20551,
+        21330,
+        21413,
+        21958,
+        23027,
+        23038,
+        23881,
+        25682,
+        26196,
+        26270,
+        26523,
+        26725,
+        26740,
+        26866,
+        27140,
+        27203,
+        27301,
+        28475,
+        28728,
+        28878,
+        29353,
+        30251,
+        30380,
+        30691,
+        31080,
+        31628,
+        31875,
+        31961,
+        33287,
+        33479,
+        33631,
+        33740,
+        33755,
+        34009,
+        34171,
+        34207,
+        35436,
+        35958,
+        36543,
+        36634,
+        36949,
+        38777,
+        39648,
+        40653,
+        41472,
+        42800,
+        43374,
+        44202,
+        44908,
+        46897,
+        46910,
+        47175,
+        47251,
+        48287,
+        48362,
+        48438,
+        49178,
+        49412,
+        49571,
+        50422,
+        50570,
+        50862,
+        50904,
+        53118,
+        55485,
+        55676,
+        55906,
+        57953,
+        58218,
+        58449,
+        59306,
+        59928,
+        60398,
+        60472,
+        61198,
+        61471,
         62021,
         62429,
         63282,
@@ -1258,7 +1391,888 @@
             "direction": "north"
           }
         ]
+      },
+      "endgame-level-100": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              476,
+              18302,
+              30691,
+              34009,
+              48438
+            ],
+            "entry": 30691,
+            "payoff": {
+              "id": 48438,
+              "name": "Bravery"
+            },
+            "points": 5,
+            "cost": 5,
+            "direction": "east"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              2913,
+              26866,
+              41472,
+              44908,
+              61471
+            ],
+            "entry": 2913,
+            "payoff": {
+              "id": 41472,
+              "name": "Discipline and Training"
+            },
+            "points": 5,
+            "cost": 5,
+            "direction": "north"
+          }
+        ]
       }
+    },
+    "allocations": {
+      "leveling-1-12": {
+        "retainedNodeIds": [],
+        "addedNodeIds": [
+          6981,
+          9511,
+          23881,
+          26523,
+          31628,
+          36543,
+          40653,
+          47175,
+          49412,
+          50904,
+          58449
+        ],
+        "allocationOrder": [
+          47175,
+          31628,
+          9511,
+          23881,
+          26523,
+          50904,
+          6981,
+          36543,
+          49412,
+          40653,
+          58449
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "leveling-12-28": {
+        "retainedNodeIds": [
+          6981,
+          9511,
+          23881,
+          26523,
+          31628,
+          36543,
+          40653,
+          47175,
+          49412,
+          50904,
+          58449
+        ],
+        "addedNodeIds": [
+          2454,
+          6446,
+          10221,
+          15438,
+          20551,
+          28728,
+          30251,
+          31080,
+          35436,
+          38777,
+          42800,
+          43374,
+          49178,
+          50422,
+          50570,
+          50862,
+          61198,
+          64816
+        ],
+        "allocationOrder": [
+          6446,
+          10221,
+          15438,
+          20551,
+          28728,
+          31080,
+          35436,
+          38777,
+          2454,
+          42800,
+          30251,
+          43374,
+          49178,
+          50422,
+          50570,
+          50862,
+          61198,
+          64816
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "leveling-28-38": {
+        "retainedNodeIds": [
+          2454,
+          6446,
+          6981,
+          9511,
+          10221,
+          15438,
+          20551,
+          23881,
+          26523,
+          28728,
+          30251,
+          31080,
+          31628,
+          35436,
+          36543,
+          38777,
+          40653,
+          42800,
+          43374,
+          47175,
+          49178,
+          49412,
+          50422,
+          50570,
+          50862,
+          50904,
+          58449,
+          61198,
+          64816
+        ],
+        "addedNodeIds": [
+          3167,
+          7440,
+          14606,
+          15405,
+          16756,
+          27140,
+          27301,
+          28475,
+          29353,
+          33740,
+          44202,
+          63282
+        ],
+        "allocationOrder": [
+          3167,
+          14606,
+          15405,
+          16756,
+          7440,
+          27140,
+          27301,
+          28475,
+          29353,
+          33740,
+          44202,
+          63282
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "leveling-38-68": {
+        "retainedNodeIds": [
+          2454,
+          3167,
+          6446,
+          6981,
+          7440,
+          9511,
+          10221,
+          14606,
+          15405,
+          15438,
+          16756,
+          20551,
+          23881,
+          26523,
+          27140,
+          27301,
+          28475,
+          28728,
+          29353,
+          30251,
+          31080,
+          31628,
+          33740,
+          35436,
+          36543,
+          38777,
+          40653,
+          42800,
+          43374,
+          44202,
+          47175,
+          49178,
+          49412,
+          50422,
+          50570,
+          50862,
+          50904,
+          58449,
+          61198,
+          63282,
+          64816
+        ],
+        "addedNodeIds": [
+          3644,
+          5233,
+          6359,
+          6712,
+          15073,
+          16775,
+          20018,
+          21413,
+          23027,
+          25682,
+          26196,
+          26270,
+          26725,
+          26740,
+          30380,
+          31961,
+          33479,
+          33631,
+          34171,
+          34207,
+          36949,
+          46897,
+          46910,
+          49571,
+          53118,
+          55485,
+          55676,
+          59306,
+          59928,
+          60472,
+          62021,
+          62429,
+          63723,
+          63976,
+          64210,
+          65034
+        ],
+        "allocationOrder": [
+          6359,
+          21413,
+          23027,
+          6712,
+          31961,
+          33631,
+          36949,
+          46910,
+          16775,
+          34207,
+          59306,
+          59928,
+          30380,
+          53118,
+          60472,
+          26270,
+          34171,
+          26196,
+          46897,
+          63723,
+          5233,
+          3644,
+          25682,
+          20018,
+          49571,
+          55676,
+          62429,
+          26725,
+          63976,
+          26740,
+          33479,
+          64210,
+          65034,
+          55485,
+          62021,
+          15073
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "maps-white": {
+        "retainedNodeIds": [
+          2454,
+          3167,
+          3644,
+          5233,
+          6359,
+          6446,
+          6712,
+          6981,
+          7440,
+          9511,
+          10221,
+          14606,
+          15073,
+          15405,
+          15438,
+          16756,
+          16775,
+          20018,
+          20551,
+          21413,
+          23027,
+          23881,
+          25682,
+          26196,
+          26270,
+          26523,
+          26725,
+          26740,
+          27140,
+          27301,
+          28475,
+          28728,
+          29353,
+          30251,
+          30380,
+          31080,
+          31628,
+          31961,
+          33479,
+          33631,
+          33740,
+          34171,
+          34207,
+          35436,
+          36543,
+          36949,
+          38777,
+          40653,
+          42800,
+          43374,
+          44202,
+          46897,
+          46910,
+          47175,
+          49178,
+          49412,
+          49571,
+          50422,
+          50570,
+          50862,
+          50904,
+          53118,
+          55485,
+          55676,
+          58449,
+          59306,
+          59928,
+          60472,
+          61198,
+          62021,
+          62429,
+          63282,
+          63723,
+          63976,
+          64210,
+          64816,
+          65034
+        ],
+        "addedNodeIds": [
+          5743,
+          6113,
+          10490,
+          12702,
+          14930,
+          28878,
+          33287,
+          35958,
+          48287,
+          55906,
+          57953,
+          58218
+        ],
+        "allocationOrder": [
+          5743,
+          6113,
+          10490,
+          12702,
+          14930,
+          28878,
+          33287,
+          35958,
+          48287,
+          55906,
+          57953,
+          58218
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "maps-red": {
+        "retainedNodeIds": [
+          2454,
+          3167,
+          3644,
+          5233,
+          5743,
+          6113,
+          6359,
+          6446,
+          6712,
+          6981,
+          7440,
+          9511,
+          10221,
+          10490,
+          12702,
+          14606,
+          14930,
+          15073,
+          15405,
+          15438,
+          16756,
+          16775,
+          20018,
+          20551,
+          21413,
+          23027,
+          23881,
+          25682,
+          26196,
+          26270,
+          26523,
+          26725,
+          26740,
+          27140,
+          27301,
+          28475,
+          28728,
+          28878,
+          29353,
+          30251,
+          30380,
+          31080,
+          31628,
+          31961,
+          33287,
+          33479,
+          33631,
+          33740,
+          34171,
+          34207,
+          35436,
+          35958,
+          36543,
+          36949,
+          38777,
+          40653,
+          42800,
+          43374,
+          44202,
+          46897,
+          46910,
+          47175,
+          48287,
+          49178,
+          49412,
+          49571,
+          50422,
+          50570,
+          50862,
+          50904,
+          53118,
+          55485,
+          55676,
+          55906,
+          57953,
+          58218,
+          58449,
+          59306,
+          59928,
+          60472,
+          61198,
+          62021,
+          62429,
+          63282,
+          63723,
+          63976,
+          64210,
+          64816,
+          65034
+        ],
+        "addedNodeIds": [
+          4397,
+          4940,
+          6230,
+          6289,
+          7388,
+          9976,
+          12407,
+          17821,
+          21330,
+          23038,
+          31875,
+          36634,
+          39648,
+          47251,
+          60398
+        ],
+        "allocationOrder": [
+          6230,
+          6289,
+          9976,
+          4940,
+          12407,
+          23038,
+          47251,
+          7388,
+          36634,
+          60398,
+          31875,
+          4397,
+          39648,
+          17821,
+          21330
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "endgame-pinnacle": {
+        "retainedNodeIds": [
+          2454,
+          3167,
+          3644,
+          4397,
+          4940,
+          5233,
+          5743,
+          6113,
+          6230,
+          6289,
+          6359,
+          6446,
+          6712,
+          6981,
+          7388,
+          7440,
+          9511,
+          9976,
+          10221,
+          10490,
+          12407,
+          12702,
+          14606,
+          14930,
+          15073,
+          15405,
+          15438,
+          16756,
+          16775,
+          17821,
+          20018,
+          20551,
+          21330,
+          21413,
+          23027,
+          23038,
+          23881,
+          25682,
+          26196,
+          26270,
+          26523,
+          26725,
+          26740,
+          27140,
+          27301,
+          28475,
+          28728,
+          28878,
+          29353,
+          30251,
+          30380,
+          31080,
+          31628,
+          31875,
+          31961,
+          33287,
+          33479,
+          33631,
+          33740,
+          34171,
+          34207,
+          35436,
+          35958,
+          36543,
+          36634,
+          36949,
+          38777,
+          39648,
+          40653,
+          42800,
+          43374,
+          44202,
+          46897,
+          46910,
+          47175,
+          47251,
+          48287,
+          49178,
+          49412,
+          49571,
+          50422,
+          50570,
+          50862,
+          50904,
+          53118,
+          55485,
+          55676,
+          55906,
+          57953,
+          58218,
+          58449,
+          59306,
+          59928,
+          60398,
+          60472,
+          61198,
+          62021,
+          62429,
+          63282,
+          63723,
+          63976,
+          64210,
+          64816,
+          65034
+        ],
+        "addedNodeIds": [
+          1031,
+          7938,
+          11420,
+          21958,
+          27203,
+          33755,
+          48362
+        ],
+        "allocationOrder": [
+          7938,
+          1031,
+          11420,
+          33755,
+          21958,
+          48362,
+          27203
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "endgame-level-100": {
+        "retainedNodeIds": [
+          1031,
+          2454,
+          3167,
+          3644,
+          4397,
+          4940,
+          5233,
+          5743,
+          6113,
+          6230,
+          6289,
+          6359,
+          6446,
+          6712,
+          6981,
+          7388,
+          7440,
+          7938,
+          9511,
+          9976,
+          10221,
+          10490,
+          11420,
+          12407,
+          12702,
+          14606,
+          14930,
+          15073,
+          15405,
+          15438,
+          16756,
+          16775,
+          17821,
+          20018,
+          20551,
+          21330,
+          21413,
+          21958,
+          23027,
+          23038,
+          23881,
+          25682,
+          26196,
+          26270,
+          26523,
+          26725,
+          26740,
+          27140,
+          27203,
+          27301,
+          28475,
+          28728,
+          28878,
+          29353,
+          30251,
+          30380,
+          31080,
+          31628,
+          31875,
+          31961,
+          33287,
+          33479,
+          33631,
+          33740,
+          33755,
+          34171,
+          34207,
+          35436,
+          35958,
+          36543,
+          36634,
+          36949,
+          38777,
+          39648,
+          40653,
+          42800,
+          43374,
+          44202,
+          46897,
+          46910,
+          47175,
+          47251,
+          48287,
+          48362,
+          49178,
+          49412,
+          49571,
+          50422,
+          50570,
+          50862,
+          50904,
+          53118,
+          55485,
+          55676,
+          55906,
+          57953,
+          58218,
+          58449,
+          59306,
+          59928,
+          60398,
+          60472,
+          61198,
+          62021,
+          62429,
+          63282,
+          63723,
+          63976,
+          64210,
+          64816,
+          65034
+        ],
+        "addedNodeIds": [
+          476,
+          2913,
+          18302,
+          26866,
+          30691,
+          34009,
+          41472,
+          44908,
+          48438,
+          61471
+        ],
+        "allocationOrder": [
+          2913,
+          30691,
+          476,
+          34009,
+          18302,
+          44908,
+          26866,
+          48438,
+          61471,
+          41472
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [
+        1734,
+        49153
+      ],
+      "leveling-38-68": [
+        1734,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816
+      ],
+      "maps-white": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
+      "maps-red": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
+      "endgame-pinnacle": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
+      "endgame-level-100": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ]
     }
   },
   "steps": [
@@ -1411,7 +2425,7 @@
           },
           "points": 42,
           "labs": 1,
-          "watch": "Stay on Sunder through 38: this step is the Sunder measurement, not a Boneshatter step. Brutality is already usable at 38, but the guide swaps at 39 when the next step opens. The four links and the missing rare axe are what make this stretch feel bad, so spend nothing to fix it and save for the axe. Cast when Damage Taken carries Immortal Call only: at 38 the unreserved pool is 67 mana, and Immortal Call plus Vulnerability would cost 109, so self-cast the curse. Herald of Ash and Determination are the auras here. Mana Leech replaces Faster Attacks and pays for the attacks, so this step does not need a mana flask; swap Ash for Herald of Purity at 39 when Brutality replaces Added Fire and the Karui Chopper supplies the leech.",
+          "watch": "Use this post-Normal-Labyrinth tree only after that award; otherwise retain the prior ascendancy allocation. Stay on Sunder through 38: this step is the Sunder measurement, not a Boneshatter step. Brutality is already usable at 38, but the guide swaps at 39 when the next step opens. The four links and the missing rare axe are what make this stretch feel bad, so spend nothing to fix it and save for the axe. Cast when Damage Taken carries Immortal Call only: at 38 the unreserved pool is 67 mana, and Immortal Call plus Vulnerability would cost 109, so self-cast the curse. Herald of Ash and Determination are the auras here. Mana Leech replaces Faster Attacks and pays for the attacks, so this step does not need a mana flask; swap Ash for Herald of Purity at 39 when Brutality replaces Added Fire and the Karui Chopper supplies the leech.",
           "measure": true,
           "gems": [
             {
@@ -1970,6 +2984,113 @@
           "root": "endgame",
           "from": 91,
           "band": "pinnacle"
+        },
+        {
+          "id": "endgame-level-100",
+          "level": 100,
+          "main": "Boneshatter",
+          "trigger": {
+            "from": 96,
+            "budget": "trade"
+          },
+          "points": 123,
+          "labs": 4,
+          "treeExtensionNodeIds": [
+            476,
+            2913,
+            18302,
+            26866,
+            30691,
+            34009,
+            41472,
+            44908,
+            48438,
+            61471
+          ],
+          "watch": "Required measured level-100 min-max snapshot. It preserves the exact accepted level-96 tree as a prefix and adds the named ten-point route. Keep the existing loadout as the starting configuration; compare the new measurement before changing gear or gems. Trade gear and quest completion are not automatic level rewards.",
+          "measure": true,
+          "gems": [
+            {
+              "slot": "Body Armour",
+              "gems": [
+                "Boneshatter",
+                "Melee Physical Damage",
+                "Brutality",
+                "Pulverise",
+                "Fortify",
+                "Ruthless"
+              ]
+            },
+            {
+              "slot": "Weapon 1",
+              "gems": [
+                "Leap Slam",
+                "Enduring Cry"
+              ]
+            },
+            {
+              "slot": "Helmet",
+              "gems": [
+                "Herald of Purity",
+                "Determination"
+              ]
+            },
+            {
+              "slot": "Gloves",
+              "gems": [
+                {
+                  "name": "Cast when Damage Taken",
+                  "maxLevel": 5,
+                  "note": "Level 1-5 only: higher levels need bigger hits before they trigger."
+                },
+                {
+                  "name": "Immortal Call",
+                  "maxLevel": 7,
+                  "note": "Level 7 is the highest a level-5 CWDT can support."
+                }
+              ]
+            },
+            {
+              "slot": "Boots",
+              "gems": [
+                "Decoy Totem",
+                {
+                  "name": "Vulnerability",
+                  "note": "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together."
+                }
+              ]
+            }
+          ],
+          "flasks": [
+            {
+              "slot": "life",
+              "name": "Divine Life Flask",
+              "note": "Keep the instant prefix."
+            },
+            {
+              "slot": "utility",
+              "name": "Silver Flask",
+              "note": "Onslaught: attack speed and movement."
+            },
+            {
+              "slot": "utility",
+              "name": "Granite Flask",
+              "note": "Iron Skin."
+            },
+            {
+              "slot": "utility",
+              "name": "Basalt Flask",
+              "note": "Physical damage reduction."
+            },
+            {
+              "slot": "utility",
+              "name": "Amethyst Flask",
+              "note": "Caps chaos resistance for pinnacle bosses."
+            }
+          ],
+          "root": "endgame",
+          "from": 97,
+          "band": "level-100"
         }
       ]
     }
@@ -2003,17 +3124,10 @@
     "optional": []
   },
   "status": "verified",
-  "gates": {
+  "measurements": {
     "leveling-1-12": {
-      "pass": true,
       "level": 12,
       "budget": "starting (3-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 250,
-        "dps": 25
-      },
       "metrics": {
         "dps": 35,
         "minionCount": 1,
@@ -2040,7 +3154,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -2169,6 +3282,7 @@
         "start": 47175,
         "jewels": []
       },
+      "ascendancyNodeIds": [],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -2329,25 +3443,11 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-12-28": {
-      "pass": true,
       "level": 28,
       "budget": "early (4-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 700,
-        "dps": 350
-      },
       "metrics": {
         "dps": 1256,
         "minionCount": 1,
@@ -2389,7 +3489,6 @@
           }
         ]
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -2718,6 +3817,7 @@
         "start": 47175,
         "jewels": []
       },
+      "ascendancyNodeIds": [],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -2908,25 +4008,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance from level 18."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-28-38": {
-      "pass": true,
       "level": 38,
       "budget": "early (4-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "resists": false,
-        "life": 700,
-        "dps": 350
-      },
       "metrics": {
         "dps": 2780,
         "minionCount": 1,
@@ -2982,7 +4068,6 @@
           }
         ]
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -3446,6 +4531,10 @@
         "start": 47175,
         "jewels": []
       },
+      "ascendancyNodeIds": [
+        1734,
+        49153
+      ],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -3649,25 +4738,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "leveling-38-68": {
-      "pass": true,
       "level": 68,
       "budget": "ssf-start (5-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 2000,
-        "maxHit": 2000,
-        "dps": 8000
-      },
       "metrics": {
         "dps": 129688,
         "minionCount": 1,
@@ -3709,7 +4784,6 @@
           }
         ]
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -4585,6 +5659,14 @@
           }
         ]
       },
+      "ascendancyNodeIds": [
+        1734,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816
+      ],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -4841,26 +5923,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "maps-white": {
-      "pass": true,
       "level": 80,
       "budget": "ssf-start (5-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 3000,
-        "ehp": 8000,
-        "maxHit": 4000,
-        "dps": 20000
-      },
       "metrics": {
         "dps": 165954,
         "minionCount": 1,
@@ -4902,7 +5969,6 @@
           }
         ]
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -5915,6 +6981,16 @@
           }
         ]
       },
+      "ascendancyNodeIds": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -6171,26 +7247,11 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "maps-red": {
-      "pass": true,
       "level": 90,
       "budget": "ssf-week1 (6-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "life": 4500,
-        "ehp": 12000,
-        "maxHit": 6000,
-        "dps": 80000
-      },
       "metrics": {
         "dps": 392751,
         "minionCount": 1,
@@ -6217,7 +7278,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -7419,6 +8479,16 @@
           }
         ]
       },
+      "ascendancyNodeIds": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -7781,27 +8851,11 @@
           "name": "Amethyst Flask",
           "note": "Caps chaos resistance for pinnacle bosses."
         }
-      ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      ]
     },
     "endgame-pinnacle": {
-      "pass": true,
       "level": 96,
       "budget": "trade (6-link)",
-      "gateProfile": "standard",
-      "thresholds": {
-        "chaosResist": 75,
-        "life": 5000,
-        "ehp": 14000,
-        "maxHit": 7000,
-        "dps": 125000
-      },
       "metrics": {
         "dps": 570538,
         "minionCount": 1,
@@ -7828,7 +8882,6 @@
         },
         "unmetAttributes": []
       },
-      "failures": [],
       "tree": {
         "edges": [
           [
@@ -9110,6 +10163,16 @@
           }
         ]
       },
+      "ascendancyNodeIds": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
+      ],
       "gear": [
         {
           "slot": "Weapon 1",
@@ -9472,21 +10535,1813 @@
           "name": "Amethyst Flask",
           "note": "Caps chaos resistance for pinnacle bosses."
         }
+      ]
+    },
+    "endgame-level-100": {
+      "level": 100,
+      "budget": "trade (6-link)",
+      "metrics": {
+        "dps": 580996,
+        "minionCount": 1,
+        "dpsSource": "player",
+        "life": 7912,
+        "energyShield": 0,
+        "ehp": 46765,
+        "maxHit": 17809,
+        "resists": [
+          76,
+          75,
+          75
+        ],
+        "chaosResist": 75,
+        "manaUnreserved": 213,
+        "manaCost": 32,
+        "nodes": 121,
+        "sockets": 6,
+        "ascendancy": 9,
+        "attributes": {
+          "str": 472,
+          "dex": 74,
+          "int": 154
+        },
+        "unmetAttributes": []
+      },
+      "tree": {
+        "edges": [
+          [
+            2454,
+            38777
+          ],
+          [
+            2913,
+            50862
+          ],
+          [
+            3167,
+            6359
+          ],
+          [
+            3644,
+            14930
+          ],
+          [
+            4397,
+            11420
+          ],
+          [
+            4397,
+            7938
+          ],
+          [
+            3644,
+            5233
+          ],
+          [
+            5743,
+            64210
+          ],
+          [
+            5743,
+            58218
+          ],
+          [
+            6113,
+            9976
+          ],
+          [
+            6289,
+            48287
+          ],
+          [
+            6359,
+            21413
+          ],
+          [
+            6712,
+            36949
+          ],
+          [
+            6712,
+            23027
+          ],
+          [
+            6981,
+            36543
+          ],
+          [
+            7388,
+            60398
+          ],
+          [
+            7388,
+            36634
+          ],
+          [
+            1031,
+            7938
+          ],
+          [
+            9511,
+            23881
+          ],
+          [
+            4940,
+            9976
+          ],
+          [
+            6446,
+            10221
+          ],
+          [
+            10490,
+            47251
+          ],
+          [
+            11420,
+            48362
+          ],
+          [
+            12407,
+            57953
+          ],
+          [
+            2454,
+            14606
+          ],
+          [
+            15073,
+            62021
+          ],
+          [
+            12702,
+            15073
+          ],
+          [
+            15405,
+            33631
+          ],
+          [
+            15438,
+            49412
+          ],
+          [
+            15438,
+            28728
+          ],
+          [
+            7440,
+            16756
+          ],
+          [
+            16775,
+            34207
+          ],
+          [
+            17821,
+            39648
+          ],
+          [
+            6113,
+            20018
+          ],
+          [
+            20551,
+            58449
+          ],
+          [
+            17821,
+            21330
+          ],
+          [
+            12407,
+            23038
+          ],
+          [
+            23881,
+            26523
+          ],
+          [
+            20018,
+            25682
+          ],
+          [
+            25682,
+            63723
+          ],
+          [
+            26196,
+            34171
+          ],
+          [
+            6446,
+            26523
+          ],
+          [
+            26725,
+            62429
+          ],
+          [
+            26740,
+            63976
+          ],
+          [
+            26866,
+            44908
+          ],
+          [
+            27140,
+            27301
+          ],
+          [
+            28728,
+            35436
+          ],
+          [
+            29353,
+            50570
+          ],
+          [
+            16756,
+            30251
+          ],
+          [
+            30251,
+            42800
+          ],
+          [
+            30380,
+            59928
+          ],
+          [
+            476,
+            30691
+          ],
+          [
+            31080,
+            43374
+          ],
+          [
+            9511,
+            31628
+          ],
+          [
+            4397,
+            31875
+          ],
+          [
+            31875,
+            60398
+          ],
+          [
+            31961,
+            63282
+          ],
+          [
+            33287,
+            55676
+          ],
+          [
+            10490,
+            33479
+          ],
+          [
+            33740,
+            46910
+          ],
+          [
+            15405,
+            33740
+          ],
+          [
+            1031,
+            33755
+          ],
+          [
+            21958,
+            33755
+          ],
+          [
+            18302,
+            34009
+          ],
+          [
+            476,
+            34009
+          ],
+          [
+            34171,
+            60472
+          ],
+          [
+            34207,
+            59306
+          ],
+          [
+            35958,
+            46897
+          ],
+          [
+            36543,
+            49412
+          ],
+          [
+            38777,
+            58449
+          ],
+          [
+            40653,
+            42800
+          ],
+          [
+            41472,
+            61471
+          ],
+          [
+            30691,
+            43374
+          ],
+          [
+            29353,
+            44202
+          ],
+          [
+            23027,
+            44202
+          ],
+          [
+            2913,
+            44908
+          ],
+          [
+            26270,
+            46897
+          ],
+          [
+            16775,
+            46910
+          ],
+          [
+            46910,
+            65034
+          ],
+          [
+            31628,
+            47175
+          ],
+          [
+            47175,
+            50904
+          ],
+          [
+            7388,
+            47251
+          ],
+          [
+            14930,
+            48287
+          ],
+          [
+            27203,
+            48362
+          ],
+          [
+            18302,
+            48438
+          ],
+          [
+            43374,
+            49178
+          ],
+          [
+            28475,
+            49178
+          ],
+          [
+            31080,
+            49412
+          ],
+          [
+            40653,
+            49412
+          ],
+          [
+            25682,
+            49571
+          ],
+          [
+            10221,
+            50422
+          ],
+          [
+            50422,
+            50862
+          ],
+          [
+            50422,
+            50570
+          ],
+          [
+            15405,
+            50862
+          ],
+          [
+            3167,
+            50862
+          ],
+          [
+            6981,
+            50904
+          ],
+          [
+            30380,
+            53118
+          ],
+          [
+            55485,
+            65034
+          ],
+          [
+            5233,
+            55676
+          ],
+          [
+            26740,
+            55906
+          ],
+          [
+            6230,
+            55906
+          ],
+          [
+            49571,
+            57953
+          ],
+          [
+            26523,
+            58449
+          ],
+          [
+            28878,
+            59306
+          ],
+          [
+            59928,
+            63723
+          ],
+          [
+            39648,
+            60398
+          ],
+          [
+            23027,
+            60472
+          ],
+          [
+            26270,
+            60472
+          ],
+          [
+            20551,
+            61198
+          ],
+          [
+            26866,
+            61471
+          ],
+          [
+            62429,
+            63723
+          ],
+          [
+            29353,
+            63282
+          ],
+          [
+            59928,
+            63282
+          ],
+          [
+            5233,
+            63723
+          ],
+          [
+            33479,
+            63976
+          ],
+          [
+            16775,
+            63976
+          ],
+          [
+            26270,
+            64210
+          ],
+          [
+            27140,
+            64816
+          ],
+          [
+            43374,
+            64816
+          ],
+          [
+            62021,
+            65034
+          ]
+        ],
+        "nodes": [
+          {
+            "id": 476,
+            "name": "Strength",
+            "notable": false,
+            "x": -1235,
+            "y": 4563
+          },
+          {
+            "id": 1031,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1072,
+            "y": -6041
+          },
+          {
+            "id": 2454,
+            "name": "Two Handed Melee Damage",
+            "notable": false,
+            "x": -5072,
+            "y": 1628
+          },
+          {
+            "id": 2913,
+            "name": "Dexterity",
+            "notable": false,
+            "x": -4436,
+            "y": -709
+          },
+          {
+            "id": 3167,
+            "name": "Life Regeneration",
+            "notable": false,
+            "x": -4656,
+            "y": -189
+          },
+          {
+            "id": 3644,
+            "name": "Strength",
+            "notable": false,
+            "x": -6469,
+            "y": 4905
+          },
+          {
+            "id": 4397,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1378,
+            "y": -4501
+          },
+          {
+            "id": 4940,
+            "name": "Cleaving",
+            "notable": true,
+            "x": -8453,
+            "y": 2134
+          },
+          {
+            "id": 5233,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": 3505
+          },
+          {
+            "id": 5743,
+            "name": "Life and Energy Shield",
+            "notable": false,
+            "x": -6327,
+            "y": -4783
+          },
+          {
+            "id": 6113,
+            "name": "Axe Damage",
+            "notable": false,
+            "x": -8118,
+            "y": 2134
+          },
+          {
+            "id": 6230,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -770,
+            "y": -437
+          },
+          {
+            "id": 6289,
+            "name": "Bloodless",
+            "notable": true,
+            "x": -4864,
+            "y": 5286
+          },
+          {
+            "id": 6359,
+            "name": "Armour and Life",
+            "notable": false,
+            "x": -4656,
+            "y": -470
+          },
+          {
+            "id": 6446,
+            "name": "Strength",
+            "notable": false,
+            "x": -5659,
+            "y": 1302
+          },
+          {
+            "id": 6712,
+            "name": "Life",
+            "notable": false,
+            "x": -6902,
+            "y": -1435
+          },
+          {
+            "id": 6981,
+            "name": "Strength",
+            "notable": false,
+            "x": -2992,
+            "y": 3067
+          },
+          {
+            "id": 7388,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -2202,
+            "y": -3694
+          },
+          {
+            "id": 7440,
+            "name": "Harvester of Foes",
+            "notable": true,
+            "x": -5287,
+            "y": 4488
+          },
+          {
+            "id": 7938,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1830,
+            "y": -6039
+          },
+          {
+            "id": 9511,
+            "name": "Strength",
+            "notable": false,
+            "x": -3482,
+            "y": 1368
+          },
+          {
+            "id": 9976,
+            "name": "Axe Damage",
+            "notable": false,
+            "x": -8285,
+            "y": 2089
+          },
+          {
+            "id": 10221,
+            "name": "Strength",
+            "notable": false,
+            "x": -5659,
+            "y": 687
+          },
+          {
+            "id": 10490,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1117,
+            "y": -1815
+          },
+          {
+            "id": 11420,
+            "name": "Arcanist's Dominion",
+            "notable": true,
+            "x": -850,
+            "y": -4501
+          },
+          {
+            "id": 12407,
+            "name": "Axe Damage and Attack Speed",
+            "notable": false,
+            "x": -8285,
+            "y": 2759
+          },
+          {
+            "id": 12702,
+            "name": "Path of the Warrior",
+            "notable": true,
+            "x": -1113,
+            "y": 651
+          },
+          {
+            "id": 14606,
+            "name": "Butchery",
+            "notable": true,
+            "x": -5362,
+            "y": 1460
+          },
+          {
+            "id": 14930,
+            "name": "Strength",
+            "notable": false,
+            "x": -5461,
+            "y": 6072
+          },
+          {
+            "id": 15073,
+            "name": "Life",
+            "notable": false,
+            "x": -1403,
+            "y": 484
+          },
+          {
+            "id": 15405,
+            "name": "Strength",
+            "notable": false,
+            "x": -3936,
+            "y": 7
+          },
+          {
+            "id": 15438,
+            "name": "Two Handed Melee Damage and Stun Duration",
+            "notable": false,
+            "x": -4295,
+            "y": 3804
+          },
+          {
+            "id": 16756,
+            "name": "Axe Damage and Impale Chance",
+            "notable": false,
+            "x": -5125,
+            "y": 4326
+          },
+          {
+            "id": 16775,
+            "name": "Strength",
+            "notable": false,
+            "x": -1604,
+            "y": -240
+          },
+          {
+            "id": 17821,
+            "name": "Mana Regeneration and Life",
+            "notable": false,
+            "x": -2791,
+            "y": -3732
+          },
+          {
+            "id": 18302,
+            "name": "Life",
+            "notable": false,
+            "x": -138,
+            "y": 4813
+          },
+          {
+            "id": 20018,
+            "name": "Axe Damage",
+            "notable": false,
+            "x": -8145,
+            "y": 2343
+          },
+          {
+            "id": 20551,
+            "name": "Life",
+            "notable": false,
+            "x": -4355,
+            "y": 2284
+          },
+          {
+            "id": 21330,
+            "name": "Quick Recovery",
+            "notable": true,
+            "x": -2548,
+            "y": -3592
+          },
+          {
+            "id": 21413,
+            "name": "Combat Stamina",
+            "notable": true,
+            "x": -4818,
+            "y": -470
+          },
+          {
+            "id": 21958,
+            "name": "Cruel Preparation",
+            "notable": true,
+            "x": -1514,
+            "y": -6767
+          },
+          {
+            "id": 23027,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": -1435
+          },
+          {
+            "id": 23038,
+            "name": "Slaughter",
+            "notable": true,
+            "x": -8453,
+            "y": 2714
+          },
+          {
+            "id": 23881,
+            "name": "Strength",
+            "notable": false,
+            "x": -3729,
+            "y": 1302
+          },
+          {
+            "id": 25682,
+            "name": "Axe Damage",
+            "notable": false,
+            "x": -7950,
+            "y": 2424
+          },
+          {
+            "id": 26196,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -6902,
+            "y": -2419
+          },
+          {
+            "id": 26270,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -7672,
+            "y": -3404
+          },
+          {
+            "id": 26523,
+            "name": "Strength",
+            "notable": false,
+            "x": -4436,
+            "y": 1302
+          },
+          {
+            "id": 26725,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -6915,
+            "y": 2584
+          },
+          {
+            "id": 26740,
+            "name": "Life Regeneration",
+            "notable": false,
+            "x": -932,
+            "y": -437
+          },
+          {
+            "id": 26866,
+            "name": "Sanctity",
+            "notable": true,
+            "x": -4436,
+            "y": -1816
+          },
+          {
+            "id": 27140,
+            "name": "Two Handed Melee Damage and Leech",
+            "notable": false,
+            "x": -2527,
+            "y": 3780
+          },
+          {
+            "id": 27203,
+            "name": "Heart and Soul",
+            "notable": true,
+            "x": -4,
+            "y": -4663
+          },
+          {
+            "id": 27301,
+            "name": "Martial Experience",
+            "notable": true,
+            "x": -2689,
+            "y": 3618
+          },
+          {
+            "id": 28475,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -2287,
+            "y": 3616
+          },
+          {
+            "id": 28728,
+            "name": "Two Handed Melee Damage and Ignore Physical Damage Reduction",
+            "notable": false,
+            "x": -4354,
+            "y": 4025
+          },
+          {
+            "id": 28878,
+            "name": "Relentless",
+            "notable": true,
+            "x": -2044,
+            "y": -554
+          },
+          {
+            "id": 29353,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": 7
+          },
+          {
+            "id": 30251,
+            "name": "Axe Damage",
+            "notable": false,
+            "x": -4963,
+            "y": 4488
+          },
+          {
+            "id": 30380,
+            "name": "Life and Elemental Resistances",
+            "notable": false,
+            "x": -7077,
+            "y": 1795
+          },
+          {
+            "id": 30691,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1834,
+            "y": 4378
+          },
+          {
+            "id": 31080,
+            "name": "Dexterity",
+            "notable": false,
+            "x": -3145,
+            "y": 3968
+          },
+          {
+            "id": 31628,
+            "name": "Melee Damage and Life",
+            "notable": false,
+            "x": -3159,
+            "y": 1642
+          },
+          {
+            "id": 31875,
+            "name": "Strength",
+            "notable": false,
+            "x": -1780,
+            "y": -4359
+          },
+          {
+            "id": 31961,
+            "name": "Resolute Technique",
+            "notable": false,
+            "x": -7952,
+            "y": 488
+          },
+          {
+            "id": 33287,
+            "name": "Juggernaut",
+            "notable": true,
+            "x": -7064,
+            "y": 3008
+          },
+          {
+            "id": 33479,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -1117,
+            "y": -1322
+          },
+          {
+            "id": 33631,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -3876,
+            "y": -214
+          },
+          {
+            "id": 33740,
+            "name": "Strength",
+            "notable": false,
+            "x": -3655,
+            "y": 7
+          },
+          {
+            "id": 33755,
+            "name": "Life",
+            "notable": false,
+            "x": -1352,
+            "y": -6605
+          },
+          {
+            "id": 34009,
+            "name": "Master of the Arena",
+            "notable": true,
+            "x": -647,
+            "y": 4732
+          },
+          {
+            "id": 34171,
+            "name": "Strength",
+            "notable": false,
+            "x": -7237,
+            "y": -2419
+          },
+          {
+            "id": 34207,
+            "name": "Physical Damage",
+            "notable": false,
+            "x": -1763,
+            "y": -554
+          },
+          {
+            "id": 35436,
+            "name": "Kinetic Impacts",
+            "notable": true,
+            "x": -4133,
+            "y": 4085
+          },
+          {
+            "id": 35958,
+            "name": "Faith and Steel",
+            "notable": true,
+            "x": -6902,
+            "y": -3125
+          },
+          {
+            "id": 36543,
+            "name": "Strength",
+            "notable": false,
+            "x": -3485,
+            "y": 3560
+          },
+          {
+            "id": 36634,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -1981,
+            "y": -3754
+          },
+          {
+            "id": 36949,
+            "name": "Devotion",
+            "notable": true,
+            "x": -6902,
+            "y": -1716
+          },
+          {
+            "id": 38777,
+            "name": "Melee Damage",
+            "notable": false,
+            "x": -5027,
+            "y": 1795
+          },
+          {
+            "id": 39648,
+            "name": "Mana Regeneration and Life",
+            "notable": false,
+            "x": -2548,
+            "y": -3873
+          },
+          {
+            "id": 40653,
+            "name": "Strength",
+            "notable": false,
+            "x": -5659,
+            "y": 3560
+          },
+          {
+            "id": 41472,
+            "name": "Discipline and Training",
+            "notable": true,
+            "x": -4771,
+            "y": -2419
+          },
+          {
+            "id": 42800,
+            "name": "Strength",
+            "notable": false,
+            "x": -4713,
+            "y": 4485
+          },
+          {
+            "id": 43374,
+            "name": "Strength",
+            "notable": false,
+            "x": -2375,
+            "y": 4211
+          },
+          {
+            "id": 44202,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": -735
+          },
+          {
+            "id": 44908,
+            "name": "Strength",
+            "notable": false,
+            "x": -4436,
+            "y": -1405
+          },
+          {
+            "id": 46897,
+            "name": "Armour and Energy Shield",
+            "notable": false,
+            "x": -6902,
+            "y": -3405
+          },
+          {
+            "id": 46910,
+            "name": "Strength",
+            "notable": false,
+            "x": -2031,
+            "y": 7
+          },
+          {
+            "id": 47175,
+            "name": "MARAUDER",
+            "notable": false,
+            "x": -2824,
+            "y": 1642
+          },
+          {
+            "id": 47251,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -2062,
+            "y": -3451
+          },
+          {
+            "id": 48287,
+            "name": "Life",
+            "notable": false,
+            "x": -4923,
+            "y": 5507
+          },
+          {
+            "id": 48362,
+            "name": "Mana and Life",
+            "notable": false,
+            "x": -144,
+            "y": -4582
+          },
+          {
+            "id": 48438,
+            "name": "Bravery",
+            "notable": true,
+            "x": 2,
+            "y": 4894
+          },
+          {
+            "id": 49178,
+            "name": "Strength",
+            "notable": false,
+            "x": -2125,
+            "y": 3778
+          },
+          {
+            "id": 49412,
+            "name": "Strength",
+            "notable": false,
+            "x": -4436,
+            "y": 3560
+          },
+          {
+            "id": 49571,
+            "name": "Axe Damage and Attack Speed",
+            "notable": false,
+            "x": -8145,
+            "y": 2505
+          },
+          {
+            "id": 50422,
+            "name": "Strength",
+            "notable": false,
+            "x": -5659,
+            "y": 7
+          },
+          {
+            "id": 50570,
+            "name": "Strength",
+            "notable": false,
+            "x": -6748,
+            "y": 7
+          },
+          {
+            "id": 50862,
+            "name": "Strength",
+            "notable": false,
+            "x": -4436,
+            "y": 7
+          },
+          {
+            "id": 50904,
+            "name": "Life and Armour",
+            "notable": false,
+            "x": -2992,
+            "y": 1933
+          },
+          {
+            "id": 53118,
+            "name": "Barbarism",
+            "notable": true,
+            "x": -6915,
+            "y": 1957
+          },
+          {
+            "id": 55485,
+            "name": "Constitution",
+            "notable": true,
+            "x": -1693,
+            "y": 986
+          },
+          {
+            "id": 55676,
+            "name": "Life and Armour",
+            "notable": false,
+            "x": -7123,
+            "y": 3229
+          },
+          {
+            "id": 55906,
+            "name": "Life Regeneration",
+            "notable": false,
+            "x": -851,
+            "y": -297
+          },
+          {
+            "id": 57953,
+            "name": "Axe Damage and Attack Speed",
+            "notable": false,
+            "x": -8118,
+            "y": 2714
+          },
+          {
+            "id": 58218,
+            "name": "Purity of Flesh",
+            "notable": true,
+            "x": -6105,
+            "y": -4724
+          },
+          {
+            "id": 58449,
+            "name": "Born to Fight",
+            "notable": true,
+            "x": -4436,
+            "y": 1795
+          },
+          {
+            "id": 59306,
+            "name": "Physical Damage",
+            "notable": false,
+            "x": -1903,
+            "y": -473
+          },
+          {
+            "id": 59928,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": 1342
+          },
+          {
+            "id": 60398,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -2452,
+            "y": -4127
+          },
+          {
+            "id": 60472,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": -2419
+          },
+          {
+            "id": 61198,
+            "name": "Heart of the Warrior",
+            "notable": true,
+            "x": -4274,
+            "y": 2424
+          },
+          {
+            "id": 61471,
+            "name": "Life",
+            "notable": false,
+            "x": -4603,
+            "y": -2129
+          },
+          {
+            "id": 62021,
+            "name": "Life",
+            "notable": false,
+            "x": -1570,
+            "y": 529
+          },
+          {
+            "id": 62429,
+            "name": "Strength",
+            "notable": false,
+            "x": -7056,
+            "y": 2503
+          },
+          {
+            "id": 63282,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": 650
+          },
+          {
+            "id": 63723,
+            "name": "Strength",
+            "notable": false,
+            "x": -7672,
+            "y": 2424
+          },
+          {
+            "id": 63976,
+            "name": "Shaper",
+            "notable": true,
+            "x": -1359,
+            "y": -780
+          },
+          {
+            "id": 64210,
+            "name": "Intelligence",
+            "notable": false,
+            "x": -6747,
+            "y": -5005
+          },
+          {
+            "id": 64816,
+            "name": "Two Handed Melee Damage and Leech",
+            "notable": false,
+            "x": -2608,
+            "y": 3920
+          },
+          {
+            "id": 65034,
+            "name": "Life",
+            "notable": false,
+            "x": -1693,
+            "y": 651
+          }
+        ],
+        "notables": [
+          "Cleaving",
+          "Bloodless",
+          "Harvester of Foes",
+          "Arcanist's Dominion",
+          "Path of the Warrior",
+          "Butchery",
+          "Quick Recovery",
+          "Combat Stamina",
+          "Cruel Preparation",
+          "Slaughter",
+          "Sanctity",
+          "Heart and Soul",
+          "Martial Experience",
+          "Relentless",
+          "Juggernaut",
+          "Master of the Arena",
+          "Kinetic Impacts",
+          "Faith and Steel",
+          "Devotion",
+          "Discipline and Training",
+          "Bravery",
+          "Barbarism",
+          "Constitution",
+          "Purity of Flesh",
+          "Born to Fight",
+          "Heart of the Warrior",
+          "Shaper"
+        ],
+        "start": 47175,
+        "jewels": [
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 1",
+            "node": 6230
+          },
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 2",
+            "node": 26196
+          },
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 3",
+            "node": 26725
+          },
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 4",
+            "node": 28475
+          },
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 5",
+            "node": 33631
+          },
+          {
+            "base": "Crimson Jewel",
+            "label": "Jewel 6",
+            "node": 36634
+          }
+        ]
+      },
+      "ascendancyNodeIds": [
+        1734,
+        23972,
+        32115,
+        44297,
+        49153,
+        51998,
+        53816,
+        56789
       ],
-      "repair": {
-        "added": [],
-        "removed": [],
-        "evals": 1,
-        "nodeDelta": 0,
-        "status": "within-bound"
-      }
+      "gear": [
+        {
+          "slot": "Weapon 1",
+          "base": "Karui Chopper",
+          "mods": [
+            "170% increased Physical Damage",
+            "Adds 40 to 80 Physical Damage",
+            "17% increased Attack Speed",
+            "0.4% of Physical Attack Damage Leeched as Mana"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Helmet",
+          "base": "Giantslayer Helmet",
+          "mods": [
+            "+100 to maximum Life",
+            "+300 to Armour",
+            "+45% to Fire Resistance",
+            "+45% to Cold Resistance"
+          ],
+          "implicits": [
+            {
+              "currency": "ember",
+              "mod": "(35-36)% increased Mana Cost Efficiency"
+            },
+            {
+              "currency": "ichor",
+              "mod": "(28-29)% increased Attack Damage"
+            }
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Body Armour",
+          "base": "Royal Plate",
+          "mods": [
+            "+100 to maximum Life",
+            "+300 to Armour",
+            "+45% to Lightning Resistance",
+            "+45% to Cold Resistance"
+          ],
+          "implicits": [
+            {
+              "currency": "ember",
+              "mod": "(29-30)% increased Global Physical Damage"
+            },
+            {
+              "currency": "ichor",
+              "mod": "Determination has (34-36)% increased Aura Effect"
+            }
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Gloves",
+          "base": "Leviathan Gauntlets",
+          "mods": [
+            "+100 to maximum Life",
+            "+115 to Armour",
+            "17% increased Attack Speed",
+            "+45% to Cold Resistance",
+            "+45% to Fire Resistance"
+          ],
+          "implicits": [
+            {
+              "currency": "ember",
+              "mod": "13% increased Attack Speed"
+            },
+            {
+              "currency": "ichor",
+              "mod": "0.7% of Physical Damage Leeched as Life"
+            }
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Boots",
+          "base": "Leviathan Greaves",
+          "mods": [
+            "30% increased Movement Speed",
+            "+100 to maximum Life",
+            "+115 to Armour",
+            "+45% to Cold Resistance",
+            "+45% to Lightning Resistance"
+          ],
+          "implicits": [
+            {
+              "currency": "ember",
+              "mod": "10% increased Movement Speed"
+            },
+            {
+              "currency": "ichor",
+              "mod": "30% chance to Avoid Elemental Ailments"
+            }
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Belt",
+          "base": "Leather Belt",
+          "mods": [
+            "+100 to maximum Life",
+            "+115 to Armour",
+            "+45% to Fire Resistance",
+            "+30% to Chaos Resistance"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Amulet",
+          "base": "Onyx Amulet",
+          "mods": [
+            "+100 to maximum Life",
+            "+45% to Lightning Resistance",
+            "+45% to Fire Resistance",
+            "+30% to Chaos Resistance",
+            "+40 to Dexterity"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Ring 1",
+          "base": "Opal Ring",
+          "mods": [
+            "+100 to maximum Life",
+            "+45% to Fire Resistance",
+            "+45% to Lightning Resistance",
+            "+30% to Chaos Resistance"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Ring 2",
+          "base": "Opal Ring",
+          "mods": [
+            "+100 to maximum Life",
+            "+45% to Cold Resistance",
+            "+45% to Lightning Resistance",
+            "+30% to Chaos Resistance"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 1",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 2",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 3",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 4",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 5",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 6",
+          "base": "Crimson Jewel",
+          "mods": [
+            "7% increased maximum Life",
+            "5% increased Attack Speed",
+            "16% increased Physical Damage"
+          ],
+          "budget": "trade",
+          "ilvl": 86,
+          "rarity": "RARE"
+        }
+      ],
+      "gems": [
+        {
+          "slot": "Body Armour",
+          "gems": [
+            {
+              "name": "Boneshatter",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Melee Physical Damage",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Brutality",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Pulverise",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Fortify",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Ruthless",
+              "level": 21,
+              "quality": 20
+            }
+          ]
+        },
+        {
+          "slot": "Weapon 1",
+          "gems": [
+            {
+              "name": "Leap Slam",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Enduring Cry",
+              "level": 21,
+              "quality": 20
+            }
+          ]
+        },
+        {
+          "slot": "Helmet",
+          "gems": [
+            {
+              "name": "Herald of Purity",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Determination",
+              "level": 21,
+              "quality": 20
+            }
+          ]
+        },
+        {
+          "slot": "Gloves",
+          "gems": [
+            {
+              "name": "Cast when Damage Taken",
+              "level": 5,
+              "quality": 20,
+              "maxLevel": 5,
+              "note": "Level 1-5 only: higher levels need bigger hits before they trigger."
+            },
+            {
+              "name": "Immortal Call",
+              "level": 7,
+              "quality": 20,
+              "maxLevel": 7,
+              "note": "Level 7 is the highest a level-5 CWDT can support."
+            }
+          ]
+        },
+        {
+          "slot": "Boots",
+          "gems": [
+            {
+              "name": "Decoy Totem",
+              "level": 21,
+              "quality": 20
+            },
+            {
+              "name": "Vulnerability",
+              "level": 21,
+              "quality": 20,
+              "note": "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together."
+            }
+          ]
+        }
+      ],
+      "flasks": [
+        {
+          "slot": "life",
+          "name": "Divine Life Flask",
+          "note": "Keep the instant prefix."
+        },
+        {
+          "slot": "utility",
+          "name": "Silver Flask",
+          "note": "Onslaught: attack speed and movement."
+        },
+        {
+          "slot": "utility",
+          "name": "Granite Flask",
+          "note": "Iron Skin."
+        },
+        {
+          "slot": "utility",
+          "name": "Basalt Flask",
+          "note": "Physical damage reduction."
+        },
+        {
+          "slot": "utility",
+          "name": "Amethyst Flask",
+          "note": "Caps chaos resistance for pinnacle bosses."
+        }
+      ]
     }
   },
   "patch": "3.30.0",
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdty2sjWvh6eoouqqb13BWx165zY-QtjG8fxKcZOnNxMNagB2ULC6pYxvpp3mDecJ_mrWxJIWAhhc0g8c0OB1K1ex2-tTxLSzv899h3wQHxqe-5uGW5JZUDctmfZbne3fH11WDXK__extHOBWe-8sxfYDt_zsbQjvgKHPBBnt2xKZcCw3yXsa3wk-Q-pDNoOpvQM98lu-RT7OLCIXwaYtolr1Se7joNul_guDlgZ9LHtNr32HWEN3wsGu2VYBi3sWjbbLZ95LimDAXZZj3juKb71_IZn7ZadwMW-TRO7bDfa1fUD1rsLnDJ4sMnw1LPIbrleO6k3yx9Lv_22c-HgEfGbDDNAGWa75brXb9kusfYvmmXwgJ2A7JZlE-kq3JJkpBlQQ-Xt7KlXHsPOC-ad2B0ynqOqEM4aeOASvztq9mziWOMJUq44B0cXE3EkVZa2kG4gVdegMmveRW9E7TZ2TvGj3Q_6Rza7wnfEHR8GIkWdKeKh7ZNLQm3KxuN1bdbguudY04PV2Vbq9phru93CM-o97NHp0TPVPsUurnuJobKcN_Ta9Qkl_gOZeAKqM0VpDkhy4JaGDBWGo3e2RSJ9LO1c-YQA3Gb2A2kOSHu3rJU_lnb4V8B8QhKJJceZ9ckS-ZFIKL5FKgPXswjdLWumASumCmEF6rqmVpBsGLCCNBXJFRlqyKjImqrIFUXSVLmi6FBXK4qpQFRRJVNSKqqhKGYZMJs5ZLd88gBgFSKROb_tXF-eiC-_9Rgb0Pfb28PhcGuAWc_rkEfbIVttr789wJTaD6RK72zHqXI1tmu1Wm2ve1Cr99jhcdOymt9Iiyij8wdVPxt-uWqg88vLWq22KxbZjlbZ2eZ2eK05kKIqFU1RtErCMBJCsAJVRTZiI0mqClOmQobOTSUhFVZkKBlSbDxVkbXIhLKh63psSGRIUkWRZV0ZGxXqxti0CuKfqi5VVMnQUsauaBCaRkVTDKilDC9XkbEkyx_V-t8aTaV12bx2j6uSceXsHd1cO25frimWzVR8FJzafe4RS3Upck8_O8Fwz9_bO71Cj9_9hk9b39XDo4f9B2m4Ik9BXVYqwl0y1PSEz3RFkVKOUzRJ4-6T1NiJmq5qs12pQ0WqIF2WYAUZiq5GzkWmrMpZLpZ1RSrmaAVJaOJuvndRp8vIQM9dj8yqvCzXf-62GvUf309vHu-ChnRtHdRFCKj7t0N2caDuWYdRKCDvAN9_fTiXa0r73kGfZccjymj_6dOA3vrVG_JDPxs81Qet-9H9sHZUa9CDg8eL1qFNcfDIbu-uiXFuPp2Yp7VabfXhIWuKUlGRLFc0WTWjaNEhyg8ZSZezAkfTdXUcPhI04iCCCpQrSJaQHgeUqhmogjRoahWkIV2KQ0zTkco_RaAVCDdJFuGWCDpoarAiIwjViiwrulmRZU2GcTAqUIcVWUGSng5MzVTMeeGpIFOvKJohPk0ozQxYxVR1ODtsoWkaFVWGkH8aUKuoqmKoFVXVdC0KatWUJa2imiYyKpqk6CgOcyQhWNGQgsw45GUdcd-ZulbRFASlMAkqmirJSjIVZLOqLSsVruNUGCrG4dHBd8hT4rbburyUvhw3265-dXd-HhwYJ1eP519uLvd6kjK6PrCuBl_dp5tr5-66_-P6x0B1-6jn4KPL-73GvdN6YsPzo88Dy2bIP-Ip82igG_jUpWT_Rrk47d0Eh64iUujL1x8TdPU_37N6q_3InvRarV3Dwy9Xe54xQdvRo37RYZ8UdCL_6JxfXqqaf984Hyr6UB9ddi4s8-lE0f5wvSo7MU8vlM_PUPm3nbCnpqHJol8inXhmiSAuA5uRPv8ZNzJZA3WkJgZGvR1P68nxV5zjqq7IPJQKZrukmFIFIl1CceYrpiwtI_9lU0evQwHD0BfDAmToxRBBNVVjGbhg8BWXjA6qyXFB0w2zouqmKldUA_GRq0INQ1oSZHyvpSDjW-ux02uctX-c9DwlUU296m2DnH9RtOtbv3dRl4yru0Ppy3fr_NTZO7rWvv4wIDy-wZc5ELJ_HlZdTMm3nn579PSjc3Ne31NOjrqwuv_06ave-1H93Pr0iGZDiWa4Rm0vbNwat4nqfHJEzap0e_v9wXIM1D-xIDnuKci_uybkXuvd0vNz49y4u3mSO-1R9fxB1S785h9X-9V6d6qaLwYrOiwIKzpaL6woMg97U5GeAQySpYqGDDMbamTDSOCNyQMxDTqKpL8QeqBuIDgFQLIsTcGQJBtrBiNDV5cCSZqspIBJNjXFWByedC7npkFKNpcGVeayoKo1nEDVQVO6utq7fDzsGzfKZe9b4zjZ7Ty1jy5rzvGopYTQtSef_lDU_dtBM939fLOubo-_XMKzZghhbvXm2rEGjcvmD-ey7_ZJCze-elYjQRxO1dH9zXffun8UnLLz6Szshrqk_qicdbrG6JAo3zp2f3Rqedoft4_3Asr6QZ084fbw_ptG7--lY_bUkC98--rh-I_53dHZwJatG_s7ObtXD4_c-8D7rlX1pUEaR4QJUBn6bERLQZ9hFIQ-w5w5kOfqZKApzRoo0jAxcCbqiixMDFwl6koyPwe1AujVTdmYhb9QQStFYcgRbRlYjCR59Ygs66q6CVw2ZA29EXTWloTOVvfL0R79fux0Hzv7t8PLk8uz03FDefj9-93l7U2jqeDzPXZ4dDa0DvaM-nGz3a_WO-zzhUfd_UIo_fXRcZ--dVSr-RXd_Tg87n9tYPJDZd6Pbz0Jdy_vv6BZDedov3PmmG3l01HMXbtmsCBaVw2NvqgB9fVgedw2jdhQKgrZUCqK2VAqCtoQFkVtCIvCNoT5uL3Nrytw_OZhSOMLDPxHk7D4IkP0E9ghjj874R-OAMTFLYdYu2XmB6QMqOOx3fKeZ41Aze97gR9evqtNluBHC2VrkD7ohhKfEoYtzPD2J0b6dLvBP8ToBunzi36u1XRwvwxE4iwywcX96NJJuBWEm6NrlGoZ3AfYsdlIVKboOz_-PungwGHlaf0ylNleSJtmMBh4PrsMWM8hlM5TKRzdIP3JhIlKk20b16dmWcTil_r2cR93SWG1ns2baCd2Ab4PxDsjNdHS1NwJ9ciP5m8EDzwXwNeH8gnBgwUCeTJ8YhW-LR3EcP1OP3CtwLfdbt0fFVQlNWOiTbwZiO1LV6iQe4-I0yfs9c7dJ21vdOUxUtS9yQkTk4itINocWURZr0X2PI_R1xtkz_E8q-ZaTexaBU2SnjIxitgOMMdvsWeFQLAdV77pIoiyLr6urQo2A1fcKVPIjPHgiQHjLRsvFKfEISS-oWTBYpE5d6Kj2A3i_dNFQ_5n1EZtY2oeYsqIX2MMt--K9zXJWUkNw-1gfLilq_cWSv8G0ni1pX95Cr2V0m-s38Wrr9vLw-J19jP7hBG_b7uY2Z5b2NGpOUlfp3Zshtk0HO-BLMEyXwPHJT5u2VzagpY5I8OpaRPjTO3YRLcnZ91v9Yt2exvAkE13e_o_o9szN-dZ7OITQtq94v6czEh4EbsYRFs3Q3Z_8hZvA7m72hZveQqttcU7Ij52rPNOjc6N-KwZE6OEm4HXAWLH5vBqDe3Mmtv5ZbUzEWbVMWXfesQNMTf6y0tBsONzz9MzJ8biO8GwR9wIzkE0YnMndD_1-57PsFPHjlMwFNJTJsrF20G44xfv-FfG66C0fi-vp01fRdLPbNMz7wVfW5u-57mE9jBjhXv11IwET05ujiNkg83dptr2Deq85wcMF0mMsaaJGQlPTjbGOm2Ofl0EzgPxbVrce4kZE50SGzfvp9VcOV-iQm-BdWzCvyu-qLxmBy-bd1wEfvGiPT0pi33E-zbo8TUwkHW7_Y1QkA1cWFo5BVkexX4rFGQDKb8eCrKSrJ_JQdRn_yx7GwQEbYCibpqAbFDnlRGQDeq0MgKyQZ1WQ0CWqNBbICCb8O9qCci6HfyrEZBNeHwdd3Ss2e3_EpB_CcivQkA2kfJrulVpFVk_k4Boz_4v_gYJCPonMpA1K70eCrJmpdbDQdas1KHnM7tT3E_j8Yk77ONNP4E6a-BUr9TozZGqdXl4jaxqHS7-pWnVuny-bl61Dse_QWK1rnBYK7NaRyz8YtRqXX7eALdamrdnkiv92eNe3gi5gv9EcrVBpVdHrjao1OrI1QaVWgW52qA6KyJXS9ToTZCrTXh4xeRq3S7-5cjVJny-DnK1bsf_S67-JVe_ELnaRNqviVytJPOT5Cr8TqO3G321yRA8eV7_Rlwn49--j7-dxP8dEy9Fiod_LO0IVaPnFvLvk8cW8l_RIws_li4xR-v34LTW-FQvNUf8TWDUpsQCQ9FLlJrMcwmoPZKSmCfWew8gKn0JtX4PpNKn_sCx2zaj_EfNsigwAPMA1KZJRkn9Hdhu2yeYrxA-uAaI1zwJW_AVkgKiXAF7ohKW6ly-sCoWFfEdUrl8_fBdXYC_SixzfTl3_ZZnjUr1HqFs4GCWZ5_oAZPvwV51r7r3MlmUXFm6ojiULrggFmjgwGUOYXTZBlHnGMRjtNRkhDig4RPMJXqFADAVLKfeA-kTl-WEi5YvHXFY6YRg1iM-2OM_lmwcPXd53A8cEa0-dkAt_LFkAYxcAXjrCkuffM8Fl7bbXfbi5tzF0QsWh-h3vjp_5x0IX0qH3Xa2AFDKlcCxOwR0HEzvSqfEsiNVwKHYUlCczGXzUbTPH94QLtvsY8cB4mkOr181HxoDJkpWtPCXwG7fUZufPljCyvmgGFWNhu3w53FMlw1FzS8bSOLeVqRndcNcqG7AfLCMC4fj0czKkSPlO00qlA1wHlJao9Jh4Djg4lnpSK-eLh3PikdRcfKhMaoee77nPpEZ1WMZRslHyLB8xCUso34sKAKSFqwfMB9A8wvIMuyTj6FRBTl3R49ZBWRBAd5Bgev75JERvmJ2A5aPqWFJuRp61bBLfAbti8okSwLux28tnYf5KB98w6rzQvkiWYqUHpSPxonS07Cxy2ZVnhxpMlfNR-JE5eHJxJ8UOaP2LLpuPrqma0_Dx67NlqFtPqKmV93DFDtsCYvm42Z60VqfsN6ILmPZfKD8KWosygfLNdRYlA-X666xcj5WrqnGyvmIuPEaK-dD5cprrJwPmhuosXI-nG68xsr5wLuuGivnQ_GKaqycj8TpAtCcRbEWXTQfWldUYOV8OF1NgVXyQXNVBVZNxvRl7fIgteotGRIHwFLdt_vUc8Ex_51aTkfpNbQkCqbSTZlZVGFq13QxzpRamy81-umkVmCe1FEv8xn7gQ3qPW8wIP600GPPwinXQkXKk0a0O7KAQO15uwPlmUpKW_Lv4lJmPCXaG13QEs_i5MWCio46W2uUp3XUHV16I-yAvcDveu5UpclT-52RAetIEhvD-6pK75QQWcUDURPIGm8vgriKnKeCaK8ajufbXkAzWqwpBaZ7rGddVnGdMivXQoopeYpFjdpXjJ0ZbdrCvjGSauTE3SwlZnkzU7lcaAv7vyubYTez_ctTDeWdj5-v9zzlCjckSi4M5neQr3PdzKxCkWo97NG54ut54s9pQBeWv0jOFFYnuhaQ388qRp5-c9vZl2o4C-myNV_IYeY8hXL735cqtFCeLKSQWvhKyb79YLtkVi-dp1nmuvnctGAzvfCqi1wqmd1NL7xsPtEs2E4vvOoi5-Zy-ulF19Vzm7yftaHWc5u0n7WhVnMLyFttqNXcsvJLNNRqbiH5hRtqTXrDDbWWC21voaHWcmHwp2-otVye-us31FouXf0FG2otl6L-gg21Vvjc9HIbam0pZ6cXXnU5p6cXXnYp56cXbmyXdIJ60XWN3CZvfkNtbKQ1NXKbtPkN9Yakzu3LQqnln05qM7fpCqVWfj6pCxBF9eeTugBR1H46qfXcxmguUTQSkIV-HaKo57ZLkz8N3AfE9_z_0Ky7U2arjkr_lWFVRv9Lte78vqq6Rxk46HTstk3c9qj0XyRXkfq_DFUjM6yJdepzLghYo9IJ6dqem8E5p-zwnHOmWScq_RcpVaSllG44Xgs7z4Ig9a860MMU_BcZVVlKGyzwMbcpabO1Elo99xJD_GcLn7QDn3r-DFabF0QQ5qSAmk6B57GfZFKbI8Z6bosSEuM9Domijb_yCbaKG8jIocZI-R20e1wuoeyDZ1vgwBEjOGLYDv9Gfxp6rec2Rfn0Og-D10Sv9dzuaA69Xlj-9dNrI7ePCun1-QA7z4noS5VbHbM2crurkFkvV5fVkWqj8E3V-aQ6T7PMdRe5cDOTVC-86nJuql542aXcVb3wqku6rXrRdaH0WlatpRfRZ_bxs__oCrVF-3govZZWb0js1_LqzYgNX0usNyT2a5n1hsR-LbXeiNjmK6m1lkOt9fnUWhEF2cig1noOr1BeS63NItRa3H5NHTwifia1nqk6p9ZqVdaKUGujisw8ag2lzDvf082xOqMbUwvzRHM-tw4vSWdQa21ham1O0-Pi1FpWpg2botYLmGtGZ76AzYpw6xPyYGPW4xdVs7l1ThTlnl7Si3HrTIPA8O8cMbuenWqzzDEr5DLNVIBdJ6yUcek510Z5_9vh_8oowK_lvGMUseA8MxVm2OZrGHYOFC-ixDMYkRfgOuarOPbCGhRJ5cL6vAuLUT7JhtLLWfZL1ZsF7NlqL-IuKL2cZ79Um4WSZEFtlsW0c3TLXng5VHvhZZfEtRdedzlke-Fll8W2iy8cPxgYJh8MDKsQlUFASZO0PdcKn1UpHkvVwQ4l0aPLmo7HxCO4kk-ztFn48K_xA8ESo-IHIsZjUMaY1COH44FyxsD4IXvxGCXzYOLha_EQNWsIcRISaRkjQhyfjNEzxnDwSGpvzBqDJmPMjDHClSkzSuXoyWDR88lmzUkcGMKCc-TEHJQ1J4yU8ElnyWBBqWCRq8h4bbRkeXg6XGC2izPiBWZ5ejpgYJazpyIGZjk7HTIwy9fTMQOznD0dNEgqEDUoK7GehQ3KdGd-2CB58bBBSsE5SmKOWnCOmpijLRKecjI8ORd7bXiirDB4hmZZgZAZnigrGqbDU86KhqnwlLOCIR2echbIToennJV-0-EpZ6XfdHjKWZn3LDzlTHfmh6esLx6e3PGLhqdsLh6eSiZKzwpPJRmeslnVXhueSpFiqxSutkqhclug3irzC65SpOIqRUquUqTmKoWKrvqCoqu-oOiqRVE6EZ5qUZROhKeaidKzwnP6BeCvi021CHSqhaFTLQKdWgHo1OZDp1YEOrUi0KkVgU6tEHRqL4BO7QXQqb0AOrUXQKe-EHROvxvydbGpF-k69cJdp16k69QLdJ36_K5TL9J16kW6TqNI12kU6jqNF3Sdxgu6TuMFXafxgq7TWKjrnH61zuti0ywSm2bh2DSLxKZZIDbN-bFpFolNs0hs8nOR84OTn-MrRKVfEJ78xNfiZFp6QYDyc04LRyg_YzQnRMMnqX8s7dQ9t2N3xe5P7iCIj0lc0h-J80Zl4Ab9FvFFUm5nDzx4wDR86UI0VDeiaruzHS-wc-YxQj8mXtMEjoNul_guDhiogrr3QFwK5C1Z2pJKpRnjbAowYEOv2sMuf3heX7wKqRXYjgVYDzPQJ5gGPqFANtGWcQcwA764kDygALsWUHVpSxWbB7br4rZDtsBVjwAf-wTgR1IBWCQJ8D3HCadMvxoDtLHvjwDrEWCJy08V8R3TNnEt7LZHoI_vCBUbmY-DPgY08B_sB_5E-Yo4pOuBwLXvA8IV8sl9YPvE2iqVhMX5KWfxBQxt1gMN3wtcS7yIRcyN31IDApfZDmgGrkV8ELiO176jQhQXUIZHwHPjnR3PF9JExrEAZT5h7d6WeLdDeoVQ7lPs44BP9ckQ-1YFtILRZGXcEU-jJH57BE5tyn0f6oUtC9Qs7hhx8l68RcJmsXBbYPxiJ-FIh99SOgIB5YYBLdLxfCJWp0M8-CC-dQPbIqDPEYmfD09GBWZihEseGaCMDCqgRdo4oOEhIs3bPdK-G3i2K0Jn2IsmdTEbW4NugRpoEXHMRGThR-Ec7IJg0PWxRSrA9RjAYm4YMx3bpyy5xDj4FFUKT7tzo8hqFCehSlSg_2Qs3JLvQk9jQInTqbb5CzhSry4Il5s8EBS0vQfih54i2HdGsUM_hNfbxeVQwEQU8pHAdie2cqIYi4zGJeT7Ujc7cEfS6DYI4IijCV_ygWGycRdNu2SrVDrFA1qqJXJuMmM6M-PckSVVlgARV7LtBzKxG0SKCsEgvtTbx4-gZ7Ot5_lo00QyAhz4-EPafnzExLT82NkvORGZbRMKUm8JAZ7rjNLRJVwx8DwHtLHLw2KAR6DlsV7oKfxI_kPDQaHx7giJbHEfYJ8Rv9rhD7YUI1rYB8FgC9TxIHTo-EqtP77uQyviECHOPBLQDnyfuCz0HnfFJDd5rocviGsOHEwjx428AAz5Y_U6mPJAH2CejxxmKeV4cxGB4cRLEVBGRhXxKZu6ZGR6SlU0JcNT15SA5FuXkjneCnzKIrXSzgqiqBxrHIMov0JPgR-44nLZsGc7RCjG4QF4AeMhIQ5td7uEMkAd3OdKXvgeLb0DXwlHbezejUrvwJk3xt0IikvvxFV4BrhBHAIY9ruEld6Beo-_CIt5oEuwz397_Q6PDg5aDm4JgYhf4v9JoaUquAql7QU-o1y8UjXyh4_dLilVwRkhFgU4vOGAiqvtVdB0vCFoO3yFapjENqUBoZGacdKWSpeY2W6Xvhea2C53OZQqaaHFFnEwYFZAm999Y26V-JsdBqA1Eolf4ufo__7zL4jep_BfOHoC9G4Kz6NcibMEtxkFsIpWXUYwA8YW-MzDASdQcJKSVCzJwvjghZwPqvYCtzuJOZGI4eEtT0A5HRDXilKpLcolHrcBYETYlrCR_PeffyHj_bigcKvSMH_EwXo2o2nrU9DDPh8b3dkxtkoFUI-Xw9h-PHY7vtcHEG2lSltUL7niyACtgCUAhOI-AR3eoTi2G8mA6V14NObxLOGYwPi7h8JvPMzCFIoFsGlUy6Lsvg36g6idSFXoqGzwhZKwW6O9pIhQ-xDmqs0zsBMdiE9ExlRltnlloMTn5RzHWDhOW-wLiSNL23SmG5_VQ5sKkI4aHY72YT18n6yHCZFlGNa9ZxWS_4UpFHoLNNNNVCJyOvZj6ItwlTBp4kASYYPMv__8S-Zhkz4I6_le0O0BvisSlBuOJnuWCIL7AuBDPyWDIxQur5PiChoVETeTHios2HyXOanl4-YJeAPi0qitSQeXqHe2KBOT9MCiu-P9Ns_8pMlBh78-poUtEWxhjrke6_HpzBOms8MaTPEDGbem-JFsLV6V34e6iiMEbhRaVliZbQo0XQRJmPXp2QMnoFN1Z-gFjhWiJZTMUPxx08BX4P8WI9OJwA-dvmEPRxWONyIU9IhPtpJh6JOBg9uEgsOwFNdi3HIt3kbQiUnCHUKQSaxYHgmz1yW8S01kwYewE-BC8UM8a5MSvp9Ez1iaJN5mtoQ0GAwcO-I1YRqWxKWKv__8SzPeT8Uo5tVPrFgJ02N6SR4Pz0pLGIDpdaPk4FGXSG8yeA848iaarBzjEZ-EoJcwV9zDd1hPRDsfMH5Hq7CBzcAQ80X4QTUjo_Oc4_wPoP5t_yonfj_M6vg5ZPBkC8Oi5VHKecpVmGyi7aBRjR1FuPYeXLsdx3bbItNicuT5fezw4RVw7bZ8gu9ihBAB7QdE7BWeNKT3kUkeSFVYJCp2wx6_gYa384mcZmMCJPp8LwSUiDLEEZTqYHnQRsPa_K1bL7Hns7D8z9wQ2JrnBKFURh8qGoI-dgPM23zKxIGfOUVYTg0tR-3HahxKXAJRk_idmF0icEDMG1OjCOeBzYQEUW3hHRInBVZopLDvZDwWBdOL-qDo3btCpFCQwlQg5C-i6PAuptoj-CEsWqaUVqMC-P-9orfj8ff3hYu08WDA75Kb-HbsJZ9YVX7skCM386Xx3IQAwMEjL2B00vk_V_HD84DhJzqesb8Q73MYYNyOzAmM0Cjae0HN2uJWvInSy6Qo-STpQ-HgTPCqsXSJ7EjnaKIni8LVEbaxu2AQ-O0epmRrZzs8a1fa2b7ArHfe2eNU3na7H0v_D1NaupU=",
+    "code": "eJztXdly4rrWvt48hYqqXeecakgsee7pL0IS0ulMHZLudN_sEliAE2MTS2bI1XmH84b7Sf6SbIMB45iEoZOdmxSxJWuN31ofFvbH_xt2HdAnPrU991MR7khFQNymZ9lu-1Px-uqwbBT_73Ph4wVmnfPWXmA7_MznwkfxETikT5xPRVMqAob9NmHf4yvJf0lF0HQwpWe4Sz4VT7GPA4v4RYBpk7hWdXLqOGi3ie_igBVBF9tu3WveEVbzvaD3qQiLoIFdy2afimeeS4qgh13WIZ57im89v-ZZn4pO4GLfpolTthudavsB69wFThH0bTI49SzyqVitnFTrxc-FP_74eOHgEfHrDDNAGWafilWv27BdYu1f1Iugj52AfCrKJtJVuCPJSDOghoq76VOvPIadJ8w7sVtkPEdVIVw08MAlfntU79jEscYTpExxDo4uJuJIqiztIN1Aqq5BZdG8i86I2k3snOKh3Q26Rza7wnfEHV8GIkVdKOKh7ZNLQm3KxuN1bdHgqudYs4PVxVZqd5hru-3cM6od7NHZ0QvVPsUurnqJobKcNfTa9Qklfp9MPAHVhaLUeyQ5cEdDhgrD0R93RSJ9Lny88gkBuMnsPqn3SPNTUSt-LnzkHwHzCUkklhxn1hdL5EciofgRqQhczyL0U1EzDVgyVQhLUNc1tYRkw4AlpKlILslQQ0ZJ1lRFLimSpsolRYe6WlJMBaKSKpmSUlINRTGLgNnMIZ-KJ30AyxCJzPnj4_XlifjwR4exHn2_uzsYDHZ6mHW8FhnaDtlpet3dHqbU7pMyvbMdp8zV2K1UKpW99kGl2mGHx3XLqv8gDaKMzvuqfjb4dlVD55eXlUrlk1hkN1rl4y63w3PNgRRVKWmKopUShpEQgiWoKrIRG0lSVThlKmTo3FQSUmFJhpIhxcZTFVmLTCgbuq7HhkSGJJUUWdaVsVGhboxNqyD-V9WlkioZ2pSxSxqEplHSFANqU4aXy8hYkeWPKt0ftbrSuKxfu8dlybhy9o5urh23K1cUy2YqPgpO7S73iKW6FLmnX51gsOfv7Z1eoeFPv-bTxk_18Ki_35cGa_IU1GWlJNwlQ01P-ExXFGnKcYomadx9kho7UdNVbbErdahIJaTLEiwhQ9HVyLnIlFU5zcWyrkj5HK0gCU3czc8u63QZGWje9cgsy6ty_dd2o1b99fP0ZngX1KRr66AqQkDdvx2wiwN1zzqMQgF5B_j-e_9crijNewd9lR2PKKP9hy89euuXb8gv_az3UO017kf3g8pRpUYPDoYXjUOb4mDIbu-uiXFuPpyYp5VKZf3hIWuKUlKRLJc0WTWjaNEhyg4ZSZfTAkfTdXUcPhI04iCCCpRLSJaQHgeUqhmohDRoaiWkIV2KQ0zTkcr_ikDLEW6SLMItEXTQ1GBJRhCqJVlWdLMky5oM42BUoA5LsoIkfTowNVMxHwtPBZl6SdEM8deE0sKAVUxVh4vDFpqmUVJlCPlfA2olVVUMtaSqmq5FQa2asqSVVNNERkmTFB3FYY4kBEsaUpAZh7ysI-47U9dKmoKgFCZBSVMlWUmmgmyWtVWlwnWcCgPFODw6-Al5Sty2G5eX0rfjetPVr-7Oz4MD4-RqeP7t5nKvIymj6wPrqvfdfbi5du6uu7-uf_VUt4s6Dj66vN-r3TuNBzY4P_ras2yG_COeMkMD3cCHNiX7N8rFaecmOHQVkULfvv-aoKv_9Z5VG80he9ArlWYFD75d7XnGBG1HQ_2ixb4o6ET-1Tq_vFQ1_752PlD0gT66bF1Y5sOJov3lemV2Yp5eKF_nUPmPj2FPTUOTRf-JdOKZJYK4CGxGuvzfuJFJG6gjNTEw6u14Wk-uv-YcV3VF5qGUM9slxZRKEOkSijNfMWVpFfkvmzp6HgoYhr4cFiBDz4cIqqkaq8AFg6-4YnRQTY4Lmm6YJVU3VbmkGoiPXBdqGNKKIONnZQoyfjSGrU7trPnrpOMpiWrqlW9r5Pybol3f-p2LqmRc3R1K335a56fO3tG19v2XAeHxDb7MgJD987DqYkp-dPTbo4dfrZvz6p5yctSG5f2HL9_1zq_y18aXIVoMJZrhGpW9sHGr3Saq88kRNcvS7e3PvuUYqHtiQXLcUZB_d03Ivda5pefnxrlxd_Mgt5qj8nlf1S78-l9X--Vqe6aaLwcrOswJKzraLKwoMg97U5HmAAbJUklDhpkONbJhJPDG5IE4DTqKpD8ReqBuIDgDQLIszcCQJBsbBiNDV1cCSZqsTAGTbGqKsTw86VzObYOUbK4MqsxVQVVjMIGqg7p0dbV3OTzsGjfKZedH7TjZ7Tw0jy4rzvGooYTQtSef_lLU_dtefbr7-WFd3R5_u4Rn9RDC3PLNtWP1apf1X85l1-2SBq5996xagjicqqP7m5--dT8UnLL15SzshtqkOlTOWm1jdEiUHy27Ozq1PO2v2-G9gLJuUCUPuDm4_6HR-3vpmD3U5Avfvuof__V4d3TWs2Xrxv5Jzu7VwyP3PvB-amV9ZZDGEWECVIa-GNGmoM8wckKfYS4cyHN1MtCUFg0UaZgYuBB1RRYmBq4TdSWZfwe1BujVTdlYhL9QQWtFYcgRbRVYjCR5_Ygs66q6DVw2ZA29EnTWVoTOVvvb0R79eey0h63928HlyeXZ6bihPPz58-7y9qZWV_D5Hjs8OhtYB3tG9bje7JarLfb1wqPufi6U_j503IcfLdWqf0d3vw6Pu99rmPxSmffrR0fC7cv7b2hRwznab505ZlP5chRz17YZLInWZUOjT2pAfT1YHbedRmwo5YVsKOXFbCjlBW0I86I2hHlhG8I14rYiIHUKu5EJ5RcG4NCQJbROGNcMTXsqmEuaCZ8J6ZJkPg_YIYfHhfCumJKRD-QN7oXfCOqhosPnAD6UVtWPtytHzb1KszZsd39U0UHevrxVsa_d437b1eu32snxYGA9pH61cOheW-XcyH9xfL9X6-2n9OmyIoffWrbl2a8cLhqds25GBfhSiW8I-N-6_caJ-ApCudNHrf75vXn2vEowOPrr-NAwZfm0f-uXya0m9aXBX22PF4PnVAOUuxqg3NUA5a4Gcu5qIOeuBnJ2Ndjld5l5VeAhSuPbzfyfOmHxLefoX2CH1WHu9m84AhAXNxxifSoyPyBFQB2PfSruedYIVPyuF_jhZo7KZAl-tVC2GumCdijxKWHYwgzvfmGkS3dr_I8YXSNdvgXEteoO7haBSKplJri4G91ID4-C8HC0Y0UtgvsAOzYbiXoXfebX3yctHDisOKtfijK7S2lTD3o9z2eXAes4hNLHVApH10h3MmGi0uTY1vWpWBax-MaPfdzFbZJbrbl5E-3EKcDPgfhkpCZamZofQz2yo_kHwT3PBfD5oXxCcG-JQJ4Mn1iFH5sOYrh5px-4VuDbbrvqj3KqMjVjok18GIjjK1col3uPiNMl7PnO3SdNb3TlMZLXvckJE5OIoyA6HFlE2axF9jyP0ecbZM_xPKviWnXsWjlNMj1lYhRxHGCO3-LMGoFgN658s0UQpW3F2VgVrAeu2DeZy4zx4IkB4yNbLxSnxCEk3l64ZLFInTvRUZwG8fnZoiH_M2qjtjU1DzFlxK8whpt3-fua5KykhuFxML7cytV7DaV_C2m83tK_OoVeS-k3Nu_i9dft1WHxJvuZfcKI37VdzGzPze3oqTlJX0-d2A6zqTlen6zAMt8DxyU-bthc2pyWOSODmWkT48yc2Ea3J6ftvn2h3d4WMGTb3Z7-z-j2zO15Frv4hJBmJ78_JzMSXsQuBtHR7ZDd37zF20LurrfFW51CG23xjoiPHeu8VaGPRnzajIlRwsPAawFxYnt4tYF2ZsPt_KramQizqpiyHx3ihpgb_QAyJ9jxuefTMyfG4ifBoEPcCM5BNGJ7X-h-6XY9n2Gnih0nZyhMT5koFx8H4YkX3vGvjddBafNe3kybvo6kX9imp_4yaGNt-p7nEtrBjOXu1admJHhy8nAcIVts7rbVtm9R5z0_YDhPYow1TcxIeHJyMNZpe_TrInD6xLdpfu8lZkx0Shzcvp_Wc-d8hQq9BtaxDf-u-abyhh28at5xEfj5i_bspDT2EZ_bosc3wEA27fZXQkG2cGNp7RRkdRT7tVCQLaT8ZijIWrJ-IQdR535n_DoICNoCRd02AdmizmsjIFvUaW0EZIs6rYeArFCh10BAtuHf9RKQTTv4pRGQbXh8Ezs6Nuz2NwLyRkBeCgHZRspvaKvSOrJ-IQHR5p4e8goJCPonMpANK70ZCrJhpTbDQTas1KHnM7uV30_j8Ykd9vGh30CdDXCqZ2r06kjVpjy8QVa1CRe_aFq1KZ9vmldtwvGvkFhtKhw2yqw2EQsvjFptys9b4FYr8_ZCcqXPPfzrlZAr-E8kV1tUen3kaotKrY9cbVGpdZCrLaqzJnK1Qo1eBbnahofXTK427eIXR6624fNNkKtNO_6NXL2RqxdErraR9hsiV2vJ_IXkyph_0OYbu3pjV2_s6o1dvbGrN3b1xq7e2NUbu3pjV2_s6o1dvbGrPOwq_EyjN4l_t8kAPHhe90bsQuSffo4_ncRP5hAvII-Hfy58FKpGT4XnnycPhef_RQ-E_1y4xByt34PTSu1LtVAfuazD37NOLDAQvUShzjyXgMqQFMQ8sd57AFHhW6j1eyAVvnR7jt20GeX_VCyLAgMwD0BtlmQU1D-B7TZ9gvkK4WNBgXilurAFXyEpIMoUsCMqYaHK5QurYl4R3yGVy9fFQ7sbdMGJ3SKp68uZ6zc8a1SodghlPQezLPtEj-9_D_bKe-W9p8miZMrSFsWhcMEFsUANBy5zCKOrNoj6iEE8Rgt1RogDaj7BXKJnCACnguXU65MucVlGuGjZ0hGHFU4IZh3igz3-z4qNo2cuj7uBI6LVxw6ohP-sWAAjUwDeusLCF99zwaXttle9uPno4ugJi0P0J1-96jkWuOTXYthtpgsApUwJHLtFQMvB9K5wSiw7UgUciiM5xUldNhtFu_zReOGy9S52HCCelff8VbOhMWCiZEULfwvs5h21-dcHK1g5GxSjqlGzHf60w9myoajZZQNJ3NuKNFc3zKXqBswGy7hwOB5NrRwZUr7TpFzZAB9DSmtUOAwcB1zMlY7p1adLx1zxyCtONjRG1WPP99wHsqB6rMIo2QgZlo-4hKXUjyVFQNKS9QNmA2h2AVmFfbIxNKog5-5omFZAlhTgHRS4vk-GjPAV0xuwbEwNS8rVwCuHXeIctC8rkywJuD-x2x3m8q9aHsF8lA2-YdV5onyRLHlKD8pG40TpqdnYZYsqT4Y0qatmI3Gi8vBk4s_hX1B7ll03G12na0_Nx67NVqFtNqJOr7qHKXbYChbNxs3pRStdwjojuopls4Hyt6ixKBssN1BjUTZcbrrGytlYuaEaK2cj4tZrrJwNlWuvsXI2aG6hxsrZcLr1GitnA--maqycDcVrqrFyNhJPF4D6Ioq17KLZ0LqmAitnw-l6CqySDZrrKrBqMqYvK5cHU6vekgFxACxUfbtLPRcc8_-nltPR9BpaEgWn0k1ZWFTh1KnZYpwqtfa41Oi3k1qBWVJHvcxX7Ac2qHa8Xo_4s0KPPQtnXAsVKUsa0e7IAgK1-XYHyguVlHbkP8WtzHhKdDa6oSXedMCLBRUddbrWKEvrqDu69EbYAXuB3_bcmUqTpfY7IwXWkSQOhvuqCu-UEFnF6yYSyBofz4O4ipylgmivao7n215AU1qsGQVme6y5Liu_TqmVaynFlCzFokbtO8bOgjZtad8YSTUy4m6REou8mapcJrSF_d-VzbCb2v5lqYayvo9_XO_HlMvdkCiZMJjdQT7PdQuzCkWqdbBHHxVfzxL_kQZ0afnz5ExudaJ7Adn9rGJk6fdoO_tUDRchXbrmSznMfEyhzP73qQotlSdLKaTmvlOyb_dtlyzqpbM0S103m5vmbKaXXnWZWyWLu-mll80mmjnb6aVXXea7uYx-etl19cwm73dtqPXMJu13bajVzALyWhtqNbOsvIiGWs0sJC-4odakV9xQa5nQ9hoaai0TBn_7hlrL5Kkvv6HWMunqC2yotUyK-gIbai33d9Orbai1lXw7vfSqq_l6eullV_L99NKN7Yq-oF52XSOzyXu8oTa20poamU3a4w31lqTO7MtCqeXfTmozs-kKpVZ-P6lzEEX195M6B1HUfjup9czG6FGiaCQgC70coqhntkuTHw3cB8T3_H_RtN0pi1VHhX_LsCyj_0y17nxfVdWjDBy0WnbTJm5zVPg3kstI_U-KqpEZNsQ69UduCFijwglp256bwjln7DDPOadZJyr8GyllpE0pXXO8BnbmgmDqV3Wggyn4NzLKsjRtsMDH3KakyTZKaPXMWwzxjy180gx86vkLWG1WEEGYkQLqdArMx36SSW2PGOuZLUpIjPc4JIo2_son2MpvICODGiPlT9DscLmEsn3PtsCBI0ZwxLAd_on-NvRaz2yKsul1FgZviF7rmd3RI_R6afk3T6-NzD4qpNfnPezME9GnKrc-Zm1kdlchs16tLusj1UbuTdXZpDpLs9R1l7lxs5BUL73qajZVL73sSnZVL73qirZVL7sulJ7LqrXpRfSFffziH7pCbdk-HkrPpdVbEvu5vHo7YsPnEustif1cZr0lsZ9LrbcitvlMaq1lUGv9cWqtiIJspFBrPYNXKM-l1mYeai22X1MHj4ifSq0Xqs6ptVqWtTzU2igjM4taQyl15_t0c6wu6MbU3DzRfJxbh7ekU6i1tjS1NmfpcX5qLSuzhp2i1kuYa0FnvoTN8nDrE9K3Mevwm6rp3DojijK_XtLzcetUg8Dw5xwxu16caovMsSjkUs2Ug10nrJRy6znTRlm_2-G_ysjBr-Wsa-Sx4GNmys2wzecw7AwoXkaJORiRl-A65rM49tIa5Enl3Pq8C4tRNskOnwr6NJb9VPUWAXu62su4C0pP59lP1WapJFlSm1Ux7Qzd0hdeDdVeetkVce2l110N2V562VWx7WUXRi-TbaOXybbRy2Tb8stk2_LLZNvyi2TbEP4j6TaEb3x71iJvhPsJRntj3HkYN4RvlDs35YbwpXNuCF896UavinSjV0W68z8zbMWk-5HHhq2LdK_oqWHLr7sd0r2qJ4ctsXD8Oh449TqeMkRFEFBSJ03PtcIXRIhnQbewQ0n0vPC64zHx3OvkKyRsFj5xe_wU7sSo-C0E8RiUMmbqPT_xQDllYPxk-3iMknox8cTzeIiaNoQ4CYm0lBEhjk_G6CljOHgktTcWjUGTMWbKGOHKKTNKxehx3NFDwRfNSVwYwpxz5MQclDYnjJTw8eLJYEFTwSKXkfHcaEnz8Gy4wHQXp8QLTPP0bMDANGfPRAxMc_Z0yMA0X8_GDExz9mzQIClH1KC0xJoLG5TqzuywQfLyYYOUnHOUxBw15xw1MUdbJjzlZHhyPvbc8ERpYTCHZmmBkBqeKC0aZsNTTouGmfCU04JhOjzlNJCdDU85Lf1mw1NOS7_Z8JTTMm8uPOVUd2aHp6wvH57c8cuGp2wuH55KKkovCk8lGZ6yWdaeG55KnmKr5K62Sq5ym6PeKo8XXCVPxVXylFwlT81VchVd9QlFV31C0VXzonQiPNW8KJ0ITzUVpReFp5oMT0N6ZmyqeaBTzQ2dah7o1HJAp_Y4dGp5oFPLA51aHujUckGn9gTo1J4AndoToFN7AnTqS0GnloxN87mxqefpOvXcXaeep-vUc3Sd-uNdp56n69TzdJ1Gnq7TyNV1Gk_oOo0ndJ3GE7pO4wldp7FU16lPxab2zNg088SmmTs2zTyxaeaITfPx2DTzxKaZJzb5BqDHg5NvrMlFpZ8Qnny3yfJkWnpCgPKNHktHKN-msUSIzr1z-ZmsPR9tX4K35yPuuZh7Huqej7vnIu8wF3uH-eg7fAp_h08h8PApDB4-hcLDxzm8-MhfYFf13JbdFqe_uL0gviZxSXckvuIsAjfoNogv6sdu-sCDPqbhSzmjoboRNYYfd-MFPp55jNDPidd4g-Og3Sa-iwMGyqDq9YlLgbwjSztSobBgnE0BBmzglTvY5S9X6IpXZTcC27EA62AGugTTwCcUyCbaMe4AZsAXWx96FGDXAqou7ajicM92Xdx0yA646hDgY58APCQlgEWmAN9znHDK7KtTQRP7_giwDgGWuFlaEp8xbRLXwm5zBLr4jlBxkPk46GJAA79v9_kbB0vikq4HAte-DwhXyCf3ge0Ta6dQEBbnd0fEBzCwWQfUfC9wLfGiXjE3fosxCFxmO6AeuBbxQeA6XvOOClFcQBkeAc-NT7Y8X0gTGccClPmENTs74t2f0yuEcp9iHwd8qk8G2LdKoBGMJivjlnhbCfGbI3BqU-77UC9sWaBicceI-0ziLaM2i4XbAeMXfwtHOvwnxyMQUG4Y0CAtzydidTrAvQ_iUzuwLQK6HJX4rZtkVGAmRrhkyABlpFcCDdLEAQ0vEWne7JDmXc-zXRE6g040qY3Z2Bp0B1RAg4hrJiILD4VzsAuCXtvHFikB12MAi7lhzLRsn7LkEuPgU1QpvEPEjSKrUZyEKlFRBCZj4Y58F3oaA0qcVrnJX9A69WrLcLnJC2NA0-sTP_QUwb4zih36IdwfIm7eAyaikI8EtjuxlRPFWGQ0LiE_N7U7hzuSRvt2gCOuJnzJB4bJxl0065KdQuEU92ihksi5yYzZzIxzR5ZUWQJEbLyw-2RiN4gUFYJevDGhi4egY7Od-Xy0aSIZAQ58_GHafnzExLT82ukvwRWZbRMKpt4iCzzXGU1Hl3BFz_Mc0MQuD4seHoGGxzqhp_CQ_IuGg0Lj3RES2eI-wD4jfrnFX3wiRjSwD4LeDqjiXujQ8bYCf3yLkpbEJUKcGRLQDHyfuCz0HnfFJDd5rp8KVKz3HEwjx428AAz4axdamPJA72GejxxmKeV4cxGB4cRLEVBGRhXxKZu6ZKR6SlU0JcVT15SA5Fu5kzneCHzKIrWmnRVEUTnWOAZRvp-EAj9wxZ3dQcd2iFCMwwPwAsZDQlzabrcJZYA6uMuVvPA9WngHvhOO2ti9GxXegTNvjLsRFBfeiS0jDHCDOAQw7LcJK7wD1Q5_UTrzQJtgn__vdVs8OjhoObghBCJ-gT-zhBbK4CqUthP4jHLxCuXIHz5226RQBmeEWBTgcHsMFVtDyqDueAPQdPgK5TCJbUoDQiM146Qt8Nd39kBjJLK3wHvLv__7P4jeT4G48NYErd0pUI4CPg513GQUwDJady3ADBg74Cv3KU5A2SSvqFiShU7m1ZgPKncCtz0JHJFN4eUtT-Ax7RHXivKhKWoeHtdyMCJsR9hI_vu__0PG-3FV4HamYRKIi3VsRqf9TkEH-3xstJdobJUSoB6vabH9eAC2fK8LINqZqk9R0eOKIwM0ApZAAYq7BLR4m-HYbiQDpnfh1ZjHQ50nNuMvmA4_8VgJ8yAWwKZRQYpS9Dbo9qKeYKrMRtjPF0piZ4V2kiJC7UOYcDZPo1Z0IT4RGTPl1ebwTonPazKOAW2ce9gXEkeWtulCN84VNZsKpI26FQ7ZYVF7nyxqCZFlGBavuTLHn1MTCr0D6tOdUCJyWvYw9EW4Spg0cSCJsEHm3__9n2y8FzgmJOp5lJXPPL-LnfIJbox822UdwHxCQtHDZBCNKOa58gF4fIfVwKYE-IThSMCeb3t-smHEjuM1xe7EOYlZx_eCdgdwOSKrcC_RZJcTgXZXlIQwKJKRGFoiq_fi1jRKIkgnXVdY4vkpc1L9x-0W8HrEpVEjNB3JokLaorBMchGLfpB36Bxmkv4FLf5C4ga2RGSHCe16rMOnM0_4yQ6rNsV9Mm5m8ZDsLF_H34e6iisEbhTHVljLbQo0XURkCDHTs3tOQGcq1cALHAs0-W5cKJmh-OM2g6_Anz9EZrOOX3p6RyqOaiJvXSjoEJ_sJGPeJz0HNwkFh2HxrsQg6Vq88aATk4QnhCCTWLE8EkKFS3hfm0i5D2HvwIXil5hrrBK-n0TPWJokuKc2kTTo9Rw7YkJhzhfEfbi___s_zXg_E6OY10uxYinMxdkleTzM1bEwAKfXjZKDR10CS0jvPeAwn2jLMoxHfBIibMJccdffYh0R7XzARcA3YPH85jawGRhgvgi_qGak9KqPOP8DqP7Yv8qI3w-LOAKHDJ5sYVg0PEo5s7kKk000KjQq6KMIRN-Da7fl2G5TZFpMpwS48eElcO02fILvYoQQAe0HRJwVnjSk95FJ-qQsLBJV1kGH7w7jBCCR02xMmQQz8EJAiUhGHEFTPS8P2mhYk7_H_Sn2nAvLfz0aAjuPOUEoldK5iu6ji90Ac2JAmbjwnFOE5dTQctQeluNQ4hKIKsI3GreJwAExb0ymIpwHNhMSRIWMt2OcRlihkcJOlfFYFNwwaroOPZ_ZrbC6hoLkJg8h4xFFh7dM5Q7B_bBCmtK0GiXAnyB0H26IA23SDRdp4l6PbwGd-HbsJZ9YZX7tkFXXs6Xx3IQAwMEjL2B0whXmVfwwHzD8q5E5vhjifQZnjHufRwIjNIr2XpC5pthnOlF6laQmm1Z9yB2cCSY2li6RHdM5mmgAo3B1hG3sNugFfrODKQnbbUl6Dy5jdjX-0klwmDLfztu13TInidTFPdrx2A74wkBv3FQKFjzETQZws0l6bDzX1MJeC_PGs-cT3hpEVCOcxb-TtAAjbjn8Qsb3Ah5WX2Ojk6FNGbea42GLGzeiOKL68ONN8W1l4Aso-QCaXrcXR6pLBslGKza6SFY-lbND4Pki6nc4C7RIeIxLeB9w3_HLOWSMUqJTC5jXxcxuhipGHIvufNwNvy8tfNy9wKxz3trjX6LYbvtz4f8B9bsMGA==",
+    "codeHash": "342e6f4d71be3f2901227296a2e7674621be051a969276f30815b6504f197237",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9494,15 +12349,15 @@
       "leveling-38-68",
       "maps-white",
       "maps-red",
-      "endgame-pinnacle"
+      "endgame-pinnacle",
+      "endgame-level-100"
     ]
   },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
-    "calibrated": true,
-    "checkedAt": "2026-11-29T22:59:58.205Z"
+    "checkedAt": "2026-12-05T15:27:04.156Z"
   },
   "ratings": {
     "tankiness": 8,
@@ -9557,6 +12412,14 @@
       "notes": [
         "The six-link runs Fortify and Ruthless instead of Close Combat and Faster Attacks: at 49 dexterity neither dex support could be equipped.",
         "The five-link runs Ruthless instead of Faster Attacks for the same reason."
+      ],
+      "seasonName": "Covens"
+    },
+    {
+      "season": "covens",
+      "date": "2026-12-05",
+      "notes": [
+        "Added a separately measured optional level-100 extension; the existing campaign, maps and pinnacle steps remain authored in place."
       ],
       "seasonName": "Covens"
     }
@@ -10025,6 +12888,42 @@
             "Life"
           ],
           "note": "Bench chaos resistance."
+        }
+      ]
+    },
+    "endgame-level-100": {
+      "goals": [
+        "Use the measured level-100 endpoint as an optional tree extension; compare its damage and defences with pinnacle.",
+        "Keep the weapon's mana leech, capped resistances and six-link unless a measured replacement preserves them."
+      ],
+      "lookFor": [
+        {
+          "slot": "Weapon",
+          "mods": [
+            "Physical damage %",
+            "Added physical damage",
+            "Attack speed",
+            "Mana leech"
+          ],
+          "note": "Compare any weapon upgrade at the same configuration; do not lose the mana sustain."
+        },
+        {
+          "slot": "Jewels",
+          "mods": [
+            "Life",
+            "Attack speed",
+            "Physical damage"
+          ],
+          "note": "Prefer life and usable damage without assuming a specific trade item."
+        }
+      ],
+      "crafting": [
+        {
+          "slot": "Weapon",
+          "mods": [
+            "Physical damage %"
+          ],
+          "note": "Use a free prefix only when the resulting weapon is measured."
         }
       ]
     }
@@ -10532,7 +13431,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "f6335f62b81e",
+  "seedHash": "d1670060137c",
   "guide": {
     "summary": {
       "text": "Boneshatter Juggernaut is a two-handed melee build that measures 392.8k at red maps and 570.5k at pinnacle. The rare axe, armour rolls and Herald of Purity carry the damage, the ascendancy makes the trauma survivable, and no unique is required.",

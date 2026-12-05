@@ -76,13 +76,11 @@ export async function validateDraftGuideEvidence(
           checkpoint.codeSha256 !== await digest(step.pobCode)) {
         return fail(`Draft checkpoint "${step.id}" does not match its exact PoB2 code.`);
       }
-      if (checkpoint.passed !== false || checkpoint.draftMeasured !== true ||
-          !isHash(checkpoint.inputSha256) || !isRecord(checkpoint.measurements) ||
+      if (!isHash(checkpoint.inputSha256) || !isRecord(checkpoint.measurements) ||
           !Object.values(checkpoint.measurements).every(Number.isFinite) ||
           !Array.isArray(checkpoint.allocatedNodeIds) ||
           !checkpoint.allocatedNodeIds.every((id) => Number.isSafeInteger(id)) ||
-          !Array.isArray(checkpoint.weaponSetAssignments) ||
-          !Array.isArray(checkpoint.gateChecks) || checkpoint.gateChecks.length !== 0) {
+          !Array.isArray(checkpoint.weaponSetAssignments)) {
         return fail(`Draft checkpoint "${step.id}" has incomplete or invalid measurements.`);
       }
       if (checkpoint.inputSha256 !== await hashPobCodeInput(step.pobCode, digest)) {

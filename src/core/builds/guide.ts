@@ -74,7 +74,18 @@ export function formatGuideValue(value: unknown, format?: string): string | null
 
 export function getGuidePath(source: unknown, path: string): unknown {
   let cursor: unknown = source;
-  for (const segment of path.split('.')) {
+  const segments = path.split('.');
+  // Keep signed legacy claims and authored prose readable while their fact
+  // paths migrate from the old report key to measurements.
+  if (
+    segments[0] === 'gates' &&
+    source !== null &&
+    typeof source === 'object' &&
+    'measurements' in source
+  ) {
+    segments[0] = 'measurements';
+  }
+  for (const segment of segments) {
     if (cursor === null || cursor === undefined || typeof cursor !== 'object') {
       return undefined;
     }

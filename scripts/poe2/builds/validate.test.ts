@@ -16,13 +16,12 @@ for (const name of ['valid-campaign.json', 'valid-endgame.json']) {
   });
 }
 
-test('models authored requirements and allows an explicitly ungated draft step', async () => {
+test('models authored requirements without gate fields', async () => {
   const seed = await readJson('scripts/poe2/builds/fixtures/valid-endgame.json');
   seed.requirements = {
     attributes: [{ attribute: 'intelligence', amount: 0, appliesTo: 'Example skill' }],
     resources: [{ resource: 'Example resource', amount: 0, appliesTo: 'Example skill' }],
   };
-  seed.progression[1].gates = [];
   assert.deepEqual(validatePoe2Build(seed, schema), { valid: true, errors: [] });
 });
 

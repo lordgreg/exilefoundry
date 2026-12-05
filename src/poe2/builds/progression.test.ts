@@ -334,12 +334,12 @@ describe('PoE 2 progression adapter', () => {
     ]));
   });
 
-  it('requires bound measurement evidence when the checkpoint carries gates or a PoB code', () => {
+  it('requires bound measurement evidence when a checkpoint has a PoB code', () => {
     const seed = {
       ...singleStateSeed(),
       progression: [{
         ...singleStateSeed().progression[0],
-        gates: [{ metric: 'life', category: 'survivability', minimum: 1 }],
+        pobCode: 'bound-code',
       }],
     } as Poe2BuildSeed;
     expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: specialist }).errors.join('\n'))

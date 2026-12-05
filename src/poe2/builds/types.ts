@@ -89,9 +89,10 @@ export type Poe2ProgressionStep = {
   phase?: string;
   /** Complete normalized-comparable state; required when transitions are authored. */
   state?: Poe2ProgressionState;
-  gates?: Array<{ metric: string; category: string; minimum: number }>;
   expectedNodeIds?: number[];
   expectedGemNames?: string[];
+  /** Exact support subset measured at this checkpoint, if it differs from the seed default. */
+  expectedSupports?: string[];
   expectedEquipmentNames?: string[];
   expectedWeaponSetAssignments?: Array<{ weaponSet: 1 | 2; nodeIds: number[] }>;
   respecEvidence?: Poe2RespecEvidence[];

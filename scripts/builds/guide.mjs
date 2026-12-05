@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import {
   GUIDE_SECTIONS,
+  getGuidePath,
   resolveProse,
   validateFacts,
   validateProseDigits,
@@ -14,11 +15,7 @@ import {
 
 export function guideFactsHash(build, facts) {
   const declared = [...facts].sort().map((path) => {
-    let cursor = build;
-    for (const segment of path.split('.')) {
-      cursor = cursor?.[segment];
-    }
-    return [path, cursor];
+    return [path, getGuidePath(build, path)];
   });
   return createHash('sha256')
     .update(JSON.stringify(declared))

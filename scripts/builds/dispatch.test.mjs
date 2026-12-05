@@ -21,6 +21,7 @@ test('game selector routes supported operations without changing the PoE 1 targe
 });
 
 test('unsupported game/operation combinations fail instead of falling back to PoE 1', () => {
+  assert.throws(() => resolveBuildCommand('calibrate', 'poe1'), /not implemented for poe1/);
   assert.throws(() => resolveBuildCommand('calibrate', 'poe2'), /not implemented for poe2/);
   assert.match(resolveBuildCommand('sign', 'poe2'), /poe2\/builds\/sign\.mjs$/);
   assert.match(resolveBuildCommand('publish', 'poe2'), /poe2\/builds\/publish\.mjs$/);

@@ -3,7 +3,6 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contract } from '../pob/oracle.mjs';
-import { evaluatePoe2Gates } from './gates.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -86,21 +85,19 @@ export async function signPoe2Build({
     inputSha256: report.inputSha256, checkpoints: report.checkpoints,
   };
   const expectedOracleSha256 = sha256(Buffer.from(stable(reportFacts)));
-  if (report.status !== 'pass' || report.seedSha256 !== seedSha256 ||
+  if (report.status !== 'measured' || report.seedSha256 !== seedSha256 ||
       report.inputSha256 !== inputSha256 || report.oracleSha256 !== expectedOracleSha256 ||
       !Array.isArray(seed.progression) || !Array.isArray(report.checkpoints) ||
       report.checkpoints.length !== seed.progression.length ||
       report.checkpoints.some((checkpoint, index) => {
         const step = seed.progression[index];
-        if (checkpoint.id !== step?.id || checkpoint.passed !== true ||
-            !Array.isArray(step.gates) || step.gates.length === 0 ||
+        if (checkpoint.id !== step?.id ||
             checkpoint.pobCode !== step.pobCode ||
             !/^[a-f0-9]{64}$/.test(checkpoint.inputSha256 ?? '') ||
             !/^[a-f0-9]{64}$/.test(checkpoint.codeSha256 ?? '')) return true;
-        const evaluated = evaluatePoe2Gates(checkpoint.measurements, step.gates);
-        return !evaluated.passed || stable(evaluated.checks) !== stable(checkpoint.gateChecks);
+        return false;
       })) {
-    throw new Error(`${build}: signing requires a current passing report for every authored checkpoint`);
+    throw new Error(`${build}: signing requires a current measurement report for every authored checkpoint`);
   }
   const binding = { reviewer, evidence: evidenceUrl, seedSha256, oracleSha256: report.oracleSha256, patchHash: patchFacts.patchHash };
   const humanEvidence = {

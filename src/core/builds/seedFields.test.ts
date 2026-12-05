@@ -5,6 +5,8 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { compileSeedFields } from '../../../scripts/builds/seed-fields.mjs';
+// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
+import { measuredCheckpointsFor } from '../../../scripts/builds/pipeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds');
@@ -54,5 +56,17 @@ describe('seed-derived fields', () => {
     );
     const fields = compileSeedFields(seed, 'absolution-guardian.yaml');
     expect(fields.output).not.toHaveProperty('tree');
+  });
+
+  it('keeps legacy level-100 endpoints on their existing band until opted into migration', () => {
+    const seed = parse(
+      readFileSync(resolve(seedsDir, 'meta-storm-burst-repulsion-hierophant.yaml'), 'utf8'),
+    );
+    const fields = compileSeedFields(seed, 'meta-storm-burst-repulsion-hierophant.yaml');
+    const endpoint = fields.output.steps
+      .flatMap((root: { sub: { id: string; band?: string }[] }) => root.sub)
+      .find((step: { id: string; band?: string }) => step.id === 'endgame-minmax');
+    expect(endpoint?.band).toBe('pinnacle');
+    expect(measuredCheckpointsFor(seed).at(-1)?.band).toBe('pinnacle');
   });
 });

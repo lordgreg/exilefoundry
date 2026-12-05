@@ -9,7 +9,7 @@ export interface CatalogueCardModel {
   subtitle?: string;
   summary?: string;
   chips?: BuildChip[];
-  metrics?: { label: string; value: string; compactValue?: string; passed?: boolean }[];
+  metrics?: { label: string; value: string; compactValue?: string }[];
   badge?: ReactNode;
   image?: string;
   draft?: boolean;
@@ -49,7 +49,7 @@ function Metrics({
           <span key={metric.label}>
             {index > 0 && <span aria-hidden="true" className="mr-2 text-zinc-700">·</span>}
             {metric.label}{' '}
-            <span className={metric.passed === false ? 'text-rose-300' : 'text-zinc-200'}>
+            <span className="text-zinc-200">
               {metric.compactValue ?? metric.value}
             </span>
           </span>
@@ -62,7 +62,7 @@ function Metrics({
       {metrics.map((metric) => (
         <div key={metric.label}>
           <dt className="text-[10px] uppercase tracking-wide text-zinc-600">{metric.label}</dt>
-          <dd className={metric.passed === false ? 'text-rose-300' : 'text-zinc-200'}>
+          <dd className="text-zinc-200">
             {metric.value}
           </dd>
         </div>
