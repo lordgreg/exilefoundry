@@ -3,7 +3,7 @@
  *
  * `builds:build` writes these fields; `builds:verify` re-derives them after a
  * mechanics edit so the normal edit → verify → sign order cannot sign or index
- * against stale seed data. PoB-measured fields (gates, tree, PoB, pipeline) stay
+ * against stale seed data. PoB-measured fields (measurements, tree, PoB, pipeline) stay
  * owned by verify.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -86,7 +86,7 @@ const DEFENCE_TAGS = new Set([
 ]);
 
 /**
- * A build's filter is generated from the gear the PoB gates measured, not from
+ * A build's filter is generated from the gear the PoB measurements used, not from
  * the ascendancy default. The seed may still override a slot (D15), but a slot
  * the seed leaves out is derived from the same profiles and budgets the
  * verifier used, so a build can never publish a filter that hides its own gear.
@@ -423,7 +423,7 @@ function describeGems(seed) {
 /**
  * Everything a seed determines that is not measured by PoB. `mechanics` is the
  * exact object the compiler hashes; `output` is the subset verify may refresh on
- * an existing build without touching measured gates/tree/PoB.
+ * an existing build without touching measured data/tree/PoB.
  */
 export function compileSeedFields(seed, file = seed.id) {
   try {

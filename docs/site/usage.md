@@ -9,7 +9,7 @@ The catalogue lists builds compiled from [`src/generated/builds/index.json`](htt
 Opening a build guide presents:
 
 - **Header art** — a generated 16:9 image for each build.
-- **Steps and checkpoints** — three roots (**Leveling**, **Maps**, and **Endgame**) with ordered sub-steps, explicit Labyrinth timings (normal ~33, cruel ~55, merciless ~68, eternal ~75), and compact Metric / Measured / Gate tables. Editorial steps without direct measurements display the nearest preceding measured step with a clear label.
+- **Steps and measurements** — three roots (**Leveling / Campaign**, **Maps**, and **Endgame**) with ordered playable sub-steps, complete passive trees, transition notes, and measured snapshots where available. Editorial steps without direct measurements display the nearest preceding measured step with a clear label.
 - **Passive tree and jewels** — one endgame tree pruned into each leveling step, with required jewels pinned to their sockets (selecting a jewel zooms to and pulses its socket).
 - **Inventory sheet and Eldritch implicits** — gear rendered in game slot positions (weapons, armour, rings, belt, boots, and five flasks) with inline mods, faint slot glyphs behind empty space, and measured Eldritch Ember and Ichor implicits on endgame armour.
 - **Gems, ascendancy, pantheon, and bandits** — gem tooltips explaining what each gem does and whether 20% quality is worthwhile, the full ascendancy graph with lab timing and effect lines, a pantheon wheel, a separate bandit section, and weighted pros and cons.

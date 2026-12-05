@@ -1,5 +1,12 @@
 # Build ratings: five editorial axes
 
+> **Build Generation v3 policy (2026-12-05):** This document's historical
+> references to gates, calibrated floors, checkpoint grades, and GO/FIX/STOP
+> are superseded. Current guides use PoB measurements to inform prioritized
+> improvements, not as performance certification. Editorial ratings remain
+> independent, evidence-backed editorial judgments; they are not derived from
+> measured values. See `PLAN.md` for the binding policy.
+
 > PoB tells us what the build measures. A rating tells a player what the build is
 > like to play.
 

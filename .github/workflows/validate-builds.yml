@@ -76,13 +76,11 @@ jobs:
             git -C .cache/pob apply "$GITHUB_WORKSPACE/scripts/builds/pob/luajit-compat.patch"
           fi
       - run: npm ci
-      - name: Compile seeds, calibrate the gates, prove the seeds, prove the codes load
+      - name: Compile seeds, verify measurements, prove the codes load
         run: |
           npm run builds:patch-facts
           npm run builds:build
-          npm run builds:calibrate:pool
           npm run builds:verify:pool
-          npm run builds:no-flasks:pool
           npm run builds:check:pool
       - name: Committed build data matches the pipeline
         # A report that only exists on the runner is not evidence (D22, P2).

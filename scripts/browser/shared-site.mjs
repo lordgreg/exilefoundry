@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -82,6 +82,7 @@ try {
   const address = await waitForServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
+    await mkdir(path.join(repository, '.cache', 'browser'), { recursive: true });
     for (const viewport of [{ width: 1365, height: 900 }, { width: 375, height: 812 }]) {
       const context = await browser.newContext({ viewport });
       const page = await context.newPage();
@@ -134,20 +135,24 @@ try {
         'PoE 2 catalogue does not use the shared build details route');
       await sparkLink.click();
       await page.waitForURL((url) => url.pathname.endsWith('/build.html') && url.search === '?game=poe2');
-      await page.getByText('Uncalibrated draft · local review only · not in the verified catalogue').waitFor();
+       await page.getByText('Draft · local review only · not in the verified catalogue').waitFor();
       assert.match(await page.title(), /Spark Sorceress/);
 
       const steps = page.getByRole('navigation', { name: 'Guide steps' });
-      await steps.getByRole('button', { name: 'Lv 42', exact: true }).click();
+       await steps.getByRole('button', { name: 'Second trial', exact: true }).click();
       await page.getByRole('heading', { name: 'Gems at level 42', exact: true }).waitFor();
       await steps.getByRole('button', { name: /^Endgame/ }).click();
-      const endgameStep = steps.getByRole('button', { name: 'Lv 90', exact: true });
+       const endgameStep = steps.getByRole('button', { name: 'Level 90 min-max', exact: true });
       await endgameStep.waitFor({ state: 'visible' });
       await endgameStep.click();
       await page.getByRole('heading', { name: 'Gems at level 90', exact: true }).waitFor();
       assert.equal(await endgameStep.getAttribute('aria-current'), 'step');
-      await page.locator('[aria-label^="endgame-level-90 passive tree"]').waitFor();
-      await assertNoOverflow(page, viewport.width);
+       await page.locator('[aria-label^="Level 90 min-max passive tree"]').waitFor();
+       await assertNoOverflow(page, viewport.width);
+       await page.screenshot({
+         path: path.join(repository, '.cache', 'browser', `build-v3-spark-${viewport.width}.png`),
+         fullPage: true,
+       });
 
       await page.getByLabel('Site').getByRole('link', { name: 'Filter', exact: true }).click();
       await page.waitForURL((url) => url.pathname.endsWith('/filter.html') && url.hash === '#game=poe2');

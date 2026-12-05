@@ -89,7 +89,6 @@ interface Poe2StagePanelProps {
     notes?: string;
     placeholder?: boolean;
     pobCode?: string;
-    gates?: readonly { metric: string; category: string; minimum: number }[];
   };
   presentationStep?: NonNullable<Poe2Presentation['steps']>[string];
   transition?: Transition;
@@ -260,15 +259,9 @@ function SkillsPanel({
   );
 }
 
-/**
- * The selected checkpoint's measurements in the same "measured / gate" shape
- * the PoE 1 gate report uses. Targets come only from `gateChecks`, so a draft
- * with no calibrated gates shows the measured values without inventing a pass.
- */
+/** The selected checkpoint's code-bound PoB2 measurements, without thresholds. */
 function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence | undefined }) {
   const measurements = checkpoint?.measurements ?? {};
-  const gateChecks = checkpoint?.gateChecks ?? [];
-  const gateByMetric = new Map(gateChecks.map((gate) => [gate.metric, gate]));
   const entries: { key: string; label: string; value: number }[] =
     measurementDefinitions.flatMap(([key, label]) => {
       const value = measurements[key];
@@ -282,61 +275,41 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
   }
   if (entries.length === 0) {
     return (
-      <CollapsibleSection id="gates" title="Gate report" storageKey="poe2-build-gate-open">
+      <CollapsibleSection id="measurements" title="Measurements" storageKey="poe2-build-measurements-open">
         <p className="mt-3 text-xs text-zinc-500">No measured values are recorded for this checkpoint yet.</p>
       </CollapsibleSection>
     );
   }
-  const failures = gateChecks.filter((gate) => !gate.passed).length;
-  const gateState = gateChecks.length === 0 ? 'not-evaluated' : failures === 0 ? 'pass' : 'fail';
   return (
     <CollapsibleSection
-      id="gates"
-      title="Gate report"
-      storageKey="poe2-build-gate-open"
+      id="measurements"
+      title="Measurements"
+      storageKey="poe2-build-measurements-open"
       summary={
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-zinc-500">
-          <span className={gateState === 'pass'
-            ? 'rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 uppercase tracking-wide text-emerald-300'
-            : gateState === 'fail'
-              ? 'rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 uppercase tracking-wide text-rose-300'
-              : 'rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-wide text-amber-300'}>
-            {gateState === 'pass' ? 'pass' : gateState === 'fail' ? 'fail' : 'not evaluated'}
-          </span>
           <span>Hit DPS <span className="text-zinc-200">{measurements.hitDps === undefined ? '—' : formatMetric('hitDps', measurements.hitDps)}</span></span>
           <span>Life <span className="text-zinc-200">{measurements.life === undefined ? '—' : formatMetric('life', measurements.life)}</span></span>
         </span>
       }
     >
-      <div data-testid="poe2-measured-values" data-gate-state={gateState}>
+      <div data-testid="poe2-measured-values">
       <p className="mt-1 text-xs text-zinc-500">
-        From the selected checkpoint&apos;s validated report; not authored.
+        From the selected checkpoint&apos;s PoB2 report; these values describe this configuration, not a required target.
       </p>
-      {gateState === 'not-evaluated' && (
-        <p role="status" className="mt-2 rounded border border-amber-700/40 bg-amber-900/20 p-2 text-[11px] leading-snug text-amber-200">
-          Gate evaluation: not recorded for this checkpoint. These values are measured, but a
-          draft or uncalibrated checkpoint is not gate-evaluated — this is not a gate failure.
-        </p>
-      )}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
             <tr className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">
               <th className="py-1.5 pr-3 font-normal">Metric</th>
               <th className="py-1.5 pr-3 font-normal">Measured</th>
-              <th className="py-1.5 font-normal">Gate</th>
             </tr>
           </thead>
           <tbody>
             {entries.map(({ key, label, value }) => {
-              const gate = gateByMetric.get(key);
               return (
                 <tr key={key} className="border-t border-ink-800/80" data-metric={key}>
                   <td className="py-1 pr-3 text-zinc-500">{label}</td>
                   <td className="py-1 pr-3 text-zinc-200">{formatMetric(key, value)}</td>
-                  <td className={gate && !gate.passed ? 'py-1 text-rose-300' : 'py-1 text-zinc-500'}>
-                    {gate ? `>= ${formatMetric(key, gate.minimum)}` : '—'}
-                  </td>
                 </tr>
               );
             })}
@@ -622,12 +595,20 @@ function ThisStep({
       )}
       {changes.length > 0 && (
         <div className="mt-3">
-          <h4 className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">What changes</h4>
+          <h4 className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Step changes</h4>
           <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-400">
             {changes.map((change) => <li key={change}>{change}</li>)}
           </ul>
         </div>
       )}
+      {presentationStep?.nextActions?.length ? (
+        <div className="mt-3 rounded border border-ink-700 bg-ink-900/40 px-3 py-2">
+          <h4 className="text-[10px] uppercase tracking-[0.16em] text-gold-200">What to work on next</h4>
+          <ol className="mt-1 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-zinc-300">
+            {presentationStep.nextActions.map((action) => <li key={action}>{action}</li>)}
+          </ol>
+        </div>
+      ) : null}
       {presentationStep?.trial && (
         <p className="mt-2 rounded border border-ink-700 bg-ink-900/40 px-2 py-1.5 text-[11px] leading-relaxed text-zinc-400">
           <span className="font-medium text-zinc-300">Ascension trial:</span> {presentationStep.trial}

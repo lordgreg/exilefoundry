@@ -25,7 +25,7 @@ import StepPlanPanel from './StepPlanPanel.tsx';
 import FeedbackPanel from './FeedbackPanel.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import BuildChangelog from './build/BuildChangelog.tsx';
-import GateReport from './build/GateReport.tsx';
+import MeasurementsReport from './build/MeasurementsReport.tsx';
 import PobCode from './build/PobCode.tsx';
 import StepPicker from './build/StepPicker.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
@@ -35,6 +35,10 @@ import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 import { PageHeading } from './PageHeading.tsx';
+
+export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
+  return `${build.class} / ${build.mainSkill}`;
+}
 import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
 import { pageGame } from './siteHeaderNavigation.ts';
 
@@ -161,12 +165,12 @@ function Poe1BuildPage() {
   /**
    * Which earlier checkpoint the displayed tree is compared against. Held in
    * memory only: a comparison is a reading aid, not part of the guide URL, and
-   * the `context` makes a choice from another build or gate fall back to the
+    * the `context` makes a choice from another build or measurement fall back to the
    * nearest earlier checkpoint instead of comparing the wrong trees.
    */
   const [comparisonChoice, setComparisonChoice] = useState<{
     context: string;
-    gateKey: string;
+    measurementKey: string;
   } | null>(null);
   const [activeSection, setActiveSection] = useState<string>('introduction');
 
@@ -227,9 +231,9 @@ function Poe1BuildPage() {
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
   const current = currentStep(roots, step);
-  const measuredStep = build.gates?.[step] ? current : measuredFallback(roots, step);
-  const gateKey = measuredStep?.gateKey ?? step;
-  const gate = build.gates?.[gateKey];
+  const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
+  const measurementKey = measuredStep?.measurementKey ?? step;
+  const measurement = build.measurements?.[measurementKey];
   const pipeline = build.pipeline;
   const catalogueEntry = getBuildEntry(build.id);
   const red = catalogueEntry ? catalogueStep(catalogueEntry, 'maps-red') : undefined;
@@ -237,12 +241,12 @@ function Poe1BuildPage() {
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
-  const comparisonContext = `${build.id}:${gateKey}`;
-  const comparisonOptions = checkpointTreeOptions(flatSteps, gateKey, build.gates);
+  const comparisonContext = `${build.id}:${measurementKey}`;
+  const comparisonOptions = checkpointTreeOptions(flatSteps, measurementKey, build.measurements);
   const comparisonTree = resolveCheckpointTree(
     comparisonOptions,
     comparisonChoice?.context === comparisonContext
-      ? comparisonChoice.gateKey
+      ? comparisonChoice.measurementKey
       : null,
   );
   const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
@@ -252,14 +256,14 @@ function Poe1BuildPage() {
     { label: 'Endgame · Strict', href: `#mode=build&build=${build.id}&phase=endgame&strictness=strict` },
     { label: 'Bossing · Uber', href: `#mode=build&build=${build.id}&phase=endgame&strictness=uber` },
   ];
-  const showFlasks = gate?.flasks ?? build.flasks?.[flaskStep(current, step)];
+  const showFlasks = measurement?.flasks ?? build.flasks?.[flaskStep(current, step)];
   const showGemQuality =
     build.gemQualityFrom === 'leveling' ||
-    Boolean(gate?.gems?.some((group) => group.gems.some((gem) => (gem.quality ?? 0) > 0)));
+    Boolean(measurement?.gems?.some((group) => group.gems.some((gem) => (gem.quality ?? 0) > 0)));
   const leveling = build.leveling
     ? levelingPlan(
         build.leveling,
-        Object.entries(build.gates ?? {}).map(([id, entry]) => ({ id, level: entry.level })),
+        Object.entries(build.measurements ?? {}).map(([id, entry]) => ({ id, level: entry.level })),
         (gem) => build.gemInfo?.[gem]?.requiredLevel,
       ).find((entry) => entry.id === step)
     : undefined;
@@ -291,19 +295,19 @@ function Poe1BuildPage() {
                   </figcaption>
                 </figure>
                 <PageHeading
-                  eyebrow={`${build.class} / {build.mainSkill}`}
+                  eyebrow={buildHeaderEyebrow(build)}
                   title={build.name}
                 />
                 {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
                 {(red || pinnacle) && (
                   <p className="mt-2 text-[11px] text-zinc-500">
                     red maps{' '}
-                    <span className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {red ? `${dps(red.dps)} DPS` : 'not measured'}
                     </span>
                     <span className="mx-1.5 text-zinc-700">·</span>
                     pinnacle{' '}
-                    <span className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
                     </span>
                   </p>
@@ -320,9 +324,8 @@ function Poe1BuildPage() {
             ) : (
               build.status !== 'verified' && (
                 <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-                  This build does not pass its gates yet, so it is not published as a
-                  guide. The numbers below are what Path of Building measured; the
-                  failures are named rather than hidden.
+                  This guide is still a draft and is not in the catalogue. Its measurements
+                  are shown for local review.
                 </p>
               )
             )}
@@ -341,7 +344,7 @@ function Poe1BuildPage() {
                 </h2>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
                   Pick a root step, then a sub-step. Everything below follows that choice:
-                  tree, gems, gear and the numbers the gate measured.
+                  tree, gems, gear and the numbers measured for that setup.
                 </p>
               </div>
 
@@ -365,22 +368,22 @@ function Poe1BuildPage() {
                 </section>
               )}
 
-              {gate && (
-                <GateReport
-                  gate={gate}
+              {measurement && (
+                <MeasurementsReport
+                  measurement={measurement}
                   pipeline={pipeline}
                   current={current}
                   measuredStep={measuredStep}
                 />
               )}
 
-              {gate?.tree && (
+              {measurement?.tree && (
                 <section aria-labelledby="tree">
                   <h3
                     id="tree"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Passive Tree at level {gate.level}
+                    Passive Tree at level {measurement.level}
                   </h3>
                   {comparisonOptions.length > 0 && comparisonTree && (
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
@@ -392,67 +395,67 @@ function Poe1BuildPage() {
                       </label>
                       <select
                         id="tree-comparison"
-                        value={comparisonTree.gateKey}
+                        value={comparisonTree.measurementKey}
                         onChange={(event) =>
                           setComparisonChoice({
                             context: comparisonContext,
-                            gateKey: event.target.value,
+                            measurementKey: event.target.value,
                           })
                         }
                         className="rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-200 focus:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                       >
                         {comparisonOptions.map((option) => (
-                          <option key={option.gateKey} value={option.gateKey}>
+                          <option key={option.measurementKey} value={option.measurementKey}>
                             {option.label}
                           </option>
                         ))}
                       </select>
-                      <span className="text-zinc-400">earlier passing checkpoint</span>
+                      <span className="text-zinc-400">earlier measured step</span>
                     </div>
                   )}
                   <div className="mt-3">
                     <TreeThumbnail
-                      tree={gate.tree}
-                      previousTree={gate.pass ? comparisonTree?.tree : undefined}
+                      tree={measurement.tree}
+                      previousTree={comparisonTree?.tree}
                       label={measuredStep ? stepRangeLabel(measuredStep) : step}
-                      route={build.tree?.route?.[gateKey]}
+                      route={build.tree?.route?.[measurementKey]}
                     />
                   </div>
                 </section>
               )}
 
-              {gate?.gear && (
+              {measurement?.gear && (
                 <section aria-labelledby="gear">
                   <h3
                     id="gear"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Gear at level {gate.level}
+                    Gear at level {measurement.level}
                   </h3>
                   <p className="mt-1 text-[11px] text-zinc-600">
-                    Budget gear, not hand-picked items: the gate was measured on exactly
+                    Budget gear, not hand-picked items: this snapshot was measured on exactly
                     these. Colours follow item rarity — blue magic, yellow rare. Hover a
                     slot for its mods; the five flasks and any socketed jewels are part
                     of the same sheet, and endgame armour shows its Eldritch implicits.
                   </p>
                   <div className="mt-3">
                     <InventoryPanel
-                      gear={gate.gear}
+                      gear={measurement.gear}
                       flasks={showFlasks ?? []}
                       uniques={[...build.uniques.core, ...build.uniques.optional]}
-                      checkpointBand={gateKey === 'pinnacle' ? 'pinnacle' : undefined}
+                      checkpointBand={measurementKey === 'pinnacle' ? 'pinnacle' : undefined}
                     />
                   </div>
                 </section>
               )}
 
-              {gate?.gems && (
+              {measurement?.gems && (
                 <section aria-labelledby="gems">
                   <h3
                     id="gems"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Gems at level {gate.level}
+                    Gems at level {measurement.level}
                   </h3>
                   {!showGemQuality && (
                     <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
@@ -469,7 +472,7 @@ function Poe1BuildPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {gate.gems.map((group) => (
+                        {measurement.gems.map((group) => (
                           <tr key={group.slot} className="border-t border-ink-700 align-top">
                             <td className="py-2 pr-4 whitespace-nowrap text-zinc-400">{group.slot}</td>
                             <td className="py-2">
@@ -616,7 +619,7 @@ function Poe1BuildPage() {
                   )}
                   {current && !current.measured && current.reason && (
                     <p className="mt-2 rounded border border-amber-500/30 bg-amber-500/[0.06] px-2 py-1.5 text-[11px] leading-relaxed text-amber-200">
-                      Not measured: {current.reason} The gate numbers above are the last
+                      Not measured: {current.reason} The measurement above is the last
                       measured step&apos;s.
                     </p>
                   )}

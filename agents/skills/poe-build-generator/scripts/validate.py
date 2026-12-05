@@ -19,9 +19,8 @@ Checks the blueprint, not the calculator:
                            drop, trade, ssf, siosa, divine-font)
     gear_tagged            every gear item is Mandatory, Recommended, Optional or Luxury
     mandatory_affordable   no Mandatory item is above the chosen economy tier
-    passive_budget         the measured passive count fits the step budget
     attributes_met         the measured Str/Dex/Int meet the step's requirements
-    resists                the measured resists meet every hard resist gate
+    resists                measured resistances are reported for guidance
     ascendancy_progression the claimed ascendancy points fit the labs completed
     links                  the main skill's link count fits the equipped items
     unresolved_ids         PoB resolved every item, gem and passive node
@@ -207,26 +206,7 @@ def validate_blueprint(build, step_id, metrics, gate_defs):
                                    "Mandatory gear fits the economy tier",
                                    expected=f"<= T{economy}", actual=above))
 
-    # 8. Passive budget from the measured run.
-    budget = step.get("passive_budget")
-    if not isinstance(budget, (int, float)):
-        budget = build.get("passive_budget")
-    if not isinstance(metrics, dict):
-        checks.append(check("passive_budget", "UNMEASURED",
-                            "the passive count fits the step budget",
-                            expected=budget, actual="no PoB metrics"))
-    elif not isinstance(budget, (int, float)):
-        checks.append(check("passive_budget", "UNMEASURED",
-                            "the passive count fits the step budget",
-                            expected="passive_budget", actual=metrics.get("passiveCount")))
-    else:
-        count = metrics.get("passiveCount")
-        checks.append(measured("passive_budget", isinstance(count, (int, float))
-                               and count <= budget,
-                               "the passive count fits the step budget",
-                               expected=f"<= {budget}", actual=count))
-
-    # 9. Attribute requirements.
+    # 8. Attribute requirements.
     requirements = step.get("attribute_requirements")
     if not isinstance(requirements, dict) or not requirements:
         checks.append(check("attributes_met", "UNMEASURED",
@@ -245,33 +225,7 @@ def validate_blueprint(build, step_id, metrics, gate_defs):
                                "the measured attributes meet the requirements",
                                expected=requirements, actual=short))
 
-    # 10. Hard resist gates.
-    resist_gates = [gate for gate in gate_defs
-                    if str(gate.get("category", "")).strip().lower() == "resists"
-                    and str(gate.get("kind", "")).strip().lower() == "hard"]
-    if not resist_gates:
-        checks.append(check("resists", "UNMEASURED", "the measured resists meet hard gates",
-                            expected="hard resist gates", actual="none defined"))
-    elif not isinstance(metrics, dict):
-        checks.append(check("resists", "UNMEASURED", "the measured resists meet hard gates",
-                            expected="PoB metrics", actual=None))
-    else:
-        short = {}
-        for gate in resist_gates:
-            metric = str(gate.get("metric") or gate.get("id"))
-            threshold = gate.get("threshold")
-            value = metrics.get(metric)
-            if not isinstance(value, (int, float)) or not isinstance(threshold, (int, float)):
-                short[str(gate.get("id"))] = {"required": threshold, "actual": value}
-            elif value < threshold:
-                short[str(gate.get("id"))] = {"required": threshold, "actual": value}
-        checks.append(measured("resists", not short,
-                               "the measured resists meet hard gates",
-                               expected={gate.get("id"): gate.get("threshold")
-                                         for gate in resist_gates},
-                               actual=short))
-
-    # 11. Ascendancy progression.
+    # 9. Ascendancy progression.
     labs = step.get("labs_completed")
     points = step.get("ascendancy_points")
     if not isinstance(labs, (int, float)) or not isinstance(points, (int, float)):
@@ -285,7 +239,7 @@ def validate_blueprint(build, step_id, metrics, gate_defs):
                                "ascendancy points fit the labs completed",
                                expected=f"<= {available}", actual=points))
 
-    # 12. Link requirement against the equipped items.
+    # 10. Link requirement against the equipped items.
     required_links = main.get("links")
     if not isinstance(required_links, (int, float)) or not items:
         checks.append(check("links", "UNMEASURED",
@@ -305,7 +259,7 @@ def validate_blueprint(build, step_id, metrics, gate_defs):
                                    "the main skill's links fit the equipped items",
                                    expected=required_links, actual=best))
 
-    # 13. PoB resolved everything it was given.
+    # 11. PoB resolved everything it was given.
     if not isinstance(metrics, dict):
         checks.append(check("unresolved_ids", "UNMEASURED",
                             "PoB resolved every item, gem and node", expected=[], actual=None))

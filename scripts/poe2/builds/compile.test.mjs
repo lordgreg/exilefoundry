@@ -44,6 +44,7 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     await mkdir(verificationDir);
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
     seed.lifecycle = 'draft';
+    seed.presentation = { ascendancyOrder: ['12', '13'] };
     const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
     await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
     const { createHash } = await import('node:crypto');
@@ -68,6 +69,17 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     assert.equal(first.artifacts[0].evidence.status, 'draft');
     assert.deepEqual(first.artifacts[0].evidence.checkpoints, []);
     assert.equal('oracleSha256' in first.artifacts[0].evidence, false);
+    assert.deepEqual(first.artifacts[0].ascendancyAllocation, {
+      version: 1,
+      ascendancy: seed.ascendancy,
+      orderedNodeIds: ['12', '13'],
+      checkpoints: [{
+        id: 'campaign',
+        pointCount: 0,
+        allocatedNodeIds: [],
+        awardAvailability: 'unknown',
+      }],
+    });
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -205,7 +217,7 @@ test('repeated compilation over the same inputs is byte-identical', async () => 
   }
 });
 
-test('draft mode ignores stale complete reports, while production still verifies and rejects gate-free seeds', async () => {
+test('draft mode ignores stale complete reports, while production requires complete allocation expectations', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
   try {
     const seedsDir = join(temp, 'seeds');
@@ -237,7 +249,7 @@ test('draft mode ignores stale complete reports, while production still verifies
     await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
     await assert.rejects(() => compilePoe2Seeds({
       seedsDir, inputsDir, verificationDir, outputDir,
-    }), /publication requires authored gates and allocation expectations/);
+    }), /measurement requires complete allocation expectations/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -296,7 +308,6 @@ test('draft and production seeds coexist without draft verification processing p
     const draft = await readJson('src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
     const production = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
     production.progression.forEach((step) => {
-      step.gates = [{ metric: 'life', minimum: 1 }];
       step.expectedNodeIds = [];
       step.expectedWeaponSetAssignments = [];
       step.pobCode = 'placeholder';
@@ -352,12 +363,12 @@ test('compiler eligibility binds the report to the current raw verification-inpu
     seedSha256: seedHash, oracleSha256: '', patchHash: patchFacts.patchHash,
   };
   const checkpoint = {
-    id: 'step', passed: true, allocatedNodeIds: [], weaponSetAssignments: [],
-    measurements: {}, gateChecks: [{}], pobCode: 'Y29kZQ==',
+    id: 'step', allocatedNodeIds: [], weaponSetAssignments: [],
+    measurements: {}, pobCode: 'Y29kZQ==',
     inputSha256: 'a'.repeat(64), codeSha256: 'b'.repeat(64),
   };
   const report = {
-    status: 'pass', gameVersion: contract.approval.gameVersion, pobCommit: contract.commit,
+    status: 'measured', gameVersion: contract.approval.gameVersion, pobCommit: contract.commit,
     patchHash: patchFacts.patchHash, seedSha256: seedHash, inputSha256: inputHash,
     checkpoints: [checkpoint], review: evidence,
     ratings: ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].map((axis) => ({

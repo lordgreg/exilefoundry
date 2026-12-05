@@ -12,7 +12,7 @@ const hash = (value) => createHash('sha256').update(value).digest('hex');
 const json = (value) => `${JSON.stringify(value)}\n`;
 const factsPath = resolve('src/generated/poe2/builds/patch-facts.json');
 
-async function fixture({ status = 'pass', gates = [{ metric: 'life', category: 'survivability', minimum: 400 }] } = {}) {
+async function fixture({ status = 'measured' } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'poe2-check-'));
   const dirs = Object.fromEntries(await Promise.all(['seeds', 'inputs', 'reports'].map(async (name) => {
     const path = join(root, name);
@@ -24,7 +24,6 @@ async function fixture({ status = 'pass', gates = [{ metric: 'life', category: '
   const seed = { id: 'fixture', class: 'Warrior', ascendancy: null, progression: [{
     id: 'start', pobCode: code, expectedNodeIds: [1],
     expectedWeaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
-    gates,
   }] };
   const seedBytes = Buffer.from(json(seed));
   const metrics = { life: 500, hitDps: 100 };
@@ -45,10 +44,6 @@ async function fixture({ status = 'pass', gates = [{ metric: 'life', category: '
     id: 'start', pobCode: code, codeSha256: hash(code), inputSha256: codeResult.inputSha256,
     allocatedNodeIds: [1], weaponSetAssignments: codeResult.weaponSetAssignments, measurements: metrics,
     pointAccounting: createPointAccounting(codeResult),
-    ...(status === 'pass' ? {
-      passed: true,
-      gateChecks: [{ metric: 'life', category: 'survivability', minimum: 400, actual: 500, passed: true }],
-    } : status === 'draft' ? { passed: false, draftMeasured: true, gateChecks: [] } : {}),
   };
   const inputBytes = Buffer.from(json({
     checkpoints: [{ id: 'start', pobCode: code }], metadata: 'unchanged',
@@ -87,22 +82,23 @@ test('PoE 2 check round-trips each report checkpoint without writing artifacts',
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 
-test('PoE 2 check permits consistent uncalibrated measurements without promoting them', async () => {
-  const data = await fixture({ status: 'uncalibrated', gates: [] });
+test('PoE 2 check accepts measurements without performance verdict fields', async () => {
+  const data = await fixture();
   try {
     assert.deepEqual(await run(data), { checked: 1 });
-    assert.equal(data.report.status, 'uncalibrated');
+    assert.equal(data.report.status, 'measured');
     assert.equal(data.report.checkpoints[0].passed, undefined);
+    assert.equal(data.report.checkpoints[0].gateChecks, undefined);
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 
-test('PoE 2 check permits draft-only measurements without gates or promotion', async () => {
-  const data = await fixture({ status: 'draft', gates: [] });
+test('PoE 2 check permits draft-only measurements without promotion', async () => {
+  const data = await fixture({ status: 'draft' });
   try {
     assert.deepEqual(await run(data), { checked: 1 });
     assert.equal(data.report.status, 'draft');
-    assert.equal(data.report.checkpoints[0].passed, false);
-    assert.equal(data.report.checkpoints[0].draftMeasured, true);
+    assert.equal(data.report.checkpoints[0].passed, undefined);
+    assert.equal(data.report.checkpoints[0].gateChecks, undefined);
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 

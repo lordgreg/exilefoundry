@@ -111,18 +111,6 @@
           "description": { "type": "string", "minLength": 1 },
           "phase": { "type": "string", "minLength": 1 },
           "state": { "$ref": "#/$defs/progressionState" },
-          "gates": {
-            "type": "array",
-            "items": {
-              "type": "object", "additionalProperties": false,
-              "required": ["metric", "category", "minimum"],
-              "properties": {
-                "metric": { "type": "string", "enum": ["life", "energyShield", "ehp", "physicalMaxHit", "fireResist", "coldResist", "lightningResist", "chaosResist", "strength", "dexterity", "intelligence", "hitDps", "minionHitDps", "spirit", "unreservedSpirit", "manaCost", "manaUnreserved", "speed"] },
-                "category": { "type": "string", "enum": ["survivability", "resistance", "attributes", "damage", "resource"] },
-                "minimum": { "type": "number" }
-              }
-            }
-          },
           "expectedNodeIds": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true },
           "expectedGemNames": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
           "expectedEquipmentNames": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
@@ -200,18 +188,6 @@
           "not": { "required": ["transitions"] },
           "properties": { "progression": { "type": "array", "maxItems": 1 } }
         }
-      },
-      {
-        "if": {
-          "required": ["scope"],
-          "properties": {
-            "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame"] }
-          }
-        },
-        "then": {
-          "required": ["transitions"],
-          "properties": { "transitions": { "type": "array", "minItems": 1 } }
-        }
       }
     ]
   },
@@ -249,6 +225,7 @@
         "goal": { "type": "string", "minLength": 1 },
         "trial": { "type": "string", "minLength": 1 },
         "changes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "nextActions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "gearPriorities": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },

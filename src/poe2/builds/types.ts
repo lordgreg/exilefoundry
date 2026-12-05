@@ -89,7 +89,6 @@ export type Poe2ProgressionStep = {
   phase?: string;
   /** Complete normalized-comparable state; required when transitions are authored. */
   state?: Poe2ProgressionState;
-  gates?: Array<{ metric: string; category: string; minimum: number }>;
   expectedNodeIds?: number[];
   expectedGemNames?: string[];
   expectedEquipmentNames?: string[];

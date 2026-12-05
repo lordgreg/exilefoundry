@@ -4,7 +4,7 @@
  * `runOracle` used to spawn LuaJIT per measurement: ~1.9 s per call of which
  * ~1.6 s is HeadlessWrapper booting. This keeps one process alive per Node
  * process and sends it one request line per measurement, so a seed pays the
- * boot once instead of once per checkpoint (and once per repair trial).
+ * boot once instead of once per checkpoint.
  *
  * Requests are serialised here, not batched: a caller that wants two answers
  * gets them in the order it asked, which is what keeps a seed's evaluation

@@ -32,7 +32,6 @@ test('sign writes deterministic sidecar bound to current seed, input, report and
     await Promise.all([seedsDir, inputsDir, reportsDir].map((path) => mkdir(path)));
     const seed = JSON.parse(await readFile(resolve(ROOT, 'scripts/poe2/builds/fixtures/valid-campaign.json'), 'utf8'));
     for (const step of seed.progression) {
-      step.gates = [{ metric: 'life', minimum: 1, category: 'survivability' }];
       step.pobCode = 'code';
     }
     const seedBytes = Buffer.from(json(seed));
@@ -42,12 +41,11 @@ test('sign writes deterministic sidecar bound to current seed, input, report and
     const patchFactsPath = join(temp, 'patch-facts.json');
     await writeFile(patchFactsPath, await readFile(resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json')));
     const report = {
-      status: 'pass', seedSha256: hash(seedBytes), gameVersion: contract.approval.gameVersion,
+      status: 'measured', seedSha256: hash(seedBytes), gameVersion: contract.approval.gameVersion,
       pobCommit: contract.commit, patchHash: JSON.parse(await readFile(patchFactsPath)).patchHash,
       inputSha256: hash(inputBytes),
       checkpoints: seed.progression.map(({ id, pobCode }) => ({
-        id, passed: true, pobCode, measurements: { life: 2 },
-        gateChecks: [{ metric: 'life', category: 'survivability', minimum: 1, actual: 2, passed: true }],
+        id, pobCode, measurements: { life: 2 },
         inputSha256: 'a'.repeat(64), codeSha256: 'b'.repeat(64),
       })),
     };

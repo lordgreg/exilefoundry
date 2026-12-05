@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { StepViewStep } from '../core/builds/stepView.ts';
-import type { GateResult, TreeView } from '../core/builds/types.ts';
+import type { CheckpointMeasurement, TreeView } from '../core/builds/types.ts';
 import {
   checkpointTreeLabel,
   checkpointTreeOptions,
@@ -16,9 +16,8 @@ function tree(...ids: number[]): TreeView {
   };
 }
 
-function gate(level: number, options: { pass?: boolean; tree?: TreeView } = {}): GateResult {
+function measurement(level: number, options: { tree?: TreeView } = {}): CheckpointMeasurement {
   return {
-    pass: options.pass ?? true,
     level,
     budget: 'test',
     metrics: {
@@ -34,7 +33,6 @@ function gate(level: number, options: { pass?: boolean; tree?: TreeView } = {}):
       resists: [0, 0, 0],
     },
     ...(options.tree ? { tree: options.tree } : {}),
-    failures: [],
   };
 }
 
@@ -50,7 +48,7 @@ function step(
     level,
     from,
     measured,
-    ...(measured ? { gateKey: id } : {}),
+    ...(measured ? { measurementKey: id } : {}),
   };
 }
 
@@ -73,14 +71,14 @@ describe('treeProgression', () => {
 });
 
 describe('checkpointTreeOptions', () => {
-  it('offers every earlier passing checkpoint, nearest first, and keeps a nonadjacent choice', () => {
+  it('offers every earlier measured checkpoint, nearest first, and keeps a nonadjacent choice', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13), step('c', 38, 29)];
-    const gates = { a: gate(12, { tree: tree(1) }), b: gate(28, { tree: tree(1, 2) }), c: gate(38, { tree: tree(1, 2, 3) }) };
+    const gates = { a: measurement(12, { tree: tree(1) }), b: measurement(28, { tree: tree(1, 2) }), c: measurement(38, { tree: tree(1, 2, 3) }) };
 
     const options = checkpointTreeOptions(steps, 'c', gates);
 
-    expect(options.map((option) => option.gateKey)).toEqual(['b', 'a']);
-    expect(resolveCheckpointTree(options, 'a')).toMatchObject({ gateKey: 'a', tree: tree(1) });
+    expect(options.map((option) => option.measurementKey)).toEqual(['b', 'a']);
+    expect(resolveCheckpointTree(options, 'a')).toMatchObject({ measurementKey: 'a', tree: tree(1) });
   });
 
   it('keeps reading order across roots, nearest first', () => {
@@ -91,15 +89,15 @@ describe('checkpointTreeOptions', () => {
       { ...step('pinnacle', 96, 91), root: 'endgame' },
     ];
     const gates = {
-      'leveling-68': gate(68, { tree: tree(1) }),
-      'maps-white': gate(80, { tree: tree(1, 2) }),
-      'maps-red': gate(90, { tree: tree(1, 2, 3) }),
-      pinnacle: gate(96, { tree: tree(1, 2, 3, 4) }),
+      'leveling-68': measurement(68, { tree: tree(1) }),
+      'maps-white': measurement(80, { tree: tree(1, 2) }),
+      'maps-red': measurement(90, { tree: tree(1, 2, 3) }),
+      pinnacle: measurement(96, { tree: tree(1, 2, 3, 4) }),
     };
 
     const options = checkpointTreeOptions(steps, 'pinnacle', gates);
 
-    expect(options.map((option) => option.gateKey)).toEqual([
+    expect(options.map((option) => option.measurementKey)).toEqual([
       'maps-red',
       'maps-white',
       'leveling-68',
@@ -113,69 +111,68 @@ describe('checkpointTreeOptions', () => {
 
   it('defaults to the nearest earlier checkpoint when nothing is selected or the choice is stale', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13), step('c', 38, 29)];
-    const gates = { a: gate(12, { tree: tree(1) }), b: gate(28, { tree: tree(1, 2) }), c: gate(38, { tree: tree(1, 2, 3) }) };
+    const gates = { a: measurement(12, { tree: tree(1) }), b: measurement(28, { tree: tree(1, 2) }), c: measurement(38, { tree: tree(1, 2, 3) }) };
     const options = checkpointTreeOptions(steps, 'c', gates);
 
-    expect(resolveCheckpointTree(options, null)).toMatchObject({ gateKey: 'b' });
-    expect(resolveCheckpointTree(options, 'gone')).toMatchObject({ gateKey: 'b' });
+    expect(resolveCheckpointTree(options, null)).toMatchObject({ measurementKey: 'b' });
+    expect(resolveCheckpointTree(options, 'gone')).toMatchObject({ measurementKey: 'b' });
   });
 
-  it('offers no comparison when the displayed gate is failed, missing, tree-less or unknown', () => {
+  it('offers no comparison when the displayed measurement is missing, tree-less or unknown', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13)];
 
-    expect(checkpointTreeOptions(steps, 'b', { a: gate(12, { tree: tree(1) }), b: gate(28, { pass: false }) })).toEqual([]);
-    expect(checkpointTreeOptions(steps, 'b', { a: gate(12, { tree: tree(1) }) })).toEqual([]);
-    expect(checkpointTreeOptions(steps, 'b', { a: gate(12, { tree: tree(1) }), b: gate(28) })).toEqual([]);
-    expect(checkpointTreeOptions(steps, 'nope', { a: gate(12, { tree: tree(1) }) })).toEqual([]);
+    expect(checkpointTreeOptions(steps, 'b', { a: measurement(12, { tree: tree(1) }) })).toEqual([]);
+    expect(checkpointTreeOptions(steps, 'b', { a: measurement(12, { tree: tree(1) }), b: measurement(28) })).toEqual([]);
+    expect(checkpointTreeOptions(steps, 'nope', { a: measurement(12, { tree: tree(1) }) })).toEqual([]);
   });
 
-  it('offers no comparison when the displayed gate is present but not a build step', () => {
+  it('offers no comparison when the displayed measurement is present but not a build step', () => {
     const steps = [step('a', 12, 1)];
     const gates = {
-      a: gate(12, { tree: tree(1) }),
-      orphan: gate(28, { tree: tree(1, 2) }),
+      a: measurement(12, { tree: tree(1) }),
+      orphan: measurement(28, { tree: tree(1, 2) }),
     };
 
     expect(checkpointTreeOptions(steps, 'orphan', gates)).toEqual([]);
   });
 
-  it('skips failed and tree-less earlier checkpoints instead of showing an empty comparison', () => {
+  it('skips tree-less earlier measurements instead of showing an empty comparison', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13), step('c', 38, 29), step('d', 68, 39)];
     const gates = {
-      a: gate(12, { pass: false, tree: tree(1) }),
-      b: gate(28, { tree: tree(1) }),
-      c: gate(38),
-      d: gate(68, { tree: tree(1, 2) }),
+      a: measurement(12, { tree: tree(1) }),
+      b: measurement(28, { tree: tree(1) }),
+      c: measurement(38),
+      d: measurement(68, { tree: tree(1, 2) }),
     };
 
-    expect(checkpointTreeOptions(steps, 'd', gates).map((option) => option.gateKey)).toEqual(['b']);
+    expect(checkpointTreeOptions(steps, 'd', gates).map((option) => option.measurementKey)).toEqual(['b', 'a']);
   });
 
   it('anchors on the displayed measured checkpoint so an editorial fallback cannot compare a gate to itself', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13), step('editorial', 38, 29, false)];
-    const gates = { a: gate(12, { tree: tree(1) }), b: gate(28, { tree: tree(1, 2) }) };
+    const gates = { a: measurement(12, { tree: tree(1) }), b: measurement(28, { tree: tree(1, 2) }) };
 
     // The editorial step fell back to b, so b is the current tree and must not
     // be offered as its own comparison; only a remains earlier.
-    expect(checkpointTreeOptions(steps, 'b', gates).map((option) => option.gateKey)).toEqual(['a']);
+    expect(checkpointTreeOptions(steps, 'b', gates).map((option) => option.measurementKey)).toEqual(['a']);
     // A fallback to the first measured checkpoint has nothing earlier at all.
     expect(checkpointTreeOptions([step('editorial', 28, 1, false), step('a', 12, 1)], 'a', gates)).toEqual([]);
   });
 
-  it('deduplicates steps that share a gate key', () => {
+  it('deduplicates steps that share a measurement key', () => {
     const steps = [
       step('a', 12, 1),
-      { ...step('alias', 20, 13), gateKey: 'a' },
+      { ...step('alias', 20, 13), measurementKey: 'a' },
       step('c', 38, 29),
     ];
-    const gates = { a: gate(12, { tree: tree(1) }), c: gate(38, { tree: tree(1, 2) }) };
+    const gates = { a: measurement(12, { tree: tree(1) }), c: measurement(38, { tree: tree(1, 2) }) };
 
-    expect(checkpointTreeOptions(steps, 'c', gates).map((option) => option.gateKey)).toEqual(['a']);
+    expect(checkpointTreeOptions(steps, 'c', gates).map((option) => option.measurementKey)).toEqual(['a']);
   });
 });
 
 describe('checkpointTreeLabel', () => {
-  it('uses the authored root and the gate level, not an inferred step level', () => {
+  it('uses the authored root and the measured level, not an inferred step level', () => {
     expect(checkpointTreeLabel(step('a', 12, 1), 12)).toBe('Leveling · Lv 1–12');
     expect(checkpointTreeLabel(step('b', 38, 13), 40)).toBe('Leveling · Lv 13–40');
     expect(checkpointTreeLabel({ ...step('maps', 90, 68), root: 'maps' }, 90)).toBe('Maps · Lv 90');

@@ -15,7 +15,7 @@ const exceptionsPath = resolve(root, 'src/builds/config/gem-attribute-exceptions
 
 interface BuildJson {
   id: string;
-  gates?: Record<string, { metrics?: { unmetAttributes?: { gem: string }[] } }>;
+  measurements?: Record<string, { metrics?: { unmetAttributes?: { gem: string }[] } }>;
 }
 
 describe('checkAttributeRequirements', () => {
@@ -87,7 +87,7 @@ describe('gem attribute exceptions', () => {
   it('matches the measured shortfalls exactly, so the list cannot rot', () => {
     for (const [id, build] of builds) {
       const unmet = new Set<string>();
-      for (const gate of Object.values(build.gates ?? {})) {
+      for (const gate of Object.values(build.measurements ?? {})) {
         for (const entry of gate.metrics?.unmetAttributes ?? []) unmet.add(entry.gem);
       }
       expect([...listed[id] ?? []].sort(), `${id}: exceptions vs measured shortfalls`).toEqual(

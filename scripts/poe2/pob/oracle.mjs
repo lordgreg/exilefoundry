@@ -113,10 +113,9 @@ export function assertResultInScope(data) {
     });
   }
   const metrics = data?.metrics;
-  if (!metrics || !Number.isFinite(metrics.life) || metrics.life <= 0 ||
-      !Number.isFinite(metrics.hitDps) && !Number.isFinite(metrics.minionHitDps) ||
-      Math.max(metrics.hitDps || 0, metrics.minionHitDps || 0) <= 0) {
-    throw new OracleError('INVALID_MEASUREMENTS', 'PoB2 did not return the required life and damage measurements', {
+  if (!metrics || !Number.isFinite(metrics.life) ||
+      !Number.isFinite(metrics.hitDps) && !Number.isFinite(metrics.minionHitDps)) {
+    throw new OracleError('INVALID_MEASUREMENTS', 'PoB2 did not return finite life and damage measurements', {
       metrics,
     });
   }

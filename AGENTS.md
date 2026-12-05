@@ -29,13 +29,13 @@ Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflictin
 
 ## Reset v2 — current PoE 2 delivery policy (2026-12-04)
 
-This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
+This section is historical and is superseded for both games by Build Generation v3 above. Do not retain PoE 1 calibrated floors or PoE 2 gate, acquisition, or GO/FIX/STOP requirements as active policy.
 
 - KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
 - Remaining work: #71 shared website/navigation, #69 game data/lifecycle, #70 generator/reviewer, #67 essential correctness, #74 one complete first guide; #112 permitted assets, #122 asset UI, #135 tree visuals/performance. Website/filter work need not wait for guide publication.
 - Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
-- Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
-- One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
+- Use meaningful progression steps and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Unknown acquisition details are labeled with practical alternatives; demonstrably illegal configurations remain invalid. Never invent metrics or availability.
+- Review independently once for concrete correctness findings, optimization suggestions, practical progression, and editorial ratings with evidence and uncertainty. Fix material errors and remeasure affected configurations. Keep ratings separate from measured facts.
 - Reuse existing workflows: daily economy, weekly facts/assets/tree, manual patch dispatch and relevant PR checks. Fail safely, preserve prior good data, separate games, deterministic scratch outputs and independent stale delisting.
 - Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
 - Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
@@ -106,12 +106,8 @@ and LuaJIT + `lua-utf8`; `npm test` compiles builds but does not run PoB):
 npm run builds:build      # validate src/builds/*.yaml -> src/generated/builds/
 npm run builds:patch-facts # content hashes of the pinned tree and gem data
 npm run builds:sign -- --build <id> --section summary --by "name"
-npm run builds:calibrate  # must-pass + must-fail gates, committed report
-npm run builds:calibrate:pool # same, one must-pass seed per child process
-npm run builds:verify     # PoB gates per checkpoint + the published PoB code
+npm run builds:verify     # measure exact checkpoints and validate technical correctness
 npm run builds:verify:pool  # same, one seed per child process (BUILD_WORKERS or --workers=N)
-npm run builds:no-flasks  # same trees with all flasks disabled, committed report
-npm run builds:no-flasks:pool # same, measured in parallel and merged in seed order
 npm run builds:publish-pobs # release only: create pobb.in pastes and link map
 npm run builds:check      # every published code loads in PoB with the same counts
 npm run builds:check:poe2 # read-only PoB2 code/report consistency check
@@ -122,11 +118,10 @@ npm run builds:patch-facts:poe2 # refresh pinned PoE 2 tree/gem hashes
 ```
 
 The PoE 2 `check` operation compares code round-trips with authored checkpoint
-allocations, weapon sets, metrics and report/gate evidence. The report's top-level
+allocations, weapon sets, metrics and measurement evidence. The report's top-level
 `inputSha256` binds the exact verification-input JSON bytes; checkpoint
 `inputSha256` values continue to identify the PoB input XML. It does not
-revalidate pinned tree legality, calibrate thresholds, promote artifacts, sign,
-publish or verify gameplay. An `uncalibrated` report remains unverified.
+promote artifacts, sign, publish or verify gameplay.
 
 The shared `builds:*` lifecycle dispatcher defaults to PoE 1 and accepts
 `--game=poe2` for operations implemented by the PoE 2 pipeline. Unsupported
@@ -140,8 +135,7 @@ restores the cold per-call process for debugging.
 
 A seed is an independent measurement, so the `:pool` variants run one seed per
 child process (default `min(8, cores-1)` workers, ~330 MB each; `--workers=N` or
-`BUILD_WORKERS` to override) and merge the shards back in report order
-(`calibrate` adds one shard for the must-fail and probe fixtures). A seed's own
+`BUILD_WORKERS` to override) and merge the shards back in report order. A seed's own
 evaluation order is untouched, so the committed reports are byte-identical to a
 serial run.
 
@@ -237,13 +231,11 @@ scripts/       YAML compiler and data extractors
 
 1. Bump `package.json` version.
 2. Add the release to **both** `src/changelog.ts` and `CHANGELOG.md`.
-3. Run `builds:patch-facts`, `builds:calibrate`, `builds:verify` and then
-   `builds:publish-pobs` (network: it creates a public pobb.in paste per build).
-   Commit the updated `patch-facts.json` and `builds/pob-links.json`; tests fail
-   if a link's code hash or a build's patch hash is stale. When a change moves a
-   measured value, re-sign the affected guide section first
-   (`npm run builds:sign -- --build <id> --section summary --by <name>`): a
-   signed summary whose facts moved is compiled back to `draft`.
+3. Run `builds:patch-facts` and `builds:verify`, then review the resulting
+   measurements and technical validation. Public paste creation is a separate,
+   explicitly authorized release action; the site hides a paste whose recorded
+   code hash no longer matches the current local code. Re-sign guide sections
+   only after reviewing changed declared facts.
 4. Commit, tag `v<version>`, then push the commit **and the tag**
    (`git push origin master --follow-tags`). An unpushed tag is invisible to
    GitHub.
@@ -264,7 +256,7 @@ Related workflows:
 |---|---|
 | Change a preset / family / ascendancy | `src/presets/*.yaml` |
 | Budget gear / archetype gear profiles | `src/builds/gear/` (`budgets.yaml`, `profiles.yaml`, `affixes.yaml`, `eldritch.yaml`) |
-| Gate thresholds, checkpoints, leveling budgets | `scripts/builds/gates.yaml`, `src/builds/config/checkpoints.yaml` |
+| Measurement checkpoints and leveling budgets | `src/builds/config/checkpoints.yaml` |
 | Where a leveling gem comes from (quest, vendor, Siosa, Divine Font) | `src/builds/config/gem-sources.yaml` |
 | Guide steps: roots, sub-steps, triggers | `src/core/builds/steps.ts`, `docs/STEPS.md` |
 | Which direction a step spends points in | `src/core/builds/tree-route.ts` |

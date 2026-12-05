@@ -4,7 +4,7 @@
  *
  * A sub-step is written by hand, never generated from a trigger. Generating it
  * would mean that moving a gem swap renames the URL, the PoB paste key and the
- * calibration key, so the compiler validates the trigger instead: it proves the
+ * stable step id, so the compiler validates the trigger instead: it proves the
  * declared step is one the game can actually be at.
  *
  * `level` is the level the step is read and measured at; it covers up to the
@@ -74,17 +74,17 @@ export interface StepDefaults {
 /** One authored sub-step, as written in the seed. */
 export interface SeedSubStep extends StepDefaults {
   id: string;
-  /** The level the step is read and measured at. */
+  /** The level the step describes; a measurement is optional. */
   level: number;
   /** The skill the step is built around; it must be usable at `level`. */
   main: string;
-  /** Gem groups by equipment slot, the same shape the gate measures. */
+  /** Gem groups by equipment slot for the authored snapshot. */
   gems?: SkillGroup[];
   flasks?: FlaskChoice[];
   /** What changes here, in the guide's own words. Optional: a step that only
    * continues the same setup has nothing to add. */
   watch?: string;
-  /** True when the step gets a PoB checkpoint and a gate report. */
+  /** True when the step gets a pinned PoB measurement. */
   measure?: boolean;
   /** Why this step is editorial only. Required when `measure` is not true. */
   reason?: string;

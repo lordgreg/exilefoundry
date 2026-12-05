@@ -176,18 +176,18 @@ describe('committed routes', () => {
   const builds = readdirSync(dir)
     .filter((name) => name.endsWith('.json') && name !== 'calibration.json')
     .map((name) => JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Build)
-    .filter((build) => build.tree?.route && build.gates);
+    .filter((build) => build.tree?.route && build.measurements);
 
   it('has a route for every step that adds points', () => {
     expect(builds.length).toBeGreaterThan(20);
     let steps = 0;
     for (const build of builds) {
-      const gateIds = Object.keys(build.gates ?? {});
+      const stepIds = Object.keys(build.measurements ?? {});
       const pointsOf = (stepId: string) =>
-        ((build.gates?.[stepId]?.tree?.nodes ?? []) as { id: number }[]).map((node) => node.id);
-      gateIds.forEach((stepId, index) => {
+        ((build.measurements?.[stepId]?.tree?.nodes ?? []) as { id: number }[]).map((node) => node.id);
+      stepIds.forEach((stepId, index) => {
         const added = pointsOf(stepId).filter(
-          (id) => index > 0 && !pointsOf(gateIds[index - 1]!).includes(id),
+          (id) => index > 0 && !pointsOf(stepIds[index - 1]!).includes(id),
         );
         const label = `${build.id} ${stepId}`;
         if (index === 0 || added.length === 0) {

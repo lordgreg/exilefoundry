@@ -60,24 +60,32 @@
     },
     "steps": {
       "character-level-1": {
-        "label": "Start",
-        "goal": "Level with the skill the client grants. Do not assume Spark or either support gem is available.",
-        "changes": [
-          "No passive points are spent and no gear is required.",
-          "The Spark setup in the calculator is a planning snapshot, not the starting character."
-        ],
+      "label": "Start",
+      "goal": "Level with the skill the client grants. Do not assume Spark or either support gem is available.",
+      "changes": [
+        "No passive points are spent and no gear is required.",
+        "The Spark setup in the calculator is a planning snapshot, not the starting character."
+      ],
+      "nextActions": [
+        "Use the granted skill and supports until an Uncut Skill Gem actually offers Spark.",
+        "At character level 36, check that you have 65 Intelligence before using Spark level 10; otherwise keep the current skill and build attributes with found gear."
+      ],
         "gearPriorities": [
           "Weapon: any wand or weapon you can equip",
           "Armour: found pieces with life or resistances"
         ]
       },
       "spark-level-10-unlock": {
-        "label": "Spark 10 gate",
+      "label": "Spark level 10",
         "goal": "Switch to Spark only when an Uncut Skill Gem offers it, at character level 36 and 65 Intelligence for gem level 10.",
-        "changes": [
-          "Use Spark and any support gems the client has actually granted.",
-          "Spend the 35 ordinary points available at level 36 along the connected route."
-        ],
+      "changes": [
+        "Use Spark and any support gems the client has actually granted.",
+        "Spend the 35 ordinary points available at level 36 along the connected route."
+      ],
+      "nextActions": [
+        "Keep Intelligence at or above the Spark gem's displayed requirement and use only supports that the client has granted.",
+        "Continue with the level-42 ordinary tree; do not allocate Chronomancer points until a trial reward grants them."
+      ],
         "gearPriorities": [
           "Wand: +levels to Spell Skills",
           "Amulet and rings: Intelligence for gem level 10 (65)",
@@ -87,10 +95,14 @@
       "ordinary-tree-before-ascendancy": {
         "label": "Pre-trial tree",
         "goal": "Finish the level-42 ordinary tree. Do not spend Chronomancer points before a trial awards them.",
-        "changes": [
-          "Spend the 41 ordinary points available at level 42.",
-          "No Chronomancer points are allocated in this saved state."
-        ],
+      "changes": [
+        "Spend the 41 ordinary points available at level 42.",
+        "No Chronomancer points are allocated in this saved state."
+      ],
+      "nextActions": [
+        "Prioritize a usable wand, life and elemental resistances while completing campaign content.",
+        "After the first eligible trial actually awards two points, allocate Cast Speed and Now and Again as the next saved tree."
+      ],
         "trial": "No ascendancy points yet. Complete a qualifying Ascension Trial before using the next saved state.",
         "gearPriorities": [
           "Wand: +levels to Spell Skills",
@@ -101,10 +113,14 @@
       "chronomancer-first-point": {
         "label": "First trial",
         "goal": "After the first two-point Ascension Trial award set, take Cast Speed and the major notable Now and Again.",
-        "changes": [
-          "Add Cast Speed and Now and Again; the notable is the pair’s major pickup.",
-          "Keep the same 41 ordinary points and Spark setup."
-        ],
+      "changes": [
+        "Add Cast Speed and Now and Again; the notable is the pair’s major pickup.",
+        "Keep the same 41 ordinary points and Spark setup."
+      ],
+      "nextActions": [
+        "Use only the first two awarded Chronomancer points; if the trial is unavailable, keep the pre-trial tree.",
+        "Before the next tree transition, confirm the second two-point award and retain enough Intelligence for the equipped Spark level."
+      ],
         "trial": "The committed route table lists Sekhemas floor 1 or seven Trial of Chaos rounds. Confirm the trial is available in 0.5.0 before allocating.",
         "gearPriorities": [
           "No ascendancy-specific item is required",
@@ -115,10 +131,14 @@
       "campaign-level-42": {
         "label": "Second trial",
         "goal": "After the second two-point award set, add Buff Expiry Rate and the major notable Phased Form.",
-        "changes": [
-          "Add Buff Expiry Rate with the Phased Form notable.",
-          "The ordinary tree stays unchanged; no refund is needed."
-        ],
+      "changes": [
+        "Add Buff Expiry Rate with the Phased Form notable.",
+        "The ordinary tree stays unchanged; no refund is needed."
+      ],
+      "nextActions": [
+        "Keep campaign gear that supplies life, elemental resistances and Spark's Intelligence requirement.",
+        "At the level-66 maps handoff, allocate the next connected ordinary route only as points are earned; retain ascendancy nodes only if both trial sets were awarded."
+      ],
         "trial": "The committed route table lists Sekhemas floor 2 or four Trial of Chaos rounds. The level-42 scenario is not evidence that either was completed.",
         "gearPriorities": [
           "Wand: +levels to Spell Skills",
@@ -129,10 +149,14 @@
       "campaign-to-maps-level-66": {
         "label": "Maps handoff",
         "goal": "Spend all 65 level-based ordinary points and carry usable campaign gear into maps.",
-        "changes": [
-          "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
-          "Keep the four Chronomancer points only if both award sets were completed."
-        ],
+      "changes": [
+        "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
+        "Keep the four Chronomancer points only if both award sets were completed."
+      ],
+      "nextActions": [
+        "Patch life and elemental resistances with found gear before raising map difficulty; prioritize a wand with spell levels and cast speed when available.",
+        "Move to endgame bases only when their level and attribute requirements are met, and do not assume trade-dependent items."
+      ],
         "gearPriorities": [
           "Wand: +levels to Spell Skills and cast speed",
           "Amulet and rings: Intelligence and mana regeneration",
@@ -142,10 +166,14 @@
       "endgame-gear-requirements-level-75": {
         "label": "Endgame gear",
         "goal": "Move into endgame bases only when level and Intelligence requirements are met; keep Spark at level 10.",
-        "changes": [
-          "Spend the 74 ordinary points available at level 75.",
-          "Add lightning penetration, Overload, attributes and Energy Shield recoup."
-        ],
+      "changes": [
+        "Spend the 74 ordinary points available at level 75.",
+        "Add lightning penetration, Overload, attributes and Energy Shield recoup."
+      ],
+      "nextActions": [
+        "Keep Spark at a level the character can equip, and maintain life, elemental resistances and enough Intelligence for that gem level.",
+        "At level 90 and 157 Intelligence, consider Spark level 20; allocate later trial nodes only after each corresponding reward set is received."
+      ],
         "gearPriorities": [
           "Vaal Gloves: level 75 and 94 Intelligence",
           "Frigid Wand: +levels to Spell Skills, mana regeneration and Intelligence",
@@ -154,13 +182,18 @@
         ]
       },
       "endgame-level-90": {
-        "label": "Level 90",
-        "goal": "Complete the remaining trial award sets, then upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
-        "changes": [
-          "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
-          "With the fourth, add Area of Effect and the Inevitability notable.",
-          "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met."
-        ],
+        "label": "Level 90 min-max",
+        "goal": "Use this aspirational min-max target only after all four trial award sets; upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
+      "changes": [
+        "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
+        "With the fourth, add Area of Effect and the Inevitability notable.",
+        "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met."
+      ],
+      "nextActions": [
+          "Treat the level-90 setup as an aspirational min-max target, not a starter requirement or proven best-in-slot claim: actual trial rewards, item availability and gem acquisition are not established by PoB2.",
+        "For more cast speed and measured Spark damage, the bounded comparison favors Chronomancer; choose Stormweaver instead if its lower modeled mana spend better suits your playstyle. Defensive measurements were identical in that comparison.",
+        "For a mana-regeneration upgrade, prioritize a usable wand with mana regeneration; the recorded same-setup comparison improved regeneration without changing measured damage or defense."
+      ],
         "trial": "The committed route table lists Sekhemas floor 4 for the final award set. Actual completion remains player-specific.",
         "gearPriorities": [
           "Wand: +3 to Level of all Spell Skills and Intelligence",
@@ -288,7 +321,7 @@
       "order": 1,
       "kind": "campaign",
       "trigger": "Character creation — level 1; use the skill the client actually grants",
-      "phase": "campaign-entry",
+      "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 1,
@@ -334,7 +367,7 @@
       "order": 2,
       "kind": "campaign",
       "trigger": "Character level 36 — pinned PoB2 requirement for Spark level 10; acquisition remains unknown",
-      "phase": "campaign",
+      "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 36,
@@ -424,7 +457,7 @@
       "order": 3,
       "kind": "campaign",
       "trigger": "Level-42 ordinary-tree scenario, before completing an Ascension Trial reward set",
-      "phase": "campaign-endpoint",
+      "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 42,
@@ -520,7 +553,7 @@
       "order": 4,
       "kind": "campaign",
       "trigger": "After completing an eligible first Ascension Trial and receiving its two Chronomancer points",
-      "phase": "campaign",
+      "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 42,
@@ -618,7 +651,7 @@
       "order": 5,
       "kind": "campaign",
       "trigger": "After the second two-point Ascension Trial reward set; level 42 is only the measurement scenario",
-      "phase": "campaign-endpoint",
+      "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 42,
@@ -718,7 +751,7 @@
       "order": 6,
       "kind": "campaign",
       "trigger": "Level-66 campaign-to-maps handoff scenario; spend the 65 level-based ordinary points only as awarded",
-      "phase": "campaign-endgame-handoff",
+      "phase": "maps",
       "state": {
         "fields": {
           "characterLevel": 66,
@@ -842,7 +875,7 @@
       "order": 7,
       "kind": "endgame",
       "trigger": "After the second two-point Ascension Trial reward set, and when level 75 and 94 Intelligence are met for the modeled Vaal Gloves base",
-      "phase": "endgame-entry",
+      "phase": "endgame",
       "state": {
         "fields": {
           "characterLevel": 75,
@@ -975,7 +1008,7 @@
       "order": 8,
       "kind": "endgame",
       "trigger": "After all four two-point Ascension Trial reward sets; level 90 and 157 Intelligence are required for Spark level 20",
-      "phase": "endgame-endpoint",
+      "phase": "endgame",
       "state": {
         "fields": {
           "characterLevel": 90,

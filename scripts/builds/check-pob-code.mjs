@@ -17,6 +17,7 @@
  * `.github/workflows/validate-builds.yml`; it is deliberately not part of
  * `npm test`, which must stay fast and offline.
  */
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -104,14 +105,20 @@ for (const file of files) {
   const build = JSON.parse(readFileSync(resolve(buildsDir, file), 'utf8'));
   const problems = [];
   const code = build.pob?.code;
-  const gate = build.gates?.[build.pob?.checkpoint ?? ''];
+  const codeHash = code && createHash('sha256').update(code).digest('hex');
+  if (codeHash && build.pob?.codeHash && codeHash !== build.pob.codeHash) {
+    console.error(`${file}: local PoB code hash is stale`);
+    failed += 1;
+    continue;
+  }
+  const measurement = build.measurements?.[build.pob?.checkpoint ?? ''];
   if (!code) {
     console.error(`${file}: no published PoB code`);
     failed += 1;
     continue;
   }
-  if (!gate?.tree) {
-    console.error(`${file}: ${build.pob.checkpoint} has no gate report to compare against`);
+  if (!measurement?.tree) {
+    console.error(`${file}: ${build.pob.checkpoint} has no measurement to compare against`);
     failed += 1;
     continue;
   }
@@ -129,23 +136,23 @@ for (const file of files) {
   if (xml && !xml.includes('<PathOfBuilding>')) problems.push('XML has no <PathOfBuilding> root');
   if (xml && !xml.includes('<Notes>')) problems.push('XML has no <Notes> block');
 
-  const stepIds = build.pob.steps ?? Object.keys(build.gates ?? {});
-  const gates = stepIds.map((id) => build.gates?.[id]).filter(Boolean);
+  const stepIds = build.pob.steps ?? Object.keys(build.measurements ?? {});
+  const measurements = stepIds.map((id) => build.measurements?.[id]).filter(Boolean);
   const expectedSpecs = stepIds.length;
-  const expectedItems = gates.reduce(
+  const expectedItems = measurements.reduce(
     (sum, entry) => sum + (entry.gear?.length ?? 0) + (entry.flasks?.length ?? 0),
     0,
   );
-  const expectedGems = gates.reduce(
+  const expectedGems = measurements.reduce(
     (sum, entry) => sum + (entry.gems ?? []).reduce((count, group) => count + group.gems.length, 0),
     0,
   );
-  const expectedFlasks = gates.reduce((sum, entry) => sum + (entry.flasks?.length ?? 0), 0);
-  const expectedNodes = gate.tree.nodes.length + (gate.metrics?.ascendancy ?? 0);
+  const expectedFlasks = measurements.reduce((sum, entry) => sum + (entry.flasks?.length ?? 0), 0);
+  const expectedNodes = measurement.tree.nodes.length + (measurement.metrics?.ascendancy ?? 0);
   const expectedActiveItems =
-    (gate.gear?.filter((item) => !item.slot.startsWith('Jewel')).length ?? 0) +
-    (gate.flasks?.length ?? 0);
-  const expectedActiveGems = (gate.gems ?? []).reduce(
+    (measurement.gear?.filter((item) => !item.slot.startsWith('Jewel')).length ?? 0) +
+    (measurement.flasks?.length ?? 0);
+  const expectedActiveGems = (measurement.gems ?? []).reduce(
     (sum, group) => sum + group.gems.length,
     0,
   );

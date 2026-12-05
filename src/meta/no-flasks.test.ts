@@ -46,18 +46,18 @@ function measuredIds(buildId: string): string[] {
     readFileSync(resolve(root, `src/generated/builds/${buildId}.json`), 'utf8'),
   ) as {
     steps?: { sub: { id: string; measure?: boolean }[] }[];
-    gates?: Record<string, unknown>;
+    measurements?: Record<string, unknown>;
   };
   if (build.steps) {
     return build.steps.flatMap((root) =>
       root.sub.filter((step) => step.measure).map((step) => `${buildId}/${step.id}`),
     );
   }
-  return Object.keys(build.gates ?? {}).map((id) => `${buildId}/${id}`);
+  return Object.keys(build.measurements ?? {}).map((id) => `${buildId}/${id}`);
 }
 
 describe('no-flask validation report', () => {
-  it('records the no-flasks scenario against the current gates', () => {
+  it('preserves the historical no-flasks comparison report', () => {
     expect(report.scenario).toBe('no-flasks');
     expect(report.schemaVersion).toBe(1);
     expect(report.pobRef).toBe(calibration.pobRef);
@@ -65,7 +65,7 @@ describe('no-flask validation report', () => {
     expect(report.allPass).toBe(report.failedCount === 0);
   });
 
-  it('covers every measured step and clears the floors for the reviewed build', () => {
+  it('covers every measured step without affecting build eligibility', () => {
     const expected = BUILDS.flatMap((build) => measuredIds(build.id)).sort();
     const actual = report.results.map((result) => result.id).sort();
     expect(actual).toEqual(expected);

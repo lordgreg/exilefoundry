@@ -4,7 +4,7 @@
  *
  * The browser never parses YAML, and the pipeline never invents a build: this
  * script only validates a hand-written seed and adds the fields the site needs.
- * Provenance (gates, PoB code, patch) is added later by the PoB pipeline; until
+ * Provenance (measurements, PoB code, patch) is added later by the PoB pipeline; until
  * then a build compiles as `draft`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -48,6 +48,10 @@ function fail(file, errors) {
     .join('\n');
   console.error(`build seed invalid: ${file}\n${detail}`);
   process.exit(1);
+}
+
+function measurementsFrom(build) {
+  return build.measurements;
 }
 
 const pantheon = parse(
@@ -131,13 +135,13 @@ for (const file of files) {
   }
   // Editorial fields are out of the mechanics hash: prose edits, season tags,
   // the changelog and (since the ratings schema) a rating or its evidence must
-  // never throw away the measured gates. `legacySeedHash` reproduces the hash a
+  // never throw away measurements. `legacySeedHash` reproduces the hash a
   // catalogue compiled before that split published, using its own ratings, so
   // the transition to the new hash does not demand a re-measurement.
   const mechanics = fields.mechanics;
   const seedHash = seedHashFor(seed, gearProfiles, budgets);
   seedById.set(seed.id, seed);
-  // Verification writes gates, the published PoB code and the pipeline stamp
+  // Verification writes measurements, the published PoB code and the pipeline stamp
   // into the same file. Keep them when the seed has not changed, so compiling
   // never destroys a report.
   const previousPath = resolve(outDir, `${seed.id}.json`);
@@ -150,13 +154,14 @@ for (const file of files) {
         ? legacySeedHashFor(seed, previous.ratings, gearProfiles, budgets)
         : undefined;
     const mechanicsMatch = previous.seedHash === seedHash || previous.seedHash === legacySeedHash;
-    if (mechanicsMatch && previous.gates) {
+    const previousMeasurements = measurementsFrom(previous);
+    if (mechanicsMatch && previousMeasurements) {
       carried = {
         status: previous.status ?? 'draft',
-        gates: previous.gates,
+        measurements: previousMeasurements,
         ...(previous.patch ? { patch: previous.patch } : {}),
         ...(previous.tree
-          ? { tree: withRoute({ tree: previous.tree, gates: previous.gates, seed, geometry: treeGeometry, treeVersion: previous.pipeline?.treeVersion }) }
+          ? { tree: withRoute({ tree: previous.tree, measurements: previousMeasurements, seed, geometry: treeGeometry, treeVersion: previous.pipeline?.treeVersion }) }
           : {}),
         ...(previous.pob ? { pob: previous.pob } : {}),
         ...(previous.pipeline ? { pipeline: previous.pipeline } : {}),
@@ -168,7 +173,7 @@ for (const file of files) {
     ...carried,
     ratings: fields.ratings,
     filter: fields.filter,
-    ...(carried.gates ? {} : { status: 'draft' }),
+    ...(carried.measurements ? {} : { status: 'draft' }),
     season: fields.season,
     changelog: fields.changelog,
     wickerman: fields.wickerman,
@@ -195,11 +200,11 @@ for (const build of builds) {
   pairs.set(key, build.id);
 }
 
-// Resolve prose only when the build has a gate report to resolve against. A
-// new seed compiles as a draft; `builds:verify` writes the gates and then
+// Resolve prose only when the build has measurements to resolve against. A
+// new seed compiles as a draft; `builds:verify` writes measurements and then
 // resolves the guide. An existing build re-resolves on every compile.
 for (const build of builds) {
-  if (!build.gates) continue;
+  if (!build.measurements) continue;
   const seed = seedById.get(build.id);
   const { guide, errors } = resolveGuide(build, seed.guide, {
     previous: previousById.get(build.id)?.guide,
@@ -219,7 +224,7 @@ for (const build of builds) {
 // every axis publishes as UNMEASURED/provisional with the number it already
 // had; an authored REVIEWED or 9+ record without a valid sign-off is a compile
 // error rather than a claim the site cannot back. Facts resolve against the
-// measured build, so they are resolved after the gates and guide are attached.
+  // measured build, so they are resolved after measurements and the guide attach.
 for (const build of builds) {
   const seed = seedById.get(build.id);
   const { records, errors } = resolveRatingRecords({
@@ -228,7 +233,7 @@ for (const build of builds) {
     evidence: seed.ratingEvidence,
     legacyRatings: ratingLegacy[build.id],
     build,
-    allowUnresolvedFacts: !build.gates,
+    allowUnresolvedFacts: !build.measurements,
   });
   if (errors.length > 0) {
     console.error(`rating evidence invalid: ${build.id}\n  ${errors.join('\n  ')}`);
@@ -244,13 +249,12 @@ if (comparatorErrors.length > 0) {
   process.exit(1);
 }
 
-// Publication is a property of the current gates + guide + signed claims, not a
+// Publication is a property of the guide + signed claims, not a
 // status copied from an older compile. A draft high-score claim becomes verified
 // when it is signed and the seed is compiled again.
 for (const build of builds) {
   if (build.status === 'rejected') continue;
   build.status = buildPublishStatus({
-    gates: build.gates,
     guideStatus: build.guide?.summary?.status,
     records: build.ratingEvidence,
   });
@@ -266,7 +270,7 @@ applyBuildStaleness(builds, patchFacts);
 // A seed that has never been measured is an unsigned draft, not a delisted
 // published build: the supported first-time flow needs it visible to verify.
 for (const build of builds) {
-  if (!build.gates && build.stale?.status === 'waiting-for-pob') {
+  if (!build.measurements && build.stale?.status === 'waiting-for-pob') {
     build.status = 'draft';
     delete build.stale;
   }
@@ -293,9 +297,8 @@ if (!leagueOpen) {
 // snapshot. `buildCatalogueIndex` owns that computation.
 const index = buildCatalogueIndex(builds);
 
-// The calibration report, the published PoB links and the no-flask validation
-// are evidence, not generated build files: compiling a seed must not delete
-// them. Their own runs own them.
+// Historical calibration/no-flask reports and the published PoB links are
+// evidence, not generated build files: compiling a seed must not delete them.
 const preserved = new Map();
 for (const name of ['calibration.json', 'pob-links.json', 'validation/no-flasks.json']) {
   const path = resolve(outDir, name);

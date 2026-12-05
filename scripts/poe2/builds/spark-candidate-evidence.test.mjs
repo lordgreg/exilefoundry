@@ -11,6 +11,7 @@ const experimentPath = (name) => resolve(root, 'src/poe2/builds/experiments', na
 const lifecycleSeedPath = resolve(root, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
 const lifecycleInputsPath = resolve(root, 'src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json');
 const lifecycleReportPath = resolve(root, 'src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json');
+const historicalLifecycleReportPath = resolve(root, 'src/poe2/builds/experiments/spark-sorceress-chronomancer-verification-pre-v3.json');
 const evidencePath = experimentPath('spark-sorceress-corrected-candidate-evidence.json');
 const schemaPath = resolve(root, 'src/poe2/builds/schema/build.schema.json');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -194,7 +195,8 @@ test('Spark Chronomancer draft preserves historical evidence and binds the corre
   assert.equal(report.status, 'draft');
   assert.equal(report.seedSha256, sha256(await readFile(lifecycleSeedPath)));
   assert.equal(report.inputSha256, sha256(await readFile(lifecycleInputsPath)));
-  assert.equal(report.oracleSha256, evidence.verificationReport.oracleSha256);
+  assert.notEqual(report.oracleSha256, evidence.verificationReport.oracleSha256,
+    'v3 report binding changes when historical performance verdict fields are removed');
   for (const [index, stage] of ['campaign', 'endgame'].entries()) {
     assert.deepEqual(report.checkpoints[index].measurements, evidence.measurements[stage].metrics);
     assert.equal(report.checkpoints[index].inputSha256, evidence.measurements[stage].inputSha256);
@@ -202,9 +204,9 @@ test('Spark Chronomancer draft preserves historical evidence and binds the corre
     assert.deepEqual(report.checkpoints[index].measurements.intelligence, stage === 'campaign' ? 95 : 172);
     assert.deepEqual(report.checkpoints[index].measurements.life, stage === 'campaign' ? 1107 : 2027);
     assert.deepEqual(report.checkpoints[index].measurements.hitDps, stage === 'campaign' ? 112.66 : 1081.2857142857);
-    assert.equal(report.checkpoints[index].passed, false);
-    assert.equal(report.checkpoints[index].draftMeasured, true);
-    assert.deepEqual(report.checkpoints[index].gateChecks, []);
+    assert.equal(report.checkpoints[index].draftMeasured, undefined);
+    assert.equal(report.checkpoints[index].passed, undefined);
+    assert.equal(report.checkpoints[index].gateChecks, undefined);
   }
 });
 
@@ -338,7 +340,7 @@ test('corrected Chronomancer-vs-Stormweaver comparison is bounded, reproducible 
     .find((entry) => entry.path.endsWith('spark-sorceress-ascendancy-comparison.json'));
   assert.equal(comparison.source.correctedSeed.sha256, sha256(await readFile(lifecycleSeedPath)));
   assert.equal(comparison.source.correctedLifecycleAtMeasurement.verificationInputs.sha256, sha256(await readFile(lifecycleInputsPath)));
-  assert.equal(comparison.source.correctedLifecycleAtMeasurement.verificationReport.sha256, sha256(await readFile(lifecycleReportPath)));
+  assert.equal(comparison.source.correctedLifecycleAtMeasurement.verificationReport.sha256, sha256(await readFile(historicalLifecycleReportPath)));
   assert.match(comparison.source.correctedLifecycleAtMeasurement.note, /not modified by this route-comparison measurement/);
   assert.equal(comparison.source.correctedEvidence.sha256, sha256(await readFile(evidencePath)));
   assert.equal(comparison.source.correctedEvidence.correctedProfileSha256, evidence.correctedProfileSha256);

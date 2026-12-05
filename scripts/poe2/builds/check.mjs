@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
-import { evaluatePoe2Gates } from './gates.mjs';
 import { createPointAccounting } from '../tree/points.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
@@ -66,7 +65,7 @@ export async function checkPoe2Seeds({
         !same(ids, report.checkpoints.map((step) => step.id))) {
       throw new Error(`${file}: checkpoint inputs and report must cover every authored step exactly once`);
     }
-    if (!['pass', 'uncalibrated', 'draft'].includes(report.status) ||
+    if (!['measured', 'draft'].includes(report.status) ||
         report.seedSha256 !== sha256(seedBytes) || report.inputSha256 !== sha256(inputBytes) ||
         report.patchHash !== facts.patchHash ||
         report.gameVersion !== contract.approval.gameVersion || report.pobCommit !== contract.commit) {
@@ -81,16 +80,6 @@ export async function checkPoe2Seeds({
     for (const step of seed.progression) {
       const authored = input.checkpoints.find(({ id }) => id === step.id);
       const recorded = report.checkpoints.find(({ id }) => id === step.id);
-      if (report.status === 'pass') {
-        const gates = evaluatePoe2Gates(recorded.measurements, step.gates);
-        if (!gates.passed || recorded.passed !== true || stable(recorded.gateChecks) !== stable(gates.checks)) {
-          throw new Error(`${file}/${step.id}: pass report gate checks do not match authored gates and measurements`);
-        }
-      } else if ((step.gates?.length ?? 0) !== 0 || recorded.passed === true ||
-          (recorded.gateChecks?.length ?? 0) !== 0 ||
-          (report.status === 'draft' && recorded.draftMeasured !== true)) {
-        throw new Error(`${file}/${step.id}: non-passing report must have no authored gates or passed checks`);
-      }
       if (!step.pobCode || authored.pobCode !== step.pobCode || recorded.pobCode !== step.pobCode ||
           recorded.codeSha256 !== sha256(step.pobCode) ||
           !Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
@@ -110,7 +99,7 @@ export async function checkPoe2Seeds({
         throw new Error(`${file}/${step.id}: code hash or allocation mismatch`);
       }
       const measuredPointAccounting = createPointAccounting(result);
-      if ((report.status === 'pass' && !recorded.pointAccounting) ||
+      if ((report.status === 'measured' && !recorded.pointAccounting) ||
           (recorded.pointAccounting && !same(recorded.pointAccounting, measuredPointAccounting))) {
         throw new Error(`${file}/${step.id}: point-accounting evidence mismatch`);
       }

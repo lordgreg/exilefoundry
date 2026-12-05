@@ -27,7 +27,7 @@ Inside `src/core/`, domain responsibilities are split into focused modules:
 - `rules/` — custom rules, keys, templates, and rules-only share codes.
 - `share/` — full-build share-code encoding and decoding.
 - `demo/` — pasted-item clipboard parser for the loot simulator.
-- `builds/` — build types, gate definitions, bounded repair, and calibration evidence.
+- `builds/` — build types, measured checkpoint evidence, authored progression and tree-route validation.
 - `games/` — per-game capability contracts and adapters.
 
 ## Filter engine constraints

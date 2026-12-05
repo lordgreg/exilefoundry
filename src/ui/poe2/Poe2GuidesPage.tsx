@@ -297,7 +297,7 @@ export function Poe2Introduction({ build, stepId }: { build: Poe2BuildArtifact; 
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-500">
             {verified
               ? 'No authored overview text is recorded for this guide yet. The verified checkpoint measurements are the guide; every number is traceable to the selected checkpoint.'
-              : 'No authored overview text is recorded for this guide yet. This is uncalibrated draft evidence for local review: it is not gate-evaluated and is not in the verified catalogue.'}
+              : 'No authored overview text is recorded for this guide yet. This draft is available for local review and is not in the verified catalogue.'}
           </p>
         )}
       </section>
@@ -810,11 +810,11 @@ export function BuildGuide({
               <Poe2StageDamageSummary build={build} />
               {build.evidence.status === 'draft' ? (
                 <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-                  Uncalibrated draft · local review only · not in the verified catalogue
+                  Draft · local review only · not in the verified catalogue
                 </p>
               ) : (
                 <p className="mt-2 text-[11px] text-zinc-500">
-                  Every checkpoint passed the pinned PoB2 gates; gate results are not gameplay ratings.
+                  Measurements describe the shown configurations; they are not performance targets or gameplay ratings.
                 </p>
               )}
             </header>
@@ -1031,7 +1031,7 @@ export default function Poe2GuidesPage() {
                 <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Builds</h1>
                 <p className="mt-2 max-w-xl text-sm text-zinc-400">
                   Verified builds measured with PoB2 {buildIndex.pobVersion} for PoE 2 {POE2_PRODUCTION_VERSION}.
-                  {' '}Each guide brings its progression, skills and gear together, with the numbers the gate measured.
+                  {' '}Each guide brings its progression, skills and gear together, with measurements tied to each saved PoB2 configuration.
                 </p>
               </div>
               {!catalogueLoading && (
