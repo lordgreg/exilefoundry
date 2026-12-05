@@ -166,7 +166,7 @@ for (const file of files) {
     const gems = count(xml, '<Gem ');
     const flaskSlots = count(xml, '<Slot name="Flask ');
     if (allocated !== expectedNodes) {
-      problems.push(`active spec has ${allocated} nodes, the ${build.pob.checkpoint} gate has ${expectedNodes}`);
+      problems.push(`active spec has ${allocated} nodes, the ${build.pob.checkpoint} measurement has ${expectedNodes}`);
     }
     if (specs !== expectedSpecs) {
       problems.push(`XML has ${specs} specs, expected ${expectedSpecs}`);

@@ -222,7 +222,7 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
 
       if (step.measure !== true && !step.reason?.trim()) {
         errors.push(
-          `${where}: an unmeasured step needs a reason (set measure: true to give it a gate)`,
+          `${where}: an unmeasured step needs a reason (set measure: true to record a PoB checkpoint)`,
         );
       }
       if (step.treeExtensionNodeIds !== undefined) {
@@ -355,7 +355,7 @@ export interface CheckpointBand {
 /** A measured step with its band resolved: what the oracle is asked to measure. */
 export interface ResolvedStep {
   id: string;
-  /** The band whose defaults, and whose gate thresholds, apply. */
+  /** The checkpoint band whose measurement defaults apply. */
   band: string;
   level: number;
   budget: string;
@@ -373,10 +373,10 @@ export interface ResolvedStep {
  * The band a level sits in: the highest reviewed checkpoint at or below it.
  *
  * A level-38 step therefore inherits the level-28 budget rather than an invented
- * one, and a level-85 step the level-80 one. That under-points rather than
- * over-points, which is the safe direction for a floor: the step is measured
- * with less than the player has, never more. A step that must show its own
- * level's points sets `points`; its gate thresholds still come from the band.
+ * one, and a level-85 step the level-80 one. That under-allocates rather than
+ * over-allocates, so the step is measured with fewer points than the player has,
+ * never more. A step that must show its own level's points sets `points`; its
+ * measurement defaults still come from the band.
  */
 export function bandFor(level: number, bands: readonly CheckpointBand[]): CheckpointBand {
   const sorted = [...bands].sort((a, b) => a.level - b.level);

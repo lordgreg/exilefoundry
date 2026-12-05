@@ -12,7 +12,7 @@ import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
 import type { FamilyId } from '../../meta/types.ts';
 
 /** What a build seed compiles to on the site. */
-export type BuildStatus = 'draft' | 'verified' | 'rejected' | 'stale';
+export type BuildStatus = 'draft' | 'verified' | 'stale';
 
 /**
  * The list entry `builds.html` and the builder read. Everything here is small:
