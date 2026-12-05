@@ -19,6 +19,7 @@ const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 const officialAssetsPlugin = officialAssetsDevPlugin({
   enabled: officialAssetsDevEnabled(process.env),
+  projectRoot: root,
 });
 
 const PAGE_FILES = {
@@ -113,8 +114,11 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
     __COMMIT_SHA__: JSON.stringify(commitSha),
+    'import.meta.env.EXILEFOUNDRY_OFFICIAL_ASSETS': JSON.stringify(
+      process.env.EXILEFOUNDRY_OFFICIAL_ASSETS ?? '',
+    ),
   },
-  envPrefix: ['VITE_', 'EXILEFOUNDRY_OFFICIAL_ASSETS'],
+  envPrefix: ['VITE_'],
   build: {
     rollupOptions: {
       input: Object.fromEntries(
