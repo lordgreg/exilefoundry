@@ -1,3 +1,5 @@
+import type { ThemeId } from '../themes.ts';
+
 export type Poe2Operator = '==' | '<=' | '>='
 export type Poe2ConditionName = 'Class' | 'BaseType' | 'WaystoneTier'
 export type Poe2Color =
@@ -6,6 +8,7 @@ export type Poe2Color =
 export type Poe2Shape =
   | 'Circle' | 'Diamond' | 'Hexagon' | 'Square' | 'Star'
   | 'Triangle' | 'Kite' | 'Moon' | 'Pentagon'
+export type Poe2Theme = ThemeId;
 
 export type Poe2Condition =
   | { condition: 'Class' | 'BaseType'; operator: '=='; value: string }

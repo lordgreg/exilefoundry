@@ -8,6 +8,7 @@ describe('parsePoe2ClipboardText', () => {
     );
     expect(result).toMatchObject({ usable: true, item: {
       className: 'Waystones',
+      rarity: 'Rare',
       baseType: 'Waystone (Tier 1)',
       waystoneTier: 1,
     } });
@@ -22,9 +23,12 @@ describe('parsePoe2ClipboardText', () => {
     );
     expect(result).toMatchObject({ usable: true, item: {
       className: 'Stackable Currency',
+      rarity: 'Currency',
       baseType: 'Synthetic Currency',
+      stackSize: 1,
     } });
-    expect(result?.diagnostics[0]?.message).toBe('Unsupported clipboard data; ignored.');
+    expect(result?.item.stackSize).toBe(1);
+    expect(result?.diagnostics).toEqual([]);
   });
 
   it('derives a Waystone tier from the evidenced base name when the property is absent', () => {
@@ -58,8 +62,8 @@ describe('parsePoe2ClipboardText', () => {
     expect(parsePoe2ClipboardText(
       'Item Class: Stackable Currency\nRarity: Currency\nSynthetic Currency\n\nItem Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\nWaystone Tier: 1',
     ).map(({ item, usable }) => ({ item, usable }))).toEqual([
-      { item: { className: 'Stackable Currency', baseType: 'Synthetic Currency' }, usable: true },
-      { item: { className: 'Waystones', baseType: 'Waystone (Tier 1)', waystoneTier: 1 }, usable: true },
+      { item: { className: 'Stackable Currency', rarity: 'Currency', baseType: 'Synthetic Currency' }, usable: true },
+      { item: { className: 'Waystones', rarity: 'Rare', baseType: 'Waystone (Tier 1)', waystoneTier: 1 }, usable: true },
     ]);
   });
 

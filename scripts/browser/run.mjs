@@ -153,8 +153,8 @@ try {
       }
       return { fileName: result.artifact.fileName, text: result.artifact.text };
     }, candidateUrl.hash);
-    await page.getByRole('button', { name: 'Compile filter' }).click();
-    await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
+    await page.getByRole('tab', { name: /From scratch/ }).click();
+    await page.getByRole('button', { name: 'Download .filter', exact: true }).waitFor();
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download .filter' }).click();
@@ -203,11 +203,11 @@ try {
       throw new Error(`Keyboard focus did not reach "${name}"`);
     }
 
-    await tabTo('Compile filter');
+    await tabTo('From scratch');
     await failOnBrowserError(keyboardWatch, keyboardPage.keyboard.press('Enter'));
     await failOnBrowserError(
       keyboardWatch,
-      keyboardPage.getByText('Compiled the PoE 2 beta filter.').waitFor(),
+      keyboardPage.getByRole('button', { name: 'Download .filter', exact: true }).waitFor(),
     );
     await tabTo('Download .filter');
     const keyboardDownloadPromise = failOnBrowserError(

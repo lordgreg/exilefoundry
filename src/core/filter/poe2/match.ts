@@ -12,8 +12,11 @@ import {
 
 export interface Poe2Item {
   className?: string
+  rarity?: string
   baseType?: string
   waystoneTier?: number
+  itemLevel?: number
+  stackSize?: number
 }
 
 type RuleMatch =
@@ -28,15 +31,22 @@ function validItemUnsafe(item: unknown): item is Poe2Item {
   if (prototype !== Object.prototype && prototype !== null) return false;
   const record = item as Record<string, unknown>;
   for (const key of Reflect.ownKeys(record)) {
-    if (typeof key !== 'string' || !['className', 'baseType', 'waystoneTier'].includes(key)) return false;
+    if (typeof key !== 'string' || !['className', 'rarity', 'baseType', 'waystoneTier', 'itemLevel', 'stackSize'].includes(key)) return false;
     const descriptor = Object.getOwnPropertyDescriptor(record, key);
     if (!descriptor || !('value' in descriptor)) return false;
   }
   if (record.className !== undefined && typeof record.className !== 'string') return false;
   if (record.baseType !== undefined && typeof record.baseType !== 'string') return false;
+  if (record.rarity !== undefined && typeof record.rarity !== 'string') return false;
   if (record.waystoneTier !== undefined &&
       (typeof record.waystoneTier !== 'number' || !Number.isSafeInteger(record.waystoneTier) ||
-       record.waystoneTier < 0 || record.waystoneTier > 999)) return false;
+        record.waystoneTier < 0 || record.waystoneTier > 999)) return false;
+  if (record.itemLevel !== undefined &&
+      (typeof record.itemLevel !== 'number' || !Number.isSafeInteger(record.itemLevel) ||
+       record.itemLevel < 0 || record.itemLevel > 999)) return false;
+  if (record.stackSize !== undefined &&
+      (typeof record.stackSize !== 'number' || !Number.isSafeInteger(record.stackSize) ||
+       record.stackSize < 1 || record.stackSize > 999999)) return false;
   return true;
 }
 

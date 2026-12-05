@@ -12,7 +12,7 @@ import {
 describe('site header game selection', () => {
   it('switches between matching filter tools only in the local candidate', () => {
     expect(gameSelectionDestination('poe2', 'filter', true)).toBe(
-      './filter.html#game=poe2',
+      './poe2-filter.html#game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'demo', true)).toBe(
       './demo.html#game=poe2',
@@ -41,10 +41,11 @@ describe('site header game selection', () => {
     expect(sharedNavHref('builds', 'poe2', false)).toBe('./builds.html?game=poe2');
     expect(sharedNavHref('filter', 'poe1', false)).toBe('./filter.html');
     expect(sharedNavHref('filter', 'poe2', true)).toBe(
-      './filter.html#game=poe2',
+      './poe2-filter.html#game=poe2',
     );
     expect(sharedNavHref('filter', 'poe2', false)).toBeNull();
-    expect(filterToolHref('tests', 'poe2', true)).toBeNull();
+    expect(filterToolHref('tests', 'poe2', true)).toBe('./tests.html#game=poe2');
+    expect(filterToolHref('tests', 'poe2', false)).toBeNull();
     expect(filterToolHref('demo', 'poe2', false)).toBeNull();
   });
 
@@ -85,10 +86,10 @@ describe('site header game selection', () => {
       expect(production).toContain('Filter unavailable');
       expect(production).toContain('Search unavailable');
       expect(production).toContain('aria-disabled="true"');
-      expect(production).not.toContain('href="./filter.html#game=poe2"');
+      expect(production).not.toContain('href="./poe2-filter.html#game=poe2"');
 
       const candidate = await renderCandidate('1');
-      expect(candidate).toContain('href="./filter.html#game=poe2"');
+      expect(candidate).toContain('href="./poe2-filter.html#game=poe2"');
       expect(candidate).not.toContain('Filter unavailable');
     } finally {
       vi.unstubAllEnvs();

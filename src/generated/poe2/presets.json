@@ -6,7 +6,7 @@
       "id": "spear-shield",
       "kind": "gear-focus",
       "name": "Spear & Shield",
-      "summary": "Prioritizes Spears with Bucklers or Shields; does not infer a build from rolled mods.",
+      "summary": "Prioritizes Spears with Bucklers or Shields.",
       "gearFocus": {
         "weaponClasses": [
           "Spears"
@@ -21,7 +21,7 @@
       "id": "crossbow",
       "kind": "gear-focus",
       "name": "Crossbow",
-      "summary": "Prioritizes Crossbows; other equipment remains visible.",
+      "summary": "Prioritizes Crossbows.",
       "gearFocus": {
         "weaponClasses": [
           "Crossbows"
@@ -32,7 +32,7 @@
       "id": "wand-focus",
       "kind": "gear-focus",
       "name": "Wand & Focus",
-      "summary": "Prioritizes Wands with Foci; does not infer a build from rolled mods.",
+      "summary": "Prioritizes Wands with Foci.",
       "gearFocus": {
         "weaponClasses": [
           "Wands"
@@ -89,8 +89,12 @@
   "meta": null,
   "phases": [
     {
-      "id": "leveling",
-      "name": "Leveling"
+      "id": "campaign",
+      "name": "Campaign"
+    },
+    {
+      "id": "maps",
+      "name": "Maps"
     },
     {
       "id": "endgame",
@@ -190,11 +194,12 @@
     ]
   },
   "presentation": {
-    "leveling": "prioritize-progression",
+    "campaign": "prioritize-progression",
+    "maps": "prioritize-mapping",
     "endgame": "prioritize-endgame",
     "soft": "balanced",
     "strict": "emphasize-selected-focus",
     "uber": "strongly-emphasize-selected-focus"
   },
-  "version": "ad7698b960eb"
+  "version": "4341daa67cb4"
 }

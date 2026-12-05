@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
+import { SaveBuildFields } from './SaveBuildFields.tsx';
+import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import {
@@ -43,7 +46,9 @@ export default function SaveBuildPanel({
   onSaved,
   onUpdated,
   onWritten,
+  onDownloaded,
   onDeleted,
+  children,
 }: {
   state: WizardState;
   customRules?: Rule[];
@@ -63,7 +68,10 @@ export default function SaveBuildPanel({
   onUpdated: (build: SavedBuild) => void;
   /** Called after the .filter file is written to the folder. */
   onWritten: () => void;
+  /** Called after the generated .filter is downloaded. */
+  onDownloaded: () => void;
   onDeleted: (id: string) => void;
+  children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
   const [status, setStatus] = useState<string | null>(null);
@@ -169,51 +177,19 @@ export default function SaveBuildPanel({
   };
 
   return (
-    <details
-      open
-      className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
-    >
-      <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-        Save build and filters folder
-        {dirty && (
-          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wide text-amber-300">
-            unsaved changes
-          </span>
-        )}
-      </summary>
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        <input
-          type="text"
-          aria-label="Build name"
-          value={nameDraft}
-          onChange={(event) => setNameDraft(event.target.value)}
-          onBlur={commitName}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              commitName();
-              event.currentTarget.blur();
-            }
-          }}
-          placeholder={`${autoName} (auto)`}
-          className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-        />
-        <button
-          type="button"
-          onClick={() => void save()}
-          disabled={busy || folder.busy}
-          className="rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 disabled:opacity-40"
-        >
-          {busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
-        </button>
-      </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Saves the selection and any advanced rules locally. Leave the name empty
-        to use <span className="text-zinc-400">{autoName}</span>.
-      </p>
-      <p className="mt-1 break-words text-[10px] text-zinc-600">
-        Writes <span className="text-zinc-400">{fileName}</span>
-      </p>
+    <SaveBuildPanelShell dirty={dirty}>
+      <SaveBuildFields
+        name={nameDraft}
+        placeholder={`${autoName} (auto)`}
+        onNameChange={setNameDraft}
+        onNameCommit={commitName}
+        onSave={() => void save()}
+        busy={busy || folder.busy}
+        buttonLabel={busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
+        description={<>Saves the selection and any advanced rules locally. Leave the name empty to use <span className="text-zinc-400">{autoName}</span>.</>}
+        fileName={fileName}
+      />
+      {children}
 
       {builds.length > 0 && (
         <ul className="mt-3 space-y-1.5">
@@ -443,10 +419,13 @@ export default function SaveBuildPanel({
         <div className="mt-2 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => downloadFilter(fileName, text)}
-            className="text-[10px] text-zinc-500 underline underline-offset-2 hover:text-zinc-300"
+            onClick={() => {
+              downloadFilter(fileName, text);
+              onDownloaded();
+            }}
+            className="hidden rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 lg:inline-flex"
           >
-            Download .filter instead
+            Download .filter
           </button>
           {staleFiles.length > 0 && (
             <button
@@ -550,6 +529,6 @@ export default function SaveBuildPanel({
         <p className="mt-3 text-xs text-zinc-400">{folder.status}</p>
       )}
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
-    </details>
+    </SaveBuildPanelShell>
   );
 }

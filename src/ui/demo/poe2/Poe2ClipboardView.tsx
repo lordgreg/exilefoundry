@@ -1,366 +1,203 @@
-import { useState, useCallback, useMemo } from 'react';
-import { parsePoe2ClipboardText, type Poe2ClipboardResult, type Poe2ClipboardItem, type Poe2ClipboardDiagnostic } from '../../../core/demo/poe2/parse-clipboard.ts';
-import SiteHeader from '../../SiteHeader.tsx';
-import SiteFooter from '../../SiteFooter.tsx';
-import { PageHeading } from '../../PageHeading.tsx';
+import type { PreviewItem, MatchResult, ItemRarity } from '../../../core/preview/match.ts';
+import type { Rule } from '../../../core/filter/types.ts';
+import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
+import type { Poe2Color, Poe2Shape } from '../../../core/filter/poe2/types.ts';
+import { parsePoe2ClipboardText, type Poe2ClipboardItem } from '../../../core/demo/poe2/parse-clipboard.ts';
+import { POE2_SIMULATOR_SAMPLES } from '../../../core/demo/poe2/simulator-samples.ts';
+import SoundLegend from '../SoundLegend.tsx';
+import type { LegendGroup, LegendRow } from '../soundLegend.ts';
+export type {
+  Poe2ClipboardResult,
+  Poe2ClipboardItem,
+  Poe2ClipboardDiagnostic,
+} from '../../../core/demo/poe2/parse-clipboard.ts';
+import LootSimulator from '../LootSimulator.tsx';
 
-/**
- * Discriminated union for PoE2 rule evaluation results.
- * - 'matched': a rule matched, provides index, action, and optional style fields
- * - 'no-match': no rule matched (item defaults to visible)
- * - 'incomplete': evaluator needs more data (e.g. baseType) to decide
- */
 export type Poe2EvaluationResult =
   | { status: 'matched'; index: number; action: 'Show' | 'Hide'; style?: StyleFields }
   | { status: 'no-match'; reason: string }
   | { status: 'incomplete'; missing: string[] };
 
-/** Exact style fields that may be returned by the evaluator. */
 export interface StyleFields {
   textColor?: readonly [number, number, number, number];
   borderColor?: readonly [number, number, number, number];
   backgroundColor?: readonly [number, number, number, number];
   fontSize?: number;
+  alertSound?: readonly [number, number];
+  effect?: string;
+  minimapIcon?: readonly [number, string, string];
 }
 
-/**
- * Evaluator callback signature for PoE2 rule evaluation.
- * Takes the parsed clipboard item directly (className, baseType, waystoneTier).
- * Returns a discriminated evaluation result.
- */
 export interface Poe2Evaluator {
   (item: Poe2ClipboardItem): Poe2EvaluationResult;
 }
 
-/**
- * Render a style chip showing actual font, border, and text colors.
- * Reports actual font size in tooltip; visually caps at 16px for readability.
- */
-function cssColor(color: readonly [number, number, number, number] | undefined, fallback: string): string {
-  if (!color) return fallback;
-  const [red, green, blue, alpha] = color;
-  return `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
+function toPreviewItem(
+  item: Poe2ClipboardItem,
+  id: string,
+): PreviewItem | null {
+  if (!item.className || !item.rarity) return null;
+  return {
+    id,
+    name: item.baseType ?? item.className,
+    itemClass: item.className,
+    baseType: item.baseType ?? '',
+    rarity: item.rarity as ItemRarity,
+    ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
+    ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
+    ...(item.waystoneTier !== undefined ? { mapTier: item.waystoneTier } : {}),
+  };
 }
 
-function StyleChip({ style }: { style: StyleFields | undefined }) {
-  if (!style) {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-500">
-        No style
-      </span>
-    );
+export const POE2_SIMULATOR_PREVIEW_ITEMS: PreviewItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index) =>
+  parsePoe2ClipboardText(text)
+    .filter(({ usable }) => usable)
+    .flatMap(({ item }) => {
+      const converted = toPreviewItem(item, `poe2-sample-${index}`);
+      return converted ? [converted] : [];
+    }),
+);
+
+export function toPoe2ClipboardItem(item: PreviewItem): Poe2ClipboardItem {
+  return {
+    className: item.itemClass,
+    rarity: item.rarity,
+    ...(item.baseType ? { baseType: item.baseType } : {}),
+    ...(item.mapTier !== undefined ? { waystoneTier: item.mapTier } : {}),
+    ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
+    ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
+  };
+}
+
+function asStyle(fields: StyleFields | undefined): Rule['style'] {
+  if (!fields) return undefined;
+  return {
+    ...(fields.textColor ? { textColor: fields.textColor } : {}),
+    ...(fields.borderColor ? { borderColor: fields.borderColor } : {}),
+    ...(fields.backgroundColor ? { backgroundColor: fields.backgroundColor } : {}),
+    ...(fields.fontSize !== undefined ? { fontSize: fields.fontSize } : {}),
+    ...(fields.alertSound ? { alertSound: fields.alertSound[0], alertVolume: fields.alertSound[1] } : {}),
+    ...(fields.effect ? { playEffect: fields.effect as NonNullable<Rule['style']>['playEffect'] } : {}),
+    ...(fields.minimapIcon ? {
+      minimapIcon: {
+        size: fields.minimapIcon[0] as 0 | 1 | 2,
+        color: fields.minimapIcon[1] as Poe2Color,
+        shape: fields.minimapIcon[2] as Poe2Shape,
+      },
+    } : {}),
+  };
+}
+
+export function poe2PreviewMatchResult(
+  evaluator: Poe2Evaluator,
+  item: PreviewItem,
+): MatchResult {
+  const result = evaluator(toPoe2ClipboardItem(item));
+  if (result.status !== 'matched') {
+    return {
+      shown: false,
+      rule: null,
+      index: -1,
+      reason: result.status === 'incomplete'
+        ? `Offline evaluation incomplete: ${result.missing.join(', ')}`
+        : result.reason,
+    };
   }
-
-  const textColor = cssColor(style.textColor, 'inherit');
-  const borderColor = cssColor(style.borderColor, 'transparent');
-  const bgColor = cssColor(style.backgroundColor, 'transparent');
-  const fontSizeValue = style.fontSize ?? 12;
-  const displayFontSize = `${Math.min(fontSizeValue, 16)}px`;
-
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono"
-      style={{
-        fontSize: displayFontSize,
-        color: textColor,
-        borderColor,
-        backgroundColor: bgColor,
-      }}
-      title={`text: ${textColor}, border: ${borderColor}, bg: ${bgColor}, size: ${fontSizeValue}px`}
-    >
-      Aa
-    </span>
-  );
+  return {
+    shown: result.action === 'Show',
+    rule: { action: result.action, style: asStyle(result.style) },
+    index: result.index,
+    reason: 'matched by the local offline candidate evaluator',
+  };
 }
 
-/**
- * Render a single diagnostic entry.
- */
-function DiagnosticRow({ diagnostic }: { diagnostic: Poe2ClipboardDiagnostic }) {
-  return (
-    <div className="flex gap-2 text-xs text-zinc-400 font-mono">
-      <span className="text-zinc-600 w-10 shrink-0">L{diagnostic.line}</span>
-      <span className="text-zinc-500 truncate">{diagnostic.message}</span>
-      <span className="text-zinc-600 max-w-[20rem] truncate">{diagnostic.value}</span>
-    </div>
-  );
+function ruleSummary(rule: Poe2Rule | undefined): string | null {
+  if (!rule) return null;
+  const conditions = rule.conditions
+    .map(({ condition, operator, value }) => `${condition} ${operator} ${value}`)
+    .join(' AND ');
+  const styles = rule.styles.map(({ action, values }) => `${action} ${values.join(' ')}`).join('; ');
+  return `${rule.action}${conditions ? ` when ${conditions}` : ' (unconditional)'}${styles ? ` · ${styles}` : ''}`;
 }
 
-/**
- * Render the evaluation result for a usable item.
- */
-function EvaluationResult({ result }: { result: Poe2EvaluationResult | null }) {
-  if (!result) {
-    return (
-      <div className="text-xs text-zinc-500">
-        No evaluation result (no evaluator provided)
-      </div>
-    );
-  }
-
-  switch (result.status) {
-    case 'matched': {
-      return (
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className={result.action === 'Show' ? 'text-emerald-300' : 'text-zinc-500'}>
-              {result.action}
-            </span>
-            <span className="text-zinc-600">by rule</span>
-            <code className="rounded bg-ink-900 px-1.5 py-0.5 text-xs text-zinc-300">
-              #{result.index + 1}
-            </code>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-zinc-600 text-xs">Style:</span>
-            <StyleChip style={result.style} />
-          </div>
-        </div>
-      );
-    }
-    case 'no-match': {
-      return (
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="text-zinc-500">Hidden (default)</span>
-            <span className="text-zinc-600">no rule matched</span>
-          </div>
-          <p className="text-xs text-zinc-400">{result.reason}</p>
-          <div className="flex items-center gap-2">
-            <span className="text-zinc-600 text-xs">Style:</span>
-            <StyleChip style={undefined} />
-          </div>
-        </div>
-      );
-    }
-    case 'incomplete': {
-      return (
-        <div className="space-y-1.5 text-xs">
-          <span className="text-amber-300">Evaluation incomplete</span>
-          <p className="text-zinc-400">Missing fields: {result.missing.join(', ')}</p>
-          <p className="text-zinc-500">Provide base type or other required data to evaluate.</p>
-        </div>
-      );
-    }
-  }
-}
-
-/**
- * Main PoE2 Clipboard View component.
- */
 export default function Poe2ClipboardView({
   evaluator,
+  rules = [],
+  builderHash,
+  label,
+  fileName,
 }: {
-  /** Optional evaluator callback for rule matching. Takes parsed Poe2ClipboardItem directly. */
   evaluator?: Poe2Evaluator;
+  rules?: readonly Poe2Rule[];
+  builderHash: string;
+  label: string;
+  fileName: string;
 }) {
-  const [text, setText] = useState('');
-  const [results, setResults] = useState<Poe2ClipboardResult[]>([]);
-  const [message, setMessage] = useState<string | null>(null);
-
-  const parse = useCallback((inputText: string) => {
-    if (!inputText.trim()) {
-      setMessage('Paste clipboard text starting with "Item Class:".');
-      return;
-    }
-    const parsed = parsePoe2ClipboardText(inputText);
-    if (parsed.length === 0) {
-      setMessage('No valid item blocks found. Each block must start with "Item Class:".');
-      setResults([]);
-      return;
-    }
-    setResults(parsed);
-    setMessage(`Parsed ${parsed.length} item block(s).`);
-  }, []);
-
-  const handlePaste = useCallback((event: React.ClipboardEvent<HTMLTextAreaElement>) => {
-    const pastedText = event.clipboardData.getData('text');
-    if (!/Item Class:/i.test(pastedText)) return;
-    event.preventDefault();
-    parse(pastedText);
-    setMessage(`Parsed from clipboard.`);
-    // Clear the controlled source so we don't retain pasted text
-    setText('');
-    // Also clear the textarea's raw value
-    (event.target as HTMLTextAreaElement).value = '';
-  }, [parse]);
-
-  const handleParseClick = useCallback(() => {
-    parse(text);
-    setText('');
-  }, [text, parse]);
-
-  const evaluatedResults = useMemo((): Array<{ parsed: Poe2ClipboardResult; evaluation: Poe2EvaluationResult | null }> => {
-    return results.map((parsed) => {
-      if (!parsed.usable || !evaluator) {
-        return { parsed, evaluation: null };
-      }
-      // Pass the parsed item directly to the evaluator - no fabricated fields
-      const evaluation = evaluator(parsed.item);
-      return { parsed, evaluation };
+  const parseText = (text: string) => {
+    const parsed = parsePoe2ClipboardText(text);
+    const items = parsed.flatMap((result, index) => {
+      if (!result.usable) return [];
+      const item = toPreviewItem(result.item, `poe2-paste-${index}`);
+      return item ? [item] : [];
     });
-  }, [results, evaluator]);
-
+    const errors = parsed.flatMap((result) => result.diagnostics.map(({ message }) => message));
+    return {
+      items,
+      message: errors.length ? errors.join(' ') : 'No usable PoE 2 item blocks found.',
+    };
+  };
   return (
-    <div className="min-h-dvh">
-      <SiteHeader active="demo" game="poe2" />
-      <div className="mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-8 sm:py-10">
-        <header className="mb-6">
-          <PageHeading
-            eyebrow="PoE 2 Clipboard Preview"
-            title="Paste item clipboard text"
-            description={
-              <>
-                Paste the full item text from Path of Exile 2 (Ctrl+C on an item).
-                The parser extracts class, rarity, base type, and tier where evidenced.
-                <strong> Text is not retained after parsing.</strong>
-              </>
-            }
-          />
-        </header>
-
-        <section className="mb-6 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-          <label htmlFor="clipboard-input" className="sr-only">
-            Clipboard text
-          </label>
-          <textarea
-            id="clipboard-input"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            onPaste={handlePaste}
-            placeholder={[
-              'Item Class: Waystones',
-              'Rarity: Rare',
-              'Example item name',
-              'Waystone (Tier 1)',
-              '--------',
-              'Waystone Tier: 1',
-            ].join('\n')}
-            className="h-32 w-full rounded-lg border border-ink-600 bg-ink-950 p-3 font-mono text-xs text-zinc-300 outline-none focus:border-gold-400"
-            rows={6}
-            aria-describedby="clipboard-hint"
-          />
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleParseClick}
-              disabled={!text.trim()}
-              className="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-gold-300 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Parse
-            </button>
-            <p id="clipboard-hint" className="text-[11px] text-zinc-500">
-              Separator lines (---) and blank lines delimit blocks. Unknown
-              fields are diagnosed but ignored. The placeholder is a format
-              example; paste your own item text.
-            </p>
-          </div>
-          {message && (
-            <p className="mt-2 text-xs text-zinc-400" role="status" aria-live="polite">
-              {message}
-            </p>
-          )}
-        </section>
-
-        {results.length > 0 && (
-          <section className="space-y-4" aria-label="Parsed items">
-            {evaluatedResults.map(({ parsed, evaluation }, index) => (
-              <article
-                key={index}
-                className="rounded-xl border border-ink-700 bg-ink-800/40 p-4"
-              >
-                <header className="mb-3 flex items-baseline justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-                      Block {index + 1}
-                    </span>
-                    {parsed.usable ? (
-                      <span className="rounded bg-emerald-900/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                        Usable
-                      </span>
-                    ) : (
-                      <span className="rounded bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold text-red-300">
-                        Unusable
-                      </span>
-                    )}
-                    {parsed.item.className && (
-                      <span className="text-xs text-zinc-400 font-mono">
-                        {parsed.item.className}
-                      </span>
-                    )}
-                  </div>
-                  {parsed.item.waystoneTier !== undefined && (
-                    <span className="text-xs text-zinc-400 font-mono">
-                      Tier: {parsed.item.waystoneTier}
-                    </span>
-                  )}
-                </header>
-
-                {/* Parsed fields */}
-                <dl className="mb-3 grid gap-1.5 text-xs sm:grid-cols-2">
-                  <dt className="text-zinc-600">Class</dt>
-                  <dd className="text-zinc-300 font-mono">{parsed.item.className ?? '—'}</dd>
-                  <dt className="text-zinc-600">Base Type</dt>
-                  <dd className="text-zinc-300 font-mono">{parsed.item.baseType ?? '—'}</dd>
-                  <dt className="text-zinc-600">Waystone Tier</dt>
-                  <dd className="text-zinc-300 font-mono">
-                    {parsed.item.waystoneTier?.toString() ?? '—'}
-                  </dd>
-                </dl>
-
-                {/* Diagnostics */}
-                {parsed.diagnostics.length > 0 && (
-                  <details className="mb-3 group">
-                    <summary className="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer">
-                      <span className="text-zinc-500">Diagnostics ({parsed.diagnostics.length})</span>
-                      <svg className="size-4 shrink-0 transition-transform group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </summary>
-                    <div className="mt-2 ml-6 space-y-1 border-l border-ink-700 pl-3">
-                      {parsed.diagnostics.map((diag, diagIndex) => (
-                        <DiagnosticRow key={diagIndex} diagnostic={diag} />
-                      ))}
-                    </div>
-                  </details>
-                )}
-
-                {/* Evaluation result */}
-                {!parsed.usable ? (
-                  <p className="text-xs text-zinc-500">
-                    Item header could not be safely identified. No rule evaluation performed.
-                  </p>
-                ) : !evaluator ? (
-                  <p className="text-xs text-zinc-500">
-                    No evaluator provided. Wire a PoE2 evaluator callback to see rule matches.
-                  </p>
-                ) : (
-                  <div className="rounded-lg border border-ink-700 bg-ink-900/50 p-3">
-                    <div className="mb-2 flex items-center gap-2 text-xs">
-                      <span className="text-zinc-500 uppercase tracking-wide">Evaluation</span>
-                      <span className="rounded border border-ink-600 px-1.5 py-0.5 text-[10px] text-zinc-400">
-                        item: {parsed.item.className ?? 'unknown'}
-                      </span>
-                    </div>
-                    <EvaluationResult result={evaluation} />
-                  </div>
-                )}
-              </article>
-            ))}
-          </section>
-        )}
-
-        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
-          Parser covers only evidenced PoE 2 item headers (Waystones, Stackable Currency,
-          Uncut Gems, Augment, Crossbows, Spears, Bucklers). Unknown fields are diagnosed
-          and ignored. Unusable items are never evaluated.
-        </p>
-      </div>
-      <SiteFooter />
-    </div>
+    <LootSimulator
+      game="poe2"
+      rules={[]}
+      label={label}
+      fileName={fileName}
+      builderHash={builderHash.replace(/^#/, '')}
+      sampleItems={POE2_SIMULATOR_PREVIEW_ITEMS}
+      parseText={parseText}
+      evaluate={evaluator ? (item) => poe2PreviewMatchResult(evaluator, item) : undefined}
+      ruleDescription={(index) => ruleSummary(rules[index])}
+      legend={<Poe2RuleLegend rules={rules} />}
+    />
   );
 }
 
-// Re-export types for consumers
-export type { Poe2ClipboardResult, Poe2ClipboardItem, Poe2ClipboardDiagnostic } from '../../../core/demo/poe2/parse-clipboard.ts';
-// Poe2Evaluator, Poe2EvaluationResult, StyleFields are defined in this file and exported above
+function Poe2RuleLegend({ rules }: { rules: readonly Poe2Rule[] }) {
+  const rows: LegendRow[] = rules.flatMap((rule, index) => {
+    const iconStyle = rule.styles.find((style) => style.action === 'MinimapIcon');
+    const soundStyle = rule.styles.find((style) => style.action === 'PlayAlertSound');
+    const effectStyle = rule.styles.find((style) => style.action === 'PlayEffect');
+    if (!iconStyle && !soundStyle && !effectStyle) return [];
+    const conditions = rule.conditions
+      .map(({ condition, operator, value }) => `${condition} ${operator} ${value}`)
+      .join(' AND ');
+    const icons = iconStyle && iconStyle.values[0] !== 0
+      ? [{
+          size: iconStyle.values[0] as 1 | 2,
+          color: iconStyle.values[1] as LegendRow['icons'][number]['color'],
+          shape: iconStyle.values[2] as LegendRow['icons'][number]['shape'],
+        }]
+      : [];
+    const sounds = soundStyle ? [soundStyle.values[0] as number] : [];
+    const details = [
+      effectStyle ? `Effect: ${effectStyle.values[0]}` : null,
+      soundStyle ? `Alert ${soundStyle.values[0]} at volume ${soundStyle.values[1]}` : null,
+      iconStyle
+        ? iconStyle.values[0] === 0
+          ? 'No minimap icon'
+          : `Minimap ${iconStyle.values[0]} ${iconStyle.values[1]} ${iconStyle.values[2]}`
+        : null,
+    ].filter(Boolean);
+    return [{
+      id: `poe2-rule-${index}`,
+      title: `${rule.action}${conditions ? ` · ${conditions}` : ' · catch-all'}`,
+      detail: details.join('; '),
+      icons,
+      sounds,
+    }];
+  });
+  const groups: LegendGroup[] = rows.length > 0
+    ? [{ title: 'PoE 2 filter rules', rows }]
+    : [];
+  return <SoundLegend groups={groups} />;
+}

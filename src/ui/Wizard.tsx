@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
   STRICTNESS_LABELS_PUBLIC,
@@ -11,11 +11,8 @@ import {
   type FilterFileInfo,
 } from '../sync/fileSystem.ts';
 import { autoBuildName } from '../core/filter/name.ts';
-import { THEMES } from '../core/filter/themes.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
-  FILTER_PREFIX,
-  LEGACY_FILTER_PREFIXES,
   SITE_NAME,
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../meta/ascendancies.ts';
@@ -39,14 +36,15 @@ import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import SiteHeader from './SiteHeader.tsx';
-import { PageHeading } from './PageHeading.tsx';
-import CollapseChevron from './CollapseChevron.tsx';
-import { usePersistedOpen } from './usePersistedOpen.ts';
+import { FilterPageHeader } from './FilterPageHeader.tsx';
+import { LeagueSelector } from './LeagueSelector.tsx';
+import { InstallInstructions } from './InstallInstructions.tsx';
 import ThemePreview from './demo/ThemePreview.tsx';
+import { ThemeSelector } from './ThemeSelector.tsx';
+import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import ResumePanel from './save/ResumePanel.tsx';
-import FolderGuidance from './save/FolderGuidance.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
 import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
 import {
@@ -72,14 +70,22 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
-import { Poe2Builder } from './poe2/Poe2Builder.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
-import {
-  POE2_LOCAL_CATALOGUE,
-  POE2_LOCAL_CATALOGUE_IDS,
-  POE2_PRESET_VERSION,
-  compileLocalPoe2Filter,
-} from './poe2/localCandidate.ts';
+import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
+import type { Poe2CandidateState } from './poe2/candidateState.ts';
+
+const poe2CandidateModule = '/src/ui/poe2/Poe2WizardCandidate.tsx';
+const Poe2WizardCandidate = lazy(() => import(/* @vite-ignore */ poe2CandidateModule));
+const POE2_CANDIDATE_ROUTE_OPTIONS =
+  POE2_LOCAL_CANDIDATE && POE2_LOCAL_CATALOGUE_IDS
+    ? {
+        enabled: true,
+        catalogue: {
+          ...POE2_LOCAL_CATALOGUE_IDS,
+          builds: ['spark-sorceress-chronomancer-draft'],
+        },
+      }
+    : undefined;
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -201,11 +207,11 @@ function Poe1Wizard({
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [metaGrouping, setMetaGrouping] = useState<'family' | 'weight'>(
     'family',
   );
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
-  const [installOpen, setInstallOpen] = usePersistedOpen('install-open');
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
   const folder = useFiltersFolder();
@@ -348,6 +354,12 @@ function Poe1Wizard({
   };
 
   const runImportCode = async () => {
+    if (
+      dirty &&
+      !window.confirm('Import this code and discard the current unsaved changes?')
+    ) {
+      return;
+    }
     const error = await importCode(codeInput);
     setCodeInput('');
     setNotice(error ?? 'Imported build code.');
@@ -361,6 +373,7 @@ function Poe1Wizard({
       return;
     }
     startNew();
+    setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
     setActiveBuildId(null);
     setNotice('Started a new filter.');
@@ -368,7 +381,15 @@ function Poe1Wizard({
 
   const resetChanges = () => {
     if (!dirty) return;
+    if (
+      !window.confirm(
+        'Discard unsaved changes and restore the last saved filter?',
+      )
+    ) {
+      return;
+    }
     reset();
+    setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
     setNotice('Reverted to the last saved state.');
   };
@@ -479,6 +500,14 @@ function Poe1Wizard({
   }, [filter?.fileName, folder.files, folder.handle]);
 
   const loadBuild = (build: SavedBuild) => {
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${build.name} and discard the current unsaved changes?`,
+      )
+    ) {
+      return;
+    }
     const loaded = { ...coerceWizardState(build.state), name: build.name };
     const { rules, notices } = shapeRules(build.customRules ?? []);
     load(loaded, rules, [
@@ -506,6 +535,14 @@ function Poe1Wizard({
     }
     if (!isPoe1SelectionHash(file.selection)) {
       setNotice(`${file.name} contains a selection for another or unknown game.`);
+      return;
+    }
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${file.name} and discard the current unsaved changes?`,
+      )
+    ) {
       return;
     }
     const loaded = parseWizardHash(`#${file.selection}`);
@@ -650,30 +687,12 @@ function Poe1Wizard({
     <div className="min-h-dvh">
       <SiteHeader active="filter" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <PageHeading
-            eyebrow={
-              <>
-                Path of Exile 1 <span className="text-zinc-600">/</span>{' '}
-                <span className="text-zinc-500">v{APP_VERSION}</span>
-                {dirty && (
-                  <>
-                    <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
-                      unsaved changes
-                    </span>
-                    <button
-                      type="button"
-                      onClick={resetChanges}
-                      title="Discard edits and go back to the last saved state"
-                      className="rounded border border-amber-500/40 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-200 transition-colors hover:border-amber-400 hover:text-amber-100"
-                    >
-                      Reset
-                    </button>
-                  </>
-                )}
-              </>
-            }
+      <div>
+          <FilterPageHeader
+            game="poe1"
+            version={APP_VERSION}
+            dirty={dirty}
+            onReset={resetChanges}
             title={
               <button
                 type="button"
@@ -700,54 +719,17 @@ function Poe1Wizard({
               </code>
             </p>
           )}
-        </div>
-      </header>
+      </div>
 
       <main className="mt-8 flex-1 space-y-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <div className="min-w-0 space-y-7">
-            <section aria-labelledby="league-heading">
-              <h2
-                id="league-heading"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-              >
-                League
-              </h2>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <div className="relative w-36">
-                  <select
-                    value={state.leagueId}
-                    onChange={(event) =>
-                      update({ leagueId: event.target.value })
-                    }
-                    className="w-full appearance-none rounded-lg border border-ink-600 bg-ink-800 py-2 pl-3 pr-7 text-sm text-zinc-100 outline-none focus:border-gold-400"
-                  >
-                    {LEAGUE_INDEX.leagues.map((league) => (
-                      <option key={league.id} value={league.id}>
-                        {league.name}
-                      </option>
-                    ))}
-                  </select>
-                  <svg
-                    viewBox="0 0 12 12"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-2 top-1/2 size-3 -translate-y-1/2 text-zinc-500"
-                  >
-                    <path
-                      d="M2 4.5L6 8l4-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <p className="text-[11px] text-zinc-600">
-                  The current league is preselected; Standard is the fallback.
-                </p>
-              </div>
-            </section>
+            <LeagueSelector
+              value={state.leagueId}
+              options={LEAGUE_INDEX.leagues}
+              onChange={(leagueId) => update({ leagueId })}
+              note="The current league is preselected; Standard is the fallback."
+            />
 
             <section aria-label="Selection mode">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist">
@@ -1155,79 +1137,30 @@ function Poe1Wizard({
             )}
 
             {!isStart && (
-            <section aria-labelledby="theme-heading">
-              <h2
-                id="theme-heading"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-              >
-                Theme
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {THEMES.map((theme) => (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    aria-pressed={theme.id === state.theme}
-                    onClick={() => update({ theme: theme.id })}
-                    className={cx(
-                      'rounded-lg border px-2 py-2 text-left transition-colors',
-                      theme.id === state.theme
-                        ? 'border-gold-400 bg-gold-400/10'
-                        : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
-                    )}
-                  >
-                    <span className="block text-sm font-medium text-white">
-                      {theme.label}
-                    </span>
-                    <span className="block text-[10px] leading-tight text-zinc-500">
-                      {theme.hint}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </section>
+            <ThemeSelector
+              theme={state.theme}
+              onChange={(theme) => update({ theme })}
+              id="poe1-filter-theme"
+            />
             )}
 
           </div>
 
           {filter && (
           <div className="min-w-0 space-y-6">
-            <section className="relative isolate overflow-hidden rounded-xl border border-gold-400/25 bg-ink-800/70 p-5">
-              {state.mode === 'build' && buildEntry?.status === 'verified' && (
-                <>
-                  <img
-                    src={`${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center opacity-25"
-                  />
-                  <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-ink-950/90 via-ink-950/70 to-ink-950/40" />
-                </>
-              )}
-              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-400">
-                {eyebrow}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold text-white">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                {filter.archetype.summary}
-              </p>
+            <PresetSummaryCard
+              eyebrow={eyebrow}
+              title={title}
+              description={filter.archetype.summary}
+              backgroundImage={state.mode === 'build' && buildEntry?.status === 'verified'
+                ? `${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`
+                : undefined}
+            >
 
               <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
                 <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                   {MODES.find((mode) => mode.id === state.mode)?.label}
                 </span>
-                {(state.mode === 'ascendancy' || state.mode === 'meta') && (
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {family.name}
-                  </span>
-                )}
-                {state.mode === 'meta' && (
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {snapshot.league.name}
-                  </span>
-                )}
                 {state.mode === 'scratch' ? (
                   <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                     {state.scratchStart === 'hide'
@@ -1252,66 +1185,13 @@ function Poe1Wizard({
                 </span>
                 {customRules.length > 0 && (
                   <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
-                    {customRules.length} custom rules
+                    {customRules.length} My rules
                   </span>
                 )}
               </div>
 
-              <div className="mt-5 grid gap-2 sm:grid-cols-[1fr_auto]">
-                <button
-                  type="button"
-                  onClick={() => void download()}
-                  disabled={folder.busy}
-                  className="rounded-lg bg-gold-400 px-4 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-300 disabled:opacity-40"
-                >
-                  {folder.handle ? `Save to ${folder.handle.name}` : 'Download .filter'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void copyCode()}
-                  className="rounded-lg border border-ink-600 bg-ink-900/70 px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-ink-500"
-                >
-                  {copied === 'code' ? 'Copied' : 'Copy code'}
-                </button>
-              </div>
               {state.mode !== 'scratch' && <EconomyTierNote />}
-              <div className="mt-2 flex flex-wrap gap-2">
-                <input
-                  aria-label="Paste a build code"
-                  value={codeInput}
-                  onChange={(event) => setCodeInput(event.target.value)}
-                  placeholder="Paste a build code"
-                  className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-                />
-                <button
-                  type="button"
-                  onClick={() => void runImportCode()}
-                  className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300"
-                >
-                  Import code
-                </button>
-              </div>
-              {folder.handle && (
-                <p className="mt-2 text-[10px] text-zinc-600">
-                  Writes into {folder.handle.name}; asks before overwriting and
-                  downloads instead if the folder cannot be written.
-                </p>
-              )}
-              <p className="mt-2 text-[11px] text-zinc-500">
-                One build code carries the whole build, including My rules. Copy
-                it to save or share, and paste it here to restore. The filter
-                text can also be copied from the window below.
-              </p>
-              {notice && (
-                <p className="mt-2 text-[11px] text-amber-300">{notice}</p>
-              )}
-              <p className="mt-3 rounded-lg border border-ink-700 bg-ink-900/60 px-3 py-2 text-[11px] leading-relaxed text-zinc-500">
-                In-game name:{' '}
-                <span className="break-words font-medium text-zinc-200">
-                  {filter.fileName.replace(/\.filter$/, '')}
-                </span>
-              </p>
-            </section>
+            </PresetSummaryCard>
 
             <ThemePreview rules={filter.rules} hash={wizardHash(state)} />
           </div>
@@ -1346,14 +1226,52 @@ function Poe1Wizard({
                 importedRef.current = null;
                 commit(state, customRules);
               }}
+              onDownloaded={() => {
+                importedRef.current = null;
+                commit(state, customRules);
+              }}
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
               }}
-            />
+            >
+              <div className="mt-4 border-t border-ink-700 pt-3">
+                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+                  Share or restore this filter
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => void copyCode()}
+                  className="mt-2 rounded border border-ink-600 bg-ink-900/70 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-ink-500"
+                >
+                  {copied === 'code' ? 'Copied' : 'Copy code'}
+                </button>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <input
+                    aria-label="Paste a build code"
+                    value={codeInput}
+                    onChange={(event) => setCodeInput(event.target.value)}
+                    placeholder="Paste a build code"
+                    className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void runImportCode()}
+                    className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300"
+                  >
+                    Import code
+                  </button>
+                </div>
+                <p className="mt-2 text-[11px] text-zinc-500">
+                  One build code carries the selection and My rules. Copy it to
+                  save or share, then paste it here to restore.
+                </p>
+              </div>
+            </SaveBuildPanel>
 
             <AdvancedRules
               baseRules={baseFilter.rules}
               customRules={customRules}
+              resetKey={advancedResetKey}
               focusIndex={focusIndex}
               prefill={prefill}
               onChange={setRules}
@@ -1369,39 +1287,11 @@ function Poe1Wizard({
           </>
         )}
 
-        <details
-          open={installOpen}
-          onToggle={(event) => setInstallOpen(event.currentTarget.open)}
-          className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
-        >
-          <summary className="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="flex items-center gap-2 text-sm font-medium text-white">
-              <CollapseChevron open={installOpen} />
-              How to install
-            </span>
-          </summary>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-400">
-            <li>Download the file.</li>
-            <li>Put it in the game's filter folder (paths below).</li>
-            <li>
-              In game: Options → UI → Item Filter, then pick{' '}
-              <span className="text-zinc-300">{SITE_NAME}</span>.
-            </li>
-          </ol>
-          <p className="mt-3 text-xs text-zinc-500">
-            Online filters synced to your PoE account appear in the same
-            dropdown but are separate files. New entries start with{' '}
-            <span className="text-zinc-300">{FILTER_PREFIX}</span>, and files
-            written by older versions still work under their{' '}
-            <span className="text-zinc-300">{LEGACY_FILTER_PREFIXES[0]}</span>{' '}
-            name.
-          </p>
-          <p className="mt-2 text-xs text-zinc-500">
-            Seeing items that should be hidden? Check which filter is selected;
-            another filter can still be active.
-          </p>
-          <FolderGuidance platform={folder.platform} />
-        </details>
+        <InstallInstructions
+          game="poe1"
+          platform={folder.platform}
+          fileName={filter?.fileName}
+        />
       </main>
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
@@ -1440,34 +1330,20 @@ function Poe1Wizard({
 }
 
 export default function Wizard() {
-  const route = useHashRoute(
-    POE2_LOCAL_CANDIDATE
-      ? { enabled: true, catalogue: POE2_LOCAL_CATALOGUE_IDS }
-      : undefined,
-  );
+  const route = useHashRoute(POE2_CANDIDATE_ROUTE_OPTIONS);
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
   }
   if (route.status === 'candidate') {
-    if (!POE2_LOCAL_CATALOGUE) {
-      return (
-        <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
-          <p className="text-sm text-red-300">
-            The local PoE 2 starter catalogue is unavailable.
-          </p>
-        </main>
-      );
-    }
     const imported = route.payload?.customRules ?? route.payload?.rules;
     return (
-      <Poe2Builder
-        key={route.hash}
-        catalogue={POE2_LOCAL_CATALOGUE}
-        initialState={route.state}
-        presetVersion={POE2_PRESET_VERSION}
-        compile={{ compile: compileLocalPoe2Filter }}
-        initialRules={imported}
-      />
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <Poe2WizardCandidate
+          hash={route.hash}
+          state={route.state as Poe2CandidateState}
+          rules={imported}
+        />
+      </Suspense>
     );
   }
   if (route.status === 'unavailable') {

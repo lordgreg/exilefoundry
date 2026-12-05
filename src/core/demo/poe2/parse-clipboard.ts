@@ -1,7 +1,10 @@
 export interface Poe2ClipboardItem {
   className?: string;
+  rarity?: string;
   baseType?: string;
   waystoneTier?: number;
+  itemLevel?: number;
+  stackSize?: number;
 }
 
 export interface Poe2ClipboardDiagnostic {
@@ -100,6 +103,7 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
   if (!usable) return { item, usable, diagnostics };
 
   item.className = className;
+  item.rarity = rarity;
   const headerLines = entries.filter((entry) =>
     entry.section === headerSection &&
     entry.line > rarityLine!.line &&
@@ -155,6 +159,26 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
   }
 
   const tierFields = entries.filter((entry) => isField(entry, 'Waystone Tier'));
+  const itemLevelFields = entries.filter((entry) => isField(entry, 'Item Level'));
+  if (itemLevelFields.length === 1) {
+    const raw = itemLevelFields[0]!.value.slice('Item Level:'.length).trim();
+    if (/^\d+$/.test(raw) && Number.isSafeInteger(Number(raw))) {
+      item.itemLevel = Number(raw);
+    } else {
+      diagnostics.push(diag(itemLevelFields[0]!, 'Invalid Item Level; level omitted.'));
+    }
+  } else if (itemLevelFields.length > 1) {
+    diagnostics.push(diag(itemLevelFields[1]!, 'Repeated Item Level field; level omitted.'));
+  }
+  const stackFields = entries.filter((entry) => isField(entry, 'Stack Size'));
+  if (stackFields.length === 1) {
+    const raw = stackFields[0]!.value.slice('Stack Size:'.length).trim();
+    const match = /^(\d+)(?:\/\d+)?$/.exec(raw);
+    if (match && Number.isSafeInteger(Number(match[1]))) item.stackSize = Number(match[1]);
+    else diagnostics.push(diag(stackFields[0]!, 'Invalid Stack Size; size omitted.'));
+  } else if (stackFields.length > 1) {
+    diagnostics.push(diag(stackFields[1]!, 'Repeated Stack Size field; size omitted.'));
+  }
   if (!usable && tierFields.length) {
     for (const tierLine of tierFields) {
       diagnostics.push(diag(tierLine, 'Unusable header; Waystone Tier was not parsed.'));
@@ -183,10 +207,18 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
     }
   }
 
-  const knownLines = new Set([classLine!, rarityLine!, ...headerLines, ...tierFields]);
+  const knownLines = new Set([
+    classLine!,
+    rarityLine!,
+    ...headerLines,
+    ...tierFields,
+    ...itemLevelFields,
+    ...stackFields,
+  ]);
   for (const entry of entries) {
     if (knownLines.has(entry)) continue;
     if (isField(entry, 'Item Class') || isField(entry, 'Rarity')) continue;
+    if (isField(entry, 'Item Level') || isField(entry, 'Stack Size')) continue;
     diagnostics.push(diag(entry, 'Unsupported clipboard data; ignored.'));
   }
   return { item: usable ? item : {}, usable, diagnostics };

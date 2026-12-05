@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { SITE_NAME } from '../../core/site.ts';
 import {
   BRAVE_FILE_ACCESS_FLAG,
@@ -6,22 +7,67 @@ import {
   poe2FilterPathHint,
 } from '../../sync/platform.ts';
 import {
+  ensurePermission,
+  parseFilterHeader,
+  readFilterText,
+  type FilterFileInfo,
+} from '../../sync/fileSystem.ts';
+import {
   foreignPoe2Target,
+  poe2OwnedFiles,
   poe2CleanupCandidates,
   poe2PermissionHint,
   validatePoe2ArtifactOwnership,
   type ValidatedPoe2Artifact,
 } from '../../sync/poe2File.ts';
 import { copyText, downloadFilter } from '../download.ts';
-import { usePoe2FiltersFolder } from './usePoe2FiltersFolder.ts';
+import type { Poe2FiltersFolder } from './usePoe2FiltersFolder.ts';
+import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
+import {
+  encodePoe2CandidateHash,
+  type Poe2CatalogueIds,
+  type Poe2CandidateState,
+} from '../poe2/candidateState.ts';
+import { parsePoe2FilterMetadata } from '../poe2/filterMetadata.ts';
 
 export interface Poe2SavePanelProps {
   /** Produced by the PoE 2 compiler once it has validated the artifact. */
   artifact: ValidatedPoe2Artifact | null;
+  dirty?: boolean;
   /** Explains why no validated artifact exists yet. */
   unavailableNote?: string;
   /** Called after a successful folder write. */
   onWritten?: () => void;
+  folder: Poe2FiltersFolder;
+  catalogueIds: Poe2CatalogueIds;
+  onLoadFile?: (
+    file: FilterFileInfo,
+    state: Poe2CandidateState,
+    rules: readonly Record<string, unknown>[],
+  ) => void | boolean;
+  children?: ReactNode;
+}
+
+export function downloadValidatedPoe2Artifact(
+  artifact: ValidatedPoe2Artifact,
+): { ok: boolean; message: string } {
+  const checked = validatePoe2ArtifactOwnership({
+    compiled: artifact.compiled,
+    game: artifact.game,
+    fileName: artifact.fileName,
+    text: artifact.text,
+    appVersion: artifact.appVersion,
+    presetVersion: artifact.presetVersion,
+    formatVersion: artifact.formatVersion,
+  });
+  if (!checked.ok) {
+    return {
+      ok: false,
+      message: `Refused to download ${artifact.fileName}: file validation failed (${checked.reason}).`,
+    };
+  }
+  downloadFilter(checked.artifact.fileName, checked.artifact.text);
+  return { ok: true, message: `Downloaded ${checked.artifact.fileName}.` };
 }
 
 /**
@@ -31,10 +77,14 @@ export interface Poe2SavePanelProps {
  */
 export default function Poe2SavePanel({
   artifact,
+  dirty = false,
   unavailableNote,
   onWritten,
+  folder,
+  catalogueIds,
+  onLoadFile,
+  children,
 }: Poe2SavePanelProps) {
-  const folder = usePoe2FiltersFolder();
   const [status, setStatus] = useState<string | null>(null);
   const browser = browserKind();
   const conflict = artifact
@@ -56,25 +106,6 @@ export default function Poe2SavePanel({
               ? `${folder.handle.name} - read/write`
               : folder.handle.name;
 
-  const download = () => {
-    if (!artifact) return;
-    const checked = validatePoe2ArtifactOwnership({
-      compiled: artifact.compiled,
-      game: artifact.game,
-      fileName: artifact.fileName,
-      text: artifact.text,
-      appVersion: artifact.appVersion,
-      presetVersion: artifact.presetVersion,
-      formatVersion: artifact.formatVersion,
-    });
-    if (!checked.ok) {
-      setStatus(`Refused to download ${artifact.fileName}: file validation failed (${checked.reason}).`);
-      return;
-    }
-    downloadFilter(checked.artifact.fileName, checked.artifact.text);
-    setStatus(`Downloaded ${checked.artifact.fileName}.`);
-  };
-
   const write = async () => {
     if (!artifact) return;
     const result = await folder.write(artifact);
@@ -93,20 +124,62 @@ export default function Poe2SavePanel({
     await folder.remove([name]);
   };
 
-  return (
-    <details
-      open
-      className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
-    >
-      <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-        Path of Exile 2 filter file
-        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-500">
-          {connection}
-        </span>
-      </summary>
+  const loadFile = async (file: FilterFileInfo) => {
+    if (!folder.handle || !onLoadFile || !poe2OwnedFiles([file]).length) return;
+    try {
+      const permission = await ensurePermission(folder.handle, false);
+      if (permission !== 'granted') {
+        setStatus(`Grant read access to restore ${file.name}.`);
+        return;
+      }
+      const text = await readFilterText(folder.handle, file.name);
+      if (!text) {
+        setStatus(`${file.name} is no longer in this folder. Test access to refresh the list.`);
+        return;
+      }
+      const header = parseFilterHeader(text);
+      if (
+        header.game !== 'poe2' ||
+        header.ambiguous ||
+        header.selection !== file.selection
+      ) {
+        setStatus(`Refused to restore ${file.name}: its PoE 2 ownership or selection header is invalid.`);
+        return;
+      }
+      const metadata = parsePoe2FilterMetadata(text, catalogueIds);
+      if (
+        !metadata ||
+        encodePoe2CandidateHash(metadata.state).slice(1) !== header.selection
+      ) {
+        setStatus(`${file.name} is an older filter without validated restore metadata. Import its v2 share code instead.`);
+        return;
+      }
+      if (onLoadFile(file, metadata.state, metadata.rules) === false) {
+        setStatus(`Restore of ${file.name} was cancelled.`);
+        return;
+      }
+      setStatus(`Restored ${file.name} into the PoE 2 candidate builder.`);
+    } catch {
+      setStatus(`Could not read ${file.name}. Check folder permission and try again.`);
+    }
+  };
 
+  return (
+    <SaveBuildPanelShell dirty={dirty}>
+
+      {children}
+
+      <div className="mt-4 border-t border-ink-700 pt-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            Filters folder
+          </h3>
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-600">
+            {connection}
+          </span>
+        </div>
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Target: the folder Path of Exile 2 reads for{' '}
+        The folder Path of Exile 2 reads for{' '}
         <code className="rounded bg-ink-900 px-1 text-zinc-300">.filter</code>{' '}
         files. The browser learns only the folder name, not its full path, so
         use the game&apos;s Open Folder button to confirm the real location.
@@ -210,19 +283,12 @@ export default function Poe2SavePanel({
         {artifact ? (
           <>
             <p className="text-[11px] text-zinc-500">
-              Validated file:{' '}
+              Generated file:{' '}
               <span className="break-all text-zinc-300">
                 {artifact.fileName}
               </span>
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={download}
-                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300"
-              >
-                Download .filter
-              </button>
               <button
                 type="button"
                 onClick={() => void write()}
@@ -250,6 +316,40 @@ export default function Poe2SavePanel({
 
       {folder.handle && (
         <div className="mt-4 border-t border-ink-700 pt-3">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            Restore a filter from this folder
+          </h3>
+          {folder.files.filter((file) => file.game === 'poe2').length === 0 ? (
+            <p className="mt-1 text-[11px] text-zinc-500">No PoE 2 filters found.</p>
+          ) : (
+            <ul className="mt-2 space-y-1">
+              {folder.files.filter((file) => file.game === 'poe2').map((file) => {
+                const owned = poe2OwnedFiles([file]).length > 0;
+                return (
+                  <li
+                    key={`restore:${file.name}`}
+                    className="flex flex-wrap items-center gap-2 rounded border border-ink-700 bg-ink-900/50 px-2 py-1.5 text-[11px]"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-zinc-300">{file.name}</span>
+                    {owned && file.selection ? (
+                      <button
+                        type="button"
+                        onClick={() => void loadFile(file)}
+                        disabled={folder.busy}
+                        className="rounded border border-ink-600 px-2 py-0.5 text-zinc-300 disabled:opacity-40"
+                      >
+                        Restore
+                      </button>
+                    ) : (
+                      <span className="text-zinc-600">
+                        {owned ? 'no restore metadata' : 'not written by ExileFoundry'}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
           <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
             PoE 2 filters in this folder
           </h3>
@@ -286,10 +386,11 @@ export default function Poe2SavePanel({
         </div>
       )}
 
+      </div>
       {folder.status && (
         <p className="mt-3 text-xs text-zinc-400">{folder.status}</p>
       )}
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
-    </details>
+    </SaveBuildPanelShell>
   );
 }

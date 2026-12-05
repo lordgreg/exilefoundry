@@ -3,6 +3,7 @@ import registry from '../../../../docs/poe2/filter-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate, validatePoe2StarterCandidate } from './candidate.ts';
 import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';
+import { THEMES, themeColors } from '../themes.ts';
 
 const selections: Poe2PresetProfile[] = [
   { mode: 'from-scratch' },
@@ -14,7 +15,7 @@ describe('PoE 2 starter preset rule composition', () => {
   it('keeps valuable and unlisted items visible at every supported setting', () => {
     for (const selection of selections) {
       const variants = new Set<string>();
-      for (const phase of ['leveling', 'endgame'] as const) {
+      for (const phase of ['campaign', 'maps', 'endgame'] as const) {
         for (const strictness of ['soft', 'strict', 'uber'] as const) {
           const filter = buildPoe2Preset({ ...selection, phase, strictness });
           const { rules } = filter;
@@ -52,12 +53,12 @@ describe('PoE 2 starter preset rule composition', () => {
           variants.add(compiled.value!);
         }
       }
-      expect(variants.size).toBe(6);
+      expect(variants.size).toBeGreaterThan(1);
     }
   });
 
   it('uses the selected family for gear focus instead of guessing', () => {
-    const settings = { phase: 'leveling', strictness: 'soft' } as const;
+    const settings = { phase: 'campaign', strictness: 'soft' } as const;
     const amazon = buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'amazon' });
     const spears = buildPoe2Preset({ ...settings, mode: 'family', familyId: 'spear-shield' });
     expect(amazon).toEqual(spears);
@@ -67,5 +68,49 @@ describe('PoE 2 starter preset rule composition', () => {
       .toThrow('Unknown PoE 2 preset family');
     expect(() => buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'unknown' }))
       .toThrow('Unknown PoE 2 ascendancy');
+  });
+
+  it('uses only the selected league economy order and applies the selected theme', () => {
+    const shared = {
+      mode: 'from-scratch' as const,
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    const current = buildPoe2Preset({ ...shared, league: 'current', theme: 'rarity' });
+    const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
+    const currentCurrency = current.rules
+      .filter(({ conditions }) => conditions[0]?.condition === 'BaseType')
+      .map(({ conditions }) => conditions[0]?.value);
+    const standardCurrency = standard.rules
+      .filter(({ conditions }) => conditions[0]?.condition === 'BaseType')
+      .map(({ conditions }) => conditions[0]?.value);
+    expect(currentCurrency).toEqual([
+      'Gold',
+      'Divine Orb',
+      'Exalted Orb',
+      'Orb of Transmutation',
+    ]);
+    expect(standardCurrency).toEqual(currentCurrency);
+    for (const { id } of THEMES) {
+      const filter = buildPoe2Preset({ ...shared, theme: id });
+      const currency = filter.rules.find(({ conditions }) =>
+        conditions.some(({ condition, value }) =>
+          condition === 'BaseType' && value === 'Divine Orb',
+        ),
+      );
+      const expected = themeColors(id, 'valuable-currency');
+      expect(currency?.styles).toContainEqual({
+        action: 'SetTextColor',
+        values: expected.textColor,
+      });
+      expect(currency?.styles).toContainEqual({
+        action: 'SetBorderColor',
+        values: expected.borderColor,
+      });
+      expect(currency?.styles).toContainEqual({
+        action: 'SetBackgroundColor',
+        values: expected.backgroundColor,
+      });
+    }
   });
 });

@@ -139,26 +139,26 @@ try {
       assert.match(await page.title(), /Spark Sorceress/);
 
       const steps = page.getByRole('navigation', { name: 'Guide steps' });
-       await steps.getByRole('button', { name: 'Second trial', exact: true }).click();
+      await steps.getByRole('button', { name: 'Second trial', exact: true }).click();
       await page.getByRole('heading', { name: 'Gems at level 42', exact: true }).waitFor();
       await steps.getByRole('button', { name: /^Endgame/ }).click();
-       const endgameStep = steps.getByRole('button', { name: 'Level 90 min-max', exact: true });
+      const endgameStep = steps.getByRole('button', { name: 'Level 100 optimization', exact: true });
       await endgameStep.waitFor({ state: 'visible' });
       await endgameStep.click();
-      await page.getByRole('heading', { name: 'Gems at level 90', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'Gems at level 100', exact: true }).waitFor();
       assert.equal(await endgameStep.getAttribute('aria-current'), 'step');
-       await page.locator('[aria-label^="Level 90 min-max passive tree"]').waitFor();
-       await assertNoOverflow(page, viewport.width);
-       await page.screenshot({
-         path: path.join(repository, '.cache', 'browser', `build-v3-spark-${viewport.width}.png`),
-         fullPage: true,
-       });
+      await page.locator('[aria-label^="Level 100 optimization passive tree"]').waitFor();
+      await assertNoOverflow(page, viewport.width);
+      await page.screenshot({
+        path: path.join(repository, '.cache', 'browser', `build-v3-spark-${viewport.width}.png`),
+        fullPage: true,
+      });
 
       await page.getByLabel('Site').getByRole('link', { name: 'Filter', exact: true }).click();
-      await page.waitForURL((url) => url.pathname.endsWith('/filter.html') && url.hash === '#game=poe2');
-      await page.getByRole('heading', { name: 'Filter builder', exact: true }).waitFor();
-      await page.getByRole('button', { name: 'Compile filter', exact: true }).click();
-      await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
+      await page.waitForURL((url) => url.pathname.endsWith('/poe2-filter.html') && url.hash === '#game=poe2');
+      await page.getByRole('heading', { name: 'Filter', exact: true }).waitFor();
+      await page.getByRole('tab', { name: /From scratch/ }).click();
+      await page.getByRole('button', { name: 'Download .filter', exact: true }).waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
       await assertNoOverflow(page, viewport.width);
 

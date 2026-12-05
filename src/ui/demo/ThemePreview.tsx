@@ -3,6 +3,7 @@ import type { Rule } from '../../core/filter/types.ts';
 import { evaluateRules, type PreviewItem } from '../../core/preview/match.ts';
 import { SAMPLE_ITEMS } from '../../core/preview/samples.ts';
 import { lootLabelStyle } from './lootLabel.ts';
+import FilterLootPreview from './FilterLootPreview.tsx';
 
 /**
  * A representative spread of drops laid out on the demo ground. Positions are
@@ -87,50 +88,22 @@ export default function ThemePreview({
   rules: readonly Rule[];
   hash: string;
 }) {
-  const background = `${import.meta.env.BASE_URL}demo-ground.png`;
   const rows = useMemo(() => pickBoard(rules), [rules]);
-  const shownCount = rows.filter((row) => row.result.shown).length;
-
   return (
-    <a
+    <FilterLootPreview
       href={`./demo.html#${hash}`}
-      title="Open the loot simulator"
-      aria-label="Open the loot simulator"
-      className="group relative block overflow-hidden rounded-xl border border-ink-700 bg-ink-950 bg-cover bg-center shadow-2xl transition-colors hover:border-ink-500"
-      style={{ backgroundImage: `url(${background})` }}
-    >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40" />
-      <div className="relative h-[340px]">
-        {rows.map(({ item, spot, result }, index) => (
-          <span
-            key={`${item.id}-${index}`}
-            style={{
-              left: `${spot.x}%`,
-              top: `${spot.y}%`,
-              ...lootLabelStyle(
-                result.shown ? result.rule?.style : undefined,
-                item.rarity,
-                result.shown,
-              ),
-            }}
-            className={[
-              'absolute max-w-[8.5rem] -translate-x-1/2 -translate-y-1/2 truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]',
-              result.shown
-                ? 'opacity-100'
-                : 'border-dashed opacity-35 grayscale',
-            ].join(' ')}
-            title={`${item.name} — ${result.shown ? 'shown' : 'hidden'} by this filter`}
-          >
-            {item.name}
-          </span>
-        ))}
-        <span className="absolute bottom-2 left-3 text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors group-hover:text-white/90">
-          {shownCount}/{rows.length} shown · reshuffled for this filter
-        </span>
-        <span className="absolute bottom-2 right-3 text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors group-hover:text-white/90">
-          Open loot simulator ↗
-        </span>
-      </div>
-    </a>
+      gameName="PoE 1"
+      countCaption="reshuffled for this filter"
+      items={rows.map(({ item, result }) => ({
+        id: item.id,
+        label: item.name,
+        shown: result.shown,
+        style: lootLabelStyle(
+          result.shown ? result.rule?.style : undefined,
+          item.rarity,
+          result.shown,
+        ),
+      }))}
+    />
   );
 }

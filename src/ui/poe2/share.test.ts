@@ -3,10 +3,34 @@ import { encodeShare } from '../../core/share/codec.ts';
 import { decodePoe2Share } from './share.ts';
 import { testCatalogue } from './catalogueFixture.ts';
 import { poe2CatalogueIds } from './catalogue.ts';
+import { THEMES } from '../../core/filter/themes.ts';
 
 const ids = poe2CatalogueIds(testCatalogue);
 
 describe('PoE 2 share decoding', () => {
+  it('round-trips every shared theme in a game-isolated v2 share', async () => {
+    for (const { id: theme } of THEMES) {
+      const { code } = await encodeShare({
+        v: 2,
+        game: 'poe2',
+        label: `Crossbow ${theme}`,
+        presetVersion: 'x',
+        state: {
+          mode: 'family',
+          familyId: 'crossbow',
+          phase: 'maps',
+          strictness: 'strict',
+          theme,
+        },
+        customRules: [],
+      });
+      await expect(decodePoe2Share(code, ids)).resolves.toMatchObject({
+        ok: true,
+        payload: { state: { theme } },
+      });
+    }
+  });
+
   it('accepts a valid v2 PoE 2 code with registry-valid rules', async () => {
     const customRules = [
       { action: 'Show' as const, Class: 'Crossbows' },
@@ -34,7 +58,7 @@ describe('PoE 2 share decoding', () => {
   it('rejects a code with registry-invalid customRules', async () => {
     const customRules = [
       { action: 'Show' as const, Class: 'Crossbows' },
-      { action: 'Hide' as const, Class: 'Waystones' },
+      { action: 'Hide' as const, Class: 'Crossbows' },
     ];
     const { code } = await encodeShare({
       v: 2,
@@ -113,7 +137,7 @@ describe('PoE 2 share decoding', () => {
       state: {
         mode: 'family',
         familyId: 'poe1-minion',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       },
       customRules: [],

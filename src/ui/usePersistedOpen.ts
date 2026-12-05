@@ -7,6 +7,7 @@ const LEGACY_PREFIX = `${LEGACY_STORAGE_PREFIX}ui.`;
 
 /** Reads a remembered collapse flag, falling back when nothing is stored. */
 export function readOpenFlag(key: string, fallback = false): boolean {
+  if (typeof localStorage === 'undefined') return fallback;
   const newKey = PREFIX + key;
   const legacyKey = LEGACY_PREFIX + key;
   const raw = readMigratedItem(newKey, [legacyKey]);

@@ -4,24 +4,22 @@ export function Poe2SharePanel({
   onCopy,
   onImport,
   busy,
+  embedded = false,
 }: {
   code: string;
   onCodeChange: (value: string) => void;
   onCopy: () => void;
   onImport: () => void;
   busy: boolean;
+  embedded?: boolean;
 }) {
   return (
-    <section
-      aria-labelledby="poe2-share-heading"
-      className="rounded-xl border border-ink-700 bg-ink-800/40 px-4 py-3"
-    >
-      <h2
-        id="poe2-share-heading"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-      >
-        Share and import
-      </h2>
+    <section className={embedded ? 'border-t border-ink-700 pt-3' : 'rounded-xl border border-ink-700 bg-ink-800/40 px-4 py-3'}>
+      {!embedded && (
+        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+          Share and import
+        </h2>
+      )}
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
         A v2 PoE 2 code carries the selection and My rules. Legacy v1 codes and
         PoE 1 codes are rejected here and stay with the PoE 1 builder.

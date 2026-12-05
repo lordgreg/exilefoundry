@@ -1,4 +1,4 @@
-import { type Color, type Rarity, type Rule, type StyleKind } from './types.ts';
+import { type Color, type Rarity, type Rule, type Style, type StyleKind } from './types.ts';
 
 export type ThemeId =
   | 'rarity'
@@ -19,7 +19,7 @@ export interface ThemeDefinition {
   hint: string;
 }
 
-export const THEMES: ThemeDefinition[] = [
+export const THEMES: readonly ThemeDefinition[] = [
   {
     id: 'rarity',
     label: 'Rarity',
@@ -708,4 +708,94 @@ export function applyTheme(rules: readonly Rule[], theme: ThemeId): Rule[] {
   const palette = THEME_PALETTES[theme];
   const modifier = THEME_MODIFIERS[theme];
   return rules.map((rule) => applyModifier(paintRule(rule, palette), modifier));
+}
+
+export type ThemeColorRole =
+  | 'normal'
+  | 'magic'
+  | 'rare'
+  | 'unique'
+  | 'currency'
+  | 'gold'
+  | 'valuable-currency'
+  | 'card'
+  | 'gem'
+  | 'map'
+  | 'fragment'
+  | 'quest'
+  | 'equipment'
+  | 'fallback';
+
+/**
+ * Read the authoritative PoE 1 painter's colors for shared preview surfaces
+ * and PoE 2's local candidate adapter. Media and font modifiers are
+ * deliberately excluded: changing a palette must not alter rule behavior.
+ */
+export function themeColors(
+  theme: ThemeId,
+  role: ThemeColorRole,
+): Pick<Style, 'textColor' | 'borderColor' | 'backgroundColor'> {
+  const rarity: Partial<Record<ThemeColorRole, Rarity>> = {
+    normal: 'Normal',
+    magic: 'Magic',
+    rare: 'Rare',
+    unique: 'Unique',
+    equipment: 'Rare',
+    fallback: 'Normal',
+  };
+  const roleRule: Partial<Record<ThemeColorRole, Pick<Rule, 'section' | 'styleKind' | 'comment'>>> = {
+    currency: { section: 'currency' },
+    gold: { styleKind: 'gold' },
+    'valuable-currency': { styleKind: 'currency-top' },
+    card: { section: 'currency', comment: 'Divination cards' },
+    gem: { section: 'gems' },
+    map: { section: 'maps' },
+    fragment: { styleKind: 'fragment' },
+    quest: { styleKind: 'quest' },
+    equipment: { styleKind: 'gear-high' },
+    fallback: {},
+  };
+  const rule: Rule = {
+    action: 'Show',
+    ...roleRule[role],
+    ...(rarity[role] ? { rarity: rarity[role] } : {}),
+    style: {
+      textColor: [255, 255, 255, 255],
+      borderColor: [255, 255, 255, 255],
+      backgroundColor: [0, 0, 0, 255],
+    },
+  };
+  const painted = paintRule(rule, THEME_PALETTES[theme]).style!;
+  return {
+    textColor: painted.textColor,
+    borderColor: painted.borderColor,
+    backgroundColor: painted.backgroundColor,
+  };
+}
+
+/** Palette-derived swatches; selectors never duplicate theme color values. */
+export function themePreviewColors(theme: ThemeId): readonly Color[] {
+  const palette = THEME_PALETTES[theme];
+  return [
+    palette.rarity.Normal,
+    palette.rarity.Magic,
+    palette.rarity.Rare,
+    palette.rarity.Unique,
+    palette.colors.currency,
+    palette.colors.gem,
+  ];
+}
+
+/** Enumerate the visual directives emitted by shared theme painting. */
+export function allThemeStyleColors(): readonly Color[] {
+  const colors = THEMES.flatMap(({ id }) =>
+    (['normal', 'magic', 'rare', 'unique', 'currency', 'valuable-currency',
+      'gold', 'card', 'gem', 'map', 'fragment', 'quest', 'equipment', 'fallback'] as const)
+      .flatMap((role) => {
+        const colors = themeColors(id, role);
+        return [colors.textColor, colors.borderColor, colors.backgroundColor]
+          .filter((color): color is Color => color !== undefined);
+      }),
+  );
+  return [...new Map(colors.map((color) => [color.join(','), color])).values()];
 }
