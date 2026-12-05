@@ -94,7 +94,7 @@ jobs:
             src/core/filter/__golden__ \
             src/core/audit/__golden__
       - if: steps.detect.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: economy-poe1
           path: ${{ runner.temp }}/economy-poe1.tar.gz
@@ -171,7 +171,7 @@ jobs:
         run: |
           tar -czf "$RUNNER_TEMP/economy-poe2.tar.gz" src/generated/poe2/economy.json
       - if: steps.detect.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: economy-poe2
           path: ${{ runner.temp }}/economy-poe2.tar.gz
@@ -192,14 +192,14 @@ jobs:
           ref: develop
           fetch-depth: 0
       - name: Download the PoE 1 artifact
-        if: needs.poe1.outputs.changed == 'true'
-        uses: actions/download-artifact@v4
+        if: needs.poe1.result == 'success' && needs.poe1.outputs.changed == 'true'
+        uses: actions/download-artifact@v7
         with:
           name: economy-poe1
           path: ${{ runner.temp }}/economy-poe1
       - name: Download the PoE 2 artifact
-        if: needs.poe2.outputs.changed == 'true'
-        uses: actions/download-artifact@v4
+        if: needs.poe2.result == 'success' && needs.poe2.outputs.changed == 'true'
+        uses: actions/download-artifact@v7
         with:
           name: economy-poe2
           path: ${{ runner.temp }}/economy-poe2
