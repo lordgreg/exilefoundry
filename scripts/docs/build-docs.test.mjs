@@ -204,3 +204,28 @@ test('rejects an unknown DEPLOY_ENV', async () => {
     /Invalid DEPLOY_ENV "staging": expected "production" or "development"\./,
   );
 });
+
+test('Cloudflare develop automatically selects development for generated docs', async () => {
+  const previous = process.env.CF_PAGES_BRANCH;
+  const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-cloudflare-'));
+  try {
+    process.env.CF_PAGES_BRANCH = 'develop';
+    await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
+    const html = await readFile(join(outDir, 'index.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
+    assert.ok(!html.includes('rel="canonical"'));
+
+    for (const branch of ['master', 'feature/example']) {
+      process.env.CF_PAGES_BRANCH = branch;
+      await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
+      assert.match(await readFile(join(outDir, 'index.html'), 'utf8'), /rel="canonical"/);
+    }
+    process.env.CF_PAGES_BRANCH = 'develop';
+    await withDeployEnv('production', () => buildDocs({ rootDir: ROOT, outDir }));
+    assert.match(await readFile(join(outDir, 'index.html'), 'utf8'), /rel="canonical"/);
+  } finally {
+    if (previous === undefined) delete process.env.CF_PAGES_BRANCH;
+    else process.env.CF_PAGES_BRANCH = previous;
+    await rm(outDir, { recursive: true, force: true });
+  }
+});

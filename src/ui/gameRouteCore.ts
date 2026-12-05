@@ -51,7 +51,7 @@ export type Poe2CandidateRoute = {
 };
 
 export interface Poe2CandidateRouteOptions {
-  /** Explicit local-development opt-in. Production builds cannot enable it. */
+  /** Development-only opt-in. Production builds cannot enable it. */
   enabled: boolean;
   catalogue?: Poe2CatalogueIds;
 }
@@ -59,7 +59,7 @@ export interface Poe2CandidateRouteOptions {
 export type ClassifiedHashRoute = HashRoute | Poe2CandidateRoute;
 
 function isCandidateEnabled(options?: Poe2CandidateRouteOptions): boolean {
-  return import.meta.env.DEV && options?.enabled === true;
+  return (import.meta.env.DEV || __BUILD_ENV__ === 'development') && options?.enabled === true;
 }
 
 const DIRECT_STATE_KEYS = [

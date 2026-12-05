@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
 import { officialAssetsDevEnabled } from './src/core/assets/official-tree/cache.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
@@ -14,15 +15,8 @@ const pkg = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 ) as { version: string };
 
-const rawDeployEnv = process.env.DEPLOY_ENV;
-if (rawDeployEnv && rawDeployEnv !== 'production' && rawDeployEnv !== 'development') {
-  throw new Error(
-    `Invalid DEPLOY_ENV "${rawDeployEnv}": expected "production" or "development".`,
-  );
-}
-const deployEnv: 'production' | 'development' =
-  rawDeployEnv === 'development' ? 'development' : 'production';
-const commitSha = process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || '';
+const deployEnv = readDeployEnv();
+const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 const officialAssetsPlugin = officialAssetsDevPlugin({
   enabled: officialAssetsDevEnabled(process.env),
 });
