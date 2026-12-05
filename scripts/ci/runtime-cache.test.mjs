@@ -20,4 +20,5 @@ test('a populated economy cache stays ignored', () => {
   assert.doesNotThrow(() =>
     git('check-ignore', '--no-index', '.cache/economy/populated-response.json'),
   );
+  assert.equal(git('status', '--porcelain', '--untracked-files=all', '--', '.cache'), '');
 });
