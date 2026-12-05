@@ -12,6 +12,7 @@ import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+import { AuditCardGrid, AuditOutcomeCard } from './audit/AuditCards.tsx';
 const Poe2AuditPage = lazy(() =>
   import.meta.env.DEV || __BUILD_ENV__ === 'development'
     ? import('./poe2/Poe2AuditPage.tsx')
@@ -261,58 +262,51 @@ function Poe1TestsPage() {
             </button>
 
             {open.has(build.label) && (
-              <div className="overflow-x-auto border-t border-ink-700 px-3 pb-3">
-                <table className="border-separate border-spacing-0">
-                  <thead>
-                    <tr>
-                      <th className="sticky left-0 z-10 bg-ink-800/95" />
-                      {AUDIT_CASES.map((auditCase) => (
-                        <th
-                          key={auditCase.id}
-                          className="h-24 w-6 p-0 align-bottom"
-                          title={`${auditCase.label} (${auditCase.category})`}
-                        >
-                          <span className="block whitespace-nowrap text-[10px] text-zinc-500 [writing-mode:vertical-rl]">
-                            {auditCase.label}
-                          </span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {build.variants.map((variant) => (
-                      <tr key={`${variant.phase}-${variant.strictness}`}>
-                        <th className="sticky left-0 z-10 whitespace-nowrap bg-ink-800/95 pr-3 text-right text-[11px] font-normal text-zinc-400">
-                          {variant.phase} /{' '}
-                          {STRICTNESS_LABELS_PUBLIC[variant.strictness]}
-                          <span className="ml-2 text-zinc-600">
-                            {variant.hidden > 0 ? `-${variant.hidden}` : ''}
-                          </span>
-                        </th>
-                        {variant.cells.map((cell) => {
-                          const isSelected =
-                            selection?.build === build.label &&
-                            selection.phase === variant.phase &&
-                            selection.strictness === variant.strictness &&
-                            selection.caseId === cell.caseId;
-                          return (
-                            <td key={cell.caseId} className="p-0.5">
-                              <button
-                                type="button"
-                                onClick={() => select(build, variant, cell.caseId)}
-                                title={cell.caseId}
-                                className={`block h-5 w-5 rounded-sm ${cellClass(
-                                  cell.provenance.shown,
-                                  cell.provenance.decidedBy,
-                                )} ${isSelected ? 'ring-2 ring-gold-400' : 'ring-1 ring-ink-700'}`}
-                              />
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="border-t border-ink-700">
+                {build.variants.map((variant) => (
+                  <section
+                    key={`${variant.phase}-${variant.strictness}`}
+                    className="min-w-0 border-b border-ink-700 last:border-b-0"
+                  >
+                    <h3 className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-3 pt-3 text-[11px] font-medium text-zinc-300">
+                      <span>
+                        {variant.phase} / {STRICTNESS_LABELS_PUBLIC[variant.strictness]}
+                      </span>
+                      <span className="text-zinc-500">
+                        {variant.shown} shown · {variant.hidden} hidden
+                      </span>
+                    </h3>
+                    <AuditCardGrid>
+                      {variant.cells.map((cell) => {
+                        const auditCase = CASE_BY_ID.get(cell.caseId);
+                        if (!auditCase) return null;
+                        const isSelected =
+                          selection?.build === build.label &&
+                          selection.phase === variant.phase &&
+                          selection.strictness === variant.strictness &&
+                          selection.caseId === cell.caseId;
+                        const provenance = cell.provenance;
+                        return (
+                          <AuditOutcomeCard
+                            key={cell.caseId}
+                            label={auditCase.label}
+                            outcome={
+                              provenance.shown
+                                ? provenance.decidedBy === 'rule'
+                                  ? 'shown by rule'
+                                  : 'shown by default'
+                                : 'hidden'
+                            }
+                            title={`${auditCase.label} · ${auditCase.category} · ${cell.caseId}`}
+                            className={`${cellClass(provenance.shown, provenance.decidedBy)} ring-1 ring-ink-700`}
+                            selected={isSelected}
+                            onClick={() => select(build, variant, cell.caseId)}
+                          />
+                        );
+                      })}
+                    </AuditCardGrid>
+                  </section>
+                ))}
               </div>
             )}
           </article>
