@@ -9,4 +9,5 @@ Strict for PoE 2, at 1365×900 and 375×812.
 The after captures show the persistent preview-volume control and the updated
 instruction that only shown items preview their matched cue. These local
 simulator captures do not establish PoE 2 client syntax, matching, or game
-audio behavior.
+audio behavior. Preview fixture IDs are unique, so duplicate examples remain
+independently inspectable without React duplicate-key warnings.
