@@ -5,8 +5,8 @@
   "id": "spark-sorceress-chronomancer-guide-draft",
   "name": "Spark Sorceress · Chronomancer (Guide Draft)",
   "presentation": {
-    "summary": "A ranged lightning Sorceress built around Spark, cast speed and projectile scaling, with Chronomancer cooldown tools for later fights. The route and gear are modeled with PoB2; gem sources and item availability are not verified for 0.5.0.",
-    "overview": "Spark is a lightning projectile spell. Damage comes from gem level, cast speed, additional projectiles and lightning penetration, so the tree spends its later points there. The first part of the guide is deliberately conditional: level with the skill the client grants, then switch to Spark only when an Uncut Skill Gem offers it and its level and Intelligence requirements are met. Chronomancer points are spent only after Ascension Trial awards, and the guide shows which saved state to use after each two-point award set.",
+    "summary": "A conditional Spark Sorceress route into Chronomancer, with connected campaign-to-endgame tree snapshots and a level-100 measured extension. PoB2 models the saved states; use only skills, items and points actually available in your 0.5.0 client.",
+    "overview": "Start with the skill the game actually grants. Choose Spark from an Uncut Skill Gem only when offered, and level it only when its character-level and Intelligence requirements are met; keep using your current skill or a lower eligible Spark level otherwise. Spend ordinary points as earned along the ordered connected tree shown at each step. Apply each Chronomancer pair only after the client awards it, taking the listed major notable with every pair. Treat the rare equipment as measurement scenarios: keep usable found gear, replace one slot at a time, and prioritize survival, elemental resistances, Spark's Intelligence requirement and mana sustain. Level 66 is a maps-stage scenario, not an unlock claim; the level-100 tree is an optional measured endpoint, not a best-in-slot guarantee.",
     "tags": [
       {
         "kind": "playstyle",
@@ -54,209 +54,201 @@
       }
     ],
     "playNotes": {
-      "leveling": "Use the equipped weapon’s basic attack until a Tier 1 Uncut Skill Gem offers a suitable spell. Spark is a Tier 1 Sorceress gem and can be selected early, but exact 0.5.0 campaign timing is unconfirmed. At character level 9, the guide models Spark gem level 3; at character level 10 it models gem level 4. Respect each gem level’s separate character-level and Intelligence requirements. From the level-36 setup onward, the conditional configuration includes Flame Wall for Spark projectiles and Arctic Armour for defense; Arctic Armour reserves 30 Spirit. If either gem is unavailable, keep the skill actually granted and do not assume the reservation.",
-      "maps": "Carry usable campaign gear into maps and replace one slot at a time. Keep Spark at the highest level your Intelligence supports; do not wait for the modeled rares.",
-      "bossing": "Chronomancer cooldown recovery and cast speed are the modeled boss tools. No rotation, uptime or damage claim is made beyond the pinned PoB2 measurements."
+      "leveling": "Use the starter skill actually granted by the game. Spark is a conditional scenario, not a promised campaign reward: choose it only when an Uncut Skill Gem offers it. PoB2's level gates are level 6 / 14 Intelligence for Spark 3, level 10 / 21 Intelligence for Spark 4, level 36 / 65 Intelligence for Spark 10, and level 90 / 157 Intelligence for Spark 20. These are equip/level requirements, not acquisition dates. Supports, Flame Wall, Arctic Armour and modeled rare gear are conditional: use skills only when obtained and compatible. From the level-36 measured scenario, Arctic Armour reserves 30 of the modeled 100 Spirit; leave it off unless you actually have the gem and enough Spirit.",
+      "maps": "Level 66 is the guide's maps-stage snapshot, not evidence of campaign completion or map access. Enter maps when the client unlocks them. Follow the connected 65-point tree only as ordinary points are earned, and keep each awarded Chronomancer pair only if you received it. Start with usable campaign gear; before raising map difficulty, prioritize life and elemental resistances, then Intelligence for your current Spark level and mana sustain. Replace one item at a time; the checkpoint's rare bases and rolls are not a shopping list.",
+      "bossing": "Use the same available Spark/support setup and upgrade only when level and attributes allow. Chronomancer's measured states add Cast Speed / Now and Again, Buff Expiry Rate / Phased Form, Skill Speed and Area of Effect / Quicksand Hourglass, then Area of Effect / Inevitability—one pair at a time after the corresponding award. No rotation, uptime or gameplay-damage claim is established by PoB2."
     },
     "steps": {
       "character-level-1": {
         "label": "Start · through level 9",
-        "goal": "Progress through character level 9 with the earned eight ordinary points; use Spark only if a Tier 1 Uncut Skill Gem has offered it.",
+        "goal": "Use the skill actually granted while progressing to level 9; the eight-point tree and Spark 3 are conditional calculator scenarios, not a starting kit.",
         "changes": [
-          "The calculator models Spark gem level 3 at character level 9; this is a conditional skill scenario, not a guaranteed quest reward.",
-          "Until Spark is actually offered, use the equipped weapon’s basic attack; no later passive, support, or equipment is assumed."
+          "Spend only ordinary points actually earned, following the first connected allocations shown in this step’s tree.",
+          "Use Spark only if it has been offered and you meet its gem-level requirements; otherwise continue with your granted skill or weapon attack."
         ],
         "nextActions": [
-          "At character level 10, raise Spark to gem level 4 only if its level and Intelligence requirements are met.",
-          "Keep the tree connected and spend only the eight ordinary points earned by level 9."
+          "At level 10 and 21 Intelligence, raise Spark from level 3 to level 4 only if you have the gem; otherwise keep your current skill or eligible gem level.",
+          "Continue allocating earned points in the displayed order; do not copy later nodes before you have the points."
         ],
         "gearPriorities": [
-          "Weapon: any wand or weapon you can equip",
-          "Armour: found pieces with life or resistances"
+          "Weapon: keep any usable weapon; take a spell-level upgrade only if one is actually available and equipable.",
+          "Armour: use found, usable pieces; prioritize life, resistances and required attributes."
         ]
       },
       "spark-level-10-unlock": {
         "label": "Spark level 10",
-        "goal": "Switch to Spark only when an Uncut Skill Gem offers it, at character level 36 and 65 Intelligence for gem level 10.",
+        "goal": "At level 36 and 65 Intelligence, Spark 10 is eligible in pinned PoB2; switch only if the gem has actually been offered.",
         "changes": [
           "Use Spark and any support gems the client has actually granted.",
-          "Spend the 35 ordinary points available at level 36 along the connected route.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "Follow the connected 35-point level-36 snapshot only as those ordinary points are earned; its exact gear and supports are conditional model inputs.",
+          "Use only support gems actually obtained and compatible with Spark; the guide does not establish their first source or timing.",
+          "Keep your working gear. If Spark's Intelligence requirement is short, use available attribute gear or a lower eligible gem level rather than chasing the modeled rares."
         ],
         "nextActions": [
-          "Keep Intelligence at or above the Spark gem's displayed requirement and use only supports that the client has granted.",
-          "Continue into the level-42 pre-trial tree; do not allocate Chronomancer points until a trial reward grants them.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Maintain the current Spark gem's displayed Intelligence and level requirements; upgrade only when both are met.",
+          "Continue the connected ordinary route as points are earned. Keep the pre-trial tree until the game awards the first Chronomancer pair.",
+          "Prioritize a usable wand and found armour with life/resistances; the modeled Siphoning Wand and rare set are optional assumptions."
         ],
         "gearPriorities": [
-          "Wand: +levels to Spell Skills",
-          "Amulet and rings: Intelligence for gem level 10 (65)",
-          "Armour: maximum Life and elemental resistances"
+          "Weapon: usable wand; +Spell Skill levels or cast speed only when an actual item offers them.",
+          "Any slot: enough Intelligence for the Spark level you can equip; 65 is required for level 10.",
+          "Armour/jewellery: prioritize life and elemental resistances over matching the modeled names or rolls."
         ]
       },
       "ordinary-tree-before-ascendancy": {
         "label": "Pre-trial tree",
-        "goal": "Finish the level-42 ordinary tree. Do not spend Chronomancer points before a trial awards them.",
+        "goal": "Use the connected level-42 pre-trial tree as a point-by-point route; this scenario has no Chronomancer points.",
         "changes": [
-          "Spend the 41 ordinary points available at level 42.",
-          "No Chronomancer points are allocated in this saved state.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "Keep allocating the connected ordinary route as points are earned; this snapshot shows 41 points and does not establish quest completion.",
+          "Keep Chronomancer unallocated until a trial actually awards points. This is the before-state for the first two-point transition.",
+          "Use your actual available Spark level, supports and gear; retain found upgrades that keep Intelligence, life and resistances practical."
         ],
         "nextActions": [
-          "Prioritize a usable wand, life and elemental resistances while completing campaign content.",
-          "After the first eligible trial actually awards two points, allocate Cast Speed and Now and Again as the next saved tree.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "As you continue the campaign, keep a usable weapon and improve life and elemental resistances with found items.",
+          "When the first two Chronomancer points are actually awarded, apply the displayed pair: Cast Speed and major notable Now and Again; otherwise remain on this tree.",
+          "Keep enough Intelligence for your current Spark level; lower the gem level if you cannot meet its requirement."
         ],
         "trial": "No ascendancy points yet. Complete a qualifying Ascension Trial before using the next saved state.",
         "gearPriorities": [
-          "Wand: +levels to Spell Skills",
-          "Amulet and rings: Intelligence and mana regeneration",
-          "Armour: maximum Life and elemental resistances"
+          "Weapon: use a found usable wand; spell levels/cast speed are upgrades, not required bases.",
+          "Any slot: Intelligence for the current Spark level; mana regeneration if repeated casting strains your available mana.",
+          "Defence: life and elemental resistances on usable found gear; do not wait for the modeled rare set."
         ]
       },
       "chronomancer-first-point": {
         "label": "First trial",
-        "goal": "After the first two-point Ascension Trial award set, take Cast Speed and the major notable Now and Again.",
+        "goal": "After the first two-point Chronomancer award is visible in-game, spend the pair on Cast Speed and Now and Again.",
         "changes": [
           "Add Cast Speed and Now and Again; the notable is the pair’s major pickup.",
-          "Keep the same 41 ordinary points and Spark setup.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "The ordinary tree, modeled Spark group and gear scenario are otherwise unchanged; retain your actual usable setup.",
+          "This saved state is conditional on receiving both points. The documented route table is a planning reference, not proof of 0.5.0 trial availability."
         ],
         "nextActions": [
-          "Use only the first two awarded Chronomancer points; if the trial is unavailable, keep the pre-trial tree.",
-          "Before the next tree transition, confirm the second two-point award and retain enough Intelligence for the equipped Spark level.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "If you have not received the first two points, stay on the pre-trial tree and continue progressing; this award is not a level prerequisite.",
+          "Keep Intelligence for your current Spark level and improve life/resistances with usable campaign finds.",
+          "Apply the second pair only after it is separately awarded; then take Buff Expiry Rate and major notable Phased Form."
         ],
         "trial": "The committed route table lists Sekhemas floor 1 or seven Trial of Chaos rounds. Confirm the trial is available in 0.5.0 before allocating.",
         "gearPriorities": [
-          "No ascendancy-specific item is required",
-          "Wand and jewellery: keep meeting the Spark Intelligence requirement",
-          "Armour: maximum Life and elemental resistances"
+          "No Chronomancer-specific item is required.",
+          "Any slot: maintain Spark's current Intelligence requirement; mana regeneration is useful if mana sustain is a problem.",
+          "Armour/jewellery: keep usable life and elemental-resistance upgrades; replace one slot at a time."
         ]
       },
       "campaign-level-42": {
         "label": "Second trial",
-        "goal": "After the second two-point award set, add Buff Expiry Rate and the major notable Phased Form.",
+        "goal": "After the second two-point Chronomancer award, add Buff Expiry Rate and Phased Form; otherwise keep the last awarded tree.",
         "changes": [
           "Add Buff Expiry Rate with the Phased Form notable.",
           "The ordinary tree stays unchanged; no refund is needed.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "The level-42 tree and gear remain calculator scenarios. Use your actual skills and items, and leave this pair unallocated until awarded."
         ],
         "nextActions": [
-          "Keep campaign gear that supplies life, elemental resistances and Spark's Intelligence requirement.",
-          "At the level-66 maps handoff, allocate the next connected ordinary route only as points are earned; retain ascendancy nodes only if both trial sets were awarded.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Keep campaign finds that cover life, elemental resistances and Intelligence for your current Spark level.",
+          "Continue the connected ordinary route as points are earned. Keep only the Chronomancer pairs you have actually received.",
+          "When you earn the next pair, use the next guide state only if its award condition matches; do not infer completion from level 42."
         ],
         "trial": "The committed route table lists Sekhemas floor 2 or four Trial of Chaos rounds. The level-42 scenario is not evidence that either was completed.",
         "gearPriorities": [
-          "Wand: +levels to Spell Skills",
-          "Amulet and rings: Intelligence and mana regeneration",
-          "Armour: maximum Life and elemental resistances"
+          "Weapon/jewellery: practical spell-level, Intelligence or mana-regeneration upgrades when found.",
+          "Armour: life and elemental resistances; keep a usable lower-level piece if a modeled base is unavailable.",
+          "Do not replace a working item solely to match the checkpoint's exact rare name or roll."
         ]
       },
       "campaign-to-maps-level-66": {
         "label": "Maps handoff",
-        "goal": "Spend all 65 level-based ordinary points and carry usable campaign gear into maps.",
+        "goal": "When maps are actually unlocked, carry your working campaign setup forward and follow the connected level-66 scenario as points are earned.",
         "changes": [
           "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
-          "Keep the four Chronomancer points only if both award sets were completed.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "Level 66 is a calculator checkpoint, not a campaign/map unlock requirement; spend only the ordinary points the client has awarded.",
+          "Keep each Chronomancer pair only if earned. Carry usable campaign gear and use only skills/supports actually available."
         ],
         "nextActions": [
-          "Patch life and elemental resistances with found gear before raising map difficulty; prioritize a wand with spell levels and cast speed when available.",
-          "Move to endgame bases only when their level and attribute requirements are met, and do not assume trade-dependent items.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Before increasing map difficulty, improve life and elemental resistances with usable found gear; address chaos resistance when a suitable item is available.",
+          "Keep Spark at a level supported by character level and Intelligence. Improve mana sustain if your actual casting drains available mana.",
+          "Move into higher-requirement bases only when their shown level/attribute requirements are met; the modeled rares are conditional, not scheduled drops."
         ],
         "gearPriorities": [
-          "Wand: +levels to Spell Skills and cast speed",
-          "Amulet and rings: Intelligence and mana regeneration",
-          "Armour and belt: maximum Life and elemental resistances"
+          "Weapon: usable wand; spell levels/cast speed are valuable if a real upgrade is available.",
+          "Jewellery: Intelligence for the current Spark level; mana regeneration if needed.",
+          "Armour/belt: life and elemental resistances first; keep your current item until an actual replacement improves the slot."
         ]
       },
       "endgame-gear-requirements-level-75": {
         "label": "Endgame gear",
-        "goal": "Move into endgame bases only when level and Intelligence requirements are met; keep Spark at level 10.",
+        "goal": "Use the level-75 gear scenario only when its base requirements are met; keep Spark at an eligible gem level.",
         "changes": [
-          "Spend the 74 ordinary points available at level 75.",
-          "Add lightning penetration, Overload, attributes and Energy Shield recoup.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "Follow the connected level-75 tree extension as ordinary points are earned; it adds lightning penetration, Overload, attribute support and Energy Shield recoup.",
+          "The scenario uses Vaal Gloves (base requirements: level 75 and 94 Intelligence in the pinned export), but does not establish that the item drops or is available.",
+          "Keep the four-point Chronomancer route only if both two-point award sets were received; otherwise use the nodes actually earned."
         ],
         "nextActions": [
-          "Keep Spark at a level the character can equip, and maintain life, elemental resistances and enough Intelligence for that gem level.",
-          "At level 90 and 157 Intelligence, consider Spark level 20; allocate later trial nodes only after each corresponding reward set is received.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Keep Spark at a level your character can equip; maintain its Intelligence requirement while balancing life and elemental resistances.",
+          "Change one equipment slot at a time and retain found items that work; prioritize life, resistance, Intelligence, then mana sustain where needed.",
+          "Spark 20 is eligible only at level 90 and 157 Intelligence. Later Chronomancer pairs are optional until their trial rewards are actually received."
         ],
         "gearPriorities": [
-          "Vaal Gloves: level 75 and 94 Intelligence",
-          "Frigid Wand: +levels to Spell Skills, mana regeneration and Intelligence",
-          "Amulet and rings: Intelligence and mana regeneration",
-          "Body armour, helmet, boots and belt: maximum Life and elemental resistances"
+          "Gloves: replace only with a base you can equip; the modeled Vaal Gloves require level 75 and 94 Intelligence in the pinned export.",
+          "Weapon/jewellery: spell levels and Intelligence; mana regeneration if it addresses an observed sustain issue.",
+          "Armour: usable life and elemental resistances; the Frigid Wand and named rares are not required drops."
         ]
       },
       "endgame-level-90": {
         "label": "Level 90 min-max",
-        "goal": "Use this aspirational min-max target only after all four trial award sets; upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
+        "goal": "Treat level 90 as an aspirational snapshot; use Spark 20 only at level 90 with 157 Intelligence, and apply each trial pair only after its award.",
         "changes": [
-          "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
-          "With the fourth, add Area of Effect and the Inevitability notable.",
-          "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "Use the connected level-90 tree only with ordinary points earned and trial rewards received: pair three takes Skill Speed / Area of Effect and Quicksand Hourglass; pair four takes Area of Effect and Inevitability.",
+          "Each two-point award reaches its major notable. If a pair is not awarded, keep the previous state and continue without treating it as a level gate.",
+          "Raise Spark to level 20 only when both level 90 and 157 Intelligence are met; keep an eligible lower level otherwise.",
+          "Inevitable Agony is granted by Chronomancer node 42035; it is not a socketed support."
         ],
         "nextActions": [
-          "Treat the level-90 setup as an aspirational min-max target, not a starter requirement or proven best-in-slot claim: actual trial rewards, item availability and gem acquisition are not established by PoB2.",
-          "For more cast speed and measured Spark damage, the bounded comparison favors Chronomancer; choose Stormweaver instead if its lower modeled mana spend better suits your playstyle. Defensive measurements were identical in that comparison.",
-          "For a mana-regeneration upgrade, prioritize a usable wand with mana regeneration; the recorded same-setup comparison improved regeneration without changing measured damage or defense.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Prioritize Spark's Intelligence requirement, practical life and elemental resistances, and mana sustain if your actual setup needs it.",
+          "The bounded same-gear comparison favored Chronomancer for modeled Spark hit DPS/cast speed; Stormweaver modeled slightly lower mana spend and higher regeneration. This is a scenario trade-off, not a global ranking.",
+          "A wand with spell levels, Intelligence or mana regeneration is an upgrade only when you find one that meets requirements and improves your real setup.",
+          "Treat the exact rare profile and all four award sets as conditional; the level-90 PoB2 state is not a starter kit or best-in-slot claim."
         ],
         "trial": "The committed route table lists Sekhemas floor 4 for the final award set. Actual completion remains player-specific.",
         "gearPriorities": [
-          "Wand: +3 to Level of all Spell Skills and Intelligence",
-          "Amulet and rings: Intelligence to reach 157",
-          "Armour and belt: maximum Life and capped elemental resistances"
+          "Weapon/jewellery: enough Intelligence for Spark 20 (157 required) plus useful spell levels or mana regeneration if available.",
+          "Armour/belt: life and elemental resistances; address chaos resistance with an actual usable item when possible.",
+          "Keep found gear if a modeled rare is unavailable; no exact base or roll is required."
         ]
       },
       "endgame-level-100": {
         "label": "Level 100 optimization",
-        "goal": "At level 100, consider the complete 99-point tree and all four Chronomancer award sets; the endpoint is aspirational, not a prerequisite.",
+        "goal": "At level 100, compare the measured 99-point extension with your current tree; it is an optional endpoint, not a progression requirement.",
         "changes": [
-          "Add the ten-point route through Flow State, Skill Speed, Cast Speed, Elemental Damage, Energy Shield and faster Energy Shield Recharge.",
-          "Keep the measured level-90 equipment and Spark level 20 so the PoB2 comparison isolates the tree extension.",
-          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
-          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
+          "The measured extension adds ten connected ordinary allocations through Flow State, Skill Speed, Cast Speed, Elemental Damage and Energy Shield/recharge nodes.",
+          "This comparison deliberately retains the level-90 equipment and Spark level 20 to isolate the tree change; it is not a best-in-slot gear claim.",
+          "Use only ordinary and Chronomancer points actually awarded, and keep Spark 20 only while level and Intelligence requirements are met."
         ],
         "nextActions": [
-          "Compare this measured extension with your current tree and respec cost before changing allocations.",
-          "Keep Spark at a level supported by your Intelligence; replace gear only when a real item improves the setup without losing required attributes or resistances.",
-          "Treat all trial points and modeled rare items as conditional; the code does not establish their acquisition.",
-          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
+          "Before changing your tree, compare the ten-point extension with your current priorities and any actual respec cost; the route itself removes no earlier nodes.",
+          "Preserve Spark's level/Intelligence requirements and improve real gear one slot at a time without losing life or resistances.",
+          "Use the level-100 tree only with earned points; all trial rewards and modeled rare items remain conditional.",
+          "The measured profile leaves chaos resistance unsolved, so treat a usable chaos-resistance upgrade as a practical defensive priority."
         ],
         "trial": "Use the eight Chronomancer points only after all four two-point Ascension Trial award sets have actually been received.",
         "gearPriorities": [
-          "Preserve +levels to Spell Skills and sufficient Intelligence for Spark 20.",
-          "Keep elemental resistances capped; the measured profile leaves chaos resistance unsolved.",
-          "Upgrade one slot at a time and remeasure rather than assuming this level-79 profile is best-in-slot."
+          "Weapon/jewellery: preserve at least 157 Intelligence for Spark 20; spell levels or mana sustain are secondary to meeting requirements.",
+          "Defence: keep elemental resistances and life practical, and seek usable chaos resistance (the modeled profile has none).",
+          "Replace one slot at a time with gear you actually have; this level-79 item profile is not proven best-in-slot."
         ]
       },
       "campaign-level-10": {
         "label": "Spark gem-level breakpoint · level 10",
-        "goal": "At character level 10, move from Spark gem level 3 to level 4 if Spark and a suitable Intelligence source are available.",
+        "goal": "At character level 10, use Spark level 4 only if Spark is available and the character has 21 Intelligence.",
         "changes": [
-          "Allocate the ninth level-based ordinary point.",
-          "Spark gem level 4 requires character level 10 and 21 Intelligence in pinned PoB2; the measured plain Lapis Amulet supplies the requirement, but finding it is not guaranteed."
+          "Allocate the next earned ordinary point along the displayed connected route.",
+          "The plain Lapis Amulet is only this checkpoint's modeled Intelligence source; use any actual gear that meets the requirement, or keep a lower eligible Spark level."
         ],
         "nextActions": [
-          "If you do not have Spark, keep using the basic weapon attack and take this gem-level upgrade when eligible.",
-          "Continue using the actual supports and equipment you have; the measured snapshot assumes none."
+          "If Spark has not been offered, continue with the skill the client grants; do not wait for a particular gem or amulet.",
+          "When offered, raise Spark only to the highest level whose character-level and Intelligence requirements you meet."
         ],
         "gearPriorities": [
-          "Amulet: use a found Lapis Amulet or other gear that brings Intelligence to 21; otherwise keep Spark at a lower eligible gem level."
+          "Jewellery/other slots: use any found Intelligence that meets Spark's requirement; the named Lapis Amulet is not required or guaranteed."
         ]
       }
     },
