@@ -44,50 +44,16 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          for category in builds poe2_builds skill meta assets promotion; do
-            echo "$category=false" >> "$GITHUB_OUTPUT"
-          done
-
-          # Dispatch (including automated refresh PRs), promotion PRs and any
-          # unknown diff state must run every specialist check.
           if [ "$EVENT_NAME" != "pull_request" ] || [ "$BASE_REF" = "master" ]; then
-            for category in builds poe2_builds skill meta assets; do
-              echo "$category=true" >> "$GITHUB_OUTPUT"
-            done
-            echo "promotion=true" >> "$GITHUB_OUTPUT"
+            node scripts/ci/classify-changes.mjs --comprehensive
             echo "Running comprehensive validation for $EVENT_NAME ($BASE_REF)."
             exit 0
           fi
 
           git fetch --no-tags origin "$BASE_REF"
-          files="$(git diff --name-only "$BASE_SHA" HEAD)"
-          if [ -z "$files" ]; then
-            echo "No changed files; core validation is sufficient."
-            exit 0
-          fi
-
-          # Shared infrastructure, workflow and lockfile changes can affect
-          # every specialist suite, so they fall back to the full set.
-          if printf '%s\n' "$files" | grep -Eq '^(\.github/workflows/|package(-lock)?\.json$|tsconfig|vite\.config|src/core/|src/ui/|src/meta/|src/sync/)'; then
-            for category in builds poe2_builds skill meta assets; do
-              echo "$category=true" >> "$GITHUB_OUTPUT"
-            done
-            echo "Shared change detected; running comprehensive validation."
-            exit 0
-          fi
-
-          set_flag() {
-            local name="$1" pattern="$2"
-            if printf '%s\n' "$files" | grep -Eq "$pattern"; then
-              echo "$name=true" >> "$GITHUB_OUTPUT"
-            fi
-          }
-
-          set_flag builds '^(src/builds/|src/generated/builds/|src/core/builds/|src/meta/builds\.ts|scripts/builds/|scripts/compat/)'
-          set_flag poe2_builds '^(src/poe2/builds/|src/generated/poe2/builds/|src/generated/poe2/tree-geometry\.json|scripts/poe2/|scripts/spikes/pob2/|scripts/extract-repoe-poe2\.mjs|docs/poe2/(registry-review|filter-registry)\.json|docs/poe2/game-data-sources\.md|docs/site/validation\.md)'
-          set_flag skill '^(agents/skills/poe-build-generator/|src/generated/builds/|public/builds/)'
-          set_flag meta '^(src/presets/|src/generated/|src/meta/|src/core/audit/|scripts/build-presets\.mjs|scripts/meta-add\.mjs)'
-          set_flag assets '^(src/core/assets/|scripts/assets/|src/core/data/|src/core/games/|scripts/extract-repoe)'
+          files="$RUNNER_TEMP/changed-files.txt"
+          git diff --name-only "$BASE_SHA" HEAD > "$files"
+          node scripts/ci/classify-changes.mjs --files "$files"
 
   validate:
     name: Core validation
