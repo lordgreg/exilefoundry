@@ -149,7 +149,7 @@ evidence.
 
 ## B11 — Arc and Boneshatter preservation
 
-**Status: Pass; no authored content changes in this correction pass.**
+**Status: Measurements preserved; v3 correctness follow-up required.**
 
 - The existing PoE1 Arc Elementalist and Boneshatter Juggernaut seeds,
   checkpoint evidence, skill presentation, and level-100 endpoints remain
@@ -157,6 +157,10 @@ evidence.
   25-build run.
 - Level-100 evidence remains Arc: 685,361 DPS / 7,378 life / 56,629 EHP;
   Boneshatter: 580,996 DPS / 7,912 life / 46,765 EHP.
+- The generated reports still record enabled-gem attribute shortfalls for Arc
+  and Boneshatter. The verifier tolerates these through the legacy
+  `gem-attribute-exceptions.yaml` debt list, so “verified” is not evidence that
+  those specific snapshots are playable. See the dated re-audit below.
 
 ## B12 — Desktop/mobile progression review
 
@@ -179,9 +183,30 @@ evidence.
 - Spark remains draft-only. No guide was published, no PR was merged, and no
   release was created.
 
-## Outstanding validation
+## Re-audit on 2026-12-05
 
-- The post-change `npm test`, `npm run typecheck`, `npm run build`, pinned
-  PoB/PoB2 checks, and desktop/mobile regression passed locally. Push the
-  follow-up to draft PR #269 and wait for CI. Keep the PR draft; do not merge
-  or publish.
+- PR #269 head `d9f28bdb4b953ea0280043fbc1f1a2ee98a28232` has successful
+  `validate`, `oracle`, `offline`, and `check` CI runs. The separate `pob`
+  check was skipped. PR #270 remains open and draft; it has not been merged.
+- A fresh local `npm run builds:verify` completed for all 25 builds, but this
+  command honors the legacy attribute exception list. Arc's reports still show
+  enabled-gem shortfalls at `leveling-12-28`, `leveling-28-38`,
+  `leveling-38-68`, `maps-white`, `maps-red`, `endgame-pinnacle`, and
+  `endgame-level-100`. Boneshatter's reports still show shortfalls at
+  `leveling-12-28`, `leveling-28-38`, `leveling-38-68`, and `maps-white`.
+  The affected gem names are listed under those builds in
+  `src/builds/config/gem-attribute-exceptions.yaml`.
+- Boneshatter `maps-yellow` has no measurement; its authored reason says it
+  repeats the white-map setup and defers the six-link measurement to red maps.
+  That is not yet a complete measured playable snapshot under the v3 contract.
+- A source scan also finds legacy gate terminology and gate-addressed rating
+  facts in `src/core/builds`. This audit did not establish that active
+  performance/progression gate enforcement and gate-derived scores have been
+  fully removed.
+- These are unresolved v3 acceptance items, not reasons to fabricate passing
+  measurements. Arc/Boneshatter gem requirements, the Boneshatter
+  `maps-yellow` snapshot, and the active gate migration need correction and
+  their affected evidence must be regenerated before claiming the three-guide
+  audit is complete.
+- Keep PR #269 draft-only. Do not merge or publish. Do not integrate #270
+  without its merge and explicit owner confirmation.
