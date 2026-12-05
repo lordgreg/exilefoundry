@@ -110,7 +110,7 @@ function scrollShown(preset: Preset, stackSize: number): boolean {
   return 3 <= preset.currency.maxVisibleTier;
 }
 
-/** Gold is auto-collected; only piles at or above the preset threshold show. */
+/** Gold visibility follows the item's area, independent of character level. */
 function gold(stackSize: number): AuditCase {
   const id = `gold-${stackSize}`;
   return {
@@ -122,7 +122,7 @@ function gold(stackSize: number): AuditCase {
       itemLevel: 1,
       stackSize,
     }),
-    expect: ({ preset }) => stackSize >= preset.currency.goldMinStack,
+    expect: () => stackSize >= 251,
   };
 }
 
@@ -190,7 +190,7 @@ export const AUDIT_CASES: AuditCase[] = [
     expect: ({ preset }) => scrollShown(preset, 3),
   },
 
-  // Gold: piles below the preset threshold are hidden at every phase.
+  // Gold in this report uses area 83: every stack below 251 is hidden.
   gold(1),
   gold(10),
   gold(100),

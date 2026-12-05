@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "pobPointModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+  "candidateEvidenceCommit": "730b9c8ee0512fe88fe650c35e3a3ac19392e3c2",
+  "sourceReport": {
+    "path": "src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json",
+    "sha256": "36ebc7e75f1d73973dce8fbcef1bddcfde8326052b6b732014d2420348732299"
+  },
+  "method": "Each exported PoB2 code was loaded by the pinned oracle. CountAllocNodes output was passed to scripts/poe2/tree/points.mjs createPointAccounting; the recorded point modifiers and minimum-level estimates are oracle/model observations, not game-legality claims.",
+  "checkpoints": [
+    {
+      "id": "campaign-level-42",
+      "codeSha256": "280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745",
+      "inputSha256": "4713db66b359cf5fc4a6e096b0e917283bbcdea3f86bac4cfb151778a0952d15",
+      "observedLevel": 42,
+      "counts": {
+        "used": 41,
+        "globalOrdinary": 41,
+        "ascendancy": 4,
+        "weaponSet1": 0,
+        "weaponSet2": 0
+      },
+      "modifiers": {
+        "extraPoints": 0,
+        "extraWeaponSetPoints": 0,
+        "weaponSetPassivePoints": 0
+      },
+      "estimate": {
+        "requiredLevel": 34,
+        "actModelIndex": 3
+      },
+      "oracleErrors": [],
+      "unsupportedMechanics": []
+    },
+    {
+      "id": "endgame-level-90",
+      "codeSha256": "92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848",
+      "inputSha256": "ad5c50988305cd02e2d9a93a76928230cc38f7599a49a9ec0f69daf20081cfad",
+      "observedLevel": 90,
+      "counts": {
+        "used": 89,
+        "globalOrdinary": 89,
+        "ascendancy": 8,
+        "weaponSet1": 0,
+        "weaponSet2": 0
+      },
+      "modifiers": {
+        "extraPoints": 0,
+        "extraWeaponSetPoints": 0,
+        "weaponSetPassivePoints": 0
+      },
+      "estimate": {
+        "requiredLevel": 66,
+        "actModelIndex": 7
+      },
+      "oracleErrors": [],
+      "unsupportedMechanics": []
+    }
+  ],
+  "limits": [
+    "The pinned quest data ends at Act 6, area level 62; actModelIndex 7 is the model's returned terminal index.",
+    "This estimate does not establish legal available points, quest completion, ascendancy-trial timing, or live-client legality.",
+    "The codes have no weapon-set allocations; nonzero weapon-set behavior is covered by pinned-source inspection and synthetic tests."
+  ]
+}

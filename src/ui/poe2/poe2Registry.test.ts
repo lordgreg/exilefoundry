@@ -39,11 +39,16 @@ describe('PoE 2 registry', () => {
       expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
     });
 
-    it('rejects Hide action with clear message', () => {
+    it('allows only the exact reviewed offline Hide Waystones block', () => {
       const rule = { action: 'Hide', Class: 'Waystones' };
-      const result = validatePoe2MyRule(rule);
-      expect(result.ok).toBe(false);
-      expect(result.message).toBe('Only "Show" action is supported. "Hide" is not available in the PoE 2 beta.');
+      expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
+      expect(validatePoe2MyRule({ action: 'Hide', Class: 'Crossbows' }).ok).toBe(false);
+      expect(validatePoe2MyRule({ action: 'Hide', BaseType: 'Gold' }).ok).toBe(false);
+      expect(validatePoe2MyRule({
+        action: 'Hide',
+        Class: 'Waystones',
+        appearance: 'alert-sound-3',
+      }).ok).toBe(false);
     });
 
     it('rejects missing condition', () => {
@@ -127,7 +132,7 @@ describe('PoE 2 registry', () => {
 
     it('returns empty valid rules when all are invalid', () => {
       const rules = [
-        { action: 'Hide' as const, Class: 'Waystones' },
+        { action: 'Hide' as const, Class: 'Crossbows' },
         { action: 'Show' as const, Class: 'InvalidClass' },
       ];
       const result = validatePoe2MyRules(rules);

@@ -10,6 +10,11 @@ const AWAKENED_GEMS = getGameBaseTypeNames('poe1')
 /** The gem style; the alert is dropped while leveling, where gems are silent. */
 function gemStyle(alert: boolean, base: Style = SLOT_STYLES.gem): Style {
   const style: Style = { ...base };
+  // Ordinary gems stay visible, but their low-value drops should not create
+  // minimap clutter. The dedicated high-quality style keeps its icon.
+  if (base === SLOT_STYLES.gem) {
+    delete style.minimapIcon;
+  }
   if (!alert) {
     delete style.alertSound;
     delete style.alertVolume;

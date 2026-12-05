@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-skill-equipment-progression",
+  "status": "uncalibrated-experiment",
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "description": "Campaign and endgame gem/support and equipment progression options for a Spark Sorceress, independent of the passive tree. Grounded in pinned PoB2 v0.23.1 measurements; item quest/vendor/drop/market availability is explicitly unknown.",
+  "scope": {
+    "in": [
+      "resolved gem and support requirements (Intelligence at Spark level 10 campaign and level 20 endgame)",
+      "equipment bases and pinned-data-supported item modifiers (wands, amulet, rings)",
+      "item mod parsing (parsed without unparsed-item-modifier diagnostics)",
+      "modeled PoB2 metrics per checkpoint"
+    ],
+    "out": [
+      "passive tree allocations and point-budget legality",
+      "respec legality",
+      "quest/vendor/drop/market item availability",
+      "attainable item roll values",
+      "live-client behavior and gameplay quality"
+    ]
+  },
+  "progression": [
+    {
+      "id": "campaign-level-42",
+      "order": 1,
+      "kind": "campaign",
+      "gem": {
+        "name": "Spark",
+        "level": 10,
+        "weaponSet": 1,
+        "supports": ["Rapid Casting I", "Controlled Destruction"],
+        "attributeRequirement": { "attribute": "intelligence", "amount": 65 },
+        "notes": "Spark level 10 at the campaign checkpoint. Supports resolve; the Intelligence attribute requirement (65) is met."
+      },
+      "equipment": [
+        {
+          "slot": "weaponSet1MainHand",
+          "base": "Siphoning Wand",
+          "modifiers": ["+1 to Level of all Spell Skills"],
+          "notes": "Campaign wand. The modifier is pinned-data-supported and parsed without an unparsed-item-modifier diagnostic; the rolled value and item availability are not claimed."
+        },
+        {
+          "slot": "amulet",
+          "base": "Lapis Amulet",
+          "modifiers": ["+50 Intelligence"],
+          "notes": "Scenario assumption retained from the Spark candidate; availability is not claimed."
+        }
+      ],
+      "modeledMetrics": {
+        "hitDps": 59.8,
+        "intelligence": 65,
+        "manaCost": 21,
+        "manaUnreserved": 344,
+        "life": 582,
+        "speed": 1.6428571428571
+      },
+      "notes": "Measured Intelligence (65) meets the Spark level 10 requirement. manaUnreserved (344) depends on the assumed equipment and reservation setup; item acquisition is not established; see availability. Item modifier parsing was not independently re-verified; parser diagnostics were not retained from the prior measurement and no new PoB2 call was made (the PoB2 slot is owned by the coordinator)."
+    },
+    {
+      "id": "endgame-level-90",
+      "order": 2,
+      "kind": "endgame",
+      "gem": {
+        "name": "Spark",
+        "level": 20,
+        "weaponSet": 1,
+        "supports": ["Rapid Casting I", "Controlled Destruction"],
+        "attributeRequirement": { "attribute": "intelligence", "amount": 157 },
+        "notes": "Spark level 20 at the endgame checkpoint. Supports resolve; the Intelligence attribute requirement (157) is met."
+      },
+      "equipment": [
+        {
+          "slot": "weaponSet1MainHand",
+          "base": "Frigid Wand",
+          "modifiers": ["+3 to Level of all Spell Skills", "45% increased Mana Regeneration Rate"],
+          "notes": "Endgame wand. The modifiers are pinned-data-supported and parsed without an unparsed-item-modifier diagnostic; rolled values and item availability are not claimed."
+        },
+        {
+          "slot": "amulet",
+          "base": "Lapis Amulet",
+          "modifiers": ["+50 Intelligence"],
+          "notes": "Scenario assumption retained from the Spark candidate; availability is not claimed."
+        },
+        {
+          "slot": "ring1",
+          "base": "Sapphire Ring",
+          "modifiers": ["+40 Intelligence"],
+          "notes": "Endgame scenario assumption only; availability is not claimed."
+        },
+        {
+          "slot": "ring2",
+          "base": "Ruby Ring",
+          "modifiers": ["+40 Intelligence"],
+          "notes": "Endgame scenario assumption only; availability is not claimed."
+        }
+      ],
+      "modeledMetrics": {
+        "hitDps": 354.33,
+        "intelligence": 165,
+        "manaCost": 75,
+        "manaUnreserved": 756,
+        "life": 1187,
+        "speed": 1.8142857142857
+      },
+      "notes": "Measured Intelligence (165) meets the Spark level 20 requirement. manaUnreserved (756) depends on the assumed equipment and reservation setup; item acquisition is not established; see availability. Item modifier parsing was not independently re-verified; parser diagnostics were not retained from the prior measurement and no new PoB2 call was made (the PoB2 slot is owned by the coordinator)."
+    }
+  ],
+  "availability": {
+    "quest": "unknown — no per-act quest-reward gem or item source data is in scope for this experiment",
+    "vendor": "unknown — no vendor inventory data is established",
+    "drop": "unknown — no drop-source or area data is established",
+    "market": "unknown — no poe.ninja or trade data is established; the poe.ninja builds API is closed to third parties",
+    "appliesTo": [
+      "Siphoning Wand",
+      "Frigid Wand",
+      "Lapis Amulet",
+      "Sapphire Ring",
+      "Ruby Ring",
+      "Spark gem at level 10 and level 20"
+    ]
+  },
+  "evidence": {
+    "source": "prior pinned PoB2 v0.23.1 oracle measurements committed on feat/poe2-spark-point-legality-67; source file spark-sorceress-wand-only.json, section variant.verification.checkpoints (campaign-level-42 and endgame-level-90 checkpoints)",
+    "sourceFile": "src/poe2/builds/experiments/spark-sorceress-wand-only.json",
+    "sourceFileSha256": "05007617aafadafd06ab4282c937add828382d298163a760ade4b89f5aab97b1",
+    "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
+    "measurementStatus": "uncalibrated — modeled PoB2 calculator results, not live-client observations or calibrated gates"
+  },
+  "limits": [
+    "This experiment does not establish item availability, acquisition, or attainable roll values.",
+    "No passive tree allocation, point-budget, or respec claim is made; tree legality is tracked separately under #67.",
+    "No production gate, rating, or publication claim is made.",
+    "PoB2 measurements do not establish quest/vendor/drop/market availability or live-client behavior."
+  ]
+}

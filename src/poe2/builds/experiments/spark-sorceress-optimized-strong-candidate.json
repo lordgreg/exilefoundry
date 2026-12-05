@@ -1,0 +1,2150 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-optimized-strong-candidate",
+  "status": "uncalibrated-experiment",
+  "publication": "draft-only; not eligible for signing or publication",
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "treeSourceBlobSha1": "61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c",
+  "selectedCandidate": {
+    "class": "Sorceress",
+    "ascendancy": null
+  },
+  "sourceEvidence": {
+    "previousStrongEquipmentProfile": "spark-sorceress-strong-equipment-candidate.json",
+    "previousTreeAndMeasurements": "spark-sorceress-ring-sustain-experiment.json",
+    "equipmentProfilesAreCheckpointSpecific": true,
+    "previousMetricsAreNotReusedForOptimizedTree": true,
+    "historicalRawMeasurements": {
+      "campaign": {
+        "codeSha256": "af724888a050ed7f73d87cc7b0f94cd5b0e179098133fa73985c641cd4e65ed6",
+        "inputSha256": "a76fa2dfcd8bd8e3f3cb3b01951e8b02f116bf9e9c67c4b6a52dff9203a44b82",
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 7,
+          "ehp": 2304.0032996071,
+          "energyShield": 169,
+          "fireResist": 75,
+          "hitDps": 93.17,
+          "intelligence": 95,
+          "life": 1023,
+          "lightningResist": 75,
+          "manaCost": 21,
+          "manaRegen": 43.3,
+          "manaSpendRate": 36.3,
+          "manaUnreserved": 407,
+          "physicalMaxHit": 1192,
+          "speed": 1.7285714285714,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        }
+      },
+      "endgame": {
+        "codeSha256": "4526aa1fcb77ca6cf811c0e57015214de40f5ff784ed3c3cb4961d3c68e437fd",
+        "inputSha256": "67aab7cd131c9a6a2f0b6fd56ad376e5cfd1a7aa5e4a14977c3dd9988186a62e",
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 7,
+          "ehp": 3986.8823028304,
+          "energyShield": 194,
+          "fireResist": 75,
+          "hitDps": 491.49,
+          "intelligence": 165,
+          "life": 1880,
+          "lightningResist": 75,
+          "manaCost": 55.147058823529,
+          "manaRegen": 121.2,
+          "manaSpendRate": 100.0525210084,
+          "manaUnreserved": 777,
+          "physicalMaxHit": 2074,
+          "speed": 1.8142857142857,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        }
+      }
+    },
+    "inputNormalization": "Removed the duplicated identical ManaRegeneration wand line from each historical XML input before fresh measurement. Pinned ModItem.lua places these lines in the same ManaRegeneration affix group; a duplicate same-item affix is not treated as an established playable item configuration."
+  },
+  "progression": {
+    "validator": "scripts/poe2/tree/progression.mjs:validateProgression",
+    "valid": true,
+    "campaignIdsSubsetOfEndgame": true,
+    "authoredRouteRequiresNodeRemovals": false
+  },
+  "checkpoints": {
+    "campaign": {
+      "sourceBaseline": {
+        "level": 42,
+        "sourceEquipmentCheckpoint": "campaign-level-42",
+        "inputXmlSha256": "d0b6e9e9fc37263ab222ae8c882e224b6168f584c6fc64d1b19ecfacd7b5cdbf",
+        "inputSha256": "d0b6e9e9fc37263ab222ae8c882e224b6168f584c6fc64d1b19ecfacd7b5cdbf",
+        "pobCode": "eJy9V01v2zgQvetXDAgUe6i61rflwk7huKlrIOkWVrY9Lhhp7BChSC1JpfG_X4iSLUd2u20X24vAmTec94YixdH0zVPJ4RGVZlLMiP-7RwBFLgsmtjPy5-27Vyl5c-FMP1Jz_8fmsma8QYILB2BqLXhk-OVGFjgjt-urKwI5p1p_oCXOSCZVjgq1JpDfU0Vzg-oaH5HPayPbORvKNRIwVG3RfNrL8P7yCZSUiUzmD2iWStbVjPgEqM5RFIue4oMUSIA3SWckCsjIKsseGOcaaG7YI1ojQ9MkaNA9nqEBVvTevd8Sz_upC8pzbdkHgPWhoHccixkxqsZDJoDpEkvIZS0sLzxSxagwq2JGsoqqBwKClphVmB8cXRG-R-DvmnJmdjPiEdAN1WHeR053qPa0Sy7vKPc7cthi2QTeoKEFNXS0Mljq0bJ5WMFLLDuu56pH3yN7TStWLKg2TGyzuqqkMsdFWBg6HFZ9OV-rpk1xnPWna2tTLbGcq5wKvMWykj9V40IKoyTnWLxFbVSdGybFmWL7ODgK_N6az7L89-LPpv3qMkzbLdEdiNH-RNjj01raji1Vd5Ka8f4gWcCen4hcrKliZvcabubL1cLJWHUvRbMNPlNROC99MBLsuQe5Aco5ZBU2T8vi-PELYCJXSDUWcEMFhTVuUaCiTQWwpgadqa35iNXvWdfz9ZVzTSumYV7WHM1zw06x9K8hCpyXgdfoWQmDnLMtihyd0Pt3CScKgoGCjFbVPVMIaya2A2uoIbYaSvrEyrqEa7bB87rSn9AVDnSt67tdq6If_Uo98UDPe3xC1Uw2HFvjNw1reYfOy_ScjOhF43xn1xI104Y2Uvb-heTFOf81294buwl78ERaMpC25FKW8IlpukXnM8sfUMEto4p-U9o5qh_VfSJtPJD2ttYPsFRUV05GDROw5PIR9TeF_cjafE3wibB0IGyu7-FWIS2cjPEHyDirKlTfFva_vMzJcJ9RjrCQqnCumUABl8jNL32PfYMBhhmOM_IWN7TmhlxMMy6NvVBmpDmQ4BNgpv3KN03MCR70eDjAPyOtpDjOEA0i2g9hj_sD_FIWO5irUtaqD4oHQe-Rl8dJkgHe7sceH5-QSHMEp0MY-VHySYOOukXsRu19dKsQ942dvYv7pq7CHIQssGnWxnHs-mmQuEEQR24UeKEbjcOJmyRp4k6iNHb9cJxMXD9No9gNgtCP3GASe4EbTJJJ7IZeGCVuOPHCsRv5kyR2o2AcJm4U2meUjv0moTd2Y99PIzeOomjsxnHaeJLAT9zES9KYgFGIR31t3DXI7Qp1Y2FQCco731GP23i8pu_UBtXuarPB3OgZ6brcUbMWdrSQYsO23bK0xvOG9-Db353TlahqA6Iu71DNyKvQI92LUIe9_BEF5WZ31DM8nxQd5qDAcmevk5NgbZT9lbiUzW_AUfhKW9do34EcJLa1teaFMx2d_Hr8A1ppDzQ=",
+        "codeSha256": "4924eda9b7c8cd1050baba8113bfe5a77b99ebcafe9ad1fccfe8b2678f2536f9",
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          4203,
+          4739,
+          6686,
+          9485,
+          13769,
+          18845,
+          22314,
+          29502,
+          29695,
+          30346,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          60685
+        ],
+        "pointCounts": {
+          "ascendancy": 0,
+          "jewelSockets": 0,
+          "ordinary": 23,
+          "secondaryAscendancy": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "authoredPointConvention": {
+          "ordinary": {
+            "levelMinusOneValue": 41,
+            "used": 23,
+            "differenceFromConvention": 18
+          },
+          "ascendancy": {
+            "used": 0,
+            "maximum": 8,
+            "checkpointAvailability": "not applicable; no ascendancy allocation in this candidate"
+          },
+          "weaponSet": {
+            "set1": 0,
+            "set2": 0
+          }
+        },
+        "allocatedNodes": [
+          {
+            "allocMode": 0,
+            "id": 1755,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 1826,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 2254,
+            "name": "Pure Energy"
+          },
+          {
+            "allocMode": 0,
+            "id": 4203,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 4739,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 6686,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 9485,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 13769,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 18845,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22314,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 29502,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 29695,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 30346,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 39037,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 41965,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 42736,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 43736,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 44871,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 47307,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 51184,
+            "name": "Raw Power"
+          },
+          {
+            "allocMode": 0,
+            "id": 54447,
+            "name": "WITCH"
+          },
+          {
+            "allocMode": 0,
+            "id": 55807,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 56216,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 60685,
+            "name": "Attribute"
+          }
+        ],
+        "equipment": [
+          {
+            "slot": "weaponSet1MainHand",
+            "base": "Siphoning Wand",
+            "modifiers": [
+              "+1 to Level of all Spell Skills",
+              "15% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "amulet",
+            "base": "Lapis Amulet",
+            "modifiers": [
+              "+20 Intelligence",
+              "30% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring1",
+            "base": "Sapphire Ring",
+            "modifiers": [
+              "+50 maximum Life",
+              "+20 Intelligence",
+              "38% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring2",
+            "base": "Ruby Ring",
+            "modifiers": [
+              "+50 maximum Life",
+              "+20 Intelligence",
+              "38% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "bodyArmour",
+            "base": "Hexer\u2019s Robe",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "helmet",
+            "base": "Wicker Tiara",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "gloves",
+            "base": "Satin Gloves",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "boots",
+            "base": "Silk Slippers",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "belt",
+            "base": "Linen Belt",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet, Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 23,
+            "level": 11,
+            "name": "Siphoning Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 21,
+            "level": 11,
+            "name": "Hexer Mantle, Hexer's Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Visage, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "gemRequirements": [
+          {
+            "dex": 0,
+            "int": 65,
+            "name": "Spark",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Rapid Casting I",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Controlled Destruction",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 7,
+          "ehp": 2304.0032996071,
+          "energyShield": 169,
+          "fireResist": 75,
+          "hitDps": 93.17,
+          "intelligence": 95,
+          "life": 1023,
+          "lightningResist": 75,
+          "manaCost": 21,
+          "manaRegen": 40.9,
+          "manaSpendRate": 36.3,
+          "manaUnreserved": 407,
+          "physicalMaxHit": 1192,
+          "speed": 1.7285714285714,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "diagnostics": {
+          "errors": [],
+          "unsupportedMechanics": []
+        }
+      },
+      "optimized": {
+        "level": 42,
+        "sourceEquipmentCheckpoint": "campaign-level-42",
+        "inputXmlSha256": "6283cf2440bd6b0c93302e670a527bec7981bb9099065d3dd2f266a1e430fea5",
+        "inputSha256": "6283cf2440bd6b0c93302e670a527bec7981bb9099065d3dd2f266a1e430fea5",
+        "pobCode": "eJy9V99v2zYQftdfQRAo9lB21g9Klgo7heNmroGkK6ysfRwY6ewQoUiNpLL6vx9EyZYjp13bYX0hePcd774jeeJp9uZzJdAjaMOVnOPgVx8jkIUqudzN8R-3v71K8ZsLb_aB2fvft5cNFy0SXngIzZyEHjn8faNKmOPbzdUVRoVgxrxnFcxxrnQBGozBqLhnmhUW9DU8glg0VnVrtkwYwMgyvQP78UDD_zPAqGJc5qp4ALvSqqnnOMCImQJkuRxCvFcSMBKt0zmmIZ44ZvkDF8IgVlj-CE7IwbYOWvSA52ARLwftQe8CL4alSyYK46KPAKcDye4ElHNsdQNHTwjNVlChQjXSxUWPTHMm7bqc47xm-gEjySrIayiOij6JwMfor4YJbvdz7GNk2lDHdR8E24M-hF0JdcdE0AdHO6hawxuwrGSWTdYWKjNZtYMjvIKqj_WU9eRbaG9YzcslM5bLXd7UtdL2NAkHox5H6yGdL2XTuTj1-sO5da5WUC10wSTcQlWrH8pxqaTVSggo34KxuiksV_KZZAc7dGL4rTk_G-W_J_-s2y9uw6y7En1BTA4V4cqnk4ybu1B9JbXzQyE5wNUPxRcbprndv0Y3i9V66eW8vleyvQafmCy9lwGyCrm6R2qLmBAor6EdXRQviF8gLgsNzECJbphkaAM7kKBZmwHaMAvezOV8EjUYom4WmyvvmtXcoEXVCLBPBbfEhX-NaOi9DP2Wz1paEILvQBbgRf6_UzhjEI4Y5Kyu77kGtOFyN5LGHGLHoWKfedVU6Jpv4Xle6Q_wika8Ns3dvmMxzH4mn3jE5x18Bt0utgI64ReDNuoOvJfpczToi1b5m9tLMNxY1lI56JdKlM_pr_nu3rpLOIBn1JIRtZVQqkIfuWE78D7x4gE0uuVMs69Sey7U9_I-ozYdUXvbmAe00szUXs4sl2gl1COYrxL7nr35EuEzYumI2MLco1sNrPRyLh5QLnhdg_46sf_lMLPxPWMC0FLp0rvmEiS6BGF_6jkODQay3AqY47ewZY2w-GKWC2XdgzLHbUGiACNuu69828Sc4eGARyP8E7BayVMPdGTRfQgHPBjhl6rco4WuVKMHo3hk9A5EdeokGeHdfRzw6VkQZU_gdAyDOHGeteik38R-1r1Htxrg0Ni5t3ho6mookFQltM3aNI5JkIYJCcOYkigMYhKFNCQ09CNCp1FGkiRNSBonGcloGpMgSHzajtOQBNE0yUiQpjQmYRgFlIQZ9VMSZrEfkjBLsphEfkQTEgVpmpIoyGKfRDTyfRKlUZSSKPOjKaFBNA0JDbIkJjScRgmhkRtpOg1aFv6U0NSPfEIznyYkDoKUkphSOiVxHPvtmLZj4tOYxEkYJCROozAjiZ-kMUmCIEtIEtIowchqgJMGOu478e4o-rm0oCUTve6kmW41ftvgGgt6f7XdQmHNHPft9KTddDdbKrnlu37_O-FpZ33UHR7p2VrWjUWyqe5Az_GryMf9ietj0XwAyYTdnzQnTxfR4xqQUO3du3VmbKx2_yyXqv3fODFfG6eaHFqdI8Uut0688GaTs3-cfwDYySP7",
+        "codeSha256": "f793a9e80759f5162e30a23fcbab477024d9f346e88ac4f9e4cbe0bff9955c5c",
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          3215,
+          3242,
+          4203,
+          4739,
+          6686,
+          8569,
+          9485,
+          11604,
+          11672,
+          13769,
+          18845,
+          22314,
+          29408,
+          29502,
+          29695,
+          30346,
+          31888,
+          31950,
+          34300,
+          38338,
+          39037,
+          41372,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          48030,
+          49046,
+          51184,
+          54447,
+          55507,
+          55807,
+          56045,
+          56216,
+          58329,
+          60685,
+          61196,
+          62436
+        ],
+        "pointCounts": {
+          "ascendancy": 0,
+          "jewelSockets": 0,
+          "ordinary": 41,
+          "secondaryAscendancy": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "authoredPointConvention": {
+          "ordinary": {
+            "levelMinusOneValue": 41,
+            "used": 41,
+            "differenceFromConvention": 0
+          },
+          "ascendancy": {
+            "used": 0,
+            "maximum": 8,
+            "checkpointAvailability": "not applicable; no ascendancy allocation in this candidate"
+          },
+          "weaponSet": {
+            "set1": 0,
+            "set2": 0
+          }
+        },
+        "allocatedNodes": [
+          {
+            "allocMode": 0,
+            "id": 1755,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 1826,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 2254,
+            "name": "Pure Energy"
+          },
+          {
+            "allocMode": 0,
+            "id": 3215,
+            "name": "Melding"
+          },
+          {
+            "allocMode": 0,
+            "id": 3242,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 4203,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 4739,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 6686,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 8569,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 9485,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 11604,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 11672,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 13769,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 18845,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22314,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 29408,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 29502,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 29695,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 30346,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 31888,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 31950,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 34300,
+            "name": "Conservative Casting"
+          },
+          {
+            "allocMode": 0,
+            "id": 38338,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 39037,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 41372,
+            "name": "Energy Shield and Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 41965,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 42736,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 43736,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 44871,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 47307,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 48030,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 49046,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 51184,
+            "name": "Raw Power"
+          },
+          {
+            "allocMode": 0,
+            "id": 54447,
+            "name": "WITCH"
+          },
+          {
+            "allocMode": 0,
+            "id": 55507,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 55807,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 56045,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 56216,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 58329,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 60685,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 61196,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 62436,
+            "name": "Energy Shield"
+          }
+        ],
+        "equipment": [
+          {
+            "slot": "weaponSet1MainHand",
+            "base": "Siphoning Wand",
+            "modifiers": [
+              "+1 to Level of all Spell Skills",
+              "15% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "amulet",
+            "base": "Lapis Amulet",
+            "modifiers": [
+              "+20 Intelligence",
+              "30% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring1",
+            "base": "Sapphire Ring",
+            "modifiers": [
+              "+50 maximum Life",
+              "+20 Intelligence",
+              "38% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring2",
+            "base": "Ruby Ring",
+            "modifiers": [
+              "+50 maximum Life",
+              "+20 Intelligence",
+              "38% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "bodyArmour",
+            "base": "Hexer\u2019s Robe",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "helmet",
+            "base": "Wicker Tiara",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "gloves",
+            "base": "Satin Gloves",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "boots",
+            "base": "Silk Slippers",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          },
+          {
+            "slot": "belt",
+            "base": "Linen Belt",
+            "modifiers": [
+              "80 maximum Life",
+              "campaign-tier fire, cold and lightning resistance"
+            ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet, Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 23,
+            "level": 11,
+            "name": "Siphoning Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 21,
+            "level": 11,
+            "name": "Hexer Mantle, Hexer's Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Visage, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "gemRequirements": [
+          {
+            "dex": 0,
+            "int": 65,
+            "name": "Spark",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Rapid Casting I",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Controlled Destruction",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 7,
+          "ehp": 2513.7762885012,
+          "energyShield": 273,
+          "fireResist": 75,
+          "hitDps": 104.06,
+          "intelligence": 95,
+          "life": 1023,
+          "lightningResist": 75,
+          "manaCost": 16.030534351145,
+          "manaRegen": 42.4,
+          "manaSpendRate": 27.709923664122,
+          "manaUnreserved": 369,
+          "physicalMaxHit": 1296,
+          "speed": 1.7285714285714,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "diagnostics": {
+          "errors": [],
+          "unsupportedMechanics": []
+        }
+      }
+    },
+    "endgame": {
+      "sourceBaseline": {
+        "level": 90,
+        "sourceEquipmentCheckpoint": "endgame-level-90",
+        "inputXmlSha256": "c77d692cd8ff67a66680b5fa60d194b0888e91282896394e01cb403498a1c410",
+        "inputSha256": "c77d692cd8ff67a66680b5fa60d194b0888e91282896394e01cb403498a1c410",
+        "pobCode": "eJy1V9tu2zgQfddXEAT6ZHYtUvfCTuG4qRsg6RZWtn1cMNLYIUKRKkVl679fiJIvsZ3dtrt9Icg55JwzpIYcTd5-qyR6AtMIraaY_uZjBKrQpVDrKf7j7v3rFL-98CafuH34fXXZCtkh7MJDaOJG6EnAX7e6hCm-W15dYVRI3jQfeQVTnGtTgIGmwah44IYXFswNPIGctVb3a1ZcNoCR5WYN9vNWhv8nxajiQuW6eAS7MLqtp5hixJsCVDnfU3zUCjCSndMpznw8dsryRyFlg3hhxRO4QQ62c9ChWzwHi0S5t27tjni2Xzrnsmgc-xHgbKD4vYRyiq1pYecJockCKlToVjle9MSN4Mpel1Oc19w8YqR4BXkNxc4wBMF8jL62XAq7mWIfo6aj2q37JPkGzJZ2IfU9l3QgR2uouom3YHnJLR9fW6ia8aJrnOAFVAPXc9Xj75G95LUo57yxQq3ztq61sYdBOBgNOLrehUNfiqZ3cej1p2PrXS2gmpmCK7iDqtY_FeNcK2u0lFC-g8aatrBCqzPB7uehg4nfG_NZlv8e_Fm3L27DpP8khoQYbzPCpU8_alzfUQ2Z1PW3ieQAlz8hvlhyI-zmDbqdLa7n3nsj1qJEX7gqvVGArEYu6ZFeIS4lymvoWkfhhdErJFRhgDdQoluuOFrCGhQY3slHS27Bm7iADyjpMeUNr0WDZlUrwXqjyO9Ir5UFKcUaVAEnHtjew3K2vPJyXtcPwgBaCrU-GrlFLoQ3KMm8UXji3ou-I4wTDcGRhmV7v-kZ971fxR0dcX_mje3WWgleLuQjWup78EY0izq-in8TVVuhG7ECbxRErzrje7dB0IjG8k7H1j7XsjxnvxHrB6u622EPnuiKj3QtpNZVd618bcH7IopHMOhOcMO9Ee334qy2c1w_KvxEW3Kk7V3bPKKF4U3t5dwKhRZSP0Hzz8p-ZHdeUnyiLD1SNmse0J0BXvZnmUtR12D-RdkvOc_s3Hc216b0boQChS5BWm9E45c_s__7KPfPPrLCSpjid7DirbT4YpJLbd01P8VfgNdaIYqRsP3tG-Lxsxn9bbPH6RHe5e_henYOZ3s8OMIvdblBM1Pp1uwnRUeTPoCsDkXER3j_Se7x5IRE2wM4PYZBHjjPOnQ8bOLQ61-JOwOwLbfcC7kvtWookNIldCVUEkWEpiwmjEUhYUnASJCygITMD0iYBBmJ4zQmWZhGhNI4YYQGSZwRGieZT2iahhFhLKAhYSzOKGEsZZSwLPIZYVmcRSTwgzAmQRz4jASZHyQkpFkckZAlQUzCwLVhmtCOzk9IRGkakigMw4REUdpZYkZjEiWU-iTKYj_o2iAmsR-nEYmpzxISMxplJI6CLMDIGoCDyjUaSuB-t4e-smAUl4PtoIrtLH5XWTYWzOZqtYLCNlM81LHjbl9db67VSqyHLe4Hz0vanW37QE6uVd1apNrqHswUv459PByq2eXFJ1Bc2s1BVfB8UbZbAwqqjXuHTiY31rifhUvdFfoH068bZxpva4ydxD62fnjhTcYnPxd_Aw5q-qo=",
+        "codeSha256": "fe0ae55b1f0bc44c82e2e0c9b703d719be743f22e7868e25738a71896de546a1",
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          2732,
+          3823,
+          4203,
+          4739,
+          6686,
+          9485,
+          11672,
+          13769,
+          16790,
+          18845,
+          22314,
+          22691,
+          22821,
+          29502,
+          29695,
+          30346,
+          36302,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          57110,
+          59603,
+          59636,
+          60685,
+          61027,
+          62159,
+          65393
+        ],
+        "pointCounts": {
+          "ascendancy": 0,
+          "jewelSockets": 0,
+          "ordinary": 36,
+          "secondaryAscendancy": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "authoredPointConvention": {
+          "ordinary": {
+            "levelMinusOneValue": 89,
+            "used": 36,
+            "differenceFromConvention": 53
+          },
+          "ascendancy": {
+            "used": 0,
+            "maximum": 8,
+            "checkpointAvailability": "not applicable; no ascendancy allocation in this candidate"
+          },
+          "weaponSet": {
+            "set1": 0,
+            "set2": 0
+          }
+        },
+        "allocatedNodes": [
+          {
+            "allocMode": 0,
+            "id": 1755,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 1826,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 2254,
+            "name": "Pure Energy"
+          },
+          {
+            "allocMode": 0,
+            "id": 2732,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 3823,
+            "name": "Elemental Force"
+          },
+          {
+            "allocMode": 0,
+            "id": 4203,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 4739,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 6686,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 9485,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 11672,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 13769,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 16790,
+            "name": "Efficient Casting"
+          },
+          {
+            "allocMode": 0,
+            "id": 18845,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22314,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22691,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 22821,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 29502,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 29695,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 30346,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 36302,
+            "name": "Practiced Signs"
+          },
+          {
+            "allocMode": 0,
+            "id": 39037,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 41965,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 42736,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 43736,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 44871,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 47307,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 51184,
+            "name": "Raw Power"
+          },
+          {
+            "allocMode": 0,
+            "id": 54447,
+            "name": "WITCH"
+          },
+          {
+            "allocMode": 0,
+            "id": 55807,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 56216,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 57110,
+            "name": "Infused Flesh"
+          },
+          {
+            "allocMode": 0,
+            "id": 59603,
+            "name": "Life Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 59636,
+            "name": "Open Mind"
+          },
+          {
+            "allocMode": 0,
+            "id": 60685,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 61027,
+            "name": "Mana Blessing"
+          },
+          {
+            "allocMode": 0,
+            "id": 62159,
+            "name": "Life Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 65393,
+            "name": "Mana Cost Efficiency"
+          }
+        ],
+        "equipment": [
+          {
+            "slot": "weaponSet1MainHand",
+            "base": "Frigid Wand",
+            "modifiers": [
+              "+3 to Level of all Spell Skills",
+              "45% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "amulet",
+            "base": "Lapis Amulet",
+            "modifiers": [
+              "+50 Intelligence"
+            ]
+          },
+          {
+            "slot": "ring1",
+            "base": "Sapphire Ring",
+            "modifiers": [
+              "+40 Intelligence",
+              "55% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring2",
+            "base": "Ruby Ring",
+            "modifiers": [
+              "+40 Intelligence",
+              "55% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "bodyArmour",
+            "base": "Silk Robe (Vast Mantle)",
+            "modifiers": [
+              "195 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "helmet",
+            "base": "Gloom Casque",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "gloves",
+            "base": "Dusk Grasp",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "boots",
+            "base": "Ash Tread",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "belt",
+            "base": "Vast Cord",
+            "modifiers": [
+              "165 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 80,
+            "level": 45,
+            "name": "Frigid Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 37,
+            "level": 22,
+            "name": "Vast Mantle, Silk Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Casque, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "gemRequirements": [
+          {
+            "dex": 0,
+            "int": 157,
+            "name": "Spark",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Rapid Casting I",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Controlled Destruction",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 7,
+          "ehp": 3986.8823028304,
+          "energyShield": 194,
+          "fireResist": 75,
+          "hitDps": 491.49,
+          "intelligence": 165,
+          "life": 1880,
+          "lightningResist": 75,
+          "manaCost": 55.147058823529,
+          "manaRegen": 107.2,
+          "manaSpendRate": 100.0525210084,
+          "manaUnreserved": 777,
+          "physicalMaxHit": 2074,
+          "speed": 1.8142857142857,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "diagnostics": {
+          "errors": [],
+          "unsupportedMechanics": []
+        }
+      },
+      "optimized": {
+        "level": 90,
+        "sourceEquipmentCheckpoint": "endgame-level-90",
+        "inputXmlSha256": "470363e359df0f60f24e03c2be439209bdef3bdc0656d663087a51b5977e0489",
+        "inputSha256": "470363e359df0f60f24e03c2be439209bdef3bdc0656d663087a51b5977e0489",
+        "pobCode": "eJy1V11v2zYUfdevIAT0KXczvyUWdoY0bb0A6VbY2fo4MNKNQ4SSPIrKln8_ULZj10637uuFIO-5vOdciqQup9_93njyiKF3XTvL2bc0J9hWXe3a1Sz_6eb9N2X-3Xk2_Wjj_Y93bwbnE8LPM0Km44g8OvztQ1fjLL9ZvHuXk8rbvv_BNjjLl12oMGDf56S6t8FWEcM1PqK_GGK3mXNnfY85iTasMP68k0F_YTlprGuXXfWAcR66YT3LWU5sX2FbX-4pfuhazIlPQWe5oflkVLZ8cN73xFbRPeI4WGJMARK6w5cYiav31p19JL7YT720vupH9iNgtGFrbz3WszyGAZ8jETKdY0OqbmhHXvJog7NtvKpn-XJtw0NOWtvgco3Vs2GbBKc5-XWw3sWnWU5z0ieq53kfvX3CsKOd--7WerYlJytskuMHjLa20U6uIjb9ZJ6aUfAcmy3X56onXyN7YdeuvrR9dO1qOazXXYiHSYww2eLk6jkd9qVsNiEOo_7j3Dah5thchMq2eIPNuvtHOV52bQyd91i_xT6GoYqua19Idu9HDhy_NucXWf598i-G_eIyTDdbYnsgJrsTMR6fzagf-yPV9iSl_u4gjcB4fmR-vrDBxafX5MPF_Ooyex_cytXkk23r7EyQ2JHx0JPujljvyXKNqR0pMqleEddWAW2PNflgW0sWuMIWg03yycJGzKZjwgeU7Jjy2q5dTy6awWPMzhRNpFdtRO_dCtsKTyLwfYTFxeJdtrTr9b0LSBauXR2NxkljCq9JYbIzeRI-U1-RxokGcaRhMdw-bRj3vf-LWx1x_2z7mOZGj9nS-Qey6G4xO2NGJb7G_u6aoSHX7g6zM6FeJeP7cYGwd320ScfOftn5-iX7tVvdxzbdDnvwRJc-0jX3Xdeka-XXAbNPrnrAQG6cDTY7Y5u1eFHbS1x_V_iJtuJI29uhfyDzYPt1trTRtWTuu0fs_1zZ31mdLyk-UVYeKbvo78lNQFtvvuXSu_Uaw18o-1--p3lpn112oc6uXYsteYM-ZmdMf3mb_defcv_bJ9FFj7P8Ld7Zwcf8fLr0XRyv-Vn-Ce26awnLiYub21fmk888NrfNHmdHeDq_h_P5Szjf4-IIf9PVT-QiNN0Q9k7qyOl79M2hCH2Eb7bkHi9OSLp4AJfHMPqD4Cahk-0ibnubv8RNQNyVW-Mfcl9qrbEibVdjKqGkBKapAFYoBazkGjhXEriUGnghOAjOFAguOYiSC5BUGZCcCpCFMKB1qaGQVEGptAEjSwVGMQqMMsOBUaU4MKapTG3BgYlClqnVBpjUqgSmJC2BaW0UMF0YCqwspQLOiqSBCyZTqwxwrg0DzkvOgEvGKXCpZQFcKZXakhfAtTIlcJNicqMoB25SZG4KLUBQITUIqpQCwcqyBMGMoiB4QRkIKSgFIQtWgNCCppSFKEGUmkkQhooChJFpFRjlBiQTBQfJjFYgeSE0SJEUSjH2ZVkwkJoKmdaKFiALLRTIkgoK0lCpQRrOKSjGSgmKUyVACU4LUMJoCkpKWYBSXDJQSiW7KlOrqVSgNGcaVMEYBVUKbkCZ9CWV0UKDprpUoBnlBWjGjAbNDNegOVMGNJfJh5eSgVbCiJzEgHhQ7avts2GzQ7f9NmJord_aDir_ZKGpGu8jhqd3d3dYxX6Wb2v_SdqLY--ya-_carstN4PPnwHPtl1RMb1q10Mk7dDcYpjl32iabw9CeL5LPmJrfXw6qKQ-n2Se52CLzdP47z5x7mMYH1hvuvQ4OnC_6kfTZFeXPUvc5LYZnmfTycmD7A9EVDem",
+        "codeSha256": "985b3670d329414464b50fab17f3cc4f69fe55da9d62f5b52a70437f5f464bc5",
+        "allocatedNodeIds": [
+          144,
+          1603,
+          1755,
+          1826,
+          2254,
+          2446,
+          2732,
+          3215,
+          3242,
+          3823,
+          4059,
+          4203,
+          4739,
+          6686,
+          7405,
+          8569,
+          9485,
+          9510,
+          10192,
+          10552,
+          11604,
+          11672,
+          13748,
+          13769,
+          14658,
+          15408,
+          16695,
+          16790,
+          18845,
+          21746,
+          22314,
+          22359,
+          22691,
+          22821,
+          24120,
+          24647,
+          25557,
+          25827,
+          26598,
+          29408,
+          29502,
+          29695,
+          29763,
+          30346,
+          30555,
+          31888,
+          31950,
+          32701,
+          34300,
+          34717,
+          36302,
+          38338,
+          38614,
+          39037,
+          39423,
+          41029,
+          41372,
+          41965,
+          42736,
+          43691,
+          43736,
+          44871,
+          46034,
+          47307,
+          47635,
+          48030,
+          49046,
+          49220,
+          51184,
+          52053,
+          53207,
+          53960,
+          54447,
+          55241,
+          55507,
+          55807,
+          56045,
+          56216,
+          57110,
+          58329,
+          59603,
+          59636,
+          60685,
+          61027,
+          61196,
+          61926,
+          62159,
+          62436,
+          62841,
+          65393
+        ],
+        "pointCounts": {
+          "ascendancy": 0,
+          "jewelSockets": 0,
+          "ordinary": 89,
+          "secondaryAscendancy": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "authoredPointConvention": {
+          "ordinary": {
+            "levelMinusOneValue": 89,
+            "used": 89,
+            "differenceFromConvention": 0
+          },
+          "ascendancy": {
+            "used": 0,
+            "maximum": 8,
+            "checkpointAvailability": "not applicable; no ascendancy allocation in this candidate"
+          },
+          "weaponSet": {
+            "set1": 0,
+            "set2": 0
+          }
+        },
+        "allocatedNodes": [
+          {
+            "allocMode": 0,
+            "id": 144,
+            "name": "Elemental Damage and Freeze Buildup"
+          },
+          {
+            "allocMode": 0,
+            "id": 1603,
+            "name": "Storm Driven"
+          },
+          {
+            "allocMode": 0,
+            "id": 1755,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 1826,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 2254,
+            "name": "Pure Energy"
+          },
+          {
+            "allocMode": 0,
+            "id": 2446,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 2732,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 3215,
+            "name": "Melding"
+          },
+          {
+            "allocMode": 0,
+            "id": 3242,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 3823,
+            "name": "Elemental Force"
+          },
+          {
+            "allocMode": 0,
+            "id": 4059,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 4203,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 4739,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 6686,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 7405,
+            "name": "Shock Effect and Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 8569,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 9485,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 9510,
+            "name": "Energy Shield Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 10192,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 10552,
+            "name": "Stun Threshold from Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 11604,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 11672,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 13748,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 13769,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 14658,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 15408,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 16695,
+            "name": "Energy Shield Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 16790,
+            "name": "Efficient Casting"
+          },
+          {
+            "allocMode": 0,
+            "id": 18845,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 21746,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 22314,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22359,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 22691,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 22821,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 24120,
+            "name": "Mental Toughness"
+          },
+          {
+            "allocMode": 0,
+            "id": 24647,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 25557,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 25827,
+            "name": "Additional Spell Projectiles"
+          },
+          {
+            "allocMode": 0,
+            "id": 26598,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 29408,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 29502,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 29695,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 29763,
+            "name": "Lightning Penetration"
+          },
+          {
+            "allocMode": 0,
+            "id": 30346,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 30555,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 31888,
+            "name": "Mana Cost Efficiency"
+          },
+          {
+            "allocMode": 0,
+            "id": 31950,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 32701,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 34300,
+            "name": "Conservative Casting"
+          },
+          {
+            "allocMode": 0,
+            "id": 34717,
+            "name": "Mana Regeneration while not on Low Mana"
+          },
+          {
+            "allocMode": 0,
+            "id": 36302,
+            "name": "Practiced Signs"
+          },
+          {
+            "allocMode": 0,
+            "id": 38338,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 38614,
+            "name": "Psychic Fragmentation"
+          },
+          {
+            "allocMode": 0,
+            "id": 39037,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 39423,
+            "name": "Lightning Penetration"
+          },
+          {
+            "allocMode": 0,
+            "id": 41029,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 41372,
+            "name": "Energy Shield and Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 41965,
+            "name": "Spell Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 42736,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 43691,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 43736,
+            "name": "Energy Shield Delay"
+          },
+          {
+            "allocMode": 0,
+            "id": 44871,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 46034,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 47307,
+            "name": "Cast Speed"
+          },
+          {
+            "allocMode": 0,
+            "id": 47635,
+            "name": "Overload"
+          },
+          {
+            "allocMode": 0,
+            "id": 48030,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 49046,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 49220,
+            "name": "Flow Like Water"
+          },
+          {
+            "allocMode": 0,
+            "id": 51184,
+            "name": "Raw Power"
+          },
+          {
+            "allocMode": 0,
+            "id": 52053,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 53207,
+            "name": "Lightning Penetration"
+          },
+          {
+            "allocMode": 0,
+            "id": 53960,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 54447,
+            "name": "WITCH"
+          },
+          {
+            "allocMode": 0,
+            "id": 55241,
+            "name": "Additional Spell Projectiles"
+          },
+          {
+            "allocMode": 0,
+            "id": 55507,
+            "name": "Elemental Damage"
+          },
+          {
+            "allocMode": 0,
+            "id": 55807,
+            "name": "Mana Regeneration"
+          },
+          {
+            "allocMode": 0,
+            "id": 56045,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 56216,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 57110,
+            "name": "Infused Flesh"
+          },
+          {
+            "allocMode": 0,
+            "id": 58329,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 59603,
+            "name": "Life Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 59636,
+            "name": "Open Mind"
+          },
+          {
+            "allocMode": 0,
+            "id": 60685,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 61027,
+            "name": "Mana Blessing"
+          },
+          {
+            "allocMode": 0,
+            "id": 61196,
+            "name": "Attribute"
+          },
+          {
+            "allocMode": 0,
+            "id": 61926,
+            "name": "Energy Shield Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 62159,
+            "name": "Life Recoup"
+          },
+          {
+            "allocMode": 0,
+            "id": 62436,
+            "name": "Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 62841,
+            "name": "Evasion and Energy Shield"
+          },
+          {
+            "allocMode": 0,
+            "id": 65393,
+            "name": "Mana Cost Efficiency"
+          }
+        ],
+        "equipment": [
+          {
+            "slot": "weaponSet1MainHand",
+            "base": "Frigid Wand",
+            "modifiers": [
+              "+3 to Level of all Spell Skills",
+              "45% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "amulet",
+            "base": "Lapis Amulet",
+            "modifiers": [
+              "+50 Intelligence"
+            ]
+          },
+          {
+            "slot": "ring1",
+            "base": "Sapphire Ring",
+            "modifiers": [
+              "+40 Intelligence",
+              "55% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "ring2",
+            "base": "Ruby Ring",
+            "modifiers": [
+              "+40 Intelligence",
+              "55% increased Mana Regeneration Rate"
+            ]
+          },
+          {
+            "slot": "bodyArmour",
+            "base": "Silk Robe (Vast Mantle)",
+            "modifiers": [
+              "195 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "helmet",
+            "base": "Gloom Casque",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "gloves",
+            "base": "Dusk Grasp",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "boots",
+            "base": "Ash Tread",
+            "modifiers": [
+              "140 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          },
+          {
+            "slot": "belt",
+            "base": "Vast Cord",
+            "modifiers": [
+              "165 maximum Life",
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
+            ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 80,
+            "level": 45,
+            "name": "Frigid Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 37,
+            "level": 22,
+            "name": "Vast Mantle, Silk Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Casque, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "gemRequirements": [
+          {
+            "dex": 0,
+            "int": 157,
+            "name": "Spark",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Rapid Casting I",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "name": "Controlled Destruction",
+            "slot": "",
+            "str": 0
+          }
+        ],
+        "metrics": {
+          "chaosResist": 0,
+          "coldResist": 75,
+          "dexterity": 12,
+          "ehp": 4147.2045805618,
+          "energyShield": 353,
+          "fireResist": 75,
+          "hitDps": 1006.7142857143,
+          "intelligence": 170,
+          "life": 1880,
+          "lightningResist": 75,
+          "manaCost": 44.910179640719,
+          "manaRegen": 122.9,
+          "manaSpendRate": 86.6124893071,
+          "manaUnreserved": 713,
+          "physicalMaxHit": 2233,
+          "speed": 1.9285714285714,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "diagnostics": {
+          "errors": [],
+          "unsupportedMechanics": []
+        }
+      }
+    }
+  },
+  "comparisonDeltas": {
+    "campaign": {
+      "chaosResist": 0,
+      "coldResist": 0,
+      "dexterity": 0,
+      "ehp": 209.77298889409985,
+      "energyShield": 104,
+      "fireResist": 0,
+      "hitDps": 10.89,
+      "intelligence": 0,
+      "life": 0,
+      "lightningResist": 0,
+      "manaCost": -4.9694656488549995,
+      "manaRegen": 1.5,
+      "manaSpendRate": -8.590076335877995,
+      "manaUnreserved": -38,
+      "physicalMaxHit": 104,
+      "speed": 0,
+      "spirit": 0,
+      "strength": 0,
+      "unreservedSpirit": 0
+    },
+    "endgame": {
+      "chaosResist": 0,
+      "coldResist": 0,
+      "dexterity": 5,
+      "ehp": 160.32227773139994,
+      "energyShield": 159,
+      "fireResist": 0,
+      "hitDps": 515.2242857143,
+      "intelligence": 5,
+      "life": 0,
+      "lightningResist": 0,
+      "manaCost": -10.23687918281,
+      "manaRegen": 15.700000000000003,
+      "manaSpendRate": -13.4400317013,
+      "manaUnreserved": -64,
+      "physicalMaxHit": 159,
+      "speed": 0.11428571428569989,
+      "spirit": 0,
+      "strength": 0,
+      "unreservedSpirit": 0
+    }
+  },
+  "limitations": [
+    "PoB2 outputs are modeled calculations, not gameplay or live-client observations.",
+    "The exact prior measured equipment inputs are retained; item availability, legality, attainable rolls and acquisition are not established.",
+    "No arbitrary calibration threshold, production gate, rating, or global-optimality claim is made.",
+    "Ascendancy is not allocated; no trial availability claim is made."
+  ],
+  "pointAccountingModel": {
+    "countOracle": "Pinned PoB2 PassiveSpec:CountAllocNodes; used includes weapon-set allocations, with ascendancy and each weapon-set count returned separately.",
+    "sourceFiles": [
+      {
+        "path": "src/Modules/Build.lua",
+        "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
+      },
+      {
+        "path": "src/Classes/PassiveSpec.lua",
+        "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
+      },
+      {
+        "path": "src/Data/QuestRewards.lua",
+        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+        "fact": "questPoints rewards are explicitly labeled Weapon Set Passive Skill Points."
+      }
+    ],
+    "authoredLevelMinusOneConvention": "level - 1; weapon-set quest rewards are separately tracked",
+    "gameLegality": "not-established; this convention does not provide an available-point budget"
+  }
+}

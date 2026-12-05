@@ -13,12 +13,14 @@ const CHIP_STYLE: Record<BuildChip['kind'], string> = {
 export default function BuildChips({
   chips,
   bare = false,
+  ariaLabel,
 }: {
   chips: BuildChip[];
   bare?: boolean;
+  ariaLabel?: string;
 }) {
   return (
-    <ul className={`flex flex-wrap gap-1.5 ${bare ? '' : 'mt-2'}`}>
+    <ul aria-label={ariaLabel} className={`flex flex-wrap gap-1.5 ${bare ? '' : 'mt-2'}`}>
       {chips.map((chip) => (
         <li key={`${chip.kind}-${chip.label}`}>
           <span

@@ -7,6 +7,7 @@ import type {
 } from '../core/builds/ratings.ts';
 import {
   evidenceHeadline,
+  presentableMedal,
   ratingConfidenceLabel,
   ratingsView,
   ratingStatusLabel,
@@ -164,6 +165,40 @@ describe('ratingsView', () => {
 
   it('returns null for a build with no ratings at all', () => {
     expect(ratingsView({})).toBeNull();
+  });
+
+  it('presents a medal only when every endgame score has current evidence and sign-off', () => {
+    const records = Object.fromEntries(
+      [...ENDGAME, 'leveling' as const].map((axis) => [
+        axis,
+        axis === 'leveling'
+          ? summary(axis, 3)
+          : summary(axis, 8, {
+              status: 'REVIEWED',
+              provisional: false,
+              signOff: 'signed',
+            }),
+      ]),
+    ) as BuildRatingSummary;
+    const source = {
+      ratings: { tankiness: 8, singleTarget: 8, clear: 8, cost: 8, leveling: 3 },
+      ratingSummary: records,
+    };
+
+    expect(presentableMedal(source, 'S')).toBe('S');
+    expect(
+      presentableMedal(
+        { ...source, ratingSummary: { ...records, clear: summary('clear', 8) } },
+        'S',
+      ),
+    ).toBeUndefined();
+    expect(
+      presentableMedal(
+        { ...source, ratings: { ...source.ratings, leveling: 10 } },
+        'S',
+      ),
+    ).toBe('S');
+    expect(presentableMedal(source, undefined)).toBeUndefined();
   });
 });
 

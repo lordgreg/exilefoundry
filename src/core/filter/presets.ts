@@ -55,11 +55,6 @@ export interface CurrencyPreset {
   /** Divination cards: 1 = top only, 3 = every card. */
   divinationMaxTier: 1 | 2 | 3;
   /**
-   * Gold piles smaller than this are hidden. Gold is auto-collected, so the
-   * ground label is only clutter; higher tiers keep only the big payouts.
-   */
-  goldMinStack: number;
-  /**
    * Leveling strictness hides wisdom and portal scrolls below this stack size.
    * `null` keeps every stack.
    */
@@ -207,27 +202,23 @@ const GEMS: Matrix<Omit<GemsPreset, 'id'>> = {
   },
 };
 
-// Soft shows every orb and card; Strict and Uber drop the low tiers. Gold is
-// auto-collected, so the ground label is only clutter and the threshold rises
-// with strictness to keep only the larger piles.
+// Soft shows every orb and card; Strict and Uber drop the low tiers. Gold's
+// visibility is area-based in `currencyRules`, independent of preset strictness.
 const CURRENCY: Matrix<Omit<CurrencyPreset, 'id'>> = {
   leveling: {
     soft: {
       maxVisibleTier: 3,
       divinationMaxTier: 3,
-      goldMinStack: 10,
       scrollMinStack: null,
     },
     strict: {
       maxVisibleTier: 2,
       divinationMaxTier: 2,
-      goldMinStack: 20,
       scrollMinStack: 3,
     },
     uber: {
       maxVisibleTier: 2,
       divinationMaxTier: 1,
-      goldMinStack: 50,
       scrollMinStack: 3,
     },
   },
@@ -235,19 +226,16 @@ const CURRENCY: Matrix<Omit<CurrencyPreset, 'id'>> = {
     soft: {
       maxVisibleTier: 3,
       divinationMaxTier: 3,
-      goldMinStack: 50,
       scrollMinStack: null,
     },
     strict: {
       maxVisibleTier: 2,
       divinationMaxTier: 2,
-      goldMinStack: 100,
       scrollMinStack: null,
     },
     uber: {
       maxVisibleTier: 2,
       divinationMaxTier: 1,
-      goldMinStack: 200,
       scrollMinStack: null,
     },
   },

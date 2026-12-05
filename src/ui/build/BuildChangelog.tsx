@@ -11,7 +11,9 @@ export default function BuildChangelog({ changelog }: { changelog: BuildChangelo
       storageKey="build-changelog-open"
       summary={
         <span className="text-[10px] text-zinc-600">
-          {newest ? `${newest.date} - ${changelog.length} updates` : 'no updates'}
+          {newest
+            ? `${newest.date} - ${changelog.length} ${changelog.length === 1 ? 'update' : 'updates'}`
+            : 'no updates'}
         </span>
       }
     >

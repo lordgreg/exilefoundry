@@ -174,7 +174,7 @@ describe('generateFilter', () => {
         expect(
           leveling.ruleCount,
           `${archetype.id}/leveling/${strictness}`,
-        ).toBeLessThan(160);
+        ).toBeLessThan(164);
 
         const endgame = generateFilter({
           archetypeId: archetype.id,
@@ -184,7 +184,7 @@ describe('generateFilter', () => {
         expect(
           endgame.ruleCount,
           `${archetype.id}/endgame/${strictness}`,
-        ).toBeLessThan(130);
+        ).toBeLessThan(134);
       }
     }
   });

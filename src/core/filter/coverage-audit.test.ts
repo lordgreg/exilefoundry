@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { ASCENDANCIES } from '../../meta/ascendancies.ts';
 import { FAMILIES } from '../../meta/families.ts';
 import {
@@ -65,6 +65,9 @@ for (const base of baseTypes) {
   list.push(base);
   basesByClass.set(filterClass, list);
 }
+for (const bases of basesByClass.values()) {
+  bases.sort((a, b) => a.name.localeCompare(b.name));
+}
 
 interface Coverage {
   allowed: Map<string, Set<string>>;
@@ -128,18 +131,14 @@ function firstBase(
   className: string,
   exclude: Set<string> = new Set(),
 ): BaseType | undefined {
-  return [...(basesByClass.get(className) ?? [])]
-    .filter((base) => !exclude.has(base.name))
-    .sort((a, b) => a.name.localeCompare(b.name))[0];
+  return (basesByClass.get(className) ?? []).find((base) => !exclude.has(base.name));
 }
 
 function disallowedBase(
   className: string,
   allowed: Set<string> | undefined,
 ): BaseType | undefined {
-  return [...(basesByClass.get(className) ?? [])]
-    .filter((base) => !allowed?.has(base.name))
-    .sort((a, b) => a.name.localeCompare(b.name))[0];
+  return (basesByClass.get(className) ?? []).find((base) => !allowed?.has(base.name));
 }
 
 const BUILD_SELECTIONS: { label: string; selection: BuildSelection }[] = [
@@ -174,11 +173,13 @@ for (const leagueId of LEAGUE_IDS) {
 }
 
 describe('preset coverage audit', () => {
-  it('never shows unused or wrong-base gear at any phase or strictness', () => {
-    const failures: string[] = [];
-    let checks = 0;
+  let totalChecks = 0;
 
-    for (const { label, selection } of BUILD_SELECTIONS) {
+  for (const { label, selection } of BUILD_SELECTIONS) {
+    it(`${label}: never shows unused or wrong-base gear at any phase or strictness`, () => {
+      const failures: string[] = [];
+      let checks = 0;
+
       for (const phase of ['leveling', 'endgame'] as const) {
         for (const strictness of [
           'soft',
@@ -199,7 +200,7 @@ describe('preset coverage audit', () => {
           // whenever whites are on for the preset.
           const normalVisible = normalFloor !== null;
           const normalShown = normalVisible || highlight;
-          const where = `${label} ${phase}/${strictness}`;
+          const where = `${phase}/${strictness}`;
 
           const check = (
             sample: PreviewItem,
@@ -334,10 +335,14 @@ describe('preset coverage audit', () => {
           }
         }
       }
-    }
 
+      totalChecks += checks;
+      expect(failures.slice(0, 40)).toEqual([]);
+    });
+  }
+
+  afterAll(() => {
     expect(BUILD_SELECTIONS.length).toBeGreaterThanOrEqual(64);
-    expect(checks).toBeGreaterThan(10_000);
-    expect(failures.slice(0, 40)).toEqual([]);
+    expect(totalChecks).toBeGreaterThan(10_000);
   });
 });

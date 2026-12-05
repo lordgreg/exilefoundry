@@ -1,0 +1,413 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExileFoundry Asset Registry Schema",
+  "description": "Validates registry JSON structure. Use validateRegistry for semantic checks, including agreement between game/id fields and their containing map keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "assets"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "generatedAt"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Registry version (bumped when the schema changes)"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the registry was last rebuilt"
+        },
+        "sourceTree": {
+          "type": "string",
+          "description": "Identifier of the source data tree / commit"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Game-scoped asset entries",
+      "patternProperties": {
+        "^poe1$": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "PoE 1 asset entries, id -> asset",
+          "patternProperties": {
+            "^[a-zA-Z0-9_.\\-]+$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["game", "id", "name", "representation", "provenance"],
+              "properties": {
+                "game": {
+                  "type": "string",
+                  "enum": ["poe1", "poe2"],
+                  "description": "Game identifier — must be 'poe1' or 'poe2'"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.\\-]+$",
+                  "description": "Stable, game-qualified identifier (must be unique within its game)"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Human-readable name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description / notes"
+                },
+                "representation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind"],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["sprite", "texture", "node-frame", "glyph", "card", "divination-card"],
+                      "description": "The representation kind"
+                    },
+                    "size": {
+                      "type": "array",
+                      "items": { "type": "integer", "minimum": 1 },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Optional size hint (pixels) for sprites/textures"
+                    },
+                    "format": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Optional format (png, webp, etc.)"
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": { "const": "sprite" }
+                        }
+                      },
+                      "then": {
+                        "required": ["format"]
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": { "const": "texture" }
+                        }
+                      },
+                      "then": {
+                        "required": ["format"]
+                      }
+                    }
+                  ]
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Aliases / old names / renamed entities that map to this asset"
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "representation"],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_.\\-]+$",
+                        "description": "Identifier distinguishing this variant from others"
+                      },
+                      "representation": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": ["sprite", "texture", "node-frame", "glyph", "card", "divination-card"],
+                            "description": "The representation kind"
+                          },
+                          "size": {
+                            "type": "array",
+                            "items": { "type": "integer", "minimum": 1 },
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "description": "Optional size hint (pixels) for sprites/textures"
+                          },
+                          "format": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S",
+                            "description": "Optional format (png, webp, etc.)"
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": ["kind"],
+                              "properties": {
+                                "kind": { "const": "sprite" }
+                              }
+                            },
+                            "then": { "required": ["format"] }
+                          },
+                          {
+                            "if": {
+                              "required": ["kind"],
+                              "properties": {
+                                "kind": { "const": "texture" }
+                              }
+                            },
+                            "then": { "required": ["format"] }
+                          }
+                        ]
+                      },
+                      "isDefault": {
+                        "type": "boolean",
+                        "description": "Optional: whether this is the default/primary variant"
+                      }
+                    }
+                  },
+                  "description": "Variants — alternative representations of the same conceptual asset"
+                },
+                "provenance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["source"],
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Source of the asset data (e.g. 'repoe', 'poe.ninja', 'manual', 'synthetic')"
+                    },
+                    "sourceVersion": {
+                      "type": "string",
+                      "description": "Version of the source data (e.g. repoe export version, poe.ninja tier version)"
+                    },
+                    "checksum": {
+                      "type": "string",
+                      "pattern": "^[a-fA-F0-9]{64}$",
+                      "description": "Checksum of the original data (SHA-256 hex string)"
+                    },
+                    "license": {
+                      "type": "string",
+                      "description": "License identifier or SPDX token; 'unset' means no license claimed"
+                    },
+                    "retrievedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Optional date or revision identifier"
+                    }
+                  }
+                },
+                "tags": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Optional tags for categorisation / filtering"
+                }
+              }
+            }
+          }
+        },
+        "^poe2$": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "PoE 2 asset entries, id -> asset",
+          "patternProperties": {
+            "^[a-zA-Z0-9_.\\-]+$": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["game", "id", "name", "representation", "provenance"],
+              "properties": {
+                "game": {
+                  "type": "string",
+                  "enum": ["poe1", "poe2"],
+                  "description": "Game identifier — must be 'poe1' or 'poe2'"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.\\-]+$",
+                  "description": "Stable, game-qualified identifier (must be unique within its game)"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Human-readable name"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description / notes"
+                },
+                "representation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind"],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["sprite", "texture", "node-frame", "glyph", "card", "divination-card"],
+                      "description": "The representation kind"
+                    },
+                    "size": {
+                      "type": "array",
+                      "items": { "type": "integer", "minimum": 1 },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Optional size hint (pixels) for sprites/textures"
+                    },
+                    "format": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Optional format (png, webp, etc.)"
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": { "const": "sprite" }
+                        }
+                      },
+                      "then": {
+                        "required": ["format"]
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": { "const": "texture" }
+                        }
+                      },
+                      "then": {
+                        "required": ["format"]
+                      }
+                    }
+                  ]
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Aliases / old names / renamed entities that map to this asset"
+                },
+                "variants": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "representation"],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_.\\-]+$",
+                        "description": "Identifier distinguishing this variant from others"
+                      },
+                      "representation": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["kind"],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": ["sprite", "texture", "node-frame", "glyph", "card", "divination-card"],
+                            "description": "The representation kind"
+                          },
+                          "size": {
+                            "type": "array",
+                            "items": { "type": "integer", "minimum": 1 },
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "description": "Optional size hint (pixels) for sprites/textures"
+                          },
+                          "format": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S",
+                            "description": "Optional format (png, webp, etc.)"
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": ["kind"],
+                              "properties": {
+                                "kind": { "const": "sprite" }
+                              }
+                            },
+                            "then": { "required": ["format"] }
+                          },
+                          {
+                            "if": {
+                              "required": ["kind"],
+                              "properties": {
+                                "kind": { "const": "texture" }
+                              }
+                            },
+                            "then": { "required": ["format"] }
+                          }
+                        ]
+                      },
+                      "isDefault": {
+                        "type": "boolean",
+                        "description": "Optional: whether this is the default/primary variant"
+                      }
+                    }
+                  },
+                  "description": "Variants — alternative representations of the same conceptual asset"
+                },
+                "provenance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["source"],
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Source of the asset data (e.g. 'repoe', 'poe.ninja', 'manual', 'synthetic')"
+                    },
+                    "sourceVersion": {
+                      "type": "string",
+                      "description": "Version of the source data (e.g. repoe export version, poe.ninja tier version)"
+                    },
+                    "checksum": {
+                      "type": "string",
+                      "pattern": "^[a-fA-F0-9]{64}$",
+                      "description": "Checksum of the original data (SHA-256 hex string)"
+                    },
+                    "license": {
+                      "type": "string",
+                      "description": "License identifier or SPDX token; 'unset' means no license claimed"
+                    },
+                    "retrievedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Optional date or revision identifier"
+                    }
+                  }
+                },
+                "tags": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Optional tags for categorisation / filtering"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

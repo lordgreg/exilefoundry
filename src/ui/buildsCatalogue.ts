@@ -135,8 +135,8 @@ export function catalogueStep(
   band: string,
 ): BuildStepSummary | undefined {
   return (
-    build.gateSteps?.find((step) => step.band === band) ??
-    build.gateSteps?.find((step) => step.id === band)
+    build.measuredSteps?.find((step) => step.band === band) ??
+    build.measuredSteps?.find((step) => step.id === band)
   );
 }
 
@@ -145,7 +145,7 @@ export function catalogueDps(build: BuildIndexEntry): number {
   // The band is what "red maps" means; the id is only a name a seed chose.
   const red = catalogueStep(build, 'maps-red');
   if (red) return red.dps;
-  return build.gateSteps?.reduce((best, step) => Math.max(best, step.dps), 0) ?? 0;
+  return build.measuredSteps?.reduce((best, step) => Math.max(best, step.dps), 0) ?? 0;
 }
 
 function newestKey(build: BuildIndexEntry): string {

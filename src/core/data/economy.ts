@@ -10,6 +10,7 @@ export interface EconomyTiers {
 
 export interface CompiledEconomy {
   league: { id: string; name: string };
+  /** Time this committed snapshot last meaningfully changed, not last API check. */
   fetchedAt: string;
   source: string;
   divineChaos: number;

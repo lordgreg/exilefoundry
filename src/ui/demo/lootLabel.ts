@@ -3,6 +3,9 @@ import { colorToCss } from '../../core/filter/style-utils.ts';
 import type { Style } from '../../core/filter/types.ts';
 import type { ItemRarity } from '../../core/preview/match.ts';
 
+export const LOOT_LABEL_CLASS =
+  'max-w-[min(18rem,70vw)] truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]';
+
 /** Fallback label colour when a rule has no explicit style. */
 export const RARITY_COLOR: Record<ItemRarity, string> = {
   Normal: '#d6d6d6',

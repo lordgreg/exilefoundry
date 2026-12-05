@@ -23,7 +23,7 @@ const CASES: { name: string; state: Poe2PresetSelection }[] = [
     state: {
       mode: 'family',
       familyId: 'crossbow',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     },
   },

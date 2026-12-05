@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "poe2-archetype-contrast-oracle-fixtures",
+  "status": "measurement-fixtures-not-calibration-evidence",
+  "description": "Pinned PoB2 smoke measurements across spell, minion, and attack archetypes to expose metric coverage/behavior for issue #68. Fixtures have different levels, gear, trees, and configs; do not compare numeric performance or derive gate thresholds.",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "records": [
+    {
+      "id": "spark-spell",
+      "archetype": "spell",
+      "fixture": "spell.xml",
+      "sourceFixtureSha256": "19a215d9d04a2187d20e41527ab1e58d613d5771c7bb8da5f5c9d2870f09784a",
+      "measurementXmlSha256": "0a56a51c0210bb437004a0563e47303358ef6f4bec86b94f8e44e352e4bcec42",
+      "adjustments": [],
+      "code": "eJylVO9P2zAQ_c5fcbrP29KyIjapBkHHqkqDIdLt63Q412Lh2Jl96db_HsVJ2sCYhtiXyvfD995z-m56-ru0sOEQjXcKx-9GCOy0L4xbK_y2_Pz2A56eHEyvSe6-rs5rY5vK4ckBwDRFsDH869IXrHB5c3GBoC3FeEUlK8x90Bw4RgR9R4G0cPjCG7Zntfj2zopsZAShsGb53tMY_RgjlGRc7vU9yzz4ulI4RqCo2RWzPcSVd4xgm6EKJ4eYJWb5vbE2AmkxG05BztIMaKp9PWcBU-yzfT4Bn-2vzsjqmNCfFFKOHd1aLhRKqHk3CWA65xK0r13ChQ0FQ04WhcK8onCP4KjkvGK9S3Qixgg_a7JGtgpHCLFB2l27trTl0KPOrb8lO-6wYc1l03jJQgUJZQvhMmbz5ifxnXPZQT0mnb2E9Q1VpphRFOPWeV1VPshQQypDV4fFv9W0I4ZTX62tHTXn8ixocrzksvKv0jjzToK3lotPHCXUWox3z4jd98Gg8aWan0X5f_HPjv3rM0zbv0Tnh6w3RHJPG8V0Xgbm3kdJ-95DFWtwvuCo8GgymRy_mRy__4gggXlg5KNuIzQCjvuzEw6ObJcbmLrJjBqjReGwvVitWEtU2Nk6a9ik08y7lVl3xNrgscN3uacWX7iqFnB1ectB4WTUfleF7LjcpuU0eKS2OUpI2_DcN5ts0L6IKZX1r7gDbdm24cnBNPtjez4AnS_ItA==",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "gameVersion": "0.5.0",
+      "pobVersion": "v0.23.1",
+      "class": "Sorceress",
+      "level": 42,
+      "skill": "Spark",
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Spark",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Rapid Casting I",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Controlled Destruction",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": -50,
+        "dexterity": 7,
+        "ehp": 427.57941694704,
+        "energyShield": 0,
+        "fireResist": -50,
+        "hitDps": 8.625,
+        "intelligence": 15,
+        "life": 582,
+        "lightningResist": -50,
+        "manaCost": 5,
+        "manaRegen": 9.6,
+        "manaSpendRate": 8.2142857142857,
+        "manaUnreserved": 239,
+        "physicalMaxHit": 582,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": []
+    },
+    {
+      "id": "skeletal-sniper-minion",
+      "archetype": "minion",
+      "fixture": "minion.xml",
+      "sourceFixtureSha256": "fc89549f946f39d54ac8a97a63f5168573e2d6a6feb70f1e827b538acb302098",
+      "measurementXmlSha256": "51d6b63185ea73e034390ec2d012869445be219f99c8a7d207890e0a6b41780b",
+      "adjustments": [
+        "Added a hypothetical +50 Intelligence amulet to satisfy the enabled gem; no acquisition claim."
+      ],
+      "code": "eJx1VNtu2zAMffdXEHrdxXbaomtgp0izLgjQtF3crY-DKjOpUFlyJTpb_n6wLMdJhr0IFA9FHl7E7PpPpWCL1kmjc5Z-ThigFqaUepOzH0_fPn1h15Moe-T0-rC-aaRqkdEkAsj8DbYSfy9NiTl7Wt3eMhCKO3fPK8zZsyTxykC8cssFob3DLappQ6azX3PlkAFxu0H62VNIfqUMKi51YcQb0tyaps5ZyoA7gbqcDe7vjUYGqnWas7OExZ5V8SaVcsAFyS36S4HUOmjRHi-QQJaDttf7wNPh6Ywr4Xz0E8DrUPMXhWXOyDa49wSQzbECYRrt44JrHyyllkYHfysuHZbFGyokowsta7QMttxKrmlR5qyDuOohzSssahQDAj0U8r9k8N5wJWmXsyTE9J6aqjL62J97VHzXvu0SmCvzwlUa0jikO6R6qhwKc4D8L7ENVi2VJRIvOfF4QVi5eN4e3tkcq9OEj0sb77vUPQitjPte-sZ3N-dlHyHMQCsfj0Cr6du_4lbSbgz3D6vl9C5acSIl9QYKgTVZjIpaWkljSJMk-t4VeAxJ5Ed5he-tvKhqJYUkN4Y0mluuyYHnMgZvBinsu_bMrZXGQlewzJfilNVoYLWczhez6I7X0sG0ahRS9OEiATKw0IRKyQ1qgcFNFjINqQFJUpizr7jmjSI2yQplyI9Szp6R10ZDykBS152UxUcWXbgBH7V4HEJ0BfdV9uKTRey_nB_T4bvVKECbEl3OLs7Pzy8_nl-eXTEgi3jw5y_C4uiYBFkTWs1V0B38_1aTtH_SEdrd7XqNglzOwgaIWzZemhm9lptArLscT8Jed7oNFrpuCHRTvaDN2eiKhaqgxmrnu3owlJ2xI-uXZreWDswX7sY419tn8T5ox7a7TqIs_mfJ_gUvfs5r",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "gameVersion": "0.5.0",
+      "pobVersion": "v0.23.1",
+      "class": "Witch",
+      "level": 30,
+      "skill": "Skeletal Sniper Minion",
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 41,
+          "name": "Skeletal Sniper",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Skeletal Warrior",
+          "slot": "Weapon 1",
+          "str": 0
+        }
+      ],
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": -50,
+        "dexterity": 7,
+        "ehp": 319.91962668868,
+        "energyShield": 0,
+        "fireResist": -50,
+        "hitDps": 0,
+        "intelligence": 65,
+        "life": 431,
+        "lightningResist": -50,
+        "manaCost": 0,
+        "manaRegen": 11.8,
+        "manaSpendRate": 0,
+        "manaUnreserved": 294,
+        "minionHitDps": 16.851809771141,
+        "physicalMaxHit": 431,
+        "speed": 0,
+        "spirit": 200,
+        "strength": 7,
+        "unreservedSpirit": 165
+      },
+      "errors": []
+    },
+    {
+      "id": "lightning-arrow-attack",
+      "archetype": "attack",
+      "fixture": "attack.xml",
+      "sourceFixtureSha256": "c2e8a5eb43dae2d8b76c836d4ad95e8448a0c1858a3b957076f9b50a228d547b",
+      "measurementXmlSha256": "e54e1e4d69e8a1a0dfb000a576fec12c22d6ce0440612738bfe556c172bbe69f",
+      "adjustments": [
+        "Added a hypothetical +50 Dexterity amulet to satisfy the enabled gem; no acquisition claim."
+      ],
+      "code": "eJxlVNtu2zAMffdXEAL2tIudtAGywk6Rpl0QoO26uNseB0VmHKGylEp02vz9IFm59sXgTTzkIen8-r1RsEHrpNEF633LGKAWppK6Ltjv5x9fh-x6lORPnFY_lzetVN7THyUAedBgI_HtwVRYsOf53R0Dobhzj7zBgs25rtEyECtuuSC097hBNW7JdA-WXDlkQNzWSH92NWT_egwaLnVpxAvS1Jp2XbAeA-4E6mpyyP9oNDJQPmnBLgYsDWWVL1IpB1yQ3GBQSiSfwHt3_hIJZHWw7uwBeHx4OuFKuIB-5gg21HyhsCoY2Rb3mQDyKTYgTKsDLmy4lVzTrCrYvaxXpKWux9aaNwaaN1iuURx5ILpiX0MGry1XkrYFyxg4D_4x05PiW091V9FUmQVXvVgX1Nj4Fw9IvOLE0xlh49Kp_4Reptic13XaWbonqXsQmUx3VAbeO80FOSDEEXj5dALesmN_zq2k7RU8jKezSVJuNa2QpIByZSwtzFvyq2v-CrIkrM8cX69gkMyatZJCkvOOQfYJpBYWucMKnlZbJwVXcMsbXmMe-j2H7p9D3_O1dDBuWoWUfB5kQAZu8Z3QB8UceewlFg8kSWHBbnHJW0VslJfKUJhpwf4iXxsNPQaSOv57LD2J6LAO_r73pxGiozTwGMRni7jb6bAvh31eowBtKnQFG2SXg-9fehfD_pABWcSjqxrE2-ygoqwJreYq2o4uzFsyv_WO0G7vlksU5AoWbyz15QRpYvRS1rGyTjkd9t52fm8zvW4JdNss0Bbs4pJFWlBjsw2jPtq7LtiRDf-l7vCPwmfuxji3i8_TPWhXbaeOkjz98B_7D3bHlVA=",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "gameVersion": "0.5.0",
+      "pobVersion": "v0.23.1",
+      "class": "Ranger",
+      "level": 35,
+      "skill": "Lightning Arrow",
+      "allocatedNodeIds": [
+        13828,
+        50459
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "gemRequirements": [
+        {
+          "dex": 48,
+          "int": 0,
+          "name": "Lightning Arrow",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": -50,
+        "dexterity": 65,
+        "ehp": 370.83501445112,
+        "energyShield": 0,
+        "fireResist": -50,
+        "hitDps": 22.00078125,
+        "intelligence": 7,
+        "life": 494,
+        "lightningResist": -50,
+        "manaCost": 14,
+        "manaRegen": 7.7,
+        "manaSpendRate": 15.75,
+        "manaUnreserved": 193,
+        "physicalMaxHit": 494,
+        "speed": 1.125,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "These are harness fixtures, not complete realistic candidate builds.",
+    "Levels, trees, equipment and configuration differ, so measurements are not like-for-like.",
+    "Attribute jewelry was added to the minion/attack fixture variants to satisfy pinned enabled-gem requirements; acquisition is not claimed.",
+    "Not pass/fail gates or must-pass/must-fail calibration evidence.",
+    "A fuller cross-archetype evidence set is still needed for #68."
+  ]
+}

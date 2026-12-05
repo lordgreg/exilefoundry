@@ -18,7 +18,14 @@ import {
   type ChipId,
   unionChipBases,
 } from '../../core/rules/chips.ts';
-import CollapseChevron from '../CollapseChevron.tsx';
+import AdvancedRulesShell from './AdvancedRulesShell.tsx';
+import AdvancedRuleRowActions from './AdvancedRuleRowActions.tsx';
+import {
+  RuleActionSelect,
+  RuleEditorActions,
+  RuleEditorCard,
+  RuleEditorField,
+} from './RuleEditorPrimitives.tsx';
 import { usePersistedOpen } from '../usePersistedOpen.ts';
 const SECTION_LABELS: Record<RuleSection, string> = {
   gear: 'Build gear',
@@ -521,6 +528,7 @@ export default function AdvancedRules({
   focusIndex,
   prefill,
   onChange,
+  resetKey,
 }: {
   baseRules: Rule[];
   customRules: Rule[];
@@ -528,6 +536,7 @@ export default function AdvancedRules({
   focusIndex?: number;
   prefill?: RulePrefill;
   onChange: (rules: Rule[]) => void;
+  resetKey?: number;
 }) {
   const [draft, setDraft] = useState<Draft>(() => ({
     ...EMPTY_DRAFT,
@@ -537,6 +546,7 @@ export default function AdvancedRules({
     ...(prefill?.ilvlMin ? { ilvlMin: prefill.ilvlMin } : {}),
   }));
   const [open, setOpen] = usePersistedOpen('advanced-rules-open');
+  const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [testText, setTestText] = useState('');
@@ -551,6 +561,13 @@ export default function AdvancedRules({
   );
   const editorRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLDetailsElement | null>>({});
+
+  useEffect(() => {
+    if (previousResetKey.current !== resetKey) {
+      previousResetKey.current = resetKey;
+      setOpen(false);
+    }
+  }, [resetKey, setOpen]);
 
   const scratch = baseRules.some((rule) => rule.id === 'scratch-base');
   const locked = groupRules(
@@ -797,25 +814,17 @@ export default function AdvancedRules({
   };
 
   return (
-    <details
+    <AdvancedRulesShell
       open={open}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-      className="min-w-0 rounded-xl border border-ink-700 bg-ink-800/40 p-4 sm:p-5"
-    >
-      <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span className="flex items-center gap-2 text-sm font-medium text-white">
-          <CollapseChevron open={open} />
-          Advanced rules
-        </span>
-        <span className="text-xs text-zinc-500">
-          {lockedCount} locked preset {lockedCount === 1 ? 'rule' : 'rules'},{' '}
-          {customRules.length} My {customRules.length === 1 ? 'rule' : 'rules'}
-        </span>
-      </summary>
-      <p className="mt-2 text-xs text-zinc-500">
+      onToggle={setOpen}
+      counts={`${lockedCount} locked preset ${lockedCount === 1 ? 'rule' : 'rules'}, ${customRules.length} My ${customRules.length === 1 ? 'rule' : 'rules'}`}
+      description={
+        <>
         The preset is locked. My rules are evaluated first, so a copied preset
         rule overrides it until you remove the copy.
-      </p>
+        </>
+      }
+    >
 
       {message && (
         <p className="mt-3 rounded-lg border border-ink-600 bg-ink-900/60 px-3 py-2 text-xs text-zinc-300">
@@ -839,29 +848,15 @@ export default function AdvancedRules({
             </h3>
           </div>
 
-          <div
-            ref={editorRef}
-            className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 p-3"
-          >
+          <RuleEditorCard ref={editorRef} className="mt-2">
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="text-[10px] uppercase tracking-wide text-zinc-500">
-                Action
-                <select
-                  value={draft.action}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      action: event.target.value as 'Show' | 'Hide',
-                    })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-                >
-                  <option value="Show">Show</option>
-                  <option value="Hide">Hide</option>
-                </select>
-              </label>
-              <label className="text-[10px] uppercase tracking-wide text-zinc-500">
-                Rarity
+              <RuleEditorField label="Action">
+                <RuleActionSelect
+                  action={draft.action}
+                  onChange={(action) => setDraft({ ...draft, action })}
+                />
+              </RuleEditorField>
+              <RuleEditorField label="Rarity">
                 <select
                   value={draft.rarity}
                   onChange={(event) =>
@@ -878,7 +873,7 @@ export default function AdvancedRules({
                     </option>
                   ))}
                 </select>
-              </label>
+              </RuleEditorField>
             </div>
             <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
               Item classes
@@ -1074,14 +1069,14 @@ export default function AdvancedRules({
               />
               Continue to later rules
             </label>
-            <button
-              type="button"
-              onClick={addDraft}
-              className="mt-3 rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300"
-            >
-              Add to My rules
-            </button>
-          </div>
+            <div className="mt-3">
+              <RuleEditorActions
+                saveLabel="Add to My rules"
+                saveType="button"
+                onSave={addDraft}
+              />
+            </div>
+          </RuleEditorCard>
 
           <div className="mt-3">
             <p className="text-[10px] uppercase tracking-wide text-zinc-600">
@@ -1159,18 +1154,12 @@ export default function AdvancedRules({
                   <span className="w-7 text-[10px] text-zinc-600">
                     #{index + 1}
                   </span>
-                  <select
-                    value={rule.action}
-                    onChange={(event) =>
-                      updateRule(index, {
-                        action: event.target.value as 'Show' | 'Hide',
-                      })
-                    }
+                  <RuleActionSelect
+                    action={rule.action}
+                    ariaLabel={`Rule ${index + 1} action`}
+                    onChange={(action) => updateRule(index, { action })}
                     className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[11px] text-zinc-200"
-                  >
-                    <option value="Show">Show</option>
-                    <option value="Hide">Hide</option>
-                  </select>
+                  />
                   <label className="flex items-center gap-1 text-[10px] text-zinc-500">
                     <input
                       type="checkbox"
@@ -1192,34 +1181,13 @@ export default function AdvancedRules({
                     placeholder="comment"
                     className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-0.5 text-[11px] text-zinc-200"
                   />
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => move(index, -1)}
-                  >
-                    up
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => move(index, 1)}
-                  >
-                    down
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-zinc-500 hover:text-white"
-                    onClick={() => duplicate(index)}
-                  >
-                    copy
-                  </button>
-                  <button
-                    type="button"
-                    className="px-1 text-xs text-red-300"
-                    onClick={() => remove(index)}
-                  >
-                    del
-                  </button>
+                  <AdvancedRuleRowActions
+                    index={index}
+                    count={customRules.length}
+                    onMove={move}
+                    onDuplicate={duplicate}
+                    onDelete={remove}
+                  />
                 </div>
                 <p className="mt-1 pl-7 text-[11px] text-zinc-600">
                   {ruleSummary(rule)}
@@ -1400,6 +1368,6 @@ export default function AdvancedRules({
           )}
         </div>
       </div>
-    </details>
+    </AdvancedRulesShell>
   );
 }

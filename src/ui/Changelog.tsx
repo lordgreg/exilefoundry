@@ -6,6 +6,7 @@ import {
 } from '../changelog.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
+import { PageHeading } from './PageHeading.tsx';
 
 export default function Changelog() {
   return (
@@ -13,16 +14,11 @@ export default function Changelog() {
       <SiteHeader active="changelog" />
       <div className="mx-auto flex max-w-3xl flex-col px-5 py-8 sm:px-8 sm:py-12">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-          Path of Exile 1
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          Changelog
-        </h1>
-        <p className="mt-2 max-w-xl text-sm text-zinc-400">
-          Releases and the commits behind them. Every filter records the version
-          that generated it.
-        </p>
+        <PageHeading
+          eyebrow="Path of Exile 1"
+          title="Changelog"
+          description="Releases and the commits behind them. Every filter records the version that generated it."
+        />
       </header>
 
       <main className="mt-8 space-y-4">

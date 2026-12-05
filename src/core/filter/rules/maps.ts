@@ -87,6 +87,50 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
     style: MAP_T16_RARE_STYLE,
   });
 
+  if (phase === 'leveling') {
+    const levelingStyle = (style: Style): Style => ({
+      ...style,
+      fontSize: 45,
+      alertSound: 2,
+      alertVolume: 180,
+    });
+
+    rules.push(
+      {
+        action: 'Show',
+        comment: 'Maps - tier 1-5',
+        classNames: ['Maps'],
+        mapTier: { min: 1, max: 5 },
+        styleKind: 'map-white',
+        style: levelingStyle(SLOT_STYLES.mapWhite),
+      },
+      {
+        action: 'Show',
+        comment: 'Maps - tier 6-10',
+        classNames: ['Maps'],
+        mapTier: { min: 6, max: 10 },
+        styleKind: 'map-yellow',
+        style: levelingStyle(SLOT_STYLES.mapYellow),
+      },
+      {
+        action: 'Show',
+        comment: 'Maps - tier 11-14',
+        classNames: ['Maps'],
+        mapTier: { min: 11, max: 14 },
+        styleKind: 'map-red',
+        style: levelingStyle(SLOT_STYLES.mapRed),
+      },
+      {
+        action: 'Show',
+        comment: 'Maps - tier 15+',
+        classNames: ['Maps'],
+        mapTier: { min: 15 },
+        styleKind: 'map-red',
+        style: levelingStyle(SLOT_STYLES.mapRed),
+      },
+    );
+  }
+
   if (phase === 'endgame' && preset.maps.minTier !== null) {
     const minTier = preset.maps.minTier;
     const cutoff = preset.maps.cutoffAreaLevel;

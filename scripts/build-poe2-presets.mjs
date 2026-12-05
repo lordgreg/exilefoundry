@@ -17,7 +17,8 @@ const REVIEW = resolve(ROOT, 'docs/poe2/registry-review.json');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/presets.json');
 
 const REQUIRED_PHASES = [
-  { id: 'leveling', name: 'Leveling' },
+  { id: 'campaign', name: 'Campaign' },
+  { id: 'maps', name: 'Maps' },
   { id: 'endgame', name: 'Endgame' },
 ];
 const REQUIRED_STRICTNESS = [

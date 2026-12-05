@@ -27,9 +27,12 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parse, stringify } from 'yaml';
+import { supportedSkillNames } from './meta-skill-catalog.mjs';
+import { snapshotProvenance, updateSnapshotSkill } from './meta-snapshot-entry.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const CATALOG = new URL('src/meta/skill-names.json', ROOT);
+const EXTRA_CATALOG = new URL('src/meta/skill-names-extra.json', ROOT);
 const LEAGUES = new URL('src/presets/leagues/', ROOT);
 const LEAGUE_INDEX = new URL('src/presets/leagues/index.yaml', ROOT);
 const BUILD = new URL('scripts/build-presets.mjs', ROOT);
@@ -83,13 +86,6 @@ function list(name) {
     .map((entry) => entry.trim())
     .filter(Boolean);
 }
-function slug(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
 if (flag('help') || args.length === 0) {
   console.log(
     'Usage: npm run meta:add -- --league <id> --skill "<gem>" --family <id> --classes A,B --ascendancies x,y [--shares deadeye:55,pathfinder:30] [--share N] [--weapon Class] [--two-handed] [--no-leveling]',
@@ -98,9 +94,13 @@ if (flag('help') || args.length === 0) {
 }
 
 const catalog = JSON.parse(await readFile(fileURLToPath(CATALOG), 'utf8'));
+const extraCatalog = JSON.parse(
+  await readFile(fileURLToPath(EXTRA_CATALOG), 'utf8'),
+);
+const supportedSkills = supportedSkillNames(catalog, extraCatalog);
 
 if (flag('list-skills')) {
-  console.log(catalog.skills.map((skill) => skill.name).join('\n'));
+  console.log([...supportedSkills].sort((a, b) => a.localeCompare(b)).join('\n'));
   process.exit(0);
 }
 
@@ -135,7 +135,7 @@ for (const ascendancy of topAscendancies) {
     errors.push(`ascendancy "${ascendancy}" belongs to ${ASCENDANCY_CLASS[ascendancy]}, not in --classes`);
   }
 }
-if (skillName && !catalog.skills.some((skill) => skill.name === skillName)) {
+if (skillName && !supportedSkills.has(skillName)) {
   errors.push(`"${skillName}" is not a released active skill gem`);
 }
 if (share !== undefined && !Number.isFinite(Number(share))) {
@@ -173,41 +173,21 @@ const existing = snapshot.skills.find((skill) => skill.name === skillName);
 // Only the fields given on the command line change; everything else the entry
 // already carries is kept, so an edit cannot silently drop a note, a share or
 // a loadout override.
-const entry = {
-  id: slug(skillName),
+const capturedAt = new Date().toISOString();
+const entry = updateSnapshotSkill({
+  existing,
   name: skillName,
   family,
   classes,
   topAscendancies,
-  ...(sharePairs.length > 0
-    ? { ascendancyShares: Object.fromEntries(sharePairs) }
-    : existing?.ascendancyShares
-      ? { ascendancyShares: existing.ascendancyShares }
-      : {}),
-  ...(share !== undefined
-    ? { playShare: Number(share) }
-    : existing?.playShare !== undefined
-      ? { playShare: existing.playShare }
-      : {}),
-  leveling: flag('no-leveling')
-    ? false
-    : existing?.leveling !== undefined
-      ? existing.leveling
-      : true,
-  ...(weapon
-    ? { weapon: { itemClasses: [weapon] } }
-    : existing?.weapon
-      ? { weapon: existing.weapon }
-      : {}),
-  ...(flag('two-handed')
-    ? { offhand: null }
-    : offhand
-      ? { offhand: { itemClasses: [offhand] } }
-      : existing?.offhand !== undefined
-        ? { offhand: existing.offhand }
-        : {}),
-  ...(existing?.note ? { note: existing.note } : {}),
-};
+  sharePairs,
+  share,
+  leveling: flag('no-leveling') ? false : (existing?.leveling ?? true),
+  weapon,
+  offhand: flag('two-handed') ? null : offhand,
+  capturedAt,
+  source: snapshot.source,
+});
 
 const existingIndex = snapshot.skills.findIndex(
   (skill) => skill.name === skillName,
@@ -216,10 +196,22 @@ if (existingIndex >= 0) snapshot.skills[existingIndex] = entry;
 else snapshot.skills.push(entry);
 
 snapshot.skills.sort(
-  (a, b) =>
-    (b.playShare ?? 0) - (a.playShare ?? 0) || a.name.localeCompare(b.name),
+  (a, b) => {
+    const aRank = a.playShare !== undefined ? 0 : a.seedWeight !== undefined ? 1 : 2;
+    const bRank = b.playShare !== undefined ? 0 : b.seedWeight !== undefined ? 1 : 2;
+    return (
+      aRank - bRank ||
+      (aRank === 0
+        ? (b.playShare ?? 0) - (a.playShare ?? 0)
+        : aRank === 1
+          ? (b.seedWeight ?? 0) - (a.seedWeight ?? 0)
+          : 0) ||
+      a.name.localeCompare(b.name)
+    );
+  },
 );
-snapshot.capturedAt = new Date().toISOString();
+snapshot.capturedAt = capturedAt;
+snapshot.provenance = snapshotProvenance(snapshot.skills);
 indexEntry.capturedAt = snapshot.capturedAt;
 
 await writeFile(fileURLToPath(leagueFile), stringify(snapshot));

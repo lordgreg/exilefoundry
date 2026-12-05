@@ -86,11 +86,11 @@ describe('labyrinth treasure keys', () => {
 });
 
 describe('signature currency alerts', () => {
-  it('voices only Divine and Mirror, and gives Exalted and Chaos free ids', () => {
+  it('uses numeric Divine alert and preserves Mirror voice plus other ids', () => {
     const expected = {
       'Chaos Orb': 8,
       'Exalted Orb': 7,
-      'Divine Orb': 'ShDivine',
+      'Divine Orb': 6,
       'Mirror of Kalandra': 'ShMirror',
     };
 

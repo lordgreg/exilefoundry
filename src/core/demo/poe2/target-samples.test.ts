@@ -4,6 +4,7 @@ import { poe2CandidateHeader } from '../../filter/poe2/starter.ts';
 import { preparePoe2StarterFilter } from '../../filter/poe2/starter.ts';
 import { matchPoe2StarterCandidate } from '../../filter/poe2/candidate.ts';
 import { buildPoe2Preset } from '../../filter/poe2/presets.ts';
+import { themeColors } from '../../filter/themes.ts';
 
 /**
  * Actual owner clipboard blocks from Steam/Proton, target build `26744644`,
@@ -55,11 +56,11 @@ Can be used in a Map Device, allowing you to enter a Map. Waystones can only be 
 const campaign = buildPoe2Preset({
   mode: 'family',
   familyId: 'crossbow',
-  phase: 'leveling',
+  phase: 'campaign',
   strictness: 'soft',
 });
 const prepared = preparePoe2StarterFilter(
-  { mode: 'family', familyId: 'crossbow', phase: 'leveling', strictness: 'soft' },
+  { mode: 'family', familyId: 'crossbow', phase: 'campaign', strictness: 'soft' },
   [],
   poe2CandidateHeader('test', 'test'),
 );
@@ -116,9 +117,19 @@ describe('actual target clipboard samples', () => {
       ),
     );
     expect(currency.match?.action).toBe('Show');
-    expect(campaign.rules[currency.match!.ruleIndex]!.styles).toContainEqual({
+    const currencyStyles = campaign.rules[currency.match!.ruleIndex]!.styles;
+    const expectedCurrencyColors = themeColors('rarity', 'valuable-currency');
+    expect(currencyStyles).toContainEqual({
+      action: 'SetTextColor',
+      values: expectedCurrencyColors.textColor,
+    });
+    expect(currencyStyles).toContainEqual({
       action: 'SetBorderColor',
-      values: [0, 240, 190, 255],
+      values: expectedCurrencyColors.borderColor,
+    });
+    expect(currencyStyles).toContainEqual({
+      action: 'SetBackgroundColor',
+      values: expectedCurrencyColors.backgroundColor,
     });
 
     expect(

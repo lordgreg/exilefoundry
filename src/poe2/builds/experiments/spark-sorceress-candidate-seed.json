@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "id": "spark-sorceress-candidate",
+  "name": "Spark Sorceress (Uncalibrated Candidate)",
+  "class": "Sorceress",
+  "ascendancy": null,
+  "spirit": {
+    "enabled": false
+  },
+  "charms": [],
+  "weaponSets": [
+    {
+      "set": 1,
+      "mainHand": "Scenario wand; see checkpoint equipment assumptions",
+      "offHand": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Spark",
+      "supports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "weaponSet": 1
+    }
+  ],
+  "equipment": [
+    {
+      "slot": "amulet",
+      "item": "Lapis Amulet (+50 Intelligence)",
+      "notes": "Scenario assumption retained; availability not asserted."
+    },
+    {
+      "slot": "weaponSet1MainHand",
+      "item": "Campaign Siphoning Wand (+1 Spell Skills, 15% increased Mana Regeneration Rate); endgame Frigid Wand (+3 Spell Skills, 45% increased Mana Regeneration Rate)",
+      "notes": "The mana-regeneration suffix is supported on wands in pinned PoB2 item data. Rolled values are scenario assumptions; availability is not claimed."
+    },
+    {
+      "slot": "bodyArmour",
+      "item": "Hexer Mantle (campaign: Hexer’s Robe, 80 life, all three elemental resistances at campaign values; endgame: Vast Mantle (Silk Robe), 195 life, all three elemental resistances at endgame tiers (31–35% per resistance affix))",
+      "notes": "Measured hypothetical rare scenario; exact rolls and availability/acquisition are not asserted."
+    },
+    {
+      "slot": "helmet",
+      "item": "Gloom Visage (campaign: Wicker Tiara, 80 life, all three elemental resistances at campaign values; endgame: Gloom Casque, 140 life, all three elemental resistances at endgame tiers (31–35% per resistance affix))",
+      "notes": "Measured hypothetical rare scenario; exact rolls and availability/acquisition are not asserted."
+    },
+    {
+      "slot": "gloves",
+      "item": "Dusk Grasp (campaign: Satin Gloves, 80 life, all three elemental resistances at campaign values; endgame: Dusk Grasp, 140 life, all three elemental resistances at endgame tiers (31–35% per resistance affix))",
+      "notes": "Measured hypothetical rare scenario; exact rolls and availability/acquisition are not asserted."
+    },
+    {
+      "slot": "boots",
+      "item": "Ash Tread (campaign: Silk Slippers, 80 life, all three elemental resistances at campaign values; endgame: Ash Tread, 140 life, all three elemental resistances at endgame tiers (31–35% per resistance affix))",
+      "notes": "Measured hypothetical rare scenario; exact rolls and availability/acquisition are not asserted."
+    },
+    {
+      "slot": "belt",
+      "item": "Hale Cord (campaign: Linen Belt, 80 life, all three elemental resistances at campaign values; endgame: Vast Cord, 165 life, all three elemental resistances at endgame tiers (31–35% per resistance affix))",
+      "notes": "Measured hypothetical rare scenario; exact rolls and availability/acquisition are not asserted."
+    }
+  ],
+  "requirements": {
+    "attributes": [
+      {
+        "attribute": "intelligence",
+        "amount": 65,
+        "appliesTo": "Spark level 10 (campaign checkpoint)"
+      },
+      {
+        "attribute": "intelligence",
+        "amount": 157,
+        "appliesTo": "Spark level 20 (endgame checkpoint)"
+      }
+    ],
+    "resources": []
+  },
+  "progression": [
+    {
+      "id": "campaign-level-42",
+      "order": 1,
+      "kind": "campaign",
+      "trigger": "Level 42 scenario",
+      "description": "Spark level 10 campaign with life/resistance rare gear, tree life investment near Sorceress start, and mana-regeneration wand suffix. Point budget remains unknown.",
+      "expectedNodeIds": [
+        1755,
+        1826,
+        2254,
+        3165,
+        4203,
+        4739,
+        6686,
+        7793,
+        8415,
+        9485,
+        13769,
+        18845,
+        22314,
+        23710,
+        29502,
+        29695,
+        30346,
+        32699,
+        33141,
+        39037,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        51184,
+        54447,
+        55807,
+        56216,
+        59822,
+        60685
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Uncalibrated scenario; item modifiers and passive effects are pinned-data-supported, but availability, acquisition, point-budget legality, and actual flask uptime are not claimed.",
+      "pobCode": "eJy9Vttu2zgQfddXDAgU-xB1rftlYaVw3NQ1kHQLK9s-Lhhp7BChSC1JZeu_X4iSL7HTou1i90Ug5wznnBnxMtM3XxoOT6g0k6Ig_q8eARSVrJnYFOSPu3evM_Lm0pl-pObh9_VVx3iPBJcOwNTO4Inh37eyxoLcra6vCVScav2BNliQUqoKFWpNoHqgilYG1Q0-IZ91Rg5r1pRrJGCo2qD5tJPh_ekTaCgTpawe0SyU7NqC-ASorlDU8wPFBymQAO-DFiQKyMQqKx8Z5xpoZdgT2kmJpg_Qozu8RAOsPlh3dks8OyydU15py34CWBsKes-xLohRHe4jAUwX2EAlO2F54YkqRoVZ1gUpW6oeCQjaYNlitTeMSfgegb86ypnZFsQjoHuq_bqPnG5R7WgXXN5T7o_ksMGmd7xFQ2tq6GRpsNGTRf-xghfYjFzPVU--R_aKtqyeU22Y2JRd20pljpOwMIw4LA_pfC2bIcRx1J_ObQi1wGamKirwDptW_lSOcymMkpxj_Ra1UV1lmBQvJHvwgyPH7835RZZ_n_yLYb9ahumwJcYDMdmdCHt8hpm2Y0s1nqR-vDtIFrDnJyKXK6qY2f4Gt7PFcu6UrH2Qot8Gn6monQsfjAR77kGugXIOZYv917I4fvwKmKgUUo013FJBYYUbFKhonwGsqMHvcprauhwp80-V3dCWaZg1HUfjXMReL2wpDHLONiiq8wjxIcJqtrp23uMXVD294ThMftGwkvfoXGQ2WkO_sKZr4Iat0bkIole98R1TCCvUTBsqqoN9Lnn9kv2GbR6MLeABPJOWnEhbcCkb-MQ03aDzmVWPqOCOUUW_Ke0lqh_VfSYtPZH2ttOPsFBUt05JDROw4PIJ9TeF_Uhtvib4TFh2ImymH-BOIa2dkvFHKDlrW1TfFvaf_Mz8dJ9RjjCXqnZumEABV8jN__ofD48jGGY4FuQtrmnHDbmcllwaexkW5DPSVgrwCTAz3FERmTzzGA7bAfdP8CtZb2GmGtmpg1N84vQeeXMcJDnBh_10wNMzEmmO4OwURn4UPO_RyViEcTTchXcKcddU2Hfg0FC0WIGQNfaNQhrHrp8FiRsEceSGfhK7UeCFbpSGuZskWeKmaR66WeTHbh5lseuHaZK7fpZFsRsEoR-5QZj6nhvksRe4QZ7ksRt6YZS4YZDkuRuGfuS7Ye6FqRv5uY2fhokbhfYbZanfk3mpG_t-FrlxFEWpG8dZb0kCP3HjPAsCN_GSLCZgFOJR6xWPPdxQyHEsDCpB-Wg7asN6i9e3Rtqg2l6v11gZXZCxEZv0JbOjuRRrthmrN0ye92R72-7qni5F2xkQXXOPqiCvQ4-M_0vtt-xHFJSb7dGz9nxRtF-DAputfYTOnLVRttu9kn2neuS-1NY02T2Se4lDbsP00plOzrrjfwDoeZpg"
+    },
+    {
+      "id": "endgame-level-90",
+      "order": 2,
+      "kind": "endgame",
+      "trigger": "Level 90 scenario",
+      "description": "Spark level 20 endgame with life/resistance rare gear, tree life investment including Crimson Power and flask recovery, and mana-regeneration wand suffix. Point budget remains unknown.",
+      "expectedNodeIds": [
+        1583,
+        1755,
+        1826,
+        2254,
+        2732,
+        3165,
+        3823,
+        4203,
+        4739,
+        5563,
+        6686,
+        7793,
+        8415,
+        9485,
+        11672,
+        12183,
+        12795,
+        13769,
+        16433,
+        16790,
+        18845,
+        22314,
+        22691,
+        22821,
+        23710,
+        29502,
+        29695,
+        30346,
+        31223,
+        32699,
+        33141,
+        36302,
+        39037,
+        41736,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        50192,
+        50459,
+        51184,
+        54447,
+        55807,
+        56162,
+        56216,
+        57110,
+        59603,
+        59636,
+        59822,
+        60685,
+        61027,
+        62159,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Uncalibrated scenario; item modifiers and passive effects are pinned-data-supported, but availability, acquisition, point-budget legality, and actual flask uptime are not claimed.",
+      "pobCode": "eJy1V1tv2zYUftevIAj0KewskiIlDXYKx029AElX2Fn7ODDSsUOEIlWKyup_P0i-xnHWtNteCPJ85_Idkkc8Gr77Vhn0CL7Rzo4w_SXGCGzhSm2XI_zH7Ye3GX53Hg0_qXD_--Ki1aZD2HmE0LBfoUcNf924Ekb4dnZ5iVFhVNN8VBWM8Nz5Ajw0DUbFvfKqCOCv4RHMuA1ubbNQpgGMgvJLCJ-3NOI_KUaV0nbuigcIU-_aeoQpRqopwJaTfYiPzgJGpnM6wnmMBz2z-YM2pkGqCPoR-sUcQuegQ7f4HALS5V66lfeBx3vTiTJF00c_AnoZWHVnoBzh4FvYeUJoOIUKFa61fVz0qLxWNlyVIzyvlX_AyKoK5jUUO8EmCRZj9LVVRofVCMcYNV2ond0no1bgt2Gnxt0pQzfB0RKqTvEGgipVUIOrAFUzmHZDT3gK1SbWU9aD19CeqVqXE9UEbZfztq6dD4dJ9DDa4Ohqlw59KZu1i0OvP53b2tUUqrEvlIVbqGr3UzlOnA3eGQPle2iCb4ugnT2R7F4PHSi-NueTUf598ifdvrgNw_WV2BTEYFsRffmsV00_70NtKqmbbwupB_r6SfD5THkdVr-im_H0ahJ98HqpS_RF2TI64yg41Bc9cgukjEHzGrqxDxEl4g3StvCgGijRjbIKzWAJFrzq6KOZCvAqpWG_KQe06DGta1XrBo2r1kCIzkTcEbuyAYzRS7DFcw_s2MNc1fW99oBm2i6js-T7Lvixi1l7t3q9udibz8azy-izakKXfzAQzbV5QDN3B9EZzUXnqlLfdNVW6FovIDrj4k0n_NDzhUY3QdliL584U56SX-vlfbBdDe_BZ7zkEa-pca7qiv9rC9EXXTyAR7daeRWd0XWaJ7mdivWjxJ9xS4-4vW-bBzT1qqmjuQraoqlxj9D8M7Mf2Z2XGD9jlh0xGzf36NaDKtdnOTe6rsF_h9n_cp75qXs2cb6MrrUFiy7AhOiMypev2X99lPvHGQUdDIzwe1io1gR8PpwbF_qP8Qh_AVU7iyhGOqy_kQkePNFY1_sep0d4V4uH9uwUzvY4P8IvXLlCY1-51u-VxJHSb2CqQxLyCF9fyT2ePgviwgGcHcNgDpznHTrYbOJmtv6W33qAbVPUv2P7hqiGAllXQtfoiIwTmgpBaMYkYUwkhKWcEU6lIDxjnCQs5iRJeU6EkJxImUmSpjknWUIFyZNMEEplyghltHPG0lwQylOZEyoTzgmVaR4TmmWJIIxxmhDGZE4JYxmjhPGUxoTlImaE5TIXhMc8kYRTxjjhTOY54ZwmlHDJY0Z4HvOUJDTlkiQ0l4IkrJ_zfkyylHZs45SImOaMiDgRORGUZgkRSZKkRIisQyWVjAjJqCQipTQmIpcx70YuicgzxoiMZSaIpDFLiWRU5EQKnnOMggc4aGDFphNeH-dmbgN4q8xGdtDMdpK4azCbAH51uVhAEZoR3rSzg-7g-tnE2YVebs5wvXja2e5k2zdweGXrNiDbVnfgR_itjPHm1vhd4X0Cq0xYHTQHT43ynQ1YqFb9a_5MuQm-_2e4cF2_f6B-1fSiwbbV2FFc57ZenkfDwbN_jL8BipjwQQ=="
+    }
+  ]
+}

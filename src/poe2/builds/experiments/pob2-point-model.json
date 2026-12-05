@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "sources": [
+    {
+      "path": "src/Modules/Build.lua",
+      "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
+      "permalink": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Modules/Build.lua",
+      "lineRanges": [
+        "80-98",
+        "1001-1075"
+      ]
+    },
+    {
+      "path": "src/Classes/PassiveSpec.lua",
+      "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
+      "permalink": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Classes/PassiveSpec.lua",
+      "lineRanges": ["992-1019"]
+    },
+    {
+      "path": "src/Data/QuestRewards.lua",
+      "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+      "permalink": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/QuestRewards.lua",
+      "lineRanges": ["17", "36", "55", "77", "96", "137", "147", "214", "236", "246", "291", "301"]
+    }
+  ],
+  "questRewards": [
+    { "act": 1, "areaLevel": 10, "points": 2 },
+    { "act": 1, "areaLevel": 12, "points": 2 },
+    { "act": 2, "areaLevel": 25, "points": 2 },
+    { "act": 2, "areaLevel": 28, "points": 2 },
+    { "act": 3, "areaLevel": 34, "points": 2 },
+    { "act": 3, "areaLevel": 44, "points": 2 },
+    { "act": 4, "areaLevel": 51, "points": 2 },
+    { "act": 4, "areaLevel": 51, "points": 2 },
+    { "act": 5, "areaLevel": 64, "points": 2 },
+    { "act": 5, "areaLevel": 61, "points": 2 },
+    { "act": 5, "areaLevel": 62, "points": 2 },
+    { "act": 6, "areaLevel": 62, "points": 2 }
+  ],
+  "constants": {
+    "ordinaryBase": 99,
+    "ascendancyCap": 8,
+    "secondaryAscendancyCap": 8,
+    "levelMax": 100
+  },
+  "interpretation": {
+    "countAllocNodesUsedIncludesWeaponSetNodes": true,
+    "normalPassivesSubtractsMinimumWeaponSetAllocation": true,
+    "questPointsAreWeaponSetPoints": true,
+    "extraWeaponSetPointsUsesPassivePointsToWeaponSetPoints": true,
+    "weaponSetPassivePointsAffectsEstimateCap": false,
+    "ascendancyTrialAwardScheduleKnown": false,
+    "estimateIsLiveLegalityValidation": false
+  }
+}

@@ -1,5 +1,6 @@
 import registry from '../../../docs/poe2/filter-registry.json';
 import evidence from '../../../docs/poe2/registry-review.json';
+import { isPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 
 export interface Poe2Registry {
   classes: readonly string[];
@@ -43,8 +44,8 @@ export function isValidPoe2BaseType(name: string): boolean {
 }
 
 /**
- * Validates a single PoE 2 My Rule. Only Show rules with a single Class or BaseType
- * condition from the reviewed registry are accepted.
+ * Validates a single PoE 2 My Rule. Show accepts one reviewed Class/BaseType;
+ * Hide accepts only the exact, unstyled Waystones candidate probe.
  */
 export interface Poe2RuleValidation {
   ok: boolean;
@@ -57,11 +58,10 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     return { ok: false, message: 'Rule must be a plain object.' };
   }
 
-  // Action must be Show (Hide is not supported in PoE 2 beta)
-  if (rule.action !== 'Show') {
+  if (rule.action !== 'Show' && rule.action !== 'Hide') {
     return {
       ok: false,
-      message: 'Only "Show" action is supported. "Hide" is not available in the PoE 2 beta.',
+      message: 'Action must be Show or Hide.',
     };
   }
 
@@ -98,11 +98,25 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     }
   }
 
+  // The offline starter candidate permits only the exact Hide Waystones
+  // variant present in the reviewed target probe. Do not generalize Hide.
+  if (rule.action === 'Hide') {
+    if (!hasClass || rule.Class !== 'Waystones' || 'appearance' in rule) {
+      return {
+        ok: false,
+        message: 'Offline Hide is limited to Class == "Waystones" with no style; other Hide variants are not verified.',
+      };
+    }
+  }
+
   // No other conditions allowed
-  const allowedKeys = ['action', 'Class', 'BaseType'];
+  const allowedKeys = ['action', 'Class', 'BaseType', 'appearance'];
   const extraKeys = Object.keys(rule).filter((key) => !allowedKeys.includes(key));
   if (extraKeys.length > 0) {
-    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, and BaseType are allowed.` };
+    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, and an exact-probe appearance are allowed.` };
+  }
+  if ('appearance' in rule && !isPoe2CandidateAppearance(rule.appearance)) {
+    return { ok: false, message: 'Appearance is not an exact reviewed PoE 2 probe variant.' };
   }
 
   return { ok: true };

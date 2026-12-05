@@ -7,9 +7,12 @@ import { BUILDS, BUILD_VERSION } from '../meta/builds.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
-import BuildChips from './build/BuildChips.tsx';
-import { MedalBadge, CatalogueRatings } from './RatingPanel.tsx';
-import { RATING_METHODOLOGY_URL } from './ratingView.ts';
+import MedalBadge from './MedalBadge.tsx';
+import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
+import { DirectionIcon, ViewIcon } from './build/CatalogueIcons.tsx';
+import { TOGGLE_OFF, TOGGLE_ON } from './build/catalogueStyles.ts';
+import { PageHeading } from './PageHeading.tsx';
+import { presentableMedal, RATING_METHODOLOGY_URL } from './ratingView.ts';
 import {
   CATALOGUE_SORTS,
   DEFAULT_CATALOGUE_STATE,
@@ -23,8 +26,9 @@ import {
   sortBuilds,
   type CatalogueSort,
   type CatalogueState,
-  type CatalogueView,
 } from './buildsCatalogue.ts';
+import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
+import { pageGame } from './siteHeaderNavigation.ts';
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',
@@ -54,155 +58,41 @@ function step(entry: BuildIndexEntry, id: string): BuildStepSummary | undefined 
   return catalogueStep(entry, id);
 }
 
-/** The generated key art, kept quiet enough that the text stays the subject. */
-function Backdrop({ build }: { build: BuildIndexEntry }) {
-  return (
-    <>
-      <img
-        src={`./builds/${build.id}.webp`}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-[0.22] transition-opacity duration-300 group-hover:opacity-[0.28]"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ink-950/85 via-ink-950/65 to-ink-950/45" />
-    </>
-  );
-}
-
-function DamagePair({ build, compact = false }: { build: BuildIndexEntry; compact?: boolean }) {
+function cardModel(build: BuildIndexEntry): CatalogueCardModel {
   const red = step(build, 'maps-red');
   const pinnacle = step(build, 'pinnacle');
-  if (compact) {
-    return (
-      <p className="text-[11px] text-zinc-500">
-        red maps <span className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>{red ? dps(red.dps) : '—'}</span>
-        <span className="mx-1.5 text-zinc-700">·</span>
-        pinnacle{' '}
-        <span className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {pinnacle ? dps(pinnacle.dps) : '—'}
-        </span>
-      </p>
-    );
-  }
-  return (
-    <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
-      <div>
-        <dt className="text-[10px] uppercase tracking-wide text-zinc-600">red maps</dt>
-        <dd className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {red ? `${dps(red.dps)} DPS` : 'not measured'}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-[10px] uppercase tracking-wide text-zinc-600">pinnacle</dt>
-        <dd className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
-        </dd>
-      </div>
-    </dl>
-  );
+  const medal = presentableMedal(build, build.medal);
+  return {
+    classLine: `${build.class} / ${titleCase(build.ascendancyId)}`,
+    name: build.name,
+    href: `./build.html#build=${build.id}`,
+    subtitle: build.mainSkill,
+    summary: build.summary,
+    chips: build.chips,
+    image: `./builds/${build.id}.webp`,
+    badge: medal ? <MedalBadge medal={medal} small /> : <span aria-hidden="true" className="block h-7 w-7" />,
+    metrics: [
+      {
+        label: 'red maps',
+        value: red ? `${dps(red.dps)} DPS` : 'not measured',
+        compactValue: red ? dps(red.dps) : '—',
+      },
+      {
+        label: 'pinnacle',
+        value: pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured',
+        compactValue: pinnacle ? dps(pinnacle.dps) : '—',
+      },
+    ],
+  };
 }
 
-function BuildCard({ build }: { build: BuildIndexEntry }) {
-  const href = `./build.html#build=${build.id}`;
-  return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900/40 p-4">
-      <Backdrop build={build} />
-      <div className="relative flex flex-1 flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-              {build.class} / {titleCase(build.ascendancyId)}
-            </p>
-            <h2 className="mt-1 text-lg font-semibold leading-tight text-white">
-              <a href={href} className="underline-offset-4 hover:underline">
-                {build.name}
-              </a>
-            </h2>
-            <p className="mt-0.5 text-[11px] text-zinc-500">{build.mainSkill}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {build.medal && <MedalBadge medal={build.medal} small />}
-          </div>
-        </div>
-
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{build.summary}</p>
-
-        {build.chips && <BuildChips chips={build.chips} />}
-
-        <CatalogueRatings entry={build} />
-
-        <DamagePair build={build} />
-      </div>
-    </article>
-  );
+export function BuildCard({ build }: { build: BuildIndexEntry }) {
+  return <CatalogueCard model={cardModel(build)} />;
 }
 
-function BuildRow({ build }: { build: BuildIndexEntry }) {
-  const href = `./build.html#build=${build.id}`;
-  return (
-    <article className="group relative overflow-hidden rounded-lg border border-ink-700 bg-ink-900/40">
-      <Backdrop build={build} />
-      <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">
-          {build.medal && <MedalBadge medal={build.medal} small />}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            {build.class} / {build.mainSkill}
-          </p>
-          <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
-            <a href={href} className="underline-offset-4 hover:underline">
-              {build.name}
-            </a>
-          </h2>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">{build.summary}</p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            {build.chips && <BuildChips chips={build.chips} bare />}
-            <DamagePair build={build} compact />
-          </div>
-          <CatalogueRatings entry={build} compact />
-        </div>
-      </div>
-    </article>
-  );
+export function BuildRow({ build }: { build: BuildIndexEntry }) {
+  return <CatalogueRow model={cardModel(build)} />;
 }
-
-function ViewIcon({ view }: { view: CatalogueView }) {
-  if (view === 'cards') {
-    return (
-      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
-        <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="0.7" fill="currentColor" />
-        <rect x="9" y="1.5" width="5.5" height="5.5" rx="0.7" fill="currentColor" />
-        <rect x="1.5" y="9" width="5.5" height="5.5" rx="0.7" fill="currentColor" />
-        <rect x="9" y="9" width="5.5" height="5.5" rx="0.7" fill="currentColor" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
-      <rect x="1.5" y="2" width="13" height="2.4" rx="0.7" fill="currentColor" />
-      <rect x="1.5" y="6.8" width="13" height="2.4" rx="0.7" fill="currentColor" />
-      <rect x="1.5" y="11.6" width="13" height="2.4" rx="0.7" fill="currentColor" />
-    </svg>
-  );
-}
-
-function DirectionIcon({ direction }: { direction: CatalogueState['direction'] }) {
-  return direction === 'desc' ? (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
-      <path d="M8 2v10M4 8l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
-      <path d="M8 14V4M4 8l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-const TOGGLE_ON = 'border-gold-400/70 bg-gold-400/10 text-gold-200';
-const TOGGLE_OFF = 'border-ink-600 bg-ink-900/60 text-zinc-400 hover:border-ink-500 hover:text-zinc-200';
 
 function FilterRow({
   label,
@@ -240,13 +130,12 @@ function FilterRow({
   );
 }
 
-export default function BuildsPage() {
+function Poe1BuildsPage() {
   // A build that has not passed every checkpoint is not in the catalogue (R10);
   // its own page still shows the named failures.
   const published = BUILDS.filter((build) => build.status === 'verified');
   const stale = BUILDS.filter((build) => build.status === 'stale');
   const hidden = BUILDS.length - published.length;
-  const families = [...new Set(published.map((build) => build.family))].sort();
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
   useEffect(() => {
@@ -289,21 +178,13 @@ export default function BuildsPage() {
       <header>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold text-white">Builds</h1>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              Every build here is measured by Path of Building at seven points, from
-              a level-12 character to pinnacle bosses, and the gear it was
-              measured in is the gear the page shows. No unique is assumed. A
-              build is listed because it passed, not because it is popular —
-              GitHub votes are guide feedback, not a population ranking, so no
-              page claims one.
-            </p>
+            <PageHeading
+              title="Builds"
+              description="Browse verified builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front."
+            />
             <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-              The 1–10 ratings are editorial claims about how a build plays, not gate
-              results. A <span aria-hidden="true">†</span>
-              <span className="sr-only">dagger</span> after a score marks a value that is
-              legacy or provisional; campaign leveling for Acts 1–10 is shown separately
-              and never changes the medal.{' '}
+              The optional endgame medal summarizes editorial ratings; campaign leveling does
+              not affect it.{' '}
               <a
                 href={RATING_METHODOLOGY_URL}
                 target="_blank"
@@ -465,69 +346,6 @@ export default function BuildsPage() {
         </div>
       )}
 
-      {published.length > 0 && (
-        <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-            Breadth
-          </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-            Every ascendancy below has a build that passes its published gates.
-            Nothing is listed because it is popular: GitHub votes are feedback,
-            not a ranking, so breadth is evidence, not a rank.
-          </p>
-          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-            {families.map((family) => (
-              <div key={family}>
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">
-                  {family}
-                </dt>
-                <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                  {published
-                    .filter((build) => build.family === family)
-                    .map((build) => (
-                      <a
-                        key={build.id}
-                        href={`./build.html#build=${build.id}`}
-                        className="text-zinc-300 underline-offset-2 hover:text-white hover:underline"
-                      >
-                        {build.name}
-                      </a>
-                    ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-          What a listed build means
-        </h2>
-        <ul className="mt-2 space-y-1 text-sm leading-relaxed text-zinc-400">
-          <li>
-            The numbers are what the pinned Path of Building engine returned for
-            the gear and gems shown, at the enemy level of that step. The
-            thresholds themselves are calibrated against must-pass and must-fail
-            references before a build is called calibrated.
-          </li>
-          <li>
-            Each build publishes its PoB code; importing it gives you the same
-            character the gate measured, not a hand-written approximation.
-          </li>
-          <li>
-            The filters are generated from the same build, so the loot you are
-            shown and the build you are following cannot drift apart.
-          </li>
-          <li>
-            Editorial ratings answer &ldquo;what is it like to play?&rdquo;, not
-            &ldquo;did it pass?&rdquo;. Status labels describe the evidence behind a
-            score; a 9/10 still carried from an older seed is marked as an unproven
-            high score until it has a rationale, a comparator and a sign-off.
-          </li>
-        </ul>
-      </section>
-
       <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
         builds {BUILD_VERSION} · app {APP_VERSION} · presets and build data are
         committed, so a link keeps meaning the same thing.
@@ -536,4 +354,10 @@ export default function BuildsPage() {
       <SiteFooter />
     </div>
   );
+}
+
+export default function BuildsPage() {
+  return pageGame(window.location.search) === 'poe2'
+    ? <Poe2GuidesPage />
+    : <Poe1BuildsPage />;
 }

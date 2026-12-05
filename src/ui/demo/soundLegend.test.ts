@@ -53,6 +53,15 @@ describe('loot simulator legend', () => {
     expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
   });
 
+  it('documents the leveling map alert without changing endgame silence', () => {
+    for (const id of ['maps-white', 'maps-yellow', 'maps-red']) {
+      const row = rows.find((entry) => entry.id === id);
+      expect(row?.sounds).toContain(2);
+      expect(row?.detail).toContain('while leveling');
+      expect(row?.detail).toContain('silent in endgame');
+    }
+  });
+
   it('describes only icons the generated filters actually use', () => {
     for (const row of rows) {
       if (row.icons.length === 0) continue;

@@ -12,6 +12,11 @@ import { compilePoe2WithPolicy } from './compiler.ts';
 import { matchPoe2WithPolicy } from './match.ts';
 import { isPoe2RegistryName } from './registry.ts';
 import { validatePoe2TextWithPolicy } from './parser.ts';
+import {
+  POE2_CANDIDATE_STYLE_VARIANTS,
+  POE2_PROBED_STYLE_VARIANTS,
+  POE2_THEME_STYLE_VARIANTS,
+} from './appearance.ts';
 
 /**
  * Exact forms from the reviewed probe fixtures in `docs/poe2/filter-probes/`.
@@ -24,17 +29,8 @@ const CONDITION_VARIANTS = new Set([
   'WaystoneTier >= 15',
 ]);
 const STYLE_VARIANTS = new Set([
-  'SetFontSize:42',
-  'SetTextColor:0,240,190,255',
-  'SetBorderColor:0,240,190,255',
-  'SetBorderColor:0,255,0,255',
-  'SetBorderColor:0,0,255,255',
+  ...POE2_CANDIDATE_STYLE_VARIANTS,
   'SetBorderColor:255,0,255,255',
-  'SetBackgroundColor:0,75,30,255',
-  'SetBackgroundColor:0,0,255,255',
-  'PlayAlertSound:3,300',
-  'PlayEffect:Blue',
-  'MinimapIcon:0,Blue,Diamond',
 ]);
 
 function exactVariant(style: Poe2StyleAction): string {
@@ -154,19 +150,18 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
 
 /**
  * Starter-candidate policy: a narrow offline-only policy for Show-only filters
- * with a single reviewed Class/BaseType condition, teal styles (border/text/font-size 42),
+ * with a single reviewed Class/BaseType condition, shared theme styles or probes,
  * and a required unconditional magenta fallback at the end.
  * This is TEST-ONLY and NOT VERIFIED - not enabled in production.
  */
 function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
-  // Teal color observed in probes: 0,240,190,255
-  const TEAL_BORDER = 'SetBorderColor:0,240,190,255';
-  const TEAL_TEXT = 'SetTextColor:0,240,190,255';
-  const FONT_SIZE_42 = 'SetFontSize:42';
   const MAGENTA_FALLBACK = 'SetBorderColor:255,0,255,255';
 
-  const allowedStyles = new Set([TEAL_BORDER, TEAL_TEXT, FONT_SIZE_42, MAGENTA_FALLBACK]);
-  const tealStyles = new Set([TEAL_BORDER, TEAL_TEXT, FONT_SIZE_42]);
+  const allowedStyles = new Set([
+    ...POE2_CANDIDATE_STYLE_VARIANTS,
+    MAGENTA_FALLBACK,
+  ]);
+  const candidateStyles = POE2_CANDIDATE_STYLE_VARIANTS;
   const allowedRegistryNames = new Set([
     ...review.classes.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
     ...review.bases.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
@@ -188,8 +183,10 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       return 'Starter candidate does not allow WaystoneTier conditions';
     },
     authorizeRuleAction(rule: Poe2Rule) {
-      if (rule.action !== 'Show') {
-        return 'Starter candidate only allows Show action';
+      if (rule.action === 'Hide') {
+        return ruleVariant(rule) === 'Hide|Class==Waystones||false'
+          ? null
+          : 'Starter candidate only allows the exact unstyled Hide Class == "Waystones" probe';
       }
       if (rule.continue) {
         return 'Starter candidate does not allow Continue';
@@ -218,8 +215,8 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       }
       // Non-fallback rules: must use only teal styles
       for (const style of rule.styles) {
-        if (!tealStyles.has(exactVariant(style))) {
-          return `Non-fallback rule must use only teal border/text or font size 42; got ${exactVariant(style)}`;
+        if (!candidateStyles.has(exactVariant(style))) {
+        return `Non-fallback rule uses an unsupported candidate style; got ${exactVariant(style)}`;
         }
       }
       return null;
@@ -227,7 +224,7 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
     authorizeStyle(style: Poe2StyleAction) {
       const variant = exactVariant(style);
       if (!allowedStyles.has(variant)) {
-        return `Starter candidate only allows teal border/text, font size 42, and magenta fallback; got ${variant}`;
+        return `Starter candidate only allows shared theme/probed styles, font size 42, and magenta fallback; got ${variant}`;
       }
       return null;
     },
@@ -247,7 +244,7 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
     notices(filter: Poe2Filter) {
       const notices = new Set<string>([
         'OFFLINE STARTER CANDIDATE ONLY. Test-only, not verified, no production or site/runtime enablement.',
-        'These Show-only rules combine reviewed filter names and style arguments. The combinations still need target-client testing.',
+        'Show rules combine reviewed names and styles; Hide is limited to the exact Waystones probe. Candidate interactions still need target-client testing.',
       ]);
       let hasFallback = false;
       for (const rule of filter.rules) {
@@ -258,8 +255,9 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
             notices.add('Unconditional fallback must use the magenta border (255,0,255,255)');
           }
         }
-        if (rule.action !== 'Show') {
-          notices.add('Starter candidate only allows Show rules');
+        if (rule.action === 'Hide' &&
+            ruleVariant(rule) === 'Hide|Class==Waystones||false') {
+          notices.add('Hide Class == "Waystones" is the exact observed probe variant; its effect was not independently match-tested on the target client.');
         }
         if (rule.continue) {
           notices.add('Starter candidate does not allow Continue');
@@ -272,8 +270,10 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
         }
         for (const style of rule.styles) {
           const variant = exactVariant(style);
-          if (tealStyles.has(variant)) {
-            notices.add(`Style ${variant} is a starter-candidate allowed teal variant; other arguments are not enabled.`);
+          if (POE2_PROBED_STYLE_VARIANTS.has(variant)) {
+            notices.add(`Style ${variant} uses an exact probe argument; its rule combination and target behavior remain unverified.`);
+          } else if (POE2_THEME_STYLE_VARIANTS.has(variant)) {
+            notices.add(`Style ${variant} uses the shared PoE 1 theme palette in this local-only candidate; PoE 2 client behavior is unverified.`);
           } else if (variant === MAGENTA_FALLBACK) {
             notices.add('Style SetBorderColor:255,0,255,255 is the required magenta fallback for the unconditional rule.');
           }

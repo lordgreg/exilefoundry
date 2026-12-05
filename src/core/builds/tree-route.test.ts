@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { stepRoute } from './tree-route.ts';
+import { stepRoute, treeAllocationDelta } from './tree-route.ts';
 import type { RouteTreeNode } from './tree-route.ts';
 import type { Build } from './types.ts';
 
@@ -166,6 +166,45 @@ describe('stepRoute', () => {
   });
 });
 
+describe('treeAllocationDelta', () => {
+  it('orders a first allocation from the measured class start', () => {
+    const delta = treeAllocationDelta({
+      nodes: NODES,
+      edges: EDGES,
+      previous: [],
+      current: ALL,
+      start: 0,
+    });
+    expect(delta.allocationOrder).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(delta.refundOrder).toEqual([]);
+  });
+
+  it('refunds leaf-first, then allocates from the retained connected tree', () => {
+    const delta = treeAllocationDelta({
+      nodes: NODES,
+      edges: EDGES,
+      previous: [0, 1, 2, 3],
+      current: [0, 1, 4],
+      start: 0,
+    });
+    expect(delta.retainedNodeIds).toEqual([0, 1]);
+    expect(delta.refundedNodeIds).toEqual([2, 3]);
+    expect(delta.refundOrder).toEqual([3, 2]);
+    expect(delta.addedNodeIds).toEqual([4]);
+    expect(delta.allocationOrder).toEqual([4]);
+  });
+
+  it('rejects allocations with no legal connected ordering', () => {
+    expect(() => treeAllocationDelta({
+      nodes: NODES,
+      edges: EDGES,
+      previous: [0, 1],
+      current: [0, 1, 99],
+      start: 0,
+    })).toThrow(/connected/);
+  });
+});
+
 /**
  * The committed routes are the ones the page draws, so the invariant that
  * matters is the one a review would ask for: every point a step adds belongs to
@@ -173,21 +212,44 @@ describe('stepRoute', () => {
  */
 describe('committed routes', () => {
   const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/builds');
+  const geometry = JSON.parse(readFileSync(
+    resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/tree-geometry.json'),
+    'utf8',
+  )) as { edges: [number, number][] };
+  const adjacent = new Map<number, number[]>();
+  for (const [a, b] of geometry.edges) {
+    adjacent.set(a, [...(adjacent.get(a) ?? []), b]);
+    adjacent.set(b, [...(adjacent.get(b) ?? []), a]);
+  }
+  const isConnected = (ids: ReadonlySet<number>) => {
+    if (ids.size < 2) return true;
+    const first = ids.values().next().value as number;
+    const seen = new Set([first]);
+    const queue = [first];
+    for (let head = 0; head < queue.length; head += 1) {
+      for (const next of adjacent.get(queue[head]!) ?? []) {
+        if (!ids.has(next) || seen.has(next)) continue;
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+    return seen.size === ids.size;
+  };
   const builds = readdirSync(dir)
     .filter((name) => name.endsWith('.json') && name !== 'calibration.json')
     .map((name) => JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Build)
-    .filter((build) => build.tree?.route && build.gates);
+    .filter((build) => build.tree?.route && build.measurements);
 
   it('has a route for every step that adds points', () => {
     expect(builds.length).toBeGreaterThan(20);
     let steps = 0;
     for (const build of builds) {
-      const gateIds = Object.keys(build.gates ?? {});
+      const stepIds = Object.keys(build.measurements ?? {});
       const pointsOf = (stepId: string) =>
-        ((build.gates?.[stepId]?.tree?.nodes ?? []) as { id: number }[]).map((node) => node.id);
-      gateIds.forEach((stepId, index) => {
+        ((build.measurements?.[stepId]?.tree?.nodes ?? []) as { id: number }[]).map((node) => node.id);
+      stepIds.forEach((stepId, index) => {
         const added = pointsOf(stepId).filter(
-          (id) => index > 0 && !pointsOf(gateIds[index - 1]!).includes(id),
+          (id) => index > 0 && !pointsOf(stepIds[index - 1]!).includes(id),
         );
         const label = `${build.id} ${stepId}`;
         if (index === 0 || added.length === 0) {
@@ -212,5 +274,54 @@ describe('committed routes', () => {
       });
     }
     expect(steps).toBeGreaterThan(100);
+  });
+
+  it('stores ordered, connected allocation and refund deltas for measured steps', () => {
+    let checked = 0;
+    for (const build of builds) {
+      if (!build.tree?.allocations) continue;
+      const stepIds = Object.keys(build.measurements ?? {});
+      let previous: number[] = [];
+      for (const stepId of stepIds) {
+        const measurement = build.measurements?.[stepId];
+        const current = (measurement?.tree?.nodes ?? []).map((node) => node.id);
+        const delta = build.tree.allocations[stepId];
+        if (!delta) {
+          throw new Error(`${build.id} ${stepId}: missing allocation delta`);
+        }
+        checked += 1;
+        expect(delta.retainedNodeIds.sort((a, b) => a - b)).toEqual(
+          previous.filter((id) => current.includes(id)).sort((a, b) => a - b),
+        );
+        expect(delta.refundedNodeIds.sort((a, b) => a - b)).toEqual(
+          previous.filter((id) => !current.includes(id)).sort((a, b) => a - b),
+        );
+        expect(delta.addedNodeIds.sort((a, b) => a - b)).toEqual(
+          current.filter((id) => !previous.includes(id)).sort((a, b) => a - b),
+        );
+        const simulated = new Set(previous);
+        for (const id of delta.refundOrder) {
+          expect(simulated.has(id), `${build.id} ${stepId}: refund ${id} is not allocated`).toBe(true);
+          simulated.delete(id);
+          expect(isConnected(simulated), `${build.id} ${stepId}: refund ${id} disconnects the tree`).toBe(true);
+        }
+        for (const id of delta.allocationOrder) {
+          expect(current.includes(id), `${build.id} ${stepId}: allocation ${id} is not in the destination`).toBe(true);
+          if (simulated.size === 0) {
+            expect(id, `${build.id} ${stepId}: first point is not class start`).toBe(measurement?.tree?.start);
+          } else {
+            expect(
+              (adjacent.get(id) ?? []).some((neighbor) => simulated.has(neighbor)),
+              `${build.id} ${stepId}: allocation ${id} has no allocated neighbor`,
+            ).toBe(true);
+          }
+          simulated.add(id);
+        }
+        expect([...simulated].sort((a, b) => a - b)).toEqual([...current].sort((a, b) => a - b));
+        expect(isConnected(simulated), `${build.id} ${stepId}: final allocation is disconnected`).toBe(true);
+        previous = current;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 });

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "id": "invalid-progression",
+  "name": "Invalid progression example",
+  "class": "Ranger",
+  "ascendancy": null,
+  "spirit": {
+    "enabled": false
+  },
+  "charms": [],
+  "weaponSets": [
+    {
+      "set": 1,
+      "mainHand": null,
+      "offHand": null
+    }
+  ],
+  "skills": [],
+  "equipment": [],
+  "requirements": {
+    "attributes": [],
+    "resources": []
+  },
+  "progression": [
+    {
+      "id": "same-step",
+      "order": 1,
+      "kind": "campaign",
+      "trigger": "First",
+      "description": "Example."
+    },
+    {
+      "order": 3,
+      "kind": "endgame",
+      "trigger": "Second",
+      "description": "Missing authored stable ID."
+    },
+    {
+      "id": "same-step",
+      "order": 2,
+      "kind": "endgame",
+      "trigger": "Third",
+      "description": "Duplicate ID and out of sequence."
+    }
+  ],
+  "lifecycle": "production"
+}

@@ -35,6 +35,15 @@ export function inventoryArea(slot: string): string | undefined {
   return INVENTORY_SLOTS.find((entry) => entry.slot === slot)?.area;
 }
 
+/**
+ * Key used to join an item to a slot. PoB2 writes the same slot names as PoB1
+ * but callers may pass them with different casing or spacing, so matching is
+ * case- and whitespace-insensitive. The rendered slot labels stay verbatim.
+ */
+export function normalizeSlotName(slot: string): string {
+  return slot.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
 export function splitGear(gear: GearItem[]): {
   bySlot: Map<string, GearItem>;
   jewels: GearItem[];

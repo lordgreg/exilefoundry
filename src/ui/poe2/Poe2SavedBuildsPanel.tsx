@@ -1,55 +1,53 @@
 import type { Poe2SavedBuild } from './savedBuilds.ts';
+import { SaveBuildFields } from '../save/SaveBuildFields.tsx';
 
 export function Poe2SavedBuildsPanel({
-  builds,
   name,
   onNameChange,
   onSave,
+  fileName,
+  busy = false,
+}: {
+  name: string;
+  onNameChange: (value: string) => void;
+  onSave: () => void;
+  fileName: string;
+  busy?: boolean;
+}) {
+  return (
+    <>
+      <SaveBuildFields
+        name={name}
+        placeholder="Filter name (auto)"
+        onNameChange={onNameChange}
+        onSave={onSave}
+        busy={busy}
+        buttonLabel="Save build"
+        description="Saves this selection and its My rules in PoE 2 storage."
+        fileName={fileName}
+      />
+    </>
+  );
+}
+
+export function Poe2SavedBuildList({
+  builds,
   onLoad,
   onDelete,
 }: {
   builds: readonly Poe2SavedBuild[];
-  name: string;
-  onNameChange: (value: string) => void;
-  onSave: () => void;
   onLoad: (build: Poe2SavedBuild) => void;
   onDelete: (build: Poe2SavedBuild) => void;
 }) {
   return (
-    <section
-      aria-labelledby="poe2-builds-heading"
-      className="rounded-xl border border-ink-700 bg-ink-800/40 px-4 py-3"
-    >
-      <h2
-        id="poe2-builds-heading"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-      >
-        Saved PoE 2 builds
-      </h2>
-      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Saved only in the PoE 2 storage scope. PoE 1 saved builds and folder
-        handles are not read or changed.
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <input
-          aria-label="PoE 2 build name"
-          value={name}
-          onChange={(event) => onNameChange(event.target.value)}
-          placeholder="Build name"
-          className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-        />
-        <button
-          type="button"
-          onClick={onSave}
-          className="rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 transition-colors hover:bg-gold-300"
-        >
-          Save build
-        </button>
-      </div>
+      <details className="mt-3 border-t border-ink-700 pt-3">
+        <summary className="cursor-pointer text-[11px] text-zinc-400">
+          Restore a saved build ({builds.length})
+        </summary>
       {builds.length === 0 ? (
-        <p className="mt-2 text-xs text-zinc-600">No PoE 2 builds are saved.</p>
+        <p className="mt-2 text-xs text-zinc-600">No saved PoE 2 configurations.</p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-2 space-y-1.5">
           {builds.map((build) => (
             <li
               key={build.id}
@@ -83,6 +81,6 @@ export function Poe2SavedBuildsPanel({
           ))}
         </ul>
       )}
-    </section>
+      </details>
   );
 }

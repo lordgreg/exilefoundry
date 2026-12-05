@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-ring-sustain-experiment",
+  "status": "measured-uncalibrated-experiment",
+  "description": "Pinned PoB2 comparison after removing non-Sorceress ascendancy nodes and foreign class-start nodes from the saved Spark tree, then measuring phase-specific ring/mana scenarios against that corrected topology.",
+  "parentExperiments": [
+    "spark-sorceress-mana-defense-iteration.json",
+    "spark-sorceress-candidate-verification-report.json"
+  ],
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "measurementContract": {
+    "oracle": "checkExportedCode on the exact exported PoB2 code; each code inflates to the exact XML input identified by inputSha256.",
+    "successfulOracleMeasurement": "Both before/after checkpoints loaded without oracle errors or unsupported mechanics.",
+    "publicationEligibility": "draft-only; these are experiments, not production gate verification or gameplay evidence.",
+    "notPublished": true
+  },
+  "pointAccountingEvidence": {
+    "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+    "model": "authored level-minus-one comparison convention; raw allocated-node counts are not point-spend or game-availability evidence",
+    "sourceFiles": [
+      {
+        "path": "src/Modules/Build.lua",
+        "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
+      },
+      {
+        "path": "src/Classes/PassiveSpec.lua",
+        "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
+      },
+      {
+        "path": "src/Data/QuestRewards.lua",
+        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+        "fact": "questPoints rewards are explicitly labeled Weapon Set Passive Skill Points."
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "level": 42,
+        "rawAllocatedNodeCount": 24,
+        "levelMinusOneValue": 41,
+        "differenceFromConvention": 17
+      },
+      {
+        "id": "endgame-level-90",
+        "level": 90,
+        "rawAllocatedNodeCount": 37,
+        "levelMinusOneValue": 89,
+        "differenceFromConvention": 52
+      }
+    ],
+    "progression": {
+      "campaignAllocationIsSubsetOfEndgame": true,
+      "removedNodeIds": [],
+      "authoredRouteRequiresNodeRemovals": false
+    },
+    "liveClientLegality": "not-established",
+    "globalOptimality": "not-claimed"
+  },
+  "progressionTopology": {
+    "validator": "scripts/poe2/tree/progression.mjs:validateProgression",
+    "source": {
+      "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "commit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "path": "src/TreeData/0_5/tree.json",
+      "gitBlobSha1": "61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c"
+    },
+    "class": "Sorceress",
+    "ascendancy": null,
+    "valid": true,
+    "globalOptimality": "not-claimed",
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "kind": "campaign",
+        "valid": true,
+        "allocatedNodeCount": 24,
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          4203,
+          4739,
+          6686,
+          9485,
+          13769,
+          18845,
+          22314,
+          29502,
+          29695,
+          30346,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          60685
+        ],
+        "weaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "excludedInvalidNodes": [
+          3165,
+          7793,
+          8415,
+          23710,
+          32699,
+          33141,
+          59822
+        ]
+      },
+      {
+        "id": "endgame-level-90",
+        "kind": "endgame",
+        "valid": true,
+        "allocatedNodeCount": 37,
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          2732,
+          3823,
+          4203,
+          4739,
+          6686,
+          9485,
+          11672,
+          13769,
+          16790,
+          18845,
+          22314,
+          22691,
+          22821,
+          29502,
+          29695,
+          30346,
+          36302,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          57110,
+          59603,
+          59636,
+          60685,
+          61027,
+          62159,
+          65393
+        ],
+        "weaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "excludedInvalidNodes": [
+          1583,
+          3165,
+          5563,
+          7793,
+          8415,
+          12183,
+          12795,
+          16433,
+          23710,
+          31223,
+          32699,
+          33141,
+          41736,
+          50192,
+          50459,
+          56162,
+          59822
+        ]
+      }
+    ],
+    "limitations": [
+      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific point-accounting evidence and the authored level-minus-one comparison are recorded separately under pointAccountingEvidence; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
+    ],
+    "pointAccounting": "pinned-PoB2 accounting plus authored convention only; live-game point legality not established"
+  },
+  "comparison": {
+    "baselineReportStatus": "pass",
+    "baselineReportReview": null,
+    "baselineReportRatings": [],
+    "interpretation": "The archived report records status pass and completed checkpoint measurements; its empty gateChecks mean no production gates were evaluated. This is not publication eligibility. The original seed has no authored gates, review, or five human ratings and the compiler emits it as draft.",
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "kind": "campaign",
+        "excludedInvalidNodes": [
+          3165,
+          7793,
+          8415,
+          23710,
+          32699,
+          33141,
+          59822
+        ],
+        "before": {
+          "pobCode": "eJy9VlFv2zYQftevOBAo9hB1lmRJlgcrheOmroGkC6yseRwY6ewQoUiNpLz43w-iZMuxkyDtsL0Q5H3Hu--OPPImn55KDhtUmkmREv9XjwCKXBZMrFPyx-2Xjwn5dO5Mbqh5-H11UTPeIMG5AzCxK9gw_PtaFpiS2-XlJYGcU62_0RJTkkmVo0KtCeQPVNHcoLrCDfJpbWS7Z0W5RgKGqjWa7zsa3p8-gZIykcn8Ec1cybpKiU-A6hxFMetdfJMCCfDGaErCgAwss-yRca6B5oZt0C4yNI2BBt3hGRpgRS_dya3jab91RnmurfcjwMpQ0HuORUqMqnFvCWAyxxJyWQvrFzZUMSrMokhJVlH1SEDQErMK872gC8L3CPxVU87MNiUeAd242u-74XSLaud2zuU95X7nHNZYNorXaGhBDR0sDJZ6MG8GS3iOZefrOevBe2gvacWKGdWGiXVWV5VU5jAIC0OHw6IP57VoWhOHVn86ttbUHMupyqnAWywr-VMxzqQwSnKOxWfURtW5YVK8EGyvBweK7435RS__PvgXzb6ahkl7JbqCGOwqwpZPu9J2bl11ldTMd4VkAVs_ITlfUsXM9je4ns4XMydj1YMUzTW4o6JwznwwEmzdg1wB5RyyCpvRenH86AMwkSukGgu4poLCEtcoUNEmAlhSg-9Smti8HDDzj5ld0YppmJY1R-OcRV5DbCEMcs7WKPJTC1FvYTldXjpf8QlV495wbBe_aFjKe3TOEmutpE-srEu4Yit0zoLwQyP8whTCEjXThoq8l88kL16SX7H1g7EJ7METavERtTmXsoTvTNM1Oncsf0QFt4wq-ia1l1z9KO8TaqMjap9r_QhzRXXlZNQwAXMuN6jfJPYjuXmN8Amx5IjYVD_ArUJaOBnjj5BxVlWo3ib2nxzm-PieUY4wk6pwrphAARfIzf96jv3nCIYZjin5jCtac0POJxmXxj6GKblDWkkBPgFm2jcqJINnGm2x9bh_hF_IYgtTVcpa9UrRkdJX5OWhkfgIb-9Tj49OnEhzACfHMPID4-MGHXRJ6GbtW3irEHdNhf0H-oaiwhyELLBpFEZR5PpJELtBEIVuGHhDNxwNx24cJ7E7DpPI9YejeOz6SRJGbhAM_dANxpEXuME4Hkfu0BuGsTsce8ORG_rjOHLDYDSM3XBoxzAZ-Y1Bb-RGvp-EbhSG4ciNoqSRxIEfu7EXJxEBoxAPeqqoa87aDHVzYVAJyjvZQX_VSLym59EG1fZytcLc6JR0HdagyYWdzaRYsXWXlnbxvNnay3Zv8mQhqtqAqMt7VCn5OPRIdxBqfxdvUFButgf_1fNN4X4PCiy39nc5UdZG2Tb2QjYt6IH6QlvRYPf77Sm2sbXLc2cyOGl7_wHe1pKh",
+          "codeSha256": "d9dd2221cc88831221ebe5c054182fbe140a9da48bc247489f3e0d75fe8dbed3",
+          "inputSha256": "fde0db49b941e75f55e3d10c444547cd6592f372d4cc1be4ea46a8a2f8bd1a87",
+          "measurements": {
+            "chaosResist": 0,
+            "coldResist": 75,
+            "dexterity": 7,
+            "ehp": 2092.2132627429,
+            "energyShield": 169,
+            "fireResist": 75,
+            "hitDps": 93.17,
+            "intelligence": 85,
+            "life": 918,
+            "lightningResist": 75,
+            "manaCost": 21,
+            "manaRegen": 24.7,
+            "manaSpendRate": 36.3,
+            "manaUnreserved": 386,
+            "physicalMaxHit": 1087,
+            "speed": 1.7285714285714,
+            "spirit": 100,
+            "strength": 7,
+            "unreservedSpirit": 100
+          },
+          "allocatedNodeIds": [
+            1755,
+            1826,
+            2254,
+            4203,
+            4739,
+            6686,
+            9485,
+            13769,
+            18845,
+            22314,
+            29502,
+            29695,
+            30346,
+            39037,
+            41965,
+            42736,
+            43736,
+            44871,
+            47307,
+            51184,
+            54447,
+            55807,
+            56216,
+            60685
+          ],
+          "weaponSetAssignments": [
+            {
+              "nodeIds": [],
+              "weaponSet": 1
+            },
+            {
+              "nodeIds": [],
+              "weaponSet": 2
+            }
+          ],
+          "gemRequirements": [
+            {
+              "dex": 0,
+              "int": 65,
+              "name": "Spark",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Rapid Casting I",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Controlled Destruction",
+              "slot": "",
+              "str": 0
+            }
+          ],
+          "errors": [],
+          "unsupportedMechanics": []
+        },
+        "after": {
+          "pobCode": "eJy9V99v2zgMfvdfQQgY7mHexb_jDEmHNOuyAO1uiHvb40G1mVSoLPkkudf89wfLTpw62bD1cHsxRH4U-ZEWLXr67qnk8IhKMylmxP_dI4AilwUT2xn58_bDm5S8u3Cmn6m5_2NzWTPeIMGFAzC1Ejwy_OdGFjgjt-urKwI5p1p_oiXOSCZVjgq1JpDfU0Vzg-oaH5HPayPbPRvKNRIwVG3RfNnT8P7yCZSUiUzmD2iWStbVjPgEqM5RFIs-xCcpkABvnM5IFJCRZZY9MM410NywR7RChqZx0KB7PEMDrOi1e70NPO-3LijPtY0-AKwOBb3jWMyIUTUePAFMl1hCLmth48IjVYwKsypmJKuoeiAgaIlZhflB0SXhewT-rilnZjcjHgHdhDrs-8zpDtU-7JLLO8r9LjhssWwMb9DQgho6Whks9WjZPCzhJZZdrOesRz9Ce00rViyoNkxss7qqpDLHSVgYOhxWfTrfyqZ1cez1xbm1rpZYzlVOBd5iWckX5biQwijJORbvURtV54ZJcSbZ3g6ODH8057NR_nvyZ91-swzT9kh0DTHad4Rtn1bSdm1DdZ3UrPeNZAHbPxG5WFPFzO4t3MyXq4WTsepeiuYYfKWicF77YCTYvge5Aco5ZBU2TxvF8eNXwESukGos4IYKCmvcokBFmwxgTQ3-kNHU1uWImd8zW8_XV841rZiGeVlzNM8Fu8VSfAtR4LwOvIbzShjknG1R5OiE3gsYBAMGGa2qe6YQ1kxsB9KQQ2w5lPSJlXUJ12yD53mlL-AVDnit67tdy6Jf_Uo-8YDPR3xC1Ww2HFvhNw1reYfO6_QcjehVo_xga4maaUMbKnv9QvLinP6abe-NPag9eEItGVBbcilL-MI03aLzleUPqOCWUUW_S-1cqJ_lfUJtPKD2vtYPsFRUV05GDROw5PIR9XeJ_UxtvkX4hFg6IDbX93CrkBZOxvgDZJxVFarvE_tfXuZkeM4oR1hIVTjXTKCAS-Tml77HfggBwwzHGXmPG1pzQy6mGZfGXjoz0jQk-ASYaW-CZtA5wYMeDwf4V6SVFMceooFF-yHscX-AX8piB3NVylr1RvHA6CPy8thJMsDb89jj45Mg0hzB6RBGfuR80qCjrojdqr2zbhXifviz93U_-FWYg5AFNgPdOI5dPw0SNwjiyI0CL3SjcThxkyRN3EmUxq4fjpOJ66dpFLtBEPqRG0xiL3CDSTKJ3dALo8QNJ144diN_ksRuFIzDxI1C-4zSsd849MZu7Ptp5MZRFI3dOE4bTRL4iZt4SRoTMArxaPaNuyG6rVC3FgaVoLzTHc3BjcZrZlNtUO2uNhvMjZ6RbhIeNbWwq4UUG7btytIKz4fig25_d05XoqoNiLq8QzUjb0KPdC9CHc7yZxSUm93RXPF8U3TYgwLLnb1OToy1UfZ341I2vwpH5ittVaP9lHKg2ObWihfOdHTye_Iv4job2Q==",
+          "codeSha256": "af724888a050ed7f73d87cc7b0f94cd5b0e179098133fa73985c641cd4e65ed6",
+          "inputSha256": "a76fa2dfcd8bd8e3f3cb3b01951e8b02f116bf9e9c67c4b6a52dff9203a44b82",
+          "measurements": {
+            "chaosResist": 0,
+            "coldResist": 75,
+            "dexterity": 7,
+            "ehp": 2304.0032996071,
+            "energyShield": 169,
+            "fireResist": 75,
+            "hitDps": 93.17,
+            "intelligence": 95,
+            "life": 1023,
+            "lightningResist": 75,
+            "manaCost": 21,
+            "manaRegen": 43.3,
+            "manaSpendRate": 36.3,
+            "manaUnreserved": 407,
+            "physicalMaxHit": 1192,
+            "speed": 1.7285714285714,
+            "spirit": 100,
+            "strength": 7,
+            "unreservedSpirit": 100
+          },
+          "allocatedNodeIds": [
+            1755,
+            1826,
+            2254,
+            4203,
+            4739,
+            6686,
+            9485,
+            13769,
+            18845,
+            22314,
+            29502,
+            29695,
+            30346,
+            39037,
+            41965,
+            42736,
+            43736,
+            44871,
+            47307,
+            51184,
+            54447,
+            55807,
+            56216,
+            60685
+          ],
+          "weaponSetAssignments": [
+            {
+              "nodeIds": [],
+              "weaponSet": 1
+            },
+            {
+              "nodeIds": [],
+              "weaponSet": 2
+            }
+          ],
+          "gemRequirements": [
+            {
+              "dex": 0,
+              "int": 65,
+              "name": "Spark",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Rapid Casting I",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Controlled Destruction",
+              "slot": "",
+              "str": 0
+            }
+          ],
+          "errors": [],
+          "unsupportedMechanics": []
+        },
+        "delta": {
+          "chaosResist": 0,
+          "coldResist": 0,
+          "dexterity": 0,
+          "ehp": 211.79003686419992,
+          "energyShield": 0,
+          "fireResist": 0,
+          "hitDps": 0,
+          "intelligence": 10,
+          "life": 105,
+          "lightningResist": 0,
+          "manaCost": 0,
+          "manaRegen": 18.599999999999998,
+          "manaSpendRate": 0,
+          "manaUnreserved": 21,
+          "physicalMaxHit": 105,
+          "speed": 0,
+          "spirit": 0,
+          "strength": 0,
+          "unreservedSpirit": 0
+        },
+        "equipmentAssumptions": [
+          "Lapis Amulet: +20 Intelligence and 30% increased Mana Regeneration Rate (item level 42).",
+          "Sapphire Ring and Ruby Ring: each +50 maximum Life, +20 Intelligence, and 38% increased Mana Regeneration Rate (item level 42).",
+          "Other equipped gear retained from the saved campaign scenario; all gear is hypothetical and acquisition is not asserted."
+        ],
+        "tuningVariants": [
+          {
+            "ringManaRegenPercent": 30,
+            "pobCode": "eJy9V9tu2zgQfddXDAgU-xB1rbvlwkrhuKlrIOkWVrZ9XDDS2CFCkVqSytZ_vxAlW66cFm338iKQc4ZzzoxIcTR__bni8IRKMyky4v_qEUBRyJKJXUZ-v3v7MiWvL535B2oeftteNYy3SHDpAMztDJ4Y_nUrS8zI3eb6mkDBqdbvaYUZyaUqUKHWBIoHqmhhUN3gE_JFY2S3Zku5RgKGqh2ajwcZ3h8-gYoykcviEc1KyabOiE-A6gJFuRwo3kuBBHgbNCNRQCZWWf7IONdAC8Oe0E5yNG2AFj3gORpg5WA92C3xYli6pLzQln0EWBsKes-xzIhRDR4jAcxXWEEhG2F54YkqRoVZlxnJa6oeCQhaYV5jcTT0SfgegT8bypnZZ8QjoFuq47oPnO5RHWhXXN5T7vfksMOqdbxFQ0tq6GRtsNKTVfuwgldY9Vxfqp58j-wNrVm5pNowscubupbKnCZhYehxWA_pfC2bLsRp1J_OrQu1wmqhCirwDqta_lSOSymMkpxj-Qa1UU1hmBTPJDv4wYnj9-b8LMs_T_7ZsF8tw7zbEv2BmBxOhD0-3UzbsaXqT1I7PhwkC9jzE5HLDVXM7F_B7WK1Xjo5qx-kaLfBJypK58IHI8Gee5BboJxDXmP7tCyOH78AJgqFVGMJt1RQ2OAOBSraZgAbavC7nOa2LifK_LGyG1ozDYuq4Wici9hrha2FQc7ZDkVxHiE4y43W9QNTCBsmdqOZXWXzfAVR4ITeT0gOx4Sb5n7fhR9G_wZRPBBtFptr5x1-RtUuNhy7yS8aNvIenYvU1qmin1nVVHDDtuhcBNGL1vjWJo-aaUNFMdiXkpfP2W_Y7sHYrTGAZ9KSkbQVl7KCj0zTHTqfWPGICu4YVfSb0p6j-lHdZ9KmI2lvGv0IK0V17eTUMAErLp9Qf1PYj9Tma4LPhKUjYQv9AHcKaenkjD9Czlldo_q2sP_kZc7G-4xyhKVUpXPDBAq4Qm7-1_c4XPtgmOGYkTe4pQ035HKec2nsZz4j7UEDnwAz3be3bS3O8GDAwxH-CWktxWmEaOTRfYYG3B_hV7Lcw0JVslGDUzxyeoe8Og2SjPBuPw749IxEmhM4HcPIT4LPWnTSF7EfdbfEnUI8tFv2hhxarRoLELLEtoWaxrHrp0HiBkEcuVHghW40DWdukqSJO4vS2PXDaTJz_TSNYjcIQj9yg1nsBW4wS2axG3phlLjhzAunbuTPktiNgmmYuFFon1E69duA3tSNfT-N3DiKoqkbx2lrSQI_cRMvSWMCRiGedJtx37Z2FerHwqASlPe2k86ztXhtN6gNqv31douF0Rnpe89JWws7WkqxZbu-LN3kyzb0aDvcVvO1qBsDoqnuUWXkZeiR_kWo417-gIJysz-5yb9cFB3XoMBqb6-JM2dtlG3wr2TbnJ-4r7U1TQ59wVFil1s3vXTmk7Mfgr8Bohns6g==",
+            "codeSha256": "8884f27ff3fbdcaf8900c3959293a1db82acd1ade0257b28a6956ca8ca2e94f2",
+            "inputSha256": "5463a088884364b93ad66646de40e555f005ac45ea48543eeb98f5409184ca52",
+            "measurements": {
+              "chaosResist": 0,
+              "coldResist": 75,
+              "dexterity": 7,
+              "ehp": 2092.2132627429,
+              "energyShield": 169,
+              "fireResist": 75,
+              "hitDps": 93.17,
+              "intelligence": 85,
+              "life": 918,
+              "lightningResist": 75,
+              "manaCost": 21,
+              "manaRegen": 34,
+              "manaSpendRate": 36.3,
+              "manaUnreserved": 386,
+              "physicalMaxHit": 1087,
+              "speed": 1.7285714285714,
+              "spirit": 100,
+              "strength": 7,
+              "unreservedSpirit": 100
+            },
+            "allocatedNodeIds": [
+              1755,
+              1826,
+              2254,
+              4203,
+              4739,
+              6686,
+              9485,
+              13769,
+              18845,
+              22314,
+              29502,
+              29695,
+              30346,
+              39037,
+              41965,
+              42736,
+              43736,
+              44871,
+              47307,
+              51184,
+              54447,
+              55807,
+              56216,
+              60685
+            ],
+            "weaponSetAssignments": [
+              {
+                "nodeIds": [],
+                "weaponSet": 1
+              },
+              {
+                "nodeIds": [],
+                "weaponSet": 2
+              }
+            ],
+            "gemRequirements": [
+              {
+                "dex": 0,
+                "int": 65,
+                "name": "Spark",
+                "slot": "",
+                "str": 0
+              },
+              {
+                "dex": 0,
+                "int": 0,
+                "name": "Rapid Casting I",
+                "slot": "",
+                "str": 0
+              },
+              {
+                "dex": 0,
+                "int": 0,
+                "name": "Controlled Destruction",
+                "slot": "",
+                "str": 0
+              }
+            ],
+            "errors": [],
+            "unsupportedMechanics": [],
+            "delta": {
+              "chaosResist": 0,
+              "coldResist": 0,
+              "dexterity": 0,
+              "ehp": 0,
+              "energyShield": 0,
+              "fireResist": 0,
+              "hitDps": 0,
+              "intelligence": 0,
+              "life": 0,
+              "lightningResist": 0,
+              "manaCost": 0,
+              "manaRegen": 9.3,
+              "manaSpendRate": 0,
+              "manaUnreserved": 0,
+              "physicalMaxHit": 0,
+              "speed": 0,
+              "spirit": 0,
+              "strength": 0,
+              "unreservedSpirit": 0
+            },
+            "equipmentAssumptions": [
+              "Two level-42 magic rings (Ruby and Sapphire), each with 30% increased Mana Regeneration Rate. Other gear and skills match the corrected campaign baseline."
+            ]
+          },
+          {
+            "ringManaRegenPercent": 35,
+            "pobCode": "eJy9V9tu2zgQfddXDAgU-xB1rbvlwkrhuKlrIOkWVrZ9XDDS2CFCkVqSytZ_vxAlW66cFm338iKQc4ZzzoxIcTR__bni8IRKMyky4v_qEUBRyJKJXUZ-v3v7MiWvL535B2oeftteNYy3SHDpAMztDJ4Y_nUrS8zI3eb6mkDBqdbvaYUZyaUqUKHWBIoHqmhhUN3gE_JFY2S3Zku5RgKGqh2ajwcZ3h8-gYoykcviEc1KyabOiE-A6gJFuRwo3kuBBHgbNCNRQCZWWf7IONdAC8Oe0E5yNG2AFj3gORpg5WA92C3xYli6pLzQln0EWBsKes-xzIhRDR4jAcxXWEEhG2F54YkqRoVZlxnJa6oeCQhaYV5jcTT0SfgegT8bypnZZ8QjoFuq47oPnO5RHWhXXN5T7vfksMOqdbxFQ0tq6GRtsNKTVfuwgldY9Vxfqp58j-wNrVm5pNowscubupbKnCZhYehxWA_pfC2bLsRp1J_OrQu1wmqhCirwDqta_lSOSymMkpxj-Qa1UU1hmBTPJDv4wYnj9-b8LMs_T_7ZsF8tw7zbEv2BmBxOhD0-3UzbsaXqT1I7PhwkC9jzE5HLDVXM7F_B7WK1Xjo5qx-kaLfBJypK58IHI8Gee5BboJxDXmP7tCyOH78AJgqFVGMJt1RQ2OAOBSraZgAbavC7nOa2LifK_LGyG1ozDYuq4Wici9hrha2FQc7ZDkVxHiE4y43W9QNTCBsmdqOZXWXzfAVR4IQ_IzkcE26a-30Xfhj9G0TxQLRZbK6dd_gZVbvYcOwmv2jYyHt0LlJbp4p-ZlVTwQ3bonMRRC9a41ubPGqmDRXFYF9KXj5nv2G7B2O3xgCeSUtG0lZcygo-Mk136HxixSMquGNU0W9Ke47qR3WfSZuOpL1p9COsFNW1k1PDBKy4fEL9TWE_UpuvCT4Tlo6ELfQD3CmkpZMz_gg5Z3WN6tvC_pOXORvvM8oRllKVzg0TKOAKuflf3-Nw7YNhhmNG3uCWNtyQy3nOpbGf-Yy0Bw18Asx03962tTjDgwEPR_gnpLUUpxGikUf3GRpwf4RfyXIPC1XJRg1O8cjpHfLqNEgywrv9OODTMxJpTuB0DCM_CT5r0UlfxH7U3RJ3CvHQbtkbcmi1aixAyBLbFmoax66fBokbBHHkRoEXutE0nLlJkibuLEpj1w-nycz10zSK3SAI_cgNZrEXuMEsmcVu6IVR4oYzL5y6kT9LYjcKpmHiRqF9RunUbwN6Uzf2_TRy4yiKpm4cp60lCfzETbwkjQkYhXjSbcZ929pVqB8Lg0pQ3ttOOs_W4rXdoDao9tfbLRZGZ6TvPSdtLexoKcWW7fqydJMv29Cj7XBbzdeibgyIprpHlZGXoUf6F6GOe_kDCsrN_uQm_3JRdFyDAqu9vSbOnLVRtsG_km1zfuK-1tY0OfQFR4ldbt300plPzn4I_gblWOz0",
+            "codeSha256": "c35a356b26ac679e2d99e38882654f474c976cb8bc72c9ab622fb5f0ad5acbbf",
+            "inputSha256": "ba5b930ae00c0478fd3fd505c26bd537c15d78dccb694fd97ac27450ee09a468",
+            "measurements": {
+              "chaosResist": 0,
+              "coldResist": 75,
+              "dexterity": 7,
+              "ehp": 2092.2132627429,
+              "energyShield": 169,
+              "fireResist": 75,
+              "hitDps": 93.17,
+              "intelligence": 85,
+              "life": 918,
+              "lightningResist": 75,
+              "manaCost": 21,
+              "manaRegen": 35.5,
+              "manaSpendRate": 36.3,
+              "manaUnreserved": 386,
+              "physicalMaxHit": 1087,
+              "speed": 1.7285714285714,
+              "spirit": 100,
+              "strength": 7,
+              "unreservedSpirit": 100
+            },
+            "allocatedNodeIds": [
+              1755,
+              1826,
+              2254,
+              4203,
+              4739,
+              6686,
+              9485,
+              13769,
+              18845,
+              22314,
+              29502,
+              29695,
+              30346,
+              39037,
+              41965,
+              42736,
+              43736,
+              44871,
+              47307,
+              51184,
+              54447,
+              55807,
+              56216,
+              60685
+            ],
+            "weaponSetAssignments": [
+              {
+                "nodeIds": [],
+                "weaponSet": 1
+              },
+              {
+                "nodeIds": [],
+                "weaponSet": 2
+              }
+            ],
+            "gemRequirements": [
+              {
+                "dex": 0,
+                "int": 65,
+                "name": "Spark",
+                "slot": "",
+                "str": 0
+              },
+              {
+                "dex": 0,
+                "int": 0,
+                "name": "Rapid Casting I",
+                "slot": "",
+                "str": 0
+              },
+              {
+                "dex": 0,
+                "int": 0,
+                "name": "Controlled Destruction",
+                "slot": "",
+                "str": 0
+              }
+            ],
+            "errors": [],
+            "unsupportedMechanics": [],
+            "delta": {
+              "chaosResist": 0,
+              "coldResist": 0,
+              "dexterity": 0,
+              "ehp": 0,
+              "energyShield": 0,
+              "fireResist": 0,
+              "hitDps": 0,
+              "intelligence": 0,
+              "life": 0,
+              "lightningResist": 0,
+              "manaCost": 0,
+              "manaRegen": 10.8,
+              "manaSpendRate": 0,
+              "manaUnreserved": 0,
+              "physicalMaxHit": 0,
+              "speed": 0,
+              "spirit": 0,
+              "strength": 0,
+              "unreservedSpirit": 0
+            },
+            "equipmentAssumptions": [
+              "Two level-42 magic rings (Ruby and Sapphire), each with 35% increased Mana Regeneration Rate. Other gear and skills match the corrected campaign baseline."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "endgame-level-90",
+        "kind": "endgame",
+        "excludedInvalidNodes": [
+          1583,
+          3165,
+          5563,
+          7793,
+          8415,
+          12183,
+          12795,
+          16433,
+          23710,
+          31223,
+          32699,
+          33141,
+          41736,
+          50192,
+          50459,
+          56162,
+          59822
+        ],
+        "before": {
+          "pobCode": "eJy1V1tv2zYUftevIAj0KewsUvfBTuG4qWcg6Qorax8HRjp2iFCkSlJZ_e8HXXyJ7axpt70Q5PnO5Tskj3g0fvetkugJjBVaTTD9xccIVKFLodYT_Mfdh7cpfnfpjT9x9_D76qoRskXYpYfQuFuhJwF_3eoSJvhueX2NUSG5tR95BROca1OAAWsxKh644YUDcwNPIKeN073NiksLGDlu1uA-b2n4f1KMKi5UrotHcHOjm3qCKUbcFqDK2T7ER60AI9k6neDMx6OOWf4opLSIF048QbfIwbUOWnSL5-CQKPfSrbwLPN2bzrgsbBf9COhkoPi9hHKCnWlg5wmh8RwqVOhGdXHREzeCK7coJzivuXnESPEK8hqKnWBIgvkYfW24FG4zwT5Gtg21s_sk-QbMNuxc6nsu6RAcraFqFW_B8ZI7Plo4qOxo3g4d4TlUQ6znrEevob3ktShn3Dqh1nlT19q4wyQ6GA04WuzSoS9l07s49PrTufWu5lBNTcEV3EFV65_KcaaVM1pKKN-DdaYpnNDqTLJ7PXSg-Nqcz0b598mfdfviNoz7KzEUxGhbEV359CvbzbtQQyW1820hdUBXPyG-XHIj3OZXdDudL2beByPWokRfuCq9iwA5jbqiR3qFuJQor6EduxBeGL1BQhUGuIUS3XLF0RLWoMDwlj5acgevUhp3m3JAix7TuuG1sGhaNRKcdxH5LbGFciClWIMqTj2wYw85r-sHYQAthVp7F-H3XQTHLpbN_eb15tHefDldXnufuXVt_k6Clwv5iJb6HrwLmkWtq4p_E1VToRuxAu8iiN60wg8dX7DCOq6KvXymZXlOfiPWD061NbwHT3jFR7zmUuuqLf6vDXhfRPEIBt0Jbrh3Qfs0z3I7F-tHiZ9wS464vW_sI5obbmsv504oNJf6Cew_M_uR3XmJ8Qmz9IjZ1D6gOwO87M8yl6KuwXyH2f9yntm5ezbTpvRuhAKFrkA674LGL1-z__oo948zcsJJmOD3sOKNdPhynEvtuo_xBH8BXmuFKEbC9d_IEI-eafT1vsfpEd7W4qE9O4ezPR4c4Ve63KCpqXRj9krRkdJvIKtDEvER3l_JPZ6cBNHuAE6PYZAHzrMWHQ2bOMz6b_mdAdg2Rd07tm-IaiiQ0iW0jU4SRYSmLCaMRSFhScBIkLKAhMwPSJgEGYnjNCZZmEaE0jhhhAZJnBEaJ5lPaJqGEWEsoCFhLM4oYSxllLAs8hlhWZxFJPCDMCZBHPiMBJkfJCSkWRyRkCVBTMKgG8M0oW04PyERpWlIojAMExJFaSuJGY1JlFDqkyiL_aAdg5jEfpxGJKY-S0jMaJSROAqyACNnAA76y2hoVPvdHubKgVFcDrKDXrOV-G3_Zx2YzfVqBYWzEzx0m6N2X7vZTKuVWA9b3C-eN5472faJGi9U3TikmuoezAS_jX08HKrZ1cUnUFy6zcHb_dwo29mAgmrTPbYnytaZrqW_0m07fqC-sJ1otO0EdhT73PrlpTcenfwC_A3umt0S",
+          "codeSha256": "9d5fcb65d7316078d3fc62b7bdd99c9b19fe3d1804e9e085a230a2af5e1eb9d2",
+          "inputSha256": "dfdcfff0951881eb3c4882144939bc872b908d22e69efb13a3ee1d2a3d73dbbb",
+          "measurements": {
+            "chaosResist": 0,
+            "coldResist": 75,
+            "dexterity": 7,
+            "ehp": 3986.8823028304,
+            "energyShield": 194,
+            "fireResist": 75,
+            "hitDps": 491.49,
+            "intelligence": 165,
+            "life": 1880,
+            "lightningResist": 75,
+            "manaCost": 55.147058823529,
+            "manaRegen": 87,
+            "manaSpendRate": 100.0525210084,
+            "manaUnreserved": 777,
+            "physicalMaxHit": 2074,
+            "speed": 1.8142857142857,
+            "spirit": 100,
+            "strength": 7,
+            "unreservedSpirit": 100
+          },
+          "allocatedNodeIds": [
+            1755,
+            1826,
+            2254,
+            2732,
+            3823,
+            4203,
+            4739,
+            6686,
+            9485,
+            11672,
+            13769,
+            16790,
+            18845,
+            22314,
+            22691,
+            22821,
+            29502,
+            29695,
+            30346,
+            36302,
+            39037,
+            41965,
+            42736,
+            43736,
+            44871,
+            47307,
+            51184,
+            54447,
+            55807,
+            56216,
+            57110,
+            59603,
+            59636,
+            60685,
+            61027,
+            62159,
+            65393
+          ],
+          "weaponSetAssignments": [
+            {
+              "nodeIds": [],
+              "weaponSet": 1
+            },
+            {
+              "nodeIds": [],
+              "weaponSet": 2
+            }
+          ],
+          "gemRequirements": [
+            {
+              "dex": 0,
+              "int": 157,
+              "name": "Spark",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Rapid Casting I",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Controlled Destruction",
+              "slot": "",
+              "str": 0
+            }
+          ],
+          "errors": [],
+          "unsupportedMechanics": []
+        },
+        "after": {
+          "pobCode": "eJy1V9tu2zgQfddXEAT6FHYtUvfCTuG4qWsg6RZWtn1cMNLYIUKRKkVl679fUJIvsZ3dtrt9Ecg5wzlnRiI5Gr_9Vkn0BKYRWk0w_c3HCFShS6HWE_zH3fvXKX576Y0_cfvw--qqFdIh7NJDaNzN0JOAv251CRN8t7y-xqiQvGk-8gomONemAANNg1HxwA0vLJgbeAI5ba3u16y4bAAjy80a7OetDP9PilHFhcp18Qh2bnRbTzDFiDcFqHK2p_ioFWAkXdAJznw86pTlj0LKBvHCiifoJjlYF8ChWzwHi0S5t27tHfF0v3TGZdF07EdAZwPF7yWUE2xNC7tICI3nUKFCt6rjRU_cCK7sopzgvObmESPFK8hrKHaGIQnmY_S15VLYzQT7GDWOarfuk-QbMFvaudT3XNKBHK2hco63YHnJLR8tLFTNaO4eneA5VAPXc9Wj75G95LUoZ7yxQq3ztq61sYdJdDAacLTYpUNfyqYPcRj1p3PrQ82hmpqCK7iDqtY_leNMK2u0lFC-g8aatrBCqzPJ7v3QgeP35nyW5b8nfzbsi2UY95_EsCFG2x3RbZ9-1nTjjmrYSW683Ugd0O2fEF8uuRF28wbdTueLmffeiLUo0ReuSu8iQFajbtMjvUJcSpTX4J4dhRdGr5BQhQHeQIluueJoCWtQYLiTj5bcwnc5jbuiHMiix7JueC0aNK1aCda7iHwnbKEsSCnWoIrTCGwfYTldXns5r-sHYQAthVofzbpFXZpvUJJ5F-FJeC_6mSyCIw3L9n7TM-5Hv4o7OuL-zBvr1loJXi7kI1rqe_AuaBY5vop_E1VboRuxAu8iiF454_uuQNCIxnKnY2ufaVmes9-I9YNV7gTZgye64iNdc6l15Y6ery14X0TxCAbdCW64d0H7WpzVdo7rR4WfaEuOtL1rm0c0N7ypvZxbodBc6ido_lnZj1TnJcUnytIjZdPmAd0Z4GX_LnMp6hrMvyj7Je8zO_edzbQpvRuhQKErkNa7oPHLn9n__Sr3rQGywkqY4Hew4q20-HKcS227q2CCvwCvtUIUI2H7EzrEo2ce_Wmzx-kR7vbv4Xp2Dmd7PDjCr3S5QVNT6dbsnaIjpw8gq0MR8RHef5J7PDkh0fYATo9hkAfBM4eOhiIOo_4muTMA25asu0X37VgNBVK6BNdmJVFEaMpiwlgUEpYEjAQpC0jI_ICESZCROE5jkoVpRCiNE0ZokMQZoXGS-YSmaRgRxgIaEsbijBLGUkYJyyKfEZbFWUQCPwhjEsSBz0iQ-UFCQprFEQlZEsQkDLpnmCbU0fkJiShNQxKFYZiQKEqdJWY0JlFCqU-iLPYD9wxiEvtxGpGY-iwhMaNRRuIoyAKMrAE46G6joU3uqz2MlQWjuBxsB52us_iu-2wsmM31agWFbSZ46HVHrq7daKbVSqyHEveT523vzra9IMcLVbcWqba6BzPBr2MfDy_V7PbFJ1Bc2s1B5_B8UbZbAwqqTXcPnTg31nQ_FFfa_QwcuC-azjTa9iE7iX1u_fTSG49OfkD-BimgB2E=",
+          "codeSha256": "4526aa1fcb77ca6cf811c0e57015214de40f5ff784ed3c3cb4961d3c68e437fd",
+          "inputSha256": "67aab7cd131c9a6a2f0b6fd56ad376e5cfd1a7aa5e4a14977c3dd9988186a62e",
+          "measurements": {
+            "chaosResist": 0,
+            "coldResist": 75,
+            "dexterity": 7,
+            "ehp": 3986.8823028304,
+            "energyShield": 194,
+            "fireResist": 75,
+            "hitDps": 491.49,
+            "intelligence": 165,
+            "life": 1880,
+            "lightningResist": 75,
+            "manaCost": 55.147058823529,
+            "manaRegen": 121.2,
+            "manaSpendRate": 100.0525210084,
+            "manaUnreserved": 777,
+            "physicalMaxHit": 2074,
+            "speed": 1.8142857142857,
+            "spirit": 100,
+            "strength": 7,
+            "unreservedSpirit": 100
+          },
+          "allocatedNodeIds": [
+            1755,
+            1826,
+            2254,
+            2732,
+            3823,
+            4203,
+            4739,
+            6686,
+            9485,
+            11672,
+            13769,
+            16790,
+            18845,
+            22314,
+            22691,
+            22821,
+            29502,
+            29695,
+            30346,
+            36302,
+            39037,
+            41965,
+            42736,
+            43736,
+            44871,
+            47307,
+            51184,
+            54447,
+            55807,
+            56216,
+            57110,
+            59603,
+            59636,
+            60685,
+            61027,
+            62159,
+            65393
+          ],
+          "weaponSetAssignments": [
+            {
+              "nodeIds": [],
+              "weaponSet": 1
+            },
+            {
+              "nodeIds": [],
+              "weaponSet": 2
+            }
+          ],
+          "gemRequirements": [
+            {
+              "dex": 0,
+              "int": 157,
+              "name": "Spark",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Rapid Casting I",
+              "slot": "",
+              "str": 0
+            },
+            {
+              "dex": 0,
+              "int": 0,
+              "name": "Controlled Destruction",
+              "slot": "",
+              "str": 0
+            }
+          ],
+          "errors": [],
+          "unsupportedMechanics": []
+        },
+        "delta": {
+          "chaosResist": 0,
+          "coldResist": 0,
+          "dexterity": 0,
+          "ehp": 0,
+          "energyShield": 0,
+          "fireResist": 0,
+          "hitDps": 0,
+          "intelligence": 0,
+          "life": 0,
+          "lightningResist": 0,
+          "manaCost": 0,
+          "manaRegen": 34.2,
+          "manaSpendRate": 0,
+          "manaUnreserved": 0,
+          "physicalMaxHit": 0,
+          "speed": 0,
+          "spirit": 0,
+          "strength": 0,
+          "unreservedSpirit": 0
+        },
+        "equipmentAssumptions": [
+          "Sapphire Ring and Ruby Ring: each +40 Intelligence and 55% increased Mana Regeneration Rate (item level 79).",
+          "All other gear and skills retained from the saved endgame scenario; ring availability/acquisition is not asserted."
+        ]
+      }
+    ]
+  },
+  "selection": {
+    "campaign": "Use the measured rare-ring/amulet scenario: hit DPS and capped elemental resistances are unchanged; Life, EHP and physical maximum hit rise while mana regeneration exceeds the modeled spend estimate.",
+    "endgame": "Use the measured rare-ring scenario: hit DPS, Life, EHP, physical maximum hit and capped elemental resistances are unchanged; mana regeneration exceeds the modeled spend estimate.",
+    "manaEstimateCaveat": "manaSpendRate is the modeled mana cost \u00d7 cast-speed estimate; it is not observed gameplay uptime or proof of in-game sustain."
+  },
+  "limitations": [
+    "No quest/vendor/drop or market evidence for the assumed items; acquisition remains unresolved and is not inferred from pinned item data.",
+    "No live-client, gameplay-quality, or external playtest validation.",
+    "No calibrated production gate thresholds are asserted.",
+    "Live-client passive point-budget and respec legality remain unestablished; pinned PoB2 model evidence is not a claim about live-client behavior.",
+    "This experiment does not promote or modify a production build; all production publication restrictions remain in force."
+  ]
+}

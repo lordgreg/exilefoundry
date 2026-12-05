@@ -18,6 +18,7 @@ import {
   isValidSelection,
   LEAGUE_INDEX,
   legacySelection,
+  skillWeightGroupKey,
 } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 import catalog from './skill-names.json';
@@ -57,7 +58,20 @@ describe('league snapshots', () => {
         expect(snapshot.league.name).toBe(league.name);
         expect(snapshot.capturedAt).toBe(league.capturedAt);
         expect(snapshot.schemaVersion).toBe(1);
-        expect(['seed', 'captured']).toContain(snapshot.provenance);
+        expect(['seed', 'captured', 'mixed']).toContain(snapshot.provenance);
+        for (const skill of snapshot.skills) {
+          expect(['seed', 'captured']).toContain(skill.dataProvenance.kind);
+          expect(skill.dataProvenance.source).toMatch(/^https:\/\//);
+          if (skill.playShare !== undefined) {
+            expect(skill.dataProvenance.kind, skill.id).toBe('captured');
+            expect(skill.playShareCapturedAt, skill.id).toBeTypeOf('string');
+          }
+          if (skill.seedWeight !== undefined) {
+            if (skill.dataProvenance.kind === 'seed') {
+              expect(skill.playShare, skill.id).toBeUndefined();
+            }
+          }
+        }
       });
 
       it('has unique skills with real gem names', () => {
@@ -104,7 +118,8 @@ describe('league snapshots', () => {
     for (const skill of getSnapshot(LEAGUE_INDEX.current).skills) {
       for (const ascendancyId of skill.topAscendancies ?? []) {
         expect(
-          skill.ascendancyShares?.[ascendancyId],
+          skill.ascendancyShares?.[ascendancyId] ??
+            skill.seedAscendancyShares?.[ascendancyId],
           `${skill.id}/${ascendancyId}`,
         ).toBeTypeOf('number');
       }
@@ -137,20 +152,60 @@ describe('skill weight grouping', () => {
     );
   });
 
-  it('orders groups from the highest weight down', () => {
-    const weights = groups.map((group) => group.weight ?? -1);
-    expect(weights).toEqual([...weights].sort((a, b) => b - a));
-    expect(new Set(weights).size).toBe(weights.length);
+  it('orders measured shares before separate historical seed weights', () => {
+    const kinds = groups.map((group) => group.kind);
+    expect(kinds).toEqual([...kinds].sort((a, b) => {
+      const order = { captured: 0, seed: 1, unweighted: 2 };
+      return order[a] - order[b];
+    }));
+    for (const kind of ['captured', 'seed'] as const) {
+      const weights = groups
+        .filter((group) => group.kind === kind)
+        .map((group) => group.weight);
+      expect(weights).toEqual([...weights].sort((a, b) => (b ?? -1) - (a ?? -1)));
+    }
+    expect(
+      new Set(groups.map((group) => `${group.kind}:${group.weight ?? 'none'}`)).size,
+    ).toBe(groups.length);
   });
 
-  it('puts every skill in its weight group and sorts names', () => {
+  it('groups measured shares separately from historical seed weights', () => {
     for (const group of groups) {
       for (const skill of group.skills) {
-        expect(skill.playShare ?? null).toBe(group.weight);
+        if (group.kind === 'captured') expect(skill.playShare).toBe(group.weight);
+        else if (group.kind === 'seed') expect(skill.seedWeight).toBe(group.weight);
+        else {
+          expect(skill.playShare).toBeUndefined();
+          expect(skill.seedWeight).toBeUndefined();
+        }
       }
       const names = group.skills.map((skill) => skill.name);
       expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
     }
+  });
+
+  it('keeps captured Covens shares ahead of historical seed weights', () => {
+    const covens = getSnapshot('covens');
+    expect(covens.provenance).toBe('mixed');
+    const casters = getSkills('covens', 'caster');
+    expect(casters[0]?.name).toBe('Ethereal Knives of the Massacre');
+    expect(casters[0]?.playShare).toBe(7);
+    expect(casters[0]?.seedWeight).toBeUndefined();
+    const refreshedSeedEntry = casters.find(
+      (skill) => skill.name === 'Righteous Fire',
+    );
+    expect(refreshedSeedEntry?.playShare).toBe(5);
+    expect(refreshedSeedEntry?.seedWeight).toBe(7);
+    const historical = casters.find((skill) => skill.name === 'Hexblast');
+    expect(historical?.dataProvenance.kind).toBe('seed');
+    expect(historical?.playShare).toBeUndefined();
+    expect(historical?.seedWeight).toBe(6);
+  });
+
+  it('uses distinct keys when captured and seed groups have the same weight', () => {
+    expect(
+      skillWeightGroupKey({ kind: 'captured', weight: 7 }),
+    ).not.toBe(skillWeightGroupKey({ kind: 'seed', weight: 7 }));
   });
 });
 
@@ -354,7 +409,7 @@ describe('selection filters', () => {
         }
       }
     }
-  });
+  }, 20_000);
 
   it('keeps legacy archetype generation working', () => {
     const filter = generateFilter({

@@ -59,6 +59,7 @@ gear-socket probes.
 | `linked-sockets.filter` | `LinkedSockets >= 2` | Generic docs only; PoE2 evidence absent | Parser/load probe only. No positive matching item is specified; it remains unverified and must not be presented as verified. Beta emission requires an explicit assumption notice. |
 | `quality.filter` | `Quality >= 1` | Pinned blob contains `Quality 0` | Compare same-class quality 0 and positive-quality items. |
 | `stack-size.filter` | `StackSize >= 2` | Pinned blob uses StackSize | Compare same-base stack sizes 1 and 2+. |
+| `gold-area-stack-size.filter` | `BaseType == "Gold"` + `AreaLevel` bands + `StackSize >=` | Thresholds from #234/#259; `Gold` with `AreaLevel`/`StackSize` appears in pinned blob lines 152-192; no target-client area/stack match recorded | Boundary matrix below; every expected style is a hypothesis. |
 | `operator-equal.filter` | `Class ==` | Pinned blob uses `Class == "Waystones"` | Waystone green; non-Waystone control magenta. |
 | `continue.filter` | Continue on first matching Waystone rule | Pinned blob uses Continue | Tier 15+ Waystone should retain green border and get blue background from second rule; lower-tier Waystone gets blue background only. Compare styles independently. |
 | `show-hide.filter` | Show then Hide ordering | Both directives occur in pinned PoE2 filter | Tier 15+ Waystone shown green; lower-tier Waystone hidden; non-Waystone shown by fallback. Only test harmless ground drops in a disposable session. |
@@ -83,6 +84,46 @@ examples are at lines 4453-4468.
 
 The comparator fixtures test `<=`, `==`, and `>=`; do not claim coverage for
 `!`, `!=`, `<`, `=`, or `>` from them. Avoid editing fixtures.
+
+### Gold area/stack probe (unverified development probe, #234/#259)
+
+`gold-area-stack-size.filter` covers the proposed Gold thresholds: areas 1-10
+any stack; 11-30 `StackSize >= 11`; 31-60 `>= 21`; 61-75 `>= 51`; 76+
+`>= 251`. Each band has a distinct border colour. The Gold-only `Hide` precedes
+the magenta catch-all, so below-threshold Gold should stay hidden and a
+non-Gold item should reach magenta.
+
+| AreaLevel | StackSize | Expected observation |
+|---|---|---|
+| 10 | 11 | band 1 green: areas 1-10 have no stack gate |
+| 11 | 10 | hidden by the Gold-only fallback |
+| 11 | 11 | band 2 blue |
+| 30 | 11 | band 2 blue |
+| 31 | 20 | hidden: below the band 3 threshold |
+| 31 | 21 | band 3 cyan |
+| 60 | 21 | band 3 cyan |
+| 61 | 50 | hidden: below the band 4 threshold |
+| 61 | 51 | band 4 orange-red |
+| 75 | 51 | band 4 orange-red |
+| 76 | 250 | hidden: below the band 5 threshold |
+| 76 | 251 | band 5 purple |
+| any | any non-Gold (for example Divine Orb) | magenta catch-all |
+
+Evidence status: `BaseType == "Gold"` has a recorded target-client match
+(`basetype-known` PASS). `StackSize >=` and `AreaLevel <=` appear in the pinned
+PoE 2 Gold rules (blob lines 152-192); `AreaLevel >=` appears in later pinned
+area gates; `Hide` + `BaseType` appears elsewhere in the same filter (for
+example line 2318). That source evidence shows the forms were used in a real
+PoE 2 filter, but no target-client match is recorded for any area or stack
+rule. The exact thresholds and every expected outcome above are hypotheses;
+this probe does not establish client syntax or semantics. Do not use it to
+enable the PoE 2 Gold rules or mark them verified.
+
+AreaLevel is not printed by the filter: derive it from the area the item
+dropped in using a cited reference, or mark that row `NOT RUN`. Exact boundary
+stacks may be impractical to obtain; record the actual displayed stack size and
+leave unproduced cells `NOT RUN`. No manual run of this fixture has been
+recorded.
 
 ## Observation record
 

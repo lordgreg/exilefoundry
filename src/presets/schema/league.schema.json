@@ -16,14 +16,21 @@
     },
     "capturedAt": { "type": "string", "format": "date-time" },
     "source": { "type": "string", "format": "uri" },
-    "provenance": { "enum": ["seed", "captured"] },
+    "provenance": { "enum": ["seed", "captured", "mixed"] },
     "skills": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "family", "classes", "leveling"],
+        "required": [
+          "id",
+          "name",
+          "family",
+          "classes",
+          "leveling",
+          "dataProvenance"
+        ],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
@@ -57,7 +64,31 @@
               "maximum": 100
             }
           },
+          "seedAscendancyShares": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
           "playShare": { "type": "number", "minimum": 0 },
+          "seedWeight": { "type": "number", "minimum": 0 },
+          "playShareCapturedAt": { "type": "string", "format": "date-time" },
+          "ascendancySharesCapturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dataProvenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "capturedAt", "source"],
+            "properties": {
+              "kind": { "enum": ["seed", "captured"] },
+              "capturedAt": { "type": "string", "format": "date-time" },
+              "source": { "type": "string", "format": "uri" }
+            }
+          },
           "leveling": { "type": "boolean" },
           "weapon": { "$ref": "#/definitions/slot" },
           "offhand": {

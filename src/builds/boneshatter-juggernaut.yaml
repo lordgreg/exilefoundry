@@ -20,7 +20,6 @@ dad: true
 # The Dad chip is a playstyle label, not a lower bar. This build is measured on
 # the standard floors because a hit build can clear them; the Dad damage floor
 # would hide how far the measured DPS is above the gate.
-gateProfile: standard
 
 pros:
   - { weight: 3, text: "Very tanky" }
@@ -213,6 +212,7 @@ filter:
       itemClasses: ["Two Hand Axe"]
     offhand: null
 
+treeAllocationDeltas: true
 tree:
   # Resolute Technique is the SSF answer to accuracy: a strength build cannot
   # afford to miss, and the node is a short path from the Marauder start.
@@ -327,7 +327,9 @@ steps:
         # one ascendancy lab available; the band default (until-28) is zero.
         labs: 1
         watch: >-
-          Stay on Sunder through 38: this step is the Sunder measurement, not a
+          Use this post-Normal-Labyrinth tree only after that award; otherwise
+          retain the prior ascendancy allocation. Stay on Sunder through 38:
+          this step is the Sunder measurement, not a
           Boneshatter step. Brutality is already usable at 38, but the guide
           swaps at 39 when the next step opens. The four links and the missing
           rare axe are what make this stretch feel bad, so spend nothing to fix
@@ -585,6 +587,41 @@ steps:
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
           - { slot: utility, name: "Amethyst Flask", note: "Caps chaos resistance for pinnacle bosses." }
+      - id: endgame-level-100
+        level: 100
+        main: Boneshatter
+        trigger: { from: 96, budget: trade }
+        points: 123
+        labs: 4
+        treeExtensionNodeIds: [476, 2913, 18302, 26866, 30691, 34009, 41472, 44908, 48438, 61471]
+        watch: >-
+          Required measured level-100 min-max snapshot. It preserves the exact
+          accepted level-96 tree as a prefix and adds the named ten-point route.
+          Keep the existing loadout as the starting configuration; compare the
+          new measurement before changing gear or gems. Trade gear and quest
+          completion are not automatic level rewards.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems: [Boneshatter, Melee Physical Damage, Brutality, Pulverise, Fortify, Ruthless]
+          - slot: Weapon 1
+            gems: [Leap Slam, Enduring Cry]
+          - slot: Helmet
+            gems: [Herald of Purity, Determination]
+          - slot: Gloves
+            gems:
+              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before they trigger." }
+              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+          - slot: Boots
+            gems:
+              - Decoy Totem
+              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+        flasks:
+          - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
+          - { slot: utility, name: "Silver Flask", note: "Onslaught: attack speed and movement." }
+          - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
+          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
+          - { slot: utility, name: "Amethyst Flask", note: "Caps chaos resistance for pinnacle bosses." }
 
 ascendancyOrder:
   # Unflinching is the normal-lab step; Unbreakable is the cruel-lab step.
@@ -638,3 +675,7 @@ changelog:
     notes:
       - "The six-link runs Fortify and Ruthless instead of Close Combat and Faster Attacks: at 49 dexterity neither dex support could be equipped."
       - "The five-link runs Ruthless instead of Faster Attacks for the same reason."
+  - season: covens
+    date: "2026-12-05"
+    notes:
+      - "Added a separately measured optional level-100 extension; the existing campaign, maps and pinnacle steps remain authored in place."

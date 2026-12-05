@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
 import { stepRangeLabel } from '../../core/builds/stepView.ts';
-import type { StepViewRoot, StepViewStep } from '../../core/builds/stepView.ts';
+import type { StepViewStep } from '../../core/builds/stepView.ts';
+
+type PickerStep = StepViewStep | { id: string; label: string };
+type PickerRoot = { id: string; label: string; steps: readonly PickerStep[] };
+const stepLabel = (entry: PickerStep) => 'label' in entry ? entry.label : stepRangeLabel(entry);
 
 function StepRow({
   entry,
   active,
   onSelect,
 }: {
-  entry: StepViewStep;
+  entry: PickerStep;
   active: boolean;
   onSelect: (id: string) => void;
 }) {
@@ -22,7 +26,7 @@ function StepRow({
           : 'flex w-full items-center justify-between gap-2 rounded-md border border-transparent px-2.5 py-1.5 text-left text-[11px] text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
       }
     >
-      <span className="truncate">{stepRangeLabel(entry)}</span>
+      <span className="truncate">{stepLabel(entry)}</span>
     </button>
   );
 }
@@ -37,7 +41,7 @@ export default function StepPicker({
   onSelect,
   variant = 'guide',
 }: {
-  roots: StepViewRoot[];
+  roots: readonly PickerRoot[];
   step: string;
   onSelect: (id: string) => void;
   variant?: 'guide' | 'menu';
@@ -74,7 +78,7 @@ export default function StepPicker({
               >
                 <span>{root.label}</span>
                 <span className="text-[10px] font-normal normal-case tracking-normal text-zinc-600">
-                  {activeRoot ? stepRangeLabel(currentRoot!.steps.find((entry) => entry.id === step)!) : `${root.steps.length}`}
+                  {activeRoot ? stepLabel(currentRoot!.steps.find((entry) => entry.id === step)!) : `${root.steps.length}`}
                 </span>
               </button>
               {open && (

@@ -54,7 +54,7 @@ test('compiled source matches the committed artifact byte-for-byte', async () =>
     name: 'From Scratch',
     kind: 'from-scratch',
   });
-  assert.deepEqual(output.phases.map(({ id }) => id), ['leveling', 'endgame']);
+  assert.deepEqual(output.phases.map(({ id }) => id), ['campaign', 'maps', 'endgame']);
   assert.deepEqual(output.strictness.map(({ id }) => id), [
     'soft',
     'strict',
@@ -194,7 +194,7 @@ test('requires every phase and strictness and keeps meta disabled', async () => 
         mislabeled.review,
         mislabeled.schema,
       ),
-    /expected ordered options leveling \(Leveling\), endgame \(Endgame\)/,
+    /expected ordered options campaign \(Campaign\), maps \(Maps\), endgame \(Endgame\)/,
   );
 
   const reordered = await loadInputs();

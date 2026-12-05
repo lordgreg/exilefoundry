@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { AUDIT_CASES } from '../core/audit/cases.ts';
 import {
   AUDIT_PHASES,
@@ -10,6 +10,10 @@ import {
 import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
+import { PageHeading } from './PageHeading.tsx';
+import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+const poe2AuditModule = '/src/ui/poe2/Poe2AuditPage.tsx';
+const Poe2AuditPage = lazy(() => import(/* @vite-ignore */ poe2AuditModule));
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 
@@ -46,7 +50,7 @@ function cellClass(shown: boolean, decidedBy: 'rule' | 'default'): string {
   return 'bg-emerald-950/60 hover:bg-emerald-900/70';
 }
 
-export default function TestsPage() {
+function Poe1TestsPage() {
   const report = useMemo(() => buildAuditReport(), []);
   const [kind, setKind] = useState<Kind>('all');
   const [query, setQuery] = useState('');
@@ -106,17 +110,11 @@ export default function TestsPage() {
       <SiteHeader active="tests" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 sm:py-12">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-          Path of Exile 1
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          Behaviour audit
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-          Every preset the generator ships, run through the real matcher against a
-          catalog of labelled drops. Each cell shows whether the item is visible
-          and, when you open it, the exact rule and emitted line that decided it.
-        </p>
+        <PageHeading
+          eyebrow="Path of Exile 1"
+          title="Behaviour audit"
+          description="Every preset the generator ships, run through the real matcher against a catalog of labelled drops. Each cell shows whether the item is visible and, when you open it, the exact rule and emitted line that decided it."
+        />
         <p className="mt-2 text-xs text-zinc-500">
           App v{report.version} - presets {report.presetVersion} - league{' '}
           {report.league} - {report.builds.length} builds - {totalVariants} variants
@@ -328,6 +326,32 @@ export default function TestsPage() {
         calls the network.
       </p>
       </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export default function TestsPage() {
+  const isPoe2 = typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.hash.slice(1)).get('game') === 'poe2';
+  if (!isPoe2) return <Poe1TestsPage />;
+  if (POE2_LOCAL_CANDIDATE) {
+    return (
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <Poe2AuditPage />
+      </Suspense>
+    );
+  }
+  return (
+    <div className="min-h-dvh">
+      <SiteHeader active="tests" game="poe2" />
+      <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
+        <PageHeading
+          eyebrow="Path of Exile 2"
+          title="Behaviour audit unavailable"
+          description="The PoE 2 audit requires the local development candidate flag. Production does not expose candidate matching or Spark draft fixtures."
+        />
+      </main>
       <SiteFooter />
     </div>
   );

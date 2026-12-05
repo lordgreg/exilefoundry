@@ -275,7 +275,7 @@ export function compileFilter(config: FilterConfig): CompiledFilter {
     add('gear', gearRules(archetype, preset, config.phase, config.strictness));
   }
   if (sections.gems) add('gems', gemRules(preset));
-  if (sections.currency) add('currency', currencyRules(preset));
+  if (sections.currency) add('currency', currencyRules(preset, config.phase));
   if (sections.maps) add('maps', mapRules(preset, config.phase));
   if (sections.uniques) add('uniques', uniqueRules(preset));
 

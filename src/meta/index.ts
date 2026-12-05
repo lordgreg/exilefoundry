@@ -45,11 +45,19 @@ export function getSkills(
 ): SkillEntry[] {
   return getSnapshot(leagueId)
     .skills.filter((skill) => skill.family === familyId)
-    .sort(
-      (a, b) =>
-        (b.playShare ?? 0) - (a.playShare ?? 0) ||
-        a.name.localeCompare(b.name),
-    );
+    .sort((a, b) => {
+      const aRank = a.playShare !== undefined ? 0 : a.seedWeight !== undefined ? 1 : 2;
+      const bRank = b.playShare !== undefined ? 0 : b.seedWeight !== undefined ? 1 : 2;
+      return (
+        aRank - bRank ||
+        (aRank === 0
+          ? (b.playShare ?? 0) - (a.playShare ?? 0)
+          : aRank === 1
+            ? (b.seedWeight ?? 0) - (a.seedWeight ?? 0)
+            : 0) ||
+        a.name.localeCompare(b.name)
+      );
+    });
 }
 
 export function getSkill(
@@ -60,29 +68,51 @@ export function getSkill(
 }
 
 export interface SkillWeightGroup {
-  /** Null for skills without a seed weight. */
+  kind: 'captured' | 'seed' | 'unweighted';
+  /** Measured share or historical seed weight; null when neither exists. */
   weight: number | null;
   skills: SkillEntry[];
 }
 
+export function skillWeightGroupKey(
+  group: Pick<SkillWeightGroup, 'kind' | 'weight'>,
+): string {
+  return `${group.kind}:${group.weight ?? 'none'}`;
+}
+
 /**
- * Groups a league's skills by seed weight, highest first. Skills without a
- * weight fall into a final `null` group. Names sort within each group.
+ * Groups captured shares and historical seed weights separately. Unweighted
+ * skills fall into a final group, and names sort within each group.
  */
 export function groupSkillsByWeight(leagueId: string): SkillWeightGroup[] {
-  const groups = new Map<number | null, SkillEntry[]>();
+  const groups = new Map<string, SkillWeightGroup>();
   for (const skill of getSnapshot(leagueId).skills) {
-    const weight = skill.playShare ?? null;
-    const group = groups.get(weight) ?? [];
-    group.push(skill);
-    groups.set(weight, group);
+    const kind =
+      skill.playShare !== undefined
+        ? 'captured'
+        : skill.seedWeight !== undefined
+          ? 'seed'
+          : 'unweighted';
+    const weight =
+      kind === 'captured'
+        ? skill.playShare!
+        : kind === 'seed'
+          ? skill.seedWeight!
+          : null;
+    const key = skillWeightGroupKey({ kind, weight });
+    const group = groups.get(key) ?? { kind, weight, skills: [] };
+    group.skills.push(skill);
+    groups.set(key, group);
   }
   for (const group of groups.values()) {
-    group.sort((a, b) => a.name.localeCompare(b.name));
+    group.skills.sort((a, b) => a.name.localeCompare(b.name));
   }
-  return [...groups.entries()]
-    .sort(([a], [b]) => (b ?? -1) - (a ?? -1))
-    .map(([weight, skills]) => ({ weight, skills }));
+  const kindOrder = { captured: 0, seed: 1, unweighted: 2 };
+  return [...groups.values()].sort(
+    (a, b) =>
+      kindOrder[a.kind] - kindOrder[b.kind] ||
+      (b.weight ?? -1) - (a.weight ?? -1),
+  );
 }
 
 export function getAscendanciesForSkill(skill: SkillEntry): Ascendancy[] {

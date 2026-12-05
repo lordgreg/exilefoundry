@@ -296,9 +296,9 @@ describe('rarity theme', () => {
 
   it('gives Divine a bright gold fill with dark text', () => {
     expect(styleOf(divine)).toMatchObject({
-      textColor: COLORS.nearBlack,
-      borderColor: COLORS.nearBlack,
-      backgroundColor: COLORS.divineGold,
+      textColor: [9, 9, 0, 255],
+      borderColor: [255, 48, 48, 255],
+      backgroundColor: [255, 223, 0, 255],
     });
   });
 
@@ -334,6 +334,56 @@ describe('rarity theme', () => {
       expect(divineStyle.textColor, theme.id).not.toEqual(
         divineStyle.backgroundColor,
       );
+      expect(divineStyle.borderColor, theme.id).not.toEqual(
+        divineStyle.backgroundColor,
+      );
+    }
+  });
+
+  it('keeps Divine prominent across themes and muted media suppression intact', () => {
+    for (const theme of THEMES) {
+      const filter = generateFilter({
+        selection: { mode: 'family', familyId: 'caster' },
+        phase: 'endgame',
+        strictness: 'soft',
+        theme: theme.id,
+      });
+      const rule = filter.rules.find(
+        (entry) => entry.comment === 'Divine Orb - alert',
+      );
+      const style = rule?.style;
+
+      expect(style, theme.id).toBeDefined();
+      expect(style?.alertVolume, theme.id).toBe(300);
+      if (theme.id === 'muted') {
+        expect(style?.fontSize).toBe(32);
+        expect(style?.textColor).toEqual(COLORS.grey);
+        expect(style?.borderColor).toEqual(COLORS.grey);
+        expect(style?.backgroundColor).toEqual(COLORS.black);
+        expect(style?.alertSound).toBeUndefined();
+        expect(style?.minimapIcon).toBeUndefined();
+        expect(style?.playEffect).toBeUndefined();
+      } else {
+        expect(style?.fontSize).toBe(45);
+        expect(style?.alertSound).toBe(6);
+        expect(style?.minimapIcon).toEqual({
+          size: 2,
+          color: 'Yellow',
+          shape: 'Star',
+        });
+        expect(style?.playEffect).toBe('Yellow');
+      }
+
+      if (theme.id === 'rarity') {
+        expect(style?.textColor).toEqual([9, 9, 0, 255]);
+        expect(style?.borderColor).toEqual([255, 48, 48, 255]);
+        expect(style?.backgroundColor).toEqual([255, 223, 0, 255]);
+      }
+      if (theme.id === 'contrast') {
+        expect(style?.textColor).toEqual(COLORS.white);
+        expect(style?.borderColor).toEqual([255, 48, 48, 255]);
+        expect(style?.backgroundColor).toEqual(COLORS.black);
+      }
     }
   });
 

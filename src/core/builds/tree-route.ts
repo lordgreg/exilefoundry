@@ -68,6 +68,15 @@ export interface StepRoute {
   limbs: RouteLimb[];
 }
 
+/** Exact checkpoint-to-checkpoint node changes in legal spend/refund order. */
+export interface TreeAllocationDelta {
+  retainedNodeIds: number[];
+  addedNodeIds: number[];
+  allocationOrder: number[];
+  refundedNodeIds: number[];
+  refundOrder: number[];
+}
+
 export interface StepRouteInput {
   nodes: readonly RouteTreeNode[];
   edges: readonly (readonly [number, number])[];
@@ -77,6 +86,93 @@ export interface StepRouteInput {
   current: readonly number[];
   /** The seed's notable patterns, in priority order (`tree.targets`). */
   targets?: readonly string[];
+}
+
+/**
+ * Derive a deterministic legal delta from two complete allocations.
+ *
+ * Refunds peel removable leaves until only retained nodes remain. New nodes are
+ * then allocated from the retained tree's frontier. A first checkpoint starts
+ * from its measured class-start node. Missing topology or an impossible order
+ * is an error; node ids are never used as a substitute for legality.
+ */
+export function treeAllocationDelta(input: StepRouteInput & { start?: number }): TreeAllocationDelta {
+  const previous = new Set(input.previous);
+  const current = new Set(input.current);
+  const retained = new Set([...current].filter((id) => previous.has(id)));
+  const removed = new Set([...previous].filter((id) => !current.has(id)));
+  const added = new Set([...current].filter((id) => !previous.has(id)));
+  const adjacency = new Map<number, number[]>();
+  for (const [a, b] of input.edges) {
+    push(adjacency, a, b);
+    push(adjacency, b, a);
+  }
+  const connected = (ids: ReadonlySet<number>): boolean => {
+    if (ids.size < 2) return true;
+    const first = ids.values().next().value as number;
+    const seen = new Set([first]);
+    const queue = [first];
+    for (let head = 0; head < queue.length; head += 1) {
+      for (const next of adjacency.get(queue[head]!) ?? []) {
+        if (!ids.has(next) || seen.has(next)) continue;
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+    return seen.size === ids.size;
+  };
+  if (!connected(previous) || !connected(current)) {
+    throw new Error('allocation delta requires connected previous and current trees');
+  }
+  if (previous.size === 0 && current.size > 0 &&
+      (input.start === undefined || !current.has(input.start))) {
+    throw new Error('first allocation delta requires its measured class-start node');
+  }
+
+  const refundOrder: number[] = [];
+  const remaining = new Set(previous);
+  while (removed.size) {
+    const candidate = [...removed]
+      .filter((id) => {
+        const after = new Set(remaining);
+        after.delete(id);
+        return connected(after);
+      })
+      .sort((a, b) => a - b)[0];
+    if (candidate === undefined) {
+      throw new Error('allocation delta cannot refund removed nodes without disconnecting the tree');
+    }
+    removed.delete(candidate);
+    remaining.delete(candidate);
+    refundOrder.push(candidate);
+  }
+
+  const available = new Set(retained);
+  const allocationOrder: number[] = [];
+  if (previous.size === 0 && input.start !== undefined && added.has(input.start)) {
+    available.add(input.start);
+    added.delete(input.start);
+    allocationOrder.push(input.start);
+  }
+  while (added.size) {
+    const candidate = [...added]
+      .filter((id) => (adjacency.get(id) ?? []).some((neighbor) => available.has(neighbor)))
+      .sort((a, b) => a - b)[0];
+    if (candidate === undefined) {
+      throw new Error('allocation delta cannot allocate remaining nodes from the connected tree');
+    }
+    added.delete(candidate);
+    available.add(candidate);
+    allocationOrder.push(candidate);
+  }
+
+  return {
+    retainedNodeIds: [...retained].sort((a, b) => a - b),
+    addedNodeIds: [...current].filter((id) => !previous.has(id)).sort((a, b) => a - b),
+    allocationOrder,
+    refundedNodeIds: [...previous].filter((id) => !current.has(id)).sort((a, b) => a - b),
+    refundOrder,
+  };
 }
 
 const COMPASS: readonly CompassWord[] = [

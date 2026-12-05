@@ -67,7 +67,7 @@ describe('game hash routing', () => {
       state: {
         mode: 'family',
         familyId: 'crossbow',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       },
       customRules: [{ opaque: { futureCondition: 'preserved' } }],
@@ -126,7 +126,7 @@ describe('game hash routing', () => {
       state: {
         mode: 'family',
         familyId: 'poe1-minion',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       },
       customRules: [{ condition: { future: true } }],
@@ -136,7 +136,7 @@ describe('game hash routing', () => {
       catalogue: poe2Catalogue,
     })).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
     await expect(classifyHashRouteForLocalCandidate(
-      '#game=poe2&mode=family&family=unknown&phase=leveling&strictness=soft',
+      '#game=poe2&mode=family&family=unknown&phase=campaign&strictness=soft',
       { enabled: true, catalogue: poe2Catalogue },
     )).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
     await expect(classifyHashRouteForLocalCandidate('#game=poe2', {

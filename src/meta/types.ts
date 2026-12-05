@@ -31,10 +31,24 @@ export interface SkillEntry {
   classes: CharacterClass[];
   /** Preferred ascendancies, in display order. Must belong to `classes`. */
   topAscendancies?: string[];
-  /** Curated seed weight, or a measured share when provenance is captured. */
+  /** Current measured distribution among builds, if captured. */
   ascendancyShares?: Record<string, number>;
-  /** Approximate share of the league's builds, for ordering. */
+  /** Historical curated ascendancy weights from seed data. */
+  seedAscendancyShares?: Record<string, number>;
+  /** Measured share of the league's builds. */
   playShare?: number;
+  /** Historical seed ranking weight; never a measured popularity percentage. */
+  seedWeight?: number;
+  /** Capture time for the measured popularity, retained across unrelated edits. */
+  playShareCapturedAt?: string;
+  /** Capture time for measured ascendancy shares, retained across unrelated edits. */
+  ascendancySharesCapturedAt?: string;
+  /** Provenance of this entry's current class/family/ascendancy data. */
+  dataProvenance: {
+    kind: 'seed' | 'captured';
+    capturedAt: string;
+    source: string;
+  };
   leveling: boolean;
   /** Skill-level overrides; the family supplies the defaults. */
   weapon?: SlotSpec;
@@ -44,8 +58,8 @@ export interface SkillEntry {
 
 export interface LeagueSnapshot {
   schemaVersion: 1;
-  /** `seed` means curated placeholders; `captured` means measured data. */
-  provenance: 'seed' | 'captured';
+  /** Derived summary of whether entries are seed, captured, or mixed. */
+  provenance: 'seed' | 'captured' | 'mixed';
   league: { id: string; name: string };
   capturedAt: string;
   source: string;

@@ -2,8 +2,8 @@
 /**
  * One writer at a time for `src/generated/builds`.
  *
- * `builds:build`, `builds:verify`, `builds:calibrate`, `builds:no-flasks`,
- * `builds:check`, `builds:publish-pobs`, `builds:patch-facts` and `builds:sign`
+ * `builds:build`, `builds:verify`, `builds:check`, `builds:publish-pobs`,
+ * `builds:patch-facts` and `builds:sign`
  * all rewrite the same directory. Two of them at once do not fail: the faster
  * one's output is simply overwritten, so the committed report ends up a mix of
  * two runs and looks legitimate. This is a pid file that turns that race into a
@@ -19,13 +19,16 @@ import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeSync } f
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const lockPath = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../.cache/builds/pipeline.lock',
-);
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HELD = 'PIPELINE_LOCK_HELD';
 
-function readHolder() {
+export function pipelineLockPath(game = 'poe1', root = repoRoot) {
+  if (game === 'poe1') return resolve(root, '.cache/builds/pipeline.lock');
+  if (game === 'poe2') return resolve(root, '.cache/poe2-builds/pipeline.lock');
+  throw new Error(`unsupported build-pipeline game "${game}"`);
+}
+
+function readHolder(lockPath) {
   try {
     return JSON.parse(readFileSync(lockPath, 'utf8'));
   } catch {
@@ -46,7 +49,7 @@ function isRunning(pid) {
   }
 }
 
-function describe(holder) {
+function describe(holder, lockPath) {
   if (!holder) return `an unreadable lock file (${lockPath})`;
   const since = holder.startedAt
     ? new Date(holder.startedAt).toLocaleTimeString('en-GB')
@@ -59,8 +62,12 @@ function describe(holder) {
  * interrupt handlers release it too, so a failing run does not leave a lock
  * behind for the next person.
  */
-export function holdPipelineLock(label) {
-  if (process.env[HELD] === '1') return () => {};
+export function holdPipelineLock(label, { game = 'poe1', root = repoRoot } = {}) {
+  const inherited = game === 'poe1'
+    ? process.env[HELD] === '1'
+    : process.env[`${HELD}_POE2`] === '1';
+  if (inherited) return () => {};
+  const lockPath = pipelineLockPath(game, root);
   mkdirSync(dirname(lockPath), { recursive: true });
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -99,13 +106,13 @@ export function holdPipelineLock(label) {
       return release;
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      const holder = readHolder();
+      const holder = readHolder(lockPath);
       if (holder && isRunning(holder.pid)) {
         // Contention is a normal thing to hit with several terminals open, not
         // a crash: say who holds it and stop, without a stack trace.
         console.error(
           `${label}: another build-pipeline run is writing src/generated/builds:\n` +
-            `  ${describe(holder)}\n` +
+            `  ${describe(holder, lockPath)}\n` +
             `wait for it to finish. If that process is gone, remove ${lockPath}.`,
         );
         process.exit(1);

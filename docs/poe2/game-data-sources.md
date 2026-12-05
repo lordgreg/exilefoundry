@@ -174,3 +174,45 @@ verified live patch version must remain separate facts.
   extraction/publication: verify target client/build compatibility, establish
   the allowed use of the exact derived data, and validate every emitted
   filter condition against the client.
+
+## Data needed for a complete first guide
+
+The committed PoE 2 datasets are sufficient for compiling and measuring a
+candidate, but not for substantiating a complete player-facing guide. Keep the
+game-data pin at **0.5.0** and the oracle at **PoB2 v0.23.1**; the RePoE export
+version is **0.5.5.10** and is not evidence that it is equivalent to game
+version 0.5.0.
+
+| Guide fact still needed | Existing data and its limit | Evidence needed before a production guide |
+|---|---|---|
+| Skill/support gem availability and when a character can equip/acquire them | Pinned PoB2 `src/Data/Gems.lua` provides gem definitions and attribute requirements for the oracle. RePoE's pinned `skill_gems` table (export 0.5.5.10) is not compiled into the project registry. Neither source establishes quest/vendor availability. | Verify each checkpoint's gem and support acquisition against official GGG material where available, then the [PoE 2 Wiki](https://www.poe2wiki.net/) when official material does not cover it. Record the page/source revision or access date and game version in guide evidence. |
+| Campaign quest rewards, passive/weapon-set points, ascendancy-trial completion and respec costs | The tree and PoB2 report validate allocations and modeled point totals. They do not prove which quests/trials grant them or that the authored transition is attainable. | Source the campaign and trial reward/requirement facts from GGG first, then the wiki; record the exact quest/trial, reward and version for each progression transition. |
+| Gear availability, base level and attainable modifier assumptions at each checkpoint | The reviewed filter registry and RePoE base-item maintenance extract are for filter names/metadata. PoB2 can measure supplied items but does not prove that those items or rolls are attainable. | Cite official item/crafting information where published; otherwise use the wiki for base requirements and modifier/crafting facts. Keep trade price claims out unless separately supported by the scoped poe.ninja economy data. |
+| First-guide visual assets | No PoE 2 guide asset dataset is currently maintained. Tree geometry is generated from the pinned PoB2 tree; it is not a permitted image/asset source. | Use only source-specific permitted assets under #112, retaining attribution/license/provenance. Do not fetch or extract game resources as a substitute. |
+
+These are content/evidence gaps, not a request for a universal game database.
+Do not fill them from PoE 1 datasets, infer acquisition from PoB, or turn
+RePoE's release metadata into a droppability claim. A guide can remain a draft
+until its required facts have source-specific evidence.
+
+## Maintenance
+
+- The existing `economy-poe2.yml` workflow refreshes only the configured
+  poe.ninja currency economy daily. It skips if `POE2_LEAGUE` is unset, writes
+  only `src/generated/poe2/economy.json`, validates before atomic replacement,
+  and proposes changes through its own rolling PR.
+- `validate-poe2-builds.yml` runs weekly and on manual dispatch. It rechecks the
+  pinned PoB2 runtime, RePoE-derived development registry and maintenance
+  extract, PoE 2 patch facts and tree geometry, draft measurement/round-trip,
+  and production-vs-draft lifecycle. It is validation-only: it does not
+  silently update a pin or publish artifacts. A deliberate game patch update
+  requires reviewed contract/source changes and a manual dispatch against that
+  exact pin.
+- The existing weekly `validate-assets.yml` checks synthetic asset permission
+  and validation behavior. It does not retrieve PoE 2 assets; permitted source
+  inventories and UI belong to #112/#122.
+
+All game-derived inputs remain under their game's namespace. The extractor
+output is checked in the workflow scratch directory; the generated production
+catalogue and existing good snapshots are not replaced by a failed source
+request or validation.

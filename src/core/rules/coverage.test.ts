@@ -58,8 +58,8 @@ describe('template coverage', () => {
     expect(covered('show-t15-maps', 'endgame', 'uber')).toBe(true);
   });
 
-  it('does not claim leveling map coverage', () => {
-    expect(covered('show-t15-maps', 'leveling', 'soft')).toBe(false);
+  it('recognises map coverage in leveling and keeps other coverage', () => {
+    expect(covered('show-t15-maps', 'leveling', 'soft')).toBe(true);
     expect(covered('show-quality-gems', 'leveling', 'soft')).toBe(true);
     expect(covered('show-top-currency', 'leveling', 'soft')).toBe(true);
   });

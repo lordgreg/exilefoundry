@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "id": "poe2-calibration-cross-archetype-probes",
+  "status": "oracle-measured-probes-not-must-pass-calibration-set",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "checkpoints": [
+    {
+      "id": "campaign-42",
+      "characterLevel": 42,
+      "enemyLevel": 40,
+      "resistancePenalty": -30,
+      "enemy": "Boss"
+    },
+    {
+      "id": "endgame-90",
+      "characterLevel": 90,
+      "enemyLevel": 82,
+      "resistancePenalty": -60,
+      "enemy": "Boss"
+    }
+  ],
+  "sharedAssumptions": {
+    "defensiveGear": "same five rare life/resistance assumptions at each stage across archetypes; campaign tiers 80 Life and 24% all elemental resistances per item, endgame source-tier rolls as enumerated in the Spark seed",
+    "attributes": "+50 Intelligence amulet for spell/minion fixtures; +50 Dexterity amulet for attack fixture; synthetic scenario, no acquisition claim",
+    "pointBudget": "unknown",
+    "sustain": "not gameplay verified"
+  },
+  "archetypeMetricMap": {
+    "spell": "hitDps",
+    "minion": "minionHitDps",
+    "attack": "hitDps"
+  },
+  "records": [
+    {
+      "archetype": "spell",
+      "checkpoint": "campaign-42",
+      "characterLevel": 42,
+      "enemyLevel": 40,
+      "resistancePenalty": -30,
+      "fixture": "spell.xml",
+      "sourceFixtureSha256": "19a215d9d04a2187d20e41527ab1e58d613d5771c7bb8da5f5c9d2870f09784a",
+      "measurementXmlSha256": "81cc0e0dc044f495378c0b2e9f07ccbc1f72aac6c576f289a2f61005884c334f",
+      "pobCode": "eJy9VlFv2zYQftevOBAo9pB1thwH6QbLheOkroGkCyyveRwu0tkmTJEaefLifz-IkizFToK2w_YikPcd7_uO4pE3-viUKdiRddLoSIS_9AWQTkwq9ToSfyw_vf8gPo6D0T3y5vfVVSFViQzGAcDIz2An6e87k1IkloubGwGJQue-YEaRiI1NyJJzApINWkyY7C3tSE0KNtWaFSpHAhjtmvhrI6P_ZyggQ6ljk2yJZ9YUeSRCAegS0um0pfhiNAlQZdBIDAei55XFW6mUA0xY7shPYuIyQIk2eEwMMm2tjd0TT9qlU1SJ8-xHgLeRxkdFaSTYFnSIBDCaUQaJKbTnhR1aiZrnaSTiHO1WgMaM4pySg6FOIuwL-KtAJXkfib4AV1Id1t0r3JNtaGfKPKIKa3JYU1Y63hFjioy9OVPmerPy4wXPKKu5nqvufYvsBeYynaJjqddxkefGcjcJD0ONw7xN57VsqhDdqD-cWxVqRtnEJqhpSVlufijHqdFsjVKUXpNjWyQsjX4h2dYPOo7fmvOLLP8--RfDvroNo-pI1AXRayrCl081c-OR56nLqBw3VeSBpngWaCXvf4O7yWw-DWKZb4wuz8AD6jQ4C4EN-KIHswJUCuKcyq-nCMKLdyB1YgkdpXCHGmFBa9JksZQPC2Qa-Xw7pINj0lvMpYNJViji4OyiX3LONZNSck06OY0Q9tsQi8niJvhMT2RLflZUTX5ysDCPFJx98OEyfJJZkcGtXFFwNhi-K42fpCVYkJOOUSetfWpU-pL9Vq437DenBU-1hUfaZsqYDL5Kh2sKHmSyJQtLiRbf1PYS1_cKP9U2ONJ2XbgtzCy6PIiRpYaZMjtybyr7nt15TfGpsvMjZRO3gaUlTINYqi3ESuY52beV_Tf_c3h81lARTI1Ng1upScMVKf5ff2X78gFLVhSJa1phoViMR7Ey7G-6SDwQ5kZDKEBydQGFovfMo6q4Fh8c4Vcm3cPEZqawnSD9I6_PpLJulPCYpjpTHYdTHsNd_PwYJ9WNPyzhXr0T9cj5m29piZq2wd_0bcuQUwLapOQicTEcDi9_Hl6e_yqALVGnb7moG6CS57IZayarUdW2Tg9TWvplX-GY7P5mtaKEXSTqLqZXqvGjqdErua6FVZPnDc3B1lzKo7nOCwZdZI9kI_H-vC_qvbCHI3FPGhXvO2_C80XDwxrSlO39JX7i7Nj6VvHKlG1ex33uvKnXvDAHiVVu1XQcjHonreU_c6VuRA==",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Sorceress",
+      "skill": "Spark",
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 65,
+          "name": "Spark",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Rapid Casting I",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Controlled Destruction",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "hitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 1973.2074325049,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 59.8,
+        "intelligence": 65,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 21,
+        "manaRegen": 15.8,
+        "manaSpendRate": 34.5,
+        "manaUnreserved": 344,
+        "physicalMaxHit": 1028,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": [],
+      "codeSha256": "13fdcf478d917502843c40f595d27c0bb67bcb7c8bf74bb194a0c2f21a19932a"
+    },
+    {
+      "archetype": "spell",
+      "checkpoint": "endgame-90",
+      "characterLevel": 90,
+      "enemyLevel": 82,
+      "resistancePenalty": -60,
+      "fixture": "spell.xml",
+      "sourceFixtureSha256": "19a215d9d04a2187d20e41527ab1e58d613d5771c7bb8da5f5c9d2870f09784a",
+      "measurementXmlSha256": "d708587d18a74e3f9df0551c5e2b72033f2594ba520c64f5f55b0bb4686a426e",
+      "pobCode": "eJy1VlFv2zYQftevOBDok9fZSuymGawUjpN6BpIusLzmcbhIZ4cwRarkyav__SBKshTb2dpuexHI-473fUfxyBt_-Jop2JJ10uhIhD8PBJBOTCr1OhK_Lz--fS8-XAXjB-Tn31bXhVQlcnYVAIz9DLaS_rw3KUViubi9FZAodO4TZhSJ2NiELDknIHlGiwmTvaMtqUnBplqzQuVIAKNdE39uZAz-CAVkKHVskg3xzJoij0QoAF1COp22FJ-MJgGqDBqJy4Hoe2XxRirlABOWW_KTmLgMUKINHhODTFtrY_fEk3bpFFXiPPsB4G2k8UlRGgm2Be0jAYxnlEFiCu15YYtWouZ5Gok4R7sRoDGjOKdkb6iTCAcCvhSoJO8iMRDgSqr9ugeFO7IN7UyZJ1RhTQ5rykrHe2JMkbE_Z8pcf1Z-vOAZZTXXS9X9b5G9wFymU3Qs9Tou8txY7ibhYahxmLfpvJZNFaIb9Ydzq0LNKJvYBDUtKcvND-U4NZqtUYrSG3Jsi4Sl0SeSbf2g4_itOZ9k-ffJnwz76jaMqyNRF0S_qQhfPtXMXY09T11G5bipIg80xbNAK3n3C9xPZvNpEMv82ejyDDyiToNeCGzAFz2YFaBSEOdUfj1FEI7egNSJJXSUwj1qhAWtSZPFUj4skGns8-2Qnh2S3mEuHUyyQhEHvdGg5JxrJqXkmnRyHCEctCEWk8Vt8Bkdl_SsKIil2sDCPFHQCy9HZawMv8qsyOBOrijonY_elMaP0hIsyEnHqJPWPjUqPWW_k-tn9jvTgsfCwgNhM2VMVtbVl4KCR5lsyMJSosWgFw4Hr4o7Rfa9yo_FnR2IuyncBmYWXR7EyFLDTJktub-X9j3785rkY2nnB9Im7hmWljCtfmesZJ6T_Qdp_88vHZ46a1Nj0-BOatJwTYqDXvju9aP2X__N9ukDlqwoEje0wkKxuBrHyrC_6iLxSJgbDaEAydUNFIr-C4-q5Fr87AC_NukOJjYzhe0EGRx4_Uoq60YJD2mqY9VxOOYx3MXPD3FS3fjDEu7XO1GPnL_6lpao6Rv8Vd_2DDkloE1KLhKj4XB48dPw4vxSAFuiTuMyqjugkueiGWsmq1HVtk4TU1oGZWPhmOzudrWihF0k6jamX6rxo6nRK7muhVWTlx3N3tbcyuO5zgsGXWRPZCPx9t1A1Hth90figTQq3nUehZeL3p81a0hTtvO3-JGzY-t7xWtT9nkd97nzpn7zxOwlVrlV06tg3D_qLf8CtTRuJg==",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Sorceress",
+      "skill": "Spark",
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 65,
+          "name": "Spark",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Rapid Casting I",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Controlled Destruction",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "hitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 59.8,
+        "intelligence": 65,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 21,
+        "manaRegen": 25.1,
+        "manaSpendRate": 34.5,
+        "manaUnreserved": 546,
+        "physicalMaxHit": 1988,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": [],
+      "codeSha256": "7193df04a25d78632c74dece03811ebed91d2958b5059a22cec1bd10012415b2"
+    },
+    {
+      "archetype": "minion",
+      "checkpoint": "campaign-42",
+      "characterLevel": 42,
+      "enemyLevel": 40,
+      "resistancePenalty": -30,
+      "fixture": "minion.xml",
+      "sourceFixtureSha256": "fc89549f946f39d54ac8a97a63f5168573e2d6a6feb70f1e827b538acb302098",
+      "measurementXmlSha256": "43c9ca717236614017ffd32573ace27610082776f401409ab907e0ea172b10d3",
+      "pobCode": "eJzFVlFv2zgMfvevIAQM99DbYrcpuiviDmnWZQGSrhf31scDazOpEFnyJDrX_PuDZSd2nG3AXu5eAoofRX4kFdKjD6-5gi1ZJ42ORfQuFEA6NZnU61j89fjp7Xvx4SYYPSC_fFndllJVyPlNADDyJ9hK-mdhMorF4_LuTkCq0Ll7zCkWT5LTFwHpC1pMmeyctqTGJZvafoXKkQBGuyb-uqcQ_h0JyFHqxKQb4qk1ZRGLSAC6lHQ2ad3fG00CVOU0FsNzMfCsko1UygGmLLfkDwlx5aBC93hCDDJrtXu9Dzxur05Qpc5H7wFeRxqfFWWxYFvSwRPAaEo5pKbUPi646sJCaml042-J0lGWbEgRG51oWZAVsEUrUfMsi0UNodpDGnNKCkpbBPZQk_-VgG8lKsm7WIRNTO-pzHOjj_25B4W76m6dwFSZZ1RRk0aXbptqX9kWpoP8KLE15RWVBTFmyDiYMeVuMK1-vLMp5f2Ej0s7OHSpvtC0crDvpW98fXJe9hGaN1DJx0-g0uzbv0QreXcN91-Wi_E8WCKzknoNSUoFWwqSQlrJ1xCFYfBnXeBrCAP_lJf0rZJneaFkKtldQxRMLWp24LlcgzeDCA5de0JrpbFQF2zkS9Fndd6yWoyns0kwx0I6GOelIg7OLkNgAzPNpJRck06pcdPJK2xdLMfLu-AzvZKFBWpWVB9-c7A0zxScvffucnyVeZnDXK4oODsfvqmUn6QlWJKTjlGnrX5iVPY9_VyuX1hX1WvBU25Rj9tUGZPDV-lwTcGTTDdk4VGixZ9y-16sXyV-yu28x-1j6TYwteiKIEGWGqbKbMn9lNmvVOdHjE-ZXfSYjd0LPFrCLEik2kCiZFH9s_-Hfg77bw0VwcTYLJhLTRpuSfF_2sp2uANLVhSLj7TCUrG4GSXKsJ-msaj_TwIk1-OpWiBd_NZkOxjb3JS2NYrCntVnUnnXSxT1DOoX0zE4jWO4i1_0cVJd_8Me_ERYGA1Rx6SyGDSVqEejn4defLRE--XoF0q7GAtKQZuMXCwuh8Ph1e_Dq4s_BLAl6mzny2bF15EaWTNZjarRdTZ1pQmr7emY7O5utaKUXSyaXT2o2HhpYvRKrhti9eF4Zh90-8E9mumiZNBl_kw2Fm8vQtFUxB5exQNpVLzr7I_jS8PDHdKU7_y0PjF2bP3H0K1x7sh85rxqsN9GB4p1bvXxJhgNTj6e_gXDggpp",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Witch",
+      "skill": "Skeletal Sniper Minion",
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 41,
+          "name": "Skeletal Sniper",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Skeletal Warrior",
+          "slot": "Weapon 1",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "minionHitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 1973.2074325049,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 0,
+        "intelligence": 65,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 0,
+        "manaRegen": 13.8,
+        "manaSpendRate": 0,
+        "manaUnreserved": 344,
+        "minionHitDps": 12.068581961769,
+        "physicalMaxHit": 1028,
+        "speed": 0,
+        "spirit": 200,
+        "strength": 7,
+        "unreservedSpirit": 165
+      },
+      "errors": [],
+      "codeSha256": "210c02d0196f738cfb31b867578e50e7adf3f9ec7efa1adba0043624bbe5572e"
+    },
+    {
+      "archetype": "minion",
+      "checkpoint": "endgame-90",
+      "characterLevel": 90,
+      "enemyLevel": 82,
+      "resistancePenalty": -60,
+      "fixture": "minion.xml",
+      "sourceFixtureSha256": "fc89549f946f39d54ac8a97a63f5168573e2d6a6feb70f1e827b538acb302098",
+      "measurementXmlSha256": "4026d833a2cdb7c88a21a909702c183be23234c0f2b042e61299cfe354350830",
+      "pobCode": "eJy1Vt9v2zgMfvdfQQjYU28Xu03WtYg7pFmXBUi6nt1bHw-qzSRCZMmV6Nzy3x8s27HjtAMG7F4CiR9FfvwR0uNPPzIJOzRWaBWy4E-fAapEp0KtQ_b345f3H9mnG2_8wGnzbXVbCFki5zcewNjdYCfw36VOMWSP0d0dg0Rya-95hiF7EpRsGCQbbnhCaBa4QzkpSFf6Ky4tMiBu1kjfGwr-PwGDjAsV62SLNDO6yEMWMOA2QZVOW_P3WiEDWRoN2ZXPBo5VvBVSWuAJiR26S4xUGijRBo-RQKSttJE7x5P26ZTLxDrvPcDJUPFniWnIyBR4sAQwnmEGiS6U8wu2fLAUSmhV24u4sJjGW5RIWsVK5GgY7LgRXNE8DVkFcdlAimcY55i0CDRQHf8lg5eCS0H7kPm1T2epyDKtju3ZB8n35dsqgJnUz1wGdRhdum2ofWGbmA7yVmBrzEoqSySecuKDOWFmB7PyxxmbYdYP-Di1g0OVqgd1KQdNLV3hq5t1Z-eh7oHyfNwCpaQpf8SNoP013H-LlpOFF3EiKdQa4gRzMujFuTCCriHwfe-vKsHX4HuulSN8Kc_zLJciEWSvIfBmhiuy4Lhcg1ODAA5Ve-LGCG2gStjYpaLP6rxltZzM5lNvwXNhYZIVEsk7G_lAGuaKUEqxRpVgbaYTl9-aiCbRnfedW4IlVyTRi4XcQqSf0TsLrkalrYz_EFmRwUKs0Du7GL0rhV-EQYjQCktcJa18qmX6mnwh1htSZepa8JRY0CM2k1pnMOX2pUDvSSRbNPAouOHeWTD03yT3mrNfZX5K7rxH7nNhtzAz3OZezEkomEm9Q_tzar-Sn7con1K76FGb2A08GuRpVc5Yirz8Y_-c2v9T0uFrvTbVJvUWQqGCW5TknQUf3m61313NdroDCZIYss-44oUkdjOOpSY3TkNW_aEYCKrm0zkbHOG3Ot3DxGS6MK1S4Pe0vqLMulaCoKdQNU1H4dSPpi5-0cdRdu0Pe_AT8lwrCDoqpcagzkQ1G91AdMdHg9hsR7dR2s2YYwJKp2hDNhoOh5d_DC8vrhiQQeys51G94ytP9VkRGsVlLeus6lLil-vTEpr93WqFCdmQ1ct6ULJxp6lWK7GuiVWX46F9kDWTezxXeUGgiuwZTcjef_BZnRFz6IoHVFzSvrNAjh99PG_eoMJs78b1ibIl476GbrW1R-pz60SDZh0dKFaxVdcbbzw4-Xr6D50sCks=",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Witch",
+      "skill": "Skeletal Sniper Minion",
+      "gemRequirements": [
+        {
+          "dex": 0,
+          "int": 41,
+          "name": "Skeletal Sniper",
+          "slot": "",
+          "str": 0
+        },
+        {
+          "dex": 0,
+          "int": 0,
+          "name": "Skeletal Warrior",
+          "slot": "Weapon 1",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "minionHitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 0,
+        "intelligence": 65,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 0,
+        "manaRegen": 21.8,
+        "manaSpendRate": 0,
+        "manaUnreserved": 546,
+        "minionHitDps": 6.3,
+        "physicalMaxHit": 1988,
+        "speed": 0,
+        "spirit": 200,
+        "strength": 7,
+        "unreservedSpirit": 165
+      },
+      "errors": [],
+      "codeSha256": "ca896ac0bff54a2b03817a69602a2294af3025e001d0a015bca788ad17e4f427"
+    },
+    {
+      "archetype": "attack",
+      "checkpoint": "campaign-42",
+      "characterLevel": 42,
+      "enemyLevel": 40,
+      "resistancePenalty": -30,
+      "fixture": "attack.xml",
+      "sourceFixtureSha256": "c2e8a5eb43dae2d8b76c836d4ad95e8448a0c1858a3b957076f9b50a228d547b",
+      "measurementXmlSha256": "c97f97e164559c29d6b91ea0096a90ef62042e9c981204447ae25653d8ce740e",
+      "pobCode": "eJy9Vt9v2kgQfvdfMVqpuodcD0NA4iKcipCUUiW9HObax9NgD7BivUt3xyT89yevDTamF6kPdy9oZ7758c3sMuPRh9dMwZ6sk0ZHovtbKIB0YlKp15H4a_Hx_VB8uA1Gz8ibP1Z3uVQF0rsNAEZegr2klyeTUiQW84cHAYlC575gRpGYo16TFZBs0GLCZB9pT2qcsykdVqgcCWC0a-KvRw7h310BGUodm2RLPLUm30WiKwBdQjqd1PG_GE0CVBE0Ev2e6Hha8VYq5QATlnvyQkxcBCjQIx4Tg0xr7VHvE49r1wmqxPnsLcDrSONSURoJtjmdIgGMppRBYnLt88IerUTNszQSj3K9YS31emyteRGgMaN4R0kDgQqq6hoK-J6jknyIRCjAFckvIz0rPBStLhlNlVmi6la8YE1Z4fFEjCkydmZMmetMix9fy5SyNq_zyjqnJpUOVSc7x1b6vpeS82efobqC4nx-A4Xm2P05WsmHG3gaT2eTID5o3hDLBOKNsbw0L8GfZfE3EAb--czp-w0Mglm2UzKR7ApgEL4DqRNL6CiF583ByQQV3GOGaxr5etupe-3UnzElGGe5Ig6uBiGwgXt6ZSpsqhAN4mHtPh_PH4JP9EoWnlCzolL4xcHcLCm4GvpYGb7KLM_gUa4ouOr13xXKj9ISzMlJx6iTWj8xKv2Rvn4jNXjJrdviNlXGZPBVOlxT8E0mW7KwkGjxTW4_yvWzxC-59Vrc7nO3halFtwtiZKlhqsye3JvMfqY7_8b4ktl1i9nYbWBhCdMglmoLsZK7Hdm3mf0399lvvzVUBBNj0-BRatJwR4r_16ushyewZEWRuKcV5orF7ShWhv1Ui0T5ZxIguZw_xYBu4ncmPcDYZia3tVE3bFl9IpU1o3S7LYPyxTQMLvMYbuLXbZxUM36_BX8j3BkN3YZJYdGpOlHOPj_w_HFhiY7Lxw_2evHsKAFtUnKRGIT9we-_dq-HvaEAtkSN9TeolmjZs-qsmaxGVekaq7DQhMV6ckz28LBaUcIuEtUy7BR0_Gli9EquK2alcD6VT7rjaB7N9C5n0Hm2JBuJ99ehqFpiT8_imTQqPjQ2xLlT_-RDmrKDn-AXxo6t_9y4M86dmc-cV3WO--ZEsaytFG-DUefi8-Qf4mPQuQ==",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Ranger",
+      "skill": "Lightning Arrow",
+      "gemRequirements": [
+        {
+          "dex": 48,
+          "int": 0,
+          "name": "Lightning Arrow",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        13828,
+        50459
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "hitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 65,
+        "ehp": 1993.4483940499,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 15.79921875,
+        "intelligence": 7,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 14,
+        "manaRegen": 8.9,
+        "manaSpendRate": 15.75,
+        "manaUnreserved": 223,
+        "physicalMaxHit": 1028,
+        "speed": 1.125,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": [],
+      "codeSha256": "d6ae5407708d0cd2d6d38189b8b53d60474299d6cd12da7444a18df8c6f314bf"
+    },
+    {
+      "archetype": "attack",
+      "checkpoint": "endgame-90",
+      "characterLevel": 90,
+      "enemyLevel": 82,
+      "resistancePenalty": -60,
+      "fixture": "attack.xml",
+      "sourceFixtureSha256": "c2e8a5eb43dae2d8b76c836d4ad95e8448a0c1858a3b957076f9b50a228d547b",
+      "measurementXmlSha256": "9e8f72201f5650a731ed93af56eeaff13258bfeb2901ff4441b0fca28c2c3beb",
+      "pobCode": "eJy1Vm1v4kYQ_u5fMVrpPtErNgknEuGcCMlRTsk1xfTuYzXYA6xY75LdMQn_vvLavJmk1UntF7Q7z7w8MzvMuP_5NVewIeuk0bGIfg0FkE5NJvUiFn9Ov3zsic83Qf8Jefn7_LaQqkQ6NwFA399gI-nl0WQUi-nk_l5AqtC5b5hTLCaoF2QFpEu0mDLZB9qQGhRsKoM5KkcCGO2C-PuOQ_hXJCBHqROTrohH1hTrWEQC0KWks-HB_zejSYAqncbiKhRtTytZSaUcYMpyQ_6SEJcOSnSHJ8Qgs4N0J_eBBwfTIarU-egNwMtI40xRFgu2Be09AfRHlENqCu3jwgatRM3jLBYPcrFkLfViYK15EaAxp2RN6RECNVTn1RPwXKCSvI1FKMCVwc89PSnclqWuGI2UmaGKal6woLy0eCTGDBnbY6bctUflj89lRHmT12lm7X2RKoO6ku1dKX3dq5vzZx-hfoLyfPoCpWRX_QlaydtreByMxsMg2WpeEssUkqWxPDMvwR9V8tcQBr59JvR8Dd1gnK-VTCW7EuiGH0Dq1BI6yuBpuXUyRQV3mOOC-j7fZuhOM_RXzAgGeaGIg1Y3BDZwR69MpU7t4oh4eDCfDCb3wXd0DI-oWVGQSLWCiZlR0IquuqWjHF9lXuTwIOcUtC66H0rhF2kJJuSkY9TpQT40KntLfmiQA3hOLGoQGyljchiiey4o-CHTFVmYSrQYtKLL8F1ybwX7Webn5DoNcneFW8HIolsHCbLUMFJmQ-6fqf1Mfd6jfE7tokFt4JYwtYRZ9ZyJkus12X-h9v886eVbvTY0NgsepCYNt6Q4aEWf3m-1__o1D9MTWLKiWNzRHAvF4qafKMN-rMWi-jcJkFwNoI5on-C3JtvCwOamsAelKGxo_UYqP_YSRQ2FqmmOFM7jGD7GL5o4qWP_lw34B-HaaIiOVEqNdl2Javj5ieePU0u02z5-sh82z5pS0CYjF4tueNm9-iW66HV6AtgSHe2_br1Fq5rVZ81kNapadrQLS0lY7ifHZLf38zml7GJRb8N2ScefhkbP5aJmVl1Ox_JetpvN_bFeFwy6yGdkY_HxUyjqkth9WzyRRsXboxVxatTr7GxIU771I_xM2bH13xu3xrkT9bHzovZu4ewpVrlV15ug3z77PvkbgDXQmw==",
+      "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "class": "Ranger",
+      "skill": "Lightning Arrow",
+      "gemRequirements": [
+        {
+          "dex": 48,
+          "int": 0,
+          "name": "Lightning Arrow",
+          "slot": "",
+          "str": 0
+        }
+      ],
+      "allocatedNodeIds": [
+        13828,
+        50459
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "archetypeDpsMetric": "hitDps",
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 65,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 15.13836,
+        "intelligence": 7,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 14,
+        "manaRegen": 17,
+        "manaSpendRate": 15.75,
+        "manaUnreserved": 424,
+        "physicalMaxHit": 1988,
+        "speed": 1.125,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "errors": [],
+      "codeSha256": "7a1170e7a056119bb360dc656a2f87c0a5f7719ff1deac08543662cc357fabee"
+    }
+  ],
+  "limitations": [
+    "Character level, enemy level, boss target and resistance penalty are normalized; gem levels, allocated trees, spirit use, offensive gear and skill mechanics remain archetype-specific.",
+    "The minion and attack use existing harness fixtures, not independently reviewed must-pass candidate guides.",
+    "Attributes are satisfied by synthetic amulet assumptions; acquisition and stage availability are not claimed.",
+    "DPS fields are archetype-specific and must not be directly compared.",
+    "Not calibrated pass/fail examples. No universal thresholds are inferred."
+  ],
+  "gameVersion": "0.5.0"
+}

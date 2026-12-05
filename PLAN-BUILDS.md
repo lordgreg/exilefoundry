@@ -1,5 +1,70 @@
 # ExileFoundry — Plan
 
+## Build Generation v3 — binding policy (2026-12-05)
+
+Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflicting GATE, calibrated floor, gate grade, GO/FIX/STOP review and publication requirement in earlier sections and historical plans.
+
+- Measure to improve, not to block. Remove performance/progression GATEs and gate-derived scores from active generation, review, compilation and UI. Preserve historical evidence; migrate existing guide advice into prioritized "What to work on next" recommendations.
+- PoB/PoB2 measure actual configurations and compare promising alternative passive routes, supports and equipment at comparable levels, budgets and settings. Select based on intended playstyle, damage (appropriate DPS/DoT/minion metric), life and relevant defenses, cost and usability. Bound experiments to useful alternatives; no exhaustive optimization or mandatory numeric floors.
+- Each meaningful step explains next allocations, skill/support upgrades, attributes, gear priorities, resistances and ascendancy trials. Recommendations are not prerequisites for advancing. Explain actual equip/use prerequisites separately.
+- Retain technical correctness: valid codes, legal connected allocations and point budgets, compatible skills/supports, actual requirements, Spirit/reservation, exact evidence binding, game/patch isolation and honest measurements. Correct demonstrably impossible configurations; mark unknown acquisition facts and offer alternatives. Never fabricate evidence.
+- Review independently once: prioritized concrete correctness findings, optimization suggestions, practical progression and editorial ratings with evidence and uncertainty. No blanket GO/FIX/STOP based on performance or incomplete acquisition research. Fix material errors and remeasure affected configurations.
+- Development and human acceptance may proceed with explicitly labeled uncertainty. Preserve draft isolation, explicit owner publication authorization, licensing, patch pinning and artifact integrity; do not silently publish existing drafts. Publication is not conditional on arbitrary performance floors or exhaustive evidence of every acquisition detail.
+- PoE2 remains 0.5.0 / PoB2 v0.23.1. Preserve Spark Chronomancer and #257 catalogue, major notable per two-point award where legal, accepted UI and viewport behavior.
+- Migration must cover both games' schemas, compiler/verification, scoring, skills, generated data, UI and tests. Do not merely rename gates or add a replacement certification framework. Keep compatibility only as needed for migration; preserve original historical reports. No unrelated asset/filter changes.
+- Until runtime migration is complete, legacy gate enforcement may still exist in code. Do not bypass it by fabricating passing results; complete migration before resuming catalogue generation.
+
+### v3 progression, notes and passive tree contract
+
+- Exactly three ROOT phases in both games: Leveling / Campaign, Maps, Endgame. ROOTs organize navigation, not artificial measured checkpoints. Each contains meaningful playable substeps; at least five total excluding ROOTs, normally 8–12 where useful. No padding to reach a count. Include a measured level-100 final realistic min-max / best-in-slot setup using the legal point budget; distinguish aspirational gear from starter requirements.
+- Create substeps for meaningful skill unlocks/swaps, build-enabling ascendancy or equipment, core mapping setup, defensive transitions, major upgrades and endgame optimization. Use patch-supported level or acquisition conditions; do not imply trade-dependent items unlock automatically at a level.
+- Each playable substep is a complete character snapshot: tree, ascendancy, skills/supports, equipment, requirements, PoB/PoB2 configuration and measured damage/life/relevant defenses, transition rationale and prioritized next actions. Keep measured checkpoints distinct from player-facing steps; no arbitrary performance thresholds.
+- Passive tree progression is the primary guide feature. Every substep displays its complete tree and the ordered legal allocation delta from the previous step, including refunds/reallocations, keystones/masteries and weapon-set points where applicable. Explain unchanged trees explicitly. Validate connected intermediate allocations, point budgets, actual requirements and ascendancy major-notable-per-two-point award. Use meaningful node names and distinguish previous/new/refunded allocations visually; preserve existing markers, tooltips, legends, zoom, viewport and scroll. Compare useful alternative paths in PoB at equivalent budgets and configurations, considering leveling smoothness and respec costs.
+- Inspect and reuse existing notes types, authoring, rendering, formatting and PoB export behavior before changing them. Preserve step-level transition notes and contextual component notes; migrate former gate advice into prioritized What to work on next guidance. Avoid duplicated notes or a parallel notes framework. Preserve full-journey PoB export behavior where supported.
+- Inspect existing point-by-point controls first; reuse or minimally extend them if useful for following ordered allocations. Do not build a second tree renderer or make a new interactive control a prerequisite for guide delivery.
+- Use Spark as the first v3 reference implementation, with desktop/mobile review by the owner before expanding the catalogue. Migrate existing PoE1 guides with stable IDs/links where feasible. Test three-phase navigation, minimum meaningful steps, selected-step synchronization, notes preservation, ordered tree transitions, unchanged trees, respecs, viewport persistence and exact PoB evidence. No automatic publication.
+
+
+
+
+## Reset v2 — historical PoE 2 delivery policy (2026-12-04)
+
+Historical context only; the binding cross-game v3 policy above and post-consolidation execution below supersede conflicting gate and scheduling instructions. Preserve completed work and release safeguards.
+
+- KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
+- Completed: #70 generator/reviewer and #71 shared website/navigation. Remaining: #69 game data/lifecycle, #67 essential correctness, #74 first production guide, #258 catalogue expansion, #259 filters/page, #112 permitted assets, #122 asset UI, #135 tree visuals/performance, #233/#234 filter fixes.
+- Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
+- Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
+- One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
+- Reuse existing workflows: daily economy, weekly facts/assets/tree, manual patch dispatch and relevant PR checks. Fail safely, preserve prior good data, separate games, deterministic scratch outputs and independent stale delisting.
+- Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
+- Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
+
+## Post-consolidation execution (2026-12-05)
+
+The three-window schedule is retired: #268, #269, #270 and #271 are merged. Follow the current issue-by-issue priorities and evidence in [docs/RESET-V2-OPENCODE.md](./docs/RESET-V2-OPENCODE.md), not the historical overnight plan. The integrated baseline does not authorize production publication or close outstanding issues. #67/#69/#267 and Spark owner review (#74) remain the build priorities; #272/#273 are P1 renderer follow-ups; #259 remains an isolated candidate pending client/UX evidence; #112/#122 retain local-only artwork safeguards and unresolved sourcing. #229 and #258 remain deferred until Spark reference acceptance. Preserve the approved catalogue below/in PLAN-BUILDS.md, and the v3 contract above. Use the live Project and AGENTS.md status policy.
+
+
+
+### Initial PoE 2 catalogue backlog (2026-12-05)
+
+Prioritize first-guide readiness (#74), then expand incrementally under #258 using the same generator, reviewer and verification workflow. Do not start catalogue expansion until owner acceptance of the Spark reference; thereafter draft independently of production promotion where appropriate. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
+
+| Priority | Build | Class | Ascendancy |
+|---|---|---|---|
+| P0 | Spark (existing pilot) | Sorceress | Existing pilot ascendancy; Stormweaver is a proposed variant |
+| P1 | Ice Shot | Ranger | Deadeye |
+| P1 | Skeletal Minions (Necromancer-style) | Witch | Infernalist (provisional) |
+| P1 | Plants / Entangle | Druid | Oracle |
+| P1 | Grim Pillars Spell Totems | Druid | Oracle |
+| P2 | Oil Grenade Flameblast | Mercenary | Gemling Legionnaire |
+| P2 | Hollow Form | Monk | Martial Artist |
+| P2 | Wild Protector Companions | Huntress | Spirit Walker |
+| P2 | Djinn Minions | Sorceress | Disciple of Varashta |
+
+Editorial research references: [Mobalytics starters](https://mobalytics.gg/poe-2/starter-builds), [Maxroll starter tier list](https://maxroll.gg/poe2/tierlists/league-starter-build-tier-list), [poe.ninja Forbidden Rites](https://poe.ninja/poe2/builds/forbiddenrites). These are manual research leads, not a verified consensus or permission to scrape. Confirm exact skill names, ascendancies, availability and starter viability against the approved target patch before authoring each guide. Keep the existing Spark pilot intact; do not silently change its ascendancy. Keep the two Oracle guides independent. No patch upgrade or production promotion is authorized by this backlog. Fix concrete usability and correctness problems as they arise; do not reopen deferred speculative infrastructure merely to accommodate this list.
+
+
 > Revision 27 records the PoE 2 guide decision (D38, §4.1). Revision 25 removed
 > the completed phase narratives, spike table and revision history; §11
 > summarises that PoE 1 milestone, and §16 records its breadth backlog.
@@ -116,13 +181,24 @@ say that, not the reverse.
 
 ### 4.1 PoE 2 guide verification
 
-**Approved, not implemented.** The
+**Approved, scoped production GO.** The
 [multi-game decision](./PLAN.md#11-multi-game-architecture-decision) keeps
 filters and guides on the same site but gives PoE 2 independent game data,
 patch facts, generated artifacts and build verification.
 
-- Publish a PoE 2 guide as verified only with a pinned verifier and current
-  PoE 2 patch facts. Measure the advertised progression, reproduce the
+- The initial supported scope is PoE 2 **0.5.0 (Return of the Ancients)**,
+  measured with PoB2 **v0.23.1**
+  (`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`). This is the latest published
+  PoB2 release checked on 2026-12-02. Later game patches, including 0.5.5h,
+  are out of scope until the pinned PoB data is deliberately advanced and
+  re-reviewed.
+- Restrict verified builds to the eight classes represented by the pinned
+  PoB2 tree: Ranger, Huntress, Warrior, Mercenary, Druid, Witch, Sorceress and
+  Monk. Only PoB-resolvable skills, supports, tree allocations, items and
+  modifiers admitted by the build-generation allowlist are eligible. Fail a
+  build closed when required content is unknown or unsupported.
+- Publish a PoE 2 guide as verified only with the pinned verifier and matching
+  game patch facts. Measure the advertised progression, reproduce the
   results within documented tolerances, and publish a report showing all
   required calibrated gates pass at every measured checkpoint. Publish a
   build code that round-trips through the verifier: what the player imports
@@ -130,10 +206,16 @@ patch facts, generated artifacts and build verification.
   unreproducible evidence means no verified publication. Do not substitute
   PoE 1 data, thresholds or measurements, or publish estimates as verified.
 - The [#50 feasibility check](https://github.com/lordgreg/exilefoundry/issues/50)
-  tests pinned headless Path of Building 2 against desktop measurements,
-  repeatability and state isolation. A NO-GO blocks verified PoE 2 guides,
-  not PoE 2 filters or any PoE 1 feature. This decision does not record a
-  feasibility result or prescribe PoE 2 checkpoints, metrics or thresholds.
+  established pinned headless PoB2 technical feasibility, repeatability,
+  state isolation and fixture agreement with its desktop UI. Treat PoB2 as the
+  measurement oracle, as for PoE 1; do not require independent reimplementation
+  or client-by-client certification of every calculation. Its output is not
+  gameplay validation and does not prove item or quest availability.
+- Production authorization is the owner GO recorded in the exact
+  [approval comment](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634).
+  The oracle requires that provenance and the frozen version/class/limitation
+  scope to match; missing or changed approval data fails closed. This does not
+  approve later patches or broader mechanics.
 - Keep gate validation (did the build meet the floors?), the deterministic
   checkpoint grade (is the plan ready?) and editorial gameplay ratings (how
   does it play?) separate. Neither a gate result nor a grade is a gameplay

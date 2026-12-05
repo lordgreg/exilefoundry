@@ -10,7 +10,6 @@ ascendancyId: elementalist
 family: caster
 mainSkill: Arc
 flagship: false
-gateProfile: standard
 summary: >-
   Arc Elementalist casts one lightning spell and lets the chains do the aiming,
   then pays for the single target with the tools the ascendancy already owns.
@@ -178,6 +177,7 @@ filter:
       itemClasses: ["Shield"]
       bases: ["Twig Spirit Shield", "Yew Spirit Shield", "Chiming Spirit Shield", "Branded Kite Shield"]
 
+treeAllocationDeltas: true
 tree:
   # Elemental Overload is the cheap crit package: Arc already lands critical
   # strikes, and the keystone converts them into a flat more-multiplier without
@@ -272,9 +272,10 @@ steps:
         main: Arc
         trigger: { from: 28 }
         points: 42
+        labs: 1
         measure: true
         watch: >-
-          Lightning Penetration replaces Faster Casting in the four-link. Determination,
+          After completing the Normal Labyrinth, Lightning Penetration replaces Faster Casting in the four-link. Without that award, keep the previous ascendancy allocation. Determination,
           Conductivity and Enduring Cry come online; the fifth link waits for 68 and the sixth for
           red maps.
         gems:
@@ -497,7 +498,38 @@ steps:
             note: Physical damage reduction.
           - slot: utility
             name: Amethyst Flask
-            note: The measured set keeps it; the chaos suffixes already reach the cap, so it is the first slot to swap.
+            note: "The measured set keeps it; the chaos suffixes already reach the cap, so it is the first slot to swap."
+      - id: endgame-level-100
+        level: 100
+        main: Arc
+        trigger: { from: 96, budget: trade }
+        points: 123
+        labs: 4
+        treeExtensionNodeIds: [6446, 11551, 22285, 43000, 44429, 53118, 53793, 55649, 62017]
+        watch: >-
+          Required measured level-100 min-max snapshot. It preserves the exact
+          accepted level-96 tree as a prefix and adds the named nine-point route.
+          Keep the existing loadout as the starting configuration; compare the
+          new measurement before changing gear or gems. Trade gear and quest
+          completion are not automatic level rewards.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems: [Arc, Added Lightning Damage, Lightning Penetration, Arcane Surge, Inspiration, Spell Echo]
+          - slot: Weapon 1
+            gems: [Flame Dash]
+          - slot: Helmet
+            gems: [{ name: Arctic Armour, maxLevel: 15 }]
+          - slot: Gloves
+            gems: [Conductivity, Wave of Conviction, Physical to Lightning, Enduring Cry]
+          - slot: Boots
+            gems: [Determination]
+        flasks:
+          - { slot: life, name: Divine Life Flask, note: Keep the instant prefix. }
+          - { slot: mana, name: Eternal Mana Flask, note: The build does not work without it. }
+          - { slot: utility, name: Granite Flask, note: Armour. }
+          - { slot: utility, name: Basalt Flask, note: Physical damage reduction. }
+          - { slot: utility, name: Amethyst Flask, note: "The measured set keeps it; the chaos suffixes already reach the cap, so it is the first slot to swap." }
 
 ascendancyOrder:
   - { node: shaper-of-storms, lab: 1 }
@@ -635,3 +667,7 @@ changelog:
       - "Determination, Arctic Armour, Enduring Cry and the granite/basalt flasks are the physical layer."
       - "Pinnacle measures 676k DPS, 6.8k life, 53.4k EHP and capped chaos; red maps measure 541k DPS. Ratings 10/10/9/9."
       - "The 28-38 step shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+  - season: covens
+    date: "2026-12-05"
+    notes:
+      - "Added a separately measured optional level-100 extension; the existing campaign, maps and pinnacle steps remain authored in place."

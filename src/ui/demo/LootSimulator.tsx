@@ -11,12 +11,15 @@ import {
   playAlertFeedback,
   stopAlertVoice,
 } from './alertSound.ts';
-import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
+import { lootLabelStyle, LOOT_LABEL_CLASS, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 import { LEGACY_STORAGE_PREFIX, SITE_NAME, STORAGE_PREFIX } from '../../core/site.ts';
 import { readMigratedItem, writeItem } from '../legacyStorage.ts';
+import type { ReactNode } from 'react';
+import type { GameId } from '../../core/games/types.ts';
 
 const SOUND_KEY = 'demo-sound.v1';
 const VOICE_KEY = 'demo-voice.v1';
@@ -92,11 +95,23 @@ export default function LootSimulator({
   label,
   fileName,
   builderHash,
+  game = 'poe1',
+  sampleItems,
+  evaluate,
+  parseText,
+  legend,
+  ruleDescription,
 }: {
-  rules: readonly Rule[];
+  rules?: readonly Rule[];
   label: string;
   fileName: string;
   builderHash: string;
+  game?: GameId;
+  sampleItems?: readonly PreviewItem[];
+  evaluate?: (item: PreviewItem) => ReturnType<typeof evaluateRules>;
+  parseText?: (text: string) => { items: PreviewItem[]; message?: string };
+  legend?: ReactNode;
+  ruleDescription?: (index: number) => string | null;
 }) {
   const [pasted, setPasted] = useState<PreviewItem[]>([]);
   const [text, setText] = useState('');
@@ -121,11 +136,12 @@ export default function LootSimulator({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
   const [addedIds, setAddedIds] = useState<string[]>([]);
+  const activeSamples = sampleItems ?? SAMPLE_ITEMS;
   const [dropIds, setDropIds] = useState<string[]>(() =>
-    pickRandomIds(SAMPLE_ITEMS, 14),
+    pickRandomIds(activeSamples, 14),
   );
 
-  const pool = useMemo(() => [...SAMPLE_ITEMS, ...pasted], [pasted]);
+  const pool = useMemo(() => [...activeSamples, ...pasted], [activeSamples, pasted]);
 
   const rows = useMemo(
     () =>
@@ -134,9 +150,9 @@ export default function LootSimulator({
         .filter((item): item is PreviewItem => Boolean(item))
         .map((item) => ({
           item,
-          result: evaluateRules(rules, item),
+          result: evaluate ? evaluate(item) : evaluateRules(rules ?? [], item),
         })),
-    [dropIds, pool, rules],
+    [dropIds, evaluate, pool, rules],
   );
 
   const shown = rows.filter((row) => row.result.shown).length;
@@ -175,10 +191,11 @@ export default function LootSimulator({
   };
 
   const parse = () => {
-    const items = parseItemText(text);
+    const parsed = parseText?.(text);
+    const items = parsed?.items ?? parseItemText(text);
     if (items.length === 0) {
       setMessage(
-        'No item blocks found. Paste the full item text, starting at "Item Class:".',
+        parsed?.message ?? 'No item blocks found. Paste the full item text, starting at "Item Class:".',
       );
       return;
     }
@@ -189,7 +206,8 @@ export default function LootSimulator({
     const onPaste = (event: ClipboardEvent) => {
       const pastedText = event.clipboardData?.getData('text') ?? '';
       if (!/Item Class:/i.test(pastedText)) return;
-      const items = parseItemText(pastedText);
+      const parsed = parseText?.(pastedText);
+      const items = parsed?.items ?? parseItemText(pastedText);
       if (items.length === 0) return;
       event.preventDefault();
       addItems(items);
@@ -198,25 +216,25 @@ export default function LootSimulator({
     return () => document.removeEventListener('paste', onPaste);
     // addItems closes over the current pasted count.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pasted.length]);
+  }, [pasted.length, parseText]);
 
   return (
     <div className="min-h-dvh">
-      <SiteHeader active="demo" />
+      <SiteHeader active="demo" game={game} />
       <div className="mx-auto flex max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-            Loot simulator
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            What the filter does
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-zinc-400">
-            Simulating <span className="text-zinc-200">{label}</span>. Drops are
-            scattered like in-game labels; paste one from the game to see it
-            here. Audio previews and voice labels are {SITE_NAME}&apos;s own.
-          </p>
+          <PageHeading
+            eyebrow="Loot simulator"
+            title="What the filter does"
+            description={
+              <>
+                Simulating <span className="text-zinc-200">{label}</span>. Drops are
+                scattered like in-game labels; paste one from the game to see it
+                here. Audio previews and voice labels are {SITE_NAME}&apos;s own.
+              </>
+            }
+          />
           <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
             Editing{' '}
             <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
@@ -231,7 +249,9 @@ export default function LootSimulator({
           <textarea
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder={`Item Class: Gloves\nRarity: Normal\nSuperior Rawhide Gloves\n--------\nItem Level: 14`}
+            placeholder={game === 'poe2'
+              ? `Item Class: Waystones\nRarity: Normal\nWaystone (Tier 1)\n--------\nWaystone Tier: 1`
+              : `Item Class: Gloves\nRarity: Normal\nSuperior Rawhide Gloves\n--------\nItem Level: 14`}
             className="h-24 w-full rounded-lg border border-ink-600 bg-ink-950 p-3 font-mono text-xs text-zinc-300 outline-none focus:border-gold-400"
           />
         </div>
@@ -281,7 +301,7 @@ export default function LootSimulator({
               checked={showHidden}
               onChange={(event) => setShowHidden(event.target.checked)}
             />
-            show hidden
+            {game === 'poe2' ? 'show non-matches' : 'show hidden'}
           </label>
         </div>
         {message && (
@@ -292,8 +312,12 @@ export default function LootSimulator({
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs">
         <p className="text-zinc-500">
           {rows.length} of {pool.length} pooled drops:{' '}
-          <span className="text-emerald-300">{shown} shown</span>,{' '}
-          <span className="text-zinc-500">{hidden} hidden</span>
+          <span className="text-emerald-300">
+            {game === 'poe2' ? `${shown} candidate matches` : `${shown} shown`}
+          </span>,{' '}
+          <span className="text-zinc-500">
+            {game === 'poe2' ? `${hidden} without a candidate match` : `${hidden} hidden`}
+          </span>
         </p>
         <p className="text-zinc-600">
           Click a label to inspect the rule, its cue and its voice label.
@@ -310,6 +334,16 @@ export default function LootSimulator({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
         {visible.map(({ item, result }, index) => {
           const style = result.shown ? result.rule?.style : undefined;
+          const hiddenByRule = !result.shown && result.rule?.action === 'Hide';
+          const outcome = game === 'poe2'
+            ? result.shown
+              ? 'candidate match'
+              : hiddenByRule
+                ? 'hidden by Hide rule'
+                : 'no candidate match'
+            : result.shown
+              ? 'shown'
+              : 'hidden';
           const { x, y } = positions[index] ?? { x: 50, y: 50 };
           const labelStyle = {
             left: `clamp(10rem, ${x}%, calc(100% - 10rem))`,
@@ -339,9 +373,10 @@ export default function LootSimulator({
               onFocus={() => setHoveredId(item.id)}
               onBlur={() => setHoveredId(null)}
               style={labelStyle}
-              title={`${item.name} - ${result.shown ? 'shown' : 'hidden'}: ${result.reason} - click for the preview cue`}
+              title={`${item.name} - ${outcome}: ${result.reason} - click for the preview cue`}
               className={cx(
-                'demo-label absolute max-w-[min(18rem,70vw)] -translate-x-1/2 -translate-y-1/2 truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]',
+                'demo-label absolute -translate-x-1/2 -translate-y-1/2',
+                LOOT_LABEL_CLASS,
                 result.shown ? 'opacity-100' : 'border-dashed opacity-35 grayscale',
                 addedIds.includes(item.id) && 'ring-2 ring-gold-400',
               )}
@@ -354,7 +389,11 @@ export default function LootSimulator({
               )}
               {!result.shown && (
                 <span className="ml-2 text-[9px] uppercase tracking-wide opacity-70">
-                  hidden
+                  {game === 'poe2'
+                    ? hiddenByRule
+                      ? 'hidden'
+                      : 'no match'
+                    : 'hidden'}
                 </span>
               )}
             </button>
@@ -368,9 +407,9 @@ export default function LootSimulator({
 
         {selected && selectedIndex >= 0 && (() => {
           const { x, y } = positions[selectedIndex] ?? { x: 50, y: 50 };
-          const base = baseTypes.find(
-            (entry) => entry.name === selected.item.baseType,
-          );
+          const base = game === 'poe1'
+            ? baseTypes.find((entry) => entry.name === selected.item.baseType)
+            : undefined;
           const requirements = base?.requirements ?? {};
           const requirementLabels = [
             requirements.str ? `${requirements.str} Str` : null,
@@ -409,7 +448,8 @@ export default function LootSimulator({
                 >
                   {selected.item.name}
                 </p>
-                {selected.item.baseType !== selected.item.name && (
+                {selected.item.baseType &&
+                  selected.item.baseType !== selected.item.name && (
                   <p className="text-[10px] text-zinc-400">
                     {selected.item.baseType}
                   </p>
@@ -420,7 +460,8 @@ export default function LootSimulator({
                   {selected.item.itemClass}
                 </p>
                 <p>
-                  {selected.item.rarity} - ilvl {selected.item.itemLevel}
+                  {selected.item.rarity}
+                  {selected.item.itemLevel !== undefined && ` - ilvl ${selected.item.itemLevel}`}
                 </p>
                 {requirementLabels.length > 0 && (
                   <p className="text-zinc-400">
@@ -464,12 +505,16 @@ export default function LootSimulator({
                       : 'text-zinc-500'
                   }
                 >
-                  {selected.result.shown ? 'Shown' : 'Hidden'}{' '}
+                  {game === 'poe2'
+                    ? selected.result.shown ? 'Candidate rule matched' : 'No candidate rule matched'
+                    : selected.result.shown ? 'Shown' : 'Hidden'}{' '}
                   {selected.result.index >= 0 ? (
                     <a
-                      href={`./filter.html#${builderHash}&rule=${selected.result.index}`}
+                      href={game === 'poe2'
+                        ? `./poe2-filter.html#${builderHash}`
+                        : `./filter.html#${builderHash}&rule=${selected.result.index}`}
                       className="underline underline-offset-2 hover:text-white"
-                      title="Open this rule in the builder"
+                      title={game === 'poe2' ? 'Open the active candidate in its builder' : 'Open this rule in the builder'}
                     >
                       by rule #{selected.result.index + 1}
                     </a>
@@ -478,7 +523,12 @@ export default function LootSimulator({
                   )}
                   : {selected.result.reason}
                 </p>
-                <p className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px]">
+                {game === 'poe2' && selected.result.index >= 0 && (
+                  <p className="mt-1 break-words text-[10px] text-zinc-400">
+                    {ruleDescription?.(selected.result.index) ?? 'Matched candidate rule details unavailable.'}
+                  </p>
+                )}
+                {game === 'poe1' && <p className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px]">
                   <a
                     href={`./filter.html#${builderHash}&newClass=${encodeURIComponent(
                       selected.item.itemClass,
@@ -493,7 +543,7 @@ export default function LootSimulator({
                   >
                     Create custom rule
                   </a>
-                </p>
+                </p>}
                 <p className="mt-1 text-[9px] text-zinc-600">
                   Click to pin, then follow a link. Representative base; stat
                   rolls not simulated.
@@ -504,7 +554,7 @@ export default function LootSimulator({
         })()}
       </section>
 
-      <SoundLegend />
+      {legend ?? <SoundLegend />}
 
       <div className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
         <p>
@@ -512,6 +562,7 @@ export default function LootSimulator({
           approximate the in-game filter and do not imply real stat rolls.
           Preview cues and voice labels are ExileFoundry&apos;s own; the game
           plays its own alert sounds.
+          {game === 'poe2' && ' Offline candidate matches do not establish PoE 2 client behavior.'}
         </p>
       </div>
       </div>

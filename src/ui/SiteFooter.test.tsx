@@ -14,8 +14,10 @@ describe('site footer', () => {
       'ExileFoundry isn&#x27;t affiliated with or endorsed by Grinding Gear Games.',
     );
     expect(html).toContain(
-      'Base item data from RePoE; economy data, when shown, from poe.ninja.',
+      'Base item data from RePoE; economy data, when shown, from',
     );
+    expect(html).toContain('href="https://poe.ninja/"');
+    expect(html).toContain('>poe.ninja</a>.');
     expect(html).toContain('href="/docs/licence.html"');
     expect(html).toContain(`href="${REPO_URL}"`);
   });

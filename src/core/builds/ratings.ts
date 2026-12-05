@@ -90,7 +90,7 @@ export interface RatingEvidenceInput {
   rationale?: string;
   evidence?: string[];
   limitations?: string[];
-  /** Scalar game fact paths this rationale was written against, e.g. gates.maps-red.metrics.ehp. */
+  /** Scalar game fact paths this rationale was written against, e.g. measurements.maps-red.metrics.ehp. */
   facts?: string[];
   comparator?: RatingComparator;
   /** The recorded gap for an UNMEASURED axis. */

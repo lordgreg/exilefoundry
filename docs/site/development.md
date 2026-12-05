@@ -36,9 +36,7 @@ Compiling build YAML (`npm run builds:build`) runs offline in Node. Running PoB 
 ```bash
 npm run builds:build          # validate src/builds/*.yaml -> src/generated/builds/
 npm run builds:patch-facts    # hash pinned tree and gem data
-npm run builds:calibrate:pool # must-pass + must-fail gate calibration
-npm run builds:verify:pool    # measure checkpoints against PoB gates
-npm run builds:no-flasks:pool # measure same trees with all flasks disabled
+npm run builds:verify:pool    # record measurements and validate technical correctness
 npm run builds:check:pool     # confirm published PoB codes load with matching counts
 npm run builds:sign -- --build <id> --section summary --by "name"
 ```
@@ -67,7 +65,7 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 ## Release workflow
 
 1. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
-2. Run `builds:patch-facts`, `builds:calibrate`, `builds:verify`, then `builds:publish-pobs`. The last command creates a public `pobb.in` paste per build. Commit the updated `patch-facts.json` and `builds/pob-links.json`; tests detect stale patch hashes or PoB code hashes. Re-sign any guide section whose measured facts moved with `npm run builds:sign -- --build <id> --section summary --by "name"`; a signed summary whose facts moved compiles back to `draft`.
+2. Run `builds:patch-facts` and `builds:verify`. Measurements inform guide improvements but impose no performance floors. Creating public `pobb.in` pastes is a separate release action. Re-sign guide sections only after their declared facts have been reviewed.
 3. Commit, tag `v<version>` (annotated), and push both the commit and tag with `git push origin master --follow-tags`. An unpushed tag is not visible to GitHub.
 4. The release workflow (`.github/workflows/release.yml`) creates the GitHub Release from the matching `CHANGELOG.md` section. The deploy workflow runs `npm test` and `npm run build`, then publishes to Pages.
 
@@ -94,7 +92,7 @@ All three are native GitHub badges linked to the workflow's Actions page; no thi
 | Task | Starting path |
 |---|---|
 | Presets, families, ascendancies | [`src/presets/`](https://github.com/lordgreg/exilefoundry/tree/master/src/presets) |
-| Build seeds and gear/gate configs | [`src/builds/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds), [`scripts/builds/gates.yaml`](https://github.com/lordgreg/exilefoundry/blob/master/scripts/builds/gates.yaml) |
+| Build seeds and gear profiles | [`src/builds/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds) |
 | Guide steps and tree routing | [`src/core/builds/steps.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/steps.ts), [`src/core/builds/tree-route.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/tree-route.ts) |
 | Filter emission and matching | [`src/core/filter/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/filter), [`src/core/preview/match.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/preview/match.ts) |
 | Custom rules and share codes | [`src/core/rules/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/rules), [`src/core/share/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/share) |

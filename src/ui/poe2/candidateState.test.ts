@@ -23,7 +23,7 @@ describe('PoE 2 candidate state', () => {
       strictness: 'soft',
     }, catalogue)).toEqual({
       mode: 'from-scratch',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     });
     expect(validatePoe2CandidateState({
@@ -36,13 +36,13 @@ describe('PoE 2 candidate state', () => {
       mode: 'ascendancy',
       ascendancyId: 'amazon',
       familyId: 'spear-shield',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'strict',
     }, catalogue)).toMatchObject({ ascendancyId: 'amazon', familyId: 'spear-shield' });
     expect(validatePoe2CandidateState({
       mode: 'family',
       familyId: 'poe1-minion',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     }, catalogue)).toBeNull();
   });
@@ -51,7 +51,7 @@ describe('PoE 2 candidate state', () => {
     for (const unsupported of [
       null,
       { mode: 'meta', phase: 'endgame', strictness: 'soft' },
-      { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' },
+       { mode: 'from-scratch', phase: 'unknown', strictness: 'soft' },
       { mode: 'family', familyId: 'crossbow', phase: 'endgame', strictness: 'extreme' },
       {
         mode: 'family',
@@ -135,16 +135,31 @@ describe('PoE 2 candidate state', () => {
       mode: 'ascendancy' as const,
       ascendancyId: 'amazon',
       familyId: 'spear-shield',
-      phase: 'leveling' as const,
+       phase: 'campaign' as const,
       strictness: 'soft' as const,
     };
     expect(encodePoe2CandidateHash(ascendancy)).toContain(
       'ascendancy=amazon&family=spear-shield',
     );
     expect(poe2SelectionKey(ascendancy)).toBe(
-      'poe2:ascendancy:amazon@spear-shield:leveling:soft',
+      'poe2:ascendancy:amazon@spear-shield:campaign:soft',
     );
-    expect(poe2SelectionKey({ mode: 'from-scratch', phase: 'leveling', strictness: 'soft' }))
-      .toBe('poe2:from-scratch:from-scratch:leveling:soft');
+    expect(poe2SelectionKey({ mode: 'from-scratch', phase: 'campaign', strictness: 'soft' }))
+      .toBe('poe2:from-scratch:from-scratch:campaign:soft');
+  });
+
+  it('round-trips explicit league and theme choices in local share state', () => {
+    const state = {
+      mode: 'family' as const,
+      familyId: 'crossbow',
+      phase: 'maps' as const,
+      strictness: 'strict' as const,
+      league: 'standard' as const,
+      theme: 'tokyo-night' as const,
+    };
+    const hash = encodePoe2CandidateHash(state);
+    expect(hash).toContain('league=standard&theme=tokyo-night');
+    expect(validatePoe2CandidateState(state, catalogue)).toEqual(state);
+    expect(validatePoe2CandidateState({ ...state, theme: 'violet' }, catalogue)).toBeNull();
   });
 });

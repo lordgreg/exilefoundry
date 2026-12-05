@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "poe2-spirit-overreservation-oracle-negative",
+  "status": "oracle-measured-negative-experiment-not-calibration",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "source": {
+    "path": "src/poe2/builds/experiments/poe2-calibration-cross-archetype-probes.json",
+    "record": "spell/campaign-42",
+    "codeSha256": "13fdcf478d917502843c40f595d27c0bb67bcb7c8bf74bb194a0c2f21a19932a",
+    "inputSha256": "81cc0e0dc044f495378c0b2e9f07ccbc1f72aac6c576f289a2f61005884c334f"
+  },
+  "mutation": {
+    "description": "On the saved Spark campaign input, replace its equipped Siphoning Wand with a Rattling Sceptre carrying Spirit: 100, then add eight enabled level-1 Explosive Transmutation skill entries. Each gem reserves 30 Spirit in the pinned data, yielding 240 reserved against 200 measured Spirit. The single-entry control measures 170 unreserved Spirit.",
+    "codeSha256": "734dd11b6516c5a6b65dbe66669a1a9fb18e79562157a376a5bcb0c9b2b0c917",
+    "inputSha256": "e933353c1a732ccf6e08c328ec7aff79eb13f05f2811c3341ef2d88f60abe69e",
+    "control": {
+      "codeSha256": "9e182be17993f40625cfa101d02eeea5cda9d7280ecc8ef1b960b398543325c8",
+      "inputSha256": "f1ee06bd1a04f52119a45f70133e23a8ac4c25f8b30b186fadabfbfe88c06467",
+      "spirit": 200,
+      "unreservedSpirit": 170
+    }
+  },
+  "rawOracleRejection": {
+    "code": "UNSUPPORTED_MECHANICS",
+    "message": "PoB2 reported errors or unsupported build mechanics",
+    "details": {
+      "errors": [
+        "Spirit reservation exceeds available Spirit"
+      ],
+      "unsupportedMechanics": []
+    },
+    "serializedSha256": "9674e17c8e2579df02db91a6956cd10ca7a1773bb4641e65ea18b78e14ea2ad6"
+  },
+  "provenance": {
+    "compatibility": "Explosive Transmutation and its level-1 30 Spirit reservation exist in pinned PoB2 source: src/Data/Skills/other.lua, ExplosiveTransmutationPlayer. The serialized Rattling Sceptre and skill were loaded by pinned PoB2; the one-gem control returned successfully.",
+    "acquisitionAndQuestTiming": "unknown; this synthetic stress input makes no acquisition or quest-timing claim.",
+    "gameplayAndPointLegality": "unknown; this synthetic stress input is not a gameplay build and makes no point-legality claim.",
+    "calibration": "This is a fail-closed oracle negative only, not a representative must-fail calibration fixture. It does not calibrate or tune production gates."
+  }
+}

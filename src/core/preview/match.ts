@@ -22,7 +22,7 @@ export interface PreviewItem {
   itemClass: string;
   baseType: string;
   rarity: ItemRarity;
-  itemLevel: number;
+  itemLevel?: number;
   dropLevel?: number;
   areaLevel?: number;
   sockets?: number;

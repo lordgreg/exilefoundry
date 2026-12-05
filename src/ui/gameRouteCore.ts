@@ -97,10 +97,11 @@ function directPoe2State(
     (values.has('ascendancy') && values.has('ascendancyId'))
   ) return { present: true, invalid: true };
   if (
-    (mode !== 'from-scratch' && mode !== 'family' && mode !== 'ascendancy') ||
+    (mode !== 'from-scratch' && mode !== 'family' && mode !== 'ascendancy' && mode !== 'build') ||
     !values.has('phase') ||
     !values.has('strictness') ||
-    ['skill', 'build', 'league', 'theme', 'scratchStart', 'archetype']
+    (mode === 'build' ? !values.has('build') : values.has('build')) ||
+    ['skill', 'scratchStart', 'archetype']
       .some((key) => values.has(key))
   ) return { present: true, invalid: true };
   const state: Record<string, unknown> = {
@@ -108,12 +109,15 @@ function directPoe2State(
     phase: values.get('phase'),
     strictness: values.get('strictness'),
   };
+  if (values.has('league')) state.league = values.get('league');
+  if (values.has('theme')) state.theme = values.get('theme');
   if (values.has('family') || values.has('familyId')) {
     state.familyId = values.get('family') ?? values.get('familyId');
   }
   if (values.has('ascendancy') || values.has('ascendancyId')) {
     state.ascendancyId = values.get('ascendancy') ?? values.get('ascendancyId');
   }
+  if (mode === 'build') state.buildId = values.get('build');
   const validated = validatePoe2CandidateState(state, catalogue);
   return validated
     ? { present: true, state: validated }

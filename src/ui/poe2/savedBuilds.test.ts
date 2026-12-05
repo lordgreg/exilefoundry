@@ -32,8 +32,9 @@ const ids = poe2CatalogueIds(testCatalogue);
 const state: Poe2CandidateState = {
   mode: 'family',
   familyId: 'crossbow',
-  phase: 'leveling',
+  phase: 'campaign',
   strictness: 'soft',
+  theme: 'catppuccin',
 };
 
 beforeEach(() => {
@@ -82,7 +83,7 @@ describe('PoE 2 saved builds', () => {
     const invalidSelection = saveGameBuild('poe2', 'Old selection', {
       mode: 'family',
       familyId: 'poe1-minion',
-      phase: 'leveling',
+      phase: 'campaign',
       strictness: 'soft',
     });
     const invalidRules = saveGameBuild('poe2', 'Bad rules', state, [null]);

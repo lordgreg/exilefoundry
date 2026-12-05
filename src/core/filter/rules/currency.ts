@@ -1,5 +1,5 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
-import type { Preset } from '../presets.ts';
+import type { Phase, Preset } from '../presets.ts';
 import { emittableNames } from '../rule-lists.ts';
 import {
   COLORS,
@@ -137,6 +137,9 @@ const DIVINATION_TIERS: {
   { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
+/** Scrolls stay visible but do not need currency-tier map markers or alerts. */
+const SCROLL_STYLE: Style = { fontSize: 40 };
+
 const SIGNATURE_ALERTS: {
   name: string;
   sound: AlertSound;
@@ -153,7 +156,7 @@ const SIGNATURE_ALERTS: {
   },
   {
     name: 'Divine Orb',
-    sound: 'ShDivine',
+    sound: 6,
     tier: 1,
     style: { ...SLOT_STYLES.divine, playEffect: 'Yellow' },
     styleKind: 'divine',
@@ -176,7 +179,7 @@ const SIGNATURE_ALERTS: {
   },
 ];
 
-export function currencyRules(preset: Preset): Rule[] {
+export function currencyRules(preset: Preset, phase: Phase): Rule[] {
   const rules: Rule[] = [];
 
   // Leveling strictness hides the vendor scrolls with the rest of tier 3, but
@@ -193,25 +196,50 @@ export function currencyRules(preset: Preset): Rule[] {
       comment: `Scrolls - stacks of ${preset.currency.scrollMinStack}+`,
       baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
       stackSize: { min: preset.currency.scrollMinStack },
-      style: SLOT_STYLES.currencyLow,
+      style:
+        phase === 'leveling' ? SCROLL_STYLE : SLOT_STYLES.currencyLow,
+    });
+  } else if (phase === 'leveling') {
+    rules.push({
+      action: 'Show',
+      comment: 'Scrolls - all stacks',
+      baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
+      style: SCROLL_STYLE,
     });
   }
 
-  // Gold is auto-collected, so hiding a pile only removes the ground label.
-  // Show piles at or above the preset threshold; hide the rest. RePoE does not
-  // ship gold, so "Gold" is a reviewed entry in base-types-extra.json.
-  rules.push({
-    action: 'Show',
-    comment: `Gold - stacks of ${preset.currency.goldMinStack}+`,
-    baseTypes: ['Gold'],
-    stackSize: { min: preset.currency.goldMinStack },
-    styleKind: 'gold',
-    style: {
-      textColor: COLORS.gold,
-      borderColor: COLORS.gold,
-      fontSize: 34,
-    },
-  });
+  // AreaLevel is the only supported way to express these tiers. Do not use
+  // character level: returning to a lower-level area keeps its lower threshold.
+  // RePoE does not ship gold, so "Gold" is reviewed in base-types-extra.json.
+  const goldTiers: {
+    areaLevel: { min: number; max?: number };
+    minStack?: number;
+  }[] = [
+    { areaLevel: { min: 1, max: 10 } },
+    { areaLevel: { min: 11, max: 30 }, minStack: 11 },
+    { areaLevel: { min: 31, max: 60 }, minStack: 21 },
+    { areaLevel: { min: 61, max: 75 }, minStack: 51 },
+    { areaLevel: { min: 76 }, minStack: 251 },
+  ];
+  for (const { areaLevel, minStack } of goldTiers) {
+    rules.push({
+      action: 'Show',
+      comment:
+        minStack === undefined
+          ? 'Gold - all stacks in areas 1-10'
+          : `Gold - stacks of ${minStack}+`,
+      baseTypes: ['Gold'],
+      areaLevel,
+      ...(minStack === undefined ? {} : { stackSize: { min: minStack } }),
+      styleKind: 'gold',
+      style: {
+        textColor: COLORS.gold,
+        borderColor: COLORS.gold,
+        fontSize: 34,
+      },
+    });
+  }
+  // Keep the Gold-only fallback before generic currency and catch-all rules.
   rules.push({
     action: 'Hide',
     comment: 'Gold - small stacks',

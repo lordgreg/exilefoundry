@@ -10,6 +10,7 @@ interface FilterPreviewProps {
   ruleCount: number;
   baseTypeCount: number;
   warnings: FilterIssue[];
+  storageKey?: string;
 }
 
 export default function FilterPreview({
@@ -18,10 +19,11 @@ export default function FilterPreview({
   ruleCount,
   baseTypeCount,
   warnings,
+  storageKey = 'preview-open',
 }: FilterPreviewProps) {
   const lineCount = text.split('\n').length - 1;
   const [copied, setCopied] = useState(false);
-  const [open, setOpen] = usePersistedOpen('preview-open');
+  const [open, setOpen] = usePersistedOpen(storageKey);
 
   const copy = async (event: MouseEvent) => {
     // The button sits inside the <summary>, so keep the click from toggling.

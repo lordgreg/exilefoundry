@@ -57,7 +57,16 @@ export default function SiteFooter() {
             Games.
           </p>
           <p>
-            Base item data from RePoE; economy data, when shown, from poe.ninja.
+            Base item data from RePoE; economy data, when shown, from{' '}
+            <a
+              href="https://poe.ninja/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className={LINK_CLASS}
+            >
+              poe.ninja
+            </a>
+            .
           </p>
           <p>
             <a

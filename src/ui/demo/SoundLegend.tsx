@@ -6,7 +6,7 @@ import {
   playAlertVoice,
   spokenAlertLabel,
 } from './alertSound.ts';
-import { SOUND_LEGEND, type LegendIcon } from './soundLegend.ts';
+import { SOUND_LEGEND, type LegendGroup, type LegendIcon } from './soundLegend.ts';
 
 const ICON_COLOR: Record<MinimapColor, string> = {
   Red: '#ff4d4d',
@@ -93,7 +93,11 @@ function SpeakerIcon() {
 }
 
 /** Minimap icons and alert sounds the current filter can use. */
-export default function SoundLegend() {
+export default function SoundLegend({
+  groups = SOUND_LEGEND,
+}: {
+  groups?: readonly LegendGroup[];
+}) {
   return (
     <section aria-labelledby="loot-legend" className="mt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -110,7 +114,7 @@ export default function SoundLegend() {
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {SOUND_LEGEND.map((group) => (
+        {groups.map((group) => (
           <div
             key={group.title}
             className="rounded-xl border border-ink-700 bg-ink-800/30 p-3"

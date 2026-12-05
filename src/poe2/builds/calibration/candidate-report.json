@@ -1,0 +1,2658 @@
+{
+  "schemaVersion": 1,
+  "proposalId": "poe2-calibration-proposal-0.5.0-pob2-v0.23.1",
+  "status": "candidate-only-not-calibrated",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "sourceEvidenceSha256": "ce676a33bbc202deb936d62d8323788f899e47a273a4e10fabe6cd055acdf47d",
+  "proposalSha256": "698ab7b714017d6fb9858fa02bf83b14e9d2097fe5f79cb4154c5c1e611fce58",
+  "referenceCases": [
+    {
+      "id": "spell/campaign-42",
+      "archetype": "spell",
+      "checkpoint": "campaign-42",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "13fdcf478d917502843c40f595d27c0bb67bcb7c8bf74bb194a0c2f21a19932a",
+      "inputSha256": "81cc0e0dc044f495378c0b2e9f07ccbc1f72aac6c576f289a2f61005884c334f",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 1973.2074325049,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 59.8,
+        "intelligence": 65,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 21,
+        "manaRegen": 15.8,
+        "manaSpendRate": 34.5,
+        "manaUnreserved": 344,
+        "physicalMaxHit": 1028,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "intelligence",
+          "required": 65,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 918,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "hitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 59.8,
+          "passed": true,
+          "id": "positive-spell-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 100,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "spell/campaign-42/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/hitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-spell-damage-output",
+          "matched": true,
+          "failures": [
+            "hitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "69a24f1932f83ba0a9dd3e141fd9e1b4bed916db0a69422df4073aeb96b36dbb",
+          "inputSha256": "a23efec2899169ceaa74de71eccf69278a431f4bb2603f8686c4fbfb44e756ef",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/campaign-42/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "7d11c47282974a6f18e148b6097b15b9ff63d8ec100c0bdfd64a23b0f5e4b93f",
+          "inputSha256": "66f15aed15c7b4d04bf1ce43449d78fe80f438e60e7c8f07edfc4223a14bfd7b",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/campaign-42/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "0bc71044828ac88fa222495ca6708469d374aeaeb426332a46c421976a8de50e",
+          "inputSha256": "c5d13cbb33b1d3f0d6cb8707a1ed05ecdf8a08477152c32ec9de98d4211ed653",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/campaign-42/intelligence-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "intelligence-gear",
+          "codeSha256": "d3546816e939db0980a5567e1f9c31c7e31fe08661b5e67d81ea62b29b1eb8dd",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Spark requires 65 intelligence; character has 15"
+          ]
+        },
+        {
+          "id": "spell/campaign-42/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "b15629505adf673ed8eaf9823f129d5b83bea3a8c9dd085705fb6d5c9754ce2e",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spell/endgame-90",
+      "archetype": "spell",
+      "checkpoint": "endgame-90",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "7193df04a25d78632c74dece03811ebed91d2958b5059a22cec1bd10012415b2",
+      "inputSha256": "d708587d18a74e3f9df0551c5e2b72033f2594ba520c64f5f55b0bb4686a426e",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 59.8,
+        "intelligence": 65,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 21,
+        "manaRegen": 25.1,
+        "manaSpendRate": 34.5,
+        "manaUnreserved": 546,
+        "physicalMaxHit": 1988,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Spark",
+          "attribute": "intelligence",
+          "required": 65,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Rapid Casting I",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Controlled Destruction",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 1859,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "hitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 59.8,
+          "passed": true,
+          "id": "positive-spell-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 100,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "spell/endgame-90/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/hitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-spell-damage-output",
+          "matched": true,
+          "failures": [
+            "hitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Spark requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "5a34cb2f0cddfbb3c9acdb9a4164d6b3a4d713697e8dbd3e609b288d05a8fcf9",
+          "inputSha256": "7f137704757fd0b245a376404c7581ecb1349fc757ac72acaf89e262a1240f1b",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/endgame-90/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "54cc469cc466e8293fcab5dd3e1487caf785073947a087a18a9469ad1088fe52",
+          "inputSha256": "0fb5c72ae5dc35e80081758a6513e6934410ae2bdf54ffe29683129f8e229d0e",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/endgame-90/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "261f9e337f284a3e5980f5dd47eb4fac28a6212d6df343f27785c7295fd578da",
+          "inputSha256": "0e1ff6338a75c9460ce8b662c4452ae7a098682cb9e80d5041b29f54002e785f",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "spell/endgame-90/intelligence-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "intelligence-gear",
+          "codeSha256": "5556ccb8bafcb35cbb96712bf4eb3e44fb49ef3a86f2375afdc049d684f8168d",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Spark requires 65 intelligence; character has 15"
+          ]
+        },
+        {
+          "id": "spell/endgame-90/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "cf210b82df74405f89a902a587e3eed98761a186347e19f3b6cfde23b386a349",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minion/campaign-42",
+      "archetype": "minion",
+      "checkpoint": "campaign-42",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "210c02d0196f738cfb31b867578e50e7adf3f9ec7efa1adba0043624bbe5572e",
+      "inputSha256": "43c9ca717236614017ffd32573ace27610082776f401409ab907e0ea172b10d3",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 1973.2074325049,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 0,
+        "intelligence": 65,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 0,
+        "manaRegen": 13.8,
+        "manaSpendRate": 0,
+        "manaUnreserved": 344,
+        "minionHitDps": 12.068581961769,
+        "physicalMaxHit": 1028,
+        "speed": 0,
+        "spirit": 200,
+        "strength": 7,
+        "unreservedSpirit": 165
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "intelligence",
+          "required": 41,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 918,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "minionHitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 12.068581961769,
+          "passed": true,
+          "id": "positive-minion-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 165,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "minion/campaign-42/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/minionHitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-minion-damage-output",
+          "matched": true,
+          "failures": [
+            "minionHitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "55c2fa39354c79c5dd24f16f9c2e8d15b23a2aa032b0c8437bcb6c964ce0ffb6",
+          "inputSha256": "749af2e85931a30277211f88a0f3f71a395e7d74530e28129b3252784f9cfdce",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/campaign-42/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "9000f0af66e20914cb2d7137bead986049ddad74b5fb6874ecb40954fdfca475",
+          "inputSha256": "a916f15aaf350f4331430fcbb27b2577ed5a12453ac0020d760000076aa54d4e",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/campaign-42/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "4c6720160a383c918432ffae76b2321bdb112542b6626fbbf985dadd3c61f0f3",
+          "inputSha256": "d1cc38c4b214991ea6c8c7ad2a953ffc80cb3312c3549cec85f768bd65ccd695",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/campaign-42/intelligence-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "intelligence-gear",
+          "codeSha256": "6beaff0b7483378edb4aa65058f76df19f22f6fd418fa6f5064a8249bfc56e9b",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Skeletal Sniper requires 41 intelligence; character has 15"
+          ]
+        },
+        {
+          "id": "minion/campaign-42/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "97b145de2c04cb989c547136e38f25150d6283be288bc78b2d17bcde58c96b82",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minion/endgame-90",
+      "archetype": "minion",
+      "checkpoint": "endgame-90",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "ca896ac0bff54a2b03817a69602a2294af3025e001d0a015bca788ad17e4f427",
+      "inputSha256": "4026d833a2cdb7c88a21a909702c183be23234c0f2b042e61299cfe354350830",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 0,
+        "intelligence": 65,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 0,
+        "manaRegen": 21.8,
+        "manaSpendRate": 0,
+        "manaUnreserved": 546,
+        "minionHitDps": 6.3,
+        "physicalMaxHit": 1988,
+        "speed": 0,
+        "spirit": 200,
+        "strength": 7,
+        "unreservedSpirit": 165
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Sniper",
+          "attribute": "intelligence",
+          "required": 41,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "dexterity",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Skeletal Warrior",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 65,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 1859,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "minionHitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 6.3,
+          "passed": true,
+          "id": "positive-minion-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 165,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "minion/endgame-90/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/minionHitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-minion-damage-output",
+          "matched": true,
+          "failures": [
+            "minionHitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Skeletal Sniper requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "d4fef3455c34e33ae1093814334d8b914ebe1226a0b7a066a3b4ae14100e3e90",
+          "inputSha256": "b8c0ec28de665ab25e2b8ef6796c08d5bce50b244e484c27199c126b068e0b34",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/endgame-90/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "ede9ae19f436d1c7d49f024e4baa85f733df9b95059d640f9298c60890d5b570",
+          "inputSha256": "8ea2aad81aa53f159df6a91bacc56803ba6e00ef1c0214addc16504335a505be",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/endgame-90/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "759b2e8621b47da4e88a8eed634595e3cb8d2acbc04d8ca1b7e932e68949baa9",
+          "inputSha256": "0f048b414dfb0879499d9ff354093c755a29b2b6a7277e2584760cb909f4e57b",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "minion/endgame-90/intelligence-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "intelligence-gear",
+          "codeSha256": "ba21aa635244be7718687bb1a36446c9ea5b6769bf83d9fd18d042d8fd2536d1",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Skeletal Sniper requires 41 intelligence; character has 15"
+          ]
+        },
+        {
+          "id": "minion/endgame-90/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "67c30edb3f96a5c2e8d462941b7736a49a7fbe544ca65441402cfd69ff07d6b4",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack/campaign-42",
+      "archetype": "attack",
+      "checkpoint": "campaign-42",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "d6ae5407708d0cd2d6d38189b8b53d60474299d6cd12da7444a18df8c6f314bf",
+      "inputSha256": "c97f97e164559c29d6b91ea0096a90ef62042e9c981204447ae25653d8ce740e",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 65,
+        "ehp": 1993.4483940499,
+        "energyShield": 110,
+        "fireResist": 75,
+        "hitDps": 15.79921875,
+        "intelligence": 7,
+        "life": 918,
+        "lightningResist": 75,
+        "manaCost": 14,
+        "manaRegen": 8.9,
+        "manaSpendRate": 15.75,
+        "manaUnreserved": 223,
+        "physicalMaxHit": 1028,
+        "speed": 1.125,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "dexterity",
+          "required": 48,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 918,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "hitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 15.79921875,
+          "passed": true,
+          "id": "positive-attack-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 100,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "attack/campaign-42/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/hitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-attack-damage-output",
+          "matched": true,
+          "failures": [
+            "hitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "952419dfffd7135a99680ca11058eca8974e9f31e8cef8687616062c56cefde9",
+          "inputSha256": "08ce4d01eb0d9cb2a2143808bcd3f852dd7060b05c8bd51936656c3c1d6982a0",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/campaign-42/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "90191de03a27d143926d044ec1e5e93c394d8ca37a562f6e9e95c2c2f9632f46",
+          "inputSha256": "0ce8e2e21077d580b0a570af5b711b9d2967fbc0f8b0e96caf0ef2c5c6a674de",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/campaign-42/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -20,
+          "codeSha256": "706c4d1fd632111aa5c27ffca68a4d50bd2f75cd8f8ea6d8a4d670ebfbf96c16",
+          "inputSha256": "9b81954bb3e257ed22f925a67ef4a6196623b02aa934ef4425408e478c662bc8",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/campaign-42/dexterity-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "dexterity-gear",
+          "codeSha256": "22db710ab6d23970f1cdadd748c97c211e66163e58e6c4f3fc15963e337e0976",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Lightning Arrow requires 48 dexterity; character has 15"
+          ]
+        },
+        {
+          "id": "attack/campaign-42/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "47f1476a4de159ade83384e4d804f7eb96018507ea1174a7d8863dadfabdbb00",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attack/endgame-90",
+      "archetype": "attack",
+      "checkpoint": "endgame-90",
+      "expected": "pass",
+      "matched": true,
+      "codeSha256": "7a1170e7a056119bb360dc656a2f87c0a5f7719ff1deac08543662cc357fabee",
+      "inputSha256": "9e8f72201f5650a731ed93af56eeaff13258bfeb2901ff4441b0fca28c2c3beb",
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 65,
+        "ehp": 3877.9080792455,
+        "energyShield": 129,
+        "fireResist": 75,
+        "hitDps": 15.13836,
+        "intelligence": 7,
+        "life": 1859,
+        "lightningResist": 75,
+        "manaCost": 14,
+        "manaRegen": 17,
+        "manaSpendRate": 15.75,
+        "manaUnreserved": 424,
+        "physicalMaxHit": 1988,
+        "speed": 1.125,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "attributeChecks": [
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "strength",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "dexterity",
+          "required": 48,
+          "actual": 65,
+          "passed": true
+        },
+        {
+          "id": "enabled-gem-attributes",
+          "gem": "Lightning Arrow",
+          "attribute": "intelligence",
+          "required": 0,
+          "actual": 7,
+          "passed": true
+        }
+      ],
+      "gateChecks": [
+        {
+          "id": "oracle-output-valid",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "id": "item-modifiers-parsed",
+          "passed": true,
+          "diagnostics": []
+        },
+        {
+          "metric": "life",
+          "category": "survivability",
+          "minimum": 5e-324,
+          "actual": 1859,
+          "passed": true,
+          "id": "positive-life-output"
+        },
+        {
+          "metric": "hitDps",
+          "category": "damage",
+          "minimum": 5e-324,
+          "actual": 15.13836,
+          "passed": true,
+          "id": "positive-attack-damage-output"
+        },
+        {
+          "metric": "unreservedSpirit",
+          "category": "resource",
+          "minimum": 0,
+          "actual": 100,
+          "passed": true,
+          "id": "nonnegative-unreserved-spirit"
+        },
+        {
+          "metric": "fireResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-fireResist"
+        },
+        {
+          "metric": "coldResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-coldResist"
+        },
+        {
+          "metric": "lightningResist",
+          "category": "resistance",
+          "minimum": 75,
+          "actual": 75,
+          "passed": true,
+          "id": "proposed-lightningResist"
+        }
+      ],
+      "negativeCases": [
+        {
+          "id": "attack/endgame-90/life-zero",
+          "expected": "fail",
+          "expectedGate": "positive-life-output",
+          "matched": true,
+          "failures": [
+            "life 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/hitDps-zero",
+          "expected": "fail",
+          "expectedGate": "positive-attack-damage-output",
+          "matched": true,
+          "failures": [
+            "hitDps 0 is below candidate minimum 5e-324"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/spirit-over-reserved",
+          "expected": "fail",
+          "expectedGate": "nonnegative-unreserved-spirit",
+          "matched": true,
+          "failures": [
+            "unreservedSpirit -0.01 is below candidate minimum 0"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/fireResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "failures": [
+            "fireResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/coldResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "failures": [
+            "coldResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/lightningResist-below-boundary",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "failures": [
+            "lightningResist 74.999925 is below candidate minimum 75"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/strength-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 strength; measured 0"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/dexterity-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 dexterity; measured 0"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/intelligence-requirement-shortfall",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "failures": [
+            "enabled gem Lightning Arrow requires 1 intelligence; measured 0"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/fireResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-fireResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "fireResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "79766fc263a0cbd91fab4a77070d7e1577e73b36aa7cdc44ea0b34d6474a4175",
+          "inputSha256": "3807f3f82c9c29db79285bccfb7299295d4c6c6231ebfd8e3b08fb4c4cde4671",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/endgame-90/coldResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-coldResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "coldResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "cff87576f07c69ebae9a40eb2a05ef31819f038ce1968cbfa71282aeffb6442c",
+          "inputSha256": "291a9a098f4dec8ae7ffaf0a5a4827e1e2a006739c5c7c3d018a80b801a085ab",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/endgame-90/lightningResist-ablated",
+          "expected": "fail",
+          "expectedGate": "proposed-lightningResist",
+          "matched": true,
+          "source": "pinned-oracle-controlled-item-mod-ablation",
+          "changedParameter": "lightningResist",
+          "before": 75,
+          "after": -50,
+          "codeSha256": "32c834af1b0844770efc00fb0aff67b96fbbbd5f8635a34504e0d82aed71d68a",
+          "inputSha256": "724e13b8fcb15b940102a0b33f34ddaf203d6cb70c42baac57a908b7f3003f25",
+          "unrelatedGateChecksPassed": true
+        },
+        {
+          "id": "attack/endgame-90/dexterity-amulet-removed",
+          "expected": "fail",
+          "expectedGate": "enabled-gem-attributes",
+          "matched": true,
+          "source": "pinned-oracle-controlled-attribute-gear-removal",
+          "changedParameter": "dexterity-gear",
+          "codeSha256": "1c3de305c2badf206cb6772c4bed91dbeed94def58d9d5cd6f74c1afece45a44",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "enabled gem Lightning Arrow requires 48 dexterity; character has 15"
+          ]
+        },
+        {
+          "id": "attack/endgame-90/unknown-item-modifier",
+          "expected": "fail",
+          "expectedGate": "item-modifiers-parsed",
+          "matched": true,
+          "source": "pinned-oracle-controlled-unsupported-equipment-line",
+          "changedParameter": "equipment-modifier-validity",
+          "codeSha256": "37307e70fee34ab8f2e126bf569c91970a7520831ee372be093a5bf3a9b4137f",
+          "oracleError": "UNSUPPORTED_MECHANICS",
+          "diagnostics": [
+            "unparsed item modifier in nil: Unknown Calibration Modifier"
+          ]
+        }
+      ]
+    }
+  ],
+  "mustPass": [
+    {
+      "id": "spell/campaign-42",
+      "expected": "pass",
+      "matched": true
+    },
+    {
+      "id": "spell/endgame-90",
+      "expected": "pass",
+      "matched": true
+    },
+    {
+      "id": "minion/campaign-42",
+      "expected": "pass",
+      "matched": true
+    },
+    {
+      "id": "minion/endgame-90",
+      "expected": "pass",
+      "matched": true
+    },
+    {
+      "id": "attack/campaign-42",
+      "expected": "pass",
+      "matched": true
+    },
+    {
+      "id": "attack/endgame-90",
+      "expected": "pass",
+      "matched": true
+    }
+  ],
+  "mustFail": [
+    {
+      "id": "spell/campaign-42/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "69a24f1932f83ba0a9dd3e141fd9e1b4bed916db0a69422df4073aeb96b36dbb",
+      "inputSha256": "a23efec2899169ceaa74de71eccf69278a431f4bb2603f8686c4fbfb44e756ef",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/campaign-42/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "7d11c47282974a6f18e148b6097b15b9ff63d8ec100c0bdfd64a23b0f5e4b93f",
+      "inputSha256": "66f15aed15c7b4d04bf1ce43449d78fe80f438e60e7c8f07edfc4223a14bfd7b",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/campaign-42/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "0bc71044828ac88fa222495ca6708469d374aeaeb426332a46c421976a8de50e",
+      "inputSha256": "c5d13cbb33b1d3f0d6cb8707a1ed05ecdf8a08477152c32ec9de98d4211ed653",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/campaign-42/intelligence-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "intelligence-gear",
+      "codeSha256": "d3546816e939db0980a5567e1f9c31c7e31fe08661b5e67d81ea62b29b1eb8dd",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Spark requires 65 intelligence; character has 15"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "b15629505adf673ed8eaf9823f129d5b83bea3a8c9dd085705fb6d5c9754ce2e",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "5a34cb2f0cddfbb3c9acdb9a4164d6b3a4d713697e8dbd3e609b288d05a8fcf9",
+      "inputSha256": "7f137704757fd0b245a376404c7581ecb1349fc757ac72acaf89e262a1240f1b",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/endgame-90/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "54cc469cc466e8293fcab5dd3e1487caf785073947a087a18a9469ad1088fe52",
+      "inputSha256": "0fb5c72ae5dc35e80081758a6513e6934410ae2bdf54ffe29683129f8e229d0e",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/endgame-90/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "261f9e337f284a3e5980f5dd47eb4fac28a6212d6df343f27785c7295fd578da",
+      "inputSha256": "0e1ff6338a75c9460ce8b662c4452ae7a098682cb9e80d5041b29f54002e785f",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "spell/endgame-90/intelligence-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "intelligence-gear",
+      "codeSha256": "5556ccb8bafcb35cbb96712bf4eb3e44fb49ef3a86f2375afdc049d684f8168d",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Spark requires 65 intelligence; character has 15"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "cf210b82df74405f89a902a587e3eed98761a186347e19f3b6cfde23b386a349",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "55c2fa39354c79c5dd24f16f9c2e8d15b23a2aa032b0c8437bcb6c964ce0ffb6",
+      "inputSha256": "749af2e85931a30277211f88a0f3f71a395e7d74530e28129b3252784f9cfdce",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/campaign-42/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "9000f0af66e20914cb2d7137bead986049ddad74b5fb6874ecb40954fdfca475",
+      "inputSha256": "a916f15aaf350f4331430fcbb27b2577ed5a12453ac0020d760000076aa54d4e",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/campaign-42/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "4c6720160a383c918432ffae76b2321bdb112542b6626fbbf985dadd3c61f0f3",
+      "inputSha256": "d1cc38c4b214991ea6c8c7ad2a953ffc80cb3312c3549cec85f768bd65ccd695",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/campaign-42/intelligence-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "intelligence-gear",
+      "codeSha256": "6beaff0b7483378edb4aa65058f76df19f22f6fd418fa6f5064a8249bfc56e9b",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Skeletal Sniper requires 41 intelligence; character has 15"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "97b145de2c04cb989c547136e38f25150d6283be288bc78b2d17bcde58c96b82",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "d4fef3455c34e33ae1093814334d8b914ebe1226a0b7a066a3b4ae14100e3e90",
+      "inputSha256": "b8c0ec28de665ab25e2b8ef6796c08d5bce50b244e484c27199c126b068e0b34",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/endgame-90/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "ede9ae19f436d1c7d49f024e4baa85f733df9b95059d640f9298c60890d5b570",
+      "inputSha256": "8ea2aad81aa53f159df6a91bacc56803ba6e00ef1c0214addc16504335a505be",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/endgame-90/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "759b2e8621b47da4e88a8eed634595e3cb8d2acbc04d8ca1b7e932e68949baa9",
+      "inputSha256": "0f048b414dfb0879499d9ff354093c755a29b2b6a7277e2584760cb909f4e57b",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "minion/endgame-90/intelligence-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "intelligence-gear",
+      "codeSha256": "ba21aa635244be7718687bb1a36446c9ea5b6769bf83d9fd18d042d8fd2536d1",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Skeletal Sniper requires 41 intelligence; character has 15"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "67c30edb3f96a5c2e8d462941b7736a49a7fbe544ca65441402cfd69ff07d6b4",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "952419dfffd7135a99680ca11058eca8974e9f31e8cef8687616062c56cefde9",
+      "inputSha256": "08ce4d01eb0d9cb2a2143808bcd3f852dd7060b05c8bd51936656c3c1d6982a0",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/campaign-42/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "90191de03a27d143926d044ec1e5e93c394d8ca37a562f6e9e95c2c2f9632f46",
+      "inputSha256": "0ce8e2e21077d580b0a570af5b711b9d2967fbc0f8b0e96caf0ef2c5c6a674de",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/campaign-42/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -20,
+      "codeSha256": "706c4d1fd632111aa5c27ffca68a4d50bd2f75cd8f8ea6d8a4d670ebfbf96c16",
+      "inputSha256": "9b81954bb3e257ed22f925a67ef4a6196623b02aa934ef4425408e478c662bc8",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/campaign-42/dexterity-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "dexterity-gear",
+      "codeSha256": "22db710ab6d23970f1cdadd748c97c211e66163e58e6c4f3fc15963e337e0976",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Lightning Arrow requires 48 dexterity; character has 15"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "47f1476a4de159ade83384e4d804f7eb96018507ea1174a7d8863dadfabdbb00",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/fireResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "fireResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "79766fc263a0cbd91fab4a77070d7e1577e73b36aa7cdc44ea0b34d6474a4175",
+      "inputSha256": "3807f3f82c9c29db79285bccfb7299295d4c6c6231ebfd8e3b08fb4c4cde4671",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/endgame-90/coldResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "coldResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "cff87576f07c69ebae9a40eb2a05ef31819f038ce1968cbfa71282aeffb6442c",
+      "inputSha256": "291a9a098f4dec8ae7ffaf0a5a4827e1e2a006739c5c7c3d018a80b801a085ab",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/endgame-90/lightningResist-ablated",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "source": "pinned-oracle-controlled-item-mod-ablation",
+      "changedParameter": "lightningResist",
+      "before": 75,
+      "after": -50,
+      "codeSha256": "32c834af1b0844770efc00fb0aff67b96fbbbd5f8635a34504e0d82aed71d68a",
+      "inputSha256": "724e13b8fcb15b940102a0b33f34ddaf203d6cb70c42baac57a908b7f3003f25",
+      "unrelatedGateChecksPassed": true
+    },
+    {
+      "id": "attack/endgame-90/dexterity-amulet-removed",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "source": "pinned-oracle-controlled-attribute-gear-removal",
+      "changedParameter": "dexterity-gear",
+      "codeSha256": "1c3de305c2badf206cb6772c4bed91dbeed94def58d9d5cd6f74c1afece45a44",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "enabled gem Lightning Arrow requires 48 dexterity; character has 15"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/unknown-item-modifier",
+      "expected": "fail",
+      "expectedGate": "item-modifiers-parsed",
+      "matched": true,
+      "source": "pinned-oracle-controlled-unsupported-equipment-line",
+      "changedParameter": "equipment-modifier-validity",
+      "codeSha256": "37307e70fee34ab8f2e126bf569c91970a7520831ee372be093a5bf3a9b4137f",
+      "oracleError": "UNSUPPORTED_MECHANICS",
+      "diagnostics": [
+        "unparsed item modifier in nil: Unknown Calibration Modifier"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/hitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-spell-damage-output",
+      "matched": true,
+      "failures": [
+        "hitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "spell/campaign-42/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 intelligence; measured 0"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/hitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-spell-damage-output",
+      "matched": true,
+      "failures": [
+        "hitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "spell/endgame-90/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Spark requires 1 intelligence; measured 0"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/minionHitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-minion-damage-output",
+      "matched": true,
+      "failures": [
+        "minionHitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "minion/campaign-42/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 intelligence; measured 0"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/minionHitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-minion-damage-output",
+      "matched": true,
+      "failures": [
+        "minionHitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "minion/endgame-90/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Skeletal Sniper requires 1 intelligence; measured 0"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/hitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-attack-damage-output",
+      "matched": true,
+      "failures": [
+        "hitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "attack/campaign-42/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 intelligence; measured 0"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/life-zero",
+      "expected": "fail",
+      "expectedGate": "positive-life-output",
+      "matched": true,
+      "failures": [
+        "life 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/hitDps-zero",
+      "expected": "fail",
+      "expectedGate": "positive-attack-damage-output",
+      "matched": true,
+      "failures": [
+        "hitDps 0 is below candidate minimum 5e-324"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/spirit-over-reserved",
+      "expected": "fail",
+      "expectedGate": "nonnegative-unreserved-spirit",
+      "matched": true,
+      "failures": [
+        "unreservedSpirit -0.01 is below candidate minimum 0"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/fireResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-fireResist",
+      "matched": true,
+      "failures": [
+        "fireResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/coldResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-coldResist",
+      "matched": true,
+      "failures": [
+        "coldResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/lightningResist-below-boundary",
+      "expected": "fail",
+      "expectedGate": "proposed-lightningResist",
+      "matched": true,
+      "failures": [
+        "lightningResist 74.999925 is below candidate minimum 75"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/strength-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 strength; measured 0"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/dexterity-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 dexterity; measured 0"
+      ]
+    },
+    {
+      "id": "attack/endgame-90/intelligence-requirement-shortfall",
+      "expected": "fail",
+      "expectedGate": "enabled-gem-attributes",
+      "matched": true,
+      "failures": [
+        "enabled gem Lightning Arrow requires 1 intelligence; measured 0"
+      ]
+    }
+  ],
+  "note": "Reference cases are repeated pinned-oracle measurements, not independently reviewed must-pass builds. Resistance, attribute and equipment negatives are controlled PoB2 oracle remeasurements; synthetic Life/damage/Spirit boundaries test candidate rule wiring only and are not gameplay calibration evidence.",
+  "publication": {
+    "productionGatesChanged": false,
+    "cataloguePromotionAllowed": false,
+    "requiresExternalReview": true
+  }
+}

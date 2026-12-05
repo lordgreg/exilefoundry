@@ -27,3 +27,66 @@ describe('TreeThumbnail hook order', () => {
     expect(lastHook).toBeLessThan(earlyReturn);
   });
 });
+
+describe('TreeThumbnail pointer cancellation', () => {
+  // This repository has no DOM test environment. Keep this as a source-level
+  // guard for reset behavior and handler wiring, not a behavioral event test;
+  // the missing browser-level assertion is a non-blocking test limitation.
+  it('clears drag and click tracking when the browser cancels a pointer', () => {
+    expect(source).toMatch(/const onPointerCancel = useCallback\(\(\) => \{\s*drag\.current = null;\s*down\.current = null;/);
+    expect(source).toMatch(/onPointerCancel=\{onPointerCancel\}/);
+  });
+});
+
+describe('TreeThumbnail keyboard access', () => {
+  it('makes the SVG a single focus stop with documented arrow-key instructions', () => {
+    expect(source).toMatch(/role="group"\s+tabIndex=\{0\}/);
+    expect(source).toMatch(/aria-describedby=\{instructionsId\}/);
+    expect(source).toMatch(/id=\{instructionsId\} className="sr-only"/);
+    expect(source).toMatch(/Use the arrow keys to move to the nearest/);
+    expect(source).toMatch(/Escape dismisses the node details but keeps your place/);
+    expect(source).toMatch(/moving focus away from\s+the tree/);
+  });
+
+  it('moves between spatial neighbours without touching the view', () => {
+    const handler = source.slice(
+      source.indexOf('const onTreeKeyDown'),
+      source.indexOf('return (', source.indexOf('const onTreeKeyDown')),
+    );
+    expect(handler).toContain("directionForKey(event.key)");
+    expect(handler).toContain('nextNodeInDirection(geometry.nodes, keyboardNode, direction)');
+    expect(handler).not.toContain('setView');
+    expect(handler).not.toContain('setRoute');
+    expect(handler).not.toContain('setHash');
+  });
+
+  it('dismisses the keyboard tooltip and resets the origin on blur', () => {
+    expect(source).toMatch(
+      /const hideTooltip = useCallback\(\(\) => \{\s*pinned\.current = false;\s*setKeyboardNode\(null\);\s*setTooltip\(null\);\s*setAnnouncement\(null\);/,
+    );
+    expect(source).toMatch(/onBlur=\{hideTooltip\}/);
+  });
+
+  it('handles Escape in the focused tree without losing the arrow origin', () => {
+    const handler = source.slice(
+      source.indexOf('const onTreeKeyDown'),
+      source.indexOf('return (', source.indexOf('const onTreeKeyDown')),
+    );
+    expect(handler).toContain("event.key === 'Escape'");
+    expect(handler).toContain('event.preventDefault()');
+    expect(handler).toContain('event.stopPropagation()');
+    expect(handler).toContain('setTooltip(null)');
+    expect(handler).toContain('Keyboard position preserved');
+    expect(handler).not.toContain('setKeyboardNode(null)');
+  });
+});
+
+describe('TreeThumbnail geometry failure fallback', () => {
+  it('reports the unavailable preview and preserves authored allocation IDs and names', () => {
+    expect(source).toMatch(/\.catch\(\(\) => \{\s*if \(!cancelled\) setGeometryFailed\(true\);/);
+    expect(source).toMatch(/if \(geometryFailed\)/);
+    expect(source).toMatch(/role="alert"/);
+    expect(source).toMatch(/Passive tree preview unavailable/);
+    expect(source).toMatch(/tree\.nodes\.map\(\(node\) => \(\s*<li key=\{node\.id\}>\{node\.name \|\| `Node \$\{node\.id\}`\} \(ID \{node\.id\}\)<\/li>/);
+  });
+});

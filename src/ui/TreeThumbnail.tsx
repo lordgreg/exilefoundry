@@ -1,10 +1,27 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react';
 import type { TreeView } from '../core/builds/types.ts';
+import { treeProgression } from './treeProgression.ts';
 import type { StepRoute } from '../core/builds/tree-route.ts';
-import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
+import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
 import type { View } from './treeView.ts';
+import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
 import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
+import type { TreeSpriteFrame } from './assets/TreeSprite.tsx';
+import type { OfficialPoe1TreeBackground } from './assets/officialTreeArtwork.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from './treeConnectionStyle.ts';
 
 interface GeometryNode {
   id: number;
@@ -30,6 +47,21 @@ interface Tooltip {
 }
 
 let geometryPromise: Promise<Geometry> | null = null;
+const spriteImages = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
+  let image = spriteImages.get(url);
+  if (!image) {
+    image = new Promise((resolve) => {
+      const element = new Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => resolve(null);
+      element.src = url;
+    });
+    spriteImages.set(url, image);
+  }
+  return image;
+}
 
 /** Loaded lazily; the full tree is ~450 kB the builder never needs. */
 function loadGeometry(): Promise<Geometry> {
@@ -88,19 +120,33 @@ function useElementSize(element: SVGSVGElement | null) {
  */
 export default function TreeThumbnail({
   tree,
+  previousTree,
   label,
   route,
+  treeArt,
+  treeBackgrounds = [],
 }: {
   tree: TreeView;
+  previousTree?: TreeView;
   label: string;
   /** Which direction this step's points go in, and in what order (docs/STEPS.md). */
   route?: StepRoute;
+  /** Optional opt-in local tree art; omitted in production and by default. */
+  treeArt?: (nodeId: number, allocated: boolean) => TreeSpriteFrame | undefined;
+  treeBackgrounds?: readonly OfficialPoe1TreeBackground[];
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
+  const [geometryFailed, setGeometryFailed] = useState(false);
   const [view, setView] = useState<View | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const artworkCanvas = useRef<HTMLCanvasElement | null>(null);
+  /** The node the arrow keys move from; keyboard-only, so pointer gestures are untouched. */
+  const [keyboardNode, setKeyboardNode] = useState<number | null>(null);
+  /** A dismissal notice replaces the live description until the next node is picked. */
+  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const instructionsId = useId();
   const [hoveredLimb, setHoveredLimb] = useState<number | null>(null);
   const [pinnedLimb, setPinnedLimb] = useState<number | null>(null);
   const size = useElementSize(svg);
@@ -113,8 +159,17 @@ export default function TreeThumbnail({
 
   const hideTooltip = useCallback(() => {
     pinned.current = false;
+    setKeyboardNode(null);
     setTooltip(null);
+    setAnnouncement(null);
   }, []);
+
+  // Picking a node supersedes a dismissal notice. Both pointer and arrow
+  // selection go through the tooltip, so this keeps the live region from
+  // replaying an old message once details are showing again.
+  useEffect(() => {
+    if (tooltip) setAnnouncement(null);
+  }, [tooltip]);
 
   // The tooltip is fixed-positioned, so it would otherwise float over the page
   // after a scroll or a fast pointer exit. Any scroll, resize, Escape or window
@@ -146,11 +201,15 @@ export default function TreeThumbnail({
 
   useEffect(() => {
     let cancelled = false;
-    void loadGeometry().then((loaded) => {
-      if (cancelled) return;
-      setGeometry(loaded);
-      setView(boundsOf(loaded.nodes));
-    });
+    void loadGeometry()
+      .then((loaded) => {
+        if (cancelled) return;
+        setGeometry(loaded);
+        setView(boundsOf(loaded.nodes));
+      })
+      .catch(() => {
+        if (!cancelled) setGeometryFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -159,10 +218,15 @@ export default function TreeThumbnail({
   const full = useMemo(() => (geometry ? boundsOf(geometry.nodes) : null), [geometry]);
 
   const taken = useMemo(() => new Set(tree.nodes.map((node) => node.id)), [tree]);
+  const previousTaken = useMemo(
+    () => new Set(previousTree?.nodes.map((node) => node.id) ?? []),
+    [previousTree],
+  );
   const takenNotable = useMemo(
     () => new Set(tree.nodes.filter((node) => node.notable).map((node) => node.id)),
     [tree],
   );
+  const progression = useMemo(() => treeProgression(tree, previousTree), [tree, previousTree]);
   const byId = useMemo(() => {
     const map = new Map<number, GeometryNode>();
     for (const node of geometry?.nodes ?? []) map.set(node.id, node);
@@ -207,6 +271,23 @@ export default function TreeThumbnail({
     [points, full, hideTooltip],
   );
 
+  /**
+   * A numbered route entry resolves to its payoff's exact node id. Centring
+   * keeps the zoom the reader chose, pulses the node and scrolls the map back
+   * into view; the step, its allocation and the URL are never touched.
+   */
+  const focusRouteNode = useCallback(
+    (nodeId: number) => {
+      const point = points.get(nodeId);
+      if (!point || !full) return;
+      hideTooltip();
+      setView((current) => (current ? centerView(point, current, full) : current));
+      setPulseNode(nodeId);
+      svg?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    },
+    [points, full, hideTooltip, svg],
+  );
+
   useEffect(() => {
     if (pulseNode === null) return;
     const timer = setTimeout(() => setPulseNode(null), 2600);
@@ -227,74 +308,433 @@ export default function TreeThumbnail({
   const radius = scale > 0 ? radiusPx / scale : 0;
   const notableRadius = radius * 1.5;
   const hitRadius = scale > 0 ? Math.min(HIT_PX, radiusPx * 2.2) / scale : 0;
-  /** With non-scaling-stroke, stroke-width is CSS pixels, not tree units. */
-  const strokeWidth = 1;
+  const strokeWidth = TREE_CONNECTION.inactive.width;
 
   const staticLayer = useMemo(() => {
-    if (!geometry) return null;
+    if (!geometry || treeArt) return null;
     return (
-      <>
-        <g stroke="#25303d" strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke">
-          {geometry.edges.map(([from, to]) => {
-            const a = points.get(from);
-            const b = points.get(to);
-            if (!a || !b) return null;
-            return <line key={`e${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
-          })}
-        </g>
-        <g>
-          {geometry.nodes.map((node) => {
-            const isTaken = taken.has(node.id);
-            const isNotable = takenNotable.has(node.id);
-            const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
-            const r = isTaken ? base * TAKEN_SCALE : base;
-            return (
-              <circle
-                key={`g${node.id}`}
-                cx={node.x}
-                cy={node.y}
-                r={r}
-                fill={
-                  isTaken
+      <g
+        stroke={TREE_CONNECTION.inactive.color}
+        strokeOpacity={TREE_CONNECTION.inactive.opacity}
+        strokeWidth={strokeWidth}
+        vectorEffect="non-scaling-stroke"
+      >
+        {geometry.edges.map(([from, to]) => {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return null;
+          const fromNode = byId.get(from);
+          const toNode = byId.get(to);
+          const aRadius = fromNode
+            ? Math.max(fromNode.notable ? notableRadius : radius, 2)
+            : 0;
+          const bRadius = toNode
+            ? Math.max(toNode.notable ? notableRadius : radius, 2)
+            : 0;
+          const line = trimConnectionToNodes(a, b, aRadius, bRadius);
+          if (!line) return null;
+          return (
+            <line
+              key={`e${from}-${to}`}
+              x1={line.from.x}
+              y1={line.from.y}
+              x2={line.to.x}
+              y2={line.to.y}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
+        })}
+      </g>
+    );
+  }, [geometry, points, byId, radius, notableRadius, strokeWidth, treeArt]);
+
+  const nodeLayer = useMemo(() => {
+    if (!geometry || treeArt) return null;
+    return (
+      <g>
+        {geometry.nodes.map((node) => {
+          const isTaken = taken.has(node.id);
+          const isNotable = takenNotable.has(node.id);
+          const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
+          const r = isTaken ? base * TAKEN_SCALE : base;
+          return (
+            <circle
+              key={`g${node.id}`}
+              cx={node.x}
+              cy={node.y}
+              r={r}
+              fill={
+                progression.get(node.id) === 'new'
+                  ? '#78d6a0'
+                  : isTaken
                     ? isNotable
                       ? '#e0c070'
                       : '#c9b27a'
                     : node.keystone
                       ? '#2a2118'
-                      : 'none'
-                }
-                stroke={
-                  isTaken
-                    ? '#f0d898'
-                    : node.socket
-                      ? '#4a7fb5'
-                      : node.keystone
-                        ? '#8a6d3b'
-                        : '#3a4a60'
-                }
-                strokeWidth={strokeWidth}
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          })}
-        </g>
-      </>
-    );
-  }, [geometry, points, taken, takenNotable, radius, notableRadius, strokeWidth]);
-
-  const takenLayer = useMemo(() => {
-    if (!geometry) return null;
-    return (
-      <g stroke="#b98a2e" strokeWidth={strokeWidth * 2} vectorEffect="non-scaling-stroke">
-        {tree.edges.map(([from, to]) => {
-          const a = points.get(from);
-          const b = points.get(to);
-          if (!a || !b) return null;
-          return <line key={`t${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+                      : '#0b0d12'
+              }
+              stroke={
+                progression.get(node.id) === 'new'
+                  ? '#b5ffce'
+                  : progression.get(node.id) === 'refunded'
+                    ? '#ff8b8b'
+                    : isTaken
+                      ? '#f0d898'
+                      : node.socket
+                        ? '#4a7fb5'
+                        : node.keystone
+                          ? '#8a6d3b'
+                          : '#3a4a60'
+              }
+              strokeWidth={strokeWidth}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
         })}
       </g>
     );
-  }, [geometry, points, tree, strokeWidth]);
+  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
+
+  const artworkNodes = useMemo(() => {
+    if (!treeArt || !geometry) return [];
+    return geometry.nodes.map((node) => ({
+      node,
+      isTaken: taken.has(node.id),
+      isNotable: takenNotable.has(node.id),
+      change: progression.get(node.id),
+      frame: treeArt(node.id, taken.has(node.id)),
+    }));
+  }, [geometry, progression, taken, takenNotable, treeArt]);
+  const artworkUrls = useMemo(
+    () => [...new Set([
+      ...artworkNodes.flatMap(({ frame }) => frame
+        ? [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]
+        : []),
+      ...treeBackgrounds.map(({ frame }) => frame.href),
+    ])],
+    [artworkNodes, treeBackgrounds],
+  );
+
+  useEffect(() => {
+    const canvas = artworkCanvas.current;
+    if (!canvas || !treeArt || !geometry || !view || size.w <= 0 || size.h <= 0) return;
+    let cancelled = false;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(size.w * dpr);
+    canvas.height = Math.round(size.h * dpr);
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    void Promise.all(artworkUrls.map(async (url) => [url, await loadSpriteImage(url)] as const))
+      .then((loaded) => {
+        if (cancelled) return;
+        const images = new Map(loaded);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        context.clearRect(0, 0, size.w, size.h);
+        context.fillStyle = '#0b0d12';
+        context.fillRect(0, 0, size.w, size.h);
+        const pixelsPerUnit = Math.min(size.w / view.w, size.h / view.h);
+        const offsetX = (size.w - view.w * pixelsPerUnit) / 2;
+        const offsetY = (size.h - view.h * pixelsPerUnit) / 2;
+        const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
+        const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
+        const segmentVisible = (ax: number, ay: number, bx: number, by: number) =>
+          Math.max(ax, bx) >= 0 && Math.min(ax, bx) <= size.w &&
+          Math.max(ay, by) >= 0 && Math.min(ay, by) <= size.h;
+        const nodeVisible = (cx: number, cy: number, r: number) =>
+          cx + r >= 0 && cx - r <= size.w && cy + r >= 0 && cy - r <= size.h;
+
+        for (const background of treeBackgrounds) {
+          const image = images.get(background.frame.href);
+          if (!image) continue;
+          const width = background.frame.width * 2 * pixelsPerUnit;
+          const height = background.frame.height * 2 * pixelsPerUnit;
+          const centerX = x(background.x);
+          const centerY = y(background.y);
+          if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) continue;
+          context.globalAlpha = background.half ? 0.18 : 0.14;
+          context.drawImage(
+            image,
+            background.frame.x,
+            background.frame.y,
+            background.frame.width,
+            background.frame.height,
+            centerX - width / 2,
+            centerY - height / 2,
+            width,
+            height,
+          );
+        }
+        context.globalAlpha = 1;
+
+        const nodeRadii = new Map<number, number>();
+        for (const { node, isTaken, isNotable, frame } of artworkNodes) {
+          const base = isNotable
+            ? notableRadius
+            : node.notable
+              ? notableRadius * 0.9
+              : radius;
+          const iconDiameter = frame
+            ? Math.max(frame.width, base * (isTaken ? TAKEN_SCALE : 1) * 2.4) *
+              pixelsPerUnit
+            : base * (isTaken ? TAKEN_SCALE : 1) * 2 * pixelsPerUnit;
+          const frameDiameter = frame?.overlay
+            ? iconDiameter * (frame.overlay.width / frame.width)
+            : iconDiameter;
+          nodeRadii.set(node.id, Math.max(iconDiameter, frameDiameter) / 2);
+        }
+
+        context.beginPath();
+        context.strokeStyle = TREE_CONNECTION.inactive.color;
+        context.globalAlpha = TREE_CONNECTION.inactive.opacity;
+        context.lineWidth = TREE_CONNECTION.inactive.width;
+        for (const [from, to] of geometry.edges) {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) continue;
+          const ax = x(a.x);
+          const ay = y(a.y);
+          const bx = x(b.x);
+          const by = y(b.y);
+          if (!segmentVisible(ax, ay, bx, by)) continue;
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          if (!line) continue;
+          context.moveTo(line.from.x, line.from.y);
+          context.lineTo(line.to.x, line.to.y);
+        }
+        context.stroke();
+        context.globalAlpha = 1;
+
+        const activeEdges = tree.edges.flatMap(([from, to]) => {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return [];
+          const ax = x(a.x);
+          const ay = y(a.y);
+          const bx = x(b.x);
+          const by = y(b.y);
+          if (!segmentVisible(ax, ay, bx, by)) return [];
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          return line ? [{
+            ...line,
+            isNew: previousTree !== undefined &&
+              (!previousTaken.has(from) || !previousTaken.has(to)),
+          }] : [];
+        });
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.beginPath();
+        for (const edge of activeEdges) {
+          context.moveTo(edge.from.x, edge.from.y);
+          context.lineTo(edge.to.x, edge.to.y);
+        }
+        context.strokeStyle = TREE_CONNECTION.active.casingColor;
+        context.lineWidth = TREE_CONNECTION.active.casingWidth;
+        context.stroke();
+        for (const isNew of [false, true]) {
+          context.beginPath();
+          for (const edge of activeEdges) {
+            if (edge.isNew !== isNew) continue;
+            context.moveTo(edge.from.x, edge.from.y);
+            context.lineTo(edge.to.x, edge.to.y);
+          }
+          context.strokeStyle = isNew
+            ? TREE_CONNECTION.colors.poe1New
+            : TREE_CONNECTION.colors.poe1Allocated;
+          context.globalAlpha = TREE_CONNECTION.active.opacity;
+          context.lineWidth = TREE_CONNECTION.active.coreWidth;
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+
+        const paintFrame = (
+          frame: TreeSpriteFrame,
+          centerX: number,
+          centerY: number,
+          diameter: number,
+          rounded = false,
+        ) => {
+          const image = images.get(frame.href);
+          if (!image) return;
+          const aspect = frame.width / frame.height;
+          const width = aspect >= 1 ? diameter : diameter * aspect;
+          const height = aspect >= 1 ? diameter / aspect : diameter;
+          if (rounded) {
+            context.save();
+            context.beginPath();
+            context.arc(centerX, centerY, diameter / 2, 0, Math.PI * 2);
+            context.clip();
+          }
+          context.drawImage(
+            image,
+            frame.x,
+            frame.y,
+            frame.width,
+            frame.height,
+            centerX - width / 2,
+            centerY - height / 2,
+            width,
+            height,
+          );
+          if (rounded) context.restore();
+        };
+        for (const { node, isTaken, isNotable, frame } of artworkNodes) {
+          if (!frame) continue;
+          const base = isNotable
+            ? notableRadius
+            : node.notable
+              ? notableRadius * 0.9
+              : radius;
+          const diameter = Math.max(frame.width, base * (isTaken ? TAKEN_SCALE : 1) * 2.4)
+            * pixelsPerUnit;
+          const centerX = x(node.x);
+          const centerY = y(node.y);
+          if (!nodeVisible(centerX, centerY, diameter / 2)) continue;
+          context.globalAlpha = isTaken ? 1 : 0.62;
+          paintFrame(frame, centerX, centerY, diameter, true);
+          if (frame.overlay) {
+            paintFrame(
+              frame.overlay,
+              centerX,
+              centerY,
+              diameter * (frame.overlay.width / frame.width),
+            );
+          }
+          context.globalAlpha = 1;
+        }
+
+        for (const { node, isTaken, isNotable, change, frame } of artworkNodes) {
+          const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
+          const nodeRadius = base * (isTaken ? TAKEN_SCALE : 1) * pixelsPerUnit;
+          const centerX = x(node.x);
+          const centerY = y(node.y);
+          if (!nodeVisible(centerX, centerY, nodeRadius)) continue;
+          context.beginPath();
+          context.arc(centerX, centerY, nodeRadius, 0, Math.PI * 2);
+          context.fillStyle = change === 'new'
+            ? '#78d6a0'
+            : isTaken
+              ? isNotable
+                ? '#e0c070'
+                : '#c9b27a'
+              : node.keystone
+                ? '#2a2118'
+                : 'transparent';
+          if (!frame || !images.get(frame.href)) context.fill();
+          context.strokeStyle = change === 'new'
+            ? '#b5ffce'
+            : change === 'refunded'
+              ? '#ff8b8b'
+              : isTaken
+                ? '#f0d898'
+                : node.socket
+                  ? '#4a7fb5'
+                  : node.keystone
+                    ? '#8a6d3b'
+                    : '#3a4a60';
+          context.lineWidth = strokeWidth;
+          context.stroke();
+        }
+
+      });
+
+    return () => { cancelled = true; };
+  }, [
+    geometry,
+    notableRadius,
+    artworkNodes,
+    artworkUrls,
+    points,
+    previousTaken,
+    radius,
+    size.h,
+    size.w,
+    strokeWidth,
+    tree,
+    treeArt,
+    treeBackgrounds,
+    previousTree,
+    view,
+  ]);
+
+  const takenLayer = useMemo(() => {
+    if (!geometry || treeArt) return null;
+    const activeEdges = tree.edges.flatMap(([from, to]) => {
+      const a = points.get(from);
+      const b = points.get(to);
+      if (!a || !b) return [];
+      const fromNode = byId.get(from);
+      const toNode = byId.get(to);
+      if (!fromNode || !toNode) return [];
+      const fromBase = takenNotable.has(from) || fromNode.notable ? notableRadius : radius;
+      const toBase = takenNotable.has(to) || toNode.notable ? notableRadius : radius;
+      const line = trimConnectionToNodes(
+        a,
+        b,
+        fromBase * TAKEN_SCALE,
+        toBase * TAKEN_SCALE,
+      );
+      return line ? [{
+        ...line,
+        isNew: previousTree !== undefined &&
+          (!previousTaken.has(from) || !previousTaken.has(to)),
+      }] : [];
+    });
+    return (
+      <g
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        pointerEvents="none"
+      >
+        <g
+          stroke={TREE_CONNECTION.active.casingColor}
+          strokeWidth={TREE_CONNECTION.active.casingWidth}
+        >
+          {activeEdges.map((edge, index) => (
+            <line key={`tc${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
+              vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+        {[false, true].map((isNew) => (
+          <g
+            key={String(isNew)}
+            stroke={isNew ? TREE_CONNECTION.colors.poe1New : TREE_CONNECTION.colors.poe1Allocated}
+            strokeOpacity={TREE_CONNECTION.active.opacity}
+            strokeWidth={TREE_CONNECTION.active.coreWidth}
+          >
+            {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
+              <line key={`${isNew}-${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
+                vectorEffect="non-scaling-stroke" />
+            ))}
+          </g>
+        ))}
+      </g>
+    );
+  }, [
+    geometry,
+    points,
+    byId,
+    tree,
+    takenNotable,
+    radius,
+    notableRadius,
+    previousTree,
+    previousTaken,
+    treeArt,
+  ]);
 
   const jewelLayer = useMemo(() => {
     if (!geometry) return null;
@@ -340,6 +780,7 @@ export default function TreeThumbnail({
           stroke="#f3e6bd"
           strokeWidth={strokeWidth * 1.8}
           vectorEffect="non-scaling-stroke"
+          data-focus-node={pulseNode}
         >
           <animate
             attributeName="r"
@@ -579,8 +1020,14 @@ export default function TreeThumbnail({
         return;
       }
       const hit = pick(event);
-      if (hit) setTooltip(hit);
-      else if (!pinned.current) setTooltip(null);
+      if (hit) {
+        setTooltip(hit);
+        // Continuing with the arrow keys from the node under the pointer is
+        // what readers expect; the gesture itself is unchanged.
+        setKeyboardNode(hit.node.id);
+      } else if (!pinned.current) {
+        setTooltip(null);
+      }
     },
     [pick, scale, full, hideTooltip],
   );
@@ -602,6 +1049,11 @@ export default function TreeThumbnail({
     drag.current = null;
   }, []);
 
+  const onPointerCancel = useCallback(() => {
+    drag.current = null;
+    down.current = null;
+  }, []);
+
   const onClick = useCallback(
     (event: ReactMouseEvent<SVGSVGElement>) => {
       const start = down.current;
@@ -612,6 +1064,7 @@ export default function TreeThumbnail({
       }
       const hit = pick(event);
       pinned.current = Boolean(hit);
+      if (hit) setKeyboardNode(hit.node.id);
       setTooltip(hit);
     },
     [pick],
@@ -635,6 +1088,28 @@ export default function TreeThumbnail({
     return () => svg.removeEventListener('wheel', handler);
   }, [svg, full, hideTooltip]);
 
+  if (geometryFailed) {
+    return (
+      <section
+        role="alert"
+        className="rounded-lg border border-ink-700 bg-ink-950 p-4 text-sm text-zinc-300"
+      >
+        <p className="font-semibold text-zinc-100">Passive tree preview unavailable</p>
+        <p className="mt-1 text-zinc-400">
+          The tree data could not be loaded. The authored allocation for {label} is preserved:
+          {' '}{tree.nodes.length} allocated nodes.
+        </p>
+        {tree.nodes.length > 0 && (
+          <ul className="mt-2 max-h-48 list-inside list-disc overflow-y-auto text-xs text-zinc-400">
+            {tree.nodes.map((node) => (
+              <li key={node.id}>{node.name || `Node ${node.id}`} (ID {node.id})</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  }
+
   if (!geometry || !view) {
     return <p className="text-sm text-zinc-500">Loading the tree…</p>;
   }
@@ -643,28 +1118,115 @@ export default function TreeThumbnail({
   const tooltipTop = Math.min(tooltip ? tooltip.y + 14 : 0, window.innerHeight - 220);
   const tooltipJewel = tooltip ? jewelByNode.get(tooltip.node.id) : undefined;
 
+  /**
+   * The announced form of the tooltip: its visible text plus the comparisons a
+   * screen reader cannot infer from colour. Only geometry facts are used.
+   */
+  const describeNode = (node: GeometryNode): string => {
+    const kind = node.keystone
+      ? 'Keystone'
+      : node.notable
+        ? 'Notable'
+        : node.socket
+          ? 'Jewel socket'
+          : 'Passive node';
+    const change = progression.get(node.id);
+    const status =
+      change === 'new'
+        ? 'new since the comparison'
+        : change === 'retained'
+          ? 'allocated at both checkpoints'
+          : change === 'refunded'
+            ? 'refunded since the comparison'
+            : taken.has(node.id)
+              ? 'allocated'
+              : 'not allocated';
+    const jewel = jewelByNode.get(node.id);
+    const stats = node.stats?.length
+      ? node.stats.join('. ')
+      : node.name.endsWith('Mastery')
+        ? 'Mastery: choose one effect when you allocate it'
+        : 'No stats recorded';
+    return `${node.name || `Node ${node.id}`}. ${kind}. ${status}.${
+      jewel ? ` ${jewel.label}: ${jewel.base}.` : ''
+    } ${stats}.`;
+  };
+
+  /**
+   * Arrow keys move to a spatial neighbour and reuse the pointer tooltip, but
+   * anchor it near the tree instead of at a mouse position. The view, the
+   * allocation, the route and the URL are never touched.
+   */
+  const onTreeKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
+    if (event.key === 'Escape') {
+      // Dismiss the visible details but keep the navigation origin, so the
+      // next arrow continues from the same node. Stopping propagation keeps
+      // the window-level Escape (there for pointer-pinned tooltips) from
+      // resetting `keyboardNode`.
+      event.preventDefault();
+      event.stopPropagation();
+      pinned.current = false;
+      setTooltip(null);
+      setAnnouncement(
+        keyboardNode === null
+          ? 'Node details dismissed.'
+          : 'Node details dismissed. Keyboard position preserved.',
+      );
+      return;
+    }
+    const direction = directionForKey(event.key);
+    if (!direction || !svg) return;
+    // The focused tree owns the arrow keys even at an edge, so the page behind
+    // it never scrolls away mid-navigation.
+    event.preventDefault();
+    const next = nextNodeInDirection(geometry.nodes, keyboardNode, direction);
+    if (!next) return;
+    const rect = svg.getBoundingClientRect();
+    pinned.current = true;
+    setKeyboardNode(next.id);
+    setTooltip({ node: next, x: rect.left + 16, y: rect.top + 48 });
+  };
+
   return (
     <figure className="relative">
+      <div className="relative">
+      {treeArt && (
+        <canvas
+          ref={artworkCanvas}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full rounded-lg"
+        />
+      )}
       <svg
         ref={setSvg}
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        role="img"
+        role="group"
+        tabIndex={0}
         aria-label={`Passive tree at ${label}: ${tree.nodes.length} points, ${tree.notables.length} notables, ${tree.jewels?.length ?? 0} jewels`}
-        className="h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 bg-[#0b0d12]"
+        aria-describedby={instructionsId}
+        aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft"
+        className={`relative h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 ${
+          treeArt ? 'bg-transparent' : 'bg-[#0b0d12]'
+        } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onPointerLeave={onPointerLeave}
         onClick={onClick}
+        onKeyDown={onTreeKeyDown}
+        onBlur={hideTooltip}
       >
         {staticLayer}
         {takenLayer}
+        {nodeLayer}
         {jewelLayer}
         {pulseLayer}
         {hoverLayer}
         {routeLayer}
         {hitLayer}
       </svg>
+      </div>
 
       <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-500">
         <span>
@@ -748,7 +1310,11 @@ export default function TreeThumbnail({
                 : tooltip.node.socket
                   ? 'Jewel socket'
                   : 'Passive'}
-            {taken.has(tooltip.node.id) ? ' · allocated' : ''}
+            {progression.has(tooltip.node.id)
+              ? ` · ${progression.get(tooltip.node.id)}`
+              : taken.has(tooltip.node.id)
+                ? ' · allocated'
+                : ''}
           </p>
           {tooltipJewel && (
             <p className="mt-1 rounded border border-[#3f4f8f] bg-[#1b2240]/60 px-2 py-1 text-[11px] text-[#b7d7ff]">
@@ -771,14 +1337,45 @@ export default function TreeThumbnail({
         </div>
       )}
 
+      <p id={instructionsId} className="sr-only">
+        Passive tree, one focus stop. Use the arrow keys to move to the nearest
+        node in that direction; its name, type, allocation and stats are
+        announced. Escape dismisses the node details but keeps your place, so
+        the next arrow key continues from the same node; moving focus away from
+        the tree dismisses them and resets the starting point. Arrow keys never
+        change the allocation, the route or the zoom.
+      </p>
+
       <figcaption className="mt-2 text-xs text-zinc-500">
         {tree.nodes.length} points and {tree.notables.length} notables at {label}. Hover a
-        node to read it; click to pin it, and scrolling or Escape dismisses it. Scroll
-        to zoom; drag pans once you are zoomed in.
+        node to read it; click to pin it, and scrolling or Escape dismisses it. With the
+        tree focused, the arrow keys step between neighbouring nodes and announce them.
+        Scroll to zoom; drag pans once you are zoomed in.
         {namedLimbs.length >= 2 ? ' This step grows points in more than one direction, so it opens on those points.' : ''}{' '}
         <span className="text-zinc-300">fit</span> frames the points you took,{' '}
         <span className="text-zinc-300">all</span> shows the whole tree.
       </figcaption>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {tooltip ? describeNode(tooltip.node) : announcement ?? ''}
+      </p>
+
+      <p className="sr-only" aria-live="polite">
+        {previousTree
+          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the comparison checkpoint.'
+          : 'No comparison checkpoint is available. The allocation is shown without change highlighting.'}
+      </p>
+      <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
+        {previousTree ? (
+          <>
+            <li><span className="text-emerald-300">●</span> New</li>
+            <li><span className="text-gold-300">●</span> Retained</li>
+            <li><span className="text-rose-300">○</span> Refunded</li>
+          </>
+        ) : (
+          <li>No comparison checkpoint — change highlighting is unavailable.</li>
+        )}
+      </ul>
 
       {tree.jewels && tree.jewels.length > 0 && (
         <div className="mt-2 rounded-md border border-[#3f4f8f]/70 bg-[#11182a]/60 px-2.5 py-2">
@@ -809,6 +1406,8 @@ export default function TreeThumbnail({
           pinned={pinnedLimb}
           onHover={setHoveredLimb}
           onPin={(index) => setPinnedLimb((current) => (current === index ? null : index))}
+          onFocusNode={focusRouteNode}
+          treeArt={treeArt}
         />
       )}
     </figure>

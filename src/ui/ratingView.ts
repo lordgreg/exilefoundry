@@ -1,4 +1,5 @@
 import type {
+  BuildMedal,
   BuildRatingEvidence,
   BuildRatingSummary,
   BuildRatings,
@@ -25,6 +26,28 @@ export interface RatingSource {
   ratings?: BuildRatings;
   ratingSummary?: BuildRatingSummary;
   ratingEvidence?: BuildRatingEvidence;
+}
+
+/**
+ * Medal visibility is a presentation choice, not a publication gate. Campaign
+ * ratings are intentionally excluded: the medal describes endgame only.
+ */
+export function presentableMedal(
+  source: RatingSource,
+  medal: BuildMedal | undefined,
+): BuildMedal | undefined {
+  if (!medal) return undefined;
+  const view = ratingsView(source);
+  if (!view) return undefined;
+  return view.endgame.every(
+    (axis) =>
+      axis.value !== null &&
+      !axis.provisional &&
+      axis.signOff === 'signed' &&
+      (axis.status === 'REVIEWED' || axis.status === 'VERIFIED'),
+  )
+    ? medal
+    : undefined;
 }
 
 /** One axis as the UI needs it, resolved from whichever compiled shape exists. */

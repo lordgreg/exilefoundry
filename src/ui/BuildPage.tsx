@@ -4,33 +4,47 @@ import type {
   GemAvailability,
 } from '../core/builds/types.ts';
 import { BUILDS, BUILD_VERSION, getBuildEntry } from '../meta/builds.ts';
-import { GUIDE_SECTIONS, type GuideSection } from '../core/builds/guide.ts';
 import { levelingPlan } from '../core/builds/leveling.ts';
 import {
   currentStep,
   measuredFallback,
   resolveStepId,
+  stepRangeLabel,
   stepView,
 } from '../core/builds/stepView.ts';
 import { BANDITS } from '../meta/pantheon.ts';
 import AscendancyPanel from './AscendancyPanel.tsx';
 import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
-import RatingPanel from './RatingPanel.tsx';
+import BuildIntroduction from './BuildIntroduction.tsx';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
+import {
+  useOfficialPoe1TreeBackgrounds,
+  useOfficialTreeArtwork,
+} from './assets/officialTreeArtwork.ts';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
 import StepPlanPanel from './StepPlanPanel.tsx';
 import FeedbackPanel from './FeedbackPanel.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import BuildChangelog from './build/BuildChangelog.tsx';
-import GateReport from './build/GateReport.tsx';
+import MeasurementsReport from './build/MeasurementsReport.tsx';
 import PobCode from './build/PobCode.tsx';
 import StepPicker from './build/StepPicker.tsx';
+import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
+import Tooltip from './Tooltip.tsx';
+import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
+import { PageHeading } from './PageHeading.tsx';
+
+export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
+  return `${build.class} / ${build.mainSkill}`;
+}
+import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
+import { pageGame } from './siteHeaderNavigation.ts';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -132,13 +146,6 @@ function dps(value: number): string {
   return String(value);
 }
 
-const GUIDE_LABEL: Record<(typeof GUIDE_SECTIONS)[number], string> = {
-  summary: 'Summary',
-  leveling: 'Leveling',
-  maps: 'Maps',
-  bossing: 'Bossing',
-};
-
 const SECTION_IDS = [
   'introduction',
   'guide',
@@ -154,102 +161,23 @@ const SECTION_IDS = [
   'changelog',
 ] as const;
 
-const STATUS_HELP: Record<GuideSection['status'], string> = {
-  signed: 'Reviewed and signed by the maintainer.',
-  'auto-breadth': 'Generated breadth copy that passed the checks but was not signed.',
-  'auto-retry': 'Generated from declared facts and passing checks, but not signed; treated as a draft.',
-  stale: 'The declared facts moved after sign-off; the section is not published until re-signed.',
-};
-
-function GuideStatus({ section }: { section: GuideSection }) {
-  const colour =
-    section.status === 'signed'
-      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-      : section.status === 'auto-breadth'
-        ? 'border-gold-400/40 bg-gold-400/10 text-gold-200'
-        : section.status === 'stale'
-          ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-          : 'border-amber-500/40 bg-amber-500/10 text-amber-300';
-  return (
-    <span
-      title={STATUS_HELP[section.status]}
-      className={`rounded border px-1.5 py-0.5 text-[9px] uppercase tracking-wide ${colour}`}
-    >
-      {section.status}
-    </span>
-  );
-}
-
-function GuideBlock({
-  id,
-  section,
-}: {
-  id: (typeof GUIDE_SECTIONS)[number];
-  section: GuideSection;
-}) {
-  return (
-    <article className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-          {GUIDE_LABEL[id]}
-        </h4>
-        <GuideStatus section={section} />
-      </div>
-      <div className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-zinc-400">
-        {section.text.split(/\n{2,}/).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-      <p className="mt-2 text-[9px] text-zinc-700">
-        facts {section.factsHash}
-        {section.signed ? ` · signed ${section.signed.by}` : ''}
-      </p>
-    </article>
-  );
-}
-
-function tradeoffClass(kind: 'pro' | 'con', weight: number): string {
-  if (kind === 'pro') {
-    if (weight >= 3) return 'font-semibold text-emerald-200';
-    if (weight === 2) return 'text-emerald-300/90';
-    return 'text-emerald-400/70';
-  }
-  if (weight >= 3) return 'font-semibold text-rose-200';
-  if (weight === 2) return 'text-rose-300/90';
-  return 'text-rose-400/70';
-}
-
-function Tooltip({
-  children,
-  label,
-  placement = 'above',
-  align = 'left',
-}: {
-  children: React.ReactNode;
-  label: React.ReactNode;
-  placement?: 'above' | 'below';
-  align?: 'left' | 'right';
-}) {
-  const position = placement === 'above' ? 'bottom-full mb-1' : 'top-full mt-1';
-  const side = align === 'right' ? 'right-0' : 'left-0';
-  return (
-    <span className="group relative inline-flex">
-      {children}
-      <span
-        role="tooltip"
-        className={`pointer-events-none absolute ${side} z-30 hidden max-h-80 w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md border border-ink-600 bg-ink-950/95 p-2 text-left text-[11px] leading-snug text-zinc-300 shadow-xl group-hover:block group-focus-within:block ${position}`}
-      >
-        {label}
-      </span>
-    </span>
-  );
-}
-
-export default function BuildPage() {
+function Poe1BuildPage() {
+  const treeArt = useOfficialTreeArtwork('poe1-passive');
+  const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
   const [id, setId] = useState(currentId);
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
   );
+  /**
+   * Which earlier checkpoint the displayed tree is compared against. Held in
+   * memory only: a comparison is a reading aid, not part of the guide URL, and
+    * the `context` makes a choice from another build or measurement fall back to the
+   * nearest earlier checkpoint instead of comparing the wrong trees.
+   */
+  const [comparisonChoice, setComparisonChoice] = useState<{
+    context: string;
+    measurementKey: string;
+  } | null>(null);
   const [activeSection, setActiveSection] = useState<string>('introduction');
 
   useEffect(() => {
@@ -309,9 +237,9 @@ export default function BuildPage() {
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
   const current = currentStep(roots, step);
-  const measuredStep = build.gates?.[step] ? current : measuredFallback(roots, step);
-  const gateKey = measuredStep?.gateKey ?? step;
-  const gate = build.gates?.[gateKey];
+  const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
+  const measurementKey = measuredStep?.measurementKey ?? step;
+  const measurement = build.measurements?.[measurementKey];
   const pipeline = build.pipeline;
   const catalogueEntry = getBuildEntry(build.id);
   const red = catalogueEntry ? catalogueStep(catalogueEntry, 'maps-red') : undefined;
@@ -319,6 +247,14 @@ export default function BuildPage() {
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
+  const comparisonContext = `${build.id}:${measurementKey}`;
+  const comparisonOptions = checkpointTreeOptions(flatSteps, measurementKey, build.measurements);
+  const comparisonTree = resolveCheckpointTree(
+    comparisonOptions,
+    comparisonChoice?.context === comparisonContext
+      ? comparisonChoice.measurementKey
+      : null,
+  );
   const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
   const filterLinks = [
     { label: 'Leveling · Soft', href: `${builderHash}` },
@@ -326,14 +262,14 @@ export default function BuildPage() {
     { label: 'Endgame · Strict', href: `#mode=build&build=${build.id}&phase=endgame&strictness=strict` },
     { label: 'Bossing · Uber', href: `#mode=build&build=${build.id}&phase=endgame&strictness=uber` },
   ];
-  const showFlasks = gate?.flasks ?? build.flasks?.[flaskStep(current, step)];
+  const showFlasks = measurement?.flasks ?? build.flasks?.[flaskStep(current, step)];
   const showGemQuality =
     build.gemQualityFrom === 'leveling' ||
-    Boolean(gate?.gems?.some((group) => group.gems.some((gem) => (gem.quality ?? 0) > 0)));
+    Boolean(measurement?.gems?.some((group) => group.gems.some((gem) => (gem.quality ?? 0) > 0)));
   const leveling = build.leveling
     ? levelingPlan(
         build.leveling,
-        Object.entries(build.gates ?? {}).map(([id, entry]) => ({ id, level: entry.level })),
+        Object.entries(build.measurements ?? {}).map(([id, entry]) => ({ id, level: entry.level })),
         (gem) => build.gemInfo?.[gem]?.requiredLevel,
       ).find((entry) => entry.id === step)
     : undefined;
@@ -348,7 +284,7 @@ export default function BuildPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader active="build" />
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
           <div className="flex flex-col gap-10">
             <header>
@@ -364,112 +300,28 @@ export default function BuildPage() {
                     {build.mainSkill} · generated key art
                   </figcaption>
                 </figure>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  {build.class} / {build.mainSkill}
-                </p>
-                <h1 className="mt-1 text-2xl font-semibold text-white">{build.name}</h1>
+                <PageHeading
+                  eyebrow={buildHeaderEyebrow(build)}
+                  title={build.name}
+                />
                 {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
                 {(red || pinnacle) && (
                   <p className="mt-2 text-[11px] text-zinc-500">
                     red maps{' '}
-                    <span className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {red ? `${dps(red.dps)} DPS` : 'not measured'}
                     </span>
                     <span className="mx-1.5 text-zinc-700">·</span>
                     pinnacle{' '}
-                    <span className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
                     </span>
                   </p>
                 )}
               </header>
 
-              <section id="introduction" aria-labelledby="introduction-title" className="flex flex-col gap-4">
-                <h2
-                  id="introduction-title"
-                  className="text-lg font-semibold tracking-tight text-white"
-                >
-                  Introduction
-                </h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">{build.summary}</p>
-
-                <div className="grid gap-3 md:grid-cols-2">
-                  <section
-                    aria-labelledby="pros"
-                    className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.04] p-3"
-                  >
-                    <h3
-                      id="pros"
-                      className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300"
-                    >
-                      Pros
-                    </h3>
-                    <ul className="mt-1.5 space-y-1 text-xs leading-snug">
-                      {build.pros.map((entry) => (
-                        <li key={entry.text} className={tradeoffClass('pro', entry.weight)}>
-                          <span aria-hidden className="mr-1.5">
-                            +
-                          </span>
-                          {entry.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section
-                    aria-labelledby="cons"
-                    className="rounded-lg border border-rose-500/25 bg-rose-500/[0.04] p-3"
-                  >
-                    <h3
-                      id="cons"
-                      className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-300"
-                    >
-                      Cons
-                    </h3>
-                    <ul className="mt-1.5 space-y-1 text-xs leading-snug">
-                      {build.cons.map((entry) => (
-                        <li key={entry.text} className={tradeoffClass('con', entry.weight)}>
-                          <span aria-hidden className="mr-1.5">
-                            −
-                          </span>
-                          {entry.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </div>
-                <p className="mt-1 text-[10px] text-zinc-600">
-                  Stronger colour is a bigger factor. Weighted by the guide, not by a popularity poll.
-                </p>
-
-                {build.ratings && (
-                  <div className="mt-4">
-                    <RatingPanel
-                      ratings={build.ratings}
-                      medal={build.medal}
-                      ratingSummary={build.ratingSummary}
-                      ratingEvidence={build.ratingEvidence}
-                    />
-                  </div>
-                )}
-
+              <BuildIntroduction build={build} />
               <FeedbackPanel buildId={build.id} />
-
-              {build.guide && (
-                <section aria-labelledby="overview">
-                  <h3
-                    id="overview"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Overview
-                  </h3>
-                  <div className="mt-3 grid gap-3 md:grid-cols-2">
-                    {GUIDE_SECTIONS.map((id) => (
-                      <GuideBlock key={id} id={id} section={build.guide![id]} />
-                    ))}
-                  </div>
-                </section>
-              )}
-            </section>
 
             {build.stale ? (
               <p className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs leading-relaxed text-rose-200">
@@ -478,14 +330,17 @@ export default function BuildPage() {
             ) : (
               build.status !== 'verified' && (
                 <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-                  This build does not pass its gates yet, so it is not published as a
-                  guide. The numbers below are what Path of Building measured; the
-                  failures are named rather than hidden.
+                  This guide is still a draft and is not in the catalogue. Its measurements
+                  are shown for local review.
                 </p>
               )
             )}
 
-            <section id="guide" aria-labelledby="guide-title" className="flex flex-col gap-6">
+            <section
+              id="guide"
+              aria-labelledby="guide-title"
+              className="flex scroll-mt-24 flex-col gap-6"
+            >
               <div>
                 <h2
                   id="guide-title"
@@ -495,7 +350,7 @@ export default function BuildPage() {
                 </h2>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
                   Pick a root step, then a sub-step. Everything below follows that choice:
-                  tree, gems, gear and the numbers the gate measured.
+                  tree, gems, gear and the numbers measured for that setup.
                 </p>
               </div>
 
@@ -519,60 +374,96 @@ export default function BuildPage() {
                 </section>
               )}
 
-              {gate && (
-                <GateReport
-                  gate={gate}
+              {measurement && (
+                <MeasurementsReport
+                  measurement={measurement}
                   pipeline={pipeline}
                   current={current}
                   measuredStep={measuredStep}
                 />
               )}
 
-              {gate?.tree && (
+              {measurement?.tree && (
                 <section aria-labelledby="tree">
                   <h3
                     id="tree"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Passive Tree at level {gate.level}
+                    Passive Tree at level {measurement.level}
                   </h3>
+                  {comparisonOptions.length > 0 && comparisonTree && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                      <label
+                        htmlFor="tree-comparison"
+                        className="uppercase tracking-[0.14em] text-zinc-400"
+                      >
+                        Compare with
+                      </label>
+                      <select
+                        id="tree-comparison"
+                        value={comparisonTree.measurementKey}
+                        onChange={(event) =>
+                          setComparisonChoice({
+                            context: comparisonContext,
+                            measurementKey: event.target.value,
+                          })
+                        }
+                        className="rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-200 focus:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                      >
+                        {comparisonOptions.map((option) => (
+                          <option key={option.measurementKey} value={option.measurementKey}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-zinc-400">earlier measured step</span>
+                    </div>
+                  )}
                   <div className="mt-3">
                     <TreeThumbnail
-                      tree={gate.tree}
-                      label={step}
-                      route={build.tree?.route?.[gateKey]}
+                      tree={measurement.tree}
+                      previousTree={comparisonTree?.tree}
+                      label={measuredStep ? stepRangeLabel(measuredStep) : step}
+                      route={build.tree?.route?.[measurementKey]}
+                      treeArt={treeArt}
+                      treeBackgrounds={treeBackgrounds}
                     />
                   </div>
                 </section>
               )}
 
-              {gate?.gear && (
+              {measurement?.gear && (
                 <section aria-labelledby="gear">
                   <h3
                     id="gear"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Gear at level {gate.level}
+                    Gear at level {measurement.level}
                   </h3>
                   <p className="mt-1 text-[11px] text-zinc-600">
-                    Budget gear, not hand-picked items: the gate was measured on exactly
+                    Budget gear, not hand-picked items: this snapshot was measured on exactly
                     these. Colours follow item rarity — blue magic, yellow rare. Hover a
                     slot for its mods; the five flasks and any socketed jewels are part
                     of the same sheet, and endgame armour shows its Eldritch implicits.
                   </p>
                   <div className="mt-3">
-                    <InventoryPanel gear={gate.gear} flasks={showFlasks ?? []} />
+                    <InventoryPanel
+                      gear={measurement.gear}
+                      flasks={showFlasks ?? []}
+                      uniques={[...build.uniques.core, ...build.uniques.optional]}
+                      checkpointBand={measurementKey === 'pinnacle' ? 'pinnacle' : undefined}
+                    />
                   </div>
                 </section>
               )}
 
-              {gate?.gems && (
+              {measurement?.gems && (
                 <section aria-labelledby="gems">
                   <h3
                     id="gems"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Gems at level {gate.level}
+                    Gems at level {measurement.level}
                   </h3>
                   {!showGemQuality && (
                     <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
@@ -589,7 +480,7 @@ export default function BuildPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {gate.gems.map((group) => (
+                        {measurement.gems.map((group) => (
                           <tr key={group.slot} className="border-t border-ink-700 align-top">
                             <td className="py-2 pr-4 whitespace-nowrap text-zinc-400">{group.slot}</td>
                             <td className="py-2">
@@ -597,15 +488,16 @@ export default function BuildPage() {
                                 <span key={gem.name}>
                                   {index > 0 && <span className="text-zinc-600"> · </span>}
                                   <Tooltip
-                                    align="right"
-                                    label={
+                                    preferredSide="above"
+                                    className="w-64"
+                                    content={
                                       <>
                                         <strong className="block text-gold-200">{gem.name}</strong>
-                                        <span className="block text-zinc-500">
-                                          level {gem.level}
-                                          {gem.quality ? ` · ${gem.quality}% quality` : ''} ·{' '}
-                                          {index === 0 ? 'main skill' : 'support'}
-                                        </span>
+                                        <BuildGemTooltipFacts
+                                          gem={gem}
+                                          role={index === 0 ? 'main skill' : 'support'}
+                                          availability={build.gemInfo?.[gem.name]}
+                                        />
                                         {build.gemInfo?.[gem.name]?.description && (
                                           <span className="mt-1 block leading-snug text-zinc-400">
                                             {build.gemInfo[gem.name].description}
@@ -633,7 +525,7 @@ export default function BuildPage() {
                                             Tags: {build.gemInfo[gem.name].tags?.join(', ')}
                                           </span>
                                         ) : null}
-                                        {showGemQuality && (
+                                        {showGemQuality && build.gemInfo?.[gem.name] && (
                                           <span className="mt-1 block text-zinc-500">
                                             {build.gemInfo?.[gem.name]?.qualityWorth === 'none'
                                               ? '20% quality: no effect.'
@@ -653,11 +545,13 @@ export default function BuildPage() {
                                             {gem.note ? ` ${gem.note}` : ''}
                                           </span>
                                         )}
-                                        {gemSourceLabel(build.gemInfo?.[gem.name]) && (
-                                          <span className="mt-1 block text-zinc-500">
-                                            {gemSourceLabel(build.gemInfo?.[gem.name])}
-                                          </span>
-                                        )}
+                                        {/* The base line above already covers a level-only source. */}
+                                        {gemSourceLabel(build.gemInfo?.[gem.name]) &&
+                                          build.gemInfo?.[gem.name]?.source.kind !== 'level' && (
+                                            <span className="mt-1 block text-zinc-500">
+                                              {gemSourceLabel(build.gemInfo?.[gem.name])}
+                                            </span>
+                                          )}
                                         <span className="mt-1 block text-zinc-500">
                                           click for the wiki page
                                         </span>
@@ -733,7 +627,7 @@ export default function BuildPage() {
                   )}
                   {current && !current.measured && current.reason && (
                     <p className="mt-2 rounded border border-amber-500/30 bg-amber-500/[0.06] px-2 py-1.5 text-[11px] leading-relaxed text-amber-200">
-                      Not measured: {current.reason} The gate numbers above are the last
+                      Not measured: {current.reason} The measurement above is the last
                       measured step&apos;s.
                     </p>
                   )}
@@ -843,14 +737,14 @@ export default function BuildPage() {
                   Ascendancy
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                  The full ascendancy, with every notable and path passive. Gold nodes
-                  are the four this build takes; the lab cards under the circle say when
-                  each one becomes available.
+                  The full ascendancy, with every notable and path passive. This build’s
+                  authored final choices are listed below; checkpoint-specific allocations
+                  are not available in the current evidence, so the topology stays neutral.
                 </p>
                 <div className="mt-3">
                   <AscendancyPanel
                     ascendancyId={build.ascendancyId}
-                    selected={build.ascendancyOrder}
+                    selected={[]}
                   />
                 </div>
               </section>
@@ -1027,8 +921,14 @@ export default function BuildPage() {
             </nav>
           </aside>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );
+}
+
+export default function BuildPage() {
+  return pageGame(window.location.search) === 'poe2'
+    ? <Poe2GuidesPage />
+    : <Poe1BuildPage />;
 }

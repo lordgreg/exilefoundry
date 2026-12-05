@@ -44,6 +44,7 @@ function run(mode, files) {
     PATH: process.env.PATH,
     LUA_PATH: './?.lua;../runtime/lua/?.lua;../runtime/lua/?/init.lua',
     LUA_CPATH: `${process.env.POB2_LUA_UTF8_DIR}/?.so`,
+    POB2_REPO_ROOT: process.env.POB2_REPO_ROOT,
     POB2_SPIKE: spike,
   };
   const stdout = command('luajit', [join(spike, 'probe.lua'), mode, ...files], { cwd: src, env });

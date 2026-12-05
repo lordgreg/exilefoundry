@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-tree-37-iteration",
+  "status": "uncalibrated-experiment",
+  "description": "Reproducible 24-node campaign and 37-node endgame allocation measurement before realistic equipment iteration.",
+  "seed": {
+    "schemaVersion": 1,
+    "game": "poe2",
+    "gameVersion": "0.5.0",
+    "id": "spark-sorceress-candidate",
+    "name": "Spark Sorceress (Uncalibrated Candidate)",
+    "class": "Sorceress",
+    "ascendancy": null,
+    "spirit": {
+      "enabled": false
+    },
+    "charms": [],
+    "weaponSets": [
+      {
+        "set": 1,
+        "mainHand": "Scenario wand; see checkpoint equipment assumptions",
+        "offHand": null
+      }
+    ],
+    "skills": [
+      {
+        "name": "Spark",
+        "supports": [
+          "Rapid Casting I",
+          "Controlled Destruction"
+        ],
+        "weaponSet": 1
+      }
+    ],
+    "equipment": [
+      {
+        "slot": "amulet",
+        "item": "Lapis Amulet (+50 Intelligence)",
+        "notes": "Assumed in both measured scenarios; no availability claim."
+      },
+      {
+        "slot": "ring1",
+        "item": "Sapphire Ring (+40 Intelligence)",
+        "notes": "Endgame scenario assumption only; no availability claim."
+      },
+      {
+        "slot": "ring2",
+        "item": "Ruby Ring (+40 Intelligence)",
+        "notes": "Endgame scenario assumption only; no availability claim."
+      },
+      {
+        "slot": "weaponSet1MainHand",
+        "item": "Siphoning Wand (+1 to Level of all Spell Skills) at campaign; Frigid Wand (+3 to Level of all Spell Skills) at endgame",
+        "notes": "Hypothetical pinned-data-supported modifiers for measurement only; item availability and acquisition are not claimed."
+      }
+    ],
+    "requirements": {
+      "attributes": [
+        {
+          "attribute": "intelligence",
+          "amount": 65,
+          "appliesTo": "Spark level 10 (campaign checkpoint)"
+        },
+        {
+          "attribute": "intelligence",
+          "amount": 157,
+          "appliesTo": "Spark level 20 (endgame checkpoint)"
+        }
+      ],
+      "resources": []
+    },
+    "progression": [
+      {
+        "id": "campaign-level-42",
+        "order": 1,
+        "kind": "campaign",
+        "trigger": "Level 42 scenario",
+        "description": "Spark level 10 with the authored connected Sorceress start allocation and the assumed Lapis Amulet. No item or quest availability is claimed. A hypothetical pinned-data-supported wand modifier is included for measurement only; no availability claim. Allocated connected tree iteration (24 nodes; point-budget legality unknown).",
+        "expectedNodeIds": [
+          1755,
+          1826,
+          2254,
+          4203,
+          4739,
+          6686,
+          9485,
+          13769,
+          18845,
+          22314,
+          29502,
+          29695,
+          30346,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          60685
+        ],
+        "expectedWeaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "notes": "Uncalibrated measurement checkpoint; no pass gates. Allocations are experimental and point-budget legality is unknown.",
+        "pobCode": "eJylVduO2zYQffdXDPgatrpRslxYDjbO1jCQTYPVtnksuNLYSyxFqiTl1n9fkJIvu90AQfoikDPDc-ZQM8Pl-386CQc0VmhVkeTnmACqRrdC7Svy-8OvP5Xk_Wq2_MLd02-7D4OQ3pOuZgDLsIODwL_vdIsVebi_vSXQSG7tZ95hRWptGjRoLYHmiRveODSf8IDyZnB6PLPj0iIBx80e3R-nNOI_EwIdF6rWzTO6jdFDX5GEALcNqnZ9ofisFRKQHrQiLCVRyKx-FlJa4I0TBwybGp0H8N6Tv0YHor1YT_ZAfHM5uuaysYH9lSPYUPFHiW1FnBnwjASw3GAHjR5U4IUDN4Irt20rUvfcPBNQvMO6x-ZsmEQkMYG_Bi6FO1YkJmA91fncF8mPaE60G6kfuUwmcthj5wPv0PGWOx5tHXY22vhPSHiD3cT1Muvoe9K-571o19w6ofb10PfauGsRwQ2TH7YXOd9SM0Jco_6wthFqg92NabjCB-x6_UMa11o5o6XE9iNaZ4bGCa3eEHuJg6vA79X8Jsv_F_8m7DevYTmWxNQQ0akjQvuMOxvWgWrqJL8-NVJwhP5hZHXPjXDHX-DuZrNdz2rRP2nly-ArV-3sXQJOQ-h70DvgUkLdo_8GlmVQc4WXvMb7xHth4aYbJLrZuzz2cFvlUEqxR9XgNcKlqcEJJ7EiH3HHB-nIallL7cJPrMhX5L1WkBAQbrxbRqIXESPdxZ94fzRRTKvxhh4M4mnUhOq4jJkeG1C6RT8-5nlOkzItaJrmjLI0ziibZwtaFGVBF6zMaZLNiwVNypLlNE2zhNF0kccpTRfFIqdZnLGCZos4m1OWLIqcsnSeFZRl4cvKeeIB4znNk6RkNGeMzWmel95SpElBi7gocwLOIF5N2nwa2V7k_LRWDo3icrJdTV1vif0ktA7N8Xa3w8bZikxzN_J3EVZrrXZiP13LuHk5gs-21zN4q_rBgRq6RzQVYTGZfggq7I6hiq6KeAy2zoTn6oP2T81V-NYGU3Sq8jPpmO24Xc2W0X-et38B3Y4_Dw=="
+      },
+      {
+        "id": "endgame-level-90",
+        "order": 2,
+        "kind": "endgame",
+        "trigger": "Level 90 scenario",
+        "description": "Spark level 20 with the authored path through Pure Energy, assumed Lapis Amulet, and two assumed Intelligence rings. No item or quest availability is claimed. A hypothetical pinned-data-supported wand modifier is included for measurement only; no availability claim. Allocated connected tree iteration (37 nodes; point-budget legality unknown).",
+        "expectedNodeIds": [
+          1755,
+          1826,
+          2254,
+          2732,
+          3823,
+          4203,
+          4739,
+          6686,
+          9485,
+          11672,
+          13769,
+          16790,
+          18845,
+          22314,
+          22691,
+          22821,
+          29502,
+          29695,
+          30346,
+          36302,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          57110,
+          59603,
+          59636,
+          60685,
+          61027,
+          62159,
+          65393
+        ],
+        "expectedWeaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "notes": "Uncalibrated measurement checkpoint; no pass gates. Allocations are experimental and point-budget legality is unknown.",
+        "pobCode": "eJylVd9v2zYQfvdfQfA13CySEiUNVorUTQ0DTVdE2fo4MNLZIUKRGkW5838_iJJ_xE2xoHshyPuO33dH8niLd_80Gu3AdcqaAtNfI4zAVLZWZlvgPx4-_pLhd9ezxRfpn37fvO-VHhB2PUNoEVZop-Dbna2hwA_3t7cYVVp23WfZQIFL6ypw0HUYVU_SycqD-wQ70De9t-OejdQdYOSl24L_8xBG9BfFqJHKlLZ6Br9ytm8LTDGSXQWmXp4kPlsDGOmBtMB5hOchsvJZad0hWXm1g7AowQ8EA3rAS_BI1SfrwR6Eb05bl1JXXVC_AIINjHzUUBfYux6OTAgtVtCgyvYm6KKddEoav64LXLbSPWNkZANlC9XRMCXBIoz-7qVWfl_gCKNukDru-6LlHtxBdqXto9R0EkdbaAbHO_Cyll7O1x6abr4ahhDwCppJ62XU87eEfS9bVS9l55XZln3bWufPkwgwmnC0PqZDf5TNSHHO-tO5jVQraG5cJQ08QNPan8pxaY13VmuoP0DnXV95Zc0ryZ780JnjW3N-VeX_J_8q7Q-PYTE-iakg5oeKCOUzrrowD1JTJQ3zQyEFINRPjK_vpVN-_xu6u1mtl7OPTm1Vjb5KU8-uOPIWhaJHdoOk1qhsYRiDxCKkckZGL8k-yVZ16KbpNfjZVRINdGvjQWu1BVPBdwzskqGUbfukHKB7Zbazq_i_KfglxX3_uH_T9tOfgrzyGgr8ATay1x5fL0ptfXhDBf4KsrUGUYyUH682xvMXHmPCJ5xe4EMw5_vZazg74XzA51OI02y84AcHcPgpw-M-_ZItVMjYGobfL00SQjMmCGNJTFjKGeEZ4yRmESdxynMiRCZIHmcJoVSkjFCeipxQkeYRoVkWJ4QxTmPCmMgpYSxjlLA8iRhhucgTwiMeC8IFjxjhecRTEtNcJCRmKRck5mGMs5QOclFKEkqzmCRxHKckSbLBIhgVJEkpjUiSi4gPIxdERCJLiKARS4lgNMmJSHjOMfIO4KzpJFP3Gg4sPcyNB2eknmxnDWiwRENT6Dy4_e1mA5XvCjy1oPlwrmG2tGajttMRj4uX3ehou2xHa9P2Hpm-eQQXutt0uWCg2YeaOqvn0bnzLnTu93boumfu6y6Y5oeCP4qO0Y7L69li_l2n_xchh4mh"
+      }
+    ]
+  },
+  "verificationInputs": {
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "pobCode": "eJylVduO2zYQffdXDPgatrpRslxYDjbO1jCQTYPVtnksuNLYSyxFqiTl1n9fkJIvu90AQfoikDPDc-ZQM8Pl-386CQc0VmhVkeTnmACqRrdC7Svy-8OvP5Xk_Wq2_MLd02-7D4OQ3pOuZgDLsIODwL_vdIsVebi_vSXQSG7tZ95hRWptGjRoLYHmiRveODSf8IDyZnB6PLPj0iIBx80e3R-nNOI_EwIdF6rWzTO6jdFDX5GEALcNqnZ9ofisFRKQHrQiLCVRyKx-FlJa4I0TBwybGp0H8N6Tv0YHor1YT_ZAfHM5uuaysYH9lSPYUPFHiW1FnBnwjASw3GAHjR5U4IUDN4Irt20rUvfcPBNQvMO6x-ZsmEQkMYG_Bi6FO1YkJmA91fncF8mPaE60G6kfuUwmcthj5wPv0PGWOx5tHXY22vhPSHiD3cT1Muvoe9K-571o19w6ofb10PfauGsRwQ2TH7YXOd9SM0Jco_6wthFqg92NabjCB-x6_UMa11o5o6XE9iNaZ4bGCa3eEHuJg6vA79X8Jsv_F_8m7DevYTmWxNQQ0akjQvuMOxvWgWrqJL8-NVJwhP5hZHXPjXDHX-DuZrNdz2rRP2nly-ArV-3sXQJOQ-h70DvgUkLdo_8GlmVQc4WXvMb7xHth4aYbJLrZuzz2cFvlUEqxR9XgNcKlqcEJJ7EiH3HHB-nIallL7cJPrMhX5L1WkBAQbrxbRqIXESPdxZ94fzRRTKvxhh4M4mnUhOq4jJkeG1C6RT8-5nlOkzItaJrmjLI0ziibZwtaFGVBF6zMaZLNiwVNypLlNE2zhNF0kccpTRfFIqdZnLGCZos4m1OWLIqcsnSeFZRl4cvKeeIB4znNk6RkNGeMzWmel95SpElBi7gocwLOIF5N2nwa2V7k_LRWDo3icrJdTV1vif0ktA7N8Xa3w8bZikxzN_J3EVZrrXZiP13LuHk5gs-21zN4q_rBgRq6RzQVYTGZfggq7I6hiq6KeAy2zoTn6oP2T81V-NYGU3Sq8jPpmO24Xc2W0X-et38B3Y4_Dw=="
+      },
+      {
+        "id": "endgame-level-90",
+        "pobCode": "eJylVd9v2zYQfvdfQfA13CySEiUNVorUTQ0DTVdE2fo4MNLZIUKRGkW5838_iJJ_xE2xoHshyPuO33dH8niLd_80Gu3AdcqaAtNfI4zAVLZWZlvgPx4-_pLhd9ezxRfpn37fvO-VHhB2PUNoEVZop-Dbna2hwA_3t7cYVVp23WfZQIFL6ypw0HUYVU_SycqD-wQ70De9t-OejdQdYOSl24L_8xBG9BfFqJHKlLZ6Br9ytm8LTDGSXQWmXp4kPlsDGOmBtMB5hOchsvJZad0hWXm1g7AowQ8EA3rAS_BI1SfrwR6Eb05bl1JXXVC_AIINjHzUUBfYux6OTAgtVtCgyvYm6KKddEoav64LXLbSPWNkZANlC9XRMCXBIoz-7qVWfl_gCKNukDru-6LlHtxBdqXto9R0EkdbaAbHO_Cyll7O1x6abr4ahhDwCppJ62XU87eEfS9bVS9l55XZln3bWufPkwgwmnC0PqZDf5TNSHHO-tO5jVQraG5cJQ08QNPan8pxaY13VmuoP0DnXV95Zc0ryZ780JnjW3N-VeX_J_8q7Q-PYTE-iakg5oeKCOUzrrowD1JTJQ3zQyEFINRPjK_vpVN-_xu6u1mtl7OPTm1Vjb5KU8-uOPIWhaJHdoOk1qhsYRiDxCKkckZGL8k-yVZ16KbpNfjZVRINdGvjQWu1BVPBdwzskqGUbfukHKB7Zbazq_i_KfglxX3_uH_T9tOfgrzyGgr8ATay1x5fL0ptfXhDBf4KsrUGUYyUH682xvMXHmPCJ5xe4EMw5_vZazg74XzA51OI02y84AcHcPgpw-M-_ZItVMjYGobfL00SQjMmCGNJTFjKGeEZ4yRmESdxynMiRCZIHmcJoVSkjFCeipxQkeYRoVkWJ4QxTmPCmMgpYSxjlLA8iRhhucgTwiMeC8IFjxjhecRTEtNcJCRmKRck5mGMs5QOclFKEkqzmCRxHKckSbLBIhgVJEkpjUiSi4gPIxdERCJLiKARS4lgNMmJSHjOMfIO4KzpJFP3Gg4sPcyNB2eknmxnDWiwRENT6Dy4_e1mA5XvCjy1oPlwrmG2tGajttMRj4uX3ehou2xHa9P2Hpm-eQQXutt0uWCg2YeaOqvn0bnzLnTu93boumfu6y6Y5oeCP4qO0Y7L69li_l2n_xchh4mh"
+      }
+    ]
+  },
+  "oracleReport": {
+    "seedSha256": "1683121cfb67626829d2bf5f4da1c1d8a2e74b9eb87de33770058fc12d684c8a",
+    "gameVersion": "0.5.0",
+    "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+    "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
+    "inputSha256": "b329d528d0cd4b28b2cc1bb112b3a47b8982b4a249732dd906933eabeb4840e3",
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "passed": true,
+        "pobCode": "eJylVduO2zYQffdXDPgatrpRslxYDjbO1jCQTYPVtnksuNLYSyxFqiTl1n9fkJIvu90AQfoikDPDc-ZQM8Pl-386CQc0VmhVkeTnmACqRrdC7Svy-8OvP5Xk_Wq2_MLd02-7D4OQ3pOuZgDLsIODwL_vdIsVebi_vSXQSG7tZ95hRWptGjRoLYHmiRveODSf8IDyZnB6PLPj0iIBx80e3R-nNOI_EwIdF6rWzTO6jdFDX5GEALcNqnZ9ofisFRKQHrQiLCVRyKx-FlJa4I0TBwybGp0H8N6Tv0YHor1YT_ZAfHM5uuaysYH9lSPYUPFHiW1FnBnwjASw3GAHjR5U4IUDN4Irt20rUvfcPBNQvMO6x-ZsmEQkMYG_Bi6FO1YkJmA91fncF8mPaE60G6kfuUwmcthj5wPv0PGWOx5tHXY22vhPSHiD3cT1Muvoe9K-571o19w6ofb10PfauGsRwQ2TH7YXOd9SM0Jco_6wthFqg92NabjCB-x6_UMa11o5o6XE9iNaZ4bGCa3eEHuJg6vA79X8Jsv_F_8m7DevYTmWxNQQ0akjQvuMOxvWgWrqJL8-NVJwhP5hZHXPjXDHX-DuZrNdz2rRP2nly-ArV-3sXQJOQ-h70DvgUkLdo_8GlmVQc4WXvMb7xHth4aYbJLrZuzz2cFvlUEqxR9XgNcKlqcEJJ7EiH3HHB-nIallL7cJPrMhX5L1WkBAQbrxbRqIXESPdxZ94fzRRTKvxhh4M4mnUhOq4jJkeG1C6RT8-5nlOkzItaJrmjLI0ziibZwtaFGVBF6zMaZLNiwVNypLlNE2zhNF0kccpTRfFIqdZnLGCZos4m1OWLIqcsnSeFZRl4cvKeeIB4znNk6RkNGeMzWmel95SpElBi7gocwLOIF5N2nwa2V7k_LRWDo3icrJdTV1vif0ktA7N8Xa3w8bZikxzN_J3EVZrrXZiP13LuHk5gs-21zN4q_rBgRq6RzQVYTGZfggq7I6hiq6KeAy2zoTn6oP2T81V-NYGU3Sq8jPpmO24Xc2W0X-et38B3Y4_Dw==",
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          4203,
+          4739,
+          6686,
+          9485,
+          13769,
+          18845,
+          22314,
+          29502,
+          29695,
+          30346,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          60685
+        ],
+        "weaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "measurements": {
+          "chaosResist": 0,
+          "coldResist": -50,
+          "dexterity": 7,
+          "ehp": 437.13015993726,
+          "energyShield": 26,
+          "fireResist": -50,
+          "hitDps": 93.17,
+          "intelligence": 85,
+          "life": 582,
+          "lightningResist": -50,
+          "manaCost": 21,
+          "manaRegen": 20.1,
+          "manaSpendRate": 36.3,
+          "manaUnreserved": 386,
+          "physicalMaxHit": 608,
+          "speed": 1.7285714285714,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "gateChecks": [],
+        "inputSha256": "781dbef797326e7c90d1755947770bb9a7159857a77cf773e08c7884eea86fd6",
+        "codeSha256": "eec6c3c9d7f948e89666f554e4da1d6c74700abe93e5ed7049de8ec829d99c10"
+      },
+      {
+        "id": "endgame-level-90",
+        "passed": true,
+        "pobCode": "eJylVd9v2zYQfvdfQfA13CySEiUNVorUTQ0DTVdE2fo4MNLZIUKRGkW5838_iJJ_xE2xoHshyPuO33dH8niLd_80Gu3AdcqaAtNfI4zAVLZWZlvgPx4-_pLhd9ezxRfpn37fvO-VHhB2PUNoEVZop-Dbna2hwA_3t7cYVVp23WfZQIFL6ypw0HUYVU_SycqD-wQ70De9t-OejdQdYOSl24L_8xBG9BfFqJHKlLZ6Br9ytm8LTDGSXQWmXp4kPlsDGOmBtMB5hOchsvJZad0hWXm1g7AowQ8EA3rAS_BI1SfrwR6Eb05bl1JXXVC_AIINjHzUUBfYux6OTAgtVtCgyvYm6KKddEoav64LXLbSPWNkZANlC9XRMCXBIoz-7qVWfl_gCKNukDru-6LlHtxBdqXto9R0EkdbaAbHO_Cyll7O1x6abr4ahhDwCppJ62XU87eEfS9bVS9l55XZln3bWufPkwgwmnC0PqZDf5TNSHHO-tO5jVQraG5cJQ08QNPan8pxaY13VmuoP0DnXV95Zc0ryZ780JnjW3N-VeX_J_8q7Q-PYTE-iakg5oeKCOUzrrowD1JTJQ3zQyEFINRPjK_vpVN-_xu6u1mtl7OPTm1Vjb5KU8-uOPIWhaJHdoOk1qhsYRiDxCKkckZGL8k-yVZ16KbpNfjZVRINdGvjQWu1BVPBdwzskqGUbfukHKB7Zbazq_i_KfglxX3_uH_T9tOfgrzyGgr8ATay1x5fL0ptfXhDBf4KsrUGUYyUH682xvMXHmPCJ5xe4EMw5_vZazg74XzA51OI02y84AcHcPgpw-M-_ZItVMjYGobfL00SQjMmCGNJTFjKGeEZ4yRmESdxynMiRCZIHmcJoVSkjFCeipxQkeYRoVkWJ4QxTmPCmMgpYSxjlLA8iRhhucgTwiMeC8IFjxjhecRTEtNcJCRmKRck5mGMs5QOclFKEkqzmCRxHKckSbLBIhgVJEkpjUiSi4gPIxdERCJLiKARS4lgNMmJSHjOMfIO4KzpJFP3Gg4sPcyNB2eknmxnDWiwRENT6Dy4_e1mA5XvCjy1oPlwrmG2tGajttMRj4uX3ehou2xHa9P2Hpm-eQQXutt0uWCg2YeaOqvn0bnzLnTu93boumfu6y6Y5oeCP4qO0Y7L69li_l2n_xchh4mh",
+        "allocatedNodeIds": [
+          1755,
+          1826,
+          2254,
+          2732,
+          3823,
+          4203,
+          4739,
+          6686,
+          9485,
+          11672,
+          13769,
+          16790,
+          18845,
+          22314,
+          22691,
+          22821,
+          29502,
+          29695,
+          30346,
+          36302,
+          39037,
+          41965,
+          42736,
+          43736,
+          44871,
+          47307,
+          51184,
+          54447,
+          55807,
+          56216,
+          57110,
+          59603,
+          59636,
+          60685,
+          61027,
+          62159,
+          65393
+        ],
+        "weaponSetAssignments": [
+          {
+            "nodeIds": [],
+            "weaponSet": 1
+          },
+          {
+            "nodeIds": [],
+            "weaponSet": 2
+          }
+        ],
+        "measurements": {
+          "chaosResist": 0,
+          "coldResist": -47,
+          "dexterity": 7,
+          "ehp": 910.9781221952,
+          "energyShield": 26,
+          "fireResist": -47,
+          "hitDps": 491.49,
+          "intelligence": 165,
+          "life": 1208,
+          "lightningResist": -47,
+          "manaCost": 55.147058823529,
+          "manaRegen": 59.1,
+          "manaSpendRate": 100.0525210084,
+          "manaUnreserved": 777,
+          "physicalMaxHit": 1234,
+          "speed": 1.8142857142857,
+          "spirit": 100,
+          "strength": 7,
+          "unreservedSpirit": 100
+        },
+        "gateChecks": [],
+        "inputSha256": "bbe27a9f63b0ea969bdfa2a03dd4bc90544ea05d3176c5ca16d90416ee8b4ad6",
+        "codeSha256": "dd4ccee233fef7c38338d02bdcc9b59c5854b2263a6c9b19320f69885ab5025a"
+      }
+    ],
+    "status": "pass",
+    "oracleSha256": "8dc5eed5f53c4111e5d087a9b5a9cdb7cc908fe0d22dce3889ac6e8661349adb",
+    "review": null,
+    "ratings": []
+  },
+  "sha256": {
+    "seed": "1683121cfb67626829d2bf5f4da1c1d8a2e74b9eb87de33770058fc12d684c8a",
+    "verificationInputs": "b329d528d0cd4b28b2cc1bb112b3a47b8982b4a249732dd906933eabeb4840e3",
+    "oracleReport": "df98c3eb96003eed38b9e50c7aad4e0811abbd4c7a2ba9865c3c6aedd7f9e446"
+  },
+  "limitations": [
+    "Point-budget legality unknown.",
+    "Estimated cast consumption is mana cost multiplied by cast speed, not gameplay sustain.",
+    "Equipment remains hypothetical and no availability claims are made."
+  ]
+}

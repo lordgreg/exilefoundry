@@ -2,8 +2,8 @@ schemaVersion: 1
 league:
   id: covens
   name: Covens
-capturedAt: 2026-11-21T00:00:00Z
-provenance: seed
+capturedAt: 2026-12-03T12:37:18.405Z
+provenance: mixed
 source: https://poe.ninja/poe1/builds/covens
 skills:
   - id: lightning-arrow
@@ -13,57 +13,42 @@ skills:
       - Ranger
       - Duelist
       - Scion
+    leveling: true
     topAscendancies:
       - deadeye
       - pathfinder
       - champion
-    playShare: 12
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 12
+    seedAscendancyShares:
       deadeye: 55
       pathfinder: 30
       champion: 15
-  - id: cyclone
-    name: Cyclone
-    family: melee
-    classes:
-      - Duelist
-      - Marauder
-      - Scion
-    topAscendancies:
-      - slayer
-      - champion
-      - berserker
-    playShare: 8
-    leveling: true
-    weapon:
-      itemClasses:
-        - Two Hand Sword
-    offhand: null
-    ascendancyShares:
-      slayer: 55
-      champion: 30
-      berserker: 15
-  - id: righteous-fire
-    name: Righteous Fire
+  - id: ethereal-knives-of-the-massacre
+    name: Ethereal Knives of the Massacre
     family: caster
     classes:
-      - Templar
-      - Marauder
       - Witch
+      - Ranger
     topAscendancies:
-      - inquisitor
-      - chieftain
       - elementalist
+      - deadeye
+      - pathfinder
+    ascendancyShares:
+      elementalist: 80
+      deadeye: 8
+      pathfinder: 4
     playShare: 7
     leveling: true
-    weapon:
-      itemClasses:
-        - Sceptre
-    ascendancyShares:
-      inquisitor: 55
-      chieftain: 30
-      elementalist: 15
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: hexblast
     name: Hexblast
     family: caster
@@ -71,16 +56,56 @@ skills:
       - Witch
       - Shadow
       - Templar
+    leveling: true
     topAscendancies:
       - occultist
       - trickster
       - saboteur
-    playShare: 6
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 6
+    seedAscendancyShares:
       occultist: 55
       trickster: 30
       saboteur: 15
+  - id: righteous-fire
+    name: Righteous Fire
+    family: caster
+    classes:
+      - Marauder
+      - Scion
+      - Witch
+      - Templar
+    topAscendancies:
+      - chieftain
+      - reliquarian
+      - ascendant
+      - elementalist
+      - inquisitor
+    ascendancyShares:
+      chieftain: 95
+      reliquarian: 2
+      ascendant: 0.7
+      elementalist: 0.5
+      inquisitor: 0.4
+    playShare: 5
+    leveling: true
+    weapon:
+      itemClasses:
+        - Sceptre
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 7
+    seedAscendancyShares:
+      inquisitor: 55
+      chieftain: 30
+      elementalist: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: summon-skeletons
     name: Summon Skeletons
     family: minion
@@ -88,13 +113,17 @@ skills:
       - Witch
       - Templar
       - Scion
+    leveling: true
     topAscendancies:
       - necromancer
       - guardian
       - ascendant
-    playShare: 5
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 5
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
@@ -105,16 +134,48 @@ skills:
       - Ranger
       - Duelist
       - Shadow
+    leveling: true
     topAscendancies:
       - pathfinder
       - deadeye
       - trickster
-    playShare: 5
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 5
+    seedAscendancyShares:
       pathfinder: 55
       deadeye: 30
       trickster: 15
+  - id: animate-guardian
+    name: Animate Guardian
+    family: minion
+    classes:
+      - Scion
+      - Witch
+      - Marauder
+    topAscendancies:
+      - luminary
+      - necromancer
+      - juggernaut
+    ascendancyShares:
+      luminary: 40
+      necromancer: 39
+      juggernaut: 6
+    playShare: 4
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: boneshatter
     name: Boneshatter
     family: melee
@@ -122,20 +183,106 @@ skills:
       - Marauder
       - Duelist
       - Scion
-    topAscendancies:
-      - juggernaut
-      - slayer
-      - chieftain
-    playShare: 4
     leveling: true
     weapon:
       itemClasses:
         - Two Hand Axe
     offhand: null
-    ascendancyShares:
+    topAscendancies:
+      - juggernaut
+      - slayer
+      - chieftain
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       juggernaut: 55
       slayer: 30
       chieftain: 15
+  - id: cyclone-of-tumult
+    name: Cyclone of Tumult
+    family: melee
+    classes:
+      - Duelist
+      - Scion
+    topAscendancies:
+      - slayer
+      - reliquarian
+      - champion
+    ascendancyShares:
+      slayer: 87
+      reliquarian: 4
+      champion: 2
+    playShare: 4
+    leveling: true
+    weapon:
+      itemClasses:
+        - Two Hand Sword
+    offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      slayer: 55
+      champion: 30
+      berserker: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: ethereal-knives
+    name: Ethereal Knives
+    family: caster
+    classes:
+      - Witch
+      - Marauder
+      - Ranger
+    topAscendancies:
+      - elementalist
+      - chieftain
+      - deadeye
+    ascendancyShares:
+      elementalist: 73
+      chieftain: 9
+      deadeye: 7
+    playShare: 4
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: raise-spectre
+    name: Raise Spectre
+    family: minion
+    classes:
+      - Witch
+      - Scion
+      - Templar
+    topAscendancies:
+      - necromancer
+      - luminary
+      - guardian
+    ascendancyShares:
+      necromancer: 69
+      luminary: 10
+      guardian: 7
+    playShare: 4
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: splitting-steel
     name: Splitting Steel
     family: melee
@@ -143,16 +290,20 @@ skills:
       - Duelist
       - Ranger
       - Scion
-    topAscendancies:
-      - champion
-      - slayer
-      - ascendant
-    playShare: 4
     leveling: true
     weapon:
       itemClasses:
         - One Hand Sword
-    ascendancyShares:
+    topAscendancies:
+      - champion
+      - slayer
+      - ascendant
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       champion: 55
       slayer: 30
       ascendant: 15
@@ -163,70 +314,47 @@ skills:
       - Ranger
       - Duelist
       - Scion
+    leveling: true
     topAscendancies:
       - deadeye
       - pathfinder
       - warden
-    playShare: 4
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       deadeye: 55
       pathfinder: 30
       warden: 15
-  - id: frost-blades
-    name: Frost Blades
-    family: hybrid
-    classes:
-      - Shadow
-      - Ranger
-      - Duelist
-    topAscendancies:
-      - trickster
-      - warden
-      - deadeye
-    playShare: 3
-    leveling: true
-    weapon:
-      itemClasses:
-        - Claw
-    ascendancyShares:
-      trickster: 55
-      warden: 30
-      deadeye: 15
-  - id: raise-spectre
-    name: Raise Spectre
+  - id: animate-weapon-of-ranged-arms
+    name: Animate Weapon of Ranged Arms
     family: minion
     classes:
       - Witch
-      - Templar
       - Scion
     topAscendancies:
       - necromancer
-      - guardian
-      - ascendant
+      - reliquarian
+      - luminary
+    ascendancyShares:
+      necromancer: 99
+      reliquarian: 0.5
+      luminary: 0.2
     playShare: 3
     leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
-  - id: detonate-dead
-    name: Detonate Dead
-    family: caster
-    classes:
-      - Witch
-      - Templar
-      - Scion
-    topAscendancies:
-      - elementalist
-      - inquisitor
-      - necromancer
-    playShare: 3
-    leveling: true
-    ascendancyShares:
-      elementalist: 55
-      inquisitor: 30
-      necromancer: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: arc
     name: Arc
     family: caster
@@ -234,16 +362,228 @@ skills:
       - Witch
       - Templar
       - Shadow
+    leveling: true
     topAscendancies:
       - elementalist
       - inquisitor
       - hierophant
-    playShare: 3
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
       elementalist: 55
       inquisitor: 30
       hierophant: 15
+  - id: cyclone
+    name: Cyclone
+    family: melee
+    classes:
+      - Duelist
+      - Witch
+    topAscendancies:
+      - champion
+      - slayer
+      - occultist
+    ascendancyShares:
+      champion: 28
+      slayer: 21
+      occultist: 16
+    playShare: 3
+    leveling: true
+    weapon:
+      itemClasses:
+        - Two Hand Sword
+    offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 8
+    seedAscendancyShares:
+      slayer: 55
+      champion: 30
+      berserker: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: detonate-dead
+    name: Detonate Dead
+    family: caster
+    classes:
+      - Witch
+      - Templar
+      - Scion
+    leveling: true
+    topAscendancies:
+      - elementalist
+      - inquisitor
+      - necromancer
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
+      elementalist: 55
+      inquisitor: 30
+      necromancer: 15
+  - id: divine-retribution
+    name: Divine Retribution
+    family: caster
+    classes:
+      - Duelist
+      - Scion
+      - Templar
+    topAscendancies:
+      - gladiator
+      - reliquarian
+      - inquisitor
+    ascendancyShares:
+      gladiator: 92
+      reliquarian: 8
+      inquisitor: 0.2
+    playShare: 3
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: frost-blades
+    name: Frost Blades
+    family: hybrid
+    classes:
+      - Shadow
+      - Ranger
+      - Duelist
+    leveling: true
+    weapon:
+      itemClasses:
+        - Claw
+    topAscendancies:
+      - trickster
+      - warden
+      - deadeye
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
+      trickster: 55
+      warden: 30
+      deadeye: 15
+  - id: lightning-tendrils-of-eccentricity
+    name: Lightning Tendrils of Eccentricity
+    family: caster
+    classes:
+      - Witch
+      - Templar
+    topAscendancies:
+      - elementalist
+      - inquisitor
+      - hierophant
+    ascendancyShares:
+      elementalist: 78
+      inquisitor: 18
+      hierophant: 2
+    playShare: 3
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
+      elementalist: 55
+      inquisitor: 30
+      hierophant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: storm-burst-of-repulsion
+    name: Storm Burst of Repulsion
+    family: caster
+    classes:
+      - Templar
+      - Shadow
+    topAscendancies:
+      - hierophant
+      - inquisitor
+      - assassin
+    ascendancyShares:
+      hierophant: 98
+      inquisitor: 0.8
+      assassin: 0.3
+    playShare: 3
+    leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      elementalist: 55
+      occultist: 30
+      inquisitor: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: void-shockwave
+    name: Void Shockwave
+    family: melee
+    classes:
+      - Duelist
+      - Templar
+    topAscendancies:
+      - slayer
+      - guardian
+      - champion
+    ascendancyShares:
+      slayer: 79
+      guardian: 6
+      champion: 6
+    playShare: 3
+    leveling: true
+    weapon:
+      itemClasses:
+        - Two Hand Mace
+    offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      juggernaut: 55
+      berserker: 30
+      chieftain: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
+  - id: explosive-trap
+    name: Explosive Trap
+    family: hybrid
+    classes:
+      - Shadow
+      - Ranger
+      - Scion
+    leveling: true
+    weapon:
+      itemClasses:
+        - Wand
+    topAscendancies:
+      - saboteur
+      - trickster
+      - pathfinder
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      saboteur: 55
+      trickster: 30
+      pathfinder: 15
   - id: ice-shot
     name: Ice Shot
     family: bow
@@ -251,13 +591,17 @@ skills:
       - Ranger
       - Duelist
       - Shadow
+    leveling: true
     topAscendancies:
       - deadeye
       - warden
       - pathfinder
-    playShare: 2
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       deadeye: 55
       warden: 30
       pathfinder: 15
@@ -268,39 +612,71 @@ skills:
       - Duelist
       - Ranger
       - Shadow
-    topAscendancies:
-      - champion
-      - warden
-      - slayer
-    playShare: 2
     leveling: true
     weapon:
       itemClasses:
         - One Hand Sword
-    ascendancyShares:
+    topAscendancies:
+      - champion
+      - warden
+      - slayer
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       champion: 55
       warden: 30
       slayer: 15
-  - id: explosive-trap
-    name: Explosive Trap
-    family: hybrid
+  - id: scorching-ray-of-immolation
+    name: Scorching Ray of Immolation
+    family: caster
     classes:
-      - Shadow
-      - Ranger
+      - Templar
+      - Witch
       - Scion
-    topAscendancies:
-      - saboteur
-      - trickster
-      - pathfinder
-    playShare: 2
     leveling: true
     weapon:
       itemClasses:
-        - Wand
-    ascendancyShares:
-      saboteur: 55
-      trickster: 30
-      pathfinder: 15
+        - Sceptre
+    topAscendancies:
+      - inquisitor
+      - elementalist
+      - hierophant
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      inquisitor: 55
+      elementalist: 30
+      hierophant: 15
+  - id: static-strike
+    name: Static Strike
+    family: melee
+    classes:
+      - Duelist
+      - Marauder
+      - Templar
+    leveling: true
+    weapon:
+      itemClasses:
+        - One Hand Sword
+    topAscendancies:
+      - champion
+      - slayer
+      - juggernaut
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      champion: 55
+      slayer: 30
+      juggernaut: 15
   - id: venom-gyre
     name: Venom Gyre
     family: hybrid
@@ -308,16 +684,20 @@ skills:
       - Shadow
       - Ranger
       - Duelist
-    topAscendancies:
-      - trickster
-      - deadeye
-      - pathfinder
-    playShare: 2
     leveling: true
     weapon:
       itemClasses:
         - Claw
-    ascendancyShares:
+    topAscendancies:
+      - trickster
+      - deadeye
+      - pathfinder
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       trickster: 55
       deadeye: 30
       pathfinder: 15
@@ -328,18 +708,46 @@ skills:
       - Shadow
       - Ranger
       - Duelist
-    topAscendancies:
-      - trickster
-      - pathfinder
-      - deadeye
-    playShare: 1
     leveling: true
     weapon:
       itemClasses:
         - Claw
-    ascendancyShares:
+    topAscendancies:
+      - trickster
+      - pathfinder
+      - deadeye
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       trickster: 55
       pathfinder: 30
+      deadeye: 15
+  - id: flicker-strike
+    name: Flicker Strike
+    family: melee
+    classes:
+      - Duelist
+      - Shadow
+      - Ranger
+    leveling: true
+    weapon:
+      itemClasses:
+        - One Hand Sword
+    topAscendancies:
+      - slayer
+      - trickster
+      - deadeye
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
+      slayer: 55
+      trickster: 30
       deadeye: 15
   - id: raise-zombie
     name: Raise Zombie
@@ -348,108 +756,20 @@ skills:
       - Witch
       - Templar
       - Scion
+    leveling: true
     topAscendancies:
       - necromancer
       - guardian
       - ascendant
-    playShare: 1
-    leveling: true
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
-  - id: summon-raging-spirit
-    name: Summon Raging Spirit
-    family: minion
-    classes:
-      - Witch
-      - Templar
-      - Scion
-    topAscendancies:
-      - necromancer
-      - guardian
-      - ascendant
-    playShare: 1
-    leveling: true
-    ascendancyShares:
-      necromancer: 55
-      guardian: 30
-      ascendant: 15
-  - id: animate-guardian
-    name: Animate Guardian
-    family: minion
-    classes:
-      - Witch
-      - Templar
-      - Scion
-    topAscendancies:
-      - necromancer
-      - guardian
-      - ascendant
-    playShare: 2
-    leveling: true
-    ascendancyShares:
-      necromancer: 55
-      guardian: 30
-      ascendant: 15
-  - id: animate-weapon-of-ranged-arms
-    name: Animate Weapon of Ranged Arms
-    family: minion
-    classes:
-      - Witch
-      - Templar
-      - Scion
-    topAscendancies:
-      - necromancer
-      - guardian
-      - ascendant
-    playShare: 1
-    leveling: true
-    ascendancyShares:
-      necromancer: 55
-      guardian: 30
-      ascendant: 15
-  - id: cyclone-of-tumult
-    name: Cyclone of Tumult
-    family: melee
-    classes:
-      - Duelist
-      - Marauder
-      - Scion
-    topAscendancies:
-      - slayer
-      - champion
-      - berserker
-    playShare: 2
-    leveling: true
-    weapon:
-      itemClasses:
-        - Two Hand Sword
-    offhand: null
-    ascendancyShares:
-      slayer: 55
-      champion: 30
-      berserker: 15
-  - id: static-strike
-    name: Static Strike
-    family: melee
-    classes:
-      - Duelist
-      - Marauder
-      - Templar
-    topAscendancies:
-      - champion
-      - slayer
-      - juggernaut
-    playShare: 2
-    leveling: true
-    weapon:
-      itemClasses:
-        - One Hand Sword
-    ascendancyShares:
-      champion: 55
-      slayer: 30
-      juggernaut: 15
   - id: static-strike-of-gathering-lightning
     name: Static Strike of Gathering Lightning
     family: melee
@@ -457,111 +777,41 @@ skills:
       - Duelist
       - Marauder
       - Templar
+    leveling: true
+    weapon:
+      itemClasses:
+        - One Hand Sword
     topAscendancies:
       - champion
       - slayer
       - juggernaut
-    playShare: 1
-    leveling: true
-    weapon:
-      itemClasses:
-        - One Hand Sword
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       champion: 55
       slayer: 30
       juggernaut: 15
-  - id: void-shockwave
-    name: Void Shockwave
-    family: melee
+  - id: summon-raging-spirit
+    name: Summon Raging Spirit
+    family: minion
     classes:
-      - Marauder
-      - Duelist
+      - Witch
+      - Templar
       - Scion
-    topAscendancies:
-      - juggernaut
-      - berserker
-      - chieftain
-    playShare: 2
     leveling: true
-    weapon:
-      itemClasses:
-        - Two Hand Mace
-    offhand: null
-    ascendancyShares:
-      juggernaut: 55
-      berserker: 30
-      chieftain: 15
-  - id: flicker-strike
-    name: Flicker Strike
-    family: melee
-    classes:
-      - Duelist
-      - Shadow
-      - Ranger
     topAscendancies:
-      - slayer
-      - trickster
-      - deadeye
-    playShare: 1
-    leveling: true
-    weapon:
-      itemClasses:
-        - One Hand Sword
-    ascendancyShares:
-      slayer: 55
-      trickster: 30
-      deadeye: 15
-  - id: scorching-ray-of-immolation
-    name: Scorching Ray of Immolation
-    family: caster
-    classes:
-      - Templar
-      - Witch
-      - Scion
-    topAscendancies:
-      - inquisitor
-      - elementalist
-      - hierophant
-    playShare: 2
-    leveling: true
-    weapon:
-      itemClasses:
-        - Sceptre
-    ascendancyShares:
-      inquisitor: 55
-      elementalist: 30
-      hierophant: 15
-  - id: storm-burst-of-repulsion
-    name: Storm Burst of Repulsion
-    family: caster
-    classes:
-      - Witch
-      - Templar
-      - Shadow
-    topAscendancies:
-      - elementalist
-      - occultist
-      - inquisitor
-    playShare: 2
-    leveling: true
-    ascendancyShares:
-      elementalist: 55
-      occultist: 30
-      inquisitor: 15
-  - id: lightning-tendrils-of-eccentricity
-    name: Lightning Tendrils of Eccentricity
-    family: caster
-    classes:
-      - Witch
-      - Templar
-      - Shadow
-    topAscendancies:
-      - elementalist
-      - inquisitor
-      - hierophant
-    playShare: 1
-    leveling: true
-    ascendancyShares:
-      elementalist: 55
-      inquisitor: 30
-      hierophant: 15
+      - necromancer
+      - guardian
+      - ascendant
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15

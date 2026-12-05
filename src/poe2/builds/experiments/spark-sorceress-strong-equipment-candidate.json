@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-strong-equipment-candidate",
+  "status": "measured-uncalibrated-experiment",
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "description": "Measured defensive/sustain equipment profiles for Spark Sorceress. Profiles are checkpoint-specific and preserve their source scenario; they are not a combined build.",
+  "sourceInputCaveat": "The bound historical PoB2 inputs contain the same ManaRegeneration wand line twice (15% at campaign, 45% at endgame). Pinned PoB2 ModItem.lua assigns these modifiers to the same ManaRegeneration affix group, so the duplicate is not treated as an established playable item configuration. The optimized candidate removes the duplicate and freshly remeasures the remaining equipment profile.",
+  "skillSetup": {
+    "name": "Spark",
+    "supports": ["Rapid Casting I", "Controlled Destruction"],
+    "weaponSet": 1,
+    "campaignLevel": 10,
+    "endgameLevel": 20
+  },
+  "profiles": [
+    {
+      "checkpoint": "campaign-level-42",
+      "sourceExperiment": "spark-sorceress-ring-sustain-experiment.json",
+      "sourceCodeSha256": "af724888a050ed7f73d87cc7b0f94cd5b0e179098133fa73985c641cd4e65ed6",
+      "sourceInputSha256": "a76fa2dfcd8bd8e3f3cb3b01951e8b02f116bf9e9c67c4b6a52dff9203a44b82",
+      "items": [
+        {"slot":"weaponSet1MainHand","base":"Siphoning Wand","modifiers":["+1 to Level of all Spell Skills","15% increased Mana Regeneration Rate"]},
+        {"slot":"amulet","base":"Lapis Amulet","modifiers":["+20 Intelligence","30% increased Mana Regeneration Rate"]},
+        {"slot":"ring1","base":"Sapphire Ring","modifiers":["+50 maximum Life","+20 Intelligence","38% increased Mana Regeneration Rate"]},
+        {"slot":"ring2","base":"Ruby Ring","modifiers":["+50 maximum Life","+20 Intelligence","38% increased Mana Regeneration Rate"]},
+        {"slot":"bodyArmour","base":"Hexer’s Robe","modifiers":["80 maximum Life","campaign-tier fire, cold and lightning resistance"]},
+        {"slot":"helmet","base":"Wicker Tiara","modifiers":["80 maximum Life","campaign-tier fire, cold and lightning resistance"]},
+        {"slot":"gloves","base":"Satin Gloves","modifiers":["80 maximum Life","campaign-tier fire, cold and lightning resistance"]},
+        {"slot":"boots","base":"Silk Slippers","modifiers":["80 maximum Life","campaign-tier fire, cold and lightning resistance"]},
+        {"slot":"belt","base":"Linen Belt","modifiers":["80 maximum Life","campaign-tier fire, cold and lightning resistance"]}
+      ],
+      "measurements": {"fireResist":75,"coldResist":75,"lightningResist":75,"manaRegen":43.3,"manaSpendRate":36.3,"life":1023,"ehp":2304.0032996071,"physicalMaxHit":1192,"hitDps":93.17}
+    },
+    {
+      "checkpoint": "endgame-level-90",
+      "sourceExperiment": "spark-sorceress-ring-sustain-experiment.json",
+      "sourceCodeSha256": "4526aa1fcb77ca6cf811c0e57015214de40f5ff784ed3c3cb4961d3c68e437fd",
+      "sourceInputSha256": "67aab7cd131c9a6a2f0b6fd56ad376e5cfd1a7aa5e4a14977c3dd9988186a62e",
+      "items": [
+        {"slot":"weaponSet1MainHand","base":"Frigid Wand","modifiers":["+3 to Level of all Spell Skills","45% increased Mana Regeneration Rate"]},
+        {"slot":"amulet","base":"Lapis Amulet","modifiers":["+50 Intelligence"]},
+        {"slot":"ring1","base":"Sapphire Ring","modifiers":["+40 Intelligence","55% increased Mana Regeneration Rate"]},
+        {"slot":"ring2","base":"Ruby Ring","modifiers":["+40 Intelligence","55% increased Mana Regeneration Rate"]},
+        {"slot":"bodyArmour","base":"Silk Robe (Vast Mantle)","modifiers":["195 maximum Life","endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"]},
+        {"slot":"helmet","base":"Gloom Casque","modifiers":["140 maximum Life","endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"]},
+        {"slot":"gloves","base":"Dusk Grasp","modifiers":["140 maximum Life","endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"]},
+        {"slot":"boots","base":"Ash Tread","modifiers":["140 maximum Life","endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"]},
+        {"slot":"belt","base":"Vast Cord","modifiers":["165 maximum Life","endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"]}
+      ],
+      "measurements": {"fireResist":75,"coldResist":75,"lightningResist":75,"manaRegen":121.2,"manaSpendRate":100.0525210084,"life":1880,"ehp":3986.8823028304,"physicalMaxHit":2074,"hitDps":491.49}
+    }
+  ],
+  "conclusion": "Yes: the corrected ring-sustain comparison records all three elemental resistances at 75% and manaRegen greater than manaSpendRate at both checkpoints in one measured scenario. Recommend this profile as evidence for A's integration, but remeasure with A's new tree: these hashes bind different tree inputs. Do not mix with other experiment variants.",
+  "limitations": ["Mana spend rate is modeled, not observed gameplay uptime.","Item availability, acquisition, attainable rolls and gameplay quality are unknown.","No unmeasured combination or production eligibility is claimed."]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "poe2-calibration-proposal-0.5.0-pob2-v0.23.1",
+  "status": "candidate-not-approved",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "sourceEvidence": "experiments/poe2-calibration-cross-archetype-probes.json",
+  "commonRules": [
+    {
+      "id": "oracle-output-valid",
+      "kind": "deterministic-validity",
+      "enforcement": "pinned-pob2",
+      "rule": "PoB2 must load the exact exported code, report positive Life and positive damage, and return finite required measurements.",
+      "rationale": "These are calculator/output validity checks, not gameplay-performance floors."
+    },
+    {
+      "id": "enabled-gem-attributes",
+      "kind": "deterministic-validity",
+      "enforcement": "pinned-pob2",
+      "rule": "Every resolved enabled gem's Strength, Dexterity and Intelligence requirements must be met by measured character attributes.",
+      "rationale": "The pinned oracle reports each enabled gem requirement and fails closed on a shortfall."
+    },
+    {
+      "id": "equipment-modifiers",
+      "kind": "deterministic-validity",
+      "enforcement": "pinned-pob2",
+      "rule": "Every equipped item's explicit and implicit modifiers must parse without unsupported or unparsed lines.",
+      "rationale": "The probe fails closed on unparsed modifiers in the exact measured equipment."
+    },
+    {
+      "id": "spirit-reservation",
+      "kind": "deterministic-validity",
+      "enforcement": "pinned-pob2",
+      "rule": "Measured unreserved Spirit must be at least zero.",
+      "rationale": "PoB2 reports total and unreserved Spirit; negative unreserved Spirit is an invalid reservation state."
+    },
+    {
+      "id": "elemental-resistance-cap",
+      "kind": "provisional-performance",
+      "enforcement": "candidate-only",
+      "metric": ["fireResist", "coldResist", "lightningResist"],
+      "operator": "minimum",
+      "value": 75,
+      "checkpoints": ["campaign-42", "endgame-90"],
+      "rationale": "All six normalized oracle probes report 75% for all three elemental resistances. This is a conservative initial proposal, not statistical calibration; the sample is three fixture-based configurations per checkpoint."
+    }
+  ],
+  "archetypeRules": {
+    "spell": {
+      "damageMetric": "hitDps",
+      "validity": "measured hitDps must be positive; a gameplay-performance floor is unresolved."
+    },
+    "attack": {
+      "damageMetric": "hitDps",
+      "validity": "measured hitDps must be positive; a gameplay-performance floor is unresolved."
+    },
+    "minion": {
+      "damageMetric": "minionHitDps",
+      "validity": "measured minionHitDps must be positive; a gameplay-performance floor is unresolved."
+    }
+  },
+  "unresolved": [
+    {
+      "id": "life-ehp-max-hit",
+      "reason": "The six fixture-derived probes are not representative reviewed builds and do not support a minimum survivability floor."
+    },
+    {
+      "id": "damage-performance",
+      "reason": "No archetype has independent must-pass/must-fail gameplay outcomes; retain positive-oracle-output validity only."
+    },
+    {
+      "id": "mana-sustain",
+      "reason": "manaSpendRate is an estimated cost-times-speed value, not measured continuous gameplay consumption; regeneration comparisons do not prove sustainability."
+    },
+    {
+      "id": "progression-and-availability",
+      "reason": "PoB2 does not establish point-budget legality, progression legality, quest/vendor availability, stage-obtainable equipment or live-client behavior."
+    },
+    {
+      "id": "chaos-resistance",
+      "reason": "The reference probes report 0% and no independently justified gameplay threshold is available."
+    }
+  ],
+  "publication": {
+    "productionGatesChanged": false,
+    "cataloguePromotionAllowed": false,
+    "requiresExternalReview": true
+  }
+}

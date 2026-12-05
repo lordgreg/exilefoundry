@@ -1,4 +1,4 @@
-<p align="center"><img src="public/brand/exilefoundry-icon-192.png" width="120" height="120" alt="ExileFoundry icon"></p>
+<p align="center"><img src="public/brand/exilefoundry-icon-512.webp" width="180" height="180" alt="ExileFoundry icon"></p>
 
 <h1 align="center">ExileFoundry</h1>
 

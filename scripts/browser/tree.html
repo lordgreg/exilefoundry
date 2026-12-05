@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PoE 2 passive tree browser evidence</title>
+    <style>
+      :root { color-scheme: dark; font-family: Arial, sans-serif; background: #09090b; color: #e4e4e7; }
+      body { margin: 0; padding: 24px; }
+      #tree-host { width: 960px; max-width: 100%; padding: 16px; background: #18181b; }
+      #poe1-tree-host { width: 960px; max-width: 100%; padding: 16px; background: #18181b; }
+      #tree-host figure { margin: 0; }
+      #poe1-tree-host figure { margin: 0; }
+      #tree-host svg { display: block; width: 100%; height: auto; max-height: 34rem; background: #09090b; }
+      #poe1-tree-host svg { display: block; width: 100%; height: 34rem; background: #09090b; }
+      #tree-host figcaption, #tree-host summary, #tree-host p { font-size: 12px; color: #a1a1aa; }
+      output { display: block; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PoE 2 passive tree browser evidence</h1>
+      <div id="tree-host"></div>
+      <h2>PoE 1 progression rendering evidence</h2>
+      <div id="poe1-tree-host"></div>
+      <output id="result">running</output>
+    </main>
+    <script type="module" src="./tree.ts"></script>
+  </body>
+</html>

@@ -46,6 +46,31 @@ describe('gem alerts', () => {
   });
 });
 
+describe('gem minimap icons', () => {
+  it('keeps ordinary gems visible without minimap icons and icons high-quality gems', () => {
+    for (const phase of ['leveling', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        const rules = gemRulesOf(rulesFor(phase, strictness));
+        const ordinary = rules.filter((rule) =>
+          rule.comment?.startsWith('Gems - quality ') &&
+          rule.comment !== 'Gems - high quality',
+        );
+        const highQuality = rules.filter((rule) => rule.comment === 'Gems - high quality');
+        expect(ordinary.every((rule) => !rule.style?.minimapIcon)).toBe(true);
+        if (strictness === 'soft' && phase === 'leveling') {
+          const allGems = rules.find((rule) => rule.comment === 'Gems');
+          expect(allGems?.action).toBe('Show');
+          expect(allGems?.style?.minimapIcon).toBeUndefined();
+        } else if (strictness !== 'soft') {
+          expect(ordinary.length, `${phase} ${strictness} ordinary rules`).toBeGreaterThan(0);
+          expect(highQuality.length).toBe(1);
+          expect(highQuality[0]?.style?.minimapIcon).toBeDefined();
+        }
+      }
+    }
+  });
+});
+
 describe('leveling gem gates', () => {
   it('shows every gem in leveling soft', () => {
     const rules = rulesFor('leveling', 'soft');

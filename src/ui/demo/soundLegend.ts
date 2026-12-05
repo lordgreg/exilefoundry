@@ -60,9 +60,9 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
         id: 'divine',
         title: 'Divine Orb',
         detail:
-          'Bright gold label with dark text, yellow star, yellow beam and the Divine voice line.',
+          'Bright gold label with near-black text, red border, yellow star and beam; alert 6 at volume 300.',
         icons: iconsOf(SLOT_STYLES.divine),
-        sounds: ['ShDivine'],
+        sounds: [6],
       },
       {
         id: 'exalted',
@@ -151,23 +151,26 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       {
         id: 'maps-white',
         title: 'Tier 1-5 maps',
-        detail: 'White moon, no alert.',
+        detail:
+          'White moon; alert 2 at volume 180 while leveling, silent in endgame.',
         icons: iconsOf(SLOT_STYLES.mapWhite),
-        sounds: [],
+        sounds: [2],
       },
       {
         id: 'maps-yellow',
         title: 'Tier 6-10 maps',
-        detail: 'Yellow moon, no alert.',
+        detail:
+          'Yellow moon; alert 2 at volume 180 while leveling, silent in endgame.',
         icons: iconsOf(SLOT_STYLES.mapYellow),
-        sounds: [],
+        sounds: [2],
       },
       {
         id: 'maps-red',
         title: 'Tier 11-15 maps',
-        detail: 'Red moon, no alert.',
+        detail:
+          'Red moon; alert 2 at volume 180 while leveling, silent in endgame.',
         icons: iconsOf(SLOT_STYLES.mapRed),
-        sounds: [],
+        sounds: [2],
       },
       {
         id: 'maps-t16',

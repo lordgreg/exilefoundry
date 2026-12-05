@@ -6,8 +6,10 @@ fromScratch:
   kind: from-scratch
 meta: null
 phases:
-  - id: leveling
-    name: Leveling
+  - id: campaign
+    name: Campaign
+  - id: maps
+    name: Maps
   - id: endgame
     name: Endgame
 strictness:
@@ -59,7 +61,8 @@ visibility:
 # Strictness may change presentation/priority only until hiding rules have
 # item-by-item safety evidence. No tier thresholds or live economy values.
 presentation:
-  leveling: prioritize-progression
+  campaign: prioritize-progression
+  maps: prioritize-mapping
   endgame: prioritize-endgame
   soft: balanced
   strict: emphasize-selected-focus

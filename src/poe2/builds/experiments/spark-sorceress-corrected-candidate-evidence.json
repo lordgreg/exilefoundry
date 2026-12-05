@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-sorceress-corrected-candidate-evidence",
+  "status": "draft-only-pinned-data-audit",
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "pobVersion": "v0.23.1",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
+  "description": "Pinned-data audit and corrected modeled profile for the Spark Sorceress Chronomancer draft. It separates pinned data resolution, item-level/value legality, and acquisition evidence. It does not promote, sign or publish the candidate.",
+  "scope": {
+    "in": [
+      "pinned PoB2 v0.23.1 / game 0.5.0 base, gem, skill and modifier-data resolution",
+      "item rarity, suffix-count and affix-cap legality for the modeled equipment",
+      "attribute requirement versus pinned explicit affix caps",
+      "exact pinned PoB2 checkpoint remeasurement of the corrected draft"
+    ],
+    "out": [
+      "quest, vendor, drop and trade acquisition evidence",
+      "attainable-roll or actual-drop claims",
+      "trial completion, live-client legality and gameplay quality",
+      "gate calibration, ratings, signing, publication or promotion"
+    ]
+  },
+  "historicalArtifacts": {
+    "note": "The historical experiment files and candidate copies are preserved, but the pre-correction lifecycle seed, verification inputs and report were overwritten by the correction; only their baseline hashes and metrics are retained here. PR #230 may later relabel terminology-only metadata in five historical experiment files, so byte identity is not asserted for those files. Their measurement codes and metrics remain pinned by measurementIdentitySha256.",
+    "measurementIdentityMethod": "SHA-256 of the sorted path/value projection over measurement keys: pobCode, codeSha256, inputSha256, inputXmlSha256, originalCodeSha256, exportedCodeSha256, metrics, measurements, comparisonDeltas, allocatedNodeIds, pointCounts, selectedAscendancyNodeIds, weaponSetAssignments and availablePoints. Metadata labels, notes, descriptions and requirement names are excluded so terminology-only edits do not change the identity.",
+    "preCorrectionLifecycle": [
+      {
+        "path": "src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json",
+        "sha256": "d57dadf2066c308278a37ca37336e8dac4c55666ee8880a917f566a6dfd8d73e",
+        "overwrittenByCorrection": true
+      },
+      {
+        "path": "src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json",
+        "sha256": "ebbb31b8247c167c1e39d6d770bb7031e77ef23907c300ee80bbc2b32936c5a9",
+        "overwrittenByCorrection": true
+      },
+      {
+        "path": "src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json",
+        "sha256": "58f973370f60b8e3651f492461e8c6e1bfc3ccede1cfc917cb81e09c8d950694",
+        "overwrittenByCorrection": true
+      }
+    ],
+    "experiments": [
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json",
+        "sha256": "35e4f7db5b665ab18925557f84b128d3241f118c972e163c6fb41b7db5db0687",
+        "historicalBaselineSha256": "35e4f7db5b665ab18925557f84b128d3241f118c972e163c6fb41b7db5db0687",
+        "laterTerminologyOnlyEdits": true,
+        "measurementIdentitySha256": "215703ff716915c65d5b507911dbac91d9ad1c7d61e314f1aabd43f20afd8cfb"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-strong-equipment-candidate.json",
+        "sha256": "a315fb83ffb3f20e1a65dc92638884ab275ef3a372d897a8084411861d1a4389"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-candidate-seed.json",
+        "sha256": "322555baea45054ed53f6a4a19c3444d60f9282fdd6eed60003d445a1a3c330b"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-candidate-verification-inputs.json",
+        "sha256": "10b1e6f964558a6b529336d824aa3890bcd1561e56b33f3126028eacfb53fdd8"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-candidate-verification-report.json",
+        "sha256": "b235c5ff8c5e3a8da675cf3ae77d64f94079336021ac459055e1db6772856725"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-candidate-compiled-draft.json",
+        "sha256": "9ccff6e289db06c041c9df3f553f91f16eb1ca6839b5b54bfe8828fc2eeefbbb"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-skill-equipment-progression.json",
+        "sha256": "5140e55734860bb3a87268e2bd176635304d77442bb6bbfd4b5bf4005acd58d0"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-optimized-strong-candidate.json",
+        "sha256": "0ad5d684e137208b0774c4058acc78e20c02923faf6f45bf0c51217ab06a4bc4",
+        "historicalBaselineSha256": "0ad5d684e137208b0774c4058acc78e20c02923faf6f45bf0c51217ab06a4bc4",
+        "laterTerminologyOnlyEdits": true,
+      "measurementIdentitySha256": "8d2a6e3b6fa49e3a3660f25f94be4849ad8ce786f344e7a8b58050fecd875380"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-validated-comparison-measurements.json",
+        "sha256": "4b786ac18c08a4cedd2f92d7cfb9c0e33e567d57c16e272e89db051cba309e44",
+        "historicalBaselineSha256": "4b786ac18c08a4cedd2f92d7cfb9c0e33e567d57c16e272e89db051cba309e44",
+        "laterTerminologyOnlyEdits": true,
+      "measurementIdentitySha256": "9e9fa0b6f674702dfa9eac46cbbfe792005bdec75afc28853078f38e634bdb61"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-ring-sustain-experiment.json",
+        "sha256": "6c3d7050d9d05371397dcf64076462af95a1ee4b4c40552e551b4f065b8e5126",
+        "historicalBaselineSha256": "6c3d7050d9d05371397dcf64076462af95a1ee4b4c40552e551b4f065b8e5126",
+        "laterTerminologyOnlyEdits": true,
+        "measurementIdentitySha256": "502beb7e02c339f55a51b2cbe0126ca3f4bb24f955f837c925ca58dc7d4b12a7"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-defensive-gear-iteration.json",
+        "sha256": "6f2a8547cfefd54a9a50ba25ecf2baece14c340d38fc0314f8b3a75413528339"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-mana-defense-iteration.json",
+        "sha256": "8e0a2abf11fddf1a5b41c4105330a916d56967c1bdc7e88ba5657681a948f93c"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-tree-37-iteration.json",
+        "sha256": "37a9a2845a2d4983e7fac79d838497d7f38f6002499e92a3d26e23dc8d3af87a"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-wand-only.json",
+        "sha256": "05007617aafadafd06ab4282c937add828382d298163a760ade4b89f5aab97b1"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-passive-optimization.json",
+        "sha256": "0b3e9625c4c97f6057658cd8b062ff2515e27e58ce9033c4910af687ec65fb7e",
+        "historicalBaselineSha256": "0b3e9625c4c97f6057658cd8b062ff2515e27e58ce9033c4910af687ec65fb7e",
+        "laterTerminologyOnlyEdits": true,
+        "measurementIdentitySha256": "c9fe86f797a059e4901880078a2c2e39754bee8c1c1a558b13886762b8fb1335"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-passive-optimization-measurements.json",
+        "sha256": "e73d837b55825c6712ad18e59fbf96d92acd4f6989d2462a3adb31d01ad0ad73"
+      },
+      {
+        "path": "src/poe2/builds/experiments/spark-sorceress-combined-measurements.json",
+        "sha256": "0f058fbd8148e3d58b3769eaafb720bf90e779fde154c052e240342036aa132b"
+      }
+    ]
+  },
+  "historicalPreCorrectionMeasurements": {
+    "note": "These are the pre-correction draft lifecycle measurements. The pre-correction seed, verification inputs and report were overwritten by the correction; only these hashes and metrics are retained. They remain historical and are not verified evidence for the corrected candidate.",
+    "seedSha256": "d57dadf2066c308278a37ca37336e8dac4c55666ee8880a917f566a6dfd8d73e",
+    "inputSha256": "ebbb31b8247c167c1e39d6d770bb7031e77ef23907c300ee80bbc2b32936c5a9",
+    "oracleSha256": "2a71e1fe2a30b757ae877127d215fd8d6c043ef52aa8c9ffd240ca27b63a3193",
+    "campaign": {
+      "ehp": 2513.7762885012,
+      "energyShield": 273,
+      "hitDps": 112.66,
+      "intelligence": 95,
+      "life": 1023,
+      "manaRegen": 42.4,
+      "manaUnreserved": 369,
+      "physicalMaxHit": 1296
+    },
+    "endgame": {
+      "ehp": 4147.2045805618,
+      "energyShield": 353,
+      "hitDps": 1081.2857142857,
+      "intelligence": 170,
+      "life": 1880,
+      "manaRegen": 122.9,
+      "manaUnreserved": 713,
+      "physicalMaxHit": 2233
+    }
+  },
+  "pinnedFindings": {
+    "inevitableAgony": {
+      "classification": "tree-granted active skill, not a support gem",
+      "removedFromSparkSupports": true,
+      "pinnedEvidence": [
+        {
+          "path": "src/TreeData/0_5/tree.lua",
+          "sha256": "20a3a60289ad8275860bfef2b9943f0144f7beaea3d38af603e7a473bda2e055",
+          "nodeId": 42035,
+          "ascendancy": "Chronomancer",
+          "name": "Inevitability",
+          "stat": "Grants Skill: Inevitable Agony"
+        },
+        {
+          "path": "src/Data/Skills/other.lua",
+          "sha256": "c9b0991380a62dad3ee8996e1cd93d5a148e0f88f9c0ed0eba0afc8d59ca14a4",
+          "skillId": "InevitableAgonyPlayer",
+          "fromTree": true,
+          "skillTypes": [
+            "Spell",
+            "Area",
+            "Duration",
+            "Trappable",
+            "Totemable",
+            "Mineable",
+            "Multicastable",
+            "Triggerable",
+            "Cascadable",
+            "Unleashable",
+            "AreaSpell",
+            "UsableWhileMoving",
+            "Cooldown"
+          ]
+        },
+        {
+          "path": "src/Data/Gems.lua",
+          "sha256": "1ccea00a77c66dded39ee6c5d477d705c0e2602348d752982d075ac56136ffe1",
+          "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
+          "gemType": "Spell",
+          "tags": {
+            "grants_active_skill": true,
+            "spell": true,
+            "area": true,
+            "duration": true,
+            "repeatable": true
+          }
+        }
+      ],
+      "measuredConsequence": "The corrected endgame code omits a socketed Inevitable Agony gem. Pinned PoB2 still reports it in gemRequirements because node 42035 grants it, and hit DPS is unchanged at 1081.2857142857 compared with the uncorrected code."
+    },
+    "satinGloves": {
+      "resolved": false,
+      "finding": "No 'Satin Gloves' entry exists in the pinned 0.5.0 glove base table. The uncorrected item was therefore unresolved and its explicit life/resistance modifiers were not applied to the old measurement. Replacing only its base with a resolved base raised the endgame measurement from 1880 life / 353 Energy Shield to 2027 life / 474 Energy Shield; the campaign equivalent raised life from 1023 to 1107 and EHP from 2513.7762885012 to 2786.0260776153. The resolved bases also add Energy Shield: Intricate Gloves contribute 27 base ES and Vaal Gloves contribute 51 base ES before quality and other scaling, so the corrected measurement includes ES the unresolved item did not provide.",
+      "pinnedEvidence": {
+        "path": "src/Data/Bases/gloves.lua",
+        "sha256": "3a90555efbdedcff0e1f32e031cfa0d095ef291f4ae08bcd6eacaf29396476fb"
+      },
+      "replacement": {
+        "campaign": {
+          "base": "Intricate Gloves",
+          "reqLevel": 33,
+          "reqInt": 42,
+          "energyShield": 27,
+          "tags": ["armour", "default", "gloves", "int_armour", "vaal_basetype"]
+        },
+        "endgame": {
+          "base": "Vaal Gloves",
+          "reqLevel": 75,
+          "reqInt": 94,
+          "energyShield": 51,
+          "tags": ["armour", "default", "gloves", "int_armour"]
+        }
+      },
+      "acquisition": "unknown"
+    },
+    "affixCaps": {
+      "explicitIntelligenceSuffix": {
+        "modId": "Intelligence8",
+        "path": "src/Data/ModItem.lua",
+        "sha256": "66f955cff7f2b64ac4ec5939614b52d908f42e3df61e5a3b49f7d89fb40254fd",
+        "type": "Suffix",
+        "level": 74,
+        "range": "+31-33",
+        "eligibleSlots": ["ring", "amulet", "helmet", "int_armour", "str_int_armour", "dex_int_armour", "str_dex_int_armour", "dagger", "warstaff", "flail", "wand", "staff", "sceptre", "trap", "talisman"],
+        "finding": "The uncorrected endgame +50 Intelligence amulet and +40 Intelligence rings exceed the +31-33 explicit cap. The corrected values are +33 on the amulet, +33 on each ring, and a legal +33 suffix on the rare wand."
+      },
+      "lifePrefixes": [
+        {"modId": "IncreasedLife4", "range": "+40-59", "level": 24, "type": "Prefix"},
+        {"modId": "IncreasedLife6", "range": "+70-84", "level": 38, "type": "Prefix"},
+        {"modId": "IncreasedLife9", "range": "+120-149", "level": 60, "type": "Prefix"},
+        {"modId": "IncreasedLife10", "range": "+150-174", "level": 65, "type": "Prefix"},
+        {"modId": "IncreasedLife12", "range": "+190-199", "level": 75, "type": "Prefix"}
+      ],
+      "resistanceSuffixes": [
+        {"modId": "FireResist4", "range": "+21-25%", "level": 36, "type": "Suffix"},
+        {"modId": "FireResist6", "range": "+31-35%", "level": 60, "type": "Suffix"},
+        {"modId": "ColdResist4", "range": "+21-25%", "level": 38, "type": "Suffix"},
+        {"modId": "ColdResist6", "range": "+31-35%", "level": 60, "type": "Suffix"},
+        {"modId": "LightningResist4", "range": "+21-25%", "level": 37, "type": "Suffix"},
+        {"modId": "LightningResist6", "range": "+31-35%", "level": 60, "type": "Suffix"}
+      ],
+      "manaRegenerationSuffixes": [
+        {"modId": "ManaRegeneration1", "range": "10-19%", "level": 1, "type": "Suffix"},
+        {"modId": "ManaRegeneration3", "range": "30-39%", "level": 29, "type": "Suffix"},
+        {"modId": "ManaRegeneration4", "range": "40-49%", "level": 42, "type": "Suffix"},
+        {"modId": "ManaRegeneration5", "range": "50-59%", "level": 55, "type": "Suffix"}
+      ],
+      "spellSkillLevelSuffixes": [
+        {"modId": "GlobalSpellGemsLevelWeapon1", "range": "+1", "level": 5, "type": "Suffix"},
+        {"modId": "GlobalSpellGemsLevelWeapon3", "range": "+3", "level": 55, "type": "Suffix"}
+      ],
+      "itemLevels": {
+        "campaign": 42,
+        "endgame": 79,
+        "finding": "Campaign affixes require at most item level 38; endgame affixes require at most item level 75. Both modeled item levels cover the selected tiers."
+      }
+    },
+    "suffixCounts": {
+      "pinnedItemParser": {
+        "path": "src/Classes/Item.lua",
+        "sha256": "2435a5296de8d13a7b47d37354c6862c5852386bab1556b340fdc20713e8889f",
+        "finding": "Pinned Item.lua sets magic affixLimit 2 and rare affixLimit 6; rare items support up to three prefixes and three suffixes, and the parser does not impose a minimum prefix count. Live-client minimum-affix rules are not established."
+      },
+      "magicItemRule": "Magic items permit one prefix and one suffix. Rare items permit up to three prefixes and three suffixes.",
+      "uncorrectedWand": {
+        "rarity": "MAGIC",
+        "modifiers": [
+          "+1/+3 to Level of all Spell Skills",
+          "15%/45% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["suffix", "suffix"],
+        "finding": "Both modifiers are suffixes, so the magic wand was invalid as authored."
+      },
+      "correctedWand": {
+        "rarity": "RARE",
+        "campaign": {
+          "itemLevel": 42,
+          "suffixes": [
+            "+1 to Level of all Spell Skills",
+            "15% increased Mana Regeneration Rate"
+          ]
+        },
+        "endgame": {
+          "itemLevel": 79,
+          "suffixes": [
+            "+3 to Level of all Spell Skills",
+            "45% increased Mana Regeneration Rate",
+            "+33 to Intelligence"
+          ]
+        },
+        "finding": "A rare item permits up to three suffixes; both corrected wands are legal."
+      },
+      "rarePrefixMinimum": "Pinned PoB2 Item.lua models a rare affix limit of six with up to three prefixes and three suffixes and does not impose a minimum prefix count. A live-client minimum-prefix rule is not established by the pin and is not claimed."
+    },
+    "attributeRequirement": {
+      "sparkLevel20Intelligence": 157,
+      "endgameBaseAndTreeIntelligence": 40,
+      "campaignBaseAndTreeIntelligence": 35,
+      "cappedExplicitGearWithoutWandSuffix": 99,
+      "measuredWithoutWandSuffix": 139,
+      "measuredWithLapisImplicitOnly": 154,
+      "measuredWithWandSuffix": 172,
+      "failClosedEvidence": [
+        "Capped +33 amulet and two +33 rings with no wand Intelligence suffix fail: 'enabled gem Spark requires 157 intelligence; character has 139'.",
+        "The same capped rolls plus the Lapis Amulet implicit (+15) fail by 3: 'enabled gem Spark requires 157 intelligence; character has 154'.",
+        "The corrected rare wand adds a third suffix, +33 Intelligence (Intelligence8, level 74, item level 79), and the pinned oracle measures 172."
+      ],
+      "designCorrection": "The +33 Intelligence suffix on the rare wand is a modeled design correction required to satisfy the pinned gem requirement after capping the amulet and ring rolls. If that design change is rejected, the candidate fails closed at 139 (or 154 with the Lapis Amulet implicit). No acquisition or feasibility is claimed.",
+      "counterfactualCodes": {
+        "cappedWithoutWandSuffix": {
+          "codeSha256": "8cfbc3aae15fa6fa4f9e2a964db7a85c5898f21b60562a9d18f5e0e1f6f70ab7",
+          "inputSha256": "50ddd9b623fb2484e0f0b931b11206e16cbfe14b7d38417ffeb4bce77b179ee0",
+          "error": "enabled gem Spark requires 157 intelligence; character has 139",
+          "pobCode": "eJy1V9tu4zYQffdXEAL61Nmad4mFnSLJ7roBknZhp7uPBSNNHCHUZSkqbf6-oGTHjp2gzbZ9Icg5wzlnKA5Fzn76s3LkAX1XNvU8YT_QhGCdN0VZr-fJb9cf32XJTyeT2Scb7n69PetLFxF-MiFkNozIQ4l_XDUFzpPr5YcPCcmd7bpfbIXzZNX4HD12XULyO-ttHtBf4gO60z4045xb6zpMSLB-jeHzVgb9nSWksmW9avJ7DAvf9O08YQmxXY51cb6j-KWpMSEuBp0nhibTQdnqvnSuIzYP5QMOgxWGGCCiW3yFgZTFzrq1D8Snu6nn1uXdwH4ADDas7Y3DYp4E3-NTJEJmC6xI3vT1wEserC9tHS6KebJqrb9PSG0rXLWYPxk2SXCakK-9dWV4nCc0IV2kepr3ydlH9FvahWturGMbcrLGKjpeYbCFDXZ6EbDqpovYDIIXWG24nque_hPZS9uWxbntQlmvV33bNj7sJzHAZIOTi6d02GvZjCH2o35zbmOoBVanPrc1XmPVNt-U43lTB984h8V77ILv81A29QvJ7vzInuM_zflFln-f_IthX12G2bglNgUx3VbEUD7jqBv6A9WmkmJ_W0gDMNSPTE6W1pfh8UeyPF1-mHz05bosyBdbF8_6w4Sh_H8kqZl8L0hoxjFpbol1jqxajO1APpHqO1LWuUfbYUGubG3JEtdYo7cxMbK0AWfDSuxpYTstV6eLi_PJpW3LjpxWvcPwfHAkZ9BzUQd0rlxjnR9H5weZrmzb3pUeybKs1wejvw8_Ud-SoTjQsOxvHkfGXe__4lYH3J9tF-Lc4HCyKt09WTY3eMTOjIr0lf2zrPqKXJa3OPleqO-i8eOwXtiVXbBR1tZ-3rjiJftlub4LdTxhduCRTH0gc-GapopH09ceJ1_K_B49uS6tt8dSJX1V6kvUb83jSGp6IPV9392ThbddO_lsrSML1zxg9yadb1m61_Qf6cwOdJ52d-Taoy3G775yZduif5vQ_-Xbm5e26Hnji8llWWNNztAdlz7Tr-_Q__qz724dJJTB4Tx5j7e2dyE5ma1cE4a_zDz5grZtasISUobx8JfJ9JnHeIztcHaAx5Ngfz5_Cec7XBzgZ03xSE591fR-56QOnH5GV-2L0Af4uH93eHpE0oQ9ODuE0e0FNxGdbhZx0xt_UtcecXvbG37Qu5teizmpmwLjDU5KYCo1wDQVwFKlgGVcA-dKApdSA08FB8GZAsElB5FxAZIqA5JTATIVBrTONKSSKsiUNmBkpsAoRoFRZjgwqlRsU8GAMU1lbFMOTKQyi602wKRWGTAlaQZMa6OA6dRQYJlOM2BZJhVwlkY9nMkUOBdMxlYZ4FwbBpxnnAGXjFPgUkcfpVRsM54C18pkwFNjKHATWbhRlAM3kYubVAsQVEgNgiqlQLAsy0AwoygInlIGQgpKQciUpSC0oHEphMhAZJpJEIaKFISRcXUY5QYkEykHyYxWw1LFNhUapGA8AymiZikGi8xSBlJTIeN60hRkqqN_RgUFaajUIA3nFBTlzIBiLJOgOFUClOA0BSWMpqAkMxKUlDIFpbhkoJSKqMpiq6lUoDRnGlTKGAWVCW5AmfjlldFCg6Y6U6AZ5SloxowGzQzXoDlTBjSX0YdnkoFWwoiEBI-490JRm6fOuK03_Tqgr63b2PZeK2MFksp2Af3jh9tbzEM3TzbvlWncwEPvvKlvy_VmL4-D50-XJ9v2vjO7qNs-kLqvbtDPk3eaJpvq8U8H0CesrQuPe7e_55PM0xyssXocjsYj5y744VF41sQH3Z77RTeYptu75JPEMbdxeDKZTY8ekX8Bw9FpYQ=="
+        },
+        "cappedWithLapisImplicit": {
+          "codeSha256": "f0e784c4760027ab2b3f657ae7f69af69250ca493a5de8979bb0d86cb97c5efe",
+          "inputSha256": "1f03d440c13acfe6cadce669dbd0a60dd6cde4db852d893cd7d45323f782dccf",
+          "error": "enabled gem Spark requires 157 intelligence; character has 154",
+          "pobCode": "eJy1V1tvG7cSftevIBboU6ZHvO8ykFw4TqIacHoCyU0eC3p3LBPmXsqlfOJ_f8BdyZIlG2jS9oUg5xvy-2Z4n_3yrfbkAUPv2maesf_QjGBTtpVr1vPs9-uPPxfZL2eT2Wcb7_57-27jfEL42YSQ2dAiDw7_96mtcJ5dLz98yEjpbd__ZmucZ6s2lBiw7zNS3tlgy4jhCh_Qn29iO_a5tb7HjEQb1hi_7GTQP1hGauuaVVveY1yEdtPNM5YR25fYVBd7it_aBjPi06DzzNBsOihb3Tvve2LL6B5waKwwpgESusNXGImr9tadfSA-33e9sL7sB_YjYLBhY288VvMshg0-jUTIbIE1KdtNM_CSBxucbeJlNc9WnQ33GWlsjasOyyfDNghOM_LnxnoXH-cZzUifqJ76ffb2EcOOduHbG-vZlpyssU6OnzDaykY7vYxY99NFKgbBC6y3XM9VT_-K7KXtXHVh--ia9WrTdW2Ih0EMMNni5PIpHPZaNOMQh6P-cGzjUAusz0NpG7zGumt_KMaLtomh9R6r99jHsCmja5sXgt37kQPHvxrziyx_P_gXh301DbNxSWw3xHS3I4btM7b6oT5QbXdSqu820gAM-0dmZ0sbXHx8S5bnyw-Tj8GtXUW-2qZ6Vh86DNv_LcnN5I0gsR3bpL0l1nuy6jCVA_lEqp-Ia8qAtseKfLKNJUtcY4PBpsDI0kacDZk40ML2Wj6dLy4vJle2cz05rzce4_PGkZzLuvOudLF_S9jkDVNJ3GUT0Xu3xqbEyRshjm0n9PwoFSvbdXcuIFm6Zn3UOknHyfAT9SMpEEcalpubx5FxX_u3uNUR9xfbx9Q3epysnL8ny_YGT9iZGbJd22-u3tTkyt2mbKufkvHjkC_sXR_tOAuj_aL11Uv2K7e-i006gvbgiUx9JHPh27ZOZ9efG5x8deU9BnLtbLCnUiV9VepL1N8bx4nU_Ejq-01_TxbB9t3ki7WeLHz7gP136fye1L2m_0RncaTzvL8j1wFtNc77yruuw_B9Qv-VuTcvLdGLNlSTK9dgQ96hPzkb3jD9-gr9p6d9_ywh0UWP8-w93tqNj9nZbOXbOFxD8-wr2q5tCMuIi-PtILPpM4_xnNvj7AhPJ8Fhf_4Szve4OMLftdUjOQ91uwl7J3Xk9Cv6-lCEPsLH9bvH8xOSNh7AxTGM_mBwk9DpNonb2niLXQfE3XNwuMH3T8EOS9K0FaYnnpTAVG6AaSqA5UoBK7gGzpUELqUGngsOgjMFgksOouACJFUGJKcCZC4MaF1oyCVVUChtwMhCgVGMAqPMcGBUqVTmggFjmspU5hyYyGWRSm2ASa0KYErSApjWRgHTuaHACp0XwIpCKuAsT3o4kzlwLphMpTLAuTYMOC84Ay4Zp8ClTj5KqVQWPAeulSmA58ZQ4CaxcKMoB24SFze5FiCokBoEVUqBYEVRgGBGURA8pwyEFJSCkDnLQWhBUyqEKEAUmkkQhoochJEpO4xyA5KJnINkRqshVanMhQYpGC9AiqRZisEii5yB1FTIlE-ag8x18i-ooCANlRqk4ZyCopwZUIwVEhSnSoASnOaghNEUlGRGgpJS5qAUlwyUUglVRSo1lQqU5kyDyhmjoArBDSiTZl4ZLTRoqgsFmlGeg2bMaNDMcA2aM2VAc5l8eCEZaCWMyEgMiAdfGLX9C43LeltvIobG-q3t4Dsz7kBS2z5iePxwe4tl7OfZ9kMzTQt4qF20za1bb9fy2Hj-t3my7R5Es8um20TSbOobDPPsZ02z7e4JTwfQZ2ysj48Hz8PnncxTH2ywfhyOxhPnPobh1_iuTT--A_fLfjBNd4_NJ4ljbGPzbDKbnvwy_w8X-HQ1"
+        }
+      }
+    },
+    "requirementsAudit": {
+      "source": "Pinned PoB2 checkExportedCode output; the full gemRequirements and equipmentRequirements arrays are stored under measurements.campaign/endgame.",
+      "campaign": {
+        "gemNames": ["Spark", "Rapid Casting I", "Controlled Destruction"],
+        "equipmentNames": [
+          "Lapis Amulet, Lapis Amulet",
+          "Sapphire Ring, Sapphire Ring",
+          "Ruby Ring, Ruby Ring",
+          "Siphoning Wand, Siphoning Wand",
+          "Hexer Mantle, Hexer's Robe",
+          "Gloom Visage, Wicker Tiara",
+          "Dusk Grasp, Intricate Gloves",
+          "Ash Tread, Silk Slippers"
+        ],
+        "note": "The historical comparison equipmentRequirements omitted 'Ash Tread, Silk Slippers'. The corrected oracle output includes it; the lifecycle seed expectations include it and the verifier compares against the recorded actual list.",
+        "historicalComparisonOmittedBoot": true
+      },
+      "endgame": {
+        "gemNames": ["Spark", "Rapid Casting I", "Controlled Destruction", "Inevitable Agony"],
+        "equipmentNames": [
+          "Lapis Amulet",
+          "Sapphire Ring, Sapphire Ring",
+          "Ruby Ring, Ruby Ring",
+          "Frigid Wand, Frigid Wand",
+          "Vast Mantle, Silk Robe",
+          "Gloom Casque, Wicker Tiara",
+          "Dusk Grasp, Vaal Gloves",
+          "Ash Tread, Silk Slippers"
+        ],
+        "note": "The historical comparison equipmentRequirements omitted 'Ash Tread, Silk Slippers'. The corrected oracle output includes it; the lifecycle seed expectations include it and the verifier compares against the recorded actual list.",
+        "historicalComparisonOmittedBoot": true
+      }
+    },
+    "modifierParsing": {
+      "oracleErrors": [],
+      "oracleUnsupportedMechanics": [],
+      "finding": "The corrected codes load in pinned PoB2 with empty errors and unsupportedMechanics arrays, and every explicit modifier resolves. This is parser compatibility for these exact inputs, not a universal modifier guarantee."
+    },
+    "skillAndSupportAvailability": {
+      "resolvedGems": [
+        {"name": "Spark", "level": 20, "reqInt": 157},
+        {"name": "Rapid Casting I", "level": 1, "reqInt": 0},
+        {"name": "Controlled Destruction", "level": 1, "reqInt": 0}
+      ],
+      "pinnedEvidence": {
+        "path": "src/Data/Gems.lua",
+        "sha256": "1ccea00a77c66dded39ee6c5d477d705c0e2602348d752982d075ac56136ffe1"
+      },
+      "requirementNote": "Gems.lua stores the gem's base reqInt (100 for Spark); the per-level requirement 157 at level 20 is returned by the pinned PoB2 oracle.",
+      "acquisition": "unknown"
+    },
+    "acquisition": {
+      "status": "unknown",
+      "pinnedEvidence": {
+        "path": "src/Data/QuestRewards.lua",
+        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+        "finding": "The pinned quest rewards table contains quest stat rewards only and no gem or item acquisition rows."
+      },
+      "notClaimed": [
+        "quest or vendor gem availability",
+        "item drop, vendor or trade availability",
+        "attainable roll acquisition",
+        "trial completion",
+        "live-client legality or gameplay quality"
+      ],
+      "statement": "Parsed and measurable does not mean obtainable. No acquisition or feasibility claim is made for the corrected profile."
+    }
+  },
+  "correctedProfileSha256": "090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733",
+  "correctedProfile": {
+    "campaign": [
+      {
+        "slot": "weaponSet1MainHand",
+        "name": "Siphoning Wand",
+        "base": "Siphoning Wand",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+1 to Level of all Spell Skills",
+          "15% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["suffix", "suffix"]
+      },
+      {
+        "slot": "amulet",
+        "name": "Lapis Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+20 to Intelligence",
+          "30% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["suffix", "suffix"]
+      },
+      {
+        "slot": "ring1",
+        "name": "Sapphire Ring",
+        "base": "Sapphire Ring",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+50 to maximum Life",
+          "+20 to Intelligence",
+          "38% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix"]
+      },
+      {
+        "slot": "ring2",
+        "name": "Ruby Ring",
+        "base": "Ruby Ring",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+50 to maximum Life",
+          "+20 to Intelligence",
+          "38% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix"]
+      },
+      {
+        "slot": "bodyArmour",
+        "name": "Hexer Mantle",
+        "base": "Hexer's Robe",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+80 to maximum Life",
+          "+24% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "+24% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "helmet",
+        "name": "Gloom Visage",
+        "base": "Wicker Tiara",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+80 to maximum Life",
+          "+24% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "+24% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "gloves",
+        "name": "Dusk Grasp",
+        "base": "Intricate Gloves",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+80 to maximum Life",
+          "+24% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "+24% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "boots",
+        "name": "Ash Tread",
+        "base": "Silk Slippers",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+80 to maximum Life",
+          "+24% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "+24% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "belt",
+        "name": "Hale Cord",
+        "base": "Linen Belt",
+        "rarity": "rare",
+        "itemLevel": 42,
+        "modifiers": [
+          "+80 to maximum Life",
+          "+24% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "+24% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      }
+    ],
+    "endgame": [
+      {
+        "slot": "weaponSet1MainHand",
+        "name": "Frigid Wand",
+        "base": "Frigid Wand",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+3 to Level of all Spell Skills",
+          "45% increased Mana Regeneration Rate",
+          "+33 to Intelligence"
+        ],
+        "affixTypes": ["suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "amulet",
+        "name": "Lapis Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "magic",
+        "itemLevel": 79,
+        "modifiers": [
+          "+33 to Intelligence"
+        ],
+        "affixTypes": ["suffix"]
+      },
+      {
+        "slot": "ring1",
+        "name": "Sapphire Ring",
+        "base": "Sapphire Ring",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+33 to Intelligence",
+          "55% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["suffix", "suffix"]
+      },
+      {
+        "slot": "ring2",
+        "name": "Ruby Ring",
+        "base": "Ruby Ring",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+33 to Intelligence",
+          "55% increased Mana Regeneration Rate"
+        ],
+        "affixTypes": ["suffix", "suffix"]
+      },
+      {
+        "slot": "bodyArmour",
+        "name": "Vast Mantle",
+        "base": "Silk Robe",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+195 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "helmet",
+        "name": "Gloom Casque",
+        "base": "Wicker Tiara",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+140 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "gloves",
+        "name": "Dusk Grasp",
+        "base": "Vaal Gloves",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+140 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "boots",
+        "name": "Ash Tread",
+        "base": "Silk Slippers",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+140 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      },
+      {
+        "slot": "belt",
+        "name": "Vast Cord",
+        "base": "Linen Belt",
+        "rarity": "rare",
+        "itemLevel": 79,
+        "modifiers": [
+          "+165 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "affixTypes": ["prefix", "suffix", "suffix", "suffix"]
+      }
+    ]
+  },
+  "measurements": {
+    "campaign": {
+      "codeSha256": "280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745",
+      "inputSha256": "4713db66b359cf5fc4a6e096b0e917283bbcdea3f86bac4cfb151778a0952d15",
+      "gemRequirements": [{"dex":0,"int":65,"name":"Spark","slot":"","str":0},{"dex":0,"int":0,"name":"Rapid Casting I","slot":"","str":0},{"dex":0,"int":0,"name":"Controlled Destruction","slot":"","str":0}],
+      "equipmentRequirements": [{"dex":0,"int":0,"level":8,"name":"Lapis Amulet, Lapis Amulet","slot":"","str":0},{"dex":0,"int":0,"level":12,"name":"Sapphire Ring, Sapphire Ring","slot":"","str":0},{"dex":0,"int":0,"level":8,"name":"Ruby Ring, Ruby Ring","slot":"","str":0},{"dex":0,"int":23,"level":11,"name":"Siphoning Wand, Siphoning Wand","slot":"","str":0},{"dex":0,"int":21,"level":11,"name":"Hexer Mantle, Hexer's Robe","slot":"","str":0},{"dex":0,"int":17,"level":10,"name":"Gloom Visage, Wicker Tiara","slot":"","str":0},{"dex":0,"int":42,"level":33,"name":"Dusk Grasp, Intricate Gloves","slot":"","str":0},{"dex":0,"int":38,"level":27,"name":"Ash Tread, Silk Slippers","slot":"","str":0}],
+      "allocatedNodeIds": [1579,1755,1826,2254,3215,3242,4203,4739,6686,8569,9485,11604,11672,13769,18678,18845,22147,22314,29408,29502,29695,30346,31888,31950,34300,38338,39037,41372,41965,42736,43128,43736,44871,47307,48030,49046,51184,54194,54447,55507,55807,56045,56216,58329,60685,61196,62436],
+      "pointCounts": {"ascendancy":4,"jewelSockets":0,"ordinary":41,"secondaryAscendancy":0,"weaponSet1":0,"weaponSet2":0},
+      "weaponSetAssignments": [{"nodeIds":[],"weaponSet":1},{"nodeIds":[],"weaponSet":2}],
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 7,
+        "ehp": 2786.0260776153,
+        "energyShield": 330,
+        "fireResist": 75,
+        "hitDps": 112.66,
+        "intelligence": 95,
+        "life": 1107,
+        "lightningResist": 75,
+        "manaCost": 16.030534351145,
+        "manaRegen": 42.4,
+        "manaSpendRate": 30,
+        "manaUnreserved": 369,
+        "physicalMaxHit": 1437,
+        "speed": 1.8714285714286,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      }
+    },
+    "endgame": {
+      "codeSha256": "92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848",
+      "inputSha256": "ad5c50988305cd02e2d9a93a76928230cc38f7599a49a9ec0f69daf20081cfad",
+      "gemRequirements": [{"dex":0,"int":157,"name":"Spark","slot":"","str":0},{"dex":0,"int":0,"name":"Rapid Casting I","slot":"","str":0},{"dex":0,"int":0,"name":"Controlled Destruction","slot":"","str":0},{"dex":0,"int":0,"name":"Inevitable Agony","slot":"","str":0}],
+      "equipmentRequirements": [{"dex":0,"int":0,"level":8,"name":"Lapis Amulet","slot":"","str":0},{"dex":0,"int":0,"level":12,"name":"Sapphire Ring, Sapphire Ring","slot":"","str":0},{"dex":0,"int":0,"level":8,"name":"Ruby Ring, Ruby Ring","slot":"","str":0},{"dex":0,"int":80,"level":45,"name":"Frigid Wand, Frigid Wand","slot":"","str":0},{"dex":0,"int":37,"level":22,"name":"Vast Mantle, Silk Robe","slot":"","str":0},{"dex":0,"int":17,"level":10,"name":"Gloom Casque, Wicker Tiara","slot":"","str":0},{"dex":0,"int":94,"level":75,"name":"Dusk Grasp, Vaal Gloves","slot":"","str":0},{"dex":0,"int":38,"level":27,"name":"Ash Tread, Silk Slippers","slot":"","str":0}],
+      "allocatedNodeIds": [144,1579,1603,1755,1826,2254,2446,2732,3215,3242,3823,4059,4203,4739,6686,7405,8569,9485,9510,10192,10552,10731,11604,11672,13748,13769,14658,15408,16695,16790,18678,18845,21746,22147,22314,22359,22691,22821,24120,24647,25557,25827,26598,27990,29408,29502,29695,29763,30346,30555,31888,31950,32701,34300,34717,36302,38338,38614,39037,39423,41029,41372,41965,42035,42736,43128,43691,43736,44871,46034,47307,47635,48030,49046,49220,50219,51184,52053,53207,53960,54194,54447,55241,55507,55807,56045,56216,57110,58329,59603,59636,60685,61027,61196,61926,62159,62436,62841,65393],
+      "pointCounts": {"ascendancy":8,"jewelSockets":0,"ordinary":89,"secondaryAscendancy":0,"weaponSet1":0,"weaponSet2":0},
+      "weaponSetAssignments": [{"nodeIds":[],"weaponSet":1},{"nodeIds":[],"weaponSet":2}],
+      "metrics": {
+        "chaosResist": 0,
+        "coldResist": 75,
+        "dexterity": 12,
+        "ehp": 4613.7524919224,
+        "energyShield": 474,
+        "fireResist": 75,
+        "hitDps": 1081.2857142857,
+        "intelligence": 172,
+        "life": 2027,
+        "lightningResist": 75,
+        "manaCost": 44.910179640719,
+        "manaRegen": 123.4,
+        "manaSpendRate": 93.028229255774,
+        "manaUnreserved": 716,
+        "physicalMaxHit": 2501,
+        "speed": 2.0714285714286,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      }
+    }
+  },
+  "verificationReport": {
+    "path": "src/poe2/builds/experiments/spark-sorceress-chronomancer-verification-pre-v3.json",
+    "status": "draft",
+    "seedSha256": "cf54d13e7583715681e5bb10e929488728c5a1b045373ea066215dd8be910a95",
+    "inputSha256": "8fdc8b51f90e8c74a20cb18f66023f0ff3ad76d0043dfc1597b5ac0eda7e808b",
+    "oracleSha256": "32f502e0dfebe4035afb40e3bf94d79e50cfccee4054fad6a0032ab518c1c423"
+  },
+  "reproduction": {
+    "oracle": "Pinned Path of Building 2 v0.23.1 commit 7d6f530cbdab20389ff8bc6ba97a37ac27f74e41, LuaJIT 2.1.1767980792, lua-utf8 0.3.0, game 0.5.0.",
+    "environment": "POB2_SOURCE must point to the clean pinned checkout and POB2_LUA_UTF8_DIR to the pinned lua-utf8 runtime; the commands were run through the pinned Docker image wrapper.",
+    "commands": [
+      "node scripts/poe2/builds/verify.mjs --drafts",
+      "node scripts/poe2/builds/check.mjs",
+      "node --test scripts/poe2/builds/verify.test.mjs scripts/poe2/builds/spark-candidate-evidence.test.mjs"
+    ]
+  },
+  "limitations": [
+    "The corrected profile is a modeled scenario, not an acquisition or feasibility claim.",
+    "Base implicits (for example the Lapis Amulet Intelligence implicit and the ring resistance implicits) are not modeled; the profile uses explicit modifiers only, consistent with the original candidate. This understates the amulet's real implicit by up to 15 Intelligence and does not claim an implicit-free item.",
+    "Pinned PoB2 data resolves bases, modifiers and gem requirements; it does not establish quest, vendor, drop or trade availability.",
+    "Trial completion for Chronomancer node 42035 is not established, so the tree-granted Inevitable Agony remains unproven as an acquisition.",
+    "The candidate remains uncalibrated and draft-only; no gates, ratings, signing, publication or catalogue promotion are introduced.",
+    "The historical experiment files and candidate copies are preserved as historical evidence, but byte identity is not asserted for the five files subject to PR #230 terminology-only metadata relabeling; they are not verified evidence for this correction.",
+    "PR #230 may relabel terminology-only metadata in five historical experiment files; the sidecar pins their measurement identity separately from the baseline file bytes. The historical comparison's stale Satin Gloves and illegal Intelligence assumptions are not reused."
+  ]
+}
