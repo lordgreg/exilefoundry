@@ -45,6 +45,21 @@ Onboarding for agents working in this repository. Read this first, then
 [PLAN.md](./PLAN.md) for the design rationale and constraints, and
 [CHANGELOG.md](./CHANGELOG.md) for release history.
 
+## GitHub issue and Project status synchronization
+
+GitHub issues and the [Exile Foundry Project](https://github.com/users/lordgreg/projects/5) are the shared work tracker for every agent and development window.
+
+- Before starting or resuming work, read the live issue, associated PRs, Project membership and Status. Confirm scope, owner, dependencies and acceptance criteria; reuse existing tickets and worktrees. Do not duplicate tickets or overwrite another window's work.
+- Keep the existing Project item synchronized at material milestones (start, handoff, review readiness, owner feedback, deferral and completion). Use the actual Project Status values:
+  - **Backlog** — deferred or not yet scheduled; **Ready** — approved and actionable, not started.
+  - **In progress** — active implementation, unresolved acceptance findings, partial delivery or a draft PR still being corrected.
+  - **In review** — the scoped implementation and required verification are complete and explicitly handed to the owner for acceptance. Return to In progress when material feedback requires fixes.
+  - **Done** — issue acceptance criteria are met, required owner acceptance and authorized merge/release (where applicable) are recorded, and the issue is closed as completed. Preserve historical dispositions of already closed tickets.
+- A draft PR, passing CI, partial implementation or local demo is not completion. Keep deferred work in Backlog; keep blocked active work open with the specific blocker and next action. Do not infer acceptance, close issues, merge, promote drafts, publish or release without the required owner authorization.
+- Use non-closing references (`Refs #123`) in implementation PRs until closure is authorized; document changed scope, evidence and remaining blockers in the existing issue/PR. Do not use closing keywords for partial work. Preserve completed history, parent links, priorities and existing labels unless an approved scope change requires otherwise.
+- Before each material status report, recheck GitHub and the Project, apply only justified updates to the agent's owned issues, and verify the resulting membership and Status. Coordinate shared ownership explicitly; a handoff is not a closure. Report issue/PR links, current status, exact revision, validation and remaining blockers. If Project access is unavailable, report the intended transition and access blocker rather than claiming synchronization.
+- KISS: use existing GitHub/Project tools (for example `gh issue view`, `gh pr view`, and `gh project item-list` / `gh project item-edit` with verified IDs and permissions). No new tracker, automation, duplicate status log or repeated review cycle is required.
+
 ## What this is
 
 ExileFoundry ships **verified Path of Exile 1 guides and build-specific loot
