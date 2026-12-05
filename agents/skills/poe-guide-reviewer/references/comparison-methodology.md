@@ -9,14 +9,15 @@ Compare like with like:
 
 - the same content goal (campaign, mapping, bossing, all-round);
 - the same budget band (`starting`, `early`, `ssf-start`, `ssf-week1`, `trade`);
-- the same gate profile (`standard`, `dad`, `league-start`);
+- the same advertised playstyle profile (for example low-APM, tanky,
+  league-start);
 - the same playstyle profile (low APM, tanky, fast mapper, bosser);
 - the same progression stage (league start versus fully geared);
 - the same dimension and rubric.
 
-A build is not penalised for intentionally choosing a different profile. A
-`dad` build with lower damage floors is not a failed `standard` build; it is a
-different promise. Say which promise is being compared.
+A build is not penalised for intentionally choosing a different profile. State
+which promise is being compared; no profile defines a mandatory performance
+floor.
 
 ## 2. Preserve profiles
 
@@ -76,7 +77,7 @@ Rules:
 - Do not call a revision worse because a previously inflated number fell; that
   can be an honesty improvement.
 
-## 6. Verdicts
+## 6. Regression classifications
 
 | Verdict | Use when |
 |---|---|
@@ -85,8 +86,8 @@ Rules:
 | `TRADEOFF` | One dimension improved and another declined; the guide must state the trade |
 | `NO_MATERIAL_CHANGE` | Evidence is equivalent within the measurement's scope |
 
-A verdict is not a score. It summarises the comparison; the five-dimension
-ratings still stand on their own evidence.
+This classification summarizes only the comparison. It is not a score or a
+publication recommendation; editorial ratings stand on their own evidence.
 
 ## 7. Prioritisation
 

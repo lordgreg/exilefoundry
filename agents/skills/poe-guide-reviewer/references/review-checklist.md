@@ -45,8 +45,9 @@ tick without evidence.
 
 - [ ] Every checkpoint has `pass`, `failures` and `metrics` copied, not
       paraphrased.
-- [ ] Gate floors and margins are shown for red maps and pinnacle.
-- [ ] Calibration is green and its `gatesHash` matches.
+- [ ] Exact input, code and report identities are bound to each claimed measurement.
+- [ ] Any legacy gate/calibration records are labeled historical and are not used
+      as active acceptance criteria.
 - [ ] Flasks-off status is reported.
 - [ ] Every number is labelled measured, derived or estimated.
 
@@ -62,17 +63,17 @@ tick without evidence.
       absence of a playtest is stated.
 - [ ] Existing ratings are compared with the recommended ones dimension by
       dimension, with an editorial status and confidence for each.
-- [ ] No score is derived from DPS, EHP, a gate pass, an archetype label or a
+- [ ] No score is derived from DPS, EHP, a technical validation result, an archetype label or a
       skill name.
 - [ ] The medal is left unchanged and treated as derived.
 
-### Findings and verdict
+### Findings and handoff
 
 - [ ] Every finding has an id, category, severity, evidence, player impact,
-      recommendation, confidence and `blocksPublication`.
+      recommendation and confidence.
 - [ ] Critical and major findings are separated from optional improvements.
-- [ ] The verdict is `PASS`, `PASS_WITH_FINDINGS`, `NEEDS_CHANGES`, `FAIL` or
-      `INSUFFICIENT_EVIDENCE`.
+- [ ] The report gives prioritized findings and limitations, not a publication
+      verdict.
 - [ ] The report names what was not tested.
 
 ## 3. Full catalogue

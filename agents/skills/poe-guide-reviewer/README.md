@@ -6,8 +6,8 @@ manual.
 
 The reviewer answers whether a guide is technically correct, practical, honestly
 rated and consistent with comparable builds. It does not generate or optimize
-builds and never reimplements the generator's PoB measurement, gates or
-six-category grade.
+builds and never reimplements the generator's PoB measurement or technical
+validators. Legacy gate and checkpoint-grade artifacts are historical only.
 
 ---
 
@@ -169,8 +169,9 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
 2. **Enumerate the catalogue.** Use
    `src/generated/builds/index.json` filtered by `status === 'verified'`.
 3. **Read the build.** Seed, compiled JSON (`ratings`, `ratingEvidence` and
-   nullable `ratings.leveling`), `gates.*`, guide prose, PoB metadata,
-   calibration and no-flasks evidence.
+   nullable `ratings.leveling`), guide prose, PoB metadata and exact measurement
+   evidence. Treat any legacy gate or grade fields as historical context, never
+   as current acceptance criteria.
 4. **Check the generator outputs.** Reuse `bridge.py --validate --strict` and
    `pob_calc.py batch --offline` when useful; point outputs outside the tracked
    tree.
@@ -244,7 +245,7 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs <review.json>
 # directory, so run the skill as the root).
 npx vitest run --root agents/skills/poe-guide-reviewer
 
-# Full repository gates (the root Vitest include does not cover this skill).
+# Full repository validation (the root Vitest include does not cover this skill).
 npm test
 npm run typecheck
 ```
@@ -288,8 +289,8 @@ guards, not whether a rating is wise.
 
 ## 9. Done when
 
-- `review.md` explains the evidence, the five dimensions, the findings, the
-  limitations and the verdict.
+- `review.md` explains the evidence, the five dimensions, prioritized findings
+  and limitations. Do not issue a publication verdict.
 - `review.json` validates and, for catalogue mode, covers every verified build.
 - Every score is supported by dimension-specific evidence or explicitly
   unmeasured, and carries an editorial status and confidence.

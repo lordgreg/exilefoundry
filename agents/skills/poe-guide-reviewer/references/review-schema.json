@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/lordgreg/buildpath/review-schema.json",
   "title": "Path of Exile 1 guide review",
-  "description": "Machine-readable review produced by agents/skills/poe-guide-reviewer. It records evidence, confidence, provenance and recommendations; it is not a substitute for the generator's deterministic checkpoint grade.",
+  "description": "Machine-readable review produced by agents/skills/poe-guide-reviewer. It records evidence, confidence, provenance, findings and recommendations; it does not decide publication.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,6 @@
     "build",
     "catalogue",
     "regression",
-    "overallVerdict",
     "findings",
     "limitations",
     "reviewerNotes"
@@ -60,15 +59,6 @@
         { "type": "null" }
       ]
     },
-    "overallVerdict": {
-      "enum": [
-        "PASS",
-        "PASS_WITH_FINDINGS",
-        "NEEDS_CHANGES",
-        "FAIL",
-        "INSUFFICIENT_EVIDENCE"
-      ]
-    },
     "findings": {
       "type": "array",
       "items": { "$ref": "#/definitions/finding" }
@@ -92,7 +82,7 @@
       "properties": {
         "repositoryRevision": {
           "type": "string",
-          "minLength": 1
+        "minLength": 1
         },
         "reviewedFiles": {
           "type": "array",
@@ -407,8 +397,7 @@
         "evidence",
         "playerImpact",
         "recommendation",
-        "confidence",
-        "blocksPublication"
+        "confidence"
       ],
       "properties": {
         "id": {
@@ -458,9 +447,6 @@
         },
         "confidence": {
           "enum": ["high", "medium", "low"]
-        },
-        "blocksPublication": {
-          "type": "boolean"
         }
       }
     }

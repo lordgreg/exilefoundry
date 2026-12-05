@@ -348,8 +348,7 @@ Prioritize by player impact:
 5. consistency corrections and clarity.
 
 Each finding includes an id, build id, step or transition, category, severity,
-title, description, evidence, player impact, recommendation, confidence and
-whether it is material to correctness.
+title, description, evidence, player impact, recommendation and confidence.
 
 `review.md` is the report. `review.json` is the machine-readable record,
 conforming to `references/review-schema.json` and validated by the command in
