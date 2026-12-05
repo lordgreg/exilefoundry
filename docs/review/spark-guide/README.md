@@ -162,6 +162,24 @@ unless the owner explicitly authorizes publication.
 - **Eligibility:** no gates or editorial ratings are claimed. Preserve draft
   exclusion. No human gameplay or live-client validation is claimed.
 
+### Current v3 treatment of those findings
+
+- Trial-earned Chronomancer points are shown only in the saved state after the
+  corresponding award; the player keeps the previous tree if a trial has not
+  actually awarded those points.
+- Spark is conditional on a Tier 1 Uncut Skill Gem offering it. Until then, use
+  the equipped weapon's basic attack; keep Spark at a lower eligible gem level
+  if character level or Intelligence is insufficient. Supports, Flame Wall and
+  Arctic Armour are used only if actually available; Arctic Armour's measured
+  reservation is 30 of the modeled 100 Spirit.
+- Modeled rare equipment and the Lapis Amulet are examples, not promised drops
+  or level-based unlocks. Gear priorities include found-life/resistance
+  alternatives, and the level-75 Vaal Gloves and level-90 Spark setup retain
+  their actual level/attribute requirements.
+- The RePoE `0.5.5.10` snapshot is not treated as proof of `0.5.0` availability.
+  The measured numbers below describe only the exact pinned PoB2 configurations;
+  they do not prove live-game access or gameplay quality.
+
 Main-agent verification on this revision used the pinned PoB2 v0.23.1 runtime
 in scratch directories; both Spark reports were byte-identical to the committed
 reports. `builds:check:poe2`, the full test suite, typecheck, build, and the
