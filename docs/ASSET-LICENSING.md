@@ -117,31 +117,15 @@ selects the same root for the Vite server or build. If unset, local development
 uses the default external cache below. Add `--check` to validate the pinned
 checkouts without writing.
 
-The shared asset resolver supports both static deployment outputs. An explicit
-build opt-in emits manifest-listed, hash-verified files under the existing
-`/__official-assets/<sourceId>/...` URLs:
-
-```bash
-EXILEFOUNDRY_OFFICIAL_ASSETS_DIR=/external/tree-assets \
-EXILEFOUNDRY_OFFICIAL_ASSETS=1 \
-DEPLOY_ENV=development npm run build
-
-EXILEFOUNDRY_OFFICIAL_ASSETS_DIR=/external/tree-assets \
-EXILEFOUNDRY_OFFICIAL_ASSETS=1 \
-DEPLOY_ENV=production npm run build
-```
-
-These are transport examples only, not authorization to publish official
-artwork. No applicable permission for DEV or public production hosting has
-been established. Keep actual official imports local and outside the
-repository, CI, deployment inputs and public builds. Builds without the exact
-`EXILEFOUNDRY_OFFICIAL_ASSETS=1` opt-in—including normal DEV and PROD builds—
-retain the neutral tree visuals and do not read the external directory.
-Synthetic, explicitly permitted fixtures exercise both static build modes in
-tests; they are not deployment artwork. To enable real artwork later, first
-establish source-specific permission for caching, conversion/serving, and the
-target hosting surface, obtain owner authorization for that operation, and
-provide an authorized external root to the same build mechanism.
+The Vite plugin serves the local cache only in `vite dev` with the exact
+`EXILEFOUNDRY_OFFICIAL_ASSETS=1` opt-in. Static builds reject the pinned
+official source IDs before reading or emitting cache files; setting the opt-in
+and an external cache path is not a permission grant. Normal DEV and PROD
+builds retain neutral tree visuals and do not read the external directory.
+Synthetic fixtures exercise the static transport and integrity checks in tests;
+they are not deployment artwork. A future public-source path requires
+source-specific permission evidence in the asset policy and explicit owner
+authorization; environment variables alone cannot enable it.
 
 ```text
 ${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets/
