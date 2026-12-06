@@ -243,7 +243,9 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </p>
         </div>
 
-        <StepPicker roots={roots} step={step} onSelect={selectStep} />
+        <div className="hidden lg:block">
+          <StepPicker roots={roots} step={step} onSelect={selectStep} />
+        </div>
 
         {stepData && (
           <div className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
@@ -396,8 +398,9 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
           {guide.ascendancy} · ascendancy points come from trials. Each two-point
-          award buys one major notable, and either trial grants points 5–8. The
-          graph highlights the points allocated at this step.
+          award can come from either trial; the campaign introduces the Trial of
+          the Sekhemas and then the Trial of Chaos, and either trial grants
+          points 5–8. The graph highlights the points allocated at this step.
         </p>
         <div className="mt-3">
           <AscendancyPanelPoe2

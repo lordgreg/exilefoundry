@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../core/builds/types.ts';
 import { getFullAscendancy, type FullAscendancyNode } from '../compiled-data/ascendancies-full.ts';
@@ -42,6 +43,7 @@ function OfficialAscendancyGraph({
   topology?: OfficialPoe1AscendancyTopology;
   art?: (nodeId: number | string, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
+  const clipPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   if (!topology?.nodes.length) return null;
   const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
   const selectedIds = new Set(selectedNodeIds.filter((id) => bySkill.has(id)));
@@ -84,6 +86,20 @@ function OfficialAscendancyGraph({
         viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
         className="h-72 w-full"
       >
+        <defs>
+          {backgrounds.map((background, index) => (
+            <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
+              <circle
+                cx={background.x}
+                cy={background.y}
+                r={Math.min(
+                  background.frame.width,
+                  background.half ? background.frame.height * 2 : background.frame.height,
+                )}
+              />
+            </clipPath>
+          ))}
+        </defs>
         {backgrounds.map((background, index) => {
           const { frame } = background;
           const width = frame.width * 2;
@@ -118,6 +134,8 @@ function OfficialAscendancyGraph({
             <g
               key={`background-${index}`}
               opacity={0.6}
+              clipPath={`url(#${clipPrefix}-${index})`}
+              style={{ mixBlendMode: 'screen' }}
               data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
             >

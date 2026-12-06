@@ -71,6 +71,7 @@ export default function GuideSectionNav({
   const selected = currentStep(roots, step);
   const selectedLabel = selected ? stepRangeLabel(selected) : 'Choose a step';
   const mobileMenu = useRef<HTMLDetailsElement | null>(null);
+  const mobileSummary = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -105,7 +106,9 @@ export default function GuideSectionNav({
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const closeMobileMenu = () => {
-    if (mobileMenu.current) mobileMenu.current.open = false;
+    if (!mobileMenu.current) return;
+    mobileMenu.current.open = false;
+    mobileSummary.current?.focus();
   };
 
   return (
@@ -133,9 +136,20 @@ export default function GuideSectionNav({
 
       <details
         ref={mobileMenu}
+        onToggle={(event) => {
+          if (!event.currentTarget.open) return;
+          window.requestAnimationFrame(() => {
+            mobileMenu.current
+              ?.querySelector<HTMLElement>('[aria-current="step"]')
+              ?.scrollIntoView({ block: 'nearest' });
+          });
+        }}
         className="group fixed inset-x-0 bottom-0 z-40 border-t border-ink-700 bg-ink-950/95 text-xs text-zinc-400 shadow-[0_-10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md lg:hidden"
       >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+        <summary
+          ref={mobileSummary}
+          className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        >
           <span className="min-w-0">
             <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-600">
               Your step

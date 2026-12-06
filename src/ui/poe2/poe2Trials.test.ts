@@ -10,17 +10,19 @@ describe('PoE 2 trial awards', () => {
       'Points 5–6',
       'Points 7–8',
     ]);
-    expect(poe2TrialMilestone(2)?.trial).toBe('Trial of Chaos');
+    expect(poe2TrialMilestone(2)?.trial).toBe('Campaign trial');
     expect(poe2TrialMilestone(5)).toBeUndefined();
   });
 
-  it('names the campaign trial and encounter for each early award', () => {
+  it('names both campaign paths for each early award', () => {
     expect(poe2TrialMilestone(1)).toMatchObject({
-      trial: 'Trial of the Sekhemas',
-      when: 'Act 2',
+      trial: 'Campaign trial',
+      when: 'Act 2 onward',
     });
     expect(poe2TrialMilestone(1)?.requirement).toContain('Balbala');
+    expect(poe2TrialMilestone(1)?.requirement).toContain('Trial of Chaos');
     expect(poe2TrialMilestone(2)?.requirement).toContain('Xyclucian');
+    expect(poe2TrialMilestone(2)?.requirement).toContain('Trial of the Sekhemas');
   });
 
   it('lets either trial grant the endgame awards', () => {

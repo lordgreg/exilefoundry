@@ -21,8 +21,8 @@ export interface Poe2TrialMilestone {
   award: 1 | 2 | 3 | 4;
   /** Display label for the pair, e.g. "Points 1–2". */
   points: string;
-  /** Where the award comes from; the endgame pairs accept either trial. */
-  trial: 'Trial of the Sekhemas' | 'Trial of Chaos' | 'Endgame trial';
+  /** Campaign awards are reachable through either trial; the endgame pairs too. */
+  trial: 'Campaign trial' | 'Endgame trial';
   /** Act or endgame band the award becomes available in. */
   when: string;
   /** The encounter or area requirement that unlocks the award. */
@@ -37,17 +37,18 @@ export const POE2_TRIAL_POINTS: readonly Poe2TrialMilestone[] = [
   {
     award: 1,
     points: pointPair(1),
-    trial: 'Trial of the Sekhemas',
-    when: 'Act 2',
-    requirement: "Balbala's Barya (defeat Balbala in Traitor's Passage)",
+    trial: 'Campaign trial',
+    when: 'Act 2 onward',
+    requirement:
+      "Balbala's Barya in the Trial of the Sekhemas (Traitor's Passage), or clear 4 rooms of the Trial of Chaos once it unlocks",
   },
   {
     award: 2,
     points: pointPair(2),
-    trial: 'Trial of Chaos',
-    when: 'Act 3',
+    trial: 'Campaign trial',
+    when: 'Act 3 onward',
     requirement:
-      'Chimeral Inscribed Ultimatum (defeat Xyclucian in the Chimeral Wetlands)',
+      'Chimeral Inscribed Ultimatum (defeat Xyclucian in the Chimeral Wetlands), or a second campaign run of the Trial of the Sekhemas',
   },
   {
     award: 3,

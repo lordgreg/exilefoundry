@@ -298,7 +298,7 @@ export default function PassiveTreePoe2({
           const centerX = x(background.x);
           const centerY = y(background.y);
           if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) continue;
-          context.globalAlpha = 0.2;
+          context.globalAlpha = 0.45;
           context.drawImage(
             image,
             background.frame.x,
@@ -523,7 +523,7 @@ export default function PassiveTreePoe2({
         const left = background.x - background.width / 2;
         const top = background.y - background.height / 2;
         return (
-          <g key={`background-${index}`} opacity={0.2}>
+          <g key={`background-${index}`} opacity={0.45}>
             <svg
               x={left}
               y={top}

@@ -245,7 +245,9 @@ export default function BuildPagePoe1() {
             </p>
           </div>
 
-          <StepPicker roots={roots} step={step} onSelect={selectStep} />
+          <div className="hidden lg:block">
+            <StepPicker roots={roots} step={step} onSelect={selectStep} />
+          </div>
 
           {build.stepPlans?.[step] && (
             <section aria-labelledby="step-plan">

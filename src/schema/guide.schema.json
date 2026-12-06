@@ -1172,7 +1172,12 @@
               "required": [
                 "node",
                 "lab"
-              ]
+              ],
+              "not": {
+                "required": [
+                  "award"
+                ]
+              }
             }
           }
         }
@@ -1213,7 +1218,12 @@
               "required": [
                 "node",
                 "award"
-              ]
+              ],
+              "not": {
+                "required": [
+                  "lab"
+                ]
+              }
             }
           }
         }
