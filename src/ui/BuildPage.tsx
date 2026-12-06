@@ -45,12 +45,12 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
 }
 
 const builds = import.meta.glob<{ default: Build }>(
-  '../generated/builds/*.json',
+  '../generated/poe1/builds/*.json',
   { eager: true },
 );
 
 function buildById(id: string): Build | undefined {
-  return builds[`../generated/builds/${id}.json`]?.default;
+  return builds[`../generated/poe1/builds/${id}.json`]?.default;
 }
 
 function hashParam(name: string): string | null {

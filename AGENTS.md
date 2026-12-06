@@ -85,11 +85,11 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog. |
-| `refresh-assets.yml` | 02:17 UTC daily, manual | Refreshes official assets and updates the single `automation/refresh-assets` PR against `develop`. |
+| `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
+| `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
 | `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |
 | `refresh-feedback.yml` | 05:37 UTC daily, manual | Re-reads guide feedback reactions and bakes the counts into `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
-| `meta-reminder.yml` | monthly | Opens a `[meta] Snapshot refresh` reminder issue if none is open. |
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
 and dispatch `ci.yml` on their own branch because `GITHUB_TOKEN` pushes do not
@@ -124,17 +124,20 @@ npm run typecheck  # tsc -b
 npm run browser:shared-site   # shared-site browser check
 ```
 
+Script naming: a script that targets one game carries a `-poe1` or `-poe2`
+suffix (including its directory); a shared script keeps a neutral name and
+handles both games in the same file.
+
 Data and build scripts (only when touching generated data or measurements):
 
 ```bash
-npm run presets:build          # YAML -> src/generated/presets.json (schema-validated)
+npm run presets:build          # YAML -> src/generated/poe1/presets.json (schema-validated)
 npm run presets:build:poe2
 npm run extract:repoe          # RePoE base data and registries
 npm run extract:repoe:poe2
 npm run economy:refresh        # poe.ninja tiers
-npm run meta:add               # append/edit a league snapshot
 npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
-npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/builds/
+npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
 npm run builds:patch-facts     # content hashes of the pinned tree and gem data
 npm run builds:sign -- --build <id> --section summary --by "name"
 npm run builds:verify          # measure checkpoints and validate technical correctness
@@ -151,7 +154,7 @@ npm run builds:check           # every published code loads in PoB with the same
 - The `:pool` variants run one seed per child process (`--workers=N` or
   `BUILD_WORKERS`, default `min(8, cores-1)`) and merge shards in report order,
   so reports stay byte-identical to a serial run.
-- `src/generated/builds` has one writer at a time. Pipeline scripts take
+- `src/generated/poe1/builds` has one writer at a time. Pipeline scripts take
   `.cache/builds/pipeline.lock`; a second run stops with the holder's name.
 - The `builds:*` dispatcher is PoE 1 only.
 
@@ -212,8 +215,8 @@ agents/skills/    guide generator/reviewer instructions
 
 - **OAuth is frozen**: sync means the filesystem (File System Access API), not an
   account upload.
-- **poe.ninja economy only** — the builds API is closed to third parties. Meta
-  snapshots are captured by hand with `meta:add`; never scrape the builds API.
+- **poe.ninja economy only** — the builds API is closed to third parties. Never
+  scrape the builds API; the filter builder offers no ladder or meta snapshot.
 - The **`BaseType` registry is the safety net**: every name in every generated
   filter must exist in `src/core/data/known-base-types.json`. A typo must fail
   the build, not the user's filter. RePoE gaps go in the reviewed
@@ -223,7 +226,9 @@ agents/skills/    guide generator/reviewer instructions
 - Generated data (`base-types.json`, `known-base-types.json`,
   `src/generated/*.json`) is committed so builds never depend on the network.
 - Only source-specific permitted assets; no game resource extraction or
-  competitor scraping.
+  competitor scraping. Official tree exports are approved for fan-content
+  display under `src/core/assets/official-tree/sources.ts`: they stay out of
+  git, are imported by the workflow, and are bundled into the deployed site.
 
 ## Testing
 
@@ -250,11 +255,10 @@ agents/skills/    guide generator/reviewer instructions
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
 | Behaviour audit page / report | `src/core/audit/`, `src/ui/TestsPage.tsx` |
-| Visitor feedback | `scripts/feedback/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
+| Visitor feedback | `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |
 | Folder writing / download | `src/sync/` |
-| Add a league snapshot | `npm run meta:add`, `src/presets/poe1/filter/group-builds.yaml` |
 | CI, environments, release mechanics | `.github/workflows/`, [delivery policy](#permanent-delivery-policy-282-2026-12-05) |
 | PR body and required evidence | `.github/PULL_REQUEST_TEMPLATE.md` |
 

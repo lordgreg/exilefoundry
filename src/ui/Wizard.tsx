@@ -19,25 +19,14 @@ import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
 import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
 import { FAMILIES, getFamily } from '../compiled-data/families.ts';
-import { formatMeasuredShare } from '../compiled-data/format.ts';
-import {
-  getAscendanciesForSkill,
-  getSkill,
-  getSkills,
-  getSnapshot,
-  groupSkillsByWeight,
-  LEAGUE_INDEX,
-  PRESET_VERSION,
-  skillWeightGroupKey,
-} from '../compiled-data/index.ts';
-import type { BuildMode, SkillEntry } from '../compiled-data/types.ts';
+import { PRESET_VERSION } from '../compiled-data/index.ts';
+import type { BuildMode } from '../compiled-data/types.ts';
 import { APP_VERSION } from '../version.ts';
 import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import FilterPageShell from './filter/FilterPageShell.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
-import { LeagueSelector } from './LeagueSelector.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
 import ThemePreview from './filter-simulator/ThemePreview.tsx';
 import { ThemeSelector } from './ThemeSelector.tsx';
@@ -58,7 +47,10 @@ import { chooseImportedRules } from './wizardShareImport.ts';
 import {
   asSelected,
   coerceWizardState,
+  isRetiredPresetHash,
+  isRetiredPresetState,
   parseWizardHash,
+  RETIRED_PRESET_NOTICE,
   ruleKey,
   wizardHash,
   type WizardState,
@@ -86,8 +78,7 @@ const PHASES: { id: Phase; label: string; hint: string }[] = [
 const MODES: { id: BuildMode; label: string; hint: string }[] = [
   { id: 'family', label: 'By family', hint: 'Basic gear profile' },
   { id: 'ascendancy', label: 'By ascendancy', hint: 'Class default loadout' },
-  { id: 'meta', label: 'By meta build', hint: 'Curated meta seed' },
-  { id: 'build', label: 'By verified build', hint: 'A build with its own seed' },
+  { id: 'build', label: 'Our builds', hint: 'One of our measured builds' },
   { id: 'scratch', label: 'From scratch', hint: 'Blank filter, your rules' },
 ];
 
@@ -187,6 +178,7 @@ function Poe1Wizard({
     update,
     setRules,
     load,
+    cancelImport,
     commit,
     reset,
     startNew,
@@ -199,9 +191,6 @@ function Poe1Wizard({
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
-  const [metaGrouping, setMetaGrouping] = useState<'family' | 'weight'>(
-    'family',
-  );
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
@@ -274,53 +263,13 @@ function Poe1Wizard({
     return () => window.removeEventListener('beforeunload', handler);
   }, [dirty]);
 
-  const snapshot = getSnapshot(state.leagueId);
   const family = getFamily(state.familyId);
   const ascendancy = getAscendancy(state.ascendancyId);
   const buildEntry = getBuildEntry(state.buildId);
-  const familySkills = getSkills(state.leagueId, state.familyId);
-  const skill =
-    getSkill(state.leagueId, state.skillId) ?? familySkills[0] ?? null;
-  const metaAscendancies = skill ? getAscendanciesForSkill(skill) : [];
   const buildOptions = useMemo(
     () => sortBuilds(BUILDS, buildSort, 'desc'),
     [buildSort],
   );
-
-  const metaSkillButton = (entry: SkillEntry) => {
-    const capturedDate = entry.dataProvenance.capturedAt.slice(0, 10);
-    const rank = [
-      entry.playShare !== undefined
-        ? formatMeasuredShare(entry.playShare, entry.playShareCapturedAt)
-        : entry.dataProvenance.kind === 'captured'
-          ? 'Captured; no popularity measure'
-          : null,
-      entry.seedWeight !== undefined
-        ? `historical seed weight ${entry.seedWeight}`
-        : null,
-      entry.dataProvenance.kind === 'seed'
-        ? `seed metadata from ${capturedDate}`
-        : null,
-    ]
-      .filter(Boolean)
-      .join(' · ');
-    const subtitle =
-      metaGrouping === 'family'
-        ? rank || undefined
-        : [getFamily(entry.family).name, rank || null]
-            .filter(Boolean)
-            .join(' - ');
-    return (
-      <OptionButton
-        key={entry.id}
-        compact
-        selected={entry.id === state.skillId}
-        onClick={() => update({ skillId: entry.id })}
-        title={entry.name}
-        subtitle={subtitle}
-      />
-    );
-  };
 
   const makePayload = () => ({
     v: 2 as const,
@@ -491,6 +440,10 @@ function Poe1Wizard({
   }, [filter?.fileName, folder.files, folder.handle]);
 
   const loadBuild = (build: SavedBuild) => {
+    if (isRetiredPresetState(build.state)) {
+      setNotice(RETIRED_PRESET_NOTICE);
+      return;
+    }
     if (
       dirty &&
       !window.confirm(
@@ -526,6 +479,10 @@ function Poe1Wizard({
     }
     if (!isPoe1SelectionHash(file.selection)) {
       setNotice(`${file.name} contains a selection for another or unknown game.`);
+      return;
+    }
+    if (isRetiredPresetHash(file.selection)) {
+      setNotice(RETIRED_PRESET_NOTICE);
       return;
     }
     if (
@@ -569,6 +526,7 @@ function Poe1Wizard({
       if ((payload.v === 1 ? 'poe1' : payload.game) !== 'poe1') {
         return 'This share code is for a different or unavailable game.';
       }
+      if (isRetiredPresetState(payload.state)) return RETIRED_PRESET_NOTICE;
       const importedState = payload.state
         ? coerceWizardState(payload.state as Partial<WizardState>)
         : state;
@@ -644,8 +602,12 @@ function Poe1Wizard({
   useEffect(() => {
     if (!initialCode) return;
     void importCode(initialCode, route.payload, route.hash).then((error) => {
-      if (error) return;
       if (window.location.hash !== route.hash) return;
+      if (error) {
+        setNotice(error);
+        cancelImport();
+        return;
+      }
       const params = new URLSearchParams(window.location.hash.slice(1));
       params.delete('code');
       const hash = params.toString();
@@ -657,11 +619,9 @@ function Poe1Wizard({
 
   const title = isStart
     ? 'New filter'
-    : state.mode === 'meta' && skill
-      ? `${ascendancy.name} ${skill.name}`
-      : state.mode === 'build' && buildEntry
-        ? buildEntry.name
-        : (filter?.archetype.name ?? '');
+    : state.mode === 'build' && buildEntry
+      ? buildEntry.name
+      : (filter?.archetype.name ?? '');
   const eyebrow = isStart
     ? 'New filter'
     : state.mode === 'scratch'
@@ -671,7 +631,7 @@ function Poe1Wizard({
         : state.mode === 'ascendancy'
           ? `${ascendancy.class} / Ascendancy`
           : state.mode === 'build'
-            ? `${ascendancy.class} / Verified build`
+            ? `${ascendancy.class} / Our build`
             : `${ascendancy.class} / ${family.name}`;
 
   return (
@@ -713,13 +673,6 @@ function Poe1Wizard({
       <main className="mt-8 flex-1 space-y-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <div className="min-w-0 space-y-7">
-            <LeagueSelector
-              value={state.leagueId}
-              options={LEAGUE_INDEX.leagues}
-              onChange={(leagueId) => update({ leagueId })}
-              note="The current league is preselected; Standard is the fallback."
-            />
-
             <section aria-label="Selection mode">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist">
                 {MODES.map((mode) => (
@@ -861,7 +814,7 @@ function Poe1Wizard({
                     id="build-heading"
                     className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
                   >
-                    Verified build
+                    Our builds
                   </h2>
                   <div className="flex flex-wrap gap-1" role="group" aria-label="Order builds by">
                     {BUILD_SORTS.map((sort) => (
@@ -917,151 +870,6 @@ function Poe1Wizard({
                   })}
                 </div>
               </section>
-            )}
-
-            {state.mode === 'meta' && (
-              <>
-                <section aria-labelledby="snapshot-heading">
-                  <h2
-                    id="snapshot-heading"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Snapshot
-                  </h2>
-                  {snapshot.provenance === 'seed' ? (
-                    <p className="mt-2 text-xs text-zinc-500">
-                      Curated seed updated {snapshot.capturedAt.slice(0, 10)}.
-                      Popularity weights and ascendancy splits are placeholders,
-                      not measured from{' '}
-                      <a
-                        href={snapshot.source}
-                        className="underline underline-offset-2 hover:text-zinc-300"
-                      >
-                        poe.ninja builds
-                      </a>
-                      .
-                    </p>
-                  ) : (
-                    <p className="mt-2 text-xs text-zinc-500">
-                      {snapshot.provenance === 'mixed'
-                        ? `Mixed data updated ${snapshot.capturedAt.slice(0, 10)}; per-skill labels distinguish measured data from historical seed weights. Source: `
-                        : `Captured ${snapshot.capturedAt.slice(0, 10)} from `}
-                      <a
-                        href={snapshot.source}
-                        className="underline underline-offset-2 hover:text-zinc-300"
-                      >
-                        poe.ninja builds
-                      </a>
-                      .
-                    </p>
-                  )}
-                </section>
-
-                <section aria-labelledby="skill-heading">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2
-                      id="skill-heading"
-                      className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                    >
-                      1. Skill
-                    </h2>
-                    <div
-                      className="flex gap-1"
-                      role="group"
-                      aria-label="Group skills by"
-                    >
-                      {(['family', 'weight'] as const).map((value) => (
-                        <button
-                          key={value}
-                          type="button"
-                          aria-pressed={metaGrouping === value}
-                          onClick={() => setMetaGrouping(value)}
-                          className={cx(
-                            'rounded border px-2 py-0.5 text-[10px]',
-                            metaGrouping === value
-                              ? 'border-gold-400/60 bg-gold-400/10 text-gold-300'
-                              : 'border-ink-600 text-zinc-500 hover:text-zinc-300',
-                          )}
-                        >
-                          {value === 'family' ? 'Family' : 'Seed weight'}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  {metaGrouping === 'family'
-                    ? FAMILIES.map((familyEntry) => {
-                        const skills = getSkills(
-                          state.leagueId,
-                          familyEntry.id,
-                        );
-                        if (skills.length === 0) return null;
-                        return (
-                          <div key={familyEntry.id} className="mt-4">
-                            <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
-                              {familyEntry.name}
-                            </h3>
-                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                              {skills.map(metaSkillButton)}
-                            </div>
-                          </div>
-                        );
-                      })
-                    : groupSkillsByWeight(state.leagueId).map((group) => (
-                        <div
-                          key={skillWeightGroupKey(group)}
-                          className="mt-4"
-                        >
-                          <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
-                            {group.kind === 'captured'
-                              ? `Measured share ${group.weight}%`
-                              : group.kind === 'seed'
-                                ? `Historical seed weight ${group.weight}`
-                                : 'No popularity weight'}
-                          </h3>
-                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {group.skills.map(metaSkillButton)}
-                          </div>
-                        </div>
-                      ))}
-                </section>
-
-                <section aria-labelledby="meta-ascendancy-heading">
-                  <h2
-                    id="meta-ascendancy-heading"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    2. Ascendancy
-                  </h2>
-                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {metaAscendancies.map((entry) => (
-                      <OptionButton
-                        key={entry.id}
-                        compact
-                        selected={entry.id === state.ascendancyId}
-                        onClick={() => update({ ascendancyId: entry.id })}
-                        title={entry.name}
-                        subtitle={[
-                          skill?.ascendancyShares?.[entry.id] !== undefined
-                            ? formatMeasuredShare(
-                                skill.ascendancyShares[entry.id]!,
-                                skill.ascendancySharesCapturedAt,
-                              )
-                            : null,
-                          skill?.seedAscendancyShares?.[entry.id] !== undefined
-                            ? `historical seed weight ${skill.seedAscendancyShares[entry.id]}`
-                            : null,
-                          skill?.dataProvenance.kind === 'seed'
-                            ? `seed data from ${skill.dataProvenance.capturedAt.slice(0, 10)}`
-                            : null,
-                          entry.class,
-                        ]
-                          .filter(Boolean)
-                          .join(' - ')}
-                      />
-                    ))}
-                  </div>
-                </section>
-              </>
             )}
 
             {!isStart && state.mode !== 'scratch' && (
@@ -1282,14 +1090,6 @@ function Poe1Wizard({
           fileName={filter?.fileName}
         />
       </main>
-
-      <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
-        {snapshot.provenance === 'seed'
-          ? 'Meta snapshots are curated seeds, not measured builds.'
-          : snapshot.provenance === 'mixed'
-            ? 'Snapshot entries distinguish measured poe.ninja data from historical seed weights.'
-            : 'Meta snapshots come from poe.ninja.'}
-      </p>
 
       {filter && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-700 bg-ink-900/95 px-4 py-3 backdrop-blur lg:hidden">

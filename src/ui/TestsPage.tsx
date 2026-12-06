@@ -127,7 +127,7 @@ function Poe1TestsPage() {
                 }}
                 className="w-full appearance-none rounded-lg border border-ink-700 bg-ink-950 px-3 py-2.5 pr-10 text-sm font-medium normal-case tracking-normal text-zinc-100 shadow-sm outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
               >
-                {(['family', 'ascendancy', 'meta'] as const).map((kind) => (
+                {(['family', 'ascendancy'] as const).map((kind) => (
                   <optgroup key={kind} label={kind}>
                     {report.builds
                       .filter((build) => build.kind === kind)

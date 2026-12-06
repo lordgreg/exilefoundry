@@ -45,7 +45,7 @@ interface Seed {
 }
 
 const geometry = JSON.parse(
-  readFileSync(resolve(root, 'src/generated/tree-geometry.json'), 'utf8'),
+  readFileSync(resolve(root, 'src/generated/poe1/tree-geometry.json'), 'utf8'),
 ) as { nodes: GeometryNode[] };
 const geometryById = new Map(geometry.nodes.map((node) => [node.id, node]));
 const baseTypes = (
@@ -76,7 +76,7 @@ function scopeFor(seed: Seed, gate: Gate): PlanScope | undefined {
 
 function readBuild(id: string): CompiledBuild {
   return JSON.parse(
-    readFileSync(resolve(root, `src/generated/builds/${id}.json`), 'utf8'),
+    readFileSync(resolve(root, `src/generated/poe1/builds/${id}.json`), 'utf8'),
   ) as CompiledBuild;
 }
 

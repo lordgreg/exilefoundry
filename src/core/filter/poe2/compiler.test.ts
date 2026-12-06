@@ -298,8 +298,8 @@ describe('PoE 2 filter compiler', () => {
 });
 
 describe('isolated PoE 2 offline candidate', () => {
-  it('accepts precisely the load-probed registry values and labels match evidence', () => {
-    expect(POE2_FILTER_REGISTRY.classes).toHaveLength(13);
+  it('accepts every registry value and labels match evidence', () => {
+    expect(POE2_FILTER_REGISTRY.classes).toHaveLength(19);
     expect(POE2_FILTER_REGISTRY.bases).toHaveLength(4);
     for (const [condition, names] of [
       ['Class', POE2_FILTER_REGISTRY.classes],

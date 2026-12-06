@@ -68,7 +68,6 @@ describe('PoE 2 catalogue', () => {
           name: 'Witchhunter',
           characterClass: 'Mercenary',
           defaultFamily: 'crossbow',
-          availabilityEvidence: { targetClient: 'unverified' },
         },
       ],
       fromScratch: { id: 'from-scratch', name: 'From Scratch' },

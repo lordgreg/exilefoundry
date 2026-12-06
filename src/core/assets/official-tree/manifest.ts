@@ -27,12 +27,12 @@ export interface OfficialTreeManifestInventory {
 }
 
 export interface OfficialTreeManifestPermissions {
-  readonly scope: 'local-personal-noncommercial-development';
+  readonly scope: 'public-fan-content';
   readonly localCache: 'allowed';
   readonly localDevDisplay: 'allowed';
-  readonly publicHosting: 'prohibited';
-  readonly publicDisplay: 'prohibited';
-  readonly redistribution: 'prohibited';
+  readonly publicHosting: 'allowed';
+  readonly publicDisplay: 'allowed';
+  readonly redistribution: 'allowed';
   readonly commercialUse: 'prohibited';
   readonly conversion: 'unresolved';
 }
@@ -47,9 +47,9 @@ export interface OfficialTreeManifestSource {
   readonly tag: string;
   readonly commit: string;
   readonly originUrl: string;
-  readonly localUseOnly: true;
-  readonly publicRedistribution: false;
-  readonly publicDisplay: false;
+  readonly localUseOnly: false;
+  readonly publicRedistribution: true;
+  readonly publicDisplay: true;
 }
 
 export interface OfficialTreeManifest {
@@ -73,12 +73,12 @@ export interface OfficialTreeManifestInput {
 }
 
 export const OFFICIAL_TREE_PERMISSIONS: OfficialTreeManifestPermissions = Object.freeze({
-  scope: 'local-personal-noncommercial-development',
+  scope: 'public-fan-content',
   localCache: 'allowed',
   localDevDisplay: 'allowed',
-  publicHosting: 'prohibited',
-  publicDisplay: 'prohibited',
-  redistribution: 'prohibited',
+  publicHosting: 'allowed',
+  publicDisplay: 'allowed',
+  redistribution: 'allowed',
   commercialUse: 'prohibited',
   conversion: 'unresolved',
 });
@@ -206,9 +206,9 @@ export function buildOfficialTreeManifest(
       tag: source.tag,
       commit: source.commit,
       originUrl: `${source.repository}.git`,
-      localUseOnly: true,
-      publicRedistribution: false,
-      publicDisplay: false,
+      localUseOnly: false,
+      publicRedistribution: true,
+      publicDisplay: true,
     },
     permissions: { ...OFFICIAL_TREE_PERMISSIONS },
     categories: {
@@ -244,9 +244,9 @@ export function serializeOfficialTreeManifest(manifest: OfficialTreeManifest): s
       tag: normalized.source.tag,
       commit: normalized.source.commit,
       originUrl: normalized.source.originUrl,
-      localUseOnly: true,
-      publicRedistribution: false,
-      publicDisplay: false,
+      localUseOnly: false,
+      publicRedistribution: true,
+      publicDisplay: true,
     },
     permissions: {
       scope: normalized.permissions.scope,
@@ -312,9 +312,9 @@ function normalizeManifest(
   assertString(source.tag, 'Manifest source.tag');
   assertString(source.commit, 'Manifest source.commit');
   assertString(source.originUrl, 'Manifest source.originUrl');
-  if (source.localUseOnly !== true || source.publicRedistribution !== false
-    || source.publicDisplay !== false) {
-    throw new Error('Manifest source must remain local-use-only with no public rights');
+  if (source.localUseOnly !== false || source.publicRedistribution !== true
+    || source.publicDisplay !== true) {
+    throw new Error('Manifest source must record the approved public fan-content rights');
   }
   if (source.game !== 'poe1' && source.game !== 'poe2') {
     throw new Error('Manifest source.game must be poe1 or poe2');
@@ -420,9 +420,9 @@ function normalizeManifest(
       tag: source.tag,
       commit: source.commit,
       originUrl: source.originUrl,
-      localUseOnly: true,
-      publicRedistribution: false,
-      publicDisplay: false,
+      localUseOnly: false,
+      publicRedistribution: true,
+      publicDisplay: true,
     },
     permissions: {
       scope: OFFICIAL_TREE_PERMISSIONS.scope,

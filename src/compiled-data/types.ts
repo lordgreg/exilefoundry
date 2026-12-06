@@ -23,49 +23,6 @@ export interface Family {
   belt?: SlotSpec;
 }
 
-export interface SkillEntry {
-  id: string;
-  name: string;
-  family: FamilyId;
-  /** Classes that can realistically play this skill. */
-  classes: CharacterClass[];
-  /** Preferred ascendancies, in display order. Must belong to `classes`. */
-  topAscendancies?: string[];
-  /** Current measured distribution among builds, if captured. */
-  ascendancyShares?: Record<string, number>;
-  /** Historical curated ascendancy weights from seed data. */
-  seedAscendancyShares?: Record<string, number>;
-  /** Measured share of the league's builds. */
-  playShare?: number;
-  /** Historical seed ranking weight; never a measured popularity percentage. */
-  seedWeight?: number;
-  /** Capture time for the measured popularity, retained across unrelated edits. */
-  playShareCapturedAt?: string;
-  /** Capture time for measured ascendancy shares, retained across unrelated edits. */
-  ascendancySharesCapturedAt?: string;
-  /** Provenance of this entry's current class/family/ascendancy data. */
-  dataProvenance: {
-    kind: 'seed' | 'captured';
-    capturedAt: string;
-    source: string;
-  };
-  leveling: boolean;
-  /** Skill-level overrides; the family supplies the defaults. */
-  weapon?: SlotSpec;
-  offhand?: SlotSpec | null;
-  note?: string;
-}
-
-export interface LeagueSnapshot {
-  schemaVersion: 1;
-  /** Derived summary of whether entries are seed, captured, or mixed. */
-  provenance: 'seed' | 'captured' | 'mixed';
-  league: { id: string; name: string };
-  capturedAt: string;
-  source: string;
-  skills: SkillEntry[];
-}
-
 export interface Ascendancy {
   id: string;
   name: string;
@@ -88,14 +45,12 @@ export interface Ascendancy {
   offhand?: SlotSpec | null;
 }
 
-export type BuildMode = 'family' | 'ascendancy' | 'meta' | 'build' | 'scratch';
+export type BuildMode = 'family' | 'ascendancy' | 'build' | 'scratch';
 
 export interface BuildSelection {
   mode: BuildMode;
   familyId?: FamilyId;
   ascendancyId?: string;
-  leagueId?: string;
-  skillId?: string;
   /** Build seed id, for `mode: "build"`. */
   buildId?: string;
   /** From-scratch base: hide everything or show everything. */

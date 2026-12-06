@@ -1,30 +1,144 @@
+# Authored filter metadata for every ascendancy in the wiki-derived
+# `src/presets/poe2/ascendancies.yaml`. The consistency test fails when the two
+# lists drift, so a new or removed ascendancy is a deliberate review.
 schemaVersion: 1
 game: poe2
 ascendancies:
+  - id: titan
+    name: Titan
+    class: Warrior
+    defaultFamily: mace-shield
+    attributes: [str]
+    jewelTag: strjewel
+  - id: warbringer
+    name: Warbringer
+    class: Warrior
+    defaultFamily: mace-shield
+    attributes: [str]
+    jewelTag: strjewel
+  - id: smith-of-kitava
+    name: Smith of Kitava
+    class: Warrior
+    defaultFamily: mace-shield
+    attributes: [str]
+    jewelTag: strjewel
+  - id: deadeye
+    name: Deadeye
+    class: Ranger
+    defaultFamily: bow-quiver
+    attributes: [dex]
+    jewelTag: dexjewel
+  - id: pathfinder
+    name: Pathfinder
+    class: Ranger
+    defaultFamily: bow-quiver
+    attributes: [dex]
+    jewelTag: dexjewel
   - id: amazon
-    kind: ascendancy
     name: Amazon
-    characterClass: Huntress
+    class: Huntress
     defaultFamily: spear-shield
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
-  - id: witchhunter
-    kind: ascendancy
-    name: Witchhunter
-    characterClass: Mercenary
-    defaultFamily: crossbow
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
-  - id: stormweaver
-    kind: ascendancy
-    name: Stormweaver
-    characterClass: Sorceress
+    attributes: [dex, int]
+    jewelTag: dexjewel
+  - id: spirit-walker
+    name: Spirit Walker
+    class: Huntress
+    defaultFamily: spear-shield
+    attributes: [dex, int]
+    jewelTag: dexjewel
+  - id: ritualist
+    name: Ritualist
+    class: Huntress
+    defaultFamily: spear-shield
+    attributes: [dex, int]
+    jewelTag: dexjewel
+  - id: infernalist
+    name: Infernalist
+    class: Witch
     defaultFamily: wand-focus
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
+    attributes: [int]
+    jewelTag: intjewel
+  - id: blood-mage
+    name: Blood Mage
+    class: Witch
+    defaultFamily: wand-focus
+    attributes: [int]
+    jewelTag: intjewel
+  - id: lich
+    name: Lich
+    class: Witch
+    defaultFamily: wand-focus
+    attributes: [int]
+    jewelTag: intjewel
+  - id: abyssal-lich
+    name: Abyssal Lich
+    class: Witch
+    defaultFamily: wand-focus
+    attributes: [int]
+    jewelTag: intjewel
+  - id: stormweaver
+    name: Stormweaver
+    class: Sorceress
+    defaultFamily: staff
+    attributes: [int]
+    jewelTag: intjewel
+  - id: chronomancer
+    name: Chronomancer
+    class: Sorceress
+    defaultFamily: staff
+    attributes: [int]
+    jewelTag: intjewel
+  - id: disciple-of-varashta
+    name: Disciple of Varashta
+    class: Sorceress
+    defaultFamily: staff
+    attributes: [int]
+    jewelTag: intjewel
+  - id: tactician
+    name: Tactician
+    class: Mercenary
+    defaultFamily: crossbow
+    attributes: [str, dex]
+    jewelTag: strjewel
+  - id: witchhunter
+    name: Witchhunter
+    class: Mercenary
+    defaultFamily: crossbow
+    attributes: [str, dex]
+    jewelTag: strjewel
+  - id: gemling-legionnaire
+    name: Gemling Legionnaire
+    class: Mercenary
+    defaultFamily: crossbow
+    attributes: [str, dex]
+    jewelTag: strjewel
+  - id: oracle
+    name: Oracle
+    class: Druid
+    defaultFamily: staff
+    attributes: [str, int]
+    jewelTag: intjewel
+  - id: shaman
+    name: Shaman
+    class: Druid
+    defaultFamily: staff
+    attributes: [str, int]
+    jewelTag: intjewel
+  - id: martial-artist
+    name: Martial Artist
+    class: Monk
+    defaultFamily: quarterstaff
+    attributes: [dex, int]
+    jewelTag: dexjewel
+  - id: invoker
+    name: Invoker
+    class: Monk
+    defaultFamily: quarterstaff
+    attributes: [dex, int]
+    jewelTag: dexjewel
+  - id: acolyte-of-chayula
+    name: Acolyte of Chayula
+    class: Monk
+    defaultFamily: quarterstaff
+    attributes: [dex, int]
+    jewelTag: dexjewel

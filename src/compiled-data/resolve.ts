@@ -7,13 +7,9 @@ import type {
 import { getAscendancy } from './ascendancies.ts';
 import { getBuildEntry } from './builds.ts';
 import { getFamily } from './families.ts';
-import {
-  CURRENT_LEAGUE_ID,
-  getSkill,
-  getSnapshot,
-  isValidSelection,
-} from './index.ts';
-import type { Ascendancy, BuildSelection, Family } from './types.ts';
+import { isValidSelection } from './index.ts';
+import { ECONOMY } from '../core/data/economy.ts';
+import type { BuildSelection, Family } from './types.ts';
 
 function armourSlots(tags: string[]): Partial<Record<ItemSlot, SlotSpec>> {
   return {
@@ -54,7 +50,7 @@ function loadoutLabel(weapon: SlotSpec, offhand: SlotSpec | null): string {
 }
 
 function verifiedFor(): string {
-  return getSnapshot(CURRENT_LEAGUE_ID).league.name;
+  return ECONOMY.league.name;
 }
 
 export function resolveFamily(familyId: string): Archetype {
@@ -119,46 +115,6 @@ export function resolveAscendancy(ascendancyId: string): Archetype {
   };
 }
 
-export function resolveMeta(selection: BuildSelection): Archetype {
-  const leagueId = selection.leagueId ?? CURRENT_LEAGUE_ID;
-  const skill = getSkill(leagueId, selection.skillId ?? '');
-  if (!skill) throw new Error(`Unknown skill "${selection.skillId}"`);
-  const family = getFamily(skill.family);
-  const ascendancy: Ascendancy = getAscendancy(selection.ascendancyId ?? '');
-
-  const offhand =
-    skill.offhand === null
-      ? null
-      : skill.offhand !== undefined
-        ? skill.offhand
-        : family.offhand;
-  const weapon = skill.weapon ?? family.weapon;
-  const excludedBases = ascendancy.excludedBases ?? family.excludedBases;
-  const excludedMagicBases =
-    ascendancy.excludedMagicBases ?? family.excludedMagicBases;
-
-  return {
-    id: `${ascendancy.id}-${skill.id}`,
-    name: `${ascendancy.name} ${skill.name}`,
-    class: ascendancy.class,
-    ascendancy: ascendancy.name,
-    ...(excludedBases ? { excludedBases } : {}),
-    ...(excludedMagicBases ? { excludedMagicBases } : {}),
-    summary: `${family.name} profile for ${skill.name}: ${loadoutLabel(weapon, offhand)}.`,
-    leveling: skill.leveling,
-    verifiedFor: getSnapshot(leagueId).league.name,
-    familyId: skill.family,
-    slots: {
-      ...armourSlots(ascendancy.defenceTags),
-      ...jewellery(ascendancy.jewelTag, ascendancy.belt ?? family.belt),
-      ...loadout(weapon, offhand),
-    },
-    attributes: ascendancy.attributes,
-    keyMods: [],
-    skills: [skill.name],
-  };
-}
-
 export function resolveScratch(selection: BuildSelection): Archetype {
   const start = selection.scratchStart === 'show' ? 'show' : 'hide';
   return {
@@ -207,7 +163,7 @@ export function resolveGuideBuild(selection: BuildSelection): Archetype {
 export function resolveSelection(selection: BuildSelection): Archetype {
   if (!isValidSelection(selection)) {
     throw new Error(
-      `Invalid selection: ${selection.mode}/${selection.familyId ?? selection.ascendancyId ?? selection.skillId}`,
+      `Invalid selection: ${selection.mode}/${selection.familyId ?? selection.ascendancyId ?? selection.buildId}`,
     );
   }
 
@@ -220,7 +176,5 @@ export function resolveSelection(selection: BuildSelection): Archetype {
       return resolveFamily(selection.familyId!);
     case 'ascendancy':
       return resolveAscendancy(selection.ascendancyId!);
-    case 'meta':
-      return resolveMeta(selection);
   }
 }

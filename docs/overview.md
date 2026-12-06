@@ -7,7 +7,7 @@ The site is static, account-free, and runs entirely in your browser with no runt
 ## Who ExileFoundry is for
 
 - **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, measurements, and next actions, copy a Path of Building code (or open the one-click `pobb.in` link), and launch a build-specific loot filter.
-- **Players who only want a fast loot filter** — pick a skill family, ascendancy, or meta build, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
+- **Players who only want a fast loot filter** — pick a skill family, an ascendancy, or one of our verified builds, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
 - **Reviewers and contributors** — technical evidence, measurement inputs, rating records, and compiled build data are committed for independent inspection.
 
 ## What "verified" means

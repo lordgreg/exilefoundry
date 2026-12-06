@@ -1,30 +1,2342 @@
 schemaVersion: 1
 game: poe2
+source:
+  kind: poe2wiki-cargo
+  tables:
+    - ascendancy_classes
+    - passive_skills
+  fetchedAt: 2026-12-06T10:57:30.423Z
+  parserVersion: 1
+  rows:
+    classes: 23
+    passives: 577
+  sha256: 96b301e61f43bbca0006e424ea8966cd19ba5164f45a6533b3d4d2b96e37cbd8
 ascendancies:
-  - id: amazon
-    kind: ascendancy
+  titan:
+    name: Titan
+    class: Warrior
+    nodes:
+      - id: ancestral-empowerment
+        name: Ancestral Empowerment
+        notable: true
+        effect:
+          - Every second Slam Skill you use yourself is Ancestrally Boosted
+      - id: armour
+        name: Armour
+        notable: false
+        effect:
+          - 20% increased Armour
+      - id: colossal-capacity
+        name: Colossal Capacity
+        notable: true
+        effect:
+          - Carry a Chest which adds 20 Inventory Slots
+      - id: crushing-impacts
+        name: Crushing Impacts
+        notable: true
+        effect:
+          - Your Hits are Crushing Blows 25% more Damage against Heavy Stunned
+            Enemies
+      - id: earthbreaker
+        name: Earthbreaker
+        notable: true
+        effect:
+          - 25% chance for Slam Skills you use yourself to cause an additional
+            Aftershock
+      - id: hulking-form
+        name: Hulking Form
+        notable: true
+        effect:
+          - 50% increased effect of Small Passive Skills
+      - id: life-regeneration
+        name: Life Regeneration
+        notable: false
+        effect:
+          - Regenerate 0.5% of maximum Life per second
+      - id: mountain-splitter
+        name: Mountain Splitter
+        notable: true
+        effect:
+          - Every Third Slam skill that doesn't create Fissures which you use
+            yourself causes 3 additional Aftershocks ahead and to each side of
+            the initial area
+      - id: mysterious-lineage
+        name: Mysterious Lineage
+        notable: true
+        effect:
+          - 15% more Maximum Life
+      - id: slam-area-of-effect
+        name: Slam Area of Effect
+        notable: false
+        effect:
+          - Slam Skills have 8% increased Area of Effect
+      - id: slam-area-of-effect
+        name: Slam Area of Effect
+        notable: false
+        effect:
+          - Slam Skills have 8% increased Area of Effect
+      - id: stone-skin
+        name: Stone Skin
+        notable: true
+        effect:
+          - 50% more Armour from Equipped Body Armour
+      - id: strength
+        name: Strength
+        notable: false
+        effect:
+          - 4% increased Strength
+      - id: strength
+        name: Strength
+        notable: false
+        effect:
+          - 4% increased Strength
+      - id: stun-buildup
+        name: Stun Buildup
+        notable: false
+        effect:
+          - 18% increased Stun Buildup
+      - id: stun-buildup
+        name: Stun Buildup
+        notable: false
+        effect:
+          - 18% increased Stun Buildup
+  warbringer:
+    name: Warbringer
+    class: Warrior
+    nodes:
+      - id: answered-call
+        name: Answered Call
+        notable: true
+        effect:
+          - "Grants Skill: Ancestral Spirits Trigger Ancestral Spirits when you
+            Summon a Totem +1 to maximum number of Summoned Totems"
+      - id: anvil-s-weight
+        name: Anvil's Weight
+        notable: true
+        effect:
+          - Break Armour equal to 10% of Hit Damage dealt
+      - id: armour
+        name: Armour
+        notable: false
+        effect:
+          - 20% increased Armour
+      - id: armour-break
+        name: Armour Break
+        notable: false
+        effect:
+          - Break 25% increased Armour
+      - id: armour-break
+        name: Armour Break
+        notable: false
+        effect:
+          - Break 25% increased Armour
+      - id: block-chance
+        name: Block Chance
+        notable: false
+        effect:
+          - 6% increased Block chance
+      - id: block-chance
+        name: Block Chance
+        notable: false
+        effect:
+          - 6% increased Block chance
+      - id: imploding-impacts
+        name: Imploding Impacts
+        notable: true
+        effect:
+          - You can Break Enemy Armour to below 0 Fully Broken Armour you
+            inflict increases all Damage Taken from Hits instead
+      - id: jade-heritage
+        name: Jade Heritage
+        notable: true
+        effect:
+          - "Grants Skill: Encase in Jade Gain a stack of Jade every second"
+      - id: renly-s-training
+        name: Renly's Training
+        notable: true
+        effect:
+          - Gain 35% Base Chance to Block from Equipped Shield instead of the
+            Shield's value
+      - id: totem-life
+        name: Totem Life
+        notable: false
+        effect:
+          - 20% increased Totem Life
+      - id: totem-life
+        name: Totem Life
+        notable: false
+        effect:
+          - 20% increased Totem Life
+      - id: turtle-charm
+        name: Turtle Charm
+        notable: true
+        effect:
+          - You take 20% of damage from Blocked Hits Maximum Block chance is 75%
+      - id: warcaller-s-bellow
+        name: Warcaller's Bellow
+        notable: true
+        effect:
+          - Warcries Explode Corpses dealing 25% of their Life as Physical
+            Damage Ignore Warcry Cooldowns
+      - id: warcry-speed
+        name: Warcry Speed
+        notable: false
+        effect:
+          - 20% increased Warcry Speed
+      - id: warcry-speed
+        name: Warcry Speed
+        notable: false
+        effect:
+          - 20% increased Warcry Speed
+      - id: wooden-wall
+        name: Wooden Wall
+        notable: true
+        effect:
+          - 20% of Damage from Hits is taken from your nearest Totem's Life
+            before you
+  smith-of-kitava:
+    name: Smith of Kitava
+    class: Warrior
+    nodes:
+      - id: against-the-anvil
+        name: Against the Anvil
+        notable: true
+        effect:
+          - "Grants Skill: Temper Weapon"
+      - id: coal-stoker
+        name: Coal Stoker
+        notable: true
+        effect:
+          - Modifiers to Fire Resistance also grant Cold and Lightning
+            Resistance at 50% of their value
+      - id: dedication-to-kitava
+        name: Dedication to Kitava
+        notable: true
+        effect:
+          - Body Armour grants +100% of Armour also applies to Chaos Damage
+      - id: fire-damage
+        name: Fire Damage
+        notable: false
+        effect:
+          - 20% increased Fire Damage
+      - id: fire-resistance
+        name: Fire Resistance
+        notable: false
+        effect:
+          - +8% to Fire Resistance
+      - id: fire-resistance
+        name: Fire Resistance
+        notable: false
+        effect:
+          - +8% to Fire Resistance
+      - id: flowing-metal
+        name: Flowing Metal
+        notable: true
+        effect:
+          - Body Armour grants +50% of Armour also applies to Elemental Damage
+      - id: forged-in-flame
+        name: Forged in Flame
+        notable: true
+        effect:
+          - Modifiers to Maximum Fire Resistance also grant Maximum Cold and
+            Lightning Resistance
+      - id: heat-of-the-forge
+        name: Heat of the Forge
+        notable: true
+        effect:
+          - "Grants Skill: Fire Spell on Hit"
+      - id: heatproofing
+        name: Heatproofing
+        notable: true
+        effect:
+          - Body Armour grants Unaffected by Damaging Ailments
+      - id: internal-layer
+        name: Internal Layer
+        notable: true
+        effect:
+          - Body Armour grants Hits against you have 100% reduced Critical
+            Damage Bonus
+      - id: kitavan-engraving
+        name: Kitavan Engraving
+        notable: true
+        effect:
+          - Body Armour grants 15% increased maximum Life
+      - id: kitavan-imprint
+        name: Kitavan Imprint
+        notable: true
+        effect:
+          - Body Armour grants 60% increased Glory generation
+      - id: leather-bindings
+        name: Leather Bindings
+        notable: true
+        effect:
+          - Body Armour grants regenerate 3% of maximum Life per second
+      - id: living-weapon
+        name: Living Weapon
+        notable: true
+        effect:
+          - "Grants Skill: Manifest Weapon"
+      - id: melee-damage
+        name: Melee Damage
+        notable: false
+        effect:
+          - 20% increased Melee Damage
+      - id: molten-symbol
+        name: Molten Symbol
+        notable: true
+        effect:
+          - Body Armour grants 25% of Physical Damage from Hits taken as Fire
+            Damage
+      - id: smith-s-masterwork
+        name: Smith's Masterwork
+        notable: true
+        effect:
+          - Can only use a Normal Body Armour +200 to Armour for each Connected
+            Notable Passive Skill Allocated
+      - id: spiked-plates
+        name: Spiked Plates
+        notable: true
+        effect:
+          - Body Armour grants 100% increased Thorns damage
+      - id: strength
+        name: Strength
+        notable: false
+        effect:
+          - 5% increased Strength
+      - id: support-straps
+        name: Support Straps
+        notable: true
+        effect:
+          - Body Armour grants 20% increased Strength
+      - id: tantalum-alloy
+        name: Tantalum Alloy
+        notable: true
+        effect:
+          - Body Armour grants +75% to Fire Resistance
+      - id: tribute-to-utula
+        name: Tribute to Utula
+        notable: true
+        effect:
+          - Body Armour grants 30% increased Spirit
+  deadeye:
+    name: Deadeye
+    class: Ranger
+    nodes:
+      - id: avidity
+        name: Avidity
+        notable: true
+        effect:
+          - 50% chance when you gain a Frenzy Charge to gain an additional
+            Frenzy Charge
+      - id: bullseye
+        name: Bullseye
+        notable: true
+        effect:
+          - Apply 10 Critical Weakness to Enemies when Consuming a Mark on them
+      - id: called-shots
+        name: Called Shots
+        notable: true
+        effect:
+          - "Grants Skill: Called Shots"
+      - id: endless-munitions
+        name: Endless Munitions
+        notable: true
+        effect:
+          - Skills fire an additional Projectile
+      - id: far-shot
+        name: Far Shot
+        notable: false
+        effect:
+          - Projectiles deal 0% more Hit damage to targets in the first 3.5
+            metres of their movement, scaling up with distance travelled to
+            reach 20% after 7 metres
+      - id: frenzy-charge-duration
+        name: Frenzy Charge Duration
+        notable: false
+        effect:
+          - 25% increased Frenzy Charge Duration
+      - id: frenzy-charge-duration
+        name: Frenzy Charge Duration
+        notable: false
+        effect:
+          - 25% increased Frenzy Charge Duration
+      - id: gathering-winds
+        name: Gathering Winds
+        notable: true
+        effect:
+          - Gain Tailwind on Skill use Lose all Tailwind when Hit
+      - id: mark-effect
+        name: Mark Effect
+        notable: false
+        effect:
+          - 12% increased Effect of your Mark Skills
+      - id: mark-effect
+        name: Mark Effect
+        notable: false
+        effect:
+          - 12% increased Effect of your Mark Skills
+      - id: mirage-deadeye
+        name: Mirage Deadeye
+        notable: true
+        effect:
+          - "Grants Skill: Mirage Deadeye"
+      - id: point-blank
+        name: Point Blank
+        notable: false
+        effect:
+          - Projectiles deal 20% more Hit damage to targets in the first 3.5
+            metres of their movement, scaling down with distance travelled to
+            reach 0% after 7 metres
+      - id: projectile-damage
+        name: Projectile Damage
+        notable: false
+        effect:
+          - 12% increased Projectile Damage
+      - id: projectile-speed
+        name: Projectile Speed
+        notable: false
+        effect:
+          - 10% increased Projectile Speed
+      - id: projectile-speed
+        name: Projectile Speed
+        notable: false
+        effect:
+          - 10% increased Projectile Speed
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: thrilling-chase
+        name: Thrilling Chase
+        notable: true
+        effect:
+          - Benefits from consuming Frenzy Charges for your Skills have 50%
+            chance to be doubled
+  pathfinder:
+    name: Pathfinder
+    class: Ranger
+    nodes:
+      - id: acidic-concoction
+        name: Acidic Concoction
+        notable: false
+        effect:
+          - "Grants Skill: Acidic Concoction"
+      - id: bleeding-concoction
+        name: Bleeding Concoction
+        notable: false
+        effect:
+          - "Grants Skill: Bleeding Concoction"
+      - id: enduring-elixirs
+        name: Enduring Elixirs
+        notable: true
+        effect:
+          - Life Flask Effects are not removed when Unreserved Life is Filled
+            Life Flask Effects do not Queue
+      - id: evasion
+        name: Evasion
+        notable: false
+        effect:
+          - 20% increased Evasion Rating
+      - id: explosive-concoction
+        name: Explosive Concoction
+        notable: false
+        effect:
+          - "Grants Skill: Explosive Concoction"
+      - id: fulminating-concoction
+        name: Fulminating Concoction
+        notable: false
+        effect:
+          - "Grants Skill: Fulminating Concoction"
+      - id: life-flask-charges
+        name: Life Flask Charges
+        notable: false
+        effect:
+          - 20% increased Life Flask Charges gained
+      - id: mana-flask-charges
+        name: Mana Flask Charges
+        notable: false
+        effect:
+          - 20% increased Mana Flask Charges gained
+      - id: overwhelming-toxicity
+        name: Overwhelming Toxicity
+        notable: true
+        effect:
+          - Double the number of your Poisons that targets can be affected by at
+            the same time 50% less Poison Duration
+      - id: passive-points
+        name: Passive Points
+        notable: false
+        effect:
+          - Grants 1 Passive Skill Point
+      - id: passive-points
+        name: Passive Points
+        notable: false
+        effect:
+          - Grants 1 Passive Skill Point
+      - id: path-of-the-sorceress
+        name: Path of the Sorceress
+        notable: false
+        effect:
+          - Grants 4 Passive Skill Points Can Allocate Passive Skills from the
+            Sorceress's starting point
+      - id: path-of-the-warrior
+        name: Path of the Warrior
+        notable: false
+        effect:
+          - Grants 4 Passive Skill Points Can Allocate Passive Skills from the
+            Warrior's starting point
+      - id: poison-effect
+        name: Poison Effect
+        notable: false
+        effect:
+          - 12% increased Magnitude of Poison you inflict
+      - id: poison-effect
+        name: Poison Effect
+        notable: false
+        effect:
+          - 12% increased Magnitude of Poison you inflict
+      - id: relentless-pursuit
+        name: Relentless Pursuit
+        notable: true
+        effect:
+          - Your speed is unaffected by Slows
+      - id: running-assault
+        name: Running Assault
+        notable: true
+        effect:
+          - 30% less Movement Speed Penalty from using Skills while moving
+            Cannot be Heavy Stunned while Sprinting
+      - id: shattering-concoction
+        name: Shattering Concoction
+        notable: false
+        effect:
+          - "Grants Skill: Shattering Concoction"
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: sustainable-practices
+        name: Sustainable Practices
+        notable: true
+        effect:
+          - 50% of Evasion Rating also grants Elemental Damage reduction
+      - id: traveller-s-wisdom
+        name: Traveller's Wisdom
+        notable: true
+        effect:
+          - Attribute Passive Skills can instead grant 5% increased Damage
+            Attribute Passive Skills can instead grant 5% increased Armour,
+            Evasion and Energy Shield Attribute Passive Skills can instead grant
+            5% increased Cost Efficiency
+  amazon:
     name: Amazon
-    characterClass: Huntress
-    defaultFamily: spear-shield
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
-  - id: witchhunter
-    kind: ascendancy
-    name: Witchhunter
-    characterClass: Mercenary
-    defaultFamily: crossbow
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
-  - id: stormweaver
-    kind: ascendancy
+    class: Huntress
+    nodes:
+      - id: accuracy
+        name: Accuracy
+        notable: false
+        effect:
+          - 12% increased Accuracy Rating
+      - id: accuracy
+        name: Accuracy
+        notable: false
+        effect:
+          - 12% increased Accuracy Rating
+      - id: azmeri-brew
+        name: Azmeri Brew
+        notable: true
+        effect:
+          - Life Flasks also recover Mana Mana Flasks also recover Life
+      - id: critical-strike
+        name: Critical Strike
+        notable: true
+        effect:
+          - Chance to Hit with Attacks can exceed 100% Gain additional Critical
+            Hit Chance equal to 25% of excess chance to Hit with Attacks
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: elemental-surge
+        name: Elemental Surge
+        notable: true
+        effect:
+          - "Grants Skill: Elemental Surge When you Consume a Charge, Trigger
+            Elemental Surge to gain 3 Lightning Surges"
+      - id: evasion
+        name: Evasion
+        notable: false
+        effect:
+          - 20% increased Evasion Rating
+      - id: flask-recovery
+        name: Flask Recovery
+        notable: false
+        effect:
+          - 15% increased Life and Mana Recovery from Flasks
+      - id: in-for-the-kill
+        name: In for the Kill
+        notable: true
+        effect:
+          - 20% increased Movement Speed while an enemy with an Open Weakness is
+            in your Presence 40% increased Skill Speed while an enemy with an
+            Open Weakness is in your Presence
+      - id: life-leech
+        name: Life Leech
+        notable: false
+        effect:
+          - 12% increased amount of Life Leeched
+      - id: mystic-harvest
+        name: Mystic Harvest
+        notable: true
+        effect:
+          - Life Leech recovers based on your Elemental damage as well as
+            Physical damage
+      - id: penetrate
+        name: Penetrate
+        notable: true
+        effect:
+          - Attacks using your Weapons have Added Physical Damage equal to 25%
+            of the Accuracy Rating on the Weapon
+      - id: predatory-instinct
+        name: Predatory Instinct
+        notable: true
+        effect:
+          - Reveal Weaknesses against Rare and Unique enemies 50% more damage
+            against enemies with an Open Weakness
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: stalking-panther
+        name: Stalking Panther
+        notable: true
+        effect:
+          - Evasion Rating from Equipped Helmet, Gloves and Boots is doubled
+            Evasion Rating from Equipped Body Armour is halved
+      - id: surging-avatar
+        name: Surging Avatar
+        notable: true
+        effect:
+          - When you Consume a Charge, Trigger Elemental Surge to gain 2 Cold
+            Surges When you Consume a Charge, Trigger Elemental Surge to gain 2
+            Fire Surges Gain 1 fewer Lightning Surge from Triggering Elemental
+            Surge
+  spirit-walker:
+    name: Spirit Walker
+    class: Huntress
+    nodes:
+      - id: companion-life-and-area
+        name: Companion Life and Area
+        notable: false
+        effect:
+          - Companions have 15% increased maximum Life Companions have 10%
+            increased Area of Effect
+      - id: critical-chance
+        name: Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: critical-chance
+        name: Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: idolatry
+        name: Idolatry
+        notable: true
+        effect:
+          - 2% increased Reservation Efficiency of Skills per Idol in your
+            Equipment Companions deal 10% increased damage per Idol in your
+            Equipment -4% to all Elemental Resistances per non-Idol Augment in
+            your Equipment
+      - id: movement-speed
+        name: Movement Speed
+        notable: false
+        effect:
+          - 2% increased Movement Speed
+      - id: movement-speed
+        name: Movement Speed
+        notable: false
+        effect:
+          - 2% increased Movement Speed
+      - id: primal-bounty
+        name: Primal Bounty
+        notable: true
+        effect:
+          - "Grants Skill: Primal Bounty Gain a Primal Owl Feather every 4
+            seconds, up to a maximum of 3 Expend an Owl Feather when you Dodge
+            to trigger Primal Bounty"
+      - id: sacred-unity
+        name: Sacred Unity
+        notable: true
+        effect:
+          - Bear Spirit gains Embrace of the Wild Central Projectile of Owl
+            Feather-Empowered Skills leaves a trail of Soaring Ground Vivid
+            Stags leap towards enemies
+      - id: shared-companion-damage
+        name: Shared Companion Damage
+        notable: false
+        effect:
+          - Companions deal 10% increased Damage 10% increased Damage while your
+            Companion is in your Presence
+      - id: shared-companion-damage
+        name: Shared Companion Damage
+        notable: false
+        effect:
+          - Companions deal 10% increased Damage 10% increased Damage while your
+            Companion is in your Presence
+      - id: spirit
+        name: Spirit
+        notable: false
+        effect:
+          - +10 to Spirit
+      - id: the-catha-s-balance
+        name: The Catha's Balance
+        notable: true
+        effect:
+          - Companions gain added Attack damage equal to 60% of your main hand
+            Weapon's damage
+      - id: the-mhacha-s-gift
+        name: The Mhacha's Gift
+        notable: true
+        effect:
+          - Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100%
+            more Empowerment effect per additional Feather expended Gain Owl
+            Feathers 50% faster
+      - id: the-m-rrigan-s-guidance
+        name: The Mórrigan's Guidance
+        notable: true
+        effect:
+          - Gain a Vivid Wisp when Vivid Stampede ends Stags deal 20% more
+            damage per leap Stags have 20% more Shock Magnitude per leap
+      - id: the-natural-order
+        name: The Natural Order
+        notable: true
+        effect:
+          - Tame Beast can capture Unique Beasts Can have up to one Unique Tamed
+            Beast summoned Unique Tamed Beasts are Possessed by random Azmeri
+            Spirits, changing every 20 seconds Unique Tamed Beasts have 30%
+            increased movement speed
+      - id: vivid-stampede
+        name: Vivid Stampede
+        notable: true
+        effect:
+          - "Grants Skill: Vivid Stampede Gain a Vivid Wisp for every 10 metres
+            you move, up to a maximum of 3 Expend all Vivid Wisps to trigger
+            Vivid Stampede when you Attack"
+      - id: wild-protector
+        name: Wild Protector
+        notable: true
+        effect:
+          - "Grants Skill: Wild Protector"
+  ritualist:
+    name: Ritualist
+    class: Huntress
+    nodes:
+      - id: as-the-whispers-demand
+        name: As the Whispers Demand
+        notable: true
+        effect:
+          - "Grants Skill: Ritual Sacrifice"
+      - id: attributes
+        name: Attributes
+        notable: false
+        effect:
+          - 3% increased Attributes
+      - id: charm-charges
+        name: Charm Charges
+        notable: false
+        effect:
+          - 15% increased Charm Charges gained
+      - id: charm-charges
+        name: Charm Charges
+        notable: false
+        effect:
+          - 15% increased Charm Charges gained
+      - id: corrupted-lifeforce
+        name: Corrupted Lifeforce
+        notable: true
+        effect:
+          - "Grants Skill: Blood Boil 15% more Damage against Enemies affected
+            by Blood Boils"
+      - id: intricate-sigils
+        name: Intricate Sigils
+        notable: true
+        effect:
+          - 20% more Charm Charges gained +1 Charm Slot
+      - id: life-recovery-rate
+        name: Life Recovery Rate
+        notable: false
+        effect:
+          - 10% increased Life Recovery rate
+      - id: mind-phylacteries
+        name: Mind Phylacteries
+        notable: true
+        effect:
+          - Can instead consume 25% of maximum Mana to trigger Charms with
+            insufficient charges
+      - id: movement-speed
+        name: Movement Speed
+        notable: false
+        effect:
+          - 3% increased Movement Speed
+      - id: movement-speed
+        name: Movement Speed
+        notable: false
+        effect:
+          - 3% increased Movement Speed
+      - id: mystic-attunement
+        name: Mystic Attunement
+        notable: true
+        effect:
+          - 25% increased bonuses gained from Equipped Rings and Amulets
+      - id: physical-damage
+        name: Physical Damage
+        notable: false
+        effect:
+          - 15% increased Physical Damage
+      - id: reduced-mana
+        name: Reduced Mana
+        notable: false
+        effect:
+          - 30% reduced maximum Mana
+      - id: reduced-resistances
+        name: Reduced Resistances
+        notable: false
+        effect:
+          - -20% to all Elemental Resistances
+      - id: reduced-spirit
+        name: Reduced Spirit
+        notable: false
+        effect:
+          - 25% reduced Spirit
+      - id: unfurled-finger
+        name: Unfurled Finger
+        notable: true
+        effect:
+          - +1 Ring Slot
+      - id: wildwood-persistence
+        name: Wildwood Persistence
+        notable: true
+        effect:
+          - 10% increased Life Recovery rate per 5% missing Unreserved Life
+  infernalist:
+    name: Infernalist
+    class: Witch
+    nodes:
+      - id: altered-flesh
+        name: Altered Flesh
+        notable: true
+        effect:
+          - 20% of Physical Damage taken as Chaos Damage 20% of Cold Damage
+            taken as Fire Damage 20% of Lightning Damage taken as Fire Damage
+      - id: beidat-s-gaze
+        name: Beidat's Gaze
+        notable: true
+        effect:
+          - +1 to Maximum Mana per 6 Maximum Life Reserves 25% of Life
+      - id: beidat-s-hand
+        name: Beidat's Hand
+        notable: true
+        effect:
+          - +1 to Maximum Energy Shield per 8 Maximum Life Reserves 25% of Life
+      - id: beidat-s-will
+        name: Beidat's Will
+        notable: true
+        effect:
+          - +1 to Maximum Spirit per 25 Maximum Life Reserves 25% of Life
+      - id: bringer-of-flame
+        name: Bringer of Flame
+        notable: true
+        effect:
+          - All Damage from you and Allies in your Presence contributes to
+            Flammability and Ignite Magnitudes
+      - id: critical-chance
+        name: Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: demonic-possession
+        name: Demonic Possession
+        notable: true
+        effect:
+          - "Grants Skill: Demon Form"
+      - id: flammability-magnitude
+        name: Flammability Magnitude
+        notable: false
+        effect:
+          - 40% increased Flammability Magnitude
+      - id: grinning-immolation
+        name: Grinning Immolation
+        notable: true
+        effect:
+          - 50% more Critical Damage Bonus Become Ignited when you deal a
+            Critical Hit, taking 15% of your maximum Life and Energy Shield as
+            Fire Damage per second
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: loyal-hellhound
+        name: Loyal Hellhound
+        notable: true
+        effect:
+          - "Grants Skill: Summon Infernal Hound"
+      - id: mana
+        name: Mana
+        notable: false
+        effect:
+          - 3% increased maximum Mana
+      - id: mana
+        name: Mana
+        notable: false
+        effect:
+          - 3% increased maximum Mana
+      - id: mastered-darkness
+        name: Mastered Darkness
+        notable: true
+        effect:
+          - Demonflame has no maximum
+      - id: minion-life
+        name: Minion Life
+        notable: false
+        effect:
+          - Minions have 12% increased maximum Life
+      - id: pyromantic-pact
+        name: Pyromantic Pact
+        notable: true
+        effect:
+          - Maximum Mana is replaced by twice as much Maximum Infernal Flame
+            Gain Infernal Flame instead of spending Mana for Skill costs 25% of
+            Infernal Flame lost per second if none was gained in the past 2
+            seconds Take maximum Life and Energy Shield as Fire Damage when
+            Infernal Flame reaches maximum Lose all Infernal Flame on reaching
+            maximum Infernal Flame
+      - id: seething-body
+        name: Seething Body
+        notable: true
+        effect:
+          - Gain Elemental Archon when you cast a Spell while on High Infernal
+            Flame Elemental Archon does not expire while on High Infernal Flame
+            Lose Elemental Archon on reaching maximum Infernal Flame
+      - id: spell-damage
+        name: Spell Damage
+        notable: false
+        effect:
+          - 12% increased Spell Damage
+      - id: spell-damage
+        name: Spell Damage
+        notable: false
+        effect:
+          - 12% increased Spell Damage
+  blood-mage:
+    name: Blood Mage
+    class: Witch
+    nodes:
+      - id: bleed-on-critical-chance
+        name: Bleed on Critical Chance
+        notable: false
+        effect:
+          - 15% chance to inflict Bleeding on Critical Hit
+      - id: blood-barbs
+        name: Blood Barbs
+        notable: true
+        effect:
+          - Bleeding you inflict on Cursed targets is Aggravated Elemental
+            Damage also Contributes to Bleeding Magnitude
+      - id: crimson-power
+        name: Crimson Power
+        notable: true
+        effect:
+          - Gain additional maximum Life equal to 100% of the Item Energy Shield
+            on Equipped Body Armour
+      - id: curse-effect
+        name: Curse Effect
+        notable: false
+        effect:
+          - 6% increased Curse Magnitudes
+      - id: gore-spike
+        name: Gore Spike
+        notable: true
+        effect:
+          - 1% increased Critical Damage Bonus per 50 current Life
+      - id: grasping-wounds
+        name: Grasping Wounds
+        notable: true
+        effect:
+          - 25% of Life Loss from Hits is prevented, then that much Life is lost
+            over 4 seconds instead
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life-flasks
+        name: Life Flasks
+        notable: false
+        effect:
+          - 15% increased Life Flask Charges gained
+      - id: life-leech
+        name: Life Leech
+        notable: false
+        effect:
+          - 12% increased amount of Life Leeched
+      - id: sanguimancy
+        name: Sanguimancy
+        notable: true
+        effect:
+          - "Grants Skill: Life Remnants Skills gain a Base Life Cost equal to
+            Base Mana Cost"
+      - id: sanguine-tides
+        name: Sanguine Tides
+        notable: true
+        effect:
+          - Gain 1 Life Flask Charge per 2% Life spent On Hitting an Enemy while
+            a Life Flask is at full Charges, 40% of its Charges are consumed
+            Gain 1% of damage as Physical damage for 5 seconds per Charge
+            consumed this way Flasks do not recover Life
+      - id: spell-critical-chance
+        name: Spell Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance for Spells
+      - id: spell-critical-chance
+        name: Spell Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance for Spells
+      - id: sunder-the-flesh
+        name: Sunder the Flesh
+        notable: true
+        effect:
+          - Base Critical Hit Chance for Spells is 15%
+      - id: vitality-siphon
+        name: Vitality Siphon
+        notable: true
+        effect:
+          - 20% of Spell Damage Leeched as Life
+      - id: whispers-of-the-flesh
+        name: Whispers of the Flesh
+        notable: true
+        effect:
+          - Targets Cursed by you have at least 15% of Life Reserved Targets
+            Cursed by you have 100% reduced Life Regeneration Rate
+  lich:
+    name: Lich
+    class: Witch
+    nodes:
+      - id: blackened-heart
+        name: Blackened Heart
+        notable: true
+        effect:
+          - 4% increased Magnitude of Unholy Might Buffs you grant per 100
+            maximum Mana
+      - id: crystalline-phylactery
+        name: Crystalline Phylactery
+        notable: true
+        effect:
+          - 100% increased Effect of bonuses gained from Socketed Jewel Can
+            Socket a non-Unique Basic Jewel into the Phylactery 50% more Mana
+            Cost of Skills if you have no Energy Shield
+      - id: curse-area
+        name: Curse Area
+        notable: false
+        effect:
+          - 15% increased Area of Effect of Curses
+      - id: curse-area
+        name: Curse Area
+        notable: false
+        effect:
+          - 15% increased Area of Effect of Curses
+      - id: eldritch-empowerment
+        name: Eldritch Empowerment
+        notable: true
+        effect:
+          - Sacrifice 5% of maximum Energy Shield when you Cast a Spell Spells
+            for which this Sacrifice was fully made deal 30% more Damage
+            Sacrificing Energy Shield does not interrupt Recharge
+      - id: energy-shield
+        name: Energy Shield
+        notable: false
+        effect:
+          - 20% increased maximum Energy Shield
+      - id: energy-shield
+        name: Energy Shield
+        notable: false
+        effect:
+          - 20% increased maximum Energy Shield
+      - id: energy-shield-if-consumed-power-charge
+        name: Energy Shield if Consumed Power Charge
+        notable: false
+        effect:
+          - 30% increased maximum Energy Shield if you've consumed a Power
+            Charge Recently
+      - id: eternal-life
+        name: Eternal Life
+        notable: true
+        effect:
+          - Your Life cannot change while you have Energy Shield
+      - id: incessant-cacophony
+        name: Incessant Cacophony
+        notable: true
+        effect:
+          - You can apply an additional Curse Curses you inflict have infinite
+            Duration
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: life
+        name: Life
+        notable: false
+        effect:
+          - 3% increased maximum Life
+      - id: mana
+        name: Mana
+        notable: false
+        effect:
+          - 3% increased maximum Mana
+      - id: mana
+        name: Mana
+        notable: false
+        effect:
+          - 3% increased maximum Mana
+      - id: necromantic-conduit
+        name: Necromantic Conduit
+        notable: true
+        effect:
+          - While you are not on Low Mana, you and Allies in your Presence have
+            Unholy Might Lose 5% of maximum Mana per Second
+      - id: price-of-power
+        name: Price of Power
+        notable: true
+        effect:
+          - Spells consume a Power Charge if able to deal 40% more Damage
+      - id: rupture-the-soul
+        name: Rupture the Soul
+        notable: true
+        effect:
+          - Cursed Enemies killed by you, or by Allies in your Presence, have a
+            33% chance to explode, dealing a quarter of their maximum Life as
+            Chaos damage
+      - id: soulless-form
+        name: Soulless Form
+        notable: true
+        effect:
+          - Regenerate Mana equal to 6% of maximum Life per second No inherent
+            Mana Regeneration 10% of Damage taken bypasses Energy Shield
+  abyssal-lich:
+    name: Abyssal Lich
+    class: Witch
+    nodes:
+      - id: rupture-the-flesh
+        name: Rupture the Flesh
+        notable: true
+        effect:
+          - Cursed Enemies Killed by you, or by Allies in your Presence, have a
+            33% chance to Explode, dealing a quarter of their maximum Life as
+            Physical Damage
+      - id: steward-of-kulemak
+        name: Steward of Kulemak
+        notable: true
+        effect:
+          - "Grants Skill: Abyssal Apparition Damaging Spells consume a Power
+            Charge if able to trigger Abyssal Apparition"
+      - id: umbral-well
+        name: Umbral Well
+        notable: true
+        effect:
+          - Skeletal Minions you would create instead grant you Umbral Souls for
+            each Minion you would have created
+      - id: unwilling-offering
+        name: Unwilling Offering
+        notable: true
+        effect:
+          - Your Offerings can target Enemies in Culling range Your Offerings
+            affect you instead of your Minions Offerings created by Culling
+            Enemies have 1% increased Effect per Power of Culled Enemy
+  stormweaver:
     name: Stormweaver
-    characterClass: Sorceress
-    defaultFamily: wand-focus
-    availabilityEvidence:
-      source: https://www.poe2wiki.net/wiki/Ascendancy_class
-      sourceKind: community-reference
-      targetClient: unverified
+    class: Sorceress
+    nodes:
+      - id: chill-duration
+        name: Chill Duration
+        notable: false
+        effect:
+          - 25% increased Chill Duration on Enemies
+      - id: chill-duration
+        name: Chill Duration
+        notable: false
+        effect:
+          - 25% increased Chill Duration on Enemies
+      - id: constant-gale
+        name: Constant Gale
+        notable: true
+        effect:
+          - You have Arcane Surge
+      - id: force-of-will
+        name: Force of Will
+        notable: true
+        effect:
+          - 20% increased Effect of Arcane Surge on you per ten percent missing
+            Mana 20% of Damage is taken from Mana before Life
+      - id: heavy-snows
+        name: Heavy Snows
+        notable: true
+        effect:
+          - Targets can be affected by two of your Chills at the same time 25%
+            less Magnitude of Chill you inflict Your Chills can Slow targets by
+            up to a maximum of 35%
+      - id: mana-regeneration
+        name: Mana Regeneration
+        notable: false
+        effect:
+          - 12% increased Mana Regeneration Rate
+      - id: mana-regeneration
+        name: Mana Regeneration
+        notable: false
+        effect:
+          - 12% increased Mana Regeneration Rate
+      - id: multiplying-squalls
+        name: Multiplying Squalls
+        notable: true
+        effect:
+          - +2 to Limit for Elemental Skills
+      - id: refracted-infusion
+        name: Refracted Infusion
+        notable: true
+        effect:
+          - When collecting an Elemental Infusion, gain another different
+            Elemental Infusion
+      - id: remnant-range
+        name: Remnant Range
+        notable: false
+        effect:
+          - Remnants can be collected from 25% further away
+      - id: remnant-range
+        name: Remnant Range
+        notable: false
+        effect:
+          - Remnants can be collected from 25% further away
+      - id: shaper-of-storms
+        name: Shaper of Storms
+        notable: true
+        effect:
+          - All Damage from Hits Contributes to Shock Chance
+      - id: shaper-of-winter
+        name: Shaper of Winter
+        notable: true
+        effect:
+          - All Damage from Hits Contributes to Chill Magnitude
+      - id: shock-chance
+        name: Shock Chance
+        notable: false
+        effect:
+          - 20% increased chance to Shock
+      - id: shock-chance
+        name: Shock Chance
+        notable: false
+        effect:
+          - 20% increased chance to Shock
+      - id: spell-critical-chance
+        name: Spell Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance for Spells
+      - id: spell-critical-chance
+        name: Spell Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance for Spells
+      - id: storm-s-recollection
+        name: Storm's Recollection
+        notable: true
+        effect:
+          - Remnants you create reappear once, 3 seconds after being collected
+            Remnants can be collected from 50% further away
+      - id: strike-twice
+        name: Strike Twice
+        notable: true
+        effect:
+          - Targets can be affected by two of your Shocks at the same time 25%
+            less Magnitude of Shock you inflict
+      - id: tempest-caller
+        name: Tempest Caller
+        notable: true
+        effect:
+          - "Grants Skill: Elemental Storm Trigger Elemental Storm on Critical
+            Hit with Spells"
+  chronomancer:
+    name: Chronomancer
+    class: Sorceress
+    nodes:
+      - id: apex-of-the-moment
+        name: Apex of the Moment
+        notable: true
+        effect:
+          - Enemies in your Presence are Slowed by 20%
+      - id: area-of-effect
+        name: Area of Effect
+        notable: false
+        effect:
+          - 8% increased Area of Effect
+      - id: buff-expiry-rate
+        name: Buff Expiry Rate
+        notable: false
+        effect:
+          - Buffs on you expire 10% slower
+      - id: buff-expiry-rate
+        name: Buff Expiry Rate
+        notable: false
+        effect:
+          - Buffs on you expire 10% slower
+      - id: cast-speed
+        name: Cast Speed
+        notable: false
+        effect:
+          - 6% increased Cast Speed
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 6% increased Cooldown Recovery Rate
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 6% increased Cooldown Recovery Rate
+      - id: footprints-in-the-sand
+        name: Footprints in the Sand
+        notable: true
+        effect:
+          - "Grants Skill: Temporal Rift"
+      - id: inevitability
+        name: Inevitability
+        notable: true
+        effect:
+          - "Grants Skill: Inevitable Agony"
+      - id: now-and-again
+        name: Now and Again
+        notable: true
+        effect:
+          - Repeatable Spells have 20% chance to Repeat Cascadable Spells have
+            20% chance to Echo
+      - id: phased-form
+        name: Phased Form
+        notable: true
+        effect:
+          - Take 30% less Damage 4 seconds after being Damaged by an Enemy Hit,
+            take Damage equal to 30% of that Hit's Damage
+      - id: quicksand-hourglass
+        name: Quicksand Hourglass
+        notable: true
+        effect:
+          - Grants Sands of Time
+      - id: skill-speed-and-area-of-effect
+        name: Skill Speed and Area of Effect
+        notable: false
+        effect:
+          - 4% increased Skill Speed 6% increased Area of Effect
+      - id: slow-effect
+        name: Slow Effect
+        notable: false
+        effect:
+          - Debuffs you inflict have 6% increased Slow Magnitude
+      - id: ultimate-command
+        name: Ultimate Command
+        notable: true
+        effect:
+          - "Grants Skill: Time Freeze"
+      - id: unbound-encore
+        name: Unbound Encore
+        notable: true
+        effect:
+          - "Grants Skill: Time Snap"
+  disciple-of-varashta:
+    name: Disciple of Varashta
+    class: Sorceress
+    nodes:
+      - id: area-of-effect
+        name: Area of Effect
+        notable: false
+        effect:
+          - 8% increased Area of Effect
+      - id: barya-of-kelari
+        name: Barya of Kelari
+        notable: true
+        effect:
+          - "Grants Skill: Kelari, the Tainted Sands"
+      - id: barya-of-navira
+        name: Barya of Navira
+        notable: true
+        effect:
+          - "Grants Skill: Navira, the Last Mirage"
+      - id: barya-of-ruzhan
+        name: Barya of Ruzhan
+        notable: true
+        effect:
+          - "Grants Skill: Ruzhan, the Blazing Sword"
+      - id: baryanic-leylines
+        name: Baryanic Leylines
+        notable: true
+        effect:
+          - Non-Unique Time-Lost Jewels have 40% increased radius
+      - id: cast-speed
+        name: Cast Speed
+        notable: false
+        effect:
+          - 4% increased Cast Speed
+      - id: cast-speed
+        name: Cast Speed
+        notable: false
+        effect:
+          - 4% increased Cast Speed
+      - id: energy-shield
+        name: Energy Shield
+        notable: false
+        effect:
+          - 20% increased maximum Energy Shield
+      - id: energy-shield
+        name: Energy Shield
+        notable: false
+        effect:
+          - 20% increased maximum Energy Shield
+      - id: instruments-of-power
+        name: Instruments of Power
+        notable: true
+        effect:
+          - You can equip a Focus while wielding a Staff 50% reduced bonuses
+            gained from Equipped Focus
+      - id: kelari-s-deception
+        name: Kelari's Deception
+        notable: true
+        effect:
+          - "Grants Skill: Kelari's Deception"
+      - id: kelari-s-judgment
+        name: Kelari's Judgment
+        notable: true
+        effect:
+          - "Grants Skill: Kelari's Judgment"
+      - id: kelari-s-malediction
+        name: Kelari's Malediction
+        notable: true
+        effect:
+          - "Grants Skill: Kelari's Malediction"
+      - id: mana
+        name: Mana
+        notable: false
+        effect:
+          - 3% increased maximum Mana
+      - id: navira-s-fracturing
+        name: Navira's Fracturing
+        notable: true
+        effect:
+          - "Grants Skill: Navira's Fracturing"
+      - id: navira-s-oasis
+        name: Navira's Oasis
+        notable: true
+        effect:
+          - "Grants Skill: Navira's Oasis"
+      - id: navira-s-well
+        name: Navira's Well
+        notable: true
+        effect:
+          - "Grants Skill: Navira's Well"
+      - id: ruzhan-s-fury
+        name: Ruzhan's Fury
+        notable: true
+        effect:
+          - "Grants Skill: Ruzhan's Fury"
+      - id: ruzhan-s-reckoning
+        name: Ruzhan's Reckoning
+        notable: true
+        effect:
+          - "Grants Skill: Ruzhan's Reckoning"
+      - id: ruzhan-s-trap
+        name: Ruzhan's Trap
+        notable: true
+        effect:
+          - "Grants Skill: Ruzhan's Trap"
+      - id: sacred-rituals
+        name: Sacred Rituals
+        notable: true
+        effect:
+          - 60% of your current Energy Shield is added to your Armour for
+            determining your Physical Damage Reduction from Armour
+      - id: tale-woman-s-attunement
+        name: Tale Woman's Attunement
+        notable: true
+        effect:
+          - 50% increased bonuses gained from Equipped Focus
+      - id: the-fourth-teaching
+        name: The Fourth Teaching
+        notable: true
+        effect:
+          - 40% more Energy Shield Recharge Rate while on Low Energy Shield -1
+            second to base Energy Shield Recharge delay
+      - id: varashta-s-intuition
+        name: Varashta's Intuition
+        notable: true
+        effect:
+          - 100% of Elemental Damage is taken from Mana before Life
+  tactician:
+    name: Tactician
+    class: Mercenary
+    nodes:
+      - id: a-solid-plan
+        name: A Solid Plan
+        notable: true
+        effect:
+          - Persistent Buffs have 50% less Reservation
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: banner-area
+        name: Banner Area
+        notable: false
+        effect:
+          - Banner Skills have 16% increased Area of Effect
+      - id: cannons-ready
+        name: Cannons, Ready!
+        notable: true
+        effect:
+          - Skills used by Totems have 30% more Skill Speed Totems only use
+            Skills when you fire an Attack Projectile +1 to maximum number of
+            Summoned Totems
+      - id: minion-damage
+        name: Minion Damage
+        notable: false
+        effect:
+          - Minions deal 20% increased Damage
+      - id: pin-buildup
+        name: Pin Buildup
+        notable: false
+        effect:
+          - 20% increased Pin Buildup
+      - id: pin-buildup
+        name: Pin Buildup
+        notable: false
+        effect:
+          - 20% increased Pin Buildup
+      - id: polish-that-gear
+        name: Polish That Gear
+        notable: true
+        effect:
+          - Gain Deflection Rating equal to 20% of Armour Gain 100% of Evasion
+            Rating as extra Ailment Threshold
+      - id: presence-area
+        name: Presence Area
+        notable: false
+        effect:
+          - 20% increased Presence Area of Effect
+      - id: right-where-we-want-them
+        name: Right Where We Want Them
+        notable: true
+        effect:
+          - Pinned enemies cannot perform actions Projectile Damage builds Pin
+      - id: spirit
+        name: Spirit
+        notable: false
+        effect:
+          - 8% increased Spirit
+      - id: stay-light-use-cover
+        name: Stay Light, Use Cover
+        notable: true
+        effect:
+          - Defend with 200% of Armour Enemies have an Accuracy Penalty against
+            you based on Distance Maximum Chance to Evade is 50% Maximum
+            Physical Damage Reduction is 50%
+      - id: strategic-embankments
+        name: Strategic Embankments
+        notable: true
+        effect:
+          - Totems you place grant Embankment Auras
+      - id: suppressing-fire
+        name: Suppressing Fire
+        notable: true
+        effect:
+          - 40% more Immobilisation buildup
+      - id: totem-damage
+        name: Totem Damage
+        notable: false
+        effect:
+          - 20% increased Totem Damage
+      - id: totem-damage
+        name: Totem Damage
+        notable: false
+        effect:
+          - 20% increased Totem Damage
+      - id: unleash-hell
+        name: Unleash Hell!
+        notable: true
+        effect:
+          - "Grants Skill: Supporting Fire"
+      - id: watch-how-i-do-it
+        name: Watch How I Do It
+        notable: true
+        effect:
+          - Allies in your Presence gain added Attack Damage equal to 25% of
+            your main hand Weapon's damage
+      - id: whoever-pays-best
+        name: Whoever Pays Best
+        notable: true
+        effect:
+          - There is no Limit on the number of Banners you can place Banners
+            gain 5 Glory per second
+  witchhunter:
+    name: Witchhunter
+    class: Mercenary
+    nodes:
+      - id: area-of-effect
+        name: Area of Effect
+        notable: false
+        effect:
+          - 8% increased Area of Effect
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: ceremonial-ablution
+        name: Ceremonial Ablution
+        notable: true
+        effect:
+          - Sorcery Ward's Barrier can also take Physical and Chaos Damage from
+            Hits
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 6% increased Cooldown Recovery Rate
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 6% increased Cooldown Recovery Rate
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 6% increased Cooldown Recovery Rate
+      - id: damage-vs-low-life-enemies
+        name: Damage vs Low Life Enemies
+        notable: false
+        effect:
+          - 35% increased Damage with Hits against Enemies that are on Low Life
+      - id: damage-vs-low-life-enemies
+        name: Damage vs Low Life Enemies
+        notable: false
+        effect:
+          - 35% increased Damage with Hits against Enemies that are on Low Life
+      - id: judge-jury-and-executioner
+        name: Judge, Jury, and Executioner
+        notable: true
+        effect:
+          - Decimating Strike
+      - id: no-mercy
+        name: No Mercy
+        notable: true
+        effect:
+          - Deal up to 40% more Damage to Enemies based on their missing
+            Concentration
+      - id: obsessive-rituals
+        name: Obsessive Rituals
+        notable: true
+        effect:
+          - "Grants Skill: Sorcery Ward 50% less Armour and Evasion Rating"
+      - id: pitiless-killer
+        name: Pitiless Killer
+        notable: true
+        effect:
+          - Culling Strike
+      - id: weapon-master
+        name: Weapon Master
+        notable: true
+        effect:
+          - 100 Passive Skill Points become Weapon Set Skill Points
+      - id: witchbane
+        name: Witchbane
+        notable: true
+        effect:
+          - Break enemy Concentration on Hit equal to 100% of Damage Dealt
+            Enemies have Maximum Concentration equal to 30% of their Maximum
+            Life Enemies regain 10% of Concentration every second if they
+            haven't lost Concentration in the past 5 seconds
+      - id: zealous-inquisition
+        name: Zealous Inquisition
+        notable: true
+        effect:
+          - 10% chance for Enemies you Kill to Explode, dealing 100% of their
+            maximum Life as Physical Damage Chance is doubled against Undead and
+            Demons
+  gemling-legionnaire:
+    name: Gemling Legionnaire
+    class: Mercenary
+    nodes:
+      - id: adaptive-capability
+        name: Adaptive Capability
+        notable: true
+        effect:
+          - Attribute Requirements of Gems can be satisified by your highest
+            Attribute
+      - id: advanced-thaumaturgy
+        name: Advanced Thaumaturgy
+        notable: true
+        effect:
+          - Gem Quality grants Socketed Skills an additional effect
+      - id: attributes
+        name: Attributes
+        notable: false
+        effect:
+          - 3% increased Attributes
+      - id: attributes
+        name: Attributes
+        notable: false
+        effect:
+          - 3% increased Attributes
+      - id: bolstering-implants
+        name: Bolstering Implants
+        notable: false
+        effect:
+          - +2 to Level of all Skills with a Strength requirement
+      - id: enhanced-effectiveness
+        name: Enhanced Effectiveness
+        notable: true
+        effect:
+          - Inherent bonuses gained from Attributes are doubled 20% less
+            Attributes
+      - id: essence-of-virtue
+        name: Essence of Virtue
+        notable: true
+        effect:
+          - "Grants Skill: Virtuous Barrier"
+      - id: gem-studded
+        name: Gem Studded
+        notable: true
+        effect:
+          - "For each colour of Socketed Support Gem that is most numerous,
+            gain: •Red: Hits against you have no Critical Damage Bonus •Blue:
+            Skills have 30% less cost •Green: 40% less Movement Speed Penalty
+            from using Skills while Moving"
+      - id: integrated-efficiency
+        name: Integrated Efficiency
+        notable: true
+        effect:
+          - Skills deal 20% increased Damage per Connected Red Support Gem
+            Skills have 6% increased Skill Speed per Connected Green Support Gem
+            Skills have 20% increased Critical Hit Chance per Connected Blue
+            Support Gem
+      - id: motoric-implants
+        name: Motoric Implants
+        notable: false
+        effect:
+          - +2 to Level of all Skills with a Dexterity requirement
+      - id: neurological-implants
+        name: Neurological Implants
+        notable: false
+        effect:
+          - +2 to Level of all Skills with an Intelligence requirement
+      - id: reduced-attribute-requirements
+        name: Reduced Attribute Requirements
+        notable: false
+        effect:
+          - Equipment and Skill Gems have 4% reduced Attribute Requirements
+      - id: reduced-attribute-requirements
+        name: Reduced Attribute Requirements
+        notable: false
+        effect:
+          - Equipment and Skill Gems have 4% reduced Attribute Requirements
+      - id: reduced-attribute-requirements
+        name: Reduced Attribute Requirements
+        notable: false
+        effect:
+          - Equipment and Skill Gems have 4% reduced Attribute Requirements
+      - id: skill-gem-quality
+        name: Skill Gem Quality
+        notable: false
+        effect:
+          - +2% to Quality of all Skills
+      - id: skill-gem-quality
+        name: Skill Gem Quality
+        notable: false
+        effect:
+          - +2% to Quality of all Skills
+      - id: skill-gem-quality
+        name: Skill Gem Quality
+        notable: false
+        effect:
+          - +2% to Quality of all Skills
+      - id: thaumaturgical-infusion
+        name: Thaumaturgical Infusion
+        notable: true
+        effect:
+          - +1% to Maximum Fire Resistance per 3 Red Support Gems Socketed +1%
+            to Maximum Lightning Resistance per 3 Green Support Gems Socketed
+            +1% to Maximum Cold Resistance per 3 Blue Support Gems Socketed
+  oracle:
+    name: Oracle
+    class: Druid
+    nodes:
+      - id: converging-paths
+        name: Converging Paths
+        notable: true
+        effect:
+          - "Grants Skill: Moment of Vulnerability"
+      - id: critical-damage-bonus-on-you
+        name: Critical Damage Bonus on You
+        notable: false
+        effect:
+          - Hits against you have 12% reduced Critical Damage Bonus
+      - id: critical-hit-chance
+        name: Critical Hit Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: entwined-realities
+        name: Entwined Realities
+        notable: true
+        effect:
+          - Non-Keystone Passive Skills in Medium Radius of allocated Keystone
+            Passive Skills can be allocated without being connected to your tree
+      - id: fateful-vision
+        name: Fateful Vision
+        notable: true
+        effect:
+          - "Grants Skill: Align Fate"
+      - id: forced-outcome
+        name: Forced Outcome
+        notable: true
+        effect:
+          - Inevitable Critical Hits
+      - id: harmony-within
+        name: Harmony Within
+        notable: true
+        effect:
+          - Hit damage is taken from Mana before Life if your current Mana is
+            higher than your current Life 15% less maximum Life 15% less maximum
+            Mana
+      - id: immobilisation-buildup
+        name: Immobilisation Buildup
+        notable: false
+        effect:
+          - 20% increased Immobilisation buildup
+      - id: life-and-mana-regeneration-rate
+        name: Life and Mana Regeneration Rate
+        notable: false
+        effect:
+          - 8% increased Life Regeneration rate 8% increased Mana Regeneration
+            Rate
+      - id: passive-point
+        name: Passive Point
+        notable: false
+        effect:
+          - Grants 1 Passive Skill Point
+      - id: passive-point
+        name: Passive Point
+        notable: false
+        effect:
+          - Grants 1 Passive Skill Point
+      - id: spell-damage
+        name: Spell Damage
+        notable: false
+        effect:
+          - 12% increased Spell Damage
+      - id: the-lesser-harm
+        name: The Lesser Harm
+        notable: true
+        effect:
+          - Damage of Enemies Hitting you is Unlucky Enemy Critical Hit Chance
+            against you is Unlucky
+      - id: the-unseen-path
+        name: The Unseen Path
+        notable: true
+        effect:
+          - Walk the Paths Not Taken
+      - id: totem-cast-and-attack-speed
+        name: Totem Cast and Attack Speed
+        notable: false
+        effect:
+          - Spells Cast by Totems have 5% increased Cast Speed Attacks used by
+            Totems have 5% increased Attack Speed
+      - id: unnamed-heartwood
+        name: Unnamed Heartwood
+        notable: true
+        effect:
+          - +1 to maximum number of Summoned Totems Totems die 6 seconds after
+            their Life is reduced to 0
+  shaman:
+    name: Shaman
+    class: Druid
+    nodes:
+      - id: avatar-of-evolution
+        name: Avatar of Evolution
+        notable: true
+        effect:
+          - Adaptations have a duration of 5 seconds 5% of Physical Damage taken
+            as Lightning Damage 5% of Physical Damage taken as Cold Damage 5% of
+            Physical Damage taken as Fire Damage Double Adaptation Effect
+      - id: bringer-of-the-apocalypse
+        name: Bringer of the Apocalypse
+        notable: true
+        effect:
+          - "Grants Skill: Apocalypse"
+      - id: defences
+        name: Defences
+        notable: false
+        effect:
+          - 10% increased Armour, Evasion and Energy Shield
+      - id: druidic-champion
+        name: Druidic Champion
+        notable: true
+        effect:
+          - Every 2 Rage also grants 1% more Spell damage
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: elemental-resistances
+        name: Elemental Resistances
+        notable: false
+        effect:
+          - +3% to all Elemental Resistances
+      - id: elemental-resistances
+        name: Elemental Resistances
+        notable: false
+        effect:
+          - +3% to all Elemental Resistances
+      - id: flask-recovery
+        name: Flask Recovery
+        notable: false
+        effect:
+          - 12% increased Life and Mana Recovery from Flasks
+      - id: furious-wellspring
+        name: Furious Wellspring
+        notable: true
+        effect:
+          - Regenerate 6% of your maximum Rage per second Increases and
+            Reductions to Mana Regeneration Rate also apply to Rage Regeneration
+            Rate Skills have +5 to Rage cost +7 to Maximum Rage No Inherent loss
+            of Rage
+      - id: maximum-rage
+        name: Maximum Rage
+        notable: false
+        effect:
+          - +3 to Maximum Rage
+      - id: maximum-rage
+        name: Maximum Rage
+        notable: false
+        effect:
+          - +3 to Maximum Rage
+      - id: reactive-growth
+        name: Reactive Growth
+        notable: true
+        effect:
+          - Adapt to the highest Elemental Damage Type of each Hit you take 10%
+            less Damage taken of each Elemental Damage Type per matching
+            Adaptation 10% less Elemental Damage taken
+      - id: sacred-flow
+        name: Sacred Flow
+        notable: true
+        effect:
+          - +40 to Spirit for each of your empty Charm slots
+      - id: turning-of-the-seasons
+        name: Turning of the Seasons
+        notable: true
+        effect:
+          - Enemies in your Presence have Exposure Gain 10% of Damage as Extra
+            Damage of a random Element
+      - id: wisdom-of-the-maji
+        name: Wisdom of the Maji
+        notable: true
+        effect:
+          - Gain the benefits of Bonded modifiers on Runes and Idols
+  martial-artist:
+    name: Martial Artist
+    class: Monk
+    nodes:
+      - id: additional-power-charge-chance
+        name: Additional Power Charge Chance
+        notable: false
+        effect:
+          - 10% chance when you gain a Power Charge to gain an additional Power
+            Charge
+      - id: area-of-effect
+        name: Area of Effect
+        notable: false
+        effect:
+          - 8% increased Area of Effect
+      - id: area-of-effect
+        name: Area of Effect
+        notable: false
+        effect:
+          - 8% increased Area of Effect
+      - id: attack-speed
+        name: Attack Speed
+        notable: false
+        effect:
+          - 4% increased Attack Speed
+      - id: attack-speed
+        name: Attack Speed
+        notable: false
+        effect:
+          - 4% increased Attack Speed
+      - id: attributes
+        name: Attributes
+        notable: false
+        effect:
+          - +5 to all Attributes
+      - id: evasion-and-energy-shield
+        name: Evasion and Energy Shield
+        notable: false
+        effect:
+          - 15% increased Evasion Rating 15% increased maximum Energy Shield
+      - id: hollow-focus-technique
+        name: Hollow Focus Technique
+        notable: true
+        effect:
+          - "Grants Skill: Hollow Focus"
+      - id: hollow-form-technique
+        name: Hollow Form Technique
+        notable: true
+        effect:
+          - "Grants Skill: Hollow Form"
+      - id: hollow-resonance-technique
+        name: Hollow Resonance Technique
+        notable: true
+        effect:
+          - "Grants Skill: Hollow Resonance"
+      - id: immobilisation-buildup
+        name: Immobilisation Buildup
+        notable: false
+        effect:
+          - 20% increased Immobilisation buildup
+      - id: martial-adept
+        name: Martial Adept
+        notable: true
+        effect:
+          - When you gain Combo, gain an additional Combo -0.2 seconds to
+            current Energy Shield Recharge delay per Combo expended when using
+            Skills
+      - id: martial-master
+        name: Martial Master
+        notable: true
+        effect:
+          - Gain Combo from all Attack Hits Skills can build and retain Combo
+            regardless of Weapon Set
+      - id: runic-meridians
+        name: Runic Meridians
+        notable: true
+        effect:
+          - "Can tattoo Runes onto your body, gaining additional Rune-only
+            sockets: • 1 Helmet socket • 2 Body Armour sockets • 1 Gloves socket
+            • 1 Boots socket"
+      - id: way-of-the-mountain
+        name: Way of the Mountain
+        notable: true
+        effect:
+          - 100% Surpassing chance per enemy Power to gain Mountain's Teachings
+            on Immobilising an enemy if you have the Way of the Mountain
+            Ascendancy Passive Skill
+      - id: way-of-the-stonefist
+        name: Way of the Stonefist
+        notable: true
+        effect:
+          - Gloves you equip have their Base Type transformed to Fists of Stone
+            while equipped, and their Explicit Modifiers are transformed into
+            more powerful related Modifiers Ignore Attribute Requirements to
+            equip Gloves
+  invoker:
+    name: Invoker
+    class: Monk
+    nodes:
+      - id: and-i-shall-rage
+        name: ...and I Shall Rage
+        notable: true
+        effect:
+          - "Grants Skill: Unbound Avatar"
+      - id: and-protect-me-from-harm
+        name: ...and Protect me from Harm
+        notable: true
+        effect:
+          - 35% less Evasion Rating Physical Damage Reduction from Armour is
+            based on your combined Armour and Evasion Rating
+      - id: and-scatter-them-to-the-winds
+        name: ...and Scatter Them to the Winds
+        notable: true
+        effect:
+          - "Grants Skill: Elemental Expression Trigger Elemental Expression on
+            Melee Critical Hit"
+      - id: chill-effect
+        name: Chill Effect
+        notable: false
+        effect:
+          - 15% increased Magnitude of Chill you inflict
+      - id: critical-chance
+        name: Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: critical-chance
+        name: Critical Chance
+        notable: false
+        effect:
+          - 12% increased Critical Hit Chance
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: elemental-damage
+        name: Elemental Damage
+        notable: false
+        effect:
+          - 12% increased Elemental Damage
+      - id: energy-shield-recharge-rate
+        name: Energy Shield Recharge Rate
+        notable: false
+        effect:
+          - 20% increased Energy Shield Recharge Rate
+      - id: evasion
+        name: Evasion
+        notable: false
+        effect:
+          - 20% increased Evasion Rating
+      - id: evasion-and-energy-shield
+        name: Evasion and Energy Shield
+        notable: false
+        effect:
+          - 15% increased Evasion Rating 15% increased maximum Energy Shield
+      - id: faith-is-a-choice
+        name: Faith is a Choice
+        notable: true
+        effect:
+          - "Grants Skill: Meditate"
+      - id: i-am-the-blizzard
+        name: I am the Blizzard...
+        notable: true
+        effect:
+          - On Freezing Enemies create Chilled Ground Gain 10% of Damage as
+            Extra Cold Damage
+      - id: i-am-the-thunder
+        name: I am the Thunder...
+        notable: true
+        effect:
+          - 25% chance on Shocking Enemies to created Shocked Ground Gain 10% of
+            Damage as Extra Lightning Damage
+      - id: lead-me-through-grace
+        name: Lead me through Grace...
+        notable: true
+        effect:
+          - Cannot gain Spirit from Equipment +1 to Spirit for every 20 Evasion
+            Rating on Equipped Body Armour +1 to Spirit for every 8 Item Energy
+            Shield on Equipped Body Armour
+      - id: shock-effect
+        name: Shock Effect
+        notable: false
+        effect:
+          - 15% increased Magnitude of Shock you inflict
+      - id: sunder-my-enemies
+        name: Sunder my Enemies...
+        notable: true
+        effect:
+          - Critical Hits ignore non-negative Enemy Monster Elemental Resistances
+      - id: the-soul-springs-eternal
+        name: The Soul Springs Eternal
+        notable: true
+        effect:
+          - Meta Skills gain 35% more Energy Meta Skills have 50% increased
+            Reservation Efficiency
+      - id: triggered-spell-damage
+        name: Triggered Spell Damage
+        notable: false
+        effect:
+          - Triggered Spells deal 16% increased Spell Damage
+  acolyte-of-chayula:
+    name: Acolyte of Chayula
+    class: Monk
+    nodes:
+      - id: archon-of-chayula
+        name: Archon of Chayula
+        notable: true
+        effect:
+          - "Grants Skill: Archon of Chayula"
+      - id: chaos-damage
+        name: Chaos Damage
+        notable: false
+        effect:
+          - 11% increased Chaos Damage
+      - id: chaos-damage
+        name: Chaos Damage
+        notable: false
+        effect:
+          - 11% increased Chaos Damage
+      - id: chaos-resistance
+        name: Chaos Resistance
+        notable: false
+        effect:
+          - +7% to Chaos Resistance
+      - id: chayula-s-gift
+        name: Chayula's Gift
+        notable: true
+        effect:
+          - Chaos Resistance is doubled +10% to Maximum Chaos Resistance
+      - id: choice-of-life
+        name: Choice of Life
+        notable: false
+        effect:
+          - All Flames of Chayula that you manifest are Red Remnants you create
+            have 50% increased effect Remnants can be collected from 50% further
+            away
+      - id: choice-of-mana
+        name: Choice of Mana
+        notable: false
+        effect:
+          - All Flames of Chayula that you manifest are Blue Remnants you create
+            have 50% increased effect Remnants can be collected from 50% further
+            away
+      - id: choice-of-power
+        name: Choice of Power
+        notable: false
+        effect:
+          - All Flames of Chayula that you manifest are Purple Remnants you
+            create have 50% increased effect Remnants can be collected from 50%
+            further away
+      - id: damage-as-chaos
+        name: Damage as Chaos
+        notable: false
+        effect:
+          - Gain 4% of Damage as Extra Chaos Damage
+      - id: darkness
+        name: Darkness
+        notable: false
+        effect:
+          - 10% increased maximum Darkness
+      - id: darkness
+        name: Darkness
+        notable: false
+        effect:
+          - 10% increased maximum Darkness
+      - id: deepening-shadows
+        name: Deepening Shadows
+        notable: true
+        effect:
+          - 1% increased maximum Darkness per 1% Chaos Resistance
+      - id: embrace-the-darkness
+        name: Embrace the Darkness
+        notable: true
+        effect:
+          - +10 to Maximum Darkness per Level Darkness Reservation lasts for 5
+            seconds You have no Spirit Base Maximum Darkness is 100 Damage taken
+            is Reserved from Darkness before being taken from Life or Energy
+            Shield
+      - id: grasp-of-the-void
+        name: Grasp of the Void
+        notable: true
+        effect:
+          - "Grants Skill: Void Illusion"
+      - id: inner-turmoil
+        name: Inner Turmoil
+        notable: true
+        effect:
+          - Gain 1 Volatility on inflicting an Elemental Ailment Take no Damage
+            from Volatility
+      - id: leech
+        name: Leech
+        notable: false
+        effect:
+          - 11% increased amount of Life Leeched 11% increased amount of Mana
+            Leeched
+      - id: sap-of-nightmares
+        name: Sap of Nightmares
+        notable: true
+        effect:
+          - Leech recovers based on Chaos Damage as well as Physical Damage
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: skill-speed
+        name: Skill Speed
+        notable: false
+        effect:
+          - 4% increased Skill Speed
+      - id: unravelling
+        name: Unravelling
+        notable: true
+        effect:
+          - Grants Unravelling
+      - id: volatility
+        name: Volatility
+        notable: false
+        effect:
+          - 10% chance to gain Volatility on Kill
+      - id: waking-dream
+        name: Waking Dream
+        notable: true
+        effect:
+          - "Grants Skill: Into the Breach"

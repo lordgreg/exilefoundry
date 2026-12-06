@@ -9,22 +9,33 @@ npm install
 npm run dev        # http://localhost:5173/
 npm test           # compile presets + builds and run unit + audit tests
 npm run typecheck  # tsc -b
-npm run build      # presets:build + builds:build + tsc -b + vite build
+npm run build      # presets (both games) + builds + official assets + docs + tsc + vite build
 ```
 
 All tests and site builds run offline against committed generated data.
 
+### Official tree artwork
+
+Official passive-tree artwork is not committed. Import the pinned exports into the gitignored cache before using it locally:
+
+```bash
+npm run assets:official:sync   # clone the pinned GGG exports -> .cache/official-assets
+npm run dev                    # serves /__official-assets/ and shows the official artwork
+npm run build                  # bundles the imported files into dist/
+```
+
+`npm run build` runs `assets:official:sync --ensure`, so it imports the pinned exports only when the cache is missing or incomplete. Deployment imports the assets once in `.github/workflows/import-official-assets.yml`, and the build reuses that artifact. A development server without an import still runs with neutral artwork. `npm run assets:official:import -- --help` documents importing an already-cloned export.
+
 ## Data and preset scripts
 
 ```bash
-npm run presets:build        # compile PoE 1 YAML presets -> src/generated/presets.json
+npm run presets:build        # compile PoE 1 YAML presets -> src/generated/poe1/presets.json
 npm run presets:build:poe2   # compile PoE 2 YAML presets
 npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
 REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
-npm run meta:add             # append or edit a league meta snapshot manually
 ```
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
@@ -34,14 +45,14 @@ npm run meta:add             # append or edit a league meta snapshot manually
 Compiling build YAML (`npm run builds:build`) runs offline in Node. Running PoB measurements additionally requires a pinned Path of Building checkout at `.cache/pob/src`, LuaJIT, and `lua-utf8`:
 
 ```bash
-npm run builds:build          # validate src/builds-poe1/*.yaml -> src/generated/builds/
+npm run builds:build          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
 npm run builds:patch-facts    # hash pinned tree and gem data
 npm run builds:verify:pool    # record measurements and validate technical correctness
 npm run builds:check:pool     # confirm published PoB codes load with matching counts
 npm run builds:sign -- --build <id> --section summary --by "name"
 ```
 
-Every pipeline script takes `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/builds/` has only one writer at a time. A pooled run holds the lock once across all child workers.
+Every pipeline script takes `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time. A pooled run holds the lock once across all child workers.
 
 ## Signing guide prose
 

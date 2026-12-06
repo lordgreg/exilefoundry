@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import generatedPresets from '../../generated/presets.json';
+import generatedPresets from '../../generated/poe1/presets.json';
 import generatedBaseTypes from './base-types.json';
 import knownBases from './known-base-types.json';
 import knownClasses from './known-classes.json';

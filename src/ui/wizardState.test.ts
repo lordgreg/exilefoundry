@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BUILDS } from '../compiled-data/builds.ts';
-import { getSnapshot, isValidSelection } from '../compiled-data/index.ts';
 import {
   coerceWizardState,
   DEFAULT_STATE,
+  isRetiredPresetHash,
+  isRetiredPresetState,
   parseWizardHash,
   ruleKey,
   wizardHash,
@@ -11,15 +12,6 @@ import {
 } from './wizardState.ts';
 
 describe('wizard hash', () => {
-  it('maps an interim archetype link onto meta mode', () => {
-    const state = parseWizardHash('#archetype=necro-minions');
-    expect(state.mode).toBe('meta');
-    expect(state.leagueId).toBe('covens');
-    expect(state.familyId).toBe('minion');
-    expect(state.skillId).toBe('summon-skeletons');
-    expect(state.ascendancyId).toBe('necromancer');
-  });
-
   it('parses family mode', () => {
     const state = parseWizardHash('#mode=family&family=bow');
     expect(state.mode).toBe('family');
@@ -33,24 +25,6 @@ describe('wizard hash', () => {
     expect(state.familyId).toBe('melee');
   });
 
-  it('parses every meta field', () => {
-    const state = parseWizardHash(
-      '#mode=meta&league=standard&family=bow&skill=lightning-arrow&ascendancy=deadeye&phase=endgame&strictness=strict&sections=gear,currency',
-    );
-
-    expect(state.mode).toBe('meta');
-    expect(state.leagueId).toBe('standard');
-    expect(state.familyId).toBe('bow');
-    expect(state.skillId).toBe('lightning-arrow');
-    expect(state.ascendancyId).toBe('deadeye');
-    expect(getSnapshot('standard').league.id).toBe('standard');
-    expect(isValidSelection({ ...state, mode: 'meta' })).toBe(true);
-    expect(state.phase).toBe('endgame');
-    expect(state.strictness).toBe('strict');
-    // Sections are always fully enabled; advanced rules control inclusion.
-    expect(Object.values(state.sections).every(Boolean)).toBe(true);
-  });
-
   it('round-trips a verified build selection', () => {
     const state = coerceWizardState({
       mode: 'build',
@@ -58,7 +32,6 @@ describe('wizard hash', () => {
     });
     expect(state.mode).toBe('build');
     expect(state.buildId).toBe('summon-skeletons-necromancer');
-    // The build decides the ascendancy and family, so a bare build link works.
     expect(state.ascendancyId).toBe('necromancer');
     expect(state.familyId).toBe('minion');
     expect(ruleKey(state)).toBe('build:summon-skeletons-necromancer');
@@ -66,36 +39,25 @@ describe('wizard hash', () => {
     const hash = wizardHash(state);
     expect(hash).toContain('mode=build');
     expect(hash).toContain('build=summon-skeletons-necromancer');
-    const parsed = parseWizardHash(`#${hash}`);
-    expect(parsed.mode).toBe('build');
-    expect(parsed.buildId).toBe('summon-skeletons-necromancer');
+    expect(parseWizardHash(`#${hash}`)).toEqual(state);
   });
 
   it('falls back to the first seed for an unknown build id', () => {
     const state = coerceWizardState({ mode: 'build', buildId: 'nope' });
     expect(state.mode).toBe('build');
-    // The catalogue's first entry, not a hardcoded build: adding a seed must not
-    // break the fallback.
     expect(state.buildId).toBe(BUILDS[0]!.id);
   });
 
-  it('trims the imported build name', () => {
-    const state = coerceWizardState({ name: '  My Vortex  ' });
-    expect(state.name).toBe('My Vortex');
-  });
-
   it('parses the filter theme', () => {
-    const state = parseWizardHash(
-      '#mode=family&family=minion&theme=contrast',
-    );
+    const state = parseWizardHash('#mode=family&family=minion&theme=contrast');
     expect(state.theme).toBe('contrast');
   });
 
   it('defaults to rarity and maps the legacy classic id', () => {
     expect(parseWizardHash('#mode=family&family=minion').theme).toBe('rarity');
-    expect(
-      parseWizardHash('#mode=family&family=minion&theme=classic').theme,
-    ).toBe('rarity');
+    expect(parseWizardHash('#mode=family&family=minion&theme=classic').theme).toBe(
+      'rarity',
+    );
   });
 
   it.each([
@@ -108,13 +70,16 @@ describe('wizard hash', () => {
     ['toString', 'toString', 'soft', 'rarity'],
     ['true', '0', 'soft', 'rarity'],
     ['{"toString":null}', '["contrast"]', 'soft', 'rarity'],
-  ])('normalizes URL strictness %s and theme %s', (strictness, theme, expectedStrictness, expectedTheme) => {
-    const params = new URLSearchParams({ mode: 'family', strictness, theme });
-    expect(parseWizardHash(`#${params}`)).toMatchObject({
-      strictness: expectedStrictness,
-      theme: expectedTheme,
-    });
-  });
+  ])(
+    'normalizes URL strictness %s and theme %s',
+    (strictness, theme, expectedStrictness, expectedTheme) => {
+      const params = new URLSearchParams({ mode: 'family', strictness, theme });
+      expect(parseWizardHash(`#${params}`)).toMatchObject({
+        strictness: expectedStrictness,
+        theme: expectedTheme,
+      });
+    },
+  );
 
   it('carries the build name through the hash', () => {
     const state = parseWizardHash(
@@ -136,60 +101,72 @@ describe('wizard hash', () => {
     expect(wizardHash(state)).toContain('scratchStart=show');
   });
 
-  it('infers meta mode from an old skill link', () => {
-    const state = parseWizardHash(
-      '#league=covens&family=bow&skill=lightning-arrow&ascendancy=deadeye',
-    );
-    expect(state.mode).toBe('meta');
-  });
-
-  it('round-trips every mode through the hash', () => {
-    for (const state of [
+  it('round-trips every remaining mode through the hash', () => {
+    for (const input of [
       DEFAULT_STATE,
-      { ...DEFAULT_STATE, mode: 'ascendancy' as const, ascendancyId: 'deadeye', familyId: 'bow' as const },
       {
         ...DEFAULT_STATE,
-        mode: 'meta' as const,
-        familyId: 'bow' as const,
-        skillId: 'lightning-arrow',
+        mode: 'ascendancy' as const,
         ascendancyId: 'deadeye',
+        familyId: 'bow' as const,
+      },
+      {
+        ...DEFAULT_STATE,
+        mode: 'build' as const,
+        buildId: BUILDS[0]!.id,
+        ascendancyId: 'deadeye',
+        familyId: 'bow' as const,
       },
     ]) {
+      const state = coerceWizardState(input);
       expect(parseWizardHash(`#${wizardHash(state)}`)).toEqual(state);
     }
   });
+});
 
-  it('repairs an impossible meta selection', () => {
-    const state = parseWizardHash(
-      '#mode=meta&league=covens&family=bow&skill=nope&ascendancy=necromancer',
-    );
-    expect(state.familyId).toBe('bow');
-    expect(state.skillId).toBe('lightning-arrow');
-    expect(state.ascendancyId).toBe('deadeye');
+describe('retired meta presets', () => {
+  it.each([
+    '#mode=meta&league=covens&family=bow&skill=lightning-arrow&ascendancy=deadeye',
+    '#league=covens&family=bow&skill=lightning-arrow&ascendancy=deadeye',
+    '#archetype=necro-minions',
+    '#skill=lightning-arrow',
+  ])('opens an empty filter instead of substituting a preset: %s', (hash) => {
+    expect(isRetiredPresetHash(hash)).toBe(true);
+    const state = parseWizardHash(hash);
+    expect(state.mode).toBe('start');
+    expect(state).toMatchObject({ name: '', phase: 'leveling' });
   });
 
-  it('allows a skill from another family', () => {
-    const state = parseWizardHash(
-      '#mode=meta&league=covens&family=bow&skill=summon-skeletons&ascendancy=necromancer',
-    );
-    expect(state.familyId).toBe('minion');
-    expect(state.skillId).toBe('summon-skeletons');
-    expect(state.ascendancyId).toBe('necromancer');
+  it.each([
+    '#mode=family&family=bow',
+    '#mode=ascendancy&ascendancy=deadeye',
+    '#mode=build&build=arc-elementalist',
+    '#mode=scratch&scratchStart=show',
+    '#mode=start',
+    '#build=arc-elementalist',
+  ])('leaves supported filters alone: %s', (hash) => {
+    expect(isRetiredPresetHash(hash)).toBe(false);
+    expect(parseWizardHash(hash).mode).not.toBe('meta');
   });
 
-  it.each(['nope', '__proto__', 'constructor', 'toString'])(
-    'falls back on unknown league %s',
-    (leagueId) => {
-      const state = parseWizardHash(
-        `#mode=meta&league=${leagueId}&family=minion&skill=summon-skeletons&ascendancy=necromancer`,
-      );
-      expect(state.leagueId).toBe('covens');
-      expect(state.familyId).toBe('minion');
-      expect(ruleKey(state)).toBe('meta:covens:summon-skeletons:necromancer');
-      expect(isValidSelection({ ...state, mode: 'meta', leagueId })).toBe(false);
-      expect(() => getSnapshot(leagueId)).toThrow(`Unknown league "${leagueId}"`);
-    },
-  );
+  it('coerces a retired meta state to the empty filter', () => {
+    const state = coerceWizardState({
+      mode: 'meta',
+      leagueId: 'covens',
+      familyId: 'bow',
+      skillId: 'toxic-rain',
+      ascendancyId: 'pathfinder',
+      phase: 'endgame',
+      strictness: 'strict',
+    } as unknown as Partial<WizardState>);
+    expect(state).toEqual({ ...DEFAULT_STATE, phase: 'endgame', strictness: 'strict' });
+  });
+
+  it('detects a retired stored state', () => {
+    expect(isRetiredPresetState({ mode: 'meta', skillId: 'toxic-rain' })).toBe(true);
+    expect(isRetiredPresetState({ mode: 'family', familyId: 'bow' })).toBe(false);
+    expect(isRetiredPresetState(null)).toBe(false);
+  });
 });
 
 describe('empty start state', () => {
@@ -227,20 +204,15 @@ describe('empty start state', () => {
 describe('coerceWizardState', () => {
   it('normalizes an imported full build', () => {
     const state = coerceWizardState({
-      mode: 'meta',
-      leagueId: 'covens',
-      familyId: 'bow',
-      skillId: 'toxic-rain',
-      ascendancyId: 'pathfinder',
+      mode: 'build',
+      buildId: 'arc-elementalist',
       phase: 'endgame',
       strictness: 'strict',
       theme: 'contrast',
     });
     expect(state).toMatchObject({
-      mode: 'meta',
-      familyId: 'bow',
-      skillId: 'toxic-rain',
-      ascendancyId: 'pathfinder',
+      mode: 'build',
+      buildId: 'arc-elementalist',
       phase: 'endgame',
       strictness: 'strict',
       theme: 'contrast',
@@ -268,19 +240,26 @@ describe('coerceWizardState', () => {
       phase: value,
       familyId: value,
       ascendancyId: value,
-      leagueId: value,
-      skillId: value,
       buildId: value,
       scratchStart: value,
       sections: value,
     };
     const name = typeof value === 'string' ? value : undefined;
-    for (const mode of ['family', 'ascendancy', 'meta', 'build', 'scratch', value]) {
+    for (const mode of [
+      'family',
+      'ascendancy',
+      'build',
+      'scratch',
+      'meta',
+      value,
+    ]) {
       const raw: unknown = { ...state, mode };
       const coerced = coerceWizardState(raw as Partial<WizardState>);
       const defaults = coerceWizardState({ mode, name } as Partial<WizardState>);
       expect(coerced).toEqual(defaults);
-      expect(ruleKey(parseWizardHash(`#${wizardHash(coerced)}`))).toBe(ruleKey(defaults));
+      expect(ruleKey(parseWizardHash(`#${wizardHash(coerced)}`))).toBe(
+        ruleKey(defaults),
+      );
     }
   });
 });

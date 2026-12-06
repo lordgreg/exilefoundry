@@ -1,4 +1,4 @@
-import data from '../generated/ascendancies-full.json';
+import data from '../generated/poe1/ascendancies-full.json';
 
 export interface FullAscendancyNode {
   id: string;

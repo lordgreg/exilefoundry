@@ -1,4 +1,4 @@
-import data from '../generated/pantheon.json';
+import data from '../generated/poe1/pantheon.json';
 
 export interface PantheonGod {
   name: string;

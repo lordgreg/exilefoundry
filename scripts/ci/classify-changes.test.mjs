@@ -14,7 +14,7 @@ test('documentation-only changes keep core CI only', () => {
 });
 
 test('data-only changes select only the affected suites', () => {
-  assert.deepEqual(classifyChangedFiles(['src/generated/economy.json']), {
+  assert.deepEqual(classifyChangedFiles(['src/generated/poe1/economy.json']), {
     ...none,
     meta: true,
   });
@@ -32,7 +32,7 @@ test('PoE 1 build inputs select the PoE 1 build suite', () => {
 
 
 test('shared build pipeline changes select both build suites', () => {
-  const result = classifyChangedFiles(['scripts/builds/dispatch.mjs']);
+  const result = classifyChangedFiles(['scripts/builds-poe1/dispatch.mjs']);
   assert.equal(result.builds, true);
 });
 

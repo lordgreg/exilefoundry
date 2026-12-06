@@ -21,13 +21,6 @@ describe('filter naming', () => {
     expect(
       autoBuildName({ mode: 'ascendancy', ascendancyId: 'necromancer' }),
     ).toBe('necromancer');
-    expect(
-      autoBuildName({
-        mode: 'meta',
-        skillId: 'lightning-arrow',
-        ascendancyId: 'deadeye',
-      }),
-    ).toBe('lightning-arrow-deadeye');
     expect(autoBuildName({ mode: 'scratch' })).toBe('custom');
   });
 
@@ -48,7 +41,7 @@ describe('filter naming', () => {
 
     expect(
       buildFileName({
-        selection: { mode: 'meta', skillId: 'lightning-arrow', ascendancyId: 'deadeye' },
+        selection: { mode: 'build', buildId: 'lightning-arrow-deadeye' },
         phase: 'endgame',
         strictness: 'uber',
         name: 'My LA',

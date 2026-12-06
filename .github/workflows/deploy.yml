@@ -19,7 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  assets:
+    uses: ./.github/workflows/import-official-assets.yml
+
   build:
+    needs: assets
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,6 +33,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: official-assets
+          path: .cache/official-assets
       - run: npm test
       - run: npm run build
         env:

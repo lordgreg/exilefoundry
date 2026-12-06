@@ -1,4 +1,4 @@
-import data from '../generated/feedback.json';
+import data from '../generated/poe1/feedback.json';
 import type { BuildFeedback, FeedbackData } from '../core/feedback.ts';
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import ascendancies from '../../generated/ascendancies-full.json';
+import ascendancies from '../../generated/poe1/ascendancies-full.json';
 import poe1AscendancyNodeIds from './poe1-ascendancy-node-ids.json';
 import {
   applyPoe2ExportGeometry,

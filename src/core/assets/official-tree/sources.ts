@@ -1,11 +1,12 @@
 /**
- * Pinned official GGG tree exports permitted for local personal, noncommercial
- * development under issue #265.
+ * Pinned official GGG tree exports approved by the owner for public fan-content
+ * display under issue #265.
  *
  * Every entry binds a game, export kind, patch, immutable tag, commit and the
- * exact hashes of the export's root data files. Nothing here grants public
- * hosting, public display, redistribution or commercial use. See
- * docs/ASSET-LICENSING.md before changing a pin or widening a use.
+ * exact hashes of the export's root data files. The import cache is gitignored;
+ * the deploy build bundles the manifest-verified files into the site. Commercial
+ * use and asset conversion remain prohibited. See docs/licensing.md before
+ * changing a pin or widening a use.
  */
 
 export type OfficialTreeGame = 'poe1' | 'poe2';

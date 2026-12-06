@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { compileSeedFields } from '../../../scripts/builds/seed-fields.mjs';
+import { compileSeedFields } from '../../../scripts/builds-poe1/seed-fields.mjs';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { measuredCheckpointsFor } from '../../../scripts/builds/pipeline.mjs';
+import { measuredCheckpointsFor } from '../../../scripts/builds-poe1/pipeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
-const buildsDir = resolve(root, 'src/generated/builds');
+const buildsDir = resolve(root, 'src/generated/poe1/builds');
 
 describe('seed-derived fields', () => {
   it('derive exactly what the compiler published for every seed', () => {

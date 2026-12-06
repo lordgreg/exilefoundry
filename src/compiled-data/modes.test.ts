@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateArchetype } from '../core/archetypes/validate.ts';
+import { baseTypes } from '../core/data/base-types.ts';
 import { resolveSlotBases } from '../core/data/resolve.ts';
 import knownBaseTypes from '../core/data/known-base-types.json';
 import { generateFilter } from '../core/filter/generate.ts';
@@ -9,10 +10,7 @@ import { ASCENDANCIES } from './ascendancies.ts';
 import { FAMILIES, getFamily } from './families.ts';
 import {
   coerceSelection,
-  CURRENT_LEAGUE_ID,
-  getSnapshot,
   isValidSelection,
-  LEAGUE_INDEX,
   PRESET_VERSION,
 } from './index.ts';
 import { resolveSelection } from './resolve.ts';
@@ -21,6 +19,7 @@ const PHASES: Phase[] = ['leveling', 'endgame'];
 const STRICTNESS: Strictness[] = ['soft', 'strict', 'uber'];
 const knownNames = new Set(knownBaseTypes.names);
 const FAMILY_IDS = new Set(FAMILIES.map((family) => family.id));
+const ALL_TAGS = new Set(baseTypes.flatMap((base) => base.tags));
 
 describe('generated presets', () => {
   it('lists five families and nineteen ascendancies', () => {
@@ -29,23 +28,32 @@ describe('generated presets', () => {
     expect(PRESET_VERSION).toMatch(/^[0-9a-f]{12}$/);
   });
 
+  it('gives every ascendancy tags that exist in the base item data', () => {
+    for (const ascendancy of ASCENDANCIES) {
+      for (const tag of [
+        ...ascendancy.defenceTags,
+        ...ascendancy.shieldTags,
+        ascendancy.jewelTag,
+      ]) {
+        expect(ALL_TAGS.has(tag), `${ascendancy.id}: ${tag}`).toBe(true);
+      }
+    }
+  });
+
+  it('has unique ascendancy ids and valid classes', () => {
+    const ids = ASCENDANCIES.map((ascendancy) => ascendancy.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const ascendancy of ASCENDANCIES) {
+      expect(ascendancy.attributes.length, ascendancy.id).toBeGreaterThan(0);
+    }
+  });
+
   it('gives every ascendancy a valid default family', () => {
     for (const ascendancy of ASCENDANCIES) {
       expect(FAMILY_IDS.has(ascendancy.defaultFamily), ascendancy.id).toBe(true);
     }
   });
 
-  it('has at least four skills per family in every league', () => {
-    for (const league of LEAGUE_INDEX.leagues) {
-      const snapshot = getSnapshot(league.id);
-      for (const family of FAMILIES) {
-        expect(
-          snapshot.skills.filter((skill) => skill.family === family.id).length,
-          `${league.id}/${family.id}`,
-        ).toBeGreaterThanOrEqual(4);
-      }
-    }
-  });
 });
 
 describe('family mode', () => {
@@ -169,9 +177,5 @@ describe('mode coercion', () => {
     expect(repaired.mode).toBe('ascendancy');
     expect(repaired.ascendancyId).toBe('necromancer');
     expect(repaired.familyId).toBe('minion');
-  });
-
-  it('validates the current league name for display', () => {
-    expect(getSnapshot(CURRENT_LEAGUE_ID).league.name).toBe('Covens');
   });
 });

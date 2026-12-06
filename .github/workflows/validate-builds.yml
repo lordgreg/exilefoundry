@@ -11,7 +11,7 @@ on:
   # nightly schedule re-proves the committed reports on the default branch.
   workflow_call:
   schedule:
-    # Nightly. The run must leave src/generated/builds untouched; if a
+    # Nightly. The run must leave src/generated/poe1/builds untouched; if a
     # number moves, the drift step fails and a human re-verifies and commits.
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -63,10 +63,10 @@ jobs:
               https://github.com/PathOfBuildingCommunity/PathOfBuilding.git .cache/pob
           fi
           # Three Luau lines make stock LuaJIT refuse to boot at this tag.
-          if git -C .cache/pob apply --reverse --check "$GITHUB_WORKSPACE/scripts/builds/pob/luajit-compat.patch" 2>/dev/null; then
+          if git -C .cache/pob apply --reverse --check "$GITHUB_WORKSPACE/scripts/builds-poe1/pob/luajit-compat.patch" 2>/dev/null; then
             echo "compat patch already applied"
           else
-            git -C .cache/pob apply "$GITHUB_WORKSPACE/scripts/builds/pob/luajit-compat.patch"
+            git -C .cache/pob apply "$GITHUB_WORKSPACE/scripts/builds-poe1/pob/luajit-compat.patch"
           fi
       - run: npm ci
       - name: Compile seeds, verify measurements, prove the codes load
@@ -89,6 +89,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: generated-builds
-          path: src/generated/builds
+          path: src/generated/poe1/builds
           if-no-files-found: warn
           retention-days: 7

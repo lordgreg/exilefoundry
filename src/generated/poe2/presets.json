@@ -3,10 +3,39 @@
   "game": "poe2",
   "families": [
     {
-      "id": "spear-shield",
+      "id": "mace-shield",
+      "name": "Mace & Shield",
+      "summary": "Prioritizes one- and two-handed maces with shields.",
       "kind": "gear-focus",
+      "gearFocus": {
+        "weaponClasses": [
+          "One Hand Maces",
+          "Two Hand Maces"
+        ],
+        "offhandClasses": [
+          "Shields"
+        ]
+      }
+    },
+    {
+      "id": "bow-quiver",
+      "name": "Bow & Quiver",
+      "summary": "Prioritizes bows with quivers.",
+      "kind": "gear-focus",
+      "gearFocus": {
+        "weaponClasses": [
+          "Bows"
+        ],
+        "offhandClasses": [
+          "Quivers"
+        ]
+      }
+    },
+    {
+      "id": "spear-shield",
       "name": "Spear & Shield",
-      "summary": "Prioritizes Spears with Bucklers or Shields.",
+      "summary": "Prioritizes spears with bucklers or shields.",
+      "kind": "gear-focus",
       "gearFocus": {
         "weaponClasses": [
           "Spears"
@@ -18,21 +47,10 @@
       }
     },
     {
-      "id": "crossbow",
-      "kind": "gear-focus",
-      "name": "Crossbow",
-      "summary": "Prioritizes Crossbows.",
-      "gearFocus": {
-        "weaponClasses": [
-          "Crossbows"
-        ]
-      }
-    },
-    {
       "id": "wand-focus",
-      "kind": "gear-focus",
       "name": "Wand & Focus",
-      "summary": "Prioritizes Wands with Foci.",
+      "summary": "Prioritizes wands with foci.",
+      "kind": "gear-focus",
       "gearFocus": {
         "weaponClasses": [
           "Wands"
@@ -41,44 +59,202 @@
           "Foci"
         ]
       }
+    },
+    {
+      "id": "staff",
+      "name": "Staff",
+      "summary": "Prioritizes staves.",
+      "kind": "gear-focus",
+      "gearFocus": {
+        "weaponClasses": [
+          "Staves"
+        ]
+      }
+    },
+    {
+      "id": "crossbow",
+      "name": "Crossbow",
+      "summary": "Prioritizes crossbows.",
+      "kind": "gear-focus",
+      "gearFocus": {
+        "weaponClasses": [
+          "Crossbows"
+        ]
+      }
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Quarterstaff",
+      "summary": "Prioritizes quarterstaves.",
+      "kind": "gear-focus",
+      "gearFocus": {
+        "weaponClasses": [
+          "Quarterstaves"
+        ]
+      }
     }
   ],
   "ascendancies": [
     {
-      "id": "amazon",
+      "id": "titan",
+      "name": "Titan",
       "kind": "ascendancy",
-      "name": "Amazon",
-      "characterClass": "Huntress",
-      "defaultFamily": "spear-shield",
-      "availabilityEvidence": {
-        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
-        "sourceKind": "community-reference",
-        "targetClient": "unverified"
-      }
+      "characterClass": "Warrior",
+      "defaultFamily": "mace-shield"
     },
     {
-      "id": "witchhunter",
+      "id": "warbringer",
+      "name": "Warbringer",
       "kind": "ascendancy",
-      "name": "Witchhunter",
-      "characterClass": "Mercenary",
-      "defaultFamily": "crossbow",
-      "availabilityEvidence": {
-        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
-        "sourceKind": "community-reference",
-        "targetClient": "unverified"
-      }
+      "characterClass": "Warrior",
+      "defaultFamily": "mace-shield"
+    },
+    {
+      "id": "smith-of-kitava",
+      "name": "Smith of Kitava",
+      "kind": "ascendancy",
+      "characterClass": "Warrior",
+      "defaultFamily": "mace-shield"
+    },
+    {
+      "id": "deadeye",
+      "name": "Deadeye",
+      "kind": "ascendancy",
+      "characterClass": "Ranger",
+      "defaultFamily": "bow-quiver"
+    },
+    {
+      "id": "pathfinder",
+      "name": "Pathfinder",
+      "kind": "ascendancy",
+      "characterClass": "Ranger",
+      "defaultFamily": "bow-quiver"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "kind": "ascendancy",
+      "characterClass": "Huntress",
+      "defaultFamily": "spear-shield"
+    },
+    {
+      "id": "spirit-walker",
+      "name": "Spirit Walker",
+      "kind": "ascendancy",
+      "characterClass": "Huntress",
+      "defaultFamily": "spear-shield"
+    },
+    {
+      "id": "ritualist",
+      "name": "Ritualist",
+      "kind": "ascendancy",
+      "characterClass": "Huntress",
+      "defaultFamily": "spear-shield"
+    },
+    {
+      "id": "infernalist",
+      "name": "Infernalist",
+      "kind": "ascendancy",
+      "characterClass": "Witch",
+      "defaultFamily": "wand-focus"
+    },
+    {
+      "id": "blood-mage",
+      "name": "Blood Mage",
+      "kind": "ascendancy",
+      "characterClass": "Witch",
+      "defaultFamily": "wand-focus"
+    },
+    {
+      "id": "lich",
+      "name": "Lich",
+      "kind": "ascendancy",
+      "characterClass": "Witch",
+      "defaultFamily": "wand-focus"
+    },
+    {
+      "id": "abyssal-lich",
+      "name": "Abyssal Lich",
+      "kind": "ascendancy",
+      "characterClass": "Witch",
+      "defaultFamily": "wand-focus"
     },
     {
       "id": "stormweaver",
-      "kind": "ascendancy",
       "name": "Stormweaver",
+      "kind": "ascendancy",
       "characterClass": "Sorceress",
-      "defaultFamily": "wand-focus",
-      "availabilityEvidence": {
-        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
-        "sourceKind": "community-reference",
-        "targetClient": "unverified"
-      }
+      "defaultFamily": "staff"
+    },
+    {
+      "id": "chronomancer",
+      "name": "Chronomancer",
+      "kind": "ascendancy",
+      "characterClass": "Sorceress",
+      "defaultFamily": "staff"
+    },
+    {
+      "id": "disciple-of-varashta",
+      "name": "Disciple of Varashta",
+      "kind": "ascendancy",
+      "characterClass": "Sorceress",
+      "defaultFamily": "staff"
+    },
+    {
+      "id": "tactician",
+      "name": "Tactician",
+      "kind": "ascendancy",
+      "characterClass": "Mercenary",
+      "defaultFamily": "crossbow"
+    },
+    {
+      "id": "witchhunter",
+      "name": "Witchhunter",
+      "kind": "ascendancy",
+      "characterClass": "Mercenary",
+      "defaultFamily": "crossbow"
+    },
+    {
+      "id": "gemling-legionnaire",
+      "name": "Gemling Legionnaire",
+      "kind": "ascendancy",
+      "characterClass": "Mercenary",
+      "defaultFamily": "crossbow"
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "kind": "ascendancy",
+      "characterClass": "Druid",
+      "defaultFamily": "staff"
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "kind": "ascendancy",
+      "characterClass": "Druid",
+      "defaultFamily": "staff"
+    },
+    {
+      "id": "martial-artist",
+      "name": "Martial Artist",
+      "kind": "ascendancy",
+      "characterClass": "Monk",
+      "defaultFamily": "quarterstaff"
+    },
+    {
+      "id": "invoker",
+      "name": "Invoker",
+      "kind": "ascendancy",
+      "characterClass": "Monk",
+      "defaultFamily": "quarterstaff"
+    },
+    {
+      "id": "acolyte-of-chayula",
+      "name": "Acolyte of Chayula",
+      "kind": "ascendancy",
+      "characterClass": "Monk",
+      "defaultFamily": "quarterstaff"
     }
   ],
   "fromScratch": {
@@ -201,5 +377,5 @@
     "strict": "emphasize-selected-focus",
     "uber": "strongly-emphasize-selected-focus"
   },
-  "version": "4341daa67cb4"
+  "version": "2e63353fb8d9"
 }

@@ -142,7 +142,6 @@ interface Poe2Atlas {
   meta: { image: string; size: { w: number; h: number } };
 }
 
-const OFFICIAL_ASSETS_ENABLED = import.meta.env.EXILEFOUNDRY_OFFICIAL_ASSETS === '1';
 const BASE = '/__official-assets';
 const LOADS = new Map<GameSource, Promise<TreeArtMap>>();
 let poe1ExportPromise: Promise<Poe1Export> | null = null;
@@ -394,9 +393,9 @@ function loadPoe2Export(): Promise<Poe2Export> {
   return poe2ExportPromise;
 }
 
-/** Returns the pinned export only when the build-time asset gate is on. */
-export function loadLocalPoe2PassiveExport(): Promise<Poe2Export> | undefined {
-  return OFFICIAL_ASSETS_ENABLED ? loadPoe2Export() : undefined;
+/** Returns the pinned export; callers treat a failed load as no artwork. */
+export function loadLocalPoe2PassiveExport(): Promise<Poe2Export> {
+  return loadPoe2Export();
 }
 
 export function buildPoe2AscendancyTopology(
@@ -589,13 +588,12 @@ function loadTreeArt(source: GameSource): Promise<TreeArtMap> {
 }
 
 /**
- * Loads official sprite metadata only when the explicit build-time asset gate
- * is enabled. Ordinary development and production builds retain neutral art.
+ * Loads official sprite metadata. A checkout without imported exports keeps its
+ * neutral artwork because the request fails into an empty map.
  */
 export function useOfficialTreeArtwork(source: GameSource) {
   const [frames, setFrames] = useState<TreeArtMap>(() => new Map());
   useEffect(() => {
-    if (!OFFICIAL_ASSETS_ENABLED) return;
     let active = true;
     void loadTreeArt(source).then((result) => {
       if (active) setFrames(result);
@@ -604,7 +602,6 @@ export function useOfficialTreeArtwork(source: GameSource) {
   }, [source]);
 
   return useMemo(() => {
-    if (!OFFICIAL_ASSETS_ENABLED) return undefined;
     return (nodeId: number | string, allocated: boolean) => {
       const node = frames.get(String(nodeId));
       return allocated ? node?.active ?? node?.inactive : node?.inactive ?? node?.active;
@@ -615,7 +612,6 @@ export function useOfficialTreeArtwork(source: GameSource) {
 export function useOfficialPoe1TreeBackgrounds() {
   const [backgrounds, setBackgrounds] = useState<readonly OfficialPoe1TreeBackground[]>([]);
   useEffect(() => {
-    if (!OFFICIAL_ASSETS_ENABLED) return;
     let active = true;
     void loadPoe1Export().then((data) => {
       if (active) setBackgrounds(buildPoe1TreeBackgrounds(data));
@@ -624,13 +620,12 @@ export function useOfficialPoe1TreeBackgrounds() {
     });
     return () => { active = false; };
   }, []);
-  return OFFICIAL_ASSETS_ENABLED ? backgrounds : [];
+  return backgrounds;
 }
 
 export function useOfficialPoe1AscendancyTopology(ascendancyName: string) {
   const [topology, setTopology] = useState<OfficialPoe1AscendancyTopology>();
   useEffect(() => {
-    if (!OFFICIAL_ASSETS_ENABLED) return;
     let active = true;
     setTopology(undefined);
     void loadPoe1Export().then((data) => {
@@ -640,14 +635,13 @@ export function useOfficialPoe1AscendancyTopology(ascendancyName: string) {
     });
     return () => { active = false; };
   }, [ascendancyName]);
-  return OFFICIAL_ASSETS_ENABLED ? topology : undefined;
+  return topology;
 }
 
 /** Official class portrait from the pinned PoE 1 export when explicitly enabled. */
 export function useOfficialAscendancyPortrait(ascendancyName: string) {
   const [frame, setFrame] = useState<TreeSpriteFrame>();
   useEffect(() => {
-    if (!OFFICIAL_ASSETS_ENABLED) return;
     let active = true;
     void loadPoe1Export().then((data) => {
       const result = buildPoe1AscendancyPortrait(data, ascendancyName);
@@ -657,5 +651,5 @@ export function useOfficialAscendancyPortrait(ascendancyName: string) {
     });
     return () => { active = false; };
   }, [ascendancyName]);
-  return OFFICIAL_ASSETS_ENABLED ? frame : undefined;
+  return frame;
 }

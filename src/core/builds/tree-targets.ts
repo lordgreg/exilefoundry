@@ -1,6 +1,6 @@
 import type { BaseType } from '../data/base-types.ts';
 
-/** The tree facts the planner needs, copied from `src/generated/tree-geometry.json`. */
+/** The tree facts the planner needs, copied from `src/generated/poe1/tree-geometry.json`. */
 export interface PlanTreeNode {
   id: number;
   notable: boolean;

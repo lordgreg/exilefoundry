@@ -7,7 +7,8 @@
     "schemaVersion",
     "game",
     "league",
-    "patch"
+    "patch",
+    "source"
   ],
   "properties": {
     "schemaVersion": {
@@ -27,6 +28,41 @@
     "startsAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "fetchedAt",
+        "parserVersion",
+        "sha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "poe2wiki-page",
+            "manual"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "parserVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     }
   }
 }

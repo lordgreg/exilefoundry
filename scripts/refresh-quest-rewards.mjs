@@ -65,7 +65,7 @@ async function fetchJson(url) {
 async function poe1() {
   const [questRows, vendorRows] = await Promise.all(POE1_TABLES.map(fetchJson));
   const gemLevels = JSON.parse(
-    await readFile(resolve(ROOT, 'src/generated/gem-levels.json'), 'utf8'),
+    await readFile(resolve(ROOT, 'src/generated/poe1/gem-levels.json'), 'utf8'),
   ).gems;
   const gemNames = new Set(Object.keys(gemLevels));
   const kindOf = (item) =>

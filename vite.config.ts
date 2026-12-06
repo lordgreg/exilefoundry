@@ -7,7 +7,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
-import { officialAssetsDevEnabled } from './src/core/assets/official-tree/cache.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -17,10 +16,7 @@ const pkg = JSON.parse(
 
 const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
-const officialAssetsPlugin = officialAssetsDevPlugin({
-  enabled: officialAssetsDevEnabled(process.env),
-  projectRoot: root,
-});
+const officialAssetsPlugin = officialAssetsDevPlugin();
 
 const PAGE_FILES = {
   main: 'index.html',
@@ -129,15 +125,12 @@ export default defineConfig({
     tailwindcss(),
     docsIndexPlugin(),
     deployEnvironmentPlugin(deployEnv),
-    ...(officialAssetsPlugin ? [officialAssetsPlugin] : []),
+    officialAssetsPlugin,
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
-    __COMMIT_SHA__: JSON.stringify(commitSha),
-    'import.meta.env.EXILEFOUNDRY_OFFICIAL_ASSETS': JSON.stringify(
-      process.env.EXILEFOUNDRY_OFFICIAL_ASSETS ?? '',
-    ),
+    __COMMIT_SHA__: JSON.stringify(commitSha)
   },
   envPrefix: ['VITE_'],
   build: {

@@ -32,11 +32,6 @@ export function buildHashParams(input: BuildHashInput): string {
     params.set('ascendancy', selection.ascendancyId ?? 'necromancer');
   } else if (selection.mode === 'build') {
     params.set('build', selection.buildId ?? '');
-  } else {
-    params.set('league', selection.leagueId ?? '');
-    params.set('family', selection.familyId ?? '');
-    params.set('skill', selection.skillId ?? '');
-    params.set('ascendancy', selection.ascendancyId ?? '');
   }
 
   if (selection.mode !== 'scratch') {

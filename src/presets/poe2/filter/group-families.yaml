@@ -1,23 +1,66 @@
+# Authored gear-focus archetypes. Every ascendancy below maps to one of these
+# families; the filter compiler validates the item classes against the PoE 2
+# registry.
 schemaVersion: 1
 game: poe2
 families:
+  - id: mace-shield
+    name: Mace & Shield
+    summary: Prioritizes one- and two-handed maces with shields.
+    attributes: [str]
+    jewelTag: strjewel
+    weapon:
+      itemClasses: [One Hand Maces, Two Hand Maces]
+    offhand:
+      itemClasses: [Shields]
+  - id: bow-quiver
+    name: Bow & Quiver
+    summary: Prioritizes bows with quivers.
+    attributes: [dex]
+    jewelTag: dexjewel
+    weapon:
+      itemClasses: [Bows]
+    offhand:
+      itemClasses: [Quivers]
   - id: spear-shield
-    kind: gear-focus
     name: Spear & Shield
-    summary: Prioritizes Spears with Bucklers or Shields.
-    gearFocus:
-      weaponClasses: [Spears]
-      offhandClasses: [Bucklers, Shields]
-  - id: crossbow
-    kind: gear-focus
-    name: Crossbow
-    summary: Prioritizes Crossbows.
-    gearFocus:
-      weaponClasses: [Crossbows]
+    summary: Prioritizes spears with bucklers or shields.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    weapon:
+      itemClasses: [Spears]
+    offhand:
+      itemClasses: [Bucklers, Shields]
   - id: wand-focus
-    kind: gear-focus
     name: Wand & Focus
-    summary: Prioritizes Wands with Foci.
-    gearFocus:
-      weaponClasses: [Wands]
-      offhandClasses: [Foci]
+    summary: Prioritizes wands with foci.
+    attributes: [int]
+    jewelTag: intjewel
+    weapon:
+      itemClasses: [Wands]
+    offhand:
+      itemClasses: [Foci]
+  - id: staff
+    name: Staff
+    summary: Prioritizes staves.
+    attributes: [int]
+    jewelTag: intjewel
+    weapon:
+      itemClasses: [Staves]
+    offhand: null
+  - id: crossbow
+    name: Crossbow
+    summary: Prioritizes crossbows.
+    attributes: [str, dex]
+    jewelTag: strjewel
+    weapon:
+      itemClasses: [Crossbows]
+    offhand: null
+  - id: quarterstaff
+    name: Quarterstaff
+    summary: Prioritizes quarterstaves.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    weapon:
+      itemClasses: [Quarterstaves]
+    offhand: null

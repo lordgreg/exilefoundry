@@ -1,10 +1,8 @@
-import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import {
   OFFICIAL_ASSETS_URL_PREFIX,
-  OFFICIAL_ASSETS_DIR_ENV,
   officialAssetsCacheRoot,
   officialAssetsManifestPath,
   parseOfficialAssetRequestPath,
@@ -18,10 +16,8 @@ import {
 import { serveOfficialAssetRequest } from './serve.ts';
 
 export interface OfficialAssetsDevPluginOptions {
-  readonly enabled: boolean;
-  /** Test seam; defaults to EXILEFOUNDRY_OFFICIAL_ASSETS_DIR or the local cache. */
+  /** Test seam; defaults to the repository `.cache/official-assets` directory. */
   readonly cacheRoot?: string;
-  readonly projectRoot?: string;
   /** Test seam for synthetic hosted-build fixtures. */
   readonly sources?: readonly OfficialTreeSource[];
 }
@@ -31,9 +27,14 @@ interface BundledOfficialAsset {
   readonly body: Buffer;
 }
 
+interface WarnLogger {
+  warn(message: string): void;
+}
+
 async function prepareBundledAssets(
   cacheRoot: string,
   sources: readonly OfficialTreeSource[],
+  logger: WarnLogger,
 ): Promise<BundledOfficialAsset[]> {
   const bundled: BundledOfficialAsset[] = [];
   for (const source of sources) {
@@ -43,10 +44,11 @@ async function prepareBundledAssets(
         await readFile(officialAssetsManifestPath(cacheRoot, source.id), 'utf8'),
         source,
       );
-    } catch (error) {
-      throw new Error(
-        `Cannot bundle official assets for ${source.id}: ${error instanceof Error ? error.message : String(error)}`,
+    } catch {
+      logger.warn(
+        `official asset ${source.id} is not imported; run \`npm run assets:official:sync\` to deploy it`,
       );
+      continue;
     }
     for (const file of manifest.files) {
       const result = await serveOfficialAssetRequest({
@@ -142,18 +144,17 @@ async function middleware(
 }
 
 /**
- * Serve local imports in Vite development, or explicitly bundle a validated
- * import into a static deployment build. Both paths use the same pinned
- * manifests and manifest-listed byte verification.
+ * Serve imported official exports in Vite development and bundle them into the
+ * deployed build. Both paths use the same pinned manifests and manifest-listed
+ * byte verification.
  *
- * The exact opt-in is required in both modes. Normal builds retain neutral
- * fallbacks and never read the external cache.
- * - Only manifest-listed regular files under the external cache are served.
+ * A checkout without an import still builds: sources with no installed manifest
+ * are skipped and the UI keeps its neutral artwork. Only manifest-listed regular
+ * files under the cache are ever served or emitted.
  */
 export function officialAssetsDevPlugin(
-  options: OfficialAssetsDevPluginOptions,
-): Plugin | null {
-  if (!options.enabled) return null;
+  options: OfficialAssetsDevPluginOptions = {},
+): Plugin {
   const configuredCacheRoot = options.cacheRoot;
   const sources = options.sources ?? officialTreeSources;
   let bundledAssets: BundledOfficialAsset[] = [];
@@ -166,7 +167,7 @@ export function officialAssetsDevPlugin(
     },
     configureServer(server: ViteDevServer) {
       if (server.config.command !== 'serve') return;
-      const cacheRoot = configuredCacheRoot ?? officialAssetsCacheRoot(process.env);
+      const cacheRoot = configuredCacheRoot ?? officialAssetsCacheRoot();
       server.middlewares.use((req, res, next) => {
         void middleware(cacheRoot, req, res, next).catch((error: unknown) => {
           server.config.logger.error(
@@ -179,34 +180,8 @@ export function officialAssetsDevPlugin(
     },
     async buildStart() {
       if (!staticBuild) return;
-      const externalRoot = process.env[OFFICIAL_ASSETS_DIR_ENV]?.trim();
-      if (!configuredCacheRoot && !externalRoot) {
-        throw new Error(
-          `Static official-asset builds require an explicit ${OFFICIAL_ASSETS_DIR_ENV}; the local OpenCode cache is never a build input`,
-        );
-      }
-      const localOnlySources = sources.filter((source) =>
-        officialTreeSources.some((officialSource) =>
-          officialSource.id === source.id
-          && officialSource.commit === source.commit,
-        ),
-      );
-      if (localOnlySources.length > 0) {
-        throw new Error(
-          `Cannot bundle local-only official assets for static hosting: ${localOnlySources.map((source) => source.id).join(', ')}`,
-        );
-      }
-      const cacheRoot = configuredCacheRoot ?? officialAssetsCacheRoot(process.env);
-      const projectRoot = resolve(options.projectRoot ?? process.cwd());
-      const resolvedCacheRoot = resolve(cacheRoot);
-      const relativeRoot = relative(projectRoot, resolvedCacheRoot);
-      if (
-        relativeRoot === ''
-        || (!relativeRoot.startsWith(`..${sep}`) && relativeRoot !== '..' && !isAbsolute(relativeRoot))
-      ) {
-        throw new Error('Static official-asset input must be outside the repository');
-      }
-      bundledAssets = await prepareBundledAssets(cacheRoot, sources);
+      const cacheRoot = configuredCacheRoot ?? officialAssetsCacheRoot();
+      bundledAssets = await prepareBundledAssets(cacheRoot, sources, this);
     },
     generateBundle() {
       for (const asset of bundledAssets) {

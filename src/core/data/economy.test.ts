@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { ECONOMY, ECONOMY_TIERS } from './economy.ts';
-import raw from '../../generated/economy.json';
+import raw from '../../generated/poe1/economy.json';
 
 const overrides = parse(
   readFileSync(

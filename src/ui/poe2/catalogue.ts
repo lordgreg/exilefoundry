@@ -318,7 +318,7 @@ export function toPoe2Catalogue(value: unknown): Poe2CatalogueValidation {
     const ascendancy = readCompiledEntity(
       entry,
       ['id', 'name', 'characterClass'],
-      ['kind', 'defaultFamily', 'availabilityEvidence'],
+      ['kind', 'defaultFamily'],
       errors,
     );
     if (ascendancy) {

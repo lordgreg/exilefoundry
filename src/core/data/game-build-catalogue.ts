@@ -1,5 +1,5 @@
-import index from '../../generated/builds/index.json';
-import patchFacts from '../../generated/patch-facts.json';
+import index from '../../generated/poe1/builds/index.json';
+import patchFacts from '../../generated/poe1/patch-facts.json';
 import type { BuildIndexEntry } from '../builds/types.ts';
 import type { GameId } from '../games/types.ts';
 

@@ -71,6 +71,20 @@ test('rejects duplicate records and malformed evidence', () => {
   }), /Base "Gold" is both included and removed/);
 });
 
+test('accepts wiki-derived supplements without claiming a client load', () => {
+  const result = buildRegistry({
+    review: {
+      ...review,
+      classes: [...review.classes, {
+        sourceId: null, name: 'Bows', probe: 'wiki-class-bows',
+        clientLoad: 'not-tested', clientMatch: 'not-tested',
+      }],
+    },
+    baseItems, itemClasses,
+  });
+  assert.deepEqual(result.classes, ['Bows', 'Waystones']);
+});
+
 test('allows explicit source-less supplements without inventing their source rows', () => {
   const result = buildRegistry({
     review: {

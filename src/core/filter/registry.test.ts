@@ -1,9 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getAscendanciesForSkill,
-  getSnapshot,
-  LEAGUE_IDS,
-} from '../../compiled-data/index.ts';
 import knownBaseTypes from '../data/known-base-types.json';
 import knownClasses from '../data/known-classes.json';
 import {
@@ -44,26 +39,6 @@ describe('all-selections helper', () => {
     expect(
       selections.some(({ selection }) => selection.mode === 'ascendancy'),
     ).toBe(true);
-  });
-
-  it('covers every skill paired with every ascendancy it allows', () => {
-    const pairs = new Set(
-      selections
-        .filter(({ selection }) => selection.mode === 'meta')
-        .map(
-          ({ selection }) =>
-            `${selection.leagueId}:${selection.skillId}:${selection.ascendancyId}`,
-        ),
-    );
-
-    for (const leagueId of LEAGUE_IDS) {
-      for (const skill of getSnapshot(leagueId).skills) {
-        for (const ascendancy of getAscendanciesForSkill(skill)) {
-          const key = `${leagueId}:${skill.id}:${ascendancy.id}`;
-          expect(pairs.has(key), key).toBe(true);
-        }
-      }
-    }
   });
 
   it('covers both scratch starts', () => {

@@ -10,9 +10,10 @@ export interface Poe2Registry {
 }
 
 /**
- * Returns the reviewed PoE 2 filter registry (classes and base types)
- * that have been validated against the target client.
- * This is the authoritative source for selectable names in My Rules.
+ * Returns the reviewed PoE 2 filter registry (classes and base types).
+ * `matched` narrows that list to names with a positive target-client match;
+ * wiki-derived entries are load-unverified and labelled as such by the
+ * candidate compiler.
  */
 export function getPoe2Registry(): Poe2Registry {
   return {

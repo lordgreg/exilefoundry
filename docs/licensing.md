@@ -25,7 +25,7 @@ These upstream projects and data exports remain subject to their own respective 
 
 ## Brand assets and Grinding Gear Games content
 
-- **No GGG assets** — ExileFoundry does not ship Grinding Gear Games artwork or raw game-client asset bundles.
+- **Official tree exports, approved for fan-content display** — the passive-tree and Atlas exports pinned in `src/core/assets/official-tree/sources.ts` are imported from Grinding Gear Games' public export repositories by `.github/workflows/import-official-assets.yml`. The imported bytes stay in the gitignored `.cache/official-assets` directory and are bundled into the deployed site by the build. Commercial use and asset conversion remain prohibited; every manifest records the approved scope and byte hashes. The repository itself never commits the artwork.
 - **Original brand artwork** — the ExileFoundry icon and Open Graph assets in `public/brand/` are owner-supplied original artwork created specifically for this project (see Brand assets for provenance and usage rules).
 - **Name and trademarks** — Path of Exile, Path of Exile 2, and related game terms are trademarks or registered trademarks of Grinding Gear Games. ExileFoundry is an independent community project and is not affiliated with or endorsed by Grinding Gear Games.
 

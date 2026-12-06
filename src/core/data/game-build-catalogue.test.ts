@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import patchFacts from '../../generated/patch-facts.json';
-import generatedPresets from '../../generated/presets.json';
+import patchFacts from '../../generated/poe1/patch-facts.json';
+import generatedPresets from '../../generated/poe1/presets.json';
 import { getBuildEntry } from '../../compiled-data/builds.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import { getGameBuildCatalogue } from './game-build-catalogue.ts';

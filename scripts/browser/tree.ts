@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import treeFixture from './tree-fixture.json';
-import poe1GeometryJson from '../../src/generated/tree-geometry.json';
+import poe1GeometryJson from '../../src/generated/poe1/tree-geometry.json';
 import TreeThumbnail from '../../src/ui/TreeThumbnail.tsx';
 import type { TreePoint, TreeView } from '../../src/core/builds/types.ts';
 import Poe2TreeThumbnail from '../../src/ui/poe2/Poe2TreeThumbnail.tsx';

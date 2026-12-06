@@ -1,6 +1,12 @@
 import type { Rule } from '../core/filter/types.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
-import { coerceWizardState, type WizardState } from './wizardState.ts';
+import {
+  coerceWizardState,
+  DEFAULT_STATE,
+  isRetiredPresetState,
+  RETIRED_PRESET_NOTICE,
+  type WizardState,
+} from './wizardState.ts';
 import type { GameId } from '../core/games/types.ts';
 import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
 import { readMigratedItem, writeItem } from './legacyStorage.ts';
@@ -18,6 +24,7 @@ export interface GoodState {
 export interface LoadedGoodState extends GoodState {
   /** Class-name migrations applied while reading the stored rules. */
   notices: string[];
+  retired?: true;
 }
 
 export interface OpaqueGameGoodState {
@@ -49,6 +56,9 @@ function readPoe1GoodState(): LoadedGoodState | null {
       customRules?: unknown;
     } | null;
     if (!parsed || typeof parsed !== 'object') return null;
+    if (isRetiredPresetState(parsed.state)) {
+      return { state: DEFAULT_STATE, customRules: [], notices: [RETIRED_PRESET_NOTICE], retired: true };
+    }
     const state = coerceWizardState((parsed.state ?? {}) as Partial<WizardState>);
     const shaped = shapeRules(parsed.customRules);
     return { state, customRules: shaped.rules, notices: shaped.notices };

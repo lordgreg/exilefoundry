@@ -55,7 +55,7 @@ checkouts and their documented runtimes:
 
 ```bash
 npm test                    # compile presets + builds and run unit + audit tests
-npm run builds:build        # validate YAML seeds -> src/generated/builds/
+npm run builds:build        # validate YAML seeds -> src/generated/poe1/builds/
 npm run builds:verify       # measure and technically validate with pinned PoB
 npm run builds:check        # read back exported PoB codes
 ```

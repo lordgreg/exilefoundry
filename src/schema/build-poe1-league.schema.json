@@ -6,6 +6,7 @@
   "required": [
     "schemaVersion",
     "league",
+    "seasons",
     "patch",
     "startsAt"
   ],
@@ -16,6 +17,12 @@
     "league": {
       "type": "string",
       "minLength": 1
+    },
+    "seasons": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
     },
     "patch": {
       "type": "string",

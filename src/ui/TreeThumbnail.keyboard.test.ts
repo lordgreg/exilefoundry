@@ -9,7 +9,7 @@ import type { TreeView } from '../core/builds/types.ts';
  * test can prove which node the next keypress moved from without depending on
  * the generated tree.
  */
-vi.mock('../generated/tree-geometry.json', () => ({
+vi.mock('../generated/poe1/tree-geometry.json', () => ({
   default: {
     version: 'keyboard-test',
     nodes: [

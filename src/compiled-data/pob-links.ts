@@ -1,4 +1,4 @@
-import data from '../generated/builds/pob-links.json';
+import data from '../generated/poe1/builds/pob-links.json';
 
 export interface PobLink {
   id: string;

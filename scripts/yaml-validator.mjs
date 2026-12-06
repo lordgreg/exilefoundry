@@ -57,7 +57,6 @@ function schemaFor(path) {
   const exact = {
     'src/presets/poe1/filter/group-families.yaml': 'filter-families',
     'src/presets/poe1/filter/group-ascendancies.yaml': 'filter-ascendancies',
-    'src/presets/poe1/filter/group-builds.yaml': 'filter-group-builds',
     'src/presets/poe1/filter/global-presets.yaml': 'filter-global-presets',
     'src/presets/poe1/ascendancies.yaml': 'build-poe1-ascendancies',
     'src/presets/poe1/league.yaml': 'build-poe1-league',

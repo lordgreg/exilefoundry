@@ -125,6 +125,12 @@ stacks may be impractical to obtain; record the actual displayed stack size and
 leave unproduced cells `NOT RUN`. No manual run of this fixture has been
 recorded.
 
+The `wiki-class-*` fixtures cover class names taken from the PoE 2 wiki items
+table (`Bows`, `One Hand Maces`, `Two Hand Maces`, `Quivers`,
+`Quarterstaves`, `Staves`). They are name and syntax checks only: no
+target-client load or match is recorded, and the registry marks them
+`clientLoad: not-tested`.
+
 ## Observation record
 
 Copy this per fixture. Mark `BLOCKED` when target/safety prerequisites are

@@ -22,11 +22,6 @@ export function autoBuildName(selection: BuildSelection): string {
       return slugify(selection.familyId ?? 'minion');
     case 'ascendancy':
       return slugify(selection.ascendancyId ?? 'necromancer');
-    case 'meta': {
-      const skill = slugify(selection.skillId ?? 'meta');
-      const ascendancy = slugify(selection.ascendancyId ?? '');
-      return ascendancy ? `${skill}-${ascendancy}` : skill;
-    }
     case 'build':
       return slugify(selection.buildId ?? 'build');
     case 'scratch':

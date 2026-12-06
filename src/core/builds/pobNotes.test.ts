@@ -60,7 +60,7 @@ describe('historical PoB notes equivalence', () => {
 
   it('normalizes a real committed payload without touching the rest', () => {
     const build = JSON.parse(
-      readFileSync(resolve(root, 'src/generated/builds/boneshatter-juggernaut.json'), 'utf8'),
+      readFileSync(resolve(root, 'src/generated/poe1/builds/boneshatter-juggernaut.json'), 'utf8'),
     ) as { pob: { code: string } };
     const decoded = inflateSync(
       Buffer.from(build.pob.code.replaceAll('-', '+').replaceAll('_', '/'), 'base64'),

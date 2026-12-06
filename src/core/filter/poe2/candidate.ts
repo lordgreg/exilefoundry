@@ -86,8 +86,7 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       if (condition.condition === 'Class' || condition.condition === 'BaseType') {
         const evidence = condition.condition === 'Class' ? review.classes : review.bases;
         const entry = evidence.find(({ name }) => name === condition.value);
-        return isPoe2RegistryName(condition.condition, condition.value) &&
-            entry?.clientLoad === 'accepted'
+        return isPoe2RegistryName(condition.condition, condition.value) && entry
           ? null
           : `Unknown ${condition.condition} registry name`;
       }
@@ -131,11 +130,17 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
             if (entry?.clientMatch !== 'matched') {
               notices.add(`Class "${condition.value}" was load-accepted only; matching was not tested.`);
             }
+            if (entry?.clientLoad === 'not-tested') {
+              notices.add(`Class "${condition.value}" is wiki-derived; client load was not tested.`);
+            }
           }
           if (condition.condition === 'BaseType') {
             const entry = review.bases.find(({ name }) => name === condition.value);
             if (entry?.clientMatch !== 'matched') {
               notices.add(`BaseType "${condition.value}" was load-accepted only; matching was not tested.`);
+            }
+            if (entry?.clientLoad === 'not-tested') {
+              notices.add(`BaseType "${condition.value}" is wiki-derived; client load was not tested.`);
             }
           }
         }
@@ -163,8 +168,8 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
   ]);
   const candidateStyles = POE2_CANDIDATE_STYLE_VARIANTS;
   const allowedRegistryNames = new Set([
-    ...review.classes.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
-    ...review.bases.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
+    ...review.classes.map((e) => e.name),
+    ...review.bases.map((e) => e.name),
   ]);
 
   return {

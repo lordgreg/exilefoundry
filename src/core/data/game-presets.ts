@@ -1,4 +1,4 @@
-import presets from '../../generated/presets.json';
+import presets from '../../generated/poe1/presets.json';
 import type { GameId } from '../games/types.ts';
 
 export function getGamePresets(gameId: GameId) {

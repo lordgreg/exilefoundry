@@ -8,7 +8,7 @@ import { FEEDBACK_REPO, type FeedbackData } from '../core/feedback.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const data = JSON.parse(
-  readFileSync(resolve(root, 'src/generated/feedback.json'), 'utf8'),
+  readFileSync(resolve(root, 'src/generated/poe1/feedback.json'), 'utf8'),
 ) as FeedbackData;
 const ids = new Set(BUILDS.map((build) => build.id));
 

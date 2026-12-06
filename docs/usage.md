@@ -4,7 +4,7 @@ ExileFoundry is a multi-page static application. The landing page asks which gam
 
 ## Build catalogue and guides
 
-The catalogue lists builds compiled from [`src/generated/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, measured HC-ready status, and a defining trait — alongside the editorial medal.
+The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, measured HC-ready status, and a defining trait — alongside the editorial medal.
 
 Opening a build guide presents:
 
@@ -28,7 +28,7 @@ You can build a filter in four independent modes:
 |---|---|---|
 | **By family** | Choose a skill archetype family (such as minion, bow, melee, Arc, totem, spectre, chaos DoT, Righteous Fire, golem, or Flicker Strike) | Soft, Strict, Uber |
 | **By ascendancy** | Choose a Path of Exile ascendancy class | Soft, Strict, Uber |
-| **By meta build** | Choose from per-league meta snapshots, with skills grouped by family or seed weight | Soft, Strict, Uber |
+| **By verified build** | Choose one of our verified guides; the filter derives from that guide's own gear | Soft, Strict, Uber |
 | **From scratch** | Start from a blank hidden-all or shown-all base without a preset | Not shown (custom rules only) |
 
 Presets support **Leveling** and **Endgame** phases and **Soft**, **Strict**, and **Uber** strictness tiers.

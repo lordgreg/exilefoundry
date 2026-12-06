@@ -9,7 +9,7 @@ import { mechanicsOf } from './seedHash.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
 const presetsDir = resolve(root, 'src/presets/poe1');
-const buildsDir = resolve(root, 'src/generated/builds');
+const buildsDir = resolve(root, 'src/generated/poe1/builds');
 
 const profileDefs = parse(
   readFileSync(resolve(presetsDir, 'gear/profiles.yaml'), 'utf8'),

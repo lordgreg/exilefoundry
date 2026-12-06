@@ -65,7 +65,7 @@ function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
 
 /** Loaded lazily; the full tree is ~450 kB the builder never needs. */
 function loadGeometry(): Promise<Geometry> {
-  geometryPromise ??= import('../generated/tree-geometry.json').then(
+  geometryPromise ??= import('../generated/poe1/tree-geometry.json').then(
     (module) => module.default as unknown as Geometry,
   );
   return geometryPromise;
