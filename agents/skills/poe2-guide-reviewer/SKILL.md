@@ -24,6 +24,8 @@ wrong from what is unknown or merely a trade-off.
 Trace all three roots and the complete route. Check connected ordered tree
 changes, respecs, ordinary/ascendancy/weapon-set points, compatible skills
 and supports, gear acquisition and fallbacks, attributes and Spirit/reservation.
+Check that each playable label starts with the selected snapshot's exact
+`steps[].level` and names its milestone.
 Check the major-notable order and the legal level-100 target. Validate claimed
 measurements against the exact pinned configuration and report. While the
 verifier is paused, record unavailable checks and accept `UNMEASURED` as an

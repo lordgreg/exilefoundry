@@ -20,6 +20,12 @@ Create `src/builds-poe1/<id>.yaml`: one stable id per main skill and ascendancy.
 Use three roots (Leveling, Maps, Endgame) with at least five meaningful playable
 substeps total; target 8–12 where useful. End with a measured level-100 setup
 using a legal point budget; separate aspirational gear from starter needs.
+Give each playable step a short milestone for the displayed label
+`Lv <level> — <milestone>`, such as `Lv 28 — Sunder`. Use the step's exact
+modeled `level`, even if it covers a range, not a gem level, area level,
+trial recommendation or estimated trigger. Label-only edits must not change
+step IDs or PoB exports.
+
 Reuse existing notes. For each step show the tree, ascendancy, skills/supports,
 gear, requirements, meaningful transition and prioritized **What to work on
 next**. Explain the ordered legal tree changes, including refunds or no change,

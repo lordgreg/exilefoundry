@@ -24,6 +24,11 @@ Use at least five meaningful playable substeps, normally 8–12 where useful,
 ending at a legal level-100 min-max target distinct from starter gear. Give
 each step stable identity, a complete loadout and tree, ordered changes
 including refunds or no change, and prioritized **What to work on next**.
+Give each step a short milestone for the displayed label
+`Lv <level> — <milestone>`. Use the exact modeled character level from
+`steps[].level`, even for a step covering a range, not a gem level, area level,
+trial recommendation or estimated trigger. Label-only edits must not change
+step IDs or PoB2 exports.
 Do not replace the placeholder or add the draft to the catalogue.
 
 ## Checks

@@ -25,7 +25,9 @@ report or publication verdict is required.
 
 Trace the full route, not just the endgame: ordered legal tree deltas and
 respecs, point budgets, skills/supports, gear, attributes, resources, real
-acquisition and usable fallbacks. Check that guide claims match the exact
+acquisition and usable fallbacks. Check that each playable label starts with
+the selected snapshot's exact character level and names its milestone.
+Check that guide claims match the exact
 PoB input, code and report. Use committed evidence or rerun existing checks
 in isolation; state what was not measured or reproduced. Low measurements
 are limitations, not failures. Review ratings separately by dimension:
