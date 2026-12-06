@@ -46,7 +46,7 @@ test('rejects duplicate records and malformed evidence', () => {
   assert.throws(() => buildRegistry({
     review: { ...review, bases: [{ ...review.bases[0], probe: '' }] },
     baseItems, itemClasses,
-  }), /client probe evidence/);
+  }), /probe must be a lowercase slug or null/);
   for (const [field, value] of [
     ['clientLoad', undefined],
     ['clientLoad', 'rejected'],

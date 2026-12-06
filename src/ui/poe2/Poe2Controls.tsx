@@ -227,9 +227,9 @@ export function Poe2Controls({
             From Scratch
           </h2>
           <p className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
-            The priority policy is always visible: unlisted and unknown
-            items keep the generic Show fallback. My rules are the only changes
-            on top of that policy.
+            The preset matrix still applies currency, gems and waystones;
+            unlisted and unknown items keep the generic safety show. My rules
+            are added on top.
           </p>
         </section>
       )}
@@ -260,8 +260,9 @@ export function Poe2Controls({
           ))}
         </div>
         <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-          Phase and strictness change visual emphasis only. Gold and unlisted
-          items remain visible; this candidate does not apply Gold thresholds.
+          Phase and strictness change the preset matrix: gear item levels, gem
+          levels, currency tiers and waystone tiers. Gold and unlisted items
+          still fall through to the safety show.
         </p>
       </section>}
 
@@ -302,8 +303,8 @@ export function Poe2Controls({
 
       {state?.mode === 'ascendancy' && getPoe2Ascendancy(catalogue, state.ascendancyId) && (
         <p className="text-[11px] text-zinc-600">
-          Strictness changes presentation priority only. It does not add
-          unverified thresholds or hide rules.
+          Phase and strictness select the preset matrix. The filter still ends
+          with a safety show for unlisted items.
         </p>
       )}
     </div>

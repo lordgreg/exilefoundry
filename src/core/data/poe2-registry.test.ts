@@ -17,12 +17,14 @@ describe('PoE 2 development registry', () => {
     expect(registry.bases).toEqual(review.bases.map(({ name }) => name).sort());
   });
 
-  it('only carries names with an exact client probe', () => {
+  it('gives every client-probed name an exact probe fixture', () => {
     for (const [condition, entries] of [
       ['Class', review.classes],
       ['BaseType', review.bases],
     ] as const) {
-      for (const { name, probe } of entries) {
+      for (const { name, probe, clientLoad } of entries) {
+        if (clientLoad !== 'accepted') continue;
+        if (probe === null) throw new Error(`${name} has no probe fixture`);
         const path = new URL(
           `../filter/poe2/fixtures/filter-probes/${probe}.filter`,
           import.meta.url,
@@ -35,11 +37,11 @@ describe('PoE 2 development registry', () => {
 
   it('records load and matching outcomes separately for all reviewed names', () => {
     const entries = [...review.classes, ...review.bases];
-    expect(entries).toHaveLength(23);
+    expect(entries).toHaveLength(92);
     expect(entries.filter(({ clientLoad }) => clientLoad === 'accepted')).toHaveLength(17);
-    expect(entries.filter(({ clientLoad }) => clientLoad === 'not-tested')).toHaveLength(6);
+    expect(entries.filter(({ clientLoad }) => clientLoad === 'not-tested')).toHaveLength(75);
     expect(entries.filter(({ clientMatch }) => clientMatch === 'matched').map(({ name }) => name).sort())
       .toEqual(['Gold', 'Waystones']);
-    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(21);
+    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(90);
   });
 });

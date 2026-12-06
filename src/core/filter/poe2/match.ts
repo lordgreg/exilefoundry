@@ -15,14 +15,18 @@ export interface Poe2Item {
   rarity?: string
   baseType?: string
   waystoneTier?: number
+  areaLevel?: number
   itemLevel?: number
   stackSize?: number
+  quality?: number
+  gemLevel?: number
+  sockets?: number
+  linkedSockets?: number
 }
 
 type RuleMatch =
   | { matched: true }
   | { matched: false }
-  | { missing: string }
   | { unsupported: string };
 
 function validItemUnsafe(item: unknown): item is Poe2Item {
@@ -30,23 +34,29 @@ function validItemUnsafe(item: unknown): item is Poe2Item {
   const prototype = Object.getPrototypeOf(item);
   if (prototype !== Object.prototype && prototype !== null) return false;
   const record = item as Record<string, unknown>;
+  const fields = [
+    'className', 'rarity', 'baseType', 'waystoneTier', 'areaLevel', 'itemLevel',
+    'stackSize', 'quality', 'gemLevel', 'sockets', 'linkedSockets',
+  ];
   for (const key of Reflect.ownKeys(record)) {
-    if (typeof key !== 'string' || !['className', 'rarity', 'baseType', 'waystoneTier', 'itemLevel', 'stackSize'].includes(key)) return false;
+    if (typeof key !== 'string' || !fields.includes(key)) return false;
     const descriptor = Object.getOwnPropertyDescriptor(record, key);
     if (!descriptor || !('value' in descriptor)) return false;
   }
   if (record.className !== undefined && typeof record.className !== 'string') return false;
   if (record.baseType !== undefined && typeof record.baseType !== 'string') return false;
   if (record.rarity !== undefined && typeof record.rarity !== 'string') return false;
-  if (record.waystoneTier !== undefined &&
-      (typeof record.waystoneTier !== 'number' || !Number.isSafeInteger(record.waystoneTier) ||
-        record.waystoneTier < 0 || record.waystoneTier > 999)) return false;
-  if (record.itemLevel !== undefined &&
-      (typeof record.itemLevel !== 'number' || !Number.isSafeInteger(record.itemLevel) ||
-       record.itemLevel < 0 || record.itemLevel > 999)) return false;
-  if (record.stackSize !== undefined &&
-      (typeof record.stackSize !== 'number' || !Number.isSafeInteger(record.stackSize) ||
-       record.stackSize < 1 || record.stackSize > 999999)) return false;
+  const bounded = (value: unknown, min: number, max: number) =>
+    value === undefined ||
+    (typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max);
+  if (!bounded(record.waystoneTier, 0, 999)) return false;
+  if (!bounded(record.areaLevel, 0, 999)) return false;
+  if (!bounded(record.itemLevel, 0, 999)) return false;
+  if (!bounded(record.stackSize, 1, 999999)) return false;
+  if (!bounded(record.quality, 0, 999)) return false;
+  if (!bounded(record.gemLevel, 0, 999)) return false;
+  if (!bounded(record.sockets, 0, 999)) return false;
+  if (!bounded(record.linkedSockets, 0, 999)) return false;
   return true;
 }
 
@@ -61,24 +71,35 @@ function validItem(item: unknown): item is Poe2Item {
 function matches(rule: Poe2Rule, item: Poe2Item): RuleMatch {
   for (const condition of rule.conditions) {
     if (condition.condition === 'Class') {
-      if (item.className === undefined) return { missing: 'className' };
-      if (item.className !== condition.value) return { matched: false };
+      if (item.className === undefined || item.className !== condition.value) return { matched: false };
     } else if (condition.condition === 'BaseType') {
-      if (item.baseType === undefined) return { missing: 'baseType' };
-      if (item.baseType !== condition.value) return { matched: false };
-    } else if (condition.condition === 'WaystoneTier') {
-      if (item.waystoneTier === undefined) return { missing: 'waystoneTier' };
+      if (item.baseType === undefined || item.baseType !== condition.value) return { matched: false };
+    } else if (condition.condition === 'Rarity') {
+      if (item.rarity === undefined || item.rarity !== condition.value) return { matched: false };
+    } else {
+      const field = condition.condition === 'WaystoneTier' ? 'waystoneTier'
+        : condition.condition === 'AreaLevel' ? 'areaLevel'
+          : condition.condition === 'ItemLevel' ? 'itemLevel'
+            : condition.condition === 'StackSize' ? 'stackSize'
+              : condition.condition === 'Quality' ? 'quality'
+                : condition.condition === 'GemLevel' ? 'gemLevel'
+                  : condition.condition === 'Sockets' ? 'sockets'
+                    : condition.condition === 'LinkedSockets' ? 'linkedSockets'
+                      : null;
+      if (!field) {
+        const unsupported = condition as { condition: string };
+        return { unsupported: `condition "${unsupported.condition}"` };
+      }
+      const actual = item[field];
+      if (actual === undefined) return { matched: false };
       if (condition.operator === '>=') {
-        if (!(item.waystoneTier >= condition.value)) return { matched: false };
+        if (!(actual >= condition.value)) return { matched: false };
       } else if (condition.operator === '<=') {
-        if (!(item.waystoneTier <= condition.value)) return { matched: false };
+        if (!(actual <= condition.value)) return { matched: false };
       } else {
         const unsupported = condition as { operator: string };
-        return { unsupported: `WaystoneTier operator "${unsupported.operator}"` };
+        return { unsupported: `${condition.condition} operator "${unsupported.operator}"` };
       }
-    } else {
-      const unsupported = condition as { condition: string };
-      return { unsupported: `condition "${unsupported.condition}"` };
     }
   }
   return { matched: true };
@@ -107,7 +128,7 @@ export function matchPoe2WithPolicy(
   }
   if (!validItem(rawItem)) {
     return evaluationFailure(
-      'Item must be a plain object with optional className, baseType, and waystoneTier fields',
+      'Item must be a plain object with optional filter fields',
     );
   }
   const notices = policy.notices(validated.value);
@@ -115,13 +136,6 @@ export function matchPoe2WithPolicy(
   for (let index = 0; index < validated.value.rules.length; index += 1) {
     const rule = validated.value.rules[index]!;
     const result = matches(rule, rawItem);
-    if ('missing' in result) {
-      return evaluationFailure(
-        `Item is missing ${result.missing} required by rule ${index + 1}; refusing to evaluate an incomplete item`,
-        index + 1,
-        notices,
-      );
-    }
     if ('unsupported' in result) {
       return evaluationFailure(
         `Unsupported ${result.unsupported} cannot be evaluated`,

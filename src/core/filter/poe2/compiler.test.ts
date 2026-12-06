@@ -3,7 +3,6 @@ import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { compilePoe2Filter } from './compiler.ts';
-import { matchPoe2Filter } from './match.ts';
 import { parsePoe2Filter, validatePoe2Filter } from './parser.ts';
 import {
   compilePoe2Candidate,
@@ -255,14 +254,14 @@ describe('PoE 2 filter compiler', () => {
       { rules: [{ action: 'show', conditions: [], styles: [] }] },
       { rules: [{ action: 'Show', conditions: null, styles: [] }] },
       { rules: [{ action: 'Show', conditions: [], styles: [] }] },
-      { rules: [{ action: 'Show', conditions: [{ condition: 'Rarity', operator: '==', value: 'Rare' }], styles: [] }] },
+      { rules: [{ action: 'Show', conditions: [{ condition: 'Rarity', operator: '==', value: 'Legendary' }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>', value: 15 }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'Class', operator: '>=', value: 'Waystones' }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>=', value: Number.NaN }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>=', value: Number.POSITIVE_INFINITY }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>=', value: -1 }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>=', value: 1000 }], styles: [] }] },
-      { rules: [{ action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Rings' }], styles: [] }] },
+      { rules: [{ action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'NotAClass' }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: ' Waystones' }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones', extra: true }], styles: [] }] },
       { rules: [{ action: 'Show', conditions: sparseConditions, styles: [] }] },
@@ -291,7 +290,7 @@ describe('PoE 2 filter compiler', () => {
 
   it('fails closed on unknown registry names in the shared condition validator', () => {
     expect(validatePoe2Condition({ condition: 'Class', operator: '==', value: 'Waystones' })).not.toBeTypeOf('string');
-    expect(validatePoe2Condition({ condition: 'Class', operator: '==', value: 'Rings' })).toBeTypeOf('string');
+    expect(validatePoe2Condition({ condition: 'Class', operator: '==', value: 'NotAClass' })).toBeTypeOf('string');
     expect(validatePoe2Condition({ condition: 'BaseType', operator: '==', value: 'Gold' })).not.toBeTypeOf('string');
     expect(validatePoe2Condition({ condition: 'BaseType', operator: '==', value: 'Synthetic' })).toBeTypeOf('string');
   });
@@ -299,8 +298,8 @@ describe('PoE 2 filter compiler', () => {
 
 describe('isolated PoE 2 offline candidate', () => {
   it('accepts every registry value and labels match evidence', () => {
-    expect(POE2_FILTER_REGISTRY.classes).toHaveLength(19);
-    expect(POE2_FILTER_REGISTRY.bases).toHaveLength(4);
+    expect(POE2_FILTER_REGISTRY.classes).toHaveLength(41);
+    expect(POE2_FILTER_REGISTRY.bases).toHaveLength(51);
     for (const [condition, names] of [
       ['Class', POE2_FILTER_REGISTRY.classes],
       ['BaseType', POE2_FILTER_REGISTRY.bases],
@@ -436,7 +435,7 @@ describe('isolated PoE 2 offline candidate', () => {
     expect(styleFixture.notices.join('\n')).toContain('Style SetFontSize:42 matches a reviewed probe fixture');
   });
 
-  it('reports incomplete items instead of treating them as a non-match', () => {
+  it('treats missing item fields as non-matches', () => {
     const filter: Poe2Filter = {
       rules: [{
         action: 'Show',
@@ -445,9 +444,8 @@ describe('isolated PoE 2 offline candidate', () => {
       }],
     };
     const missingClass = matchPoe2Candidate(filter, {});
-    expect(missingClass.ok).toBe(false);
+    expect(missingClass.ok).toBe(true);
     expect(missingClass.match).toBeNull();
-    expect(missingClass.diagnostics[0]?.message).toContain('className');
     expect(matchPoe2Candidate(filter, { className: 'Waystones' }).match?.action).toBe('Show');
     expect(matchPoe2Candidate(filter, { className: 'Rings' }).match).toBeNull();
     expect(matchPoe2Candidate(filter, { className: 'Waystones', extra: true }).ok).toBe(false);
@@ -459,14 +457,14 @@ describe('isolated PoE 2 offline candidate', () => {
         styles: [{ action: 'SetBorderColor', values: [0, 255, 0, 255] }],
       }],
     };
-    expect(matchPoe2Filter(tierFilter, { className: 'Waystones', waystoneTier: 15 }).ok).toBe(false);
-    expect(matchPoe2Candidate(tierFilter, {}).ok).toBe(false);
+    expect(matchPoe2Candidate(tierFilter, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
+    expect(matchPoe2Candidate(tierFilter, {}).match).toBeNull();
     expect(matchPoe2Candidate(tierFilter, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
     expect(matchPoe2Candidate(tierFilter, { className: 'Waystones', waystoneTier: 14 })).toMatchObject({ ok: true, match: null });
   });
 
   describe('isolated PoE 2 offline starter-candidate', () => {
-    it('accepts Show with single Class/BaseType and teal styles, requires magenta fallback', () => {
+    it('accepts a Show rule with the magenta fallback', () => {
       const validStarter: Poe2Filter = {
         rules: [
           {
@@ -485,20 +483,33 @@ describe('isolated PoE 2 offline candidate', () => {
       expect(result.ok).toBe(true);
       expect(result.notices[0]).toContain('OFFLINE STARTER CANDIDATE ONLY');
       expect(validatePoe2StarterCandidate(result.value!).ok).toBe(true);
-      // Candidate policy accepts reviewed variants; starter-candidate is narrower
       expect(compilePoe2Filter(validStarter, 'beta').ok).toBe(false);
     });
 
-    it('accepts Show with BaseType and teal text/font-size', () => {
-      const validStarter: Poe2Filter = {
+    it('accepts Hide, Continue and multiple conditions with beta notices', () => {
+      const filter: Poe2Filter = {
         rules: [
           {
-            action: 'Show',
-            conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
-            styles: [
-              { action: 'SetTextColor', values: [0, 240, 190, 255] },
-              { action: 'SetFontSize', values: [42] },
+            action: 'Hide',
+            conditions: [
+              { condition: 'Class', operator: '==', value: 'Crossbows' },
+              { condition: 'ItemLevel', operator: '<=', value: 10 },
             ],
+            styles: [],
+          },
+          {
+            action: 'Show',
+            conditions: [
+              { condition: 'Class', operator: '==', value: 'Waystones' },
+              { condition: 'WaystoneTier', operator: '>=', value: 15 },
+            ],
+            styles: [],
+            continue: true,
+          },
+          {
+            action: 'Show',
+            conditions: [{ condition: 'Rarity', operator: '==', value: 'Unique' }],
+            styles: [{ action: 'SetBorderColor', values: [23, 45, 67, 255] }],
           },
           {
             action: 'Show',
@@ -507,65 +518,29 @@ describe('isolated PoE 2 offline candidate', () => {
           },
         ],
       };
-      const result = compilePoe2StarterCandidate(validStarter);
-      expect(result.ok).toBe(true);
+      const result = compilePoe2StarterCandidate(filter);
+      expect(result.ok, result.diagnostics[0]?.message).toBe(true);
+      expect(result.notices.join('\n')).toContain('Hide rules are beta assumptions');
+      expect(result.notices.join('\n')).toContain('Continue is a beta assumption');
+      expect(result.notices.join('\n')).toContain('ItemLevel rules are documented');
+      expect(validatePoe2StarterCandidate(result.value!).ok).toBe(true);
     });
 
-    it('rejects unreviewed Hide action variants', () => {
-      const invalid = {
+    it('accepts any structurally valid style', () => {
+      const filter = {
         rules: [
-          { action: 'Hide', conditions: [{ condition: 'Class', operator: '==', value: 'Crossbows' }], styles: [] },
+          {
+            action: 'Show',
+            conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }],
+            styles: [
+              { action: 'SetBorderColor', values: [23, 45, 67, 255] },
+              { action: 'SetFontSize', values: [33] },
+            ],
+          },
           { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
         ],
       };
-      expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
-    });
-
-    it('rejects Continue', () => {
-      const invalid = {
-        rules: [
-          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [], continue: true },
-          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
-        ],
-      };
-      expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
-    });
-
-    it('rejects WaystoneTier conditions', () => {
-      const invalid = {
-        rules: [
-          { action: 'Show', conditions: [{ condition: 'WaystoneTier', operator: '>=', value: 15 }], styles: [] },
-          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
-        ],
-      };
-      expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
-    });
-
-    it('rejects multiple conditions', () => {
-      const invalid = {
-        rules: [
-          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }, { condition: 'BaseType', operator: '==', value: 'Gold' }], styles: [] },
-          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
-        ],
-      };
-      expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
-    });
-
-    it('allows exact probe style arguments but rejects unprobed values', () => {
-      const exactProbeStyle = {
-        rules: [
-          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [{ action: 'SetBorderColor', values: [0, 255, 0, 255] }] },
-          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
-        ],
-      };
-      expect(compilePoe2StarterCandidate(exactProbeStyle).ok).toBe(true);
-      const invalid = {
-        rules: [
-          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }], styles: [{ action: 'SetBorderColor', values: [23, 45, 67, 255] }] },
-          { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
-        ],
-      };
-      expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
+      expect(compilePoe2StarterCandidate(filter).ok).toBe(true);
     });
 
     it('rejects missing magenta fallback', () => {
@@ -599,7 +574,7 @@ describe('isolated PoE 2 offline candidate', () => {
     it('rejects unknown registry names', () => {
       const invalid = {
         rules: [
-          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'Rings' }], styles: [{ action: 'SetBorderColor', values: [0, 240, 190, 255] }] },
+          { action: 'Show', conditions: [{ condition: 'Class', operator: '==', value: 'NotAClass' }], styles: [] },
           { action: 'Show', conditions: [], styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }] },
         ],
       };

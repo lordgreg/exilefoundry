@@ -48,8 +48,12 @@ function assertUniqueRows(rows, label) {
       if (ids.has(row.sourceId)) fail(`Duplicate ${label} sourceId "${row.sourceId}"`);
       ids.add(row.sourceId);
     }
-    if (typeof row.probe !== 'string' || !/^[a-z0-9-]+$/.test(row.probe)) {
-      fail(`${label}[${index}] must have client probe evidence`);
+    if (row.probe !== null &&
+        (typeof row.probe !== 'string' || !/^[a-z0-9-]+$/.test(row.probe))) {
+      fail(`${label}[${index}].probe must be a lowercase slug or null`);
+    }
+    if (row.clientLoad === 'accepted' && row.probe === null) {
+      fail(`${label}[${index}] needs a probe when clientLoad is "accepted"`);
     }
     if (!['accepted', 'not-tested'].includes(row.clientLoad)) {
       fail(`${label}[${index}].clientLoad must be "accepted" or "not-tested"`);

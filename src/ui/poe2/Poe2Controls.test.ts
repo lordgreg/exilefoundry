@@ -18,8 +18,8 @@ describe('PoE 2 filter controls', () => {
     expect(markup).toContain('Campaign');
     expect(markup).toContain('Maps');
     expect(markup).toContain('Endgame');
-    expect(markup).toContain('Phase and strictness change visual emphasis only.');
-    expect(markup).toContain('Gold and unlisted items remain visible');
-    expect(markup).toContain('does not apply Gold thresholds');
+    expect(markup).toContain('Phase and strictness change the preset matrix');
+    expect(markup).toContain('Gold and unlisted items');
+    expect(markup).toContain('safety show');
   });
 });

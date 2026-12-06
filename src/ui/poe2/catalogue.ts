@@ -488,6 +488,6 @@ export function describePoe2Selection(
     title: 'From Scratch',
     eyebrow: 'Custom filter',
     summary:
-      'No preset gear focus. My rules are the only changes on top of the beta priority policy.',
+      'No preset gear focus. The currency, gem and waystone matrix still applies; My rules are added on top.',
   };
 }

@@ -14,7 +14,9 @@ import type {
 
 const HEADER_LINE = /^# [A-Za-z0-9][A-Za-z0-9 ._:/=-]{0,100}$/;
 const NAME_CONDITION = /^(Class|BaseType) == "([^"\r\n]+)"$/;
-const TIER_CONDITION = /^(WaystoneTier) (<=|>=) (0|[1-9][0-9]{0,2})$/;
+const NUMERIC_CONDITION =
+  /^(WaystoneTier|AreaLevel|ItemLevel|StackSize|Quality|GemLevel|Sockets|LinkedSockets) (<=|>=) (0|[1-9][0-9]{0,5})$/;
+const RARITY_CONDITION = /^Rarity (Normal|Magic|Rare|Unique)$/;
 
 function lineFailure<T>(line: number, message: string): Poe2Result<T> {
   return { ok: false, diagnostics: [{ line, message }], notices: [] };
@@ -22,8 +24,8 @@ function lineFailure<T>(line: number, message: string): Poe2Result<T> {
 
 /** Parse a canonical non-negative integer literal; reject signs and leading zeros. */
 function canonicalInteger(token: string): number | null {
-  // The supported numeric directives are bounded to three decimal digits.
-  return /^(0|[1-9][0-9]{0,2})$/.test(token) ? Number(token) : null;
+  // The supported numeric directives are bounded to six decimal digits.
+  return /^(0|[1-9][0-9]{0,5})$/.test(token) ? Number(token) : null;
 }
 
 /**
@@ -110,13 +112,24 @@ export function parsePoe2Filter(text: unknown): Poe2Result<Poe2Filter> {
       current.conditions.push(condition);
       continue;
     }
-    const tier = TIER_CONDITION.exec(line);
-    if (tier) {
-      const value = canonicalInteger(tier[3]!);
+    const numeric = NUMERIC_CONDITION.exec(line);
+    if (numeric) {
+      const value = canonicalInteger(numeric[3]!);
       const condition = validatePoe2Condition({
-        condition: tier[1],
-        operator: tier[2],
-        value: value ?? tier[3],
+        condition: numeric[1],
+        operator: numeric[2],
+        value: value ?? numeric[3],
+      });
+      if (typeof condition === 'string') return lineFailure(lineNumber, condition);
+      current.conditions.push(condition);
+      continue;
+    }
+    const rarity = RARITY_CONDITION.exec(line);
+    if (rarity) {
+      const condition = validatePoe2Condition({
+        condition: 'Rarity',
+        operator: '==',
+        value: rarity[1],
       });
       if (typeof condition === 'string') return lineFailure(lineNumber, condition);
       current.conditions.push(condition);

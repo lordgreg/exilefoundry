@@ -34,7 +34,7 @@ describe('local PoE 2 filter candidate', () => {
         backgroundColor: themeColors('rarity', 'fallback').backgroundColor,
       },
     });
-    expect(compiled.evaluate({ className: 'Waystones' }).status).toBe('incomplete');
+    expect(compiled.evaluate({ className: 'Waystones' })).toMatchObject({ status: 'matched', action: 'Show' });
   });
 
   it('exposes read-only preset order separately from user rules', () => {

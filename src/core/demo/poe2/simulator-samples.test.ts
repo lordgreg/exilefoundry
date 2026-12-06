@@ -142,9 +142,9 @@ describe('PoE 2 simulator samples', () => {
       ['Divine Orb', 'BaseType'],
       ['Exalted Orb', 'BaseType'],
       ['Uncut Skill Gem (Level 6)', 'Class'],
-      ['Sacramental Robe', 'fallback'],
-      ["Hexer's Robe", 'fallback'],
-      ['Silk Robe', 'fallback'],
+      ['Sacramental Robe', 'Class'],
+      ["Hexer's Robe", 'Class'],
+      ['Silk Robe', 'Class'],
       ['Waystone (Tier 1)', 'Class'],
       ['Waystone (Tier 15)', 'Class'],
     ]);

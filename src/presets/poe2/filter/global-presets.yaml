@@ -19,8 +19,8 @@ strictness:
   - id: uber
     name: Uber
 
-# These are priorities, not exclusion rules. The generic Show fallback keeps
-# unlisted and potentially valuable drops visible at every setting.
+# The priority list is the base order. The compiler adds the authored matrix
+# and still ends with the generic Show fallback for unlisted drops.
 visibility:
   fallback: show
   hideUnlisted: false
@@ -57,8 +57,9 @@ visibility:
       familySpecific: true
       alwaysVisible: true
 
-# Strictness may change presentation/priority only until hiding rules have
-# item-by-item safety evidence. No tier thresholds or live economy values.
+# The compiler adds the authored gear, gem, currency and waystone matrix from
+# `src/core/filter/poe2/presets.ts`. Its thresholds and hide rules are beta
+# assumptions taken from public PoE 2 filters, not target-client matches.
 presentation:
   campaign: prioritize-progression
   maps: prioritize-mapping

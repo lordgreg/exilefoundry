@@ -118,7 +118,7 @@ describe('actual target clipboard samples', () => {
     );
     expect(currency.match?.action).toBe('Show');
     const currencyStyles = campaign.rules[currency.match!.ruleIndex]!.styles;
-    const expectedCurrencyColors = themeColors('rarity', 'valuable-currency');
+    const expectedCurrencyColors = themeColors('rarity', 'currency');
     expect(currencyStyles).toContainEqual({
       action: 'SetTextColor',
       values: expectedCurrencyColors.textColor,
@@ -139,8 +139,18 @@ describe('actual target clipboard samples', () => {
         ({ conditions }) => valuesOf(conditions) === 'Uncut Skill Gems',
       ),
     );
-    expect(matchPoe2StarterCandidate(campaign, parseOne(GEAR).item).match)
-      .toMatchObject({ action: 'Show', ruleIndex: campaign.rules.length - 1 });
+    const gear = matchPoe2StarterCandidate(campaign, parseOne(GEAR).item);
+    expect(gear.match?.action).toBe('Show');
+    expect(campaign.rules[gear.match!.ruleIndex]!.conditions).toContainEqual({
+      condition: 'Class',
+      operator: '==',
+      value: 'Body Armours',
+    });
+    expect(campaign.rules[gear.match!.ruleIndex]!.conditions).toContainEqual({
+      condition: 'Rarity',
+      operator: '==',
+      value: 'Rare',
+    });
     expect(
       matchPoe2StarterCandidate(campaign, parseOne(WAYSTONE).item).match
         ?.ruleIndex,

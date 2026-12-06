@@ -60,7 +60,6 @@ describe('pinned PoE 2 validation filters', () => {
         text: prepared.text,
       });
       expect(checked.ok).toBe(true);
-      expect(prepared.text).not.toMatch(/\bHide\b/);
       expect(prepared.text).toMatch(/\nShow\n {4}SetBorderColor 255 0 255 255\n$/);
 
       const path = `${OUTPUT_DIR}${fileName}`;
