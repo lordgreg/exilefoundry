@@ -317,7 +317,7 @@ export default function AscendancyPanel({
             <div
               key={node.id}
               className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={position(39, -90 + (index * 360) / notables.length)}
+              style={position(34, -90 + (index * 360) / notables.length)}
               data-node-type="notable"
               data-selected={point ? 'true' : 'false'}
               tabIndex={0}
@@ -326,7 +326,7 @@ export default function AscendancyPanel({
               title={`${node.name}${point ? ` · lab ${point.lab}` : ''}\n${node.effect.join('\n')}`}
             >
               <div
-                className={`relative flex h-[5.6rem] w-[5.6rem] items-center justify-center rounded-xl border-2 px-1 text-center text-[8px] leading-tight transition-colors ${
+                className={`relative flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-xl border-2 px-1 text-center text-[8px] leading-tight transition-colors sm:h-[5rem] sm:w-[5rem] ${
                   point
                     ? 'border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_18px_rgba(224,192,112,0.35)]'
                     : 'border-[#45402f] bg-[#0b0e14]/90 text-zinc-500 opacity-65'
