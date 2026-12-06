@@ -11,6 +11,9 @@ and level-100 Endgame step. Artwork elements are hidden for PR-safe evidence.
 Exact URLs, selected labels, browser checks, and baseline findings are recorded
 in `manifest.json`.
 
+The PoB exporters retain their existing level-based labels separately from the
+new UI milestones, so published codes and authored build data remain unchanged.
+
 ## Arc Elementalist
 
 | State / viewport | Before | After |
