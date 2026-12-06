@@ -9,6 +9,13 @@ import { REPORTED_LEAKS, SAMPLE_ITEMS } from './samples.ts';
 const PHASES: Phase[] = ['leveling', 'endgame'];
 const STRICTNESS: Strictness[] = ['soft', 'strict', 'uber'];
 
+describe('preview sample identities', () => {
+  it('uses unique ids so duplicate examples remain independently inspectable', () => {
+    const ids = SAMPLE_ITEMS.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
 function rulesFor(
   archetypeId: string,
   phase: Phase,

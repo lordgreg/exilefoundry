@@ -23,6 +23,17 @@ import type { GameId } from '../../core/games/types.ts';
 
 const SOUND_KEY = 'demo-sound.v1';
 const VOICE_KEY = 'demo-voice.v1';
+const VOLUME_KEY = 'demo-volume.v1';
+
+function readDemoVolume(): number {
+  const raw = readMigratedItem(
+    `${STORAGE_PREFIX}${VOLUME_KEY}`,
+    [`${LEGACY_STORAGE_PREFIX}${VOLUME_KEY}`],
+  );
+  if (raw === null) return 100;
+  const volume = Number(raw);
+  return Number.isFinite(volume) ? Math.min(100, Math.max(0, volume)) : 100;
+}
 
 export function readDemoToggle(suffix: string): boolean {
   const raw = readMigratedItem(
@@ -38,6 +49,12 @@ export function writeDemoToggle(suffix: string, value: boolean): void {
 
 function cx(...parts: (string | false | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
+}
+
+export function shouldPlayMatchedAlert(
+  result: ReturnType<typeof evaluateRules>,
+): boolean {
+  return result.shown && result.rule?.action === 'Show';
 }
 
 function hash(value: string, seed: number): number {
@@ -119,6 +136,7 @@ export default function LootSimulator({
   const [soundOn, setSoundOn] = useState(() => readDemoToggle(SOUND_KEY));
 
   const [voiceOn, setVoiceOn] = useState(() => readDemoToggle(VOICE_KEY));
+  const [volume, setVolume] = useState(readDemoVolume);
 
   const toggleSound = (value: boolean) => {
     setSoundOn(value);
@@ -295,6 +313,23 @@ export default function LootSimulator({
             voice
           </label>
           <label className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400">
+            volume
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={volume}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                setVolume(next);
+                writeItem(`${STORAGE_PREFIX}${VOLUME_KEY}`, String(next));
+              }}
+              aria-label="Preview volume"
+              className="w-20 accent-gold-400"
+            />
+            <span className="w-8 text-right">{volume}%</span>
+          </label>
+          <label className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400">
             <input
               type="checkbox"
               className="size-4 accent-gold-400"
@@ -320,7 +355,7 @@ export default function LootSimulator({
           </span>
         </p>
         <p className="text-zinc-600">
-          Click a label to inspect the rule, its cue and its voice label.
+          Click a shown label to preview its matched cue; click any label to inspect its rule.
         </p>
       </div>
 
@@ -357,10 +392,14 @@ export default function LootSimulator({
               type="button"
               onClick={(event) => {
                 event.stopPropagation();
-                if (soundOn) {
+                if (
+                  soundOn &&
+                  volume > 0 &&
+                  shouldPlayMatchedAlert(result)
+                ) {
                   playAlertFeedback(
                     result.rule?.style?.alertSound,
-                    result.rule?.style?.alertVolume,
+                    (result.rule?.style?.alertVolume ?? 100) * (volume / 100),
                     voiceOn,
                   );
                 }
