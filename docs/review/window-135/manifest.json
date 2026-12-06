@@ -1,0 +1,60 @@
+{
+  "issue": 135,
+  "change": "Move the PoE 1 passive-tree view controls below the allocation summary on mobile; retain their desktop position.",
+  "baseSha": "07c4afdc265c0b2862de1f2e9f4077e4f5414fe7",
+  "implementationSha": "f0c4d1efae88d000874ce16cc7fd07ac2fa66f69",
+  "capture": {
+    "tool": "scripts/browser/tree-ux.mjs",
+    "browser": "Chromium 145.0.7632.6",
+    "origin": "http://127.0.0.1:<ephemeral-port>",
+    "theme": "dark",
+    "assetMode": "neutral fallback",
+    "officialArtworkEnabled": false,
+    "artworkNote": "No restricted or official artwork is present in these captures."
+  },
+  "game": "Path of Exile 1",
+  "build": {
+    "id": "absolution-guardian",
+    "name": "Absolution Guardian",
+    "step": "endgame-pinnacle",
+    "treeState": "Fit selected allocation; level 96, 112 passive points, 25 notables, 6 jewels"
+  },
+  "captures": [
+    {
+      "revision": "07c4afdc265c0b2862de1f2e9f4077e4f5414fe7",
+      "phase": "before",
+      "viewport": { "width": 1365, "height": 900, "deviceScaleFactor": 1 },
+      "captureUrlPath": "/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "captureUrlTemplate": "http://127.0.0.1:<ephemeral-port>/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "image": "before/poe1-absolution-endgame-desktop.png",
+      "sha256": "9613b20834bcb7ba76bf2565f1cab50f8e7484cba94562af33dc234179bd34ca"
+    },
+    {
+      "revision": "07c4afdc265c0b2862de1f2e9f4077e4f5414fe7",
+      "phase": "before",
+      "viewport": { "width": 375, "height": 812, "deviceScaleFactor": 1 },
+      "captureUrlPath": "/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "captureUrlTemplate": "http://127.0.0.1:<ephemeral-port>/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "image": "before/poe1-absolution-endgame-mobile.png",
+      "sha256": "cf15823bd3aa6bc346b10c0085b10dc1ad35e50998c3c44c08d812054f19958e"
+    },
+    {
+      "revision": "f0c4d1efae88d000874ce16cc7fd07ac2fa66f69",
+      "phase": "after",
+      "viewport": { "width": 1365, "height": 900, "deviceScaleFactor": 1 },
+      "captureUrlPath": "/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "captureUrlTemplate": "http://127.0.0.1:<ephemeral-port>/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "image": "after/poe1-absolution-endgame-desktop.png",
+      "sha256": "9613b20834bcb7ba76bf2565f1cab50f8e7484cba94562af33dc234179bd34ca"
+    },
+    {
+      "revision": "f0c4d1efae88d000874ce16cc7fd07ac2fa66f69",
+      "phase": "after",
+      "viewport": { "width": 375, "height": 812, "deviceScaleFactor": 1 },
+      "captureUrlPath": "/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "captureUrlTemplate": "http://127.0.0.1:<ephemeral-port>/build.html#build=absolution-guardian&step=endgame-pinnacle",
+      "image": "after/poe1-absolution-endgame-mobile.png",
+      "sha256": "8b453689defd848bd0606468087119c4d6692f000d62712a406d51fa9a67ae08"
+    }
+  ]
+}
