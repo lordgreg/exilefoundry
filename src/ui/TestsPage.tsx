@@ -1,10 +1,11 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { AUDIT_CASES } from '../core/audit/cases.ts';
 import {
   AUDIT_PHASES,
   AUDIT_STRICTNESS,
   buildAuditReport,
   type AuditBuild,
+  type AuditReport,
   type AuditVariant,
 } from '../core/audit/report.ts';
 import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
@@ -13,6 +14,7 @@ import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { AuditCardGrid, AuditOutcomeCard } from './audit/AuditCards.tsx';
+import { AuditLoadingPage } from './audit/AuditLoading.tsx';
 import { ThemeSelector } from './ThemeSelector.tsx';
 const Poe2AuditPage = lazy(() => import('./poe2/Poe2AuditPage.tsx'));
 
@@ -57,16 +59,30 @@ function cssColor(color: readonly number[] | undefined): string | undefined {
 
 function Poe1TestsPage() {
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
-  const report = useMemo(() => buildAuditReport({ theme }), [theme]);
+  const [report, setReport] = useState<AuditReport | null>(null);
+  const [reporting, setReporting] = useState(true);
   const [selection, setSelection] = useState<Selection | null>(() => readHash());
   const [buildLabel, setBuildLabel] = useState(() => readHash()?.build ?? '');
-  const selectedBuild =
-    report.builds.find((build) => build.label === buildLabel) ?? report.builds[0];
 
-  const totalVariants = report.builds.length * AUDIT_PHASES.length * AUDIT_STRICTNESS.length;
+  // The report builds every preset variant. Defer it past the first paint so
+  // the page shows its shell and a loading state instead of a blank screen.
+  useEffect(() => {
+    let active = true;
+    setReporting(true);
+    const timer = window.setTimeout(() => {
+      const next = buildAuditReport({ theme });
+      if (!active) return;
+      setReport(next);
+      setReporting(false);
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [theme]);
 
   const detail = useMemo(() => {
-    if (!selection) return null;
+    if (!report || !selection) return null;
     const build = report.builds.find((entry) => entry.label === selection.build);
     const variant = build?.variants.find(
       (entry) =>
@@ -78,6 +94,20 @@ function Poe1TestsPage() {
     if (!build || !variant || !cell || !auditCase) return null;
     return { build, variant, cell, auditCase };
   }, [report, selection]);
+
+  if (!report) {
+    return (
+      <AuditLoadingPage
+        game="poe1"
+        label="Building the Path of Exile 1 behaviour audit…"
+      />
+    );
+  }
+
+  const selectedBuild =
+    report.builds.find((build) => build.label === buildLabel) ?? report.builds[0];
+
+  const totalVariants = report.builds.length * AUDIT_PHASES.length * AUDIT_STRICTNESS.length;
 
   function select(build: AuditBuild, variant: AuditVariant, caseId: string) {
     const next: Selection = {
@@ -97,7 +127,7 @@ function Poe1TestsPage() {
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh" aria-busy={reporting}>
       <SiteHeader active="tests" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 sm:py-12">
       <header>
@@ -166,6 +196,15 @@ function Poe1TestsPage() {
         </div>
         <div className="mt-5 border-t border-ink-700 pt-4">
           <ThemeSelector theme={theme} onChange={setTheme} id="poe1-audit-theme" />
+          {reporting && (
+            <p role="status" className="mt-2 flex items-center gap-2 text-[11px] text-zinc-500">
+              <span
+                aria-hidden="true"
+                className="size-3 animate-spin rounded-full border-2 border-ink-600 border-t-gold-300"
+              />
+              Rebuilding the report for this theme…
+            </p>
+          )}
         </div>
       </section>
 
@@ -319,7 +358,14 @@ export default function TestsPage() {
     new URLSearchParams(window.location.hash.slice(1)).get('game') === 'poe2';
   if (!isPoe2) return <Poe1TestsPage />;
   return (
-    <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <AuditLoadingPage
+          game="poe2"
+          label="Loading the Path of Exile 2 behaviour audit…"
+        />
+      }
+    >
       <Poe2AuditPage />
     </Suspense>
   );

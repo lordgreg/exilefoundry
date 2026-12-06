@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Poe2CandidateState } from './candidateState.ts';
 import { encodePoe2CandidateHash } from './candidateState.ts';
 import {
@@ -17,6 +17,7 @@ import { PageHeading } from '../PageHeading.tsx';
 import { ThemeSelector } from '../ThemeSelector.tsx';
 import type { StyleFields } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import { AuditCardGrid, AuditOutcomeCard } from '../audit/AuditCards.tsx';
+import { AuditLoadingPage } from '../audit/AuditLoading.tsx';
 
 type AuditKind = 'from-scratch' | 'family' | 'ascendancy' | 'build';
 type AuditItem = {
@@ -88,7 +89,15 @@ function stateOptions(): { kind: AuditKind; label: string; base: Omit<Poe2Candid
 }
 
 function presetId(base: Omit<Poe2CandidateState, 'phase' | 'strictness'>) {
-  return `${base.mode}:${'familyId' in base ? base.familyId : 'ascendancyId' in base ? base.ascendancyId : 'buildId' in base ? base.buildId : 'scratch'}`;
+  const selector =
+    'ascendancyId' in base
+      ? base.ascendancyId
+      : 'familyId' in base
+        ? base.familyId
+        : 'buildId' in base
+          ? base.buildId
+          : 'scratch';
+  return `${base.mode}:${selector}`;
 }
 
 function outcomeClass(cell: AuditCell) {
@@ -101,60 +110,100 @@ function outcomeClass(cell: AuditCell) {
     : 'bg-rose-950/70 hover:bg-rose-900';
 }
 
+function buildRows(
+  theme: ThemeId,
+  preset: ReturnType<typeof stateOptions>[number],
+): AuditRow[] {
+  const catalogue = POE2_LOCAL_CATALOGUE;
+  if (!catalogue) return [];
+  const phases = catalogue.phases;
+  const strictness = catalogue.strictness;
+  const { kind: rowKind, label, base } = preset;
+  return phases.flatMap((phase) =>
+    strictness.map((level) => {
+      const state = { ...base, phase: phase.id, strictness: level.id, theme } as Poe2CandidateState;
+      const compiled = compileLocalPoe2Filter({ state, rules: [] });
+      const cells = ITEMS.map((item): AuditCell => {
+        if (!compiled.ok || !compiled.evaluate) {
+          return {
+            item,
+            status: 'compile-error',
+            reason: compiled.ok ? 'No offline evaluator was returned.' : compiled.diagnostics[0]?.message ?? 'Compilation failed.',
+          };
+        }
+        const result = compiled.evaluate(item.item);
+        return {
+          item,
+          status: result.status,
+          ...(result.status === 'matched'
+            ? {
+                action: result.action,
+                index: result.index,
+                rule: compiled.rules?.[result.index],
+                style: result.style,
+              }
+            : {}),
+          reason: result.status === 'incomplete'
+            ? result.missing.join('; ')
+            : result.status === 'matched'
+              ? `Matched rule ${result.index + 1} with action ${result.action}.`
+              : result.reason,
+        };
+      });
+      return {
+        id: `${presetId(base)}:${phase.id}:${level.id}`,
+        presetId: presetId(base),
+        presetLabel: label,
+        kind: rowKind,
+        label: `${phase.name} / ${level.name}`,
+        state,
+        cells,
+      };
+    }),
+  );
+}
+
 export default function Poe2AuditPage() {
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [selection, setSelection] = useState<{ rowId: string; itemId: string } | null>(null);
-  const rows = useMemo((): AuditRow[] => {
-    const catalogue = POE2_LOCAL_CATALOGUE;
-    if (!catalogue) return [];
-    const phases = catalogue.phases;
-    const strictness = catalogue.strictness;
-    return stateOptions().flatMap(({ kind: rowKind, label, base }) =>
-      phases.flatMap((phase) =>
-        strictness.map((level) => {
-          const state = { ...base, phase: phase.id, strictness: level.id, theme } as Poe2CandidateState;
-          const compiled = compileLocalPoe2Filter({ state, rules: [] });
-          const cells = ITEMS.map((item): AuditCell => {
-            if (!compiled.ok || !compiled.evaluate) {
-              return {
-                item,
-                status: 'compile-error',
-                reason: compiled.ok ? 'No offline evaluator was returned.' : compiled.diagnostics[0]?.message ?? 'Compilation failed.',
-              };
-            }
-            const result = compiled.evaluate(item.item);
-            return {
-              item,
-              status: result.status,
-              ...(result.status === 'matched'
-                ? {
-                    action: result.action,
-                    index: result.index,
-                    rule: compiled.rules?.[result.index],
-                    style: result.style,
-                  }
-                : {}),
-              reason: result.status === 'incomplete'
-                ? result.missing.join('; ')
-                : result.status === 'matched'
-                  ? `Matched rule ${result.index + 1} with action ${result.action}.`
-                  : result.reason,
-            };
-          });
-          return {
-            id: `${presetId(base)}:${phase.id}:${level.id}`,
-            presetId: presetId(base),
-            presetLabel: label,
-            kind: rowKind,
-            label: `${phase.name} / ${level.name}`,
-            state,
-            cells,
-          };
-        }),
-      ),
-    );
-  }, [theme]);
   const [selectedPresetId, setSelectedPresetId] = useState('');
+  const presets = stateOptions();
+  const activePresetId = selectedPresetId || (presets[0] ? presetId(presets[0].base) : '');
+  const activePreset = presets.find((preset) => presetId(preset.base) === activePresetId);
+  const [rows, setRows] = useState<AuditRow[] | null>(null);
+  const [reporting, setReporting] = useState(true);
+
+  // Compiling every sample for one preset is still expensive; defer it so the
+  // shell paints and a loading state replaces the blank screen. Only the
+  // selected preset is evaluated, so changing the dropdown stays fast.
+  useEffect(() => {
+    let active = true;
+    setReporting(true);
+    const timer = window.setTimeout(() => {
+      const next = activePreset ? buildRows(theme, activePreset) : [];
+      if (!active) return;
+      setRows(next);
+      setReporting(false);
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [theme, activePresetId]);
+
+  if (!POE2_LOCAL_CATALOGUE) {
+    return <main className="mx-auto max-w-3xl px-6 py-12 text-sm text-red-300">The local PoE 2 audit catalogue is unavailable.</main>;
+  }
+
+  if (!rows) {
+    return (
+      <AuditLoadingPage
+        game="poe2"
+        label="Running the Path of Exile 2 behaviour audit…"
+      />
+    );
+  }
+
   const selectedPresetRows = rows.filter(({ presetId: id }) =>
     id === (selectedPresetId || rows[0]?.presetId),
   );
@@ -165,12 +214,8 @@ export default function Poe2AuditPage() {
   const selectedRow = selection ? rows.find(({ id }) => id === selection.rowId) : undefined;
   const clientVerified = false;
 
-  if (!POE2_LOCAL_CATALOGUE) {
-    return <main className="mx-auto max-w-3xl px-6 py-12 text-sm text-red-300">The local PoE 2 audit catalogue is unavailable.</main>;
-  }
-
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh" aria-busy={reporting}>
       <SiteHeader active="tests" game="poe2" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 sm:py-12">
         <header>
@@ -192,7 +237,7 @@ export default function Poe2AuditPage() {
               <span className="relative block w-full">
                 <select
                   aria-label="Select audit preset"
-                  value={selectedPreset?.presetId ?? ''}
+                  value={activePresetId}
                   onChange={(event) => {
                     setSelectedPresetId(event.target.value);
                     setSelection(null);
@@ -206,10 +251,10 @@ export default function Poe2AuditPage() {
                         'from-scratch': 'From Scratch',
                         family: 'Family',
                         ascendancy: 'Ascendancy',
-                        build: 'Build fixture',
+                        build: 'Our builds',
                       }[kind]}
                     >
-                      {stateOptions()
+                      {presets
                         .filter((option) => option.kind === kind)
                         .map((option) => (
                           <option key={presetId(option.base)} value={presetId(option.base)}>{option.label}</option>
@@ -241,6 +286,15 @@ export default function Poe2AuditPage() {
               onChange={setTheme}
               id="poe2-audit-theme"
             />
+            {reporting && (
+              <p role="status" className="mt-2 flex items-center gap-2 text-[11px] text-zinc-500">
+                <span
+                  aria-hidden="true"
+                  className="size-3 animate-spin rounded-full border-2 border-ink-600 border-t-gold-300"
+                />
+                Rebuilding the report for this theme…
+              </p>
+            )}
           </div>
         </section>
 
