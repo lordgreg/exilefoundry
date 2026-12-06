@@ -1,51 +1,51 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Build } from '../core/builds/types.ts';
-import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
-import { levelingPlan } from '../core/builds/leveling.ts';
+import type { Build } from '../../core/builds/types.ts';
+import { BUILDS, getBuildEntry } from '../../compiled-data/builds.ts';
+import { levelingPlan } from '../../core/builds/leveling.ts';
 import {
   currentStep,
   measuredFallback,
   resolveStepId,
   stepRangeLabel,
   stepView,
-} from '../core/builds/stepView.ts';
-import { BANDITS } from '../compiled-data/pantheon.ts';
+} from '../../core/builds/stepView.ts';
+import { BANDITS } from '../../compiled-data/pantheon.ts';
 import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
-import InventoryPanel from './InventoryPanel.tsx';
+import InventoryPanel from '../InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
-import BuildIntroduction from './BuildIntroduction.tsx';
-import GuidePageShell from './guide/GuidePageShell.tsx';
+import BuildIntroduction from '../BuildIntroduction.tsx';
+import GuidePageShell from '../guide/GuidePageShell.tsx';
 import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
 import GemsPoe1, { GemLink, gemSourceLabel } from './GemsPoe1.tsx';
 import {
   useOfficialPoe1TreeBackgrounds,
   useOfficialTreeArtwork,
-} from './assets/officialTreeArtwork.ts';
+} from '../assets/officialTreeArtwork.ts';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
-import StepPlanPanel from './StepPlanPanel.tsx';
-import FeedbackPanel from './FeedbackPanel.tsx';
-import BuildChips from './build/BuildChips.tsx';
-import BuildChangelog from './build/BuildChangelog.tsx';
-import { ascendancySelectionForStep } from './build/ascendancySelection.ts';
-import PobCode from './build/PobCode.tsx';
-import StepPicker from './build/StepPicker.tsx';
-import type { GuideSection } from './build/GuideSectionNav.tsx';
-import GuidePageLayout from './guide/GuidePageLayout.tsx';
+import StepPlanPanel from '../StepPlanPanel.tsx';
+import FeedbackPanel from '../FeedbackPanel.tsx';
+import BuildChips from '../build/BuildChips.tsx';
+import BuildChangelog from '../build/BuildChangelog.tsx';
+import { ascendancySelectionForStep } from '../build/ascendancySelection.ts';
+import PobCode from '../build/PobCode.tsx';
+import StepPicker from '../build/StepPicker.tsx';
+import type { GuideSection } from '../build/GuideSectionNav.tsx';
+import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { buildGuideTitle } from './buildTitle.ts';
-import { PageHeading } from './PageHeading.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
 }
 
 const builds = import.meta.glob<{ default: Build }>(
-  '../generated/poe1/builds/*.json',
+  '../../generated/poe1/builds/*.json',
   { eager: true },
 );
 
 function buildById(id: string): Build | undefined {
-  return builds[`../generated/poe1/builds/${id}.json`]?.default;
+  return builds[`../../generated/poe1/builds/${id}.json`]?.default;
 }
 
 function hashParam(name: string): string | null {

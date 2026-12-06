@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { StepViewStep } from '../core/builds/stepView.ts';
-import type { CheckpointMeasurement, TreeView } from '../core/builds/types.ts';
+import type { StepViewStep } from '../../core/builds/stepView.ts';
+import type { CheckpointMeasurement, TreeView } from '../../core/builds/types.ts';
 import {
   checkpointTreeLabel,
   checkpointTreeOptions,

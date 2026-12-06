@@ -1,6 +1,6 @@
-import { STEP_ROOT_LABELS, stepRangeLabel } from '../core/builds/stepView.ts';
-import type { StepViewStep } from '../core/builds/stepView.ts';
-import type { CheckpointMeasurement, TreeView } from '../core/builds/types.ts';
+import { STEP_ROOT_LABELS, stepRangeLabel } from '../../core/builds/stepView.ts';
+import type { StepViewStep } from '../../core/builds/stepView.ts';
+import type { CheckpointMeasurement, TreeView } from '../../core/builds/types.ts';
 
 export type TreeNodeChange = 'new' | 'retained' | 'refunded';
 
