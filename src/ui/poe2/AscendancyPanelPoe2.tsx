@@ -57,20 +57,15 @@ export default function AscendancyPanelPoe2({
     const backgroundAnchor = start && background
       ? { x: start.x + background.offsetX, y: start.y + background.offsetY }
       : null;
-    const extents = background && backgroundAnchor
-      ? [
-        ...nodes,
-        { x: backgroundAnchor.x - background.width / 2, y: backgroundAnchor.y - background.height / 2 },
-        { x: backgroundAnchor.x + background.width / 2, y: backgroundAnchor.y + background.height / 2 },
-      ]
-      : nodes;
+    // Frame the nodes, not the larger class art: the background is a backdrop
+    // and must not shrink the ascendancy choices into pinpricks.
     return {
       nodes,
       byId,
       edges,
       selected,
       backgroundAnchor,
-      bounds: boundsOf(extents, 0.04),
+      bounds: boundsOf(nodes, 0.16),
     };
   }, [geometry, ascendancyName, selectedNodeIds, background]);
 

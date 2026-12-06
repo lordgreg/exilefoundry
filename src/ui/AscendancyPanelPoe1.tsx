@@ -89,7 +89,11 @@ function OfficialAscendancyGraph({
           const width = frame.width * 2;
           const height = frame.height * 2;
           const x = background.x - width / 2;
-          const top = background.y - height;
+          // A half image is the top half of the frame with the group centre at
+          // its bottom edge; a full image is centred on the group.
+          const top = background.half
+            ? background.y - height
+            : background.y - height / 2;
           const sprite = (
             <svg
               x={x}

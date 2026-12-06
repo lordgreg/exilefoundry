@@ -23,7 +23,7 @@ export default function GuidePageLayout({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+    <main className="mx-auto max-w-6xl px-5 py-10 pb-28 sm:px-8 lg:pb-10">
       <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
         <div className="flex flex-col gap-10">
           <header>{header}</header>

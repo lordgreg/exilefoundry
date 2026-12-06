@@ -18,7 +18,9 @@ import type { BuildGuide } from '../../core/builds/guide.ts';
 import type { StepPlan } from '../../core/builds/types.ts';
 import {
   STEP_ROOT_LABELS,
+  currentStep,
   resolveStepId,
+  stepRangeLabel,
   type StepViewRoot,
 } from '../../core/builds/stepView.ts';
 import {
@@ -96,6 +98,9 @@ function toStepRoots(guide: Poe2Guide): StepViewRoot[] {
         id: entry.id,
         root: rootId,
         level: entry.level,
+        // The authored label is the player-facing milestone; `main` is the
+        // skill and repeats across Maps and Endgame.
+        ...((entry.label ?? entry.main) ? { milestone: entry.label ?? entry.main } : {}),
         from,
         measured: false,
         ...(entry.watch ? { watch: entry.watch } : {}),
@@ -136,6 +141,21 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       .map((entry) => guide.tree.checkpoints?.[entry.id])
       .find(Boolean) ??
     [];
+  const checkpointStep = guide.tree.checkpoints?.[step]
+    ? step
+    : orderedSteps
+      .slice(0, Math.max(stepIndex + 1, 0))
+      .reverse()
+      .find((entry) => guide.tree.checkpoints?.[entry.id])?.id;
+  const previousCheckpoint = checkpointStep
+    ? orderedSteps
+      .slice(0, orderedSteps.findIndex((entry) => entry.id === checkpointStep))
+      .reverse()
+      .map((entry) => guide.tree.checkpoints?.[entry.id])
+      .find(Boolean)
+    : undefined;
+  const currentStepView = currentStep(roots, step);
+  const treeLabel = currentStepView ? stepRangeLabel(currentStepView) : guide.name;
   const selectedAscendancy = guide.tree.ascendancyAllocations?.[step] ?? [];
   const selectedGear = guide.gear?.[step] ??
     orderedSteps
@@ -297,7 +317,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           respec notes are in the Maps play notes below.
         </p>
         <div className="mt-3">
-          <PassiveTreePoe2 allocated={selectedTree} label={guide.name} />
+          <PassiveTreePoe2
+            allocated={selectedTree}
+            previousAllocated={previousCheckpoint}
+            label={treeLabel}
+          />
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">
           {guide.tree.targets.map((target) => (

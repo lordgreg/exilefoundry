@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { StepViewRoot } from '../../core/builds/stepView.ts';
+import { currentStep, stepRangeLabel } from '../../core/builds/stepView.ts';
 import StepPicker from './StepPicker.tsx';
 
 export interface GuideSection {
@@ -9,9 +10,51 @@ export interface GuideSection {
   nested?: boolean;
 }
 
+function ContentsList({
+  sections,
+  activeSection,
+  onJump,
+  className,
+}: {
+  sections: readonly GuideSection[];
+  activeSection: string;
+  onJump: (id: string) => void;
+  className: string;
+}) {
+  return (
+    <ul className={className}>
+      {sections.map(({ id, label, nested }) => {
+        const active = activeSection === id;
+        return (
+          <li key={id} className={nested ? 'lg:pl-3' : ''}>
+            <a
+              href={`#${id}`}
+              aria-current={active ? 'location' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                onJump(id);
+              }}
+              className={
+                active
+                  ? 'text-white underline-offset-2'
+                  : 'underline-offset-2 hover:text-zinc-300 hover:underline'
+              }
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /**
- * The guide's sticky contents rail: the step menu plus every section anchor.
- * Both game pages pass their own sections; the scroll tracker is identical.
+ * The guide's sticky contents rail plus a compact mobile step bar. Both game
+ * pages pass their own sections; the scroll tracker and step state are shared.
+ *
+ * On mobile the rail is a bottom sheet so the current step and every phase stay
+ * one tap away at any scroll position instead of sitting after the whole guide.
  */
 export default function GuideSectionNav({
   sections,
@@ -25,6 +68,9 @@ export default function GuideSectionNav({
   onSelect: (id: string) => void;
 }) {
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id ?? '');
+  const selected = currentStep(roots, step);
+  const selectedLabel = selected ? stepRangeLabel(selected) : 'Choose a step';
+  const mobileMenu = useRef<HTMLDetailsElement | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -55,11 +101,18 @@ export default function GuideSectionNav({
     };
   }, [sections]);
 
+  const jump = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const closeMobileMenu = () => {
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  };
+
   return (
-    <aside className="order-first mb-6 lg:order-none lg:mb-0">
+    <aside className="lg:order-none">
       <nav
         aria-label="Contents"
-        className="lg:sticky lg:top-20 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto text-xs text-zinc-500"
+        className="hidden text-xs text-zinc-500 lg:sticky lg:top-20 lg:mt-2 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
       >
         <div className="mb-5">
           <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
@@ -70,33 +123,58 @@ export default function GuideSectionNav({
         <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
           Contents
         </p>
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col lg:gap-y-2">
-          {sections.map(({ id, label, nested }) => {
-            const active = activeSection === id;
-            return (
-              <li key={id} className={nested ? 'lg:pl-3' : ''}>
-                <a
-                  href={`#${id}`}
-                  aria-current={active ? 'location' : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    document
-                      .getElementById(id)
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className={
-                    active
-                      ? 'text-white underline-offset-2'
-                      : 'underline-offset-2 hover:text-zinc-300 hover:underline'
-                  }
-                >
-                  {label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <ContentsList
+          sections={sections}
+          activeSection={activeSection}
+          onJump={jump}
+          className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col lg:gap-y-2"
+        />
       </nav>
+
+      <details
+        ref={mobileMenu}
+        className="group fixed inset-x-0 bottom-0 z-40 border-t border-ink-700 bg-ink-950/95 text-xs text-zinc-400 shadow-[0_-10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md lg:hidden"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+          <span className="min-w-0">
+            <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+              Your step
+            </span>
+            <span className="mt-0.5 block truncate text-[12px] font-medium text-gold-200">
+              {selectedLabel}
+            </span>
+          </span>
+          <span className="shrink-0 rounded border border-ink-600 px-2 py-1 text-[10px] uppercase tracking-[0.12em] text-zinc-300 group-open:text-gold-300">
+            Steps
+          </span>
+        </summary>
+        <div className="absolute bottom-full left-0 right-0 max-h-[70dvh] overflow-y-auto border-t border-ink-700 bg-ink-950 p-4">
+          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+            Your step
+          </p>
+          <StepPicker
+            roots={roots}
+            step={step}
+            onSelect={(id) => {
+              onSelect(id);
+              closeMobileMenu();
+            }}
+            variant="menu"
+          />
+          <p className="mb-2 mt-4 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+            Contents
+          </p>
+          <ContentsList
+            sections={sections}
+            activeSection={activeSection}
+            onJump={(id) => {
+              jump(id);
+              closeMobileMenu();
+            }}
+            className="flex flex-col gap-y-2"
+          />
+        </div>
+      </details>
     </aside>
   );
 }

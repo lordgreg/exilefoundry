@@ -119,7 +119,7 @@ export function resolveStepId(
 }
 
 /** The step being read, or undefined when the build has none. */
-export function currentStep(roots: StepViewRoot[], id: string): StepViewStep | undefined {
+export function currentStep(roots: readonly StepViewRoot[], id: string): StepViewStep | undefined {
   return roots.flatMap((root) => root.steps).find((step) => step.id === id);
 }
 

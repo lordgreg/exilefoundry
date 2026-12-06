@@ -15,7 +15,7 @@ import type {
  */
 export interface Poe2AscendancyAward {
   node: string;
-  award: number;
+  award: 1 | 2 | 3 | 4;
 }
 
 export interface Poe2GuideStep {
