@@ -110,21 +110,23 @@ function OfficialAscendancyGraph({
           const line = trimConnectionToNodes(
             { x: a.x, y: a.y },
             { x: b.x, y: b.y },
-            a.notable ? 24 : 17,
-            b.notable ? 24 : 17,
+            a.keystone ? 27 : a.notable ? 24 : 17,
+            b.keystone ? 27 : b.notable ? 24 : 17,
           );
           if (!line) return null;
           return (
             <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
-              <line
-                x1={line.from.x}
-                y1={line.from.y}
-                x2={line.to.x}
-                y2={line.to.y}
-                stroke={TREE_CONNECTION.active.casingColor}
-                strokeWidth={TREE_CONNECTION.active.casingWidth}
-                vectorEffect="non-scaling-stroke"
-              />
+              {!chosen && (
+                <line
+                  x1={line.from.x}
+                  y1={line.from.y}
+                  x2={line.to.x}
+                  y2={line.to.y}
+                  stroke={TREE_CONNECTION.active.casingColor}
+                  strokeWidth={TREE_CONNECTION.active.casingWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
               {chosen && (
                 <line
                   x1={line.from.x}
