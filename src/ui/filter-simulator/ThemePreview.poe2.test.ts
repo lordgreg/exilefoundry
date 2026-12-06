@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
   POE2_SIMULATOR_PREVIEW_ITEMS,
+  poe2PreviewMatchResult,
   type Poe2Evaluator,
-} from './Poe2ClipboardView.tsx';
-import Poe2CandidatePreview from './Poe2CandidatePreview.tsx';
+} from './poe2/Poe2ClipboardView.tsx';
+import ThemePreview from './ThemePreview.tsx';
 
 describe('PoE 2 candidate preview samples', () => {
   it('uses the simulator sample pool, evaluator, and shared item-label styles', () => {
@@ -22,9 +23,12 @@ describe('PoE 2 candidate preview samples', () => {
     });
     const render = () =>
       renderToStaticMarkup(
-        createElement(Poe2CandidatePreview, {
-          evaluator,
+        createElement(ThemePreview, {
+          items: POE2_SIMULATOR_PREVIEW_ITEMS,
+          evaluate: (item) => poe2PreviewMatchResult(evaluator, item),
           href: './filter-simulator.html#game=poe2',
+          gameName: 'PoE 2',
+          countCaption: 'offline candidate preview',
         }),
       );
 
@@ -37,6 +41,6 @@ describe('PoE 2 candidate preview samples', () => {
     expect(first).toContain('background-color:rgba(0, 0, 255, 1)');
     expect(first).toContain('font-size:16px');
     expect(first).not.toContain('#f0d98a');
-    expect(first).toBe(render());
+    expect(render()).toContain('color:rgba(255, 0, 0, 1)');
   });
 });

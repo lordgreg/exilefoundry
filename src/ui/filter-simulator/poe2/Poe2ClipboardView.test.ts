@@ -6,7 +6,7 @@ import Poe2ClipboardView, { type Poe2Evaluator } from './Poe2ClipboardView.tsx';
 import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
 
 describe('shared PoE 2 simulator presentation', () => {
-  it('uses the shared rule-derived legend and exposes alert and voice previews', () => {
+  it('uses the same curated legend as the PoE 1 simulator', () => {
     const rules: Poe2Rule[] = [{
       action: 'Show',
       conditions: [{ condition: 'Class', operator: '==', value: 'Stackable Currency' }],
@@ -30,10 +30,11 @@ describe('shared PoE 2 simulator presentation', () => {
     }));
 
     expect(html).toContain('Legend');
-    expect(html).toContain('Class == Stackable Currency');
-    expect(html).toContain('Alert 3 at volume 300');
-    expect(html).toContain('Say Alert 3');
-    expect(html).toContain('Preview cue');
-    expect(html).not.toContain('Candidate style legend');
+    expect(html).toContain('Mirror of Kalandra');
+    expect(html).toContain('Tier 1 currency');
+    expect(html).toContain('Rare armour');
+    expect(html).toContain('Say');
+    expect(html).not.toContain('PoE 2 filter rules');
+    expect(html).not.toContain('Class == Stackable Currency');
   });
 });

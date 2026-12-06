@@ -31,6 +31,7 @@ import {
 } from './savedBuilds.ts';
 import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import type { FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { PreviewItem } from '../../core/preview/match.ts';
 import Poe2SavePanel, {
   downloadValidatedPoe2Artifact,
 } from '../save/Poe2SavePanel.tsx';
@@ -43,7 +44,11 @@ import PresetSummaryCard from '../PresetSummaryCard.tsx';
 import FilterPageShell from '../filter/FilterPageShell.tsx';
 import { FilterPageHeader } from '../FilterPageHeader.tsx';
 import type { Poe2ExportAdapter } from './export.ts';
-import Poe2CandidatePreview from '../filter-simulator/poe2/Poe2CandidatePreview.tsx';
+import ThemePreview from '../filter-simulator/ThemePreview.tsx';
+import {
+  POE2_SIMULATOR_PREVIEW_ITEMS,
+  poe2PreviewMatchResult,
+} from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import FilterPreview from '../FilterPreview.tsx';
 import { APP_VERSION } from '../../version.ts';
 import { detectPlatform } from '../../sync/platform.ts';
@@ -138,6 +143,11 @@ export function Poe2Builder({
       : null,
     [compile, rules, state],
   );
+  const previewEvaluate = useMemo(() => {
+    if (!compiled?.ok || !compiled.evaluate) return undefined;
+    const evaluate = compiled.evaluate;
+    return (item: PreviewItem) => poe2PreviewMatchResult(evaluate, item);
+  }, [compiled]);
   const summary = state
     ? describePoe2Selection(catalogue, state, buildProfiles)
     : null;
@@ -498,10 +508,13 @@ export function Poe2Builder({
                   )}
                 </PresetSummaryCard>
               )}
-              {state && compiled?.ok && compiled.evaluate && (
-                <Poe2CandidatePreview
-                  evaluator={compiled.evaluate}
+              {state && previewEvaluate && (
+                <ThemePreview
+                  items={POE2_SIMULATOR_PREVIEW_ITEMS}
+                  evaluate={previewEvaluate}
                   href={`./filter-simulator.html${encodePoe2CandidateHash(state)}`}
+                  gameName="PoE 2"
+                  countCaption="offline candidate preview"
                 />
               )}
             </div>

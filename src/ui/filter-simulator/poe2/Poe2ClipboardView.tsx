@@ -4,8 +4,6 @@ import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
 import type { Poe2Color, Poe2Shape } from '../../../core/filter/poe2/types.ts';
 import { parsePoe2ClipboardText, type Poe2ClipboardItem } from '../../../core/demo/poe2/parse-clipboard.ts';
 import { POE2_SIMULATOR_SAMPLES } from '../../../core/demo/poe2/simulator-samples.ts';
-import SoundLegend from '../SoundLegend.tsx';
-import type { LegendGroup, LegendRow } from '../soundLegend.ts';
 export type {
   Poe2ClipboardResult,
   Poe2ClipboardItem,
@@ -157,47 +155,6 @@ export default function Poe2ClipboardView({
       parseText={parseText}
       evaluate={evaluator ? (item) => poe2PreviewMatchResult(evaluator, item) : undefined}
       ruleDescription={(index) => ruleSummary(rules[index])}
-      legend={<Poe2RuleLegend rules={rules} />}
     />
   );
-}
-
-function Poe2RuleLegend({ rules }: { rules: readonly Poe2Rule[] }) {
-  const rows: LegendRow[] = rules.flatMap((rule, index) => {
-    const iconStyle = rule.styles.find((style) => style.action === 'MinimapIcon');
-    const soundStyle = rule.styles.find((style) => style.action === 'PlayAlertSound');
-    const effectStyle = rule.styles.find((style) => style.action === 'PlayEffect');
-    if (!iconStyle && !soundStyle && !effectStyle) return [];
-    const conditions = rule.conditions
-      .map(({ condition, operator, value }) => `${condition} ${operator} ${value}`)
-      .join(' AND ');
-    const icons = iconStyle && iconStyle.values[0] !== 0
-      ? [{
-          size: iconStyle.values[0] as 1 | 2,
-          color: iconStyle.values[1] as LegendRow['icons'][number]['color'],
-          shape: iconStyle.values[2] as LegendRow['icons'][number]['shape'],
-        }]
-      : [];
-    const sounds = soundStyle ? [soundStyle.values[0] as number] : [];
-    const details = [
-      effectStyle ? `Effect: ${effectStyle.values[0]}` : null,
-      soundStyle ? `Alert ${soundStyle.values[0]} at volume ${soundStyle.values[1]}` : null,
-      iconStyle
-        ? iconStyle.values[0] === 0
-          ? 'No minimap icon'
-          : `Minimap ${iconStyle.values[0]} ${iconStyle.values[1]} ${iconStyle.values[2]}`
-        : null,
-    ].filter(Boolean);
-    return [{
-      id: `poe2-rule-${index}`,
-      title: `${rule.action}${conditions ? ` · ${conditions}` : ' · catch-all'}`,
-      detail: details.join('; '),
-      icons,
-      sounds,
-    }];
-  });
-  const groups: LegendGroup[] = rows.length > 0
-    ? [{ title: 'PoE 2 filter rules', rows }]
-    : [];
-  return <SoundLegend groups={groups} />;
 }

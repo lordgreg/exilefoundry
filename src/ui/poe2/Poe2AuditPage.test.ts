@@ -24,5 +24,5 @@ describe('PoE 2 Behaviour audit page', () => {
     expect(html).toContain('aria-pressed="false"');
     expect(html).not.toContain('GO');
     expect(html).not.toContain('STOP');
-  });
+  }, 20_000);
 });

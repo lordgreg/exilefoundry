@@ -48,6 +48,95 @@ function gearClasses(
   return [...family.gearFocus.weaponClasses, ...(family.gearFocus.offhandClasses ?? [])];
 }
 
+/**
+ * Shared alert/icon palette. Every value mirrors the corresponding PoE 1
+ * legend row, so both simulators can show one legend and the emitted filter
+ * uses the same documented ranges (alert ids 1-16, volume 0-300, icon sizes
+ * 0-2, known colours and shapes).
+ */
+function mediaFor(priority: string): Poe2StyleAction[] {
+  switch (priority) {
+    case 'gold':
+      return [];
+    case 'currency-tier-1':
+      return [
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'PlayEffect', values: ['Yellow'] },
+        { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ];
+    case 'currency-tier-2':
+      return [
+        { action: 'PlayAlertSound', values: [5, 220] },
+        { action: 'MinimapIcon', values: [1, 'Yellow', 'Diamond'] },
+      ];
+    case 'currency-tier-3':
+      return [];
+    case 'gem-high':
+      return [
+        { action: 'PlayAlertSound', values: [8, 220] },
+        { action: 'MinimapIcon', values: [2, 'Cyan', 'Star'] },
+      ];
+    case 'gear-weapon':
+      return [
+        { action: 'PlayAlertSound', values: [1, 300] },
+        { action: 'MinimapIcon', values: [1, 'Yellow', 'Kite'] },
+      ];
+    case 'gear-armour':
+    case 'gear-rare':
+      return [
+        { action: 'PlayAlertSound', values: [2, 220] },
+        { action: 'MinimapIcon', values: [1, 'Yellow', 'Square'] },
+      ];
+    case 'gear-accessory':
+      return [
+        { action: 'PlayAlertSound', values: [3, 150] },
+        { action: 'MinimapIcon', values: [1, 'Yellow', 'Circle'] },
+      ];
+    case 'gear-flask':
+      return [
+        { action: 'PlayAlertSound', values: [3, 150] },
+        { action: 'MinimapIcon', values: [1, 'Blue', 'Triangle'] },
+      ];
+    case 'gear-unique-flask':
+      return [
+        { action: 'PlayAlertSound', values: [4, 200] },
+        { action: 'MinimapIcon', values: [2, 'Orange', 'Triangle'] },
+      ];
+    case 'gear-unique':
+      return [
+        { action: 'PlayAlertSound', values: [4, 200] },
+        { action: 'MinimapIcon', values: [1, 'Orange', 'Star'] },
+      ];
+    case 'gear-sockets':
+      return [
+        { action: 'PlayAlertSound', values: [2, 220] },
+        { action: 'MinimapIcon', values: [2, 'Green', 'Star'] },
+      ];
+    case 'gear-magic':
+      return [];
+    case 'waystones':
+      return [
+        { action: 'PlayAlertSound', values: [2, 180] },
+        { action: 'MinimapIcon', values: [1, 'Red', 'Moon'] },
+      ];
+    case 'waystone-high':
+      return [
+        { action: 'PlayAlertSound', values: [2, 180] },
+        { action: 'PlayEffect', values: ['Red'] },
+        { action: 'MinimapIcon', values: [2, 'Red', 'Star'] },
+      ];
+    case 'quest-items':
+      return [
+        { action: 'PlayAlertSound', values: [1, 300] },
+        { action: 'MinimapIcon', values: [1, 'Green', 'Pentagon'] },
+      ];
+    case 'socketables':
+      return [{ action: 'MinimapIcon', values: [1, 'Yellow', 'Moon'] }];
+    default:
+      return [];
+  }
+}
+
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const role: ThemeColorRole =
     priority === 'gold' ? 'gold'
@@ -59,10 +148,16 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
             : priority === 'socketables' ? 'fragment'
               : priority === 'waystones' || priority === 'waystone-high' ? 'map'
                 : priority === 'quest-items' ? 'quest'
-                  : priority === 'gear-focus' || priority === 'gear-rare' ? 'equipment'
-                    : priority === 'gear-magic' ? 'magic'
-                      : priority === 'gear-normal' ? 'normal'
-                        : 'fallback';
+                  : priority === 'gear-focus' || priority === 'gear-rare' ||
+                      priority === 'gear-weapon' || priority === 'gear-armour' ||
+                      priority === 'gear-accessory' || priority === 'gear-sockets'
+                    ? 'equipment'
+                    : priority === 'gear-unique' || priority === 'gear-unique-flask'
+                      ? 'unique'
+                      : priority === 'gear-flask' ? 'equipment'
+                        : priority === 'gear-magic' ? 'magic'
+                          : priority === 'gear-normal' ? 'normal'
+                            : 'fallback';
   const colors = themeColors(selection.theme ?? DEFAULT_THEME, role);
   const rgba = (color: readonly number[]) =>
     [...color.slice(0, 3), color[3] ?? 255] as [number, number, number, number];
@@ -88,6 +183,8 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
   if (focus && selection.strictness === 'uber') {
     styles.push({ action: 'SetFontSize', values: [42] });
   }
+  // The muted theme intentionally drops sounds and minimap icons.
+  if (selection.theme !== 'muted') styles.push(...mediaFor(priority));
   return styles;
 }
 
@@ -223,6 +320,26 @@ function waystoneTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
   ];
 }
 
+/**
+ * Match the shared legend row for a gear class: weapons, armour, jewellery and
+ * flasks keep their PoE 1 icon/alert identity instead of one generic rare style.
+ */
+function gearStylePriority(
+  className: string,
+  kind: 'rare' | 'magic' | 'normal' | 'unique',
+): string {
+  const flask = (FLASK_CLASSES as readonly string[]).includes(className);
+  const jewellery = (JEWELLERY_CLASSES as readonly string[]).includes(className);
+  const armour = (ARMOUR_CLASSES as readonly string[]).includes(className);
+  if (kind === 'unique') return flask ? 'gear-unique-flask' : 'gear-unique';
+  if (kind === 'magic') return flask ? 'gear-flask' : 'gear-magic';
+  if (kind === 'normal') return 'gear-normal';
+  if (flask) return 'gear-flask';
+  if (jewellery) return 'gear-accessory';
+  if (armour) return 'gear-armour';
+  return 'gear-weapon';
+}
+
 function gearMatrixRules(
   selection: Poe2PresetSelection,
   equipment: readonly string[],
@@ -231,10 +348,10 @@ function gearMatrixRules(
   const gate = GEAR_GATES[selection.phase][selection.strictness];
   const rules: Poe2Rule[] = [];
   for (const className of equipment) {
-    for (const [rarity, minLevel, priority] of [
-      ['Rare', gate.rare, 'gear-rare'],
-      ['Magic', gate.magic, 'gear-magic'],
-      ['Normal', gate.normal, 'gear-normal'],
+    for (const [rarity, minLevel, kind] of [
+      ['Rare', gate.rare, 'rare'],
+      ['Magic', gate.magic, 'magic'],
+      ['Normal', gate.normal, 'normal'],
     ] as const) {
       rules.push({
         action: 'Show',
@@ -243,7 +360,7 @@ function gearMatrixRules(
           { condition: 'Rarity', operator: '==', value: rarity },
           { condition: 'ItemLevel', operator: '>=', value: minLevel },
         ],
-        styles: stylesFor(priority, selection),
+        styles: stylesFor(gearStylePriority(className, kind), selection),
       });
     }
     rules.push({
@@ -252,7 +369,7 @@ function gearMatrixRules(
         { condition: 'Class', operator: '==', value: className },
         { condition: 'Rarity', operator: '==', value: 'Unique' },
       ],
-      styles: stylesFor('gear-rare', selection),
+      styles: stylesFor(gearStylePriority(className, 'unique'), selection),
     });
     if (sockets) {
       rules.push({
@@ -261,7 +378,7 @@ function gearMatrixRules(
           { condition: 'Class', operator: '==', value: className },
           { condition: 'Sockets', operator: '>=', value: 3 },
         ],
-        styles: stylesFor('gear-rare', selection),
+        styles: stylesFor('gear-sockets', selection),
       });
       rules.push({
         action: 'Show',
@@ -269,7 +386,7 @@ function gearMatrixRules(
           { condition: 'Class', operator: '==', value: className },
           { condition: 'Sockets', operator: '>=', value: 2 },
         ],
-        styles: stylesFor('gear-magic', selection),
+        styles: stylesFor('gear-sockets', selection),
       });
     }
   }

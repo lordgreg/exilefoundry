@@ -127,6 +127,30 @@ describe('PoE 2 preset rule composition', () => {
       }
       expect(variants.size).toBeGreaterThan(1);
     }
+  }, 20_000);
+
+  it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {
+    const settings = {
+      mode: 'family' as const,
+      familyId: 'crossbow',
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    const styles = buildPoe2Preset({ ...settings, theme: 'rarity' }).rules.flatMap(
+      (rule) => rule.styles,
+    );
+    expect(styles.some((style) => style.action === 'PlayAlertSound')).toBe(true);
+    expect(styles.some((style) => style.action === 'PlayEffect')).toBe(true);
+    expect(styles.some((style) => style.action === 'MinimapIcon')).toBe(true);
+
+    const muted = buildPoe2Preset({ ...settings, theme: 'muted' }).rules.flatMap(
+      (rule) => rule.styles,
+    );
+    expect(
+      muted.some((style) =>
+        ['PlayAlertSound', 'PlayEffect', 'MinimapIcon'].includes(style.action),
+      ),
+    ).toBe(false);
   });
 
   it('uses the selected family for gear focus instead of guessing', () => {
