@@ -106,7 +106,7 @@ All three are native GitHub badges linked to the workflow's Actions page; no thi
 |---|---|
 | Presets, families, ascendancies | [`src/presets/`](https://github.com/lordgreg/exilefoundry/tree/master/src/presets) |
 | Build seeds and gear profiles | [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) |
-| PoE 2 placeholder guide and config | [`src/builds-poe2/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe2) |
+| PoE 2 guide seeds and config | [`src/builds-poe2/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe2) |
 | Guide steps and tree routing | [`src/core/builds/steps.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/steps.ts), [`src/core/builds/tree-route.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/tree-route.ts) |
 | Filter emission and matching | [`src/core/filter/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/filter), [`src/core/preview/match.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/preview/match.ts) |
 | Custom rules and share codes | [`src/core/rules/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/rules), [`src/core/share/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/share) |

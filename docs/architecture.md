@@ -12,7 +12,7 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/compiled-data/` | Typed accessors over compiled presets and build data |
 | `src/presets/` | Editable YAML preset sources (families, ascendancies, leagues) and JSON Schemas |
 | `src/builds-poe1/` | Hand-curated YAML build seeds plus gear budget, checkpoint, pantheon, and gem-source configs |
-| `src/builds-poe2/` | PoE 2 placeholder guide and config (ascendancies, gem sources, league) |
+| `src/builds-poe2/` | PoE 2 guide seeds and config (ascendancies, gem sources, league) |
 | `src/generated/` | Committed compiled JSON for presets, economy snapshots, and verified builds |
 | `scripts/` | YAML compilers, RePoE and poe.ninja data extractors, build verification pipeline, and YAML schema validation |
 

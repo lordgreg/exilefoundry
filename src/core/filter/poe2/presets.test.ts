@@ -129,6 +129,48 @@ describe('PoE 2 preset rule composition', () => {
     }
   }, 20_000);
 
+  it('filters armour bases by the family defence type', () => {
+    const bodyArmourRules = (familyId: string) =>
+      buildPoe2Preset({
+        mode: 'family',
+        familyId,
+        phase: 'endgame',
+        strictness: 'strict',
+      }).rules.filter((rule) =>
+        rule.conditions.some(
+          (condition) => condition.condition === 'Class' && condition.value === 'Body Armours',
+        ),
+      );
+    const melee = bodyArmourRules('melee');
+    const meleeShows = melee.filter((rule) => rule.action === 'Show');
+    expect(meleeShows.length).toBeGreaterThan(0);
+    expect(meleeShows.every((rule) =>
+      rule.conditions.some(
+        (condition) => condition.condition === 'BaseArmour' && condition.operator === '>=',
+      ) && rule.conditions.some(
+        (condition) => condition.condition === 'BaseEnergyShield' && condition.operator === '<=',
+      ),
+    )).toBe(true);
+    expect(melee.some((rule) => rule.action === 'Hide')).toBe(true);
+
+    const bow = bodyArmourRules('bow');
+    const bowShows = bow.filter((rule) => rule.action === 'Show');
+    expect(bowShows.every((rule) =>
+      rule.conditions.some(
+        (condition) => condition.condition === 'BaseEvasion' && condition.operator === '>=',
+      ) && rule.conditions.some(
+        (condition) => condition.condition === 'BaseArmour' && condition.operator === '<=',
+      ),
+    )).toBe(true);
+
+    const caster = bodyArmourRules('caster').filter((rule) => rule.action === 'Show');
+    expect(caster.some((rule) =>
+      rule.conditions.some(
+        (condition) => condition.condition === 'BaseEnergyShield' && condition.operator === '>=',
+      ),
+    )).toBe(true);
+  });
+
   it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {
     const settings = {
       mode: 'family' as const,

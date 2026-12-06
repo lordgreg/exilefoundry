@@ -241,7 +241,7 @@
         {
           "type": "array",
           "minItems": 1,
-          "description": "A compact guide step list, used by the PoE 2 placeholder.",
+          "description": "A legacy compact step list retained for older PoE 2 seeds. New PoE 2 guides use the same three-root step shape as PoE 1.",
           "items": {
             "$ref": "#/$defs/stepSub"
           }
@@ -282,6 +282,20 @@
       "type": "string",
       "minLength": 1,
       "description": "Which entry in src/presets/poe1/gear/profiles.yaml supplies the bases. Defaults to `caster`, the budget's shared slot table."
+    },
+    "gear": {
+      "type": "object",
+      "description": "PoE 2 authored per-step inventory snapshots, keyed by stable step id.",
+      "additionalProperties": {
+        "$ref": "#/$defs/gearItemList"
+      }
+    },
+    "charms": {
+      "type": "object",
+      "description": "PoE 2 authored per-step charm snapshots, keyed by stable step id.",
+      "additionalProperties": {
+        "$ref": "#/$defs/gearItemList"
+      }
     },
     "filter": {
       "type": "object",
@@ -342,6 +356,20 @@
             "add": {
               "$ref": "#/$defs/passiveNodeIds"
             }
+          }
+        },
+        "checkpoints": {
+          "type": "object",
+          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id.",
+          "additionalProperties": {
+            "$ref": "#/$defs/passiveNodeIds"
+          }
+        },
+        "ascendancyAllocations": {
+          "type": "object",
+          "description": "PoE 2 per-step ascendancy node allocations, keyed by stable step id.",
+          "additionalProperties": {
+            "$ref": "#/$defs/passiveNodeIds"
           }
         }
       }
@@ -447,14 +475,6 @@
       "type": "string",
       "minLength": 1
     },
-    "status": {
-      "enum": [
-        "placeholder",
-        "draft",
-        "verified",
-        "stale"
-      ]
-    },
     "updatedAt": {
       "type": "string",
       "format": "date"
@@ -488,6 +508,53 @@
     }
   },
   "$defs": {
+    "gearItemList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "base",
+          "mods"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rarity": {
+            "enum": [
+              "NORMAL",
+              "MAGIC",
+              "RARE",
+              "UNIQUE"
+            ]
+          },
+          "ilvl": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "budget": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "passiveNodeIds": {
       "type": "array",
       "minItems": 1,
@@ -525,7 +592,7 @@
       "properties": {
         "from": {
           "type": "integer",
-          "minimum": 2,
+          "minimum": 1,
           "maximum": 100,
           "description": "Must be the previous sub-step's level."
         },
@@ -1063,14 +1130,16 @@
           "className",
           "ascendancy",
           "mainSkill",
-          "status",
-          "updatedAt",
-          "sections"
+          "summary",
+          "steps",
+          "tree",
+          "ascendancyOrder",
+          "guide",
+          "updatedAt"
         ],
         "properties": {
           "steps": {
-            "type": "array",
-            "minItems": 1
+            "type": "object"
           }
         }
       }

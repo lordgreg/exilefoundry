@@ -149,6 +149,8 @@ export function compilePoe2PresetData(documents, registry, review) {
     name: family.name,
     summary: family.summary,
     kind: 'gear-focus',
+    armourTags: family.armourTags,
+    ...(family.shieldTags ? { shieldTags: family.shieldTags } : {}),
     gearFocus: {
       weaponClasses: family.weapon.itemClasses,
       ...(family.offhand ? { offhandClasses: family.offhand.itemClasses } : {}),

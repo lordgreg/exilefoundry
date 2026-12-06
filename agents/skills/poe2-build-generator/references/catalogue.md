@@ -1,8 +1,7 @@
 # Initial PoE 2 catalogue backlog
 
 The Spark Chronomancer reference (#74) comes first. Preserve its identity:
-Stormweaver is a separate proposed variant and the current Stormweaver
-placeholder is not the reference. Resolve concrete correctness and game-data
+Stormweaver is a separate proposed variant and is not the reference. Resolve concrete correctness and game-data
 dependencies (#67, #69, #267), then obtain owner acceptance on desktop and
 mobile before expanding the catalogue (#257/#258). Use the live issues and
 Project for status; this list authorizes neither a patch change nor publication.

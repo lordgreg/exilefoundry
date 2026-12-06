@@ -301,7 +301,7 @@ export function toPoe2Catalogue(value: unknown): Poe2CatalogueValidation {
     const family = readCompiledEntity(
       entry,
       ['id', 'name'],
-      ['kind', 'summary', 'gearFocus'],
+      ['kind', 'summary', 'gearFocus', 'armourTags', 'shieldTags'],
       errors,
     );
     if (family) {

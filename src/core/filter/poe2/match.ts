@@ -22,6 +22,9 @@ export interface Poe2Item {
   gemLevel?: number
   sockets?: number
   linkedSockets?: number
+  baseArmour?: number
+  baseEvasion?: number
+  baseEnergyShield?: number
 }
 
 type RuleMatch =
@@ -37,6 +40,7 @@ function validItemUnsafe(item: unknown): item is Poe2Item {
   const fields = [
     'className', 'rarity', 'baseType', 'waystoneTier', 'areaLevel', 'itemLevel',
     'stackSize', 'quality', 'gemLevel', 'sockets', 'linkedSockets',
+    'baseArmour', 'baseEvasion', 'baseEnergyShield',
   ];
   for (const key of Reflect.ownKeys(record)) {
     if (typeof key !== 'string' || !fields.includes(key)) return false;
@@ -57,6 +61,9 @@ function validItemUnsafe(item: unknown): item is Poe2Item {
   if (!bounded(record.gemLevel, 0, 999)) return false;
   if (!bounded(record.sockets, 0, 999)) return false;
   if (!bounded(record.linkedSockets, 0, 999)) return false;
+  if (!bounded(record.baseArmour, 0, 99999)) return false;
+  if (!bounded(record.baseEvasion, 0, 99999)) return false;
+  if (!bounded(record.baseEnergyShield, 0, 99999)) return false;
   return true;
 }
 
@@ -85,7 +92,10 @@ function matches(rule: Poe2Rule, item: Poe2Item): RuleMatch {
                 : condition.condition === 'GemLevel' ? 'gemLevel'
                   : condition.condition === 'Sockets' ? 'sockets'
                     : condition.condition === 'LinkedSockets' ? 'linkedSockets'
-                      : null;
+                    : condition.condition === 'BaseArmour' ? 'baseArmour'
+                      : condition.condition === 'BaseEvasion' ? 'baseEvasion'
+                        : condition.condition === 'BaseEnergyShield' ? 'baseEnergyShield'
+                          : null;
       if (!field) {
         const unsupported = condition as { condition: string };
         return { unsupported: `condition "${unsupported.condition}"` };

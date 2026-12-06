@@ -31,7 +31,7 @@ game's facts never substitutes or overwrites the other game's data.
 
 The shared `builds:*` dispatcher is PoE 1 only. PoE 2 build verification is
 paused. The schema validator checks JSON guides in `src/builds-poe2/`, but
-only `placeholder.json` is wired into the catalogue.
+the PoE 2 guide route is wired into the catalogue.
 
 ## Read-back and supplementary evidence
 

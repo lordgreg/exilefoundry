@@ -15,7 +15,7 @@ import type {
 const HEADER_LINE = /^# [A-Za-z0-9][A-Za-z0-9 ._:/=-]{0,100}$/;
 const NAME_CONDITION = /^(Class|BaseType) == "([^"\r\n]+)"$/;
 const NUMERIC_CONDITION =
-  /^(WaystoneTier|AreaLevel|ItemLevel|StackSize|Quality|GemLevel|Sockets|LinkedSockets) (<=|>=) (0|[1-9][0-9]{0,5})$/;
+  /^(WaystoneTier|AreaLevel|ItemLevel|StackSize|Quality|GemLevel|Sockets|LinkedSockets|BaseArmour|BaseEvasion|BaseEnergyShield) (<=|>=) (0|[1-9][0-9]{0,5})$/;
 const RARITY_CONDITION = /^Rarity (Normal|Magic|Rare|Unique)$/;
 
 function lineFailure<T>(line: number, message: string): Poe2Result<T> {

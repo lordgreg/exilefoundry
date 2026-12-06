@@ -44,6 +44,9 @@ function toPreviewItem(
     ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
     ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
     ...(item.waystoneTier !== undefined ? { mapTier: item.waystoneTier } : {}),
+    ...(item.baseArmour !== undefined ? { baseArmour: item.baseArmour } : {}),
+    ...(item.baseEvasion !== undefined ? { baseEvasion: item.baseEvasion } : {}),
+    ...(item.baseEnergyShield !== undefined ? { baseEnergyShield: item.baseEnergyShield } : {}),
   };
 }
 
@@ -64,6 +67,9 @@ export function toPoe2ClipboardItem(item: PreviewItem): Poe2ClipboardItem {
     ...(item.mapTier !== undefined ? { waystoneTier: item.mapTier } : {}),
     ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
     ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
+    ...(item.baseArmour !== undefined ? { baseArmour: item.baseArmour } : {}),
+    ...(item.baseEvasion !== undefined ? { baseEvasion: item.baseEvasion } : {}),
+    ...(item.baseEnergyShield !== undefined ? { baseEnergyShield: item.baseEnergyShield } : {}),
   };
 }
 

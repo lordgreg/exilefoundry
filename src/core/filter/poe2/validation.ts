@@ -31,6 +31,9 @@ const CAPABILITY: Record<Poe2Condition['condition'], CapabilityId> = {
   GemLevel: 'gem-level',
   Sockets: 'sockets',
   LinkedSockets: 'linked-sockets',
+  BaseArmour: 'base-armour',
+  BaseEvasion: 'base-evasion',
+  BaseEnergyShield: 'base-energy-shield',
 };
 const RARITIES = ['Normal', 'Magic', 'Rare', 'Unique'];
 const NUMERIC_CONDITIONS = new Set([
@@ -42,6 +45,9 @@ const NUMERIC_CONDITIONS = new Set([
   'GemLevel',
   'Sockets',
   'LinkedSockets',
+  'BaseArmour',
+  'BaseEvasion',
+  'BaseEnergyShield',
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -134,7 +140,11 @@ export function validatePoe2Condition(input: unknown): Poe2Condition | string {
     return { condition: input.condition, operator: '==', value: input.value as 'Normal' | 'Magic' | 'Rare' | 'Unique' };
   }
   if (typeof input.condition === 'string' && NUMERIC_CONDITIONS.has(input.condition)) {
-    const max = input.condition === 'StackSize' ? 999999 : 999;
+    const max = input.condition === 'StackSize'
+      ? 999999
+      : ['BaseArmour', 'BaseEvasion', 'BaseEnergyShield'].includes(input.condition)
+        ? 99999
+        : 999;
     if ((input.operator !== '<=' && input.operator !== '>=') ||
         !integer(input.value, 0, max)) {
       return `${input.condition} requires <= or >= and a safe integer from 0 through ${max}`;

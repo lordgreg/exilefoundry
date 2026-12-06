@@ -104,26 +104,24 @@ try {
       await page.waitForURL((url) => url.pathname.endsWith('/builds.html') && url.search === '?game=poe2');
       await page.getByRole('heading', { name: 'Builds', exact: true }).waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
-      const placeholderCard = page.getByTestId('poe2-guide-card').filter({
-        has: page.getByRole('link', { name: /placeholder guide/i }),
-      }).first();
-      await placeholderCard.waitFor({ state: 'visible' });
+      const guideLink = page
+        .getByRole('link', { name: 'Grim Pillars Spell Totem Oracle', exact: true })
+        .first();
+      await guideLink.waitFor({ state: 'visible' });
       await assertNoOverflow(page, viewport.width);
 
-      const placeholderLink = placeholderCard.getByRole('link', { name: /placeholder guide/i });
-      assert((await placeholderLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
+      assert((await guideLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
         'PoE 2 catalogue does not use the shared build details route');
-      await placeholderLink.click();
+      await guideLink.click();
       await page.waitForURL((url) => url.pathname.endsWith('/build.html') && url.search === '?game=poe2');
-      await page.getByText('Placeholder guide. It is not a verified Path of Exile 2 build yet.').waitFor();
-      assert.match(await page.title(), /placeholder guide/i);
+      await page.getByRole('heading', { name: 'Grim Pillars Spell Totem Oracle', exact: true }).waitFor();
+      assert.match(await page.title(), /Grim Pillars Spell Totem Oracle/i);
 
-      const steps = page.getByLabel('Guide steps');
-      await steps.getByRole('link', { name: /Maps/ }).click();
-      await page.getByText(/Placeholder mapping step/).waitFor();
+      await page.getByRole('button', { name: /Maps/ }).first().click();
+      await page.getByText(/Lv 52 — Spell Totem respec/).waitFor();
       await assertNoOverflow(page, viewport.width);
       await page.screenshot({
-        path: path.join(repository, '.cache', 'browser', `build-v3-poe2-placeholder-${viewport.width}.png`),
+        path: path.join(repository, '.cache', 'browser', `build-v3-poe2-grim-pillars-${viewport.width}.png`),
         fullPage: true,
       });
 

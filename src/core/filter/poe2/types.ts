@@ -11,6 +11,9 @@ export type Poe2NumericConditionName =
   | 'GemLevel'
   | 'Sockets'
   | 'LinkedSockets'
+  | 'BaseArmour'
+  | 'BaseEvasion'
+  | 'BaseEnergyShield'
 export type Poe2ConditionName =
   | 'Class'
   | 'BaseType'

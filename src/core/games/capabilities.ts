@@ -46,6 +46,9 @@ export type CapabilityId =
   | 'area-level'
   | 'item-level'
   | 'gem-level'
+  | 'base-armour'
+  | 'base-evasion'
+  | 'base-energy-shield'
   | 'unknown-name-rejection';
 
 export const CAPABILITY_IDS: readonly CapabilityId[] = Object.freeze([
@@ -65,6 +68,9 @@ export const CAPABILITY_IDS: readonly CapabilityId[] = Object.freeze([
   'area-level',
   'item-level',
   'gem-level',
+  'base-armour',
+  'base-evasion',
+  'base-energy-shield',
   'unknown-name-rejection',
 ]);
 
@@ -239,6 +245,21 @@ const POE2_CAPABILITIES: Readonly<Record<CapabilityId, Capability>> =
       'documented',
       'GemLevel appears in the public FilterBlade PoE 2 campaign reference and official filter documentation.',
       'GemLevel is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-armour': beta(
+      'documented',
+      'BaseArmour appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseArmour is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-evasion': beta(
+      'documented',
+      'BaseEvasion appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseEvasion is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-energy-shield': beta(
+      'documented',
+      'BaseEnergyShield appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseEnergyShield is assumed: documented syntax, no recorded target-client match.',
     ),
     'unknown-name-rejection': recorded(
       'target-verified',

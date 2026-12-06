@@ -140,16 +140,11 @@ describe('actual target clipboard samples', () => {
       ),
     );
     const gear = matchPoe2StarterCandidate(campaign, parseOne(GEAR).item);
-    expect(gear.match?.action).toBe('Show');
+    expect(gear.match?.action).toBe('Hide');
     expect(campaign.rules[gear.match!.ruleIndex]!.conditions).toContainEqual({
       condition: 'Class',
       operator: '==',
       value: 'Body Armours',
-    });
-    expect(campaign.rules[gear.match!.ruleIndex]!.conditions).toContainEqual({
-      condition: 'Rarity',
-      operator: '==',
-      value: 'Rare',
     });
     expect(
       matchPoe2StarterCandidate(campaign, parseOne(WAYSTONE).item).match

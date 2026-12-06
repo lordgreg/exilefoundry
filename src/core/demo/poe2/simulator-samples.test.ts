@@ -155,7 +155,7 @@ describe('PoE 2 simulator samples', () => {
       if (!result.ok || !result.match) {
         throw new Error('Sample did not evaluate against the offline preset.');
       }
-      expect(result.match.action).toBe('Show');
+      expect(['Show', 'Hide']).toContain(result.match.action);
       const rule = campaign.rules[result.match.ruleIndex]!;
       const expected = expectedCondition.get(item.baseType ?? '');
       expect(expected).toBeDefined();
@@ -169,7 +169,7 @@ describe('PoE 2 simulator samples', () => {
         });
       }
     }
-    // The starter preset is Show-only and ends in an unconditional fallback,
-    // so these assertions pin the winning rule, not in-game visibility.
+    // The preset ends in an unconditional fallback, so these assertions pin
+    // the winning rule, not in-game visibility.
   });
 });
