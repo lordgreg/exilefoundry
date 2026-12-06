@@ -129,7 +129,10 @@ describe('official tree-art metadata adapters', () => {
       filename: 'https://cdn.invalid/group.webp',
       w: 32,
       h: 32,
-      coords: { PSGroupBackground1: { x: 0, y: 0, w: 12, h: 8 } },
+      coords: {
+        PSGroupBackground1: { x: 0, y: 0, w: 12, h: 8 },
+        PSGroupBackground2: { x: 12, y: 0, w: 10, h: 8 },
+      },
     };
     const data = {
       nodes: {
@@ -144,7 +147,7 @@ describe('official tree-art metadata adapters', () => {
         },
         '9': {
           skill: 9, name: 'Other Ascendancy', ascendancyName: 'Other',
-          group: 4, orbit: 1, orbitIndex: 2,
+          group: 5, orbit: 1, orbitIndex: 2,
         },
       },
       groups: {
@@ -152,6 +155,11 @@ describe('official tree-art metadata adapters', () => {
           x: 100,
           y: 200,
           background: { image: 'PSGroupBackground1', isHalfImage: true },
+        },
+        '5': {
+          x: 300,
+          y: 400,
+          background: { image: 'PSGroupBackground2' },
         },
       },
       constants: { skillsPerOrbit: [1, 4], orbitRadii: [0, 10] },
@@ -164,21 +172,38 @@ describe('official tree-art metadata adapters', () => {
         { id: 8, x: 110, y: 200, notable: true },
       ],
       edges: [[7, 8]],
+      backgrounds: [{ x: 100, y: 200, half: true }],
     });
-    expect(buildPoe1TreeBackgrounds(data)).toEqual([{
-      x: 100,
-      y: 200,
-      frame: {
-        href: '/__official-assets/poe1-passive/assets/group.webp',
-        sheetWidth: 32,
-        sheetHeight: 32,
-        x: 0,
-        y: 0,
-        width: 12,
-        height: 8,
+    expect(buildPoe1TreeBackgrounds(data)).toEqual([
+      {
+        x: 100,
+        y: 200,
+        frame: {
+          href: '/__official-assets/poe1-passive/assets/group.webp',
+          sheetWidth: 32,
+          sheetHeight: 32,
+          x: 0,
+          y: 0,
+          width: 12,
+          height: 8,
+        },
+        half: true,
       },
-      half: true,
-    }]);
+      {
+        x: 300,
+        y: 400,
+        frame: {
+          href: '/__official-assets/poe1-passive/assets/group.webp',
+          sheetWidth: 32,
+          sheetHeight: 32,
+          x: 12,
+          y: 0,
+          width: 10,
+          height: 8,
+        },
+        half: false,
+      },
+    ]);
   });
 
   it('maps PoE 2 regular and mastery states by exact icon key', () => {
