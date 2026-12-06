@@ -35,7 +35,7 @@ describe('audit catalog', () => {
 
 describe('audit matrix', () => {
   it('carries the selected theme style for matched items', () => {
-    const rarity = buildAuditReport({ theme: 'rarity' });
+    const rarity = report;
     const contrast = buildAuditReport({ theme: 'contrast' });
     const rarityStyles = rarity.builds.flatMap((build) =>
       build.variants.flatMap((variant) =>
