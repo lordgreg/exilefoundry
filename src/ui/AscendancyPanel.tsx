@@ -110,12 +110,23 @@ function OfficialAscendancyGraph({
           const line = trimConnectionToNodes(
             { x: a.x, y: a.y },
             { x: b.x, y: b.y },
-            a.notable ? 24 : 17,
-            b.notable ? 24 : 17,
+            a.keystone ? 27 : a.notable ? 24 : 17,
+            b.keystone ? 27 : b.notable ? 24 : 17,
           );
           if (!line) return null;
           return (
             <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
+              {!chosen && (
+                <line
+                  x1={line.from.x}
+                  y1={line.from.y}
+                  x2={line.to.x}
+                  y2={line.to.y}
+                  stroke={TREE_CONNECTION.active.casingColor}
+                  strokeWidth={TREE_CONNECTION.active.casingWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
               {chosen && (
                 <line
                   x1={line.from.x}
@@ -133,7 +144,7 @@ function OfficialAscendancyGraph({
                 x2={line.to.x}
                 y2={line.to.y}
                 stroke={chosen ? TREE_CONNECTION.colors.ascendancyAllocated : TREE_CONNECTION.inactive.color}
-                strokeOpacity={TREE_CONNECTION.inactive.opacity}
+                strokeOpacity={chosen ? TREE_CONNECTION.active.opacity : TREE_CONNECTION.inactive.opacity}
                 strokeWidth={chosen ? TREE_CONNECTION.active.coreWidth : TREE_CONNECTION.inactive.width}
                 vectorEffect="non-scaling-stroke"
               />
@@ -142,10 +153,20 @@ function OfficialAscendancyGraph({
         })}
         {positions.map((node) => {
           const chosen = selectedIds.has(node.id);
-          const diameter = node.notable ? 48 : 34;
+          const diameter = node.keystone ? 54 : node.notable ? 48 : 34;
           const frame = art?.(node.id, chosen);
+          const nodeLabel = `${node.name}${chosen ? ' · allocated at this checkpoint' : ' · not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`;
           return (
-            <g key={node.id} data-node-id={node.id}>
+            <g
+              key={node.id}
+              data-node-id={node.id}
+              data-node-type={node.keystone ? 'keystone' : node.notable ? 'notable' : 'small'}
+              data-selected={chosen ? 'true' : 'false'}
+              tabIndex={0}
+              role="img"
+              aria-label={`${node.name}${chosen ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`}
+              opacity={chosen ? 1 : 0.72}
+            >
               {frame && (
                 <TreeSprite
                   frame={frame}
@@ -155,16 +176,53 @@ function OfficialAscendancyGraph({
                   displayHeight={diameter}
                 />
               )}
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={diameter * 0.16}
-                fill={chosen ? '#e5be68' : '#25232a'}
-                stroke={chosen ? '#fff0bd' : '#81765e'}
-                strokeWidth={diameter * 0.035}
-              >
-                <title>{node.name}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
-              </circle>
+              {!frame && (node.keystone ? (
+                <polygon
+                  points={`${node.x},${node.y - diameter * 0.36} ${node.x + diameter * 0.36},${node.y - diameter * 0.15} ${node.x + diameter * 0.36},${node.y + diameter * 0.15} ${node.x},${node.y + diameter * 0.36} ${node.x - diameter * 0.36},${node.y + diameter * 0.15} ${node.x - diameter * 0.36},${node.y - diameter * 0.15}`}
+                  fill={chosen ? '#382d18' : '#151a21'}
+                  stroke={chosen ? '#fff0bd' : '#5a6472'}
+                  strokeWidth={chosen ? 2.4 : 1.6}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="keystone"
+                />
+              ) : node.notable ? (
+                <rect
+                  x={node.x - diameter * 0.38}
+                  y={node.y - diameter * 0.38}
+                  width={diameter * 0.76}
+                  height={diameter * 0.76}
+                  rx={diameter * 0.17}
+                  fill={chosen ? '#382d18' : '#151a21'}
+                  stroke={chosen ? '#fff0bd' : '#5a6472'}
+                  strokeWidth={chosen ? 2.4 : 1.6}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="notable"
+                />
+              ) : (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={diameter * 0.28}
+                  fill={chosen ? '#e5be68' : '#252d37'}
+                  stroke={chosen ? '#fff0bd' : '#697382'}
+                  strokeWidth={chosen ? 2 : 1.4}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="small"
+                />
+              ))}
+              {chosen && (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={diameter * 0.46}
+                  fill="none"
+                  stroke="#e5be68"
+                  strokeWidth="1.25"
+                  vectorEffect="non-scaling-stroke"
+                  aria-hidden="true"
+                />
+              )}
+              <title>{nodeLabel}</title>
             </g>
           );
         })}
@@ -172,7 +230,8 @@ function OfficialAscendancyGraph({
       <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-500">
         Node positions, connections and group backgrounds come from the pinned PoE 1 export.
         Selected path nodes and connections use exact checkpoint allocation IDs; major lab
-        labels resolve through the authored node mapping.
+        labels resolve through the authored node mapping. Official art is available only in
+        explicitly opted-in local development; public builds use neutral node frames.
         {unresolved.length > 0 && ` Unresolved authored IDs: ${unresolved.join(', ')}.`}
       </p>
     </div>
@@ -258,14 +317,19 @@ export default function AscendancyPanel({
             <div
               key={node.id}
               className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={position(39, -90 + (index * 360) / notables.length)}
+              style={position(34, -90 + (index * 360) / notables.length)}
+              data-node-type="notable"
+              data-selected={point ? 'true' : 'false'}
+              tabIndex={0}
+              role="img"
+              aria-label={`${node.name}${point ? `, allocated at lab ${point.lab}` : ', not allocated at this checkpoint'} — ${node.effect.join(', ')}`}
               title={`${node.name}${point ? ` · lab ${point.lab}` : ''}\n${node.effect.join('\n')}`}
             >
               <div
-                className={`relative flex h-[5.6rem] w-[5.6rem] items-center justify-center rounded-full border-2 px-1 text-center text-[8px] leading-tight ${
+                className={`relative flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-xl border-2 px-1 text-center text-[8px] leading-tight transition-colors sm:h-[5rem] sm:w-[5rem] ${
                   point
                     ? 'border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_18px_rgba(224,192,112,0.35)]'
-                    : 'border-[#45402f] bg-[#0b0e14]/90 text-zinc-500'
+                    : 'border-[#45402f] bg-[#0b0e14]/90 text-zinc-500 opacity-65'
                 }`}
               >
                 <span className="max-h-[3.8rem] overflow-hidden break-words">{shortLabel(node)}</span>
@@ -284,14 +348,29 @@ export default function AscendancyPanel({
             key={node.id}
             className="absolute -translate-x-1/2 -translate-y-1/2"
             style={position(22, -90 + (index * 360) / small.length + 36)}
+            data-node-type="small"
+            data-selected={chosen.has(node.id) ? 'true' : 'false'}
+            tabIndex={0}
+            role="img"
+            aria-label={`${node.name}${chosen.has(node.id) ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'} — ${node.effect.join(', ')}`}
             title={`${node.name}\n${node.effect.join('\n')}`}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#3f3a2d] bg-[#0b0e14]/90 px-0.5 text-center text-[6px] leading-tight text-zinc-600">
+            <div className={`flex h-12 w-12 items-center justify-center rounded-full border px-0.5 text-center text-[6px] leading-tight ${
+              chosen.has(node.id)
+                ? 'border-gold-300 bg-gold-400/20 text-gold-100'
+                : 'border-[#3f3a2d] bg-[#0b0e14]/90 text-zinc-600 opacity-60'
+            }`}>
               <span className="max-h-[2.4rem] overflow-hidden break-words">{shortLabel(node)}</span>
             </div>
           </div>
         ))}
       </div>}
+      {!topology?.nodes.length && (
+        <p className="mt-2 text-[10px] leading-relaxed text-zinc-600">
+          Neutral node overview only: canonical positions and connections are not included in the public fallback.
+          The pinned official topology and sprites are used only in explicitly opted-in local development.
+        </p>
+      )}
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {LAB_MILESTONES.map((milestone) => {
