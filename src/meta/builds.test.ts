@@ -1393,6 +1393,8 @@ describe('published PoB code', () => {
   });
 
   it('publishes a plain .pob asset that matches the code', () => {
+    const assets = readdirSync(resolve(root, 'public/builds')).filter((name) => name.endsWith('.pob'));
+    expect(assets.sort()).toEqual(compiled.map((build) => `${build.id}.pob`).sort());
     for (const build of compiled) {
       const path = resolve(root, `public/builds/${build.id}.pob`);
       expect(existsSync(path), `${build.id} has no .pob asset`).toBe(true);

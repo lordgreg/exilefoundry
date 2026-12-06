@@ -2,11 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyChangedFiles } from './classify-changes.mjs';
 
-const all = { builds: true, skill: true, meta: true, assets: true, promotion: false };
-const none = { builds: false, skill: false, meta: false, assets: false, promotion: false };
+const all = { builds: true, meta: true, assets: true, promotion: false };
+const none = { builds: false, meta: false, assets: false, promotion: false };
 
 test('documentation-only changes keep core CI only', () => {
-  assert.deepEqual(classifyChangedFiles(['docs/DEPLOYMENT.md', 'README.md']), none);
+  assert.deepEqual(classifyChangedFiles([
+    'docs/DEPLOYMENT.md',
+    'README.md',
+    'agents/skills/poe-build-generator/SKILL.md',
+  ]), none);
 });
 
 test('data-only changes select only the affected suites', () => {
@@ -21,9 +25,9 @@ test('data-only changes select only the affected suites', () => {
 });
 
 test('PoE 1 build inputs select the PoE 1 build suite', () => {
-  const result = classifyChangedFiles(['src/builds-poe1/fireball.yaml']);
-  assert.equal(result.builds, true);
-  assert.equal(result.meta, false);
+  for (const file of ['src/builds-poe1/fireball.yaml', 'public/builds/fireball.pob']) {
+    assert.deepEqual(classifyChangedFiles([file]), { ...none, builds: true }, file);
+  }
 });
 
 

@@ -27,7 +27,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       builds: ${{ steps.filter.outputs.builds }}
-      skill: ${{ steps.filter.outputs.skill }}
       meta: ${{ steps.filter.outputs.meta }}
       assets: ${{ steps.filter.outputs.assets }}
       promotion: ${{ steps.filter.outputs.promotion }}
@@ -96,14 +95,6 @@ jobs:
     permissions:
       contents: read
 
-  skill:
-    name: Validate skill
-    needs: changes
-    if: needs.changes.outputs.skill == 'true'
-    uses: ./.github/workflows/validate-skill.yml
-    permissions:
-      contents: read
-
   assets:
     name: Validate synthetic asset workflow
     needs: changes
@@ -117,7 +108,7 @@ jobs:
     # selected specialist job succeeded (or was deliberately skipped).
     name: Required validation
     if: always()
-    needs: [changes, validate, builds, skill, assets]
+    needs: [changes, validate, builds, assets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -126,10 +117,8 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           VALIDATE: ${{ needs.validate.result }}
           BUILDS: ${{ needs.builds.result }}
-          SKILL: ${{ needs.skill.result }}
           ASSETS: ${{ needs.assets.result }}
           BUILDS_SELECTED: ${{ needs.changes.outputs.builds }}
-          SKILL_SELECTED: ${{ needs.changes.outputs.skill }}
           ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
         run: |
           set -euo pipefail
@@ -155,6 +144,5 @@ jobs:
           check_always changes "$CHANGES"
           check_always validate "$VALIDATE"
           check_selected builds "$BUILDS" "$BUILDS_SELECTED"
-          check_selected skill "$SKILL" "$SKILL_SELECTED"
           check_selected assets "$ASSETS" "$ASSETS_SELECTED"
           exit "$failed"

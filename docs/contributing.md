@@ -43,7 +43,7 @@ Before requesting review, verify that:
 
 ## Review expectations
 
-Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, build compilation and the schema validator on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-builds.yml`, `validate-skill.yml`, `validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
+Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, build compilation and the schema validator on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-builds.yml`, `validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
 
 1. **Boundary compliance** — no React imports in `src/core/`, no runtime network calls, and no PoE 1 fallback for PoE 2.
 2. **Evidence and reproducibility** — gate or build changes include updated calibration/verification outputs rather than hand-edited numbers.

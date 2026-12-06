@@ -111,7 +111,6 @@ Specialist checks are reusable workflows invoked on matching path changes:
 | Workflow | Scope |
 |---|---|
 | `validate-builds.yml` | PoE 1 build compilation and verification chain |
-| `validate-skill.yml` | Skill and guide authoring changes |
 | `validate-assets.yml` | Asset registry, licensing and provenance changes |
 
 They also run comprehensively for promotion PRs targeting `master`. Unknown or
@@ -262,6 +261,7 @@ below still apply to PoE 1.
   [PLAN-BUILDS.md §4.1](./PLAN-BUILDS.md#41-poe-2-guide-verification) for
   reproducibility and [docs/RATINGS.md](./docs/RATINGS.md) for the separation
   of gate validation, checkpoint grade and editorial ratings.
+- Use the [build skills](./agents/skills/README.md) to generate and review guides.
 
 ## Commands
 
@@ -441,7 +441,7 @@ Related workflows:
 
 - `ci.yml` — the single required workflow on every PR (`Core validation` core
   job, `Required validation` required check).
-- `validate-builds.yml`, `validate-skill.yml`, `validate-assets.yml` — specialist reusable checks.
+- `validate-builds.yml`, `validate-assets.yml` — specialist reusable checks.
 - `refresh-assets.yml` — 02:17 UTC, `automation/refresh-assets`.
 - `refresh-economy.yml` — 04:23 UTC, `automation/refresh-economy` (refreshes
   both games' tiers independently and regenerates the golden filters when tiers
