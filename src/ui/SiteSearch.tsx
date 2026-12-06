@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BUILDS } from '../meta/builds.ts';
+import { BUILDS } from '../compiled-data/builds.ts';
 import { searchSite, type SearchResult } from './search.ts';
 
 function SearchIcon() {

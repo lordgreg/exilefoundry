@@ -15,7 +15,7 @@ const ROOT_SITE_PAGES = new Set([
   '/builds.html',
   '/build.html',
   '/changelog.html',
-  '/demo.html',
+  '/filter-simulator.html',
   '/filter-audit.html',
 ]);
 

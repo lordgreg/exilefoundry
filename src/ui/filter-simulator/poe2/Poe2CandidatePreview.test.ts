@@ -24,7 +24,7 @@ describe('PoE 2 candidate preview samples', () => {
       renderToStaticMarkup(
         createElement(Poe2CandidatePreview, {
           evaluator,
-          href: './demo.html#game=poe2',
+          href: './filter-simulator.html#game=poe2',
         }),
       );
 

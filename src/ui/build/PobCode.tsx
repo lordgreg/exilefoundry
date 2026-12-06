@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
-import { getPobLink } from '../../meta/pob-links.ts';
+import { getPobLink } from '../../compiled-data/pob-links.ts';
 import { copyText } from '../download.ts';
 
 /**

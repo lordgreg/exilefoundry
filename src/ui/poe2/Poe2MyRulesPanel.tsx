@@ -14,7 +14,7 @@ import {
   poe2RuleSignature,
   type Poe2MyRule,
 } from './poe2RulesModel.ts';
-import type { Poe2Evaluator } from '../demo/poe2/Poe2ClipboardView.tsx';
+import type { Poe2Evaluator } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import { parsePoe2ClipboardText } from '../../core/demo/poe2/parse-clipboard.ts';
 import {
   POE2_CANDIDATE_APPEARANCES,

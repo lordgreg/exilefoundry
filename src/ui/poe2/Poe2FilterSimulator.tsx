@@ -5,11 +5,11 @@ import {
   POE2_LOCAL_CATALOGUE,
   compileLocalPoe2Filter,
 } from './localCandidate.ts';
-import Poe2ClipboardView from '../demo/poe2/Poe2ClipboardView.tsx';
+import Poe2ClipboardView from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import { encodePoe2CandidateHash } from './candidateState.ts';
 import { loadPoe2Rules } from './rules.ts';
 
-export default function Poe2LocalDemo({
+export default function Poe2FilterSimulator({
   state,
   rules,
 }: {

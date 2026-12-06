@@ -43,7 +43,7 @@ import PresetSummaryCard from '../PresetSummaryCard.tsx';
 import FilterPageShell from '../filter/FilterPageShell.tsx';
 import { FilterPageHeader } from '../FilterPageHeader.tsx';
 import type { Poe2ExportAdapter } from './export.ts';
-import Poe2CandidatePreview from '../demo/poe2/Poe2CandidatePreview.tsx';
+import Poe2CandidatePreview from '../filter-simulator/poe2/Poe2CandidatePreview.tsx';
 import FilterPreview from '../FilterPreview.tsx';
 import { APP_VERSION } from '../../version.ts';
 import { detectPlatform } from '../../sync/platform.ts';
@@ -501,7 +501,7 @@ export function Poe2Builder({
               {state && compiled?.ok && compiled.evaluate && (
                 <Poe2CandidatePreview
                   evaluator={compiled.evaluate}
-                  href={`./demo.html${encodePoe2CandidateHash(state)}`}
+                  href={`./filter-simulator.html${encodePoe2CandidateHash(state)}`}
                 />
               )}
             </div>

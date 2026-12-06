@@ -4,7 +4,7 @@ import type { BuildMedal, BuildRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
 import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
-import type { FamilyId } from '../../meta/types.ts';
+import type { FamilyId } from '../../compiled-data/types.ts';
 
 /** What a build seed compiles to on the site. */
 export type BuildStatus = 'draft' | 'verified' | 'stale';

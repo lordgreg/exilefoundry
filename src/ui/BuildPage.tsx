@@ -3,7 +3,7 @@ import type {
   Build,
   GemAvailability,
 } from '../core/builds/types.ts';
-import { BUILDS, BUILD_VERSION, getBuildEntry } from '../meta/builds.ts';
+import { BUILDS, BUILD_VERSION, getBuildEntry } from '../compiled-data/builds.ts';
 import { levelingPlan } from '../core/builds/leveling.ts';
 import {
   currentStep,
@@ -12,7 +12,7 @@ import {
   stepRangeLabel,
   stepView,
 } from '../core/builds/stepView.ts';
-import { BANDITS } from '../meta/pantheon.ts';
+import { BANDITS } from '../compiled-data/pantheon.ts';
 import AscendancyPanel from './AscendancyPanel.tsx';
 import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';

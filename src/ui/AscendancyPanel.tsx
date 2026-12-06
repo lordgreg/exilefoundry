@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../core/builds/types.ts';
-import { getFullAscendancy, type FullAscendancyNode } from '../meta/ascendancies-full.ts';
+import { getFullAscendancy, type FullAscendancyNode } from '../compiled-data/ascendancies-full.ts';
 import { LAB_MILESTONES } from './labs.ts';
 import TreeSprite from './assets/TreeSprite.tsx';
 import {

@@ -60,11 +60,11 @@ const ascendancyClass = new Map(
   ]),
 );
 const skillCatalog = new Set(
-  (await readJson('src/meta/skill-names.json')).skills.map(
+  (await readJson('src/compiled-data/skill-names.json')).skills.map(
     (skill) => skill.name,
   ),
 );
-for (const name of await readJson('src/meta/skill-names-extra.json')) {
+for (const name of await readJson('src/compiled-data/skill-names-extra.json')) {
   skillCatalog.add(name);
 }
 

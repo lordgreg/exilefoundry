@@ -4,7 +4,7 @@ import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import { SITE_NAME } from '../../core/site.ts';
-import { PRESET_VERSION } from '../../meta/index.ts';
+import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
   filterUpdateKind,
   isOwnedFilterFile,

@@ -68,5 +68,5 @@ You can download the `.filter` file, copy its text, or write it directly to your
 
 ## Loot simulator and behaviour audit
 
-- **Live loot preview and simulator (`demo.html`)** — the builder shows a live loot preview that restyles as you change theme, phase, or strictness. Selecting it opens the full randomized loot simulator with `Ctrl+V` item capture from the game clipboard, hover tooltips, and click alerts, always running against the exact filter being edited.
+- **Live loot preview and simulator (`filter-simulator.html`)** — the builder shows a live loot preview that restyles as you change theme, phase, or strictness. Selecting it opens the full randomized loot simulator with `Ctrl+V` item capture from the game clipboard, hover tooltips, and click alerts, always running against the exact filter being edited.
 - **Behaviour audit (`filter-audit.html`)** — runs a labelled drop catalogue through the real rule matcher for every build and publishes the recorded outcomes transparently on the site.

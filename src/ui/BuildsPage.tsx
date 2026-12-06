@@ -3,7 +3,7 @@ import type {
   BuildIndexEntry,
   BuildStepSummary,
 } from '../core/builds/types.ts';
-import { BUILDS, BUILD_VERSION } from '../meta/builds.ts';
+import { BUILDS, BUILD_VERSION } from '../compiled-data/builds.ts';
 import type { GameId } from '../core/games/types.ts';
 import { Poe2Catalogue } from './poe2/Poe2GuidesPage.tsx';
 import { APP_VERSION } from '../version.ts';

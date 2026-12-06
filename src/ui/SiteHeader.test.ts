@@ -12,10 +12,10 @@ import {
 describe('site header game selection', () => {
   it('switches between matching filter tools', () => {
     expect(gameSelectionDestination('poe2', 'filter')).toBe(
-      './poe2-filter.html#game=poe2',
+      './filter.html?game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'demo')).toBe(
-      './demo.html#game=poe2',
+      './filter-simulator.html#game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'builds')).toBe(
       './builds.html?game=poe2',
@@ -30,7 +30,7 @@ describe('site header game selection', () => {
       './builds.html?game=poe1',
     );
     expect(gameSelectionDestination('poe1', 'filter')).toBe('./filter.html');
-    expect(gameSelectionDestination('poe1', 'demo')).toBe('./demo.html');
+    expect(gameSelectionDestination('poe1', 'demo')).toBe('./filter-simulator.html');
   });
 
   it('keeps shared navigation game-aware', () => {
@@ -38,10 +38,10 @@ describe('site header game selection', () => {
     expect(sharedNavHref('builds', 'poe2')).toBe('./builds.html?game=poe2');
     expect(sharedNavHref('filter', 'poe1')).toBe('./filter.html');
     expect(sharedNavHref('filter', 'poe2')).toBe(
-      './poe2-filter.html#game=poe2',
+      './filter.html?game=poe2',
     );
     expect(filterToolHref('tests', 'poe2')).toBe('./filter-audit.html#game=poe2');
-    expect(filterToolHref('demo', 'poe2')).toBe('./demo.html#game=poe2');
+    expect(filterToolHref('demo', 'poe2')).toBe('./filter-simulator.html#game=poe2');
   });
 
   it('resolves the selected game for the shared catalogue and guide routes', () => {
@@ -71,7 +71,7 @@ describe('site header game selection', () => {
     const markup = renderToStaticMarkup(
       createElement(SiteHeader, { active: 'builds', game: 'poe2' }),
     );
-    expect(markup).toContain('href="./poe2-filter.html#game=poe2"');
+    expect(markup).toContain('href="./filter.html?game=poe2"');
     expect(markup).not.toContain('Filter unavailable');
   });
 });

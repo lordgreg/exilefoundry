@@ -2,7 +2,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { getPoe2Guide } from '../../meta/poe2Guides.ts';
+import { getPoe2Guide } from '../../compiled-data/poe2Guides.ts';
 import Poe2GuidesPage, { guideAnchorHash, parsePoe2GuideHash } from './Poe2GuidesPage.tsx';
 
 describe('PoE 2 placeholder guide route', () => {

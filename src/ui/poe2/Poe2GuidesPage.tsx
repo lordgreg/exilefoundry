@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import GuidePageShell from '../guide/GuidePageShell.tsx';
 import CataloguePage from '../catalogue/CataloguePage.tsx';
-import { getPoe2Guide, POE2_GUIDES, type Poe2Guide } from '../../meta/poe2Guides.ts';
+import { getPoe2Guide, POE2_GUIDES, type Poe2Guide } from '../../compiled-data/poe2Guides.ts';
 
 export function parsePoe2GuideHash(hash: string): {
   buildId: string | null;

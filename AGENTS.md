@@ -172,7 +172,7 @@ src/core/      framework-free domain (no React imports)
   rules/       custom rules, keys, templates, share codes
 src/ui/        wizard, changelog, URL state, preview, rule editor, tree views
 src/sync/      download, clipboard, File System Access (folder writing)
-src/meta/      accessors over the generated presets
+src/compiled-data/      accessors over the generated presets
 src/presets/   authored data: poe1|poe2 filter presets, gear, quest rewards
 src/schema/    all JSON schemas
 src/builds-poe1/  guide YAML per build (authored steps)
@@ -184,7 +184,7 @@ agents/skills/    guide generator/reviewer instructions
 
 - Multi-page Vite build: `index.html`, `builds.html` (catalogue), `build.html`
   (guide), `filter.html` (builder), `poe2-filter.html`, `changelog.html`,
-  `demo.html` (loot simulator) and `filter-audit.html` (behaviour audit).
+  `filter-simulator.html` (loot simulator) and `filter-audit.html` (behaviour audit).
   `npm run docs:build` renders `docs/*.md` into `public/docs/`.
 - No router: wizard state lives in the URL hash, which gives shareable links.
 - YAML is the editable source; the browser only imports the compiled JSON,

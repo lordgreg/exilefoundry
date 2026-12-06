@@ -1,12 +1,12 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { ASCENDANCIES } from '../../meta/ascendancies.ts';
-import { FAMILIES } from '../../meta/families.ts';
+import { ASCENDANCIES } from '../../compiled-data/ascendancies.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
 import {
   getAscendanciesForSkill,
   getSnapshot,
   LEAGUE_IDS,
-} from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+} from '../../compiled-data/index.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import type { Archetype } from '../archetypes/types.ts';
 import { baseTypes, type BaseType } from '../data/base-types.ts';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';

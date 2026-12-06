@@ -6,7 +6,7 @@ ExileFoundry's source code and authored documentation are released under the **M
 
 The MIT Licence applies to the application source code, build pipeline scripts, JSON Schemas, authored presets, build seeds, and documentation created for ExileFoundry in [`lordgreg/exilefoundry`](https://github.com/lordgreg/exilefoundry):
 
-- Application domain and UI source (`src/core/`, `src/ui/`, `src/sync/`, `src/meta/`).
+- Application domain and UI source (`src/core/`, `src/ui/`, `src/sync/`, `src/compiled-data/`).
 - Authored presets, build seeds, and configuration YAML (`src/presets/`, `src/builds-poe1/`).
 - Build, extraction, and verification scripts (`scripts/`).
 - Documentation in `docs/` and `README.md`.

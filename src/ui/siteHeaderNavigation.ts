@@ -24,18 +24,18 @@ export function buildsPageHref(game: GameId): string {
 export function gameSelectionDestination(game: GameId, active: SitePage): string {
   if (game === 'poe1') {
     if (active === 'filter') return './filter.html';
-    if (active === 'demo') return './demo.html';
+    if (active === 'demo') return './filter-simulator.html';
     return buildsPageHref('poe1');
   }
 
-  if (active === 'filter') return './poe2-filter.html#game=poe2';
-  if (active === 'demo') return './demo.html#game=poe2';
+  if (active === 'filter') return './filter.html?game=poe2';
+  if (active === 'demo') return './filter-simulator.html#game=poe2';
   return buildsPageHref('poe2');
 }
 
 export function sharedNavHref(item: SharedNavItem, game: GameId): string {
   if (item === 'builds') return buildsPageHref(game);
-  return game === 'poe2' ? './poe2-filter.html#game=poe2' : './filter.html';
+  return game === 'poe2' ? './filter.html?game=poe2' : './filter.html';
 }
 
 export function filterToolHref(tool: FilterTool, game: GameId): string {
@@ -45,8 +45,8 @@ export function filterToolHref(tool: FilterTool, game: GameId): string {
   const page =
     tool === 'filter'
       ? game === 'poe2'
-        ? 'poe2-filter.html'
+        ? 'filter.html?game=poe2'
         : 'filter.html'
-      : 'demo.html';
+      : 'filter-simulator.html';
   return `./${page}${game === 'poe2' ? '#game=poe2' : ''}`;
 }

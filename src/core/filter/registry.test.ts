@@ -3,7 +3,7 @@ import {
   getAscendanciesForSkill,
   getSnapshot,
   LEAGUE_IDS,
-} from '../../meta/index.ts';
+} from '../../compiled-data/index.ts';
 import knownBaseTypes from '../data/known-base-types.json';
 import knownClasses from '../data/known-classes.json';
 import {

@@ -7,7 +7,7 @@ import type { Poe2Rule, Poe2StyleAction } from '../../core/filter/poe2/types.ts'
 import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2File.ts';
 import { APP_VERSION } from '../../version.ts';
-import type { Poe2Evaluator, StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
+import type { Poe2Evaluator, StyleFields } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import { describePoe2Selection } from './catalogue.ts';
 import { DEFAULT_THEME, themeColors } from '../../core/filter/themes.ts';
 import {

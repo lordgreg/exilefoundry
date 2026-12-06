@@ -52,10 +52,10 @@ const CLASSES_OUT = fileURLToPath(
   new URL('../src/core/data/known-classes.json', import.meta.url),
 );
 const SKILLS_OUT = fileURLToPath(
-  new URL('../src/meta/skill-names.json', import.meta.url),
+  new URL('../src/compiled-data/skill-names.json', import.meta.url),
 );
 const SKILLS_EXTRA = fileURLToPath(
-  new URL('../src/meta/skill-names-extra.json', import.meta.url),
+  new URL('../src/compiled-data/skill-names-extra.json', import.meta.url),
 );
 const GEMS_SOURCE = `${DATA_ROOT}/gems.json`;
 const USER_AGENT = 'ExileFoundry/0.1 (+https://exilefoundry.app)';

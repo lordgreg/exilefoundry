@@ -17,7 +17,7 @@ import {
   writeFilter,
 } from './fileSystem.ts';
 import { generateFilter } from '../core/filter/generate.ts';
-import { PRESET_VERSION } from '../meta/index.ts';
+import { PRESET_VERSION } from '../compiled-data/index.ts';
 
 describe('isOwnedFilterName', () => {
   it('recognises the files BuildPath writes, and only those', () => {

@@ -9,7 +9,7 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
-import LootSimulator from './demo/LootSimulator.tsx';
+import LootSimulator from './filter-simulator/LootSimulator.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
 import {
@@ -29,7 +29,7 @@ function latestBuilderHash(): string | null {
   }
 }
 
-function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }> }) {
+function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status: 'ready' }> }) {
   const [state, setState] = useState<WizardState>(() => {
     return parseWizardHash(window.location.hash);
   });
@@ -140,10 +140,10 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
   );
 }
 
-const Poe2DemoPage = lazy(() => import('./poe2/Poe2LocalDemo.tsx'));
+const Poe2FilterSimulatorPage = lazy(() => import('./poe2/Poe2FilterSimulator.tsx'));
 const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS;
 
-export default function DemoPage() {
+export default function FilterSimulatorPage() {
   const route = useHashRoute(
     POE2_DEMO_CATALOGUE_IDS ? { catalogue: POE2_DEMO_CATALOGUE_IDS } : undefined,
   );
@@ -153,7 +153,7 @@ export default function DemoPage() {
   if (route.status === 'candidate') {
     return (
       <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
-        <Poe2DemoPage
+        <Poe2FilterSimulatorPage
           state={route.state}
           rules={route.payload?.customRules ?? route.payload?.rules}
         />
@@ -163,5 +163,5 @@ export default function DemoPage() {
   if (route.status === 'unavailable') {
     return <GameUnavailable game={route.game} />;
   }
-  return <Poe1DemoPage key={route.hash} route={route} />;
+  return <Poe1FilterSimulatorPage key={route.hash} route={route} />;
 }

@@ -1,4 +1,4 @@
-import type { BuildSelection } from '../../meta/types.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 
 /**
  * Key for a build's My rules. Rules follow the selected build, not the phase,

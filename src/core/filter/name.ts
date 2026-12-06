@@ -1,4 +1,4 @@
-import type { BuildSelection } from '../../meta/types.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import type { Phase, Strictness } from './presets.ts';
 import { FILTER_PREFIX } from '../site.ts';
 

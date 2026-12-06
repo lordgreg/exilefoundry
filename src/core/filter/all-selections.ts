@@ -1,11 +1,11 @@
-import { ASCENDANCIES } from '../../meta/ascendancies.ts';
-import { FAMILIES } from '../../meta/families.ts';
+import { ASCENDANCIES } from '../../compiled-data/ascendancies.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
 import {
   getAscendanciesForSkill,
   getSnapshot,
   LEAGUE_IDS,
-} from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+} from '../../compiled-data/index.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 
 export interface LabelledSelection {
   label: string;

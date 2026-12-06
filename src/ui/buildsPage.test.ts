@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { BUILDS } from '../meta/builds.ts';
+import { BUILDS } from '../compiled-data/builds.ts';
 import { BuildCard, BuildRow } from './BuildsPage.tsx';
 
 function entry(): BuildIndexEntry {

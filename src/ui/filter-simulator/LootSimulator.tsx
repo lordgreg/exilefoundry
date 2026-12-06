@@ -550,7 +550,7 @@ export default function LootSimulator({
                   {selected.result.index >= 0 ? (
                     <a
                       href={game === 'poe2'
-                        ? `./poe2-filter.html#${builderHash}`
+                        ? `./filter.html?game=poe2#${builderHash}`
                         : `./filter.html#${builderHash}&rule=${selected.result.index}`}
                       className="underline underline-offset-2 hover:text-white"
                       title={game === 'poe2' ? 'Open the active candidate in its builder' : 'Open this rule in the builder'}

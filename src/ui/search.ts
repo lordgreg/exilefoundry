@@ -1,5 +1,5 @@
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { getAscendancy } from '../meta/ascendancies.ts';
+import { getAscendancy } from '../compiled-data/ascendancies.ts';
 
 export interface SearchPage {
   id: string;
@@ -35,7 +35,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     id: 'demo',
     title: 'Loot simulator',
     description: 'Test a filter on sample drops',
-    href: './demo.html',
+    href: './filter-simulator.html',
     keywords: ['demo', 'loot', 'simulator', 'test'],
   },
   {

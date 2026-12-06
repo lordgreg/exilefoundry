@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule } from '../core/filter/types.ts';
-import { coerceSelection } from '../meta/index.ts';
+import { coerceSelection } from '../compiled-data/index.ts';
 import { buildHash } from './buildSnapshot.ts';
 import {
   loadGoodState,

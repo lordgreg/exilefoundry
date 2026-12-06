@@ -21,7 +21,7 @@ calls.
 - [Website](https://exilefoundry.app)
 - [Documentation](https://exilefoundry.app/docs/)
 - [Filter builder](https://exilefoundry.app/filter.html)
-- [Loot simulator](https://exilefoundry.app/demo.html)
+- [Loot simulator](https://exilefoundry.app/filter-simulator.html)
 - [Behaviour audit](https://exilefoundry.app/filter-audit.html)
 - [Changelog](https://exilefoundry.app/changelog.html)
 

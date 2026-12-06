@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BUILDS } from '../meta/builds.ts';
-import { getSnapshot, isValidSelection } from '../meta/index.ts';
+import { BUILDS } from '../compiled-data/builds.ts';
+import { getSnapshot, isValidSelection } from '../compiled-data/index.ts';
 import {
   coerceWizardState,
   DEFAULT_STATE,

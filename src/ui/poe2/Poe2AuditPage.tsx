@@ -15,7 +15,7 @@ import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import { ThemeSelector } from '../ThemeSelector.tsx';
-import type { StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
+import type { StyleFields } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import { AuditCardGrid, AuditOutcomeCard } from '../audit/AuditCards.tsx';
 
 type AuditKind = 'from-scratch' | 'family' | 'ascendancy' | 'build';
@@ -264,7 +264,7 @@ export default function Poe2AuditPage() {
                 />
               )}
             </dl>
-            <a href={`./poe2-filter.html${encodePoe2CandidateHash(selectedRow.state)}`} className="mt-3 inline-block text-xs text-gold-300 underline underline-offset-2">Open this candidate selection</a>
+            <a href={`./filter.html?game=poe2${encodePoe2CandidateHash(selectedRow.state)}`} className="mt-3 inline-block text-xs text-gold-300 underline underline-offset-2">Open this candidate selection</a>
           </section>
         )}
 

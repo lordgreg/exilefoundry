@@ -1,4 +1,4 @@
-import { getFeedback, FEEDBACK_FETCHED_AT } from '../meta/feedback.ts';
+import { getFeedback, FEEDBACK_FETCHED_AT } from '../compiled-data/feedback.ts';
 
 function votesLabel(counts: { up: number; down: number }): string {
   const total = counts.up + counts.down;

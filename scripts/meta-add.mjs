@@ -31,8 +31,8 @@ import { supportedSkillNames } from './meta-skill-catalog.mjs';
 import { snapshotProvenance, updateSnapshotSkill } from './meta-snapshot-entry.mjs';
 
 const ROOT = new URL('../', import.meta.url);
-const CATALOG = new URL('src/meta/skill-names.json', ROOT);
-const EXTRA_CATALOG = new URL('src/meta/skill-names-extra.json', ROOT);
+const CATALOG = new URL('src/compiled-data/skill-names.json', ROOT);
+const EXTRA_CATALOG = new URL('src/compiled-data/skill-names-extra.json', ROOT);
 const GROUP_BUILDS = new URL('src/presets/poe1/filter/group-builds.yaml', ROOT);
 const BUILD = new URL('scripts/build-presets.mjs', ROOT);
 
@@ -46,7 +46,7 @@ const CLASSES = [
   'Templar',
   'Shadow',
 ];
-// Keep in sync with src/meta/ascendancies.ts.
+// Keep in sync with src/compiled-data/ascendancies.ts.
 const ASCENDANCY_CLASS = {
   ascendant: 'Scion',
   luminary: 'Scion',

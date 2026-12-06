@@ -26,11 +26,10 @@ const PAGE_FILES = {
   main: 'index.html',
   filter: 'filter.html',
   changelog: 'changelog.html',
-  demo: 'demo.html',
+  filterSimulator: 'filter-simulator.html',
   filterAudit: 'filter-audit.html',
   build: 'build.html',
   builds: 'builds.html',
-  poe2filter: 'poe2-filter.html',
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);

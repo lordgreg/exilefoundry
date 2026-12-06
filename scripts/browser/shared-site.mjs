@@ -128,7 +128,7 @@ try {
       });
 
       await page.getByLabel('Site').getByRole('link', { name: 'Filter', exact: true }).click();
-      await page.waitForURL((url) => url.pathname.endsWith('/poe2-filter.html') && url.hash === '#game=poe2');
+      await page.waitForURL((url) => url.pathname.endsWith('/filter.html') && url.search === '?game=poe2');
       await page.getByRole('heading', { name: 'Filter', exact: true }).waitFor();
       await page.getByRole('tab', { name: /From scratch/ }).click();
       await page.getByRole('button', { name: 'Download .filter', exact: true }).waitFor();

@@ -26,7 +26,7 @@ import {
 } from './emit-safe.ts';
 import { getGameBaseTypeNames } from './game-base-registry.ts';
 import { getGamePresets } from './game-presets.ts';
-import { PRESET_VERSION } from '../../meta/index.ts';
+import { PRESET_VERSION } from '../../compiled-data/index.ts';
 
 describe('game-scoped dataset owners', () => {
   it('scopes base types and preserves the existing PoE 1 exports', () => {

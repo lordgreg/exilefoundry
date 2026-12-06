@@ -9,7 +9,7 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/core/` | Framework-free domain logic (no React imports allowed) |
 | `src/ui/` | React UI pages and components (catalogue, guide, filter wizard, simulator, audit, shared header) |
 | `src/sync/` | Client-side download, clipboard helpers, and File System Access API folder writing |
-| `src/meta/` | Typed accessors over compiled presets and build data |
+| `src/compiled-data/` | Typed accessors over compiled presets and build data |
 | `src/presets/` | Editable YAML preset sources (families, ascendancies, leagues) and JSON Schemas |
 | `src/builds-poe1/` | Hand-curated YAML build seeds plus gear budget, checkpoint, pantheon, and gem-source configs |
 | `src/builds-poe2/` | PoE 2 placeholder guide and config (ascendancies, gem sources, league) |
@@ -46,7 +46,7 @@ ExileFoundry uses a multi-page Vite build rather than a client-side router:
 - `builds.html` — verified build catalogue, selected by `?game=poe1` or `?game=poe2`.
 - `build.html` — individual build guide page.
 - `filter.html` — build-specific loot filter builder.
-- `demo.html` — randomized loot simulator.
+- `filter-simulator.html` — randomized loot simulator.
 - `filter-audit.html` — published behaviour audit report (`noindex` in production, excluded from `sitemap.xml`).
 - `changelog.html` — release history.
 

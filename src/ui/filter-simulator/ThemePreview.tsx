@@ -91,7 +91,7 @@ export default function ThemePreview({
   const rows = useMemo(() => pickBoard(rules), [rules]);
   return (
     <FilterLootPreview
-      href={`./demo.html#${hash}`}
+      href={`./filter-simulator.html#${hash}`}
       gameName="PoE 1"
       countCaption="reshuffled for this filter"
       items={rows.map(({ item, result }) => ({

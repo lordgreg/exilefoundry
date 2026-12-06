@@ -7,16 +7,16 @@ import {
   type Strictness,
 } from '../filter/presets.ts';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';
-import { ASCENDANCIES } from '../../meta/ascendancies.ts';
-import { FAMILIES } from '../../meta/families.ts';
+import { ASCENDANCIES } from '../../compiled-data/ascendancies.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
 import {
   CURRENT_LEAGUE_ID,
   getAscendanciesForSkill,
   getSnapshot,
   LEAGUE_IDS,
   PRESET_VERSION,
-} from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+} from '../../compiled-data/index.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import { APP_VERSION } from '../../version.ts';
 import { AUDIT_CASES, type AuditCategory, type AuditCase } from './cases.ts';
 

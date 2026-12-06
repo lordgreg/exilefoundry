@@ -15,11 +15,11 @@ import { ECONOMY } from '../core/data/economy.ts';
 import {
   SITE_NAME,
 } from '../core/site.ts';
-import { ASCENDANCIES, getAscendancy } from '../meta/ascendancies.ts';
-import { BUILDS, getBuildEntry } from '../meta/builds.ts';
+import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
+import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
 import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
-import { FAMILIES, getFamily } from '../meta/families.ts';
-import { formatMeasuredShare } from '../meta/format.ts';
+import { FAMILIES, getFamily } from '../compiled-data/families.ts';
+import { formatMeasuredShare } from '../compiled-data/format.ts';
 import {
   getAscendanciesForSkill,
   getSkill,
@@ -29,8 +29,8 @@ import {
   LEAGUE_INDEX,
   PRESET_VERSION,
   skillWeightGroupKey,
-} from '../meta/index.ts';
-import type { BuildMode, SkillEntry } from '../meta/types.ts';
+} from '../compiled-data/index.ts';
+import type { BuildMode, SkillEntry } from '../compiled-data/types.ts';
 import { APP_VERSION } from '../version.ts';
 import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
@@ -39,7 +39,7 @@ import FilterPageShell from './filter/FilterPageShell.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { LeagueSelector } from './LeagueSelector.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
-import ThemePreview from './demo/ThemePreview.tsx';
+import ThemePreview from './filter-simulator/ThemePreview.tsx';
 import { ThemeSelector } from './ThemeSelector.tsx';
 import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';

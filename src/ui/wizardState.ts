@@ -7,15 +7,15 @@ import {
 } from '../core/filter/presets.ts';
 import { coerceThemeId, type ThemeId } from '../core/filter/themes.ts';
 import { configKey } from '../core/rules/key.ts';
-import { getAscendancy } from '../meta/ascendancies.ts';
-import { getBuildEntry } from '../meta/builds.ts';
-import { getSkill } from '../meta/index.ts';
+import { getAscendancy } from '../compiled-data/ascendancies.ts';
+import { getBuildEntry } from '../compiled-data/builds.ts';
+import { getSkill } from '../compiled-data/index.ts';
 import {
   coerceSelection,
   CURRENT_LEAGUE_ID,
   legacySelection,
-} from '../meta/index.ts';
-import type { BuildMode, BuildSelection, FamilyId } from '../meta/types.ts';
+} from '../compiled-data/index.ts';
+import type { BuildMode, BuildSelection, FamilyId } from '../compiled-data/types.ts';
 
 /** The build modes plus `start`, the empty builder with nothing selected. */
 export type WizardMode = BuildMode | 'start';
