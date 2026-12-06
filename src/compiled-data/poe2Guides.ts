@@ -2,13 +2,21 @@ import grimPillars from '../builds-poe2/grim-pillars-spell-totem-oracle.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
-  AscendancyPoint,
   Build,
   BuildChangelogEntry,
   BuildTradeoff,
   GearItem,
   SkillGroup,
 } from '../core/builds/types.ts';
+
+/**
+ * A PoE 2 ascendancy point pair, granted by a trial rather than a labyrinth.
+ * `award` is the 1-4 two-point award index, not a lab number.
+ */
+export interface Poe2AscendancyAward {
+  node: string;
+  award: number;
+}
 
 export interface Poe2GuideStep {
   id: string;
@@ -73,7 +81,7 @@ export interface Poe2Guide {
   gear?: Record<string, GearItem[]>;
   charms?: Record<string, GearItem[]>;
   steps: Partial<Record<StepRootId, Poe2GuideRoot>>;
-  ascendancyOrder: AscendancyPoint[];
+  ascendancyOrder: Poe2AscendancyAward[];
   guide: Poe2GuideSections;
   /** A published Path of Building code; absent when the guide has no PoB2 export. */
   pob?: Build['pob'];

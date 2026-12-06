@@ -2,8 +2,16 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import grimPillars from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
 import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
 import BuildPagePoe2, { guideAnchorHash, parsePoe2GuideHash } from './BuildPagePoe2.tsx';
+
+const GUIDE_HASH = '#build=grim-pillars-spell-totem-oracle&step=totem-respec';
+
+function renderGuide(): string {
+  window.location.hash = GUIDE_HASH;
+  return renderToStaticMarkup(createElement(BuildPagePoe2));
+}
 
 describe('PoE 2 guide route', () => {
   it('keeps the single PoE 2 guide separate from PoE 1 progression', () => {
@@ -30,13 +38,60 @@ describe('PoE 2 guide route', () => {
   });
 
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
-    window.location.hash = '#build=grim-pillars-spell-totem-oracle&step=totem-respec';
-    const guide = renderToStaticMarkup(createElement(BuildPagePoe2));
+    const guide = renderGuide();
     expect(guide).toContain('Spell Totem respec');
     expect(guide).toContain('id="tree"');
     expect(guide).toContain('id="gear"');
     expect(guide).toContain('id="ascendancy"');
     expect(guide).not.toContain('id="bandits"');
     expect(guide).not.toContain('id="pantheon"');
+  });
+
+  it('shows the guide key art in the header', () => {
+    const guide = renderGuide();
+    expect(guide).toContain(
+      'src="./builds/grim-pillars-spell-totem-oracle.webp"',
+    );
+    expect(guide).toContain('Grim Pillars Spell Totem Oracle key art');
+    expect(guide).toContain('Grim Pillars · generated key art');
+  });
+
+  it('awards ascendancy points through trials instead of labs', () => {
+    const guide = renderGuide();
+    expect(guide).not.toContain('Lab ');
+    expect(guide).toContain('Points 1–2');
+    expect(guide).toContain('Points 3–4');
+    expect(guide).toContain('Points 5–6');
+    expect(guide).toContain('Points 7–8');
+    expect(guide).toContain('Trial of the Sekhemas');
+    expect(guide).toContain('Trial of Chaos');
+    expect(guide).toContain('Endgame trial');
+    expect(guide).toContain('either trial grants points 5–8');
+    expect(guide).toContain('The Unseen Path');
+    expect(guide).toContain('Unnamed Heartwood');
+  });
+
+  it('keeps campaign gear at normal or magic rarity', () => {
+    const campaignSteps: { id: string; level: number }[] = [
+      { id: 'campaign-start', level: 1 },
+      { id: 'campaign-bone-cage', level: 6 },
+      { id: 'campaign-bonestorm', level: 14 },
+      { id: 'campaign-entangle', level: 30 },
+    ];
+    const gearByStep = grimPillars.gear as unknown as Record<
+      string,
+      { rarity?: string; ilvl?: number }[]
+    >;
+
+    for (const step of campaignSteps) {
+      const gear = gearByStep[step.id] ?? [];
+      expect(gear.length, step.id).toBeGreaterThan(0);
+      for (const item of gear) {
+        expect(['NORMAL', 'MAGIC'], `${step.id} ${item.rarity}`).toContain(
+          item.rarity,
+        );
+        expect(item.ilvl, step.id).toBeLessThanOrEqual(step.level);
+      }
+    }
   });
 });

@@ -12,45 +12,45 @@
   "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totems casting Grim Pillars once Ancestral Bond and enough Spirit are available, then moves through a critical-strike respec into a life-based endgame and finally a Chaos Inoculation energy-shield min-max. This guide is authored from four public 0.5.5 guides and is pinned to the repository's PoE 2 0.5.0 / PoB2 v0.23.1 facts; it is authored and not verified.",
   "pros": [
     {
-      "text": "The cited guides describe a strong league starter with high clear and boss damage on modest gear.",
+      "text": "Strong league starter",
       "weight": 3
     },
     {
-      "text": "Totems handle the damage, so the character keeps moving instead of channeling or self-casting.",
+      "text": "Totems keep you moving",
       "weight": 3
     },
     {
-      "text": "Freeze and shatter from Grim Pillars plus Entangle give strong crowd control.",
+      "text": "Freeze and shatter control",
       "weight": 2
     },
     {
-      "text": "The cited Maxroll guide says every Pinnacle Boss is reachable without a required unique and that the build can be played Solo Self-Found.",
+      "text": "No required unique",
       "weight": 2
     },
     {
-      "text": "Spirit, Spell Totem level and Oracle notables give the build a path from four to six active totems, with the limit set by the gem and ascendancy rather than Spirit alone.",
+      "text": "Scales to pinnacles",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Ancestral Bond makes each totem reserve 75 Spirit, so the build is gated by Spirit on gear and quests.",
+      "text": "Spirit-hungry totems",
       "weight": 3
     },
     {
-      "text": "Mana sustain is tight because Spell Totem placement and the utility links compete for mana; Grim Pillars itself pays Runic Ward, and the totem does not pay that cost.",
+      "text": "Tight mana sustain",
       "weight": 2
     },
     {
-      "text": "The totem playstyle is not for everyone, and the many ice effects can stress weaker CPUs and GPUs.",
+      "text": "Grim Pillars is a drop",
       "weight": 2
     },
     {
-      "text": "Grim Pillars acquisition is the single point of failure: it is UNKNOWN in the 0.5.5 event, Expedition or trade may be required, and the fallback is to stay on the plant clear setup until it drops.",
+      "text": "Totem playstyle",
       "weight": 2
     },
     {
-      "text": "The cited source estimates the energy-shield respec costs roughly 30% of the build's damage in exchange for about three times the toughness.",
+      "text": "ES respec trades damage",
       "weight": 2
     }
   ],
@@ -2062,19 +2062,19 @@
   "ascendancyOrder": [
     {
       "node": "the-unseen-path",
-      "lab": 1
+      "award": 1
     },
     {
       "node": "the-lesser-harm",
-      "lab": 2
+      "award": 2
     },
     {
       "node": "forced-outcome",
-      "lab": 3
+      "award": 3
     },
     {
       "node": "unnamed-heartwood",
-      "lab": 4
+      "award": 4
     }
   ],
   "guide": {
@@ -2110,499 +2110,349 @@
   "gear": {
     "campaign-start": [
       {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "30% increased Mana Recovery from Flasks",
-          "+2 Charm Slots",
-          "+12% to Cold Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+17 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
+        "base": "Attuned Wand",
         "mods": [
-          "64% increased Spell Damage",
-          "+1 to Level of all Spell Skills",
-          "Gain 6% of Damage as extra Lightning Damage"
+          "+15% increased Spell Damage"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+13% to Fire Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 1,
         "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Focus",
+        "base": "Twig Focus",
         "mods": [
-          "+1 to Level of all Spell Skills"
+          "+12 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored"
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 1,
         "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+14% to Fire Resistance",
-          "+16% to Lightning Resistance",
-          "+25 to maximum Life"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Tattered Robe",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 1,
         "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+13% to Cold Resistance",
-          "+12% to Lightning Resistance",
-          "+27 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Torn Gloves",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 1,
         "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
+        "base": "Rawhide Boots",
         "mods": [
           "10% increased Movement Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 1,
         "budget": "authored"
       },
       {
-        "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 1,
         "budget": "authored"
       }
     ],
     "campaign-bone-cage": [
       {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "30% increased Mana Recovery from Flasks",
-          "+2 Charm Slots",
-          "+12% to Cold Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+17 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
+        "base": "Bone Wand",
         "mods": [
-          "64% increased Spell Damage",
-          "+1 to Level of all Spell Skills",
-          "Gain 6% of Damage as extra Lightning Damage"
+          "+20% increased Spell Damage",
+          "+10 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+13% to Fire Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Focus",
+        "base": "Woven Focus",
         "mods": [
-          "+1 to Level of all Spell Skills"
+          "+15 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored"
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "mods": [
+          "+8 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored"
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "mods": [
+          "+12 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
+        "base": "Feathered Robe",
         "mods": [
-          "+14% to Fire Resistance",
-          "+16% to Lightning Resistance",
-          "+25 to maximum Life"
+          "+10% to Cold Resistance"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+13% to Cold Resistance",
-          "+12% to Lightning Resistance",
-          "+27 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Rope Cuffs",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
+        "base": "Frayed Shoes",
         "mods": [
           "10% increased Movement Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored"
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Iron Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 6,
         "budget": "authored"
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Lazuli Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 6,
         "budget": "authored"
       }
     ],
     "campaign-bonestorm": [
       {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "30% increased Mana Recovery from Flasks",
-          "+2 Charm Slots",
-          "+12% to Cold Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+17 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
+        "base": "Siphoning Wand",
         "mods": [
-          "64% increased Spell Damage",
-          "+2 to Level of all Spell Skills",
-          "14% increased Cast Speed",
-          "Gain 6% of Damage as extra Lightning Damage"
+          "+25% increased Spell Damage",
+          "+12 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+13% to Fire Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Focus",
+        "base": "Antler Focus",
         "mods": [
-          "+1 to Level of all Spell Skills"
+          "+18 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored"
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amber Amulet",
+        "mods": [
+          "+10 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored"
+      },
+      {
+        "slot": "Helmet",
+        "base": "Felt Cap",
+        "mods": [
+          "+15 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+14% to Fire Resistance",
-          "+16% to Lightning Resistance",
-          "+25 to maximum Life"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Hexer's Robe",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+13% to Cold Resistance",
-          "+12% to Lightning Resistance",
-          "+27 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Firm Bracers",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
+        "base": "Laced Boots",
         "mods": [
-          "20% increased Movement Speed"
+          "15% increased Movement Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored"
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Ruby Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 14,
         "budget": "authored"
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "+25 to maximum Mana",
-          "+23 to maximum Life",
-          "+23 to maximum Mana",
-          "11% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Sapphire Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 14,
         "budget": "authored"
       }
     ],
     "campaign-entangle": [
       {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "30% increased Mana Recovery from Flasks",
-          "+2 Charm Slots",
-          "+12% to Cold Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+17 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
+        "base": "Galvanic Wand",
         "mods": [
-          "64% increased Spell Damage",
-          "+2 to Level of all Spell Skills",
-          "14% increased Cast Speed",
-          "Gain 6% of Damage as extra Lightning Damage"
+          "+30% increased Spell Damage",
+          "8% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
-      },
-      {
-        "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+13% to Fire Resistance",
-          "+13% to Lightning Resistance",
-          "+24 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Focus",
+        "base": "Crystal Focus",
         "mods": [
-          "+1 to Level of all Spell Skills"
+          "+25 to maximum Mana"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 30,
+        "budget": "authored"
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+15 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 30,
+        "budget": "authored"
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "mods": [
+          "+20 to maximum Life",
+          "+10% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
+        "base": "Hexer's Robe",
         "mods": [
-          "+14% to Fire Resistance",
-          "+16% to Lightning Resistance",
-          "+25 to maximum Life"
+          "+20 to maximum Life"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+13% to Cold Resistance",
-          "+12% to Lightning Resistance",
-          "+27 to maximum Life",
-          "+21 to maximum Mana"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Aged Cuffs",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
+        "base": "Iron Greaves",
         "mods": [
           "20% increased Movement Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "rarity": "MAGIC",
+        "ilvl": 30,
+        "budget": "authored"
+      },
+      {
+        "slot": "Belt",
+        "base": "Plate Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Topaz Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 30,
         "budget": "authored"
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
+        "base": "Amethyst Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 30,
         "budget": "authored"
       }
     ],
