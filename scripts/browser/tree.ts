@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import treeFixture from './tree-fixture.json';
 import poe1GeometryJson from '../../src/generated/poe1/tree-geometry.json';
-import PassiveTreePoe1 from '../../src/ui/PassiveTreePoe1.tsx';
+import PassiveTreePoe1 from '../../src/ui/poe1/PassiveTreePoe1.tsx';
 import type { TreePoint, TreeView } from '../../src/core/builds/types.ts';
 import PassiveTreePoe2 from '../../src/ui/poe2/PassiveTreePoe2.tsx';
 

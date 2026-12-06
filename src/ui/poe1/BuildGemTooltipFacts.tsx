@@ -1,4 +1,4 @@
-import type { GemAvailability, GemLink } from '../core/builds/types.ts';
+import type { GemAvailability, GemLink } from '../../core/builds/types.ts';
 
 export default function BuildGemTooltipFacts({
   gem,

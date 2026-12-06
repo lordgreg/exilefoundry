@@ -4,8 +4,8 @@ import {
   PANTHEON_MINOR,
   getMajorGod,
   getMinorGod,
-} from '../compiled-data/pantheon.ts';
-import type { PantheonGod } from '../compiled-data/pantheon.ts';
+} from '../../compiled-data/pantheon.ts';
+import type { PantheonGod } from '../../compiled-data/pantheon.ts';
 
 interface GodNode {
   id: string;

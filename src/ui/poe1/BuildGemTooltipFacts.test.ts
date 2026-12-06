@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { GemLink } from '../core/builds/types.ts';
+import type { GemLink } from '../../core/builds/types.ts';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 
 const gem: GemLink = { name: 'Fireball', level: 12, quality: 20 };

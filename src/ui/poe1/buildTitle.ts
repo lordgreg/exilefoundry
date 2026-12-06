@@ -1,4 +1,4 @@
-import { SITE_NAME } from '../core/site.ts';
+import { SITE_NAME } from '../../core/site.ts';
 
 const SITE_TITLE = `${SITE_NAME} build guide`;
 

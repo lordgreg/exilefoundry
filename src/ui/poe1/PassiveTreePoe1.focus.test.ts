@@ -2,10 +2,10 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { TreeView } from '../core/builds/types.ts';
-import type { StepRoute } from '../core/builds/tree-route.ts';
+import type { TreeView } from '../../core/builds/types.ts';
+import type { StepRoute } from '../../core/builds/tree-route.ts';
 
-vi.mock('../generated/poe1/tree-geometry.json', () => ({
+vi.mock('../../generated/poe1/tree-geometry.json', () => ({
   default: {
     version: 'focus-test',
     nodes: [

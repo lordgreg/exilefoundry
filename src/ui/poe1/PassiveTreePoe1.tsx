@@ -12,16 +12,16 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
-import type { TreeView } from '../core/builds/types.ts';
+import type { TreeView } from '../../core/builds/types.ts';
 import { treeProgression } from './treeProgression.ts';
-import type { StepRoute } from '../core/builds/tree-route.ts';
-import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
-import type { View } from './treeView.ts';
-import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
-import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
-import type { TreeSpriteFrame } from './assets/TreeSprite.tsx';
-import type { OfficialPoe1TreeBackground } from './assets/officialTreeArtwork.ts';
-import { trimConnectionToNodes, TREE_CONNECTION } from './treeConnectionStyle.ts';
+import type { StepRoute } from '../../core/builds/tree-route.ts';
+import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from '../treeView.ts';
+import type { View } from '../treeView.ts';
+import { directionForKey, nextNodeInDirection } from '../treeKeyboard.ts';
+import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
+import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
+import type { OfficialPoe1TreeBackground } from '../assets/officialTreeArtwork.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
 
 interface GeometryNode {
   id: number;
@@ -65,7 +65,7 @@ function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
 
 /** Loaded lazily; the full tree is ~450 kB the builder never needs. */
 function loadGeometry(): Promise<Geometry> {
-  geometryPromise ??= import('../generated/poe1/tree-geometry.json').then(
+  geometryPromise ??= import('../../generated/poe1/tree-geometry.json').then(
     (module) => module.default as unknown as Geometry,
   );
   return geometryPromise;

@@ -1,5 +1,5 @@
-import type { Build, GemAvailability, GemGroup } from '../core/builds/types.ts';
-import Tooltip from './Tooltip.tsx';
+import type { Build, GemAvailability, GemGroup } from '../../core/builds/types.ts';
+import Tooltip from '../Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 
 function wikiUrl(name: string): string {

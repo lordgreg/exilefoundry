@@ -2,14 +2,14 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { TreeView } from '../core/builds/types.ts';
+import type { TreeView } from '../../core/builds/types.ts';
 
 /**
  * A three-node line gives every arrow key a deterministic neighbour, so the
  * test can prove which node the next keypress moved from without depending on
  * the generated tree.
  */
-vi.mock('../generated/poe1/tree-geometry.json', () => ({
+vi.mock('../../generated/poe1/tree-geometry.json', () => ({
   default: {
     version: 'keyboard-test',
     nodes: [

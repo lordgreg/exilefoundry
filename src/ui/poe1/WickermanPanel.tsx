@@ -3,7 +3,7 @@ import type {
   WickermanPick,
   WickermanSlot,
   WickermanStepId,
-} from '../core/builds/types.ts';
+} from '../../core/builds/types.ts';
 
 const SLOT_LABEL: Record<WickermanSlot, string> = {
   head: 'Head',

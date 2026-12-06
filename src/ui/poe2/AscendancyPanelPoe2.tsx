@@ -10,10 +10,19 @@ import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.t
 
 /** Node art is sized in tree units, like the PoE 1 ascendancy graph. */
 function nodeDiameter(node: Poe2TreeGeometryNode, ascendancyName: string): number {
-  if (node.name === ascendancyName) return 54;
-  if (node.keystone) return 54;
-  if (node.notable) return 48;
-  return 34;
+  if (node.name === ascendancyName) return 60;
+  if (node.keystone) return 60;
+  if (node.notable) return 54;
+  return 40;
+}
+
+/**
+ * Invisible pointer target around each node. It is 1.4x the visible diameter
+ * (and never smaller than 22 tree units) so hovering near the art reliably
+ * opens the tooltip without changing how the node is drawn.
+ */
+function nodeHitRadius(node: Poe2TreeGeometryNode, ascendancyName: string): number {
+  return Math.max(nodeDiameter(node, ascendancyName) * 0.7, 22);
 }
 
 function nodeKind(node: Poe2TreeGeometryNode, ascendancyName: string): string {
@@ -228,6 +237,15 @@ export default function AscendancyPanelPoe2({
                 if (event.key === 'Escape') setTooltip(null);
               }}
             >
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={nodeHitRadius(node, ascendancyName)}
+                fill="transparent"
+                pointerEvents="all"
+                data-node-hit="true"
+                aria-hidden="true"
+              />
               {frame && (
                 <TreeSprite
                   frame={frame}
