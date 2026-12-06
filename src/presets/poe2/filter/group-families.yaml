@@ -64,3 +64,48 @@ families:
     weapon:
       itemClasses: [Quarterstaves]
     offhand: null
+  - id: caster
+    name: Caster
+    summary: Intelligence weapons with foci or shields, mirroring the PoE 1 caster preset.
+    attributes: [int]
+    jewelTag: intjewel
+    weapon:
+      itemClasses: [Wands, Staves, Sceptres]
+    offhand:
+      itemClasses: [Foci, Shields]
+  - id: minion
+    name: Minion
+    summary: Intelligence weapons for minion builds, mirroring the PoE 1 minion preset.
+    attributes: [int]
+    jewelTag: intjewel
+    weapon:
+      itemClasses: [Wands, Sceptres]
+    offhand:
+      itemClasses: [Foci, Shields]
+  - id: bow
+    name: Bow
+    summary: Bows and crossbows with quivers, mirroring the PoE 1 bow preset.
+    attributes: [dex]
+    jewelTag: dexjewel
+    weapon:
+      itemClasses: [Bows, Crossbows]
+    offhand:
+      itemClasses: [Quivers]
+  - id: melee
+    name: Melee
+    summary: Strength weapons with shields, mirroring the PoE 1 melee preset.
+    attributes: [str]
+    jewelTag: strjewel
+    weapon:
+      itemClasses: [One Hand Maces, Two Hand Maces, One Hand Axes, Two Hand Axes, One Hand Swords, Two Hand Swords, Flails]
+    offhand:
+      itemClasses: [Shields]
+  - id: hybrid
+    name: Hybrid
+    summary: Dexterity/intelligence weapons with bucklers, shields or foci, mirroring the PoE 1 hybrid preset.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    weapon:
+      itemClasses: [Spears, Quarterstaves, Claws, Daggers]
+    offhand:
+      itemClasses: [Bucklers, Shields, Foci]
