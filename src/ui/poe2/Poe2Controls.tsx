@@ -260,6 +260,10 @@ export function Poe2Controls({
             </button>
           ))}
         </div>
+        <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+          Phase and strictness change visual emphasis only. Gold and unlisted
+          items remain visible; this candidate does not apply Gold thresholds.
+        </p>
       </section>}
 
       {state && <section aria-labelledby="poe2-strictness-heading">
