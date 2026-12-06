@@ -167,9 +167,12 @@ function validatePoe2StructureUnsafe(input: unknown): Poe2Result<Poe2Filter> {
   }
   let header: string[] | undefined;
   if (input.header !== undefined) {
-    if (!denseArray(input.header) || input.header.length > 10 ||
+    // Parity with the PoE 1 header: app/version, game, build, phase, the
+    // campaign stage note, selection, presets, generated-at, disclaimer and the
+    // restore metadata comment, with headroom for future note lines.
+    if (!denseArray(input.header) || input.header.length > 16 ||
         !input.header.every((line) => typeof line === 'string' && HEADER_LINE.test(line))) {
-      return fail('Header must contain at most 10 safe ASCII metadata comment lines');
+      return fail('Header must contain at most 16 safe ASCII metadata comment lines');
     }
     header = [...input.header] as string[];
   }

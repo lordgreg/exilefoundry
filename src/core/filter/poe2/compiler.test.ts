@@ -12,6 +12,7 @@ import {
   validatePoe2StarterCandidate,
 } from './candidate.ts';
 import { POE2_FILTER_REGISTRY } from './registry.ts';
+import { poe2CandidateHeader } from './starter.ts';
 import {
   authorizePoe2Filter,
   contractPoe2Policy,
@@ -194,6 +195,41 @@ describe('PoE 2 filter compiler', () => {
     ]) {
       expect(parsePoe2Filter(text).ok, text).toBe(false);
     }
+  });
+
+  it('accepts the full local candidate header within the raised line cap', () => {
+    const header = poe2CandidateHeader('1.2.3', 'abc123', {
+      build: {
+        name: 'Grim Pillars Spell Totem Oracle',
+        className: 'Druid',
+        ascendancy: 'Oracle',
+      },
+      selection:
+        'game=poe2&mode=build&build=grim-pillars-spell-totem-oracle&phase=campaign&strictness=soft',
+      metadata: '# EF Candidate: abc',
+      phase: 'campaign',
+      strictness: 'soft',
+    });
+    expect(header).toEqual(expect.arrayContaining([
+      '# Build: Grim Pillars Spell Totem Oracle - Druid / Oracle',
+      '# Phase: Campaign - Soft',
+    ]));
+    const filter = {
+      header,
+      rules: [{
+        action: 'Show',
+        conditions: [],
+        styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }],
+      }],
+    };
+    const compiled = compilePoe2StarterCandidate(filter);
+    expect(compiled.ok, compiled.diagnostics[0]?.message).toBe(true);
+
+    const capHeader = Array.from({ length: 16 }, (_, index) => `# line ${index + 1}`);
+    expect(validatePoe2Structure({ rules: filter.rules, header: capHeader }).ok).toBe(true);
+    expect(
+      validatePoe2Structure({ rules: filter.rules, header: [...capHeader, '# line 17'] }).ok,
+    ).toBe(false);
   });
 
   it('accepts a condition-less control rule only when it carries a style', () => {

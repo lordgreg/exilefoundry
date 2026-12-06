@@ -93,12 +93,29 @@ export function compileLocalPoe2Filter(input: {
   if (!metadata) {
     return failure('PoE 2 restore metadata is invalid or too large to include in this local candidate.');
   }
-  const header = poe2CandidateHeader(
-    APP_VERSION,
-    POE2_PRESET_VERSION,
-    encodePoe2CandidateHash(state).slice(1),
-    metadata,
+  const summary = describePoe2Selection(
+    POE2_LOCAL_CATALOGUE,
+    state,
+    POE2_LOCAL_BUILDS,
   );
+  const build = state.mode === 'build'
+    ? POE2_LOCAL_BUILDS.find(({ id }) => id === state.buildId)
+    : undefined;
+  const header = poe2CandidateHeader(APP_VERSION, POE2_PRESET_VERSION, {
+    selection: encodePoe2CandidateHash(state).slice(1),
+    metadata,
+    ...(build
+      ? {
+          build: {
+            name: build.name,
+            className: build.className,
+            ascendancy: build.ascendancy,
+          },
+        }
+      : { title: summary.title, subtitle: summary.eyebrow }),
+    phase: state.phase,
+    strictness: state.strictness,
+  });
   const prepared = preparePoe2StarterFilter(
     state,
     custom,
@@ -107,11 +124,7 @@ export function compileLocalPoe2Filter(input: {
   );
   if (!prepared.ok) return prepared;
 
-  const title = describePoe2Selection(
-    POE2_LOCAL_CATALOGUE,
-    state,
-    POE2_LOCAL_BUILDS,
-  ).title;
+  const title = summary.title;
   const artifact = validatePoe2ArtifactOwnership({
     compiled: true,
     game: 'poe2',
