@@ -6,17 +6,17 @@ import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
-  filterUpdateKind,
-  isOwnedFilterFile,
-  staleFilterFiles,
+  filterUpdateKind as defaultFilterUpdateKind,
+  isOwnedFilterFile as defaultIsOwnedFilterFile,
+  staleFilterFiles as defaultStaleFilterFiles,
   type FilterFileInfo,
 } from '../../sync/fileSystem.ts';
 import { copyText, downloadFilter } from '../download.ts';
 import {
-  deleteBuild,
-  listBuilds,
-  saveBuild,
-  updateBuild,
+  deleteBuild as defaultDeleteBuild,
+  listBuilds as defaultListBuilds,
+  saveBuild as defaultSaveBuild,
+  updateBuild as defaultUpdateBuild,
   type SavedBuild,
 } from '../presets/storage.ts';
 import type { WizardState } from '../wizardState.ts';
@@ -48,6 +48,15 @@ export default function SaveBuildPanel({
   onWritten,
   onDownloaded,
   onDeleted,
+  presetVersion = PRESET_VERSION,
+  listBuilds = defaultListBuilds,
+  saveBuild = defaultSaveBuild,
+  updateBuild = defaultUpdateBuild,
+  deleteBuild = defaultDeleteBuild,
+  onDownload,
+  staleFilterFiles = defaultStaleFilterFiles,
+  isOwnedFilterFile = defaultIsOwnedFilterFile,
+  fileUpdateKind = defaultFilterUpdateKind,
   children,
 }: {
   state: WizardState;
@@ -71,6 +80,15 @@ export default function SaveBuildPanel({
   /** Called after the generated .filter is downloaded. */
   onDownloaded: () => void;
   onDeleted: (id: string) => void;
+  presetVersion?: string;
+  listBuilds?: () => SavedBuild[];
+  saveBuild?: (name: string, state: WizardState, rules?: Rule[]) => SavedBuild;
+  updateBuild?: (id: string, name: string, state: WizardState, rules?: Rule[]) => SavedBuild | null;
+  deleteBuild?: (id: string) => void;
+  onDownload?: () => void;
+  staleFilterFiles?: typeof defaultStaleFilterFiles;
+  isOwnedFilterFile?: typeof defaultIsOwnedFilterFile;
+  fileUpdateKind?: typeof defaultFilterUpdateKind;
   children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
@@ -103,7 +121,7 @@ export default function SaveBuildPanel({
     folder.files,
     fileName,
     appVersion,
-    PRESET_VERSION,
+    presetVersion,
   );
 
   const writeToFolder = async (): Promise<WriteResult> => {
@@ -420,7 +438,8 @@ export default function SaveBuildPanel({
           <button
             type="button"
             onClick={() => {
-              downloadFilter(fileName, text);
+              if (onDownload) onDownload();
+              else downloadFilter(fileName, text);
               onDownloaded();
             }}
             className="hidden rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 lg:inline-flex"
@@ -463,10 +482,10 @@ export default function SaveBuildPanel({
               </thead>
               <tbody>
                 {folder.files.map((file) => {
-                  const updateKind = filterUpdateKind(
+                  const updateKind = fileUpdateKind(
                     file,
                     appVersion,
-                    PRESET_VERSION,
+                    presetVersion,
                   );
                   return (
                     <tr key={file.name} className="border-t border-ink-800">

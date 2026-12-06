@@ -24,6 +24,7 @@ export function useHashRoute(): HashRoute;
 export function useHashRoute(options: Poe2CandidateRouteOptions | undefined): ClassifiedHashRoute;
 export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHashRoute {
   const catalogue = options?.catalogue;
+  const fallbackGame = options?.fallbackGame;
   const [route, setRoute] = useState<ClassifiedHashRoute>(() => ({
     status: 'pending',
     hash: window.location.hash,
@@ -34,7 +35,7 @@ export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHas
       const hash = window.location.hash;
       const currentRequest = ++request;
       setRoute({ status: 'pending', hash });
-      void classifyHashRouteInternal(hash, { catalogue }).then((next) => {
+      void classifyHashRouteInternal(hash, { catalogue, ...(fallbackGame ? { fallbackGame } : {}) }).then((next) => {
         if (request === currentRequest && window.location.hash === hash) {
           setRoute(next);
         }
@@ -46,7 +47,7 @@ export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHas
       request += 1;
       window.removeEventListener('hashchange', classifyCurrent);
     };
-  }, [catalogue]);
+  }, [catalogue, fallbackGame]);
   return route;
 }
 

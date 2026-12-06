@@ -1,13 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { compileLocalPoe2Filter } from './localCandidate.ts';
+import {
+  POE2_LOCAL_BUILD_FOCUS,
+  POE2_LOCAL_BUILDS,
+  compileLocalPoe2Filter,
+} from './localCandidate.ts';
 import { themeColors } from '../../core/filter/themes.ts';
 import { parsePoe2FilterMetadata } from './filterMetadata.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './localCatalogue.ts';
 import { encodePoe2CandidateHash } from './candidateState.ts';
+import oracleGuide from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
 
 describe('local PoE 2 filter candidate', () => {
+  it('keeps the build profile tied to the authored Oracle guide', () => {
+    expect(POE2_LOCAL_BUILDS).toHaveLength(1);
+    expect(POE2_LOCAL_BUILDS[0].id).toBe(oracleGuide.id);
+    expect(POE2_LOCAL_BUILDS[0].name).toBe(oracleGuide.name);
+    expect(POE2_LOCAL_BUILD_FOCUS.id).toBe(oracleGuide.id);
+    expect(POE2_LOCAL_BUILD_FOCUS.classesByPhase.campaign).toEqual(
+      expect.arrayContaining(['Wands', 'Sceptres', 'Foci']),
+    );
+  });
+
+  it('compiles the authored build selection', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: POE2_LOCAL_BUILDS[0].id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.artifact.fileName).toContain('grim-pillars-spell-totem-oracle');
+  });
+
   it('creates an owned filter and previews the same rules using supplied item fields', () => {
     const compiled = compileLocalPoe2Filter({
       state,

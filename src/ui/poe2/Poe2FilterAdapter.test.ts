@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Poe2Builder } from './Poe2Builder.tsx';
+import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
@@ -28,7 +28,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 function render(extra: Record<string, unknown> = {}): string {
   return renderToStaticMarkup(
-    createElement(Poe2Builder, {
+    createElement(Poe2FilterAdapter, {
       catalogue: testCatalogue,
       economy,
       now,
@@ -38,7 +38,7 @@ function render(extra: Record<string, unknown> = {}): string {
   );
 }
 
-describe('PoE 2 builder UI', () => {
+describe('PoE 2 filter adapter UI', () => {
   afterEach(() => {
     for (const { host, root } of mounted.splice(0)) {
       act(() => root.unmount());
@@ -97,23 +97,26 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Wand &amp; Focus');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('Crossbows.');
+    expect(html).toContain('Campaign');
+    expect(html).toContain('Maps');
+    expect(html).toContain('Endgame');
   });
 
-  it('exposes every supported selection mode and identifies the Spark build as a filter fixture', () => {
+  it('exposes every supported selection mode and identifies the authored build profile', () => {
     if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
 
-    const html = renderToStaticMarkup(createElement(Poe2Builder, {
+    const html = renderToStaticMarkup(createElement(Poe2FilterAdapter, {
       catalogue: POE2_LOCAL_CATALOGUE,
       buildProfiles: POE2_LOCAL_BUILDS,
       compile: { compile: compileLocalPoe2Filter },
     }));
 
-    for (const mode of ['By family', 'By ascendancy', 'By build', 'From scratch']) {
+    for (const mode of ['By family', 'By ascendancy', 'Our builds', 'From scratch']) {
       expect(html).toContain(`>${mode}<`);
     }
     expect(html).not.toContain('By meta');
 
-    const buildHtml = renderToStaticMarkup(createElement(Poe2Builder, {
+    const buildHtml = renderToStaticMarkup(createElement(Poe2FilterAdapter, {
       catalogue: POE2_LOCAL_CATALOGUE,
       buildProfiles: POE2_LOCAL_BUILDS,
       initialState: {
@@ -124,7 +127,7 @@ describe('PoE 2 builder UI', () => {
       },
       compile: { compile: compileLocalPoe2Filter },
     }));
-    expect(buildHtml).toContain('Spark · Chronomancer (filter fixture)');
+    expect(buildHtml).toContain('Grim Pillars Spell Totem Oracle');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('item matching is not verified against the live client');
   });
@@ -145,7 +148,7 @@ describe('PoE 2 builder UI', () => {
     mounted.push({ host, root });
 
     await act(async () => {
-      root.render(createElement(Poe2Builder, {
+      root.render(createElement(Poe2FilterAdapter, {
         catalogue,
         buildProfiles: POE2_LOCAL_BUILDS,
         compile: { compile: compileLocalPoe2Filter },
@@ -178,10 +181,44 @@ describe('PoE 2 builder UI', () => {
     expect(await downloaded[0].text()).toBe(preview?.textContent);
     expect(revokeObjectURL).toHaveBeenCalledOnce();
 
-    await clickButton('By build');
-    await clickButton('Spark · Chronomancer (filter fixture)');
+    await clickButton('Our builds');
+    await clickButton('Grim Pillars Spell Totem Oracle');
     expect(host.textContent).toContain('item matching is not verified');
-    expect(host.textContent).toContain('Spark · Chronomancer (filter fixture)');
+    expect(host.textContent).toContain('Grim Pillars Spell Totem Oracle');
+  });
+
+  it('keeps phase and strictness available for a from-scratch PoE 2 filter', () => {
+    const html = render({
+      initialState: { mode: 'from-scratch', phase: 'maps', strictness: 'uber' },
+      compile: { compile: compileLocalPoe2Filter },
+    });
+    expect(html).toContain('Campaign');
+    expect(html).toContain('Maps');
+    expect(html).toContain('Endgame');
+    expect(html).toContain('Soft');
+    expect(html).toContain('Strict');
+    expect(html).toContain('Uber');
+  });
+
+  it('renders the shared summary, rules, share, preview and download surfaces', () => {
+    if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
+    const html = renderToStaticMarkup(createElement(Poe2FilterAdapter, {
+      catalogue: POE2_LOCAL_CATALOGUE,
+      buildProfiles: POE2_LOCAL_BUILDS,
+      compile: { compile: compileLocalPoe2Filter },
+      initialState: {
+        mode: 'family',
+        familyId: POE2_LOCAL_CATALOGUE.families[0]!.id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+    }));
+    expect(html).toContain('Family preset');
+    expect(html).toContain('Share or restore this filter');
+    expect(html).toContain('Advanced rules');
+    expect(html).toContain('Generated filter');
+    expect(html).toContain('Download .filter');
+    expect(html).toContain('Open PoE 2 Loot simulator');
   });
 
   it('applies the catalogue default immediately when a mode is selected', async () => {
@@ -190,7 +227,7 @@ describe('PoE 2 builder UI', () => {
     const root = createRoot(host);
     mounted.push({ host, root });
     await act(async () => {
-      root.render(createElement(Poe2Builder, {
+      root.render(createElement(Poe2FilterAdapter, {
         catalogue: testCatalogue,
         economy,
         now,
@@ -223,7 +260,7 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Witchhunter');
   });
 
-  it('puts download and share controls in the right preset card above the preview', () => {
+  it('renders the shared filter page order for the selected preset', () => {
     const html = render({
       initialState: {
         mode: 'family',
@@ -236,22 +273,16 @@ describe('PoE 2 builder UI', () => {
 
     const summary = html.indexOf('Crossbow');
     const preview = html.indexOf('Open PoE 2 Loot simulator');
+    const save = html.indexOf('aria-label="Build name"');
     const download = html.indexOf('Download .filter');
-    const share = html.indexOf('Copy PoE 2 code');
-    const filename = html.indexOf('In-game filter name');
-    const buildName = html.indexOf('aria-label="Build name"');
-    const save = html.indexOf('Save build and filters folder');
-    const folder = html.indexOf('Filters folder');
+    const share = html.indexOf('Share or restore this filter');
     const rules = html.indexOf('Advanced rules');
     const generated = html.indexOf('Generated filter');
     expect(summary).toBeGreaterThan(-1);
-    expect(download).toBeGreaterThan(summary);
-    expect(share).toBeGreaterThan(download);
-    expect(filename).toBeGreaterThan(summary);
     expect(preview).toBeGreaterThan(summary);
     expect(save).toBeGreaterThan(preview);
-    expect(buildName).toBeGreaterThan(save);
-    expect(folder).toBeGreaterThan(buildName);
+    expect(share).toBeGreaterThan(save);
+    expect(download).toBeGreaterThan(share);
     expect(rules).toBeGreaterThan(save);
     expect(generated).toBeGreaterThan(rules);
     expect(html).toContain('exilefoundry2-crossbow-campaign-soft.filter');

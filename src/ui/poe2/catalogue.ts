@@ -34,6 +34,8 @@ export interface Poe2BuildFilterOption {
   id: string;
   name: string;
   summary: string;
+  className?: string;
+  mainSkill?: string;
   phaseNotice?: Partial<Record<Poe2Phase, string>>;
 }
 
@@ -80,8 +82,8 @@ export const POE2_MODES = [
   },
   {
     id: 'build',
-    label: 'By build',
-    hint: 'Development fixture priorities from authored build inputs.',
+    label: 'Our builds',
+    hint: 'One of our authored builds.',
   },
   {
     id: 'from-scratch',

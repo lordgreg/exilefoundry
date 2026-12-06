@@ -52,6 +52,8 @@ export type Poe2CandidateRoute = {
 
 export interface Poe2CandidateRouteOptions {
   catalogue?: Poe2CatalogueIds;
+  /** Page-level game when the hash has no explicit game identity. */
+  fallbackGame?: GameId;
 }
 
 export type ClassifiedHashRoute = HashRoute | Poe2CandidateRoute;
@@ -86,6 +88,12 @@ function directPoe2State(
     if (entries.length === 1) values.set(key, entries[0]!);
   }
   const mode = values.get('mode');
+  if (mode === 'start') {
+    const allowed = new Set(['game', 'gameId', 'mode']);
+    return [...params.keys()].every((key) => allowed.has(key))
+      ? { present: false }
+      : { present: true, invalid: true };
+  }
   if (
     (values.has('family') && values.has('familyId')) ||
     (values.has('ascendancy') && values.has('ascendancyId'))
@@ -122,7 +130,9 @@ export async function classifyHashRouteInternal(
   hash: string,
   options?: Poe2CandidateRouteOptions,
 ): Promise<ClassifiedHashRoute> {
-  const identity = gameFromHash(hash);
+  const identity = hasGameIdentity(hash)
+    ? gameFromHash(hash)
+    : options?.fallbackGame ?? gameFromHash(hash);
   if (identity === 'invalid') {
     return { status: 'unavailable', hash, game: identity };
   }

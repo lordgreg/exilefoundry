@@ -20,20 +20,22 @@ import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
 import { sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
 import { FAMILIES, getFamily } from '../compiled-data/families.ts';
 import { PRESET_VERSION } from '../compiled-data/index.ts';
-import type { BuildMode } from '../compiled-data/types.ts';
+import type { BuildMode, FamilyId } from '../compiled-data/types.ts';
 import { APP_VERSION } from '../version.ts';
 import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import FilterPageShell from './filter/FilterPageShell.tsx';
+import FilterSelectionControls from './filter/FilterSelectionControls.tsx';
+import EconomyTierNote from './filter/EconomyTierNote.tsx';
+import FilterSummaryPanel from './filter/FilterSummaryPanel.tsx';
+import FilterSharePanel from './filter/FilterSharePanel.tsx';
+import FilterMobileDownloadBar from './filter/FilterMobileDownloadBar.tsx';
+export { default as EconomyTierNote } from './filter/EconomyTierNote.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
-import ThemePreview from './filter-simulator/ThemePreview.tsx';
-import { ThemeSelector } from './ThemeSelector.tsx';
-import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
-import ResumePanel from './save/ResumePanel.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
 import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
 import {
@@ -62,13 +64,16 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
-import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
+import {
+  POE2_LOCAL_BUILDS,
+  POE2_LOCAL_CATALOGUE,
+  POE2_LOCAL_CATALOGUE_IDS,
+  POE2_PRESET_VERSION,
+  compileLocalPoe2Filter,
+} from './poe2/localCandidate.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
 
-const Poe2WizardCandidate = lazy(() => import('./poe2/Poe2WizardCandidate.tsx'));
-const POE2_CANDIDATE_ROUTE_OPTIONS = POE2_LOCAL_CATALOGUE_IDS
-  ? { catalogue: POE2_LOCAL_CATALOGUE_IDS }
-  : undefined;
+const Poe2FilterAdapter = lazy(() => import('./poe2/Poe2FilterAdapter.tsx'));
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -97,67 +102,21 @@ const CLASS_ORDER = [
   'Scion',
 ] as const;
 
+const FILTER_ASCENDANCIES = ASCENDANCIES.map((entry) => ({
+  id: entry.id,
+  name: entry.name,
+  className: entry.class,
+  defaultFamilyId: entry.defaultFamily,
+}));
+
+const STRICTNESS_OPTIONS = STRICTNESS_ORDER.map((id) => ({
+  id,
+  label: STRICTNESS_LABELS_PUBLIC[id],
+}));
+
 type Copied = 'code' | null;
 
-function cx(...parts: (string | false | undefined)[]): string {
-  return parts.filter(Boolean).join(' ');
-}
-
-/**
- * Generated presets rank rules by committed economy tiers. This note names the
- * league behind those tiers and makes clear they are a snapshot, not live prices.
- */
-export function EconomyTierNote() {
-  return (
-    <p
-      role="note"
-      aria-label="Economy tier snapshot"
-      className="mt-3 text-[11px] leading-relaxed text-zinc-400"
-    >
-      <span className="font-medium text-zinc-400">Economy snapshot:</span>{' '}
-      {ECONOMY.league.name} tiers applied offline. Snapshot values, not live
-      prices.
-    </p>
-  );
-}
-
-function OptionButton({
-  selected,
-  onClick,
-  title,
-  subtitle,
-  compact = false,
-}: {
-  selected: boolean;
-  onClick: () => void;
-  title: string;
-  subtitle?: string;
-  compact?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onClick}
-      className={cx(
-        'min-w-0 rounded-lg border px-3 text-left transition-colors',
-        compact ? 'py-2' : 'py-2.5',
-        selected
-          ? 'border-gold-400 bg-gold-400/10 text-white'
-          : 'border-ink-700 bg-ink-800/40 text-zinc-300 hover:border-ink-500',
-      )}
-    >
-      <span className="block text-sm font-medium leading-tight">{title}</span>
-      {subtitle && (
-        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-zinc-500">
-          {subtitle}
-        </span>
-      )}
-    </button>
-  );
-}
-
-function Poe1Wizard({
+function FilterPageBody({
   route,
 }: {
   route: Extract<HashRoute, { status: 'ready' }>;
@@ -665,321 +624,63 @@ function Poe1Wizard({
 
       <main className="mt-8 flex-1 space-y-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-          <div className="min-w-0 space-y-7">
-            <section aria-label="Selection mode">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist">
-                {MODES.map((mode) => (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={state.mode === mode.id}
-                    onClick={() => update({ mode: mode.id })}
-                    className={cx(
-                      'rounded-lg border px-2 py-2.5 text-left transition-colors',
-                      state.mode === mode.id
-                        ? 'border-gold-400 bg-gold-400/10'
-                        : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
-                    )}
-                  >
-                    <span className="block text-sm font-medium text-white">
-                      {mode.label}
-                    </span>
-                    <span className="mt-0.5 block text-[11px] leading-tight text-zinc-500">
-                      {mode.hint}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            {isStart && (
-              <>
-                <p className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
-                  Nothing is selected yet. Choose a way to build to generate a
-                  filter. The import box appears once a mode is picked.
-                </p>
-                <ResumePanel
-                  folder={folder}
-                  onLoadBuild={loadBuild}
-                  onLoadFile={loadFile}
-                />
-                {notice && (
-                  <p className="text-[11px] text-amber-300">{notice}</p>
-                )}
-              </>
-            )}
-
-            {state.mode === 'scratch' && (
-              <section aria-labelledby="scratch-heading">
-                <h2
-                  id="scratch-heading"
-                  className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                >
-                  1. Starting point
-                </h2>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {(['hide', 'show'] as const).map((start) => (
-                    <button
-                      key={start}
-                      type="button"
-                      aria-pressed={state.scratchStart === start}
-                      onClick={() => update({ scratchStart: start })}
-                      className={cx(
-                        'rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
-                        state.scratchStart === start
-                          ? 'border-gold-400 bg-gold-400/10 text-white'
-                          : 'border-ink-700 bg-ink-800/40 text-zinc-300 hover:border-ink-500',
-                      )}
-                    >
-                      {start === 'hide' ? 'Hide everything' : 'Show everything'}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-                  Add rules under Advanced rules. Templates such as uniques,
-                  6-links and T15 maps are one click away.
-                </p>
-              </section>
-            )}
-
-            {state.mode === 'family' && (
-              <section aria-labelledby="family-heading">
-                <h2
-                  id="family-heading"
-                  className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                >
-                  1. Family
-                </h2>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {FAMILIES.map((entry) => (
-                    <OptionButton
-                      key={entry.id}
-                      selected={entry.id === state.familyId}
-                      onClick={() => update({ familyId: entry.id })}
-                      title={entry.name}
-                      subtitle={entry.summary}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {state.mode === 'ascendancy' && (
-              <section aria-labelledby="ascendancy-pick-heading">
-                <h2
-                  id="ascendancy-pick-heading"
-                  className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                >
-                  1. Ascendancy
-                </h2>
-                {CLASS_ORDER.map((className) => {
-                  const entries = ASCENDANCIES.filter(
-                    (entry) => entry.class === className,
-                  );
-                  return (
-                    <div key={className} className="mt-4">
-                      <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
-                        {className}
-                      </h3>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                        {entries.map((entry) => (
-                          <OptionButton
-                            key={entry.id}
-                            compact
-                            selected={entry.id === state.ascendancyId}
-                            onClick={() => update({ ascendancyId: entry.id })}
-                            title={entry.name}
-                            subtitle={getFamily(entry.defaultFamily).name}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </section>
-            )}
-
-            {state.mode === 'build' && (
-              <section aria-labelledby="build-heading">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2
-                    id="build-heading"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Our builds
-                  </h2>
-                  <div className="flex flex-wrap gap-1" role="group" aria-label="Order builds by">
-                    {BUILD_SORTS.map((sort) => (
-                      <button
-                        key={sort.id}
-                        type="button"
-                        title={sort.hint}
-                        aria-pressed={buildSort === sort.id}
-                        onClick={() => setBuildSort(sort.id)}
-                        className={cx(
-                          'rounded border px-2 py-0.5 text-[10px]',
-                          buildSort === sort.id
-                            ? 'border-gold-400/60 bg-gold-400/10 text-gold-300'
-                            : 'border-ink-600 text-zinc-500 hover:text-zinc-300',
-                        )}
-                      >
-                        {sort.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-                  Each seed is compiled from the authored guide. The filter
-                  highlights the bases that build wants, including its leveling
-                  steps.
-                </p>
-                {state.buildId && (
-                  <p className="mt-2 text-xs text-zinc-500">
-                    <a
-                      href={`./build.html#build=${state.buildId}`}
-                      className="text-gold-300 underline underline-offset-2"
-                    >
-                      Read the guide
-                    </a>{' '}
-                    — tree, gear, gems, leveling, ascendancy order and pantheon.
-                  </p>
-                )}
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {buildOptions.map((entry) => (
-                    <OptionButton
-                      key={entry.id}
-                      compact
-                      selected={entry.id === state.buildId}
-                      onClick={() => update({ buildId: entry.id })}
-                      title={entry.name}
-                      subtitle={`${entry.class} / ${entry.mainSkill}${entry.medal ? ` · ${entry.medal}` : ''}`}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {!isStart && state.mode !== 'scratch' && (
-              <section aria-labelledby="phase-heading">
-              <h2
-                id="phase-heading"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-              >
-                Phase
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {PHASES.map((phase) => (
-                  <button
-                    key={phase.id}
-                    type="button"
-                    aria-pressed={phase.id === state.phase}
-                    onClick={() => update({ phase: phase.id })}
-                    className={cx(
-                      'rounded-lg border px-3 py-2.5 text-left transition-colors',
-                      phase.id === state.phase
-                        ? 'border-gold-400 bg-gold-400/10'
-                        : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
-                    )}
-                  >
-                    <span className="block text-sm font-medium text-white">
-                      {phase.label}
-                    </span>
-                    <span className="text-xs text-zinc-500">{phase.hint}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-            )}
-
-            {!isStart && state.mode !== 'scratch' && (
-              <section aria-labelledby="strictness-heading">
-              <h2
-                id="strictness-heading"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-              >
-                Strictness
-              </h2>
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {STRICTNESS_ORDER.map((strictness) => (
-                  <button
-                    key={strictness}
-                    type="button"
-                    aria-pressed={strictness === state.strictness}
-                    onClick={() => update({ strictness })}
-                    className={cx(
-                      'rounded-lg border px-3 py-2 text-sm transition-colors',
-                      strictness === state.strictness
-                        ? 'border-gold-400 bg-gold-400/10 text-white'
-                        : 'border-ink-700 bg-ink-800/40 text-zinc-300 hover:border-ink-500',
-                    )}
-                  >
-                    {STRICTNESS_LABELS_PUBLIC[strictness]}
-                  </button>
-                ))}
-              </div>
-            </section>
-            )}
-
-            {!isStart && (
-            <ThemeSelector
-              theme={state.theme}
-              onChange={(theme) => update({ theme })}
-              id="poe1-filter-theme"
-            />
-            )}
-
-          </div>
+          <FilterSelectionControls
+            game="poe1"
+            state={state}
+            modes={MODES}
+            families={FAMILIES}
+            ascendancies={FILTER_ASCENDANCIES}
+            builds={buildOptions}
+            phases={PHASES}
+            strictness={STRICTNESS_OPTIONS}
+            buildSorts={BUILD_SORTS}
+            buildSort={buildSort}
+            onBuildSort={(sort) => setBuildSort(sort as CatalogueSort)}
+            onUpdate={(patch) => update(patch as Partial<WizardState>)}
+            getFamily={(id) => getFamily(id as FamilyId)}
+            folder={folder}
+            onLoadBuild={loadBuild}
+            onLoadFile={loadFile}
+            notice={notice}
+            showResume
+            showScratchStart
+            themeId="poe1-filter-theme"
+            classOrder={CLASS_ORDER}
+            scratchNote="Add rules under Advanced rules. Templates such as uniques, 6-links and T15 maps are one click away."
+            guideHref={(id) => `./build.html#build=${id}`}
+          />
 
           {filter && (
-          <div className="min-w-0 space-y-6">
-            <PresetSummaryCard
+            <FilterSummaryPanel
               eyebrow={eyebrow}
               title={title}
               description={filter.archetype.summary}
               backgroundImage={state.mode === 'build' && buildEntry?.status === 'verified'
                 ? `${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`
                 : undefined}
-            >
-
-              <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                  {MODES.find((mode) => mode.id === state.mode)?.label}
-                </span>
-                {state.mode === 'scratch' ? (
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {state.scratchStart === 'hide'
-                      ? 'Hide everything'
-                      : 'Show everything'}
-                  </span>
-                ) : (
-                  <>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {state.phase === 'leveling' ? 'Leveling' : 'Endgame'}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {STRICTNESS_LABELS_PUBLIC[state.strictness]}
-                    </span>
-                  </>
-                )}
-                <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                  {filter.ruleCount} {filter.ruleCount === 1 ? 'rule' : 'rules'}
-                </span>
-                <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                  {filter.baseTypeCount} base types
-                </span>
-                {customRules.length > 0 && (
-                  <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
-                    {customRules.length} My rules
-                  </span>
-                )}
-              </div>
-
-              {state.mode !== 'scratch' && <EconomyTierNote />}
-            </PresetSummaryCard>
-
-            <ThemePreview rules={filter.rules} hash={wizardHash(state)} />
-          </div>
+              chips={[
+                { label: MODES.find((mode) => mode.id === state.mode)?.label ?? state.mode },
+                state.mode === 'scratch'
+                  ? {
+                      label: state.scratchStart === 'hide'
+                        ? 'Hide everything'
+                        : 'Show everything',
+                    }
+                  : { label: state.phase === 'leveling' ? 'Leveling' : 'Endgame' },
+                ...(state.mode === 'scratch'
+                  ? []
+                  : [{ label: STRICTNESS_LABELS_PUBLIC[state.strictness] }]),
+                { label: `${filter.ruleCount} ${filter.ruleCount === 1 ? 'rule' : 'rules'}` },
+                { label: `${filter.baseTypeCount} base types` },
+                ...(customRules.length > 0
+                  ? [{ label: `${customRules.length} My rules`, tone: 'gold' as const }]
+                  : []),
+              ]}
+              economyNote={state.mode !== 'scratch'
+                ? <EconomyTierNote leagueName={ECONOMY.league.name} />
+                : undefined}
+              preview={{ rules: filter.rules, hash: wizardHash(state) }}
+            />
           )}
         </div>
 
@@ -1019,38 +720,14 @@ function Poe1Wizard({
                 if (activeBuildId === id) setActiveBuildId(null);
               }}
             >
-              <div className="mt-4 border-t border-ink-700 pt-3">
-                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                  Share or restore this filter
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => void copyCode()}
-                  className="mt-2 rounded border border-ink-600 bg-ink-900/70 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-ink-500"
-                >
-                  {copied === 'code' ? 'Copied' : 'Copy code'}
-                </button>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <input
-                    aria-label="Paste a build code"
-                    value={codeInput}
-                    onChange={(event) => setCodeInput(event.target.value)}
-                    placeholder="Paste a build code"
-                    className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => void runImportCode()}
-                    className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300"
-                  >
-                    Import code
-                  </button>
-                </div>
-                <p className="mt-2 text-[11px] text-zinc-500">
-                  One build code carries the selection and My rules. Copy it to
-                  save or share, then paste it here to restore.
-                </p>
-              </div>
+              <FilterSharePanel
+                copied={copied === 'code'}
+                codeInput={codeInput}
+                onCodeInput={setCodeInput}
+                onCopy={() => void copyCode()}
+                onImport={() => void runImportCode()}
+                gameName="Path of Exile 1"
+              />
             </SaveBuildPanel>
 
             <AdvancedRules
@@ -1080,44 +757,46 @@ function Poe1Wizard({
       </main>
 
       {filter && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-700 bg-ink-900/95 px-4 py-3 backdrop-blur lg:hidden">
-          <div className="mx-auto flex max-w-6xl items-center gap-3">
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-zinc-100">{title}</p>
-              <p className="truncate text-[11px] text-zinc-500">
-                {state.phase === 'leveling' ? 'Leveling' : 'Endgame'} -{' '}
-                {STRICTNESS_LABELS_PUBLIC[state.strictness]} - {filter.ruleCount}{' '}
-                rules
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => void download()}
-              disabled={folder.busy}
-              className="shrink-0 rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 disabled:opacity-40"
-            >
-              Download
-            </button>
-          </div>
-        </div>
+        <FilterMobileDownloadBar
+          title={title}
+          phaseLabel={state.phase === 'leveling' ? 'Leveling' : 'Endgame'}
+          strictnessLabel={STRICTNESS_LABELS_PUBLIC[state.strictness]}
+          ruleCount={filter.ruleCount}
+          busy={folder.busy}
+          onDownload={() => void download()}
+        />
       )}
     </FilterPageShell>
   );
 }
 
-export default function Wizard() {
-  const route = useHashRoute(POE2_CANDIDATE_ROUTE_OPTIONS);
+export default function Wizard({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
+  const route = useHashRoute(
+    POE2_LOCAL_CATALOGUE_IDS
+      ? { catalogue: POE2_LOCAL_CATALOGUE_IDS, fallbackGame: game }
+      : undefined,
+  );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
   }
   if (route.status === 'candidate') {
+    if (!POE2_LOCAL_CATALOGUE) {
+      return (
+        <main className="mx-auto max-w-3xl px-6 py-12 text-sm text-red-300">
+          The local PoE 2 starter catalogue is unavailable.
+        </main>
+      );
+    }
     const imported = route.payload?.customRules ?? route.payload?.rules;
     return (
       <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
-        <Poe2WizardCandidate
-          hash={route.hash}
-          state={route.state as Poe2CandidateState}
-          rules={imported}
+        <Poe2FilterAdapter
+          catalogue={POE2_LOCAL_CATALOGUE}
+          buildProfiles={POE2_LOCAL_BUILDS}
+          presetVersion={POE2_PRESET_VERSION}
+          compile={{ compile: compileLocalPoe2Filter }}
+          initialState={route.state as Poe2CandidateState | undefined}
+          initialRules={imported}
         />
       </Suspense>
     );
@@ -1125,5 +804,5 @@ export default function Wizard() {
   if (route.status === 'unavailable') {
     return <GameUnavailable game={route.game} />;
   }
-  return <Poe1Wizard key={route.hash} route={route} />;
+  return <FilterPageBody key={route.hash} route={route} />;
 }

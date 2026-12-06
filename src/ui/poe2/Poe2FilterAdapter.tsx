@@ -1,0 +1,800 @@
+/**
+ * PoE 2 filter adapter. It owns only PoE 2 state, compilation, rules, sharing
+ * and folder persistence; every visible control is the shared PoE 1 filter
+ * component rendered by the same page route.
+ */
+import { useEffect, useMemo, useState } from 'react';
+import { copyText } from '../download.ts';
+import {
+  defaultPoe2State,
+  describePoe2Selection,
+  POE2_MODES,
+  poe2CatalogueIds,
+  poe2BuildIds,
+  getPoe2Family as getFamily,
+  updatePoe2State,
+  type Poe2Catalogue,
+  type Poe2BuildFilterOption,
+  type Poe2StatePatch,
+} from './catalogue.ts';
+import FilterSelectionControls, {
+  type FilterSelection,
+} from '../filter/FilterSelectionControls.tsx';
+import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
+import FilterSharePanel from '../filter/FilterSharePanel.tsx';
+import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
+import EconomyTierNote from '../filter/EconomyTierNote.tsx';
+import { DEFAULT_THEME } from '../../core/filter/themes.ts';
+import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
+import AdvancedRules from '../rules/AdvancedRules.tsx';
+import { getPoe2Registry } from './poe2Registry.ts';
+import {
+  parsePoe2PreviewItem,
+  poe2CustomRulesToRules,
+  poe2PresetRulesToRules,
+  rulesToPoe2CustomRules,
+} from './rulesAdapter.ts';
+import {
+  validatePoe2CandidateState,
+  encodePoe2CandidateShare,
+  encodePoe2CandidateHash,
+  type Poe2CandidateState,
+} from './candidateState.ts';
+import { decodePoe2Share } from './share.ts';
+import { loadPoe2Rules, savePoe2Rules } from './rules.ts';
+import {
+  deletePoe2Build,
+  listPoe2SavedBuilds,
+  savePoe2Build,
+  updatePoe2Build,
+  type Poe2SavedBuild,
+} from './savedBuilds.ts';
+import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import type { FiltersFolder } from '../save/useFiltersFolder.ts';
+import type { SavedBuild } from '../presets/storage.ts';
+import type { Rule } from '../../core/filter/types.ts';
+import type { WizardState } from '../wizardState.ts';
+import { ensurePermission, parseFilterHeader, readFilterText } from '../../sync/fileSystem.ts';
+import { parsePoe2FilterMetadata } from './filterMetadata.ts';
+import { poe2OwnedFiles } from '../../sync/poe2File.ts';
+import type { FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { PreviewItem } from '../../core/preview/match.ts';
+import SaveBuildPanel from '../save/SaveBuildPanel.tsx';
+import { downloadValidatedPoe2Artifact } from './download.ts';
+import FilterPageShell from '../filter/FilterPageShell.tsx';
+import { FilterPageHeader } from '../FilterPageHeader.tsx';
+import type { Poe2ExportAdapter } from './export.ts';
+import {
+  POE2_SIMULATOR_PREVIEW_ITEMS,
+  poe2PreviewMatchResult,
+} from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
+import FilterPreview from '../FilterPreview.tsx';
+import { APP_VERSION } from '../../version.ts';
+import { detectPlatform } from '../../sync/platform.ts';
+import { InstallInstructions } from '../InstallInstructions.tsx';
+
+const BUILD_SORTS = [
+  { id: 'tier', label: 'Tier', hint: 'Editorial medal, best first' },
+  { id: 'newest', label: 'Newest', hint: 'Last verified first' },
+] as const;
+
+const PHASE_HINTS: Record<string, string> = {
+  campaign: 'Acts, tightens by area level',
+  maps: 'Early maps and Spirit push',
+  endgame: 'Geared character, pinnacle targets',
+};
+
+export interface Poe2FilterAdapterProps {
+  catalogue: Poe2Catalogue;
+  economy?: Poe2EconomySnapshot | null;
+  initialState?: Poe2CandidateState;
+  presetVersion?: string;
+  /** The PoE 2 compiler. The builder never writes an unchecked file. */
+  compile: Poe2ExportAdapter;
+  /** Rules imported from a share code; used in memory without overwriting storage. */
+  initialRules?: readonly Record<string, unknown>[];
+  /** Deterministic clock for the economy freshness notice in tests. */
+  now?: number;
+  onStateChange?: (state: Poe2CandidateState) => void;
+  /** Build filter profiles supplied with the PoE 2 catalogue. */
+  buildProfiles?: readonly Poe2BuildFilterOption[];
+}
+
+function initialSelection(
+  catalogue: Poe2Catalogue,
+  initialState: Poe2CandidateState | undefined,
+  builds: readonly Poe2BuildFilterOption[],
+): Poe2CandidateState | null {
+  if (
+    initialState &&
+    validatePoe2CandidateState(initialState, {
+      ...poe2CatalogueIds(catalogue),
+      builds: poe2BuildIds(builds),
+    })
+  ) {
+    return initialState;
+  }
+  return null;
+}
+
+export function Poe2FilterAdapter({
+  catalogue,
+  economy = POE2_ECONOMY,
+  initialState,
+  presetVersion,
+  compile,
+  initialRules,
+  onStateChange,
+  buildProfiles = [],
+}: Poe2FilterAdapterProps) {
+  const ids = useMemo(
+    () => ({ ...poe2CatalogueIds(catalogue), builds: poe2BuildIds(buildProfiles) }),
+    [catalogue, buildProfiles],
+  );
+  const [state, setState] = useState<Poe2CandidateState | null>(() =>
+    initialSelection(catalogue, initialState, buildProfiles),
+  );
+  const [pendingMode, setPendingMode] = useState<Poe2CandidateState['mode'] | null>(null);
+  const [pendingLeague, setPendingLeague] = useState<Poe2CandidateState['league']>('current');
+  const [pendingTheme, setPendingTheme] = useState<Poe2CandidateState['theme']>(DEFAULT_THEME);
+  const [initialLoaded] = useState(() =>
+    state ? loadPoe2Rules(state) : { rules: [], notices: [] },
+  );
+  const [rules, setRules] = useState<readonly Record<string, unknown>[]>(
+    initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
+  );
+  const [committed, setCommitted] = useState(() => ({
+    state,
+    rules: initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
+  }));
+  const [ruleNotices, setRuleNotices] = useState<readonly string[]>(
+    initialRules && initialRules.length > 0
+      ? ['Imported rules from the share code. Save them if you want to keep them.']
+      : initialLoaded.notices,
+  );
+  const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
+    listPoe2SavedBuilds(ids),
+  );
+  const folder = usePoe2FiltersFolder();
+  const [buildName, setBuildName] = useState('');
+  const [shareCode, setShareCode] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [advancedResetKey, setAdvancedResetKey] = useState(0);
+  const [buildSort, setBuildSort] = useState<string>('tier');
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const compiled = useMemo(
+    () => state
+      ? compile.compile({
+          state,
+          rules,
+        })
+      : null,
+    [compile, rules, state],
+  );
+  const previewEvaluate = useMemo(() => {
+    if (!compiled?.ok || !compiled.evaluate) return undefined;
+    const evaluate = compiled.evaluate;
+    return (item: PreviewItem) => poe2PreviewMatchResult(evaluate, item);
+  }, [compiled]);
+  const summary = state
+    ? describePoe2Selection(catalogue, state, buildProfiles)
+    : null;
+  const dirty = state !== null &&
+    JSON.stringify({ state, rules }) !== JSON.stringify(committed);
+
+  const commitCurrent = () => {
+    setCommitted({ state, rules });
+  };
+
+  useEffect(() => {
+    if (!dirty) return;
+    const protectDraft = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', protectDraft);
+    return () => window.removeEventListener('beforeunload', protectDraft);
+  }, [dirty]);
+
+  const applyState = (next: Poe2CandidateState, message?: string) => {
+    setState(next);
+    setPendingLeague(next.league ?? 'current');
+    setPendingTheme(next.theme ?? DEFAULT_THEME);
+    setPendingMode(null);
+    const loaded = loadPoe2Rules(next);
+    setRules(loaded.rules);
+    setRuleNotices(loaded.notices);
+    setError(null);
+    setNotice(message ?? null);
+    onStateChange?.(next);
+  };
+
+  const change = (patch: Poe2StatePatch) => {
+    if (!state) {
+      if (patch.league) setPendingLeague(patch.league);
+      if (patch.theme) setPendingTheme(patch.theme);
+      if (patch.mode) {
+        const next = updatePoe2State(
+          defaultPoe2State(catalogue),
+          { league: pendingLeague, theme: pendingTheme, ...patch },
+          catalogue,
+          buildProfiles,
+        );
+        if (next) applyState(next);
+        else setPendingMode(patch.mode);
+        return;
+      }
+      if (!pendingMode) return;
+      const next = updatePoe2State(
+        defaultPoe2State(catalogue),
+        { mode: pendingMode, league: pendingLeague, theme: pendingTheme, ...patch },
+        catalogue,
+        buildProfiles,
+      );
+      if (!next) return;
+      applyState(next);
+      return;
+    }
+    const next = updatePoe2State(state, patch, catalogue, buildProfiles);
+    if (!next) {
+      setError('That selection combination is not supported by the PoE 2 builder.');
+      return;
+    }
+    applyState(next);
+  };
+
+  const handleRulesChange = (nextRules: readonly Record<string, unknown>[]) => {
+    if (!state) return;
+    const saved = savePoe2Rules(state, nextRules);
+    setRules(nextRules);
+    setRuleNotices(saved.ok ? [] : [saved.message]);
+  };
+
+  const resetChanges = () => {
+    if (!dirty) return;
+    if (
+      !window.confirm(
+        'Discard unsaved changes and restore the last saved filter?',
+      )
+    ) {
+      return;
+    }
+    setState(committed.state);
+    setPendingLeague(committed.state?.league ?? 'current');
+    setPendingTheme(committed.state?.theme ?? DEFAULT_THEME);
+    setRules(committed.rules);
+    setNotice('Reverted to the last saved filter.');
+    setAdvancedResetKey((key) => key + 1);
+    setError(null);
+  };
+
+  const copyShare = async () => {
+    if (!state || !summary) return;
+    setError(null);
+    try {
+      const { code, tooLarge } = await encodePoe2CandidateShare(
+      {
+          label: summary?.title ?? 'PoE 2 filter',
+          presetVersion: presetVersion ?? 'poe2',
+          state,
+          customRules: rules,
+        },
+        ids,
+      );
+      if (tooLarge) {
+        setError('This code is too large to copy. Remove some My rules first.');
+        return;
+      }
+      if (!(await copyText(code))) {
+        setError('Could not copy the PoE 2 code.');
+        return;
+      }
+      setCopied(true);
+      setNotice('PoE 2 share code copied. It carries the selection and My rules.');
+    } catch {
+      setError('Could not create a PoE 2 share code.');
+    } finally {
+      }
+  };
+
+  const importShare = async () => {
+    const code = shareCode.trim();
+    if (!code) {
+      setError('Paste a Path of Exile 2 v2 code first.');
+      return;
+    }
+    setError(null);
+    try {
+      const result = await decodePoe2Share(code, ids);
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      if (
+        dirty &&
+        !window.confirm(
+          'Import this code and discard the current unsaved changes?',
+        )
+      ) {
+        return;
+      }
+      const next = result.payload.state;
+      const saved = savePoe2Rules(next, result.payload.customRules ?? []);
+      setShareCode('');
+      applyState(
+        next,
+        'Imported the PoE 2 selection and My rules from the code.',
+      );
+      if (!saved.ok) setRuleNotices([saved.message]);
+    } finally {
+      }
+  };
+
+  const loadFolderFilter = (
+    file: FilterFileInfo,
+    nextState: Poe2CandidateState,
+    nextRules: readonly Record<string, unknown>[],
+  ): boolean => {
+    if (
+      dirty &&
+      !window.confirm(
+        `Restore ${file.name} and discard the current unsaved changes?`,
+      )
+    ) return false;
+    const savedRules = savePoe2Rules(nextState, nextRules);
+    applyState(nextState, `Restored ${file.name}.`);
+    setRules(nextRules);
+    setRuleNotices(savedRules.ok ? [] : [savedRules.message]);
+    setCommitted({ state: nextState, rules: nextRules });
+    setBuildName('');
+    return true;
+  };
+
+  const loadBuild = (build: Poe2SavedBuild) => {
+    if (!build.state) {
+      setError(build.problem ?? 'This saved build cannot be loaded.');
+      return;
+    }
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${build.name} and discard the current unsaved changes?`,
+      )
+    ) {
+      return;
+    }
+    const saved = savePoe2Rules(build.state, build.rules);
+    applyState(build.state, `Loaded ${build.name}.`);
+    if (!saved.ok) setRuleNotices([saved.message]);
+    setBuildName(build.name);
+  };
+
+  const toSharedBuild = (build: Poe2SavedBuild): SavedBuild => ({
+    id: build.id,
+    name: build.name,
+    createdAt: build.createdAt,
+    ...(build.updatedAt ? { updatedAt: build.updatedAt } : {}),
+    ...(build.presetVersion ? { presetVersion: build.presetVersion } : {}),
+    state: build.state as unknown as WizardState,
+    customRules: build.rules as unknown as Rule[],
+  });
+
+  const sharedFolder: FiltersFolder = {
+    ...folder,
+    files: poe2OwnedFiles(folder.files),
+    write: async () => {
+      if (!compiled?.ok || !compiled.artifact) {
+        return { ok: false, message: 'No validated PoE 2 filter to write.' };
+      }
+      return folder.write(compiled.artifact);
+    },
+    autoWrite: async () => ({ ok: false, reason: 'no-snapshot' }),
+  };
+
+  const sharedSaveBuild = (name: string, _state: WizardState, nextRules?: Rule[]) => {
+    if (!state) throw new Error('No PoE 2 selection');
+    const saved = savePoe2Build(
+      {
+        name,
+        state,
+        rules: (nextRules ?? []) as unknown as readonly Record<string, unknown>[],
+        presetVersion,
+      },
+      ids,
+    );
+    if (!saved) throw new Error('Could not save the PoE 2 build');
+    return toSharedBuild(saved);
+  };
+
+  const sharedUpdateBuild = (
+    id: string,
+    name: string,
+    _state: WizardState,
+    nextRules?: Rule[],
+  ) => {
+    if (!state) return null;
+    const saved = updatePoe2Build(
+      id,
+      {
+        name,
+        state,
+        rules: (nextRules ?? []) as unknown as readonly Record<string, unknown>[],
+        presetVersion,
+      },
+      ids,
+    );
+    return saved ? toSharedBuild(saved) : null;
+  };
+
+  const sharedDeleteBuild = (id: string) => {
+    deletePoe2Build(id);
+    setBuilds(listPoe2SavedBuilds(ids));
+    setActiveBuildId((current) => (current === id ? null : current));
+  };
+
+  const loadSharedBuild = (shared: SavedBuild) => {
+    const build = builds.find((entry) => entry.id === shared.id);
+    if (!build) {
+      setError('This saved build cannot be loaded.');
+      return;
+    }
+    loadBuild(build);
+    setActiveBuildId(build.id);
+  };
+
+  const restoreFolderFile = async (file: FilterFileInfo) => {
+    if (!folder.handle) return;
+    const permission = await ensurePermission(folder.handle, false);
+    if (permission !== 'granted') {
+      setNotice('Grant read access to restore the filter.');
+      return;
+    }
+    const text = await readFilterText(folder.handle, file.name);
+    if (!text) {
+      setNotice(`${file.name} is no longer in this folder.`);
+      return;
+    }
+    const header = parseFilterHeader(text);
+    if (header.game !== 'poe2' || header.ambiguous || header.selection !== file.selection) {
+      setNotice(`Refused to restore ${file.name}: its PoE 2 ownership header is invalid.`);
+      return;
+    }
+    const metadata = parsePoe2FilterMetadata(text, ids);
+    if (!metadata || encodePoe2CandidateHash(metadata.state).slice(1) !== header.selection) {
+      setNotice(`${file.name} has no validated restore metadata. Import its share code instead.`);
+      return;
+    }
+    loadFolderFilter(file, metadata.state, metadata.rules);
+  };
+
+  const registry = getPoe2Registry();
+  const editorBaseRules = compiled?.ok
+    ? poe2PresetRulesToRules(compiled.presetRules ?? [])
+    : [];
+  const editorCustomRules = poe2CustomRulesToRules(rules);
+
+  const handleSharedRulesChange = (nextRules: Rule[]) => {
+    const converted = rulesToPoe2CustomRules(nextRules);
+    if (converted.error) {
+      setNotice(converted.error);
+      return;
+    }
+    handleRulesChange(converted.rules);
+  };
+
+  const downloadCompiled = () => {
+    if (!compiled?.ok || !compiled.artifact) return;
+    const result = downloadValidatedPoe2Artifact(compiled.artifact);
+    setNotice(result.message);
+    if (result.ok) commitCurrent();
+  };
+
+  const summaryChips = state && summary && compiled
+    ? [
+        {
+          label: POE2_MODES.find(({ id }) => id === state.mode)?.label ?? state.mode,
+        },
+        {
+          label:
+            catalogue.phases.find((phase) => phase.id === state.phase)?.name ??
+            state.phase,
+        },
+        {
+          label:
+            catalogue.strictness.find((strictness) => strictness.id === state.strictness)
+              ?.name ?? state.strictness,
+        },
+        {
+          label: `${compiled.metrics?.ruleCount ?? compiled.rules?.length ?? 0} rules`,
+        },
+        { label: `${compiled.metrics?.baseTypeCount ?? 0} base types` },
+        ...(rules.length > 0
+          ? [{ label: `${rules.length} My rules`, tone: 'gold' as const }]
+          : []),
+      ]
+    : [];
+
+
+  const selection: FilterSelection = state
+    ? {
+        mode: state.mode === 'from-scratch' ? 'scratch' : state.mode,
+        familyId:
+          state.mode === 'family' || state.mode === 'ascendancy'
+            ? state.familyId ?? catalogue.families[0]?.id ?? ''
+            : catalogue.families[0]?.id ?? '',
+        ascendancyId:
+          state.mode === 'ascendancy'
+            ? state.ascendancyId
+            : catalogue.ascendancies[0]?.id ?? '',
+        buildId: state.mode === 'build' ? state.buildId : buildProfiles[0]?.id ?? '',
+        scratchStart: 'show',
+        phase: state.phase,
+        strictness: state.strictness,
+        theme: state.theme ?? DEFAULT_THEME,
+        league: state.league ?? 'current',
+      }
+    : {
+        mode: 'start',
+        familyId: catalogue.families[0]?.id ?? '',
+        ascendancyId: catalogue.ascendancies[0]?.id ?? '',
+        buildId: buildProfiles[0]?.id ?? '',
+        scratchStart: 'show',
+        phase: 'campaign',
+        strictness: 'soft',
+        theme: pendingTheme ?? DEFAULT_THEME,
+        league: pendingLeague ?? 'current',
+      };
+
+  const updateSelection = (patch: Partial<FilterSelection>) => {
+    const next: Poe2StatePatch = {};
+    if (patch.mode && patch.mode !== 'start') {
+      next.mode = patch.mode === 'scratch' ? 'from-scratch' : patch.mode;
+    }
+    if (patch.familyId) next.familyId = patch.familyId;
+    if (patch.ascendancyId) next.ascendancyId = patch.ascendancyId;
+    if (patch.buildId) next.buildId = patch.buildId;
+    if (patch.phase) next.phase = patch.phase as Poe2CandidateState['phase'];
+    if (patch.strictness) next.strictness = patch.strictness as Poe2CandidateState['strictness'];
+    if (patch.league) next.league = patch.league;
+    if (patch.theme) next.theme = patch.theme;
+    if (Object.keys(next).length > 0) change(next);
+  };
+
+  const selectionModes = POE2_MODES.map((mode) => ({
+    ...mode,
+    id: mode.id === 'from-scratch' ? 'scratch' as const : mode.id,
+  }));
+
+  const selectionPhases = catalogue.phases.map((phase) => ({
+    id: phase.id,
+    label: phase.name,
+    hint: PHASE_HINTS[phase.id] ?? '',
+  }));
+
+  const selectionStrictness = catalogue.strictness.map((entry) => ({
+    id: entry.id,
+    label: entry.name,
+  }));
+
+  const selectionBuilds = buildProfiles.map((build) => ({
+    id: build.id,
+    name: build.name,
+    class: build.className ?? '',
+    mainSkill: build.mainSkill ?? '',
+  }));
+
+  return (
+    <FilterPageShell game="poe2">
+        <div>
+          <FilterPageHeader
+            game="poe2"
+            version={APP_VERSION}
+            dirty={dirty}
+            onReset={resetChanges}
+            description={
+              state
+                ? 'Pick a build one way, tune the phase and strictness, then inspect exactly what the filter will show.'
+                : 'Pick how you want to build a filter, then tune the phase, strictness and theme.'
+            }
+          />
+          {state && compiled?.ok && compiled.artifact && (
+            <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+              Editing{' '}
+              <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
+                {compiled.artifact.fileName}
+              </code>
+            </p>
+          )}
+        </div>
+
+        <main className="mt-8 flex-1 space-y-6">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+            <FilterSelectionControls
+              game="poe2"
+              state={selection}
+              modes={selectionModes}
+              families={catalogue.families}
+              ascendancies={catalogue.ascendancies}
+              builds={selectionBuilds}
+              phases={selectionPhases}
+              strictness={selectionStrictness}
+              buildSorts={BUILD_SORTS}
+              buildSort={buildSort}
+              onBuildSort={setBuildSort}
+              onUpdate={updateSelection}
+              getFamily={(id) => getFamily(catalogue, id)}
+              notice={notice}
+              folder={sharedFolder}
+              onLoadBuild={loadSharedBuild}
+              onLoadFile={(file) => void restoreFolderFile(file)}
+              listBuilds={() => listPoe2SavedBuilds(ids).map(toSharedBuild)}
+              showResume
+              showScratchStart={false}
+              phaseAppliesToScratch
+              strictnessAppliesToScratch
+              showLeague
+              leagueName={economy?.league.name ?? 'Current league'}
+              themeId="poe2-filter-theme"
+            />
+
+            {state && summary && compiled && (
+              <FilterSummaryPanel
+                eyebrow={summary.eyebrow}
+                title={summary.title}
+                description={summary.summary}
+                chips={summaryChips}
+                economyNote={state.mode !== 'from-scratch'
+                  ? <EconomyTierNote leagueName={economy?.league.name ?? 'Current league'} />
+                  : undefined}
+                preview={previewEvaluate
+                  ? {
+                      items: POE2_SIMULATOR_PREVIEW_ITEMS,
+                      evaluate: previewEvaluate,
+                      href: `./filter-simulator.html${encodePoe2CandidateHash(state)}`,
+                      gameName: 'PoE 2',
+                      countCaption: 'offline candidate preview',
+                    }
+                  : null}
+              />
+            )}
+          </div>
+
+          {state && compiled && !compiled.ok && (
+            <p role="alert" className="rounded-lg border border-red-800/60 bg-red-950/30 px-3 py-2 text-xs leading-relaxed text-red-200">
+              {compiled.diagnostics?.[0]?.message ?? 'The PoE 2 filter could not be compiled.'}
+            </p>
+          )}
+
+          {state && compiled?.ok && compiled.artifact && (
+            <SaveBuildPanel
+              state={state as unknown as WizardState}
+              customRules={rules as unknown as Rule[]}
+              fileName={compiled.artifact.fileName}
+              text={compiled.artifact.text}
+              appVersion={APP_VERSION}
+              dirty={dirty}
+              name={buildName}
+              autoName={summary?.title ?? 'PoE 2 filter'}
+              activeBuildId={activeBuildId}
+              folder={sharedFolder}
+              presetVersion={presetVersion}
+              listBuilds={() => listPoe2SavedBuilds(ids).map(toSharedBuild)}
+              saveBuild={sharedSaveBuild}
+              updateBuild={sharedUpdateBuild}
+              deleteBuild={sharedDeleteBuild}
+              onNameChange={setBuildName}
+              onLoad={loadSharedBuild}
+              onLoadFile={(file) => void restoreFolderFile(file)}
+              onSaved={(build) => {
+                setActiveBuildId(build.id);
+                setBuilds(listPoe2SavedBuilds(ids));
+                commitCurrent();
+              }}
+              onUpdated={(build) => {
+                setActiveBuildId(build.id);
+                setBuilds(listPoe2SavedBuilds(ids));
+                commitCurrent();
+              }}
+              onWritten={commitCurrent}
+              onDownload={downloadCompiled}
+              onDownloaded={commitCurrent}
+              onDeleted={(id) => {
+                if (activeBuildId === id) setActiveBuildId(null);
+                setBuilds(listPoe2SavedBuilds(ids));
+              }}
+              staleFilterFiles={() => []}
+              isOwnedFilterFile={(file) => poe2OwnedFiles([{
+                name: file.name ?? '',
+                appVersion: file.appVersion ?? null,
+                game: file.game ?? null,
+                ambiguous: file.ambiguous ?? false,
+              }]).length > 0}
+            >
+              <FilterSharePanel
+                copied={copied}
+                codeInput={shareCode}
+                onCodeInput={setShareCode}
+                onCopy={() => void copyShare()}
+                onImport={() => void importShare()}
+                gameName="Path of Exile 2"
+              />
+            </SaveBuildPanel>
+          )}
+
+          {state && compiled?.ok && compiled.artifact && (
+            <>
+              {ruleNotices.length > 0 && (
+                <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
+                  {ruleNotices.join(' ')}
+                </p>
+              )}
+              <AdvancedRules
+                baseRules={editorBaseRules}
+                customRules={editorCustomRules}
+                resetKey={advancedResetKey}
+                onChange={handleSharedRulesChange}
+                classOptions={registry.classes}
+                knownBases={new Set(registry.bases)}
+                chips={[]}
+                templates={[]}
+                parseItem={parsePoe2PreviewItem}
+                defaultCustomStyle={undefined}
+              />
+              <FilterPreview
+                text={compiled.artifact.text}
+                fileName={compiled.artifact.fileName}
+                ruleCount={compiled.metrics?.ruleCount ?? 0}
+                baseTypeCount={compiled.metrics?.baseTypeCount ?? 0}
+                warnings={[]}
+                storageKey="poe2-preview-open"
+              />
+            </>
+          )}
+
+          {state && compiled?.ok && compiled.artifact && null}
+
+          <InstallInstructions
+            game="poe2"
+            platform={detectPlatform()}
+            fileName={compiled?.ok ? compiled.artifact?.fileName : undefined}
+          />
+
+          {notice && (
+            <p role="status" className="text-[11px] text-amber-300">
+              {notice}
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="text-[11px] text-red-300">
+              {error}
+            </p>
+          )}
+          {copied && (
+            <p className="text-[11px] text-zinc-500">
+              The code is on your clipboard. Paste it into another PoE 2
+              session to restore the selection and My rules.
+            </p>
+          )}
+        </main>
+
+        {state && compiled?.ok && compiled.artifact && (
+          <FilterMobileDownloadBar
+            title={summary?.title ?? 'PoE 2 filter'}
+            phaseLabel={catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
+            strictnessLabel={catalogue.strictness.find((entry) => entry.id === state.strictness)?.name ?? state.strictness}
+            ruleCount={compiled.metrics?.ruleCount ?? 0}
+            busy={folder.busy}
+            onDownload={downloadCompiled}
+          />
+        )}
+
+        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+          PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.
+        </p>
+          </FilterPageShell>
+  );
+}
+
+export default Poe2FilterAdapter;

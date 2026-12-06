@@ -2,20 +2,17 @@
 import { act } from 'react';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
-import { parseFilterHeader } from '../../sync/fileSystem.ts';
-import { compileLocalPoe2Filter } from '../poe2/localCandidate.ts';
-import { POE2_LOCAL_CATALOGUE_IDS } from '../poe2/localCatalogue.ts';
-import type { Poe2CandidateState } from '../poe2/candidateState.ts';
-import type { FilterFileInfo } from '../../sync/fileSystem.ts';
-import Poe2SavePanel from './Poe2SavePanel.tsx';
-import type { Poe2FiltersFolder } from './usePoe2FiltersFolder.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseFilterHeader, type FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './localCandidate.ts';
+import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 
-const state: Poe2CandidateState = {
-  mode: 'from-scratch',
-  phase: 'campaign',
-  strictness: 'soft',
-};
+const folderState = vi.hoisted(() => ({ value: null as Poe2FiltersFolder | null }));
+vi.mock('../save/usePoe2FiltersFolder.ts', () => ({
+  usePoe2FiltersFolder: () => folderState.value,
+}));
+
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -26,14 +23,22 @@ afterEach(() => {
   }
 });
 
-describe('PoE 2 save panel folder restore', () => {
-  it('restores validated selection and rules from an owned filter file', async () => {
+describe('PoE 2 shared page folder restore', () => {
+  it('restores the validated selection and rules through the shared save panel', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+    const family = catalogue.families[0]!;
     const compiled = compileLocalPoe2Filter({
-      state,
+      state: {
+        mode: 'family',
+        familyId: family.id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
       rules: [{ action: 'Hide', Class: 'Waystones' }],
     });
     expect(compiled.ok).toBe(true);
-    if (!compiled.ok || !POE2_LOCAL_CATALOGUE_IDS) return;
+    if (!compiled.ok) return;
 
     const header = parseFilterHeader(compiled.artifact.text);
     const file: FilterFileInfo = {
@@ -56,7 +61,7 @@ describe('PoE 2 save panel folder restore', () => {
       queryPermission: async () => 'granted' as const,
       getFileHandle: async () => fileHandle,
     } as unknown as FileSystemDirectoryHandle;
-    const folder: Poe2FiltersFolder = {
+    folderState.value = {
       supported: true,
       platform: 'linux',
       handle,
@@ -72,32 +77,27 @@ describe('PoE 2 save panel folder restore', () => {
       remove: async () => undefined,
       forget: async () => undefined,
     };
-    let restored: unknown;
+
     const host = document.createElement('div');
     document.body.append(host);
     const root = createRoot(host);
     mounted.push({ host, root });
     await act(async () => {
-      root.render(createElement(Poe2SavePanel, {
-        artifact: compiled.artifact,
-        folder,
-        catalogueIds: POE2_LOCAL_CATALOGUE_IDS!,
-        onLoadFile: (_file, nextState, rules) => {
-          restored = { state: nextState, rules };
-        },
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
       }));
     });
 
+    const load = [...host.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === 'Load');
+    expect(load).toBeTruthy();
     await act(async () => {
-      [...host.querySelectorAll<HTMLButtonElement>('button')]
-        .find((button) => button.textContent === 'Restore')
-        ?.click();
+      load!.click();
+      await Promise.resolve();
       await Promise.resolve();
     });
-    expect(restored).toEqual({
-      state,
-      rules: [{ action: 'Hide', Class: 'Waystones' }],
-    });
-    expect(host.textContent).toContain('Restored');
+    expect(host.textContent).toContain(`${family.name}`);
   });
 });

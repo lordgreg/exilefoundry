@@ -34,7 +34,7 @@ describe('site entrypoints', () => {
     const demo = read('src/ui/FilterSimulatorPage.tsx');
     expect(wizard).toContain('const route = useHashRoute(');
     expect(wizard.indexOf("route.status === 'pending'")).toBeLessThan(
-      wizard.indexOf('return <Poe1Wizard key='),
+      wizard.indexOf('return <FilterPageBody key='),
     );
     expect(demo).toContain('const route = useHashRoute(');
     expect(demo.indexOf("route.status === 'pending'")).toBeLessThan(

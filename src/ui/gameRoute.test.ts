@@ -150,6 +150,32 @@ describe('game hash routing', () => {
     )).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
   });
 
+  it('uses the page game only when the hash has no explicit identity', async () => {
+    await expect(classifyHashRoute(
+      '#mode=family&family=crossbow&phase=campaign&strictness=soft',
+      { catalogue: poe2Catalogue, fallbackGame: 'poe2' },
+    )).resolves.toMatchObject({
+      status: 'candidate',
+      game: 'poe2',
+      state: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+    });
+    await expect(classifyHashRoute(
+      '#game=poe1&mode=start',
+      { catalogue: poe2Catalogue, fallbackGame: 'poe2' },
+    )).resolves.toMatchObject({ status: 'ready', game: 'poe1' });
+  });
+
+  it('opens a PoE 2 start hash as an empty candidate', async () => {
+    await expect(
+      classifyHashRoute('#game=poe2&mode=start', { catalogue: poe2Catalogue }),
+    ).resolves.toMatchObject({ status: 'candidate', game: 'poe2' });
+  });
+
   it('round-trips the builder hash through the preflight', async () => {
     const state = {
       mode: 'ascendancy' as const,

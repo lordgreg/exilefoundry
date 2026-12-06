@@ -1,8 +1,7 @@
 import type { GameId } from '../../core/games/types.ts';
 import Wizard from '../Wizard.tsx';
-import Poe2FilterCandidate from '../poe2/Poe2FilterCandidate.tsx';
 
-/** One filter route; the game selects the filter engine, not a second page. */
+/** One filter route; the query selects the default game for a bare hash. */
 export default function FilterBuilderPage({ game = 'poe1' }: { game?: GameId }) {
-  return game === 'poe2' ? <Poe2FilterCandidate /> : <Wizard />;
+  return <Wizard game={game === 'poe2' ? 'poe2' : 'poe1'} />;
 }
