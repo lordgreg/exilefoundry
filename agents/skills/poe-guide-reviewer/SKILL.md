@@ -127,6 +127,9 @@ Assess:
 
 - identity, class, ascendancy and main skill;
 - campaign route and every meaningful step;
+- exact character level first in every playable step label, followed by a
+  concise meaningful milestone; check it against that step's modeled snapshot,
+  not its gem level, area level or an estimated trigger;
 - tree, gems, gear and resource sustain;
 - damage configuration and defensive layers;
 - mapping and bossing assumptions;

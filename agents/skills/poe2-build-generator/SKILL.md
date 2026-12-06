@@ -106,6 +106,11 @@ Each playable sub-step is a complete character snapshot:
 - attributes, life, mana and Spirit, including reservation;
 - PoB2 configuration and measured damage, life and relevant defences;
 - transition rationale and a prioritized **What to work on next** list.
+- Give each playable step a concise meaningful milestone label, displayed as
+  `Lv <modeled character level> — <milestone>`. Use the exact
+  `state.fields.characterLevel` value for this snapshot, not a gem level, area
+  level, trial recommendation or estimated future level. A range still displays
+  its exact modeled snapshot level.
 
 Keep a measured checkpoint distinct from a player-facing step. A step without
 its own measurement may show another step's numbers only when the guide labels

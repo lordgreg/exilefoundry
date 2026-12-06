@@ -35,6 +35,8 @@ export interface StepViewStep {
   root: StepRootId;
   /** Level the step is read and measured at. */
   level: number;
+  /** Short milestone derived from the authored main skill where available. */
+  milestone?: string;
   /** First level it covers; equals `level` outside Leveling. */
   from: number;
   /** False for an editorial step: no measurement or numbers of its own. */
@@ -69,6 +71,7 @@ export function stepView(build: StepViewSource): StepViewRoot[] {
         id: step.id,
         root: root.id,
         level: step.level,
+        milestone: step.main,
         from: step.from,
         measured: step.measure,
         ...(step.measure ? { measurementKey: step.id } : {}),
@@ -144,7 +147,5 @@ export function measuredFallback(
  * level, not over a range, even though it technically covers up to the next one.
  */
 export function stepRangeLabel(step: StepViewStep): string {
-  return step.root === 'leveling' && step.from < step.level
-    ? `Lv ${step.from}–${step.level}`
-    : `Lv ${step.level}`;
+  return `Lv ${step.level}${step.milestone ? ` — ${step.milestone}` : ''}`;
 }

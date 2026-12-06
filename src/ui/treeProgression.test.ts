@@ -105,7 +105,7 @@ describe('checkpointTreeOptions', () => {
     expect(options.map((option) => option.label)).toEqual([
       'Maps · Lv 90',
       'Maps · Lv 80',
-      'Leveling · Lv 39–68',
+      'Leveling · Lv 68',
     ]);
   });
 
@@ -173,8 +173,8 @@ describe('checkpointTreeOptions', () => {
 
 describe('checkpointTreeLabel', () => {
   it('uses the authored root and the measured level, not an inferred step level', () => {
-    expect(checkpointTreeLabel(step('a', 12, 1), 12)).toBe('Leveling · Lv 1–12');
-    expect(checkpointTreeLabel(step('b', 38, 13), 40)).toBe('Leveling · Lv 13–40');
+    expect(checkpointTreeLabel(step('a', 12, 1), 12)).toBe('Leveling · Lv 12');
+    expect(checkpointTreeLabel(step('b', 38, 13), 40)).toBe('Leveling · Lv 40');
     expect(checkpointTreeLabel({ ...step('maps', 90, 68), root: 'maps' }, 90)).toBe('Maps · Lv 90');
   });
 });

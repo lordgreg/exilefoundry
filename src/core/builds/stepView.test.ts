@@ -167,16 +167,16 @@ describe('choosing the step to open', () => {
   });
 });
 
-describe('step range label', () => {
-  it('prints a window inside Leveling and a single level elsewhere', () => {
+describe('step snapshot label', () => {
+  it('prints the exact snapshot level inside Leveling and Maps', () => {
     const roots = stepView({ steps: authored });
-    expect(stepRangeLabel(roots[0]!.steps[1]!)).toBe('Lv 13–28');
-    expect(stepRangeLabel(roots[1]!.steps[0]!)).toBe('Lv 80');
+    expect(stepRangeLabel(roots[0]!.steps[1]!)).toBe('Lv 28 — Sunder');
+    expect(stepRangeLabel(roots[1]!.steps[0]!)).toBe('Lv 80 — Boneshatter');
   });
 
-  it('prints a window for the last leveling checkpoint', () => {
+  it('uses the exact modeled level when a step covers a range', () => {
     const roots = stepView(legacy);
-    expect(stepRangeLabel(roots[0]!.steps[2]!)).toBe('Lv 29–68');
+    expect(stepRangeLabel(roots[0]!.steps[2]!)).toBe('Lv 68');
     expect(stepRangeLabel(roots[2]!.steps[0]!)).toBe('Lv 96');
   });
 });

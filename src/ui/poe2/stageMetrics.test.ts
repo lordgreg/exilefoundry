@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
-import { measuredPoe2Stages, poe2StageLabel } from './stageMetrics.ts';
+import { measuredPoe2Stages, poe2StageLabel, poe2StepLabel } from './stageMetrics.ts';
 
 function build(overrides: Partial<Poe2BuildArtifact> = {}): Poe2BuildArtifact {
   return {
@@ -67,6 +67,18 @@ function build(overrides: Partial<Poe2BuildArtifact> = {}): Poe2BuildArtifact {
 }
 
 describe('PoE 2 measured stage DPS', () => {
+  it('uses the exact modeled character level before the milestone label', () => {
+    const artifact = build({
+      presentation: { steps: { 'campaign-level-42': { label: 'Spark gem-level breakpoint · level 10' } } },
+    } as Partial<Poe2BuildArtifact>);
+    const step = {
+      id: 'campaign-level-42',
+      trigger: 'Character level 42 modeled checkpoint',
+      state: { fields: { characterLevel: 42, mainSkill: 'Spark' } },
+    };
+    expect(poe2StepLabel(artifact, step)).toBe('Lv 42 — Spark');
+  });
+
   it('formats the authored checkpoint trigger as a PoE 1-style stage label', () => {
     expect(poe2StageLabel('Level 42 modeled checkpoint')).toBe('Lv 42');
     expect(poe2StageLabel('Act 3 — Ogham')).toBe('Act 3 — Ogham');

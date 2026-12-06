@@ -4,7 +4,9 @@ import type { StepViewStep } from '../../core/builds/stepView.ts';
 
 type PickerStep = StepViewStep | { id: string; label: string };
 type PickerRoot = { id: string; label: string; steps: readonly PickerStep[] };
-const stepLabel = (entry: PickerStep) => 'label' in entry ? entry.label : stepRangeLabel(entry);
+const stepLabel = (entry: PickerStep) => 'label' in entry
+  ? entry.label
+  : stepRangeLabel(entry);
 
 function StepRow({
   entry,

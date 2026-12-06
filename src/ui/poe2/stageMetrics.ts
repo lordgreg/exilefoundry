@@ -19,9 +19,23 @@ export function poe2StageLabel(trigger: string): string {
 /** The authored short label, so both step selectors show the same text. */
 export function poe2StepLabel(
   build: Poe2BuildArtifact,
-  step: { id: string; trigger: string },
+  step: { id: string; trigger: string; state?: { fields: Readonly<Record<string, unknown>> } },
 ): string {
-  return build.presentation?.steps?.[step.id]?.label ?? poe2StageLabel(step.trigger);
+  const authored = build.presentation?.steps?.[step.id]?.label ?? poe2StageLabel(step.trigger);
+  const characterLevel = step.state?.fields.characterLevel;
+  if (typeof characterLevel !== 'number' || !Number.isFinite(characterLevel)) return authored;
+
+  const authoredMilestone = authored
+    .replace(/\b(?:(?:character|gem)[- ]?)?level[- ]?\d+\b/gi, '')
+    .replace(/\s*[·—–-]\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const mainSkill = step.state?.fields.mainSkill;
+  const milestone = /gem[- ]level|breakpoint/i.test(authored) &&
+      typeof mainSkill === 'string'
+    ? mainSkill
+    : authoredMilestone;
+  return `Lv ${characterLevel}${milestone ? ` — ${milestone}` : ''}`;
 }
 
 /**

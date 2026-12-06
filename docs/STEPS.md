@@ -17,8 +17,9 @@ build, so a second step in the same band does not grow the report.
 ## What the page shows
 
 - **Step picker** — root first: Leveling, Maps and Endgame; picking a root shows
-  its sub-steps. Each step reads `Lv 13–28` inside Leveling and `Lv 90`
-  elsewhere, with `not measured` on an editorial step.
+  its sub-steps. Every playable label starts with the exact modeled snapshot
+  level (for example `Lv 28 — Sunder`), followed by its milestone. A leveling
+  step may cover a range, but the displayed level is the snapshot level.
 - **Until you reach level X** — the section under Gems. It prints the step's
   `watch` line for a migrated seed, or the derived leveling plan for one that
   still has brackets. One section, one job.
@@ -108,7 +109,8 @@ steps:
 
 ### `level` and `from`
 
-`level` is the level the step is **read and measured at**. The step covers up to
+`level` is the exact character level the step is **read and measured at**. It is
+the number shown first in the player-facing step label. The step covers up to
 the next sub-step's level minus one. `from` is computed by the compiler: the
 previous step's level plus one, or 1 for the first leveling step. Gaps are
 therefore impossible, and there is no `until`.

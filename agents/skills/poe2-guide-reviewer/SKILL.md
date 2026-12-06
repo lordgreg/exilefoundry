@@ -133,6 +133,10 @@ describe bounded checks as complete game legality.
 - Every sub-step is a complete snapshot: tree, ascendancy, skills/supports,
   equipment, requirements, resources, PoB2 configuration and measured
   damage/life/defences, transition rationale and next actions.
+- Every playable step label starts with its exact modeled
+  `state.fields.characterLevel`, followed by a concise meaningful milestone;
+  never use gem level, area level, trial recommendation or estimated future
+  level as the character level.
 - Measured and editorial steps are visibly distinct; borrowed numbers are labeled.
 - Every subtree delta is connected, legal, ordered and includes refunds,
   reallocations, keystones, masteries and weapon-set points where relevant.

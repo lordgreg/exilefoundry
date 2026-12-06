@@ -872,7 +872,7 @@ export function BuildGuide({
           <aside className="order-first mb-6 lg:order-none lg:mb-0">
             <nav
               aria-label="Contents"
-              className="text-xs text-zinc-500 lg:sticky lg:top-20 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+              className="sticky top-32 z-20 mt-2 max-h-[calc(100dvh-8rem)] overflow-y-auto bg-ink-950/95 text-xs text-zinc-500"
             >
               <div className="mb-5">
                 <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">

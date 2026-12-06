@@ -194,6 +194,11 @@ The roots organise navigation. They are not artificial measured checkpoints.
 - End with a measured level-100 min-max endpoint using the legal point budget.
   Distinguish aspirational gear from starter requirements. Level 100 is required,
   but does not imply global optimality or automatic access to trade items.
+- Give each playable step a concise meaningful milestone label, displayed as
+  `Lv <modeled character level> — <milestone>`. Read the level from that
+  snapshot's existing `level` field; never substitute a gem level, area level,
+  trial recommendation or estimated future level. A range still displays its
+  exact modeled snapshot level.
 - A step id is authored and stable. Never derive it from a level, trigger, skill
   or item. Moving a trigger must not rename a URL, a PoB code key or an evidence
   reference.
