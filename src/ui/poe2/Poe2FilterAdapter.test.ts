@@ -100,6 +100,7 @@ describe('PoE 2 filter adapter UI', () => {
     expect(html).toContain('Campaign');
     expect(html).toContain('Maps');
     expect(html).toContain('Endgame');
+    expect(html).not.toContain('/builds/');
   });
 
   it('exposes every supported selection mode and identifies the authored build profile', () => {
@@ -128,6 +129,8 @@ describe('PoE 2 filter adapter UI', () => {
       compile: { compile: compileLocalPoe2Filter },
     }));
     expect(buildHtml).toContain('Grim Pillars Spell Totem Oracle');
+    expect(buildHtml).toContain('Druid / Oracle');
+    expect(buildHtml).toContain('builds/grim-pillars-spell-totem-oracle.webp');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('item matching is not verified against the live client');
   });
@@ -279,10 +282,10 @@ describe('PoE 2 filter adapter UI', () => {
     const rules = html.indexOf('Advanced rules');
     const generated = html.indexOf('Generated filter');
     expect(summary).toBeGreaterThan(-1);
-    expect(preview).toBeGreaterThan(summary);
+    expect(share).toBeGreaterThan(summary);
+    expect(preview).toBeGreaterThan(share);
     expect(save).toBeGreaterThan(preview);
-    expect(share).toBeGreaterThan(save);
-    expect(download).toBeGreaterThan(share);
+    expect(download).toBeGreaterThan(save);
     expect(rules).toBeGreaterThan(save);
     expect(generated).toBeGreaterThan(rules);
     expect(html).toContain('exilefoundry2-crossbow-campaign-soft.filter');

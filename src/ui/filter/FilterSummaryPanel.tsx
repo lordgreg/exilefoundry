@@ -15,6 +15,7 @@ export default function FilterSummaryPanel({
   backgroundImage,
   chips,
   economyNote,
+  share,
   preview,
 }: {
   eyebrow: string;
@@ -23,6 +24,8 @@ export default function FilterSummaryPanel({
   backgroundImage?: string;
   chips: readonly FilterSummaryChip[];
   economyNote?: ReactNode;
+  /** Copy/import surface rendered below the summary chips. */
+  share?: ReactNode;
   preview: ComponentProps<typeof ThemePreview> | null;
 }) {
   return (
@@ -48,6 +51,7 @@ export default function FilterSummaryPanel({
           ))}
         </div>
         {economyNote}
+        {share}
       </PresetSummaryCard>
       {preview && <ThemePreview {...preview} />}
     </div>
