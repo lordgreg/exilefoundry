@@ -3,7 +3,7 @@
 import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { StepViewStep } from '../../core/builds/stepView.ts';
 import StepPicker from './StepPicker.tsx';
 
@@ -100,5 +100,56 @@ describe('StepPicker phase switching', () => {
     expect(container.querySelector('[aria-current="step"]')?.textContent)
       .toContain('Lv 90 — Red maps');
     await act(async () => root.unmount());
+  });
+
+  it('reveals the selected row inside the bounded list without scrolling ancestors', async () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    const scrollIntoView = vi.fn();
+    const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const rect = (top: number, bottom: number) => ({
+      top,
+      bottom,
+      left: 0,
+      right: 0,
+      width: 0,
+      height: bottom - top,
+      x: 0,
+      y: top,
+      toJSON: () => ({}),
+    }) as DOMRect;
+    const roots = [
+      { id: 'leveling', label: 'Leveling', steps: [levelingStep] },
+      { id: 'maps', label: 'Maps', steps: [mapsWhite, mapsRed] },
+    ];
+    const render = (step: string) => root.render(createElement(StepPicker, {
+      roots,
+      step,
+      onSelect: () => {},
+      variant: 'menu',
+    }));
+
+    try {
+      await act(async () => render('maps-white'));
+      const list = container.querySelector('[aria-current="step"]')!.parentElement!;
+      const redRow = [...container.querySelectorAll('button')]
+        .find((button) => button.textContent?.includes('Lv 90 — Red maps'))!;
+      // The selected row sits beyond the 192px bound of the list box.
+      list.getBoundingClientRect = () => rect(0, 192);
+      redRow.getBoundingClientRect = () => rect(300, 324);
+
+      await act(async () => render('maps-red'));
+
+      expect(redRow.getAttribute('aria-current')).toBe('step');
+      expect(list.scrollTop).toBe(132);
+      // Scrolling ancestors would drag the rail and hide the root headers.
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    } finally {
+      HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+      await act(async () => root.unmount());
+      container.remove();
+    }
   });
 });

@@ -57,7 +57,7 @@ export default function StepPicker({
   const currentRoot = roots.find((root) => root.steps.some((entry) => entry.id === step));
   const [openRoot, setOpenRoot] = useState<string | null>(currentRoot?.id ?? null);
   const activeRow = useRef<HTMLButtonElement | null>(null);
-  const followedStep = useRef(false);
+  const list = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setOpenRoot(currentRoot?.id ?? null);
@@ -65,12 +65,19 @@ export default function StepPicker({
 
   useEffect(() => {
     if (variant !== 'menu') return;
-    // Leave the rail where the page put it on first paint; follow later moves.
-    if (!followedStep.current) {
-      followedStep.current = true;
-      return;
+    // Reveal the selected row by scrolling the bounded list itself. Calling
+    // `scrollIntoView` here would also scroll the rail and the page, which
+    // pushed the Leveling and Maps headers under the sticky site header.
+    const box = list.current;
+    const row = activeRow.current;
+    if (!box || !row) return;
+    const boxRect = box.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    if (rowRect.top < boxRect.top) {
+      box.scrollTop -= boxRect.top - rowRect.top;
+    } else if (rowRect.bottom > boxRect.bottom) {
+      box.scrollTop += rowRect.bottom - boxRect.bottom;
     }
-    activeRow.current?.scrollIntoView({ block: 'nearest' });
   }, [step, openRoot, variant]);
 
   return (
@@ -107,6 +114,7 @@ export default function StepPicker({
                 // to the next. The menu rail bounds the list so the root
                 // headers above and below never scroll out of reach.
                 <div
+                  ref={list}
                   className={`mt-1 space-y-0 border-l border-ink-700 pl-2 ${
                     variant === 'menu' ? 'max-h-48 overflow-y-auto overscroll-contain' : ''
                   }`}
