@@ -303,7 +303,7 @@ test('draft measurement checks pinned code identity and loadout without evaluati
   }
 });
 
-test('unknown trial timing is recorded, not treated as a production legality blocker', () => {
+test('ordinary over-cap is rejected while in-cap allocations remain conditional on unknown completion', () => {
   const checkpoints = [{
     id: 'chronomancer-first-award',
     pointAccounting: {
@@ -316,13 +316,45 @@ test('unknown trial timing is recorded, not treated as a production legality blo
   const seed = { presentation: { ascendancyOrder: ['54194', '10987'] } };
   assert.deepEqual(productionLegalityBlockers(checkpoints, seed), []);
   assert.deepEqual(productionLegalityBlockers([{
+    id: 'ordinary-points-unknown',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      counts: { ordinary: 41, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
+    },
+  }]), []);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'ordinary-over-cap',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      counts: { ordinary: 42, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
+    },
+  }]), ['ordinary-over-cap: ordinary allocation 42 exceeds the level cap 41']);
+  assert.deepEqual(productionLegalityBlockers([{
     id: 'weapon-set-unknown',
     pointAccounting: {
       observedLevel: 42,
       gameLegality: 'not-established',
+      estimate: { weaponSetCap: 24 },
       counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
     },
-  }]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
+  }]), []);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'weapon-set-no-cap-evidence',
+    pointAccounting: {
+      gameLegality: 'not-established',
+      counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+    },
+  }]), ['weapon-set-no-cap-evidence: weapon-set point cap is unknown']);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'weapon-set-over-model-cap',
+    pointAccounting: {
+      gameLegality: 'not-established',
+      estimate: { weaponSetCap: 24 },
+      counts: { ordinary: 41, ascendancy: 0, weaponSet1: 25, weaponSet2: 0 },
+    },
+  }]), ['weapon-set-over-model-cap: weapon-set allocation exceeds the modeled cap; game legality remains unknown']);
   assert.deepEqual(productionLegalityBlockers([{
     id: 'modified-point-budget-unknown',
     pointAccounting: {
@@ -331,7 +363,7 @@ test('unknown trial timing is recorded, not treated as a production legality blo
       modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
       counts: { ordinary: 41, ascendancy: 0 },
     },
-  }]), ['modified-point-budget-unknown: modified passive-point legality is not established']);
+  }]), []);
   assert.deepEqual(productionLegalityBlockers([{
     id: 'ascendancy-without-order',
     pointAccounting: {
