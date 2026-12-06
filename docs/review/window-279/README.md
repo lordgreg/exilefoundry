@@ -3,7 +3,7 @@
 The `before/` images come from a pristine detached worktree at base
 `07c4afdc265c0b2862de1f2e9f4077e4f5414fe7`. The `after/` images and automated
 browser assertions correspond to tested application code
-`b368d5f41b072014fe98352adec24f53d48b7538`.
+`5186bdb18d2a75cc8232ba745c59a226d89e9476`.
 
 Each guide has top and endgame-bottom captures at desktop 1365×900 and mobile
 375×812. Both sides use the dark theme and the same guide IDs, first snapshot,
