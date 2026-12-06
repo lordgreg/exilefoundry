@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -8,7 +8,11 @@ import { Poe2Builder } from './Poe2Builder.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
-import { compileLocalPoe2Filter } from './localCandidate.ts';
+import {
+  compileLocalPoe2Filter,
+  POE2_LOCAL_BUILDS,
+  POE2_LOCAL_CATALOGUE,
+} from './localCandidate.ts';
 
 const economy: Poe2EconomySnapshot = {
   schemaVersion: 1,
@@ -95,6 +99,92 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Wand &amp; Focus');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('Crossbows.');
+  });
+
+  it('exposes every supported selection mode and identifies the Spark build as a draft fixture', () => {
+    if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
+
+    const html = renderToStaticMarkup(createElement(Poe2Builder, {
+      catalogue: POE2_LOCAL_CATALOGUE,
+      buildProfiles: POE2_LOCAL_BUILDS,
+      compile: { compile: compileLocalPoe2Filter },
+    }));
+
+    for (const mode of ['By family', 'By ascendancy', 'By build', 'From scratch']) {
+      expect(html).toContain(`>${mode}<`);
+    }
+    expect(html).not.toContain('By meta');
+
+    const buildHtml = renderToStaticMarkup(createElement(Poe2Builder, {
+      catalogue: POE2_LOCAL_CATALOGUE,
+      buildProfiles: POE2_LOCAL_BUILDS,
+      initialState: {
+        mode: 'build',
+        buildId: POE2_LOCAL_BUILDS[0].id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      compile: { compile: compileLocalPoe2Filter },
+    }));
+    expect(buildHtml).toContain('Spark · Chronomancer (draft fixture)');
+    expect(buildHtml).toContain('item matching is not verified');
+    expect(buildHtml).toContain('production downloads remain disabled');
+  });
+
+  it('keeps the customized generated preview byte-identical to the validated download', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+
+    const downloaded: Blob[] = [];
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      downloaded.push(blob as Blob);
+      return 'blob:poe2-candidate-test';
+    });
+    const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+
+    await act(async () => {
+      root.render(createElement(Poe2Builder, {
+        catalogue,
+        buildProfiles: POE2_LOCAL_BUILDS,
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+    });
+
+    const clickButton = async (label: string, matchIndex = 0) => {
+      const button = [...host.querySelectorAll<HTMLButtonElement>('button')]
+        .filter((candidate) => candidate.textContent?.includes(label))[matchIndex];
+      expect(button, `expected a button containing "${label}"`).toBeTruthy();
+      await act(async () => button!.click());
+    };
+
+    await clickButton('By family');
+    await clickButton('Wand & Focus');
+    await clickButton('Maps');
+    await clickButton('Dracula');
+
+    expect(host.textContent).toContain('Wand & Focus');
+    expect(host.textContent).toContain('Maps');
+    expect(host.textContent).toContain('local development candidate');
+    expect(host.textContent).toContain('offline candidate preview');
+    expect(host.textContent).toContain('Waystone');
+    const preview = host.querySelector('details pre');
+    expect(preview?.textContent).toContain('SetTextColor');
+    expect(preview?.textContent).toContain('SetBackgroundColor');
+
+    await clickButton('Download .filter');
+    expect(createObjectURL).toHaveBeenCalledOnce();
+    expect(downloaded).toHaveLength(1);
+    expect(await downloaded[0].text()).toBe(preview?.textContent);
+    expect(revokeObjectURL).toHaveBeenCalledOnce();
+
+    await clickButton('By build');
+    await clickButton('Spark · Chronomancer (draft fixture)');
+    expect(host.textContent).toContain('item matching is not verified');
+    expect(host.textContent).toContain('Spark · Chronomancer (draft fixture)');
   });
 
   it('applies the catalogue default immediately when a mode is selected', async () => {
