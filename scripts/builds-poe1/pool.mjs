@@ -25,7 +25,7 @@ import { holdPipelineLock } from './lock.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
-const scriptsDir = resolve(root, 'scripts/builds');
+const scriptsDir = resolve(root, 'scripts/builds-poe1');
 
 const buildsDir = resolve(root, 'src/generated/poe1/builds');
 
