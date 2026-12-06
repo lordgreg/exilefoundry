@@ -21,7 +21,7 @@ vi.mock('../generated/poe1/tree-geometry.json', () => ({
   },
 }));
 
-import TreeThumbnail from './TreeThumbnail.tsx';
+import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -57,7 +57,7 @@ async function mountTree() {
   const root = createRoot(host);
   mounted.push({ host, root });
   await act(async () => {
-    root.render(createElement(TreeThumbnail, { tree, label: 'Keyboard fixture' }));
+    root.render(createElement(PassiveTreePoe1, { tree, label: 'Keyboard fixture' }));
   });
   // The geometry is loaded through a lazy dynamic import. CI can take longer
   // than the old 200 ms polling window when the worker is under load.
@@ -87,7 +87,7 @@ function status(host: HTMLElement) {
   return host.querySelector<HTMLElement>('[role="status"]')!;
 }
 
-describe('TreeThumbnail keyboard dismissal', () => {
+describe('PassiveTreePoe1 keyboard dismissal', () => {
   it('keeps the arrow origin after Escape dismisses the visible details', async () => {
     const host = await mountTree();
     const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;

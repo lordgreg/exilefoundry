@@ -4,12 +4,18 @@ import CataloguePage from '../catalogue/CataloguePage.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import BuildIntroduction from '../BuildIntroduction.tsx';
 import StepPicker from '../build/StepPicker.tsx';
+import GuideSectionNav, { type GuideSection } from '../build/GuideSectionNav.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
-import Poe2Tree from './Poe2Tree.tsx';
-import Poe2AscendancyPanel from './Poe2AscendancyPanel.tsx';
+import BuildChips from '../build/BuildChips.tsx';
+import BuildChangelog from '../build/BuildChangelog.tsx';
+import FeedbackPanel from '../FeedbackPanel.tsx';
+import PobCode from '../build/PobCode.tsx';
+import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
+import GemsPoe2 from './GemsPoe2.tsx';
+import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
 import type { BuildGuide } from '../../core/builds/guide.ts';
-import type { SkillGroup, StepPlan } from '../../core/builds/types.ts';
+import type { BuildChip, StepPlan } from '../../core/builds/types.ts';
 import {
   STEP_ROOT_LABELS,
   resolveStepId,
@@ -23,7 +29,16 @@ import {
 } from '../../compiled-data/poe2Guides.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
-const SECTION_IDS = ['introduction', 'guide', 'tree', 'gear', 'ascendancy', 'changelog'] as const;
+const SECTIONS: readonly GuideSection[] = [
+  { id: 'introduction', label: 'Introduction' },
+  { id: 'guide', label: 'Guide' },
+  { id: 'tree', label: 'Passive Tree', nested: true },
+  { id: 'gear', label: 'Gear', nested: true },
+  { id: 'gems', label: 'Gems', nested: true },
+  { id: 'ascendancy', label: 'Ascendancy', nested: true },
+  { id: 'pob', label: 'Path of Building' },
+  { id: 'changelog', label: 'Changelog' },
+];
 
 export function parsePoe2GuideHash(hash: string): {
   buildId: string | null;
@@ -104,58 +119,19 @@ function planFor(step: Poe2GuideStep | undefined): StepPlan | undefined {
   };
 }
 
-function gemLabel(gem: SkillGroup['gems'][number]): string {
-  if (typeof gem === 'string') return gem;
-  return gem.maxLevel ? `${gem.name} (max level ${gem.maxLevel})` : gem.name;
-}
-
-function ascendancyLabel(node: string): string {
-  return node
+function titleCase(slug: string): string {
+  return slug
     .split('-')
     .filter(Boolean)
     .map((part) => `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`)
     .join(' ');
 }
 
-function GemsTable({ groups }: { groups: SkillGroup[] }) {
-  return (
-    <section aria-labelledby="gems">
-      <h3
-        id="gems"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-      >
-        Gems at this step
-      </h3>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full text-left text-sm text-zinc-300">
-          <thead>
-            <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-              <th className="py-1 pr-4 font-normal">Gear slot</th>
-              <th className="py-1 font-normal">Gems, main first</th>
-            </tr>
-          </thead>
-          <tbody>
-            {groups.map((group) => (
-              <tr key={group.slot} className="border-t border-ink-700 align-top">
-                <td className="py-2 pr-4 whitespace-nowrap text-zinc-400">{group.slot}</td>
-                <td className="py-2">
-                  {group.gems.map((gem, index) => {
-                    const label = gemLabel(gem);
-                    return (
-                      <span key={`${label}-${index}`}>
-                        {index > 0 && <span className="text-zinc-600"> · </span>}
-                        {label}
-                      </span>
-                    );
-                  })}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
+function guideChips(guide: Poe2Guide): BuildChip[] {
+  const chips: BuildChip[] = [];
+  if (guide.family) chips.push({ kind: 'playstyle', label: titleCase(guide.family) });
+  if (guide.season) chips.push({ kind: 'season', label: titleCase(guide.season) });
+  return chips;
 }
 
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
@@ -165,7 +141,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   const stepData = orderedSteps.find((entry) => entry.id === step);
   const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
   const plan = planFor(stepData);
-  const [activeSection, setActiveSection] = useState<string>(SECTION_IDS[0]);
+  const chips = guideChips(guide);
   const selectedTree = guide.tree.checkpoints?.[step] ??
     orderedSteps
       .slice(0, Math.max(stepIndex + 1, 0))
@@ -189,35 +165,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       .find(Boolean) ??
     [];
 
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      let current: string = SECTION_IDS[0];
-      for (const id of SECTION_IDS) {
-        const element = document.getElementById(id);
-        if (!element) continue;
-        if (element.getBoundingClientRect().top <= 120) current = id;
-        else break;
-      }
-      setActiveSection((previous) => (previous === current ? previous : current));
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [guide.id]);
-
   const selectStep = (next: string) => {
     window.location.hash = guideAnchorHash(guide.id, next);
   };
@@ -229,15 +176,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     guide: guide.guide as unknown as BuildGuide,
   };
 
-  const contents = [
-    ['introduction', 'Introduction', false],
-    ['guide', 'Guide', false],
-    ['tree', 'Passive Tree', true],
-    ['gear', 'Gear', true],
-    ['ascendancy', 'Ascendancy', true],
-    ['changelog', 'Changelog', false],
-  ] as const;
-
   return (
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
       <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
@@ -247,6 +185,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               eyebrow={`${guide.className} / ${guide.ascendancy}`}
               title={guide.name}
             />
+            {chips.length > 0 && <BuildChips chips={chips} />}
             {guide.ratings && (
               <p className="mt-2 text-[11px] text-zinc-500">
                 tankiness {guide.ratings.tankiness}/10 · single target{' '}
@@ -260,6 +199,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </header>
 
           <BuildIntroduction build={introduction} />
+          <FeedbackPanel buildId={guide.id} />
 
           <section
             id="guide"
@@ -336,7 +276,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             )}
 
             {stepData?.gems && stepData.gems.length > 0 && (
-              <GemsTable groups={stepData.gems} />
+              <GemsPoe2 groups={stepData.gems} />
             )}
           </section>
 
@@ -353,7 +293,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               below; this is a reading aid, not a measured PoB2 tree.
             </p>
             <div className="mt-3">
-              <Poe2Tree allocated={selectedTree} label={guide.name} />
+              <PassiveTreePoe2 allocated={selectedTree} label={guide.name} />
             </div>
             <ul className="mt-3 flex flex-wrap gap-2">
               {guide.tree.targets.map((target) => (
@@ -431,7 +371,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               highlights the points allocated at this step.
             </p>
             <div className="mt-3">
-              <Poe2AscendancyPanel
+              <AscendancyPanelPoe2
                 ascendancyName={guide.ascendancy}
                 selectedNodeIds={selectedAscendancy}
               />
@@ -439,35 +379,31 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             <ol className="mt-3 space-y-1 text-sm text-zinc-300">
               {guide.ascendancyOrder.map((entry) => (
                 <li key={`${entry.lab}-${entry.node}`}>
-                  Lab {entry.lab} — {ascendancyLabel(entry.node)}
+                  Lab {entry.lab} — {titleCase(entry.node)}
                 </li>
               ))}
             </ol>
           </section>
 
-          {guide.changelog && guide.changelog.length > 0 && (
-            <section id="changelog" aria-labelledby="changelog-title">
-              <h2
-                id="changelog-title"
-                className="text-lg font-semibold tracking-tight text-white"
+          {guide.pob ? (
+            <PobCode buildId={guide.id} pob={guide.pob} />
+          ) : (
+            <section aria-labelledby="pob">
+              <h3
+                id="pob"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
               >
-                Changelog
-              </h2>
-              <div className="mt-3 space-y-3">
-                {guide.changelog.map((entry) => (
-                  <section key={`${entry.date}-${entry.season}`}>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                      {entry.season} · {entry.date}
-                    </p>
-                    <ul className="mt-1 space-y-1 text-sm leading-relaxed text-zinc-300">
-                      {entry.notes.map((note) => (
-                        <li key={note}>{note}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
+                Path of Building
+              </h3>
+              <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+                No PoB2 export is published for this guide yet: the pinned PoE 2 verifier is
+                paused, so every step remains UNMEASURED.
+              </p>
             </section>
+          )}
+
+          {guide.changelog && guide.changelog.length > 0 && (
+            <BuildChangelog changelog={guide.changelog} />
           )}
 
           <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
@@ -476,50 +412,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </p>
         </div>
 
-        <aside className="order-first mb-6 lg:order-none lg:mb-0">
-          <nav
-            aria-label="Contents"
-            className="lg:sticky lg:top-20 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto text-xs text-zinc-500"
-          >
-            <div className="mb-5">
-              <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-                Your step
-              </p>
-              <StepPicker
-                roots={roots}
-                step={step}
-                onSelect={selectStep}
-                variant="menu"
-              />
-            </div>
-            <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-              Contents
-            </p>
-            <ul className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col lg:gap-y-2">
-              {contents.map(([anchor, label, nested]) => (
-                <li key={anchor} className={nested ? 'lg:pl-3' : ''}>
-                  <a
-                    href={`#${anchor}`}
-                    aria-current={activeSection === anchor ? 'location' : undefined}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      document
-                        .getElementById(anchor)
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className={
-                      activeSection === anchor
-                        ? 'text-white underline-offset-2'
-                        : 'underline-offset-2 hover:text-zinc-300 hover:underline'
-                    }
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
+        <GuideSectionNav
+          sections={SECTIONS}
+          roots={roots}
+          step={step}
+          onSelect={selectStep}
+        />
       </div>
     </main>
   );
@@ -544,12 +442,13 @@ export function Poe2Catalogue() {
         href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
         subtitle: guide.mainSkill,
         summary: guide.summary,
+        chips: guideChips(guide),
       }))}
     />
   );
 }
 
-export default function Poe2GuidesPage() {
+export default function BuildPagePoe2() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const selected = (route.buildId ? getPoe2Guide(route.buildId) : undefined) ?? POE2_GUIDES[0]!;
 

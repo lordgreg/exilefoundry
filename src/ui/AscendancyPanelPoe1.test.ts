@@ -58,11 +58,11 @@ vi.mock('./assets/officialTreeArtwork.ts', () => ({
   useOfficialTreeArtwork: () => undefined,
 }));
 
-import AscendancyPanel from './AscendancyPanel.tsx';
+import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 
-describe('AscendancyPanel official topology', () => {
+describe('AscendancyPanelPoe1 official topology', () => {
   it('renders the local group background and exact selected path IDs', () => {
-    const markup = renderToStaticMarkup(createElement(AscendancyPanel, {
+    const markup = renderToStaticMarkup(createElement(AscendancyPanelPoe1, {
       ascendancyId: 'elementalist',
       selected: [{ node: 'shaper-of-storms', lab: 1 }],
       selectedNodeIds: [27038, 58998],
@@ -94,7 +94,7 @@ describe('AscendancyPanel official topology', () => {
   it('keeps the public fallback honest and keyboard-readable without topology or artwork', () => {
     topology.nodes.length = 0;
     try {
-      const markup = renderToStaticMarkup(createElement(AscendancyPanel, {
+      const markup = renderToStaticMarkup(createElement(AscendancyPanelPoe1, {
         ascendancyId: 'elementalist',
         selected: [{ node: 'shaper-of-storms', lab: 1 }],
       }));

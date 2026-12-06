@@ -26,7 +26,7 @@ function boundsOf(nodes: readonly Poe2TreeGeometryNode[]) {
  * geometry. The four major Oracle choices are highlighted from the step's
  * authored ascendancy allocation.
  */
-export default function Poe2AscendancyPanel({
+export default function AscendancyPanelPoe2({
   ascendancyName,
   selectedNodeIds,
 }: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildHeaderEyebrow } from './BuildPage.tsx';
+import { buildHeaderEyebrow } from './BuildPagePoe1.tsx';
 
 describe('build guide header', () => {
   it.each([

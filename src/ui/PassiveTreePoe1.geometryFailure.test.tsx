@@ -6,7 +6,7 @@ import type { TreeView } from '../core/builds/types.ts';
 
 vi.mock('../generated/poe1/tree-geometry.json', () => Promise.reject(new Error('geometry unavailable')));
 
-import TreeThumbnail from './TreeThumbnail.tsx';
+import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -19,7 +19,7 @@ afterEach(() => {
   }
 });
 
-describe('TreeThumbnail rejected geometry import', () => {
+describe('PassiveTreePoe1 rejected geometry import', () => {
   it('renders the allocation fallback with authored node names and IDs', async () => {
     const host = document.createElement('div');
     document.body.append(host);
@@ -35,7 +35,7 @@ describe('TreeThumbnail rejected geometry import', () => {
     };
 
     await act(async () => {
-      root.render(createElement(TreeThumbnail, { tree, label: 'Act 10' }));
+      root.render(createElement(PassiveTreePoe1, { tree, label: 'Act 10' }));
       await Promise.resolve();
       await Promise.resolve();
     });

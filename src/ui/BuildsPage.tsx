@@ -5,7 +5,7 @@ import type {
 } from '../core/builds/types.ts';
 import { BUILDS, BUILD_VERSION } from '../compiled-data/builds.ts';
 import type { GameId } from '../core/games/types.ts';
-import { Poe2Catalogue } from './poe2/Poe2GuidesPage.tsx';
+import { Poe2Catalogue } from './poe2/BuildPagePoe2.tsx';
 import { APP_VERSION } from '../version.ts';
 import MedalBadge from './MedalBadge.tsx';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';

@@ -479,6 +479,41 @@
       "type": "string",
       "format": "date"
     },
+    "pob": {
+      "type": "object",
+      "description": "An exported Path of Building code for the published guide. PoE 2 seeds may omit it while the pinned verifier is paused.",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "checkpoint",
+        "code",
+        "codeHash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeHash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "sections": {
       "type": "array",
       "minItems": 1,

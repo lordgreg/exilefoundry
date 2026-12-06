@@ -3,9 +3,9 @@ import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import treeFixture from './tree-fixture.json';
 import poe1GeometryJson from '../../src/generated/poe1/tree-geometry.json';
-import TreeThumbnail from '../../src/ui/TreeThumbnail.tsx';
+import PassiveTreePoe1 from '../../src/ui/PassiveTreePoe1.tsx';
 import type { TreePoint, TreeView } from '../../src/core/builds/types.ts';
-import Poe2TreeThumbnail from '../../src/ui/poe2/Poe2TreeThumbnail.tsx';
+import PassiveTreePoe2 from '../../src/ui/poe2/PassiveTreePoe2.tsx';
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -85,7 +85,7 @@ async function run() {
   const props = { nodes: currentNodes, previousNodes, weaponSetAssignments, label };
   const startedAt = performance.now();
   const root = createRoot(host);
-  root.render(createElement(Poe2TreeThumbnail, props));
+  root.render(createElement(PassiveTreePoe2, props));
   const svg = await waitForTree(host);
   const renderMs = performance.now() - startedAt;
   const elementCount = host.querySelectorAll('*').length;
@@ -204,7 +204,7 @@ async function run() {
     notables: [],
   };
   const poe1Root = createRoot(poe1Host);
-  poe1Root.render(createElement(TreeThumbnail, {
+  poe1Root.render(createElement(PassiveTreePoe1, {
     tree: currentTree,
     previousTree,
     label: 'rendered progression fixture',
@@ -299,7 +299,7 @@ async function run() {
   console.log('PoE 1 Chromium progression rendering: PASS (full/focused views, stage colors, foreground inspection, refunded-node persistence)');
 
   // Remount neutral state so the pinned screenshot shows the integrated comparison, not a transient focus/hover state.
-  root.render(createElement(Poe2TreeThumbnail, { ...props, key: 'visual-baseline' }));
+  root.render(createElement(PassiveTreePoe2, { ...props, key: 'visual-baseline' }));
   const finalSvg = await waitForTreeRemount(host, svg);
   await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   assert(document.activeElement !== finalSvg, 'Neutral screenshot state should not retain keyboard focus');

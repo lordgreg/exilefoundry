@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
-import Poe2GuidesPage, { guideAnchorHash, parsePoe2GuideHash } from './Poe2GuidesPage.tsx';
+import BuildPagePoe2, { guideAnchorHash, parsePoe2GuideHash } from './BuildPagePoe2.tsx';
 
 describe('PoE 2 guide route', () => {
   it('keeps the single PoE 2 guide separate from PoE 1 progression', () => {
@@ -31,7 +31,7 @@ describe('PoE 2 guide route', () => {
 
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
     window.location.hash = '#build=grim-pillars-spell-totem-oracle&step=totem-respec';
-    const guide = renderToStaticMarkup(createElement(Poe2GuidesPage));
+    const guide = renderToStaticMarkup(createElement(BuildPagePoe2));
     expect(guide).toContain('Spell Totem respec');
     expect(guide).toContain('id="tree"');
     expect(guide).toContain('id="gear"');

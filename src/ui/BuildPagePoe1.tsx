@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type {
-  Build,
-  GemAvailability,
-} from '../core/builds/types.ts';
+import type { Build } from '../core/builds/types.ts';
 import { BUILDS, BUILD_VERSION, getBuildEntry } from '../compiled-data/builds.ts';
 import { levelingPlan } from '../core/builds/leveling.ts';
 import {
@@ -13,12 +10,13 @@ import {
   stepView,
 } from '../core/builds/stepView.ts';
 import { BANDITS } from '../compiled-data/pantheon.ts';
-import AscendancyPanel from './AscendancyPanel.tsx';
+import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
 import BuildIntroduction from './BuildIntroduction.tsx';
 import GuidePageShell from './guide/GuidePageShell.tsx';
-import TreeThumbnail from './TreeThumbnail.tsx';
+import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
+import GemsPoe1, { GemLink, gemSourceLabel } from './GemsPoe1.tsx';
 import {
   useOfficialPoe1TreeBackgrounds,
   useOfficialTreeArtwork,
@@ -29,15 +27,13 @@ import FeedbackPanel from './FeedbackPanel.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import BuildChangelog from './build/BuildChangelog.tsx';
 import { ascendancySelectionForStep } from './build/ascendancySelection.ts';
-import MeasurementsReport from './build/MeasurementsReport.tsx';
 import PobCode from './build/PobCode.tsx';
 import StepPicker from './build/StepPicker.tsx';
+import GuideSectionNav, { type GuideSection } from './build/GuideSectionNav.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
-import Tooltip from './Tooltip.tsx';
-import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 import { PageHeading } from './PageHeading.tsx';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
@@ -84,82 +80,28 @@ function flaskStep(
   return 'maps';
 }
 
-function wikiUrl(name: string): string {
-  return `https://www.poewiki.net/wiki/${encodeURIComponent(name.replaceAll(' ', '_'))}`;
-}
-
-/** PoE gem colours: strength red, dexterity green, intelligence blue, universal white. */
-const GEM_COLOURS: Record<string, string> = {
-  r: '#ff8a8a',
-  g: '#8fe08f',
-  b: '#8fb4ff',
-  w: '#e6e6e6',
-};
-
-function gemColour(colour: string | null | undefined): string {
-  return GEM_COLOURS[colour ?? 'w'] ?? GEM_COLOURS.w;
-}
-
-/** A gem name that links to its wiki page and carries the gem's socket colour. */
-function GemLink({
-  name,
-  colour,
-  strong = false,
-}: {
-  name: string;
-  colour: string | null | undefined;
-  strong?: boolean;
-}) {
-  return (
-    <a
-      href={wikiUrl(name)}
-      target="_blank"
-      rel="noreferrer noopener"
-      className={strong ? 'font-semibold underline-offset-2 hover:underline' : 'underline-offset-2 hover:underline'}
-      style={{ color: gemColour(colour) }}
-    >
-      {name}
-    </a>
-  );
-}
-
-/** One line saying how this class obtains the gem. */
-function gemSourceLabel(info: GemAvailability | undefined): string | null {
-  if (!info) return null;
-  const { kind, act, quest } = info.source;
-  const actPart = act === null ? null : `Act ${act}`;
-  if (kind === 'reward') return ['Quest reward', actPart, quest].filter(Boolean).join(' · ');
-  if (kind === 'vendor') {
-    return ['Vendor', actPart, quest ? `after ${quest}` : null].filter(Boolean).join(' · ');
-  }
-  if (kind === 'siosa') return 'Siosa · Act 3 Library, after A Fixture of Fate';
-  if (kind === 'lilly') return 'Lilly Roth · Act 6, after Fallen from Grace';
-  if (kind === 'divine-font') return 'Divine Font · end of any Labyrinth, or trade';
-  return `Buy it at level ${info.requiredLevel}`;
-}
-
 function dps(value: number): string {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
   if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
   return String(value);
 }
 
-const SECTION_IDS = [
-  'introduction',
-  'guide',
-  'tree',
-  'gear',
-  'gems',
-  'ascendancy',
-  'pantheon',
-  'bandits',
-  'wickerman',
-  'pob',
-  'filter',
-  'changelog',
-] as const;
+const SECTIONS: readonly GuideSection[] = [
+  { id: 'introduction', label: 'Introduction' },
+  { id: 'guide', label: 'Guide' },
+  { id: 'tree', label: 'Passive Tree', nested: true },
+  { id: 'gear', label: 'Gear', nested: true },
+  { id: 'gems', label: 'Gems', nested: true },
+  { id: 'ascendancy', label: 'Ascendancy', nested: true },
+  { id: 'pantheon', label: 'Pantheon', nested: true },
+  { id: 'bandits', label: 'Bandits', nested: true },
+  { id: 'wickerman', label: 'Wickerman', nested: true },
+  { id: 'pob', label: 'Path of Building' },
+  { id: 'filter', label: 'Filter' },
+  { id: 'changelog', label: 'Changelog' },
+];
 
-export default function Poe1BuildPage() {
+export default function BuildPagePoe1() {
   const treeArt = useOfficialTreeArtwork('poe1-passive');
   const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
   const [id, setId] = useState(currentId);
@@ -176,7 +118,6 @@ export default function Poe1BuildPage() {
     context: string;
     measurementKey: string;
   } | null>(null);
-  const [activeSection, setActiveSection] = useState<string>('introduction');
 
   useEffect(() => {
     const onHash = () => {
@@ -192,35 +133,6 @@ export default function Poe1BuildPage() {
   useEffect(() => {
     document.title = buildGuideTitle(build?.name);
   }, [build]);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      let current: string = SECTION_IDS[0];
-      for (const id of SECTION_IDS) {
-        const element = document.getElementById(id);
-        if (!element) continue;
-        if (element.getBoundingClientRect().top <= 120) current = id;
-        else break;
-      }
-      setActiveSection((previous) => (previous === current ? previous : current));
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [build?.id]);
 
   if (!build) {
     return (
@@ -239,7 +151,6 @@ export default function Poe1BuildPage() {
   const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
   const measurementKey = measuredStep?.measurementKey ?? step;
   const measurement = build.measurements?.[measurementKey];
-  const pipeline = build.pipeline;
   const catalogueEntry = getBuildEntry(build.id);
   const red = catalogueEntry ? catalogueStep(catalogueEntry, 'maps-red') : undefined;
   const pinnacle = catalogueEntry ? catalogueStep(catalogueEntry, 'pinnacle') : undefined;
@@ -372,15 +283,6 @@ export default function Poe1BuildPage() {
                 </section>
               )}
 
-              {measurement && (
-                <MeasurementsReport
-                  measurement={measurement}
-                  pipeline={pipeline}
-                  current={current}
-                  measuredStep={measuredStep}
-                />
-              )}
-
               {measurement?.tree && (
                 <section aria-labelledby="tree">
                   <h3
@@ -418,7 +320,7 @@ export default function Poe1BuildPage() {
                     </div>
                   )}
                   <div className="mt-3">
-                    <TreeThumbnail
+                    <PassiveTreePoe1
                       tree={measurement.tree}
                       previousTree={comparisonTree?.tree}
                       label={measuredStep ? stepRangeLabel(measuredStep) : step}
@@ -456,158 +358,12 @@ export default function Poe1BuildPage() {
               )}
 
               {measurement?.gems && (
-                <section aria-labelledby="gems">
-                  <h3
-                    id="gems"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Gems at level {measurement.level}
-                  </h3>
-                  {!showGemQuality && (
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                      Quality and Vaal corruption are not assumed at this step; they are
-                      endgame investments from red maps on.
-                    </p>
-                  )}
-                  <div className="mt-3">
-                    <table className="w-full text-left text-sm text-zinc-300">
-                      <thead>
-                        <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                          <th className="py-1 pr-4 font-normal">Gear slot</th>
-                          <th className="py-1 font-normal">Gems, main first</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {measurement.gems.map((group) => (
-                          <tr key={group.slot} className="border-t border-ink-700 align-top">
-                            <td className="py-2 pr-4 whitespace-nowrap text-zinc-400">{group.slot}</td>
-                            <td className="py-2">
-                              {group.gems.map((gem, index) => (
-                                <span key={gem.name}>
-                                  {index > 0 && <span className="text-zinc-600"> · </span>}
-                                  <Tooltip
-                                    preferredSide="above"
-                                    className="w-64"
-                                    content={
-                                      <>
-                                        <strong className="block text-gold-200">{gem.name}</strong>
-                                        <BuildGemTooltipFacts
-                                          gem={gem}
-                                          role={index === 0 ? 'main skill' : 'support'}
-                                          availability={build.gemInfo?.[gem.name]}
-                                        />
-                                        {build.gemInfo?.[gem.name]?.description && (
-                                          <span className="mt-1 block leading-snug text-zinc-400">
-                                            {build.gemInfo[gem.name].description}
-                                          </span>
-                                        )}
-                                        {build.gemInfo?.[gem.name]?.support && (
-                                          <span className="mt-1 block text-[10px] uppercase tracking-wide text-zinc-600">
-                                            Support gem
-                                          </span>
-                                        )}
-                                        {build.gemInfo?.[gem.name]?.effect?.length ? (
-                                          <span className="mt-2 block border-t border-ink-700 pt-1.5">
-                                            <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-600">
-                                              What it does
-                                            </span>
-                                            {build.gemInfo[gem.name].effect?.map((line) => (
-                                              <span key={line} className="block text-zinc-300">
-                                                {line}
-                                              </span>
-                                            ))}
-                                          </span>
-                                        ) : null}
-                                        {build.gemInfo?.[gem.name]?.tags?.length ? (
-                                          <span className="mt-1 block text-[10px] text-zinc-600">
-                                            Tags: {build.gemInfo[gem.name].tags?.join(', ')}
-                                          </span>
-                                        ) : null}
-                                        {showGemQuality && build.gemInfo?.[gem.name] && (
-                                          <span className="mt-1 block text-zinc-500">
-                                            {build.gemInfo?.[gem.name]?.qualityWorth === 'none'
-                                              ? '20% quality: no effect.'
-                                              : build.gemInfo?.[gem.name]?.qualityEffect
-                                                ? `20% quality: ${build.gemInfo[gem.name].qualityEffect}`
-                                                : '20% quality: optional.'}
-                                          </span>
-                                        )}
-                                        {showGemQuality && gem.level > 20 && (
-                                          <span className="mt-1 block text-amber-300">
-                                            Vaaled: level 21+ requires a Vaal Orb.
-                                          </span>
-                                        )}
-                                        {gem.maxLevel && (
-                                          <span className="mt-1 block text-amber-300">
-                                            Do not level above {gem.maxLevel}.
-                                            {gem.note ? ` ${gem.note}` : ''}
-                                          </span>
-                                        )}
-                                        {/* The base line above already covers a level-only source. */}
-                                        {gemSourceLabel(build.gemInfo?.[gem.name]) &&
-                                          build.gemInfo?.[gem.name]?.source.kind !== 'level' && (
-                                            <span className="mt-1 block text-zinc-500">
-                                              {gemSourceLabel(build.gemInfo?.[gem.name])}
-                                            </span>
-                                          )}
-                                        <span className="mt-1 block text-zinc-500">
-                                          click for the wiki page
-                                        </span>
-                                      </>
-                                    }
-                                  >
-                                    <a
-                                      href={wikiUrl(gem.name)}
-                                      target="_blank"
-                                      rel="noreferrer noopener"
-                                      className={
-                                        index === 0
-                                          ? 'font-semibold underline-offset-2 hover:underline'
-                                          : 'underline-offset-2 hover:underline'
-                                      }
-                                      style={{ color: gemColour(build.gemInfo?.[gem.name]?.color) }}
-                                    >
-                                      {gem.name}
-                                      <span className="ml-1 text-[10px] text-zinc-500">{gem.level}</span>
-                                      {showGemQuality && gem.level > 20 && (
-                                        <span className="ml-1 rounded bg-amber-500/20 px-1 text-[9px] uppercase tracking-wide text-amber-300">
-                                          Vaaled
-                                        </span>
-                                      )}
-                                      {gem.maxLevel && (
-                                        <span className="ml-1 text-[9px] text-amber-300">
-                                          max {gem.maxLevel}
-                                        </span>
-                                      )}
-                                      {showGemQuality &&
-                                        build.gemInfo?.[gem.name]?.qualityWorth === 'recommended' && (
-                                          <span className="ml-1 rounded bg-emerald-500/20 px-1 text-[9px] uppercase tracking-wide text-emerald-300">
-                                            20q
-                                          </span>
-                                        )}
-                                      {showGemQuality &&
-                                        build.gemInfo?.[gem.name]?.qualityWorth === 'optional' && (
-                                          <span className="ml-1 rounded bg-ink-700 px-1 text-[9px] uppercase tracking-wide text-zinc-400">
-                                            20q?
-                                          </span>
-                                        )}
-                                      {showGemQuality &&
-                                        build.gemInfo?.[gem.name]?.qualityWorth === 'none' && (
-                                          <span className="ml-1 rounded bg-zinc-700/40 px-1 text-[9px] uppercase tracking-wide text-zinc-500">
-                                            no 20q
-                                          </span>
-                                        )}
-                                    </a>
-                                  </Tooltip>
-                                </span>
-                              ))}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </section>
+                <GemsPoe1
+                  groups={measurement.gems}
+                  level={measurement.level}
+                  showQuality={showGemQuality}
+                  gemInfo={build.gemInfo}
+                />
               )}
 
               {showChanges && (
@@ -739,7 +495,7 @@ export default function Poe1BuildPage() {
                   also shows its exact allocated path nodes and connections.
                 </p>
                 <div className="mt-3">
-                  <AscendancyPanel
+                  <AscendancyPanelPoe1
                     ascendancyId={build.ascendancyId}
                     selected={ascendancySelection.selected}
                     selectedNodeIds={ascendancySelection.selectedNodeIds}
@@ -860,64 +616,12 @@ export default function Poe1BuildPage() {
             </div>
           </div>
 
-          <aside className="order-first mb-6 lg:order-none lg:mb-0">
-            <nav
-              aria-label="Contents"
-              className="lg:sticky lg:top-20 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto text-xs text-zinc-500"
-            >
-              <div className="mb-5">
-                <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-                  Your step
-                </p>
-                <StepPicker
-                  roots={roots}
-                  step={step}
-                  onSelect={selectStep}
-                  variant="menu"
-                />
-              </div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-                Contents
-              </p>
-              <ul className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col lg:gap-y-2">
-                {[
-                  ['introduction', 'Introduction', false],
-                  ['guide', 'Guide', false],
-                  ['tree', 'Passive Tree', true],
-                  ['gear', 'Gear', true],
-                  ['gems', 'Gems', true],
-                  ['ascendancy', 'Ascendancy', true],
-                  ['pantheon', 'Pantheon', true],
-                  ['bandits', 'Bandits', true],
-                  ['wickerman', 'Wickerman', true],
-                  ['pob', 'Path of Building', false],
-                  ['filter', 'Filter', false],
-                  ['changelog', 'Changelog', false],
-                ].map(([anchor, label, nested]) => {
-                  const active = activeSection === anchor;
-                  return (
-                    <li key={anchor as string} className={nested ? 'lg:pl-3' : ''}>
-                      <a
-                        href={`#${anchor}`}
-                        aria-current={active ? 'location' : undefined}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          document.getElementById(anchor as string)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }}
-                        className={
-                          active
-                            ? 'text-white underline-offset-2'
-                            : 'underline-offset-2 hover:text-zinc-300 hover:underline'
-                        }
-                      >
-                        {label}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </aside>
+          <GuideSectionNav
+            sections={SECTIONS}
+            roots={roots}
+            step={step}
+            onSelect={selectStep}
+          />
         </div>
       </main>
     </GuidePageShell>

@@ -8,12 +8,12 @@ import { describe, expect, it } from 'vitest';
  * memoised layers. The test environment has no DOM, so this pins the invariant
  * in the source instead of rendering twice.
  */
-const source = readFileSync(new URL('./TreeThumbnail.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('./PassiveTreePoe1.tsx', import.meta.url), 'utf8');
 
 const TOP_LEVEL_HOOK =
   /^ {2}(?:const .*?=\s*)?use(?:State|Effect|Memo|Callback|Ref|Reducer|LayoutEffect)(?:<[^>]*>)?\s*\(/gm;
 
-describe('TreeThumbnail hook order', () => {
+describe('PassiveTreePoe1 hook order', () => {
   it('runs every hook before the geometry early return', () => {
     const earlyReturn = source.indexOf('if (!geometry || !view)');
     expect(earlyReturn).toBeGreaterThan(-1);
@@ -28,7 +28,7 @@ describe('TreeThumbnail hook order', () => {
   });
 });
 
-describe('TreeThumbnail pointer cancellation', () => {
+describe('PassiveTreePoe1 pointer cancellation', () => {
   // This repository has no DOM test environment. Keep this as a source-level
   // guard for reset behavior and handler wiring, not a behavioral event test;
   // the missing browser-level assertion is a non-blocking test limitation.
@@ -38,7 +38,7 @@ describe('TreeThumbnail pointer cancellation', () => {
   });
 });
 
-describe('TreeThumbnail keyboard access', () => {
+describe('PassiveTreePoe1 keyboard access', () => {
   it('makes the SVG a single focus stop with documented arrow-key instructions', () => {
     expect(source).toMatch(/role="group"\s+tabIndex=\{0\}/);
     expect(source).toMatch(/aria-describedby=\{instructionsId\}/);
@@ -81,7 +81,7 @@ describe('TreeThumbnail keyboard access', () => {
   });
 });
 
-describe('TreeThumbnail mobile controls', () => {
+describe('PassiveTreePoe1 mobile controls', () => {
   it('moves view controls below the allocation summary at narrow viewports', () => {
     expect(source).toMatch(
       /<div className="absolute right-3 top-12 sm:top-3 flex gap-1">/,
@@ -89,7 +89,7 @@ describe('TreeThumbnail mobile controls', () => {
   });
 });
 
-describe('TreeThumbnail geometry failure fallback', () => {
+describe('PassiveTreePoe1 geometry failure fallback', () => {
   it('reports the unavailable preview and preserves authored allocation IDs and names', () => {
     expect(source).toMatch(/\.catch\(\(\) => \{\s*if \(!cancelled\) setGeometryFailed\(true\);/);
     expect(source).toMatch(/if \(geometryFailed\)/);

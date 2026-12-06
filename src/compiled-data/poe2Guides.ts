@@ -3,6 +3,7 @@ import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
   AscendancyPoint,
+  Build,
   BuildChangelogEntry,
   BuildTradeoff,
   GearItem,
@@ -74,6 +75,8 @@ export interface Poe2Guide {
   steps: Partial<Record<StepRootId, Poe2GuideRoot>>;
   ascendancyOrder: AscendancyPoint[];
   guide: Poe2GuideSections;
+  /** A published Path of Building code; absent while the PoE 2 verifier is paused. */
+  pob?: Build['pob'];
   changelog?: BuildChangelogEntry[];
   updatedAt: string;
 }

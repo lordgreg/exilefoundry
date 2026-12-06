@@ -17,7 +17,7 @@ vi.mock('../generated/poe1/tree-geometry.json', () => ({
   },
 }));
 
-import TreeThumbnail from './TreeThumbnail.tsx';
+import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -77,7 +77,7 @@ async function mountTree() {
   const root = createRoot(host);
   mounted.push({ host, root });
   await act(async () => {
-    root.render(createElement(TreeThumbnail, {
+    root.render(createElement(PassiveTreePoe1, {
       tree,
       label: 'Focus fixture',
       route,
@@ -100,7 +100,7 @@ function viewBoxWidth(host: HTMLElement): number {
   return Math.min(parts[2]!, parts[3]!);
 }
 
-describe('TreeThumbnail click-to-focus', () => {
+describe('PassiveTreePoe1 click-to-focus', () => {
   it('centres the payoff node without changing the zoom or the selected step', async () => {
     window.location.hash = '#step-two';
     const host = await mountTree();

@@ -243,7 +243,7 @@ function OfficialAscendancyGraph({
  * the outer ring, the small path passives inside, the chosen notables lit gold
  * with their lab badge. The effects are in the node tooltips and the list below.
  */
-export default function AscendancyPanel({
+export default function AscendancyPanelPoe1({
   ascendancyId,
   selected,
   selectedNodeIds = [],

@@ -118,7 +118,7 @@ function useElementSize(element: SVGSVGElement | null) {
  * Every hook runs before the early return: React #310 is what happens when a
  * hook count changes between renders.
  */
-export default function TreeThumbnail({
+export default function PassiveTreePoe1({
   tree,
   previousTree,
   label,

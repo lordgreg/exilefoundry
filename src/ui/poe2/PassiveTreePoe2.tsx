@@ -37,7 +37,7 @@ function edgePath(edges: readonly [string, string][], byId: Map<string, Poe2Tree
  * allocations highlighted. The geometry is the committed 0.5.0 export; this is
  * a reading aid, not a measured PoB2 tree.
  */
-export default function Poe2Tree({
+export default function PassiveTreePoe2({
   allocated,
   label,
 }: {
