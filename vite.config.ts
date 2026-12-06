@@ -30,11 +30,32 @@ const PAGE_FILES = {
   tests: 'tests.html',
   build: 'build.html',
   builds: 'builds.html',
-  poe2builds: 'poe2-builds.html',
   poe2filter: 'poe2-filter.html',
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['tests.html', 'poe2-filter.html']);
+
+/**
+ * Vite serves `public/docs/index.html` at `/docs/index.html` but falls back to
+ * the app shell for `/docs/` in dev. Production hosts resolve the directory
+ * index themselves; this keeps the dev Docs link working too.
+ */
+function docsIndexPlugin(): Plugin {
+  return {
+    name: 'exilefoundry-docs-index',
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const url = request.url ?? '';
+        if (url === '/docs' || url.startsWith('/docs?')) {
+          request.url = '/docs/index.html';
+        } else if (url.startsWith('/docs/') && !url.includes('.')) {
+          request.url = '/docs/index.html';
+        }
+        next();
+      });
+    },
+  };
+}
 
 function deployEnvironmentPlugin(env: 'production' | 'development'): Plugin {
   return {
@@ -107,6 +128,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    docsIndexPlugin(),
     deployEnvironmentPlugin(deployEnv),
     ...(officialAssetsPlugin ? [officialAssetsPlugin] : []),
   ],

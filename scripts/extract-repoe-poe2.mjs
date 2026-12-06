@@ -13,7 +13,7 @@ export const PIN = Object.freeze({
 });
 
 const ROOT = 'https://raw.githubusercontent.com/repoe-fork/poe2';
-const REVIEW_PATH = new URL('../docs/poe2/registry-review.json', import.meta.url);
+const REVIEW_PATH = new URL('../src/core/data/poe2-registry-review.json', import.meta.url);
 const SOURCE_PATHS = {
   baseItems: 'data/base_items.json',
   itemClasses: 'data/item_classes.json',

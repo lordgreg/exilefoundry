@@ -11,7 +11,7 @@ Produce two matching artifacts:
 
 1. a player-facing guide with a coherent route, actionable transitions,
    equipment, skills, passive allocations and measured evidence;
-2. a structured seed accepted by `src/poe2/builds/schema/build.schema.json`,
+2. a structured seed accepted by `src/builds-poe2/schema/build.schema.json`,
    plus the pinned PoB2 verification report when measurements are available.
 
 The guide explains the structured artifact; it does not replace it. Use the PoE 1
@@ -60,7 +60,7 @@ Read the repository contract before designing:
 - `AGENTS.md`, `PLAN.md` and `PLAN-BUILDS.md` section 4.1;
 - `docs/RATINGS.md`;
 - `docs/poe2/pob2-feasibility.md`;
-- `src/poe2/builds/schema/build.schema.json` and `src/poe2/builds/seeds/README.md`;
+- `src/builds-poe2/schema/build.schema.json` and `src/builds-poe2/seeds/README.md`;
 - the current pinned seed, data and verification evidence.
 
 ### 3.2 Establish facts before designing
@@ -162,20 +162,10 @@ notes or a second notes system.
 
 ### 3.6 Measure and validate
 
-Use the existing commands:
-
-```sh
-node scripts/poe2/builds/validate.mjs <seed.json>
-npm run poe2:builds:build       # compile production outputs
-npm run poe2:builds:drafts      # draft-only compilation
-npm run builds:verify:poe2      # writes the configured verification reports
-npm run builds:check:poe2       # read-only code/report consistency
-npm run poe2:builds:patch-facts # only when the pinned patch facts change
-```
-
-`verifyPoe2Seeds` accepts alternate seed, input and report directories. Use
-scratch copies for an exercise or review, and do not overwrite committed reports
-unintentionally. Draft compilation writes only to `.cache/poe2-builds/drafts`.
+The PoE 2 build verification pipeline is paused. `src/builds-poe2/` currently
+holds one placeholder guide and its config; there is no seed compiler, verifier,
+PoB2 oracle or generated build output to run. Authoring work may update the
+placeholder, but measurements and publication require the pipeline to return.
 
 A measurement run must confirm:
 

@@ -1,4 +1,3 @@
-import sparkDraft from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import {
   POE2_CANDIDATE_FORMAT_VERSION,
   poe2CandidateHeader,
@@ -21,34 +20,23 @@ import { encodePoe2CandidateHash } from './candidateState.ts';
 import { encodePoe2FilterMetadata } from './filterMetadata.ts';
 import { getPoe2Registry, validatePoe2MyRules } from './poe2Registry.ts';
 
-const sparkSkill = sparkDraft.skills.find(({ name }) => name === 'Spark');
-const mainHand = sparkDraft.equipment.find(
-  ({ slot }) => slot === 'weaponSet1MainHand',
-);
+const LOCAL_BUILD_ID = 'poe2-filter-fixture';
 const reviewedClasses = new Set(getPoe2Registry().classes);
-const sparkClasses = [
-  ...(mainHand?.item.includes('Wand') && reviewedClasses.has('Wands')
-    ? ['Wands']
-    : []),
-  ...(sparkSkill && reviewedClasses.has('Uncut Skill Gems')
-    ? ['Uncut Skill Gems']
-    : []),
-  ...(sparkSkill?.supports?.length && reviewedClasses.has('Uncut Support Gems')
-    ? ['Uncut Support Gems']
-    : []),
-];
+const sparkClasses = ['Wands', 'Uncut Skill Gems', 'Uncut Support Gems'].filter(
+  (name) => reviewedClasses.has(name),
+);
 
 export const POE2_LOCAL_BUILDS = [{
-  id: sparkDraft.id,
-  name: 'Spark · Chronomancer (draft fixture)',
+  id: LOCAL_BUILD_ID,
+  name: 'Spark · Chronomancer (filter fixture)',
   summary:
-    'Prioritizes authored Wand equipment and Spark/support gem requirements; item matching is not verified.',
+    'Prioritizes Wand equipment and Spark/support gem requirements; item matching is not verified.',
   phaseNotice: {
     maps: 'No maps-stage equipment snapshot is authored; the candidate reuses authored endgame priorities.',
   },
 }] as const;
 export const POE2_LOCAL_BUILD_FOCUS = {
-  id: sparkDraft.id,
+  id: LOCAL_BUILD_ID,
   classesByPhase: {
     campaign: sparkClasses,
     maps: sparkClasses,
@@ -74,11 +62,7 @@ export function compileLocalPoe2Filter(input: {
   if (!state) return failure('This PoE 2 preset selection is unavailable.');
   const rules = validatePoe2MyRules(input.rules);
   if (!rules.ok) return failure(rules.errors.join(' '));
-  if (
-    sparkDraft.gameVersion !== '0.5.0' ||
-    sparkDraft.game !== 'poe2' ||
-    (state.mode === 'build' && state.buildId !== POE2_LOCAL_BUILD_FOCUS.id)
-  ) {
+  if (state.mode === 'build' && state.buildId !== POE2_LOCAL_BUILD_FOCUS.id) {
     return failure('The local build-filter fixture is not compatible with this candidate.');
   }
   const defaultRuleColors = themeColors(state.theme ?? DEFAULT_THEME, 'fallback');

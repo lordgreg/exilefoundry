@@ -129,12 +129,10 @@ export function ratingFactsHash(build: unknown, facts: string[]): string {
 }
 
 interface ResolveOptions {
-  /** The seed id, so legacy eligibility is per build. */
+  /** The seed id, used in validation messages. */
   id: string;
   ratings: RatingValues;
   evidence?: RatingEvidenceSeed;
-  /** The exact pre-migration values published for this build, if any. */
-  legacyRatings?: RatingValues;
   /** The compiled build the declared facts resolve against. */
   build: unknown;
   /**
@@ -149,19 +147,9 @@ export interface ResolveRatingResult {
   errors: string[];
 }
 
-function legacyEligible(
-  axis: RatingAxis,
-  value: number | null,
-  legacyRatings: RatingValues | undefined,
-): boolean {
-  if (axis === 'leveling' || value === null || !legacyRatings) return false;
-  return legacyRatings[axis] === value;
-}
-
-function emptyRecord(axis: RatingAxis, value: number | null, legacy: boolean): RatingRecord {
-  const gap = legacy
-    ? 'Carried from the immutable pre-migration baseline; no structured evidence record supports it.'
-    : axis === 'leveling'
+function emptyRecord(axis: RatingAxis, value: number | null): RatingRecord {
+  const gap =
+    axis === 'leveling'
       ? 'Campaign leveling has not been assessed for this build.'
       : 'No evidence record supports this axis.';
   return {
@@ -175,11 +163,11 @@ function emptyRecord(axis: RatingAxis, value: number | null, legacy: boolean): R
     facts: [],
     comparator: null,
     gap,
-    legacy,
+    legacy: false,
     provisional: true,
     signed: null,
     signOff: 'missing',
-    claimHash: sha256Hex16(JSON.stringify({ axis, value, legacy })),
+    claimHash: sha256Hex16(JSON.stringify({ axis, value })),
     factsHash: null,
   };
 }
@@ -214,15 +202,12 @@ export function validateRatingComparators(entries: ComparatorCatalogueEntry[]): 
 
 /**
  * Turns the seed's numbers plus its optional evidence records into what the
- * compiler publishes. Legacy numbers are kept and labelled, never silently
- * dressed as a review; a record that claims review without a valid sign-off is
+ * compiler publishes. A record that claims review without a valid sign-off is
  * an error, not a warning.
  */
 export function resolveRatingRecords({
-  id,
   ratings,
   evidence,
-  legacyRatings,
   build,
   allowUnresolvedFacts = false,
 }: ResolveOptions): ResolveRatingResult {
@@ -233,13 +218,12 @@ export function resolveRatingRecords({
     const value = axis === 'leveling' ? ratings.leveling ?? null : ratings[axis];
     const input = evidence?.[axis];
     if (!input) {
-      const legacy = legacyEligible(axis, value, legacyRatings);
-      if (value !== null && !legacy) {
+      if (value !== null) {
         errors.push(
-          `ratings.${axis}: ${value} has no ratingEvidence record and is not ${id}'s pre-migration value; author a record or restore the baseline value`,
+          `ratings.${axis}: ${value} has no ratingEvidence record; author a record`,
         );
       }
-      records[axis] = emptyRecord(axis, value, legacy);
+      records[axis] = emptyRecord(axis, value);
       continue;
     }
 
@@ -247,18 +231,15 @@ export function resolveRatingRecords({
     const status = input.status;
     if (!RATING_STATUSES.includes(status)) {
       fail(`unknown status "${String(status)}"`);
-      records[axis] = emptyRecord(axis, value, false);
+      records[axis] = emptyRecord(axis, value);
       continue;
     }
     const confidence = input.confidence ?? null;
     if (confidence !== null && !RATING_CONFIDENCES.includes(confidence)) {
       fail(`unknown confidence "${String(confidence)}"`);
     }
-    const legacy = status === 'UNMEASURED' && legacyEligible(axis, value, legacyRatings);
-    if (status === 'UNMEASURED' && value !== null && !legacy) {
-      fail(
-        `an UNMEASURED axis may keep only its pre-migration value; ${value} is not ${id}'s baseline value, so it needs evidence`,
-      );
+    if (status === 'UNMEASURED' && value !== null) {
+      fail(`an UNMEASURED axis cannot carry a score; ${value} needs an evidence record`);
     }
 
     const facts = normalizedList(input.facts);
@@ -332,7 +313,7 @@ export function resolveRatingRecords({
       facts,
       comparator: input.comparator ?? null,
       gap: input.gap ?? null,
-      legacy,
+      legacy: false,
       provisional: status === 'UNMEASURED' || status === 'ESTIMATED' || !reviewerValid,
       // An UNMEASURED axis is never signed, even if a stale seed claimed it was.
       signed: status === 'UNMEASURED' ? null : input.signed ?? null,

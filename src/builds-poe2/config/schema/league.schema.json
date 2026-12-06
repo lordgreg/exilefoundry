@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PoE 2 build league and game version",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "game",
+    "league",
+    "patch"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "game": {
+      "const": "poe2"
+    },
+    "league": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startsAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

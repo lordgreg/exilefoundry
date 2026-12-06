@@ -68,18 +68,10 @@ agree.
 
 ### 3.2 Run existing checks
 
-Use the seed validator and the read-only report/code consistency check. Rerun
-pinned PoB2 measurements where possible:
-
-```sh
-node scripts/poe2/builds/validate.mjs <seed.json>
-npm run builds:check:poe2
-```
-
-Reproduce measurements with the existing `verifyPoe2Seeds` API and scratch seed,
-input and report directories. Do not run the default verifier against committed
-reports during a read-only review. Record unavailable checks as unavailable, not
-completed.
+The PoE 2 build verification pipeline is paused. `src/builds-poe2/` currently
+holds one placeholder guide and its config, so there are no seeds, reports or
+PoB2 codes to validate. Review the placeholder as content only and record the
+missing measurement pipeline as a blocker, not as a completed check.
 
 ### 3.3 Check each state against its evidence
 

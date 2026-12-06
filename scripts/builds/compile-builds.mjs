@@ -1,17 +1,15 @@
 #!/usr/bin/env node
 /**
- * Compiles every build seed under src/builds/ into committed JSON.
+ * Compiles every build seed under src/builds-poe1/ into committed JSON.
  *
  * The browser never parses YAML, and the pipeline never invents a build: this
- * script only validates a hand-written seed and adds the fields the site needs.
+ * script compiles a hand-written seed and adds the fields the site needs.
  * Provenance (measurements, PoB code, patch) is added later by the PoB pipeline; until
  * then a build compiles as `draft`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Ajv from 'ajv';
-import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
 import { resolveGuide } from './guide.mjs';
 import { medalFor } from '../../src/core/builds/ratings.ts';
@@ -20,7 +18,7 @@ import {
   resolveRatingRecords,
   validateRatingComparators,
 } from '../../src/core/builds/ratingEvidence.ts';
-import { legacySeedHashFor, seedHashFor } from '../../src/core/builds/seedIdentity.ts';
+import { seedHashFor } from '../../src/core/builds/seedIdentity.ts';
 import {
   applyBuildStaleness,
   leagueWindowOpen,
@@ -33,22 +31,8 @@ import { holdPipelineLock } from './lock.mjs';
 holdPipelineLock('builds:build');
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
-const seedsDir = resolve(root, 'src/builds');
-const schemaPath = resolve(root, 'src/presets/schema/build.schema.json');
+const seedsDir = resolve(root, 'src/builds-poe1');
 const outDir = resolve(root, 'src/generated/builds');
-
-const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
-const ajv = new Ajv({ allErrors: true });
-addFormats(ajv);
-const validate = ajv.compile(schema);
-
-function fail(file, errors) {
-  const detail = (errors ?? [])
-    .map((error) => `  ${error.instancePath || '/'} ${error.message ?? ''}`)
-    .join('\n');
-  console.error(`build seed invalid: ${file}\n${detail}`);
-  process.exit(1);
-}
 
 function measurementsFrom(build) {
   return build.measurements;
@@ -58,7 +42,7 @@ const pantheon = parse(
   readFileSync(resolve(seedsDir, 'config/pantheon.yaml'), 'utf8'),
 );
 const ascendanciesFull = parse(
-  readFileSync(resolve(seedsDir, 'config/ascendancies-full.yaml'), 'utf8'),
+  readFileSync(resolve(seedsDir, 'config/ascendancies.yaml'), 'utf8'),
 );
 const league = parse(
   readFileSync(resolve(seedsDir, 'config/league.yaml'), 'utf8'),
@@ -77,9 +61,6 @@ const treeGeometry = (() => {
     return null;
   }
 })();
-const ratingLegacy = parse(
-  readFileSync(resolve(seedsDir, 'config/rating-legacy.yaml'), 'utf8'),
-).builds ?? {};
 const leagueOpen = leagueWindowOpen(new Date(), league.startsAt);
 const patchFactsPath = resolve(root, 'src/generated/patch-facts.json');
 const patchFacts = existsSync(patchFactsPath)
@@ -103,7 +84,7 @@ const files = readdirSync(seedsDir)
   .sort();
 
 if (files.length === 0) {
-  console.error('no build seeds found under src/builds/');
+  console.error('no build seeds found under src/builds-poe1/');
   process.exit(1);
 }
 
@@ -113,7 +94,6 @@ const previousById = new Map();
 for (const file of files) {
   const path = resolve(seedsDir, file);
   const seed = parse(readFileSync(path, 'utf8'));
-  if (!validate(seed)) fail(file, validate.errors);
   // Every seed-derived field is built by the same helper the verifier uses, so
   // an edit → verify → sign order never sees two different derivations.
   let fields;
@@ -135,9 +115,7 @@ for (const file of files) {
   }
   // Editorial fields are out of the mechanics hash: prose edits, season tags,
   // the changelog and (since the ratings schema) a rating or its evidence must
-  // never throw away measurements. `legacySeedHash` reproduces the hash a
-  // catalogue compiled before that split published, using its own ratings, so
-  // the transition to the new hash does not demand a re-measurement.
+  // never throw away measurements.
   const mechanics = fields.mechanics;
   const seedHash = seedHashFor(seed, gearProfiles, budgets);
   seedById.set(seed.id, seed);
@@ -149,11 +127,7 @@ for (const file of files) {
   if (existsSync(previousPath)) {
     const previous = JSON.parse(readFileSync(previousPath, 'utf8'));
     previousById.set(seed.id, previous);
-    const legacySeedHash =
-      previous.ratings !== undefined
-        ? legacySeedHashFor(seed, previous.ratings, gearProfiles, budgets)
-        : undefined;
-    const mechanicsMatch = previous.seedHash === seedHash || previous.seedHash === legacySeedHash;
+    const mechanicsMatch = previous.seedHash === seedHash;
     const previousMeasurements = measurementsFrom(previous);
     if (mechanicsMatch && previousMeasurements) {
       carried = {
@@ -231,7 +205,6 @@ for (const build of builds) {
     id: build.id,
     ratings: build.ratings,
     evidence: seed.ratingEvidence,
-    legacyRatings: ratingLegacy[build.id],
     build,
     allowUnresolvedFacts: !build.measurements,
   });

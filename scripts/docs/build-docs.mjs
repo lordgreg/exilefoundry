@@ -809,7 +809,7 @@ ${mainHtml}
     <footer class="site-footer">
       <div class="site-footer-inner">
         <span class="footer-tagline">${escapeHtml(tagline)}</span>
-        <span>Not affiliated with or endorsed by Grinding Gear Games. <a href="./licence.html">MIT Licence</a></span>
+        <span>Not affiliated with or endorsed by Grinding Gear Games. <a href="./licensing.html">MIT Licence</a></span>
       </div>
     </footer>
   </body>
@@ -854,7 +854,7 @@ export async function buildDocs({
 } = {}) {
   const targetDir = outDir ?? resolve(rootDir, 'public/docs');
   const deployEnv = readDeployEnv();
-  const manifestPath = resolve(rootDir, 'docs/site/manifest.json');
+  const manifestPath = resolve(rootDir, 'docs/manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
   const flatPages = manifest.sections.flatMap((s) => s.pages);

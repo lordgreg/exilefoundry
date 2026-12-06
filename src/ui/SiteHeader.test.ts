@@ -29,7 +29,9 @@ describe('site header game selection', () => {
     expect(gameSelectionDestination('poe2', 'build', true)).toBe(
       './builds.html?game=poe2',
     );
-    expect(gameSelectionDestination('poe1', 'poe2builds', true)).toBe('./');
+    expect(gameSelectionDestination('poe1', 'builds', true)).toBe(
+      './builds.html?game=poe1',
+    );
     expect(gameSelectionDestination('poe1', 'filter', true)).toBe(
       './filter.html',
     );
@@ -37,7 +39,9 @@ describe('site header game selection', () => {
   });
 
   it('keeps shared navigation game-aware and marks unavailable tools', () => {
-    expect(sharedNavHref('builds', 'poe1', false)).toBe('./');
+    expect(sharedNavHref('builds', 'poe1', false)).toBe(
+      './builds.html?game=poe1',
+    );
     expect(sharedNavHref('builds', 'poe2', false)).toBe('./builds.html?game=poe2');
     expect(sharedNavHref('filter', 'poe1', false)).toBe('./filter.html');
     expect(sharedNavHref('filter', 'poe2', true)).toBe(
@@ -61,6 +65,7 @@ describe('site header game selection', () => {
     );
 
     expect(markup).toContain('exilefoundry-icon-512.webp');
+    expect(markup).toContain('href="./"');
     expect(markup).toContain('class="size-12 shrink-0 rounded-md"');
     expect(markup).toContain('aria-label="Game selection"');
     expect(markup).toContain('Path of Exile 1');
@@ -77,7 +82,7 @@ describe('site header game selection', () => {
       vi.resetModules();
       const { default: Header } = await import('./SiteHeader.tsx');
       return renderToStaticMarkup(
-        createElement(Header, { active: 'poe2builds', game: 'poe2' }),
+        createElement(Header, { active: 'builds', game: 'poe2' }),
       );
     };
 

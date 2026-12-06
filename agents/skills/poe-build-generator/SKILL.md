@@ -90,12 +90,12 @@ the conflict.
 In the ExileFoundry repository, read the seed and configuration before inventing
 anything:
 
-- `src/builds/<id>.yaml` - authored identity, steps, ratings and rating evidence;
-- `src/builds/config/checkpoints.yaml` - level, point and quest context;
-- `src/builds/gear/` - budget and gear profiles;
-- `src/builds/config/gem-sources.yaml` - where each gem comes from;
-- `src/builds/config/step-plans.yaml` - shared per-step goals, gear focus and crafting;
-- `src/builds/config/pantheon.yaml` - pantheon and bandit facts.
+- `src/builds-poe1/<id>.yaml` - authored identity, steps, ratings and rating evidence;
+- `src/builds-poe1/config/checkpoints.yaml` - level, point and quest context;
+- `src/builds-poe1/gear/` - budget and gear profiles;
+- `src/builds-poe1/config/gem-sources.yaml` - where each gem comes from;
+- `src/builds-poe1/config/step-plans.yaml` - shared per-step goals, gear focus and crafting;
+- `src/builds-poe1/config/pantheon.yaml` - pantheon and bandit facts.
 
 Do not trust a repository path in an old note before checking that it exists.
 

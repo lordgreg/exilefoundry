@@ -8,7 +8,7 @@
  * mechanics.
  */
 import { createHash } from 'node:crypto';
-import { legacyMechanicsOf, mechanicsOf } from './seedHash.ts';
+import { mechanicsOf } from './seedHash.ts';
 
 /** The compiler's 12-hex content hash. */
 export function contentHash12(value: unknown): string {
@@ -35,19 +35,4 @@ export function seedHashFor(
   budgets: unknown,
 ): string {
   return contentHash12(mechanicsInput(mechanicsOf(seed), gearProfiles, budgets));
-}
-
-/**
- * The hash a catalogue compiled before ratings left the mechanics hash
- * published, using its own ratings. Only the transition uses this.
- */
-export function legacySeedHashFor(
-  seed: Record<string, unknown>,
-  publishedRatings: unknown,
-  gearProfiles: Record<string, unknown>,
-  budgets: unknown,
-): string {
-  return contentHash12(
-    mechanicsInput(legacyMechanicsOf(seed, publishedRatings), gearProfiles, budgets),
-  );
 }

@@ -8,6 +8,7 @@ import {
   supportsBossKiller,
   type RatingAxis,
   type RatingEvidenceInput,
+  type RatingEvidenceSeed,
   type RatingValues,
 } from './ratings.ts';
 import {
@@ -38,17 +39,29 @@ const baseRatings = (): RatingValues => ({
   leveling: null,
 });
 
-/** Resolver wrapper: fixtures treat their own numbers as the legacy baseline. */
 function resolve(
-  options: Omit<Parameters<typeof resolveRatingRecords>[0], 'id' | 'legacyRatings'> & {
-    id?: string;
-    legacyRatings?: RatingValues;
-  },
+  options: Omit<Parameters<typeof resolveRatingRecords>[0], 'id'> & { id?: string },
 ) {
+  const defaults = Object.fromEntries(
+    Object.entries(options.ratings).map(([axis, value]) =>
+      value === null
+        ? [axis, { status: 'UNMEASURED', gap: 'fixture gap' }]
+        : [
+            axis,
+            {
+              status: 'ESTIMATED',
+              confidence: 'low',
+              rationale: 'fixture',
+              evidence: ['fixture'],
+              limitations: ['fixture'],
+            },
+          ],
+    ),
+  ) as RatingEvidenceSeed;
   return resolveRatingRecords({
     id: 'fixture-build',
-    legacyRatings: options.ratings,
     ...options,
+    evidence: { ...defaults, ...(options.evidence ?? {}) },
   });
 }
 
@@ -112,78 +125,15 @@ describe('build medal', () => {
 describe('rating records', () => {
   const base: RatingValues = { tankiness: 7, singleTarget: 8, clear: 6, cost: 8, leveling: null };
 
-  it('carries a legacy number as UNMEASURED without inventing support', () => {
-    const { records, errors } = resolve({ ratings: base, build: BUILD });
-    expect(errors).toEqual([]);
-    for (const axis of ['tankiness', 'singleTarget', 'clear', 'cost'] as const) {
-      const record = records[axis];
-      expect(record.value, axis).toBe(base[axis]);
-      expect(record.status, axis).toBe('UNMEASURED');
-      expect(record.legacy, axis).toBe(true);
-      expect(record.provisional, axis).toBe(true);
-      expect(record.rationale, axis).toBeNull();
-      expect(record.confidence, axis).toBeNull();
-      expect(record.evidence, axis).toEqual([]);
-      expect(record.signOff, axis).toBe('missing');
-    }
-    expect(records.leveling.value).toBeNull();
-    expect(records.leveling.status).toBe('UNMEASURED');
-    expect(records.leveling.legacy).toBe(false);
-    expect(records.leveling.gap).toContain('not been assessed');
-  });
-
-  it('only lets the exact pre-migration value inherit legacy status', () => {
-    const legacy = resolve({ ratings: base, legacyRatings: base, build: BUILD });
-    expect(legacy.errors).toEqual([]);
-    expect(legacy.records.clear.legacy).toBe(true);
-
-    const raised = resolve({
-      ratings: { ...base, clear: 9 },
-      legacyRatings: base,
-      build: BUILD,
-    });
-    expect(raised.errors.join('\n')).toContain('is not fixture-build\'s pre-migration value');
-    expect(raised.records.clear.legacy).toBe(false);
-
-    const newBuild = resolve({
-      ratings: base,
-      legacyRatings: undefined,
-      build: BUILD,
-    });
-    expect(newBuild.errors).toContain(
-      'ratings.clear: 6 has no ratingEvidence record and is not fixture-build\'s pre-migration value; author a record or restore the baseline value',
-    );
-  });
-
-  it('keeps an explicit UNMEASURED record on a known legacy value provisional', () => {
-    const { records, errors } = resolve({
-      ratings: base,
-      legacyRatings: base,
-      evidence: {
-        clear: {
-          status: 'UNMEASURED',
-          gap: 'No combined totem boss measurement exists; keep the published value as a gap.',
-        },
-      },
-      build: BUILD,
-    });
-    expect(errors).toEqual([]);
-    expect(records.clear.legacy).toBe(true);
-    expect(records.clear.status).toBe('UNMEASURED');
-    expect(records.clear.gap).toContain('No combined totem');
-    expect(records.clear.signed).toBeNull();
-  });
-
   it('rejects an UNMEASURED record that invents or changes a score', () => {
     const { errors } = resolve({
       ratings: { ...base, clear: 9 },
-      legacyRatings: base,
       evidence: {
         clear: { status: 'UNMEASURED', gap: 'A gap must not carry a new score.' },
       },
       build: BUILD,
     });
-    expect(errors.join('\n')).toContain('an UNMEASURED axis may keep only its pre-migration value');
+    expect(errors.join('\n')).toContain('an UNMEASURED axis cannot carry a score');
   });
 
   it('never publishes a signed UNMEASURED record', () => {
@@ -195,7 +145,6 @@ describe('rating records', () => {
     });
     const { records, errors } = resolve({
       ratings: base,
-      legacyRatings: base,
       evidence: { clear: signedUnmeasured },
       build: BUILD,
     });
@@ -487,10 +436,10 @@ describe('rating records', () => {
     expect(summary.clear).toEqual({
       axis: 'clear',
       value: 6,
-      status: 'UNMEASURED',
-      confidence: null,
+      status: 'ESTIMATED',
+      confidence: 'low',
       provisional: true,
-      legacy: true,
+      legacy: false,
       signOff: 'missing',
     });
     expect('rationale' in summary.clear).toBe(false);
@@ -498,8 +447,8 @@ describe('rating records', () => {
   });
 
   it('only presents a signed reviewed single target as a Boss killer', () => {
-    const legacy = resolve({ ratings: base, build: BUILD }).records.singleTarget;
-    expect(supportsBossKiller(legacy)).toBe(false);
+    const unmeasured = resolve({ ratings: base, build: BUILD }).records.singleTarget;
+    expect(supportsBossKiller(unmeasured)).toBe(false);
 
     const signedHigh = resolve({
       ratings: { ...base, singleTarget: 9 },

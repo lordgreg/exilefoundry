@@ -24,7 +24,7 @@ import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const seedsDir = resolve(root, 'src/builds');
+const seedsDir = resolve(root, 'src/builds-poe1');
 
 const PHASES = ['leveling', 'endgame'] as const;
 
@@ -904,7 +904,7 @@ describe('labs and ascendancy points', () => {
       },
   );
   const checkpointConfig = parse(
-    readFileSync(resolve(root, 'src/builds/config/checkpoints.yaml'), 'utf8'),
+    readFileSync(resolve(root, 'src/builds-poe1/config/checkpoints.yaml'), 'utf8'),
   ) as { checkpoints: Record<string, { labs: number }> };
 
   it('gives every ascendancy node one lab and never assumes points early', () => {
@@ -1009,7 +1009,7 @@ describe('guide prose', () => {
   it('keeps raw prose free of numbers outside the closed token set', () => {
     for (const entry of BUILDS) {
       const seed = parse(
-        readFileSync(resolve(root, `src/builds/${entry.id}.yaml`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.yaml`), 'utf8'),
       ) as { guide: Record<string, { text: string }> };
       for (const [id, section] of Object.entries(seed.guide)) {
         expect(validateProseDigits(section.text), `${entry.id}/${id}`).toEqual([]);

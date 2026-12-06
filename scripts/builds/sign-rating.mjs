@@ -84,8 +84,6 @@ const source = readFileSync(seedPath, 'utf8');
 // the seed's comments and formatting survive.
 const { parse } = await import('yaml');
 const seed = parse(source);
-const ratingLegacy =
-  parse(readFileSync(resolve(seedsDir, 'config/rating-legacy.yaml'), 'utf8')).builds ?? {};
 
 // Sign only against the build the compiler currently describes. A seed edit
 // that moves mechanics, or a patch-fact refresh, makes the committed measurements
@@ -161,7 +159,6 @@ const { errors } = resolveRatingRecords({
   id: build,
   ratings,
   evidence: { ...(seed.ratingEvidence ?? {}), [axis]: candidate },
-  legacyRatings: ratingLegacy[build],
   build: compiled,
 });
 const claimErrors = errors.filter((error) => error.startsWith(`ratings.${axis}: `));

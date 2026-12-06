@@ -10253,7 +10253,7 @@
       "rationale": "A 7.2k-life, 1.8k-ES pool is solid, but the raging spirits are the screen and they expire, which leaves the player exposed between casts. Five reflects a functional pool whose main layer is temporary.",
       "evidence": [
         "src/generated/builds/summon-raging-spirit-necromancer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.2k life, 1.8k ES.",
-        "src/builds/summon-raging-spirit-necromancer.yaml cons: \"Spirits expire\" and \"Fragile without minions\" are weight-3 costs."
+        "src/builds-poe1/summon-raging-spirit-necromancer.yaml cons: \"Spirits expire\" and \"Fragile without minions\" are weight-3 costs."
       ],
       "limitations": [
         "Spirit uptime is the defensive layer, so a gap in recasting is a gap in defence.",
@@ -10270,7 +10270,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "12fa1990ff28b7a4",
+      "claimHash": "2418b9806555fcf3",
       "factsHash": "f2a93efb3d56f248"
     },
     "singleTarget": {
@@ -10281,7 +10281,7 @@
       "rationale": "Ten spirits with high uptime and a strong boss setup are the build's real strength, and the number holds while they are active. Eight, with expiry named as the condition.",
       "evidence": [
         "src/generated/builds/summon-raging-spirit-necromancer.json gates.endgame-pinnacle.metrics: 164k damage with ten modelled spirits.",
-        "src/builds/summon-raging-spirit-necromancer.yaml pros/cons: \"Strong boss setup\" is credited and \"Spirits expire\" is the cost."
+        "src/builds-poe1/summon-raging-spirit-necromancer.yaml pros/cons: \"Strong boss setup\" is credited and \"Spirits expire\" is the cost."
       ],
       "limitations": [
         "Spirit expiry and recast cadence against a boss are not measured.",
@@ -10296,7 +10296,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ac6e9dae175bd616",
+      "claimHash": "35f3007fa9889647",
       "factsHash": "ad53527849130ad2"
     },
     "clear": {
@@ -10306,7 +10306,7 @@
       "confidence": "low",
       "rationale": "Spirits seek enemies on their own, which keeps aiming low, but the seed names slow clear as a weight-2 con. Six reflects the seeking behaviour against that pace cost.",
       "evidence": [
-        "src/builds/summon-raging-spirit-necromancer.yaml pros/cons: \"Spirits seek enemies\" is credited and \"Slow clear\" is authored.",
+        "src/builds-poe1/summon-raging-spirit-necromancer.yaml pros/cons: \"Spirits seek enemies\" is credited and \"Slow clear\" is authored.",
         "src/generated/builds/summon-raging-spirit-necromancer.json gates.maps-red.metrics: 128k damage at red maps."
       ],
       "limitations": [
@@ -10322,7 +10322,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ce929000e22c6a10",
+      "claimHash": "294cb2f077736643",
       "factsHash": "d7aa0ff61c0b5202"
     },
     "cost": {
@@ -10333,7 +10333,7 @@
       "rationale": "No unique is required, but the build uses many gem slots and levels. Eight is an estimate; a 9 would need dated prices and a mandatory-versus-luxury split. The rating addresses the advertised pinnacle budget.",
       "evidence": [
         "src/generated/builds/summon-raging-spirit-necromancer.json uniques: no core unique is listed.",
-        "src/builds/summon-raging-spirit-necromancer.yaml cons: \"Many gem slots\" is authored."
+        "src/builds-poe1/summon-raging-spirit-necromancer.yaml cons: \"Many gem slots\" is authored."
       ],
       "limitations": [
         "No dated gear or gem prices exist in the repository."
@@ -10345,7 +10345,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b549e634db5696d1",
+      "claimHash": "51c11dd7bbf7ba4e",
       "factsHash": null
     },
     "leveling": {
@@ -10356,7 +10356,7 @@
       "rationale": "Summon Raging Spirit is available at 12 and the route never swaps, with mana strongly positive. Seven reflects one skill and a clean campaign, reduced by the seed's own clunky-early-leveling con.",
       "evidence": [
         "src/generated/builds/summon-raging-spirit-necromancer.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
-        "src/builds/summon-raging-spirit-necromancer.yaml steps and cons: one skill and the clunky early leveling note."
+        "src/builds-poe1/summon-raging-spirit-necromancer.yaml steps and cons: one skill and the clunky early leveling note."
       ],
       "limitations": [
         "No campaign playtest exists; the estimate is static route evidence."
@@ -10372,7 +10372,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c9d0e25bfc9afb47",
+      "claimHash": "746962cdcde060f6",
       "factsHash": "bd7d3997ce1a2fa8"
     }
   },

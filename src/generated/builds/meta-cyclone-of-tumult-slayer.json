@@ -10653,7 +10653,7 @@
       "rationale": "A block and armour shell on 5.5k life is a workable defensive plan, but block needs gear and chaos is 60% without the flask. Seven estimates a layered shell with two named gear dependencies.",
       "evidence": [
         "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life, 8.8k physical max hit, chaos 75% with flasks and 60% without.",
-        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Block needs gear\" is authored."
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.yaml cons: \"Block needs gear\" is authored."
       ],
       "limitations": [
         "Chaos resistance is flask-supplied at pinnacle.",
@@ -10670,7 +10670,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "89755c5cb6d68bf5",
+      "claimHash": "acff09c7b5bf73a4",
       "factsHash": "411dd3d6722f6382"
     },
     "singleTarget": {
@@ -10681,8 +10681,8 @@
       "rationale": "The corrected reservation leaves 162 unreserved mana at pinnacle with a 0-cost Lifetap link, and the trade body and helmet now carry the intelligence suffixes that make Purity of Elements, Herald of Purity, Assassin's Mark, Automation, Cooldown Recovery and Vulnerability legal at 124 intelligence. Frostblink is capped at level 15. Eight prices the intended package without the old debt.",
       "evidence": [
         "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics: 660,917 damage and 162 unreserved mana against a 0 cost after the legal mana/attribute correction.",
-        "src/builds/gear/profiles.yaml: two trade intelligence suffixes take intelligence from 44 to 124, above Purity of Elements (100), Assassin's Mark (100), Automation (100), Cooldown Recovery (93), Herald of Purity (70) and Vulnerability (70).",
-        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Melee uptime\" is a weight-3 authored cost."
+        "src/builds-poe1/gear/profiles.yaml: two trade intelligence suffixes take intelligence from 44 to 124, above Purity of Elements (100), Assassin's Mark (100), Automation (100), Cooldown Recovery (93), Herald of Purity (70) and Vulnerability (70).",
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.yaml cons: \"Melee uptime\" is a weight-3 authored cost."
       ],
       "limitations": [
         "No sustained-uptime measurement exists; the figure is a snapshot.",
@@ -10697,7 +10697,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8a52f91687793c93",
+      "claimHash": "fda027c17c778463",
       "factsHash": "598b95458f47bf86"
     },
     "clear": {
@@ -10707,8 +10707,8 @@
       "confidence": "low",
       "rationale": "Fast staff Cyclone with area damage is strong pack coverage, and the player keeps moving while it lands. Eight credits that coverage; the expensive staff and crit requirement is a cost constraint, not a clear-speed one.",
       "evidence": [
-        "src/builds/meta-cyclone-of-tumult-slayer.json gates.maps-red.metrics: 497k damage at red maps after the correction.",
-        "src/builds/meta-cyclone-of-tumult-slayer.yaml pros: \"Fast staff clear\" and the block/armour shell are credited."
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.json gates.maps-red.metrics: 497k damage at red maps after the correction.",
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.yaml pros: \"Fast staff clear\" and the block/armour shell are credited."
       ],
       "limitations": [
         "No pack-density observation exists.",
@@ -10723,7 +10723,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "500ddd00d70a875c",
+      "claimHash": "94c2f98a9660b75f",
       "factsHash": "82ccb3b48c0135bf"
     },
     "cost": {
@@ -10734,7 +10734,7 @@
       "rationale": "The Stampede is a core unique and Mageblood or Headhunter are optional luxuries; the staff and crit gear are expensive by the build's own account. Four estimates an expensive advertised endgame with no dated prices. The rating addresses the advertised trade-budget pinnacle stage.",
       "evidence": [
         "src/generated/builds/meta-cyclone-of-tumult-slayer.json uniques: The Stampede is core; Mageblood and Headhunter are optional.",
-        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Staff and crit are expensive\" is weight 3."
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.yaml cons: \"Staff and crit are expensive\" is weight 3."
       ],
       "limitations": [
         "No dated gear prices exist, so the cost is directional."
@@ -10746,7 +10746,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "e3c87901639ccdaf",
+      "claimHash": "727529fb936a0097",
       "factsHash": null
     },
     "leveling": {
@@ -10757,7 +10757,7 @@
       "rationale": "Ground Slam into Cyclone at 28 and Cyclone of Tumult at 90 is a coherent route. The integrated mana/attribute correction leaves positive manaUnreserved at 38-68, so sustain is no longer the measured limiter; six reflects the three-stage transition and the absence of a campaign playtest.",
       "evidence": [
         "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.leveling-38-68: manaUnreserved is 69 with a 0 mana cost after the legal attribute correction.",
-        "src/builds/meta-cyclone-of-tumult-slayer.yaml steps: the three-stage skill route."
+        "src/builds-poe1/meta-cyclone-of-tumult-slayer.yaml steps: the three-stage skill route."
       ],
       "limitations": [
         "The positive pool removes the old sustain finding, but the late Cyclone of Tumult swap is still unplayed in a campaign setting.",
@@ -10774,7 +10774,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9d08a92062265c69",
+      "claimHash": "ed9cfedee9c8866e",
       "factsHash": "39de9554693504d7"
     }
   },

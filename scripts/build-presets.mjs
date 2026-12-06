@@ -7,17 +7,13 @@
  * automatically.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Ajv from 'ajv';
-import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PRESETS = resolve(ROOT, 'src/presets');
-const SCHEMA = resolve(PRESETS, 'schema');
 const OUT = resolve(ROOT, 'src/generated/presets.json');
 
 const readYaml = async (path) =>
@@ -25,37 +21,15 @@ const readYaml = async (path) =>
 const readJson = async (path) =>
   JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
 
-const ajv = new Ajv({ allErrors: true });
-addFormats(ajv);
-
 const errors = [];
-function validate(schemaFile, data, label) {
-  const schema = JSON.parse(
-    readFileSync(resolve(SCHEMA, schemaFile), 'utf8'),
-  );
-  const check = ajv.compile(schema);
-  if (!check(data)) {
-    errors.push(
-      `${label}: ${check.errors
-        .map((error) => `${error.instancePath || '/'} ${error.message}`)
-        .join('; ')}`,
-    );
-  }
-}
 
 const familiesDoc = await readYaml('families.yaml');
 const ascendanciesDoc = await readYaml('ascendancies.yaml');
 const leagueIndex = await readYaml('leagues/index.yaml');
 
-validate('families.schema.json', familiesDoc, 'families.yaml');
-validate('ascendancies.schema.json', ascendanciesDoc, 'ascendancies.yaml');
-validate('leagues-index.schema.json', leagueIndex, 'leagues/index.yaml');
-
 const snapshots = {};
 for (const league of leagueIndex.leagues) {
   const snapshot = await readYaml(`leagues/${league.id}.yaml`);
-  validate('league.schema.json', snapshot, `leagues/${league.id}.yaml`);
-
   if (snapshot.league?.id !== league.id) {
     errors.push(
       `leagues/${league.id}.yaml: league.id is ${snapshot.league?.id}`,

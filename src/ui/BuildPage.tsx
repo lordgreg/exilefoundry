@@ -44,8 +44,6 @@ import { PageHeading } from './PageHeading.tsx';
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
 }
-import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
-import { pageGame } from './siteHeaderNavigation.ts';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -162,7 +160,7 @@ const SECTION_IDS = [
   'changelog',
 ] as const;
 
-function Poe1BuildPage() {
+export default function Poe1BuildPage() {
   const treeArt = useOfficialTreeArtwork('poe1-passive');
   const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
   const [id, setId] = useState(currentId);
@@ -927,10 +925,4 @@ function Poe1BuildPage() {
       <SiteFooter />
     </div>
   );
-}
-
-export default function BuildPage() {
-  return pageGame(window.location.search) === 'poe2'
-    ? <Poe2GuidesPage />
-    : <Poe1BuildPage />;
 }

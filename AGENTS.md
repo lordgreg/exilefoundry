@@ -111,7 +111,6 @@ Specialist checks are reusable workflows invoked on matching path changes:
 | Workflow | Scope |
 |---|---|
 | `validate-builds.yml` | PoE 1 build compilation and verification chain |
-| `validate-poe2-builds.yml` | PoE 2 build compilation and verification chain |
 | `validate-skill.yml` | Skill and guide authoring changes |
 | `validate-assets.yml` | Asset registry, licensing and provenance changes |
 
@@ -288,29 +287,18 @@ Build pipeline (measurement needs a pinned PoB checkout at `.cache/pob/src`
 and LuaJIT + `lua-utf8`; `npm test` compiles builds but does not run PoB):
 
 ```bash
-npm run builds:build      # validate src/builds/*.yaml -> src/generated/builds/
+npm run builds:build      # validate src/builds-poe1/*.yaml -> src/generated/builds/
 npm run builds:patch-facts # content hashes of the pinned tree and gem data
 npm run builds:sign -- --build <id> --section summary --by "name"
 npm run builds:verify     # measure exact checkpoints and validate technical correctness
 npm run builds:verify:pool  # same, one seed per child process (BUILD_WORKERS or --workers=N)
 npm run builds:publish-pobs # release only: create pobb.in pastes and link map
 npm run builds:check      # every published code loads in PoB with the same counts
-npm run builds:check:poe2 # read-only PoB2 code/report consistency check
 npm run builds:check:pool # same, one build per child process
-npm run builds:build:poe2       # compile PoE 2 seeds against its own patch facts
-npm run builds:verify:poe2      # verify PoE 2 checkpoints with pinned PoB2
-npm run builds:patch-facts:poe2 # refresh pinned PoE 2 tree/gem hashes
 ```
 
-The PoE 2 `check` operation compares code round-trips with authored checkpoint
-allocations, weapon sets, metrics and measurement evidence. The report's top-level
-`inputSha256` binds the exact verification-input JSON bytes; checkpoint
-`inputSha256` values continue to identify the PoB input XML. It does not
-promote artifacts, sign, publish or verify gameplay.
-
-The shared `builds:*` lifecycle dispatcher defaults to PoE 1 and accepts
-`--game=poe2` for operations implemented by the PoE 2 pipeline. Unsupported
-PoE 2 operations fail explicitly instead of running the PoE 1 command.
+The shared `builds:*` lifecycle dispatcher is PoE 1 only. PoE 2 build
+verification is paused until a real guide and measurement pipeline return.
 
 Each oracle call costs ~1.9 s cold, of which ~1.6 s is PoB booting, so the
 oracle stays warm: `runOracle` keeps one LuaJIT process per Node process
@@ -372,11 +360,9 @@ scripts/       YAML compiler and data extractors
 - **Guide steps are authored, never generated from their trigger** (D32). A step
   id is stable; moving a trigger must not rename a URL, a PoB set or a
   calibration key. There are no step-id aliases or URL fallbacks.
-- **A gem the character cannot equip fails the build.** The oracle reports every
-  enabled gem's Str/Dex/Int requirement and the character's attributes;
-  `builds:verify` fails a checkpoint when one is unmet. Known shortfalls live in
-  `src/builds/config/gem-attribute-exceptions.yaml`, which can only shrink: a
-  listed gem that is no longer short fails the run.
+- **Gem attribute shortfalls are reported, not enforced.** The oracle reports
+  every enabled gem's Str/Dex/Int requirement and the character's attributes;
+  `builds:verify` records the shortfalls in the measurement report.
 - "My rules" are keyed by selection; presets always regenerate from the latest
   preset version.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`,
@@ -455,8 +441,7 @@ Related workflows:
 
 - `ci.yml` — the single required workflow on every PR (`Core validation` core
   job, `Required validation` required check).
-- `validate-builds.yml`, `validate-poe2-builds.yml`, `validate-skill.yml`,
-  `validate-assets.yml` — specialist reusable checks.
+- `validate-builds.yml`, `validate-skill.yml`, `validate-assets.yml` — specialist reusable checks.
 - `refresh-assets.yml` — 02:17 UTC, `automation/refresh-assets`.
 - `refresh-economy.yml` — 04:23 UTC, `automation/refresh-economy` (refreshes
   both games' tiers independently and regenerates the golden filters when tiers
@@ -471,13 +456,15 @@ Related workflows:
 | Task | Start here |
 |---|---|
 | Change a preset / family / ascendancy | `src/presets/*.yaml` |
-| Budget gear / archetype gear profiles | `src/builds/gear/` (`budgets.yaml`, `profiles.yaml`, `affixes.yaml`, `eldritch.yaml`) |
-| Measurement checkpoints and leveling budgets | `src/builds/config/checkpoints.yaml` |
-| Where a leveling gem comes from (quest, vendor, Siosa, Divine Font) | `src/builds/config/gem-sources.yaml` |
+| Budget gear / archetype gear profiles | `src/builds-poe1/gear/` (`budgets.yaml`, `profiles.yaml`, `affixes.yaml`, `eldritch.yaml`) |
+| Measurement checkpoints and leveling budgets | `src/builds-poe1/config/checkpoints.yaml` |
+| Where a leveling gem comes from (quest, vendor, Siosa, Divine Font) | `src/builds-poe1/config/gem-sources.yaml` |
 | Guide steps: roots, sub-steps, triggers | `src/core/builds/steps.ts`, `docs/STEPS.md` |
 | Which direction a step spends points in | `src/core/builds/tree-route.ts` |
 | Review a build: document review, owner questions, audit, proof, better version | `docs/BUILD-REVIEW.md` |
-| Pantheon and bandit data | `src/builds/config/pantheon.yaml` |
+| Pantheon and bandit data | `src/builds-poe1/config/pantheon.yaml` |
+| PoE 2 placeholder guide and config | `src/builds-poe2/` |
+| YAML and authored-data schema validation | `scripts/yaml-validator.mjs` |
 | Build header art and one-click PoB assets | `public/builds/` |
 | Change filter output | `src/core/filter/` (esp. `generate.ts`, `emit.ts`) |
 | Custom rules, templates, share codes | `src/core/rules/` |

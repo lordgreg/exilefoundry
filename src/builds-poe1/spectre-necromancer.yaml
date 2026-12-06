@@ -1,0 +1,477 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion-spectre
+stepPlan: spectre
+id: spectre-necromancer
+name: Spectre Necromancer
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Raise Spectre
+flagship: false
+dad: true
+spectres:
+  - Metadata/Monsters/TemplarSlaveDriver/TemplarSlaveDriver
+minionCount: 4
+summary: >-
+  Necromancer with a specific spectre: four Slave Drivers from the Templar
+  Courts. The spectres do the damage, the gear is the same caster shell as the
+  skeleton build, and no unique is required. A deliberately low-APM Dad build.
+
+pros:
+  - { weight: 3, text: "Low APM and forgiving" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 3, text: "Shared caster gear" }
+  - { weight: 2, text: "Known spectre package" }
+  - { weight: 1, text: "Portable setup" }
+
+cons:
+  - { weight: 3, text: "Must acquire spectres" }
+  - { weight: 3, text: "Fragile without minions" }
+  - { weight: 2, text: "Slow clear" }
+  - { weight: 2, text: "Spectre AI" }
+  - { weight: 1, text: "Many gem slots" }
+
+ratings:
+  tankiness: 6
+  singleTarget: 6
+  clear: 5
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      A 7.7k-life, 1.8k-ES pool with capped chaos that survives without flasks is
+      a real shell, but it depends on the minions staying alive to screen
+      damage. Six reflects a good pool with that condition.
+    evidence:
+      - >-
+        src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 7.7k life, 1.8k ES, chaos capped.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
+        chaos floor still passes with flasks off.
+    limitations:
+      - >-
+        The shell assumes the minions are alive; losing them exposes the player.
+      - >-
+        The minion screen is not modelled as damage avoidance.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Spectre damage depends on which spectres were acquired and on their AI
+      uptime, and the gate does not evidence the top-end spectre package. Six
+      estimates the known package rather than the best possible one.
+    evidence:
+      - >-
+        src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics:
+        13k measured damage on the modelled package.
+      - >-
+        src/builds-poe1/spectre-necromancer.yaml cons: "Must acquire spectres" and
+        "Spectre AI" are authored.
+    limitations:
+      - >-
+        The spectre package is acquisition-dependent; a better or worse package
+        moves the number.
+      - >-
+        No sustained boss observation exists.
+    facts: [gates.endgame-pinnacle.metrics.dps]
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The build is low-APM but slow: minion AI decides acquisition and the seed
+      names slow clear as a con. Five reflects that trade rather than crediting
+      minions with clear speed by default.
+    evidence:
+      - >-
+        src/builds-poe1/spectre-necromancer.yaml cons: "Slow clear" and "Spectre AI"
+        are weight-2 authored costs.
+      - >-
+        src/generated/builds/spectre-necromancer.json gates.maps-red.metrics: 9k
+        damage at red maps on the modelled package.
+    limitations:
+      - >-
+        Minion acquisition and travel are not measured at pack density.
+      - >-
+        No gameplay observation exists.
+    facts: [gates.maps-red.metrics.dps]
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required and the gear is shared caster gear, but the build
+      uses many gem slots. Eight is an estimate; a 9 would need dated prices and
+      a mandatory-versus-luxury split. The rating addresses the advertised
+      pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/spectre-necromancer.json uniques: no core unique is
+        listed.
+      - >-
+        src/builds-poe1/spectre-necromancer.yaml pros/cons: shared caster gear is
+        credited and many gem slots are the cost.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Skeletons carry the start and Spectres arrive at 12, with mana strongly
+      positive. Six reflects a clean hand-off where acquiring the spectres is
+      the one route step.
+    evidence:
+      - >-
+        src/generated/builds/spectre-necromancer.json gates.leveling-*:
+        manaUnreserved is far above cost at every checkpoint.
+      - >-
+        src/builds-poe1/spectre-necromancer.yaml steps: the Skeleton-to-Spectre
+        hand-off.
+    limitations:
+      - >-
+        Spectre acquisition depends on the campaign zones the player visits.
+      - >-
+        No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
+
+gearProfile: caster
+
+tree:
+  targets:
+    - minions deal increased damage
+    - minions have increased attack speed
+    - minions have increased maximum life
+    - increased maximum life
+    - increased skill effect duration
+
+# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Summon Skeletons
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons
+              - Minion Damage
+              - Added Fire Damage
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+          - slot: Helmet
+            gems:
+              - Clarity
+          - slot: Boots
+            gems:
+              - Raise Zombie
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Skeletons are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+      - id: leveling-12-28
+        level: 28
+        main: Raise Spectre
+        trigger: { from: 12, skill: Raise Spectre }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Speed
+              - Minion Life
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+      - id: leveling-28-38
+        level: 38
+        main: Raise Spectre
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          The four-link is unchanged at 38. Generosity, Desecrate and Cast when Damage Taken with
+          Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Life
+              - Minion Speed
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+      - id: leveling-38-68
+        level: 68
+        main: Raise Spectre
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Life
+              - Minion Speed
+              - Feeding Frenzy
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Raise Spectre
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Life
+              - Minion Speed
+              - Feeding Frenzy
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+      - id: maps-red
+        level: 90
+        main: Raise Spectre
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Life
+              - Minion Speed
+              - Feeding Frenzy
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Raise Spectre
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Raise Spectre
+              - Minion Damage
+              - Minion Life
+              - Minion Speed
+              - Feeding Frenzy
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+
+ascendancyOrder:
+  - { node: mindless-aggression, lab: 1 }
+  - { node: commander-of-darkness, lab: 2 }
+  - { node: bone-barrier, lab: 3 }
+  - { node: mistress-of-sacrifice, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a caster in a bad position.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Spectre Necromancer is a low-APM minion build that measures
+      {{gates.maps-red.metrics.dps|dps}} at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle with four Slave Driver
+      spectres. No unique is required.
+    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+  leveling:
+    text: >-
+      Level with skeletons until Raise Spectre unlocks, then bring the Slave
+      Drivers with you. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}.
+    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+  maps:
+    text: >-
+      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
+      {{gates.maps-red.metrics.ehp|int}} effective life and
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the spectres
+      between you and the pack, cap the elemental resistances, and let the
+      filter hide the rest.
+    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+  bossing:
+    text: >-
+      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
+      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh the
+      spectres before the burst and keep Flesh Offering up.
+    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."

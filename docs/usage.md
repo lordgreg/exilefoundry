@@ -1,0 +1,72 @@
+# Usage
+
+ExileFoundry is a multi-page static application. The landing page asks which game you are playing; the catalogue for Path of Exile 1 or Path of Exile 2 opens at `builds.html?game=poe1` or `builds.html?game=poe2`, and the filter builder, loot simulator, behaviour audit, and changelog are one navigation click away in the shared site header.
+
+## Build catalogue and guides
+
+The catalogue lists builds compiled from [`src/generated/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, measured HC-ready status, and a defining trait — alongside the editorial medal.
+
+Opening a build guide presents:
+
+- **Header art** — a generated 16:9 image for each build.
+- **Steps and measurements** — three roots (**Leveling / Campaign**, **Maps**, and **Endgame**) with ordered playable sub-steps, complete passive trees, transition notes, and measured snapshots where available. Editorial steps without direct measurements display the nearest preceding measured step with a clear label.
+- **Passive tree and jewels** — one endgame tree pruned into each leveling step, with required jewels pinned to their sockets (selecting a jewel zooms to and pulses its socket).
+- **Inventory sheet and Eldritch implicits** — gear rendered in game slot positions (weapons, armour, rings, belt, boots, and five flasks) with inline mods, faint slot glyphs behind empty space, and measured Eldritch Ember and Ichor implicits on endgame armour.
+- **Gems, ascendancy, pantheon, and bandits** — gem tooltips explaining what each gem does and whether 20% quality is worthwhile, the full ascendancy graph with lab timing and effect lines, a pantheon wheel, a separate bandit section, and weighted pros and cons.
+- **One-click PoB and filter links** — a one-click build link through `pobb.in` for the selected step, carrying that step's gear, gems and passive tree; a copy button for desktop Path of Building; and a **Filter** section that opens the filter builder pre-configured for that build and phase. The published per-build paste remains the canonical red-map code.
+- **Prose sign-off** — each guide section publishes its sign-off state (`signed`, `auto-breadth`, `auto-retry`, or `stale`).
+
+## Filter builder
+
+The filter builder (`filter.html`) generates `.filter` files client-side with no account required.
+
+### Modes, phases, and strictness
+
+You can build a filter in four independent modes:
+
+| Mode | How it works | Strictness options |
+|---|---|---|
+| **By family** | Choose a skill archetype family (such as minion, bow, melee, Arc, totem, spectre, chaos DoT, Righteous Fire, golem, or Flicker Strike) | Soft, Strict, Uber |
+| **By ascendancy** | Choose a Path of Exile ascendancy class | Soft, Strict, Uber |
+| **By meta build** | Choose from per-league meta snapshots, with skills grouped by family or seed weight | Soft, Strict, Uber |
+| **From scratch** | Start from a blank hidden-all or shown-all base without a preset | Not shown (custom rules only) |
+
+Presets support **Leveling** and **Endgame** phases and **Soft**, **Strict**, and **Uber** strictness tiers.
+
+### What the generated filter includes
+
+- **Build-specific base exclusions** — irrelevant bases are hidden for your archetype (for example, Necromancer hides Cloth Belt and shows Leather Belt; Caster hides Iron Ring).
+- **Always-shown essentials** — quest items, Labyrinth treasure keys, and veiled items are always shown.
+- **Jewels and maps** — rare jewel bases at every strictness sized by item level, cluster jewels at every rarity, one abyss jewel per family, unique maps above the tier cutoff, and Tier 16 / Nightmare maps with a large label, red star, and red beam on rare drops.
+- **Economy-aware tiers** — currency, divination card, and unique tiers refreshed daily at build time from poe.ninja data. Mirror of Kalandra and Divine Orb receive dedicated high-contrast labels while the rest of tier 1 stays calmer; Eldritch Embers and Ichors always show with orange and cyan minimap diamonds.
+
+### Themes
+
+Eight themes are available. **Rarity** is the base theme, and the other seven recolour it: High contrast, Muted, Catppuccin, Dracula, Nord, Solarized Dark, and Tokyo Night.
+
+## Custom rules, saved builds, and share codes
+
+- **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them.
+- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds.
+- **Share codes** — copy or import **full-build** or **rules-only** share codes, or share the URL directly (wizard state is stored in the URL hash).
+
+## Download, copy, and folder writing
+
+You can download the `.filter` file, copy its text, or write it directly to your Path of Exile filter folder using the File System Access API.
+
+- **Stable filenames and headers** — filenames are optional and derived from your selection when blank, accompanied by a version and preset hash in the file header.
+- **Safe rewrites and backups** — connected filters are rewritten automatically only when a stored snapshot confirms the file belongs to the same build and has not been edited externally; otherwise the panel prompts you to check and save, creating `.bak` backups.
+- **OS-aware hints and read/write check** — the panel displays OS-aware path hints and verifies read/write access.
+
+### Browser support for folder writing
+
+| Browser | Folder writing support | Notes |
+|---|---|---|
+| Chrome, Chromium, Edge | Supported | Direct folder picker and snapshot-checked rewrites |
+| Brave | Disabled by default | Open `brave://flags/#file-system-access-api`, set **File System Access API** to **Enabled**, relaunch Brave, and reload |
+| Firefox, Safari | Download only | No File System Access API folder picker; use download or copy |
+
+## Loot simulator and behaviour audit
+
+- **Live loot preview and simulator (`demo.html`)** — the builder shows a live loot preview that restyles as you change theme, phase, or strictness. Selecting it opens the full randomized loot simulator with `Ctrl+V` item capture from the game clipboard, hover tooltips, and click alerts, always running against the exact filter being edited.
+- **Behaviour audit (`tests.html`)** — runs a labelled drop catalogue through the real rule matcher for every build and publishes the recorded outcomes transparently on the site.

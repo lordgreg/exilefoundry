@@ -79,7 +79,7 @@ Rarity: Currency
 Divine Orb`,
     source: 'pinned-registry-base',
     evidence:
-      'docs/poe2/registry-review.json clientLoad-accepted base; src/generated/poe2/economy.json; Stackable Currency layout from the owner capture.',
+      'src/core/data/poe2-registry-review.json clientLoad-accepted base; src/generated/poe2/economy.json; Stackable Currency layout from the owner capture.',
   },
   {
     text: `Item Class: Stackable Currency
@@ -87,7 +87,7 @@ Rarity: Currency
 Exalted Orb`,
     source: 'pinned-registry-base',
     evidence:
-      'docs/poe2/registry-review.json clientLoad-accepted base; src/generated/poe2/economy.json; Stackable Currency layout from the owner capture.',
+      'src/core/data/poe2-registry-review.json clientLoad-accepted base; src/generated/poe2/economy.json; Stackable Currency layout from the owner capture.',
   },
   {
     text: `Item Class: Body Armours
@@ -98,7 +98,7 @@ Hexer's Robe
 Item Level: 42`,
     source: 'pinned-build-equipment',
     evidence:
-      "Spark draft bodyArmour entry, campaign item level 42: src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json. Rare Body Armours layout from the owner capture.",
+      "Rare Body Armours layout from the owner capture; no current build seed is bound.",
   },
   {
     text: `Item Class: Body Armours
@@ -109,7 +109,7 @@ Silk Robe
 Item Level: 79`,
     source: 'pinned-build-equipment',
     evidence:
-      "Spark draft bodyArmour entry, endgame item level 79: src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json. Rare Body Armours layout from the owner capture.",
+      "Rare Body Armours layout from the owner capture; no current build seed is bound.",
   },
   {
     text: `Item Class: Waystones
@@ -117,7 +117,7 @@ Rarity: Normal
 Waystone (Tier 15)`,
     source: 'pinned-waystone-tier',
     evidence:
-      'docs/poe2/clipboard.md records pinned Waystone tiers 1, 13 and 15; Normal Waystone layout from the owner capture.',
+      'The owner capture records pinned Waystone tiers 1, 13 and 15; Normal Waystone layout from the owner capture.',
   },
 ] as const satisfies readonly Poe2SimulatorSampleFixture[];
 

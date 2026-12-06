@@ -1,4 +1,4 @@
-import metadata from '../../poe2/builds/config/gem-colours.json';
+import metadata from '../../builds-poe2/config/gem-colours.json';
 
 export type GemColour = 'red' | 'green' | 'blue' | 'white';
 

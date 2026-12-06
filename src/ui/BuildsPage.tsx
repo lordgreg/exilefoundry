@@ -27,8 +27,6 @@ import {
   type CatalogueSort,
   type CatalogueState,
 } from './buildsCatalogue.ts';
-import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
-import { pageGame } from './siteHeaderNavigation.ts';
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',
@@ -130,7 +128,7 @@ function FilterRow({
   );
 }
 
-function Poe1BuildsPage() {
+export default function Poe1BuildsPage() {
   // A build that has not passed every checkpoint is not in the catalogue (R10);
   // its own page still shows the named failures.
   const published = BUILDS.filter((build) => build.status === 'verified');
@@ -354,10 +352,4 @@ function Poe1BuildsPage() {
       <SiteFooter />
     </div>
   );
-}
-
-export default function BuildsPage() {
-  return pageGame(window.location.search) === 'poe2'
-    ? <Poe2GuidesPage />
-    : <Poe1BuildsPage />;
 }

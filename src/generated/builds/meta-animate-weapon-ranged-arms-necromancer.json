@@ -10423,7 +10423,7 @@
       "rationale": "A block-capped Necromancer shell with 7.3k life and 1.8k ES is solid, but the defence assumes the minions stay alive and the pinnacle uniques are equipped, and chaos depends on the flask. Seven estimates that conditional shell rather than an unconditional pool.",
       "evidence": [
         "src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.3k life, 1.8k ES.",
-        "src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml uniques: three core uniques carry the pinnacle shell."
+        "src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml uniques: three core uniques carry the pinnacle shell."
       ],
       "limitations": [
         "The minion screen and the pinnacle uniques are both assumed; losing either changes the picture.",
@@ -10440,7 +10440,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "60a616d9f446f533",
+      "claimHash": "0603ca023b66023c",
       "factsHash": "0cd6d08bd484737d"
     },
     "singleTarget": {
@@ -10451,7 +10451,7 @@
       "rationale": "Ranged poison blades with pierce and Greater Multiple Projectiles give the build real sustained damage, and eight blades are modelled. Seven is conservative because poison ramp and blade uptime are unproven, and the legacy 9 had no comparator.",
       "evidence": [
         "src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json gates.endgame-pinnacle.metrics: 208k modelled with eight blades.",
-        "src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml cons: poison ramp and weapons expiring are authored."
+        "src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml cons: poison ramp and weapons expiring are authored."
       ],
       "limitations": [
         "Poison ramp time against a boss phase is not measured.",
@@ -10467,7 +10467,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9810f07b55069287",
+      "claimHash": "07b72e1af1b74c1c",
       "factsHash": "81545e1a7d6d9c2e"
     },
     "clear": {
@@ -10477,7 +10477,7 @@
       "confidence": "low",
       "rationale": "Ranged weapons fire while the player moves, which is strong coverage and keeps actions per pack low. Seven, because weapon supply, expiry and minion AI cap the consistency of that coverage.",
       "evidence": [
-        "src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml pros/cons: \"Weapons fire while you move\" is credited and \"Weapons expire\" is the authored cost.",
+        "src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml pros/cons: \"Weapons fire while you move\" is credited and \"Weapons expire\" is the authored cost.",
         "src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json gates.maps-red.metrics: 186k damage at red maps."
       ],
       "limitations": [
@@ -10493,7 +10493,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "276507302e6f7a04",
+      "claimHash": "637f3d9ff2c7a3a2",
       "factsHash": "f0fbd49d9682f0d0"
     },
     "cost": {
@@ -10504,7 +10504,7 @@
       "rationale": "Three core uniques include a pinnacle unique (Covenant, Darkness Enthroned, Ashes of the Stars) and seven optional luxury items include Mageblood. Four estimates an expensive advertised endgame; the guide's cheap pre-pinnacle claim cannot be checked without prices. The rating addresses the advertised trade-budget pinnacle stage; the pre-pinnacle version is a different claim.",
       "evidence": [
         "src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json uniques: three core and seven optional items.",
-        "src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml cons: \"Wealthy pinnacle uniques\" is authored."
+        "src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml cons: \"Wealthy pinnacle uniques\" is authored."
       ],
       "limitations": [
         "No dated prices exist, so the cheap pre-pinnacle claim is unknown rather than proven.",
@@ -10517,7 +10517,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "43ea55729ef445f3",
+      "claimHash": "596d92eda2409d3c",
       "factsHash": null
     },
     "leveling": {
@@ -10527,7 +10527,7 @@
       "confidence": "medium",
       "rationale": "The route plays Summon Raging Spirit into Absolution and only reaches Animate Weapons at level 80, so the campaign playstyle is not the endgame playstyle. Five reflects a long, three-stage route with a late payoff.",
       "evidence": [
-        "src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml steps: SRS and Absolution carry the campaign before the level-80 swap.",
+        "src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml steps: SRS and Absolution carry the campaign before the level-80 swap.",
         "src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 122 and 211 after the integrated attribute/mana correction."
       ],
       "limitations": [
@@ -10545,7 +10545,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "78932c0b58689975",
+      "claimHash": "2c1ba8e204014c6b",
       "factsHash": "df5e58defbcc5e78"
     }
   },

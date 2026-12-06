@@ -428,7 +428,7 @@ describe('incomplete evidence', () => {
 describe('read-only behaviour', () => {
   it('does not modify the inspected build files', () => {
     const files = [
-      resolve(root, 'src/builds/arc-elementalist.yaml'),
+      resolve(root, 'src/builds-poe1/arc-elementalist.yaml'),
       resolve(root, 'src/generated/builds/arc-elementalist.json'),
       resolve(root, 'src/generated/builds/index.json'),
     ];

@@ -126,7 +126,7 @@ describe('PoE 2 builder UI', () => {
       },
       compile: { compile: compileLocalPoe2Filter },
     }));
-    expect(buildHtml).toContain('Spark · Chronomancer (draft fixture)');
+    expect(buildHtml).toContain('Spark · Chronomancer (filter fixture)');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('production downloads remain disabled');
   });
@@ -182,9 +182,9 @@ describe('PoE 2 builder UI', () => {
     expect(revokeObjectURL).toHaveBeenCalledOnce();
 
     await clickButton('By build');
-    await clickButton('Spark · Chronomancer (draft fixture)');
+    await clickButton('Spark · Chronomancer (filter fixture)');
     expect(host.textContent).toContain('item matching is not verified');
-    expect(host.textContent).toContain('Spark · Chronomancer (draft fixture)');
+    expect(host.textContent).toContain('Spark · Chronomancer (filter fixture)');
   });
 
   it('applies the catalogue default immediately when a mode is selected', async () => {

@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PoE 1 gem acquisition routes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "gems"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "gems": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reward": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "act",
+              "quest",
+              "classes"
+            ],
+            "properties": {
+              "act": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "quest": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "vendor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "act",
+              "quest",
+              "classes"
+            ],
+            "properties": {
+              "act": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "quest": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "siosa": {
+            "type": "boolean"
+          },
+          "lilly": {
+            "type": "boolean"
+          },
+          "transfigured": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

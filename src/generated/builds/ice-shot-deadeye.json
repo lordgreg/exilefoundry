@@ -10234,7 +10234,7 @@
       "rationale": "Evasion is the only real layer and it can fail, on a 5.8k-life pool with a 9.0k physical max hit and chaos capped only by the flask. Four reflects a ranged shell that dies to the burst it does not evade.",
       "evidence": [
         "src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.8k life, 9.0k max hit, chaos 75% with flasks and 60% without.",
-        "src/builds/ice-shot-deadeye.yaml cons: \"Evasion can fail\" and the cold penetration cost are authored."
+        "src/builds-poe1/ice-shot-deadeye.yaml cons: \"Evasion can fail\" and the cold penetration cost are authored."
       ],
       "limitations": [
         "Chaos resistance is flask-supplied at pinnacle.",
@@ -10251,7 +10251,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c54ca64f52977c2c",
+      "claimHash": "2d58de369c6a6b94",
       "factsHash": "fb94f8b6959733e0"
     },
     "singleTarget": {
@@ -10262,7 +10262,7 @@
       "rationale": "The build is a pack-clear bow setup first, and the seed names single-target investment as its main con: reaching boss damage needs the crit package and a dedicated link. Six estimates that investment rather than a proven boss number.",
       "evidence": [
         "src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics: 158k damage on the advertised link.",
-        "src/builds/ice-shot-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored."
+        "src/builds-poe1/ice-shot-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored."
       ],
       "limitations": [
         "The advertised link is a clear link; a dedicated boss setup is not measured.",
@@ -10278,7 +10278,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "aba60a0c326fac6c",
+      "claimHash": "b10f87853d005eab",
       "factsHash": "f711456788ea363e"
     },
     "clear": {
@@ -10288,7 +10288,7 @@
       "confidence": "medium",
       "rationale": "Freeze plus a projectile cone is very good coverage and range: the build hits a pack per volley and freezes what survives. Eight is the defensible mechanics estimate; the legacy 10 claims the catalogue's best mapper, which no gameplay evidence supports.",
       "evidence": [
-        "src/builds/ice-shot-deadeye.yaml pros: \"Fast freeze clear\" is a weight-3 authored strength.",
+        "src/builds-poe1/ice-shot-deadeye.yaml pros: \"Fast freeze clear\" is a weight-3 authored strength.",
         "src/generated/builds/ice-shot-deadeye.json gates.maps-red.metrics: 101k damage at red maps."
       ],
       "limitations": [
@@ -10303,7 +10303,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "29bd35bf99810f66",
+      "claimHash": "2c255cb4604cc6d2",
       "factsHash": "aa84f471d5788cc6"
     },
     "cost": {
@@ -10314,7 +10314,7 @@
       "rationale": "No unique is required; critical-strike and bow gear are the cost. Seven reflects a moderate gearing bill with no dated prices. The rating addresses the advertised pinnacle budget.",
       "evidence": [
         "src/generated/builds/ice-shot-deadeye.json uniques: no core unique is listed.",
-        "src/builds/ice-shot-deadeye.yaml cons: \"Expensive crit gear\" is authored."
+        "src/builds-poe1/ice-shot-deadeye.yaml cons: \"Expensive crit gear\" is authored."
       ],
       "limitations": [
         "No dated gear prices exist in the repository."
@@ -10326,7 +10326,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "cbbc496a4ee73dd7",
+      "claimHash": "46ebd00d9d9e7cb6",
       "factsHash": null
     },
     "leveling": {
@@ -10337,7 +10337,7 @@
       "rationale": "Ice Shot is legal from level 1 and mana is positive at all seven checkpoints. The early and ssf-start gear now carry Intelligence suffixes, so the critical and cold supports are legal; the remaining campaign gems are explicitly level-capped rather than tolerated. The listed Precision cap still leaves white maps at 35,714 damage. Five reflects a legal but constrained campaign.",
       "evidence": [
         "src/generated/gem-levels.json: Ice Shot requires level 1, and src/generated/builds/ice-shot-deadeye.json gates.leveling-*: mana is positive at every checkpoint.",
-        "src/builds/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists.",
+        "src/builds-poe1/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists.",
         "src/generated/builds/ice-shot-deadeye.json gates.maps-white.metrics: 35,714 damage with Precision held at its listed cap; no attribute entry is tolerated across the seven checkpoints."
       ],
       "limitations": [
@@ -10356,7 +10356,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "192fd38546839b2d",
+      "claimHash": "56f450380602689c",
       "factsHash": "cc7b578acfbfe1bb"
     }
   },

@@ -15,7 +15,7 @@ import { mechanicsOf } from '../../src/core/builds/seedHash.ts';
 import { bandFor, resolveSteps } from '../../src/core/builds/steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const seedsDir = resolve(root, 'src/builds');
+const seedsDir = resolve(root, 'src/builds-poe1');
 
 const gemLevels = JSON.parse(
   readFileSync(resolve(root, 'src/generated/gem-levels.json'), 'utf8'),

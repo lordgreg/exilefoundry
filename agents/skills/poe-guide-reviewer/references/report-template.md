@@ -196,7 +196,7 @@ Add these sections to the individual skeleton:
 
 | Artifact | From | To |
 |---|---|---|
-| Seed | `git show <from>:src/builds/<id>.yaml` | `git show <to>:src/builds/<id>.yaml` |
+| Seed | `git show <from>:src/builds-poe1/<id>.yaml` | `git show <to>:src/builds-poe1/<id>.yaml` |
 | Build JSON | `git show <from>:src/generated/builds/<id>.json` | `git show <to>:src/generated/builds/<id>.json` |
 | PoB code | `git show <from>:public/builds/<id>.pob` | `git show <to>:public/builds/<id>.pob` |
 
@@ -249,7 +249,7 @@ Add these sections to the individual skeleton:
     "reviewedFiles": [
       "src/generated/builds/index.json",
       "src/generated/builds/<id>.json",
-      "src/builds/<id>.yaml"
+      "src/builds-poe1/<id>.yaml"
     ],
     "tooling": [
       "node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs",

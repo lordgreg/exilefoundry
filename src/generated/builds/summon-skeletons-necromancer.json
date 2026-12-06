@@ -10447,7 +10447,7 @@
       "rationale": "A 7.1k-life, 1.7k-ES pool is comfortable, but the skeletons take the hits and the player is fragile without them. Five reflects a good pool behind a temporary screen.",
       "evidence": [
         "src/generated/builds/summon-skeletons-necromancer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.1k life, 1.7k ES.",
-        "src/builds/summon-skeletons-necromancer.yaml cons: \"Fragile without minions\" is a weight-3 authored cost."
+        "src/builds-poe1/summon-skeletons-necromancer.yaml cons: \"Fragile without minions\" is a weight-3 authored cost."
       ],
       "limitations": [
         "The minion screen is assumed; losing it exposes a pool with no other strong mitigation.",
@@ -10464,7 +10464,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "715ac459563406b0",
+      "claimHash": "0d39951cbd44c670",
       "factsHash": "e82bfb1d4af862ce"
     },
     "singleTarget": {
@@ -10475,7 +10475,7 @@
       "rationale": "Six skeletons with Multistrike and Brutality are a sustained melee boss package, and the measured figure reflects them. Eight is an estimate; the legacy 9 had no comparator or sign-off.",
       "evidence": [
         "src/generated/builds/summon-skeletons-necromancer.json gates.endgame-pinnacle.metrics: 227k damage with six modelled skeletons.",
-        "src/builds/summon-skeletons-necromancer.yaml pros: clean gem scaling is credited as the damage path."
+        "src/builds-poe1/summon-skeletons-necromancer.yaml pros: clean gem scaling is credited as the damage path."
       ],
       "limitations": [
         "Minion travel and re-summon time against a boss are not measured.",
@@ -10490,7 +10490,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "0e4091efbd929799",
+      "claimHash": "f402ee171599534d",
       "factsHash": "fae5d2ce1ecbcad6"
     },
     "clear": {
@@ -10500,7 +10500,7 @@
       "confidence": "low",
       "rationale": "Melee minion AI and an offering setup slow the clear, and the seed names slow clear as a weight-2 con. Five reflects that practical cost rather than crediting minion count.",
       "evidence": [
-        "src/builds/summon-skeletons-necromancer.yaml cons: \"Minion AI\", \"Slow clear\" and \"Offering setup\" are authored.",
+        "src/builds-poe1/summon-skeletons-necromancer.yaml cons: \"Minion AI\", \"Slow clear\" and \"Offering setup\" are authored.",
         "src/generated/builds/summon-skeletons-necromancer.json gates.maps-red.metrics: 127k damage at red maps."
       ],
       "limitations": [
@@ -10516,7 +10516,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "520b42dbacd4dc33",
+      "claimHash": "38b194dc609a7680",
       "factsHash": "dcf5e544a0d85e9c"
     },
     "cost": {
@@ -10527,7 +10527,7 @@
       "rationale": "The build needs no uniques and the seed calls it a cheap league start, but it uses many gem slots. Eight is an estimate with no dated prices. The rating addresses the advertised progression from league start to pinnacle.",
       "evidence": [
         "src/generated/builds/summon-skeletons-necromancer.json uniques: no core unique is listed.",
-        "src/builds/summon-skeletons-necromancer.yaml pros: \"Cheap league start\" is a weight-3 authored claim."
+        "src/builds-poe1/summon-skeletons-necromancer.yaml pros: \"Cheap league start\" is a weight-3 authored claim."
       ],
       "limitations": [
         "No dated gear or gem prices exist in the repository."
@@ -10539,7 +10539,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c3475e42c64316d5",
+      "claimHash": "23c5c07621a1619b",
       "factsHash": null
     },
     "leveling": {
@@ -10550,7 +10550,7 @@
       "rationale": "Raise Zombie into Skeletons at 12 is one early transition, mana is strongly positive and only five early tolerances appear. Seven reflects a clean and cheap campaign.",
       "evidence": [
         "src/generated/builds/summon-skeletons-necromancer.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
-        "src/builds/summon-skeletons-necromancer.yaml steps: the Zombie-to- Skeleton hand-off."
+        "src/builds-poe1/summon-skeletons-necromancer.yaml steps: the Zombie-to- Skeleton hand-off."
       ],
       "limitations": [
         "Five tolerated early shortfalls remain in gem-attribute-exceptions.yaml.",
@@ -10567,7 +10567,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "131d3de48a44cd9a",
+      "claimHash": "2f1e256129871250",
       "factsHash": "42a07234d571d678"
     }
   },

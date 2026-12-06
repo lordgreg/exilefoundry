@@ -24,7 +24,7 @@ import { findUtf8Cpath, LUA_PATH } from './pob/lua-env.mjs';
 import { startOracle } from './pob/oracle.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export const seedsDir = resolve(root, 'src/builds');
+export const seedsDir = resolve(root, 'src/builds-poe1');
 export const outDir = resolve(root, 'src/generated/builds');
 export const scratchDir = resolve(root, '.cache/builds');
 export const pobDir = resolve(root, process.env.POB_DIR ?? '.cache/pob/src');
@@ -37,12 +37,6 @@ export const budgets = readYaml(resolve(seedsDir, 'gear/budgets.yaml'));
 export const profileDefs = readYaml(resolve(seedsDir, 'gear/profiles.yaml'));
 export const eldritchDefs = readYaml(resolve(seedsDir, 'gear/eldritch.yaml'));
 export const checkpoints = readYaml(resolve(seedsDir, 'config/checkpoints.yaml'));
-// Gems the published level-90 builds cannot equip. The verifier fails on any
-// unmet requirement that is not listed here, and on a listed gem that is no
-// longer short, so the list can only shrink. See the file's own comment.
-export const gemAttributeExceptions = readYaml(
-  resolve(seedsDir, 'config/gem-attribute-exceptions.yaml'),
-);
 
 export const knownBases = new Set(
   JSON.parse(

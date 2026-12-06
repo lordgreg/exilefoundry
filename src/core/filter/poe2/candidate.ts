@@ -1,4 +1,4 @@
-import review from '../../../../docs/poe2/registry-review.json';
+import review from '../../data/poe2-registry-review.json';
 import type {
   Poe2Condition,
   Poe2Filter,
@@ -19,7 +19,7 @@ import {
 } from './appearance.ts';
 
 /**
- * Exact forms from the reviewed probe fixtures in `docs/poe2/filter-probes/`.
+ * Exact forms from the reviewed probe fixtures in `src/core/filter/poe2/fixtures/filter-probes/`.
  * Every entry below is present in at least one fixture; nothing is derived by
  * generalising a condition, operator, action or argument.
  */

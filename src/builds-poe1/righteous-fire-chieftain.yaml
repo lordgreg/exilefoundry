@@ -1,0 +1,594 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: fire-dot
+stepPlan: righteous-fire
+id: righteous-fire-chieftain
+name: Righteous Fire Chieftain
+class: Marauder
+ascendancyId: chieftain
+family: caster
+mainSkill: Righteous Fire
+flagship: true
+# The Dad chip is a playstyle label, not a lower bar. The measured build clears
+# the standard floors at every checkpoint, so the damage floor is not relaxed.
+dad: true
+
+summary: >-
+  Righteous Fire on the Chieftain shell: a tanky fire aura that burns enemies
+  while you walk, backed by armour, life regeneration and fire resistance. Fire
+  Trap levels the character, then Righteous Fire comes online at red maps with
+  Purity of Fire, Vitality and Enduring Cry making the self-burn net positive.
+  Malevolence and Flammability carry the damage; the legal jewel caps keep the
+  single-target and clear numbers modest, but the build is cheap, forgiving and
+  has no required unique.
+
+pros:
+  - { weight: 3, text: "Fire Trap into RF" }
+  - { weight: 3, text: "Forgiving self-burn" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 2, text: "Aura clears without aiming" }
+  - { weight: 1, text: "Shared strength gear" }
+
+cons:
+  - { weight: 3, text: "Late RF switch" }
+  - { weight: 3, text: "Close-range bosser" }
+  - { weight: 2, text: "Vitality level cap" }
+  - { weight: 2, text: "Slow clear" }
+  - { weight: 1, text: "Expensive endgame gems" }
+
+ratings:
+  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 9/7/7/9
+  # compared max hits and EHP to other builds and used the gate margin for cost;
+  # that is context, not rating evidence. Per-axis support is in
+  # `ratingEvidence`.
+  tankiness: 8
+  singleTarget: 7
+  clear: 7
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Eighty percent fire resistance, 9.0k life, a 13.4k physical max hit and a
+      net-positive self-burn are a strong fire-side shell. Eight, not higher:
+      three endurance charges are a config override, the flasks carry the chaos
+      cap, and the physical max hit sits below the Juggernaut reference the old
+      comment used.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 9.0k life, 13.4k max hit, fire resistance 80%.
+      - >-
+        src/builds-poe1/righteous-fire-chieftain.yaml config: three endurance charges
+        are an override, and a lone rare enemy supplies only two.
+    limitations:
+      - >-
+        The endurance-charge uptime is an assumption; a lone boss supplies two,
+        not three.
+      - >-
+        The chaos cap is flask-supplied at pinnacle (68% without).
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The measured 212,000 is the aura's proximity-limited damage on a legal
+      six-link: the trade body and helmet carry the dexterity suffixes that make
+      Swift Affliction (114) and Malevolence (70) equippable at 124 dexterity,
+      and the red-map set adds three more. Seven still prices the aura's
+      proximity-limited damage, not the size of the number.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json
+        gates.endgame-pinnacle.metrics: 212,000 with Swift Affliction and
+        Malevolence legal after the attribute fix.
+      - >-
+        src/builds-poe1/gear/profiles.yaml: the trade helmet and body add two
+        dexterity suffixes and the ssf-week1 set adds three, taking red-map
+        dexterity from 44 to 119 and pinnacle to 124.
+      - >-
+        src/builds-poe1/righteous-fire-chieftain.yaml cons: "Close-range bosser" is a
+        weight-3 authored cost.
+    limitations:
+      - >-
+        The aura's damage depends on staying in proximity, which mobile bosses
+        remove.
+      - >-
+        No sustained boss observation exists.
+    facts: [gates.endgame-pinnacle.metrics.dps]
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The aura and Hinekora explosions clear while the player moves, which is
+      real hands-off coverage, but the radius and the seed's own "Slow clear"
+      con limit the pace. Seven credits the aura coverage rather than a fast
+      mapper claim.
+    evidence:
+      - >-
+        src/builds-poe1/righteous-fire-chieftain.yaml pros/cons: "Aura clears without
+        aiming" is credited and "Slow clear" is a weight-2 con.
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.maps-red.metrics:
+        122k damage on the default link.
+    limitations:
+      - >-
+        The seed's own con list calls the clear slow; the estimate assumes
+        density keeps the aura fed.
+      - >-
+        No gameplay observation of pack coverage exists.
+    facts: [gates.maps-red.metrics.dps]
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique and no Awakened gem are required, and the defensive slots are
+      life or resistance rares with eldritch implicits. Eight, because the
+      six-link and endgame gem levels are expensive by the build's own con and
+      no dated prices exist. The rating addresses the advertised pinnacle
+      budget.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json uniques: no core or
+        optional unique is listed.
+      - >-
+        src/builds-poe1/righteous-fire-chieftain.yaml cons: "Expensive endgame gems"
+        is authored.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Rolling Magma into Fire Trap at 12 is a normal route, but Righteous Fire
+      only comes online at 90, so the campaign never plays the advertised skill.
+      Six reflects a workable route with that late switch.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.leveling-*:
+        manaUnreserved is positive at every checkpoint.
+      - >-
+        src/builds-poe1/righteous-fire-chieftain.yaml cons: "Late RF switch" is a
+        weight-3 authored cost.
+    limitations:
+      - >-
+        The campaign playstyle differs from the endgame playstyle by the seed's
+        own admission.
+      - >-
+        With flasks off the 12-28 step measures 335 damage against a 350 floor.
+      - >-
+        No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
+
+gearProfile: rf
+
+# Enduring Cry is the mitigation layer: three charges are 12% physical damage
+# reduction and 12% less elemental damage taken, which includes the RF
+# self-burn. The warcry is in every bracket from level 12, so the declared
+# charges are a buff the build can apply.
+config:
+  - { name: useEnduranceCharges, value: 'boolean="true"' }
+  - { name: overrideEnduranceCharges, value: 'number="3"' }
+
+tree:
+  # RF's damage is a percentage of maximum life, so life is a damage stat as
+  # well as the defensive one. Fire and burning notables come first because
+  # they multiply the life-derived base; the life and armour targets keep the
+  # self-burn and physical hits survivable. The same fire/burning/life tree
+  # supports Fire Trap through the campaign.
+  targets:
+    - increased fire damage
+    - burning damage
+    - increased maximum life
+    - life regeneration
+    - increased armour
+    - fire resistance
+
+# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Rolling Magma
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Rolling Magma
+              - Added Fire Damage
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Clarity
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+      - id: leveling-12-28
+        level: 28
+        main: Fire Trap
+        trigger: { from: 12, skill: Fire Trap }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Fire Trap
+              - Elemental Focus
+              - Efficacy
+              - Concentrated Effect
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+          - slot: Gloves
+            gems:
+              - Flammability
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12; Fire Trap is mana-hungry.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+      - id: leveling-28-38
+        level: 38
+        main: Fire Trap
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Burning Damage and Swift Affliction replace Efficacy and Concentrated Effect in the
+          four-link. The fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Fire Trap
+              - Burning Damage
+              - Elemental Focus
+              - Swift Affliction
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+          - slot: Gloves
+            gems:
+              - Flammability
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12; Fire Trap is mana-hungry.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+      - id: leveling-38-68
+        level: 68
+        main: Fire Trap
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Fire Trap
+              - Burning Damage
+              - Elemental Focus
+              - Swift Affliction
+              - Concentrated Effect
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+          - slot: Gloves
+            gems:
+              - Flammability
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Fire Trap
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Fire Trap
+              - Burning Damage
+              - Elemental Focus
+              - Swift Affliction
+              - Concentrated Effect
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+          - slot: Gloves
+            gems:
+              - Flammability
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+      - id: maps-red
+        level: 90
+        main: Righteous Fire
+        trigger: { from: 80, skill: Righteous Fire }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Righteous Fire
+              - Lifetap
+              - Swift Affliction
+              - Burning Damage
+              - Elemental Focus
+              - Concentrated Effect
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Lifetap
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+              - Purity of Fire
+              - name: Vitality
+                maxLevel: 14
+                note: Level 14 is the reservation cap; higher levels eat the mana bar.
+          - slot: Gloves
+            gems:
+              - Flammability
+              - Lifetap
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Righteous Fire
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Righteous Fire
+              - Lifetap
+              - Swift Affliction
+              - Burning Damage
+              - Elemental Focus
+              - Concentrated Effect
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Lifetap
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Malevolence
+              - Purity of Fire
+              - name: Vitality
+                maxLevel: 14
+                note: Level 14 is the reservation cap; higher levels eat the mana bar.
+          - slot: Gloves
+            gems:
+              - Flammability
+              - Lifetap
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+
+ascendancyOrder:
+  # Ngamahu's strength helps the life shell and its jewel conversion adds fire
+  # damage; Tasalio turns the fire resistance into cold and lightning
+  # resistance; Ramako is the stationary fire DoT resistance effect that the
+  # boss link can use; Hinekora is the clear explosion.
+  - { node: ngamahu-flame-s-advance, lab: 1 }
+  - { node: tasalio-cleansing-water, lab: 2 }
+  - { node: ramako-sun-s-light, lab: 3 }
+  - { node: hinekora-death-s-fury, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces physical damage taken, which is most of what kills a low-APM build.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Righteous Fire Chieftain is a low-APM fire aura build that levels with
+      Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps.
+      It measures
+      {{gates.maps-red.metrics.dps|dps}} DPS at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} DPS at pinnacle. Purity of Fire,
+      Vitality, three Enduring Cry charges and the boots' life-regeneration
+      implicit keep the self-burn net positive; Enduring Cry's regeneration adds
+      margin while the warcry buff is up. Malevolence and Flammability carry the
+      bossing damage, and no unique is required.
+    facts: [mainSkill, ascendancyId, config, steps, uniques, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps, gates.maps-red.gems, gates.endgame-pinnacle.gems, gates.maps-red.gear, gates.endgame-pinnacle.gear]
+    signed: { by: "lordgreg", at: "2026-11-30T21:06:07.984Z" }
+  leveling:
+    text: >-
+      Look for Intelligence on the early and ssf-start gear for Rolling Magma,
+      Fire Trap's Elemental Focus and Arcane Surge. The red-map set carries
+      Dexterity suffixes on the body, helmet and belt; the trade set keeps them
+      on the body and helmet only, because its belt stays a resistance slot.
+      Together they make Swift Affliction and Malevolence legal. The first
+      checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} DPS, and the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}} DPS with Fire Trap. Fire Trap carries
+      the campaign and white maps; stay on it until the red-map set is complete:
+      the six-link, capped fire resistance, three Enduring Cry charges, and the
+      boots life-regeneration and helmet reservation-efficiency implicits. The
+      leveling panel opens the Righteous Fire bracket before that set; do not
+      switch until it is complete. Without the charges the burn is net negative;
+      with them, Purity of Fire and Vitality make the degen sustainable, and
+      Enduring Cry's regeneration adds margin while the warcry buff is up.
+    facts: [config, gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps, gates.maps-red.gear, gates.maps-red.gems, gates.maps-red.metrics.resists]
+    signed: { by: "lordgreg", at: "2026-11-30T21:36:29.928Z" }
+  maps:
+    text: >-
+      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} DPS
+      with {{gates.maps-red.metrics.ehp|k}} effective life and
+      {{gates.maps-red.metrics.maxHit|k}} physical max hit. Those physical
+      numbers assume three Enduring Cry charges and the listed flasks; the
+      Amethyst Flask is what keeps chaos resistance positive here, and the
+      measured pinnacle cap still uses it. Concentrated Effect is the default
+      link; swap it for Increased Area of Effect when you want a wider aura, at
+      the cost of the Concentrated Effect damage. Purity of Fire, Vitality,
+      three Enduring Cry charges and the boots' life-regeneration Eldritch
+      implicit keep the self-burn net positive, but the margin is thin.
+      Enduring Cry's regeneration adds margin while the warcry buff is up, so
+      recast it on cooldown; the charges are also the physical layer, so do not
+      let them drop. The helmet's reservation efficiency implicit is part of the
+      measured aura fit. Lifetap pays for Flame Dash, Flammability and the
+      warcry; in the RF link it converts the cost to life, and its more-damage
+      buff is not part of the measured number. The low mana bar does not stop
+      the loop. The measured clear number is modest; the aura and Hinekora do
+      the work. Keep Enduring Cry and Flammability up and let the filter hide
+      the rest.
+    facts: [config, gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit, gates.maps-red.metrics.chaosResist, gates.maps-red.metrics.resists, gates.maps-red.gear, gates.maps-red.gems, gates.maps-red.flasks]
+    signed: { by: "lordgreg", at: "2026-11-30T21:06:08.650Z" }
+  bossing:
+    text: >-
+      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} DPS with
+      {{gates.endgame-pinnacle.metrics.ehp|k}} effective life,
+      {{gates.endgame-pinnacle.metrics.maxHit|k}} physical max hit and
+      {{gates.endgame-pinnacle.metrics.chaosResist|res}} chaos resistance. Stand in the
+      aura, keep Flammability on the boss, and move for the slams and the
+      mechanics that would kill you; use the stationary windows only when the
+      fight lets you. The measured damage does not include Ramako's stationary
+      effect, which can override Flammability's fire-resistance curse rather
+      than add to it, so do not count it as extra damage. The measured self-burn
+      is net positive with Purity of Fire, Vitality, three Enduring Cry charges
+      and the boots' life-regeneration Eldritch implicit, but the margin is
+      thin. Enduring Cry's regeneration adds margin while the warcry buff is up;
+      the charges are also the physical layer, so do not let them drop. The
+      physical and self-burn numbers assume three charges (the config override;
+      a lone rare enemy supplies two) and the listed flasks; the aura fit
+      assumes the helmet's reservation efficiency implicit. The measured damage
+      does not include the Lifetap buff. The Amethyst Flask is part of the
+      measured chaos resistance at red maps and the chaos cap at pinnacle; do
+      not drop it for a damage flask unless the gear adds the missing chaos
+      resistance. The measured single-target number is below the dedicated boss
+      builds.
+    facts: [config, ascendancyOrder, gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist, gates.endgame-pinnacle.metrics.resists, gates.endgame-pinnacle.gear, gates.endgame-pinnacle.gems, gates.endgame-pinnacle.flasks]
+    signed: { by: "lordgreg", at: "2026-11-30T21:06:08.988Z" }
+
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "The measured build now passes the standard gate profile at every checkpoint, not only the Dad floors."
+      - "Fire Trap levels the campaign and white maps; Righteous Fire comes online at red maps with capped resistance, Purity of Fire, level-14 Vitality and three Enduring Cry charges."
+      - "The endgame link uses Lifetap, Swift Affliction, Burning Damage, Elemental Focus and Concentrated Effect; Controlled Destruction and Increased Area of Effect were dropped."
+      - "The shared jewel-affix correction replaced illegal weapon-scale rolls; the build measures 212.0k RF DPS at pinnacle and 122.1k at red maps, ratings 9/7/7/9 (S)."
+      - "Sustain was re-measured: net life regeneration is positive at red maps and pinnacle, and the build needs no unique or Awakened gem."
+      - "The 28-38 step shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."

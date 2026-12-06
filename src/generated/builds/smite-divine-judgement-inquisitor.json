@@ -9899,7 +9899,7 @@
       "rationale": "A 5.3k-life, 25.9k-EHP, 10.0k-max-hit pool with no strong mitigation layer is thin for pinnacle content. Five reflects a functional shell that cannot absorb a bad burst; the score does not depend on campaign mana.",
       "evidence": [
         "src/generated/builds/smite-divine-judgement-inquisitor.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.3k life, 25.9k EHP, 10.0k max hit.",
-        "src/builds/smite-divine-judgement-inquisitor.yaml summary and pros: shield and consecration are the defensive tools."
+        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml summary and pros: shield and consecration are the defensive tools."
       ],
       "limitations": [
         "The physical maximum hit is the weak point at pinnacle."
@@ -9915,7 +9915,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "99c6612cdc47d066",
+      "claimHash": "bac3ca80ac3f965d",
       "factsHash": "27a4ac75e820baea"
     },
     "singleTarget": {
@@ -9927,7 +9927,7 @@
       "evidence": [
         "src/generated/builds/smite-divine-judgement-inquisitor.json gates.endgame-pinnacle.metrics: 36,456 measured without the judgement payload.",
         "src/generated/builds/summon-golem-elementalist.json and src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics: 14,145 and 12,969, both rated 6.",
-        "src/builds/smite-divine-judgement-inquisitor.yaml cons: \"Needs crit package\" is a weight-3 authored cost."
+        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: \"Needs crit package\" is a weight-3 authored cost."
       ],
       "limitations": [
         "The judgement payload is not modelled, so the true boss damage could be higher or lower than the estimate.",
@@ -9942,7 +9942,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "1ab734e167de9f36",
+      "claimHash": "43d8276eb66b9f29",
       "factsHash": "2ed008658af7aceb"
     },
     "clear": {
@@ -9952,7 +9952,7 @@
       "confidence": "low",
       "rationale": "The strike hits the target and nearby enemies only, and melee range is the dominant limit. Six credits the splash of nearby hits without claiming pack-wide coverage.",
       "evidence": [
-        "src/builds/smite-divine-judgement-inquisitor.yaml pros/cons: \"Hits target and nearby\" is credited and \"Melee range\" is a weight-3 con.",
+        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml pros/cons: \"Hits target and nearby\" is credited and \"Melee range\" is a weight-3 con.",
         "src/generated/builds/smite-divine-judgement-inquisitor.json gates.maps-red.metrics: 22,026 damage at red maps."
       ],
       "limitations": [
@@ -9968,7 +9968,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "78954e44af892903",
+      "claimHash": "738306dc3aa8e360",
       "factsHash": "5257a24da92bfcd1"
     },
     "cost": {
@@ -9979,7 +9979,7 @@
       "rationale": "No unique is required; the critical-strike gear and the six-link are the bill. Seven reflects a moderate cost with no dated prices. The rating addresses the advertised pinnacle budget.",
       "evidence": [
         "src/generated/builds/smite-divine-judgement-inquisitor.json uniques: no core unique is listed.",
-        "src/builds/smite-divine-judgement-inquisitor.yaml cons: crit gear and the six-link want are authored."
+        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: crit gear and the six-link want are authored."
       ],
       "limitations": [
         "No dated gear prices exist in the repository."
@@ -9991,7 +9991,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c8b936d560de08a0",
+      "claimHash": "d09e5bbdb6730c4a",
       "factsHash": null
     },
     "leveling": {
@@ -10001,7 +10001,7 @@
       "confidence": "medium",
       "rationale": "Static Strike carries the route to 80 before Smite, which is a long wait for the advertised skill. The integrated mana/attribute correction leaves positive manaUnreserved at both leveling checkpoints, so sustain is no longer a measured defect; five reflects the length of the wait and the missing campaign playtest.",
       "evidence": [
-        "src/builds/smite-divine-judgement-inquisitor.yaml steps: Static Strike remains the leveling skill until the late Smite swap.",
+        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml steps: Static Strike remains the leveling skill until the late Smite swap.",
         "src/generated/builds/smite-divine-judgement-inquisitor.json gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 57 and 116 after the legal attribute correction."
       ],
       "limitations": [
@@ -10019,7 +10019,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "1831a187da5a25e2",
+      "claimHash": "a850b9982958be84",
       "factsHash": "297ab0cf48f5b1d8"
     }
   },

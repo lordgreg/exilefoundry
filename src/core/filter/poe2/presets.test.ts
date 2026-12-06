@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import registry from '../../../../docs/poe2/filter-registry.json';
+import registry from '../../data/poe2-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate, validatePoe2StarterCandidate } from './candidate.ts';
 import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';

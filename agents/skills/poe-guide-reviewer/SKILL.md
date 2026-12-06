@@ -86,16 +86,16 @@ disagreement is a finding.
 | Canonical rating policy | `docs/RATINGS.md` |
 | Published catalogue | `src/generated/builds/index.json`, filtered to `status === "verified"` |
 | Catalogue snapshot | `index.json` `version` plus `git rev-parse HEAD` |
-| Build identity, steps and editorial records | `src/builds/<id>.yaml` and `src/generated/builds/<id>.json` |
+| Build identity, steps and editorial records | `src/builds-poe1/<id>.yaml` and `src/generated/builds/<id>.json` |
 | Ratings and their support | build JSON `ratings` and `ratingEvidence`; `src/core/builds/ratingEvidence.ts` |
 | Catalogue rating summary and medal | the build entry's `ratingSummary` and `medal` in `index.json`; `src/core/builds/ratings.ts` |
 | Campaign leveling | `ratings.leveling` (integer or `null`) and `ratingEvidence.leveling` |
 | Steps, roots and transitions | `docs/STEPS.md`, seed `steps`, compiled `steps` |
 | Ordered tree limbs | `src/core/builds/tree-route.ts` and compiled `tree.route` |
 | Measured snapshots | compiled step measurements and their provenance |
-| Gem acquisition | `src/builds/config/gem-sources.yaml` |
-| Attribute debt | `src/builds/config/gem-attribute-exceptions.yaml` |
-| Gear and budgets | `src/builds/gear/`, step-plan guidance |
+| Gem acquisition | `src/builds-poe1/config/gem-sources.yaml` |
+| Attribute debt | `src/builds-poe1/config/gem-attribute-exceptions.yaml` |
+| Gear and budgets | `src/builds-poe1/gear/`, step-plan guidance |
 | PoB code | `public/builds/<id>.pob`, compiled `pob.steps` |
 | Patch identity | `src/generated/patch-facts.json`, compiled `pipeline` |
 | Rating methodology | `references/rating-methodology.md` |

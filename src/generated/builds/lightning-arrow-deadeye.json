@@ -10312,7 +10312,7 @@
       "rationale": "Lightning Arrow runs the same evasion bow shell as Ice Shot, and the seed names physical burst as the authored death mode. A 7.0k-life, 10.8k-max-hit pool behind evasion is thin when the layer fails, so four is the conservative estimate.",
       "evidence": [
         "src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.0k life, 10.8k max hit.",
-        "src/builds/lightning-arrow-deadeye.yaml cons: \"Evasion can fail\" and \"Physical burst kills\" are authored."
+        "src/builds-poe1/lightning-arrow-deadeye.yaml cons: \"Evasion can fail\" and \"Physical burst kills\" are authored."
       ],
       "limitations": [
         "Evasion entropy means a single unlucky sequence can bypass the layer.",
@@ -10330,7 +10330,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b0ed1fd02102c654",
+      "claimHash": "739fec927e710541",
       "factsHash": "7c4c5de82e63ccd5"
     },
     "singleTarget": {
@@ -10340,7 +10340,7 @@
       "confidence": "medium",
       "rationale": "Lightning Arrow is a pack-clearing bow skill, and the seed names single-target investment as its main con: boss damage needs a dedicated link and crit gear rather than the mapping setup. Six is a mechanics estimate, not a reading of the flask-dependent red-map floor.",
       "evidence": [
-        "src/builds/lightning-arrow-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored.",
+        "src/builds-poe1/lightning-arrow-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored.",
         "src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics: 132k damage on the advertised link."
       ],
       "limitations": [
@@ -10356,7 +10356,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "2ced71b9773708a2",
+      "claimHash": "3e559663c572f044",
       "factsHash": "0152071265f3e839"
     },
     "clear": {
@@ -10366,7 +10366,7 @@
       "confidence": "medium",
       "rationale": "Pierce and chain give strong pack coverage and range: one volley reaches through a pack rather than stopping at the first target. Eight is the defensible mechanics estimate; the legacy 10 is a catalogue-best claim no gameplay evidence supports.",
       "evidence": [
-        "src/builds/lightning-arrow-deadeye.yaml pros: \"Fast ranged clear\" is a weight-3 authored strength.",
+        "src/builds-poe1/lightning-arrow-deadeye.yaml pros: \"Fast ranged clear\" is a weight-3 authored strength.",
         "src/generated/builds/lightning-arrow-deadeye.json gates.maps-red.metrics: 84.5k damage at red maps."
       ],
       "limitations": [
@@ -10381,7 +10381,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "fb114b6c9ace7fb4",
+      "claimHash": "97f22b0c397e50e5",
       "factsHash": "46d2b2391b37f5fe"
     },
     "cost": {
@@ -10392,7 +10392,7 @@
       "rationale": "No unique is required and the seed calls it a cheap league starter; the six-link and bow upgrades are the bill. Eight is an estimate with no dated prices. The rating addresses the advertised progression from league start to pinnacle.",
       "evidence": [
         "src/generated/builds/lightning-arrow-deadeye.json uniques: no core unique is listed.",
-        "src/builds/lightning-arrow-deadeye.yaml pros: \"Strong league starter\" is a weight-3 authored claim."
+        "src/builds-poe1/lightning-arrow-deadeye.yaml pros: \"Strong league starter\" is a weight-3 authored claim."
       ],
       "limitations": [
         "No dated gear prices exist, so the cheap-starter claim is not quantified."
@@ -10404,7 +10404,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "150b1ef6316f6f18",
+      "claimHash": "a53f5ffc6c84b3e0",
       "factsHash": null
     },
     "leveling": {
@@ -10416,7 +10416,7 @@
       "evidence": [
         "src/generated/gem-levels.json: Lightning Arrow requires level 12; Split Arrow requires level 1 and is listed in the leveling-1-12 block.",
         "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana is positive at every checkpoint once the bow has leech.",
-        "src/builds/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists."
+        "src/builds-poe1/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists."
       ],
       "limitations": [
         "The campaign links are capped rather than levelled to 20, so the white-map damage is lower than the red-map link.",
@@ -10433,7 +10433,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3e2a5b9aa538a9dc",
+      "claimHash": "1ebc66dd9e1ea79a",
       "factsHash": "fda94a2b93641634"
     }
   },

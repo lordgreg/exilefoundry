@@ -59,7 +59,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
       <div className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a
-            href={buildsHref}
+            href="./"
             className="group flex items-center gap-3"
             aria-label={`${SITE_NAME} home`}
           >
@@ -109,16 +109,10 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           <a
             href={buildsHref}
             aria-current={
-              active === 'builds' ||
-              active === 'build' ||
-              active === 'poe2builds'
-                ? 'page'
-                : undefined
+              active === 'builds' || active === 'build' ? 'page' : undefined
             }
             className={
-              active === 'builds' ||
-              active === 'build' ||
-              active === 'poe2builds'
+              active === 'builds' || active === 'build'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
                 : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }

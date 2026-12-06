@@ -5,7 +5,7 @@ import { REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
  * origin (SITE_ORIGIN), the same way the header links to `/docs/`.
  */
 const LINKS = [
-  { href: '/', label: 'Builds' },
+  { href: '/', label: 'Home' },
   { href: '/filter.html', label: 'Filter' },
   { href: '/docs/', label: 'Docs' },
   { href: '/changelog.html', label: 'Changelog' },

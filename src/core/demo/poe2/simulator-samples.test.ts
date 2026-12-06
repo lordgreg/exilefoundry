@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import registryReview from '../../../../docs/poe2/registry-review.json';
-import sparkDraft from '../../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
+import registryReview from '../../data/poe2-registry-review.json';
 import { matchPoe2StarterCandidate } from '../../filter/poe2/candidate.ts';
 import { buildPoe2Preset } from '../../filter/poe2/presets.ts';
 import type { Poe2ClipboardItem } from './parse-clipboard.ts';
@@ -101,10 +100,6 @@ describe('PoE 2 simulator samples', () => {
     const reviewedBases = new Map(
       registryReview.bases.map((entry) => [entry.name, entry]),
     );
-    const bodyArmour = sparkDraft.equipment.find(
-      ({ slot }) => slot === 'bodyArmour',
-    );
-    expect(bodyArmour).toBeDefined();
 
     for (const fixture of POE2_SIMULATOR_SAMPLE_FIXTURES) {
       if (fixture.source === 'owner-target-clipboard') continue;
@@ -117,20 +112,16 @@ describe('PoE 2 simulator samples', () => {
       }
 
       if (fixture.source === 'pinned-build-equipment') {
-        const [classLine, rarityLine, displayName, baseType] =
+        const [classLine, rarityLine, , baseType] =
           fixture.text.split('\n');
         expect(classLine).toBe('Item Class: Body Armours');
         expect(rarityLine).toBe('Rarity: Rare');
         expect(baseType).toBe(item.baseType);
-        expect(bodyArmour?.item).toContain(
-          `${displayName} (${item.baseType})`,
-        );
-        expect(bodyArmour?.notes).toContain(`level ${item.itemLevel}`);
       }
 
       if (fixture.source === 'pinned-waystone-tier') {
         expect(item.baseType).toBe(`Waystone (Tier ${item.waystoneTier})`);
-        // docs/poe2/clipboard.md records the pinned examples at 1, 13 and 15.
+        // The owner capture records the pinned examples at 1, 13 and 15.
         expect([1, 13, 15]).toContain(item.waystoneTier);
       }
     }

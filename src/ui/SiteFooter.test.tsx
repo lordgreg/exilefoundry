@@ -28,7 +28,7 @@ describe('site footer', () => {
     expect(html.match(/<footer/g)).toHaveLength(1);
 
     for (const [href, label] of [
-      ['/', 'Builds'],
+      ['/', 'Home'],
       ['/filter.html', 'Filter'],
       ['/docs/', 'Docs'],
       ['/changelog.html', 'Changelog'],

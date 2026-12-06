@@ -156,8 +156,6 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         run: npm test
       - if: steps.detect.outputs.changed == 'true'
-        run: npm run test:compat:poe2
-      - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
           unexpected="$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' | grep -Fxv 'src/generated/poe2/economy.json' || true)"

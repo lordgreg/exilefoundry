@@ -10156,7 +10156,7 @@
       "rationale": "Spectre damage depends on which spectres were acquired and on their AI uptime, and the gate does not evidence the top-end spectre package. Six estimates the known package rather than the best possible one.",
       "evidence": [
         "src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics: 13k measured damage on the modelled package.",
-        "src/builds/spectre-necromancer.yaml cons: \"Must acquire spectres\" and \"Spectre AI\" are authored."
+        "src/builds-poe1/spectre-necromancer.yaml cons: \"Must acquire spectres\" and \"Spectre AI\" are authored."
       ],
       "limitations": [
         "The spectre package is acquisition-dependent; a better or worse package moves the number.",
@@ -10171,7 +10171,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "67970aae1ca6fb91",
+      "claimHash": "cb4021e28dafcb33",
       "factsHash": "61c448e250476377"
     },
     "clear": {
@@ -10181,7 +10181,7 @@
       "confidence": "low",
       "rationale": "The build is low-APM but slow: minion AI decides acquisition and the seed names slow clear as a con. Five reflects that trade rather than crediting minions with clear speed by default.",
       "evidence": [
-        "src/builds/spectre-necromancer.yaml cons: \"Slow clear\" and \"Spectre AI\" are weight-2 authored costs.",
+        "src/builds-poe1/spectre-necromancer.yaml cons: \"Slow clear\" and \"Spectre AI\" are weight-2 authored costs.",
         "src/generated/builds/spectre-necromancer.json gates.maps-red.metrics: 9k damage at red maps on the modelled package."
       ],
       "limitations": [
@@ -10197,7 +10197,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "d237e44208a5116d",
+      "claimHash": "738c97099a104391",
       "factsHash": "6118ac48eb2f4597"
     },
     "cost": {
@@ -10208,7 +10208,7 @@
       "rationale": "No unique is required and the gear is shared caster gear, but the build uses many gem slots. Eight is an estimate; a 9 would need dated prices and a mandatory-versus-luxury split. The rating addresses the advertised pinnacle budget.",
       "evidence": [
         "src/generated/builds/spectre-necromancer.json uniques: no core unique is listed.",
-        "src/builds/spectre-necromancer.yaml pros/cons: shared caster gear is credited and many gem slots are the cost."
+        "src/builds-poe1/spectre-necromancer.yaml pros/cons: shared caster gear is credited and many gem slots are the cost."
       ],
       "limitations": [
         "No dated gear or gem prices exist in the repository."
@@ -10220,7 +10220,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "eca2024842a720c8",
+      "claimHash": "9ca3162c2063a596",
       "factsHash": null
     },
     "leveling": {
@@ -10231,7 +10231,7 @@
       "rationale": "Skeletons carry the start and Spectres arrive at 12, with mana strongly positive. Six reflects a clean hand-off where acquiring the spectres is the one route step.",
       "evidence": [
         "src/generated/builds/spectre-necromancer.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
-        "src/builds/spectre-necromancer.yaml steps: the Skeleton-to-Spectre hand-off."
+        "src/builds-poe1/spectre-necromancer.yaml steps: the Skeleton-to-Spectre hand-off."
       ],
       "limitations": [
         "Spectre acquisition depends on the campaign zones the player visits.",
@@ -10248,7 +10248,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "02f285b9c4c31e18",
+      "claimHash": "7124ef716a3d0887",
       "factsHash": "04e839914e51f557"
     }
   },

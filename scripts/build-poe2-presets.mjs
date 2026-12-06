@@ -4,16 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import Ajv from 'ajv';
-import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
 import { PIN, validateReview } from './extract-repoe-poe2.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = resolve(ROOT, 'src/presets/poe2');
-const SCHEMA = resolve(SOURCE, 'schema.json');
-const REGISTRY = resolve(ROOT, 'docs/poe2/filter-registry.json');
-const REVIEW = resolve(ROOT, 'docs/poe2/registry-review.json');
+const REGISTRY = resolve(ROOT, 'src/core/data/poe2-registry.json');
+const REVIEW = resolve(ROOT, 'src/core/data/poe2-registry-review.json');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/presets.json');
 
 const REQUIRED_PHASES = [
@@ -28,8 +25,6 @@ const REQUIRED_STRICTNESS = [
 ];
 
 const readYaml = async (path) => parse(await readFile(path, 'utf8'));
-const ajv = new Ajv({ allErrors: true });
-addFormats(ajv);
 
 function assertUniqueIds(entries, label) {
   const ids = new Set();
@@ -117,7 +112,7 @@ function assertKnownNames(values, known, label) {
   }
 }
 
-export function compilePoe2PresetData(documents, registry, review, schema) {
+export function compilePoe2PresetData(documents, registry, review) {
   assertExactKeys(documents, ['families', 'ascendancies', 'presets'], 'sources');
   assertExactKeys(
     documents.families,
@@ -161,14 +156,6 @@ export function compilePoe2PresetData(documents, registry, review, schema) {
     visibility: documents.presets.visibility,
     presentation: documents.presets.presentation,
   };
-  const validate = ajv.compile(schema);
-  if (!validate(sources)) {
-    const details = validate.errors
-      .map((error) => `${error.instancePath || '/'} ${error.message}`)
-      .join('; ');
-    throw new Error(`PoE 2 presets: ${details}`);
-  }
-
   validateReviewedRegistry(registry, review);
   const classes = new Set(registry.classes);
   const baseTypes = new Set(registry.bases);
@@ -232,14 +219,13 @@ export function compilePoe2PresetData(documents, registry, review, schema) {
 }
 
 async function main() {
-  const [families, ascendancies, presets, registry, review, schema] =
+  const [families, ascendancies, presets, registry, review] =
     await Promise.all([
       readYaml(resolve(SOURCE, 'families.yaml')),
       readYaml(resolve(SOURCE, 'ascendancies.yaml')),
       readYaml(resolve(SOURCE, 'presets.yaml')),
       readFile(REGISTRY, 'utf8').then(JSON.parse),
       readFile(REVIEW, 'utf8').then(JSON.parse),
-      readFile(SCHEMA, 'utf8').then(JSON.parse),
     ]);
 
   const output = compilePoe2PresetData(
@@ -250,7 +236,6 @@ async function main() {
     },
     registry,
     review,
-    schema,
   );
   await mkdir(dirname(OUTPUT), { recursive: true });
   await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);

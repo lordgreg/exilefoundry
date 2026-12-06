@@ -1,7 +1,3 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { buildPublishStatus, type PublishInput } from './publish.ts';
 import {
@@ -16,8 +12,6 @@ import type {
   RatingValues,
 } from './ratings.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const buildsDir = resolve(root, 'src/generated/builds');
 const BUILD = { gates: { 'maps-red': { metrics: { ehp: 1 } } } };
 const VALUES: RatingValues = {
   tankiness: 8,
@@ -73,7 +67,6 @@ function records(overrides: Record<string, RatingEvidenceInput>) {
       cost: estimate,
       ...overrides,
     },
-    legacyRatings: undefined,
     build: BUILD,
   });
   expect(result.errors).toEqual([]);
@@ -174,29 +167,5 @@ describe('publish status', () => {
         records: allSigned,
       }),
     ).toBe('draft');
-  });
-
-  it('keeps the existing legacy catalogue published', () => {
-    const baselineIds = new Set(
-      Object.keys(
-        (parse(
-          readFileSync(resolve(root, 'src/builds/config/rating-legacy.yaml'), 'utf8'),
-        ) as { builds: Record<string, unknown> }).builds,
-      ),
-    );
-    const builds = readdirSync(buildsDir)
-      .filter(
-        (name) =>
-          name.endsWith('.json') &&
-          !['index.json', 'calibration.json', 'pob-links.json'].includes(name),
-      )
-      .map((name) => JSON.parse(readFileSync(resolve(buildsDir, name), 'utf8')))
-      .filter((build) => baselineIds.has(build.id));
-    expect(builds).toHaveLength(baselineIds.size);
-    for (const build of builds) {
-      expect(build.status, build.id).toBe('verified');
-      const status = buildPublishStatus(publishInput(build));
-      expect(status, build.id).toBe('verified');
-    }
   });
 });

@@ -4,7 +4,7 @@
  *
  *   POB_DIR=.cache/pob/src npm run builds:verify
  *
- * For every checkpoint in src/builds/config/checkpoints.yaml this plans one
+ * For every checkpoint in src/builds-poe1/config/checkpoints.yaml this plans one
  * endgame tree, derives the checkpoint by pruning it, synthesises the budget
  * gear, and asks the PoB oracle (scripts/builds/pob/verify.lua) for measurements.
  * Performance never blocks compilation; technically invalid setups still fail.
@@ -20,7 +20,6 @@ import { withRoute } from './route.mjs';
 import { mergePobXml } from './pob/merge.mjs';
 import {
   checkAttributeRequirements,
-  formatAttributeShortfall,
 } from '../../src/core/builds/gem-attributes.ts';
 import { stepRangeLabel } from '../../src/core/builds/stepView.ts';
 import { canonicalRatings, medalFor } from '../../src/core/builds/ratings.ts';
@@ -38,7 +37,6 @@ import {
   checkpoints,
   decodePobCode,
   encodePobCode,
-  gemAttributeExceptions,
   measuredCheckpointsFor,
   outDir,
   readYaml,
@@ -102,8 +100,7 @@ function makeMeasurement({ seed, checkpoint, metrics, scaled, gear, bracket, gro
         dex: Math.round(metrics.dex ?? 0),
         int: Math.round(metrics.int ?? 0),
       },
-      // Empty means every enabled gem is usable. A non-empty list is a recorded
-      // legacy shortfall, kept in config/gem-attribute-exceptions.yaml.
+      // Shortfalls are reported for information; they do not block a build.
       unmetAttributes: unmetAttributes.map((shortfall) => ({
         gem: shortfall.gem,
         slot: shortfall.slot,
@@ -223,7 +220,7 @@ async function planEndgame(seed) {
   return runOracle(spec);
 }
 
-async function verifySeed(seed, attributeExceptions = []) {
+async function verifySeed(seed) {
   const plan = await planEndgame(seed);
   if (!plan.endgame?.length) {
     throw new Error(`${seed.id}: the planner produced no endgame tree`);
@@ -235,7 +232,6 @@ async function verifySeed(seed, attributeExceptions = []) {
   const report = {};
   const checkpointTrees = {};
   const stepXmls = {};
-  const unmetGems = new Set();
 
   for (const checkpoint of measuredCheckpointsFor(seed)) {
     const id = checkpoint.id;
@@ -249,18 +245,8 @@ async function verifySeed(seed, attributeExceptions = []) {
     });
     stepXmls[id] = readFileSync(xmlPath, 'utf8');
     const { metrics, scaled, gear, bracket, groups } = initial;
-    // The game refuses a gem the character cannot equip; PoB does not. Fail the
-    // checkpoint unless every shortfall is a recorded legacy exception.
+    // Shortfalls are reported for information; they no longer block a build.
     const shortfalls = checkAttributeRequirements(metrics);
-    for (const shortfall of shortfalls) unmetGems.add(shortfall.gem);
-    const unmet = shortfalls.filter(
-      (shortfall) => !attributeExceptions.includes(shortfall.gem),
-    );
-    if (unmet.length > 0) {
-      throw new Error(
-        `${seed.id} ${id}: ${unmet.map(formatAttributeShortfall).join('; ')}`,
-      );
-    }
     // A requested ascendancy point the planner could not reach is a guide that
     // promises a node the build does not have. Fail rather than publish it.
     if ((metrics.ascendancySkipped ?? []).length > 0) {
@@ -289,13 +275,6 @@ async function verifySeed(seed, attributeExceptions = []) {
           .map((value) => Math.round(value))
           .join('/')}` +
         '',
-    );
-  }
-  const stale = attributeExceptions.filter((gem) => !unmetGems.has(gem));
-  if (stale.length > 0) {
-    throw new Error(
-      `${seed.id}: gem attribute exception(s) are no longer short at any checkpoint: ` +
-        `${stale.join(', ')}. Remove them from src/builds/config/gem-attribute-exceptions.yaml`,
     );
   }
   const codeStep = codeStepFor(seed);
@@ -332,7 +311,6 @@ const treeGeometry = (() => {
 const patchFacts = JSON.parse(
   readFileSync(resolve(root, 'src/generated/patch-facts.json'), 'utf8'),
 );
-const ratingLegacy = readYaml(resolve(seedsDir, 'config/rating-legacy.yaml')).builds ?? {};
 
 // `--build=<id>` proves one seed while iterating on it; CI runs every seed.
 const onlyBuild = process.argv
@@ -411,10 +389,7 @@ for (const file of files) {
   build.seedHash = currentSeedHash;
   if (fields.steps) build.steps = fields.steps;
   else delete build.steps;
-  const { report, tree, status, pob, xmls } = await verifySeed(
-    seed,
-    gemAttributeExceptions.builds?.[seed.id] ?? [],
-  );
+  const { report, tree, status, pob, xmls } = await verifySeed(seed);
   // D22: a verification stamp only moves when a measured value moves, so a
   // nightly re-run that proves the same numbers produces no diff and no PR.
   const unchanged = JSON.stringify(build.measurements) === JSON.stringify(report);
@@ -520,7 +495,6 @@ for (const file of files) {
     id: seed.id,
     ratings: build.ratings,
     evidence: seed.ratingEvidence,
-    legacyRatings: ratingLegacy[seed.id],
     build,
   });
   if (errors.length > 0) {

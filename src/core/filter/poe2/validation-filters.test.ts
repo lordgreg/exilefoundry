@@ -9,7 +9,7 @@ import { poe2FilterFileName } from '../../../sync/poe2File.ts';
 import { poe2CandidateHeader, preparePoe2StarterFilter } from './starter.ts';
 import type { Poe2PresetSelection } from './presets.ts';
 
-const OUTPUT_DIR = fileURLToPath(new URL('../../../../docs/poe2/validation-filters/', import.meta.url));
+const OUTPUT_DIR = fileURLToPath(new URL('./fixtures/validation-filters/', import.meta.url));
 const WRITE = process.env.POE2_WRITE_VALIDATION_FILTERS === '1';
 
 /**

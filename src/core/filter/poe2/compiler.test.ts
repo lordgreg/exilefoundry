@@ -22,7 +22,7 @@ import {
 import { resolveGame } from '../../games/resolve.ts';
 import type { Poe2Filter } from './types.ts';
 
-const FIXTURE_DIR = fileURLToPath(new URL('../../../../docs/poe2/filter-probes/', import.meta.url));
+const FIXTURE_DIR = fileURLToPath(new URL('./fixtures/filter-probes/', import.meta.url));
 const SOURCE_DIR = fileURLToPath(new URL('../../../', import.meta.url));
 
 const betaFilter: Poe2Filter = {

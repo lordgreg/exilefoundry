@@ -5,21 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const commands = {
-  build: {
-    poe1: 'compile-builds.mjs',
-    poe2: '../poe2/builds/compile.mjs',
-  },
-  verify: {
-    poe1: 'verify.mjs',
-    poe2: '../poe2/builds/verify.mjs',
-  },
-  'patch-facts': {
-    poe1: 'patch-facts.mjs',
-    poe2: '../poe2/builds/patch-facts.mjs',
-  },
-  check: { poe1: 'check-pob-code.mjs', poe2: '../poe2/builds/check.mjs' },
-  sign: { poe1: 'sign-guide.mjs', poe2: '../poe2/builds/sign.mjs' },
-  publish: { poe1: 'publish-pobs.mjs', poe2: '../poe2/builds/publish.mjs' },
+  build: { poe1: 'compile-builds.mjs' },
+  verify: { poe1: 'verify.mjs' },
+  'patch-facts': { poe1: 'patch-facts.mjs' },
+  check: { poe1: 'check-pob-code.mjs' },
+  sign: { poe1: 'sign-guide.mjs' },
+  publish: { poe1: 'publish-pobs.mjs' },
 };
 
 export function resolveBuildCommand(operation, game = 'poe1') {

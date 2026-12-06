@@ -52,14 +52,14 @@ function waitForServer() {
   });
 }
 
-async function assertProductionExcludesSpark() {
+async function assertProductionExcludesRemovedDraft() {
   const assetDirectory = path.join(repository, 'dist/assets');
   const assets = await readdir(assetDirectory);
   const scripts = await Promise.all(assets
     .filter((name) => name.endsWith('.js'))
     .map((name) => readFile(path.join(assetDirectory, name), 'utf8')));
   assert(!scripts.some((script) => script.includes('spark-sorceress-chronomancer-draft')),
-    'Production JavaScript contains the local Spark draft identifier');
+    'Production JavaScript contains a removed draft identifier');
 }
 
 async function assertNoOverflow(page, width) {
@@ -78,7 +78,7 @@ async function assertNoOverflow(page, width) {
 }
 
 try {
-  await assertProductionExcludesSpark();
+  await assertProductionExcludesRemovedDraft();
   const address = await waitForServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
@@ -114,43 +114,26 @@ try {
       await page.waitForURL((url) => url.pathname.endsWith('/builds.html') && url.search === '?game=poe2');
       await page.getByRole('heading', { name: 'Builds', exact: true }).waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
-      const sparkCard = page.getByTestId('poe2-guide-card').filter({
-        has: page.getByRole('link', { name: /Spark Sorceress/ }),
+      const placeholderCard = page.getByTestId('poe2-guide-card').filter({
+        has: page.getByRole('link', { name: /placeholder guide/i }),
       }).first();
-      await sparkCard.waitFor({ state: 'visible' });
-
-      const sorceress = page.getByRole('button', { name: 'Sorceress', exact: true });
-      await sorceress.click();
-      assert.equal(await sorceress.getAttribute('aria-pressed'), 'true');
-      await page.getByTestId('poe2-catalogue-count').getByText('1/1 shown').waitFor();
-      await sorceress.click();
-      await page.getByTestId('poe2-catalogue-count').getByText('1/1 shown').waitFor();
-      await sorceress.click();
-      await page.getByRole('button', { name: 'Reset', exact: true }).click();
-      await sparkCard.waitFor({ state: 'visible' });
+      await placeholderCard.waitFor({ state: 'visible' });
       await assertNoOverflow(page, viewport.width);
 
-      const sparkLink = sparkCard.getByRole('link', { name: /Spark Sorceress/ });
-      assert((await sparkLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
+      const placeholderLink = placeholderCard.getByRole('link', { name: /placeholder guide/i });
+      assert((await placeholderLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
         'PoE 2 catalogue does not use the shared build details route');
-      await sparkLink.click();
+      await placeholderLink.click();
       await page.waitForURL((url) => url.pathname.endsWith('/build.html') && url.search === '?game=poe2');
-       await page.getByText('Draft · local review only · not in the verified catalogue').waitFor();
-      assert.match(await page.title(), /Spark Sorceress/);
+      await page.getByText('Placeholder guide. It is not a verified Path of Exile 2 build yet.').waitFor();
+      assert.match(await page.title(), /placeholder guide/i);
 
-      const steps = page.getByRole('navigation', { name: 'Guide steps' });
-      await steps.getByRole('button', { name: 'Second trial', exact: true }).click();
-      await page.getByRole('heading', { name: 'Gems at level 42', exact: true }).waitFor();
-      await steps.getByRole('button', { name: /^Endgame/ }).click();
-      const endgameStep = steps.getByRole('button', { name: 'Level 100 optimization', exact: true });
-      await endgameStep.waitFor({ state: 'visible' });
-      await endgameStep.click();
-      await page.getByRole('heading', { name: 'Gems at level 100', exact: true }).waitFor();
-      assert.equal(await endgameStep.getAttribute('aria-current'), 'step');
-      await page.locator('[aria-label^="Level 100 optimization passive tree"]').waitFor();
+      const steps = page.getByLabel('Guide steps');
+      await steps.getByRole('link', { name: /Maps/ }).click();
+      await page.getByText(/Placeholder mapping step/).waitFor();
       await assertNoOverflow(page, viewport.width);
       await page.screenshot({
-        path: path.join(repository, '.cache', 'browser', `build-v3-spark-${viewport.width}.png`),
+        path: path.join(repository, '.cache', 'browser', `build-v3-poe2-placeholder-${viewport.width}.png`),
         fullPage: true,
       });
 

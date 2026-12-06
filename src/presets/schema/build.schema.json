@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/lordgreg/exilefoundry/build.schema.json",
   "title": "Build seed",
-  "description": "A hand-curated build seed under src/builds/. The pipeline proves it against Path of Building and either publishes it or rejects it; it never invents one.",
+  "description": "A hand-curated build seed under src/builds-poe1/. The pipeline proves it against Path of Building and either publishes it or rejects it; it never invents one.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -125,7 +125,7 @@
     "stepPlan": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-      "description": "Profile in src/builds/config/step-plans.yaml; resolves goals, gear targets and crafting for every checkpoint."
+      "description": "Profile in src/builds-poe1/config/step-plans.yaml; resolves goals, gear targets and crafting for every checkpoint."
     },
     "flagship": {
       "type": "boolean",
@@ -316,7 +316,7 @@
     "gearProfile": {
       "type": "string",
       "minLength": 1,
-      "description": "Which entry in src/builds/gear/profiles.yaml supplies the bases. Defaults to `caster`, the budget's shared slot table."
+      "description": "Which entry in src/builds-poe1/gear/profiles.yaml supplies the bases. Defaults to `caster`, the budget's shared slot table."
     },
     "filter": {
       "type": "object",

@@ -1,0 +1,520 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+stepPlan: meta-animate-weapon-ranged
+id: meta-animate-weapon-ranged-arms-necromancer
+name: Ranged Animate Weapons Necromancer
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Animate Weapon of Ranged Arms
+flagship: false
+summary: "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line of animated bows, supported by spectres and an Animate Guardian. The trade version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block shell, and levels with Absolution until the transfigured weapon gem is available."
+pros:
+  - weight: 3
+    text: Weapons fire while you move
+  - weight: 3
+    text: Poison scales without your gear
+  - weight: 2
+    text: Spectres and Animate Guardian buffs
+  - weight: 2
+    text: Block-capped Necromancer shell
+  - weight: 1
+    text: Cheap guide uniques before pinnacle
+cons:
+  - weight: 3
+    text: Needs ranged weapons on the ground
+  - weight: 3
+    text: Weapons expire
+  - weight: 2
+    text: Animate Guardian can die
+  - weight: 2
+    text: Poison needs ramp
+  - weight: 1
+    text: Wealthy pinnacle uniques
+ratings:
+  tankiness: 7
+  singleTarget: 7
+  clear: 7
+  cost: 4
+  leveling: 5
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      A block-capped Necromancer shell with 7.3k life and 1.8k ES is solid, but
+      the defence assumes the minions stay alive and the pinnacle uniques are
+      equipped, and chaos depends on the flask. Seven estimates that conditional
+      shell rather than an unconditional pool.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.3k life,
+        1.8k ES.
+      - >-
+        src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml uniques:
+        three core uniques carry the pinnacle shell.
+    limitations:
+      - >-
+        The minion screen and the pinnacle uniques are both assumed; losing
+        either changes the picture.
+      - >-
+        The chaos cap is flask-supplied.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ranged poison blades with pierce and Greater Multiple Projectiles give the
+      build real sustained damage, and eight blades are modelled. Seven is
+      conservative because poison ramp and blade uptime are unproven, and the
+      legacy 9 had no comparator.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.endgame-pinnacle.metrics: 208k modelled with eight blades.
+      - >-
+        src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml cons: poison
+        ramp and weapons expiring are authored.
+    limitations:
+      - >-
+        Poison ramp time against a boss phase is not measured.
+      - >-
+        Blade count, expiry and re-summon time are assumptions.
+      - >-
+        Pinnacle reports no unmet attributes, so the blades' damage model is
+        legal; the unproven parts are the eight-blade count, blade expiry and
+        re-summon uptime, and poison ramp.
+    facts: [gates.endgame-pinnacle.metrics.dps]
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ranged weapons fire while the player moves, which is strong coverage and
+      keeps actions per pack low. Seven, because weapon supply, expiry and
+      minion AI cap the consistency of that coverage.
+    evidence:
+      - >-
+        src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml pros/cons:
+        "Weapons fire while you move" is credited and "Weapons expire" is the
+        authored cost.
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.maps-red.metrics: 186k damage at red maps.
+    limitations:
+      - >-
+        Weapon availability on the ground is not measured.
+      - >-
+        No pack-density observation exists.
+    facts: [gates.maps-red.metrics.dps]
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Three core uniques include a pinnacle unique (Covenant, Darkness
+      Enthroned, Ashes of the Stars) and seven optional luxury items include
+      Mageblood. Four estimates an expensive advertised endgame; the guide's
+      cheap pre-pinnacle claim cannot be checked without prices. The rating
+      addresses the advertised trade-budget pinnacle stage; the pre-pinnacle
+      version is a different claim.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        uniques: three core and seven optional items.
+      - >-
+        src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml cons:
+        "Wealthy pinnacle uniques" is authored.
+    limitations:
+      - >-
+        No dated prices exist, so the cheap pre-pinnacle claim is unknown rather
+        than proven.
+      - >-
+        The core uniques are mandatory for the advertised performance; the
+        optional list is not.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
+  leveling:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      The route plays Summon Raging Spirit into Absolution and only reaches
+      Animate Weapons at level 80, so the campaign playstyle is not the endgame
+      playstyle. Five reflects a long, three-stage route with a late payoff.
+    evidence:
+      - >-
+        src/builds-poe1/meta-animate-weapon-ranged-arms-necromancer.yaml steps: SRS
+        and Absolution carry the campaign before the level-80 swap.
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 122
+        and 211 after the integrated attribute/mana correction.
+    limitations:
+      - >-
+        The positive mana pools remove the old sustain finding; the late
+        level-80 swap is still the route's practical cost.
+      - >-
+        No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
+gearProfile: minion-caster
+minionCount: 8
+tree:
+  targets:
+    - minions deal increased damage
+    - increased maximum life
+    - minions have increased attack speed
+    - minion damage
+    - increased skill effect duration
+    - minions have increased maximum life
+    - chance to block
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Summon Raging Spirit
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Added Lightning Damage
+              - Chance to Poison
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Minion Damage
+              - Summon Phantasm
+          - slot: Weapon 1
+            gems:
+              - Shield Charge
+              - Faster Attacks
+          - slot: Boots
+            gems:
+              - Flame Dash
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+      - id: leveling-12-28
+        level: 28
+        main: Summon Raging Spirit
+        trigger:
+          from: 12
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Added Lightning Damage
+              - Chance to Poison
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+              - Minion Damage
+              - Minion Speed
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+      - id: leveling-28-38
+        level: 38
+        main: Absolution
+        trigger:
+          from: 28
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Physical to Lightning
+              - Spell Echo
+              - Minion Damage
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+          - slot: mana
+            name: Greater Mana Flask
+          - slot: utility
+            name: Amethyst Flask
+          - slot: utility
+            name: Quicksilver Flask
+      - id: leveling-38-68
+        level: 68
+        main: Absolution
+        trigger:
+          from: 38
+          link: 5
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Physical to Lightning
+              - Spell Echo
+              - Minion Damage
+              - Controlled Destruction
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: mana
+            name: Hallowed Mana Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quartz Flask
+          - slot: utility
+            name: Amethyst Flask
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 68
+          skill: Animate Weapon of Ranged Arms
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Animate Weapon of Ranged Arms
+              - Chance to Poison
+              - Minion Damage
+              - Added Chaos Damage
+              - Void Manipulation
+          - &a1
+            slot: Gloves
+            gems:
+              - Bone Offering
+              - Desecrate
+              - Convocation
+          - &a2
+            slot: Boots
+            gems:
+              - Raise Spectre
+              - Minion Life
+              - Animate Guardian
+              - Despair
+          - &a3
+            slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - &a4
+            slot: Weapon 1
+            gems:
+              - Shield Charge
+              - Faster Attacks
+        flasks: &a5
+          - slot: life
+            name: Divine Life Flask
+          - slot: mana
+            name: Eternal Mana Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quartz Flask
+          - slot: utility
+            name: Amethyst Flask
+      - id: maps-red
+        level: 90
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 80
+        measure: true
+        gems: &a6
+          - slot: Body Armour
+            gems:
+              - Animate Weapon of Ranged Arms
+              - Minion Damage
+              - Void Manipulation
+              - Greater Unleash
+              - Pierce
+              - Greater Multiple Projectiles
+          - *a1
+          - *a2
+          - *a3
+          - *a4
+        flasks: *a5
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 90
+        measure: true
+        gems: *a6
+        flasks: *a5
+ascendancyOrder:
+  - node: mindless-aggression
+    lab: 1
+  - node: unnatural-strength
+    lab: 2
+  - node: mistress-of-sacrifice
+    lab: 3
+  - node: commander-of-darkness
+    lab: 4
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a summoner in a bad position.
+uniques:
+  core:
+    - displayName: The Covenant
+      slot: body
+      baseType: Spidersilk Robe
+      ssfSource: Trade body; the minion damage is the reason to wear it.
+    - displayName: Darkness Enthroned
+      slot: belt
+      baseType: Stygian Vise
+      ssfSource: Trade belt; the abyss jewels carry the minion poison chance.
+    - displayName: Ashes of the Stars
+      slot: amulet
+      baseType: Onyx Amulet
+      from: pinnacle
+      ssfSource: Pinnacle unique; quality is the minion gem level and reservation.
+  optional:
+    - displayName: Kalandra's Touch
+      slot: ring
+      baseType: Ring
+    - displayName: Mageblood
+      slot: belt
+      baseType: Heavy Belt
+    - displayName: Leer Cast
+      slot: helmet
+      baseType: Festival Mask
+    - displayName: Kingmaker
+      slot: weapon
+      baseType: Despot Axe
+    - displayName: Gravebind
+      slot: gloves
+      baseType: Hydrascale Gauntlets
+    - displayName: Windscream
+      slot: boots
+      baseType: Reinforced Greaves
+    - displayName: Crown of the Tyrant
+      slot: helmet
+      baseType: Magistrate Crown
+guide:
+  summary:
+    text: Ranged Animate Weapons Necromancer measures {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The animated bows poison from range while you position; The Covenant and Darkness Enthroned carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone Offering, Mistress of Sacrifice and the spectres keep the swarm alive.
+    facts:
+      - mainSkill
+      - ascendancyId
+      - uniques.core
+      - gates.maps-red.metrics.dps
+      - gates.endgame-pinnacle.metrics.dps
+  leveling:
+    text: Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle campaign and the spectre/offering package stays alive. Look for Strength on jewellery before switching to Absolution, then on the belt before maps. Use Herald of Purity without supports in the Absolution steps to leave room to cast. The measured damage at the first checkpoint is {{gates.leveling-1-12.metrics.dps|dps}}; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
+    facts:
+      - gates.leveling-1-12.metrics.dps
+      - gates.leveling-12-28.metrics.dps
+  maps:
+    text: At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage, {{gates.maps-red.metrics.ehp|int}} effective life and {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep Bone Offering and the spectres up, and recast the bows only when the old ones expire.
+    facts:
+      - gates.maps-red.metrics.dps
+      - gates.maps-red.metrics.ehp
+      - gates.maps-red.metrics.maxHit
+  bossing:
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the bows before the burst, refresh the offering, and keep the Animate Guardian out of the first slam.
+    facts:
+      - gates.endgame-pinnacle.metrics.dps
+      - gates.endgame-pinnacle.metrics.ehp
+      - gates.endgame-pinnacle.metrics.maxHit
+changelog:
+  - season: covens
+    date: 2026-11-29
+    notes:
+      - "First META guide: Ranged Animate Weapons Necromancer."
+meta: true
+budgetOverrides:
+  maps-red: trade
+  pinnacle: trade
+spectres:
+  - Metadata/Monsters/BloodChieftain/MonkeyChiefBloodEnrage
+  - Metadata/Monsters/LeagueAzmeri/SpecialCorpses/RobotArgusMid
+  - Metadata/Monsters/LeagueAzmeri/SpecialCorpses/VikingMid
+filter:
+  slots:
+    weapon:
+      itemClasses:
+        - Wand
+      bases:
+        - Driftwood Wand
+        - Convoking Wand
+    offhand:
+      itemClasses:
+        - Shield
+      bases:
+        - Twig Spirit Shield
+        - Yew Spirit Shield
+        - Bone Spirit Shield
+        - Chiming Spirit Shield

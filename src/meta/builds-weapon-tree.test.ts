@@ -82,7 +82,7 @@ function readBuild(id: string): CompiledBuild {
 
 function readSeed(id: string): Seed {
   return parse(
-    readFileSync(resolve(root, `src/builds/${id}.yaml`), 'utf8'),
+    readFileSync(resolve(root, `src/builds-poe1/${id}.yaml`), 'utf8'),
   ) as Seed;
 }
 

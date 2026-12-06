@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import registry from '../../../docs/poe2/filter-registry.json';
-import review from '../../../docs/poe2/registry-review.json';
+import registry from './poe2-registry.json';
+import review from './poe2-registry-review.json';
 import { POE2_TARGET } from '../games/capabilities.ts';
 
 describe('PoE 2 development registry', () => {
@@ -24,7 +24,7 @@ describe('PoE 2 development registry', () => {
     ] as const) {
       for (const { name, probe } of entries) {
         const path = new URL(
-          `../../../docs/poe2/filter-probes/${probe}.filter`,
+          `../filter/poe2/fixtures/filter-probes/${probe}.filter`,
           import.meta.url,
         );
         const lines = readFileSync(path, 'utf8').split('\n').map((line) => line.trim());

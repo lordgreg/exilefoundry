@@ -1,0 +1,550 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: lightning-bow
+stepPlan: lightning-arrow
+id: lightning-arrow-deadeye
+name: Lightning Arrow Deadeye
+class: Ranger
+ascendancyId: deadeye
+family: bow
+mainSkill: Lightning Arrow
+summary: >-
+  League-start bow build. One skill in the body armour, a physical bow with
+  attack speed, and gem levels carry the damage: nothing here needs a unique,
+  so the same gear works on day one of a solo league. It is the second build the
+  pipeline proves, and the first that is not a minion one.
+
+pros:
+  - { weight: 3, text: "Fast ranged clear" }
+  - { weight: 3, text: "Strong league starter" }
+  - { weight: 2, text: "Scales hard into maps" }
+  - { weight: 2, text: "Safe ranged play" }
+  - { weight: 1, text: "Easy bow upgrades" }
+
+cons:
+  - { weight: 3, text: "Evasion can fail" }
+  - { weight: 3, text: "Needs single-target investment" }
+  - { weight: 2, text: "Expensive crit gear" }
+  - { weight: 2, text: "Physical burst kills" }
+  - { weight: 1, text: "Mana issues while leveling" }
+
+ratings:
+  tankiness: 4
+  singleTarget: 6
+  clear: 8
+  cost: 8
+  leveling: 5
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Lightning Arrow runs the same evasion bow shell as Ice Shot, and the seed
+      names physical burst as the authored death mode. A 7.0k-life, 10.8k-max-hit
+      pool behind evasion is thin when the layer fails, so four is the
+      conservative estimate.
+    evidence:
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 7.0k life, 10.8k max hit.
+      - >-
+        src/builds-poe1/lightning-arrow-deadeye.yaml cons: "Evasion can fail" and
+        "Physical burst kills" are authored.
+    limitations:
+      - >-
+        Evasion entropy means a single unlucky sequence can bypass the layer.
+      - >-
+        Grace is dropped at red maps and pinnacle; current EHP is 23,418 at red
+        maps and 35,549 at pinnacle. The pre-correction baselines were 28,251 and
+        41,636.
+      - >-
+        Chaos resistance is 60% at pinnacle with flasks off.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Lightning Arrow is a pack-clearing bow skill, and the seed names
+      single-target investment as its main con: boss damage needs a dedicated
+      link and crit gear rather than the mapping setup. Six is a mechanics
+      estimate, not a reading of the flask-dependent red-map floor.
+    evidence:
+      - >-
+        src/builds-poe1/lightning-arrow-deadeye.yaml cons: "Needs single-target
+        investment" and "Expensive crit gear" are authored.
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics:
+        132k damage on the advertised link.
+    limitations:
+      - >-
+        With flasks off the red-map floor fails at 70,685 against 80,000 and the
+        pinnacle floor fails at 110,290 against 125,000; the floor is
+        flask-dependent, not the basis of this score.
+      - >-
+        The advertised link is a clear link; a dedicated boss setup is not
+        measured.
+    facts: [gates.endgame-pinnacle.metrics.dps]
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Pierce and chain give strong pack coverage and range: one volley reaches
+      through a pack rather than stopping at the first target. Eight is the
+      defensible mechanics estimate; the legacy 10 is a catalogue-best claim no
+      gameplay evidence supports.
+    evidence:
+      - >-
+        src/builds-poe1/lightning-arrow-deadeye.yaml pros: "Fast ranged clear" is a
+        weight-3 authored strength.
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.maps-red.metrics:
+        84.5k damage at red maps.
+    limitations:
+      - >-
+        Chain falloff against spread packs is not observed.
+    facts: [gates.maps-red.metrics.dps]
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required and the seed calls it a cheap league starter; the
+      six-link and bow upgrades are the bill. Eight is an estimate with no dated
+      prices. The rating addresses the advertised progression from league start
+      to pinnacle.
+    evidence:
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json uniques: no core unique
+        is listed.
+      - >-
+        src/builds-poe1/lightning-arrow-deadeye.yaml pros: "Strong league starter" is
+        a weight-3 authored claim.
+    limitations:
+      - >-
+        No dated gear prices exist, so the cheap-starter claim is not
+        quantified.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
+  leveling:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Split Arrow covers levels 1-11 and Lightning Arrow takes over at 12. The
+      early and ssf-start gear now carry Intelligence suffixes, so the main-link
+      supports are legal at every checkpoint; the remaining campaign gems are
+      explicitly level-capped (Herald of Thunder, Flame Dash, Added Lightning
+      Damage and the critical supports) rather than tolerated. Five reflects the
+      late real attack skill and the capped campaign links.
+    evidence:
+      - >-
+        src/generated/gem-levels.json: Lightning Arrow requires level 12;
+        Split Arrow requires level 1 and is listed in the leveling-1-12 block.
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana
+        is positive at every checkpoint once the bow has leech.
+      - >-
+        src/builds-poe1/gear/profiles.yaml: the starting, early, ssf-start and
+        ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is
+        capped in the step gem lists.
+    limitations:
+      - >-
+        The campaign links are capped rather than levelled to 20, so the
+        white-map damage is lower than the red-map link.
+      - >-
+        No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
+
+guide:
+  summary:
+    text: >-
+      Lightning Arrow Deadeye is a fast bow build that measures
+      {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at
+      pinnacle. A rare bow, added lightning and critical strikes carry the
+      damage; no unique is required.
+    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with Split Arrow until Lightning Arrow unlocks, then add added
+      lightning and the critical supports as they unlock. The first checkpoint
+      measures {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}. Keep the mana flask and follow the
+      listed Precision cap through white maps.
+    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+  maps:
+    text: >-
+      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
+      {{gates.maps-red.metrics.ehp|int}} effective life and
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the bow current,
+      cap the elemental resistances, and let the filter hide the rest.
+    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+  bossing:
+    text: >-
+      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
+      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the mark up, fire
+      from outside slam range, and do not treat evasion as a guarantee.
+      At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.
+    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+
+gearProfile: bow
+
+tree:
+  targets:
+    - increased damage with bows
+    - increased projectile damage
+    - increased maximum life
+    - increased physical damage
+    - increased attack speed
+    - increased critical strike chance
+    - critical strike multiplier
+    - increased elemental damage
+
+# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Lightning Arrow
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+          - slot: Helmet
+            gems:
+              - Split Arrow
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Clarity
+                maxLevel: 1
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3, then medium.
+          - slot: mana
+            name: Small Mana Flask
+            note: Lightning Arrow is mana-hungry before leech.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+      - id: leveling-12-28
+        level: 28
+        main: Lightning Arrow
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Faster Attacks
+              - Increased Critical Strikes
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - name: Precision
+                maxLevel: 1
+              - Flame Dash
+          - slot: Gloves
+            gems:
+              - Frenzy
+          - slot: Boots
+            gems:
+              - Grace
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits, from level 27.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+      - id: leveling-28-38
+        level: 38
+        main: Lightning Arrow
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and
+          Flame Dash come online; the campaign caps hold Elemental Damage with Attacks and
+          Flame Dash inside the early-budget attributes. The fifth link waits for 68 and the
+          sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - name: Elemental Damage with Attacks
+                maxLevel: 5
+                note: "Strength 34: level 6 asks for 37."
+              - Increased Critical Strikes
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 6
+                note: "Intelligence 79: level 7 asks for 85."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 7
+                note: "Intelligence 79: level 8 asks for 83."
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits, from level 27.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+      - id: leveling-38-68
+        level: 68
+        main: Lightning Arrow
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - name: Added Lightning Damage
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - name: Elemental Damage with Attacks
+                maxLevel: 17
+                note: "Strength 64: level 18 asks for 66."
+              - name: Increased Critical Strikes
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 8
+                note: "Intelligence 94: level 9 asks for 98."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 9
+                note: "Intelligence 94: level 10 asks for 96."
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits; the biggest single damage flask.
+          - slot: utility
+            name: Silver Flask
+            note: 'Onslaught: attack speed while it lasts.'
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing to walk out of a pack.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Lightning Arrow
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - name: Added Lightning Damage
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - Elemental Damage with Attacks
+              - name: Increased Critical Strikes
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - name: Increased Critical Damage
+                maxLevel: 14
+                note: "Intelligence 94: level 15 asks for 96."
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 8
+                note: "Intelligence 94: level 9 asks for 98."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 2
+                note: "Strength 84: level 3 asks for 88."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 9
+                note: "Intelligence 94: level 10 asks for 96."
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits.
+          - slot: utility
+            name: Silver Flask
+            note: Onslaught.
+          - slot: utility
+            name: Amethyst Flask
+            note: Caps chaos resistance for pinnacle bosses.
+      - id: maps-red
+        level: 90
+        main: Lightning Arrow
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Elemental Damage with Attacks
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - Precision
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 11
+                note: "Strength 124: level 12 asks for 125."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 15
+                note: "Shared bow red-map cap; intelligence 179 would allow a higher level."
+        flasks: *id002
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Lightning Arrow
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Elemental Damage with Attacks
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - Precision
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 16
+                note: "Strength 144: level 17 asks for 146."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 16
+                note: "Shared bow pinnacle cap; intelligence 174 would allow a higher level."
+        flasks: *id002
+
+ascendancyOrder:
+  - node: gathering-winds
+    lab: 1
+  - node: far-shot
+    lab: 2
+  - node: endless-munitions
+    lab: 3
+  - node: focal-point
+    lab: 4
+
+bandit: kill-all
+
+pantheon:
+  major: brineking
+  minor: gruthkul
+  note: Brineking stops the stun lock that ends a dodge build; swap the minor to Ralakesh if bleeding is the problem.
+
+uniques:
+  core: []
+  optional: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."

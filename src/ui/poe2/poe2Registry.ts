@@ -1,5 +1,5 @@
-import registry from '../../../docs/poe2/filter-registry.json';
-import evidence from '../../../docs/poe2/registry-review.json';
+import registry from '../../core/data/poe2-registry.json';
+import evidence from '../../core/data/poe2-registry-review.json';
 import { isPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 
 export interface Poe2Registry {

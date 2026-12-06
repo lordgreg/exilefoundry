@@ -115,10 +115,10 @@ scope.
 | Campaign leveling | build JSON `ratings.leveling` (integer or `null`) and `ratingEvidence.leveling` |
 | Measured metrics | Compiled step measurements and exact provenance |
 | Flasks-off | `src/generated/builds/validation/no-flasks.json` |
-| Gem attribute debt | `src/builds/config/gem-attribute-exceptions.yaml` |
+| Gem attribute debt | `src/builds-poe1/config/gem-attribute-exceptions.yaml` |
 | Leveling steps | build JSON `steps`, seed `steps` |
-| Gem acquisition | `src/generated/gem-levels.json`, `src/builds/config/gem-sources.yaml` |
-| Gear and budgets | `src/builds/gear/*.yaml` and step-plan guidance |
+| Gem acquisition | `src/generated/gem-levels.json`, `src/builds-poe1/config/gem-sources.yaml` |
+| Gear and budgets | `src/builds-poe1/gear/*.yaml` and step-plan guidance |
 | Patch identity | `src/generated/patch-facts.json`, build JSON `pipeline` |
 | PoB code | `public/builds/<id>.pob`, build JSON `pob.byStep` |
 | Guide claim | build JSON `guide.<section>.text` |

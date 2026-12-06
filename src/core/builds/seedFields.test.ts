@@ -9,7 +9,7 @@ import { compileSeedFields } from '../../../scripts/builds/seed-fields.mjs';
 import { measuredCheckpointsFor } from '../../../scripts/builds/pipeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const seedsDir = resolve(root, 'src/builds');
+const seedsDir = resolve(root, 'src/builds-poe1');
 const buildsDir = resolve(root, 'src/generated/builds');
 
 describe('seed-derived fields', () => {
