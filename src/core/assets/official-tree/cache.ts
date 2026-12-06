@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   isSafeRelativePath,
   splitSafeRelativePath,
@@ -9,20 +9,26 @@ import {
 } from './sources.ts';
 
 export const OFFICIAL_ASSETS_ENV = 'EXILEFOUNDRY_OFFICIAL_ASSETS';
+export const OFFICIAL_ASSETS_DIR_ENV = 'EXILEFOUNDRY_OFFICIAL_ASSETS_DIR';
 export const OFFICIAL_ASSETS_URL_PREFIX = '/__official-assets/';
 
 export interface OfficialAssetsCacheEnvironment {
   readonly XDG_CACHE_HOME?: string;
   readonly HOME?: string;
+  readonly [OFFICIAL_ASSETS_DIR_ENV]?: string;
 }
 
 /**
- * External cache root mandated for local development assets:
- * `${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets`.
+ * Resolve a caller-supplied external import directory first. The default cache
+ * remains convenient for local development; deployment builds must use an
+ * explicit external directory and explicit asset opt-in.
  *
- * The repository, CI artifacts and production build never contain these files.
+ * The repository and ordinary build output never contain these files. A
+ * static build can opt in only with an external root and the explicit switch.
  */
 export function officialAssetsCacheRoot(environment: OfficialAssetsCacheEnvironment): string {
+  const configuredRoot = environment[OFFICIAL_ASSETS_DIR_ENV]?.trim();
+  if (configuredRoot) return resolve(configuredRoot);
   const configured = environment.XDG_CACHE_HOME?.trim();
   const home = environment.HOME?.trim();
   const base = configured || (home ? join(home, '.cache') : undefined);
