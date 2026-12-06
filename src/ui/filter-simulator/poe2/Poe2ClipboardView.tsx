@@ -1,9 +1,13 @@
-import type { PreviewItem, MatchResult, ItemRarity } from '../../../core/preview/match.ts';
+import type { PreviewItem, MatchResult } from '../../../core/preview/match.ts';
 import type { Rule } from '../../../core/filter/types.ts';
 import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
 import type { Poe2Color, Poe2Shape } from '../../../core/filter/poe2/types.ts';
 import { parsePoe2ClipboardText, type Poe2ClipboardItem } from '../../../core/demo/poe2/parse-clipboard.ts';
-import { POE2_SIMULATOR_SAMPLES } from '../../../core/demo/poe2/simulator-samples.ts';
+import {
+  POE2_SIMULATOR_PREVIEW_ITEMS,
+  poe2ClipboardItemToPreviewItem,
+} from '../../../core/demo/poe2/simulator-preview-items.ts';
+export { POE2_SIMULATOR_PREVIEW_ITEMS } from '../../../core/demo/poe2/simulator-preview-items.ts';
 export type {
   Poe2ClipboardResult,
   Poe2ClipboardItem,
@@ -29,35 +33,6 @@ export interface StyleFields {
 export interface Poe2Evaluator {
   (item: Poe2ClipboardItem): Poe2EvaluationResult;
 }
-
-function toPreviewItem(
-  item: Poe2ClipboardItem,
-  id: string,
-): PreviewItem | null {
-  if (!item.className || !item.rarity) return null;
-  return {
-    id,
-    name: item.baseType ?? item.className,
-    itemClass: item.className,
-    baseType: item.baseType ?? '',
-    rarity: item.rarity as ItemRarity,
-    ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
-    ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
-    ...(item.waystoneTier !== undefined ? { mapTier: item.waystoneTier } : {}),
-    ...(item.baseArmour !== undefined ? { baseArmour: item.baseArmour } : {}),
-    ...(item.baseEvasion !== undefined ? { baseEvasion: item.baseEvasion } : {}),
-    ...(item.baseEnergyShield !== undefined ? { baseEnergyShield: item.baseEnergyShield } : {}),
-  };
-}
-
-export const POE2_SIMULATOR_PREVIEW_ITEMS: PreviewItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index) =>
-  parsePoe2ClipboardText(text)
-    .filter(({ usable }) => usable)
-    .flatMap(({ item }) => {
-      const converted = toPreviewItem(item, `poe2-sample-${index}`);
-      return converted ? [converted] : [];
-    }),
-);
 
 export function toPoe2ClipboardItem(item: PreviewItem): Poe2ClipboardItem {
   return {
@@ -141,7 +116,7 @@ export default function Poe2ClipboardView({
     const parsed = parsePoe2ClipboardText(text);
     const items = parsed.flatMap((result, index) => {
       if (!result.usable) return [];
-      const item = toPreviewItem(result.item, `poe2-paste-${index}`);
+      const item = poe2ClipboardItemToPreviewItem(result.item, `poe2-paste-${index}`);
       return item ? [item] : [];
     });
     const errors = parsed.flatMap((result) => result.diagnostics.map(({ message }) => message));
