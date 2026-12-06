@@ -72,6 +72,14 @@ export default function GuideSectionNav({
   const selectedLabel = selected ? stepRangeLabel(selected) : 'Choose a step';
   const mobileMenu = useRef<HTMLDetailsElement | null>(null);
   const mobileSummary = useRef<HTMLElement | null>(null);
+  const rail = useRef<HTMLElement | null>(null);
+
+  // A step in another phase re-docks the rail at its first root header, so
+  // Leveling and every phase before the open list stay visible instead of
+  // ending up scrolled out above it.
+  useEffect(() => {
+    if (rail.current) rail.current.scrollTop = 0;
+  }, [selected?.root]);
 
   useEffect(() => {
     let frame = 0;
@@ -114,8 +122,9 @@ export default function GuideSectionNav({
   return (
     <aside className="lg:order-none">
       <nav
+        ref={rail}
         aria-label="Contents"
-        className="hidden text-xs text-zinc-500 lg:sticky lg:top-20 lg:mt-2 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+        className="hidden text-xs text-zinc-500 lg:sticky lg:top-[var(--site-header-height)] lg:mt-2 lg:block lg:max-h-[calc(100dvh_-_var(--site-header-height)_-_1.5rem)] lg:overflow-y-auto"
       >
         <div className="mb-5">
           <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
