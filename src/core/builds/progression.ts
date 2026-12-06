@@ -93,6 +93,16 @@ export interface ProgressionAction {
   availability: AvailabilityEvidence;
   /** Atomicity is explicit; non-atomic results must be playable. */
   atomicity: 'atomic' | 'playable';
+  /** Internal adapter binding; never accepted from authored JSON. */
+  expectedResult?: ProgressionState;
+}
+export interface ProgressionUncertainty {
+  id: string;
+  claim: string;
+  source: string;
+  fallback: string;
+  checkpointId?: string;
+  actionId?: string;
 }
 export interface ProgressionPath {
   id: string;
@@ -116,6 +126,8 @@ export interface DerivedObligation {
   actionId?: string;
 }
 export interface ProgressionAdapter {
+  /** Opt-in for recording explicit game-fact unknowns without treating them as false. */
+  unknownPolicy?: 'report';
   /** Resolves this stable checkpoint ID to authoritative tree/loadout evidence. */
   bindCheckpoint(
     checkpoint: ProgressionCheckpoint,
@@ -153,6 +165,7 @@ export interface ProgressionResult {
   obligations: DerivedObligation[];
   covered: string[];
   evidence: ProgressionEvidenceReference[];
+  uncertainties: ProgressionUncertainty[];
 }
 export interface ProgressionEvidenceReference {
   buildId: string;
@@ -228,7 +241,8 @@ function validAvailability(e: AvailabilityEvidence | undefined, mode: Acquisitio
       typeof e.classification !== 'string' || typeof e.gameVersion !== 'string' ||
       typeof e.source !== 'string' || typeof e.claim !== 'string' ||
       typeof e.mode !== 'string' || !Array.isArray(e.prerequisites)) return false;
-  if (e.classification === 'D' || e.gameVersion !== version || !e.source.trim() || !e.claim.trim()) return false;
+  if (e.gameVersion !== version || !e.source.trim() || !e.claim.trim()) return false;
+  if (e.classification === 'D') return e.mode === mode || e.mode === 'any';
   if (e.classification === 'C') return mode === 'trade' && e.mode === 'trade';
   if (e.mode !== 'any' && e.mode !== mode) return false;
   if (e.classification === 'B')
@@ -243,8 +257,9 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
   const obligations: DerivedObligation[] = [];
   const covered = new Set<string>();
   const evidenceRecords: ProgressionEvidenceReference[] = [];
+  const uncertainties: ProgressionUncertainty[] = [];
   const empty = (message: string): ProgressionResult =>
-    ({ errors: [message], obligations: [], covered: [], evidence: [] });
+    ({ errors: [message], obligations: [], covered: [], evidence: [], uncertainties: [] });
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !Array.isArray(input.checkpoints) || !Array.isArray(input.paths))
     return empty('progression checkpoints and paths must be arrays');
@@ -283,7 +298,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
         const a = raw as ProgressionAction | null;
         return !!a && typeof a === 'object' && !Array.isArray(a) &&
         typeof a.id === 'string' && stringArray(a.changes) && stringArray(a.preconditions) &&
-        stringArray(a.postconditions) && typeof a.evidence === 'string' &&
+         stringArray(a.postconditions) && typeof a.evidence === 'string' &&
         typeof a.atomicity === 'string' && (a.availability === undefined ||
           (!!a.availability && typeof a.availability === 'object' &&
             typeof a.availability.classification === 'string' &&
@@ -297,7 +312,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
     return empty('paths contain a malformed record or action');
   if (!registry || registry.version !== 1 || registry.game !== input.game ||
       registry.dataVersion !== input.dataVersion)
-    return { errors: ['scope registry does not match the game/data version'], obligations: [], covered: [], evidence: [] };
+    return { errors: ['scope registry does not match the game/data version'], obligations: [], covered: [], evidence: [], uncertainties: [] };
   if (!registry.scopes || typeof registry.scopes !== 'object' || Array.isArray(registry.scopes))
     return empty('scope registry contains malformed scopes');
   const checkpointIdsValid = unique(checkpoints.map((c) => c.id)) && checkpoints.every((c) => !!c.id.trim());
@@ -308,7 +323,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
   if (!pathIdsValid) errors.push('path ids must be non-empty and unique');
   if (!actionIdsValid) errors.push('action ids must be non-empty and globally unique');
   if (!checkpointIdsValid || !pathIdsValid || !actionIdsValid)
-    return { errors, obligations: [], covered: [], evidence: [] };
+    return { errors, obligations: [], covered: [], evidence: [], uncertainties: [] };
   const checkpointById = new Map(checkpoints.map((c) => [c.id, c]));
   const pathById = new Map(paths.map((p) => [p.id, p]));
   const validActions = new Set<string>();
@@ -318,7 +333,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
     errors.push('single-state scope requires exactly one checkpoint and no transitions');
   const rules = registry.scopes[input.scope];
   if (!Array.isArray(rules))
-    return { errors: [`no reviewed scope registry for "${input.scope}"`], obligations: [], covered: [], evidence: [] };
+    return { errors: [`no reviewed scope registry for "${input.scope}"`], obligations: [], covered: [], evidence: [], uncertainties: [] };
   const validApplicabilities = ['always', 'campaign', 'endgame', 'campaign-to-endgame'];
   if (rules.some((rule) => !rule || typeof rule !== 'object' || Array.isArray(rule) ||
       typeof rule.key !== 'string' || !rule.key.trim() ||
@@ -326,7 +341,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
       typeof rule.required !== 'boolean' ||
       typeof rule.source !== 'string' || !rule.source.trim() ||
       !validApplicabilities.includes(rule.applicability)))
-    return { errors: ['scope registry contains a malformed obligation'], obligations: [], covered: [], evidence: [] };
+    return { errors: ['scope registry contains a malformed obligation'], obligations: [], covered: [], evidence: [], uncertainties: [] };
   if (!checkpoints.length) errors.push('at least one checkpoint is required');
   for (let i = 1; i < checkpoints.length; i++) {
     if (checkpoints[i]!.order <= checkpoints[i - 1]!.order) {
@@ -344,8 +359,19 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
     const normalized = adapter.normalizeState(checkpoint.state);
     if (isState(normalized)) normalizedCheckpoints.set(checkpoint.id, normalized);
     else errors.push(`checkpoint "${checkpoint.id}" state normalization is unsupported`);
-    if (!isState(normalized) || adapter.checkPlayable(normalized) !== true)
+    const checkpointPlayable = isState(normalized) ? adapter.checkPlayable(normalized) : false;
+    if (checkpointPlayable === false)
       errors.push(`checkpoint "${checkpoint.id}" is failed or unsupported as playable`);
+    else if (checkpointPlayable === undefined) {
+      if (adapter.unknownPolicy !== 'report') errors.push(`checkpoint "${checkpoint.id}" is failed or unsupported as playable`);
+      else uncertainties.push({
+        id: `checkpoint:${checkpoint.id}:playability`,
+        claim: `Live playability of checkpoint "${checkpoint.id}" is not established by available evidence.`,
+        source: 'specialist adapter',
+        fallback: 'Apply only the skills, equipment, and points actually available in game.',
+        checkpointId: checkpoint.id,
+      });
+    }
     const binding = adapter.bindCheckpoint(checkpoint, evidenceContext);
     if (!binding || typeof binding !== 'object' || Array.isArray(binding) ||
         binding.buildId !== input.buildId ||
@@ -476,14 +502,46 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
       let actionValid = true;
       if (!unique(action.changes) || !action.changes.length)
         { errors.push(`action "${action.id}" needs unique changed fields`); actionValid = false; }
-      if (action.evidence !== 'supported') { errors.push(`action "${action.id}" evidence is ${action.evidence}`); actionValid = false; }
+      if (action.evidence !== 'supported') {
+        if (action.evidence === 'unsupported' && action.availability?.classification === 'D' &&
+            action.availability.claim.trim() && action.availability.source.trim() &&
+            action.availability.prerequisites.length > 0) {
+          uncertainties.push({
+            id: `action:${action.id}:availability`,
+            claim: action.availability.claim,
+            source: action.availability?.source ?? 'unavailable availability evidence',
+            fallback: action.availability.prerequisites.join(' '),
+            actionId: action.id,
+          });
+        } else {
+          errors.push(`action "${action.id}" evidence is ${action.evidence}`);
+          actionValid = false;
+        }
+      }
       if (!validAvailability(action.availability, input.mode, input.dataVersion)) {
         errors.push(`action "${action.id}" has unsupported mandatory availability evidence`); actionValid = false;
       }
-      for (const condition of action.preconditions)
-        if (adapter.checkPrecondition(condition, state) !== true) {
+      if (action.availability?.classification === 'D' && action.evidence === 'supported') {
+        errors.push(`action "${action.id}" marks unknown availability as supported`);
+        actionValid = false;
+      }
+      for (const condition of action.preconditions) {
+        const conditionResult = adapter.checkPrecondition(condition, state);
+        if (conditionResult === false) {
           errors.push(`action "${action.id}" precondition is failed or unsupported: ${condition}`); actionValid = false;
+        } else if (conditionResult === undefined) {
+          if (adapter.unknownPolicy !== 'report') {
+            errors.push(`action "${action.id}" precondition is failed or unsupported: ${condition}`);
+            actionValid = false;
+          } else uncertainties.push({
+            id: `action:${action.id}:precondition:${condition}`,
+            claim: condition,
+            source: action.availability?.source ?? 'unavailable availability evidence',
+            fallback: 'Check the condition in game before taking this action.',
+            actionId: action.id,
+          });
         }
+      }
       if (action.availability?.classification === 'B' &&
           (!Array.isArray(action.availability.prerequisites) ||
            action.availability.prerequisites.some((claim: string) =>
@@ -503,12 +561,37 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
       if (actual.some((key) => !action.changes.includes(key)) ||
            action.changes.some((key: string) => !actual.includes(key)))
          { errors.push(`action "${action.id}" declared changes do not match derived effects`); actionValid = false; }
-      for (const condition of action.postconditions)
-        if (adapter.checkPostcondition(condition, result) !== true) {
+      for (const condition of action.postconditions) {
+        const conditionResult = adapter.checkPostcondition(condition, result);
+        if (conditionResult === false) {
           errors.push(`action "${action.id}" postcondition is failed or unsupported: ${condition}`); actionValid = false;
+        } else if (conditionResult === undefined) {
+          if (adapter.unknownPolicy !== 'report') {
+            errors.push(`action "${action.id}" postcondition is failed or unsupported: ${condition}`);
+            actionValid = false;
+          } else uncertainties.push({
+            id: `action:${action.id}:postcondition:${condition}`,
+            claim: condition,
+            source: action.availability.source,
+            fallback: 'Confirm the resulting state in game before continuing.',
+            actionId: action.id,
+          });
         }
-      if (adapter.checkPlayable(result) !== true) {
+      }
+      const playable = adapter.checkPlayable(result);
+      if (playable === false) {
         errors.push(`action "${action.id}" intermediate state is failed or unsupported`); actionValid = false;
+      } else if (playable === undefined) {
+        if (adapter.unknownPolicy !== 'report') {
+          errors.push(`action "${action.id}" intermediate state is failed or unsupported`);
+          actionValid = false;
+        } else uncertainties.push({
+          id: `action:${action.id}:playability`,
+          claim: `Live playability after action "${action.id}" is not established.`,
+          source: action.availability?.source ?? 'unavailable availability evidence',
+          fallback: 'Use only currently available components; keep the prior playable setup until requirements are met.',
+          actionId: action.id,
+        });
       }
       if (actionValid) validActions.add(action.id);
       state = result;
@@ -638,6 +721,7 @@ function validateProgressionInternal(input: ProgressionInput): ProgressionResult
     obligations,
     covered: errors.length ? [] : [...covered].sort(),
     evidence: errors.length ? [] : evidenceRecords,
+    uncertainties,
   };
 }
 
@@ -651,6 +735,7 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
       obligations: [],
       covered: [],
       evidence: [],
+      uncertainties: [],
     };
   }
 }

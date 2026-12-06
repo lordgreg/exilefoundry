@@ -1,5 +1,5 @@
 import Ajv2020 from 'ajv/dist/2020.js';
-import buildSchema from './schema/build.schema.json';
+import buildSchema from './schema/build.schema.json' with { type: 'json' };
 
 const validateSeed = new Ajv2020({ allErrors: true, strict: false }).compile(buildSchema);
 

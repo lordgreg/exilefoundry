@@ -114,14 +114,14 @@ test('sign CLI rejects duplicate, unknown and malformed rating options without t
   assert.throws(() => parseSignArguments([...args, '--by', 'Another']), /duplicate --by/);
 });
 
-test('publish remains blocked without reviewed capabilities and leaves output untouched', async () => {
+test('publish has built-in reviewed capabilities but refuses an empty production set without touching output', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-publish-block-'));
   try {
     const outputDir = join(temp, 'production');
     await mkdir(outputDir);
     const sentinel = join(outputDir, 'sentinel.json');
     await writeFile(sentinel, '{"keep":true}\n');
-    await assert.rejects(publishPoe2({ outputDir }), /reviewed production progression registry and specialist adapter.*no artifact was written/);
+    await assert.rejects(publishPoe2({ outputDir }), /No production PoE 2 build seeds found/);
     assert.equal(await readFile(sentinel, 'utf8'), '{"keep":true}\n');
     assert.deepEqual(await (await import('node:fs/promises')).readdir(outputDir), ['sentinel.json']);
   } finally {

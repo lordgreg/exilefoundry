@@ -7,6 +7,7 @@ import {
 } from '../../core/builds/progression.ts';
 import { isValidPoe2Loadout } from './loadout-validation.ts';
 import type { Poe2BuildSeed } from './types.ts';
+import { assignPoe2ScopeLandmarks } from './progression-provider.ts';
 
 export type Poe2ProgressionValidation =
   | { status: 'legacy-draft-unvalidated'; result: null; errors: string[] }
@@ -51,27 +52,45 @@ function validatePoe2ProgressionInternal(
     };
   }
 
+  const checkpoints = assignPoe2ScopeLandmarks(seed.progression, options.registry, seed.scope!);
+  if (!checkpoints) {
+    return { status: 'invalid', result: null, errors: ['scope landmarks cannot be assigned to distinct authored checkpoints'] };
+  }
+  const stateById = new Map(checkpoints.map((checkpoint) => [checkpoint.id, checkpoint.state]));
+  const paths = (seed.transitions ?? []).map((path) => {
+    const from = stateById.get(path.from);
+    const to = stateById.get(path.to);
+    if (!from || !to || path.actions.length !== 1) return path;
+    const keys = [...new Set([...Object.keys(from.fields), ...Object.keys(to.fields)])].sort();
+    const changes = keys.filter((key) => JSON.stringify(from.fields[key]) !== JSON.stringify(to.fields[key]));
+    return {
+      ...path,
+      actions: [{
+        ...path.actions[0]!,
+        // The serialized seed's "changes" are human guidance. The canonical
+        // validator consumes the mechanically derived state delta instead.
+        changes,
+        expectedResult: to,
+      }],
+    };
+  });
+  const adapter: ProgressionAdapter = {
+    ...options.adapter,
+    applyAction: (action, state) => {
+      if (!action.expectedResult) return options.adapter.applyAction(action, state);
+      return { state: action.expectedResult, atomicity: action.atomicity };
+    },
+  };
   const input: ProgressionInput = {
     buildId: seed.id,
     game: 'poe2',
     dataVersion: seed.gameVersion,
     scope: seed.scope,
     mode: seed.acquisitionMode,
-    checkpoints: seed.progression.map((step) => ({
-      id: step.id,
-      order: step.order,
-      phase: step.phase!,
-      state: step.state!,
-      measurementRequired: !!step.pobCode,
-      obligations: (options.registry.scopes[seed.scope!] ?? [])
-        .filter((obligation) =>
-          obligation.phase === step.phase &&
-          seed.progression.find((candidate) => candidate.phase === obligation.phase)?.id === step.id)
-        .map(({ key }) => key),
-    })),
-    paths: seed.transitions ?? [],
+    checkpoints,
+    paths,
     registry: options.registry,
-    adapter: options.adapter,
+    adapter,
   };
   const result = validateProgression(input);
   return result.errors.length
