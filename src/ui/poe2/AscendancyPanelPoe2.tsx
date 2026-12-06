@@ -1,10 +1,28 @@
 import { useMemo } from 'react';
 import { boundsOf, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
+import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
+import {
+  useOfficialPoe2AscendancyBackground,
+  useOfficialTreeArtwork,
+} from '../assets/officialTreeArtwork.ts';
+import TreeSprite from '../assets/TreeSprite.tsx';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+
+/** Node art is sized in tree units, like the PoE 1 ascendancy graph. */
+function nodeDiameter(node: Poe2TreeGeometryNode, ascendancyName: string): number {
+  if (node.name === ascendancyName) return 54;
+  if (node.keystone) return 54;
+  if (node.notable) return 48;
+  return 34;
+}
 
 /**
  * The selected ascendancy's official topology from the pinned PoE 2 tree
- * geometry. The four major Oracle choices are highlighted from the step's
- * authored ascendancy allocation.
+ * geometry. Official node icons and the class art background are used when the
+ * pinned export is available; the neutral node frames stay as the fallback.
+ *
+ * The four major choices are highlighted from the step's authored ascendancy
+ * allocation; the ascendancy start node is always part of the path.
  */
 export default function AscendancyPanelPoe2({
   ascendancyName,
@@ -14,10 +32,13 @@ export default function AscendancyPanelPoe2({
   selectedNodeIds: readonly number[];
 }) {
   const { geometry, failed } = usePoe2TreeGeometry();
+  const artwork = useOfficialTreeArtwork('poe2-passive');
+  const background = useOfficialPoe2AscendancyBackground(ascendancyName);
 
   const view = useMemo(() => {
     if (!geometry) return null;
     const nodes = geometry.nodes.filter((node) => node.ascendancyName === ascendancyName);
+    if (nodes.length === 0) return null;
     const byId = new Map(nodes.map((node) => [node.id, node]));
     const selected = new Set(selectedNodeIds.map(String));
     const start = nodes.find((node) => node.name === ascendancyName);
@@ -33,14 +54,25 @@ export default function AscendancyPanelPoe2({
         edges.push([node.id, connection]);
       }
     }
+    const backgroundAnchor = start && background
+      ? { x: start.x + background.offsetX, y: start.y + background.offsetY }
+      : null;
+    const extents = background && backgroundAnchor
+      ? [
+        ...nodes,
+        { x: backgroundAnchor.x - background.width / 2, y: backgroundAnchor.y - background.height / 2 },
+        { x: backgroundAnchor.x + background.width / 2, y: backgroundAnchor.y + background.height / 2 },
+      ]
+      : nodes;
     return {
       nodes,
       byId,
       edges,
       selected,
-      bounds: boundsOf(nodes, 0.16),
+      backgroundAnchor,
+      bounds: boundsOf(extents, 0.04),
     };
-  }, [geometry, ascendancyName, selectedNodeIds]);
+  }, [geometry, ascendancyName, selectedNodeIds, background]);
 
   if (failed) {
     return (
@@ -50,11 +82,19 @@ export default function AscendancyPanelPoe2({
     );
   }
 
-  if (!geometry || !view) {
+  if (!geometry) {
     return (
       <div className="grid min-h-56 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-500">
         Loading the {ascendancyName} ascendancy…
       </div>
+    );
+  }
+
+  if (!view) {
+    return (
+      <p className="rounded-lg border border-ink-700 bg-ink-950/60 p-3 text-xs text-zinc-500">
+        No pinned {ascendancyName} topology in this tree export.
+      </p>
     );
   }
 
@@ -67,60 +107,148 @@ export default function AscendancyPanelPoe2({
         className="h-72 w-full"
         preserveAspectRatio="xMidYMid meet"
       >
+        {background && view.backgroundAnchor && (
+          <g opacity={0.3} aria-hidden="true" data-ascendancy-background>
+            <svg
+              x={view.backgroundAnchor.x - background.width / 2}
+              y={view.backgroundAnchor.y - background.height / 2}
+              width={background.width}
+              height={background.height}
+              viewBox={`0 0 ${background.frame.width} ${background.frame.height}`}
+              preserveAspectRatio="none"
+              overflow="hidden"
+            >
+              <image
+                href={background.frame.href}
+                x={-background.frame.x}
+                y={-background.frame.y}
+                width={background.frame.sheetWidth}
+                height={background.frame.sheetHeight}
+                preserveAspectRatio="none"
+              />
+            </svg>
+          </g>
+        )}
         {view.edges.map(([from, to]) => {
           const a = view.byId.get(from)!;
           const b = view.byId.get(to)!;
-          const active = view.selected.has(from) && view.selected.has(to);
+          const chosen = view.selected.has(from) && view.selected.has(to);
+          const line = trimConnectionToNodes(
+            { x: a.x, y: a.y },
+            { x: b.x, y: b.y },
+            nodeDiameter(a, ascendancyName) / 2,
+            nodeDiameter(b, ascendancyName) / 2,
+          );
+          if (!line) return null;
           return (
-            <line
-              key={`${from}-${to}`}
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-              stroke={active ? '#f4c95d' : '#334052'}
-              strokeWidth={active ? 5 : 2}
-              vectorEffect="non-scaling-stroke"
-            />
+            <g key={`${from}-${to}`} fill="none">
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={TREE_CONNECTION.active.casingColor}
+                strokeWidth={TREE_CONNECTION.active.casingWidth}
+                vectorEffect="non-scaling-stroke"
+              />
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={chosen
+                  ? TREE_CONNECTION.colors.ascendancyAllocated
+                  : TREE_CONNECTION.inactive.color}
+                strokeOpacity={chosen
+                  ? TREE_CONNECTION.active.opacity
+                  : TREE_CONNECTION.inactive.opacity}
+                strokeWidth={chosen
+                  ? TREE_CONNECTION.active.coreWidth
+                  : TREE_CONNECTION.inactive.width}
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
           );
         })}
         {view.nodes.map((node) => {
-          const selected = view.selected.has(node.id);
-          const radius = node.notable ? 30 : node.name === ascendancyName ? 42 : 14;
+          const chosen = view.selected.has(node.id);
+          const diameter = nodeDiameter(node, ascendancyName);
+          const frame = artwork(node.id, chosen);
+          const label = `${node.name}${chosen ? ', allocated at this step' : ', not allocated at this step'}${node.stats?.length ? ` — ${node.stats.join(', ')}` : ''}`;
           return (
-            <g key={node.id}>
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={radius}
-                fill={selected ? '#f4c95d' : node.notable ? '#48566b' : '#2f3745'}
-                stroke={selected ? '#ffe7a3' : '#1b222c'}
-                strokeWidth={selected ? 3 : 1}
-                vectorEffect="non-scaling-stroke"
-              />
-              {(node.notable || node.name === ascendancyName) && (
-                <text
-                  x={node.x}
-                  y={node.y + radius + 30}
-                  textAnchor="middle"
-                  fill={selected ? '#ffe7a3' : '#8d99aa'}
-                  fontSize={28}
-                >
-                  {node.name}
-                </text>
+            <g
+              key={node.id}
+              data-node-id={node.id}
+              data-node-type={node.keystone ? 'keystone' : node.notable ? 'notable' : 'small'}
+              data-selected={chosen ? 'true' : 'false'}
+              tabIndex={0}
+              role="img"
+              aria-label={label}
+              opacity={chosen ? 1 : 0.72}
+            >
+              {frame && (
+                <TreeSprite
+                  frame={frame}
+                  centerX={node.x}
+                  centerY={node.y}
+                  displayWidth={diameter}
+                  displayHeight={diameter}
+                />
               )}
-              <title>
-                {`${node.name}${selected ? ' · allocated at this step' : ' · not allocated at this step'}${
-                  node.stats?.length ? ` — ${node.stats.join(', ')}` : ''
-                }`}
-              </title>
+              {!frame && (node.keystone ? (
+                <polygon
+                  points={`${node.x},${node.y - diameter * 0.36} ${node.x + diameter * 0.36},${node.y - diameter * 0.15} ${node.x + diameter * 0.36},${node.y + diameter * 0.15} ${node.x},${node.y + diameter * 0.36} ${node.x - diameter * 0.36},${node.y + diameter * 0.15} ${node.x - diameter * 0.36},${node.y - diameter * 0.15}`}
+                  fill={chosen ? '#382d18' : '#151a21'}
+                  stroke={chosen ? '#fff0bd' : '#5a6472'}
+                  strokeWidth={chosen ? 2.4 : 1.6}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="keystone"
+                />
+              ) : node.notable ? (
+                <rect
+                  x={node.x - diameter * 0.38}
+                  y={node.y - diameter * 0.38}
+                  width={diameter * 0.76}
+                  height={diameter * 0.76}
+                  rx={diameter * 0.17}
+                  fill={chosen ? '#382d18' : '#151a21'}
+                  stroke={chosen ? '#fff0bd' : '#5a6472'}
+                  strokeWidth={chosen ? 2.4 : 1.6}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="notable"
+                />
+              ) : (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={diameter * 0.28}
+                  fill={chosen ? '#e5be68' : '#252d37'}
+                  stroke={chosen ? '#fff0bd' : '#697382'}
+                  strokeWidth={chosen ? 2 : 1.4}
+                  vectorEffect="non-scaling-stroke"
+                  data-node-frame="small"
+                />
+              ))}
+              {chosen && (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={diameter * 0.46}
+                  fill="none"
+                  stroke={TREE_CONNECTION.colors.ascendancyAllocated}
+                  strokeWidth="1.25"
+                  vectorEffect="non-scaling-stroke"
+                  aria-hidden="true"
+                />
+              )}
+              <title>{label}</title>
             </g>
           );
         })}
       </svg>
       <div className="flex flex-wrap items-center gap-3 border-t border-ink-800 px-1 pt-2 text-[10px] text-zinc-500">
         <span className="inline-flex items-center gap-1">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#f4c95d]" /> allocated
+          <span className="h-2.5 w-2.5 rounded-full bg-[#e5be68]" /> allocated
         </span>
         <span>{view.selected.size} ascendancy nodes at this step</span>
       </div>
