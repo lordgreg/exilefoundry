@@ -188,12 +188,7 @@ export function officialAssetsDevPlugin(
       const localOnlySources = sources.filter((source) =>
         officialTreeSources.some((officialSource) =>
           officialSource.id === source.id
-          && officialSource.commit === source.commit
-          && officialSource.sourceFiles.length === source.sourceFiles.length
-          && officialSource.sourceFiles.every((file, index) =>
-            file.path === source.sourceFiles[index]?.path
-            && file.sha256 === source.sourceFiles[index]?.sha256,
-          ),
+          && officialSource.commit === source.commit,
         ),
       );
       if (localOnlySources.length > 0) {

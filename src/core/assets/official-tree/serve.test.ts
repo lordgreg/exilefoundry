@@ -81,6 +81,7 @@ function syntheticSource(source: OfficialTreeSource): OfficialTreeSource {
   const data = JSON.stringify({ fixture: source.id });
   return {
     ...source,
+    commit: 'synthetic-fixture',
     sourceFiles: [{ path: 'data.json', sha256: hash(data) }],
     dataFile: 'data.json',
   };
@@ -316,6 +317,11 @@ describe('official assets Vite plugin', () => {
       try {
         const project = join(temp, 'project');
         const cacheRoot = join(temp, 'assets');
+        const alteredSources = officialTreeSources.map((source) => ({
+          ...source,
+          sourceFiles: [{ path: 'replacement.json', sha256: hash('replacement') }],
+          dataFile: 'replacement.json',
+        }));
         for (const [index, source] of officialTreeSources.entries()) {
           await writeSyntheticSource(cacheRoot, source, `fixture-${index}.webp`);
         }
@@ -329,7 +335,7 @@ describe('official assets Vite plugin', () => {
           plugins: [officialAssetsDevPlugin({
             enabled: true,
             cacheRoot,
-            sources: officialTreeSources,
+            sources: alteredSources,
           }) as Plugin],
           build: { outDir: join(project, 'dist'), emptyOutDir: true, write: true },
         })).rejects.toThrow('Cannot bundle local-only official assets');
