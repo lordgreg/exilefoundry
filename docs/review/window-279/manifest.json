@@ -1,0 +1,81 @@
+{
+  "issue": 279,
+  "purpose": "Before/after visual and browser acceptance evidence for level-first guide labels and persistent phase navigation.",
+  "baseSha": "07c4afdc265c0b2862de1f2e9f4077e4f5414fe7",
+  "finalTestedCodeSha": "7a2b428b98fcfc67d68af561a946d0020bf39adc",
+  "theme": "dark",
+  "viewportSizes": {
+    "desktop": "1365x900",
+    "mobile": "375x812"
+  },
+  "browser": {
+    "runtime": "/home/gregor/.cache/opencode/runtimes/browser/node_modules/playwright/index.mjs",
+    "engine": "existing Chromium",
+    "port": 5279,
+    "prSafeRendering": "All img, svg, canvas, and video elements were hidden and CSS background images removed before capture."
+  },
+  "guides": [
+    {
+      "id": "arc-elementalist",
+      "game": "PoE 1",
+      "initialUrl": "http://127.0.0.1:5279/build.html#build=arc-elementalist",
+      "beforeFirstStepLabel": "Lv 1–12",
+      "afterFirstStepLabel": "Lv 12 — Rolling Magma",
+      "endgameStepId": "endgame-level-100",
+      "beforeEndgameLabel": "Lv 100",
+      "afterEndgameLabel": "Lv 100 — Arc",
+      "endgameBottomUrl": "http://127.0.0.1:5279/build.html#build=arc-elementalist&step=endgame-level-100"
+    },
+    {
+      "id": "boneshatter-juggernaut",
+      "game": "PoE 1",
+      "initialUrl": "http://127.0.0.1:5279/build.html#build=boneshatter-juggernaut",
+      "beforeFirstStepLabel": "Lv 1–12",
+      "afterFirstStepLabel": "Lv 12 — Ground Slam",
+      "endgameStepId": "endgame-level-100",
+      "beforeEndgameLabel": "Lv 100",
+      "afterEndgameLabel": "Lv 100 — Boneshatter",
+      "endgameBottomUrl": "http://127.0.0.1:5279/build.html#build=boneshatter-juggernaut&step=endgame-level-100"
+    },
+    {
+      "id": "spark-sorceress-chronomancer-guide-draft",
+      "game": "PoE 2",
+      "initialUrl": "http://127.0.0.1:5279/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft",
+      "beforeFirstStepLabel": "Start · through level 9",
+      "afterFirstStepLabel": "Lv 9 — Start",
+      "endgameStepId": "endgame-level-100",
+      "beforeEndgameLabel": "Level 100 optimization",
+      "afterEndgameLabel": "Lv 100 — Min-max",
+      "endgameBottomUrl": "http://127.0.0.1:5279/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=endgame-level-100",
+      "catalogueState": "local draft; not verified or published"
+    }
+  ],
+  "captures": {
+    "beforeDirectory": "before/",
+    "afterDirectory": "after/",
+    "perGuideAndViewport": [
+      "*-desktop-top.png",
+      "*-desktop-endgame-bottom.png",
+      "*-mobile-top.png",
+      "*-mobile-endgame-bottom.png"
+    ]
+  },
+  "browserAcceptance": {
+    "afterResult": "PASS for all three guides at both viewports",
+    "checks": [
+      "Directly switched from the last Endgame step to the first Leveling step, Maps, and Endgame without returning to the page top.",
+      "Verified all phase controls remain accessible, selected root styling, active substep and main/sidebar picker synchronization.",
+      "Verified selected gear snapshot level and URL hash update; reloaded the Endgame deep link and confirmed selected-step restoration.",
+      "Verified browser Back leaves the guide for the prior catalogue state.",
+      "Focused a phase control and activated it with Enter; verified the selected-step hash and picker state changed.",
+      "Checked horizontal overflow after load and after phase switching.",
+      "Checked sticky navigation visibility and that its visible container stays below the sticky site header at the bottom state.",
+      "Captured browser console, page exceptions, failed requests, and HTTP errors; none were reported."
+    ],
+    "baselineFindings": [
+      "At desktop endgame-bottom states, the baseline Contents navigation used top:80px while the sticky site header extended to 124px, creating a header overlap.",
+      "At the Spark mobile endgame-bottom state, the baseline Contents navigation was not sticky and sat above the end-of-page content."
+    ]
+  },
+  "captureScript": "capture.mjs"
+}
