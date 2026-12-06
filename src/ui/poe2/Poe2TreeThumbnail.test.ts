@@ -321,8 +321,6 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(host.querySelector('svg[aria-label="Chronomancer ascendancy node connections"]')).not.toBeNull();
     expect(host.querySelectorAll('svg[aria-label="Chronomancer ascendancy node connections"] line').length).toBeGreaterThan(0);
     expect(host.querySelector('[data-node-id="1579"]')?.getAttribute('data-selected')).toBe('true');
-    expect(host.querySelector('circle[aria-label^="Cooldown Recovery Rate, allocated at this checkpoint"]')?.getAttribute('tabindex')).toBe('0');
-    expect(host.querySelector('circle[aria-label*="not allocated at this checkpoint"]')?.getAttribute('tabindex')).toBe('0');
     expect(host.textContent).toContain('1 / 8 ascendancy points allocated');
   });
 

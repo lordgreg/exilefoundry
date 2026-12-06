@@ -390,10 +390,7 @@ export function Poe2AscendancyPanel({
                 <circle cx={node.x!} cy={node.y!} r={size}
                   fill={art ? 'none' : allocated ? '#d4a84f' : '#52525b'}
                   stroke={allocated ? '#fef3c7' : '#a1a1aa'}
-                  strokeWidth={size * 0.25}
-                  tabIndex={0}
-                  role="img"
-                  aria-label={`${displayName(node)}${allocated ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`}>
+                  strokeWidth={size * 0.25}>
                   <title>{displayName(node)}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
                 </circle>
               </g>
