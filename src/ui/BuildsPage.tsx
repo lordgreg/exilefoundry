@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import type {
-  BuildIndexEntry,
-  BuildStepSummary,
-} from '../core/builds/types.ts';
+import type { BuildIndexEntry } from '../core/builds/types.ts';
 import { BUILDS, BUILD_VERSION } from '../compiled-data/builds.ts';
+import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2Guides.ts';
+import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
-import { Poe2Catalogue } from './poe2/Poe2Catalogue.tsx';
+import { guideChips } from './poe2/guideChips.ts';
 import { APP_VERSION } from '../version.ts';
 import MedalBadge from './MedalBadge.tsx';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
@@ -24,6 +23,7 @@ import {
   readCatalogueState,
   saveCatalogueState,
   sortBuilds,
+  type CatalogueEntry,
   type CatalogueSort,
   type CatalogueState,
 } from './buildsCatalogue.ts';
@@ -40,6 +40,27 @@ const SORT_TITLE: Record<CatalogueSort, string> = {
   newest: 'Order by the last Path of Building verification, most recent first.',
 };
 
+/** One catalogue entry, normalized from either game's data source. */
+interface CatalogueItem extends CatalogueEntry {
+  /** Display form, e.g. Elementalist or Oracle. */
+  ascendancy: string;
+  mainSkill: string;
+  summary: string;
+  href: string;
+  image?: string;
+}
+
+/** Everything `builds.html` needs; only the source and its copy differ. */
+interface CatalogueSource {
+  entries: CatalogueItem[];
+  description: string;
+  hidden: number;
+  stale: number;
+  unmeasured: boolean;
+  empty: string;
+  footer: string;
+}
+
 function dps(value: number): string {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
   if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
@@ -52,23 +73,22 @@ function titleCase(slug: string): string {
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-function step(entry: BuildIndexEntry, id: string): BuildStepSummary | undefined {
-  return catalogueStep(entry, id);
-}
-
-function cardModel(build: BuildIndexEntry): CatalogueCardModel {
-  const red = step(build, 'maps-red');
-  const pinnacle = step(build, 'pinnacle');
-  const medal = presentableMedal(build, build.medal);
+function cardModel(item: CatalogueItem): CatalogueCardModel {
+  const red = catalogueStep(item, 'maps-red');
+  const pinnacle = catalogueStep(item, 'pinnacle');
   return {
-    classLine: `${build.class} / ${titleCase(build.ascendancyId)}`,
-    name: build.name,
-    href: `./build.html#build=${build.id}`,
-    subtitle: build.mainSkill,
-    summary: build.summary,
-    chips: build.chips,
-    image: `./builds/${build.id}.webp`,
-    badge: medal ? <MedalBadge medal={medal} small /> : <span aria-hidden="true" className="block h-7 w-7" />,
+    classLine: `${item.class} / ${item.ascendancy}`,
+    name: item.name,
+    href: item.href,
+    subtitle: item.mainSkill,
+    summary: item.summary,
+    chips: item.chips,
+    image: item.image,
+    badge: item.medal ? (
+      <MedalBadge medal={item.medal} small />
+    ) : (
+      <span aria-hidden="true" className="block h-7 w-7" />
+    ),
     metrics: [
       {
         label: 'red maps',
@@ -85,11 +105,74 @@ function cardModel(build: BuildIndexEntry): CatalogueCardModel {
 }
 
 export function BuildCard({ build }: { build: BuildIndexEntry }) {
-  return <CatalogueCard model={cardModel(build)} />;
+  return <CatalogueCard model={cardModel(poe1Item(build))} />;
 }
 
 export function BuildRow({ build }: { build: BuildIndexEntry }) {
-  return <CatalogueRow model={cardModel(build)} />;
+  return <CatalogueRow model={cardModel(poe1Item(build))} />;
+}
+
+/** PoE 1's compiled, verified index. */
+function poe1Item(build: BuildIndexEntry): CatalogueItem {
+  return {
+    id: build.id,
+    name: build.name,
+    class: build.class,
+    ascendancy: titleCase(build.ascendancyId),
+    mainSkill: build.mainSkill,
+    summary: build.summary,
+    href: `./build.html#build=${build.id}`,
+    chips: build.chips,
+    medal: presentableMedal(build, build.medal),
+    measuredSteps: build.measuredSteps,
+    verifiedAt: build.verifiedAt,
+    image: `./builds/${build.id}.webp`,
+  };
+}
+
+/** PoE 2's authored guides; no measurements or PoB verification yet. */
+function poe2Item(guide: Poe2Guide): CatalogueItem {
+  return {
+    id: guide.id,
+    name: guide.name,
+    class: guide.className,
+    ascendancy: guide.ascendancy,
+    mainSkill: guide.mainSkill,
+    summary: guide.summary,
+    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
+    chips: guideChips(guide),
+    medal: guide.ratings ? medalFor(guide.ratings) : undefined,
+  };
+}
+
+function poe1Source(): CatalogueSource {
+  // A build that has not passed every checkpoint is not in the catalogue (R10);
+  // its own page still shows the named failures.
+  const published = BUILDS.filter((build) => build.status === 'verified');
+  const stale = BUILDS.filter((build) => build.status === 'stale');
+  return {
+    entries: published.map(poe1Item),
+    description:
+      'Browse verified builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front.',
+    hidden: BUILDS.length - published.length,
+    stale: stale.length,
+    unmeasured: false,
+    empty: 'No build has passed verification yet. Run `npm run builds:verify`.',
+    footer: `builds ${BUILD_VERSION} · app ${APP_VERSION} · presets and build data are committed, so a link keeps meaning the same thing.`,
+  };
+}
+
+function poe2Source(): CatalogueSource {
+  return {
+    entries: POE2_GUIDES.map(poe2Item),
+    description:
+      'Path of Exile 2 build guides. The guide is unmeasured until the pinned PoE 2 verifier is restored.',
+    hidden: 0,
+    stale: 0,
+    unmeasured: true,
+    empty: 'No Path of Exile 2 guide is authored yet.',
+    footer: `app ${APP_VERSION} · PoE 2 guides stay unmeasured until the pinned verifier is restored.`,
+  };
 }
 
 function FilterRow({
@@ -128,30 +211,27 @@ function FilterRow({
   );
 }
 
-function Poe1BuildsPage() {
-  // A build that has not passed every checkpoint is not in the catalogue (R10);
-  // its own page still shows the named failures.
-  const published = BUILDS.filter((build) => build.status === 'verified');
-  const stale = BUILDS.filter((build) => build.status === 'stale');
-  const hidden = BUILDS.length - published.length;
+export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
+  const source = game === 'poe2' ? poe2Source() : poe1Source();
+  const entries = source.entries;
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
   useEffect(() => {
     saveCatalogueState(controls);
   }, [controls]);
 
-  const options = catalogueOptions(published);
+  const options = catalogueOptions(entries);
   const classes = keepKnown(controls.classes, options.classes);
   const tags = keepKnown(controls.tags, options.tags);
   const effective: CatalogueState = { ...controls, classes, tags };
   const visible = sortBuilds(
-    filterBuilds(published, effective),
+    filterBuilds(entries, effective),
     effective.sort,
     effective.direction,
   );
   const toggle = (facet: 'classes' | 'tags', value: string) => {
     setControls((current) => {
-      const values = keepKnown(current[facet], options[facet === 'classes' ? 'classes' : 'tags']);
+      const values = keepKnown(current[facet], options[facet]);
       return {
         ...current,
         [facet]: values.includes(value)
@@ -169,7 +249,7 @@ function Poe1BuildsPage() {
     setControls((current) => ({ ...current, classes: [], tags: [] }));
   };
 
-  const controlsNode = published.length > 0 ? (
+  const controlsNode = entries.length > 0 ? (
     <section
       aria-label="Catalogue controls"
       className="mt-6 rounded-xl border border-ink-700 bg-ink-900/40 p-3"
@@ -214,7 +294,7 @@ function Poe1BuildsPage() {
 
         <div className="ml-auto flex items-center gap-2">
           <span className="text-[10px] text-zinc-600">
-            {visible.length}/{published.length} shown
+            {visible.length}/{entries.length} shown
           </span>
           <div className="flex overflow-hidden rounded border border-ink-600" role="group" aria-label="Layout">
             {(['cards', 'list'] as const).map((view) => (
@@ -270,10 +350,8 @@ function Poe1BuildsPage() {
   ) : undefined;
 
   const emptyNode =
-    published.length === 0 ? (
-      <p className="mt-8 text-sm text-zinc-400">
-        No build has passed verification yet. Run <code>npm run builds:verify</code>.
-      </p>
+    entries.length === 0 ? (
+      <p className="mt-8 text-sm text-zinc-400">{source.empty}</p>
     ) : (
       <div className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 px-4 py-6 text-center">
         <p className="text-sm text-zinc-400">
@@ -291,10 +369,10 @@ function Poe1BuildsPage() {
 
   return (
     <CataloguePage
-      game="poe1"
+      game={game}
       title="Builds"
-      description="Browse verified builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front."
-      countLabel={`${published.length} builds`}
+      description={source.description}
+      countLabel={`${entries.length} builds`}
       note={
         <>
           <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
@@ -310,16 +388,21 @@ function Poe1BuildsPage() {
             </a>
             .
           </p>
-          {hidden > 0 && (
+          {source.hidden > 0 && (
             <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-              {stale.length > 0
-                ? `${stale.length} build${stale.length === 1 ? '' : 's'} ${
-                    stale.length === 1 ? 'is' : 'are'
-                  } stale or waiting for a PoB patch and ${stale.length === 1 ? 'is' : 'are'} delisted.`
-                : `${hidden} build${hidden === 1 ? '' : 's'} failed verification and ${
-                    hidden === 1 ? 'is' : 'are'
+              {source.stale > 0
+                ? `${source.stale} build${source.stale === 1 ? '' : 's'} ${
+                    source.stale === 1 ? 'is' : 'are'
+                  } stale or waiting for a PoB patch and ${source.stale === 1 ? 'is' : 'are'} delisted.`
+                : `${source.hidden} build${source.hidden === 1 ? '' : 's'} failed verification and ${
+                    source.hidden === 1 ? 'is' : 'are'
                   } not listed.`}{' '}
               The build&apos;s own page still explains why.
+            </p>
+          )}
+          {source.unmeasured && (
+            <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
+              These PoE 2 guides are unmeasured and are not verified builds yet.
             </p>
           )}
         </>
@@ -330,14 +413,9 @@ function Poe1BuildsPage() {
       view={controls.view}
       footer={
         <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
-          builds {BUILD_VERSION} · app {APP_VERSION} · presets and build data are
-          committed, so a link keeps meaning the same thing.
+          {source.footer}
         </p>
       }
     />
   );
-}
-
-export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
-  return game === 'poe2' ? <Poe2Catalogue /> : <Poe1BuildsPage />;
 }
