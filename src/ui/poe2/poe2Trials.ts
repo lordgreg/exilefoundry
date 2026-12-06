@@ -46,7 +46,7 @@ export const POE2_TRIAL_POINTS: readonly Poe2TrialMilestone[] = [
     award: 2,
     points: pointPair(2),
     trial: 'Campaign trial',
-    when: 'Act 3 onward',
+    when: 'After the first campaign trial',
     requirement:
       'Chimeral Inscribed Ultimatum (defeat Xyclucian in the Chimeral Wetlands), or a second campaign run of the Trial of the Sekhemas',
   },

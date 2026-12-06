@@ -71,6 +71,28 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Unnamed Heartwood');
   });
 
+  it('keeps charm item levels in step with the guide level', () => {
+    const charmsByStep = grimPillars.charms as unknown as Record<
+      string,
+      { ilvl?: number }[]
+    >;
+    const steps = grimPillars.steps as unknown as Record<
+      string,
+      { sub: { id: string; level: number }[] }
+    >;
+    const levelByStep = new Map(
+      Object.values(steps).flatMap((root) =>
+        root.sub.map((step) => [step.id, step.level] as const)),
+    );
+
+    for (const [stepId, charms] of Object.entries(charmsByStep)) {
+      expect(levelByStep.has(stepId), stepId).toBe(true);
+      for (const charm of charms) {
+        expect(charm.ilvl, stepId).toBeLessThanOrEqual(levelByStep.get(stepId)!);
+      }
+    }
+  });
+
   it('keeps campaign gear at normal or magic rarity', () => {
     const campaignSteps: { id: string; level: number }[] = [
       { id: 'campaign-start', level: 1 },

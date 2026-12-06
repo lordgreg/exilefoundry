@@ -239,7 +239,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </h2>
           <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
             Pick a root step, then a sub-step. Everything below follows that choice:
-            tree, gems and gear.
+            tree, gems and gear. On smaller screens the Steps bar at the bottom
+            opens the same menu.
           </p>
         </div>
 
