@@ -545,6 +545,7 @@ export default function AdvancedRules({
     ...(prefill?.rarity ? { rarity: prefill.rarity } : {}),
     ...(prefill?.ilvlMin ? { ilvlMin: prefill.ilvlMin } : {}),
   }));
+  const [adding, setAdding] = useState(prefill !== undefined);
   const [open, setOpen] = usePersistedOpen('advanced-rules-open');
   const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
@@ -722,9 +723,21 @@ export default function AdvancedRules({
       ...(draft.continue ? { continue: true } : {}),
       ...(draft.action === 'Show' ? { style: SLOT_STYLES.accessory } : {}),
     };
+    const problem = customRuleProblem(rule);
+    if (problem) {
+      setMessage(`Rule not added: ${problem}`);
+      return;
+    }
     addRules([rule]);
     setDraft(EMPTY_DRAFT);
+    setAdding(false);
     setMessage('Added rule to My rules.');
+  };
+
+  const cancelDraft = () => {
+    setDraft(EMPTY_DRAFT);
+    setAdding(false);
+    setMessage(null);
   };
 
   const updateRule = (index: number, patch: Partial<Rule>) => {
@@ -848,8 +861,17 @@ export default function AdvancedRules({
             </h3>
           </div>
 
-          <RuleEditorCard ref={editorRef} className="mt-2">
-            <div className="grid gap-2 sm:grid-cols-2">
+          {!adding ? (
+            <button
+              type="button"
+              onClick={() => setAdding(true)}
+              className="mt-2 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 transition-colors hover:border-ink-500"
+            >
+              Add rule
+            </button>
+          ) : (
+            <RuleEditorCard ref={editorRef} className="mt-2">
+              <div className="grid gap-2 sm:grid-cols-2">
               <RuleEditorField label="Action">
                 <RuleActionSelect
                   action={draft.action}
@@ -1069,14 +1091,16 @@ export default function AdvancedRules({
               />
               Continue to later rules
             </label>
-            <div className="mt-3">
-              <RuleEditorActions
-                saveLabel="Add to My rules"
-                saveType="button"
-                onSave={addDraft}
-              />
-            </div>
-          </RuleEditorCard>
+              <div className="mt-3">
+                <RuleEditorActions
+                  saveLabel="Add rule"
+                  saveType="button"
+                  onSave={addDraft}
+                  onCancel={cancelDraft}
+                />
+              </div>
+            </RuleEditorCard>
+          )}
 
           <div className="mt-3">
             <p className="text-[10px] uppercase tracking-wide text-zinc-600">

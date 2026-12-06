@@ -32,6 +32,7 @@ describe('PoE 2 shared advanced rules panel', () => {
   it('uses the shared advanced shell and game-specific registry editor', () => {
     const html = render();
     expect(html).toContain('Advanced rules');
+    expect(html).not.toMatch(/<details open=""><summary[^>]*>[\s\S]*?Advanced rules/);
     expect(html).toMatch(/<details open=""><summary[^>]*>Locked preset/);
     expect(html).toContain('lg:grid-cols-2');
     expect(html).toContain('My rules (1)');
