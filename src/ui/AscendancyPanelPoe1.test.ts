@@ -53,7 +53,15 @@ const { topology } = vi.hoisted(() => ({
 const originalTopologyNodes = [...topology.nodes];
 
 vi.mock('./assets/officialTreeArtwork.ts', () => ({
-  useOfficialAscendancyPortrait: () => undefined,
+  useOfficialAscendancyPortrait: () => ({
+    href: '/__official-assets/poe1-passive/assets/ascendancy-0.webp',
+    sheetWidth: 190,
+    sheetHeight: 190,
+    x: 0,
+    y: 0,
+    width: 190,
+    height: 190,
+  }),
   useOfficialPoe1AscendancyTopology: () => topology,
   useOfficialTreeArtwork: () => undefined,
 }));
@@ -61,19 +69,17 @@ vi.mock('./assets/officialTreeArtwork.ts', () => ({
 import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 
 describe('AscendancyPanelPoe1 official topology', () => {
-  it('renders the local group background and exact selected path IDs', () => {
+  it('renders the matched ascendancy portrait and exact selected path IDs', () => {
     const markup = renderToStaticMarkup(createElement(AscendancyPanelPoe1, {
       ascendancyId: 'elementalist',
       selected: [{ node: 'shaper-of-storms', lab: 1 }],
       selectedNodeIds: [27038, 58998],
     }));
 
-    expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
-    // A half image is drawn twice, the second copy reflected to complete it.
-    expect(markup.match(/href="\/__official-assets\/poe1-passive\/assets\/group.webp"/g)).toHaveLength(2);
-    expect(markup).toContain('opacity="0.6"');
-    expect(markup).toContain('data-group-background="half"');
-    expect(markup).toContain('viewBox="93.8 179.8 50.4 40.4"');
+    expect(markup).toContain('href="/__official-assets/poe1-passive/assets/ascendancy-0.webp"');
+    expect(markup).toContain('data-ascendancy-background="true"');
+    expect(markup).toContain('opacity="0.32"');
+    expect(markup).toContain('viewBox="96 196 48 9"');
     expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
     expect(markup).toContain('stroke="#e5be68"');
     expect(markup).toContain('fill="#252d37"');

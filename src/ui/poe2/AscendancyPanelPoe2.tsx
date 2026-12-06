@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { boundsOf, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
 import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
 import {
@@ -14,6 +14,13 @@ function nodeDiameter(node: Poe2TreeGeometryNode, ascendancyName: string): numbe
   if (node.keystone) return 54;
   if (node.notable) return 48;
   return 34;
+}
+
+function nodeKind(node: Poe2TreeGeometryNode, ascendancyName: string): string {
+  if (node.name === ascendancyName) return 'Ascendancy start';
+  if (node.keystone) return 'Keystone';
+  if (node.notable) return 'Notable';
+  return 'Passive';
 }
 
 /**
@@ -34,6 +41,23 @@ export default function AscendancyPanelPoe2({
   const { geometry, failed } = usePoe2TreeGeometry();
   const artwork = useOfficialTreeArtwork('poe2-passive');
   const background = useOfficialPoe2AscendancyBackground(ascendancyName);
+  const [tooltip, setTooltip] = useState<{
+    node: Poe2TreeGeometryNode;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const hide = () => setTooltip(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('blur', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+      window.removeEventListener('blur', hide);
+    };
+  }, []);
 
   const view = useMemo(() => {
     if (!geometry) return null;
@@ -93,6 +117,9 @@ export default function AscendancyPanelPoe2({
     );
   }
 
+  const tooltipLeft = tooltip ? Math.max(8, Math.min(tooltip.x + 14, window.innerWidth - 320)) : 0;
+  const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
+
   return (
     <div className="rounded-lg border border-ink-700 bg-ink-950/60 p-2">
       <svg
@@ -103,7 +130,7 @@ export default function AscendancyPanelPoe2({
         preserveAspectRatio="xMidYMid meet"
       >
         {background && view.backgroundAnchor && (
-          <g opacity={0.3} aria-hidden="true" data-ascendancy-background>
+          <g opacity={0.3} aria-hidden="true" data-ascendancy-background pointerEvents="none">
             <svg
               x={view.backgroundAnchor.x - background.width / 2}
               y={view.backgroundAnchor.y - background.height / 2}
@@ -180,6 +207,26 @@ export default function AscendancyPanelPoe2({
               role="img"
               aria-label={label}
               opacity={chosen ? 1 : 0.72}
+              className="cursor-pointer"
+              onPointerEnter={(event) => setTooltip({
+                node,
+                x: event.clientX,
+                y: event.clientY,
+              })}
+              onPointerMove={(event) => setTooltip({
+                node,
+                x: event.clientX,
+                y: event.clientY,
+              })}
+              onPointerLeave={() => setTooltip(null)}
+              onFocus={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                setTooltip({ node, x: rect.left + rect.width / 2, y: rect.top });
+              }}
+              onBlur={() => setTooltip(null)}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') setTooltip(null);
+              }}
             >
               {frame && (
                 <TreeSprite
@@ -236,11 +283,35 @@ export default function AscendancyPanelPoe2({
                   aria-hidden="true"
                 />
               )}
-              <title>{label}</title>
             </g>
           );
         })}
       </svg>
+      {tooltip && (
+        <div
+          className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
+          style={{ left: tooltipLeft, top: tooltipTop }}
+        >
+          <p className="font-semibold text-gold-300">
+            {tooltip.node.name || `Node ${tooltip.node.id}`}
+          </p>
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            {nodeKind(tooltip.node, ascendancyName)}
+            {view.selected.has(tooltip.node.id)
+              ? ' · allocated'
+              : ' · not allocated'}
+          </p>
+          {tooltip.node.stats?.length ? (
+            <ul className="mt-2 space-y-1 text-zinc-300">
+              {tooltip.node.stats.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-3 border-t border-ink-800 px-1 pt-2 text-[10px] text-zinc-500">
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full bg-[#e5be68]" /> allocated

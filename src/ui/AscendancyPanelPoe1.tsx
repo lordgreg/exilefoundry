@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../core/builds/types.ts';
 import { getFullAscendancy, type FullAscendancyNode } from '../compiled-data/ascendancies-full.ts';
@@ -34,6 +34,7 @@ function OfficialAscendancyGraph({
   selectedNodeIds,
   topology,
   art,
+  portrait,
   ascendancyId,
 }: {
   ascendancy: NonNullable<ReturnType<typeof getFullAscendancy>>;
@@ -42,8 +43,25 @@ function OfficialAscendancyGraph({
   selectedNodeIds: readonly number[];
   topology?: OfficialPoe1AscendancyTopology;
   art?: (nodeId: number | string, allocated: boolean) => TreeSpriteFrame | undefined;
+  portrait?: TreeSpriteFrame;
 }) {
   const clipPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const [tooltip, setTooltip] = useState<{
+    node: OfficialPoe1AscendancyTopology['nodes'][number];
+    x: number;
+    y: number;
+  } | null>(null);
+  useEffect(() => {
+    const hide = () => setTooltip(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('blur', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+      window.removeEventListener('blur', hide);
+    };
+  }, []);
   if (!topology?.nodes.length) return null;
   const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
   const selectedIds = new Set(selectedNodeIds.filter((id) => bySkill.has(id)));
@@ -60,24 +78,19 @@ function OfficialAscendancyGraph({
     else unresolved.push(point.node);
   }
   const positions = topology.nodes;
-  const backgrounds = topology.backgrounds ?? [];
-  // A half image is only the top half of the group frame; draw the bottom half
-  // mirrored, as the official client does, so it still reads as one background.
-  const backgroundBounds = backgrounds.flatMap((background) => {
-    const { frame } = background;
-    const halfHeight = background.half ? frame.height * 2 : frame.height;
-    return [{
-      minX: background.x - frame.width,
-      maxX: background.x + frame.width,
-      minY: background.y - halfHeight,
-      maxY: background.y + halfHeight,
-    }];
-  });
-  const minX = Math.min(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.minX));
-  const maxX = Math.max(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.maxX));
-  const minY = Math.min(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.minY));
-  const maxY = Math.max(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.maxY));
+  const minX = Math.min(...positions.map((node) => node.x));
+  const maxX = Math.max(...positions.map((node) => node.x));
+  const minY = Math.min(...positions.map((node) => node.y));
+  const maxY = Math.max(...positions.map((node) => node.y));
   const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
+  const portraitSize = Math.max(maxX - minX, maxY - minY, 1) * 0.92;
+  const startNode = positions.find((node) => node.name === ascendancy.name);
+  const portraitCenter = {
+    x: startNode?.x ?? (minX + maxX) / 2,
+    y: startNode?.y ?? (minY + maxY) / 2,
+  };
+  const tooltipLeft = tooltip ? Math.max(8, Math.min(tooltip.x + 14, window.innerWidth - 320)) : 0;
+  const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
       <svg
@@ -87,66 +100,45 @@ function OfficialAscendancyGraph({
         className="h-72 w-full"
       >
         <defs>
-          {backgrounds.map((background, index) => (
-            <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
+          {portrait && (
+            <clipPath id={`${clipPrefix}-portrait`}>
               <circle
-                cx={background.x}
-                cy={background.y}
-                r={Math.min(
-                  background.frame.width,
-                  background.half ? background.frame.height * 2 : background.frame.height,
-                )}
+                cx={portraitCenter.x}
+                cy={portraitCenter.y}
+                r={portraitSize / 2}
               />
             </clipPath>
-          ))}
+          )}
         </defs>
-        {backgrounds.map((background, index) => {
-          const { frame } = background;
-          const width = frame.width * 2;
-          const height = frame.height * 2;
-          const x = background.x - width / 2;
-          // A half image is the top half of the frame with the group centre at
-          // its bottom edge; a full image is centred on the group.
-          const top = background.half
-            ? background.y - height
-            : background.y - height / 2;
-          const sprite = (
+        {portrait && (
+          <g
+            opacity={0.32}
+            clipPath={`url(#${clipPrefix}-portrait)`}
+            style={{ mixBlendMode: 'screen' }}
+            data-ascendancy-background="true"
+            pointerEvents="none"
+            aria-hidden="true"
+          >
             <svg
-              x={x}
-              y={top}
-              width={width}
-              height={height}
-              viewBox={`0 0 ${frame.width} ${frame.height}`}
-              preserveAspectRatio="none"
+              x={portraitCenter.x - portraitSize / 2}
+              y={portraitCenter.y - portraitSize / 2}
+              width={portraitSize}
+              height={portraitSize}
+              viewBox={`0 0 ${portrait.width} ${portrait.height}`}
+              preserveAspectRatio="xMidYMid slice"
               overflow="hidden"
             >
               <image
-                href={frame.href}
-                x={-frame.x}
-                y={-frame.y}
-                width={frame.sheetWidth}
-                height={frame.sheetHeight}
+                href={portrait.href}
+                x={-portrait.x}
+                y={-portrait.y}
+                width={portrait.sheetWidth}
+                height={portrait.sheetHeight}
                 preserveAspectRatio="none"
               />
             </svg>
-          );
-          return (
-            <g
-              key={`background-${index}`}
-              opacity={0.6}
-              clipPath={`url(#${clipPrefix}-${index})`}
-              style={{ mixBlendMode: 'screen' }}
-              data-group-background={background.half ? 'half' : 'full'}
-              aria-hidden="true"
-            >
-              {sprite}
-              {background.half && (
-                // Reflect the same sprite about the group centre to complete it.
-                <g transform={`translate(0 ${background.y * 2}) scale(1 -1)`}>{sprite}</g>
-              )}
-            </g>
-          );
-        })}
+          </g>
+        )}
         {topology.edges.map(([from, to]) => {
           const a = bySkill.get(from);
           const b = bySkill.get(to);
@@ -200,7 +192,6 @@ function OfficialAscendancyGraph({
           const chosen = selectedIds.has(node.id);
           const diameter = node.keystone ? 54 : node.notable ? 48 : 34;
           const frame = art?.(node.id, chosen);
-          const nodeLabel = `${node.name}${chosen ? ' · allocated at this checkpoint' : ' · not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`;
           return (
             <g
               key={node.id}
@@ -211,6 +202,26 @@ function OfficialAscendancyGraph({
               role="img"
               aria-label={`${node.name}${chosen ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`}
               opacity={chosen ? 1 : 0.72}
+              className="cursor-pointer"
+              onPointerEnter={(event) => setTooltip({
+                node,
+                x: event.clientX,
+                y: event.clientY,
+              })}
+              onPointerMove={(event) => setTooltip({
+                node,
+                x: event.clientX,
+                y: event.clientY,
+              })}
+              onPointerLeave={() => setTooltip(null)}
+              onFocus={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                setTooltip({ node, x: rect.left + rect.width / 2, y: rect.top });
+              }}
+              onBlur={() => setTooltip(null)}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') setTooltip(null);
+              }}
             >
               {frame && (
                 <TreeSprite
@@ -267,16 +278,46 @@ function OfficialAscendancyGraph({
                   aria-hidden="true"
                 />
               )}
-              <title>{nodeLabel}</title>
             </g>
           );
         })}
       </svg>
+      {tooltip && (
+        <div
+          className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
+          style={{ left: tooltipLeft, top: tooltipTop }}
+        >
+          <p className="font-semibold text-gold-300">
+            {tooltip.node.name || `Node ${tooltip.node.id}`}
+          </p>
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            {tooltip.node.keystone
+              ? 'Keystone'
+              : tooltip.node.notable
+                ? 'Notable'
+                : 'Passive'}
+            {selectedIds.has(tooltip.node.id)
+              ? ' · allocated'
+              : ' · not allocated'}
+          </p>
+          {tooltip.node.stats.length ? (
+            <ul className="mt-2 space-y-1 text-zinc-300">
+              {tooltip.node.stats.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+          )}
+        </div>
+      )}
       <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-500">
-        Node positions, connections and group backgrounds come from the pinned PoE 1 export.
-        Selected path nodes and connections use exact checkpoint allocation IDs; major lab
-        labels resolve through the authored node mapping. Official art is available only in
-        explicitly opted-in local development; public builds use neutral node frames.
+        Node positions and connections come from the pinned PoE 1 export; the
+        ascendancy portrait is the matched official class art when the export is
+        available. Selected path nodes and connections use exact checkpoint
+        allocation IDs; major lab labels resolve through the authored node
+        mapping. Neutral node frames remain the fallback when the export is
+        unavailable.
         {unresolved.length > 0 && ` Unresolved authored IDs: ${unresolved.join(', ')}.`}
       </p>
     </div>
@@ -318,6 +359,7 @@ export default function AscendancyPanelPoe1({
           selectedNodeIds={selectedNodeIds}
           topology={topology}
           art={treeArt}
+          portrait={portrait}
         />
       ) : <div
         className="relative mx-auto aspect-square w-full max-w-[28rem] overflow-hidden rounded-full border border-[#4a3f27]"
@@ -413,7 +455,7 @@ export default function AscendancyPanelPoe1({
       {!topology?.nodes.length && (
         <p className="mt-2 text-[10px] leading-relaxed text-zinc-600">
           Neutral node overview only: canonical positions and connections are not included in the public fallback.
-          The pinned official topology and sprites are used only in explicitly opted-in local development.
+          The pinned official topology and sprites are used whenever the export is available.
         </p>
       )}
 
