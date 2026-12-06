@@ -7,6 +7,7 @@ import {
   type Poe2Evaluator,
 } from './poe2/Poe2ClipboardView.tsx';
 import ThemePreview from './ThemePreview.tsx';
+import { BOARD_SPOTS } from './pickBoard.ts';
 
 describe('PoE 2 candidate preview samples', () => {
   it('uses the simulator sample pool, evaluator, and shared item-label styles', () => {
@@ -33,8 +34,16 @@ describe('PoE 2 candidate preview samples', () => {
       );
 
     const first = render();
-    for (const item of POE2_SIMULATOR_PREVIEW_ITEMS) {
-      expect(first).toContain(item.name.replaceAll("'", '&#x27;'));
+    const poolNames = new Set(
+      POE2_SIMULATOR_PREVIEW_ITEMS.map(({ name }) =>
+        name.replaceAll("'", '&#x27;'),
+      ),
+    );
+    const boardNames = [...first.matchAll(/title="([^"]+): (?:shown|hidden) by this candidate"/g)]
+      .map((match) => match[1]!);
+    expect(boardNames).toHaveLength(BOARD_SPOTS.length);
+    for (const name of boardNames) {
+      expect(poolNames.has(name)).toBe(true);
     }
     expect(first).toContain('color:rgba(255, 0, 0, 1)');
     expect(first).toContain('border-color:rgba(0, 255, 0, 1)');
