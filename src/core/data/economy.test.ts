@@ -6,7 +6,7 @@ import raw from '../../generated/economy.json';
 
 const overrides = parse(
   readFileSync(
-    new URL('../../presets/economy-overrides.yaml', import.meta.url),
+    new URL('../../presets/poe1/filter/global-presets.yaml', import.meta.url),
     'utf8',
   ),
 ) as { tiers?: Record<string, Record<string, number>> };

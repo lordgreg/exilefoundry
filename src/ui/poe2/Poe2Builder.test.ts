@@ -49,7 +49,6 @@ describe('PoE 2 builder UI', () => {
   it('starts without an active selection or generated filter', () => {
     const html = render();
     expect(html).toContain('Path of Exile 2');
-    expect(html).toContain('beta');
     expect(html).toContain('Nothing is selected yet');
     expect(html).not.toContain('From Scratch / Campaign / Soft');
     expect(html).toContain('aria-label="League"');
@@ -61,7 +60,6 @@ describe('PoE 2 builder UI', () => {
 
   it('shows verification details only in expandable technical information', () => {
     const html = render();
-    expect(html).toContain('beta');
     expect(html).not.toContain('assumed rather than verified');
     expect(html).not.toContain('not production-enabled');
     expect(html).not.toContain('build.html');
@@ -78,7 +76,7 @@ describe('PoE 2 builder UI', () => {
         }),
       },
     });
-    expect(html).toContain('PoE 2 is a local development candidate; production downloads remain disabled.');
+    expect(html).toContain('PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.');
     expect(html).not.toContain('Local candidate preview; not verified for in-game behavior.');
     expect(html).toContain('Open PoE 2 Loot simulator');
     expect(html).not.toContain('Paste clipboard text');
@@ -101,7 +99,7 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Crossbows.');
   });
 
-  it('exposes every supported selection mode and identifies the Spark build as a draft fixture', () => {
+  it('exposes every supported selection mode and identifies the Spark build as a filter fixture', () => {
     if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
 
     const html = renderToStaticMarkup(createElement(Poe2Builder, {
@@ -128,7 +126,7 @@ describe('PoE 2 builder UI', () => {
     }));
     expect(buildHtml).toContain('Spark · Chronomancer (filter fixture)');
     expect(buildHtml).toContain('item matching is not verified');
-    expect(buildHtml).toContain('production downloads remain disabled');
+    expect(buildHtml).toContain('item matching is not verified against the live client');
   });
 
   it('keeps the customized generated preview byte-identical to the validated download', async () => {
@@ -168,8 +166,7 @@ describe('PoE 2 builder UI', () => {
 
     expect(host.textContent).toContain('Wand & Focus');
     expect(host.textContent).toContain('Maps');
-    expect(host.textContent).toContain('local development candidate');
-    expect(host.textContent).toContain('offline candidate preview');
+    expect(host.textContent).toContain('item matching is not verified');
     expect(host.textContent).toContain('Waystone');
     const preview = host.querySelector('details pre');
     expect(preview?.textContent).toContain('SetTextColor');
@@ -211,7 +208,7 @@ describe('PoE 2 builder UI', () => {
     expect(host.textContent).not.toContain('Nothing is selected yet');
   });
 
-  it('shows ascendancy profiles with their descriptive beta warning', () => {
+  it('shows ascendancy profiles with their descriptive warning', () => {
     const html = render({
       initialState: {
         mode: 'ascendancy',

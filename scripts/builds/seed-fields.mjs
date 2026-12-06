@@ -6,55 +6,70 @@
  * against stale seed data. PoB-measured fields (measurements, tree, PoB, pipeline) stay
  * owned by verify.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { canonicalRatings } from '../../src/core/builds/ratings.ts';
 import { mechanicsOf } from '../../src/core/builds/seedHash.ts';
-import { bandFor, resolveSteps } from '../../src/core/builds/steps.ts';
+import { resolveSteps } from '../../src/core/builds/steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
+const presetsDir = resolve(root, 'src/presets/poe1');
 
 const gemLevels = JSON.parse(
   readFileSync(resolve(root, 'src/generated/gem-levels.json'), 'utf8'),
 ).gems;
 export const gearProfiles =
-  parse(readFileSync(resolve(seedsDir, 'gear/profiles.yaml'), 'utf8')).profiles ?? {};
-export const budgets = parse(readFileSync(resolve(seedsDir, 'gear/budgets.yaml'), 'utf8'));
-const viscera = parse(readFileSync(resolve(seedsDir, 'config/viscera.yaml'), 'utf8'));
-const stepPlanConfig = parse(
-  readFileSync(resolve(seedsDir, 'config/step-plans.yaml'), 'utf8'),
+  parse(readFileSync(resolve(presetsDir, 'gear/profiles.yaml'), 'utf8')).profiles ?? {};
+export const budgets = parse(readFileSync(resolve(presetsDir, 'gear/budgets.yaml'), 'utf8'));
+const viscera = parse(readFileSync(resolve(presetsDir, '3_30-viscera.yaml'), 'utf8'));
+const questRewards = parse(
+  readFileSync(resolve(presetsDir, 'quest-rewards.yaml'), 'utf8'),
 );
-const gemSources = parse(
-  readFileSync(resolve(seedsDir, 'config/gem-sources.yaml'), 'utf8'),
-).gems ?? {};
-const checkpointConfig = parse(
-  readFileSync(resolve(seedsDir, 'config/checkpoints.yaml'), 'utf8'),
-).checkpoints ?? {};
-const checkpointIds = Object.keys(checkpointConfig);
-const checkpointBandsFor = (seed) =>
-  checkpointIds
-    .filter((id) => id !== 'level-100' || seed.treeAllocationDeltas === true)
-    .map((id) => ({ id, ...checkpointConfig[id] }));
+const divineFont = new Set(questRewards.divineFont ?? []);
+const questRewardsByGem = new Map();
+const vendorRewardsByGem = new Map();
+const gemKey = (item) => item.replace(/ Support$/, '');
+const addRoute = (map, name, route) => {
+  const key = gemKey(name);
+  if (!map.has(key)) map.set(key, []);
+  map.get(key).push(route);
+};
+for (const quest of questRewards.quests ?? []) {
+  for (const reward of quest.rewards ?? []) {
+    if (reward.kind !== 'gem') continue;
+    addRoute(questRewardsByGem, reward.item, {
+      act: quest.act,
+      quest: quest.name,
+      classes: reward.classes ?? [],
+    });
+  }
+  for (const vendor of quest.vendor ?? []) {
+    if (vendor.kind !== 'gem') continue;
+    addRoute(vendorRewardsByGem, vendor.item, {
+      act: quest.act,
+      quest: quest.name,
+      npc: vendor.npc,
+      classes: vendor.classes ?? [],
+    });
+  }
+}
+const byAct = (a, b) => a.act - b.act || a.quest.localeCompare(b.quest);
+for (const routes of questRewardsByGem.values()) routes.sort(byAct);
+for (const routes of vendorRewardsByGem.values()) routes.sort(byAct);
 const visceraByName = new Map((viscera.items ?? []).map((item) => [item.name, item]));
 const WICKERMAN_STEPS = ['leveling', 'maps', 'bossing'];
 const WICKERMAN_SLOTS = ['head', 'torso', 'upperLimb', 'lowerLimb'];
-const leaguesIndex = parse(
-  readFileSync(resolve(root, 'src/presets/leagues/index.yaml'), 'utf8'),
+const groupBuilds = parse(
+  readFileSync(resolve(root, 'src/presets/poe1/filter/group-builds.yaml'), 'utf8'),
 );
 const leaguesById = new Map(
-  (leaguesIndex.leagues ?? []).map((entry) => {
-    const detailPath = resolve(root, `src/presets/leagues/${entry.id}.yaml`);
-    const detail = existsSync(detailPath)
-      ? parse(readFileSync(detailPath, 'utf8'))
-      : undefined;
-    return [
-      entry.id,
-      { id: entry.id, name: detail?.league?.name ?? entry.name ?? entry.id },
-    ];
-  }),
+  (groupBuilds.leagues ?? []).map((entry) => [
+    entry.id,
+    { id: entry.id, name: entry.name ?? entry.id },
+  ]),
 );
 const gemLevel1 = (name) => gemLevels[name]?.levels?.[1];
 const gemName = (gem) => (typeof gem === 'string' ? gem : gem.name);
@@ -64,20 +79,6 @@ const baseItems = new Map(
   ).items.map((item) => [item.name, item]),
 );
 
-// A typo in the supplement would silently fall back to RePoE, so fail loudly.
-for (const [name, extra] of Object.entries(gemSources)) {
-  if (!gemLevels[name]) throw new Error(`gem-sources: unknown gem "${name}"`);
-  for (const route of ['reward', 'vendor']) {
-    const entry = extra?.[route];
-    if (!entry) continue;
-    if (!Array.isArray(entry.classes) || entry.classes.length === 0) {
-      throw new Error(`gem-sources: ${name} ${route} has no classes`);
-    }
-    if (typeof entry.quest !== 'string' || !entry.quest) {
-      throw new Error(`gem-sources: ${name} ${route} has no quest`);
-    }
-  }
-}
 
 const ARMOUR_SLOTS = new Set(['helmet', 'body', 'gloves', 'boots']);
 const DEFENCE_TAGS = new Set([
@@ -104,10 +105,16 @@ export function deriveGearFilter(seed) {
     if (!collected.has(slot)) collected.set(slot, new Set());
     collected.get(slot).add(baseName);
   };
-  for (const checkpoint of Object.values(checkpointConfig)) {
-    const budget = budgets[checkpoint.budget];
+  const budgetIds = new Set(
+    Object.values(seed.steps ?? {})
+      .flatMap((root) => root.sub ?? [])
+      .map((step) => step.budget)
+      .filter(Boolean),
+  );
+  for (const budgetId of budgetIds) {
+    const budget = budgets[budgetId];
     if (!budget) continue;
-    const override = profile[checkpoint.budget] ?? {};
+    const override = profile[budgetId] ?? {};
     const slots = { ...(budget.slots ?? {}), ...(override.slots ?? {}) };
     for (const slot of ['weapon', 'helmet', 'body', 'gloves', 'boots', 'belt', 'amulet']) {
       const spec = slots[slot];
@@ -242,7 +249,7 @@ function checkSeason(seed) {
   const season = leaguesById.get(seed.season);
   if (!season) {
     throw new Error(
-      `unknown season "${seed.season}" (see src/presets/leagues/index.yaml)`,
+      `unknown season "${seed.season}" (see src/presets/poe1/filter/group-builds.yaml)`,
     );
   }
   if (!Array.isArray(seed.changelog) || seed.changelog.length === 0) {
@@ -271,7 +278,7 @@ function resolveWickerman(seed) {
   const profileId = seed.wickerman?.profile;
   const profile = viscera.profiles?.[profileId];
   if (!profile) {
-    throw new Error(`unknown wickerman profile "${profileId}" (see config/viscera.yaml)`);
+    throw new Error(`unknown wickerman profile "${profileId}" (see src/presets/poe1/3_30-viscera.yaml)`);
   }
   const steps = {};
   for (const step of WICKERMAN_STEPS) {
@@ -283,7 +290,7 @@ function resolveWickerman(seed) {
       if (!pick) throw new Error(`wickerman ${profileId}/${step} is missing ${slot}`);
       const item = visceraByName.get(pick.item);
       if (!item) {
-        throw new Error(`wickerman item "${pick.item}" is not in config/viscera.yaml`);
+        throw new Error(`wickerman item "${pick.item}" is not in src/presets/poe1/3_30-viscera.yaml`);
       }
       if (item.slot !== slot) {
         throw new Error(`wickerman item "${pick.item}" is ${item.slot}, not ${slot}`);
@@ -304,52 +311,29 @@ function resolveWickerman(seed) {
   return { profile: profileId, steps };
 }
 
-function planFor(profile, profileId, key) {
-  const plan = profile[key];
-  if (!plan) throw new Error(`stepPlan profile "${profileId}" is missing ${key}`);
-  if (!Array.isArray(plan.goals) || plan.goals.length === 0) {
-    throw new Error(`stepPlan ${profileId}/${key} has no goals`);
-  }
-  if (!Array.isArray(plan.lookFor) || plan.lookFor.length === 0) {
-    throw new Error(`stepPlan ${profileId}/${key} has no lookFor`);
-  }
-  for (const entry of [...plan.lookFor, ...(plan.crafting ?? [])]) {
-    if (!entry.slot || !Array.isArray(entry.mods) || entry.mods.length === 0) {
-      throw new Error(`stepPlan ${profileId}/${key} has a slot without mods`);
-    }
-  }
-  return {
-    goals: plan.goals,
-    lookFor: plan.lookFor,
-    ...(plan.crafting?.length ? { crafting: plan.crafting } : {}),
-  };
-}
-
-/** Per-step plans, keyed by step id or checkpoint band. */
+/** Per-step plans, read from each step's own authored goals and gear advice. */
 function resolveStepPlans(seed) {
-  const profileId = seed.stepPlan;
-  const profile = stepPlanConfig.profiles?.[profileId];
-  if (!profile) {
-    throw new Error(
-      `unknown stepPlan profile "${profileId}" (see config/step-plans.yaml)`,
-    );
-  }
   const plans = {};
-  if (seed.steps) {
-    for (const root of Object.values(seed.steps)) {
-      const bands = checkpointBandsFor(seed);
-      for (const step of root.sub ?? []) {
-        const key = profile[step.id] ? step.id : bandFor(step.level, bands).id;
-        plans[step.id] = planFor(profile, profileId, key);
+  if (!seed.steps) return plans;
+  for (const root of Object.values(seed.steps)) {
+    for (const step of root.sub ?? []) {
+      if (!Array.isArray(step.goals) || step.goals.length === 0) {
+        throw new Error(`step ${step.id} has no goals`);
       }
+      if (!Array.isArray(step.lookFor) || step.lookFor.length === 0) {
+        throw new Error(`step ${step.id} has no lookFor`);
+      }
+      for (const entry of [...step.lookFor, ...(step.crafting ?? [])]) {
+        if (!entry.slot || !Array.isArray(entry.mods) || entry.mods.length === 0) {
+          throw new Error(`step ${step.id} has a slot without mods`);
+        }
+      }
+      plans[step.id] = {
+        goals: step.goals,
+        lookFor: step.lookFor,
+        ...(step.crafting?.length ? { crafting: step.crafting } : {}),
+      };
     }
-    return plans;
-  }
-  for (const checkpoint of checkpointIds) {
-    // Level 100 is a staged migration: legacy checkpoint-only seeds do not
-    // gain a synthetic endpoint merely because the shared budget is defined.
-    if (checkpoint === 'level-100' && !profile[checkpoint]) continue;
-    plans[checkpoint] = planFor(profile, profileId, checkpoint);
   }
   return plans;
 }
@@ -359,18 +343,29 @@ function resolveStepPlans(seed) {
  * pool the quest opens, Siosa, or the Divine Font.
  */
 function sourceForGem(name, className, entry) {
-  const extra = gemSources[name] ?? {};
-  if (extra.transfigured) return { kind: 'divine-font', act: null, quest: null };
-  const reward = extra.reward;
-  if (reward?.classes?.includes(className)) {
-    return { kind: 'reward', act: reward.act ?? null, quest: reward.quest ?? null };
+  if (divineFont.has(name)) return { kind: 'divine-font', act: null, quest: null };
+  const reward = (questRewardsByGem.get(name) ?? []).find(
+    (route) => route.classes.length === 0 || route.classes.includes(className),
+  );
+  if (reward) {
+    return { kind: 'reward', act: reward.act, quest: reward.quest };
   }
-  const vendor = extra.vendor;
-  if (vendor?.classes?.includes(className)) {
-    return { kind: 'vendor', act: vendor.act ?? null, quest: vendor.quest ?? null };
+  const vendors = vendorRewardsByGem.get(name) ?? [];
+  const classVendor = vendors.find(
+    (route) => route.classes.length > 0 && route.classes.includes(className),
+  );
+  if (classVendor) {
+    return { kind: 'vendor', act: classVendor.act, quest: classVendor.quest };
   }
-  if (extra.siosa) return { kind: 'siosa', act: 3, quest: 'A Fixture of Fate' };
-  if (extra.lilly) return { kind: 'lilly', act: 6, quest: 'Fallen from Grace' };
+  if (vendors.some((route) => route.npc === 'Siosa')) {
+    return { kind: 'siosa', act: 3, quest: 'A Fixture of Fate' };
+  }
+  if (vendors.some((route) => route.npc === 'Lilly Roth')) {
+    return { kind: 'lilly', act: 6, quest: 'Fallen from Grace' };
+  }
+  if (vendors[0]) {
+    return { kind: 'vendor', act: vendors[0].act, quest: vendors[0].quest };
+  }
   const quest = entry.quest ?? null;
   if (quest) {
     return {
@@ -378,9 +373,6 @@ function sourceForGem(name, className, entry) {
       act: quest.act ?? null,
       quest: quest.quest ?? null,
     };
-  }
-  if ((extra.vendor || extra.reward) && entry.levels[1] <= 31) {
-    return { kind: 'siosa', act: 3, quest: 'A Fixture of Fate' };
   }
   return { kind: 'level', act: null, quest: null };
 }
@@ -435,7 +427,7 @@ function describeGems(seed) {
 export function compileSeedFields(seed, file = seed.id) {
   try {
     if (seed.gearProfile && !gearProfiles[seed.gearProfile]) {
-      throw new Error(`unknown gear profile "${seed.gearProfile}" (see gear/profiles.yaml)`);
+      throw new Error(`unknown gear profile "${seed.gearProfile}" (see src/presets/poe1/gear/profiles.yaml)`);
     }
     checkBrackets(seed);
     checkAvailability(seed);
@@ -445,7 +437,7 @@ export function compileSeedFields(seed, file = seed.id) {
       ? resolveSteps(seed.steps, {
           requiredLevel: gemLevel1,
           knownBudgets: Object.keys(budgets),
-          bands: checkpointBandsFor(seed),
+          requireCheckpoint: true,
         })
       : null;
     if (steps?.errors.length) throw new Error(steps.errors.join('\n  '));

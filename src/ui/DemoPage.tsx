@@ -11,7 +11,6 @@ import {
 } from './wizardState.ts';
 import LootSimulator from './demo/LootSimulator.tsx';
 import { PageHeading } from './PageHeading.tsx';
-import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
 import {
   classifyHashRoute,
@@ -141,23 +140,12 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
   );
 }
 
-const Poe2DemoPage = lazy(() =>
-  import.meta.env.DEV || __BUILD_ENV__ === 'development'
-    ? import('./poe2/Poe2LocalDemo.tsx')
-    : Promise.reject(new Error('PoE 2 candidate unavailable')),
-);
-const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS
-  ? {
-      ...POE2_LOCAL_CATALOGUE_IDS,
-       builds: (import.meta.env.DEV || __BUILD_ENV__ === 'development') ? ['spark-sorceress-chronomancer-' + 'draft'] : [],
-    }
-  : undefined;
+const Poe2DemoPage = lazy(() => import('./poe2/Poe2LocalDemo.tsx'));
+const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS;
 
 export default function DemoPage() {
   const route = useHashRoute(
-    POE2_LOCAL_CANDIDATE
-      ? { enabled: true, catalogue: POE2_DEMO_CATALOGUE_IDS }
-      : undefined,
+    POE2_DEMO_CATALOGUE_IDS ? { catalogue: POE2_DEMO_CATALOGUE_IDS } : undefined,
   );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;

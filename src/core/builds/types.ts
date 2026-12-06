@@ -1,11 +1,6 @@
 import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
-import type {
-  BuildMedal,
-  BuildRatingEvidence,
-  BuildRatingSummary,
-  BuildRatings,
-} from './ratings.ts';
+import type { BuildMedal, BuildRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
 import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
@@ -121,8 +116,6 @@ export interface BuildIndexEntry {
   chips?: BuildChip[];
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
-  /** Compact per-axis status, so the catalogue never shows a legacy 10 as verified. */
-  ratingSummary?: BuildRatingSummary;
   medal?: BuildMedal;
   /** Digest of the editorial content (ratings, guide, season); moves without the mechanics hash. */
   editorialHash?: string;
@@ -297,7 +290,7 @@ export interface GemGroup {
 }
 
 /**
- * What bounded repair changed at one checkpoint (PLAN-BUILDS.md §7.5, R12).
+ * What bounded repair changed at one checkpoint.
  * `seedTree` is the tree before repair. It stays in the data as provenance;
  * the page draws the complete tree attached to this measurement.
  */
@@ -410,8 +403,8 @@ export interface Build extends BuildIndexEntry {
   cons: BuildTradeoff[];
   leveling: { swaps?: LevelingSwap[]; brackets: LevelingBracket[] };
   /**
-   * Guide steps as three roots of authored sub-steps (D32–D37, PLAN-BUILDS.md
-   * §9.3). Absent until a seed migrates off `leveling.brackets`.
+   * Guide steps as three roots of authored sub-steps.
+   * Absent until a seed migrates off `leveling.brackets`.
    */
   steps?: BuildStepRoot[];
   ascendancyOrder: AscendancyPoint[];
@@ -430,8 +423,6 @@ export interface Build extends BuildIndexEntry {
   changelog?: BuildChangelogEntry[];
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
-  /** A flagship requires a signed summary; breadth pages may auto-publish. */
-  flagship?: boolean;
   /** Tanky, low-APM, forgiving build; tagged Dad in the catalogue. */
   dad?: boolean;
   /** PoB spectre metadata ids, for a Raise Spectre build. */
@@ -440,12 +431,6 @@ export interface Build extends BuildIndexEntry {
   config?: { name: string; value: string }[];
   /** Resolved, checked prose. The seed YAML is the authoring home. */
   guide?: BuildGuide;
-  /**
-   * The structured support behind each number on `ratings` (docs/RATINGS.md
-   * §5). A legacy numeric seed resolves every axis as UNMEASURED/provisional
-   * until a record is authored and signed.
-   */
-  ratingEvidence?: BuildRatingEvidence;
   /** Covens league Wickerman recommendations, resolved from the seed profile. */
   wickerman?: BuildWickerman;
   /** Per-checkpoint goals, gear targets and crafting, resolved from the seed profile. */

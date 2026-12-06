@@ -14,10 +14,6 @@ import { parse } from 'yaml';
 import { resolveGuide } from './guide.mjs';
 import { medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
-import {
-  resolveRatingRecords,
-  validateRatingComparators,
-} from '../../src/core/builds/ratingEvidence.ts';
 import { seedHashFor } from '../../src/core/builds/seedIdentity.ts';
 import {
   applyBuildStaleness,
@@ -32,6 +28,7 @@ holdPipelineLock('builds:build');
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const seedsDir = resolve(root, 'src/builds-poe1');
+const presetsDir = resolve(root, 'src/presets/poe1');
 const outDir = resolve(root, 'src/generated/builds');
 
 function measurementsFrom(build) {
@@ -39,13 +36,13 @@ function measurementsFrom(build) {
 }
 
 const pantheon = parse(
-  readFileSync(resolve(seedsDir, 'config/pantheon.yaml'), 'utf8'),
+  readFileSync(resolve(presetsDir, 'pantheon.yaml'), 'utf8'),
 );
 const ascendanciesFull = parse(
-  readFileSync(resolve(seedsDir, 'config/ascendancies.yaml'), 'utf8'),
+  readFileSync(resolve(presetsDir, 'ascendancies.yaml'), 'utf8'),
 );
 const league = parse(
-  readFileSync(resolve(seedsDir, 'config/league.yaml'), 'utf8'),
+  readFileSync(resolve(presetsDir, 'league.yaml'), 'utf8'),
 );
 /**
  * The passive tree geometry, for the step routes. Committed data, so this never
@@ -180,10 +177,7 @@ for (const build of builds) {
 for (const build of builds) {
   if (!build.measurements) continue;
   const seed = seedById.get(build.id);
-  const { guide, errors } = resolveGuide(build, seed.guide, {
-    previous: previousById.get(build.id)?.guide,
-    flagship: seed.flagship !== false,
-  });
+  const { guide, errors } = resolveGuide(build, seed.guide);
   if (errors.length > 0) {
     console.error(`guide invalid: ${build.id}\n  ${errors.join('\n  ')}`);
     process.exit(1);
@@ -194,41 +188,12 @@ for (const build of builds) {
   }
 }
 
-// Resolve the support behind each number. A legacy seed has no records, so
-// every axis publishes as UNMEASURED/provisional with the number it already
-// had; an authored REVIEWED or 9+ record without a valid sign-off is a compile
-// error rather than a claim the site cannot back. Facts resolve against the
-  // measured build, so they are resolved after measurements and the guide attach.
-for (const build of builds) {
-  const seed = seedById.get(build.id);
-  const { records, errors } = resolveRatingRecords({
-    id: build.id,
-    ratings: build.ratings,
-    evidence: seed.ratingEvidence,
-    build,
-    allowUnresolvedFacts: !build.measurements,
-  });
-  if (errors.length > 0) {
-    console.error(`rating evidence invalid: ${build.id}\n  ${errors.join('\n  ')}`);
-    process.exit(1);
-  }
-  build.ratingEvidence = records;
-}
-const comparatorErrors = validateRatingComparators(
-  builds.map((build) => ({ id: build.id, records: build.ratingEvidence })),
-);
-if (comparatorErrors.length > 0) {
-  console.error(`rating comparators invalid:\n  ${comparatorErrors.join('\n  ')}`);
-  process.exit(1);
-}
-
 // Publication is a property of the guide + signed claims, not a
 // status copied from an older compile. A draft high-score claim becomes verified
 // when it is signed and the seed is compiled again.
 for (const build of builds) {
   build.status = buildPublishStatus({
     guideStatus: build.guide?.summary?.status,
-    records: build.ratingEvidence,
   });
 }
 

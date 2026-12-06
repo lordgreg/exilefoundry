@@ -2,10 +2,8 @@
  * The mechanics identity of a seed, shared by the compiler and the signing
  * helper (compiler-only: `node:crypto`).
  *
- * `builds:sign-rating` must refuse to sign against a compiled build from an
- * older seed. Reusing this computation instead of copying it means the sign
- * command and `builds:build` cannot disagree about what counts as the same
- * mechanics.
+ * The compiler uses one computation so a build cannot disagree with itself
+ * about what counts as the same mechanics.
  */
 import { createHash } from 'node:crypto';
 import { mechanicsOf } from './seedHash.ts';

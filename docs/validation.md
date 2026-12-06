@@ -30,8 +30,8 @@ data keeps its own generated tree, gem and preset namespaces, so changing one
 game's facts never substitutes or overwrites the other game's data.
 
 The shared `builds:*` dispatcher is PoE 1 only. PoE 2 build verification is
-paused; `src/builds-poe2/` currently contains one placeholder guide and its
-config.
+paused. The schema validator checks JSON guides in `src/builds-poe2/`, but
+only `placeholder.json` is wired into the catalogue.
 
 ## Read-back and supplementary evidence
 

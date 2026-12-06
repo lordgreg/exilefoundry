@@ -7,7 +7,7 @@
 -- from nothing; only the read-only data passed in through the VERIFY_* caches
 -- is shared between requests.
 --
--- Not shipped to the browser: this is a CI/dev oracle (PLAN-BUILDS.md D6).
+-- Not shipped to the browser: this is a CI/dev oracle.
 
 local dkjson = require("dkjson")
 

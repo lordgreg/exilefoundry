@@ -6,7 +6,6 @@
   "ascendancyId": "hierophant",
   "family": "caster",
   "mainSkill": "Lightning Tendrils of Eccentricity",
-  "flagship": false,
   "dad": true,
   "summary": "The Tendrils totem is the default link: Lightning Tendrils of Eccentricity channels a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike). Marylene's Fallacy multiplies that guaranteed critical strike into the boss hit and Lioneye's Remorse is the armour and life behind the flasks; Arc sits in the four-link helmet for open layouts. The measured damage is per totem. Both required uniques are cheap common drops; there is no expensive required unique.",
   "pros": [
@@ -1351,9 +1350,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Rolling Magma; life and a 3-link first.",
+            "Do not buy totem gear before the main skill is online."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "Magic wand."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1409,9 +1444,55 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Self-cast Lightning Tendrils with Added Lightning Damage, Controlled Destruction and Arcane Surge.",
+            "Cap resistances; the totem swap waits for Spell Totem."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1482,9 +1563,54 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Self-cast Lightning Tendrils with Added Lightning Damage, Controlled Destruction and Arcane Surge.",
+            "Cap resistances; the totem swap waits for Spell Totem."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1560,9 +1686,57 @@
               "note": "Chaos resistance until it is capped."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Five-link Lightning Tendrils on Spell Totem and reach 2,000 life.",
+            "Keep Arc in the helmet as the clear link; add Determination and low-level Clarity."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "The sceptre is the damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Five-link Tendrils."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Cast speed"
+              ],
+              "note": "Life first."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1646,9 +1820,56 @@
               "note": "Chaos resistance until it is capped."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the six-link and the Arc helmet.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the six-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Lightning damage"
+              ],
+              "note": "Bench elemental damage."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1741,9 +1962,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link Lightning Tendrils of Eccentricity and 20% quality gems.",
+            "Add Blasphemy Conductivity, Lioneye's Remorse and capped chaos."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Six-link Tendrils."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life"
+              ],
+              "note": "Lioneye's Remorse."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Marylene's Fallacy."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1850,9 +2118,58 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Tendrils of Eccentricity, Awakened supports and Empower."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Six-link boss link."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Lightning Skill Gems",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "+1 lightning gems."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Life"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1979,6 +2296,7 @@
       }
     }
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9916,7 +10234,7 @@
     "Blasphemy": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "siosa",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10135,7 +10453,7 @@
     "Lightning Penetration": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10154,9 +10472,9 @@
     "Lightning Tendrils": {
       "requiredLevel": 1,
       "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
+        "kind": "reward",
+        "act": 1,
+        "quest": "Enemy at the Gate"
       },
       "color": "b",
       "support": false,
@@ -10253,7 +10571,7 @@
       "qualityWorth": "optional"
     }
   },
-  "seedHash": "215275efdd69",
+  "seedHash": "c940fb1a5fe1",
   "guide": {
     "summary": {
       "text": "Arc Totem Hierophant runs Lightning Tendrils of Eccentricity on two Spell Totems as its default clear and boss link, with Marylene's Fallacy multiplying the stronger pulse's guaranteed critical strike and Lioneye's Remorse for the armour, and keeps Arc in a four-link helmet for open layouts. The measured link runs 186.8k at red maps and 294.6k at pinnacle per totem. The channel covers a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike), so the same link clears packs and delivers the boss hit. No expensive unique is required.",
@@ -10315,137 +10633,5 @@
       "factsHash": "71dcdb125b05092e"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Lioneye's Remorse, Determination and the flask set sit behind 8.1k life, a 46k EHP pool and a 14.1k physical max hit. Eight is a player-survivability estimate: the rating does not claim totem durability, and chaos is 68% without the flask, so the cap is flask-supplied.",
-      "evidence": [
-        "src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 8.1k life, 46.0k EHP, 14.1k max hit.",
-        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the pinnacle chaos floor fails with flasks off (68% against 75%)."
-      ],
-      "limitations": [
-        "The rating covers the player, not the totems; the gates do not measure totem durability.",
-        "The chaos cap depends on the Amethyst Flask, so the defensive claim is conditional."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "7b45e7c272cc2da3",
-      "factsHash": "63a7ea77085f133e"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Two channelled totems with Marylene's Fallacy can reach roughly double the per-totem number, but both must live and channel and a mobile boss walks out of the channel. Eight stays on the modelled per-totem damage rather than the two-totem sum.",
-      "evidence": [
-        "src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics: 295k measured per totem with dpsSource \"player\".",
-        "src/builds-poe1/arc-totem-hierophant.yaml cons: \"Totems die to area damage\" is the weight-3 authored cost; resummoning is the practical consequence."
-      ],
-      "limitations": [
-        "The gate models one damage source while the build runs two totems, so neither the single-totem nor the doubled figure is proven sustained.",
-        "Mobile bosses dodge the channel; the estimate assumes a stationary target for most of the fight."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "ef97ba1b3b4e3e7d",
-      "factsHash": "c4820c53d58e6c05"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Lightning Tendrils clears in a semicircle and the Arc helmet four-link adds spread, but totem placement is an action cost and the seed names slow movement between packs. Seven credits the coverage while naming the setup actions.",
-      "evidence": [
-        "src/generated/builds/arc-totem-hierophant.json gates.maps-red.metrics: 187k per totem on the default link at red maps.",
-        "src/builds-poe1/arc-totem-hierophant.yaml cons and summary: \"Slow between packs\" is authored, and the Arc four-link that adds spread is not measured."
-      ],
-      "limitations": [
-        "The clear claim partly rests on an unmeasured Arc helmet setup.",
-        "No gameplay observation of pack coverage exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "99c7c1f0461bb79d",
-      "factsHash": "93b6c638c3929ecf"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Both required uniques are common drops, but Awakened supports, Empower and the transfigured gem offset that saving. Eight is an estimate with no dated prices. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/arc-totem-hierophant.json uniques: Marylene's Fallacy and Lioneye's Remorse are the only core uniques.",
-        "src/builds-poe1/arc-totem-hierophant.yaml summary and cons: the supporting gem package is the real bill."
-      ],
-      "limitations": [
-        "No dated gear or gem prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "a1fcfadd4945caae",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Rolling Magma carries the early acts and Lightning Tendrils takes over at 28, but the seed itself names totem leveling as slower than a self-cast starter. Six reflects a clear route with that authored pace cost.",
-      "evidence": [
-        "src/generated/builds/arc-totem-hierophant.json gates.leveling-*: manaUnreserved is positive at every leveling checkpoint.",
-        "src/builds-poe1/arc-totem-hierophant.yaml cons: low-APM totem leveling is slower than a self-cast starter."
-      ],
-      "limitations": [
-        "No campaign playtest exists; the pace claim is the seed's own con."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "88d0800d74109a4c",
-      "factsHash": "f43d92db699a235e"
-    }
-  },
-  "medal": "A"
+  "medal": "S"
 }

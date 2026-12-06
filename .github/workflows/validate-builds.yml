@@ -1,18 +1,17 @@
 name: Validate builds
 
-# The PoB drift test (PLAN-BUILDS.md §11). It needs LuaJIT and a pinned PoB
+# The PoB measurement drift test. It needs LuaJIT and a pinned PoB
 # checkout, so it stays out of `npm test` and `ci.yml`: those must stay fast and
 # offline. A change to any input of the build pipeline re-runs it, and the
-# nightly schedule (D12) re-proves the committed reports without fetching
-# anything new. A green nightly run is P2's acceptance: same inputs, same
-# numbers, no diff.
+# nightly schedule rechecks the committed reports: same inputs, same numbers,
+# no diff.
 
 on:
   # Called by ci.yml only for changed build inputs or a promotion PR. The
   # nightly schedule re-proves the committed reports on the default branch.
   workflow_call:
   schedule:
-    # Nightly, per D12. The run must leave src/generated/builds untouched; if a
+    # Nightly. The run must leave src/generated/builds untouched; if a
     # number moves, the drift step fails and a human re-verifies and commits.
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -25,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Pinned oracle. A bump must re-check CompareBuySimilar.lua (§7.3).
+  # Pinned oracle. A bump must re-check CompareBuySimilar.lua under LuaJIT.
   POB_REF: v2.69.0
   POB_DIR: .cache/pob/src
   # luarocks installs here; the oracle discovers LUA_CPATH from the environment.

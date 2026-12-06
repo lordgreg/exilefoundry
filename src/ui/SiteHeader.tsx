@@ -1,7 +1,6 @@
 import { APP_VERSION } from '../version.ts';
 import type { GameId } from '../core/games/types.ts';
 import { REPO_URL, SITE_NAME } from '../core/site.ts';
-import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import {
   filterToolHref,
   gameSelectionDestination,
@@ -45,15 +44,13 @@ function GitHubIcon() {
  */
 export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage; game?: GameId }) {
   const showTools = active === 'filter' || active === 'demo' || active === 'tests';
-  const poe2Candidate = POE2_LOCAL_CANDIDATE;
   const selectGame = (nextGame: GameId) => {
     if (nextGame === game) return;
     window.location.assign(
-      gameSelectionDestination(nextGame, active, poe2Candidate),
+      gameSelectionDestination(nextGame, active),
     );
   };
-  const buildsHref = sharedNavHref('builds', game, poe2Candidate)!;
-  const filterHref = sharedNavHref('filter', game, poe2Candidate);
+  const buildsHref = sharedNavHref('builds', game);
   return (
     <header className="sticky top-0 z-40 border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
@@ -119,31 +116,21 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           >
             Builds
           </a>
-          {filterHref ? (
-            <a
-              href={filterHref}
-              aria-current={
-                active === 'filter' || active === 'demo' || active === 'tests'
-                  ? 'page'
-                  : undefined
-              }
-              className={
-                active === 'filter' || active === 'demo' || active === 'tests'
-                  ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                  : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
-              }
-            >
-              Filter
-            </a>
-          ) : (
-            <span
-              aria-disabled="true"
-              title="PoE 2 filter support is not available in production."
-              className="cursor-not-allowed rounded-md px-2.5 py-1.5 text-zinc-600"
-            >
-              Filter unavailable
-            </span>
-          )}
+          <a
+            href={sharedNavHref('filter', game)}
+            aria-current={
+              active === 'filter' || active === 'demo' || active === 'tests'
+                ? 'page'
+                : undefined
+            }
+            className={
+              active === 'filter' || active === 'demo' || active === 'tests'
+                ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+            }
+          >
+            Filter
+          </a>
           <a
             href="/docs/"
             className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
@@ -197,7 +184,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
               Filter tools
             </span>
             {FILTER_TOOLS.map((tool) => {
-              const href = filterToolHref(tool.id, game, poe2Candidate);
+              const href = filterToolHref(tool.id, game);
               if (!href) return null;
               const current = tool.id === active;
               return (

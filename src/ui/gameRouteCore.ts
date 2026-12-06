@@ -51,16 +51,10 @@ export type Poe2CandidateRoute = {
 };
 
 export interface Poe2CandidateRouteOptions {
-  /** Development-only opt-in. Production builds cannot enable it. */
-  enabled: boolean;
   catalogue?: Poe2CatalogueIds;
 }
 
 export type ClassifiedHashRoute = HashRoute | Poe2CandidateRoute;
-
-function isCandidateEnabled(options?: Poe2CandidateRouteOptions): boolean {
-  return (import.meta.env.DEV || __BUILD_ENV__ === 'development') && options?.enabled === true;
-}
 
 const DIRECT_STATE_KEYS = [
   'mode',
@@ -137,9 +131,6 @@ export async function classifyHashRouteInternal(
   if (codes.length > 1) return { status: 'unavailable', hash, game: 'invalid' };
   if (codes.length === 0) {
     if (identity === 'poe2') {
-      if (!isCandidateEnabled(options)) {
-        return { status: 'unavailable', hash, game: 'poe2' };
-      }
       const selected = directPoe2State(params, options?.catalogue);
       if ('invalid' in selected) {
         return { status: 'unavailable', hash, game: 'invalid' };
@@ -160,24 +151,21 @@ export async function classifyHashRouteInternal(
       return { status: 'unavailable', hash, game: 'invalid' };
     }
     if (payload.v === 2 && payload.game === 'poe2') {
-      if (isCandidateEnabled(options)) {
-        if (DIRECT_STATE_KEYS.some((key) => params.has(key))) {
-          return { status: 'unavailable', hash, game: 'invalid' };
-        }
-        const validated = options?.catalogue
-          ? validatePoe2SharePayload(payload, options.catalogue)
-          : null;
-        return validated
-          ? {
-              status: 'candidate',
-              hash,
-              game: 'poe2',
-              state: validated.state,
-              payload: validated,
-            }
-          : { status: 'unavailable', hash, game: 'invalid' };
+      if (DIRECT_STATE_KEYS.some((key) => params.has(key))) {
+        return { status: 'unavailable', hash, game: 'invalid' };
       }
-      return { status: 'unavailable', hash, game: 'poe2' };
+      const validated = options?.catalogue
+        ? validatePoe2SharePayload(payload, options.catalogue)
+        : null;
+      return validated
+        ? {
+            status: 'candidate',
+            hash,
+            game: 'poe2',
+            state: validated.state,
+            payload: validated,
+          }
+        : { status: 'unavailable', hash, game: 'invalid' };
     }
     return { status: 'ready', hash, game: 'poe1', payload };
   } catch {
@@ -185,17 +173,9 @@ export async function classifyHashRouteInternal(
   }
 }
 
-export async function classifyHashRoute(hash: string): Promise<HashRoute> {
-  const route = await classifyHashRouteInternal(hash);
-  return route.status === 'candidate'
-    ? { status: 'unavailable', hash, game: 'poe2' }
-    : route;
-}
-
-/** Separate from production routing; the explicit opt-in only works in dev builds. */
-export async function classifyHashRouteForLocalCandidate(
+export async function classifyHashRoute(
   hash: string,
-  options: Poe2CandidateRouteOptions,
+  options?: Poe2CandidateRouteOptions,
 ): Promise<ClassifiedHashRoute> {
   return classifyHashRouteInternal(hash, options);
 }

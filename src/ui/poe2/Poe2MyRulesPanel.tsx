@@ -485,7 +485,7 @@ export function Poe2MyRulesPanel({
       <section className="mt-5 border-t border-ink-700 pt-4">
         <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Test an item</h3>
         <p className="mt-1 text-[10px] text-zinc-600">
-          Paste an item copied from the game to test the local candidate rules.
+          Paste an item copied from the game to test the PoE 2 rules.
         </p>
         <textarea
           aria-label="Paste PoE 2 item text"

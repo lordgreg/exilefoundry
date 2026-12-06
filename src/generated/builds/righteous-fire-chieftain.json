@@ -6,7 +6,6 @@
   "ascendancyId": "chieftain",
   "family": "caster",
   "mainSkill": "Righteous Fire",
-  "flagship": true,
   "dad": true,
   "summary": "Righteous Fire on the Chieftain shell: a tanky fire aura that burns enemies while you walk, backed by armour, life regeneration and fire resistance. Fire Trap levels the character, then Righteous Fire comes online at red maps with Purity of Fire, Vitality and Enduring Cry making the self-burn net positive. Malevolence and Flammability carry the damage; the legal jewel caps keep the single-target and clear numbers modest, but the build is cheap, forgiving and has no required unique.",
   "pros": [
@@ -1225,9 +1224,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Rolling Magma; life, fire resistance and a 3-link first.",
+            "Do not plan the Righteous Fire swap yet; the campaign runs on Fire Trap."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Cast speed"
+              ],
+              "note": "Magic sceptre."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1291,9 +1326,54 @@
               "note": "Armour."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Fire Trap with Elemental Focus, Efficacy and Concentrated Effect.",
+            "Keep Malevolence and Flammability up; cap fire resistance."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage"
+              ],
+              "note": "Bench fire damage."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1358,9 +1438,53 @@
               "note": "Armour."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Fire Trap with Elemental Focus, Efficacy and Concentrated Effect.",
+            "Keep Malevolence and Flammability up; cap fire resistance."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage"
+              ],
+              "note": "Bench fire damage."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1430,9 +1554,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Five-link Fire Trap and reach 2,000 life; cap all resistances.",
+            "Armour, a sulphur flask and life regeneration are the defence."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Five-link Fire Trap."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Sceptre is the damage slot."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Life first."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1506,9 +1678,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link Fire Trap clears white maps; start the 6-link.",
+            "Reach 3,000 life, cap resistances and keep armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Rare sceptre."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Fix resists."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage"
+              ],
+              "note": "Bench fire damage."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1586,9 +1804,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Switch to six-link Righteous Fire with Lifetap at red maps.",
+            "Add Purity of Fire and level-14 Vitality; the Amethyst Flask covers chaos until the pinnacle suffixes cap it."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Sceptre."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Six-link RF."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Fire resistance"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1670,9 +1936,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Righteous Fire and the six-link burning supports."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Endgame sceptre."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Fire damage"
+              ],
+              "note": "Fix chaos resistance."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Fire damage",
+                "Damage over time multiplier"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1705,6 +2019,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9537,9 +9852,9 @@
     "Arcane Surge": {
       "requiredLevel": 1,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Mercy Mission"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -9580,9 +9895,9 @@
     "Clarity": {
       "requiredLevel": 10,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -9602,9 +9917,9 @@
     "Concentrated Effect": {
       "requiredLevel": 18,
       "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Sharp and Cruel"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -9622,9 +9937,9 @@
     "Efficacy": {
       "requiredLevel": 8,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -9642,9 +9957,9 @@
     "Elemental Focus": {
       "requiredLevel": 18,
       "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Sharp and Cruel"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -9685,9 +10000,9 @@
     "Fire Trap": {
       "requiredLevel": 12,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Siren's Cadence"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "g",
       "support": false,
@@ -9714,9 +10029,9 @@
     "Flame Dash": {
       "requiredLevel": 10,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -9791,9 +10106,9 @@
     "Malevolence": {
       "requiredLevel": 24,
       "source": {
-        "kind": "vendor",
+        "kind": "siosa",
         "act": 3,
-        "quest": "Lost in Love"
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -9814,9 +10129,9 @@
     "Purity of Fire": {
       "requiredLevel": 24,
       "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
+        "kind": "vendor",
+        "act": 3,
+        "quest": "Lost in Love"
       },
       "color": "r",
       "support": false,
@@ -9864,9 +10179,9 @@
     "Rolling Magma": {
       "requiredLevel": 1,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -9890,7 +10205,7 @@
     "Swift Affliction": {
       "requiredLevel": 31,
       "source": {
-        "kind": "vendor",
+        "kind": "siosa",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -9930,7 +10245,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "73dc01473419",
+  "seedHash": "ff2338a4df13",
   "guide": {
     "summary": {
       "text": "Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps. It measures 122.1k DPS at red maps and 212.0k DPS at pinnacle. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn net positive; Enduring Cry's regeneration adds margin while the warcry buff is up. Malevolence and Flammability carry the bossing damage, and no unique is required.",
@@ -9952,7 +10267,7 @@
         "gates.maps-red.gear",
         "gates.endgame-pinnacle.gear"
       ],
-      "factsHash": "744276fc72df6ae0"
+      "factsHash": "a864a49c483ab338"
     },
     "leveling": {
       "text": "Look for Intelligence on the early and ssf-start gear for Rolling Magma, Fire Trap's Elemental Focus and Arcane Surge. The red-map set carries Dexterity suffixes on the body, helmet and belt; the trade set keeps them on the body and helmet only, because its belt stays a resistance slot. Together they make Swift Affliction and Malevolence legal. The first checkpoint measures 445 life and 29 DPS, and the second measures 428 DPS with Fire Trap. Fire Trap carries the campaign and white maps; stay on it until the red-map set is complete: the six-link, capped fire resistance, three Enduring Cry charges, and the boots life-regeneration and helmet reservation-efficiency implicits. The leveling panel opens the Righteous Fire bracket before that set; do not switch until it is complete. Without the charges the burn is net negative; with them, Purity of Fire and Vitality make the degen sustainable, and Enduring Cry's regeneration adds margin while the warcry buff is up.",
@@ -10014,140 +10329,5 @@
       "factsHash": "b6e833aaebe27998"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Eighty percent fire resistance, 9.0k life, a 13.4k physical max hit and a net-positive self-burn are a strong fire-side shell. Eight, not higher: three endurance charges are a config override, the flasks carry the chaos cap, and the physical max hit sits below the Juggernaut reference the old comment used.",
-      "evidence": [
-        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 9.0k life, 13.4k max hit, fire resistance 80%.",
-        "src/builds-poe1/righteous-fire-chieftain.yaml config: three endurance charges are an override, and a lone rare enemy supplies only two."
-      ],
-      "limitations": [
-        "The endurance-charge uptime is an assumption; a lone boss supplies two, not three.",
-        "The chaos cap is flask-supplied at pinnacle (68% without)."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "603ddde6deac038e",
-      "factsHash": "2122c5159814789a"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The measured 212,000 is the aura's proximity-limited damage on a legal six-link: the trade body and helmet carry the dexterity suffixes that make Swift Affliction (114) and Malevolence (70) equippable at 124 dexterity, and the red-map set adds three more. Seven still prices the aura's proximity-limited damage, not the size of the number.",
-      "evidence": [
-        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics: 212,000 with Swift Affliction and Malevolence legal after the attribute fix.",
-        "src/builds-poe1/gear/profiles.yaml: the trade helmet and body add two dexterity suffixes and the ssf-week1 set adds three, taking red-map dexterity from 44 to 119 and pinnacle to 124.",
-        "src/builds-poe1/righteous-fire-chieftain.yaml cons: \"Close-range bosser\" is a weight-3 authored cost."
-      ],
-      "limitations": [
-        "The aura's damage depends on staying in proximity, which mobile bosses remove.",
-        "No sustained boss observation exists."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "d48b417c6123d909",
-      "factsHash": "5a481aa9c8153a00"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The aura and Hinekora explosions clear while the player moves, which is real hands-off coverage, but the radius and the seed's own \"Slow clear\" con limit the pace. Seven credits the aura coverage rather than a fast mapper claim.",
-      "evidence": [
-        "src/builds-poe1/righteous-fire-chieftain.yaml pros/cons: \"Aura clears without aiming\" is credited and \"Slow clear\" is a weight-2 con.",
-        "src/generated/builds/righteous-fire-chieftain.json gates.maps-red.metrics: 122k damage on the default link."
-      ],
-      "limitations": [
-        "The seed's own con list calls the clear slow; the estimate assumes density keeps the aura fed.",
-        "No gameplay observation of pack coverage exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "e9320abf9569710e",
-      "factsHash": "7004dee791ea701f"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique and no Awakened gem are required, and the defensive slots are life or resistance rares with eldritch implicits. Eight, because the six-link and endgame gem levels are expensive by the build's own con and no dated prices exist. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/righteous-fire-chieftain.json uniques: no core or optional unique is listed.",
-        "src/builds-poe1/righteous-fire-chieftain.yaml cons: \"Expensive endgame gems\" is authored."
-      ],
-      "limitations": [
-        "No dated gear or gem prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "2fe585394b0b2ec7",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Rolling Magma into Fire Trap at 12 is a normal route, but Righteous Fire only comes online at 90, so the campaign never plays the advertised skill. Six reflects a workable route with that late switch.",
-      "evidence": [
-        "src/generated/builds/righteous-fire-chieftain.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
-        "src/builds-poe1/righteous-fire-chieftain.yaml cons: \"Late RF switch\" is a weight-3 authored cost."
-      ],
-      "limitations": [
-        "The campaign playstyle differs from the endgame playstyle by the seed's own admission.",
-        "With flasks off the 12-28 step measures 335 damage against a 350 floor.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "b57d8e2c9134632f",
-      "factsHash": "cff55d26b0c04711"
-    }
-  },
-  "medal": "A"
+  "medal": "S"
 }

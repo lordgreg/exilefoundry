@@ -5,8 +5,7 @@
  * The verifier and the PoB-code checker share gear synthesis, gem levels and
  * the oracle call so measurements and exported codes cannot drift.
  *
- * Nothing here touches the browser. PoB remains a dev/CI dependency only
- * (PLAN-BUILDS.md D6).
+ * Nothing here touches the browser. PoB remains a dev/CI dependency only.
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -15,7 +14,7 @@ import { deflateSync, inflateSync } from 'node:zlib';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { bandFor as bandForPure, resolveMeasuredStep } from '../../src/core/builds/steps.ts';
+import { resolveMeasuredStep } from '../../src/core/builds/steps.ts';
 import {
   notableTargetPriorities,
   weaponTraitsFor,
@@ -25,6 +24,7 @@ import { startOracle } from './pob/oracle.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const seedsDir = resolve(root, 'src/builds-poe1');
+export const presetsDir = resolve(root, 'src/presets/poe1');
 export const outDir = resolve(root, 'src/generated/builds');
 export const scratchDir = resolve(root, '.cache/builds');
 export const pobDir = resolve(root, process.env.POB_DIR ?? '.cache/pob/src');
@@ -32,11 +32,14 @@ export const luaScript = resolve(root, 'scripts/builds/pob/verify.lua');
 
 export const readYaml = (path) => parse(readFileSync(path, 'utf8'));
 
-export const affixes = readYaml(resolve(seedsDir, 'gear/affixes.yaml'));
-export const budgets = readYaml(resolve(seedsDir, 'gear/budgets.yaml'));
-export const profileDefs = readYaml(resolve(seedsDir, 'gear/profiles.yaml'));
-export const eldritchDefs = readYaml(resolve(seedsDir, 'gear/eldritch.yaml'));
-export const checkpoints = readYaml(resolve(seedsDir, 'config/checkpoints.yaml'));
+export const affixes = readYaml(resolve(presetsDir, 'gear/affixes.yaml'));
+export const budgets = readYaml(resolve(presetsDir, 'gear/budgets.yaml'));
+export const profileDefs = readYaml(resolve(presetsDir, 'gear/profiles.yaml'));
+export const eldritchDefs = readYaml(resolve(presetsDir, 'gear/eldritch.yaml'));
+/** The pinned tree data version; the committed geometry is the single source. */
+export const treeVersion = JSON.parse(
+  readFileSync(resolve(root, 'src/generated/tree-geometry.json'), 'utf8'),
+).version;
 
 export const knownBases = new Set(
   JSON.parse(
@@ -150,7 +153,7 @@ export function affixValue(key, tier) {
  * reproducible.
  *
  * The budget is the test condition and is shared; the profile is what the
- * archetype wears under it (`gear/profiles.yaml`). A profile may override a
+ * archetype wears under it (`src/presets/poe1/gear/profiles.yaml`). A profile may override a
  * slot or the jewel carry, and anything it leaves out stays as the budget's
  * shared slot.
  *
@@ -162,7 +165,7 @@ export function synthesizeGear(budgetId, profileId = 'caster', options = {}) {
   if (!budget) throw new Error(`unknown gear budget "${budgetId}"`);
   const profiles = profileDefs.profiles ?? {};
   if (!profiles[profileId]) {
-    throw new Error(`unknown gear profile "${profileId}" (see gear/profiles.yaml)`);
+    throw new Error(`unknown gear profile "${profileId}" (see src/presets/poe1/gear/profiles.yaml)`);
   }
   const override = profiles[profileId]?.[budgetId] ?? {};
   const slots = { ...budget.slots, ...(override.slots ?? {}) };
@@ -351,35 +354,6 @@ export function decodePobCode(code) {
   return inflateSync(Buffer.from(standard, 'base64')).toString('utf8');
 }
 
-/** The bracket a checkpoint's level falls into. */
-export function bracketFor(seed, level) {
-  return (
-    seed.leveling.brackets.find((entry) => entry.until >= level) ??
-    seed.leveling.brackets.at(-1)
-  );
-}
-
-/**
- * The checkpoint bands, as the pure step resolver reads them: `checkpoints.yaml`
- * is the only source of the budgets, points and labs a step inherits.
- */
-function checkpointBands(seed) {
-  return Object.entries(checkpoints.checkpoints)
-    .filter(([id]) => id !== 'level-100' || seed.treeAllocationDeltas === true)
-    .map(([id, checkpoint]) => ({
-      id,
-      ...checkpoint,
-    }));
-}
-
-/**
- * The checkpoint band a level sits in (PLAN-BUILDS.md §9.3). Re-exported so the
- * verifier and compiler use the same band rules.
- */
-export function bandFor(level) {
-  return bandForPure(level, checkpointBands()).id;
-}
-
 /**
  * `steps` is an object of roots in a seed and an array in compiled JSON; the
  * pipeline reads seeds, so it has to accept both.
@@ -395,36 +369,16 @@ export function allSteps(steps) {
   return steps ? stepRoots(steps).flatMap((root) => root.sub ?? []) : [];
 }
 
-/**
- * The steps a seed is measured on, in reading order.
- *
- * A seed that declares `steps` is measured on its measured sub-steps. A seed
- * that has not migrated is measured on the six checkpoints, which is exactly
- * what the committed historical reports hold, so migrating a seed is what changes the
- * report - not compiling this file.
- */
+/** The steps a seed is measured on, in reading order. */
 export function measuredCheckpointsFor(seed) {
-  if (!seed.steps) {
-    return Object.entries(checkpoints.checkpoints).map(([id, checkpoint]) => {
-      const bracket = bracketFor(seed, checkpoint.level);
-      return {
-        ...checkpoint,
-        id,
-        band: id,
-        gems: bracket.skillGroups ?? [],
-        flasks: bracket.flasks ?? [],
-      };
-    });
-  }
-  const bands = checkpointBands(seed);
   return allSteps(seed.steps)
     .filter((step) => step.measure === true)
-    .map((step) => resolveMeasuredStep(step, bands));
+    .map((step) => resolveMeasuredStep(step));
 }
 
 /** Resolve the seed's ascendancy id to the name PoB and TreeData use. */
 export function ascendancyName(seed) {
-  const table = readYaml(resolve(root, 'src/presets/ascendancies.yaml'));
+  const table = readYaml(resolve(root, 'src/presets/poe1/filter/group-ascendancies.yaml'));
   const list = table.ascendancies ?? table;
   const match = list.find?.((entry) => entry.id === seed.ascendancyId);
   return match?.name ?? seed.ascendancyId;
@@ -437,12 +391,6 @@ function planTreeNodes() {
     const geometry = JSON.parse(
       readFileSync(resolve(root, 'src/generated/tree-geometry.json'), 'utf8'),
     );
-    if (geometry.version !== checkpoints.treeVersion) {
-      throw new Error(
-        `tree-geometry.json is ${geometry.version}, checkpoints.yaml wants ` +
-          `${checkpoints.treeVersion}; regenerate the tree geometry before planning`,
-      );
-    }
     planNodes = geometry.nodes;
   }
   return planNodes;
@@ -506,8 +454,7 @@ function notablePrioritiesFor(targets, scope) {
  * this path so both use the same authored configuration.
  */
 export function buildCheckpointSpec(seed, checkpointId, options = {}) {
-  // A step is either a measured sub-step or one of the six checkpoints; the
-  // latter still resolve by id for compatibility with the checkpoint config.
+  // Resolve the authored measured step, whether or not the caller passed it.
   const checkpoint =
     options.checkpoint ?? measuredCheckpointsFor(seed).find((entry) => entry.id === checkpointId);
   if (!checkpoint) throw new Error(`unknown step "${checkpointId}"`);
@@ -521,9 +468,7 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
   const gemCap = options.gemLevelCap ?? checkpoint.gemLevelCap ?? 20;
   const points = options.points ?? checkpoint.points;
   const labs = options.labs ?? checkpoint.labs;
-  const bracket = seed.leveling
-    ? bracketFor(seed, level)
-    : { until: level, skillGroups: checkpoint.gems, flasks: checkpoint.flasks };
+  const bracket = { until: level, skillGroups: checkpoint.gems, flasks: checkpoint.flasks };
   const targets = options.targets ?? seed.tree?.targets ?? [];
 
   const maxJewels = options.maxJewels ?? Infinity;
@@ -586,7 +531,7 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
 
   const spec = {
     name: options.name ?? `${seed.id}-${checkpointId}`,
-    treeVersion: checkpoints.treeVersion,
+    treeVersion,
     className: seed.class,
     ascendancyClass: seed.ascendancyName ?? ascendancyName(seed),
     mainSkill: seed.mainSkill,

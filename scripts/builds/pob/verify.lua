@@ -13,7 +13,7 @@
 -- dofile'd per request, so its tables are fresh every time; only read-only data
 -- (tree, gems, unique text) is cached across requests.
 --
--- Not shipped to the browser: this is a CI/dev oracle (PLAN-BUILDS.md D6).
+-- Not shipped to the browser: this is a CI/dev oracle.
 
 dofile("HeadlessWrapper.lua")
 

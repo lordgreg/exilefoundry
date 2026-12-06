@@ -17,8 +17,7 @@ import AscendancyPanel from './AscendancyPanel.tsx';
 import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
 import BuildIntroduction from './BuildIntroduction.tsx';
-import SiteHeader from './SiteHeader.tsx';
-import SiteFooter from './SiteFooter.tsx';
+import GuidePageShell from './guide/GuidePageShell.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
 import {
   useOfficialPoe1TreeBackgrounds,
@@ -282,8 +281,7 @@ export default function Poe1BuildPage() {
   };
 
   return (
-    <div className="min-h-dvh">
-      <SiteHeader active="build" />
+    <GuidePageShell game="poe1">
       <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
           <div className="flex flex-col gap-10">
@@ -922,7 +920,6 @@ export default function Poe1BuildPage() {
           </aside>
         </div>
       </main>
-      <SiteFooter />
-    </div>
+    </GuidePageShell>
   );
 }

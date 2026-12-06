@@ -8,22 +8,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (name: string) => readFileSync(resolve(root, name), 'utf8');
 
 describe('site entrypoints', () => {
-  it('opens on the game chooser and keeps the legacy hash forwarding', () => {
-    const index = read('index.html');
-    expect(index).toContain('/src/home-main.tsx');
-    expect(index).toContain('./filter.html');
-    expect(index).toContain('window.location.hash');
-  });
-
-  it('keeps the filter builder on its own page and one catalogue for both games', () => {
-    expect(read('filter.html')).toContain('/src/main.tsx');
-    expect(read('builds.html')).toContain('/src/builds-main.tsx');
-    expect(read('src/builds-main.tsx')).toContain(
-      "pageGame(window.location.search) === 'poe2'",
-    );
-    expect(read('vite.config.ts')).not.toContain('poe2-builds.html');
-  });
-
   it('forwards a legacy selection hash unchanged and leaves the game chooser as the no-hash landing page', () => {
     const inlineScript = read('index.html').match(
       /<script>\s*([\s\S]*?)\s*<\/script>/,

@@ -31,11 +31,12 @@
     "builds:verify:pool": "node scripts/builds/pool.mjs verify",
     "builds:patch-facts": "node scripts/builds/dispatch.mjs patch-facts",
     "builds:sign": "node scripts/builds/dispatch.mjs sign",
-    "builds:sign-rating": "node scripts/builds/sign-rating.mjs",
     "builds:publish-pobs": "node scripts/builds/dispatch.mjs publish",
     "feedback:refresh": "node scripts/feedback/refresh.mjs",
     "builds:check": "node scripts/builds/dispatch.mjs check",
-    "builds:check:pool": "node scripts/builds/pool.mjs check"
+    "builds:check:pool": "node scripts/builds/pool.mjs check",
+    "quest-rewards:refresh": "node scripts/refresh-quest-rewards.mjs",
+    "quest-rewards:check": "node scripts/refresh-quest-rewards.mjs --check"
   },
   "dependencies": {
     "react": "^19.3.1",

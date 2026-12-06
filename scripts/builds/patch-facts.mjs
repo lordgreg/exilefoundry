@@ -13,14 +13,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
-import { checkpoints, pobDir, root, seedsDir } from './pipeline.mjs';
+import { pobDir, root, seedsDir, treeVersion } from './pipeline.mjs';
 import { holdPipelineLock } from './lock.mjs';
 
 holdPipelineLock('builds:patch-facts');
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-const league = parse(readFileSync(resolve(seedsDir, 'config/league.yaml'), 'utf8'));
-const treePath = resolve(pobDir, 'TreeData', checkpoints.treeVersion, 'tree.lua');
+const league = parse(readFileSync(resolve(root, 'src/presets/poe1/league.yaml'), 'utf8'));
+const treePath = resolve(pobDir, 'TreeData', treeVersion, 'tree.lua');
 const gemsPath = resolve(pobDir, 'Data/Gems.lua');
 for (const path of [treePath, gemsPath]) {
   if (!existsSync(path)) {
@@ -35,7 +35,7 @@ const facts = {
   schemaVersion: 1,
   pobRef: process.env.POB_REF ?? 'v2.69.0',
   patch: league.patch,
-  treeVersion: checkpoints.treeVersion,
+  treeVersion,
   treeHash,
   gemsHash,
   patchHash,

@@ -2,14 +2,12 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: minion
-stepPlan: absolution
 id: absolution-guardian
 name: Absolution Guardian
 class: Templar
 ascendancyId: guardian
 family: minion
 mainSkill: Absolution
-flagship: false
 summary: >-
   Absolution turns a single cast into a squad of lightning sentinels that keep
   attacking while you move. The Guardian shell supplies the defences and the
@@ -36,113 +34,6 @@ ratings:
   clear: 6
   cost: 8
   leveling: 7
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Guardian mitigation (Radiant Crusade, Time of Need) and a minion screen
-      sit in front of a 6.5k-life, 16.6k-max-hit pinnacle shell with capped
-      chaos, and the pinnacle step still passes with every flask disabled. Seven
-      is an estimate, not a gate-margin claim: part of the defence is the
-      sentinel screen, which the gate does not model as damage avoidance.
-    evidence:
-      - >-
-        src/generated/builds/absolution-guardian.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 6.5k life, 1.2k ES, 16.6k physical max hit,
-        75% chaos resistance.
-      - >-
-        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
-        pinnacle step passes with all flasks off.
-    limitations:
-      - >-
-        Defence is partly borrowed from minions; losing the sentinel screen is
-        not measured as a survivability loss.
-      - >-
-        The Desecrate dexterity shortfall in gem-attribute-exceptions.yaml is
-        tolerated from the 38-68 step through white maps, red maps and
-        pinnacle, so the shell is not fully legal.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Absolution sentinels carry the boss damage while the Guardian shell keeps
-      the player alive, and the seed names the sentinel setup as the boss pain
-      point. Eight estimates a real but conditional package rather than a
-      proven sustained boss rotation.
-    evidence:
-      - >-
-        src/generated/builds/absolution-guardian.json gates.endgame-pinnacle.metrics:
-        the damage figure is modelled from one sentinel (minionCount 1).
-      - >-
-        src/builds-poe1/absolution-guardian.yaml pros/cons: sentinel refresh and the
-        boss setup are authored costs.
-    limitations:
-      - >-
-        PoB models a single sentinel; the count, uptime and travel of the squad
-        are not evidenced, so sustained damage is unproven.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The sentinels acquire and kill ordinary packs without the player aiming,
-      which keeps actions per pack low. The authored con list calls it a slower
-      mapper, so six reflects passive coverage with limited pack-to-pack speed.
-    evidence:
-      - >-
-        src/builds-poe1/absolution-guardian.yaml cons: the seed itself records the
-        slower mapping pace.
-      - >-
-        src/generated/builds/absolution-guardian.json gemInfo: Absolution is the
-        only damage skill in the main link.
-    limitations:
-      - >-
-        Minion acquisition and travel are not measured against pack density, so
-        the clear estimate rests on mechanics and the seed's own admission.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The build requires no unique; the six-link body and gem levels are the
-      bill. Eight is an estimate because no dated gear prices were available to
-      support a cheaper or dearer claim. The rating addresses the advertised
-      pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/absolution-guardian.json uniques: core and optional
-        lists are empty.
-      - >-
-        src/builds-poe1/absolution-guardian.yaml step plan and cons: the six-link and
-        gem levels carry the cost.
-    limitations:
-      - >-
-        src/generated/economy.json is a tier catalogue with no item-level gear
-        prices, so the currency claim is unknown, not proven cheap.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Absolution arrives from level 12 and the route stays on it, so the
-      campaign is one skill rather than a chain of respecs. Mana is positive at
-      all four leveling checkpoints.
-    evidence:
-      - >-
-        src/generated/builds/absolution-guardian.json gates.leveling-1-12 and
-        gates.leveling-12-28: positive manaUnreserved at both early checkpoints.
-      - >-
-        src/builds-poe1/absolution-guardian.yaml steps: Holy Flame Totem into
-        Absolution is the only skill transition the route asks for.
-    limitations:
-      - >-
-        No campaign playtest exists; the estimate follows the route and mana
-        fields only.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: caster
 minionCount: 3
@@ -155,7 +46,7 @@ tree:
     - increased lightning damage
     - maximum life
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -189,6 +80,33 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Absolution; life and a 3-link matter more than minion
+            damage in Act 1.
+          - Keep the weapon current, but do not spend currency on a rare yet.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
       - id: leveling-12-28
         level: 28
         main: Absolution
@@ -228,6 +146,40 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Absolution and add Minion Damage; the minions start carrying
+            packs.
+          - Take the first two labs when they unlock; the relics are a large
+            damage step.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Absolution
@@ -235,9 +187,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          The four-link is unchanged at 38. Convocation, Clarity, Desecrate and Cast when Damage
-          Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red
-          maps.
+          The four-link is unchanged at 38. Convocation, Clarity, Desecrate and
+          Cast when Damage Taken with Immortal Call come online; the fifth link
+          waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -278,6 +230,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Absolution and add Minion Damage; the minions start carrying
+            packs.
+          - Take the first two labs when they unlock; the relics are a large
+            damage step.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Absolution
@@ -327,6 +312,43 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Absolution and reach 2,000 life; cap elemental resistances
+            first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
   maps:
     sub:
       - id: maps-white
@@ -378,6 +400,40 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
       - id: maps-red
         level: 90
         main: Absolution
@@ -413,6 +469,41 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -450,6 +541,43 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Absolution and awakened minion supports; defence stays the
+            priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
 
 ascendancyOrder:
   - { node: time-of-need, lab: 1 }
@@ -472,8 +600,15 @@ guide:
       Absolution Guardian turns one cast into a squad of lightning sentinels
       that keep attacking while you move. It measures
       {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, and needs no unique.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, and needs no
+      unique.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Level with Holy Flame Totem until Absolution is available, then keep the
@@ -481,21 +616,37 @@ guide:
       {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the sentinels
       refreshed ahead of the pack and let the filter hide the rest.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Recast Absolution
-      before the burst, keep Convocation ready, and move when the slam lands.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Recast
+      Absolution before the burst, keep Convocation ready, and move when the
+      slam lands.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -504,4 +655,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

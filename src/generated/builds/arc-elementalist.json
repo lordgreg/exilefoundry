@@ -6,7 +6,6 @@
   "ascendancyId": "elementalist",
   "family": "caster",
   "mainSkill": "Arc",
-  "flagship": false,
   "summary": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. Cerberus Limb and Saffell's Frame are the only required uniques, both cheap.",
   "pros": [
     {
@@ -2367,9 +2366,45 @@
               "note": "Act 1 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Rolling Magma; a spell damage wand and a 3-link are enough.",
+            "Life, resistances and movement speed carry Act 1."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "A magic wand is enough."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -2436,9 +2471,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Arc with Added Lightning Damage, Faster Casting and Arcane Surge.",
+            "Add Wave of Conviction linked to Physical to Lightning for exposure."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Rare wand or sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -2515,9 +2596,53 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Arc with Added Lightning Damage, Faster Casting and Arcane Surge.",
+            "Add Wave of Conviction linked to Physical to Lightning for exposure."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Rare wand or sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -2598,9 +2723,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Five-link Arc and reach 2,000 life; cap elemental resistances.",
+            "Add Conductivity, Enduring Cry and Determination; keep Saffell's Frame when it drops."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Five-link Arc."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Cerberus Limb is the cheap unique upgrade."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Cast speed"
+              ],
+              "note": "Life first, cast speed second."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -2681,9 +2854,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link and add Arctic Armour.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "The sceptre is the damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists on rings."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Lightning damage"
+              ],
+              "note": "Bench elemental damage on a free prefix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -2760,9 +2980,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link Arc, 20% quality gems, 4,500 life and Elemental Overload.",
+            "Saffell's Frame and positive chaos resistance are the defensive upgrades; the Amethyst Flask covers chaos until the suffixes cap it at pinnacle."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Cerberus Limb or a rare sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Maximum elemental resistances",
+                "Life"
+              ],
+              "note": "Saffell's Frame."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -2844,9 +3112,58 @@
               "note": "The measured set keeps it; the chaos suffixes already reach the cap, so it is the first slot to swap."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Arc and Spell Echo; the six-link is the damage bill."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Six-link Arc."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "+1 to Level of all Lightning Skill Gems",
+                "Life",
+                "Chaos resistance"
+              ],
+              "note": "Amulet carries gem levels."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Life"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         },
         {
           "id": "endgame-level-100",
@@ -2941,9 +3258,47 @@
               "note": "The measured set keeps it; the chaos suffixes already reach the cap, so it is the first slot to swap."
             }
           ],
+          "band": "level-100",
+          "budget": "trade",
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Use the measured level-100 endpoint as an optional tree extension; compare its damage and defences with pinnacle.",
+            "Keep the six-link Arc, capped resistances and the mana flask unless a measured replacement preserves sustain."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Lightning damage"
+              ],
+              "note": "Compare any trade upgrade at the same configuration before replacing Cerberus Limb."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "+1 to Level of all Lightning Skill Gems",
+                "Life",
+                "Chaos resistance"
+              ],
+              "note": "Gem levels and capped chaos resistance remain priorities."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance if the suffix is open."
+            }
+          ],
           "root": "endgame",
-          "from": 97,
-          "band": "level-100"
+          "from": 97
         }
       ]
     }
@@ -3019,6 +3374,7 @@
       "value": "boolean=\"true\""
     }
   ],
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -12856,9 +13212,9 @@
     "Arcane Surge": {
       "requiredLevel": 1,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 1,
-        "quest": "Mercy Mission"
+        "quest": "Enemy at the Gate"
       },
       "color": "b",
       "support": true,
@@ -12954,9 +13310,9 @@
     "Determination": {
       "requiredLevel": 24,
       "source": {
-        "kind": "vendor",
+        "kind": "siosa",
         "act": 3,
-        "quest": "Lost in Love"
+        "quest": "A Fixture of Fate"
       },
       "color": "r",
       "support": false,
@@ -12978,9 +13334,9 @@
     "Enduring Cry": {
       "requiredLevel": 10,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "r",
       "support": false,
@@ -13050,9 +13406,9 @@
     "Inspiration": {
       "requiredLevel": 31,
       "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "r",
       "support": true,
@@ -13073,7 +13429,7 @@
     "Lightning Penetration": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -13092,9 +13448,9 @@
     "Physical to Lightning": {
       "requiredLevel": 18,
       "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -13186,7 +13542,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "6d1a38098bcb",
+  "seedHash": "b8ef598cf298",
   "guide": {
     "summary": {
       "text": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. The build measures 676.2k at pinnacle with 53.4k effective life and 14.0k physical max hit. Two cheap uniques are required. The quoted map and pinnacle numbers assume the declared shock, exposure, Elemental Overload, Convergence, endurance charges, active flasks and stationary Arctic Armour.",
@@ -13245,140 +13601,6 @@
         "gates.endgame-pinnacle.metrics.chaosResist"
       ],
       "factsHash": "0a06ba568ac6a916"
-    }
-  },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Capped resistances including 79% chaos with flasks, 6.8k life, a 14k physical max hit, Saffell's Frame maximum resistances and Bastion of Elements make this a strong defensive caster. Eight, not higher: the EHP figure includes the refreshing Primal Aegis, which covers no physical one-shot, so the layers are not exceptional across every damage type.",
-      "evidence": [
-        "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 6.8k life, 14.0k physical max hit, chaos capped.",
-        "src/builds-poe1/arc-elementalist.yaml summary and cons: Saffell's Frame plus Determination are the defensive layers and the seed names the flask chaos dependency.",
-        "docs/RATINGS-AUDIT.md §3 arc-elementalist: records that the EHP figure counts Bastion of Elements' refreshing aegis, which covers no physical one-shot."
-      ],
-      "limitations": [
-        "The physical one-shot case is the weakest one; the EHP number is not a single-hit guarantee.",
-        "The pinnacle chaos cap depends on the flask set, although the chaos floor still passes with flasks off."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "3b241d51534a0c74",
-      "factsHash": "4812d1b7be046df5"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Arc with shock, exposure, three endurance charges, stationary casting and Convergence is the strongest caster boss package in the catalogue by mechanics, but every one of those inputs is a window condition. Eight is a window estimate; it is not a sustained boss claim.",
-      "evidence": [
-        "src/generated/builds/arc-elementalist.json gates.endgame-pinnacle.metrics and config: the 676k figure enables the shock, exposure and charge windows.",
-        "src/generated/builds/arc-elementalist.json config: shock, exposure, three endurance charges, stationary and Convergence are enabled for the pinnacle measurement.",
-        "docs/RATINGS-AUDIT.md §3 arc-elementalist: records that the 676k figure is a buff window, not sustained uptime."
-      ],
-      "limitations": [
-        "Sustained uptime with the buffs down is not measured; a 9 candidate would need that evidence plus a comparator.",
-        "Convergence and stationary casting are assumptions a moving boss removes."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "e61771a7e3406c38",
-      "factsHash": "97c5b20a592074da"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Arc chains without aiming and clears on one button, so acquisition and actions per pack are genuinely strong. Eight rather than nine: chain falloff and pack-to-pack speed are unmeasured, and the audit records that the skill is not bow-fast.",
-      "evidence": [
-        "src/builds-poe1/arc-elementalist.yaml pros: \"Great pack clear\" is the authored strength; cons name the debuff window rather than clear speed.",
-        "src/generated/builds/arc-elementalist.json gates.maps-red.metrics: red maps measure 541k damage on the same link."
-      ],
-      "limitations": [
-        "Chain falloff against spread packs is unmeasured.",
-        "No gameplay observation of pack coverage exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "dd16d8cf32ecffa0",
-      "factsHash": "0a1a64b96c6594b1"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Two cheap required uniques (Cerberus Limb, Saffell's Frame) are offset by the six-link and 21/20 gems, which are the real bill. Eight is an estimate with no dated prices. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/arc-elementalist.json uniques: Cerberus Limb and Saffell's Frame are the only required uniques.",
-        "src/builds-poe1/arc-elementalist.yaml summary: the seed calls both uniques cheap."
-      ],
-      "limitations": [
-        "No dated gear prices exist; the six-link and gem-level cost is not quantified."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "6e1d15195c8d39db",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Rolling Magma carries the early acts, Arc arrives at 28, and mana is positive at every leveling checkpoint. Six reflects one clean transition with only one or two early gem tolerances.",
-      "evidence": [
-        "src/generated/builds/arc-elementalist.json gates.leveling-*: manaUnreserved stays positive at each leveling checkpoint.",
-        "src/builds-poe1/arc-elementalist.yaml steps: Rolling Magma into Arc is the authored route."
-      ],
-      "limitations": [
-        "No campaign playtest exists; the estimate is static route evidence."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "b33cc9e63d72287c",
-      "factsHash": "1f8432d3698d0dd1"
     }
   },
   "medal": "S"

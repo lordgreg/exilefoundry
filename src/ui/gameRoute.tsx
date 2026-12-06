@@ -9,7 +9,6 @@ import {
 
 export {
   classifyHashRoute,
-  classifyHashRouteForLocalCandidate,
   gameFromHash,
   isPoe1SelectionHash,
 } from './gameRouteCore.ts';
@@ -24,7 +23,6 @@ export type {
 export function useHashRoute(): HashRoute;
 export function useHashRoute(options: Poe2CandidateRouteOptions | undefined): ClassifiedHashRoute;
 export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHashRoute {
-  const enabled = options?.enabled === true;
   const catalogue = options?.catalogue;
   const [route, setRoute] = useState<ClassifiedHashRoute>(() => ({
     status: 'pending',
@@ -36,7 +34,7 @@ export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHas
       const hash = window.location.hash;
       const currentRequest = ++request;
       setRoute({ status: 'pending', hash });
-      void classifyHashRouteInternal(hash, { enabled, catalogue }).then((next) => {
+      void classifyHashRouteInternal(hash, { catalogue }).then((next) => {
         if (request === currentRequest && window.location.hash === hash) {
           setRoute(next);
         }
@@ -48,14 +46,14 @@ export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHas
       request += 1;
       window.removeEventListener('hashchange', classifyCurrent);
     };
-  }, [enabled, catalogue]);
+  }, [catalogue]);
   return route;
 }
 
 export function GameUnavailable({ game }: { game: HashGame }) {
   const message =
     game === 'poe2'
-      ? 'Path of Exile 2 filter support is not available yet.'
+      ? 'This Path of Exile 2 link is invalid or conflicts with another selection.'
       : 'This link has an invalid or conflicting game selection.';
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6">

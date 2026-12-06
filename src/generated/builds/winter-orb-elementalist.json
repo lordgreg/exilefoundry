@@ -6,7 +6,6 @@
   "ascendancyId": "elementalist",
   "family": "caster",
   "mainSkill": "Winter Orb",
-  "flagship": false,
   "summary": "Winter Orb is a channel-and-run cold skill: hold the button until the orb is charged, then move while it keeps firing. The Elementalist shell adds chill, exposure and a lightning-free damage package, so the build maps with almost no aiming and no required unique.",
   "pros": [
     {
@@ -1362,9 +1361,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Winter Orb; a spell damage wand and a 3-link are enough.",
+            "Life, resistances and movement speed carry Act 1."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "A magic wand is enough."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1437,9 +1472,55 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Added Cold Damage and Controlled Destruction to Winter Orb.",
+            "Herald of Ice and Hatred are the damage auras."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Cold damage"
+              ],
+              "note": "Rare wand or sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1519,9 +1600,54 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Added Cold Damage and Controlled Destruction to Winter Orb.",
+            "Herald of Ice and Hatred are the damage auras."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Cold damage"
+              ],
+              "note": "Rare wand or sceptre."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cast speed"
+              ],
+              "note": "Bench cast speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1609,9 +1735,57 @@
               "note": "Chaos resistance until it is capped."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Winter Orb and reach 2,000 life; cap elemental resistances.",
+            "The 6-link and gem levels are the damage step."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the damage step."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Cold damage"
+              ],
+              "note": "Do not drop cast speed."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Cast speed"
+              ],
+              "note": "Life first, cast speed second."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1718,9 +1892,56 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link and upgrade the wand.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Cold damage"
+              ],
+              "note": "The wand is the damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists on rings."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Cold damage"
+              ],
+              "note": "Bench elemental damage on a free prefix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1811,9 +2032,56 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
+            "Critical strike or Elemental Overload is the red-map damage upgrade."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed",
+                "Critical strike chance"
+              ],
+              "note": "Crit wand."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Crit multi."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Critical strike multiplier"
+              ],
+              "note": "Bench crit multi."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1909,9 +2177,57 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Winter Orb and awakened elemental supports."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Cold Skill Gems",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "+1 elemental gems is the endgame goal."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "+1 to Level of all Cold Skill Gems",
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Amulet carries gem levels."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1944,6 +2260,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9874,9 +10191,9 @@
     "Arcane Surge": {
       "requiredLevel": 1,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 1,
-        "quest": "Mercy Mission"
+        "quest": "Enemy at the Gate"
       },
       "color": "b",
       "support": true,
@@ -9898,9 +10215,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9942,7 +10259,7 @@
     "Cold Penetration": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10159,7 +10476,7 @@
     "Hypothermia": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10236,7 +10553,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "4d0567646aee",
+  "seedHash": "bfb5f147babd",
   "guide": {
     "summary": {
       "text": "Winter Orb Elementalist channels a floating orb that keeps firing while you move. It measures 60.2k at red maps and 72.4k at pinnacle, and needs no unique.",
@@ -10252,7 +10569,7 @@
     },
     "leveling": {
       "text": "Level with Freezing Pulse, then switch to Winter Orb as soon as it is available. The first checkpoint measures 344 life and 73 damage; the second measures 817.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -10263,7 +10580,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 60.2k damage, 39072 effective life and 13624 physical max hit. Charge the orb for a moment, then move through the pack while it fires.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -10274,7 +10591,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 72.4k damage with 54443 effective life and 16004 physical max hit. Keep the orb charged, apply exposure, and move out of the slam instead of holding the channel. The measured setup reserves Hatred and Herald of Ice. Release the channel and let the orb fire while you move and recover mana; use the mana flask for longer bursts.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -10284,138 +10601,5 @@
       "factsHash": "ee74d1bebf991e2c"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "The current pinnacle shell is 54,443 EHP with a 16,004 physical max hit after Determination was removed. That is a real life and ES pool, but the channel roots the character and the lost armour layer leaves physical bursts thin; five credits the pool and names the exposure.",
-      "evidence": [
-        "src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics: 54,443 EHP, 16,004 physical max hit, chaos capped without flasks.",
-        "src/builds-poe1/winter-orb-elementalist.yaml steps and gems: Determination is not in the measured setup."
-      ],
-      "limitations": [
-        "With Determination removed, the 16,004 physical max hit is the weak layer.",
-        "Channelling removes movement as a defensive option while the orb is being held."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "0c58dfcdc18e345e",
-      "factsHash": "1b52e0fd594caee4"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Sustained channelled damage is the build's authored weakness: the orb ramps only while held, and the seed names slow damage against cold bosses. Six is a mechanics estimate of the sustained channel; campaign mana belongs to the campaign axis and does not move this score.",
-      "evidence": [
-        "src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics: 72k damage on the sustained channel.",
-        "src/builds-poe1/winter-orb-elementalist.yaml cons: \"Sustained single target\" and \"Slow vs cold bosses\" are weight-3 authored costs."
-      ],
-      "limitations": [
-        "Ramp time and channel uptime against a boss are not measured."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "eab0a9043440b6b7",
-      "factsHash": "fdb2bd7c231d56b6"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "The orb keeps dealing damage while the player moves between channels and freeze adds defence, which gives strong pack coverage. Eight credits that coverage independently of the campaign route; the cost is the stationary channel and aiming.",
-      "evidence": [
-        "src/builds-poe1/winter-orb-elementalist.yaml pros/cons: \"Damage while moving\" and \"Chill and freeze defence\" are credited; \"Channel roots you\" is the cost.",
-        "src/generated/builds/winter-orb-elementalist.json gates.maps-red.metrics: 60k damage at red maps."
-      ],
-      "limitations": [
-        "Coverage between channels depends on the orb's remaining duration, which is not measured."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "4d377e7137481e08",
-      "factsHash": "765224b00743afbb"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required; the cost is gear slots spent on defences. Seven reflects that bill with no dated prices. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/winter-orb-elementalist.json uniques: no core unique is listed.",
-        "src/builds-poe1/winter-orb-elementalist.yaml pros: \"Gear slots for defences\" is the authored cost profile."
-      ],
-      "limitations": [
-        "No dated gear prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "22fdbfdad43655b0",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "The route is mana-legal at all seven checkpoints, from 62 unreserved against a 24 cost at 12-28 to 454 against 14 at pinnacle. Freezing Pulse covers 12-28 and the Winter Orb trigger starts at 28, matching the gem's level requirement. The early and ssf-start sets carry Dexterity suffixes; Added Cold Damage and Cold Penetration are level-capped at the tight campaign steps, and the red-map set adds two Dexterity suffixes, so no attribute entry is tolerated.",
-      "evidence": [
-        "src/generated/builds/winter-orb-elementalist.json gates.leveling-12-28 and gates.endgame-pinnacle.metrics: manaUnreserved is 62 against a 24 cost and 454 against 14.",
-        "src/generated/gem-levels.json: Winter Orb requires level 28; the leveling-12-28 step is Freezing Pulse and the Winter Orb trigger starts at 28.",
-        "src/builds-poe1/gear/profiles.yaml: the early and ssf-start Dexterity suffixes and the capped campaign links replace the old attribute debt."
-      ],
-      "limitations": [
-        "The campaign links are capped rather than levelled to 20.",
-        "The level-28 transition happens at the end of the 12-28 band, so the Winter Orb playstyle arrives late in the campaign.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "32cb2602d5b2f915",
-      "factsHash": "3c153af40185736c"
-    }
-  },
-  "medal": "A"
+  "medal": "B"
 }

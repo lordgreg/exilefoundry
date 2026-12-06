@@ -1453,9 +1453,54 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Physical damage is the whole build: upgrade the weapon whenever a higher-DPS base drops.",
+            "Use Cyclone as soon as it is available; do not chase attack speed over raw damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Highest physical DPS",
+                "Attack speed"
+              ],
+              "note": "A rare axe is better than any unique here."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A 3-link is enough."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Movement speed is defence while leveling."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the axe has a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1524,9 +1569,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.",
+            "Cyclone is channeled; area and movement speed matter."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the build."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link is enough."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage % on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1607,9 +1698,54 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.",
+            "Cyclone is channeled; area and movement speed matter."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the build."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link is enough."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage % on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1690,9 +1826,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Cyclone and reach 2,000 life; cap elemental resistances.",
+            "Take the labs when they unlock; the ascendancy is a large defence step."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the damage step."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "Do not replace a good rare with a worse unique."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1777,9 +1961,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link and upgrade the weapon.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is still the main damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the weapon has a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1860,9 +2091,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
+            "Do not stand in the hit; the build is not a tank even with armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "Upgrade the weapon before the jewellery."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link is the red-map gate."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage %."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1948,9 +2226,58 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Cyclone and awakened supports; keep the defensive flasks."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The endgame weapon is the last big purchase."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Critical strike multiplier"
+              ],
+              "note": "Fix chaos resistance on the amulet."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed",
+                "Critical strike multiplier"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1983,6 +2310,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9785,9 +10113,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -10043,7 +10371,7 @@
     "Pulverise": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10068,7 +10396,7 @@
       "source": {
         "kind": "vendor",
         "act": 1,
-        "quest": "Mercy Mission"
+        "quest": "Enemy at the Gate"
       },
       "color": "r",
       "support": true,
@@ -10089,7 +10417,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "dd7396e0a408",
+  "seedHash": "e26a256e5086",
   "guide": {
     "summary": {
       "text": "Cyclone Juggernaut is a two-handed melee build that measures 232.3k at red maps and 451.5k at pinnacle. Armour, endurance charges and the ascendancy carry the defence; the rare axe carries the damage, and no unique is required.",
@@ -10108,7 +10436,7 @@
     },
     "leveling": {
       "text": "Level with Cleave until Cyclone unlocks, then switch to the two-handed axe and keep spinning. The first checkpoint measures 425 life and 26 damage; the second measures 614. Enduring Cry and a mana flask cover the early sustain.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -10119,7 +10447,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 232.3k damage, 28814 effective life and 11945 physical max hit. Keep the axe current, cap elemental resistances, and use the filter to hide the rest.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -10130,7 +10458,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 451.5k damage with 35083 effective life and 13752 physical max hit. Hold the spin through small hits, then move out of the telegraphed slams instead of trying to out-armour them.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -10138,138 +10466,6 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "26e22684ffb4317b"
-    }
-  },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Juggernaut plus armour and flask layers hold a 5.7k-life, 13.8k-max-hit shell, but chaos is flask-supplied (71% without it) and spinning in the pack is continuous exposure. Seven reflects a functional layered defence with those two named conditions.",
-      "evidence": [
-        "src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.7k life, 13.8k physical max hit, chaos 75% with flasks and 71% without.",
-        "src/builds-poe1/cyclone-juggernaut.yaml cons: spin exposure and mana while leveling are authored risks."
-      ],
-      "limitations": [
-        "The chaos cap depends on the flask set.",
-        "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "1db0d2888457a76b",
-      "factsHash": "ec1e7ba30bc5acee"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Cyclone deals damage while the character moves, which is a genuine boss advantage, and the measured pinnacle figure is strong. Eight is an estimate: the legacy 9 came from a DPS comparison, and the authored con is melee uptime against mobile bosses.",
-      "evidence": [
-        "src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics: 451k damage with mana positive at pinnacle (256 unreserved against 7).",
-        "src/builds-poe1/cyclone-juggernaut.yaml pros/cons: damage-while-moving is credited; \"Melee range\" and \"Spin locks movement\" are the authored costs."
-      ],
-      "limitations": [
-        "No sustained-uptime measurement exists; the figure is a snapshot.",
-        "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml, so the advertised endgame shell has a legality gap."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "9ec397ad3e0e203a",
-      "factsHash": "244ff27b5791b61e"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "A spinning area attack with continuous movement is the archetype's real clear strength: the player rarely stops and coverage follows the character. Eight, with the authored movement constraint and no pack-density measurement.",
-      "evidence": [
-        "src/generated/builds/cyclone-juggernaut.json gates.maps-red.metrics: 232k damage at red maps.",
-        "src/builds-poe1/cyclone-juggernaut.yaml cons: the spin constrains movement decisions and the seed names that cost."
-      ],
-      "limitations": [
-        "Pack coverage at density and actions per pack are not observed.",
-        "The seed's own con list includes a weight-2 \"Slow clear\", which is the main risk to this estimate; the continuous-movement argument assumes a pack that stays in the spin."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "e39fd1ef090867a0",
-      "factsHash": "37496e2930ef446f"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required; rares and the six-link are the bill. Eight is an estimate because no dated gear prices exist. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/cyclone-juggernaut.json uniques: no core unique is listed.",
-        "src/builds-poe1/cyclone-juggernaut.yaml step plan: six-link and rare gear are the purchases."
-      ],
-      "limitations": [
-        "No dated prices exist to support a cheaper claim."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "a8be6dc7301d140e",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Cleave into Cyclone at 12 is one early transition, and mana is positive at every leveling checkpoint. Six reflects a simple route with a single white-map intelligence shortfall tolerated.",
-      "evidence": [
-        "src/generated/builds/cyclone-juggernaut.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
-        "src/generated/builds/cyclone-juggernaut.json gates.maps-white.metrics: one intelligence shortfall (Cast when Damage Taken, 33 required against 24)."
-      ],
-      "limitations": [
-        "No campaign playtest exists; the estimate is static route evidence."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "e12c86811b1570a0",
-      "factsHash": "d130bc9d6faaf7c4"
     }
   },
   "medal": "A"

@@ -6,7 +6,6 @@
   "ascendancyId": "inquisitor",
   "family": "melee",
   "mainSkill": "Smite of Divine Judgement",
-  "flagship": false,
   "summary": "Smite of Divine Judgement is a lightning melee strike that calls a second bolt down on nearby enemies, so one swing hits the pack and the rare behind it. The Inquisitor critical package ignores elemental resistances, and the build needs no unique.",
   "pros": [
     {
@@ -1210,9 +1209,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Smite of Divine Judgement; life and a 3-link first.",
+            "Keep a mana flask until leech and reduced cost are online."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage",
+                "Attack speed"
+              ],
+              "note": "Any fast one-hand sword."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A 3-link is enough."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Movement speed is defence."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1272,9 +1307,55 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Elemental Damage with Attacks and Ancestral Call.",
+            "Take the first two labs when they unlock; Righteous Providence is the crit."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Added physical damage"
+              ],
+              "note": "The weapon is the damage slot."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A kite shield is the defensive slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "4-link",
+                "Life"
+              ],
+              "note": "Four links carry the clear."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1353,9 +1434,54 @@
               "note": "Movement, not damage."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Elemental Damage with Attacks and Ancestral Call.",
+            "Take the first two labs when they unlock; Righteous Providence is the crit."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Added physical damage"
+              ],
+              "note": "The weapon is the damage slot."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A kite shield is the defensive slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "4-link",
+                "Life"
+              ],
+              "note": "Four links carry the clear."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1440,9 +1566,57 @@
             }
           ],
           "watch": "After the campaign, transform a Smite at the Divine Font in the Merciless Labyrinth or buy the gem in trade.",
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Five-link the strike and reach 2,000 life; cap elemental resistances first.",
+            "Add Increased Critical Strikes and Multistrike."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Added physical damage"
+              ],
+              "note": "A rare foil."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Five links."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Critical strike multiplier"
+              ],
+              "note": "Life before crit."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1531,9 +1705,56 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "Reach 3,000 life and cap resistances in white maps.",
+            "Add Increased Critical Damage; keep Ancestral Protector for bosses."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Added physical damage"
+              ],
+              "note": "Rare crit foil."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the six-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Resistances before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Rings",
+              "mods": [
+                "Elemental resistances"
+              ],
+              "note": "Bench the resistance the gear is missing."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1617,9 +1838,56 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
+            "Critical multi on the weapon is the red-map damage upgrade."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Critical strike multiplier"
+              ],
+              "note": "Crit multi is the damage suffix."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Six-link."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Crit multi."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Critical strike multiplier"
+              ],
+              "note": "Bench crit multi."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1708,9 +1976,57 @@
               "note": "Chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 gems and a foil with tier-one added lightning."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Added lightning damage to attacks",
+                "Attack speed",
+                "Critical strike multiplier"
+              ],
+              "note": "Flat lightning beats increased physical here."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Critical strike multiplier",
+                "Life",
+                "Added lightning damage to attacks"
+              ],
+              "note": "The amulet carries crit multi."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Critical strike multiplier",
+                "Life"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1743,6 +2059,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9523,9 +9840,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9842,7 +10159,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "e6834fdbd300",
+  "seedHash": "b443fd7a5dd8",
   "guide": {
     "summary": {
       "text": "Smite of Divine Judgement measures 22.0k at red maps and 36.5k at pinnacle. The Inquisitor critical package ignores elemental resistances, and the build needs no unique.",
@@ -9858,7 +10175,7 @@
     },
     "leveling": {
       "text": "Static Strike carries the whole campaign. Smite of Divine Judgement is a transfigured gem, so it only arrives from the Divine Font in the Merciless Labyrinth or from trade after the campaign; Shockwave carries the area damage and Ancestral Call covers the campaign. The first checkpoint measures 372 life and 35 damage; the second measures 281.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -9869,7 +10186,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 22.0k damage, 14735 effective life and 7904 physical max hit. Smite into the pack, keep the shield up, and let the second bolt finish the stragglers.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -9880,7 +10197,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 36.5k damage with 25929 effective life and 9986 physical max hit. Stand in your Consecrated Ground, keep War Banner down, and strike on cooldown. Keep Clarity at its listed cap and the mana flask equipped. The measured setup pays for each strike, but regeneration alone does not cover repeated attacks at full speed.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -9888,139 +10205,6 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "3f89c1b9ccaee2ef"
-    }
-  },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "A 5.3k-life, 25.9k-EHP, 10.0k-max-hit pool with no strong mitigation layer is thin for pinnacle content. Five reflects a functional shell that cannot absorb a bad burst; the score does not depend on campaign mana.",
-      "evidence": [
-        "src/generated/builds/smite-divine-judgement-inquisitor.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.3k life, 25.9k EHP, 10.0k max hit.",
-        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml summary and pros: shield and consecration are the defensive tools."
-      ],
-      "limitations": [
-        "The physical maximum hit is the weak point at pinnacle."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "bac3ca80ac3f965d",
-      "factsHash": "27a4ac75e820baea"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The measured 36,456 is the first Smite hit only; the judgement payload that makes the package special is not modelled. Six places the measured hit above the Golem and Spectre boss numbers (14,145 and 12,969, also rated 6) but below the sustained damage of the 8-rated packages; the unmodelled payload is upside, not evidence.",
-      "evidence": [
-        "src/generated/builds/smite-divine-judgement-inquisitor.json gates.endgame-pinnacle.metrics: 36,456 measured without the judgement payload.",
-        "src/generated/builds/summon-golem-elementalist.json and src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics: 14,145 and 12,969, both rated 6.",
-        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: \"Needs crit package\" is a weight-3 authored cost."
-      ],
-      "limitations": [
-        "The judgement payload is not modelled, so the true boss damage could be higher or lower than the estimate.",
-        "No sustained-uptime measurement exists."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "43d8276eb66b9f29",
-      "factsHash": "2ed008658af7aceb"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The strike hits the target and nearby enemies only, and melee range is the dominant limit. Six credits the splash of nearby hits without claiming pack-wide coverage.",
-      "evidence": [
-        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml pros/cons: \"Hits target and nearby\" is credited and \"Melee range\" is a weight-3 con.",
-        "src/generated/builds/smite-divine-judgement-inquisitor.json gates.maps-red.metrics: 22,026 damage at red maps."
-      ],
-      "limitations": [
-        "The nearby-hit radius is small against spread packs.",
-        "No gameplay observation of coverage exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "738306dc3aa8e360",
-      "factsHash": "5257a24da92bfcd1"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required; the critical-strike gear and the six-link are the bill. Seven reflects a moderate cost with no dated prices. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/smite-divine-judgement-inquisitor.json uniques: no core unique is listed.",
-        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: crit gear and the six-link want are authored."
-      ],
-      "limitations": [
-        "No dated gear prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "d09e5bbdb6730c4a",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Static Strike carries the route to 80 before Smite, which is a long wait for the advertised skill. The integrated mana/attribute correction leaves positive manaUnreserved at both leveling checkpoints, so sustain is no longer a measured defect; five reflects the length of the wait and the missing campaign playtest.",
-      "evidence": [
-        "src/builds-poe1/smite-divine-judgement-inquisitor.yaml steps: Static Strike remains the leveling skill until the late Smite swap.",
-        "src/generated/builds/smite-divine-judgement-inquisitor.json gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 57 and 116 after the legal attribute correction."
-      ],
-      "limitations": [
-        "The positive pool removes the old sustain finding; the late Smite swap is still the route's practical cost.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "a850b9982958be84",
-      "factsHash": "297ab0cf48f5b1d8"
     }
   },
   "medal": "B"

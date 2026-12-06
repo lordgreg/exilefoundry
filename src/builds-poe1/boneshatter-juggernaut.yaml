@@ -2,7 +2,6 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: physical-melee
-stepPlan: boneshatter
 id: boneshatter-juggernaut
 name: Boneshatter Juggernaut
 class: Marauder
@@ -12,9 +11,9 @@ mainSkill: Boneshatter
 summary: >-
   League-start melee build. Boneshatter trades a little life for stacks, so the
   gear is armour and resistances, the axe is a rare with attack speed, and the
-  ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe
-  into damage, and no unique is required, which is what a strength build needs
-  on day one of a solo league.
+  ascendancy makes the trauma survivable. Herald of Purity and Vulnerability
+  turn the axe into damage, and no unique is required, which is what a strength
+  build needs on day one of a solo league.
 
 dad: true
 # The Dad chip is a playstyle label, not a lower bar. This build is measured on
@@ -36,136 +35,28 @@ cons:
   - { weight: 1, text: "Mana issues while leveling" }
 
 ratings:
-  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 10/10/9/9
-  # was justified by gate margins and a DPS snapshot comparison; that is
-  # context, not evidence of a gameplay rating. Per-axis support is in
-  # `ratingEvidence`.
+  # Editorial estimates; only tankiness and cost feed the catalogue medal.
   tankiness: 8
   singleTarget: 8
   clear: 6
   cost: 8
   leveling: 6
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Armour, a 6.9k life pool, Enduring Cry and 75% chaos survive all seven
-      checkpoints with flasks off, which is a genuinely broad defensive shell.
-      Eight, not higher: Trauma is self-damage, there is no spell suppression,
-      and the trauma stacks are not a modelled defensive assumption.
-    evidence:
-      - >-
-        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): all
-        seven steps pass with every flask disabled.
-      - >-
-        src/generated/builds/boneshatter-juggernaut.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 6.9k life, 15.5k physical max hit, 75% chaos.
-    limitations:
-      - >-
-        Trauma self-damage is not modelled as incoming damage; sustained
-        stacking at boss pace could change the survivability picture.
-      - >-
-        No spell suppression layer exists, so spell bursts rely on the pool and
-        armour only.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Sustained melee hits hard on a stationary target and loses only about a
-      tenth of its damage with flasks off, with mana positive at pinnacle. Eight
-      is an estimate because Trauma ramp and boss uptime are unresolved.
-    evidence:
-      - >-
-        src/generated/builds/boneshatter-juggernaut.json gates.endgame-pinnacle.metrics:
-        570,538 damage with flasks, 203 unreserved mana against a 32 cost.
-      - >-
-        src/generated/builds/validation/no-flasks.json: 509,805 with every flask
-        disabled.
-    limitations:
-      - >-
-        Trauma ramp time and boss uptime are not measured.
-      - >-
-        The legacy 10 rested on comparing one DPS snapshot to another build's
-        snapshot; that comparison is not carried forward.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      The strike has short melee range, so the player re-engages every pack, and
-      the single-target pulse only helps when packs are already clustered. The
-      Pulverise and Melee Splash swap the old comment credited is not measured,
-      so six reflects the measured default clear rather than the swap.
-    evidence:
-      - >-
-        src/generated/builds/boneshatter-juggernaut.json gates.maps-red.metrics:
-        392,751 damage at red maps on the default link.
-      - >-
-        src/builds-poe1/boneshatter-juggernaut.yaml cons: "Melee range" and "Slow
-        clear" are authored, and the default link is what the gate measures.
-    limitations:
-      - >-
-        The Pulverise/Melee Splash clear swap is unauthored in the gate and
-        unmeasured.
-      - >-
-        A scoped leveling observation reports one or few adjacent enemies; it is
-        campaign evidence at that scope, not an endgame clear benchmark.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required and the rares are bench-crafted, so the entry cost is
-      low. Eight, because the endgame axe, jewels, 21/20 gems and Perfect
-      eldritch implicits are a real bill and no dated prices exist. The rating
-      addresses the advertised pinnacle budget, not a league-start day.
-    evidence:
-      - >-
-        src/generated/builds/boneshatter-juggernaut.json uniques: no core or
-        optional unique is listed.
-      - >-
-        docs/RATINGS-AUDIT.md §3 boneshatter: records zero required uniques with
-        SSF rares and bench crafts, and the endgame axe, jewels, 21/20 gems and
-        Perfect eldritch implicits as the bill.
-    limitations:
-      - >-
-        No dated gear prices exist, so a cheaper or dearer claim is unsupported.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Ground Slam into Sunder at 12 and Boneshatter at 39 is a clear three-step
-      route, and the 28-38 step keeps its own Sunder tree with Mana Leech. Six
-      reflects that structure with four tolerated attribute shortfalls and a
-      dependency on a current axe.
-    evidence:
-      - >-
-        src/generated/builds/boneshatter-juggernaut.json gates.leveling-28-38
-        and gates.leveling-38-68: unreserved mana 67 against a 17 cost and 116
-        against 34, with Mana Leech and no mana flask at the 28-38 step.
-      - >-
-        src/builds-poe1/boneshatter-juggernaut.yaml steps and
-        gem-attribute-exceptions.yaml: four tolerated shortfalls at 28-38.
-    limitations:
-      - >-
-        Weapon currency is a route dependency that drops decide.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
     text: >-
       Boneshatter Juggernaut is a two-handed melee build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at
-      pinnacle. The rare axe, armour rolls and Herald of Purity carry the damage, the
-      ascendancy makes the trauma survivable, and no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.maps-red.metrics.dps|dps}} at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The rare axe,
+      armour rolls and Herald of Purity carry the damage, the ascendancy makes
+      the trauma survivable, and no unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
@@ -175,32 +66,47 @@ guide:
       Brutality is already usable before the swap; the guide moves to
       Boneshatter at the next step, because the Sunder checkpoint is what the
       gate measures. A better two-handed axe is an upgrade, not a gate. The
-      first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life
+      and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}} with a self-cast Vulnerability.
-      The mana flask covers the early stretch; Mana Leech takes over in the
-      next leveling step, and the Karui Chopper adds weapon leech when the
-      build swaps to Boneshatter.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+      The mana flask covers the early stretch; Mana Leech takes over in the next
+      leveling step, and the Karui Chopper adds weapon leech when the build
+      swaps to Boneshatter.
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Herald of Purity is
-      the damage aura; Vulnerability is self-cast and Cast when Damage Taken
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Herald of Purity
+      is the damage aura; Vulnerability is self-cast and Cast when Damage Taken
       carries Immortal Call only, because the mana pool cannot pay both. The
-      axe's mana leech keeps the quarter-full mana bar up. Cap the
-      elemental resistances, keep the axe current, and swap Ruthless for
-      Melee Splash when you want faster packs.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+      axe's mana leech keeps the quarter-full mana bar up. Cap the elemental
+      resistances, keep the axe current, and swap Ruthless for Melee Splash when
+      you want faster packs.
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use Enduring Cry
-      before the burst, keep Vulnerability up, and keep the trauma stacks running
-      while you move out of the biggest slams.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use
+      Enduring Cry before the burst, keep Vulnerability up, and keep the trauma
+      stacks running while you move out of the biggest slams.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 
 gearProfile: melee-boneshatter
 
@@ -209,7 +115,7 @@ gearProfile: melee-boneshatter
 filter:
   slots:
     weapon:
-      itemClasses: ["Two Hand Axe"]
+      itemClasses: [ "Two Hand Axe" ]
     offhand: null
 
 treeAllocationDeltas: true
@@ -230,7 +136,7 @@ tree:
     - increased attack speed
     - two handed
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the six pre-refactor checkpoints survive as `aliases`, so an old share link
 # still lands. The 28-38 stretch is the one the playtest found painful, so it is
 # a step of its own with its own advice.
@@ -241,11 +147,10 @@ steps:
         level: 12
         main: Ground Slam
         watch: >-
-          Ground Slam with Ruthless and Added Fire Damage carries acts 1-2.
-          Take Ground Slam as the Marauder reward, buy Ruthless after Mercy
-          Mission, and add Added Fire at 8. Keep a mana flask, because slam
-          attacks are mana-hungry before leech, and do not spend currency on a
-          rare axe yet.
+          Ground Slam with Ruthless and Added Fire Damage carries acts 1-2. Take
+          Ground Slam as the Marauder reward, buy Ruthless after Mercy Mission,
+          and add Added Fire at 8. Keep a mana flask, because slam attacks are
+          mana-hungry before leech, and do not spend currency on a rare axe yet.
         measure: true
         gems:
           - slot: Body Armour
@@ -264,9 +169,51 @@ steps:
             gems:
               - Blood and Sand
         flasks:
-          - { slot: life, name: "Medium Life Flask", note: "Small until level 3, then medium." }
-          - { slot: mana, name: "Small Mana Flask", note: "Slam attacks are mana-hungry before leech." }
+          - {
+              slot: life,
+              name: "Medium Life Flask",
+              note: "Small until level 3, then medium."
+            }
+          - {
+              slot: mana,
+              name: "Small Mana Flask",
+              note: "Slam attacks are mana-hungry before leech."
+            }
           - { slot: utility, name: "Quicksilver Flask", note: "Act 2 quest reward." }
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Ground Slam and Ruthless; Added Fire joins at 8, and
+            Sunder takes over at 12. Boneshatter unlocks at 28, so do not buy
+            for it yet.
+          - "Physical damage is the whole build: upgrade the weapon whenever a
+            higher-DPS base drops."
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: A rare axe is better than any unique here.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the axe has a free suffix.
 
       - id: leveling-12-28
         level: 28
@@ -279,9 +226,9 @@ steps:
           not a damage jump until Brutality is in the link. Herald of Ash
           unlocks at 16; keep it off until the 28 step, because it reserves a
           quarter of the bar and Sunder is mana-hungry before leech. The mana
-          flask is only for this stretch: Mana Leech unlocks at 31 and
-          takes over in the 28-38 step. Stay on Sunder and do not fix the
-          stretch with currency.
+          flask is only for this stretch: Mana Leech unlocks at 31 and takes
+          over in the 28-38 step. Stay on Sunder and do not fix the stretch with
+          currency.
         measure: true
         gems:
           - slot: Body Armour
@@ -303,43 +250,99 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT will carry Immortal Call only." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT will carry Immortal Call only."
+                }
         flasks:
-          - { slot: life, name: "Giant Life Flask", note: "Drops from level 24; medium is too small by now." }
-          - { slot: mana, name: "Greater Mana Flask", note: "Drops from level 12; the magic axe cannot carry leech yet." }
-          - { slot: utility, name: "Granite Flask", note: "Armour is the defensive layer." }
-          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction, from level 27." }
-          - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance from level 18." }
+          - {
+              slot: life,
+              name: "Giant Life Flask",
+              note: "Drops from level 24; medium is too small by now."
+            }
+          - {
+              slot: mana,
+              name: "Greater Mana Flask",
+              note: "Drops from level 12; the magic axe cannot carry leech yet."
+            }
+          - {
+              slot: utility,
+              name: "Granite Flask",
+              note: "Armour is the defensive layer."
+            }
+          - {
+              slot: utility,
+              name: "Basalt Flask",
+              note: "Physical damage reduction, from level 27."
+            }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Chaos resistance from level 18."
+            }
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Sunder is the main skill from 12; self-cast Vulnerability on rares
+            and bosses and keep Enduring Cry on a movement or left-click bind.
+          - Boneshatter unlocks at 28 but keeps the same four links, so it is
+            not a damage jump until Brutality is in the link; keep the four-link
+            and save for the axe.
+          - "Keep a mana flask: the magic axe cannot carry leech."
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
 
       - id: leveling-28-38
         level: 38
         main: Sunder
         trigger: { from: 28 }
-        # `bandFor` would inherit the level-28 budget (30 points) and draw the
-        # same tree as the step before it. A level-38 character has 37 points
-        # from levels alone, so the step overrides the band with the reviewed
-        # 42-point budget: 37 level points plus the quest points available by
-        # act 5, interpolated between until-28 (30) and until-68 (78) in
-        # checkpoints.yaml. The gate thresholds stay the conservative until-28
-        # floors.
+        # A level-38 character has 37 points from levels alone, so the step
+        # authors the reviewed 42-point budget: 37 level points plus the quest
+        # points available by act 5. The gate thresholds stay the conservative
+        # until-28 floors.
         points: 42
         # The normal lab unlocks around level 33, so a level-38 character has
-        # one ascendancy lab available; the band default (until-28) is zero.
+        # one ascendancy lab available.
         labs: 1
         watch: >-
           Use this post-Normal-Labyrinth tree only after that award; otherwise
           retain the prior ascendancy allocation. Stay on Sunder through 38:
-          this step is the Sunder measurement, not a
-          Boneshatter step. Brutality is already usable at 38, but the guide
-          swaps at 39 when the next step opens. The four links and the missing
-          rare axe are what make this stretch feel bad, so spend nothing to fix
-          it and save for the axe. Cast when Damage Taken carries Immortal Call
-          only: at 38 the unreserved pool is 67 mana, and Immortal Call plus
-          Vulnerability would cost 109, so self-cast the curse. Herald of Ash
-          and Determination are the auras here. Mana Leech replaces
-          Faster Attacks and pays for the attacks, so this step does not need a
-          mana flask; swap Ash for Herald of Purity at 39 when Brutality
-          replaces Added Fire and the Karui Chopper supplies the leech.
+          this step is the Sunder measurement, not a Boneshatter step. Brutality
+          is already usable at 38, but the guide swaps at 39 when the next step
+          opens. The four links and the missing rare axe are what make this
+          stretch feel bad, so spend nothing to fix it and save for the axe.
+          Cast when Damage Taken carries Immortal Call only: at 38 the
+          unreserved pool is 67 mana, and Immortal Call plus Vulnerability would
+          cost 109, so self-cast the curse. Herald of Ash and Determination are
+          the auras here. Mana Leech replaces Faster Attacks and pays for the
+          attacks, so this step does not need a mana flask; swap Ash for Herald
+          of Purity at 39 when Brutality replaces Added Fire and the Karui
+          Chopper supplies the leech.
         measure: true
         gems:
           - slot: Body Armour
@@ -354,22 +357,87 @@ steps:
               - Enduring Cry
           - slot: Helmet
             gems:
-              - { name: Herald of Ash, note: "Pre-Brutality aura; swap to Herald of Purity at 39." }
+              - {
+                  name: Herald of Ash,
+                  note: "Pre-Brutality aura; swap to Herald of Purity at 39."
+                }
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
-          - { slot: life, name: "Giant Life Flask", note: "Divine drops at 60, so the giant flask is what you have at 38." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught; Mana Leech covers the mana." }
-          - { slot: utility, name: "Granite Flask", note: "Armour is the defensive layer." }
+          - {
+              slot: life,
+              name: "Giant Life Flask",
+              note: "Divine drops at 60, so the giant flask is what you have at 38."
+            }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught; Mana Leech covers the mana."
+            }
+          - {
+              slot: utility,
+              name: "Granite Flask",
+              note: "Armour is the defensive layer."
+            }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
           - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
+        band: until-28
+        budget: early
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - "Stay on Sunder through 38: this step is the Sunder measurement, not
+            a Boneshatter step."
+          - Brutality is already usable at 38, but the guide swaps at 39 when
+            the next step opens; a better axe is an upgrade, not a gate.
+          - Mana Leech replaces Faster Attacks and pays for the attacks, so this
+            step does not need a mana flask.
+          - Cast when Damage Taken carries Immortal Call only; self-cast
+            Vulnerability, because the 38 mana pool cannot pay both.
+          - Herald of Ash and Determination are the auras here; swap Ash for
+            Herald of Purity at 39 when Brutality replaces Added Fire.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
 
       - id: leveling-38-68
         level: 68
@@ -402,18 +470,93 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
-          - { slot: life, name: "Divine Life Flask", note: "Drops from level 60; instant prefix." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught is the damage flask now that leech covers mana." }
-          - { slot: utility, name: "Granite Flask", note: "Iron Skin suffix once it is available." }
-          - { slot: utility, name: "Basalt Flask", note: "The other half of the physical defence." }
-          - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance until it is capped." }
+          - {
+              slot: life,
+              name: "Divine Life Flask",
+              note: "Drops from level 60; instant prefix."
+            }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught is the damage flask now that leech covers mana."
+            }
+          - {
+              slot: utility,
+              name: "Granite Flask",
+              note: "Iron Skin suffix once it is available."
+            }
+          - {
+              slot: utility,
+              name: "Basalt Flask",
+              note: "The other half of the physical defence."
+            }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Chaos resistance until it is capped."
+            }
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - "A 4-link is enough until level 38: swap Added Fire Damage for
+            Brutality, then add Pulverise as the fifth link when you have one."
+          - Boneshatter starts at 39; Herald of Purity and Determination are the
+            auras, and the Karui Chopper's mana leech pays for the attacks. CWDT
+            carries Immortal Call only; no mana flask is needed.
+          - 5-link Boneshatter and reach 2,000 life; the 6-link is the maps-red
+            step, not this one.
+          - "Take the labs when they unlock: Unflinching at the normal lab,
+            Unbreakable at the cruel lab, then Undeniable and Unrelenting."
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: The 4-link is enough until 38; the 5-link is the campaign target, not a
+              level-30 requirement.
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Do not replace a good rare with a worse unique.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
 
   maps:
     sub:
@@ -446,26 +589,78 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
           - { slot: life, name: "Divine Life Flask", note: "Instant prefix." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught is the damage flask." }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught is the damage flask."
+            }
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
           - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life, cap resistances and fit Herald of Purity with
+            Determination.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Mana leech
+            note: Mana leech is what pays for attacks under the reservation auras.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
 
       - id: maps-yellow
         level: 85
         main: Boneshatter
         trigger: { from: 80, link: 6 }
         watch: >-
-          The six-link is the only change here and red maps measure it, so do not
-          buy a bad chest to get it early. Keep Fortify for bosses and swap
+          The six-link is the only change here and red maps measure it, so do
+          not buy a bad chest to get it early. Keep Fortify for bosses and swap
           Ruthless for Melee Splash when the map is pack-heavy.
         reason: >-
           Same gear and gems as the white-map step; the six-link is measured at
@@ -489,18 +684,66 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
           - { slot: life, name: "Divine Life Flask", note: "Instant prefix." }
           - { slot: utility, name: "Silver Flask", note: "Onslaught." }
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
           - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life, cap resistances and fit Herald of Purity with
+            Determination.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Mana leech
+            note: Mana leech is what pays for attacks under the reservation auras.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
 
       - id: maps-red
         level: 90
@@ -531,18 +774,78 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
           - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught: attack speed and movement." }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught: attack speed and movement."
+            }
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
-          - { slot: utility, name: "Amethyst Flask", note: "Caps chaos resistance for pinnacle bosses." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Caps chaos resistance for pinnacle bosses."
+            }
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 5,500 life and 12,500 max hit.
+          - Herald of Purity is the damage aura; self-cast Vulnerability,
+            because Cast when Damage Taken carries Immortal Call only.
+          - Swap Close Combat for Melee Splash on pack-heavy maps; keep Close
+            Combat for bosses.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Mana leech
+            note: Upgrade the weapon before the jewellery; mana leech keeps the reservation
+              playable.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Armour
+              - Elemental resistances
+            note: 6-link is the red-map gate; armour is the other half of max hit.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
 
   endgame:
     sub:
@@ -575,25 +878,82 @@ steps:
               - Determination
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before it triggers." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
           - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught: attack speed and movement." }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught: attack speed and movement."
+            }
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
-          - { slot: utility, name: "Amethyst Flask", note: "Caps chaos resistance for pinnacle bosses." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Caps chaos resistance for pinnacle bosses."
+            }
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 7,000 life.
+          - Keep Herald of Purity up and self-cast Vulnerability; the measured
+            pinnacle uses 21/20 gems, and 20/20 is the budget version.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Mana leech
+            note: The endgame weapon is the last big purchase; do not drop mana leech.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Physical damage
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
       - id: endgame-level-100
         level: 100
         main: Boneshatter
         trigger: { from: 96, budget: trade }
         points: 123
         labs: 4
-        treeExtensionNodeIds: [476, 2913, 18302, 26866, 30691, 34009, 41472, 44908, 48438, 61471]
+        treeExtensionNodeIds: [ 476, 2913, 18302, 26866, 30691, 34009, 41472, 44908, 48438, 61471 ]
         watch: >-
           Required measured level-100 min-max snapshot. It preserves the exact
           accepted level-96 tree as a prefix and adds the named ten-point route.
@@ -603,25 +963,83 @@ steps:
         measure: true
         gems:
           - slot: Body Armour
-            gems: [Boneshatter, Melee Physical Damage, Brutality, Pulverise, Fortify, Ruthless]
+            gems:
+              [
+                Boneshatter,
+                Melee Physical Damage,
+                Brutality,
+                Pulverise,
+                Fortify,
+                Ruthless
+              ]
           - slot: Weapon 1
-            gems: [Leap Slam, Enduring Cry]
+            gems: [ Leap Slam, Enduring Cry ]
           - slot: Helmet
-            gems: [Herald of Purity, Determination]
+            gems: [ Herald of Purity, Determination ]
           - slot: Gloves
             gems:
-              - { name: Cast when Damage Taken, maxLevel: 5, note: "Level 1-5 only: higher levels need bigger hits before they trigger." }
-              - { name: Immortal Call, maxLevel: 7, note: "Level 7 is the highest a level-5 CWDT can support." }
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before they trigger."
+                }
+              - {
+                  name: Immortal Call,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
           - slot: Boots
             gems:
               - Decoy Totem
-              - { name: Vulnerability, note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call together." }
+              - {
+                  name: Vulnerability,
+                  note: "Self-cast on rares and bosses; CWDT cannot pay it and Immortal Call
+                    together."
+                }
         flasks:
           - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
-          - { slot: utility, name: "Silver Flask", note: "Onslaught: attack speed and movement." }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught: attack speed and movement."
+            }
           - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
-          - { slot: utility, name: "Amethyst Flask", note: "Caps chaos resistance for pinnacle bosses." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Caps chaos resistance for pinnacle bosses."
+            }
+        band: level-100
+        budget: trade
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Use the measured level-100 endpoint as an optional tree extension;
+            compare its damage and defences with pinnacle.
+          - Keep the weapon's mana leech, capped resistances and six-link unless
+            a measured replacement preserves them.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Mana leech
+            note: Compare any weapon upgrade at the same configuration; do not lose the mana
+              sustain.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Prefer life and usable damage without assuming a specific trade item.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Use a free prefix only when the resulting weapon is measured.
 
 ascendancyOrder:
   # Unflinching is the normal-lab step; Unbreakable is the cruel-lab step.
@@ -641,7 +1059,8 @@ bandit: kill-all
 pantheon:
   major: lunaris
   minor: gruthkul
-  note: Gruthkul reduces physical damage taken, which is most of what kills a trauma stacker.
+  note: Gruthkul reduces physical damage taken, which is most of what kills a
+    trauma stacker.
 
 uniques:
   core: []
@@ -651,31 +1070,48 @@ changelog:
     date: "2026-11-26"
     notes:
       - "First guide for the Covens league."
-      - "The two-handed gear profile no longer inherits a shield; armour rolls and a chaos belt raise life, EHP and max hit at every map checkpoint."
-      - "Weapon-scoped tree targets stop points going to one-hand and mace-crit notables under Resolute Technique."
-      - "Herald of Purity, Vulnerability, Added Fire Damage and a Silver Flask raise measured DPS; re-rated S+."
-      - "The Karui Chopper carries mana leech, and the 28-38 step uses Mana Leech Support instead of a mana flask."
-      - "The leveling filter and step plans were corrected for Resolute Technique and the 5-link/6-link wording."
+      - "The two-handed gear profile no longer inherits a shield; armour rolls
+        and a chaos belt raise life, EHP and max hit at every map checkpoint."
+      - "Weapon-scoped tree targets stop points going to one-hand and mace-crit
+        notables under Resolute Technique."
+      - "Herald of Purity, Vulnerability, Added Fire Damage and a Silver Flask
+        raise measured DPS; re-rated S+."
+      - "The Karui Chopper carries mana leech, and the 28-38 step uses Mana
+        Leech Support instead of a mana flask."
+      - "The leveling filter and step plans were corrected for Resolute
+        Technique and the 5-link/6-link wording."
   - season: covens
     date: "2026-11-27"
     notes:
-      - "The 28-38 step now has its own 41-point tree and stays on Sunder; Boneshatter starts at 39 with Brutality and its own gate report."
-      - "The 39-68 step uses the Karui Chopper's mana leech; no mana flask is needed."
-      - "Ascendancy labs are named correctly: Unflinching, Unbreakable, Undeniable and Unrelenting."
+      - "The 28-38 step now has its own 41-point tree and stays on Sunder;
+        Boneshatter starts at 39 with Brutality and its own gate report."
+      - "The 39-68 step uses the Karui Chopper's mana leech; no mana flask is
+        needed."
+      - "Ascendancy labs are named correctly: Unflinching, Unbreakable,
+        Undeniable and Unrelenting."
   - season: covens
     date: "2026-11-28"
     notes:
-      - "Ground Slam and Ruthless open the leveling; Sunder takes over at 12 and Boneshatter at 39."
-      - "Herald of Ash covers the pre-Brutality Sunder stretch; Herald of Purity returns when Brutality replaces Added Fire."
-      - "Cast when Damage Taken carries Immortal Call only; Vulnerability is self-cast because the 38 mana pool cannot pay both."
-      - "The early and 68 checkpoints use level-legal gear, and the axe carries a Dexterity roll it can equip."
-      - "The 28-38 step runs Mana Leech instead of Faster Attacks and drops the mana flask; the Karui Chopper's leech covers the 39-68 step."
+      - "Ground Slam and Ruthless open the leveling; Sunder takes over at 12 and
+        Boneshatter at 39."
+      - "Herald of Ash covers the pre-Brutality Sunder stretch; Herald of Purity
+        returns when Brutality replaces Added Fire."
+      - "Cast when Damage Taken carries Immortal Call only; Vulnerability is
+        self-cast because the 38 mana pool cannot pay both."
+      - "The early and 68 checkpoints use level-legal gear, and the axe carries
+        a Dexterity roll it can equip."
+      - "The 28-38 step runs Mana Leech instead of Faster Attacks and drops the
+        mana flask; the Karui Chopper's leech covers the 39-68 step."
   - season: covens
     date: "2026-11-29"
     notes:
-      - "The six-link runs Fortify and Ruthless instead of Close Combat and Faster Attacks: at 49 dexterity neither dex support could be equipped."
-      - "The five-link runs Ruthless instead of Faster Attacks for the same reason."
+      - "The six-link runs Fortify and Ruthless instead of Close Combat and
+        Faster Attacks: at 49 dexterity neither dex support could be equipped."
+      - "The five-link runs Ruthless instead of Faster Attacks for the same
+        reason."
   - season: covens
     date: "2026-12-05"
     notes:
-      - "Added a separately measured optional level-100 extension; the existing campaign, maps and pinnacle steps remain authored in place."
+      - "Added a separately measured optional level-100 extension; the existing
+        campaign, maps and pinnacle steps remain authored in place."
+game: poe1

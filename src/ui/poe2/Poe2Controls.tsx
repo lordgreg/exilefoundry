@@ -194,11 +194,10 @@ export function Poe2Controls({
             id="poe2-build-heading"
             className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
           >
-            Development build profile
+            Build profile
           </h2>
-          <p className="mt-2 text-xs leading-relaxed text-amber-300">
-            These profiles are local development fixtures. Draft guide data is
-            not exposed through production catalogues.
+          <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+            These profiles describe the classes a PoE 2 build filter focuses on.
           </p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {builds.map((build) => (
@@ -228,7 +227,7 @@ export function Poe2Controls({
             From Scratch
           </h2>
           <p className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
-            The beta priority policy is always visible: unlisted and unknown
+            The priority policy is always visible: unlisted and unknown
             items keep the generic Show fallback. My rules are the only changes
             on top of that policy.
           </p>

@@ -2,7 +2,6 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: cold-bow
-stepPlan: ice-shot
 id: ice-shot-deadeye
 name: Ice Shot Deadeye
 class: Ranger
@@ -11,8 +10,8 @@ family: bow
 mainSkill: Ice Shot
 summary: >-
   Cold bow build with the same league-start shell as Lightning Arrow. Ice Shot
-  converts physical damage to cold, freezes the first pack, and turns a rare
-  bow into the main damage slot. No required unique.
+  converts physical damage to cold, freezes the first pack, and turns a rare bow
+  into the main damage slot. No required unique.
 
 pros:
   - { weight: 3, text: "Fast freeze clear" }
@@ -34,156 +33,64 @@ ratings:
   clear: 8
   cost: 7
   leveling: 5
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Evasion is the only real layer and it can fail, on a 5.8k-life pool with a
-      9.0k physical max hit and chaos capped only by the flask. Four reflects a
-      ranged shell that dies to the burst it does not evade.
-    evidence:
-      - >-
-        src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 5.8k life, 9.0k max hit, chaos 75% with flasks
-        and 60% without.
-      - >-
-        src/builds-poe1/ice-shot-deadeye.yaml cons: "Evasion can fail" and the cold
-        penetration cost are authored.
-    limitations:
-      - >-
-        Chaos resistance is flask-supplied at pinnacle.
-      - >-
-        Evasion entropy means a single unlucky sequence can bypass the layer.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      The build is a pack-clear bow setup first, and the seed names single-target
-      investment as its main con: reaching boss damage needs the crit package
-      and a dedicated link. Six estimates that investment rather than a proven
-      boss number.
-    evidence:
-      - >-
-        src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics:
-        158k damage on the advertised link.
-      - >-
-        src/builds-poe1/ice-shot-deadeye.yaml cons: "Needs single-target investment"
-        and "Expensive crit gear" are authored.
-    limitations:
-      - >-
-        The advertised link is a clear link; a dedicated boss setup is not
-        measured.
-      - >-
-        Red maps leave 25 unreserved mana against a 20 cost and pinnacle 30
-        against 19; the pool is flask-bound, so the boss link is not mana-stable
-        without it.
-      - >-
-        No sustained-uptime measurement exists against a mobile boss.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Freeze plus a projectile cone is very good coverage and range: the build
-      hits a pack per volley and freezes what survives. Eight is the defensible
-      mechanics estimate; the legacy 10 claims the catalogue's best mapper,
-      which no gameplay evidence supports.
-    evidence:
-      - >-
-        src/builds-poe1/ice-shot-deadeye.yaml pros: "Fast freeze clear" is a
-        weight-3 authored strength.
-      - >-
-        src/generated/builds/ice-shot-deadeye.json gates.maps-red.metrics: 101k
-        damage at red maps.
-    limitations:
-      - >-
-        Projectile spread and freeze threshold against high-life rares are not
-        observed.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; critical-strike and bow gear are the cost. Seven
-      reflects a moderate gearing bill with no dated prices. The rating
-      addresses the advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/ice-shot-deadeye.json uniques: no core unique is
-        listed.
-      - >-
-        src/builds-poe1/ice-shot-deadeye.yaml cons: "Expensive crit gear" is authored.
-    limitations:
-      - >-
-        No dated gear prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Ice Shot is legal from level 1 and mana is positive at all seven
-      checkpoints. The early and ssf-start gear now carry Intelligence suffixes,
-      so the critical and cold supports are legal; the remaining campaign gems
-      are explicitly level-capped rather than tolerated. The listed Precision
-      cap still leaves white maps at 35,714 damage. Five reflects a legal but
-      constrained campaign.
-    evidence:
-      - >-
-        src/generated/gem-levels.json: Ice Shot requires level 1, and
-        src/generated/builds/ice-shot-deadeye.json gates.leveling-*: mana is
-        positive at every checkpoint.
-      - >-
-        src/builds-poe1/gear/profiles.yaml: the starting, early, ssf-start and
-        ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is
-        capped in the step gem lists.
-      - >-
-        src/generated/builds/ice-shot-deadeye.json gates.maps-white.metrics:
-        35,714 damage with Precision held at its listed cap; no attribute entry
-        is tolerated across the seven checkpoints.
-    limitations:
-      - >-
-        The campaign links are capped rather than levelled to 20.
-      - >-
-        The Precision cap trades white-map damage (35,714) for mana sustain.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
     text: >-
       Ice Shot Deadeye is a cold bow build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at
-      pinnacle. Freeze is the defensive layer, the rare bow is the damage slot,
-      and no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.maps-red.metrics.dps|dps}} at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Freeze is the
+      defensive layer, the rare bow is the damage slot, and no unique is
+      required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Ice Shot and added cold, then add the critical supports as
-      they unlock. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}}
-      life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. Keep Clarity and Precision at their listed levels and keep the mana flask equipped.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+      Level with Ice Shot and added cold, then add the critical supports as they
+      unlock. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}. Keep Clarity and Precision at
+      their listed levels and keep the mana flask equipped.
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Freeze the first pack,
-      keep the bow current, and cap the elemental resistances.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Freeze the first
+      pack, keep the bow current, and cap the elemental resistances.
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the mark up and fire
-      from outside the boss's slam range; the freeze is a bonus, not a plan.
-      The measured setup keeps Grace and Herald of Ice. Fire in bursts and use the mana flask; the damage figure assumes you can keep firing.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the
+      mark up and fire from outside the boss's slam range; the freeze is a
+      bonus, not a plan. The measured setup keeps Grace and Herald of Ice. Fire
+      in bursts and use the mana flask; the damage figure assumes you can keep
+      firing.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 
 gearProfile: bow
 
@@ -198,7 +105,7 @@ tree:
     - critical strike multiplier
     - increased elemental damage
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -234,6 +141,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Ice Shot; a physical bow with attack speed is the first
+            upgrade.
+          - Life, a 3-link and movement speed carry Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+            note: A magic bow is enough in Act 1.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the bow has a free suffix.
       - id: leveling-12-28
         level: 28
         main: Ice Shot
@@ -273,6 +212,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Added Cold Damage and Faster Attacks to Ice Shot.
+          - Herald of Ice and Hatred are the damage auras.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is the damage slot.
+          - slot: Quiver
+            mods:
+              - Life
+              - Elemental resistances
+              - Critical strike multiplier
+            note: Quiver is cheap damage and defence.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Quiver
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Ice Shot
@@ -280,10 +252,10 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and
-          Flame Dash come online; the campaign caps hold Elemental Damage with Attacks and
-          Flame Dash inside the early-budget attributes. The fifth link waits for 68 and the
-          sixth for red maps.
+          Elemental Damage with Attacks replaces Faster Attacks in the
+          four-link. Grace and Flame Dash come online; the campaign caps hold
+          Elemental Damage with Attacks and Flame Dash inside the early-budget
+          attributes. The fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -323,6 +295,38 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Added Cold Damage and Faster Attacks to Ice Shot.
+          - Herald of Ice and Hatred are the damage auras.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is the damage slot.
+          - slot: Quiver
+            mods:
+              - Life
+              - Elemental resistances
+              - Critical strike multiplier
+            note: Quiver is cheap damage and defence.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Quiver
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Ice Shot
@@ -372,6 +376,40 @@ steps:
           - slot: utility
             name: Quartz Flask
             note: Phasing.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Ice Shot and reach 2,000 life; cap elemental resistances.
+          - The bow and quiver carry the damage; do not over-invest in armour.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is still the main slot.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Crit multi is the damage stat.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -431,6 +469,40 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the bow.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: The bow is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Quiver
+            mods:
+              - Life
+              - Critical strike multiplier
+              - Elemental resistances
+            note: Quiver fixes resists and damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike chance
+            note: Bench crit chance if the bow has a free suffix.
       - id: maps-red
         level: 90
         main: Ice Shot
@@ -468,6 +540,39 @@ steps:
                 maxLevel: 15
                 note: "Shared bow red-map cap; intelligence 189 would allow a higher level."
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Critical strike multiplier is the red-map damage upgrade.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: Upgrade the bow before the quiver.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Crit multi.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -507,6 +612,40 @@ steps:
                 maxLevel: 16
                 note: "Shared bow cap; this build's intelligence would allow level 21."
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Ice Shot and awakened elemental supports.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: The endgame bow is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Critical strike multiplier
+            note: Fix chaos resistance here.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Keep life on every jewel.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: gathering-winds, lab: 1 }
@@ -530,4 +669,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

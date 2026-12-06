@@ -19,7 +19,6 @@ import {
   validatePoe2Condition,
   validatePoe2Structure,
 } from './validation.ts';
-import { resolveGame } from '../../games/resolve.ts';
 import type { Poe2Filter } from './types.ts';
 
 const FIXTURE_DIR = fileURLToPath(new URL('./fixtures/filter-probes/', import.meta.url));
@@ -142,7 +141,6 @@ describe('PoE 2 filter compiler', () => {
     }, 'beta').ok).toBe(false);
     expect(compilePoe2Filter(betaFilter, 'beta').ok).toBe(false);
     expect(compilePoe2Filter(betaFilter, 'production').ok).toBe(false);
-    expect(resolveGame('poe2').available).toBe(false);
   });
 
   it('strictly parses known names and canonical imported text', () => {

@@ -2,7 +2,6 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: physical-melee
-stepPlan: cyclone
 id: cyclone-juggernaut
 name: Cyclone Juggernaut
 class: Marauder
@@ -34,149 +33,62 @@ ratings:
   clear: 8
   cost: 8
   leveling: 6
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Juggernaut plus armour and flask layers hold a 5.7k-life, 13.8k-max-hit
-      shell, but chaos is flask-supplied (71% without it) and spinning in the
-      pack is continuous exposure. Seven reflects a functional layered defence
-      with those two named conditions.
-    evidence:
-      - >-
-        src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 5.7k life, 13.8k physical max hit, chaos 75%
-        with flasks and 71% without.
-      - >-
-        src/builds-poe1/cyclone-juggernaut.yaml cons: spin exposure and mana while
-        leveling are authored risks.
-    limitations:
-      - >-
-        The chaos cap depends on the flask set.
-      - >-
-        The main skill is tolerated rather than legal at level 90 per
-        gem-attribute-exceptions.yaml.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Cyclone deals damage while the character moves, which is a genuine boss
-      advantage, and the measured pinnacle figure is strong. Eight is an
-      estimate: the legacy 9 came from a DPS comparison, and the authored con is
-      melee uptime against mobile bosses.
-    evidence:
-      - >-
-        src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics:
-        451k damage with mana positive at pinnacle (256 unreserved against 7).
-      - >-
-        src/builds-poe1/cyclone-juggernaut.yaml pros/cons: damage-while-moving is
-        credited; "Melee range" and "Spin locks movement" are the authored
-        costs.
-    limitations:
-      - >-
-        No sustained-uptime measurement exists; the figure is a snapshot.
-      - >-
-        The skill is tolerated rather than legal at level 90 per
-        gem-attribute-exceptions.yaml, so the advertised endgame shell has a
-        legality gap.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      A spinning area attack with continuous movement is the archetype's real
-      clear strength: the player rarely stops and coverage follows the character.
-      Eight, with the authored movement constraint and no pack-density
-      measurement.
-    evidence:
-      - >-
-        src/generated/builds/cyclone-juggernaut.json gates.maps-red.metrics:
-        232k damage at red maps.
-      - >-
-        src/builds-poe1/cyclone-juggernaut.yaml cons: the spin constrains movement
-        decisions and the seed names that cost.
-    limitations:
-      - >-
-        Pack coverage at density and actions per pack are not observed.
-      - >-
-        The seed's own con list includes a weight-2 "Slow clear", which is the
-        main risk to this estimate; the continuous-movement argument assumes a
-        pack that stays in the spin.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; rares and the six-link are the bill. Eight is an
-      estimate because no dated gear prices exist. The rating addresses the
-      advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/cyclone-juggernaut.json uniques: no core unique is
-        listed.
-      - >-
-        src/builds-poe1/cyclone-juggernaut.yaml step plan: six-link and rare gear are
-        the purchases.
-    limitations:
-      - >-
-        No dated prices exist to support a cheaper claim.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Cleave into Cyclone at 12 is one early transition, and mana is positive at
-      every leveling checkpoint. Six reflects a simple route with a single
-      white-map intelligence shortfall tolerated.
-    evidence:
-      - >-
-        src/generated/builds/cyclone-juggernaut.json gates.leveling-*:
-        manaUnreserved is positive at every checkpoint.
-      - >-
-        src/generated/builds/cyclone-juggernaut.json gates.maps-white.metrics:
-        one intelligence shortfall (Cast when Damage Taken, 33 required against
-        24).
-    limitations:
-      - >-
-        No campaign playtest exists; the estimate is static route evidence.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
     text: >-
       Cyclone Juggernaut is a two-handed melee build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at
-      pinnacle. Armour, endurance charges and the ascendancy carry the defence;
-      the rare axe carries the damage, and no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.maps-red.metrics.dps|dps}} at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Armour, endurance
+      charges and the ascendancy carry the defence; the rare axe carries the
+      damage, and no unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Cleave until Cyclone unlocks, then switch to the two-handed
-      axe and keep spinning. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage;
-      the second measures {{gates.leveling-12-28.metrics.dps|dps}}. Enduring Cry and a mana
-      flask cover the early sustain.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+      Level with Cleave until Cyclone unlocks, then switch to the two-handed axe
+      and keep spinning. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}. Enduring Cry and a mana flask
+      cover the early sustain.
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the axe current,
-      cap elemental resistances, and use the filter to hide the rest.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the axe
+      current, cap elemental resistances, and use the filter to hide the rest.
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Hold the spin through
-      small hits, then move out of the telegraphed slams instead of trying to
-      out-armour them.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Hold the
+      spin through small hits, then move out of the telegraphed slams instead of
+      trying to out-armour them.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 
 gearProfile: melee
 
@@ -184,7 +96,7 @@ gearProfile: melee
 filter:
   slots:
     weapon:
-      itemClasses: ["Two Hand Axe"]
+      itemClasses: [ "Two Hand Axe" ]
     offhand: null
 
 tree:
@@ -198,7 +110,7 @@ tree:
     - increased area of effect
     - increased melee damage
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -233,6 +145,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - "Physical damage is the whole build: upgrade the weapon whenever a
+            higher-DPS base drops."
+          - Use Cyclone as soon as it is available; do not chase attack speed
+            over raw damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: A rare axe is better than any unique here.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the axe has a free suffix.
       - id: leveling-12-28
         level: 28
         main: Cyclone
@@ -272,6 +217,38 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.
+          - Cyclone is channeled; area and movement speed matter.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
       - id: leveling-28-38
         level: 38
         main: Cyclone
@@ -279,9 +256,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Brutality and Pulverise replace Close Combat and Faster Attacks in the four-link.
-          Determination and Cast when Damage Taken with Immortal Call come online; the fifth link
-          waits for 68 and the sixth for red maps.
+          Brutality and Pulverise replace Close Combat and Faster Attacks in the
+          four-link. Determination and Cast when Damage Taken with Immortal Call
+          come online; the fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -322,6 +299,37 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.
+          - Cyclone is channeled; area and movement speed matter.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
       - id: leveling-38-68
         level: 68
         main: Cyclone
@@ -368,6 +376,41 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Cyclone and reach 2,000 life; cap elemental resistances.
+          - Take the labs when they unlock; the ascendancy is a large defence
+            step.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Do not replace a good rare with a worse unique.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -416,6 +459,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is still the main damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
       - id: maps-red
         level: 90
         main: Cyclone
@@ -448,6 +524,39 @@ steps:
             gems:
               - Decoy Totem
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Do not stand in the hit; the build is not a tank even with armour.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Upgrade the weapon before the jewellery.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the red-map gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -482,6 +591,41 @@ steps:
             gems:
               - Decoy Totem
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Cyclone and awakened supports; keep the defensive flasks.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The endgame weapon is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Critical strike multiplier
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Critical strike multiplier
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: unflinching, lab: 1 }
@@ -493,7 +637,8 @@ bandit: kill-all
 pantheon:
   major: lunaris
   minor: gruthkul
-  note: Gruthkul reduces physical damage taken, which is most of what kills a melee build.
+  note: Gruthkul reduces physical damage taken, which is most of what kills a
+    melee build.
 uniques:
   core: []
   optional: []
@@ -505,4 +650,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

@@ -2,7 +2,6 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: minion
-stepPlan: skeletons
 id: summon-skeletons-necromancer
 name: Summon Skeletons Necromancer
 class: Witch
@@ -37,128 +36,37 @@ ratings:
   clear: 5
   cost: 8
   leveling: 7
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      A 7.1k-life, 1.7k-ES pool is comfortable, but the skeletons take the hits
-      and the player is fragile without them. Five reflects a good pool behind a
-      temporary screen.
-    evidence:
-      - >-
-        src/generated/builds/summon-skeletons-necromancer.json
-        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.1k life,
-        1.7k ES.
-      - >-
-        src/builds-poe1/summon-skeletons-necromancer.yaml cons: "Fragile without
-        minions" is a weight-3 authored cost.
-    limitations:
-      - >-
-        The minion screen is assumed; losing it exposes a pool with no other
-        strong mitigation.
-      - >-
-        The screen is not modelled as damage avoidance.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Six skeletons with Multistrike and Brutality are a sustained melee boss
-      package, and the measured figure reflects them. Eight is an estimate; the
-      legacy 9 had no comparator or sign-off.
-    evidence:
-      - >-
-        src/generated/builds/summon-skeletons-necromancer.json
-        gates.endgame-pinnacle.metrics: 227k damage with six modelled skeletons.
-      - >-
-        src/builds-poe1/summon-skeletons-necromancer.yaml pros: clean gem scaling is
-        credited as the damage path.
-    limitations:
-      - >-
-        Minion travel and re-summon time against a boss are not measured.
-      - >-
-        The legacy 9 had no comparator, so it is replaced by this estimate.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Melee minion AI and an offering setup slow the clear, and the seed names
-      slow clear as a weight-2 con. Five reflects that practical cost rather
-      than crediting minion count.
-    evidence:
-      - >-
-        src/builds-poe1/summon-skeletons-necromancer.yaml cons: "Minion AI", "Slow
-        clear" and "Offering setup" are authored.
-      - >-
-        src/generated/builds/summon-skeletons-necromancer.json
-        gates.maps-red.metrics: 127k damage at red maps.
-    limitations:
-      - >-
-        Melee minion acquisition is the bottleneck and is not measured.
-      - >-
-        No gameplay observation exists.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The build needs no uniques and the seed calls it a cheap league start, but
-      it uses many gem slots. Eight is an estimate with no dated prices. The
-      rating addresses the advertised progression from league start to
-      pinnacle.
-    evidence:
-      - >-
-        src/generated/builds/summon-skeletons-necromancer.json uniques: no core
-        unique is listed.
-      - >-
-        src/builds-poe1/summon-skeletons-necromancer.yaml pros: "Cheap league start"
-        is a weight-3 authored claim.
-    limitations:
-      - >-
-        No dated gear or gem prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Raise Zombie into Skeletons at 12 is one early transition, mana is
-      strongly positive and only five early tolerances appear. Seven reflects a
-      clean and cheap campaign.
-    evidence:
-      - >-
-        src/generated/builds/summon-skeletons-necromancer.json gates.leveling-*:
-        manaUnreserved is far above cost at every checkpoint.
-      - >-
-        src/builds-poe1/summon-skeletons-necromancer.yaml steps: the Zombie-to-
-        Skeleton hand-off.
-    limitations:
-      - >-
-        Five tolerated early shortfalls remain in gem-attribute-exceptions.yaml.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
     text: >-
       Summon Skeletons Necromancer is a league-start minion build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at
-      pinnacle. Gem levels and minion supports carry the damage, the skeletons
-      take the hits, and no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.maps-red.metrics.dps|dps}} at red maps and
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Gem levels and
+      minion supports carry the damage, the skeletons take the hits, and no
+      unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
     signed: { by: maintainer, at: "2026-11-26T00:00:00Z" }
   leveling:
     text: >-
       Level with skeletons and a minion damage support, then keep the swarm
       between you and the pack. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage;
-      the second measures {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the
       expensive early summons.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
@@ -166,14 +74,25 @@ guide:
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the skeletons
       between you and the pack, cap elemental resistances, and let the filter
       hide the rest.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh the skeletons
-      before the burst, keep Flesh Offering up, and move when the boss turns.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh
+      the skeletons before the burst, keep Flesh Offering up, and move when the
+      boss turns.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 
 minionCount: 6
 
@@ -185,7 +104,7 @@ tree:
     - minions have increased attack speed
     - maximum life
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -225,6 +144,33 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Raise Zombie and Summon Skeletons; the skeletons are the
+            damage and the zombies are the shield.
+          - Life and a 3-link matter more than minion damage in Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
       - id: leveling-12-28
         level: 28
         main: Summon Skeletons
@@ -269,6 +215,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Summon Skeletons and add Minion Damage; the minions start
+            carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Summon Skeletons
@@ -276,9 +255,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast when
-          Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth
-          for red maps.
+          Multistrike replaces Minion Speed in the four-link. Generosity,
+          Desecrate and Cast when Damage Taken with Immortal Call come online;
+          the fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -321,6 +300,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Summon Skeletons and add Minion Damage; the minions start
+            carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Summon Skeletons
@@ -372,6 +383,43 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Summon Skeletons and reach 2,000 life; cap elemental
+            resistances first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the skeletons alive.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
   maps:
     sub:
       - id: maps-white
@@ -425,6 +473,40 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Swap for a damage flask once chaos is capped.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
       - id: maps-red
         level: 90
         main: Summon Skeletons
@@ -462,6 +544,41 @@ steps:
               - Faster Casting
               - Arcane Surge
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the skeletons alive.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -501,6 +618,43 @@ steps:
               - Faster Casting
               - Arcane Surge
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Summon Skeletons and awakened minion supports; defence
+            stays the priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the skeletons alive.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
 
 ascendancyOrder:
   - node: mindless-aggression
@@ -532,4 +686,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

@@ -3,8 +3,8 @@
  *
  * `builds:build` and the verify path both publish the index, and they must
  * produce byte-identical output from the same details. Keeping the entry shape
- * and the chips here is what stops a re-verify from leaving a stale
- * `ratingSummary`, `signOff`, medal or Boss-killer chip in the catalogue.
+ * and the chips here is what stops a re-verify from leaving a stale medal or
+ * note chip in the catalogue.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,15 +12,9 @@ import {
   catalogueVersionFor,
   editorialDigestFor,
 } from '../../src/core/builds/catalogueDigest.ts';
-import {
-  ratingSummaryOf,
-  supportsBossKiller,
-} from '../../src/core/builds/ratings.ts';
 
 const NON_BUILD_FILES = new Set(['index.json', 'calibration.json', 'pob-links.json']);
 
-/** A Fast clear note is only honest when the published clear rating earns it. */
-export const FAST_CLEAR_MIN = 9;
 /** A Tanky note is only honest when the published tankiness rating earns it. */
 export const TANKY_MIN = 8;
 
@@ -39,22 +33,17 @@ function stepBand(build, id) {
 }
 
 /**
- * The single note chip a build may carry, chosen by family/mechanic and gated
- * by its published rating. A missing rating earns nothing.
+ * The single note chip a build may carry, chosen by family/mechanic. A missing
+ * tankiness rating earns no Tanky claim.
  */
 function noteChipFor(build) {
-  const clear = build.ratings?.clear ?? 0;
   const tankiness = build.ratings?.tankiness ?? 0;
   if (build.family === 'bow') {
-    return clear >= FAST_CLEAR_MIN
-      ? { label: 'Fast clear', kind: 'note', title: 'A single arrow clears packs at range.' }
-      : null;
+    return { label: 'Fast clear', kind: 'note', title: 'A single arrow clears packs at range.' };
   }
   if (build.family !== 'melee') return null;
   if (build.mainSkill === 'Flicker Strike') {
-    return clear >= FAST_CLEAR_MIN
-      ? { label: 'Fast clear', kind: 'note', title: 'Flicker teleports through the pack.' }
-      : null;
+    return { label: 'Fast clear', kind: 'note', title: 'Flicker teleports through the pack.' };
   }
   return tankiness >= TANKY_MIN
     ? { label: 'Tanky', kind: 'note', title: 'Armour, life and ascendancy defences carry the tank.' }
@@ -64,13 +53,10 @@ function noteChipFor(build) {
 /**
  * Catalogue chips. SSF is the gate for every published build; the playstyle
  * comes from the family, with Totems layered on when the guide is built around
- * a totem skill; Boss killer only for a signed
- * non-provisional single-target record.
+ * a totem skill.
  *
- * The note chip follows the published ratings, not the family alone: a bow
- * build whose clear is only 8 is a good mapper, not a Fast clear build. The
- * family or mechanic still chooses the wording (bow, Flicker, melee tank), but
- * the claim needs clear >= 9 or tankiness >= 8 to appear at all.
+ * The note chip follows the family or mechanic. A melee tank still needs a
+ * tankiness rating of at least 8 to make the claim.
  */
 export function chipsFor(build) {
   const chips = [];
@@ -120,15 +106,6 @@ export function chipsFor(build) {
       title: 'Easy to play: low-APM, forgiving and a good build to learn the league with.',
     });
   }
-  // A legacy high single-target number is carried, not proven: only a signed
-  // REVIEWED/VERIFIED record may advertise the build as a Boss killer.
-  if (supportsBossKiller(build.ratingEvidence?.singleTarget)) {
-    chips.push({
-      label: 'Boss killer',
-      kind: 'note',
-      title: 'Single-target damage is the build’s defining strength.',
-    });
-  }
   const note = noteChipFor(build);
   if (note) chips.push(note);
   return chips;
@@ -165,9 +142,6 @@ export function buildCatalogueIndex(builds) {
       ...(build.pipeline?.checkedAt ? { verifiedAt: build.pipeline.checkedAt } : {}),
       ...(build.stale ? { stale: build.stale } : {}),
       ...(build.ratings ? { ratings: build.ratings } : {}),
-      ...(build.ratingEvidence
-        ? { ratingSummary: ratingSummaryOf(build.ratingEvidence) }
-        : {}),
       ...(build.medal ? { medal: build.medal } : {}),
       ...(build.season ? { season: build.season } : {}),
       ...(build.meta ? { meta: true } : {}),

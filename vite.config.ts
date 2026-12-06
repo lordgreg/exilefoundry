@@ -33,7 +33,7 @@ const PAGE_FILES = {
   poe2filter: 'poe2-filter.html',
 } as const;
 
-const NOINDEX_PAGES = new Set<string>(['filter-audit.html', 'poe2-filter.html']);
+const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);
 
 /**
  * Vite serves `public/docs/index.html` at `/docs/index.html` but falls back to

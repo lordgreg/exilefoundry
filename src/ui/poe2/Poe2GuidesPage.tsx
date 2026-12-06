@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import SiteFooter from '../SiteFooter.tsx';
-import SiteHeader from '../SiteHeader.tsx';
-import { PageHeading } from '../PageHeading.tsx';
-import { CatalogueCard } from '../build/CatalogueCard.tsx';
+import GuidePageShell from '../guide/GuidePageShell.tsx';
+import CataloguePage from '../catalogue/CataloguePage.tsx';
 import { getPoe2Guide, POE2_GUIDES, type Poe2Guide } from '../../meta/poe2Guides.ts';
 
 export function parsePoe2GuideHash(hash: string): {
@@ -28,35 +26,6 @@ export function parsePoe2GuideHash(hash: string): {
 
 export function guideAnchorHash(buildId: string, stepId?: string): string {
   return `#build=${encodeURIComponent(buildId)}${stepId ? `&step=${encodeURIComponent(stepId)}` : ''}`;
-}
-
-function PlaceholderNotice() {
-  return (
-    <p className="mt-5 rounded border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-      Placeholder guide. It is not a verified Path of Exile 2 build yet.
-    </p>
-  );
-}
-
-function GuideCard({ guide }: { guide: Poe2Guide }) {
-  return (
-    <CatalogueCard
-      model={{
-        classLine: `${guide.className} / ${guide.ascendancy}`,
-        name: guide.name,
-        href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
-        subtitle: guide.mainSkill,
-        summary: guide.summary,
-        chips: [{ label: 'Placeholder', kind: 'note' }],
-        badge: (
-          <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-amber-200">
-            Placeholder
-          </span>
-        ),
-        testId: 'poe2-guide-card',
-      }}
-    />
-  );
 }
 
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
@@ -151,9 +120,39 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   );
 }
 
+/** The shared catalogue page renders this list for `game=poe2`. */
+export function Poe2Catalogue() {
+  return (
+    <CataloguePage
+      game="poe2"
+      title="Builds"
+      description="Path of Exile 2 build guides. The catalogue is being rebuilt, so it currently contains one placeholder entry."
+      countLabel={`${POE2_GUIDES.length} builds`}
+      note={
+        <p className="mt-5 rounded border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
+          Placeholder guide. It is not a verified Path of Exile 2 build yet.
+        </p>
+      }
+      entries={POE2_GUIDES.map((guide) => ({
+        classLine: `${guide.className} / ${guide.ascendancy}`,
+        name: guide.name,
+        href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
+        subtitle: guide.mainSkill,
+        summary: guide.summary,
+        chips: [{ label: 'Placeholder', kind: 'note' }],
+        badge: (
+          <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-amber-200">
+            Placeholder
+          </span>
+        ),
+      }))}
+    />
+  );
+}
+
 export default function Poe2GuidesPage() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
-  const selected = route.buildId ? getPoe2Guide(route.buildId) : undefined;
+  const selected = (route.buildId ? getPoe2Guide(route.buildId) : undefined) ?? POE2_GUIDES[0]!;
 
   useEffect(() => {
     const update = () => setRoute(parsePoe2GuideHash(window.location.hash));
@@ -162,32 +161,12 @@ export default function Poe2GuidesPage() {
   }, []);
 
   useEffect(() => {
-    document.title = selected ? `${selected.name} · ExileFoundry` : 'Builds · ExileFoundry';
+    document.title = `${selected.name} · ExileFoundry`;
   }, [selected]);
 
   return (
-    <>
-      <SiteHeader active="builds" game="poe2" />
-      {selected ? (
-        <GuidePage key={selected.id} guide={selected} stepId={route.stepId} />
-      ) : (
-        <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-          <header>
-            <PageHeading
-              eyebrow="Path of Exile 2"
-              title="Builds"
-              description="Path of Exile 2 build guides. The catalogue is being rebuilt, so it currently contains one placeholder entry."
-            />
-          </header>
-          <PlaceholderNotice />
-          <div className="mt-6 max-w-xl">
-            {POE2_GUIDES.map((guide) => (
-              <GuideCard key={guide.id} guide={guide} />
-            ))}
-          </div>
-        </main>
-      )}
-      <SiteFooter />
-    </>
+    <GuidePageShell game="poe2">
+      <GuidePage key={selected.id} guide={selected} stepId={route.stepId} />
+    </GuidePageShell>
   );
 }

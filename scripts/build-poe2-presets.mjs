@@ -8,7 +8,7 @@ import { parse } from 'yaml';
 import { PIN, validateReview } from './extract-repoe-poe2.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE = resolve(ROOT, 'src/presets/poe2');
+const SOURCE = resolve(ROOT, 'src/presets/poe2/filter');
 const REGISTRY = resolve(ROOT, 'src/core/data/poe2-registry.json');
 const REVIEW = resolve(ROOT, 'src/core/data/poe2-registry-review.json');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/presets.json');
@@ -117,12 +117,12 @@ export function compilePoe2PresetData(documents, registry, review) {
   assertExactKeys(
     documents.families,
     ['schemaVersion', 'game', 'families'],
-    'families.yaml',
+    'group-families.yaml',
   );
   assertExactKeys(
     documents.ascendancies,
     ['schemaVersion', 'game', 'ascendancies'],
-    'ascendancies.yaml',
+    'group-ascendancies.yaml',
   );
   assertExactKeys(
     documents.presets,
@@ -136,7 +136,7 @@ export function compilePoe2PresetData(documents, registry, review) {
       'visibility',
       'presentation',
     ],
-    'presets.yaml',
+    'global-presets.yaml',
   );
   for (const [label, document] of Object.entries(documents)) {
     if (document.schemaVersion !== 1 || document.game !== 'poe2') {
@@ -219,14 +219,16 @@ export function compilePoe2PresetData(documents, registry, review) {
 }
 
 async function main() {
-  const [families, ascendancies, presets, registry, review] =
+  const [families, ascendancies, builds, globals, registry, review] =
     await Promise.all([
-      readYaml(resolve(SOURCE, 'families.yaml')),
-      readYaml(resolve(SOURCE, 'ascendancies.yaml')),
-      readYaml(resolve(SOURCE, 'presets.yaml')),
+      readYaml(resolve(SOURCE, 'group-families.yaml')),
+      readYaml(resolve(SOURCE, 'group-ascendancies.yaml')),
+      readYaml(resolve(SOURCE, 'group-builds.yaml')),
+      readYaml(resolve(SOURCE, 'global-presets.yaml')),
       readFile(REGISTRY, 'utf8').then(JSON.parse),
       readFile(REVIEW, 'utf8').then(JSON.parse),
     ]);
+  const presets = { ...globals, meta: builds.meta };
 
   const output = compilePoe2PresetData(
     {

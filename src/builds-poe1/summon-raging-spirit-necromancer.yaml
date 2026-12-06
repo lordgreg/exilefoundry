@@ -2,7 +2,6 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: minion
-stepPlan: srs
 id: summon-raging-spirit-necromancer
 name: Summon Raging Spirit Necromancer
 class: Witch
@@ -10,10 +9,10 @@ ascendancyId: necromancer
 family: minion
 mainSkill: Summon Raging Spirit
 summary: >-
-  League-start minion build that trades skeletons for a swarm of raging
-  spirits. The spirits are temporary, aggressive and scale with minion damage,
-  so the same budget caster gear that proves the skeleton build proves this one.
-  No required unique.
+  League-start minion build that trades skeletons for a swarm of raging spirits.
+  The spirits are temporary, aggressive and scale with minion damage, so the
+  same budget caster gear that proves the skeleton build proves this one. No
+  required unique.
 
 dad: true
 
@@ -37,141 +36,63 @@ ratings:
   clear: 6
   cost: 8
   leveling: 7
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      A 7.2k-life, 1.8k-ES pool is solid, but the raging spirits are the screen
-      and they expire, which leaves the player exposed between casts. Five
-      reflects a functional pool whose main layer is temporary.
-    evidence:
-      - >-
-        src/generated/builds/summon-raging-spirit-necromancer.json
-        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.2k life,
-        1.8k ES.
-      - >-
-        src/builds-poe1/summon-raging-spirit-necromancer.yaml cons: "Spirits expire"
-        and "Fragile without minions" are weight-3 costs.
-    limitations:
-      - >-
-        Spirit uptime is the defensive layer, so a gap in recasting is a gap in
-        defence.
-      - >-
-        The minion screen is not modelled as damage avoidance.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Ten spirits with high uptime and a strong boss setup are the build's real
-      strength, and the number holds while they are active. Eight, with expiry
-      named as the condition.
-    evidence:
-      - >-
-        src/generated/builds/summon-raging-spirit-necromancer.json
-        gates.endgame-pinnacle.metrics: 164k damage with ten modelled spirits.
-      - >-
-        src/builds-poe1/summon-raging-spirit-necromancer.yaml pros/cons: "Strong boss
-        setup" is credited and "Spirits expire" is the cost.
-    limitations:
-      - >-
-        Spirit expiry and recast cadence against a boss are not measured.
-      - >-
-        No sustained boss observation exists.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Spirits seek enemies on their own, which keeps aiming low, but the seed
-      names slow clear as a weight-2 con. Six reflects the seeking behaviour
-      against that pace cost.
-    evidence:
-      - >-
-        src/builds-poe1/summon-raging-spirit-necromancer.yaml pros/cons: "Spirits seek
-        enemies" is credited and "Slow clear" is authored.
-      - >-
-        src/generated/builds/summon-raging-spirit-necromancer.json
-        gates.maps-red.metrics: 128k damage at red maps.
-    limitations:
-      - >-
-        Spirit travel to the next pack is not measured.
-      - >-
-        No gameplay observation of coverage exists.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required, but the build uses many gem slots and levels. Eight
-      is an estimate; a 9 would need dated prices and a mandatory-versus-luxury
-      split. The rating addresses the advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/summon-raging-spirit-necromancer.json uniques: no
-        core unique is listed.
-      - >-
-        src/builds-poe1/summon-raging-spirit-necromancer.yaml cons: "Many gem slots"
-        is authored.
-    limitations:
-      - >-
-        No dated gear or gem prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Summon Raging Spirit is available at 12 and the route never swaps, with
-      mana strongly positive. Seven reflects one skill and a clean campaign,
-      reduced by the seed's own clunky-early-leveling con.
-    evidence:
-      - >-
-        src/generated/builds/summon-raging-spirit-necromancer.json
-        gates.leveling-*: manaUnreserved is far above cost at every checkpoint.
-      - >-
-        src/builds-poe1/summon-raging-spirit-necromancer.yaml steps and cons: one
-        skill and the clunky early leveling note.
-    limitations:
-      - >-
-        No campaign playtest exists; the estimate is static route evidence.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
     text: >-
       Summon Raging Spirit Necromancer is a league-start minion build that
       measures {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The spirits seek enemies on their
-      own, the caster gear is shared with the skeleton build, and no unique is
-      required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The spirits seek
+      enemies on their own, the caster gear is shared with the skeleton build,
+      and no unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
     signed: { by: maintainer, at: "2026-11-26T00:00:00Z" }
   leveling:
     text: >-
       Level with raging spirits and a minion damage support; they are available
       early and keep moving while you do. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage;
-      the second measures {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the
-      repeated casts.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the repeated
+      casts.
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the spirits between
-      you and the pack, cap elemental resistances, and let the filter hide the
-      rest.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the spirits
+      between you and the pack, cap elemental resistances, and let the filter
+      hide the rest.
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh the swarm before
-      the burst, keep Flesh Offering up, and recast after every phase change.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh
+      the swarm before the burst, keep Flesh Offering up, and recast after every
+      phase change.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 
 minionCount: 10
 
@@ -184,7 +105,7 @@ tree:
     - increased skill effect duration
     - increased fire damage
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -219,6 +140,33 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Summon Raging Spirit; life and a 3-link matter more than
+            minion damage in Act 1.
+          - Keep the weapon current, but do not spend currency on a rare yet.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
       - id: leveling-12-28
         level: 28
         main: Summon Raging Spirit
@@ -256,6 +204,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Summon Raging Spirit and add Minion Damage; the minions
+            start carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Summon Raging Spirit
@@ -263,9 +244,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast when
-          Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth
-          for red maps.
+          Multistrike replaces Minion Speed in the four-link. Generosity,
+          Desecrate and Cast when Damage Taken with Immortal Call come online;
+          the fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -303,6 +284,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Summon Raging Spirit and add Minion Damage; the minions
+            start carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Summon Raging Spirit
@@ -349,6 +362,43 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Summon Raging Spirit and reach 2,000 life; cap elemental
+            resistances first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
   maps:
     sub:
       - id: maps-white
@@ -397,6 +447,40 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
       - id: maps-red
         level: 90
         main: Summon Raging Spirit
@@ -429,6 +513,41 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -463,6 +582,43 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Summon Raging Spirit and awakened minion supports; defence
+            stays the priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
 
 ascendancyOrder:
   - { node: mindless-aggression, lab: 1 }
@@ -486,4 +642,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

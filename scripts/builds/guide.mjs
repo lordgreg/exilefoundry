@@ -28,7 +28,7 @@ export function guideFactsHash(build, facts) {
  * unresolved placeholder, raw digit or missing declared fact is an error: a
  * build with broken prose does not compile.
  */
-export function resolveGuide(build, seedGuide, { previous, flagship = true } = {}) {
+export function resolveGuide(build, seedGuide) {
   const errors = [];
   const guide = {};
   for (const sectionId of GUIDE_SECTIONS) {
@@ -49,21 +49,9 @@ export function resolveGuide(build, seedGuide, { previous, flagship = true } = {
     const signed = section.signed
       ? { by: section.signed.by, at: section.signed.at }
       : null;
-    const previousSection = previous?.[sectionId];
-    // A signed section whose declared facts moved is stale until re-signed.
-    const stale =
-      Boolean(signed) &&
-      Boolean(previousSection?.factsHash) &&
-      previousSection.factsHash !== factsHash;
     guide[sectionId] = {
       text: resolved.text,
-      status: stale
-        ? 'stale'
-        : signed
-          ? 'signed'
-          : sectionId === 'summary' && !flagship
-            ? 'auto-breadth'
-            : 'auto-retry',
+      status: signed ? 'signed' : 'auto-breadth',
       signed,
       facts: section.facts ?? [],
       factsHash,

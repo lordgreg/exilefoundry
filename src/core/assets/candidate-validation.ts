@@ -1,6 +1,6 @@
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
-import schema from './asset-registry.schema.json' with { type: 'json' };
+import schema from '../../schema/asset-registry.schema.json' with { type: 'json' };
 import { compileRegistry, createEmptyRegistry } from './compile';
 import { validateAsset, validateRegistry } from './validate';
 import type { Asset, GameId } from './types';

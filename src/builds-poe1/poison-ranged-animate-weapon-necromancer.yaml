@@ -2,14 +2,12 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: minion
-stepPlan: poison-animate-weapon
 id: poison-ranged-animate-weapon-necromancer
 name: Poison Ranged Animate Weapons
 class: Witch
 ascendancyId: necromancer
 family: minion
 mainSkill: Animate Weapon of Ranged Arms
-flagship: false
 summary: >-
   Animate Weapon of Ranged Arms turns dropped ranged weapons into a poison
   firing line: each animated bow keeps shooting while you move, and the
@@ -36,117 +34,6 @@ ratings:
   clear: 6
   cost: 8
   leveling: 5
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      A 5.9k-life pool with only 276 ES at red maps is thin, and the 10.2k
-      red-map physical max hit reflects it; chaos is 63% at red maps and reaches
-      the cap with the flask set at pinnacle. Six credits the minion screen
-      without claiming a sturdy shell.
-    evidence:
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.maps-red.metrics (audit baseline f5cf7aa): 5.9k life, 276 ES,
-        10.2k max hit, 63% chaos.
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.maps-red.metrics: chaos resistance is 63% at red maps, below the
-        75% cap.
-    limitations:
-      - >-
-        Chaos resistance is under cap at red maps and only reaches the cap with
-        the flask set at pinnacle.
-      - >-
-        The ES pool adds no meaningful buffer against a physical hit.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Ranged poison blades with pierce and Greater Multiple Projectiles are the
-      same eight-blade model as Meta Animate Weapon: that build measures 207,878
-      at pinnacle and is rated 7, while this one measures 108,064. Seven prices
-      the weaker of two comparable models; poison ramp and blade uptime remain
-      unproven.
-    evidence:
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.endgame-pinnacle.metrics: 108,064 on the eight-blade model.
-      - >-
-        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
-        gates.endgame-pinnacle.metrics: 207,878 on the same model, rated 7.
-      - >-
-        src/builds-poe1/poison-ranged-animate-weapon-necromancer.yaml cons: "Poison
-        needs ramp" and "Weapons expire" are authored.
-    limitations:
-      - >-
-        Poison ramp time and blade uptime against a boss are not measured.
-      - >-
-        The damage figure assumes the eight blades are already attacking.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Poison keeps ticking while the player moves, which is genuine uptime, but
-      the seed names slow clear as a con and the weapons must be supplied on the
-      ground. Six reflects the uptime against those two practical costs.
-    evidence:
-      - >-
-        src/builds-poe1/poison-ranged-animate-weapon-necromancer.yaml pros/cons:
-        "Poison keeps ticking" is credited and "Slow clear" is authored.
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.maps-red.metrics: 76k damage at red maps.
-    limitations:
-      - >-
-        Weapon supply and expiry are not measured at pack pace.
-      - >-
-        No gameplay observation of coverage exists.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; gem slots and levels dominate. Eight is an estimate
-      with no dated prices. The rating addresses the advertised pinnacle
-      budget.
-    evidence:
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        uniques: no core unique is listed.
-      - >-
-        src/builds-poe1/poison-ranged-animate-weapon-necromancer.yaml pros: minion
-        scaling rather than gear is the authored cost profile.
-    limitations:
-      - >-
-        No dated gear prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Animate Weapon arrives at 12 with mana positive, but seven early gem
-      tolerances and the weapon-supply dependency make the route awkward. Five
-      reflects a workable campaign with that unusual dependency.
-    evidence:
-      - >-
-        src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.leveling-*: manaUnreserved is positive at every checkpoint.
-      - >-
-        src/builds-poe1/poison-ranged-animate-weapon-necromancer.yaml steps and
-        gem-attribute-exceptions.yaml: seven early tolerances.
-    limitations:
-      - >-
-        Weapon availability during the campaign is decided by drops and is not
-        measured.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: bow
 minionCount: 8
@@ -160,7 +47,7 @@ tree:
     - minions have increased maximum life
     - increased maximum life
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -196,6 +83,33 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Summon Skeletons until ranged weapons start dropping.
+          - Animate every bow you find; Chance to Poison turns the volley into
+            damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Any wand; the animated weapon does the damage.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
       - id: leveling-12-28
         level: 28
         main: Animate Weapon
@@ -234,6 +148,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Minion Speed and start Desecrate plus Flesh Offering.
+          - Take the first two labs when they unlock; Mindless Aggression is the
+            army.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Minion wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the swarm.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Animate Weapon
@@ -241,8 +187,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Vile Toxins replaces Minion Speed in the four-link. Cast when Damage Taken with Immortal
-          Call comes online; the fifth link waits for 68 and the sixth for red maps.
+          Vile Toxins replaces Minion Speed in the four-link. Cast when Damage
+          Taken with Immortal Call comes online; the fifth link waits for 68 and
+          the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -282,6 +229,37 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Minion Speed and start Desecrate plus Flesh Offering.
+          - Take the first two labs when they unlock; Mindless Aggression is the
+            army.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Minion wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the swarm.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Animate Weapon
@@ -330,6 +308,41 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link the animate group and reach 2,000 life.
+          - Add Vile Toxins and Deadly Ailments; the poison does the heavy
+            lifting.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Minion attack speed
+            note: The wand is the minion slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Minion damage first.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -379,6 +392,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Reach 3,000 life and cap resistances in white maps.
+          - Unbound Ailments is the sixth link; keep the swarm refreshed.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Minion attack speed
+            note: Minion wand.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resistances before damage.
+        crafting:
+          - slot: Rings
+            mods:
+              - Elemental resistances
+            note: Bench the resistance the gear is missing.
       - id: maps-red
         level: 90
         main: Animate Weapon of Ranged Arms
@@ -427,6 +473,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance for pinnacle bosses.
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Keep a Desecrate and Flesh Offering on the bar for every pack.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Minion attack speed
+            note: Gem levels beat everything for minions.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Minion damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -436,6 +515,40 @@ steps:
         measure: true
         gems: *id001
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 gems and a +1 minion gems wand for bosses.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Minion attack speed
+            note: The wand carries gem levels.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Minion damage
+            note: The amulet carries gem levels.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Keep minion life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: mindless-aggression, lab: 1 }
@@ -455,36 +568,58 @@ uniques:
 guide:
   summary:
     text: >-
-      Poison Ranged Animate Weapons measure {{gates.maps-red.metrics.dps|dps}} at
-      red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The animated
-      bows poison from range while you position, and the build needs no unique.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      Poison Ranged Animate Weapons measure {{gates.maps-red.metrics.dps|dps}}
+      at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle.
+      The animated bows poison from range while you position, and the build
+      needs no unique.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Level the melee Animate Weapon through the campaign and into white maps.
-      Keep it at the gem level shown in each campaign step until you have
-      the Dexterity for the next upgrade.
-      Animate Weapon of Ranged Arms is transfigured, so it only arrives from the
-      Divine Font or from trade, and the guide recommends the swap only then.
-      The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and
+      Keep it at the gem level shown in each campaign step until you have the
+      Dexterity for the next upgrade. Animate Weapon of Ranged Arms is
+      transfigured, so it only arrives from the Divine Font or from trade, and
+      the guide recommends the swap only then. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Animate the first
       pack's bows, then keep the swarm moving with Flesh Offering.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the bows
-      before the burst, refresh Flesh Offering, and recast Animate Weapon when
-      the oldest ones expire.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the
+      bows before the burst, refresh Flesh Offering, and recast Animate Weapon
+      when the oldest ones expire.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -493,4 +628,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

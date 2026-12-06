@@ -40,7 +40,7 @@ import {
   Poe2SavedBuildsPanel,
 } from './Poe2SavedBuildsPanel.tsx';
 import PresetSummaryCard from '../PresetSummaryCard.tsx';
-import SiteHeader from '../SiteHeader.tsx';
+import FilterPageShell from '../filter/FilterPageShell.tsx';
 import { FilterPageHeader } from '../FilterPageHeader.tsx';
 import type { Poe2ExportAdapter } from './export.ts';
 import Poe2CandidatePreview from '../demo/poe2/Poe2CandidatePreview.tsx';
@@ -54,14 +54,14 @@ export interface Poe2BuilderProps {
   economy?: Poe2EconomySnapshot | null;
   initialState?: Poe2CandidateState;
   presetVersion?: string;
-  /** The local candidate compiler. The builder never writes an unchecked file. */
+  /** The PoE 2 compiler. The builder never writes an unchecked file. */
   compile: Poe2ExportAdapter;
   /** Rules imported from a share code; used in memory without overwriting storage. */
   initialRules?: readonly Record<string, unknown>[];
   /** Deterministic clock for the economy freshness notice in tests. */
   now?: number;
   onStateChange?: (state: Poe2CandidateState) => void;
-  /** Development-only guide/build fixtures; never loaded from production catalogues. */
+  /** Build filter profiles supplied with the PoE 2 catalogue. */
   buildProfiles?: readonly Poe2BuildFilterOption[];
 }
 
@@ -199,7 +199,7 @@ export function Poe2Builder({
     }
     const next = updatePoe2State(state, patch, catalogue, buildProfiles);
     if (!next) {
-      setError('That selection combination is not supported by the PoE 2 beta.');
+      setError('That selection combination is not supported by the PoE 2 builder.');
       return;
     }
     applyState(next);
@@ -252,7 +252,7 @@ export function Poe2Builder({
       const { code, tooLarge } = await encodePoe2CandidateShare(
       {
           label: summary?.title ?? 'PoE 2 filter',
-          presetVersion: presetVersion ?? 'poe2-beta',
+          presetVersion: presetVersion ?? 'poe2',
           state,
           customRules: rules,
         },
@@ -393,14 +393,11 @@ export function Poe2Builder({
   };
 
   return (
-    <div className="min-h-dvh">
-      <SiteHeader active="filter" game="poe2" />
-      <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
+    <FilterPageShell game="poe2">
         <div>
           <FilterPageHeader
             game="poe2"
             version={APP_VERSION}
-            beta
             dirty={dirty}
             onReset={resetChanges}
             description={
@@ -571,16 +568,15 @@ export function Poe2Builder({
           )}
           {copied && (
             <p className="text-[11px] text-zinc-500">
-              The code is on your clipboard. Paste it into another PoE 2 beta
+              The code is on your clipboard. Paste it into another PoE 2
               session to restore the selection and My rules.
             </p>
           )}
         </main>
 
         <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
-          PoE 2 is a local development candidate; production downloads remain disabled.
+          PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.
         </p>
-      </div>
-    </div>
+          </FilterPageShell>
   );
 }

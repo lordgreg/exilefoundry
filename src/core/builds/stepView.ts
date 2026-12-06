@@ -1,5 +1,5 @@
 /**
- * The page's view of a build's steps (PLAN-BUILDS.md §9.3).
+ * The page's view of a build's steps.
  *
  * A seed that declares `steps` is read as authored. A seed that has not migrated
  * is *projected*: its six checkpoints become three roots, so the page can name

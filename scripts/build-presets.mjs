@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PRESETS = resolve(ROOT, 'src/presets');
+const PRESETS = resolve(ROOT, 'src/presets/poe1/filter');
 const OUT = resolve(ROOT, 'src/generated/presets.json');
 
 const readYaml = async (path) =>
@@ -23,33 +23,29 @@ const readJson = async (path) =>
 
 const errors = [];
 
-const familiesDoc = await readYaml('families.yaml');
-const ascendanciesDoc = await readYaml('ascendancies.yaml');
-const leagueIndex = await readYaml('leagues/index.yaml');
+const familiesDoc = await readYaml('group-families.yaml');
+const ascendanciesDoc = await readYaml('group-ascendancies.yaml');
+const buildsDoc = await readYaml('group-builds.yaml');
+const overridesDoc = await readYaml('global-presets.yaml');
 
+const leagueIndex = {
+  current: buildsDoc.current,
+  leagues: buildsDoc.leagues.map(({ id, name, capturedAt }) => ({ id, name, capturedAt })),
+};
 const snapshots = {};
-for (const league of leagueIndex.leagues) {
-  const snapshot = await readYaml(`leagues/${league.id}.yaml`);
-  if (snapshot.league?.id !== league.id) {
-    errors.push(
-      `leagues/${league.id}.yaml: league.id is ${snapshot.league?.id}`,
-    );
-  }
-  if (snapshot.league?.name !== league.name) {
-    errors.push(
-      `leagues/${league.id}.yaml: league.name is ${snapshot.league?.name}`,
-    );
-  }
-  if (snapshot.capturedAt !== league.capturedAt) {
-    errors.push(
-      `leagues/${league.id}.yaml: capturedAt differs from index.yaml`,
-    );
-  }
-  snapshots[league.id] = snapshot;
+for (const league of buildsDoc.leagues) {
+  snapshots[league.id] = {
+    schemaVersion: 1,
+    league: { id: league.id, name: league.name },
+    capturedAt: league.capturedAt,
+    provenance: league.provenance,
+    source: league.source,
+    skills: league.skills,
+  };
 }
 
 if (!snapshots[leagueIndex.current]) {
-  errors.push(`index.yaml: current league "${leagueIndex.current}" has no file`);
+  errors.push(`group-builds.yaml: current league "${leagueIndex.current}" has no entry`);
 }
 
 // Cross-file checks that a JSON Schema cannot express.
@@ -75,7 +71,7 @@ for (const name of await readJson('src/meta/skill-names-extra.json')) {
 for (const ascendancy of ascendanciesDoc.ascendancies ?? []) {
   if (!familyIds.has(ascendancy.defaultFamily)) {
     errors.push(
-      `ascendancies.yaml: ${ascendancy.id} defaultFamily "${ascendancy.defaultFamily}" does not exist`,
+      `group-ascendancies.yaml: ${ascendancy.id} defaultFamily "${ascendancy.defaultFamily}" does not exist`,
     );
   }
 }
@@ -84,28 +80,28 @@ for (const [leagueId, snapshot] of Object.entries(snapshots)) {
   const ids = new Set();
   for (const skill of snapshot.skills ?? []) {
     if (ids.has(skill.id)) {
-      errors.push(`leagues/${leagueId}.yaml: duplicate skill id "${skill.id}"`);
+      errors.push(`group-builds.yaml: duplicate skill id "${skill.id}"`);
     }
     ids.add(skill.id);
     if (!familyIds.has(skill.family)) {
       errors.push(
-        `leagues/${leagueId}.yaml: ${skill.id} has unknown family "${skill.family}"`,
+        `group-builds.yaml: ${skill.id} has unknown family "${skill.family}"`,
       );
     }
     if (!skillCatalog.has(skill.name)) {
       errors.push(
-        `leagues/${leagueId}.yaml: "${skill.name}" is not a released active gem`,
+        `group-builds.yaml: "${skill.name}" is not a released active gem`,
       );
     }
     for (const ascendancyId of skill.topAscendancies ?? []) {
       const className = ascendancyClass.get(ascendancyId);
       if (!className) {
         errors.push(
-          `leagues/${leagueId}.yaml: ${skill.id} lists unknown ascendancy "${ascendancyId}"`,
+          `group-builds.yaml: ${skill.id} lists unknown ascendancy "${ascendancyId}"`,
         );
       } else if (!skill.classes.includes(className)) {
         errors.push(
-          `leagues/${leagueId}.yaml: ${skill.id} lists ${ascendancyId} (${className}) but not that class`,
+          `group-builds.yaml: ${skill.id} lists ${ascendancyId} (${className}) but not that class`,
         );
       }
     }
@@ -116,7 +112,7 @@ for (const [leagueId, snapshot] of Object.entries(snapshots)) {
     ).length;
     if (count < 4) {
       errors.push(
-        `leagues/${leagueId}.yaml: family "${family}" has ${count} skills, need at least 4`,
+        `group-builds.yaml: family "${family}" has ${count} skills, need at least 4`,
       );
     }
   }
@@ -131,24 +127,24 @@ if (errors.length > 0) {
 // overrides are merged here, so the browser reads one compiled file and a bad
 // override fails the build instead of shipping silently.
 const economy = await readJson('src/generated/economy.json');
-const overridesDoc = await readYaml('economy-overrides.yaml');
+
 const overrideErrors = [];
 for (const [category, values] of Object.entries(overridesDoc.tiers ?? {})) {
   const tiers = economy.tiers?.[category];
   if (!tiers) {
-    overrideErrors.push(`economy-overrides.yaml: unknown category "${category}"`);
+    overrideErrors.push(`global-presets.yaml: unknown category "${category}"`);
     continue;
   }
   for (const [name, tier] of Object.entries(values ?? {})) {
     if (!(name in tiers)) {
       overrideErrors.push(
-        `economy-overrides.yaml: "${name}" is not in the ${category} tiers`,
+        `global-presets.yaml: "${name}" is not in the ${category} tiers`,
       );
       continue;
     }
     if (![1, 2, 3].includes(tier)) {
       overrideErrors.push(
-        `economy-overrides.yaml: ${category}/${name} has tier ${tier}, expected 1-3`,
+        `global-presets.yaml: ${category}/${name} has tier ${tier}, expected 1-3`,
       );
       continue;
     }

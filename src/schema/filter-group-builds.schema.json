@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PoE 1 filter build groups",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "current",
+    "leagues"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "current": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "leagues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "capturedAt",
+          "source",
+          "provenance",
+          "skills"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "provenance": {
+            "enum": [
+              "seed",
+              "captured",
+              "mixed"
+            ]
+          },
+          "skills": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "family",
+                "classes",
+                "leveling",
+                "dataProvenance"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "family": {
+                  "enum": [
+                    "caster",
+                    "minion",
+                    "bow",
+                    "melee",
+                    "hybrid"
+                  ]
+                },
+                "classes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "Scion",
+                      "Marauder",
+                      "Ranger",
+                      "Duelist",
+                      "Witch",
+                      "Templar",
+                      "Shadow"
+                    ]
+                  }
+                },
+                "topAscendancies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$"
+                  }
+                },
+                "ascendancyShares": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "seedAscendancyShares": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "playShare": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "seedWeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "playShareCapturedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ascendancySharesCapturedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "dataProvenance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "capturedAt",
+                    "source"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "seed",
+                        "captured"
+                      ]
+                    },
+                    "capturedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "source": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                },
+                "leveling": {
+                  "type": "boolean"
+                },
+                "weapon": {
+                  "$ref": "#/definitions/slot"
+                },
+                "offhand": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/slot"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemClasses"
+      ],
+      "properties": {
+        "itemClasses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "defence": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "armour",
+              "evasion",
+              "energy-shield",
+              "ward"
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

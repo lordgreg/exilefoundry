@@ -2,14 +2,12 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: physical-flicker
-stepPlan: flicker
 id: flicker-strike-slayer
 name: Flicker Strike Slayer
 class: Duelist
 ascendancyId: slayer
 family: melee
 mainSkill: Flicker Strike
-flagship: false
 summary: >-
   Flicker Strike on the Slayer shell. The build spends frenzy charges to
   teleport-strike through a pack, and Blood Rage plus Slayer leech keep the
@@ -35,115 +33,6 @@ ratings:
   clear: 8
   cost: 7
   leveling: 5
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      The pool is 5.9k life with an 11.6k physical max hit and chaos capped only
-      by the flask (60% without it). Teleporting into the pack on every strike
-      is the dominant risk, so five is a functional-but-exposed estimate.
-    evidence:
-      - >-
-        src/generated/builds/flicker-strike-slayer.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 5.9k life, 11.6k max hit, chaos 75% with
-        flasks and 60% without.
-      - >-
-        src/builds-poe1/flicker-strike-slayer.yaml cons: "Teleports into danger" is
-        authored; the 5.9k life pool is the measured context.
-    limitations:
-      - >-
-        Chaos resistance is flask-supplied at pinnacle.
-      - >-
-        The main skill is tolerated rather than legal at level 90 per
-        gem-attribute-exceptions.yaml.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Flicker Strike sustains high damage while frenzy charges hold, but the
-      seed forces three charges in the config and downtime between packs stops
-      the skill. Seven estimates a strong-but-conditional boss engine.
-    evidence:
-      - >-
-        src/generated/builds/flicker-strike-slayer.json config and
-        gates.endgame-pinnacle.metrics: three frenzy charges are an override,
-        not a measured generation loop.
-      - >-
-        src/builds-poe1/flicker-strike-slayer.yaml cons: frenzy downtime stops the
-        skill.
-    limitations:
-      - >-
-        Charge generation against a boss with no adds is the real test and is
-        not measured.
-      - >-
-        The skill is tolerated rather than legal at level 90 per
-        gem-attribute-exceptions.yaml.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Automatic acquisition and traversal are excellent coverage: the character
-      teleports from pack to pack and rarely aims. Eight credits that while
-      naming the loss of control and frenzy downtime that follow; the legacy 9
-      needs gameplay evidence and a comparator it never had.
-    evidence:
-      - >-
-        src/builds-poe1/flicker-strike-slayer.yaml pros/cons: "Fast, hands-off clear"
-        is credited; teleporting into danger is the authored cost.
-      - >-
-        src/generated/builds/flicker-strike-slayer.json gates.maps-red.metrics:
-        422k damage at red maps.
-    limitations:
-      - >-
-        Loss of control means the player cannot choose which pack to engage.
-      - >-
-        Frenzy downtime ends the clear loop until charges return.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required, but the critical-strike and attack gear the build
-      needs is expensive relative to a starter. Seven is an estimate with no
-      dated prices. The rating addresses the advertised red-map and pinnacle
-      budgets.
-    evidence:
-      - >-
-        src/generated/builds/flicker-strike-slayer.json uniques: no core unique
-        is listed.
-      - >-
-        src/builds-poe1/flicker-strike-slayer.yaml cons and step plan: crit and
-        attack gear carry the cost.
-    limitations:
-      - >-
-        No dated gear prices exist, so the expense claim is directional only.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Double Strike into Flicker at 12 is one early transition, and mana stays
-      positive, but early frenzy sustain is the authored route risk. Five
-      reflects a route that can stall when charges do not hold.
-    evidence:
-      - >-
-        src/generated/builds/flicker-strike-slayer.json gates.leveling-*:
-        manaUnreserved is positive at every checkpoint.
-      - >-
-        src/builds-poe1/flicker-strike-slayer.yaml steps and pros/cons: the level-12
-        swap and early frenzy risk.
-    limitations:
-      - >-
-        The early charge economy depends on kills, which single-target campaign
-        bosses withhold.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: melee
 
@@ -151,7 +40,7 @@ gearProfile: melee
 filter:
   slots:
     weapon:
-      itemClasses: ["Two Hand Axe"]
+      itemClasses: [ "Two Hand Axe" ]
     offhand: null
 
 config:
@@ -168,7 +57,7 @@ tree:
     - increased melee damage
     - increased area of effect
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -200,6 +89,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - "Physical damage is the whole build: upgrade the weapon whenever a
+            higher-DPS base drops."
+          - Use Flicker Strike as soon as it is available; do not chase attack
+            speed over raw damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: A rare axe is better than any unique here.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the axe has a free suffix.
       - id: leveling-12-28
         level: 28
         main: Flicker Strike
@@ -233,6 +155,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Flicker Strike; keep Enduring Cry on a movement or
+            left-click bind.
+          - Keep Blood Rage up; frenzy charge downtime stops the build.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
       - id: leveling-28-38
         level: 38
         main: Flicker Strike
@@ -240,8 +195,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Close Combat in the four-link. Cast when Damage Taken with Immortal
-          Call comes online; the fifth link waits for 68 and the sixth for red maps.
+          Multistrike replaces Close Combat in the four-link. Cast when Damage
+          Taken with Immortal Call comes online; the fifth link waits for 68 and
+          the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -276,6 +232,38 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Flicker Strike; keep Enduring Cry on a movement or
+            left-click bind.
+          - Keep Blood Rage up; frenzy charge downtime stops the build.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
       - id: leveling-38-68
         level: 68
         main: Flicker Strike
@@ -316,6 +304,42 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Flicker Strike and reach 2,000 life; cap elemental
+            resistances.
+          - Take the labs when they unlock; the ascendancy is a large defence
+            step.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: Do not replace a good rare with a worse unique.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -358,6 +382,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: The weapon is still the main damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
       - id: maps-red
         level: 90
         main: Flicker Strike
@@ -387,6 +444,39 @@ steps:
                 note: Level 1-5 only.
               - Immortal Call
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Do not stand in the hit; the build is not a tank even with armour.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: Upgrade the weapon before the jewellery.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the red-map gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -418,6 +508,42 @@ steps:
                 note: Level 1-5 only.
               - Immortal Call
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Flicker Strike and awakened supports; keep the defensive
+            flasks.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: The endgame weapon is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Critical strike multiplier
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Critical strike multiplier
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: headsman, lab: 1 }
@@ -429,7 +555,8 @@ bandit: kill-all
 pantheon:
   major: lunaris
   minor: gruthkul
-  note: Gruthkul reduces physical damage taken, which is most of what kills a flicker build.
+  note: Gruthkul reduces physical damage taken, which is most of what kills a
+    flicker build.
 uniques:
   core: []
   optional: []
@@ -439,31 +566,53 @@ guide:
     text: >-
       Flicker Strike Slayer is a fast melee build that measures
       {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Blood Rage and Slayer
-      leech keep the frenzy chain alive, and no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Blood Rage and
+      Slayer leech keep the frenzy chain alive, and no unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Level with Double Strike until Flicker Strike and Blood Rage are
-      available. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}}
-      life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      available. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep Blood Rage
       up, cap the resistances, and let the filter hide the rest.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep a frenzy
-      source for the boss and use the Slayer leech window instead of standing
-      still.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep a
+      frenzy source for the boss and use the Slayer leech window instead of
+      standing still.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -472,4 +621,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

@@ -35,6 +35,7 @@ for (const directory of [
 const readJson = (path) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
 const readYaml = (path) => parse(readFileSync(resolve(ROOT, path), 'utf8'));
 const validators = new Map();
+const poe2GuidePath = /^src\/builds-poe2\/[^/]+\.json$/;
 
 function compile(key, schema, engine = ajv) {
   if (!validators.has(key)) validators.set(key, engine.compile(schema));
@@ -48,58 +49,69 @@ function fail(path, errors) {
   return `${path}: ${detail}`;
 }
 
+/**
+ * One schema directory for the whole repository. The mapping is explicit so a
+ * new authored file cannot silently validate against the wrong contract.
+ */
+function schemaFor(path) {
+  const exact = {
+    'src/presets/poe1/filter/group-families.yaml': 'filter-families',
+    'src/presets/poe1/filter/group-ascendancies.yaml': 'filter-ascendancies',
+    'src/presets/poe1/filter/group-builds.yaml': 'filter-group-builds',
+    'src/presets/poe1/filter/global-presets.yaml': 'filter-global-presets',
+    'src/presets/poe1/ascendancies.yaml': 'build-poe1-ascendancies',
+    'src/presets/poe1/league.yaml': 'build-poe1-league',
+    'src/presets/poe1/pantheon.yaml': 'build-poe1-pantheon',
+    'src/presets/poe1/3_30-viscera.yaml': 'build-poe1-viscera',
+    'src/presets/poe1/quest-rewards.yaml': 'quest-rewards',
+    'src/presets/poe2/quest-rewards.yaml': 'quest-rewards',
+    'src/presets/poe1/gear/affixes.yaml': 'gear-affixes',
+    'src/presets/poe1/gear/budgets.yaml': 'gear-budgets',
+    'src/presets/poe1/gear/eldritch.yaml': 'gear-eldritch',
+    'src/presets/poe1/gear/profiles.yaml': 'gear-profiles',
+    'src/presets/poe2/ascendancies.yaml': 'build-poe2-ascendancies',
+    'src/presets/poe2/league.yaml': 'build-poe2-league',
+  };
+  if (exact[path]) return `src/schema/${exact[path]}.schema.json`;
+  if (/^src\/builds-poe1\/[^/]+\.yaml$/.test(path) || poe2GuidePath.test(path)) {
+    return 'src/schema/guide.schema.json';
+  }
+  return undefined;
+}
+
 const failures = [];
 const checked = [];
 let poe2PresetsValidated = false;
 
 for (const file of files.sort()) {
   const path = relative(ROOT, file).replaceAll('\\', '/');
-  const name = path.slice(path.lastIndexOf('/') + 1);
 
-  if (path.startsWith('src/presets/poe2/') && path.endsWith('.yaml')) {
+  if (path.startsWith('src/presets/poe2/filter/') && path.endsWith('.yaml')) {
     if (poe2PresetsValidated) continue;
     poe2PresetsValidated = true;
-    const families = readYaml('src/presets/poe2/families.yaml');
-    const ascendancies = readYaml('src/presets/poe2/ascendancies.yaml');
-    const presets = readYaml('src/presets/poe2/presets.yaml');
+    const families = readYaml('src/presets/poe2/filter/group-families.yaml');
+    const ascendancies = readYaml('src/presets/poe2/filter/group-ascendancies.yaml');
+    const builds = readYaml('src/presets/poe2/filter/group-builds.yaml');
+    const globals = readYaml('src/presets/poe2/filter/global-presets.yaml');
     const data = {
-      ...presets,
-      schemaVersion: presets.schemaVersion ?? families.schemaVersion,
-      game: presets.game ?? families.game,
+      ...globals,
+      schemaVersion: globals.schemaVersion ?? families.schemaVersion,
+      game: globals.game ?? families.game,
+      meta: builds.meta,
       families: families.families,
       ascendancies: ascendancies.ascendancies,
     };
     const validate = compile(
-      'src/presets/poe2/schema.json',
-      readJson('src/presets/poe2/schema.json'),
+      'src/schema/filter-poe2.schema.json',
+      readJson('src/schema/filter-poe2.schema.json'),
     );
-    checked.push('src/presets/poe2/{families,ascendancies,presets}.yaml');
-    if (!validate(data)) failures.push(fail('src/presets/poe2/*.yaml', validate.errors));
+    checked.push('src/presets/poe2/filter/{group-*,global-presets}.yaml');
+    if (!validate(data)) failures.push(fail('src/presets/poe2/filter/*.yaml', validate.errors));
     continue;
   }
 
-  let schemaPath;
-  if (path === 'src/presets/families.yaml') {
-    schemaPath = 'src/presets/schema/families.schema.json';
-  } else if (path === 'src/presets/ascendancies.yaml') {
-    schemaPath = 'src/presets/schema/ascendancies.schema.json';
-  } else if (path === 'src/presets/leagues/index.yaml') {
-    schemaPath = 'src/presets/schema/leagues-index.schema.json';
-  } else if (path.startsWith('src/presets/leagues/') && path.endsWith('.yaml')) {
-    schemaPath = 'src/presets/schema/league.schema.json';
-  } else if (path === 'src/presets/economy-overrides.yaml') {
-    schemaPath = 'src/presets/schema/economy-overrides.schema.json';
-  } else if (/^src\/builds-poe1\/[^/]+\.yaml$/.test(path)) {
-    schemaPath = 'src/presets/schema/build.schema.json';
-  } else if (path.startsWith('src/builds-poe1/config/') && path.endsWith('.yaml')) {
-    schemaPath = `src/builds-poe1/config/schema/${name.replace(/\.yaml$/, '.schema.json')}`;
-  } else if (path.startsWith('src/builds-poe1/gear/') && path.endsWith('.yaml')) {
-    schemaPath = `src/builds-poe1/gear/schema/${name.replace(/\.yaml$/, '.schema.json')}`;
-  } else if (path.startsWith('src/builds-poe2/config/') && path.endsWith('.yaml')) {
-    schemaPath = `src/builds-poe2/config/schema/${name.replace(/\.yaml$/, '.schema.json')}`;
-  } else {
-    continue;
-  }
+  const schemaPath = schemaFor(path);
+  if (!schemaPath) continue;
 
   let data;
   if (path.endsWith('.json')) {
@@ -110,6 +122,9 @@ for (const file of files.sort()) {
   const validate = compile(schemaPath, readJson(schemaPath));
   checked.push(path);
   if (!validate(data)) failures.push(fail(path, validate.errors));
+  else if (poe2GuidePath.test(path) && data.game !== 'poe2') {
+    failures.push(`${path}: game must be poe2`);
+  }
 }
 
 if (failures.length > 0) {

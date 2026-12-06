@@ -5,49 +5,30 @@ import { mechanicsOf } from './seedHash.ts';
 function seed(ratings: Record<string, unknown> = { tankiness: 7, singleTarget: 8, clear: 6, cost: 8 }) {
   return {
     schemaVersion: 1,
+    game: 'poe1',
     id: 'sample-build',
     name: 'Sample Build',
     ratings,
     guide: { summary: { text: 'prose' } },
     season: 'covens',
     changelog: [{ season: 'covens', date: '2026-11-01', notes: ['first'] }],
-    stepPlan: 'caster',
     leveling: { swaps: [{ gem: 'Frostblink', fromLevel: 4 }], brackets: [{ until: 100, skills: ['Arc'] }] },
     gearProfile: 'caster',
   };
 }
 
 describe('mechanics hash input', () => {
-  it('leaves every editorial field, including ratings and their evidence, out', () => {
-    const mechanics = mechanicsOf({
-      ...seed(),
-      ratingEvidence: { clear: { status: 'REVIEWED' } },
-    });
-    for (const key of [
-      'guide',
-      'season',
-      'changelog',
-      'stepPlan',
-      'ratings',
-      'ratingEvidence',
-    ]) {
+  it('leaves every editorial field out', () => {
+    const mechanics = mechanicsOf(seed());
+    for (const key of ['guide', 'season', 'changelog', 'ratings']) {
       expect(mechanics, key).not.toHaveProperty(key);
     }
     expect(mechanics.leveling).not.toHaveProperty('swaps');
   });
 
-  it('does not move when only a rating or its evidence changes', () => {
+  it('does not move when only a rating changes', () => {
     const before = mechanicsOf(seed());
-    const after = mechanicsOf({
-      ...seed({ tankiness: 9, singleTarget: 9, clear: 9, cost: 9, leveling: 8 }),
-      ratingEvidence: {
-        clear: {
-          status: 'REVIEWED',
-          rationale: 'a new review',
-          facts: ['gates.maps-red.metrics.ehp'],
-        },
-      },
-    });
+    const after = mechanicsOf(seed({ tankiness: 9, singleTarget: 9, clear: 9, cost: 9, leveling: 8 }));
     expect(JSON.stringify(after)).toBe(JSON.stringify(before));
   });
 

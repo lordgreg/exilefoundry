@@ -17,7 +17,7 @@ import {
   type BuildChip,
 } from '../core/builds/types.ts';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { chipsFor, FAST_CLEAR_MIN, TANKY_MIN } from '../../scripts/builds/index.mjs';
+import { chipsFor, TANKY_MIN } from '../../scripts/builds/index.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
 import { getPobLink } from './pob-links.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
@@ -25,6 +25,7 @@ import { resolveSelection } from './resolve.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
+const presetsDir = resolve(root, 'src/presets/poe1');
 
 const PHASES = ['leveling', 'endgame'] as const;
 
@@ -160,7 +161,7 @@ describe('compiled build seeds', () => {
 
   it('keeps every Viscera profile complete and slot-correct', () => {
     const viscera = parse(
-      readFileSync(resolve(seedsDir, 'config/viscera.yaml'), 'utf8'),
+      readFileSync(resolve(presetsDir, '3_30-viscera.yaml'), 'utf8'),
     ) as {
       items: { name: string; slot: string; tiers: Record<string, string> }[];
       profiles: Record<string, Record<string, Record<string, { item: string; tier: string }>>>;
@@ -207,30 +208,18 @@ describe('compiled build seeds', () => {
   });
 
   it('gives every guide goals, gear targets and crafting at every step', () => {
-    const checkpoints = [
-      'until-12',
-      'until-28',
-      'until-68',
-      'maps-early',
-      'maps-red',
-      'pinnacle',
-    ];
     for (const entry of BUILDS) {
       const full = JSON.parse(
         readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
       ) as {
-        steps?: { sub: { id: string }[] }[];
+        steps: { sub: { id: string }[] }[];
         stepPlans?: Record<string, {
           goals: string[];
           lookFor: { slot: string; mods: string[]; note?: string }[];
           crafting?: { slot: string; mods: string[]; note?: string }[];
         }>;
       };
-      // A migrated seed gets one plan per sub-step; one that has not keeps the
-      // six checkpoint keys the committed JSON has always had.
-      const expected = full.steps
-        ? full.steps.flatMap((root) => root.sub.map((step) => step.id))
-        : checkpoints;
+      const expected = full.steps.flatMap((root) => root.sub.map((step) => step.id));
       expect(full.stepPlans, `${entry.id} stepPlans`).toBeDefined();
       expect(Object.keys(full.stepPlans ?? {}).sort(), `${entry.id} steps`).toEqual(
         [...expected].sort(),
@@ -246,37 +235,6 @@ describe('compiled build seeds', () => {
           for (const mod of item.mods) {
             expect(mod.trim().length, `${entry.id} ${checkpoint} mod`).toBeGreaterThan(0);
           }
-        }
-      }
-    }
-  });
-
-  it('keeps every step-plan profile complete', () => {
-    const config = parse(
-      readFileSync(resolve(seedsDir, 'config/step-plans.yaml'), 'utf8'),
-    ) as {
-      profiles: Record<string, Record<string, {
-        goals: string[];
-        lookFor: { slot: string; mods: string[] }[];
-        crafting?: { slot: string; mods: string[] }[];
-      }>>;
-    };
-    for (const [profile, plan] of Object.entries(config.profiles)) {
-      for (const checkpoint of [
-        'until-12',
-        'until-28',
-        'until-68',
-        'maps-early',
-        'maps-red',
-        'pinnacle',
-      ]) {
-        const step = plan[checkpoint];
-        expect(step, `${profile} ${checkpoint}`).toBeDefined();
-        expect(step.goals.length, `${profile} ${checkpoint} goals`).toBeGreaterThan(0);
-        expect(step.lookFor.length, `${profile} ${checkpoint} lookFor`).toBeGreaterThan(0);
-        for (const item of [...(step.lookFor ?? []), ...(step.crafting ?? [])]) {
-          expect(item.slot, `${profile} ${checkpoint} slot`).toBeTruthy();
-          expect(item.mods.length, `${profile} ${checkpoint} mods`).toBeGreaterThan(0);
         }
       }
     }
@@ -901,12 +859,9 @@ describe('labs and ascendancy points', () => {
         id: string;
         ascendancyOrder: { node: string; lab: number }[];
         measurements?: Record<string, { level: number }>;
+        steps?: { sub: { id: string; labs?: number }[] }[];
       },
   );
-  const checkpointConfig = parse(
-    readFileSync(resolve(root, 'src/builds-poe1/config/checkpoints.yaml'), 'utf8'),
-  ) as { checkpoints: Record<string, { labs: number }> };
-
   it('gives every ascendancy node one lab and never assumes points early', () => {
     for (const build of compiled) {
       const nodes = build.ascendancyOrder.map((point) => point.node);
@@ -915,8 +870,11 @@ describe('labs and ascendancy points', () => {
         expect(point.lab, `${build.id}/${point.node}`).toBeGreaterThanOrEqual(1);
         expect(point.lab, `${build.id}/${point.node}`).toBeLessThanOrEqual(4);
       }
+      const stepLabs = new Map(
+        (build.steps ?? []).flatMap((root) => root.sub).map((step) => [step.id, step.labs ?? 0]),
+      );
       for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
-        const labs = checkpointConfig.checkpoints[checkpoint]?.labs ?? 0;
+        const labs = stepLabs.get(checkpoint) ?? 0;
         const assumed = build.ascendancyOrder.filter((point) => point.lab <= labs).length;
         expect(assumed, `${build.id}/${checkpoint} at level ${gate.level}`).toBeLessThanOrEqual(
           labs * 2,
@@ -1019,11 +977,17 @@ describe('guide prose', () => {
 });
 
 describe('build ratings and medal', () => {
-  it('carries four 1–10 ratings, an optional campaign score and a derived medal', () => {
+  it('requires the tankiness and cost axes and derives the medal from them', () => {
     for (const entry of BUILDS) {
       expect(entry.ratings, entry.id).toBeDefined();
-      for (const axis of ['tankiness', 'singleTarget', 'clear', 'cost'] as const) {
+      for (const axis of ['tankiness', 'cost'] as const) {
         const value = entry.ratings![axis];
+        expect(value, `${entry.id}/${axis}`).toBeGreaterThanOrEqual(1);
+        expect(value, `${entry.id}/${axis}`).toBeLessThanOrEqual(10);
+      }
+      for (const axis of ['singleTarget', 'clear'] as const) {
+        const value = entry.ratings![axis];
+        if (value === undefined) continue;
         expect(value, `${entry.id}/${axis}`).toBeGreaterThanOrEqual(1);
         expect(value, `${entry.id}/${axis}`).toBeLessThanOrEqual(10);
       }
@@ -1032,7 +996,6 @@ describe('build ratings and medal', () => {
         expect(campaign, `${entry.id}/leveling`).toBeGreaterThanOrEqual(1);
         expect(campaign, `${entry.id}/leveling`).toBeLessThanOrEqual(10);
       }
-      // Campaign leveling is never a medal input (docs/RATINGS.md §7).
       expect(entry.medal, entry.id).toBe(medalFor(entry.ratings!));
     }
   });
@@ -1053,17 +1016,6 @@ describe('catalogue chips', () => {
       expect(new Set(labels).size, entry.id).toBe(labels.length);
 
       expect(labels.includes('Hardcore'), `${entry.id} has no threshold-derived claim`).toBe(false);
-      // A legacy high single-target number is carried, not proven: only a
-      // signed REVIEWED/VERIFIED record may advertise a Boss killer.
-      const opinion = entry.ratingSummary?.singleTarget;
-      const bossKiller = Boolean(
-        opinion &&
-          opinion.signOff === 'signed' &&
-          !opinion.provisional &&
-          (opinion.status === 'REVIEWED' || opinion.status === 'VERIFIED') &&
-          (entry.ratings?.singleTarget ?? 0) >= 9,
-      );
-      expect(labels.includes('Boss killer'), `${entry.id} Boss killer`).toBe(bossKiller);
       expect(labels.includes('Totems'), `${entry.id} Totems`).toBe(
         /\btotems?\b/i.test(`${entry.name} ${entry.mainSkill}`),
       );
@@ -1075,7 +1027,7 @@ describe('catalogue note chips', () => {
   interface NoteChipSource {
     family: string;
     mainSkill?: string;
-    ratings?: { clear?: number; tankiness?: number };
+    ratings?: { tankiness?: number };
   }
 
   /** The note-kind labels a build would earn, ignoring SSF/playstyle/defence. */
@@ -1085,34 +1037,16 @@ describe('catalogue note chips', () => {
       .map((chip) => chip.label);
   }
 
-  const bow = (clear: number) => ({
-    family: 'bow',
-    mainSkill: 'Ice Shot',
-    ratings: { clear, tankiness: 4 },
-  });
+  const bow = { family: 'bow', mainSkill: 'Ice Shot', ratings: { tankiness: 4 } };
   const melee = (tankiness: number) => ({
     family: 'melee',
     mainSkill: 'Boneshatter',
-    ratings: { clear: 6, tankiness },
+    ratings: { tankiness },
   });
-  const flicker = (clear: number) => ({
-    family: 'melee',
-    mainSkill: 'Flicker Strike',
-    ratings: { clear, tankiness: 5 },
-  });
+  const flicker = { family: 'melee', mainSkill: 'Flicker Strike', ratings: { tankiness: 5 } };
 
-  it('awards Fast clear to a bow build only at the published clear threshold', () => {
-    expect(FAST_CLEAR_MIN).toBe(9);
-    expect(noteLabels(bow(9))).toContain('Fast clear');
-    expect(noteLabels(bow(10))).toContain('Fast clear');
-    // Ice Shot and Lightning Arrow publish 8: a good mapper, not a Fast clear build.
-    expect(noteLabels(bow(8))).not.toContain('Fast clear');
-  });
-
-  it('keeps the bow wording for an earned Fast clear', () => {
-    const chip = (chipsFor(bow(9)) as BuildChip[]).find(
-      (entry) => entry.label === 'Fast clear',
-    );
+  it('gives a bow build the Fast clear mechanic wording', () => {
+    const chip = (chipsFor(bow) as BuildChip[]).find((entry) => entry.label === 'Fast clear');
     expect(chip?.kind).toBe('note');
     expect(chip?.title).toBe('A single arrow clears packs at range.');
   });
@@ -1134,11 +1068,9 @@ describe('catalogue note chips', () => {
     expect(chip?.title).toBe('Armour, life and ascendancy defences carry the tank.');
   });
 
-  it('gates Flicker Strike Fast clear on the same clear threshold', () => {
-    expect(noteLabels(flicker(9))).toContain('Fast clear');
-    expect(noteLabels(flicker(8))).not.toContain('Fast clear');
-    // Flicker keeps its mechanic wording; an unearned clear claim is no Tanky claim.
-    expect(noteLabels(flicker(8))).not.toContain('Tanky');
+  it('gives Flicker Strike its mechanic wording', () => {
+    expect(noteLabels(flicker)).toContain('Fast clear');
+    expect(noteLabels(flicker)).not.toContain('Tanky');
   });
 
   it('never grants an unearned note chip on the published builds', () => {
@@ -1146,7 +1078,6 @@ describe('catalogue note chips', () => {
       const full = JSON.parse(
         readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
       ) as NoteChipSource & { id: string };
-      const clear = full.ratings?.clear ?? 0;
       const tankiness = full.ratings?.tankiness ?? 0;
       const fastClearCandidate =
         full.family === 'bow' ||
@@ -1154,9 +1085,7 @@ describe('catalogue note chips', () => {
       const tankCandidate =
         full.family === 'melee' && full.mainSkill !== 'Flicker Strike';
       const labels = noteLabels(full);
-      expect(labels.includes('Fast clear'), `${entry.id} Fast clear`).toBe(
-        fastClearCandidate && clear >= FAST_CLEAR_MIN,
-      );
+      expect(labels.includes('Fast clear'), `${entry.id} Fast clear`).toBe(fastClearCandidate);
       expect(labels.includes('Tanky'), `${entry.id} Tanky`).toBe(
         tankCandidate && tankiness >= TANKY_MIN,
       );
@@ -1167,10 +1096,10 @@ describe('catalogue note chips', () => {
 describe('gear jewel affixes', () => {
   it('uses only jewel-scoped affixes on jewels', () => {
     const affixes = parse(
-      readFileSync(resolve(seedsDir, 'gear/affixes.yaml'), 'utf8'),
+      readFileSync(resolve(presetsDir, 'gear/affixes.yaml'), 'utf8'),
     ) as Record<string, { mod: string }>;
     const profiles = parse(
-      readFileSync(resolve(seedsDir, 'gear/profiles.yaml'), 'utf8'),
+      readFileSync(resolve(presetsDir, 'gear/profiles.yaml'), 'utf8'),
     ) as {
       profiles: Record<
         string,
@@ -1595,16 +1524,17 @@ describe('leveling availability', () => {
       act: 1,
       quest: 'Enemy at the Gate',
     });
-    // Ruthless is not a Marauder reward: the vendor sells it after the Tidal
-    // Island quest, which is the earliest point the character can buy it.
+    // The wiki records the Marauder's Ruthless vendor row against the first
+    // town unlock.
     expect(build?.gemInfo?.Ruthless?.source).toEqual({
       kind: 'vendor',
       act: 1,
-      quest: 'Mercy Mission',
+      quest: 'Enemy at the Gate',
     });
-    // RePoE has no quest for Boneshatter at all; the reviewed supplement does.
+    // The wiki records Boneshatter as Clarissa's vendor stock after the quest,
+    // not as the Marauder's free reward.
     expect(build?.gemInfo?.Boneshatter?.source).toEqual({
-      kind: 'reward',
+      kind: 'vendor',
       act: 3,
       quest: 'Sever the Right Hand',
     });

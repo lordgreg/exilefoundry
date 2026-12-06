@@ -2,14 +2,12 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: fire-dot
-stepPlan: penance-brand
 id: penance-brand-elementalist
 name: Penance Brand Ignite Elementalist
 class: Witch
 ascendancyId: elementalist
 family: caster
 mainSkill: Penance Brand
-flagship: false
 summary: >-
   Penance Brand attaches to a pack, charges up and then detonates for a large
   ignite. The Elementalist Shaper of Flames node makes every hit able to ignite,
@@ -36,108 +34,6 @@ ratings:
   clear: 7
   cost: 7
   leveling: 7
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The pool is 8.1k life plus 1.9k ES with capped chaos, but the physical
-      maximum hit is only 10.9k and the only mitigation evidenced is a refreshing
-      aegis: there is no armour, block or suppression layer. Five reflects a
-      large pool with thin burst mitigation.
-    evidence:
-      - >-
-        src/generated/builds/penance-brand-elementalist.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 8.1k life, 1.9k ES, 10.9k max hit.
-      - >-
-        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
-        chaos floor still passes with flasks off.
-    limitations:
-      - >-
-        A refreshing aegis is not a one-shot layer; physical bursts above the
-        maximum hit are the risk.
-      - >-
-        No armour, block or suppression is available to soften a big hit.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Penance Brand needs charge time and the ignite needs time to stack, so the
-      boss damage is a ramp rather than a burst. Six estimates that ramp; the
-      legacy 8 needed a ramp argument it never made.
-    evidence:
-      - >-
-        src/generated/builds/penance-brand-elementalist.json gates.endgame-pinnacle.metrics:
-        59k damage on the ignite link.
-      - >-
-        src/builds-poe1/penance-brand-elementalist.yaml cons: "Brand must charge" and
-        "Ignite needs time" are authored.
-    limitations:
-      - >-
-        Ignite ramp against a phased boss is not measured.
-      - >-
-        The legacy 8's ramp argument was never recorded, so the estimate starts
-        from mechanics rather than inheriting the number.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Ignite proliferation clears packs while the player moves, which is real
-      coverage, but brand charge time and stragglers cap the pace. Seven credits
-      the proliferation and names the two delays.
-    evidence:
-      - >-
-        src/builds-poe1/penance-brand-elementalist.yaml pros/cons: "Ignite clears
-        packs" is credited and brand management is the cost.
-      - >-
-        src/generated/builds/penance-brand-elementalist.json gates.maps-red.metrics:
-        44k damage at red maps.
-    limitations:
-      - >-
-        Ignite spread to isolated stragglers is not observed.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; the six-link and gem levels are the bill. Seven
-      reflects a moderate cost with no dated prices. The rating addresses the
-      advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/penance-brand-elementalist.json uniques: no core
-        unique is listed.
-      - >-
-        src/builds-poe1/penance-brand-elementalist.yaml step plan: six-link and gem
-        levels are the purchases.
-    limitations:
-      - >-
-        No dated gear prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Rolling Magma carries the route until Penance Brand at 68, mana is smooth
-      and the route has one early tolerance and one defined transition. Seven
-      reflects a clean, simple campaign with a long wait for the advertised
-      skill.
-    evidence:
-      - >-
-        src/generated/builds/penance-brand-elementalist.json gates.leveling-*:
-        positive mana at every checkpoint.
-      - >-
-        src/builds-poe1/penance-brand-elementalist.yaml steps and
-        gem-attribute-exceptions.yaml: one early tolerance and the level-68
-        swap.
-    limitations:
-      - >-
-        No campaign playtest exists; the estimate is static route evidence.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: fire-dot
 
@@ -150,7 +46,7 @@ tree:
     - increased cast speed
     - increased elemental damage
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -181,6 +77,32 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Rolling Magma and Flame Wall; life and a 3-link first.
+          - Do not buy brand gear before Penance Brand is available.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Fire damage
+              - Spell damage
+            note: Any fire sceptre.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
       - id: leveling-12-28
         level: 28
         main: Rolling Magma
@@ -208,6 +130,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Switch to Penance Brand with Deadly Ailments and Unbound Ailments.
+          - Take the first two labs when they unlock; Shaper of Flames ignites
+            everything.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Fire damage
+              - Cast speed
+            note: A rare fire sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the ignite does the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the brand.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Fire damage
+            note: Bench fire damage on a free prefix.
       - id: leveling-28-38
         level: 38
         main: Rolling Magma
@@ -236,18 +190,57 @@ steps:
               - Clarity
         flasks:
           - { slot: life, name: "Giant Life Flask", note: "Drops from level 24." }
-          - { slot: mana, name: "Greater Mana Flask", note: "Drops from level 12; brands are mana-hungry." }
-          - { slot: utility, name: "Quicksilver Flask", note: "Movement while the brand does the work." }
+          - {
+              slot: mana,
+              name: "Greater Mana Flask",
+              note: "Drops from level 12; brands are mana-hungry."
+            }
+          - {
+              slot: utility,
+              name: "Quicksilver Flask",
+              note: "Movement while the brand does the work."
+            }
           - { slot: utility, name: "Granite Flask", note: "Armour." }
           - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Switch to Penance Brand with Deadly Ailments and Unbound Ailments.
+          - Take the first two labs when they unlock; Shaper of Flames ignites
+            everything.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Fire damage
+              - Cast speed
+            note: A rare fire sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the ignite does the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the brand.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Fire damage
+            note: Bench fire damage on a free prefix.
       - id: leveling-38-68
         level: 68
         main: Penance Brand
         trigger: { from: 38, skill: Penance Brand }
         watch: >-
           Penance Brand from 39, once Deadly Ailments, Unbound Ailments and
-          Controlled Destruction are in the link. The fifth link waits for 68 and
-          the sixth for red maps.
+          Controlled Destruction are in the link. The fifth link waits for 68
+          and the sixth for red maps.
         measure: true
         gems:
           - slot: Body Armour
@@ -281,6 +274,41 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link the brand and reach 2,000 life; cap elemental resistances
+            first.
+          - Add Burning Damage and keep Flame Wall for the added fire damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Fire damage
+              - Damage over time multiplier
+              - Cast speed
+            note: The sceptre is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Life
+              - Fire damage
+            note: Life before damage.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -320,6 +348,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Reach 3,000 life and cap resistances in white maps.
+          - Add Determination and a mana flask until the cost is comfortable.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Fire damage
+              - Damage over time multiplier
+              - Cast speed
+            note: DoT sceptre.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resistances before damage.
+        crafting:
+          - slot: Rings
+            mods:
+              - Elemental resistances
+            note: Bench the resistance the gear is missing.
       - id: maps-red
         level: 90
         main: Penance Brand
@@ -343,6 +404,40 @@ steps:
               - Determination
               - Clarity
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Ignite Proliferation is the clear link; Swiftbrand speeds the
+            detonation.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Fire Skill Gems
+              - Fire damage
+              - Damage over time multiplier
+            note: +1 fire gems is the red-map goal.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link.
+          - slot: Jewels
+            mods:
+              - Fire damage
+              - Life
+            note: Damage over time first.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Damage over time multiplier
+            note: Bench DoT multiplier.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -368,6 +463,40 @@ steps:
               - Determination
               - Clarity
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 gems and keep a +1 fire gems sceptre for bosses.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Fire Skill Gems
+              - Fire damage
+              - Damage over time multiplier
+            note: Gem levels and DoT multi together.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Fire Skill Gems
+              - Damage over time multiplier
+              - Life
+            note: The amulet carries gem levels.
+          - slot: Jewels
+            mods:
+              - Fire damage
+              - Life
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: shaper-of-flames, lab: 1 }
@@ -388,31 +517,48 @@ guide:
   summary:
     text: >-
       Penance Brand Ignite measures {{gates.maps-red.metrics.dps|dps}} at red
-      maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. One detonation
-      ignites the pack, and Shaper of Flames makes every hit able to start it;
-      no unique is required.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. One
+      detonation ignites the pack, and Shaper of Flames makes every hit able to
+      start it; no unique is required.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Level with Rolling Magma and Flame Wall, then switch to Penance Brand as
       soon as it unlocks. The second checkpoint measures
       {{gates.leveling-12-28.metrics.life|int}} life and
       {{gates.leveling-12-28.metrics.dps|dps}} damage.
-    facts: [gates.leveling-12-28.metrics.life, gates.leveling-12-28.metrics.dps]
+    facts: [ gates.leveling-12-28.metrics.life, gates.leveling-12-28.metrics.dps ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Place the brand on
       the pack, let the detonation ignite it, and move to the next group.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Pre-place the brand
-      before the boss is targetable, then refresh it after every immunity phase.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Pre-place
+      the brand before the boss is targetable, then refresh it after every
+      immunity phase.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -421,4 +567,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step stays on Rolling Magma and adds Controlled Destruction; Penance Brand takes over at 39, once its supports are in the link."
+      - "A 28-38 step stays on Rolling Magma and adds Controlled Destruction;
+        Penance Brand takes over at 39, once its supports are in the link."
+game: poe1

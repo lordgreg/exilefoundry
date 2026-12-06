@@ -2,14 +2,12 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: physical-melee
-stepPlan: smite
 id: smite-divine-judgement-inquisitor
 name: Smite of Divine Judgement Inquisitor
 class: Templar
 ascendancyId: inquisitor
 family: melee
 mainSkill: Smite of Divine Judgement
-flagship: false
 summary: >-
   Smite of Divine Judgement is a lightning melee strike that calls a second bolt
   down on nearby enemies, so one swing hits the pack and the rare behind it. The
@@ -36,118 +34,6 @@ ratings:
   clear: 6
   cost: 7
   leveling: 5
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      A 5.3k-life, 25.9k-EHP, 10.0k-max-hit pool with no strong mitigation layer
-      is thin for pinnacle content. Five reflects a functional shell that cannot
-      absorb a bad burst; the score does not depend on campaign mana.
-    evidence:
-      - >-
-        src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.3k life,
-        25.9k EHP, 10.0k max hit.
-      - >-
-        src/builds-poe1/smite-divine-judgement-inquisitor.yaml summary and pros:
-        shield and consecration are the defensive tools.
-    limitations:
-      - >-
-        The physical maximum hit is the weak point at pinnacle.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The measured 36,456 is the first Smite hit only; the judgement payload that
-      makes the package special is not modelled. Six places the measured hit
-      above the Golem and Spectre boss numbers (14,145 and 12,969, also rated 6)
-      but below the sustained damage of the 8-rated packages; the unmodelled
-      payload is upside, not evidence.
-    evidence:
-      - >-
-        src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.endgame-pinnacle.metrics: 36,456 measured without the judgement
-        payload.
-      - >-
-        src/generated/builds/summon-golem-elementalist.json and
-        src/generated/builds/spectre-necromancer.json
-        gates.endgame-pinnacle.metrics: 14,145 and 12,969, both rated 6.
-      - >-
-        src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: "Needs crit
-        package" is a weight-3 authored cost.
-    limitations:
-      - >-
-        The judgement payload is not modelled, so the true boss damage could be
-        higher or lower than the estimate.
-      - >-
-        No sustained-uptime measurement exists.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The strike hits the target and nearby enemies only, and melee range is the
-      dominant limit. Six credits the splash of nearby hits without claiming
-      pack-wide coverage.
-    evidence:
-      - >-
-        src/builds-poe1/smite-divine-judgement-inquisitor.yaml pros/cons: "Hits target
-        and nearby" is credited and "Melee range" is a weight-3 con.
-      - >-
-        src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.maps-red.metrics: 22,026 damage at red maps.
-    limitations:
-      - >-
-        The nearby-hit radius is small against spread packs.
-      - >-
-        No gameplay observation of coverage exists.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; the critical-strike gear and the six-link are the
-      bill. Seven reflects a moderate cost with no dated prices. The rating
-      addresses the advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/smite-divine-judgement-inquisitor.json uniques: no
-        core unique is listed.
-      - >-
-        src/builds-poe1/smite-divine-judgement-inquisitor.yaml cons: crit gear and the
-        six-link want are authored.
-    limitations:
-      - >-
-        No dated gear prices exist in the repository.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: medium
-    rationale: >-
-      Static Strike carries the route to 80 before Smite, which is a long wait
-      for the advertised skill. The integrated mana/attribute correction leaves
-      positive manaUnreserved at both leveling checkpoints, so sustain is no
-      longer a measured defect; five reflects the length of the wait and the
-      missing campaign playtest.
-    evidence:
-      - >-
-        src/builds-poe1/smite-divine-judgement-inquisitor.yaml steps: Static Strike
-        remains the leveling skill until the late Smite swap.
-      - >-
-        src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 57 and
-        116 after the legal attribute correction.
-    limitations:
-      - >-
-        The positive pool removes the old sustain finding; the late Smite swap
-        is still the route's practical cost.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: melee-lightning
 
@@ -160,7 +46,7 @@ tree:
     - increased elemental damage with attack skills
     - increased critical strike multiplier
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -192,6 +78,32 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Smite of Divine Judgement; life and a 3-link first.
+          - Keep a mana flask until leech and reduced cost are online.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage
+              - Attack speed
+            note: Any fast one-hand sword.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
       - id: leveling-12-28
         level: 28
         main: Static Strike
@@ -226,6 +138,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Elemental Damage with Attacks and Ancestral Call.
+          - Take the first two labs when they unlock; Righteous Providence is
+            the crit.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Added physical damage
+            note: The weapon is the damage slot.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: A kite shield is the defensive slot.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the clear.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Static Strike
@@ -233,8 +178,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          The four-link is unchanged at 38. Determination and Cast when Damage Taken with Immortal
-          Call come online; the fifth link waits for 68 and the sixth for red maps.
+          The four-link is unchanged at 38. Determination and Cast when Damage
+          Taken with Immortal Call come online; the fifth link waits for 68 and
+          the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -273,6 +219,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Elemental Damage with Attacks and Ancestral Call.
+          - Take the first two labs when they unlock; Righteous Providence is
+            the crit.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Added physical damage
+            note: The weapon is the damage slot.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: A kite shield is the defensive slot.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the clear.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Static Strike
@@ -320,7 +298,43 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
-        watch: After the campaign, transform a Smite at the Divine Font in the Merciless Labyrinth or buy the gem in trade.
+        watch: After the campaign, transform a Smite at the Divine Font in the Merciless
+          Labyrinth or buy the gem in trade.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link the strike and reach 2,000 life; cap elemental resistances
+            first.
+          - Add Increased Critical Strikes and Multistrike.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Added physical damage
+            note: A rare foil.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Life before crit.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
   maps:
     sub:
       - id: maps-white
@@ -370,6 +384,39 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Reach 3,000 life and cap resistances in white maps.
+          - Add Increased Critical Damage; keep Ancestral Protector for bosses.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Added physical damage
+            note: Rare crit foil.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resistances before damage.
+        crafting:
+          - slot: Rings
+            mods:
+              - Elemental resistances
+            note: Bench the resistance the gear is missing.
       - id: maps-red
         level: 90
         main: Smite of Divine Judgement
@@ -403,6 +450,39 @@ steps:
                 note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
               - Immortal Call
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Critical multi on the weapon is the red-map damage upgrade.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Critical strike multiplier
+            note: Crit multi is the damage suffix.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link.
+          - slot: Jewels
+            mods:
+              - Critical strike multiplier
+              - Life
+            note: Crit multi.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -438,6 +518,40 @@ steps:
                 note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
               - Immortal Call
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 gems and a foil with tier-one added lightning.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added lightning damage to attacks
+              - Attack speed
+              - Critical strike multiplier
+            note: Flat lightning beats increased physical here.
+          - slot: Amulet
+            mods:
+              - Critical strike multiplier
+              - Life
+              - Added lightning damage to attacks
+            note: The amulet carries crit multi.
+          - slot: Jewels
+            mods:
+              - Critical strike multiplier
+              - Life
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
 
 ascendancyOrder:
   - { node: righteous-providence, lab: 1 }
@@ -461,7 +575,13 @@ guide:
       red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The
       Inquisitor critical package ignores elemental resistances, and the build
       needs no unique.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Static Strike carries the whole campaign. Smite of Divine Judgement is a
@@ -471,22 +591,39 @@ guide:
       measures {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Smite into the
       pack, keep the shield up, and let the second bolt finish the stragglers.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stand in your
-      Consecrated Ground, keep War Banner down, and strike on cooldown.
-      Keep Clarity at its listed cap and the mana flask equipped. The measured setup pays for each strike, but regeneration alone does not cover repeated attacks at full speed.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stand in
+      your Consecrated Ground, keep War Banner down, and strike on cooldown.
+      Keep Clarity at its listed cap and the mana flask equipped. The measured
+      setup pays for each strike, but regeneration alone does not cover repeated
+      attacks at full speed.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -495,4 +632,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

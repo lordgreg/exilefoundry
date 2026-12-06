@@ -2,12 +2,11 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { getPoe2Guide, POE2_GUIDES } from '../../meta/poe2Guides.ts';
+import { getPoe2Guide } from '../../meta/poe2Guides.ts';
 import Poe2GuidesPage, { guideAnchorHash, parsePoe2GuideHash } from './Poe2GuidesPage.tsx';
 
 describe('PoE 2 placeholder guide route', () => {
-  it('ships exactly one placeholder guide without bandits or pantheon', () => {
-    expect(POE2_GUIDES).toHaveLength(1);
+  it('keeps the placeholder guide separate from PoE 1 progression', () => {
     const guide = getPoe2Guide('poe2-placeholder');
     expect(guide?.status).toBe('placeholder');
     expect(guide?.sections.map((section) => section.id)).toContain('tree');
@@ -25,17 +24,10 @@ describe('PoE 2 placeholder guide route', () => {
     );
   });
 
-  it('renders the catalogue card and the placeholder guide', () => {
-    window.location.hash = '';
-    const catalogue = renderToStaticMarkup(createElement(Poe2GuidesPage));
-    expect(catalogue).toContain('poe2-guide-card');
-    expect(catalogue).toContain('Path of Exile 2 placeholder guide');
-
+  it('does not render PoE 1 panels in the PoE 2 guide', () => {
     window.location.hash = '#build=poe2-placeholder&step=maps';
     const guide = renderToStaticMarkup(createElement(Poe2GuidesPage));
-    expect(guide).toContain('Path of Exile 2 placeholder guide');
     expect(guide).toContain('Placeholder mapping step');
-    expect(guide).toContain('Path of Exile 2 passive tree placeholder');
     expect(guide).not.toContain('id="bandits"');
     expect(guide).not.toContain('id="pantheon"');
   });

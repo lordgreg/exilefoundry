@@ -11,9 +11,7 @@ export const EDITORIAL_SEED_KEYS = [
   'season',
   'changelog',
   'wickerman',
-  'stepPlan',
   'ratings',
-  'ratingEvidence',
 ] as const;
 
 export type EditorialSeedKey = (typeof EDITORIAL_SEED_KEYS)[number];

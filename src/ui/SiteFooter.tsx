@@ -9,7 +9,7 @@ const LINKS = [
   { href: '/filter.html', label: 'Filter' },
   { href: '/docs/', label: 'Docs' },
   { href: '/changelog.html', label: 'Changelog' },
-  { href: '/docs/ratings.html', label: 'Ratings' },
+  { href: '/docs/validation.html', label: 'Validation' },
 ] as const;
 
 const LINK_CLASS =

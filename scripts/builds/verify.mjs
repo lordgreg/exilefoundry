@@ -4,12 +4,12 @@
  *
  *   POB_DIR=.cache/pob/src npm run builds:verify
  *
- * For every checkpoint in src/builds-poe1/config/checkpoints.yaml this plans one
+ * For every measured step in a guide seed this plans one endgame tree, derives
  * endgame tree, derives the checkpoint by pruning it, synthesises the budget
  * gear, and asks the PoB oracle (scripts/builds/pob/verify.lua) for measurements.
  * Performance never blocks compilation; technically invalid setups still fail.
  *
- * Not shipped: PoB is a dev/CI dependency only (PLAN-BUILDS.md D6).
+ * Not shipped: PoB is a dev/CI dependency only.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,6 @@ import {
 import { stepRangeLabel } from '../../src/core/builds/stepView.ts';
 import { canonicalRatings, medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
-import { resolveRatingRecords } from '../../src/core/builds/ratingEvidence.ts';
 import { pobPayloadEquivalent } from '../../src/core/builds/pobNotes.ts';
 import { seedHashFor } from '../../src/core/builds/seedIdentity.ts';
 import { applyBuildStaleness } from '../../src/core/builds/staleness.ts';
@@ -34,7 +33,7 @@ import {
   assertNodeCount,
   buildCheckpointSpec,
   checkItemParsing,
-  checkpoints,
+  treeVersion,
   decodePobCode,
   encodePobCode,
   measuredCheckpointsFor,
@@ -411,14 +410,11 @@ for (const file of files) {
     measurements: report,
     seed,
     geometry: treeGeometry,
-    treeVersion: checkpoints.treeVersion,
+    treeVersion,
   });
   build.patch = patchFacts.patch;
   build.status = status;
-  const { guide, errors: guideErrors } = resolveGuide(build, seed.guide, {
-    previous: build.guide,
-    flagship: seed.flagship !== false,
-  });
+  const { guide, errors: guideErrors } = resolveGuide(build, seed.guide);
   if (guideErrors.length > 0) {
     throw new Error(`${seed.id}: guide invalid\n  ${guideErrors.join('\n  ')}`);
   }
@@ -479,33 +475,16 @@ for (const file of files) {
   writeFileSync(resolve(publicBuilds, `${seed.id}.pob`), build.pob.code);
   build.pipeline = {
     pobRef: process.env.POB_REF ?? 'v2.69.0',
-    treeVersion: checkpoints.treeVersion,
+    treeVersion,
     patchHash: patchFacts.patchHash,
     checkedAt:
       unchanged && build.pipeline?.checkedAt
         ? build.pipeline.checkedAt
         : new Date().toISOString(),
   };
-  // Re-resolve the rating records against the measurements just written. A
-  // measured fact that moved makes a signature stale; publish it as stale and
-  // provisional (no Boss killer, no verified claim) so a human can inspect the
-  // new numbers and re-sign. The strict authoring compile still rejects it.
   build.ratings = canonicalRatings(seed.ratings);
-  const { records, errors } = resolveRatingRecords({
-    id: seed.id,
-    ratings: build.ratings,
-    evidence: seed.ratingEvidence,
-    build,
-  });
-  if (errors.length > 0) {
-    throw new Error(`${seed.id}: rating evidence invalid\n  ${errors.join('\n  ')}`);
-  }
-  build.ratingEvidence = records;
   build.medal = medalFor(build.ratings);
-  build.status = buildPublishStatus({
-    guideStatus: build.guide?.summary?.status,
-    records: build.ratingEvidence,
-  });
+  build.status = buildPublishStatus({ guideStatus: build.guide?.summary?.status });
   // A compile before the first verify leaves a waiting-for-pob marker; once
   // the measurements are current, clear it instead of writing a stale badge.
   applyBuildStaleness([build], patchFacts);

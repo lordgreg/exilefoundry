@@ -52,15 +52,6 @@ function waitForServer() {
   });
 }
 
-async function assertProductionExcludesRemovedDraft() {
-  const assetDirectory = path.join(repository, 'dist/assets');
-  const assets = await readdir(assetDirectory);
-  const scripts = await Promise.all(assets
-    .filter((name) => name.endsWith('.js'))
-    .map((name) => readFile(path.join(assetDirectory, name), 'utf8')));
-  assert(!scripts.some((script) => script.includes('spark-sorceress-chronomancer-draft')),
-    'Production JavaScript contains a removed draft identifier');
-}
 
 async function assertNoOverflow(page, width) {
   const size = await page.evaluate(() => ({
@@ -78,7 +69,6 @@ async function assertNoOverflow(page, width) {
 }
 
 try {
-  await assertProductionExcludesRemovedDraft();
   const address = await waitForServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {

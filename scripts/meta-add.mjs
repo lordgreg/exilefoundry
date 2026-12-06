@@ -33,8 +33,7 @@ import { snapshotProvenance, updateSnapshotSkill } from './meta-snapshot-entry.m
 const ROOT = new URL('../', import.meta.url);
 const CATALOG = new URL('src/meta/skill-names.json', ROOT);
 const EXTRA_CATALOG = new URL('src/meta/skill-names-extra.json', ROOT);
-const LEAGUES = new URL('src/presets/leagues/', ROOT);
-const LEAGUE_INDEX = new URL('src/presets/leagues/index.yaml', ROOT);
+const GROUP_BUILDS = new URL('src/presets/poe1/filter/group-builds.yaml', ROOT);
 const BUILD = new URL('scripts/build-presets.mjs', ROOT);
 
 const FAMILIES = ['caster', 'minion', 'bow', 'melee', 'hybrid'];
@@ -154,20 +153,16 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-const leagueFile = new URL(`${leagueId}.yaml`, LEAGUES);
-let snapshot;
-try {
-  snapshot = parse(await readFile(fileURLToPath(leagueFile), 'utf8'));
-} catch {
-  console.error(`error: no snapshot at src/presets/leagues/${leagueId}.yaml`);
+const groupDoc = parse(await readFile(fileURLToPath(GROUP_BUILDS), 'utf8'));
+const leagueEntry = groupDoc.leagues?.find((league) => league.id === leagueId);
+if (!leagueEntry) {
+  console.error(`error: no league "${leagueId}" in src/presets/poe1/filter/group-builds.yaml`);
   process.exit(1);
 }
-const indexDoc = parse(await readFile(fileURLToPath(LEAGUE_INDEX), 'utf8'));
-const indexEntry = indexDoc.leagues?.find((league) => league.id === leagueId);
-if (!indexEntry) {
-  console.error(`error: ${leagueId} is not listed in leagues/index.yaml`);
-  process.exit(1);
-}
+const snapshot = {
+  ...leagueEntry,
+  league: { id: leagueEntry.id, name: leagueEntry.name },
+};
 
 const existing = snapshot.skills.find((skill) => skill.name === skillName);
 // Only the fields given on the command line change; everything else the entry
@@ -212,10 +207,12 @@ snapshot.skills.sort(
 );
 snapshot.capturedAt = capturedAt;
 snapshot.provenance = snapshotProvenance(snapshot.skills);
-indexEntry.capturedAt = snapshot.capturedAt;
+leagueEntry.capturedAt = snapshot.capturedAt;
+leagueEntry.provenance = snapshot.provenance;
+leagueEntry.source = snapshot.source;
+leagueEntry.skills = snapshot.skills;
 
-await writeFile(fileURLToPath(leagueFile), stringify(snapshot));
-await writeFile(fileURLToPath(LEAGUE_INDEX), stringify(indexDoc));
+await writeFile(fileURLToPath(GROUP_BUILDS), stringify(groupDoc));
 
 execFileSync(process.execPath, [fileURLToPath(BUILD)], { stdio: 'inherit' });
 

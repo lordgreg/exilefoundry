@@ -6,7 +6,6 @@
   "ascendancyId": "necromancer",
   "family": "minion",
   "mainSkill": "Raise Spectre",
-  "flagship": false,
   "dad": true,
   "spectres": [
     "Metadata/Monsters/TemplarSlaveDriver/TemplarSlaveDriver"
@@ -1326,9 +1325,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Raise Spectre; life and a 3-link matter more than minion damage in Act 1.",
+            "Keep the weapon current, but do not spend currency on a rare yet."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Minion gem levels",
+                "Cast speed"
+              ],
+              "note": "A +1 minion wand is the first real upgrade."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A 3-link is enough."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Movement speed is defence while leveling."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1388,9 +1423,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Raise Spectre and add Minion Damage; the minions start carrying packs.",
+            "Desecrate the right corpse and keep four spectres alive."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "Gem levels beat added damage for minions."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Stay defensive; the minions do the damage."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Minion Damage",
+                "Minion Life"
+              ],
+              "note": "Any minion jewel is useful."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Minion Damage"
+              ],
+              "note": "Bench minion damage on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1461,9 +1542,54 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Raise Spectre and add Minion Damage; the minions start carrying packs.",
+            "Desecrate the right corpse and keep four spectres alive."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "Gem levels beat added damage for minions."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Stay defensive; the minions do the damage."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Minion Damage",
+                "Minion Life"
+              ],
+              "note": "Any minion jewel is useful."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Minion Damage"
+              ],
+              "note": "Bench minion damage on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1539,9 +1665,58 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Raise Spectre and reach 2,000 life; cap elemental resistances first.",
+            "The 6-link is the largest damage step; do not skip it for a rare chest."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the damage step."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "Do not replace a +1 wand with a rare without it."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Minion Damage",
+                "Minion Life",
+                "Life"
+              ],
+              "note": "Minion life keeps the spectres alive between packs."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance; do not chase minion mods on the chest."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1621,9 +1796,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start saving for the 6-link body.",
+            "Cap resistances and reach 3,000 life before red maps."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "The wand is the stable damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "5-link now, 6-link next."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances",
+                "Minion Damage"
+              ],
+              "note": "Rings fix resists cheaply."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Minion Damage"
+              ],
+              "note": "Bench minion damage if the wand has a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1699,9 +1922,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link the main skill and move to 20% quality gems from this step.",
+            "Reach 4,500 life and 6,000 physical max hit; the minions do not tank for you."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "This is the last slot to downgrade for defence."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the red-map damage gate."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Minion Damage",
+                "Minion Life",
+                "Life"
+              ],
+              "note": "Minion life keeps the spectres alive between packs."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Minion Damage"
+              ],
+              "note": "Bench minion damage; keep a spare before corrupting."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1782,9 +2053,58 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life before pinnacle bosses.",
+            "Use 21/20 Raise Spectre and awakened minion supports; defence stays the priority."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Minion Damage",
+                "Cast speed"
+              ],
+              "note": "A +2 minion wand is the endgame goal."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "+1 to Level of all Minion Skill Gems",
+                "Life",
+                "Chaos resistance"
+              ],
+              "note": "Use the amulet to fix chaos resistance."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Minion Damage",
+                "Minion Life",
+                "Life"
+              ],
+              "note": "Minion life keeps the spectres alive between packs."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance if the amulet has a free suffix."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1817,6 +2137,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9669,9 +9990,9 @@
     "Added Fire Damage": {
       "requiredLevel": 8,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "r",
       "support": true,
@@ -9689,9 +10010,9 @@
     "Arcane Surge": {
       "requiredLevel": 1,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 1,
-        "quest": "Mercy Mission"
+        "quest": "Enemy at the Gate"
       },
       "color": "b",
       "support": true,
@@ -9713,9 +10034,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9823,7 +10144,7 @@
     "Feeding Frenzy": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -9898,7 +10219,7 @@
     "Generosity": {
       "requiredLevel": 31,
       "source": {
-        "kind": "siosa",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10071,7 +10392,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "f244cbf58d28",
+  "seedHash": "59ff6b19a76b",
   "guide": {
     "summary": {
       "text": "Spectre Necromancer is a low-APM minion build that measures 9.2k at red maps and 13.0k at pinnacle with four Slave Driver spectres. No unique is required.",
@@ -10087,7 +10408,7 @@
     },
     "leveling": {
       "text": "Level with skeletons until Raise Spectre unlocks, then bring the Slave Drivers with you. The first checkpoint measures 344 life and 66 damage; the second measures 125.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -10098,7 +10419,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 9.2k damage, 27643 effective life and 12601 physical max hit. Keep the spectres between you and the pack, cap the elemental resistances, and let the filter hide the rest.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -10109,7 +10430,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 13.0k damage with 38295 effective life and 14871 physical max hit. Refresh the spectres before the burst and keep Flesh Offering up.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -10119,138 +10440,5 @@
       "factsHash": "bb5facd1e348bab2"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "A 7.7k-life, 1.8k-ES pool with capped chaos that survives without flasks is a real shell, but it depends on the minions staying alive to screen damage. Six reflects a good pool with that condition.",
-      "evidence": [
-        "src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.7k life, 1.8k ES, chaos capped.",
-        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the chaos floor still passes with flasks off."
-      ],
-      "limitations": [
-        "The shell assumes the minions are alive; losing them exposes the player.",
-        "The minion screen is not modelled as damage avoidance."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "77efd78639e741ce",
-      "factsHash": "eae9f99d877461af"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Spectre damage depends on which spectres were acquired and on their AI uptime, and the gate does not evidence the top-end spectre package. Six estimates the known package rather than the best possible one.",
-      "evidence": [
-        "src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics: 13k measured damage on the modelled package.",
-        "src/builds-poe1/spectre-necromancer.yaml cons: \"Must acquire spectres\" and \"Spectre AI\" are authored."
-      ],
-      "limitations": [
-        "The spectre package is acquisition-dependent; a better or worse package moves the number.",
-        "No sustained boss observation exists."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "cb4021e28dafcb33",
-      "factsHash": "61c448e250476377"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The build is low-APM but slow: minion AI decides acquisition and the seed names slow clear as a con. Five reflects that trade rather than crediting minions with clear speed by default.",
-      "evidence": [
-        "src/builds-poe1/spectre-necromancer.yaml cons: \"Slow clear\" and \"Spectre AI\" are weight-2 authored costs.",
-        "src/generated/builds/spectre-necromancer.json gates.maps-red.metrics: 9k damage at red maps on the modelled package."
-      ],
-      "limitations": [
-        "Minion acquisition and travel are not measured at pack density.",
-        "No gameplay observation exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "738c97099a104391",
-      "factsHash": "6118ac48eb2f4597"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required and the gear is shared caster gear, but the build uses many gem slots. Eight is an estimate; a 9 would need dated prices and a mandatory-versus-luxury split. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/spectre-necromancer.json uniques: no core unique is listed.",
-        "src/builds-poe1/spectre-necromancer.yaml pros/cons: shared caster gear is credited and many gem slots are the cost."
-      ],
-      "limitations": [
-        "No dated gear or gem prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "9ca3162c2063a596",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Skeletons carry the start and Spectres arrive at 12, with mana strongly positive. Six reflects a clean hand-off where acquiring the spectres is the one route step.",
-      "evidence": [
-        "src/generated/builds/spectre-necromancer.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
-        "src/builds-poe1/spectre-necromancer.yaml steps: the Skeleton-to-Spectre hand-off."
-      ],
-      "limitations": [
-        "Spectre acquisition depends on the campaign zones the player visits.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "7124ef716a3d0887",
-      "factsHash": "04e839914e51f557"
-    }
-  },
-  "medal": "B"
+  "medal": "A"
 }

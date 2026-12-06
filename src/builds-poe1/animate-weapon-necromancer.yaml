@@ -2,18 +2,16 @@ schemaVersion: 1
 season: covens
 wickerman:
   profile: minion
-stepPlan: animate-weapon
 id: animate-weapon-necromancer
 name: Animate Weapon Necromancer
 class: Witch
 ascendancyId: necromancer
 family: minion
 mainSkill: Animate Weapon
-flagship: false
 summary: >-
-  Animate Weapon turns the weapons a map drops into a temporary melee army.
-  Each cast adds another animated blade, so the build snowballs through a map
-  and then carries the same swarm into the boss room. It needs no unique, only
+  Animate Weapon turns the weapons a map drops into a temporary melee army. Each
+  cast adds another animated blade, so the build snowballs through a map and
+  then carries the same swarm into the boss room. It needs no unique, only
   weapons on the ground and a Necromancer shell to keep them alive.
 
 pros:
@@ -36,115 +34,6 @@ ratings:
   clear: 6
   cost: 8
   leveling: 6
-ratingEvidence:
-  tankiness:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      The Necromancer shell plus minions taking hits holds 6.3k life and a
-      14.2k physical max hit, but chaos resistance is only 15% at red maps and
-      the damage screen expires with the blades. Five reflects a functional
-      pool with a real soft spot, not a defensive strength.
-    evidence:
-      - >-
-        src/generated/builds/animate-weapon-necromancer.json gates.maps-red.metrics
-        (audit baseline f5cf7aa): 6.3k life, 14.2k physical max hit, 15% chaos
-        resistance.
-      - >-
-        src/builds-poe1/animate-weapon-necromancer.yaml cons: fragility when the
-        blades expire is authored.
-    limitations:
-      - >-
-        The chaos hole at red maps is a known weakness the rating names; it is
-        not offset by the pinnacle gear.
-      - >-
-        The main skill is tolerated rather than legal at level 90 per
-        gem-attribute-exceptions.yaml, which limits the advertised shell.
-    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
-  singleTarget:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Eight blades with melee Multistrike represent real sustained damage, but
-      blade count, expiry and travel are not proven at boss pace. Seven is a
-      conservative estimate for a package whose measured figure assumes eight
-      blades are already up and attacking.
-    evidence:
-      - >-
-        src/generated/builds/animate-weapon-necromancer.json gates.endgame-pinnacle.metrics:
-        the damage figure counts eight modelled blades.
-      - >-
-        src/builds-poe1/animate-weapon-necromancer.yaml pros/cons: blade count and
-        expiry are authored scaling conditions.
-    limitations:
-      - >-
-        The legacy 9 had no comparator or gameplay evidence and is replaced by
-        this estimate.
-      - >-
-        Blade travel and re-summon time between boss phases are unmeasured.
-    facts: [gates.endgame-pinnacle.metrics.dps]
-  clear:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Melee blades have to acquire targets and the weapons must already exist on
-      the ground, so actions per pack stay high. Six credits the damage and
-      minion autonomy while naming acquisition as the limit.
-    evidence:
-      - >-
-        src/builds-poe1/animate-weapon-necromancer.yaml cons: minion AI, weapon
-        supply and the authored "Slower mapper" note are the costs.
-      - >-
-        src/generated/builds/animate-weapon-necromancer.json gemInfo: the main
-        link is a melee minion skill with no ranged acquisition.
-    limitations:
-      - >-
-        No pack-density or clear-speed observation exists; the estimate rests on
-        the skill's acquisition model.
-    facts: [gates.maps-red.metrics.dps]
-  cost:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      No unique is required; gem slots and gem levels dominate the bill. Eight
-      is an estimate because the repository has no dated gear prices. The
-      rating addresses the advertised pinnacle budget.
-    evidence:
-      - >-
-        src/generated/builds/animate-weapon-necromancer.json uniques: no core
-        unique is listed.
-      - >-
-        src/builds-poe1/animate-weapon-necromancer.yaml step plan: the six-link and
-        gem levels are the progression purchases.
-    limitations:
-      - >-
-        src/generated/economy.json carries no item-level prices, so the currency
-        claim is unknown rather than proven cheap.
-    # No scalar game fact is bindable for cost: the measured reference is
-    # uniques.core, which the compiler rejects because a rating fact must be a
-    # scalar.
-  leveling:
-    status: ESTIMATED
-    confidence: low
-    rationale: >-
-      Animate Weapon is available from level 12 but needs weapons on the floor,
-      and five early gem-attribute tolerances appear at 28-38. Six reflects a
-      workable route with an unusual dependency rather than a smooth one.
-    evidence:
-      - >-
-        src/generated/builds/animate-weapon-necromancer.json gates: mana is
-        positive at every leveling checkpoint.
-      - >-
-        src/builds-poe1/animate-weapon-necromancer.yaml steps and
-        gem-attribute-exceptions.yaml: weapon-supply steps and five tolerated
-        shortfalls at the 28-38 step.
-    limitations:
-      - >-
-        Weapon availability during the campaign is not measured and depends on
-        drops.
-      - >-
-        No campaign playtest exists.
-    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: caster
 minionCount: 8
@@ -158,7 +47,7 @@ tree:
     - maximum life
     - skill effect duration
 
-# Steps (PLAN-BUILDS.md §9.3). Each step is read and measured at its `level`;
+# Steps. Each step is read and measured at its `level`;
 # the pre-refactor checkpoints survive as `aliases`, so old links still land.
 steps:
   leveling:
@@ -192,6 +81,33 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Animate Weapon; life and a 3-link matter more than minion
+            damage in Act 1.
+          - Keep the weapon current, but do not spend currency on a rare yet.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
       - id: leveling-12-28
         level: 28
         main: Animate Weapon
@@ -232,6 +148,39 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Animate Weapon and add Minion Damage; the minions start
+            carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
         main: Animate Weapon
@@ -239,8 +188,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Minion Speed in the four-link. Cast when Damage Taken with Immortal
-          Call comes online; the fifth link waits for 68 and the sixth for red maps.
+          Multistrike replaces Minion Speed in the four-link. Cast when Damage
+          Taken with Immortal Call comes online; the fifth link waits for 68 and
+          the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -282,6 +232,38 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Animate Weapon and add Minion Damage; the minions start
+            carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
         main: Animate Weapon
@@ -332,6 +314,43 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Animate Weapon and reach 2,000 life; cap elemental
+            resistances first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is not optional for Animate Weapon.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
   maps:
     sub:
       - id: maps-white
@@ -384,6 +403,40 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
       - id: maps-red
         level: 90
         main: Animate Weapon
@@ -420,6 +473,41 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is not optional for Animate Weapon.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
   endgame:
     sub:
       - id: endgame-pinnacle
@@ -458,6 +546,43 @@ steps:
               - Flame Dash
               - Arcane Surge
         flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Animate Weapon and awakened minion supports; defence stays
+            the priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is not optional for Animate Weapon.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
 
 ascendancyOrder:
   - { node: mindless-aggression, lab: 1 }
@@ -480,8 +605,15 @@ guide:
       Animate Weapon Necromancer turns dropped weapons into a temporary melee
       army that snowballs through a map. It measures
       {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, and needs no unique.
-    facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
+      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, and needs no
+      unique.
+    facts:
+      [
+        mainSkill,
+        ascendancyId,
+        gates.maps-red.metrics.dps,
+        gates.endgame-pinnacle.metrics.dps
+      ]
   leveling:
     text: >-
       Level with Summon Skeletons until the first weapons drop, then animate
@@ -489,22 +621,37 @@ guide:
       {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
+    facts:
+      [
+        gates.leveling-1-12.metrics.life,
+        gates.leveling-1-12.metrics.dps,
+        gates.leveling-12-28.metrics.dps
+      ]
   maps:
     text: >-
       At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
       {{gates.maps-red.metrics.ehp|int}} effective life and
       {{gates.maps-red.metrics.maxHit|int}} physical max hit. Animate the first
       pack's weapons, then keep the swarm moving with Flesh Offering.
-    facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
+    facts:
+      [
+        gates.maps-red.metrics.dps,
+        gates.maps-red.metrics.ehp,
+        gates.maps-red.metrics.maxHit
+      ]
   bossing:
     text: >-
       Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the blades
-      before the burst, refresh Flesh Offering, and recast Animate Weapon when
-      the oldest blades expire.
-    facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
+      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the
+      blades before the burst, refresh Flesh Offering, and recast Animate Weapon
+      when the oldest blades expire.
+    facts:
+      [
+        gates.endgame-pinnacle.metrics.dps,
+        gates.endgame-pinnacle.metrics.ehp,
+        gates.endgame-pinnacle.metrics.maxHit
+      ]
 changelog:
   - season: covens
     date: "2026-11-26"
@@ -513,4 +660,6 @@ changelog:
   - season: covens
     date: "2026-11-27"
     notes:
-      - "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

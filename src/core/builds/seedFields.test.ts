@@ -43,7 +43,6 @@ describe('seed-derived fields', () => {
         'pantheon',
         'bandit',
         'ascendancyOrder',
-        'leveling',
       ]) {
         expect(compiled[key], `${seed.id}/${key}`).toEqual(fields.output[key]);
       }

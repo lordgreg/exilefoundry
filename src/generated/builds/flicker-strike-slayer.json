@@ -6,7 +6,6 @@
   "ascendancyId": "slayer",
   "family": "melee",
   "mainSkill": "Flicker Strike",
-  "flagship": false,
   "summary": "Flicker Strike on the Slayer shell. The build spends frenzy charges to teleport-strike through a pack, and Blood Rage plus Slayer leech keep the charges and life coming back. No required unique.",
   "pros": [
     {
@@ -1243,9 +1242,54 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Physical damage is the whole build: upgrade the weapon whenever a higher-DPS base drops.",
+            "Use Flicker Strike as soon as it is available; do not chase attack speed over raw damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Highest physical DPS",
+                "Attack speed"
+              ],
+              "note": "A rare axe is better than any unique here."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "A 3-link is enough."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Movement speed is defence while leveling."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the axe has a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1303,9 +1347,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Flicker Strike; keep Enduring Cry on a movement or left-click bind.",
+            "Keep Blood Rage up; frenzy charge downtime stops the build."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the build."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link is enough."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage % on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1375,9 +1465,54 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Swap to Flicker Strike; keep Enduring Cry on a movement or left-click bind.",
+            "Keep Blood Rage up; frenzy charge downtime stops the build."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the build."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link is enough."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage % on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1447,9 +1582,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Flicker Strike and reach 2,000 life; cap elemental resistances.",
+            "Take the labs when they unlock; the ascendancy is a large defence step."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the damage step."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Critical strike chance"
+              ],
+              "note": "Do not replace a good rare with a worse unique."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life and leech are the defence."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1523,9 +1706,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link and upgrade the weapon.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Critical strike chance"
+              ],
+              "note": "The weapon is still the main damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life and leech are the defence."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the weapon has a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1595,9 +1825,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
+            "Do not stand in the hit; the build is not a tank even with armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Critical strike chance"
+              ],
+              "note": "Upgrade the weapon before the jewellery."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link is the red-map gate."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed"
+              ],
+              "note": "Life and leech are the defence."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage %."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1672,9 +1949,58 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Flicker Strike and awakened supports; keep the defensive flasks."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Critical strike chance"
+              ],
+              "note": "The endgame weapon is the last big purchase."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Critical strike multiplier"
+              ],
+              "note": "Fix chaos resistance on the amulet."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed",
+                "Critical strike multiplier"
+              ],
+              "note": "Life and leech are the defence."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1707,6 +2033,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9415,9 +9742,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9672,7 +9999,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "92b85093e5ca",
+  "seedHash": "8ed109ed6bea",
   "guide": {
     "summary": {
       "text": "Flicker Strike Slayer is a fast melee build that measures 422.4k at red maps and 731.7k at pinnacle. Blood Rage and Slayer leech keep the frenzy chain alive, and no unique is required.",
@@ -9688,7 +10015,7 @@
     },
     "leveling": {
       "text": "Level with Double Strike until Flicker Strike and Blood Rage are available. The first checkpoint measures 382 life and 115 damage; the second measures 549.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -9699,7 +10026,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 422.4k damage, 19863 effective life and 9185 physical max hit. Keep Blood Rage up, cap the resistances, and let the filter hide the rest.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -9710,7 +10037,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 731.7k damage with 28387 effective life and 11638 physical max hit. Keep a frenzy source for the boss and use the Slayer leech window instead of standing still.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -9720,138 +10047,5 @@
       "factsHash": "5557e37010551463"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "The pool is 5.9k life with an 11.6k physical max hit and chaos capped only by the flask (60% without it). Teleporting into the pack on every strike is the dominant risk, so five is a functional-but-exposed estimate.",
-      "evidence": [
-        "src/generated/builds/flicker-strike-slayer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.9k life, 11.6k max hit, chaos 75% with flasks and 60% without.",
-        "src/builds-poe1/flicker-strike-slayer.yaml cons: \"Teleports into danger\" is authored; the 5.9k life pool is the measured context."
-      ],
-      "limitations": [
-        "Chaos resistance is flask-supplied at pinnacle.",
-        "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "3bcce8ffa1d14ac8",
-      "factsHash": "9f262ac47d9df0c5"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Flicker Strike sustains high damage while frenzy charges hold, but the seed forces three charges in the config and downtime between packs stops the skill. Seven estimates a strong-but-conditional boss engine.",
-      "evidence": [
-        "src/generated/builds/flicker-strike-slayer.json config and gates.endgame-pinnacle.metrics: three frenzy charges are an override, not a measured generation loop.",
-        "src/builds-poe1/flicker-strike-slayer.yaml cons: frenzy downtime stops the skill."
-      ],
-      "limitations": [
-        "Charge generation against a boss with no adds is the real test and is not measured.",
-        "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "73fe7cc15d7dcb4e",
-      "factsHash": "2027cf70734a79a7"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Automatic acquisition and traversal are excellent coverage: the character teleports from pack to pack and rarely aims. Eight credits that while naming the loss of control and frenzy downtime that follow; the legacy 9 needs gameplay evidence and a comparator it never had.",
-      "evidence": [
-        "src/builds-poe1/flicker-strike-slayer.yaml pros/cons: \"Fast, hands-off clear\" is credited; teleporting into danger is the authored cost.",
-        "src/generated/builds/flicker-strike-slayer.json gates.maps-red.metrics: 422k damage at red maps."
-      ],
-      "limitations": [
-        "Loss of control means the player cannot choose which pack to engage.",
-        "Frenzy downtime ends the clear loop until charges return."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "818298026fa2fab8",
-      "factsHash": "5d7f9b70a69ed79f"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required, but the critical-strike and attack gear the build needs is expensive relative to a starter. Seven is an estimate with no dated prices. The rating addresses the advertised red-map and pinnacle budgets.",
-      "evidence": [
-        "src/generated/builds/flicker-strike-slayer.json uniques: no core unique is listed.",
-        "src/builds-poe1/flicker-strike-slayer.yaml cons and step plan: crit and attack gear carry the cost."
-      ],
-      "limitations": [
-        "No dated gear prices exist, so the expense claim is directional only."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "71fb85f0037acb97",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Double Strike into Flicker at 12 is one early transition, and mana stays positive, but early frenzy sustain is the authored route risk. Five reflects a route that can stall when charges do not hold.",
-      "evidence": [
-        "src/generated/builds/flicker-strike-slayer.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
-        "src/builds-poe1/flicker-strike-slayer.yaml steps and pros/cons: the level-12 swap and early frenzy risk."
-      ],
-      "limitations": [
-        "The early charge economy depends on kills, which single-target campaign bosses withhold.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "c97cbe80010ee316",
-      "factsHash": "ed282e1cfcbbef3a"
-    }
-  },
-  "medal": "A"
+  "medal": "B"
 }

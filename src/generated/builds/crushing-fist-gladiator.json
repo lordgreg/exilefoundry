@@ -1409,9 +1409,54 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Cleave: retaliation skills do nothing until you block, so the swap waits for Determined Survivor.",
+            "Take Crushing Fist as the act 1 reward and let it level in the stash; it is the 33 swap, not the leveling skill."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Highest physical DPS",
+                "Attack speed"
+              ],
+              "note": "Any one-handed axe is fine; do not buy a rare yet."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life"
+              ],
+              "note": "A tower shield is armour and life now and 50% block after the lab."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Movement speed is defence while leveling."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed only if the axe has a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1475,9 +1520,56 @@
               "note": "Physical damage reduction, from level 27."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Four-link Cleave and keep the shield current; the normal lab is the step that changes the build.",
+            "Fix elemental resistances on rings before spending on damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the last thing to fix, not the first."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The shield is the build; a better base is worth more than an axe."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life"
+              ],
+              "note": "Bench life on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1544,9 +1636,54 @@
               "note": "Chaos resistance from level 18."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Four-link Cleave and keep the shield current; the normal lab is the step that changes the build.",
+            "Fix elemental resistances on rings before spending on damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The weapon is the last thing to fix, not the first."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The shield is the build; a better base is worth more than an axe."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Resists before damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life"
+              ],
+              "note": "Bench life on a free prefix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1632,9 +1769,61 @@
               "note": "Onslaught covers the walk between packs."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Take Determined Survivor at the normal lab; the swap to Crushing Fist waits for Brutality and the fifth link.",
+            "Five links from 38: Fist of War and Brutality both unlock there.",
+            "Cast when Damage Taken carries Molten Shell only; the mana pool cannot pay a curse as well.",
+            "Take More Than Skill at the cruel lab and Measured Retaliation at the merciless lab."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "5-link",
+                "Life",
+                "Armour",
+                "Elemental resistances"
+              ],
+              "note": "The fifth link is Fist of War; the six-link is the maps-red step."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Armour on the shield is damage reduction and nothing else here."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed",
+                "Physical damage"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1725,9 +1914,57 @@
               "note": "Onslaught."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A five-link clears white maps; start the six-link and keep the shield current.",
+            "Reach 3,000 life, cap resistances and fit Determination with Herald of Purity."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "One-handed axe damage is the ceiling; upgrade it before jewellery."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Determined Survivor ignores the shield's own block value, so buy armour and life."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed",
+                "Physical damage"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the weapon has a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1814,9 +2051,60 @@
               "note": "Onslaught."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 12,000 effective life.",
+            "Expert Retaliation is the sixth link: cooldown recovery and a longer window.",
+            "Hold position in packs. Blocking is the trigger, so kiting turns the build off."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "Upgrade the weapon before the jewellery."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Armour",
+                "Elemental resistances"
+              ],
+              "note": "The six-link is the red-map gate; armour is the other half of max hit."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Armour",
+                "Life",
+                "Spell block",
+                "Elemental resistances"
+              ],
+              "note": "Spell block is the only shield roll that still matters to a Determined Survivor."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %"
+              ],
+              "note": "Bench physical damage %."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1908,9 +2196,59 @@
               "note": "Onslaught."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "War of Attrition is the last lab: the longer the boss stays in your presence, the harder the slam hits.",
+            "Keep Enduring Cry up and stand still; the retaliation window is two seconds, four with Measured Retaliation."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical damage %",
+                "Added physical damage",
+                "Attack speed"
+              ],
+              "note": "The endgame axe is the last big purchase."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Physical damage"
+              ],
+              "note": "Fix chaos resistance on the amulet."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Attack speed",
+                "Physical damage"
+              ],
+              "note": "Life is the defence; armour is the mitigation."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1950,6 +2288,7 @@
       }
     ]
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9838,9 +10177,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9978,7 +10317,7 @@
     "Expert Retaliation": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10119,7 +10458,7 @@
     "Pulverise": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -10198,7 +10537,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "8b3d095f532c",
+  "seedHash": "09d7e33dc70d",
   "guide": {
     "summary": {
       "text": "Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. The measured damage is 122.8k at red maps and 194.0k at pinnacle, with 6418 life and 15713 physical max hit. A rare axe, a rare tower shield and the Gladiator block nodes carry it; no unique is required.",
@@ -10219,7 +10558,7 @@
     },
     "leveling": {
       "text": "Level with Cleave, because retaliation skills cannot be used until you block and the shield block only exists after the normal lab. Take Determined Survivor first, then swap to Crushing Fist when Brutality unlocks and the fifth link is there. The block step measures 796 damage and 1260 life on Double Strike; the campaign target measures 26.0k with a five-link.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-28-38.metrics.dps",
@@ -10230,7 +10569,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 122.8k damage, 53850 effective life and 13129 physical max hit. Determination and War Banner are the auras; Cast when Damage Taken carries Molten Shell only. Block is the defensive layer, so hold position in packs rather than kiting: every blocked hit is a Crushing Fist.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -10241,7 +10580,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 194.0k damage with 75106 effective life and 15713 physical max hit. War of Attrition ramps while the boss is in your presence, so the fight gets easier the longer it lasts. Keep Enduring Cry up and do not chase: the retaliation window is two seconds after a block, and Measured Retaliation adds another two.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -10251,137 +10590,5 @@
       "factsHash": "7e2961d9afddd26c"
     }
   },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Seventy-five percent block from a rare shield, plus armour and life, is a real layered defence. Eight is an estimate rather than a gate-margin claim: block and retaliation are conditional, and 60% chaos without the flask fails the no-flask pinnacle.",
-      "evidence": [
-        "src/generated/builds/crushing-fist-gladiator.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 6.4k life, 15.7k physical max hit.",
-        "src/builds-poe1/crushing-fist-gladiator.yaml summary and pros: Determined Survivor turns the rare shield into 75% block, with armour and life behind it.",
-        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the pinnacle chaos floor fails with flasks off at 60% against 75%."
-      ],
-      "limitations": [
-        "Block and retaliation need an enemy attack first; the defensive claim is conditional on being attacked.",
-        "Chaos resistance is flask-supplied at pinnacle."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "f3be7160926bc317",
-      "factsHash": "5626dbe847ad35f7"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Crushing Fist hits hard enough that one button is the rotation, but the four-second cooldown is the ceiling on sustained boss damage. Eight estimates a strong hit with a hard cadence limit.",
-      "evidence": [
-        "src/generated/builds/crushing-fist-gladiator.json gates.endgame-pinnacle.metrics: 194k damage on the single strike link.",
-        "src/builds-poe1/crushing-fist-gladiator.yaml cons: the cooldown is the authored boss limitation."
-      ],
-      "limitations": [
-        "Time between cooldowns is spent on movement or weaker filler, which the modelled damage figure does not show."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "e983be2e4ae58381",
-      "factsHash": "4da0c4c5176d6232"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The slam has a small radius and no explosion, so coverage is honest but small; block is a comfort offset, not clear speed. Six reflects a short-radius slam that must re-engage each pack.",
-      "evidence": [
-        "src/generated/builds/crushing-fist-gladiator.json gates.maps-red.metrics: 122,834 damage at red maps on the slam link.",
-        "src/builds-poe1/crushing-fist-gladiator.yaml cons: \"Slower clear than a hit build\" and \"Melee range\" are authored."
-      ],
-      "limitations": [
-        "No gameplay observation of pack coverage or actions per pack exists."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "c36d1e7671083da2",
-      "factsHash": "77a23424f1ebf8ee"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required: one rare axe and one rare shield carry the build, and the uber-boss shield is optional. Eight is an estimate because no dated prices support a stronger claim. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/crushing-fist-gladiator.json uniques: no core unique and only an optional pinnacle shield.",
-        "src/builds-poe1/crushing-fist-gladiator.yaml step plan: the rare axe and shield are the mandatory purchases."
-      ],
-      "limitations": [
-        "No dated gear prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "dd9fbbcca7fb4c62",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Cleave into Double Strike carries the route until Crushing Fist at 68, with mana positive throughout. Six reflects a workable but long wait for the advertised skill.",
-      "evidence": [
-        "src/generated/builds/crushing-fist-gladiator.json gates.leveling-*: manaUnreserved is positive at every leveling checkpoint.",
-        "src/builds-poe1/crushing-fist-gladiator.yaml steps: the three-skill route with the level-68 swap."
-      ],
-      "limitations": [
-        "The pros list calls the main skill an act 1 reward while the route levels with other skills until 68; that claim conflict is unresolved, so the campaign estimate is provisional even as an estimate.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "cd3205bdd249eba7",
-      "factsHash": "9fe9a51fe7eb8a89"
-    }
-  },
-  "medal": "A"
+  "medal": "S"
 }

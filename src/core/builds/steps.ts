@@ -1,6 +1,5 @@
 /**
- * Guide steps: three roots over authored, ordered sub-steps (D32–D37,
- * PLAN-BUILDS.md §9.3).
+ * Guide steps: three roots over authored, ordered sub-steps.
  *
  * A sub-step is written by hand, never generated from a trigger. Generating it
  * would mean that moving a gem swap renames the URL, the PoB paste key and the
@@ -61,21 +60,37 @@ export interface StepTrigger {
   budget?: string;
 }
 
-/** Per-root checkpoint defaults, inherited by every sub-step in the root. */
-export interface StepDefaults {
+/** A gear or crafting entry authored on a guide step. */
+export interface StepPlanEntry {
+  slot: string;
+  mods: string[];
+  note?: string;
+}
+
+/** One authored sub-step, as written in the guide. */
+export interface SeedSubStep {
+  id: string;
+  /** The level the step describes; a measurement is optional. */
+  level: number;
+  /** The reviewed checkpoint band this step belongs to, e.g. maps-red. */
+  band?: string;
+  /** Optional display label for compact guides. */
+  label?: string;
+  /** Optional one-line summary for compact guides. */
+  summary?: string;
+  /** What to work on at this step, in priority order. */
+  goals?: string[];
+  /** Gear bases, links and modifiers worth looking for at this step. */
+  lookFor?: StepPlanEntry[];
+  /** Crafting advice for this step. */
+  crafting?: StepPlanEntry[];
+  /** Measured-checkpoint inputs; every measured step authors these. */
   budget?: string;
   gemLevelCap?: number;
   gemQuality?: number;
   labs?: number;
   points?: number;
   enemyLevel?: number;
-}
-
-/** One authored sub-step, as written in the seed. */
-export interface SeedSubStep extends StepDefaults {
-  id: string;
-  /** The level the step describes; a measurement is optional. */
-  level: number;
   /** The skill the step is built around; it must be usable at `level`. */
   main: string;
   /** Gem groups by equipment slot for the authored snapshot. */
@@ -95,7 +110,6 @@ export interface SeedSubStep extends StepDefaults {
 
 /** One root's authored steps. */
 export interface SeedStepRoot {
-  default?: StepDefaults;
   sub: SeedSubStep[];
 }
 
@@ -109,8 +123,8 @@ export interface BuildSubStep extends SeedSubStep {
   from: number;
   measure: boolean;
   /**
-   * The reviewed checkpoint band it inherits, when the compiler was given the
-   * band table. The page and the tests read it instead of hard-coding ids.
+   * The reviewed checkpoint band the step names, e.g. maps-red. The page and
+   * the tests read it instead of hard-coding ids.
    */
   band?: string;
 }
@@ -118,7 +132,6 @@ export interface BuildSubStep extends SeedSubStep {
 /** One root as published, in STEP_ROOTS order. */
 export interface BuildStepRoot {
   id: StepRootId;
-  default?: StepDefaults;
   sub: BuildSubStep[];
 }
 
@@ -127,8 +140,8 @@ export interface ResolveStepsOptions {
   requiredLevel: (gem: string) => number | undefined;
   /** Budget ids the pipeline can gear from, from gear/budgets.yaml. */
   knownBudgets?: readonly string[];
-  /** Checkpoint bands, so every step publishes the band it inherits. */
-  bands?: readonly CheckpointBand[];
+  /** Real guides author a checkpoint band and every measured input. */
+  requireCheckpoint?: boolean;
 }
 
 export interface ResolvedSteps {
@@ -236,6 +249,15 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
         }
       }
 
+      if (options.requireCheckpoint && !step.band?.trim()) {
+        errors.push(`${where}: needs a checkpoint band, e.g. maps-red`);
+      }
+      if (options.requireCheckpoint && step.measure === true) {
+        if (step.budget === undefined) errors.push(`${where}: a measured step needs budget`);
+        if (step.points === undefined) errors.push(`${where}: a measured step needs points`);
+        if (step.labs === undefined) errors.push(`${where}: a measured step needs labs`);
+        if (step.enemyLevel === undefined) errors.push(`${where}: a measured step needs enemyLevel`);
+      }
       if (step.budget && options.knownBudgets && !options.knownBudgets.includes(step.budget)) {
         errors.push(`${where}: unknown budget "${step.budget}"`);
       }
@@ -245,7 +267,6 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
         root: rootId,
         from: (previousLevel ?? previousRootLevel ?? 0) + 1,
         measure: step.measure === true,
-        ...(options.bands ? { band: bandFor(step.level, options.bands).id } : {}),
       });
       previousLevel = step.level;
     }
@@ -255,11 +276,7 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
         // The first leveling step always opens the character.
         sub[0] = { ...sub[0]!, from: 1 };
       }
-      roots.push({
-        id: rootId,
-        ...(root.default ? { default: root.default } : {}),
-        sub,
-      });
+      roots.push({ id: rootId, sub });
       previousRootLevel = sub[sub.length - 1]!.level;
     }
   }
@@ -337,25 +354,12 @@ export function measuredSteps(roots: BuildStepRoot[]): BuildSubStep[] {
 }
 
 /**
- * A reviewed checkpoint band: what a level has to work with. `checkpoints.yaml`
- * is the source; this module only reads it so the band a step inherits is pure
- * and testable without the PoB oracle.
+ * A measured step as the oracle reads it. The guide authors every input on the
+ * step itself; there is no shared checkpoint table to inherit from.
  */
-export interface CheckpointBand {
-  id: string;
-  level: number;
-  budget: string;
-  points: number;
-  labs: number;
-  gemLevelCap?: number;
-  gemQuality?: number;
-  enemyLevel?: number;
-}
-
-/** A measured step with its band resolved: what the oracle is asked to measure. */
 export interface ResolvedStep {
   id: string;
-  /** The checkpoint band whose measurement defaults apply. */
+  /** The reviewed checkpoint band the step names. */
   band: string;
   level: number;
   budget: string;
@@ -369,41 +373,18 @@ export interface ResolvedStep {
   flasks: FlaskChoice[];
 }
 
-/**
- * The band a level sits in: the highest reviewed checkpoint at or below it.
- *
- * A level-38 step therefore inherits the level-28 budget rather than an invented
- * one, and a level-85 step the level-80 one. That under-allocates rather than
- * over-allocates, so the step is measured with fewer points than the player has,
- * never more. A step that must show its own level's points sets `points`; its
- * measurement defaults still come from the band.
- */
-export function bandFor(level: number, bands: readonly CheckpointBand[]): CheckpointBand {
-  const sorted = [...bands].sort((a, b) => a.level - b.level);
-  if (sorted.length === 0) throw new Error('bandFor: no checkpoint bands');
-  let band = sorted[0]!;
-  for (const entry of sorted) {
-    if (entry.level <= level) band = entry;
-  }
-  return band;
-}
-
-/** Resolve one measured sub-step onto its band. */
-export function resolveMeasuredStep(
-  step: BuildSubStep,
-  bands: readonly CheckpointBand[],
-): ResolvedStep {
-  const band = bandFor(step.level, bands);
+/** Resolve one measured sub-step from its authored values. */
+export function resolveMeasuredStep(step: BuildSubStep): ResolvedStep {
   return {
     id: step.id,
-    band: band.id,
+    band: step.band ?? step.id,
     level: step.level,
-    budget: step.budget ?? band.budget,
-    points: step.points ?? band.points,
-    labs: step.labs ?? band.labs,
-    gemLevelCap: step.gemLevelCap ?? band.gemLevelCap ?? 20,
-    gemQuality: step.gemQuality ?? band.gemQuality ?? 0,
-    enemyLevel: step.enemyLevel ?? band.enemyLevel ?? 83,
+    budget: step.budget ?? 'starting',
+    points: step.points ?? step.level,
+    labs: step.labs ?? 0,
+    gemLevelCap: step.gemLevelCap ?? 20,
+    gemQuality: step.gemQuality ?? 0,
+    enemyLevel: step.enemyLevel ?? 83,
     ...(step.treeExtensionNodeIds ? { treeExtensionNodeIds: [...step.treeExtensionNodeIds] } : {}),
     gems: step.gems ?? [],
     flasks: step.flasks ?? [],

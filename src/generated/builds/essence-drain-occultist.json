@@ -6,7 +6,6 @@
   "ascendancyId": "occultist",
   "family": "caster",
   "mainSkill": "Essence Drain",
-  "flagship": false,
   "dad": true,
   "summary": "Chaos damage over time on the Occultist shell. Essence Drain and Contagion spread through a pack, Wither and Despair amplify the damage, and the build spends most of its time moving. No required unique.",
   "pros": [
@@ -1318,9 +1317,45 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Essence Drain and Contagion; life and a 3-link first.",
+            "Do not chase chaos damage before resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "Magic wand."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1375,9 +1410,55 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Efficacy and Controlled Destruction to Essence Drain.",
+            "Cap resistances and keep Despair on the boss."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "Rare wand."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage"
+              ],
+              "note": "Bench chaos damage."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1440,9 +1521,54 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Efficacy and Controlled Destruction to Essence Drain.",
+            "Cap resistances and keep Despair on the boss."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "Rare wand."
+            },
+            {
+              "slot": "Shield",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Defensive shield."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage"
+              ],
+              "note": "Bench chaos damage."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1510,9 +1636,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Essence Drain and reach 2,000 life; cap resistances.",
+            "Void Sphere and Wither are utility, not damage links."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "The wand is the damage slot."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Chaos damage"
+              ],
+              "note": "Life first."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1581,9 +1755,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Spell damage",
+                "Cast speed"
+              ],
+              "note": "Rare wand."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Rings",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Fix resists."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage"
+              ],
+              "note": "Bench chaos damage."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1648,9 +1869,56 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life.",
+            "Chaos damage over time multiplier is the red-map upgrade."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Damage over time multiplier",
+                "Cast speed"
+              ],
+              "note": "Chaos wand."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Chaos damage"
+              ],
+              "note": "Chaos damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage"
+              ],
+              "note": "Bench chaos damage."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1720,9 +1988,57 @@
               "note": "Chaos resistance."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Essence Drain and awakened chaos supports."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Chaos damage",
+                "Damage over time multiplier",
+                "Cast speed"
+              ],
+              "note": "Endgame wand."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Chaos damage"
+              ],
+              "note": "Fix chaos resistance."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Chaos damage"
+              ],
+              "note": "Keep life."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1755,6 +2071,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9560,9 +9877,9 @@
     "Arcane Surge": {
       "requiredLevel": 1,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 1,
-        "quest": "Mercy Mission"
+        "quest": "Enemy at the Gate"
       },
       "color": "b",
       "support": true,
@@ -9797,7 +10114,7 @@
     "Swift Affliction": {
       "requiredLevel": 31,
       "source": {
-        "kind": "reward",
+        "kind": "vendor",
         "act": 3,
         "quest": "A Fixture of Fate"
       },
@@ -9871,7 +10188,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "31648760bc91",
+  "seedHash": "79c7b97b7cbb",
   "guide": {
     "summary": {
       "text": "Essence Drain Occultist is a chaos damage-over-time build that measures 111.4k at red maps and 159.3k at pinnacle. The damage keeps working while you move, and no unique is required.",
@@ -9887,7 +10204,7 @@
     },
     "leveling": {
       "text": "Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair Essence Drain with Contagion and keep it at the step's listed gem level until your Dexterity can support the next upgrade. Add the DoT supports as they unlock. The first checkpoint measures 344 life and 60 damage; the second measures 251.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -9898,7 +10215,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 111.4k damage, 13309 effective life and 5003 physical max hit. Spread Contagion, keep Wither on the rare, and cap the resistances.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -9909,7 +10226,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 159.3k damage with 15545 effective life and 5819 physical max hit. Apply Despair and Wither before the burst, then keep moving while the DoT works.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -9917,137 +10234,6 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "5c192758a7a0c727"
-    }
-  },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "The pool is 4.5k life plus 1.3k ES with capped chaos, but a 5.8k maximum hit and 15.5k EHP are the thinnest in the catalogue. Vile Bastion recovery is real but does not stop a one-shot, so five is a functional-caster estimate.",
-      "evidence": [
-        "src/generated/builds/essence-drain-occultist.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 4.5k life, 1.3k ES, 5.8k max hit, 15.5k EHP.",
-        "src/builds-poe1/essence-drain-occultist.yaml ascendancyOrder: Vile Bastion is the fourth lab node, and chaos is capped at pinnacle."
-      ],
-      "limitations": [
-        "The maximum hit is low enough that pinnacle physical bursts are the dominant risk.",
-        "Recovery depends on kills, which boss fights withhold."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "44fd6c3e24529e8d",
-      "factsHash": "55e6a76450243f95"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Essence Drain is damage over time that wants Wither uptime and a six-link before it pressures a boss. Six reflects sustained but low-pressure boss damage rather than a burst package.",
-      "evidence": [
-        "src/generated/builds/essence-drain-occultist.json gates.endgame-pinnacle.metrics: 159k damage with mana strongly positive.",
-        "src/builds-poe1/essence-drain-occultist.yaml cons: Wither and link dependency are authored."
-      ],
-      "limitations": [
-        "Wither uptime against a moving boss is not measured.",
-        "DoT reapplication after a phase change is unaccounted for."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "d7951686e460a1ad",
-      "factsHash": "d1fb54e098d9459e"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 7,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Contagion spread is genuine pack coverage and keeps the player moving, but delayed damage and reapplication to stragglers cap the pace. Seven is a real coverage strength with a named consistency cost.",
-      "evidence": [
-        "src/builds-poe1/essence-drain-occultist.json gates.maps-red.metrics: 111k damage at red maps on the main link.",
-        "src/builds-poe1/essence-drain-occultist.yaml pros/cons: Contagion spread is credited and delayed clear is the authored limit."
-      ],
-      "limitations": [
-        "Isolated stragglers need a fresh application, which the spread argument assumes away."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "820d36000e1421bf",
-      "factsHash": "342d23eb03cfc21b"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required, but the six-link is wanted and gem levels matter. Eight is an estimate with no dated prices. The rating addresses the advertised pinnacle budget.",
-      "evidence": [
-        "src/generated/builds/essence-drain-occultist.json uniques: no core unique is listed.",
-        "src/builds-poe1/essence-drain-occultist.yaml step plan: the six-link and gem levels are the bill."
-      ],
-      "limitations": [
-        "No dated gear prices exist in the repository."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "42bdaf7b0b725f18",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "Essence Drain arrives at 12 and mana is very positive, but the start is slow and three or four early gem tolerances appear. Five is a workable route with a weak opening.",
-      "evidence": [
-        "src/generated/builds/essence-drain-occultist.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
-        "docs/RATINGS-AUDIT.md §3 essence-drain-occultist: records three to four early gem tolerances and a slow start."
-      ],
-      "limitations": [
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "2d7de0f12619d4a2",
-      "factsHash": "cb47d8aabe306776"
     }
   },
   "medal": "A"

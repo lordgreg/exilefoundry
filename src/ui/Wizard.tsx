@@ -35,7 +35,7 @@ import { APP_VERSION } from '../version.ts';
 import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
-import SiteHeader from './SiteHeader.tsx';
+import FilterPageShell from './filter/FilterPageShell.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { LeagueSelector } from './LeagueSelector.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
@@ -70,25 +70,13 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
-import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
 
-const Poe2WizardCandidate = lazy(() =>
-  import.meta.env.DEV || __BUILD_ENV__ === 'development'
-    ? import('./poe2/Poe2WizardCandidate.tsx')
-    : Promise.reject(new Error('PoE 2 candidate unavailable')),
-);
-const POE2_CANDIDATE_ROUTE_OPTIONS =
-  POE2_LOCAL_CANDIDATE && POE2_LOCAL_CATALOGUE_IDS
-    ? {
-        enabled: true,
-        catalogue: {
-          ...POE2_LOCAL_CATALOGUE_IDS,
-          builds: ['spark-sorceress-chronomancer-draft'],
-        },
-      }
-    : undefined;
+const Poe2WizardCandidate = lazy(() => import('./poe2/Poe2WizardCandidate.tsx'));
+const POE2_CANDIDATE_ROUTE_OPTIONS = POE2_LOCAL_CATALOGUE_IDS
+  ? { catalogue: POE2_LOCAL_CATALOGUE_IDS }
+  : undefined;
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -687,9 +675,7 @@ function Poe1Wizard({
             : `${ascendancy.class} / ${family.name}`;
 
   return (
-    <div className="min-h-dvh">
-      <SiteHeader active="filter" />
-      <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
+    <FilterPageShell game="poe1">
       <div>
           <FilterPageHeader
             game="poe1"
@@ -1327,8 +1313,7 @@ function Poe1Wizard({
           </div>
         </div>
       )}
-      </div>
-    </div>
+    </FilterPageShell>
   );
 }
 

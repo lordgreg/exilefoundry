@@ -1364,9 +1364,54 @@
               "note": "Act 2 quest reward."
             }
           ],
+          "band": "until-12",
+          "budget": "starting",
+          "points": 12,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 13,
+          "goals": [
+            "Level with Lightning Arrow; a physical bow with attack speed is the first upgrade.",
+            "Life, a 3-link and movement speed carry Act 1."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed"
+              ],
+              "note": "A magic bow is enough in Act 1."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "3-link."
+            },
+            {
+              "slot": "Boots",
+              "mods": [
+                "Movement speed",
+                "Life"
+              ],
+              "note": "Keep moving."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Attack speed"
+              ],
+              "note": "Bench attack speed if the bow has a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 1,
-          "band": "until-12"
+          "from": 1
         },
         {
           "id": "leveling-12-28",
@@ -1443,9 +1488,56 @@
               "note": "Chaos resistance from level 18."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "points": 30,
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Added Lightning Damage and Faster Attacks to Lightning Arrow.",
+            "Herald of Thunder and Grace are the core auras."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "A rare bow is the damage slot."
+            },
+            {
+              "slot": "Quiver",
+              "mods": [
+                "Life",
+                "Elemental resistances",
+                "Critical strike multiplier"
+              ],
+              "note": "Quiver is cheap damage and defence."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Quiver",
+              "mods": [
+                "Critical strike multiplier"
+              ],
+              "note": "Bench crit multi on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 13,
-          "band": "until-28"
+          "from": 13
         },
         {
           "id": "leveling-28-38",
@@ -1530,9 +1622,55 @@
               "note": "Chaos resistance from level 18."
             }
           ],
+          "band": "until-28",
+          "budget": "early",
+          "labs": 0,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 28,
+          "goals": [
+            "Add Added Lightning Damage and Faster Attacks to Lightning Arrow.",
+            "Herald of Thunder and Grace are the core auras."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "A rare bow is the damage slot."
+            },
+            {
+              "slot": "Quiver",
+              "mods": [
+                "Life",
+                "Elemental resistances",
+                "Critical strike multiplier"
+              ],
+              "note": "Quiver is cheap damage and defence."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "4-link."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Quiver",
+              "mods": [
+                "Critical strike multiplier"
+              ],
+              "note": "Bench crit multi on a free suffix."
+            }
+          ],
           "root": "leveling",
-          "from": 29,
-          "band": "until-28"
+          "from": 29
         },
         {
           "id": "leveling-38-68",
@@ -1625,9 +1763,57 @@
               "note": "Phasing to walk out of a pack."
             }
           ],
+          "band": "until-68",
+          "budget": "ssf-start",
+          "points": 78,
+          "labs": 3,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 68,
+          "goals": [
+            "Six-link Lightning Arrow and reach 2,000 life; cap elemental resistances.",
+            "The bow and quiver carry the damage; do not over-invest in armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "The 6-link is the damage step."
+            },
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "A rare bow is still the main slot."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Critical strike multiplier"
+              ],
+              "note": "Crit multi is the damage stat."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Craft the missing resistance."
+            }
+          ],
           "root": "leveling",
-          "from": 39,
-          "band": "until-68"
+          "from": 39
         }
       ]
     },
@@ -1739,9 +1925,57 @@
               "note": "Caps chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-early",
+          "budget": "ssf-start",
+          "points": 90,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 0,
+          "enemyLevel": 75,
+          "goals": [
+            "A 5-link clears white maps; start the 6-link and upgrade the bow.",
+            "Reach 3,000 life and cap resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "The bow is the damage slot."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "Start the 6-link."
+            },
+            {
+              "slot": "Quiver",
+              "mods": [
+                "Life",
+                "Critical strike multiplier",
+                "Elemental resistances"
+              ],
+              "note": "Quiver fixes resists and damage."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Critical strike chance"
+              ],
+              "note": "Bench crit chance if the bow has a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 69,
-          "band": "maps-early"
+          "from": 69
         },
         {
           "id": "maps-red",
@@ -1829,9 +2063,56 @@
               "note": "Caps chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "maps-red",
+          "budget": "ssf-week1",
+          "points": 105,
+          "labs": 4,
+          "gemLevelCap": 20,
+          "gemQuality": 20,
+          "enemyLevel": 83,
+          "goals": [
+            "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
+            "Critical strike multiplier is the red-map damage upgrade."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "Upgrade the bow before the quiver."
+            },
+            {
+              "slot": "Body Armour",
+              "mods": [
+                "6-link",
+                "Life",
+                "Elemental resistances"
+              ],
+              "note": "6-link is the gate."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Critical strike multiplier"
+              ],
+              "note": "Crit multi."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Critical strike multiplier"
+              ],
+              "note": "Bench crit multi on a free suffix."
+            }
+          ],
           "root": "maps",
-          "from": 81,
-          "band": "maps-red"
+          "from": 81
         }
       ]
     },
@@ -1924,9 +2205,57 @@
               "note": "Caps chaos resistance for pinnacle bosses."
             }
           ],
+          "band": "pinnacle",
+          "budget": "trade",
+          "points": 113,
+          "labs": 4,
+          "gemLevelCap": 21,
+          "gemQuality": 20,
+          "enemyLevel": 84,
+          "goals": [
+            "Cap chaos resistance at 75% and reach 5,000 life.",
+            "Use 21/20 Lightning Arrow and awakened elemental supports."
+          ],
+          "lookFor": [
+            {
+              "slot": "Weapon",
+              "mods": [
+                "Physical DPS",
+                "Attack speed",
+                "Critical strike chance"
+              ],
+              "note": "The endgame bow is the last big purchase."
+            },
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Life",
+                "Chaos resistance",
+                "Critical strike multiplier"
+              ],
+              "note": "Fix chaos resistance here."
+            },
+            {
+              "slot": "Jewels",
+              "mods": [
+                "Life",
+                "Critical strike multiplier"
+              ],
+              "note": "Keep life on every jewel."
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "Amulet",
+              "mods": [
+                "Chaos resistance",
+                "Life"
+              ],
+              "note": "Bench chaos resistance."
+            }
+          ],
           "root": "endgame",
-          "from": 91,
-          "band": "pinnacle"
+          "from": 91
         }
       ]
     }
@@ -1959,6 +2288,7 @@
     "core": [],
     "optional": []
   },
+  "game": "poe1",
   "status": "verified",
   "measurements": {
     "leveling-1-12": {
@@ -9894,9 +10224,9 @@
     "Added Lightning Damage": {
       "requiredLevel": 8,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": true,
@@ -9913,9 +10243,9 @@
     "Cast when Damage Taken": {
       "requiredLevel": 38,
       "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
+        "kind": "lilly",
+        "act": 6,
+        "quest": "Fallen from Grace"
       },
       "color": "r",
       "support": true,
@@ -9935,9 +10265,9 @@
     "Clarity": {
       "requiredLevel": 10,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -9995,9 +10325,9 @@
     "Flame Dash": {
       "requiredLevel": 10,
       "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
       },
       "color": "b",
       "support": false,
@@ -10252,7 +10582,7 @@
       "qualityWorth": "optional"
     }
   },
-  "seedHash": "bd6c83cb81b2",
+  "seedHash": "a5babdea8ce9",
   "guide": {
     "summary": {
       "text": "Lightning Arrow Deadeye is a fast bow build that measures 84.6k at red maps and 132.0k at pinnacle. A rare bow, added lightning and critical strikes carry the damage; no unique is required.",
@@ -10271,7 +10601,7 @@
     },
     "leveling": {
       "text": "Level with Split Arrow until Lightning Arrow unlocks, then add added lightning and the critical supports as they unlock. The first checkpoint measures 383 life and 75 damage; the second measures 540. Keep the mana flask and follow the listed Precision cap through white maps.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.leveling-1-12.metrics.life",
@@ -10282,7 +10612,7 @@
     },
     "maps": {
       "text": "At red maps the build measures 84.6k damage, 23418 effective life and 7437 physical max hit. Keep the bow current, cap the elemental resistances, and let the filter hide the rest.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.maps-red.metrics.dps",
@@ -10293,7 +10623,7 @@
     },
     "bossing": {
       "text": "Pinnacle measures 132.0k damage with 35549 effective life and 10470 physical max hit. Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee. At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.",
-      "status": "auto-retry",
+      "status": "auto-breadth",
       "signed": null,
       "facts": [
         "gates.endgame-pinnacle.metrics.dps",
@@ -10301,140 +10631,6 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "c2aeb554c7f2498c"
-    }
-  },
-  "ratingEvidence": {
-    "tankiness": {
-      "axis": "tankiness",
-      "value": 4,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Lightning Arrow runs the same evasion bow shell as Ice Shot, and the seed names physical burst as the authored death mode. A 7.0k-life, 10.8k-max-hit pool behind evasion is thin when the layer fails, so four is the conservative estimate.",
-      "evidence": [
-        "src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.0k life, 10.8k max hit.",
-        "src/builds-poe1/lightning-arrow-deadeye.yaml cons: \"Evasion can fail\" and \"Physical burst kills\" are authored."
-      ],
-      "limitations": [
-        "Evasion entropy means a single unlucky sequence can bypass the layer.",
-        "Grace is dropped at red maps and pinnacle; current EHP is 23,418 at red maps and 35,549 at pinnacle. The pre-correction baselines were 28,251 and 41,636.",
-        "Chaos resistance is 60% at pinnacle with flasks off."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.ehp",
-        "gates.endgame-pinnacle.metrics.maxHit",
-        "gates.endgame-pinnacle.metrics.chaosResist"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "739fec927e710541",
-      "factsHash": "7c4c5de82e63ccd5"
-    },
-    "singleTarget": {
-      "axis": "singleTarget",
-      "value": 6,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Lightning Arrow is a pack-clearing bow skill, and the seed names single-target investment as its main con: boss damage needs a dedicated link and crit gear rather than the mapping setup. Six is a mechanics estimate, not a reading of the flask-dependent red-map floor.",
-      "evidence": [
-        "src/builds-poe1/lightning-arrow-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored.",
-        "src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics: 132k damage on the advertised link."
-      ],
-      "limitations": [
-        "With flasks off the red-map floor fails at 70,685 against 80,000 and the pinnacle floor fails at 110,290 against 125,000; the floor is flask-dependent, not the basis of this score.",
-        "The advertised link is a clear link; a dedicated boss setup is not measured."
-      ],
-      "facts": [
-        "gates.endgame-pinnacle.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "3e559663c572f044",
-      "factsHash": "0152071265f3e839"
-    },
-    "clear": {
-      "axis": "clear",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Pierce and chain give strong pack coverage and range: one volley reaches through a pack rather than stopping at the first target. Eight is the defensible mechanics estimate; the legacy 10 is a catalogue-best claim no gameplay evidence supports.",
-      "evidence": [
-        "src/builds-poe1/lightning-arrow-deadeye.yaml pros: \"Fast ranged clear\" is a weight-3 authored strength.",
-        "src/generated/builds/lightning-arrow-deadeye.json gates.maps-red.metrics: 84.5k damage at red maps."
-      ],
-      "limitations": [
-        "Chain falloff against spread packs is not observed."
-      ],
-      "facts": [
-        "gates.maps-red.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "97f22b0c397e50e5",
-      "factsHash": "46d2b2391b37f5fe"
-    },
-    "cost": {
-      "axis": "cost",
-      "value": 8,
-      "status": "ESTIMATED",
-      "confidence": "low",
-      "rationale": "No unique is required and the seed calls it a cheap league starter; the six-link and bow upgrades are the bill. Eight is an estimate with no dated prices. The rating addresses the advertised progression from league start to pinnacle.",
-      "evidence": [
-        "src/generated/builds/lightning-arrow-deadeye.json uniques: no core unique is listed.",
-        "src/builds-poe1/lightning-arrow-deadeye.yaml pros: \"Strong league starter\" is a weight-3 authored claim."
-      ],
-      "limitations": [
-        "No dated gear prices exist, so the cheap-starter claim is not quantified."
-      ],
-      "facts": [],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "a53f5ffc6c84b3e0",
-      "factsHash": null
-    },
-    "leveling": {
-      "axis": "leveling",
-      "value": 5,
-      "status": "ESTIMATED",
-      "confidence": "medium",
-      "rationale": "Split Arrow covers levels 1-11 and Lightning Arrow takes over at 12. The early and ssf-start gear now carry Intelligence suffixes, so the main-link supports are legal at every checkpoint; the remaining campaign gems are explicitly level-capped (Herald of Thunder, Flame Dash, Added Lightning Damage and the critical supports) rather than tolerated. Five reflects the late real attack skill and the capped campaign links.",
-      "evidence": [
-        "src/generated/gem-levels.json: Lightning Arrow requires level 12; Split Arrow requires level 1 and is listed in the leveling-1-12 block.",
-        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana is positive at every checkpoint once the bow has leech.",
-        "src/builds-poe1/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists."
-      ],
-      "limitations": [
-        "The campaign links are capped rather than levelled to 20, so the white-map damage is lower than the red-map link.",
-        "No campaign playtest exists."
-      ],
-      "facts": [
-        "gates.leveling-28-38.metrics.manaUnreserved",
-        "gates.leveling-38-68.metrics.manaUnreserved",
-        "gates.leveling-28-38.metrics.dps"
-      ],
-      "comparator": null,
-      "gap": null,
-      "legacy": false,
-      "provisional": true,
-      "signed": null,
-      "signOff": "missing",
-      "claimHash": "1ebc66dd9e1ea79a",
-      "factsHash": "fda94a2b93641634"
     }
   },
   "medal": "B"

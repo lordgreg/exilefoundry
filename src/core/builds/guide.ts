@@ -1,5 +1,5 @@
 /**
- * The prose claim check (PLAN-BUILDS.md R1, §12.2).
+ * The prose claim check for measured facts and placeholders.
  *
  * Prose may state a number only through a `{{path|format}}` placeholder, and
  * the formats are a closed set. This module is framework-free and deterministic

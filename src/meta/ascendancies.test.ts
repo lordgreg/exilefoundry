@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolveSlotBases } from '../core/data/resolve.ts';
-import { EXPECTED_ASCENDANCIES } from '../presets/ascendancies.expected.ts';
+import { EXPECTED_ASCENDANCIES } from '../presets/poe1/filter/ascendancies.expected.ts';
 import { ASCENDANCIES } from './ascendancies.ts';
 import { FAMILIES } from './families.ts';
 
