@@ -73,6 +73,7 @@ export interface OfficialPoe1AscendancyTopology {
     keystone: boolean;
   }[];
   edges: readonly (readonly [number, number])[];
+  backgrounds: readonly OfficialPoe1TreeBackground[];
 }
 
 interface Poe2Node {
@@ -271,7 +272,12 @@ export function buildPoe1AscendancyTopology(
   ascendancyName: string,
 ): OfficialPoe1AscendancyTopology {
   const { skillsPerOrbit, orbitRadii } = data.constants ?? {};
-  if (!skillsPerOrbit || !orbitRadii) return { nodes: [], edges: [] };
+  if (!skillsPerOrbit || !orbitRadii) {
+    return { nodes: [], edges: [], backgrounds: [] };
+  }
+  const ascendancyGroups = new Set(Object.values(data.nodes)
+    .filter((node) => node.ascendancyName === ascendancyName && node.group !== undefined)
+    .map((node) => String(node.group)));
   const nodes = Object.entries(data.nodes)
     .filter(([, node]) => node.ascendancyName === ascendancyName &&
       Number.isInteger(node.skill) && Number.isInteger(node.group) &&
@@ -309,14 +315,19 @@ export function buildPoe1AscendancyTopology(
   return {
     nodes,
     edges: [...edges.values()].sort(([a1, a2], [b1, b2]) => a1 - b1 || a2 - b2),
+    backgrounds: buildPoe1TreeBackgrounds(data, ascendancyGroups),
   };
 }
 
-export function buildPoe1TreeBackgrounds(data: Poe1Export): OfficialPoe1TreeBackground[] {
+export function buildPoe1TreeBackgrounds(
+  data: Poe1Export,
+  groupIds?: ReadonlySet<string>,
+): OfficialPoe1TreeBackground[] {
   const sheet = data.sprites.groupBackground?.['0.5'];
   const href = sheet && safeLocalAssetUrl('poe1-passive', sheet.filename);
   if (!sheet || !href) return [];
-  return Object.values(data.groups ?? {}).flatMap((group) => {
+  return Object.entries(data.groups ?? {}).flatMap(([id, group]) => {
+    if (groupIds && !groupIds.has(id)) return [];
     const background = group.background;
     const crop = background && sheet.coords[background.image];
     if (!background || !crop || !validRect(crop)) return [];
@@ -625,7 +636,7 @@ export function useOfficialPoe1AscendancyTopology(ascendancyName: string) {
     void loadPoe1Export().then((data) => {
       if (active) setTopology(buildPoe1AscendancyTopology(data, ascendancyName));
     }).catch(() => {
-      if (active) setTopology({ nodes: [], edges: [] });
+      if (active) setTopology({ nodes: [], edges: [], backgrounds: [] });
     });
     return () => { active = false; };
   }, [ascendancyName]);
