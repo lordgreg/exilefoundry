@@ -50,6 +50,7 @@ const { topology } = vi.hoisted(() => ({
     }],
   },
 }));
+const originalTopologyNodes = [...topology.nodes];
 
 vi.mock('./assets/officialTreeArtwork.ts', () => ({
   useOfficialAscendancyPortrait: () => undefined,
@@ -69,16 +70,45 @@ describe('AscendancyPanel official topology', () => {
 
     expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
     expect(markup).toContain('opacity="0.18"');
-    expect(markup.match(/fill="#e5be68"/g)).toHaveLength(2);
+    expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
     expect(markup).toContain('stroke="#e5be68"');
-    expect(markup).toContain('fill="#25232a"');
+    expect(markup).toContain('fill="#252d37"');
     expect(markup).toContain('data-node-id="27038"');
     expect(markup).toContain('data-node-id="58998"');
     expect(markup).toContain('data-node-id="90000"');
+    expect(markup).toContain('data-node-type="notable"');
+    expect(markup).toContain('data-node-type="small"');
+    expect(markup).toContain('data-selected="true"');
+    expect(markup).toContain('opacity="0.72"');
+    expect(markup).toContain('data-node-frame="notable"');
+    expect(markup).toContain('data-node-frame="small"');
     expect(markup).toContain('aria-label="Shaper of Storms, allocated at this checkpoint — Shocks always increase damage taken by at least 15%."');
     expect(markup).toContain('aria-label="Unallocated Passive, not allocated at this checkpoint — Unallocated"');
     expect(markup.match(/tabindex="0"/g)).toHaveLength(3);
+    expect(markup).toContain('stroke="#111318"');
+    expect(markup).toContain('stroke-opacity="1"');
     expect(markup).toContain('Shaper of Storms');
     expect(markup).toContain('Attack and Cast Speed');
+  });
+
+  it('keeps the public fallback honest and keyboard-readable without topology or artwork', () => {
+    topology.nodes.length = 0;
+    try {
+      const markup = renderToStaticMarkup(createElement(AscendancyPanel, {
+        ascendancyId: 'elementalist',
+        selected: [{ node: 'shaper-of-storms', lab: 1 }],
+      }));
+
+      expect(markup).toContain('Neutral node overview only');
+      expect(markup).toContain('canonical positions and connections are not included in the public fallback');
+      expect(markup).toContain('data-node-type="notable"');
+      expect(markup).toContain('data-selected="true"');
+      expect(markup).toContain('aria-label="Shaper of Storms, allocated at lab 1');
+      expect(markup).toContain('not allocated at this checkpoint');
+      expect(markup).toContain('rounded-xl');
+      expect(markup).toContain('opacity-65');
+    } finally {
+      topology.nodes.push(...originalTopologyNodes);
+    }
   });
 });
