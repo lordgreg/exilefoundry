@@ -45,6 +45,18 @@ describe('PoE 2 starter preset rule composition', () => {
             baseType: 'Divine Orb',
           });
           expect(currency.match?.ruleIndex).toBe(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Divine Orb'));
+          const gold = matchPoe2StarterCandidate(filter, {
+            className: 'Stackable Currency',
+            baseType: 'Gold',
+          });
+          expect(gold.match?.action).toBe('Show');
+          expect(gold.match?.ruleIndex).toBe(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Gold'));
+          const waystone = matchPoe2StarterCandidate(filter, {
+            className: 'Waystones',
+            baseType: 'Waystone',
+          });
+          expect(waystone.match?.action).toBe('Show');
+          expect(waystone.match?.ruleIndex).toBe(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Waystones'));
           const unlisted = matchPoe2StarterCandidate(filter, {
             className: 'Synthetic class',
             baseType: 'Synthetic unlisted item',
