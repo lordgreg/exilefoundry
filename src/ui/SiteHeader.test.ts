@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import {
   filterToolHref,
@@ -73,5 +74,18 @@ describe('site header game selection', () => {
     );
     expect(markup).toContain('href="./filter.html?game=poe2"');
     expect(markup).not.toContain('Filter unavailable');
+  });
+
+  it('offers search for both games and drops the version badge', () => {
+    for (const game of ['poe1', 'poe2'] as const) {
+      const markup = renderToStaticMarkup(
+        createElement(SiteHeader, { active: 'builds', game }),
+      );
+      expect(markup).toContain('aria-label="Search (Ctrl+K)"');
+      expect(markup).not.toContain('Search unavailable');
+      expect(markup).not.toContain('Search currently covers');
+      expect(markup).toContain('href="./changelog.html"');
+      expect(markup).not.toContain(`v${APP_VERSION}`);
+    }
   });
 });

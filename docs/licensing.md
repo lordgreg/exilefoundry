@@ -51,7 +51,7 @@ When redistributing or forking ExileFoundry under the MIT Licence:
 |---|---|
 | RePoE (`repoe-fork`) | Base item names, item classes, and tags |
 | poe.ninja | Economy tiering snapshots for currency, divination cards, and uniques |
-| Path of Building Community Fork | Offline headless oracle for build verification and patch-fact hashing |
+| Path of Building Community Fork | Published Path of Building import format |
 
 ## Related pages
 

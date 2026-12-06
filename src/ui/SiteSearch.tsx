@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import type { GameId } from '../core/games/types.ts';
 import { BUILDS } from '../compiled-data/builds.ts';
-import { searchSite, type SearchResult } from './search.ts';
+import { POE2_GUIDES } from '../compiled-data/poe2Guides.ts';
+import {
+  poe1SearchEntry,
+  poe2SearchEntry,
+  searchPages,
+  searchSite,
+  type SearchResult,
+} from './search.ts';
 
 function SearchIcon() {
   return (
@@ -46,13 +54,23 @@ function ResultRow({
 }
 
 /** Global search: Ctrl/Cmd+K, title/skill/ascendancy/tag matches and site pages. */
-export default function SiteSearch() {
+export default function SiteSearch({ game }: { game: GameId }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => searchSite(query, BUILDS), [query]);
+  const entries = useMemo(
+    () =>
+      game === 'poe2'
+        ? POE2_GUIDES.map(poe2SearchEntry)
+        : BUILDS.map(poe1SearchEntry),
+    [game],
+  );
+  const results = useMemo(
+    () => searchSite(query, entries, searchPages(game)),
+    [query, entries, game],
+  );
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

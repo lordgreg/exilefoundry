@@ -4,10 +4,10 @@ ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work i
 
 ## Current status
 
-| Game | Loot filters | Verified build guides |
+| Game | Loot filters | Build guides |
 |---|---|---|
 | **Path of Exile 1** | Live | Live (authored guide snapshots and technical validation) |
-| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Authored guide in the catalogue, unmeasured |
+| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Authored; not yet verified |
 
 No dates or unimplemented features are promised for Path of Exile 2 verified guides.
 
@@ -43,8 +43,8 @@ This pairing is a validation reference for beta work rather than proven release 
 
 ## Path of Exile 2 guide validation
 
-PoE 2 guides are authored and schema-validated; they are not measured. Path of
-Exile 1 data or snapshots are never substituted for Path of Exile 2.
+PoE 2 guides are authored and schema-validated. Path of Exile 1 data or
+snapshots are never substituted for Path of Exile 2.
 
 ## Further reading
 

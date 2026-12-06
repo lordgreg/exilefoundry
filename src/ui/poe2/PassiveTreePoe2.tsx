@@ -3,8 +3,8 @@ import { boundsOf, edgePath, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
 
 /**
  * The full Path of Exile 2 tree with the selected checkpoint's normal
- * allocations highlighted. The geometry is the committed 0.5.0 export; this is
- * a reading aid, not a measured PoB2 tree.
+ * allocations highlighted. The geometry is the committed 0.5.0 export and a
+ * reading aid.
  */
 export default function PassiveTreePoe2({
   allocated,

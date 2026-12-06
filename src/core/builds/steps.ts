@@ -235,7 +235,7 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
 
       if (step.measure !== true && !step.reason?.trim()) {
         errors.push(
-          `${where}: an unmeasured step needs a reason (set measure: true to record a PoB checkpoint)`,
+          `${where}: a step without a snapshot needs a reason (set measure: true to record one)`,
         );
       }
       if (step.treeExtensionNodeIds !== undefined) {

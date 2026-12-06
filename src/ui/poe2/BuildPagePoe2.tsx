@@ -206,7 +206,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </h2>
           <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
             Pick a root step, then a sub-step. Everything below follows that choice:
-            tree, gems, gear and the UNMEASURED step notes.
+            tree, gems and gear.
           </p>
         </div>
 
@@ -280,8 +280,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
           Pinned 0.5.0 tree geometry with this step&apos;s normal allocations
-          highlighted. The full node and respec notes are in the Maps play notes
-          below; this is a reading aid, not a measured PoB2 tree.
+          highlighted. The tree follows the selected step; the full node and
+          respec notes are in the Maps play notes below.
         </p>
         <div className="mt-3">
           <PassiveTreePoe2 allocated={selectedTree} label={guide.name} />
@@ -307,7 +307,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
           Inventory authored from the cited Maxroll planner. Item modifiers are
-          source targets, not measured PoB2 gear.
+          authored source targets.
         </p>
         <div className="mt-3">
           {selectedGear.length > 0 ? (
@@ -387,8 +387,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             Path of Building
           </h3>
           <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
-            No PoB2 export is published for this guide yet: the pinned PoE 2 verifier is
-            paused, so every step remains UNMEASURED.
+            No PoB2 export is published for this guide yet.
           </p>
         </section>
       )}
@@ -398,8 +397,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       )}
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
-        Pinned game 0.5.0 / PoB2 v0.23.1. Every step is UNMEASURED; schema
-        validation is not proof, and the PoE 2 verifier is paused.
+        Pinned game 0.5.0 / PoB2 v0.23.1. Schema validation is not proof of
+        correctness.
       </p>
     </GuidePageLayout>
   );

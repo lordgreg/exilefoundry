@@ -39,14 +39,9 @@ export function sharedNavHref(item: SharedNavItem, game: GameId): string {
 }
 
 export function filterToolHref(tool: FilterTool, game: GameId): string {
+  if (tool === 'filter') return sharedNavHref('filter', game);
   if (tool === 'tests') {
     return game === 'poe1' ? './filter-audit.html' : './filter-audit.html#game=poe2';
   }
-  const page =
-    tool === 'filter'
-      ? game === 'poe2'
-        ? 'filter.html?game=poe2'
-        : 'filter.html'
-      : 'filter-simulator.html';
-  return `./${page}${game === 'poe2' ? '#game=poe2' : ''}`;
+  return game === 'poe1' ? './filter-simulator.html' : './filter-simulator.html#game=poe2';
 }

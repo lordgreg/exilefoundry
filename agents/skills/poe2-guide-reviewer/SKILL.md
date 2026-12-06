@@ -27,8 +27,8 @@ and supports, gear acquisition and fallbacks, attributes and Spirit/reservation.
 Check that each playable label starts with the selected snapshot's exact
 `steps[].level` and names its milestone.
 Check the major-notable order and the legal level-100 target. Record unavailable
-measurement checks and treat `UNMEASURED` as an honest limitation, not proof.
-Schema validation and feasibility fixtures do not verify the guide.
+verification checks. Schema validation and feasibility fixtures do not verify
+the guide.
 
 ## Handoff
 

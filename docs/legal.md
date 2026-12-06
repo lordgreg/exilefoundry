@@ -10,7 +10,7 @@ This non-affiliation notice remains visible in the ExileFoundry user interface a
 
 ## No warranty
 
-ExileFoundry is provided "as is", without warranty of any kind, express or implied, as stated in the the MIT Licence. While build guides are checked against a pinned Path of Building oracle and loot filters are validated against a known `BaseType` registry, game patches, client updates, and edge cases can still affect in-game behaviour.
+ExileFoundry is provided "as is", without warranty of any kind, express or implied, as stated in the the MIT Licence. While build guides are compiled and validated and loot filters are validated against a known `BaseType` registry, game patches, client updates, and edge cases can still affect in-game behaviour.
 
 When using folder writing via the File System Access API, ExileFoundry verifies file snapshots and writes `.bak` backups before replacing a connected filter, but you remain responsible for keeping backups of any custom filters in your game directory.
 

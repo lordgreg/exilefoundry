@@ -207,7 +207,7 @@ describe('step triggers', () => {
 });
 
 describe('measurement', () => {
-  it('requires a reason when a step is not measured', () => {
+  it('requires a reason when a step has no snapshot', () => {
     const { errors } = resolve(
       leveling({
         sub: [
@@ -216,11 +216,11 @@ describe('measurement', () => {
       }),
     );
     expect(errors).toContain(
-      'steps.leveling.sub[0] (a): an unmeasured step needs a reason (set measure: true to record a PoB checkpoint)',
+      'steps.leveling.sub[0] (a): a step without a snapshot needs a reason (set measure: true to record one)',
     );
   });
 
-  it('accepts an editorial step that says why it is not measured', () => {
+  it('accepts an editorial step that says why it has no snapshot', () => {
     const { roots, errors } = resolve(
       leveling({
         sub: [

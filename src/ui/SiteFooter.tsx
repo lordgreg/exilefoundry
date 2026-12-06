@@ -1,4 +1,6 @@
 import { REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
+import { BUILD_VERSION } from '../compiled-data/builds.ts';
+import { APP_VERSION } from '../version.ts';
 
 /**
  * Footer links use root-relative paths because the site is served from its own
@@ -75,6 +77,9 @@ export default function SiteFooter() {
             >
               MIT licence
             </a>
+          </p>
+          <p className="pt-1 text-zinc-600">
+            builds {BUILD_VERSION} · app {APP_VERSION}
           </p>
         </div>
       </div>

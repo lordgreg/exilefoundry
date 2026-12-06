@@ -27,8 +27,8 @@ data used by the committed guides. PoE 2 filter data keeps its own generated
 tree, gem and preset namespaces, so changing one game's facts never substitutes
 or overwrites the other game's data.
 
-The shared `builds:*` dispatcher is PoE 1 only. PoE 2 build verification is
-paused. The schema validator checks JSON guides in `src/builds-poe2/`, but
+The shared `builds:*` dispatcher is PoE 1 only. PoE 2 verification is not
+available. The schema validator checks JSON guides in `src/builds-poe2/`, and
 the PoE 2 guide route is wired into the catalogue.
 
 ## Filter evidence

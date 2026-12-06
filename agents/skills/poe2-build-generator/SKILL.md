@@ -41,12 +41,12 @@ weapon-set points, connected allocations, skills/supports, gear, attributes,
 life/mana, Spirit and reservation. Reach one major notable per two-point
 ascendancy award where legal; cite any pinned topology exception. Label unknown
 acquisition `UNKNOWN` and give a fallback. There is no PoE 2
-verifier: every step is unmeasured, and feasibility fixtures are not evidence
-for this build. Compare only useful alternatives at matched levels and budgets.
+verifier, and feasibility fixtures are not evidence for this build. Compare
+only useful alternatives at matched levels and budgets.
 
 ## Handoff
 
 Report the guide path, checks completed and evidence still needed. Use
-`poe2-guide-reviewer` once and fix material findings. Keep the candidate
-unmeasured while verification is paused; never verify or publish without
-owner authorization, valid pinned evidence and permitted asset provenance.
+`poe2-guide-reviewer` once and fix material findings. Never verify or publish
+without owner authorization, valid pinned evidence and permitted asset
+provenance.

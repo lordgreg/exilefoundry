@@ -30,7 +30,7 @@ calls.
   filters.
 - **Path of Exile 2:** filter work is an explicitly gated local beta candidate
   (`VITE_POE2_BETA_CANDIDATE` in a dev build) and is not enabled on the public
-  site; PoE 2 guides stay unmeasured.
+  site; PoE 2 guides are authored and schema-validated.
 - **Guide data:** each guide links the Path of Building code for its selected
   step; methods, limits and ratings are in the documentation.
 - **Licence:** [MIT](https://exilefoundry.app/docs/licence.html).

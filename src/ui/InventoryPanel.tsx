@@ -89,7 +89,7 @@ export function ItemTooltipContent({
   return (
     <div>
       <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-gold-400">
-        {annotation ?? (item.rarity === 'UNIQUE' ? 'Suggested unique — not measured' : 'Build gear recommendation')}
+        {annotation ?? (item.rarity === 'UNIQUE' ? 'Suggested unique' : 'Build gear recommendation')}
       </span>
       {uniqueName && <strong className={`block ${colour}`}>{uniqueName}</strong>}
       <span className={`block ${colour}`}>{item.base}</span>

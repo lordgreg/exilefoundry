@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { BUILDS, BUILD_VERSION } from '../compiled-data/builds.ts';
+import { BUILDS } from '../compiled-data/builds.ts';
 import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2Guides.ts';
 import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
-import { guideChips } from './poe2/guideChips.ts';
-import { APP_VERSION } from '../version.ts';
+import { guideChips, titleCase } from './poe2/guideChips.ts';
 import MedalBadge from './MedalBadge.tsx';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
 import CataloguePage from './catalogue/CataloguePage.tsx';
@@ -47,22 +46,10 @@ interface CatalogueItem extends CatalogueEntry {
   image?: string;
 }
 
-/** Everything `builds.html` needs; only the source and its copy differ. */
-interface CatalogueSource {
-  entries: CatalogueItem[];
-  description: string;
-  hidden: number;
-  stale: number;
-  unmeasured: boolean;
-  empty: string;
-  footer: string;
-}
-
-function titleCase(slug: string): string {
-  return slug
-    .replaceAll('-', ' ')
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
+/** Shared catalogue copy; only the entries differ between games. */
+const CATALOGUE_DESCRIPTION =
+  'Browse builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front.';
+const EMPTY_CATALOGUE = 'No published builds yet.';
 
 function cardModel(item: CatalogueItem): CatalogueCardModel {
   return {
@@ -106,7 +93,7 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
   };
 }
 
-/** PoE 2's authored guides; no measurements or PoB verification yet. */
+/** PoE 2's authored guides. */
 function poe2Item(guide: Poe2Guide): CatalogueItem {
   return {
     id: guide.id,
@@ -121,34 +108,14 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
   };
 }
 
-function poe1Source(): CatalogueSource {
+function poe1Source(): CatalogueItem[] {
   // A build that has not passed every checkpoint is not in the catalogue (R10);
   // its own page still shows the named failures.
-  const published = BUILDS.filter((build) => build.status === 'verified');
-  const stale = BUILDS.filter((build) => build.status === 'stale');
-  return {
-    entries: published.map(poe1Item),
-    description:
-      'Browse verified builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front.',
-    hidden: BUILDS.length - published.length,
-    stale: stale.length,
-    unmeasured: false,
-    empty: 'No build is published yet.',
-    footer: `builds ${BUILD_VERSION} · app ${APP_VERSION} · presets and build data are committed, so a link keeps meaning the same thing.`,
-  };
+  return BUILDS.filter((build) => build.status === 'verified').map(poe1Item);
 }
 
-function poe2Source(): CatalogueSource {
-  return {
-    entries: POE2_GUIDES.map(poe2Item),
-    description:
-      'Path of Exile 2 build guides. The guide is unmeasured until the pinned PoE 2 verifier is restored.',
-    hidden: 0,
-    stale: 0,
-    unmeasured: true,
-    empty: 'No Path of Exile 2 guide is authored yet.',
-    footer: `app ${APP_VERSION} · PoE 2 guides stay unmeasured until the pinned verifier is restored.`,
-  };
+function poe2Source(): CatalogueItem[] {
+  return POE2_GUIDES.map(poe2Item);
 }
 
 function FilterRow({
@@ -188,8 +155,7 @@ function FilterRow({
 }
 
 export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
-  const source = game === 'poe2' ? poe2Source() : poe1Source();
-  const entries = source.entries;
+  const entries = game === 'poe2' ? poe2Source() : poe1Source();
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
   useEffect(() => {
@@ -327,7 +293,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
 
   const emptyNode =
     entries.length === 0 ? (
-      <p className="mt-8 text-sm text-zinc-400">{source.empty}</p>
+      <p className="mt-8 text-sm text-zinc-400">{EMPTY_CATALOGUE}</p>
     ) : (
       <div className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 px-4 py-6 text-center">
         <p className="text-sm text-zinc-400">
@@ -347,51 +313,27 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
     <CataloguePage
       game={game}
       title="Builds"
-      description={source.description}
-      countLabel={`${entries.length} builds`}
+      description={CATALOGUE_DESCRIPTION}
+      countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
-        <>
-          <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-            The optional medal summarizes the tankiness and cost ratings, not a performance
-            gate.{' '}
-            <a
-              href={RATING_METHODOLOGY_URL}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-            >
-              Rating methodology
-            </a>
-            .
-          </p>
-          {source.hidden > 0 && (
-            <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-              {source.stale > 0
-                ? `${source.stale} build${source.stale === 1 ? '' : 's'} ${
-                    source.stale === 1 ? 'is' : 'are'
-                  } stale or waiting for a PoB patch and ${source.stale === 1 ? 'is' : 'are'} delisted.`
-                : `${source.hidden} build${source.hidden === 1 ? '' : 's'} failed verification and ${
-                    source.hidden === 1 ? 'is' : 'are'
-                  } not listed.`}{' '}
-              The build&apos;s own page still explains why.
-            </p>
-          )}
-          {source.unmeasured && (
-            <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-              These PoE 2 guides are unmeasured and are not verified builds yet.
-            </p>
-          )}
-        </>
+        <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
+          The optional medal summarizes the tankiness and cost ratings, not a performance
+          gate.{' '}
+          <a
+            href={RATING_METHODOLOGY_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
+          >
+            Rating methodology
+          </a>
+          .
+        </p>
       }
       controls={controlsNode}
       entries={visible.map(cardModel)}
       empty={emptyNode}
       view={controls.view}
-      footer={
-        <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
-          {source.footer}
-        </p>
-      }
     />
   );
 }

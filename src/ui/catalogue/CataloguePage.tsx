@@ -15,7 +15,6 @@ export interface CataloguePageProps {
   controls?: ReactNode;
   empty?: ReactNode;
   view?: 'cards' | 'list';
-  footer?: ReactNode;
 }
 
 /** One catalogue shell for both games; only the entries and controls differ. */
@@ -29,7 +28,6 @@ export default function CataloguePage({
   controls,
   empty,
   view = 'cards',
-  footer,
 }: CataloguePageProps) {
   return (
     <div className="min-h-dvh">
@@ -63,7 +61,6 @@ export default function CataloguePage({
           </div>
         )}
 
-        {footer}
       </div>
       <SiteFooter />
     </div>

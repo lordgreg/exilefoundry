@@ -1,4 +1,3 @@
-import { APP_VERSION } from '../version.ts';
 import type { GameId } from '../core/games/types.ts';
 import { REPO_URL, SITE_NAME } from '../core/site.ts';
 import {
@@ -35,12 +34,8 @@ function GitHubIcon() {
 
 /**
  * One header for every page. It carries the product name, the page nav and the
- * build version, so the filter builder and the build guide read as one site
+ * shared search, so the filter builder and the build guide read as one site
  * instead of two applications that happen to share a palette.
- *
- * The version badge is the changelog link: a release history is not a
- * destination people browse, it is the answer to "what changed in this
- * version".
  */
 export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage; game?: GameId }) {
   const showTools = active === 'filter' || active === 'demo' || active === 'tests';
@@ -137,18 +132,19 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           >
             Docs
           </a>
+          <a
+            href="./changelog.html"
+            aria-current={active === 'changelog' ? 'page' : undefined}
+            className={
+              active === 'changelog'
+                ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+            }
+          >
+            Changelog
+          </a>
           <span className="flex-1" aria-hidden="true" />
-          {game === 'poe1' ? (
-            <SiteSearch />
-          ) : (
-            <span
-              aria-disabled="true"
-              title="Search currently covers Path of Exile 1 only."
-              className="cursor-not-allowed rounded-md px-2.5 py-1.5 text-zinc-600"
-            >
-              Search unavailable
-            </span>
-          )}
+          <SiteSearch game={game} />
           <a
             href={REPO_URL}
             target="_blank"
@@ -158,18 +154,6 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             <GitHubIcon />
-          </a>
-          <a
-            href="./changelog.html"
-            title="Changelog"
-            aria-current={active === 'changelog' ? 'page' : undefined}
-            className={
-              active === 'changelog'
-                ? 'rounded border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[10px] text-gold-200'
-                : 'rounded border border-ink-700 px-2 py-0.5 text-[10px] text-zinc-600 transition-colors hover:border-ink-500 hover:text-zinc-300'
-            }
-          >
-            v{APP_VERSION}
           </a>
         </nav>
       </div>

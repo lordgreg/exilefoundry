@@ -12,6 +12,9 @@ describe('landing game chooser', () => {
     expect(html).toContain('href="./builds.html?game=poe2"');
     expect(html).toContain('Path of Exile 1');
     expect(html).toContain('Path of Exile 2');
+    expect(html).toContain('Authored builds with technical validation at every step.');
+    expect(html).toContain('Authored Path of Exile 2 guides in the shared catalogue.');
+    expect(html).not.toContain('measured');
     expect(html.match(/<main/g)).toHaveLength(1);
   });
 });

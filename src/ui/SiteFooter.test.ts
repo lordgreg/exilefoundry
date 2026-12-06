@@ -2,6 +2,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
+import { BUILD_VERSION } from '../compiled-data/builds.ts';
+import { APP_VERSION } from '../version.ts';
 import SiteFooter from './SiteFooter.tsx';
 
 describe('site footer', () => {
@@ -20,6 +22,7 @@ describe('site footer', () => {
     expect(html).toContain('>poe.ninja</a>.');
     expect(html).toContain('href="/docs/licence.html"');
     expect(html).toContain(`href="${REPO_URL}"`);
+    expect(html).toContain(`builds ${BUILD_VERSION} · app ${APP_VERSION}`);
   });
 
   it('renders exactly one landmark footer with every destination', () => {

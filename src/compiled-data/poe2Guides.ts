@@ -75,7 +75,7 @@ export interface Poe2Guide {
   steps: Partial<Record<StepRootId, Poe2GuideRoot>>;
   ascendancyOrder: AscendancyPoint[];
   guide: Poe2GuideSections;
-  /** A published Path of Building code; absent while the PoE 2 verifier is paused. */
+  /** A published Path of Building code; absent when the guide has no PoB2 export. */
   pob?: Build['pob'];
   changelog?: BuildChangelogEntry[];
   updatedAt: string;

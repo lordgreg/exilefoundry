@@ -30,7 +30,7 @@ Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `EST
 ## Supported games
 
 - **Path of Exile 1** is live for both build guides and build-specific loot filters.
-- **Path of Exile 2** filter work exists as an explicitly gated local beta candidate using marked assumed capabilities; it is not enabled on the public site. Verified PoE 2 build guides are gated on the Path of Building 2 feasibility check and a dedicated PoE 2 verification pipeline.
+- **Path of Exile 2** filter work exists as an explicitly gated local beta candidate using marked assumed capabilities; it is not enabled on the public site. The authored PoE 2 guide appears in the shared catalogue and is not yet verified.
 
 See [Supported games](./games.html) for how game data, capabilities, and compatibility are isolated.
 

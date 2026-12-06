@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Build } from '../core/builds/types.ts';
-import { BUILDS, BUILD_VERSION, getBuildEntry } from '../compiled-data/builds.ts';
+import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
 import { levelingPlan } from '../core/builds/leveling.ts';
 import {
   currentStep,
@@ -33,7 +33,6 @@ import type { GuideSection } from './build/GuideSectionNav.tsx';
 import GuidePageLayout from './guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { buildGuideTitle } from './buildTitle.ts';
-import { APP_VERSION } from '../version.ts';
 import { PageHeading } from './PageHeading.tsx';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
@@ -589,8 +588,7 @@ export default function BuildPagePoe1() {
 
         <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
           <p>
-            Provenance: seed <code>{build.seedHash}</code> · builds{' '}
-            {BUILD_VERSION} · app {APP_VERSION}
+            Provenance: seed <code>{build.seedHash}</code>
             {build.pipeline?.checkedAt
               ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}`
               : ''}

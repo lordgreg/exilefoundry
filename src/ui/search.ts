@@ -1,5 +1,9 @@
 import type { BuildIndexEntry } from '../core/builds/types.ts';
+import type { GameId } from '../core/games/types.ts';
+import type { Poe2Guide } from '../compiled-data/poe2Guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
+import { guideChips, titleCase } from './poe2/guideChips.ts';
+import { buildsPageHref, filterToolHref } from './siteHeaderNavigation.ts';
 
 export interface SearchPage {
   id: string;
@@ -9,43 +13,124 @@ export interface SearchPage {
   keywords: string[];
 }
 
-export const SEARCH_PAGES: SearchPage[] = [
+interface SearchPageDefinition {
+  id: string;
+  title: string;
+  description: string;
+  keywords: string[];
+  href: (game: GameId) => string;
+}
+
+/**
+ * One page list for both games. Hrefs come from the shared navigation helpers
+ * so the search cannot point at a route the header does not use.
+ */
+const SEARCH_PAGE_DEFINITIONS: SearchPageDefinition[] = [
   {
     id: 'builds',
     title: 'Build catalogue',
     description: 'Every published build',
-    href: './',
     keywords: ['builds', 'catalogue', 'home', 'guides'],
+    href: buildsPageHref,
   },
   {
     id: 'filter',
     title: 'Filter builder',
     description: 'Generate a loot filter',
-    href: './filter.html',
     keywords: ['filter', 'loot', 'builder'],
+    href: (game) => filterToolHref('filter', game),
   },
   {
     id: 'changelog',
     title: 'Changelog',
     description: 'Release notes and commits',
-    href: './changelog.html',
     keywords: ['changelog', 'releases', 'notes', 'commits'],
+    href: () => './changelog.html',
   },
   {
     id: 'demo',
     title: 'Loot simulator',
     description: 'Test a filter on sample drops',
-    href: './filter-simulator.html',
     keywords: ['demo', 'loot', 'simulator', 'test'],
+    href: (game) => filterToolHref('demo', game),
   },
   {
     id: 'tests',
     title: 'Behaviour audit',
     description: 'Every build against the drop catalogue',
-    href: './filter-audit.html',
     keywords: ['audit', 'tests', 'behaviour', 'report'],
+    href: (game) => filterToolHref('tests', game),
   },
 ];
+
+export function searchPages(game: GameId): SearchPage[] {
+  return SEARCH_PAGE_DEFINITIONS.map(({ id, title, description, keywords, href }) => ({
+    id,
+    title,
+    description,
+    href: href(game),
+    keywords,
+  }));
+}
+
+/**
+ * One searchable build, normalized from either game's data source. Ranked
+ * fields are optional so the ranking stays a plain max over what exists.
+ */
+export interface SearchEntry {
+  id: string;
+  name: string;
+  subtitle: string;
+  href: string;
+  mainSkill?: string;
+  ascendancy?: string;
+  className?: string;
+  family?: string;
+  season?: string;
+  chips?: string[];
+  summary?: string;
+}
+
+function ascendancyName(build: BuildIndexEntry): string {
+  try {
+    return getAscendancy(build.ascendancyId).name;
+  } catch {
+    return build.ascendancyId.replaceAll('-', ' ');
+  }
+}
+
+export function poe1SearchEntry(build: BuildIndexEntry): SearchEntry {
+  const ascendancy = ascendancyName(build);
+  return {
+    id: build.id,
+    name: build.name,
+    subtitle: `${build.class} / ${ascendancy} · ${build.mainSkill}`,
+    href: `./build.html#build=${build.id}`,
+    mainSkill: build.mainSkill,
+    ascendancy,
+    className: build.class,
+    family: build.family,
+    season: build.season?.name,
+    chips: (build.chips ?? []).map((chip) => chip.label),
+    summary: build.summary,
+  };
+}
+
+export function poe2SearchEntry(guide: Poe2Guide): SearchEntry {
+  return {
+    id: guide.id,
+    name: guide.name,
+    subtitle: `${guide.className} / ${guide.ascendancy} · ${guide.mainSkill}`,
+    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
+    mainSkill: guide.mainSkill,
+    ascendancy: guide.ascendancy,
+    className: guide.className,
+    family: guide.family ? titleCase(guide.family) : undefined,
+    season: guide.season ? titleCase(guide.season) : undefined,
+    chips: guideChips(guide).map((chip) => chip.label),
+    summary: guide.summary,
+  };
+}
 
 export interface SearchResult {
   kind: 'build' | 'page';
@@ -57,14 +142,6 @@ export interface SearchResult {
   chips?: string[];
 }
 
-function ascendancyName(build: BuildIndexEntry): string {
-  try {
-    return getAscendancy(build.ascendancyId).name;
-  } catch {
-    return build.ascendancyId.replaceAll('-', ' ');
-  }
-}
-
 function scoreText(query: string, text: string | undefined): number {
   if (!text) return 0;
   const value = text.toLowerCase();
@@ -74,18 +151,17 @@ function scoreText(query: string, text: string | undefined): number {
   return 0;
 }
 
-function scoreBuild(query: string, build: BuildIndexEntry): number {
-  const ascendancy = ascendancyName(build);
-  const chips = (build.chips ?? []).map((chip) => chip.label);
+function scoreEntry(query: string, entry: SearchEntry): number {
+  const chips = entry.chips ?? [];
   return Math.max(
-    scoreText(query, build.name),
-    scoreText(query, build.mainSkill) * 0.95,
-    scoreText(query, ascendancy) * 0.9,
-    scoreText(query, build.class) * 0.85,
-    scoreText(query, build.family) * 0.7,
-    scoreText(query, build.season?.name) * 0.65,
+    scoreText(query, entry.name),
+    scoreText(query, entry.mainSkill) * 0.95,
+    scoreText(query, entry.ascendancy) * 0.9,
+    scoreText(query, entry.className) * 0.85,
+    scoreText(query, entry.family) * 0.7,
+    scoreText(query, entry.season) * 0.65,
     ...chips.map((chip) => scoreText(query, chip) * 0.8),
-    scoreText(query, build.summary) * 0.35,
+    scoreText(query, entry.summary) * 0.35,
   );
 }
 
@@ -98,13 +174,13 @@ function scorePage(query: string, page: SearchPage): number {
 }
 
 /**
- * Ranked, offline search over the compiled catalogue and the site's pages.
- * Exact titles win, then skills/ascendancies, then tags and summary text.
+ * Ranked, offline search over the selected game's catalogue and the site's
+ * pages. Exact titles win, then skills/ascendancies, then tags and summary text.
  */
 export function searchSite(
   rawQuery: string,
-  builds: BuildIndexEntry[],
-  pages: SearchPage[] = SEARCH_PAGES,
+  entries: SearchEntry[],
+  pages: SearchPage[] = searchPages('poe1'),
 ): SearchResult[] {
   const query = rawQuery.trim().toLowerCase();
   if (!query) {
@@ -118,15 +194,15 @@ export function searchSite(
     }));
   }
 
-  const buildResults: SearchResult[] = builds
-    .map((build) => ({
+  const entryResults: SearchResult[] = entries
+    .map((entry) => ({
       kind: 'build' as const,
-      id: build.id,
-      title: build.name,
-      subtitle: `${build.class} / ${ascendancyName(build)} · ${build.mainSkill}`,
-      href: `./build.html#build=${build.id}`,
-      score: scoreBuild(query, build),
-      chips: (build.chips ?? []).map((chip) => chip.label),
+      id: entry.id,
+      title: entry.name,
+      subtitle: entry.subtitle,
+      href: entry.href,
+      score: scoreEntry(query, entry),
+      chips: entry.chips,
     }))
     .filter((result) => result.score > 0)
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
@@ -145,5 +221,5 @@ export function searchSite(
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
     .slice(0, 5);
 
-  return [...buildResults, ...pageResults];
+  return [...entryResults, ...pageResults];
 }

@@ -7,13 +7,13 @@ const GAMES = [
     id: 'poe1',
     name: 'Path of Exile 1',
     href: buildsPageHref('poe1'),
-    description: 'Verified builds measured with Path of Building at every checkpoint.',
+    description: 'Authored builds with technical validation at every step.',
   },
   {
     id: 'poe2',
     name: 'Path of Exile 2',
     href: buildsPageHref('poe2'),
-    description: 'Guides measured against pinned Path of Building 2 data.',
+    description: 'Authored Path of Exile 2 guides in the shared catalogue.',
   },
 ] as const;
 
@@ -39,7 +39,7 @@ export default function LandingPage() {
         </h1>
         <p className="mt-2 text-sm text-zinc-400">{SITE_TAGLINE}</p>
         <p className="mt-6 max-w-md text-center text-sm leading-relaxed text-zinc-400">
-          Choose a game to browse its verified build guides.
+          Choose a game to browse its build guides.
         </p>
 
         <nav

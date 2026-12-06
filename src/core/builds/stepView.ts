@@ -43,7 +43,7 @@ export interface StepViewStep {
   measurementKey?: string;
   /** What changes at this step. Authored on a migrated seed. */
   watch?: string;
-  /** Why an editorial step is unmeasured. */
+  /** Why an editorial step has no snapshot. */
   reason?: string;
 }
 

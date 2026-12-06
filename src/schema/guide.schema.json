@@ -22,7 +22,7 @@
     },
     "treeAllocationDeltas": {
       "type": "boolean",
-      "description": "Emit measured per-step allocation deltas only for guides whose routes have been reviewed."
+      "description": "Emit per-step allocation deltas only for guides whose routes have been reviewed."
     },
     "schemaVersion": {
       "const": 1
@@ -225,7 +225,7 @@
           "type": "object",
           "additionalProperties": false,
           "minProperties": 1,
-          "description": "PoE 1 guide steps as three roots over authored sub-steps. A sub-step is authored, never generated from its trigger; `level` is the level it is read and measured at.",
+          "description": "PoE 1 guide steps as three roots over authored sub-steps. A sub-step is authored, never generated from its trigger; `level` is the level it is read at.",
           "properties": {
             "leveling": {
               "$ref": "#/$defs/stepRoot"
@@ -348,7 +348,7 @@
             "remove",
             "add"
           ],
-          "description": "A measured, equal-cost branch replacement on the generated endgame plan before checkpoint pruning.",
+          "description": "An equal-cost branch replacement on the generated endgame plan before checkpoint pruning.",
           "properties": {
             "remove": {
               "$ref": "#/$defs/passiveNodeIds"
@@ -481,7 +481,7 @@
     },
     "pob": {
       "type": "object",
-      "description": "An exported Path of Building code for the published guide. PoE 2 seeds may omit it while the pinned verifier is paused.",
+      "description": "An exported Path of Building code for the published guide. PoE 2 seeds may omit it.",
       "additionalProperties": false,
       "required": [
         "ref",
@@ -687,7 +687,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "description": "The level the step is read and measured at."
+          "description": "The level the step is read at."
         },
         "main": {
           "type": "string",
@@ -761,7 +761,7 @@
         },
         "treeExtensionNodeIds": {
           "$ref": "#/$defs/passiveNodeIds",
-          "description": "Explicit additional PoE 1 node IDs appended to the preceding tree for a measured level-100 Endgame extension."
+          "description": "Explicit additional PoE 1 node IDs appended to the preceding tree for a level-100 Endgame extension."
         },
         "label": {
           "type": "string",
