@@ -44,10 +44,26 @@ describe('pinned PoE 2 validation filters', () => {
       const prepared = preparePoe2StarterFilter(
         state,
         [],
-        poe2CandidateHeader(APP_VERSION, catalogue.version),
+        poe2CandidateHeader(APP_VERSION, catalogue.version, {
+          phase: state.phase,
+          strictness: state.strictness,
+        }),
       );
       expect(prepared.ok, prepared.ok ? '' : prepared.diagnostics[0]?.message).toBe(true);
       if (!prepared.ok) return;
+
+      const header = prepared.text.split('\n\n')[0]!.split('\n');
+      const phaseName = catalogue.phases.find(({ id }) => id === state.phase)!.name;
+      const strictnessName = catalogue.strictness.find(
+        ({ id }) => id === state.strictness,
+      )!.name;
+      expect(header).toEqual(expect.arrayContaining([
+        '# Build-specific loot filter - local candidate',
+        `# Phase: ${phaseName} - ${strictnessName}`,
+        '# Generated at https://exilefoundry.app/',
+        '# Not affiliated with or endorsed by Grinding Gear Games.',
+      ]));
+      expect(header.length).toBeLessThanOrEqual(16);
 
       const fileName = poe2FilterFileName(`validation-${name}`);
       const checked = validatePoe2ArtifactOwnership({
