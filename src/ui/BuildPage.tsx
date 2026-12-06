@@ -29,6 +29,7 @@ import StepPlanPanel from './StepPlanPanel.tsx';
 import FeedbackPanel from './FeedbackPanel.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import BuildChangelog from './build/BuildChangelog.tsx';
+import { ascendancySelectionForStep } from './build/ascendancySelection.ts';
 import MeasurementsReport from './build/MeasurementsReport.tsx';
 import PobCode from './build/PobCode.tsx';
 import StepPicker from './build/StepPicker.tsx';
@@ -237,6 +238,7 @@ function Poe1BuildPage() {
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
   const current = currentStep(roots, step);
+  const ascendancySelection = ascendancySelectionForStep(build, step);
   const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
   const measurementKey = measuredStep?.measurementKey ?? step;
   const measurement = build.measurements?.[measurementKey];
@@ -737,14 +739,14 @@ function Poe1BuildPage() {
                   Ascendancy
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                  The full ascendancy, with every notable and path passive. This build’s
-                  authored final choices are listed below; checkpoint-specific allocations
-                  are not available in the current evidence, so the topology stays neutral.
+                  The selected step’s major choices are highlighted. Local official tree data
+                  also shows its exact allocated path nodes and connections.
                 </p>
                 <div className="mt-3">
                   <AscendancyPanel
                     ascendancyId={build.ascendancyId}
-                    selected={[]}
+                    selected={ascendancySelection.selected}
+                    selectedNodeIds={ascendancySelection.selectedNodeIds}
                   />
                 </div>
               </section>

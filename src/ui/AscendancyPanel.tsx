@@ -30,6 +30,7 @@ function position(radius: number, angle: number): CSSProperties {
 function OfficialAscendancyGraph({
   ascendancy,
   selected,
+  selectedNodeIds,
   topology,
   art,
   ascendancyId,
@@ -37,12 +38,13 @@ function OfficialAscendancyGraph({
   ascendancy: NonNullable<ReturnType<typeof getFullAscendancy>>;
   ascendancyId: string;
   selected: AscendancyPoint[];
+  selectedNodeIds: readonly number[];
   topology?: OfficialPoe1AscendancyTopology;
   art?: (nodeId: number | string, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
   if (!topology?.nodes.length) return null;
   const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
-  const selectedIds = new Set<number>();
+  const selectedIds = new Set(selectedNodeIds.filter((id) => bySkill.has(id)));
   const unresolved: string[] = [];
   const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
   for (const point of selected) {
@@ -69,6 +71,37 @@ function OfficialAscendancyGraph({
         viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
         className="h-72 w-full"
       >
+        {topology.backgrounds?.map((background, index) => {
+          const { frame } = background;
+          const width = frame.width * 2;
+          const height = frame.height * 2;
+          return (
+            <g
+              key={`background-${index}`}
+              opacity={background.half ? 0.18 : 0.14}
+              aria-hidden="true"
+            >
+              <svg
+                x={background.x - width / 2}
+                y={background.y - height / 2}
+                width={width}
+                height={height}
+                viewBox={`0 0 ${frame.width} ${frame.height}`}
+                preserveAspectRatio="none"
+                overflow="hidden"
+              >
+                <image
+                  href={frame.href}
+                  x={-frame.x}
+                  y={-frame.y}
+                  width={frame.sheetWidth}
+                  height={frame.sheetHeight}
+                  preserveAspectRatio="none"
+                />
+              </svg>
+            </g>
+          );
+        })}
         {topology.edges.map(([from, to]) => {
           const a = bySkill.get(from);
           const b = bySkill.get(to);
@@ -112,7 +145,7 @@ function OfficialAscendancyGraph({
           const diameter = node.notable ? 48 : 34;
           const frame = art?.(node.id, chosen);
           return (
-            <g key={node.id}>
+            <g key={node.id} data-node-id={node.id}>
               {frame && (
                 <TreeSprite
                   frame={frame}
@@ -137,9 +170,9 @@ function OfficialAscendancyGraph({
         })}
       </svg>
       <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-500">
-        Node positions and connections come from the pinned PoE 1 export. Selected major nodes
-        resolve by exact exported name; intermediate allocation IDs are not part of the current
-        authored checkpoint evidence.
+        Node positions, connections and group backgrounds come from the pinned PoE 1 export.
+        Selected path nodes and connections use exact checkpoint allocation IDs; major lab
+        labels resolve through the authored node mapping.
         {unresolved.length > 0 && ` Unresolved authored IDs: ${unresolved.join(', ')}.`}
       </p>
     </div>
@@ -154,9 +187,11 @@ function OfficialAscendancyGraph({
 export default function AscendancyPanel({
   ascendancyId,
   selected,
+  selectedNodeIds = [],
 }: {
   ascendancyId: string;
   selected: AscendancyPoint[];
+  selectedNodeIds?: readonly number[];
 }) {
   const ascendancy = getFullAscendancy(ascendancyId);
   const portrait = useOfficialAscendancyPortrait(ascendancy?.name ?? '');
@@ -176,6 +211,7 @@ export default function AscendancyPanel({
           ascendancy={ascendancy}
           ascendancyId={ascendancyId}
           selected={selected}
+          selectedNodeIds={selectedNodeIds}
           topology={topology}
           art={treeArt}
         />
