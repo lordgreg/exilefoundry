@@ -71,6 +71,14 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Unnamed Heartwood');
   });
 
+  it('shows the authored PoB2 export code', () => {
+    const guide = renderGuide();
+    expect(guide).toContain('Copy full PoB2 code');
+    expect(guide).toContain('The authored PoB2 export carries the maps-entry checkpoint');
+    expect(guide).toContain('Path of Building 2 code');
+    expect(guide).not.toContain('No PoB2 export is published for this guide yet.');
+  });
+
   it('keeps charm item levels in step with the guide level', () => {
     const charmsByStep = grimPillars.charms as unknown as Record<
       string,

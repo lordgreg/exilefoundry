@@ -437,7 +437,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       </section>
 
       {guide.pob ? (
-        <PobCode buildId={guide.id} pob={guide.pob} />
+        <PobCode buildId={guide.id} pob={guide.pob} game="poe2" />
       ) : (
         <section aria-labelledby="pob">
           <h3
