@@ -35,6 +35,7 @@ export interface Poe2BuildFilterOption {
   name: string;
   summary: string;
   className?: string;
+  ascendancy?: string;
   mainSkill?: string;
   phaseNotice?: Partial<Record<Poe2Phase, string>>;
 }
@@ -480,9 +481,13 @@ export function describePoe2Selection(
   if (state.mode === 'build') {
     const build = builds.find(({ id }) => id === state.buildId);
     const phaseNotice = build?.phaseNotice?.[state.phase];
+    const eyebrow =
+      build?.className && build.ascendancy
+        ? `${build.className} / ${build.ascendancy}`
+        : 'Build candidate';
     return {
       title: build?.name ?? state.buildId,
-      eyebrow: 'Build candidate',
+      eyebrow,
       summary: [build?.summary, phaseNotice].filter(Boolean).join(' '),
     };
   }

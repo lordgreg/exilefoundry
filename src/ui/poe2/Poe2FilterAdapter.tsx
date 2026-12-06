@@ -585,6 +585,12 @@ export function Poe2FilterAdapter({
     mainSkill: build.mainSkill ?? '',
   }));
 
+  const buildBackgroundImage =
+    state?.mode === 'build' &&
+    buildProfiles.some((build) => build.id === state.buildId)
+      ? `${import.meta.env.BASE_URL}builds/${state.buildId}.webp`
+      : undefined;
+
   return (
     <FilterPageShell game="poe2">
         <div>
@@ -644,10 +650,21 @@ export function Poe2FilterAdapter({
                 eyebrow={summary.eyebrow}
                 title={summary.title}
                 description={summary.summary}
+                {...(buildBackgroundImage ? { backgroundImage: buildBackgroundImage } : {})}
                 chips={summaryChips}
                 economyNote={state.mode !== 'from-scratch'
                   ? <EconomyTierNote leagueName={economy?.league.name ?? 'Current league'} />
                   : undefined}
+                share={
+                  <FilterSharePanel
+                    copied={copied}
+                    codeInput={shareCode}
+                    onCodeInput={setShareCode}
+                    onCopy={() => void copyShare()}
+                    onImport={() => void importShare()}
+                    gameName="Path of Exile 2"
+                  />
+                }
                 preview={previewEvaluate
                   ? {
                       items: POE2_SIMULATOR_PREVIEW_ITEMS,
@@ -711,16 +728,7 @@ export function Poe2FilterAdapter({
                 game: file.game ?? null,
                 ambiguous: file.ambiguous ?? false,
               }]).length > 0}
-            >
-              <FilterSharePanel
-                copied={copied}
-                codeInput={shareCode}
-                onCodeInput={setShareCode}
-                onCopy={() => void copyShare()}
-                onImport={() => void importShare()}
-                gameName="Path of Exile 2"
-              />
-            </SaveBuildPanel>
+            />
           )}
 
           {state && compiled?.ok && compiled.artifact && (

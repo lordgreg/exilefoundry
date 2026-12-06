@@ -218,6 +218,9 @@ function FilterPageBody({
   const family = getFamily(state.familyId);
   const ascendancy = getAscendancy(state.ascendancyId);
   const buildEntry = getBuildEntry(state.buildId);
+  const buildAscendancy = buildEntry
+    ? ASCENDANCIES.find((entry) => entry.id === buildEntry.ascendancyId)
+    : undefined;
   const buildOptions = useMemo(
     () => sortBuilds(BUILDS, buildSort, 'desc'),
     [buildSort],
@@ -583,7 +586,9 @@ function FilterPageBody({
         : state.mode === 'ascendancy'
           ? `${ascendancy.class} / Ascendancy`
           : state.mode === 'build'
-            ? `${ascendancy.class} / Our build`
+            ? buildEntry && buildAscendancy
+              ? `${buildEntry.class} / ${buildAscendancy.name}`
+              : `${ascendancy.class} / Our build`
             : `${ascendancy.class} / ${family.name}`;
 
   return (
@@ -679,6 +684,16 @@ function FilterPageBody({
               economyNote={state.mode !== 'scratch'
                 ? <EconomyTierNote leagueName={ECONOMY.league.name} />
                 : undefined}
+              share={
+                <FilterSharePanel
+                  copied={copied === 'code'}
+                  codeInput={codeInput}
+                  onCodeInput={setCodeInput}
+                  onCopy={() => void copyCode()}
+                  onImport={() => void runImportCode()}
+                  gameName="Path of Exile 1"
+                />
+              }
               preview={{ rules: filter.rules, hash: wizardHash(state) }}
             />
           )}
@@ -719,16 +734,7 @@ function FilterPageBody({
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
               }}
-            >
-              <FilterSharePanel
-                copied={copied === 'code'}
-                codeInput={codeInput}
-                onCodeInput={setCodeInput}
-                onCopy={() => void copyCode()}
-                onImport={() => void runImportCode()}
-                gameName="Path of Exile 1"
-              />
-            </SaveBuildPanel>
+            />
 
             <AdvancedRules
               baseRules={baseFilter.rules}

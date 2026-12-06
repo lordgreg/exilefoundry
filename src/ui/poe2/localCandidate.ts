@@ -32,6 +32,7 @@ export const POE2_LOCAL_BUILDS = [{
   id: LOCAL_BUILD_ID,
   name: 'Grim Pillars Spell Totem Oracle',
   className: 'Druid',
+  ascendancy: 'Oracle',
   mainSkill: 'Grim Pillars',
   summary:
     'Druid Oracle spell-totem build. Prioritizes caster weapons, foci and Spirit gear; item matching is not verified.',
