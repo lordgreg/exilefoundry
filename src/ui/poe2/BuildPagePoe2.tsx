@@ -31,6 +31,7 @@ import {
 } from '../../compiled-data/poe2Guides.ts';
 import { guideChips, titleCase } from './guideChips.ts';
 import { poe2TrialMilestone } from './poe2Trials.ts';
+import type { Poe2Phase, Poe2Strictness } from './candidateState.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
@@ -41,8 +42,29 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pob', label: 'Path of Building' },
+  { id: 'filter', label: 'Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
+
+/** The guide maps onto the builder's phase and strictness ids, not labels. */
+const FILTER_LINKS: readonly {
+  label: string;
+  phase: Poe2Phase;
+  strictness: Poe2Strictness;
+}[] = [
+  { label: 'Campaign · Soft', phase: 'campaign', strictness: 'soft' },
+  { label: 'Maps · Strict', phase: 'maps', strictness: 'strict' },
+  { label: 'Endgame · Strict', phase: 'endgame', strictness: 'strict' },
+  { label: 'Endgame · Uber', phase: 'endgame', strictness: 'uber' },
+];
+
+function filterHref(
+  buildId: string,
+  phase: Poe2Phase,
+  strictness: Poe2Strictness,
+): string {
+  return `./filter.html?game=poe2#mode=build&build=${encodeURIComponent(buildId)}&phase=${phase}&strictness=${strictness}`;
+}
 
 export function parsePoe2GuideHash(hash: string): {
   buildId: string | null;
@@ -451,6 +473,34 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </p>
         </section>
       )}
+
+      <section id="filter" aria-labelledby="filter-title">
+        <h2
+          id="filter-title"
+          className="text-lg font-semibold tracking-tight text-white"
+        >
+          Filter
+        </h2>
+        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+          The filter is generated from this guide&apos;s build data, not from a
+          family tag: the bases, gems and phases are the ones shown above. Pick
+          the phase that matches where you are.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {FILTER_LINKS.map((entry) => (
+            <a
+              key={entry.label}
+              href={filterHref(guide.id, entry.phase, entry.strictness)}
+              className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
+            >
+              {entry.label}
+              <span className="mt-0.5 block text-[10px] text-zinc-600">
+                open in the filter builder
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {guide.changelog && guide.changelog.length > 0 && (
         <BuildChangelog changelog={guide.changelog} />

@@ -72,6 +72,7 @@ import {
   compileLocalPoe2Filter,
 } from './poe2/localCandidate.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
+import { poe2BuildIds } from './poe2/catalogue.ts';
 
 const Poe2FilterAdapter = lazy(() => import('./poe2/Poe2FilterAdapter.tsx'));
 
@@ -771,10 +772,21 @@ function FilterPageBody({
 }
 
 export default function Wizard({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
+  /**
+   * Direct links include build selections (`mode=build&build=…`), so the router
+   * catalogue must carry the build ids or a valid guide link would be rejected
+   * as unavailable before the adapter can validate it. Memoised because the
+   * router reclassifies whenever its catalogue identity changes.
+   */
+  const routeCatalogue = useMemo(
+    () =>
+      POE2_LOCAL_CATALOGUE_IDS
+        ? { ...POE2_LOCAL_CATALOGUE_IDS, builds: poe2BuildIds(POE2_LOCAL_BUILDS) }
+        : undefined,
+    [],
+  );
   const route = useHashRoute(
-    POE2_LOCAL_CATALOGUE_IDS
-      ? { catalogue: POE2_LOCAL_CATALOGUE_IDS, fallbackGame: game }
-      : undefined,
+    routeCatalogue ? { catalogue: routeCatalogue, fallbackGame: game } : undefined,
   );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;

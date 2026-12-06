@@ -79,6 +79,26 @@ describe('PoE 2 guide route', () => {
     expect(guide).not.toContain('No PoB2 export is published for this guide yet.');
   });
 
+  it('links the generated filter into the PoE 2 builder', () => {
+    const guide = renderGuide();
+    // Contents nav entry and its scroll target.
+    expect(guide).toContain('href="#filter"');
+    expect(guide).toContain('id="filter"');
+    expect(guide).toContain('aria-labelledby="filter-title"');
+
+    // `renderToStaticMarkup` escapes the `&` separators in the href.
+    const filterHref = (phase: string, strictness: string) =>
+      `href="./filter.html?game=poe2#mode=build&amp;build=grim-pillars-spell-totem-oracle&amp;phase=${phase}&amp;strictness=${strictness}"`;
+    expect(guide).toContain(filterHref('campaign', 'soft'));
+    expect(guide).toContain(filterHref('maps', 'strict'));
+    expect(guide).toContain(filterHref('endgame', 'strict'));
+    expect(guide).toContain(filterHref('endgame', 'uber'));
+    expect(guide).toContain('Campaign · Soft');
+    expect(guide).toContain('Maps · Strict');
+    expect(guide).toContain('Endgame · Strict');
+    expect(guide).toContain('Endgame · Uber');
+  });
+
   it('keeps charm item levels in step with the guide level', () => {
     const charmsByStep = grimPillars.charms as unknown as Record<
       string,
