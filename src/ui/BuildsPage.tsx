@@ -105,6 +105,7 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
+    image: `./builds/${guide.id}.webp`,
   };
 }
 

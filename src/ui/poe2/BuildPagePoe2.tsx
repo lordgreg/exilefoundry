@@ -28,6 +28,7 @@ import {
   type Poe2GuideStep,
 } from '../../compiled-data/poe2Guides.ts';
 import { guideChips, titleCase } from './guideChips.ts';
+import { poe2TrialMilestone } from './poe2Trials.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
@@ -170,6 +171,18 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       onSelect={selectStep}
       header={
         <header>
+          <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
+            <img
+              src={`./builds/${guide.id}.webp`}
+              alt={`${guide.name} key art`}
+              className="h-48 w-full object-cover object-center sm:h-64"
+              loading="eager"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/20 to-transparent" />
+            <figcaption className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+              {guide.mainSkill} · generated key art
+            </figcaption>
+          </figure>
           <PageHeading
             eyebrow={`${guide.className} / ${guide.ascendancy}`}
             title={guide.name}
@@ -358,8 +371,9 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Ascendancy
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-          {guide.ascendancy} · one major notable per two-point award. The graph
-          highlights the points allocated at this step.
+          {guide.ascendancy} · ascendancy points come from trials. Each two-point
+          award buys one major notable, and either trial grants points 5–8. The
+          graph highlights the points allocated at this step.
         </p>
         <div className="mt-3">
           <AscendancyPanelPoe2
@@ -367,12 +381,30 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             selectedNodeIds={selectedAscendancy}
           />
         </div>
-        <ol className="mt-3 space-y-1 text-sm text-zinc-300">
-          {guide.ascendancyOrder.map((entry) => (
-            <li key={`${entry.lab}-${entry.node}`}>
-              Lab {entry.lab} — {titleCase(entry.node)}
-            </li>
-          ))}
+        <ol className="mt-3 space-y-2 text-sm text-zinc-300">
+          {guide.ascendancyOrder.map((entry) => {
+            const milestone = poe2TrialMilestone(entry.award);
+            return (
+              <li
+                key={`${entry.award}-${entry.node}`}
+                className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2"
+              >
+                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                  {milestone
+                    ? `${milestone.points} · ${milestone.trial} · ${milestone.when}`
+                    : `Award ${entry.award}`}
+                </p>
+                {milestone && (
+                  <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                    {milestone.requirement}
+                  </p>
+                )}
+                <p className="mt-1 text-sm font-medium text-white">
+                  {titleCase(entry.node)}
+                </p>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
