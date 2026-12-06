@@ -69,7 +69,11 @@ describe('AscendancyPanelPoe1 official topology', () => {
     }));
 
     expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
-    expect(markup).toContain('opacity="0.18"');
+    // A half image is drawn twice, the second copy reflected to complete it.
+    expect(markup.match(/href="\/__official-assets\/poe1-passive\/assets\/group.webp"/g)).toHaveLength(2);
+    expect(markup).toContain('opacity="0.6"');
+    expect(markup).toContain('data-group-background="half"');
+    expect(markup).toContain('viewBox="93.8 179.8 50.4 40.4"');
     expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
     expect(markup).toContain('stroke="#e5be68"');
     expect(markup).toContain('fill="#252d37"');

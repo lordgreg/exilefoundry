@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { stepRangeLabel } from '../../core/builds/stepView.ts';
 import type { StepViewStep } from '../../core/builds/stepView.ts';
 
@@ -10,13 +11,16 @@ function StepRow({
   entry,
   active,
   onSelect,
+  rowRef,
 }: {
   entry: PickerStep;
   active: boolean;
   onSelect: (id: string) => void;
+  rowRef?: RefObject<HTMLButtonElement | null>;
 }) {
   return (
     <button
+      ref={active ? rowRef : undefined}
       type="button"
       aria-current={active ? 'step' : undefined}
       onClick={() => onSelect(entry.id)}
@@ -34,6 +38,10 @@ function StepRow({
 /**
  * Root-first step navigation. The guide gets the full vertical menu; the
  * sticky aside uses the same component with the inactive roots collapsed.
+ *
+ * In the aside's narrow rail the open root's rows scroll inside a bounded
+ * box, so all three root headers stay reachable while reading a long phase,
+ * and the selected row is kept in view.
  */
 export default function StepPicker({
   roots,
@@ -48,10 +56,22 @@ export default function StepPicker({
 }) {
   const currentRoot = roots.find((root) => root.steps.some((entry) => entry.id === step));
   const [openRoot, setOpenRoot] = useState<string | null>(currentRoot?.id ?? null);
+  const activeRow = useRef<HTMLButtonElement | null>(null);
+  const followedStep = useRef(false);
 
   useEffect(() => {
     setOpenRoot(currentRoot?.id ?? null);
   }, [currentRoot?.id]);
+
+  useEffect(() => {
+    if (variant !== 'menu') return;
+    // Leave the rail where the page put it on first paint; follow later moves.
+    if (!followedStep.current) {
+      followedStep.current = true;
+      return;
+    }
+    activeRow.current?.scrollIntoView({ block: 'nearest' });
+  }, [step, openRoot, variant]);
 
   return (
     <div className={variant === 'guide' ? 'rounded-lg border border-ink-700 bg-ink-900/40 p-2' : ''}>
@@ -84,14 +104,20 @@ export default function StepPicker({
               {open && (
                 // No gap between the rows: a gap is a band where nothing is
                 // hovered, and the pointer crosses it on the way from one step
-                // to the next.
-                <div className="mt-1 space-y-0 border-l border-ink-700 pl-2">
+                // to the next. The menu rail bounds the list so the root
+                // headers above and below never scroll out of reach.
+                <div
+                  className={`mt-1 space-y-0 border-l border-ink-700 pl-2 ${
+                    variant === 'menu' ? 'max-h-48 overflow-y-auto overscroll-contain' : ''
+                  }`}
+                >
                   {root.steps.map((entry) => (
                     <StepRow
                       key={entry.id}
                       entry={entry}
                       active={entry.id === step}
                       onSelect={onSelect}
+                      rowRef={activeRow}
                     />
                   ))}
                 </div>

@@ -58,10 +58,23 @@ function OfficialAscendancyGraph({
     else unresolved.push(point.node);
   }
   const positions = topology.nodes;
-  const minX = Math.min(...positions.map((node) => node.x));
-  const maxX = Math.max(...positions.map((node) => node.x));
-  const minY = Math.min(...positions.map((node) => node.y));
-  const maxY = Math.max(...positions.map((node) => node.y));
+  const backgrounds = topology.backgrounds ?? [];
+  // A half image is only the top half of the group frame; draw the bottom half
+  // mirrored, as the official client does, so it still reads as one background.
+  const backgroundBounds = backgrounds.flatMap((background) => {
+    const { frame } = background;
+    const halfHeight = background.half ? frame.height * 2 : frame.height;
+    return [{
+      minX: background.x - frame.width,
+      maxX: background.x + frame.width,
+      minY: background.y - halfHeight,
+      maxY: background.y + halfHeight,
+    }];
+  });
+  const minX = Math.min(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.minX));
+  const maxX = Math.max(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.maxX));
+  const minY = Math.min(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.minY));
+  const maxY = Math.max(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.maxY));
   const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
@@ -71,34 +84,44 @@ function OfficialAscendancyGraph({
         viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
         className="h-72 w-full"
       >
-        {topology.backgrounds?.map((background, index) => {
+        {backgrounds.map((background, index) => {
           const { frame } = background;
           const width = frame.width * 2;
           const height = frame.height * 2;
+          const x = background.x - width / 2;
+          const top = background.y - height;
+          const sprite = (
+            <svg
+              x={x}
+              y={top}
+              width={width}
+              height={height}
+              viewBox={`0 0 ${frame.width} ${frame.height}`}
+              preserveAspectRatio="none"
+              overflow="hidden"
+            >
+              <image
+                href={frame.href}
+                x={-frame.x}
+                y={-frame.y}
+                width={frame.sheetWidth}
+                height={frame.sheetHeight}
+                preserveAspectRatio="none"
+              />
+            </svg>
+          );
           return (
             <g
               key={`background-${index}`}
-              opacity={background.half ? 0.18 : 0.14}
+              opacity={0.6}
+              data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
             >
-              <svg
-                x={background.x - width / 2}
-                y={background.y - height / 2}
-                width={width}
-                height={height}
-                viewBox={`0 0 ${frame.width} ${frame.height}`}
-                preserveAspectRatio="none"
-                overflow="hidden"
-              >
-                <image
-                  href={frame.href}
-                  x={-frame.x}
-                  y={-frame.y}
-                  width={frame.sheetWidth}
-                  height={frame.sheetHeight}
-                  preserveAspectRatio="none"
-                />
-              </svg>
+              {sprite}
+              {background.half && (
+                // Reflect the same sprite about the group centre to complete it.
+                <g transform={`translate(0 ${background.y * 2}) scale(1 -1)`}>{sprite}</g>
+              )}
             </g>
           );
         })}

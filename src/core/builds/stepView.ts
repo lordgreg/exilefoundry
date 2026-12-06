@@ -35,6 +35,8 @@ export interface StepViewStep {
   root: StepRootId;
   /** Level the step is read and measured at. */
   level: number;
+  /** Short milestone from the authored `main` skill, shown after the level. */
+  milestone?: string;
   /** First level it covers; equals `level` outside Leveling. */
   from: number;
   /** False for an editorial step: no measurement or numbers of its own. */
@@ -69,6 +71,7 @@ export function stepView(build: StepViewSource): StepViewRoot[] {
         id: step.id,
         root: root.id,
         level: step.level,
+        milestone: step.main,
         from: step.from,
         measured: step.measure,
         ...(step.measure ? { measurementKey: step.id } : {}),
@@ -140,10 +143,13 @@ export function measuredFallback(
 }
 
 /**
- * "Lv 13–28" for a leveling step, "Lv 90" elsewhere: a Maps step is read at a
- * level, not over a range, even though it technically covers up to the next one.
+ * "Lv 12 — Rolling Magma" when the step has an authored milestone: the level
+ * first is the contract from #306. Without one it keeps the older wording,
+ * "Lv 13–28" for a leveling window and "Lv 90" elsewhere, because a projected
+ * legacy build has no `main` to name.
  */
 export function stepRangeLabel(step: StepViewStep): string {
+  if (step.milestone) return `Lv ${step.level} — ${step.milestone}`;
   return step.root === 'leveling' && step.from < step.level
     ? `Lv ${step.from}–${step.level}`
     : `Lv ${step.level}`;
