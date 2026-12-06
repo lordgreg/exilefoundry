@@ -162,6 +162,9 @@ function OfficialAscendancyGraph({
                 fill={chosen ? '#e5be68' : '#25232a'}
                 stroke={chosen ? '#fff0bd' : '#81765e'}
                 strokeWidth={diameter * 0.035}
+                tabIndex={0}
+                role="img"
+                aria-label={`${node.name}${chosen ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`}
               >
                 <title>{node.name}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
               </circle>

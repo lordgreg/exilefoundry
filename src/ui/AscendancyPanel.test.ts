@@ -75,6 +75,9 @@ describe('AscendancyPanel official topology', () => {
     expect(markup).toContain('data-node-id="27038"');
     expect(markup).toContain('data-node-id="58998"');
     expect(markup).toContain('data-node-id="90000"');
+    expect(markup).toContain('aria-label="Shaper of Storms, allocated at this checkpoint — Shocks always increase damage taken by at least 15%."');
+    expect(markup).toContain('aria-label="Unallocated Passive, not allocated at this checkpoint — Unallocated"');
+    expect(markup.match(/tabindex="0"/g)).toHaveLength(3);
     expect(markup).toContain('Shaper of Storms');
     expect(markup).toContain('Attack and Cast Speed');
   });
