@@ -1,5 +1,6 @@
-import type { FilterAction, RuleSection } from '../filter/types.ts';
+import type { FilterAction, RuleSection, Style } from '../filter/types.ts';
 import { generateFilter } from '../filter/generate.ts';
+import type { ThemeId } from '../filter/themes.ts';
 import {
   STRICTNESS_ORDER,
   type Phase,
@@ -33,6 +34,7 @@ export interface AuditProvenance {
   section?: RuleSection;
   comment?: string;
   action?: FilterAction;
+  style?: Style;
   /** Index into the compiled rule list; -1 when nothing matched. */
   ruleIndex: number;
   /** 1-based line range of the deciding block in the emitted `.filter`. */
@@ -138,6 +140,7 @@ function provenanceFor(
     section: result.rule.section,
     comment: result.rule.comment,
     action: result.rule.action,
+    style: result.rule.style,
     ruleIndex: result.index,
     startLine: span?.startLine,
     endLine: span?.endLine,
@@ -145,7 +148,9 @@ function provenanceFor(
 }
 
 /** Runs every case through every build, at every phase and strictness. */
-export function buildAuditReport(options: { version?: string } = {}): AuditReport {
+export function buildAuditReport(
+  options: { version?: string; theme?: ThemeId } = {},
+): AuditReport {
   const version = options.version ?? APP_VERSION;
 
   const builds: AuditBuild[] = auditBuildRefs().map((ref) => {
@@ -157,6 +162,7 @@ export function buildAuditReport(options: { version?: string } = {}): AuditRepor
           selection: ref.selection,
           phase,
           strictness,
+          theme: options.theme,
           version,
         });
         let shown = 0;
