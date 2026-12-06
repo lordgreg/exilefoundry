@@ -58,9 +58,10 @@ export function usePoe2TreeGeometry(): {
 
 /** An SVG viewBox that encloses the nodes, with a fraction of their span as padding. */
 export function boundsOf(
-  nodes: readonly Poe2TreeGeometryNode[],
+  nodes: readonly { x: number; y: number }[],
   padding = 0.04,
 ): { x: number; y: number; width: number; height: number } {
+  if (nodes.length === 0) return { x: -1, y: -1, width: 2, height: 2 };
   const xs = nodes.map((node) => node.x);
   const ys = nodes.map((node) => node.y);
   const minX = Math.min(...xs);
