@@ -22,7 +22,6 @@ import {
   checkAttributeRequirements,
   formatAttributeShortfall,
 } from '../../src/core/builds/gem-attributes.ts';
-import { stepRangeLabel } from '../../src/core/builds/stepView.ts';
 import { canonicalRatings, medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
 import { resolveRatingRecords } from '../../src/core/builds/ratingEvidence.ts';
@@ -383,10 +382,19 @@ function buildPobNotes(build) {
         main: '',
       }));
   for (const step of steps) {
-    const label = stepRangeLabel(step);
+    const label = pobStepLabel(step);
     lines.push(`${label}: ${step.watch ?? step.main}`);
   }
   return lines.join('\n');
+}
+
+// Keep published PoB labels stable when the guide UI changes its presentation.
+// The old PoB export format uses a level range for campaign steps and the
+// measured level for later steps; it does not include UI milestone labels.
+function pobStepLabel(step) {
+  return step.root === 'leveling' && step.from < step.level
+    ? `Lv ${step.from}–${step.level}`
+    : `Lv ${step.level}`;
 }
 
 for (const file of files) {
@@ -466,7 +474,7 @@ for (const file of files) {
       .filter((step) => xmls[step.id])
       .map((step) => ({
         id: step.id,
-        label: stepRangeLabel(step).replaceAll('–', '-'),
+        label: pobStepLabel(step).replaceAll('–', '-'),
         xml: xmls[step.id],
       })),
     activeStep: pob.checkpoint,
