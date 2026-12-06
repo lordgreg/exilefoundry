@@ -1,36 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  loadPoe2TreeGeometry,
-  type Poe2TreeGeometry,
-  type Poe2TreeGeometryNode,
-} from './poe2TreeGeometry.ts';
-
-function boundsOf(nodes: readonly Poe2TreeGeometryNode[]) {
-  const xs = nodes.map((node) => node.x);
-  const ys = nodes.map((node) => node.y);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.04;
-  return {
-    x: minX - pad,
-    y: minY - pad,
-    width: Math.max(maxX - minX, 1) + pad * 2,
-    height: Math.max(maxY - minY, 1) + pad * 2,
-  };
-}
-
-function edgePath(edges: readonly [string, string][], byId: Map<string, Poe2TreeGeometryNode>): string {
-  const pieces: string[] = [];
-  for (const [from, to] of edges) {
-    const a = byId.get(from);
-    const b = byId.get(to);
-    if (!a || !b) continue;
-    pieces.push(`M${a.x} ${a.y}L${b.x} ${b.y}`);
-  }
-  return pieces.join('');
-}
+import { useMemo } from 'react';
+import { boundsOf, edgePath, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
 
 /**
  * The full Path of Exile 2 tree with the selected checkpoint's normal
@@ -44,22 +13,7 @@ export default function PassiveTreePoe2({
   allocated: readonly number[];
   label: string;
 }) {
-  const [geometry, setGeometry] = useState<Poe2TreeGeometry | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    loadPoe2TreeGeometry()
-      .then((next) => {
-        if (alive) setGeometry(next);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const { geometry, failed } = usePoe2TreeGeometry();
 
   const view = useMemo(() => {
     if (!geometry) return null;

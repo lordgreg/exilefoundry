@@ -1,25 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  loadPoe2TreeGeometry,
-  type Poe2TreeGeometry,
-  type Poe2TreeGeometryNode,
-} from './poe2TreeGeometry.ts';
-
-function boundsOf(nodes: readonly Poe2TreeGeometryNode[]) {
-  const xs = nodes.map((node) => node.x);
-  const ys = nodes.map((node) => node.y);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.16;
-  return {
-    x: minX - pad,
-    y: minY - pad,
-    width: Math.max(maxX - minX, 1) + pad * 2,
-    height: Math.max(maxY - minY, 1) + pad * 2,
-  };
-}
+import { useMemo } from 'react';
+import { boundsOf, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
 
 /**
  * The selected ascendancy's official topology from the pinned PoE 2 tree
@@ -33,22 +13,7 @@ export default function AscendancyPanelPoe2({
   ascendancyName: string;
   selectedNodeIds: readonly number[];
 }) {
-  const [geometry, setGeometry] = useState<Poe2TreeGeometry | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    loadPoe2TreeGeometry()
-      .then((next) => {
-        if (alive) setGeometry(next);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const { geometry, failed } = usePoe2TreeGeometry();
 
   const view = useMemo(() => {
     if (!geometry) return null;
@@ -73,7 +38,7 @@ export default function AscendancyPanelPoe2({
       byId,
       edges,
       selected,
-      bounds: boundsOf(nodes),
+      bounds: boundsOf(nodes, 0.16),
     };
   }, [geometry, ascendancyName, selectedNodeIds]);
 
