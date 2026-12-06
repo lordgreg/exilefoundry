@@ -1245,7 +1245,7 @@ export default function TreeThumbnail({
         )}
       </div>
 
-      <div className="absolute right-3 top-3 flex gap-1">
+      <div className="absolute right-3 top-12 sm:top-3 flex gap-1">
         <button
           type="button"
           onClick={() => {
