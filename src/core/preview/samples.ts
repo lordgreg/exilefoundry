@@ -305,7 +305,7 @@ export const SAMPLE_ITEMS: PreviewItem[] = [
     areaLevel: 15,
   },
   {
-    id: 'currency-chaos',
+    id: 'normal-chaos',
     name: 'Chaos Orb',
     itemClass: 'Stackable Currency',
     baseType: 'Chaos Orb',
@@ -314,7 +314,7 @@ export const SAMPLE_ITEMS: PreviewItem[] = [
     stackSize: 1,
   },
   {
-    id: 'currency-exalted',
+    id: 'normal-exalted',
     name: 'Exalted Orb',
     itemClass: 'Stackable Currency',
     baseType: 'Exalted Orb',
