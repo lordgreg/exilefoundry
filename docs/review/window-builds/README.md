@@ -17,7 +17,7 @@ Before/after evidence for the build-page pass:
 | State | Commit |
 |---|---|
 | Before | `19d8f7f` (`chore/refactor-all-the-things`) |
-| After (final tested) | `44dd1d5` (`feature/builds-improvements`) |
+| After (final tested) | `c50c376` (`feature/builds-improvements`) |
 
 ## Tested URLs
 
@@ -97,4 +97,5 @@ list underneath.
   switching updates the URL; tree controls and keyboard navigation work; the
   first campaign gear step renders only normal/magic items.
 - Official assets are the pinned GGG exports approved for fan-content display
-  under issue #265; no other artwork is included in these screenshots.
+  under issue #265. The guide key art is generated for this repository; no
+  other third-party artwork is included in these screenshots.
