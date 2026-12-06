@@ -1,10 +1,8 @@
 /**
  * The catalogue index, built from compiled build details.
  *
- * `builds:build` and the verify path both publish the index, and they must
- * produce byte-identical output from the same details. Keeping the entry shape
- * and the chips here is what stops a re-verify from leaving a stale medal or
- * note chip in the catalogue.
+ * The entry shape and chips live here so the compiler and any later catalogue
+ * rebuild produce the same index from the same guides.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -23,13 +21,6 @@ export function compiledBuildFiles(outDir) {
   return readdirSync(outDir)
     .filter((name) => name.endsWith('.json') && !NON_BUILD_FILES.has(name))
     .sort();
-}
-
-/** The band a measured step belongs to, or undefined for a checkpoint id. */
-function stepBand(build, id) {
-  return (build.steps ?? [])
-    .flatMap((root) => root.sub)
-    .find((entry) => entry.id === id)?.band;
 }
 
 /**
@@ -146,18 +137,6 @@ export function buildCatalogueIndex(builds) {
       ...(build.season ? { season: build.season } : {}),
       ...(build.meta ? { meta: true } : {}),
       chips: chipsFor(build),
-      // The catalogue page reads the index only (no per-build fetch), so each
-      // measured damage travels with it; no performance verdict is published.
-      ...(build.measurements
-        ? {
-            measuredSteps: Object.entries(build.measurements).map(([id, measurement]) => ({
-              id,
-              level: measurement.level,
-              dps: measurement.metrics.dps,
-              ...(stepBand(build, id) ? { band: stepBand(build, id) } : {}),
-            })),
-          }
-        : {}),
       ...(build.filter ? { filter: build.filter } : {}),
     })),
   };

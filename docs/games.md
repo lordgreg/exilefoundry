@@ -6,8 +6,8 @@ ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work i
 
 | Game | Loot filters | Verified build guides |
 |---|---|---|
-| **Path of Exile 1** | Live | Live (pinned PoB oracle measurements and technical validation) |
-| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Dedicated pinned PoB2 measurement and technical-validation pipeline; Spark Chronomancer remains an isolated draft |
+| **Path of Exile 1** | Live | Live (authored guide snapshots and technical validation) |
+| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Authored guide in the catalogue, unmeasured |
 
 No dates or unimplemented features are promised for Path of Exile 2 verified guides.
 
@@ -43,14 +43,8 @@ This pairing is a validation reference for beta work rather than proven release 
 
 ## Path of Exile 2 guide validation
 
-Per the multi-game architecture decision in Architecture plan and Build guides plan, a Path of Exile 2 guide can only be published as verified when:
-
-- A pinned Path of Building 2 verifier exists and reproduces measurements within documented tolerances.
-- Current PoE 2 patch facts are hashed and committed.
-- Technical correctness is checked for each measured checkpoint, including code identity, tree connectivity, point accounting, requirements and supported mechanics.
-- The published PoE 2 build code round-trips through the verifier with matching configuration.
-
-Measurements inform guide improvements; no performance floor or calibration verdict determines progression or catalogue eligibility. Drafts remain isolated until reviewed and explicitly authorized for promotion. Path of Exile 1 data or measurements are never substituted for Path of Exile 2.
+PoE 2 guides are authored and schema-validated; they are not measured. Path of
+Exile 1 data or snapshots are never substituted for Path of Exile 2.
 
 ## Further reading
 

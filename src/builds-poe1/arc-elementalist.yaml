@@ -752,90 +752,49 @@ config:
 guide:
   summary:
     text: >-
-      Arc Elementalist casts one lightning spell and lets the chains do the
-      aiming, then pays for the single target with the tools the ascendancy
-      already owns. Shaper of Storms guarantees the shock, Mastermind of Discord
-      makes the Wave of Conviction exposure stronger, and Elemental Overload
-      keeps its damage bonus up from Arc's own critical strikes. The defence is
-      a large life pool, capped resistances, Saffell's Frame's maximum
-      resistances, Determination armour, Arctic Armour while stationary and the
-      endurance charges from Enduring Cry. The build measures
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle with
-      {{gates.endgame-pinnacle.metrics.ehp|k}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|k}} physical max hit. Two cheap
-      uniques are required. The quoted map and pinnacle numbers assume the
-      declared shock, exposure, Elemental Overload, Convergence, endurance
-      charges, active flasks and stationary Arctic Armour.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays
+      for the single target with the tools the ascendancy already owns. Shaper of Storms
+      guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure
+      stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical
+      strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum
+      resistances, Determination armour, Arctic Armour while stationary and the endurance
+      charges from Enduring Cry. Two cheap uniques are required. The guide assumes the
+      declared shock, exposure, Elemental Overload, Convergence, endurance charges, active
+      flasks and stationary Arctic Armour.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Rolling Magma until Arc unlocks, then hold Arc and let it
-      chain. Wave of Conviction linked to Physical to Lightning applies the
-      lightning exposure once the gem pair is available, Conductivity arrives
-      with the curse package, and Determination plus Enduring Cry start the
-      physical layer. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|k}} life; the second measures
-      {{gates.leveling-12-28.metrics.life|k}} life. The gate strip's early
-      damage numbers use the same global PoB config as the endgame steps, so
-      read them as a like-for-like comparison rather than a leveling rotation.
-      Drop Clarity for Arctic Armour when the reservation fits, and treat the
-      mana flask as a slot you never remove.
-    facts: [ gates.leveling-1-12.metrics.life, gates.leveling-12-28.metrics.life ]
+      Level with Rolling Magma until Arc unlocks, then hold Arc and let it chain. Wave of
+      Conviction linked to Physical to Lightning applies the lightning exposure once the gem
+      pair is available, Conductivity arrives with the curse package, and Determination plus
+      Enduring Cry start the physical layer. Treat the early steps as a leveling rotation, not
+      a scaled-down endgame setup. Drop Clarity for Arctic Armour when the reservation fits,
+      and treat the mana flask as a slot you never remove.
+    facts: []
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|k}} effective life and
-      {{gates.maps-red.metrics.maxHit|k}} physical max hit. Keep Conductivity
-      and the Wave of Conviction exposure up, refresh the mana flask, and let
-      the chains clear the pack. Keep the Physical to Lightning link: it is what
-      makes the exposure lightning. The Onyx Amulet's attributes cover Cerberus
-      Limb's strength requirement. The Amethyst Flask is what keeps chaos
-      resistance positive at this step; Enduring Cry and the granite and basalt
-      flasks are the physical layer, and Arctic Armour pays out while you stand
-      and cast, so the effective life figure assumes the flasks are up and you
-      are stationary.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep Conductivity and the Wave of Conviction exposure up, refresh the mana flask, and
+      let the chains clear the pack. Keep the Physical to Lightning link: it is what makes the
+      exposure lightning. The Onyx Amulet's attributes cover Cerberus Limb's strength
+      requirement. The Amethyst Flask is what keeps chaos resistance positive at this step;
+      Enduring Cry and the granite and basalt flasks are the physical layer, and Arctic Armour
+      pays out while you stand and cast, so keep the flasks up and hold position while
+      casting.
+    facts: []
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|k}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|k}} physical max hit, and chaos
-      resistance is capped at {{gates.endgame-pinnacle.metrics.chaosResist|res}}
-      by the endgame chaos suffixes and Saffell's Frame's maximum resistances.
-      Open with Wave of Conviction to apply the exposure, keep the Physical to
-      Lightning link so the exposure is lightning, and reapply the wave between
-      Arc bursts. Keep Conductivity on the boss and cast Arc through the shock
-      and exposure window; land a critical strike first so Elemental Overload is
-      up, because the measured damage includes it. The pinnacle figure is the
-      Heart of Destruction Convergence window; without Convergence the damage is
-      still above the single-target floor. The measured damage assumes the
-      exposure, curse and shock this build applies itself, so apply them before
-      the burst rather than casting into a naked target. The rotation spends the
-      mana bar, so start it on a full flask.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit,
-        gates.endgame-pinnacle.metrics.chaosResist
-      ]
+      Open with Wave of Conviction to apply the exposure, keep the Physical to Lightning link
+      so the exposure is lightning, and reapply the wave between Arc bursts. Keep Conductivity
+      on the boss and cast Arc through the shock and exposure window; land a critical strike
+      first so Elemental Overload is up. Heart of Destruction's Convergence window is the
+      strongest burst, so use it on the boss. Apply the exposure, curse and shock before the
+      burst rather than casting into a naked target. The rotation spends the mana bar, so
+      start it on a full flask.
+    facts: []
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
-
 changelog:
   - season: covens
     date: "2026-11-26"

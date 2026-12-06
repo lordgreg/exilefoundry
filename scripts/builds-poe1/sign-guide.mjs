@@ -9,9 +9,11 @@
  * change replaces the old stamp, which is what clears a `stale` section.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { seedsDir } from './pipeline.mjs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { holdPipelineLock } from './lock.mjs';
+
+const seedsDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/builds-poe1');
 
 holdPipelineLock('builds:sign');
 

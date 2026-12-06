@@ -20,18 +20,6 @@ function measurement(level: number, options: { tree?: TreeView } = {}): Checkpoi
   return {
     level,
     budget: 'test',
-    metrics: {
-      dps: 0,
-      dpsSource: 'player',
-      life: 0,
-      energyShield: 0,
-      ehp: 0,
-      chaosResist: 0,
-      nodes: 0,
-      ascendancy: 0,
-      maxHit: 0,
-      resists: [0, 0, 0],
-    },
     ...(options.tree ? { tree: options.tree } : {}),
   };
 }

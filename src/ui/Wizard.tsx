@@ -17,7 +17,7 @@ import {
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
-import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
+import { sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
 import { FAMILIES, getFamily } from '../compiled-data/families.ts';
 import { PRESET_VERSION } from '../compiled-data/index.ts';
 import type { BuildMode } from '../compiled-data/types.ts';
@@ -84,15 +84,8 @@ const MODES: { id: BuildMode; label: string; hint: string }[] = [
 
 const BUILD_SORTS: { id: CatalogueSort; label: string; hint: string }[] = [
   { id: 'tier', label: 'Tier', hint: 'Editorial medal, best first' },
-  { id: 'dps', label: 'Red-map DPS', hint: 'Damage measured at red maps' },
   { id: 'newest', label: 'Newest', hint: 'Last verified first' },
 ];
-
-function dpsLabel(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
-  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
-  return String(value);
-}
 
 const CLASS_ORDER = [
   'Witch',
@@ -837,9 +830,9 @@ function Poe1Wizard({
                   </div>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-                  Each seed is proven against Path of Building before it
-                  publishes. The filter highlights the bases that build wants,
-                  including its leveling steps.
+                  Each seed is compiled from the authored guide. The filter
+                  highlights the bases that build wants, including its leveling
+                  steps.
                 </p>
                 {state.buildId && (
                   <p className="mt-2 text-xs text-zinc-500">
@@ -849,25 +842,20 @@ function Poe1Wizard({
                     >
                       Read the guide
                     </a>{' '}
-                    — measured setups, leveling, ascendancy order and pantheon.
+                    — tree, gear, gems, leveling, ascendancy order and pantheon.
                   </p>
                 )}
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {buildOptions.map((entry) => {
-                    const damage = entry.measuredSteps?.length
-                      ? `${dpsLabel(catalogueDps(entry))} red-map DPS`
-                      : 'not measured';
-                    return (
-                      <OptionButton
-                        key={entry.id}
-                        compact
-                        selected={entry.id === state.buildId}
-                        onClick={() => update({ buildId: entry.id })}
-                        title={entry.name}
-                        subtitle={`${entry.class} / ${entry.mainSkill}${entry.medal ? ` · ${entry.medal}` : ''} · ${damage}`}
-                      />
-                    );
-                  })}
+                  {buildOptions.map((entry) => (
+                    <OptionButton
+                      key={entry.id}
+                      compact
+                      selected={entry.id === state.buildId}
+                      onClick={() => update({ buildId: entry.id })}
+                      title={entry.name}
+                      subtitle={`${entry.class} / ${entry.mainSkill}${entry.medal ? ` · ${entry.medal}` : ''}`}
+                    />
+                  ))}
                 </div>
               </section>
             )}

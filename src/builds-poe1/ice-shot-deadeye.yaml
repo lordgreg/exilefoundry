@@ -37,61 +37,25 @@ ratings:
 guide:
   summary:
     text: >-
-      Ice Shot Deadeye is a cold bow build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Freeze is the
-      defensive layer, the rare bow is the damage slot, and no unique is
-      required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Ice Shot Deadeye is a cold bow build. Freeze is the defensive layer, the rare bow is the
+      damage slot, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Ice Shot and added cold, then add the critical supports as they
-      unlock. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. Keep Clarity and Precision at
-      their listed levels and keep the mana flask equipped.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Ice Shot and added cold, then add the critical supports as they unlock. Keep
+      Clarity and Precision at their listed levels and keep the mana flask equipped.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Freeze the first
-      pack, keep the bow current, and cap the elemental resistances.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Freeze the first pack, keep the bow current, and cap the elemental resistances.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the
-      mark up and fire from outside the boss's slam range; the freeze is a
-      bonus, not a plan. The measured setup keeps Grace and Herald of Ice. Fire
-      in bursts and use the mana flask; the damage figure assumes you can keep
-      firing.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Keep the mark up and fire from outside the boss's slam range; the freeze is a bonus, not
+      a plan. The setup keeps Grace and Herald of Ice. Fire in bursts and use the mana flask;
+      damage drops when you cannot keep firing.
+    facts: []
 gearProfile: bow
 
 tree:

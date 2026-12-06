@@ -40,60 +40,26 @@ ratings:
 guide:
   summary:
     text: >-
-      Summon Raging Spirit Necromancer is a league-start minion build that
-      measures {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The spirits seek
-      enemies on their own, the caster gear is shared with the skeleton build,
-      and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
-    signed: { by: maintainer, at: "2026-11-26T00:00:00Z" }
+      Summon Raging Spirit Necromancer is a league-start minion build. The spirits seek
+      enemies on their own, the caster gear is shared with the skeleton build, and no unique
+      is required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-26T00:00:00Z" }
   leveling:
     text: >-
-      Level with raging spirits and a minion damage support; they are available
-      early and keep moving while you do. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the repeated
-      casts.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with raging spirits and a minion damage support; they are available early and keep
+      moving while you do. A mana flask covers the repeated casts.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the spirits
-      between you and the pack, cap elemental resistances, and let the filter
+      Keep the spirits between you and the pack, cap elemental resistances, and let the filter
       hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh
-      the swarm before the burst, keep Flesh Offering up, and recast after every
-      phase change.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Refresh the swarm before the burst, keep Flesh Offering up, and recast after every phase
+      change.
+    facts: []
 minionCount: 10
 
 tree:

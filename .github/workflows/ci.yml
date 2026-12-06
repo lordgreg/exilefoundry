@@ -26,7 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      builds: ${{ steps.filter.outputs.builds }}
       meta: ${{ steps.filter.outputs.meta }}
       assets: ${{ steps.filter.outputs.assets }}
       promotion: ${{ steps.filter.outputs.promotion }}
@@ -87,14 +86,6 @@ jobs:
           path: dist
           if-no-files-found: error
 
-  builds:
-    name: Validate builds
-    needs: changes
-    if: needs.changes.outputs.builds == 'true'
-    uses: ./.github/workflows/validate-builds.yml
-    permissions:
-      contents: read
-
   assets:
     name: Validate synthetic asset workflow
     needs: changes
@@ -108,7 +99,7 @@ jobs:
     # selected specialist job succeeded (or was deliberately skipped).
     name: Required validation
     if: always()
-    needs: [changes, validate, builds, assets]
+    needs: [changes, validate, assets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -116,9 +107,7 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           VALIDATE: ${{ needs.validate.result }}
-          BUILDS: ${{ needs.builds.result }}
           ASSETS: ${{ needs.assets.result }}
-          BUILDS_SELECTED: ${{ needs.changes.outputs.builds }}
           ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
         run: |
           set -euo pipefail
@@ -143,6 +132,5 @@ jobs:
           }
           check_always changes "$CHANGES"
           check_always validate "$VALIDATE"
-          check_selected builds "$BUILDS" "$BUILDS_SELECTED"
           check_selected assets "$ASSETS" "$ASSETS_SELECTED"
           exit "$failed"

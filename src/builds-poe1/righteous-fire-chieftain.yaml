@@ -601,129 +601,60 @@ uniques:
 guide:
   summary:
     text: >-
-      Righteous Fire Chieftain is a low-APM fire aura build that levels with
-      Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps.
-      It measures {{gates.maps-red.metrics.dps|dps}} DPS at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} DPS at pinnacle. Purity of
-      Fire, Vitality, three Enduring Cry charges and the boots'
-      life-regeneration implicit keep the self-burn net positive; Enduring Cry's
-      regeneration adds margin while the warcry buff is up. Malevolence and
-      Flammability carry the bossing damage, and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        config,
-        steps,
-        uniques,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps,
-        gates.maps-red.gems,
-        gates.endgame-pinnacle.gems,
-        gates.maps-red.gear,
-        gates.endgame-pinnacle.gear
-      ]
+      Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma,
+      then Fire Trap, and switches to Righteous Fire at red maps. Purity of Fire, Vitality,
+      three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn
+      net positive; Enduring Cry's regeneration adds margin while the warcry buff is up.
+      Malevolence and Flammability carry the bossing damage, and no unique is required.
+    facts: [ mainSkill, ascendancyId, config, steps, uniques ]
     signed: { by: "lordgreg", at: "2026-11-30T21:06:07.984Z" }
   leveling:
     text: >-
-      Look for Intelligence on the early and ssf-start gear for Rolling Magma,
-      Fire Trap's Elemental Focus and Arcane Surge. The red-map set carries
-      Dexterity suffixes on the body, helmet and belt; the trade set keeps them
-      on the body and helmet only, because its belt stays a resistance slot.
-      Together they make Swift Affliction and Malevolence legal. The first
-      checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} DPS, and the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}} DPS with Fire Trap. Fire Trap
-      carries the campaign and white maps; stay on it until the red-map set is
-      complete: the six-link, capped fire resistance, three Enduring Cry
-      charges, and the boots life-regeneration and helmet reservation-efficiency
-      implicits. The leveling panel opens the Righteous Fire bracket before that
-      set; do not switch until it is complete. Without the charges the burn is
-      net negative; with them, Purity of Fire and Vitality make the degen
-      sustainable, and Enduring Cry's regeneration adds margin while the warcry
+      Look for Intelligence on the early and ssf-start gear for Rolling Magma, Fire Trap's
+      Elemental Focus and Arcane Surge. The red-map set carries Dexterity suffixes on the
+      body, helmet and belt; the trade set keeps them on the body and helmet only, because its
+      belt stays a resistance slot. Together they make Swift Affliction and Malevolence legal.
+      Fire Trap carries the campaign and white maps; stay on it until the red-map set is
+      complete: the six-link, capped fire resistance, three Enduring Cry charges, and the
+      boots life-regeneration and helmet reservation-efficiency implicits. The leveling panel
+      opens the Righteous Fire bracket before that set; do not switch until it is complete.
+      Without the charges the burn is net negative; with them, Purity of Fire and Vitality
+      make the degen sustainable, and Enduring Cry's regeneration adds margin while the warcry
       buff is up.
-    facts:
-      [
-        config,
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps,
-        gates.maps-red.gear,
-        gates.maps-red.gems,
-        gates.maps-red.metrics.resists
-      ]
+    facts: [ config ]
     signed: { by: "lordgreg", at: "2026-11-30T21:36:29.928Z" }
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} DPS with
-      {{gates.maps-red.metrics.ehp|k}} effective life and
-      {{gates.maps-red.metrics.maxHit|k}} physical max hit. Those physical
-      numbers assume three Enduring Cry charges and the listed flasks; the
-      Amethyst Flask is what keeps chaos resistance positive here, and the
-      measured pinnacle cap still uses it. Concentrated Effect is the default
-      link; swap it for Increased Area of Effect when you want a wider aura, at
-      the cost of the Concentrated Effect damage. Purity of Fire, Vitality,
-      three Enduring Cry charges and the boots' life-regeneration Eldritch
-      implicit keep the self-burn net positive, but the margin is thin. Enduring
-      Cry's regeneration adds margin while the warcry buff is up, so recast it
-      on cooldown; the charges are also the physical layer, so do not let them
-      drop. The helmet's reservation efficiency implicit is part of the measured
-      aura fit. Lifetap pays for Flame Dash, Flammability and the warcry; in the
-      RF link it converts the cost to life, and its more-damage buff is not part
-      of the measured number. The low mana bar does not stop the loop. The
-      measured clear number is modest; the aura and Hinekora do the work. Keep
-      Enduring Cry and Flammability up and let the filter hide the rest.
-    facts:
-      [
-        config,
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit,
-        gates.maps-red.metrics.chaosResist,
-        gates.maps-red.metrics.resists,
-        gates.maps-red.gear,
-        gates.maps-red.gems,
-        gates.maps-red.flasks
-      ]
+      Those physical defenses rely on three Enduring Cry charges and the listed flasks; the
+      Amethyst Flask is what keeps chaos resistance positive here. Concentrated Effect is the
+      default link; swap it for Increased Area of Effect when you want a wider aura, at the
+      cost of damage. Purity of Fire, Vitality, three Enduring Cry charges and the boots'
+      life-regeneration Eldritch implicit keep the self-burn net positive, but the margin is
+      thin. Enduring Cry's regeneration adds margin while the warcry buff is up, so recast it
+      on cooldown; the charges are also the physical layer, so do not let them drop. The
+      helmet's reservation efficiency implicit is part of the aura fit. Lifetap pays for Flame
+      Dash, Flammability and the warcry; in the RF link it converts the cost to life and adds
+      damage. The low mana bar does not stop the loop. The aura and Hinekora do the clear
+      work; keep Enduring Cry and Flammability up and let the filter hide the rest.
+    facts: [ config ]
     signed: { by: "lordgreg", at: "2026-11-30T21:06:08.650Z" }
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} DPS with
-      {{gates.endgame-pinnacle.metrics.ehp|k}} effective life,
-      {{gates.endgame-pinnacle.metrics.maxHit|k}} physical max hit and
-      {{gates.endgame-pinnacle.metrics.chaosResist|res}} chaos resistance. Stand
-      in the aura, keep Flammability on the boss, and move for the slams and the
-      mechanics that would kill you; use the stationary windows only when the
-      fight lets you. The measured damage does not include Ramako's stationary
-      effect, which can override Flammability's fire-resistance curse rather
-      than add to it, so do not count it as extra damage. The measured self-burn
-      is net positive with Purity of Fire, Vitality, three Enduring Cry charges
-      and the boots' life-regeneration Eldritch implicit, but the margin is
-      thin. Enduring Cry's regeneration adds margin while the warcry buff is up;
-      the charges are also the physical layer, so do not let them drop. The
-      physical and self-burn numbers assume three charges (the config override;
-      a lone rare enemy supplies two) and the listed flasks; the aura fit
-      assumes the helmet's reservation efficiency implicit. The measured damage
-      does not include the Lifetap buff. The Amethyst Flask is part of the
-      measured chaos resistance at red maps and the chaos cap at pinnacle; do
-      not drop it for a damage flask unless the gear adds the missing chaos
-      resistance. The measured single-target number is below the dedicated boss
-      builds.
-    facts:
-      [
-        config,
-        ascendancyOrder,
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit,
-        gates.endgame-pinnacle.metrics.chaosResist,
-        gates.endgame-pinnacle.metrics.resists,
-        gates.endgame-pinnacle.gear,
-        gates.endgame-pinnacle.gems,
-        gates.endgame-pinnacle.flasks
-      ]
+      Stand in the aura, keep Flammability on the boss, and move for the slams and the
+      mechanics that would kill you; use the stationary windows only when the fight lets you.
+      Ramako's stationary effect can override Flammability's fire-resistance curse rather than
+      add to it, so do not count it as extra damage. The self-burn is net positive with Purity
+      of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration Eldritch
+      implicit, but the margin is thin. Enduring Cry's regeneration adds margin while the
+      warcry buff is up; the charges are also the physical layer, so do not let them drop. The
+      physical and self-burn plan assumes three charges (the config override; a lone rare
+      enemy supplies two) and the listed flasks; the aura fit assumes the helmet's reservation
+      efficiency implicit. Lifetap's buff adds damage. The Amethyst Flask is part of the chaos
+      resistance at red maps and the chaos cap at pinnacle; do not drop it for a damage flask
+      unless the gear adds the missing chaos resistance. Dedicated boss builds still kill
+      faster.
+    facts: [ config, ascendancyOrder ]
     signed: { by: "lordgreg", at: "2026-11-30T21:06:08.988Z" }
-
 changelog:
   - season: covens
     date: "2026-11-26"

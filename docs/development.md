@@ -40,19 +40,16 @@ npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-## Build verification pipeline
+## Build compilation
 
-Compiling build YAML (`npm run builds:build`) runs offline in Node. Running PoB measurements additionally requires a pinned Path of Building checkout at `.cache/pob/src`, LuaJIT, and `lua-utf8`:
+Compiling build YAML (`npm run builds:build`) runs offline in Node:
 
 ```bash
 npm run builds:build          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
-npm run builds:patch-facts    # hash pinned tree and gem data
-npm run builds:verify:pool    # record measurements and validate technical correctness
-npm run builds:check:pool     # confirm published PoB codes load with matching counts
 npm run builds:sign -- --build <id> --section summary --by "name"
 ```
 
-Every pipeline script takes `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time. A pooled run holds the lock once across all child workers.
+`builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time.
 
 ## Signing guide prose
 
@@ -78,26 +75,24 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 1. Merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
 2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
 3. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
-4. Run `builds:patch-facts` and `builds:verify`. Measurements inform guide improvements but impose no performance floors. Creating public `pobb.in` pastes is a separate release action. Re-sign guide sections only after their declared facts have been reviewed.
+4. Re-sign guide sections only after their declared facts have been reviewed.
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
 6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm test` and `npm run build` with `DEPLOY_ENV=production` and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 
 ## Repository status badges
 
-The README shows three GitHub Actions badges at the top:
+The README shows two GitHub Actions badges at the top:
 
 - **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request; its `Core validation` job runs the suite and `Required validation` is the required check.
-- **Validate builds** (`.github/workflows/validate-builds.yml`) — the PoB drift and build-pipeline checks, run when a build input changes.
 - **Release** (`.github/workflows/release.yml`) — the tag-triggered production signal. A `v*` tag validates the version and `master` ancestry, runs the reusable `.github/workflows/deploy.yml`, and publishes to GitHub Pages. The badge tracks release runs, not a `master` push.
 
-All three are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
+Both are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
 
 ## Coding conventions
 
 - **Framework boundary** — `src/core/` must not import React.
 - **ASCII-only deterministic filters** — LF line endings, stable ordering, and no unique item names in `BaseType` conditions.
 - **Stable guide step IDs** — authored step IDs are never generated from triggers; no step-id aliases or URL fallbacks.
-- **Gem attribute reporting** — the verifier records enabled gems whose Str/Dex/Int requirements exceed the character's attributes. Shortfalls are reported, not enforced.
 - **Conventional Commits** — use `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`; keep unrelated changes in separate commits.
 
 ## Where to look

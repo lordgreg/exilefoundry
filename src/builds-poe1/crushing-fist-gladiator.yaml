@@ -46,69 +46,28 @@ ratings:
 guide:
   summary:
     text: >-
-      Crushing Fist Gladiator is a block tank whose damage arrives when it is
-      hit. The measured damage is {{gates.maps-red.metrics.dps|dps}} at red maps
-      and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, with
-      {{gates.endgame-pinnacle.metrics.life|int}} life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. A rare
-      axe, a rare tower shield and the Gladiator block nodes carry it; no unique
-      is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.life,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. A rare axe,
+      a rare tower shield and the Gladiator block nodes carry it; no unique is required.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-29T22:46:46.430Z" }
   leveling:
     text: >-
-      Level with Cleave, because retaliation skills cannot be used until you
-      block and the shield block only exists after the normal lab. Take
-      Determined Survivor first, then swap to Crushing Fist when Brutality
-      unlocks and the fifth link is there. The block step measures
-      {{gates.leveling-28-38.metrics.dps|dps}} damage and
-      {{gates.leveling-28-38.metrics.life|int}} life on Double Strike; the
-      campaign target measures {{gates.leveling-38-68.metrics.dps|dps}} with a
-      five-link.
-    facts:
-      [
-        gates.leveling-28-38.metrics.dps,
-        gates.leveling-28-38.metrics.life,
-        gates.leveling-38-68.metrics.dps
-      ]
+      Level with Cleave, because retaliation skills cannot be used until you block and the
+      shield block only exists after the normal lab. Take Determined Survivor first, then swap
+      to Crushing Fist when Brutality unlocks and the fifth link is there.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Determination and
-      War Banner are the auras; Cast when Damage Taken carries Molten Shell
-      only. Block is the defensive layer, so hold position in packs rather than
-      kiting: every blocked hit is a Crushing Fist.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Determination and War Banner are the auras; Cast when Damage Taken carries Molten Shell
+      only. Block is the defensive layer, so hold position in packs rather than kiting: every
+      blocked hit is a Crushing Fist.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. War of
-      Attrition ramps while the boss is in your presence, so the fight gets
-      easier the longer it lasts. Keep Enduring Cry up and do not chase: the
-      retaliation window is two seconds after a block, and Measured Retaliation
-      adds another two.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      War of Attrition ramps while the boss is in your presence, so the fight gets easier the
+      longer it lasts. Keep Enduring Cry up and do not chase: the retaliation window is two
+      seconds after a block, and Measured Retaliation adds another two.
+    facts: []
 gearProfile: melee-block
 
 # The family default already allows a shield for a Duelist; the axe is scoped so

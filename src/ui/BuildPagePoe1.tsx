@@ -32,7 +32,6 @@ import StepPicker from './build/StepPicker.tsx';
 import type { GuideSection } from './build/GuideSectionNav.tsx';
 import GuidePageLayout from './guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
-import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
 import { PageHeading } from './PageHeading.tsx';
@@ -79,12 +78,6 @@ function flaskStep(
   if (id === 'until-12' || id === 'until-28' || id === 'until-68') return 'leveling';
   if (id === 'pinnacle') return 'endgame';
   return 'maps';
-}
-
-function dps(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
-  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
-  return String(value);
 }
 
 const SECTIONS: readonly GuideSection[] = [
@@ -153,8 +146,6 @@ export default function BuildPagePoe1() {
   const measurementKey = measuredStep?.measurementKey ?? step;
   const measurement = build.measurements?.[measurementKey];
   const catalogueEntry = getBuildEntry(build.id);
-  const red = catalogueEntry ? catalogueStep(catalogueEntry, 'maps-red') : undefined;
-  const pinnacle = catalogueEntry ? catalogueStep(catalogueEntry, 'pinnacle') : undefined;
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
@@ -218,19 +209,6 @@ export default function BuildPagePoe1() {
               title={build.name}
             />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
-            {(red || pinnacle) && (
-              <p className="mt-2 text-[11px] text-zinc-500">
-                red maps{' '}
-                <span className="text-zinc-200">
-                  {red ? `${dps(red.dps)} DPS` : 'not measured'}
-                </span>
-                <span className="mx-1.5 text-zinc-700">·</span>
-                pinnacle{' '}
-                <span className="text-zinc-200">
-                  {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
-                </span>
-              </p>
-            )}
           </header>
         }
       >
@@ -244,8 +222,8 @@ export default function BuildPagePoe1() {
         ) : (
           build.status !== 'verified' && (
             <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-              This guide is still a draft and is not in the catalogue. Its measurements
-              are shown for local review.
+              This guide is still a draft and is not in the catalogue. Its tree, gear
+              and gems are shown for local review.
             </p>
           )
         )}
@@ -264,7 +242,7 @@ export default function BuildPagePoe1() {
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
               Pick a root step, then a sub-step. Everything below follows that choice:
-              tree, gems, gear and the numbers measured for that setup.
+              tree, gems and gear for that setup.
             </p>
           </div>
 
@@ -321,7 +299,7 @@ export default function BuildPagePoe1() {
                       </option>
                     ))}
                   </select>
-                  <span className="text-zinc-400">earlier measured step</span>
+                  <span className="text-zinc-400">earlier step</span>
                 </div>
               )}
               <div className="mt-3">
@@ -346,8 +324,7 @@ export default function BuildPagePoe1() {
                 Gear at level {measurement.level}
               </h3>
               <p className="mt-1 text-[11px] text-zinc-600">
-                Budget gear, not hand-picked items: this snapshot was measured on exactly
-                these. Colours follow item rarity — blue magic, yellow rare. Hover a
+                Budget gear, not hand-picked items: this snapshot uses exactly these. Colours follow item rarity — blue magic, yellow rare. Hover a
                 slot for its mods; the five flasks and any socketed jewels are part
                 of the same sheet, and endgame armour shows its Eldritch implicits.
               </p>
@@ -386,8 +363,8 @@ export default function BuildPagePoe1() {
               )}
               {current && !current.measured && current.reason && (
                 <p className="mt-2 rounded border border-amber-500/30 bg-amber-500/[0.06] px-2 py-1.5 text-[11px] leading-relaxed text-amber-200">
-                  Not measured: {current.reason} The measurement above is the last
-                  measured step&apos;s.
+                  No snapshot: {current.reason} The tree, gear and gems above belong to
+                  the last step with a snapshot.
                 </p>
               )}
               {leveling && (
@@ -586,7 +563,7 @@ export default function BuildPagePoe1() {
             </h3>
             <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
               The filter is generated from this build object, not from a family tag:
-              the bases, gems and tiers are the ones measured above. Pick the phase
+              the bases, gems and tiers are the ones shown above. Pick the phase
               that matches where you are.
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

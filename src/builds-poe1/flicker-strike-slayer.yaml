@@ -564,55 +564,22 @@ uniques:
 guide:
   summary:
     text: >-
-      Flicker Strike Slayer is a fast melee build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Blood Rage and
-      Slayer leech keep the frenzy chain alive, and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Flicker Strike Slayer is a fast melee build. Blood Rage and Slayer leech keep the frenzy
+      chain alive, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with Double Strike until Flicker Strike and Blood Rage are
-      available. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Double Strike until Flicker Strike and Blood Rage are available.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep Blood Rage
-      up, cap the resistances, and let the filter hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep Blood Rage up, cap the resistances, and let the filter hide the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep a
-      frenzy source for the boss and use the Slayer leech window instead of
-      standing still.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Keep a frenzy source for the boss and use the Slayer leech window instead of standing
+      still.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

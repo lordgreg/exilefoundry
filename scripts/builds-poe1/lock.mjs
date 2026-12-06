@@ -2,18 +2,14 @@
 /**
  * One writer at a time for `src/generated/poe1/builds`.
  *
- * `builds:build`, `builds:verify`, `builds:check`, `builds:publish-pobs`,
- * `builds:patch-facts` and `builds:sign`
- * all rewrite the same directory. Two of them at once do not fail: the faster
- * one's output is simply overwritten, so the committed report ends up a mix of
- * two runs and looks legitimate. This is a pid file that turns that race into a
- * named error.
+ * `builds:build` and `builds:sign` both rewrite the same directory. Two of
+ * them at once do not fail: the faster one's output is simply overwritten, so
+ * the committed data ends up a mix of two runs and looks legitimate. This is a
+ * pid file that turns that race into a named error.
  *
  * A lock whose pid is gone was left by a crashed or killed run and is taken
- * over. `scripts/builds-poe1/pool.mjs` takes the lock once and passes
- * `PIPELINE_LOCK_HELD=1` to its children, so a pooled run is one writer even
- * though it is many processes. Contention is reported and exits non-zero; this
- * is a guard for command-line runs, not a library primitive.
+ * over. Contention is reported and exits non-zero; this is a guard for
+ * command-line runs, not a library primitive.
  */
 import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

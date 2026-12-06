@@ -45,69 +45,33 @@ ratings:
 guide:
   summary:
     text: >-
-      Boneshatter Juggernaut is a two-handed melee build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The rare axe,
-      armour rolls and Herald of Purity carry the damage, the ascendancy makes
-      the trauma survivable, and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Boneshatter Juggernaut is a two-handed melee build. The rare axe, armour rolls and
+      Herald of Purity carry the damage, the ascendancy makes the trauma survivable, and no
+      unique is required.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Ground Slam and Ruthless until Sunder unlocks, then stay on
-      Sunder for the measured stretch. Take Ground Slam as the Marauder reward,
-      buy Ruthless after Mercy Mission, and add Added Fire when it unlocks.
-      Brutality is already usable before the swap; the guide moves to
-      Boneshatter at the next step, because the Sunder checkpoint is what the
-      gate measures. A better two-handed axe is an upgrade, not a gate. The
-      first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life
-      and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}} with a self-cast Vulnerability.
-      The mana flask covers the early stretch; Mana Leech takes over in the next
-      leveling step, and the Karui Chopper adds weapon leech when the build
-      swaps to Boneshatter.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Ground Slam and Ruthless until Sunder unlocks, then stay on Sunder through
+      the leveling stretch. Take Ground Slam as the Marauder reward, buy Ruthless after Mercy
+      Mission, and add Added Fire when it unlocks. Brutality is already usable before the
+      swap; the guide moves to Boneshatter at the next step because the Sunder step is the
+      progression checkpoint. A better two-handed axe is an upgrade, not a gate. The mana
+      flask covers the early stretch; Mana Leech takes over in the next leveling step, and the
+      Karui Chopper adds weapon leech when the build swaps to Boneshatter.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Herald of Purity
-      is the damage aura; Vulnerability is self-cast and Cast when Damage Taken
-      carries Immortal Call only, because the mana pool cannot pay both. The
-      axe's mana leech keeps the quarter-full mana bar up. Cap the elemental
-      resistances, keep the axe current, and swap Ruthless for Melee Splash when
-      you want faster packs.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Herald of Purity is the damage aura; Vulnerability is self-cast and Cast when Damage
+      Taken carries Immortal Call only, because the mana pool cannot pay both. The axe's mana
+      leech keeps the quarter-full mana bar up. Cap the elemental resistances, keep the axe
+      current, and swap Ruthless for Melee Splash when you want faster packs.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use
-      Enduring Cry before the burst, keep Vulnerability up, and keep the trauma
-      stacks running while you move out of the biggest slams.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Use Enduring Cry before the burst, keep Vulnerability up, and keep the trauma stacks
+      running while you move out of the biggest slams.
+    facts: []
 gearProfile: melee-boneshatter
 
 # The family default is a one-hander and a shield, but Boneshatter needs an axe

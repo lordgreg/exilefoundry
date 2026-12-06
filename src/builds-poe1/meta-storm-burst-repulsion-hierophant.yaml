@@ -836,55 +836,28 @@ uniques:
       baseType: Prismatic Jewel
 guide:
   summary:
-    text: Storm Burst of Repulsion Crit Totems measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle in PoB's Max
-      Duration Explode mode. Sustained damage is unmeasured. Four totems channel
-      the bouncing orbs while you reposition, and resummoning them detonates the
-      remaining orbs. The trade shell adds crit, block and Mind over Matter;
+    text: >-
+      Four totems channel the bouncing orbs while you reposition, and resummoning them
+      detonates the remaining orbs. The trade shell adds crit, block and Mind over Matter;
       Ashes of the Stars and Anathema are the pinnacle uniques.
-    facts:
-      - mainSkill
-      - ascendancyId
-      - gates.maps-red.metrics.dps
-      - gates.endgame-pinnacle.metrics.dps
+    facts: [ mainSkill, ascendancyId ]
   leveling:
-    text: Rolling Magma and Holy Flame Totem carry the early acts. Firestorm bridges
-      the gap before the totem swap, then Storm Burst goes on Spell Totem with
-      Physical to Lightning and Lightning Penetration. The transfigured gem
-      takes over after the campaign. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      - gates.leveling-1-12.metrics.life
-      - gates.leveling-1-12.metrics.dps
-      - gates.leveling-12-28.metrics.dps
+    text: >-
+      Rolling Magma and Holy Flame Totem carry the early acts. Firestorm bridges the gap
+      before the totem swap, then Storm Burst goes on Spell Totem with Physical to Lightning
+      and Lightning Penetration. The transfigured gem takes over after the campaign.
+    facts: []
   maps:
-    text: At white maps the crit swap lands and the build measures
-      {{gates.maps-white.metrics.dps|dps}} per totem. At red maps it measures
-      {{gates.maps-red.metrics.dps|dps}} per totem with
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep four totems
-      down and resummon them for the burst.
-    facts:
-      - gates.maps-white.metrics.dps
-      - gates.maps-red.metrics.dps
-      - gates.maps-red.metrics.ehp
-      - gates.maps-red.metrics.maxHit
+    text: >-
+      Keep four totems down and resummon them for the burst.
+    facts: []
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage per
-      totem with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Ashes and
-      Anathema come online here; place your totems before the burst window and
-      refresh them after every immunity phase. Soul Mantle is the one body swap
-      worth making at this step, because it adds a seventh link without dropping
-      a crit support, at the cost of life and a random Hex whenever a totem
-      dies.
-    facts:
-      - gates.endgame-pinnacle.metrics.dps
-      - gates.endgame-pinnacle.metrics.ehp
-      - gates.endgame-pinnacle.metrics.maxHit
+    text: >-
+      Ashes and Anathema come online here; place your totems before the burst window and
+      refresh them after every immunity phase. Soul Mantle is the one body swap worth making
+      at this step, because it adds a seventh link without dropping a crit support, at the
+      cost of life and a random Hex whenever a totem dies.
+    facts: []
 changelog:
   - season: covens
     date: 2026-11-29

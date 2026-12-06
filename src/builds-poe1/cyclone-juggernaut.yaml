@@ -37,59 +37,25 @@ ratings:
 guide:
   summary:
     text: >-
-      Cyclone Juggernaut is a two-handed melee build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Armour, endurance
-      charges and the ascendancy carry the defence; the rare axe carries the
-      damage, and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Cyclone Juggernaut is a two-handed melee build. Armour, endurance charges and the
+      ascendancy carry the defence; the rare axe carries the damage, and no unique is
+      required.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Cleave until Cyclone unlocks, then switch to the two-handed axe
-      and keep spinning. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. Enduring Cry and a mana flask
-      cover the early sustain.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Cleave until Cyclone unlocks, then switch to the two-handed axe and keep
+      spinning. Enduring Cry and a mana flask cover the early sustain.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the axe
-      current, cap elemental resistances, and use the filter to hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep the axe current, cap elemental resistances, and use the filter to hide the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Hold the
-      spin through small hits, then move out of the telegraphed slams instead of
+      Hold the spin through small hits, then move out of the telegraphed slams instead of
       trying to out-armour them.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+    facts: []
 gearProfile: melee
 
 # The melee family filter keeps a shield slot; this build is a two-hander.

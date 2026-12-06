@@ -40,11 +40,9 @@ Report missing guide validation rather than assuming it passed. Check pinned ava
 weapon-set points, connected allocations, skills/supports, gear, attributes,
 life/mana, Spirit and reservation. Reach one major notable per two-point
 ascendancy award where legal; cite any pinned topology exception. Label unknown
-acquisition `UNKNOWN` and give a fallback. The guide verifier is paused:
-label new measurements `UNMEASURED` and don’t present feasibility fixtures
-as evidence for this build. When measurement is available, bind numbers to
-the exact step, input and report, and compare only useful alternatives with
-matched settings. Low measurements are advice, not gates.
+acquisition `UNKNOWN` and give a fallback. There is no PoE 2
+verifier: every step is unmeasured, and feasibility fixtures are not evidence
+for this build. Compare only useful alternatives at matched levels and budgets.
 
 ## Handoff
 

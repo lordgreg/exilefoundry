@@ -516,49 +516,23 @@ uniques:
 guide:
   summary:
     text: >-
-      Penance Brand Ignite measures {{gates.maps-red.metrics.dps|dps}} at red
-      maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. One
-      detonation ignites the pack, and Shaper of Flames makes every hit able to
-      start it; no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      One detonation ignites the pack, and Shaper of Flames makes every hit able to start it;
+      no unique is required.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with Rolling Magma and Flame Wall, then switch to Penance Brand as
-      soon as it unlocks. The second checkpoint measures
-      {{gates.leveling-12-28.metrics.life|int}} life and
-      {{gates.leveling-12-28.metrics.dps|dps}} damage.
-    facts: [ gates.leveling-12-28.metrics.life, gates.leveling-12-28.metrics.dps ]
+      Level with Rolling Magma and Flame Wall, then switch to Penance Brand as soon as it
+      unlocks.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Place the brand on
-      the pack, let the detonation ignite it, and move to the next group.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Place the brand on the pack, let the detonation ignite it, and move to the next group.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Pre-place
-      the brand before the boss is targetable, then refresh it after every
-      immunity phase.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Pre-place the brand before the boss is targetable, then refresh it after every immunity
+      phase.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

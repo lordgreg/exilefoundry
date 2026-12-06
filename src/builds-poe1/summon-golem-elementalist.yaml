@@ -565,56 +565,24 @@ uniques:
 guide:
   summary:
     text: >-
-      Stone Golem Elementalist is a low-APM minion build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The golems are
-      permanent and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Stone Golem Elementalist is a low-APM minion build. The golems are permanent and no
+      unique is required.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with skeletons until the golem gem unlocks and your jewellery
-      supplies enough Strength for it. Before maps, look for Strength on a ring
-      and belt. Early Dexterity on gloves helps with Desecrate. The first
-      checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with skeletons until the golem gem unlocks and your jewellery supplies enough
+      Strength for it. Before maps, look for Strength on a ring and belt. Early Dexterity on
+      gloves helps with Desecrate.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the golems
-      between you and the pack, cap the resistances, and let the filter hide the
-      rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep the golems between you and the pack, cap the resistances, and let the filter hide
+      the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh
-      the golems before the burst and keep Flesh Offering up.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Refresh the golems before the burst and keep Flesh Offering up.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

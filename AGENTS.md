@@ -81,7 +81,6 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | every PR, `workflow_dispatch` | `Core validation`: `yaml:validate`, preset and build compilation, tests, `tsc -b`, build, generated-data integrity. Detects changed areas and calls the specialist checks below (comprehensive for `master` promotion PRs). Exposes the stable required check `Required validation`. |
-| `validate-builds.yml` | called by `ci`, nightly, manual | PoE 1 build pipeline: compile every guide YAML, run the pinned PoB oracle, fail on unverified or drifted measurements. |
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog. |
@@ -128,7 +127,7 @@ Script naming: a script that targets one game carries a `-poe1` or `-poe2`
 suffix (including its directory); a shared script keeps a neutral name and
 handles both games in the same file.
 
-Data and build scripts (only when touching generated data or measurements):
+Data and build scripts (only when touching generated data):
 
 ```bash
 npm run presets:build          # YAML -> src/generated/poe1/presets.json (schema-validated)
@@ -138,24 +137,14 @@ npm run extract:repoe:poe2
 npm run economy:refresh        # poe.ninja tiers
 npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
 npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
-npm run builds:patch-facts     # content hashes of the pinned tree and gem data
 npm run builds:sign -- --build <id> --section summary --by "name"
-npm run builds:verify          # measure checkpoints and validate technical correctness
-npm run builds:verify:pool     # one seed per worker process
-npm run builds:publish-pobs    # release only: create pobb.in pastes
-npm run builds:check           # every published code loads in PoB with the same counts
 ```
 
-- Measurement needs a pinned PoB checkout at `.cache/pob/src` plus LuaJIT and
-  `lua-utf8`. `npm test` compiles builds but does not run PoB.
-- The oracle stays warm: one LuaJIT process per Node process serves measurement
-  requests (~1.9 s cold, mostly PoB boot). `ORACLE=spawn` restores one process
-  per call for debugging.
-- The `:pool` variants run one seed per child process (`--workers=N` or
-  `BUILD_WORKERS`, default `min(8, cores-1)`) and merge shards in report order,
-  so reports stay byte-identical to a serial run.
-- `src/generated/poe1/builds` has one writer at a time. Pipeline scripts take
-  `.cache/builds/pipeline.lock`; a second run stops with the holder's name.
+- The build compiler is offline and Node-only. `npm test` compiles every seed;
+  there is no PoB oracle or measurement step.
+- `src/generated/poe1/builds` has one writer at a time. `builds:build` and
+  `builds:sign` take `.cache/builds/pipeline.lock`; a second run stops with the
+  holder's name.
 - The `builds:*` dispatcher is PoE 1 only.
 
 ## Architecture
@@ -204,10 +193,9 @@ agents/skills/    guide generator/reviewer instructions
 - Presets are YAML; compiled JSON is committed and schema-validated.
 - **Guide steps are authored, never generated from their trigger** (D32). A step
   id is stable; moving a trigger must not rename a URL, a PoB set or a
-  measurement key. There are no step-id aliases or URL fallbacks.
-- **Gem attribute shortfalls are reported, not enforced.** The oracle records
-  every gem's Str/Dex/Int requirement and the character's attributes, and
-  `builds:verify` keeps the shortfalls in the report.
+  snapshot key. There are no step-id aliases or URL fallbacks.
+- **Guide snapshots are authored or frozen.** The passive tree, gear, gems and
+  flasks shown per step are not re-measured; the numeric report was removed.
 - "My rules" are keyed by selection; presets always regenerate from the latest
   preset version.
 

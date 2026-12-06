@@ -521,56 +521,23 @@ uniques:
 guide:
   summary:
     text: >-
-      Essence Drain Occultist is a chaos damage-over-time build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The damage keeps
-      working while you move, and no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Essence Drain Occultist is a chaos damage-over-time build. The damage keeps working
+      while you move, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair
-      Essence Drain with Contagion and keep it at the step's listed gem level
-      until your Dexterity can support the next upgrade. Add the DoT supports as
-      they unlock. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair Essence Drain
+      with Contagion and keep it at the step's listed gem level until your Dexterity can
+      support the next upgrade. Add the DoT supports as they unlock.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Spread Contagion,
-      keep Wither on the rare, and cap the resistances.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Spread Contagion, keep Wither on the rare, and cap the resistances.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Apply
-      Despair and Wither before the burst, then keep moving while the DoT works.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Apply Despair and Wither before the burst, then keep moving while the DoT works.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

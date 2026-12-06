@@ -6,11 +6,7 @@ import { fileURLToPath } from 'node:url';
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const commands = {
   build: { poe1: 'compile-builds.mjs' },
-  verify: { poe1: 'verify.mjs' },
-  'patch-facts': { poe1: 'patch-facts.mjs' },
-  check: { poe1: 'check-pob-code.mjs' },
   sign: { poe1: 'sign-guide.mjs' },
-  publish: { poe1: 'publish-pobs.mjs' },
 };
 
 export function resolveBuildCommand(operation, game = 'poe1') {
@@ -39,7 +35,7 @@ function parseArgs(args) {
       forwarded.push(arg);
     }
   }
-  if (!operation) throw new Error('expected a build operation (build, verify, patch-facts, check, sign, publish)');
+  if (!operation) throw new Error('expected a build operation (build, sign)');
   if (!game) throw new Error('--game requires a value');
   return { operation, game, forwarded };
 }

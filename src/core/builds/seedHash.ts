@@ -1,5 +1,5 @@
 /**
- * What belongs in a build's mechanics hash (the `seedHash` the measurements
+ * What belongs in a build's mechanics hash (the `seedHash` the snapshots
  * were produced against).
  *
  * Editorial fields are deliberately absent: a rating, its evidence, the guide

@@ -27,12 +27,11 @@ Trace the full route, not just the endgame: ordered legal tree deltas and
 respecs, point budgets, skills/supports, gear, attributes, resources, real
 acquisition and usable fallbacks. Check that each playable label starts with
 the selected snapshot's exact character level and names its milestone.
-Check that guide claims match the exact
-PoB input, code and report. Use committed evidence or rerun existing checks
-in isolation; state what was not measured or reproduced. Low measurements
-are limitations, not failures. Review ratings separately by dimension:
+Check that guide claims match the committed
+tree, gear, gems and prose facts. State what was not reproduced. Review
+ratings separately by dimension:
 tankiness, single target, map clear, cost (10 = cheapest), and campaign
-leveling. Don’t infer clear from DPS or survivability from EHP. A new 9/10
+leveling. Don’t infer clear from single target or survivability from ratings alone. A new 9/10
 needs dimension-specific evidence, a named lower-scoring comparator, limits
 and human sign-off; a 10 also needs evidence that no published peer clearly
 does better on that axis.

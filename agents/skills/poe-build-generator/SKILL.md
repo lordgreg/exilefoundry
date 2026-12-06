@@ -1,6 +1,6 @@
 ---
 name: poe-build-generator
-description: Author Path of Exile 1 build guides from pinned PoB measurements and bounded comparisons.
+description: Author Path of Exile 1 build guides from reviewed authored data and bounded comparisons.
 ---
 
 # Path of Exile 1 Build Generator
@@ -18,7 +18,7 @@ not proof; no ladder or GGG API calls, cookies, or scraping. Never use PoE 2 dat
 
 Create `src/builds-poe1/<id>.yaml`: one stable id per main skill and ascendancy.
 Use three roots (Leveling, Maps, Endgame) with at least five meaningful playable
-substeps total; target 8–12 where useful. End with a measured level-100 setup
+substeps total; target 8–12 where useful. End with a level-100 setup
 using a legal point budget; separate aspirational gear from starter needs.
 Give each playable step a short milestone for the displayed label
 `Lv <level> — <milestone>`, such as `Lv 28 — Sunder`. Use the step's exact
@@ -35,20 +35,16 @@ a guide. Never hand-edit compiled JSON.
 
 ## Checks
 
-Run `npm run yaml:validate`, `npm run builds:build`,
-`npm run builds:verify -- --build=<id>` with the pinned PoB, and
-`npm run builds:check -- --build=<id>` when a bound export exists. Check
-connected allocations and budgets, gem/support compatibility, attributes,
-links, resource sustain, item parsing and code/report agreement. Bind numbers
-to the exact step and PoB configuration; label missing measurements `UNMEASURED`
-and unknown acquisition with a realistic fallback. Compare a small number of
-promising tree, support or gear alternatives at matched level, budget, enemy
-and settings. Low damage or defenses inform recommendations, not pass/fail.
-Editorial ratings are separate; use the reviewer rubric, not PoB scores.
+Run `npm run yaml:validate` and `npm run builds:build`. Check connected
+allocations and budgets, gem/support compatibility, attributes, links,
+resource sustain, item parsing and guide facts. Label unknown acquisition with
+a realistic fallback. Compare a small number of promising tree, support or gear
+alternatives at matched level and budget. Editorial ratings are separate; use
+the reviewer rubric.
 
 ## Handoff
 
-Report the authored path, checks run, measured trade-offs and unresolved gaps.
+Report the authored path, checks run, trade-offs and unresolved gaps.
 Use `poe-guide-reviewer` for one independent review; fix material findings and
-remeasure affected setups. Keep drafts isolated. Only the owner authorizes
+recheck affected data. Keep drafts isolated. Only the owner authorizes
 publication; preserve asset provenance, patch pinning and evidence integrity.

@@ -38,60 +38,26 @@ ratings:
 guide:
   summary:
     text: >-
-      Lightning Arrow Deadeye is a fast bow build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. A rare bow, added
-      lightning and critical strikes carry the damage; no unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Lightning Arrow Deadeye is a fast bow build. A rare bow, added lightning and critical
+      strikes carry the damage; no unique is required.
+    facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Split Arrow until Lightning Arrow unlocks, then add added
-      lightning and the critical supports as they unlock. The first checkpoint
-      measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. Keep the mana flask and follow
-      the listed Precision cap through white maps.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Split Arrow until Lightning Arrow unlocks, then add added lightning and the
+      critical supports as they unlock. Keep the mana flask and follow the listed Precision
+      cap through white maps.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the bow
-      current, cap the elemental resistances, and let the filter hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep the bow current, cap the elemental resistances, and let the filter hide the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the
-      mark up, fire from outside slam range, and do not treat evasion as a
-      guarantee. At red maps, drop Grace to make room for higher-level
-      Precision. Keep the mana flask equipped and pause between bursts when
-      charges run out.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee.
+      At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask
+      equipped and pause between bursts when charges run out.
+    facts: []
 gearProfile: bow
 
 tree:

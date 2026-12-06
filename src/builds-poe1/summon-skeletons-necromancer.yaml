@@ -40,60 +40,25 @@ ratings:
 guide:
   summary:
     text: >-
-      Summon Skeletons Necromancer is a league-start minion build that measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Gem levels and
-      minion supports carry the damage, the skeletons take the hits, and no
-      unique is required.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
-    signed: { by: maintainer, at: "2026-11-26T00:00:00Z" }
+      Summon Skeletons Necromancer is a league-start minion build. Gem levels and minion
+      supports carry the damage, the skeletons take the hits, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-26T00:00:00Z" }
   leveling:
     text: >-
-      Level with skeletons and a minion damage support, then keep the swarm
-      between you and the pack. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}. A mana flask covers the
-      expensive early summons.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with skeletons and a minion damage support, then keep the swarm between you and
+      the pack. A mana flask covers the expensive early summons.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the skeletons
-      between you and the pack, cap elemental resistances, and let the filter
-      hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep the skeletons between you and the pack, cap elemental resistances, and let the
+      filter hide the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Refresh
-      the skeletons before the burst, keep Flesh Offering up, and move when the
-      boss turns.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Refresh the skeletons before the burst, keep Flesh Offering up, and move when the boss
+      turns.
+    facts: []
 minionCount: 6
 
 tree:

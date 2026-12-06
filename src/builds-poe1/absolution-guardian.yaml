@@ -597,56 +597,23 @@ uniques:
 guide:
   summary:
     text: >-
-      Absolution Guardian turns one cast into a squad of lightning sentinels
-      that keep attacking while you move. It measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, and needs no
-      unique.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      Absolution Guardian turns one cast into a squad of lightning sentinels that keep
+      attacking while you move. It needs no unique.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with Holy Flame Totem until Absolution is available, then keep the
-      sentinels between you and the pack. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level with Holy Flame Totem until Absolution is available, then keep the sentinels
+      between you and the pack.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the sentinels
-      refreshed ahead of the pack and let the filter hide the rest.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Keep the sentinels refreshed ahead of the pack and let the filter hide the rest.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Recast
-      Absolution before the burst, keep Convocation ready, and move when the
-      slam lands.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Recast Absolution before the burst, keep Convocation ready, and move when the slam
+      lands.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

@@ -16,7 +16,6 @@ import {
   CATALOGUE_SORTS,
   DEFAULT_CATALOGUE_STATE,
   catalogueOptions,
-  catalogueStep,
   directionLabel,
   filterBuilds,
   keepKnown,
@@ -30,13 +29,11 @@ import {
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',
-  dps: 'Red map DPS',
   newest: 'Newest',
 };
 
 const SORT_TITLE: Record<CatalogueSort, string> = {
   tier: 'Order by the editorial medal, S+ at the top.',
-  dps: 'Order by the damage measured at the red-map checkpoint.',
   newest: 'Order by the last Path of Building verification, most recent first.',
 };
 
@@ -61,12 +58,6 @@ interface CatalogueSource {
   footer: string;
 }
 
-function dps(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
-  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
-  return String(value);
-}
-
 function titleCase(slug: string): string {
   return slug
     .replaceAll('-', ' ')
@@ -74,8 +65,6 @@ function titleCase(slug: string): string {
 }
 
 function cardModel(item: CatalogueItem): CatalogueCardModel {
-  const red = catalogueStep(item, 'maps-red');
-  const pinnacle = catalogueStep(item, 'pinnacle');
   return {
     classLine: `${item.class} / ${item.ascendancy}`,
     name: item.name,
@@ -89,18 +78,6 @@ function cardModel(item: CatalogueItem): CatalogueCardModel {
     ) : (
       <span aria-hidden="true" className="block h-7 w-7" />
     ),
-    metrics: [
-      {
-        label: 'red maps',
-        value: red ? `${dps(red.dps)} DPS` : 'not measured',
-        compactValue: red ? dps(red.dps) : '—',
-      },
-      {
-        label: 'pinnacle',
-        value: pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured',
-        compactValue: pinnacle ? dps(pinnacle.dps) : '—',
-      },
-    ],
   };
 }
 
@@ -124,7 +101,6 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     href: `./build.html#build=${build.id}`,
     chips: build.chips,
     medal: presentableMedal(build, build.medal),
-    measuredSteps: build.measuredSteps,
     verifiedAt: build.verifiedAt,
     image: `./builds/${build.id}.webp`,
   };
@@ -157,7 +133,7 @@ function poe1Source(): CatalogueSource {
     hidden: BUILDS.length - published.length,
     stale: stale.length,
     unmeasured: false,
-    empty: 'No build has passed verification yet. Run `npm run builds:verify`.',
+    empty: 'No build is published yet.',
     footer: `builds ${BUILD_VERSION} · app ${APP_VERSION} · presets and build data are committed, so a link keeps meaning the same thing.`,
   };
 }

@@ -4,14 +4,14 @@ ExileFoundry is a multi-page static application. The landing page asks which gam
 
 ## Build catalogue and guides
 
-The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, measured HC-ready status, and a defining trait — alongside the editorial medal.
+The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, defence and a defining trait — alongside the editorial medal.
 
 Opening a build guide presents:
 
 - **Header art** — a generated 16:9 image for each build.
-- **Steps and measurements** — three roots (**Leveling / Campaign**, **Maps**, and **Endgame**) with ordered playable sub-steps, complete passive trees, transition notes, and measured snapshots where available. Editorial steps without direct measurements display the nearest preceding measured step with a clear label.
+- **Steps and snapshots** — three roots (**Leveling / Campaign**, **Maps**, and **Endgame**) with ordered playable sub-steps, complete passive trees, transition notes, and gear/gem snapshots where available. A step without its own snapshot displays the nearest preceding step's snapshot with a clear label.
 - **Passive tree and jewels** — one endgame tree pruned into each leveling step, with required jewels pinned to their sockets (selecting a jewel zooms to and pulses its socket).
-- **Inventory sheet and Eldritch implicits** — gear rendered in game slot positions (weapons, armour, rings, belt, boots, and five flasks) with inline mods, faint slot glyphs behind empty space, and measured Eldritch Ember and Ichor implicits on endgame armour.
+- **Inventory sheet and Eldritch implicits** — gear rendered in game slot positions (weapons, armour, rings, belt, boots, and five flasks) with inline mods, faint slot glyphs behind empty space, and Eldritch Ember and Ichor implicits on endgame armour.
 - **Gems, ascendancy, pantheon, and bandits** — gem tooltips explaining what each gem does and whether 20% quality is worthwhile, the full ascendancy graph with lab timing and effect lines, a pantheon wheel, a separate bandit section, and weighted pros and cons.
 - **One-click PoB and filter links** — a one-click build link through `pobb.in` for the selected step, carrying that step's gear, gems and passive tree; a copy button for desktop Path of Building; and a **Filter** section that opens the filter builder pre-configured for that build and phase. The published per-build paste remains the canonical red-map code.
 - **Prose sign-off** — each guide section publishes its sign-off state (`signed`, `auto-breadth`, `auto-retry`, or `stale`).

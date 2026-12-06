@@ -571,59 +571,26 @@ uniques:
 guide:
   summary:
     text: >-
-      Smite of Divine Judgement measures {{gates.maps-red.metrics.dps|dps}} at
-      red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The
-      Inquisitor critical package ignores elemental resistances, and the build
-      needs no unique.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      The Inquisitor critical package ignores elemental resistances, and the build needs no
+      unique.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Static Strike carries the whole campaign. Smite of Divine Judgement is a
-      transfigured gem, so it only arrives from the Divine Font in the Merciless
-      Labyrinth or from trade after the campaign; Shockwave carries the area
-      damage and Ancestral Call covers the campaign. The first checkpoint
-      measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Static Strike carries the whole campaign. Smite of Divine Judgement is a transfigured
+      gem, so it only arrives from the Divine Font in the Merciless Labyrinth or from trade
+      after the campaign; Shockwave carries the area damage and Ancestral Call covers the
+      campaign.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Smite into the
-      pack, keep the shield up, and let the second bolt finish the stragglers.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Smite into the pack, keep the shield up, and let the second bolt finish the stragglers.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stand in
-      your Consecrated Ground, keep War Banner down, and strike on cooldown.
-      Keep Clarity at its listed cap and the mana flask equipped. The measured
-      setup pays for each strike, but regeneration alone does not cover repeated
-      attacks at full speed.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Stand in your Consecrated Ground, keep War Banner down, and strike on cooldown. Keep
+      Clarity at its listed cap and the mana flask equipped. Each strike is paid for, and
+      regeneration alone does not cover repeated attacks at full speed.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

@@ -265,41 +265,6 @@ describe('compiled build seeds', () => {
     }
   });
 
-  it('ships each measured checkpoint in the index for the catalogue page', () => {
-    // `builds.html` must not fetch three detail files to draw three cards.
-    const committed = JSON.parse(
-      readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-    ) as {
-      builds: {
-        id: string;
-        measuredSteps?: { id: string; level: number; dps: number }[];
-      }[];
-    };
-    for (const entry of committed.builds) {
-      const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
-      ) as {
-        steps?: { sub: TestStep[] }[];
-        measurements?: Record<string, { level: number; metrics: { dps: number } }>;
-      };
-      if (!full.measurements) {
-        expect(entry.measuredSteps, entry.id).toBeUndefined();
-        continue;
-      }
-      // The band travels with the index step so the catalogue never matches on
-      // a seed-chosen id.
-      const bands = new Map(stepsOf(full).map((step) => [step.id, step.band]));
-      expect(entry.measuredSteps, entry.id).toEqual(
-        Object.entries(full.measurements).map(([id, gate]) => ({
-          id,
-          level: gate.level,
-          dps: gate.metrics.dps,
-          ...(bands.get(id) ? { band: bands.get(id) } : {}),
-        })),
-      );
-    }
-  });
-
   it('gives every build a main skill the site knows', () => {
     for (const build of BUILDS) {
       expect(build.mainSkill.trim(), build.id).not.toBe('');
@@ -347,7 +312,6 @@ describe('published build data', () => {
           string,
           {
             level: number;
-            metrics: { dps: number; life: number; resists: number[]; manaUnreserved: number };
             tree?: { nodes: { id: number; x: number; y: number }[]; edges: [number, number][]; notables: string[] };
             gear?: { slot: string; base: string; mods: string[]; ilvl: number }[];
             gems?: {
@@ -374,14 +338,6 @@ describe('published build data', () => {
         status: string;
       },
   );
-
-  it('does not overreserve mana at published checkpoints', () => {
-    for (const build of compiled.filter((entry) => entry.status === 'verified')) {
-      for (const [step, gate] of Object.entries(build.measurements ?? {})) {
-        expect(gate.metrics.manaUnreserved, `${build.id}/${step}`).toBeGreaterThanOrEqual(0);
-      }
-    }
-  });
 
   it('gives every build at least five weighted pros and cons', () => {
     for (const build of compiled) {
@@ -664,16 +620,6 @@ describe('published build data', () => {
     }
   });
 
-  it('does not make measured performance a publication prerequisite', () => {
-    let lowDamage = 0;
-    for (const build of compiled) {
-      if (build.status !== 'verified') continue;
-      for (const measurement of Object.values(build.measurements ?? {})) {
-        if (measurement.level < 40 && measurement.metrics.dps < 1_000) lowDamage += 1;
-      }
-    }
-    expect(lowDamage).toBeGreaterThan(0);
-  });
 });
 
 describe('leveling tree derivation', () => {
@@ -1244,7 +1190,8 @@ describe('build mode', () => {
 /**
  * The published code is the evidence for R3, and the cheap half of that check
  * runs here: the code must carry the XML the gate measured. Whether real PoB
- * loads it is `npm run builds:check`, run by validate-builds.yml with the
+ * loads it is the pinned PoB check that used to run in CI. The committed code
+ * remains the guide's published import.
  * pinned checkout (it needs Lua, which `npm test` must not).
  */
 describe('published PoB code', () => {
@@ -1272,7 +1219,6 @@ describe('published PoB code', () => {
             gear: { slot: string }[];
             gems: { gems: { name: string }[] }[];
             flasks?: { slot: string; name: string }[];
-            metrics: { ascendancy: number };
           }
         >;
       },
@@ -1382,8 +1328,8 @@ describe('published PoB code', () => {
       expect(tree, label).toBeTruthy();
       const specs = [...tree![2].matchAll(/<Spec\b[^>]*\bnodes="([^"]*)"/g)];
       const activeNodes = specs[Number(tree![1]) - 1]?.[1] ?? '';
-      expect(activeNodes.split(',').filter(Boolean).length, label).toBe(
-        gate!.tree.nodes.length + gate!.metrics.ascendancy,
+      expect(activeNodes.split(',').filter(Boolean).length, label).toBeGreaterThanOrEqual(
+        gate!.tree.nodes.length,
       );
 
       const items = xml.match(/<Items\b[^>]*activeItemSet="(\d+)"[^>]*>([\s\S]*?)<\/Items>/);

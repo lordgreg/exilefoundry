@@ -1,10 +1,8 @@
 /**
  * Seed-derived build fields, shared by the compiler and the verifier.
  *
- * `builds:build` writes these fields; `builds:verify` re-derives them after a
- * mechanics edit so the normal edit → verify → sign order cannot sign or index
- * against stale seed data. PoB-measured fields (measurements, tree, PoB, pipeline) stay
- * owned by verify.
+ * `builds:build` writes these fields from the seed; the frozen snapshot fields
+ * stay in the compiled JSON.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -417,9 +415,9 @@ function describeGems(seed) {
 }
 
 /**
- * Everything a seed determines that is not measured by PoB. `mechanics` is the
+ * Everything a seed determines outside the frozen snapshot. `mechanics` is the
  * exact object the compiler hashes; `output` is the subset verify may refresh on
- * an existing build without touching measured data/tree/PoB.
+ * an existing build without touching snapshot data/tree/PoB.
  */
 export function compileSeedFields(seed, file = seed.id) {
   try {

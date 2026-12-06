@@ -568,58 +568,24 @@ uniques:
 guide:
   summary:
     text: >-
-      Poison Ranged Animate Weapons measure {{gates.maps-red.metrics.dps|dps}}
-      at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle.
-      The animated bows poison from range while you position, and the build
-      needs no unique.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps
-      ]
+      The animated bows poison from range while you position, and the build needs no unique.
+    facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level the melee Animate Weapon through the campaign and into white maps.
-      Keep it at the gem level shown in each campaign step until you have the
-      Dexterity for the next upgrade. Animate Weapon of Ranged Arms is
-      transfigured, so it only arrives from the Divine Font or from trade, and
-      the guide recommends the swap only then. The first checkpoint measures
-      {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level the melee Animate Weapon through the campaign and into white maps. Keep it at the
+      gem level shown in each campaign step until you have the Dexterity for the next upgrade.
+      Animate Weapon of Ranged Arms is transfigured, so it only arrives from the Divine Font
+      or from trade, and the guide recommends the swap only then.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Animate the first
-      pack's bows, then keep the swarm moving with Flesh Offering.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Animate the first pack's bows, then keep the swarm moving with Flesh Offering.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the
-      bows before the burst, refresh Flesh Offering, and recast Animate Weapon
-      when the oldest ones expire.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
+      Stack the bows before the burst, refresh Flesh Offering, and recast Animate Weapon when
+      the oldest ones expire.
+    facts: []
 changelog:
   - season: covens
     date: "2026-11-26"

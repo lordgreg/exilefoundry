@@ -5,8 +5,7 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { compileSeedFields } from '../../../scripts/builds-poe1/seed-fields.mjs';
-// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { measuredCheckpointsFor } from '../../../scripts/builds-poe1/pipeline.mjs';
+import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
@@ -66,6 +65,6 @@ describe('seed-derived fields', () => {
       .flatMap((root: { sub: { id: string; band?: string }[] }) => root.sub)
       .find((step: { id: string; band?: string }) => step.id === 'endgame-minmax');
     expect(endpoint?.band).toBe('pinnacle');
-    expect(measuredCheckpointsFor(seed).at(-1)?.band).toBe('pinnacle');
+    expect(measuredSteps(fields.output.steps).map(resolveMeasuredStep).at(-1)?.band).toBe('pinnacle');
   });
 });

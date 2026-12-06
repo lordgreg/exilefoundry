@@ -37,16 +37,16 @@ Before requesting review, verify that:
 
 ## Build and rating reviews
 
-- **Build guide changes** — follow the evidence and audit protocol in Build review. Any change that moves measured values requires re-signing affected guide sections with `npm run builds:sign`.
+- **Build guide changes** — follow the evidence and audit protocol in Build review. Re-sign affected guide sections with `npm run builds:sign` after review.
 - **Editorial ratings** — follow Build ratings. Never tune gate thresholds to move a rating, and provide a `ratingEvidence` record (with a named human sign-off for scores of 9 or 10).
 - **Changelog discipline** — user-facing releases update both `src/changelog.ts` and `CHANGELOG.md`, enforced by tests.
 
 ## Review expectations
 
-Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, build compilation and the schema validator on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-builds.yml`, `validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
+Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, build compilation and the schema validator on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
 
 1. **Boundary compliance** — no React imports in `src/core/`, no runtime network calls, and no PoE 1 fallback for PoE 2.
-2. **Evidence and reproducibility** — gate or build changes include updated calibration/verification outputs rather than hand-edited numbers.
+2. **Evidence and reproducibility** — guide changes explain their evidence and keep authored data consistent with the compiled output.
 3. **Minimal diff** — changes stay scoped to the issue without unrelated refactoring.
 
 ## Conduct and questions

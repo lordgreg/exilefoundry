@@ -43,51 +43,25 @@ ratings:
   leveling: 6
 guide:
   summary:
-    text: Cyclone of Tumult Slayer measures {{gates.maps-red.metrics.dps|dps}} at
-      red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The
-      staff crit cyclone layers Unwavering Stance, Versatile Combatant and a
-      block/armour shell; The Stampede is the one measured unique, while
-      Mageblood and Headhunter are optional.
-    facts:
-      - mainSkill
-      - ascendancyId
-      - uniques.core
-      - gates.maps-red.metrics.dps
-      - gates.endgame-pinnacle.metrics.dps
+    text: >-
+      The staff crit cyclone layers Unwavering Stance, Versatile Combatant and a block/armour
+      shell; The Stampede is the core unique, while Mageblood and Headhunter are optional.
+    facts: [ mainSkill, ascendancyId, uniques.core ]
   leveling:
-    text: Level with Ground Slam, then Cyclone after the first lab. The first
-      checkpoint measures {{gates.leveling-1-12.metrics.dps|dps}}; the second
-      measures {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      - gates.leveling-1-12.metrics.dps
-      - gates.leveling-12-28.metrics.dps
+    text: >-
+      Level with Ground Slam, then Cyclone after the first lab.
+    facts: []
   maps:
-    text: At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep the staff
-      current and the block/armour flasks up.
-    facts:
-      - gates.maps-red.metrics.dps
-      - gates.maps-red.metrics.ehp
-      - gates.maps-red.metrics.maxHit
+    text: >-
+      Keep the staff current and the block/armour flasks up.
+    facts: []
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the
-      bossing link and keep the staff crit window up. Reserve Blood and Sand at
-      red maps and pinnacle; the trade body and helmet carry Intelligence
-      suffixes, so Purity of Elements, Herald of Purity, Assassin's Mark,
-      Automation, Cooldown Recovery and Vulnerability are equippable at
-      {{gates.endgame-pinnacle.metrics.attributes.int|int}} intelligence.
-      Frostblink is capped below its maximum level to stay inside the same
-      budget. Lifetap pays the channel cost with life. Keep striking enemies so
-      leech covers the cost, and release the channel when there is nothing to
-      hit. The mana pool is left for utility skills.
-    facts:
-      - gates.endgame-pinnacle.metrics.dps
-      - gates.endgame-pinnacle.metrics.ehp
-      - gates.endgame-pinnacle.metrics.maxHit
-      - gates.endgame-pinnacle.metrics.attributes.int
+    text: >-
+      Use the bossing link and keep the staff crit window up. Frostblink is capped below its
+      maximum level to stay inside the same budget. Lifetap pays the channel cost with life.
+      Keep striking enemies so leech covers the cost, and release the channel when there is
+      nothing to hit. The mana pool is left for utility skills.
+    facts: []
 gearProfile: cyclone-staff
 filter:
   slots:

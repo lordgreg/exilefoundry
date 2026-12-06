@@ -586,48 +586,28 @@ uniques:
       baseType: Magistrate Crown
 guide:
   summary:
-    text: Ranged Animate Weapons Necromancer measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The animated bows
-      poison from range while you position; The Covenant and Darkness Enthroned
-      carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone
+    text: >-
+      The animated bows poison from range while you position; The Covenant and Darkness
+      Enthroned carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone
       Offering, Mistress of Sacrifice and the spectres keep the swarm alive.
-    facts:
-      - mainSkill
-      - ascendancyId
-      - uniques.core
-      - gates.maps-red.metrics.dps
-      - gates.endgame-pinnacle.metrics.dps
+    facts: [ mainSkill, ascendancyId, uniques.core ]
   leveling:
-    text: Level with Summon Raging Spirit and Raise Zombie, then Absolution carries
-      the middle campaign and the spectre/offering package stays alive. Look for
-      Strength on jewellery before switching to Absolution, then on the belt
-      before maps. Use Herald of Purity without supports in the Absolution steps
-      to leave room to cast. The measured damage at the first checkpoint is
-      {{gates.leveling-1-12.metrics.dps|dps}}; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}}.
-    facts:
-      - gates.leveling-1-12.metrics.dps
-      - gates.leveling-12-28.metrics.dps
+    text: >-
+      Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle
+      campaign and the spectre/offering package stays alive. Look for Strength on jewellery
+      before switching to Absolution, then on the belt before maps. Use Herald of Purity
+      without supports in the Absolution steps to leave room to cast.
+    facts: []
   maps:
-    text: At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep Bone Offering
-      and the spectres up, and recast the bows only when the old ones expire.
-    facts:
-      - gates.maps-red.metrics.dps
-      - gates.maps-red.metrics.ehp
-      - gates.maps-red.metrics.maxHit
+    text: >-
+      Keep Bone Offering and the spectres up, and recast the bows only when the old ones
+      expire.
+    facts: []
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stack the
-      bows before the burst, refresh the offering, and keep the Animate Guardian
-      out of the first slam.
-    facts:
-      - gates.endgame-pinnacle.metrics.dps
-      - gates.endgame-pinnacle.metrics.ehp
-      - gates.endgame-pinnacle.metrics.maxHit
+    text: >-
+      Stack the bows before the burst, refresh the offering, and keep the Animate Guardian out
+      of the first slam.
+    facts: []
 changelog:
   - season: covens
     date: 2026-11-29

@@ -43,62 +43,25 @@ ratings:
 guide:
   summary:
     text: >-
-      Skeletons of Mages Necromancer summons ranged casters instead of melee
-      skeletons, so the pack dies before it reaches you. It measures
-      {{gates.maps-red.metrics.dps|dps}} at red maps and
-      {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle, with
-      {{gates.endgame-pinnacle.metrics.life|int}} life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit behind the
-      block shell.
-    facts:
-      [
-        mainSkill,
-        ascendancyId,
-        gates.maps-red.metrics.dps,
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.life
-      ]
-    signed: { by: maintainer, at: "2026-11-29T00:00:00Z" }
+      Skeletons of Mages Necromancer summons ranged casters instead of melee skeletons, so the
+      pack dies before it reaches you.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-29T00:00:00Z" }
   leveling:
     text: >-
-      Level on plain Summon Skeletons: the transfigured gem is a Divine Font
-      reward, so the mage link only exists after the first Labyrinth. The first
-      checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and
-      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
-      {{gates.leveling-12-28.metrics.dps|dps}} on melee skeletons.
-    facts:
-      [
-        gates.leveling-1-12.metrics.life,
-        gates.leveling-1-12.metrics.dps,
-        gates.leveling-12-28.metrics.dps
-      ]
+      Level on plain Summon Skeletons: the transfigured gem is a Divine Font reward, so the
+      mage link only exists after the first Labyrinth.
+    facts: []
   maps:
     text: >-
-      At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage,
-      {{gates.maps-red.metrics.ehp|int}} effective life and
-      {{gates.maps-red.metrics.maxHit|int}} physical max hit. Recask the mages
-      at the edge of the pack, keep Bone Offering up, and let the projectiles do
-      the walking.
-    facts:
-      [
-        gates.maps-red.metrics.dps,
-        gates.maps-red.metrics.ehp,
-        gates.maps-red.metrics.maxHit
-      ]
+      Recask the mages at the edge of the pack, keep Bone Offering up, and let the projectiles
+      do the walking.
+    facts: []
   bossing:
     text: >-
-      Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with
-      {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
-      {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Put the
-      mages on the boss, keep a corpse under Bone Offering, and refresh before
-      the burst window rather than after it.
-    facts:
-      [
-        gates.endgame-pinnacle.metrics.dps,
-        gates.endgame-pinnacle.metrics.ehp,
-        gates.endgame-pinnacle.metrics.maxHit
-      ]
-
+      Put the mages on the boss, keep a corpse under Bone Offering, and refresh before the
+      burst window rather than after it.
+    facts: []
 minionCount: 7
 
 tree:

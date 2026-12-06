@@ -31,8 +31,15 @@ const seedsDir = resolve(root, 'src/builds-poe1');
 const presetsDir = resolve(root, 'src/presets/poe1');
 const outDir = resolve(root, 'src/generated/poe1/builds');
 
-function measurementsFrom(build) {
-  return build.measurements;
+/** The authored checkpoint snapshots, without the removed numeric report. */
+function snapshotsFrom(build) {
+  if (!build.measurements) return undefined;
+  return Object.fromEntries(
+    Object.entries(build.measurements).map(([id, { metrics: _metrics, ...snapshot }]) => [
+      id,
+      snapshot,
+    ]),
+  );
 }
 
 const pantheon = parse(
@@ -64,7 +71,7 @@ const patchFacts = existsSync(patchFactsPath)
   ? JSON.parse(readFileSync(patchFactsPath, 'utf8'))
   : undefined;
 
-// Seed-derived fields are built in seed-fields.mjs and shared with verify.
+// Seed-derived fields are built in seed-fields.mjs.
 
 
 
@@ -91,8 +98,7 @@ const previousById = new Map();
 for (const file of files) {
   const path = resolve(seedsDir, file);
   const seed = parse(readFileSync(path, 'utf8'));
-  // Every seed-derived field is built by the same helper the verifier uses, so
-  // an edit → verify → sign order never sees two different derivations.
+  // Every seed-derived field is built by the same helper for every seed.
   let fields;
   try {
     fields = compileSeedFields(seed, file);
@@ -116,16 +122,16 @@ for (const file of files) {
   const mechanics = fields.mechanics;
   const seedHash = seedHashFor(seed, gearProfiles, budgets);
   seedById.set(seed.id, seed);
-  // Verification writes measurements, the published PoB code and the pipeline stamp
-  // into the same file. Keep them when the seed has not changed, so compiling
-  // never destroys a report.
+  // The checkpoint snapshots, published PoB code and provenance stamp stay in the
+  // same file. Keep them when the seed has not changed, so compiling never
+  // destroys a guide snapshot.
   const previousPath = resolve(outDir, `${seed.id}.json`);
   let carried = {};
   if (existsSync(previousPath)) {
     const previous = JSON.parse(readFileSync(previousPath, 'utf8'));
     previousById.set(seed.id, previous);
     const mechanicsMatch = previous.seedHash === seedHash;
-    const previousMeasurements = measurementsFrom(previous);
+    const previousMeasurements = snapshotsFrom(previous);
     if (mechanicsMatch && previousMeasurements) {
       carried = {
         status: previous.status ?? 'draft',
@@ -171,11 +177,9 @@ for (const build of builds) {
   pairs.set(key, build.id);
 }
 
-// Resolve prose only when the build has measurements to resolve against. A
-// new seed compiles as a draft; `builds:verify` writes measurements and then
-// resolves the guide. An existing build re-resolves on every compile.
+// Resolve prose for every compiled build. The placeholders are authored facts,
+// not measurement output.
 for (const build of builds) {
-  if (!build.measurements) continue;
   const seed = seedById.get(build.id);
   const { guide, errors } = resolveGuide(build, seed.guide);
   if (errors.length > 0) {
@@ -201,17 +205,9 @@ for (const build of builds) {
   build.medal = medalFor(build.ratings);
 }
 
-// R10: a build whose patch fact set moved is delisted, not silently kept.
-applyBuildStaleness(builds, patchFacts);
-
-// A seed that has never been measured is an unsigned draft, not a delisted
-// published build: the supported first-time flow needs it visible to verify.
-for (const build of builds) {
-  if (!build.measurements && build.stale?.status === 'waiting-for-pob') {
-    build.status = 'draft';
-    delete build.stale;
-  }
-}
+// R10: a previously published build whose patch fact set moved is delisted, not
+// silently kept. A guide without a pipeline stamp has no fact set to drift from.
+applyBuildStaleness(builds.filter((build) => build.pipeline), patchFacts);
 
 // R4: the league's first 72 hours publish nothing.
 if (!leagueOpen) {
@@ -224,10 +220,7 @@ if (!leagueOpen) {
   }
 }
 
-/**
- * Catalogue chips now live in `index.mjs`, shared by `builds:build` and the
- * verify path so a re-verify cannot leave a stale Boss-killer chip behind.
- */
+/** Catalogue chips live in `index.mjs`, derived from the same compiled guide. */
 
 // The catalogue version covers editorial content too: ratings and their
 // evidence no longer move `seedHash`, so a rating edit must still bust the
