@@ -27,6 +27,7 @@ export function poe2StepLabel(
 
   const authoredMilestone = authored
     .replace(/\b(?:(?:character|gem)[- ]?)?level[- ]?\d+\b/gi, '')
+    .replace(/\bthrough\b/gi, '')
     .replace(/\s*[·—–-]\s*/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -35,7 +36,10 @@ export function poe2StepLabel(
       typeof mainSkill === 'string'
     ? mainSkill
     : authoredMilestone;
-  return `Lv ${characterLevel}${milestone ? ` — ${milestone}` : ''}`;
+  const conciseMilestone = characterLevel === 100 && /^optimization$/i.test(milestone)
+    ? 'Min-max'
+    : milestone;
+  return `Lv ${characterLevel}${conciseMilestone ? ` — ${conciseMilestone}` : ''}`;
 }
 
 /**

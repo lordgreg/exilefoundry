@@ -780,8 +780,8 @@ export function BuildGuide({
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-        <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
-          <div ref={guideContentRef} className="flex min-w-0 flex-col gap-10">
+        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
+          <div ref={guideContentRef} className="order-last flex min-w-0 flex-col gap-10 lg:order-none">
             <header>
               <figure
                 className="relative mb-4 overflow-hidden rounded-xl border border-gold-400/40 bg-ink-900/50"

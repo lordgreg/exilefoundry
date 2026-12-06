@@ -79,6 +79,25 @@ describe('PoE 2 measured stage DPS', () => {
     expect(poe2StepLabel(artifact, step)).toBe('Lv 42 — Spark');
   });
 
+  it('cleans level-range wording and names the level-100 optimization milestone', () => {
+    const artifact = build({
+      presentation: { steps: {
+        'campaign-level-42': { label: 'Start · through level 9' },
+        'endgame-level-90': { label: 'Level 100 optimization' },
+      } },
+    } as Partial<Poe2BuildArtifact>);
+    expect(poe2StepLabel(artifact, {
+      id: 'campaign-level-42',
+      trigger: 'Character level 9',
+      state: { fields: { characterLevel: 9 } },
+    })).toBe('Lv 9 — Start');
+    expect(poe2StepLabel(artifact, {
+      id: 'endgame-level-90',
+      trigger: 'Character level 100',
+      state: { fields: { characterLevel: 100 } },
+    })).toBe('Lv 100 — Min-max');
+  });
+
   it('formats the authored checkpoint trigger as a PoE 1-style stage label', () => {
     expect(poe2StageLabel('Level 42 modeled checkpoint')).toBe('Lv 42');
     expect(poe2StageLabel('Act 3 — Ogham')).toBe('Act 3 — Ogham');

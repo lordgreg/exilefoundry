@@ -287,8 +287,8 @@ function Poe1BuildPage() {
     <div className="min-h-dvh">
       <SiteHeader active="build" />
       <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-        <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
-          <div className="flex flex-col gap-10">
+        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
+          <div className="order-last flex flex-col gap-10 lg:order-none">
             <header>
                 <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
                   <img
