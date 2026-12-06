@@ -81,6 +81,14 @@ describe('TreeThumbnail keyboard access', () => {
   });
 });
 
+describe('TreeThumbnail mobile controls', () => {
+  it('moves view controls below the allocation summary at narrow viewports', () => {
+    expect(source).toMatch(
+      /<div className="absolute right-3 top-12 sm:top-3 flex gap-1">/,
+    );
+  });
+});
+
 describe('TreeThumbnail geometry failure fallback', () => {
   it('reports the unavailable preview and preserves authored allocation IDs and names', () => {
     expect(source).toMatch(/\.catch\(\(\) => \{\s*if \(!cancelled\) setGeometryFailed\(true\);/);
