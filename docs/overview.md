@@ -42,7 +42,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 - **Build guides** (`build.html`) — inspect step plans, passive trees, inventory sheets, and measurements.
 - **Filter builder** (`filter.html`) — generate, customise, and sync `.filter` files.
 - **Loot simulator** (`demo.html`) — test drops and `Ctrl+V` clipboard items against the active filter.
-- **Behaviour audit** (`tests.html`) — inspect recorded drop-matching outcomes across builds.
+- **Behaviour audit** (`filter-audit.html`) — inspect recorded drop-matching outcomes across builds.
 - **Changelog** (`changelog.html`) — browse versioned release history.
 
 ## What ExileFoundry does not do

@@ -23,8 +23,6 @@ const Poe2AuditPage = lazy(() =>
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 
-type Kind = 'all' | 'family' | 'ascendancy' | 'meta';
-
 interface Selection {
   build: string;
   phase: string;
@@ -51,7 +49,7 @@ function readHash(): Selection | null {
 }
 
 function cellClass(shown: boolean, decidedBy: 'rule' | 'default'): string {
-  if (!shown) return 'bg-rose-950/70 hover:bg-rose-900';
+  if (!shown) return 'bg-zinc-800/70 hover:bg-zinc-700';
   if (decidedBy === 'default') return 'bg-sky-950/60 hover:bg-sky-900/70';
   return 'bg-emerald-950/60 hover:bg-emerald-900/70';
 }
@@ -65,16 +63,10 @@ function cssColor(color: readonly number[] | undefined): string | undefined {
 function Poe1TestsPage() {
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const report = useMemo(() => buildAuditReport({ theme }), [theme]);
-  const [kind, setKind] = useState<Kind>('all');
-  const [query, setQuery] = useState('');
-  const [open, setOpen] = useState<Set<string>>(new Set());
   const [selection, setSelection] = useState<Selection | null>(() => readHash());
-
-  const builds = report.builds.filter(
-    (build) =>
-      (kind === 'all' || build.kind === kind) &&
-      build.label.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const [buildLabel, setBuildLabel] = useState(() => readHash()?.build ?? '');
+  const selectedBuild =
+    report.builds.find((build) => build.label === buildLabel) ?? report.builds[0];
 
   const totalVariants = report.builds.length * AUDIT_PHASES.length * AUDIT_STRICTNESS.length;
 
@@ -91,15 +83,6 @@ function Poe1TestsPage() {
     if (!build || !variant || !cell || !auditCase) return null;
     return { build, variant, cell, auditCase };
   }, [report, selection]);
-
-  function toggle(label: string) {
-    setOpen((current) => {
-      const next = new Set(current);
-      if (next.has(label)) next.delete(label);
-      else next.add(label);
-      return next;
-    });
-  }
 
   function select(build: AuditBuild, variant: AuditVariant, caseId: string) {
     const next: Selection = {
@@ -135,32 +118,43 @@ function Poe1TestsPage() {
       </header>
 
       <section className="mt-8 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-        <ThemeSelector theme={theme} onChange={setTheme} id="poe1-audit-theme" />
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex gap-1 rounded-lg border border-ink-700 p-0.5 text-xs">
-            {(['all', 'family', 'ascendancy', 'meta'] as Kind[]).map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setKind(value)}
-                className={
-                  kind === value
-                    ? 'rounded-md bg-gold-400 px-2.5 py-1 font-semibold text-ink-950'
-                    : 'rounded-md px-2.5 py-1 text-zinc-400 hover:text-zinc-200'
-                }
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-500 sm:max-w-2xl">
+            Audit preset
+            <span className="relative block w-full">
+              <select
+                aria-label="Select audit preset"
+                value={selectedBuild?.label ?? ''}
+                onChange={(event) => {
+                  setBuildLabel(event.target.value);
+                  setSelection(null);
+                  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }}
+                className="w-full appearance-none rounded-lg border border-ink-700 bg-ink-950 px-3 py-2.5 pr-10 text-sm font-medium normal-case tracking-normal text-zinc-100 shadow-sm outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
               >
-                {value}
-              </button>
-            ))}
-          </div>
-          <input
-            aria-label="Filter builds"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter builds..."
-            className="min-w-40 flex-1 rounded-lg border border-ink-700 bg-ink-950/60 px-3 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-600"
-          />
-          <div className="flex items-center gap-3 text-[11px] text-zinc-500">
+                {(['family', 'ascendancy', 'meta'] as const).map((kind) => (
+                  <optgroup key={kind} label={kind}>
+                    {report.builds
+                      .filter((build) => build.kind === kind)
+                      .map((build) => (
+                        <option key={build.label} value={build.label}>
+                          {build.label}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
+              >
+                <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </label>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-zinc-500 sm:pb-2">
             <span className="flex items-center gap-1">
               <span className="inline-block h-3 w-3 rounded-sm bg-emerald-950/80 ring-1 ring-emerald-700/60" />
               shown by rule
@@ -170,10 +164,13 @@ function Poe1TestsPage() {
               shown by default
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-3 w-3 rounded-sm bg-rose-950/80 ring-1 ring-rose-800/60" />
+              <span className="inline-block h-3 w-3 rounded-sm bg-zinc-700 ring-1 ring-zinc-500/60" />
               hidden
             </span>
           </div>
+        </div>
+        <div className="mt-5 border-t border-ink-700 pt-4">
+          <ThemeSelector theme={theme} onChange={setTheme} id="poe1-audit-theme" />
         </div>
       </section>
 
@@ -242,56 +239,35 @@ function Poe1TestsPage() {
       )}
 
       <main className="mt-6 space-y-2">
-        {builds.map((build) => (
+        {selectedBuild ? (
           <article
-            key={build.label}
+            key={selectedBuild.label}
             className="overflow-hidden rounded-xl border border-ink-700 bg-ink-800/30"
           >
-            <button
-              type="button"
-              onClick={() => toggle(build.label)}
-              className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left"
-            >
-              <span className="flex items-center gap-2 text-sm text-zinc-200">
-                <span
-                  aria-hidden="true"
-                  className={`text-[10px] text-zinc-500 transition-transform ${
-                    open.has(build.label) ? 'rotate-90' : ''
-                  }`}
-                >
-                  {'>'}
-                </span>
-                {build.label}
-                <span className="rounded bg-ink-700/70 px-1.5 py-0.5 text-[10px] text-zinc-400">
-                  {build.kind}
-                </span>
-              </span>
-              <span className="text-[11px] text-zinc-500">
-                {build.variants.length} variants
-              </span>
-            </button>
-
-            {open.has(build.label) && (
-              <div className="border-t border-ink-700">
-                {build.variants.map((variant) => (
-                  <section
+            <div className="border-t border-ink-700">
+                {selectedBuild.variants.map((variant, index) => (
+                  <details
                     key={`${variant.phase}-${variant.strictness}`}
-                    className="min-w-0 border-b border-ink-700 last:border-b-0"
+                    open={index === 0}
+                    className="group min-w-0 border-b border-ink-700 last:border-b-0"
                   >
-                    <h3 className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-3 pt-3 text-[11px] font-medium text-zinc-300">
-                      <span>
-                        {variant.phase} / {STRICTNESS_LABELS_PUBLIC[variant.strictness]}
+                    <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-ink-800/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400 open:bg-ink-800/50">
+                      <span className="flex min-w-0 items-center gap-2.5 text-xs font-semibold text-zinc-200">
+                        <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded border border-ink-600 bg-ink-950/60 text-xs text-gold-300 transition-transform group-open:rotate-90">›</span>
+                        <span>{variant.phase} <span className="text-zinc-600">/</span> {STRICTNESS_LABELS_PUBLIC[variant.strictness]}</span>
                       </span>
-                      <span className="text-zinc-500">
-                        {variant.shown} shown · {variant.hidden} hidden
+                      <span className="shrink-0 rounded-full border border-ink-700 bg-ink-950/60 px-2.5 py-1 text-[10px] text-zinc-400">
+                        <span className="text-emerald-300">{variant.shown} shown</span>
+                        <span className="px-1.5 text-zinc-700">·</span>
+                        {variant.hidden} hidden
                       </span>
-                    </h3>
+                    </summary>
                     <AuditCardGrid>
                       {variant.cells.map((cell) => {
                         const auditCase = CASE_BY_ID.get(cell.caseId);
                         if (!auditCase) return null;
                         const isSelected =
-                          selection?.build === build.label &&
+                          selection?.build === selectedBuild.label &&
                           selection.phase === variant.phase &&
                           selection.strictness === variant.strictness &&
                           selection.caseId === cell.caseId;
@@ -311,24 +287,24 @@ function Poe1TestsPage() {
                             className={`${cellClass(provenance.shown, provenance.decidedBy)} ring-1 ring-ink-700`}
                             style={{
                               color: cssColor(provenance.style?.textColor),
-                              backgroundColor: cssColor(provenance.style?.backgroundColor),
+                              backgroundColor: provenance.shown
+                                ? cssColor(provenance.style?.backgroundColor)
+                                : 'rgb(63 63 70)',
                               borderColor: cssColor(provenance.style?.borderColor),
                             }}
                             selected={isSelected}
-                            onClick={() => select(build, variant, cell.caseId)}
+                            onClick={() => select(selectedBuild, variant, cell.caseId)}
                           />
                         );
                       })}
                     </AuditCardGrid>
-                  </section>
+                  </details>
                 ))}
-              </div>
-            )}
+            </div>
           </article>
-        ))}
-        {builds.length === 0 && (
+        ) : (
           <p className="rounded-xl border border-ink-700 bg-ink-800/30 px-4 py-6 text-center text-sm text-zinc-500">
-            No builds match this filter.
+            No audit presets are available.
           </p>
         )}
       </main>

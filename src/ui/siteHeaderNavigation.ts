@@ -62,9 +62,9 @@ export function filterToolHref(
 ): string | null {
   if (tool === 'tests') {
     return game === 'poe1'
-      ? './tests.html'
+      ? './filter-audit.html'
       : poe2Candidate
-        ? './tests.html#game=poe2'
+        ? './filter-audit.html#game=poe2'
         : null;
   }
   if (game === 'poe2' && !poe2Candidate) return null;

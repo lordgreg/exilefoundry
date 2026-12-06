@@ -343,7 +343,7 @@ scripts/       YAML compiler and data extractors
 
 - Multi-page Vite build: `index.html` and `builds.html` (catalogue),
   `build.html` (guide), `filter.html` (builder), `changelog.html` (release
-  page), `demo.html` (loot simulator) and `tests.html` (behaviour audit).
+  page), `demo.html` (loot simulator) and `filter-audit.html` (behaviour audit).
 - No router: wizard state lives in the URL hash, which gives shareable links.
 - YAML is the editable preset source; the browser only ever imports the
   compiled JSON. YAML is validated with JSON Schema (Ajv) at build time.
@@ -394,7 +394,7 @@ scripts/       YAML compiler and data extractors
 - Behaviour audit (`src/core/audit/`): a labelled drop catalog is run through
   the real matcher for every build; `report.test.ts` asserts the recorded
   outcomes, `golden.test.ts` pins the compact summary. The same report renders
-  `tests.html`. Regenerate the golden with `AUDIT_WRITE=1 npm test`.
+  `filter-audit.html`. Regenerate the golden with `AUDIT_WRITE=1 npm test`.
 - Ascendancy registry (`ascendancies.expected.ts`) pins the ladder list; the
   YAML must match it exactly.
 - CI runs the `Core validation` job in `.github/workflows/ci.yml` on every pull

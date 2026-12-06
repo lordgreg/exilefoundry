@@ -16,7 +16,7 @@ const ROOT_SITE_PAGES = new Set([
   '/build.html',
   '/changelog.html',
   '/demo.html',
-  '/tests.html',
+  '/filter-audit.html',
 ]);
 
 const ALLOWED_EXTERNAL_PREFIXES = [

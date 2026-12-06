@@ -42,7 +42,7 @@ export const SEARCH_PAGES: SearchPage[] = [
     id: 'tests',
     title: 'Behaviour audit',
     description: 'Every build against the drop catalogue',
-    href: './tests.html',
+    href: './filter-audit.html',
     keywords: ['audit', 'tests', 'behaviour', 'report'],
   },
 ];

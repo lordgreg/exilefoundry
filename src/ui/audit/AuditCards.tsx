@@ -32,6 +32,8 @@ export function AuditOutcomeCard({
       title={title}
       aria-pressed={selected}
       className={`min-h-16 min-w-0 rounded-lg p-2 text-left text-xs text-zinc-200 ${className} ${
+        outcome === 'hidden' ? 'opacity-30' : ''
+      } ${
         selected ? 'ring-2 ring-gold-400' : ''
       }`}
     >

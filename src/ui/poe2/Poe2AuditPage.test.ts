@@ -9,10 +9,14 @@ describe('PoE 2 Behaviour audit page', () => {
     expect(html).toContain('Behaviour audit');
     expect(html).toContain('offline candidate evaluator');
     expect(html).toContain('not verified');
+    expect(html).toContain('aria-label="Select audit preset"');
     expect(html).toContain('From Scratch');
     expect(html).toContain('Family');
     expect(html).toContain('Ascendancy');
     expect(html).toContain('Build fixture');
+    expect(html).toMatch(/<details[^>]*open/);
+    expect(html.match(/<details[^>]*open/g)).toHaveLength(1);
+    expect(html).toContain('<summary');
     expect(html).toContain('Waystone');
     expect(html).toContain('Orb of Transmutation');
     expect(html).toContain('No candidate match');

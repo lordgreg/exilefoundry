@@ -22,7 +22,7 @@ calls.
 - [Documentation](https://exilefoundry.app/docs/)
 - [Filter builder](https://exilefoundry.app/filter.html)
 - [Loot simulator](https://exilefoundry.app/demo.html)
-- [Behaviour audit](https://exilefoundry.app/tests.html)
+- [Behaviour audit](https://exilefoundry.app/filter-audit.html)
 - [Changelog](https://exilefoundry.app/changelog.html)
 
 ## Project

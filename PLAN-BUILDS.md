@@ -1042,5 +1042,5 @@ per-seed history is in `CHANGELOG.md`.
 - Builder: https://exilefoundry.app/filter.html
 - Builds: https://exilefoundry.app/builds.html
 - Loot simulator: …/demo.html
-- Behaviour audit: …/tests.html
+- Behaviour audit: …/filter-audit.html
 - Changelog: …/changelog.html

@@ -47,7 +47,7 @@ ExileFoundry uses a multi-page Vite build rather than a client-side router:
 - `build.html` — individual build guide page.
 - `filter.html` — build-specific loot filter builder.
 - `demo.html` — randomized loot simulator.
-- `tests.html` — published behaviour audit report (`noindex` in production, excluded from `sitemap.xml`).
+- `filter-audit.html` — published behaviour audit report (`noindex` in production, excluded from `sitemap.xml`).
 - `changelog.html` — release history.
 
 Wizard and filter state live in the URL hash, making every filter configuration directly shareable without a backend. Build-time environment variables (`DEPLOY_ENV`) control production canonical links and `sitemap.xml` versus development `noindex` and `DevBanner` output.

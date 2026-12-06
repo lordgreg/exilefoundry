@@ -35,6 +35,8 @@ type AuditCell = {
 };
 type AuditRow = {
   id: string;
+  presetId: string;
+  presetLabel: string;
   kind: AuditKind;
   label: string;
   state: Poe2CandidateState;
@@ -85,6 +87,10 @@ function stateOptions(): { kind: AuditKind; label: string; base: Omit<Poe2Candid
   ];
 }
 
+function presetId(base: Omit<Poe2CandidateState, 'phase' | 'strictness'>) {
+  return `${base.mode}:${'familyId' in base ? base.familyId : 'ascendancyId' in base ? base.ascendancyId : 'buildId' in base ? base.buildId : 'scratch'}`;
+}
+
 function outcomeClass(cell: AuditCell) {
   if (cell.status === 'incomplete' || cell.status === 'compile-error') {
     return 'bg-amber-950/60 hover:bg-amber-900/70';
@@ -96,8 +102,6 @@ function outcomeClass(cell: AuditCell) {
 }
 
 export default function Poe2AuditPage() {
-  const [query, setQuery] = useState('');
-  const [kind, setKind] = useState<'all' | AuditKind>('all');
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [selection, setSelection] = useState<{ rowId: string; itemId: string } | null>(null);
   const rows = useMemo((): AuditRow[] => {
@@ -138,9 +142,11 @@ export default function Poe2AuditPage() {
             };
           });
           return {
-            id: `${base.mode}:${'familyId' in base ? base.familyId : 'ascendancyId' in base ? base.ascendancyId : 'buildId' in base ? base.buildId : 'scratch'}:${phase.id}:${level.id}`,
+            id: `${presetId(base)}:${phase.id}:${level.id}`,
+            presetId: presetId(base),
+            presetLabel: label,
             kind: rowKind,
-            label: `${label} · ${phase.name} · ${level.name}`,
+            label: `${phase.name} / ${level.name}`,
             state,
             cells,
           };
@@ -148,10 +154,11 @@ export default function Poe2AuditPage() {
       ),
     );
   }, [theme]);
-  const filtered = rows.filter((row) =>
-    (kind === 'all' || row.kind === kind) &&
-    row.label.toLowerCase().includes(query.trim().toLowerCase()),
+  const [selectedPresetId, setSelectedPresetId] = useState('');
+  const selectedPresetRows = rows.filter(({ presetId: id }) =>
+    id === (selectedPresetId || rows[0]?.presetId),
   );
+  const selectedPreset = selectedPresetRows[0];
   const selected = selection
     ? rows.find(({ id }) => id === selection.rowId)?.cells.find(({ item }) => item.id === selection.itemId)
     : undefined;
@@ -179,27 +186,56 @@ export default function Poe2AuditPage() {
         </header>
 
         <section className="mt-8 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="text-xs text-zinc-400">
-              Selection
-              <select aria-label="Filter audit selection kind" value={kind} onChange={(event) => setKind(event.target.value as typeof kind)} className="ml-2 rounded border border-ink-600 bg-ink-950 px-2 py-1.5 text-xs text-zinc-200">
-                <option value="all">All</option>
-                <option value="from-scratch">From Scratch</option>
-                <option value="family">Family</option>
-                <option value="ascendancy">Ascendancy</option>
-                <option value="build">Build fixture</option>
-              </select>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-500 sm:max-w-2xl">
+              Audit preset
+              <span className="relative block w-full">
+                <select
+                  aria-label="Select audit preset"
+                  value={selectedPreset?.presetId ?? ''}
+                  onChange={(event) => {
+                    setSelectedPresetId(event.target.value);
+                    setSelection(null);
+                  }}
+                  className="w-full appearance-none rounded-lg border border-ink-700 bg-ink-950 px-3 py-2.5 pr-10 text-sm font-medium normal-case tracking-normal text-zinc-100 shadow-sm outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20"
+                >
+                  {(['from-scratch', 'family', 'ascendancy', 'build'] as AuditKind[]).map((kind) => (
+                    <optgroup
+                      key={kind}
+                      label={{
+                        'from-scratch': 'From Scratch',
+                        family: 'Family',
+                        ascendancy: 'Ascendancy',
+                        build: 'Build fixture',
+                      }[kind]}
+                    >
+                      {stateOptions()
+                        .filter((option) => option.kind === kind)
+                        .map((option) => (
+                          <option key={presetId(option.base)} value={presetId(option.base)}>{option.label}</option>
+                        ))}
+                    </optgroup>
+                  ))}
+                </select>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
+                >
+                  <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
             </label>
-            <input aria-label="Filter audit selections" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Filter selections..." className="min-w-40 flex-1 rounded-lg border border-ink-700 bg-ink-950/60 px-3 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-600" />
-            <span className="text-[11px] text-zinc-500">{filtered.length} selections · {ITEMS.length} samples each</span>
+            <span className="pb-2 text-[10px] text-zinc-500">{selectedPresetRows.length} variants · {ITEMS.length} samples each</span>
           </div>
-          <div className="mt-3 flex flex-wrap gap-3 text-[10px] text-zinc-500">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-zinc-500">
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-emerald-950 ring-1 ring-emerald-700" />Show match</span>
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-rose-950 ring-1 ring-rose-800" />Hide match</span>
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-slate-950 ring-1 ring-slate-700" />No candidate match</span>
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-amber-950 ring-1 ring-amber-700" />Incomplete / compile issue</span>
           </div>
-          <div className="mt-5 max-w-3xl">
+          <div className="mt-5 border-t border-ink-700 pt-4">
             <ThemeSelector
               theme={theme}
               onChange={setTheme}
@@ -215,7 +251,7 @@ export default function Poe2AuditPage() {
               <button type="button" onClick={() => setSelection(null)} className="text-xs text-zinc-500 hover:text-zinc-300">close</button>
             </div>
             <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
-              <AuditField label="Selection" value={selectedRow.label} />
+              <AuditField label="Selection" value={`${selectedRow.presetLabel} · ${selectedRow.label}`} />
               <AuditField label="Outcome" value={selected.status === 'matched' ? selected.action ?? 'matched' : selected.status} />
               <AuditField label="Rule" value={selected.index === undefined ? 'none' : `rule #${selected.index + 1}`} />
               <AuditField label="Item" value={selected.item.label} />
@@ -233,34 +269,48 @@ export default function Poe2AuditPage() {
         )}
 
         <main className="mt-6 space-y-2">
-          {filtered.map((row) => (
-            <article key={row.id} className="overflow-hidden rounded-xl border border-ink-700 bg-ink-800/30">
-              <details>
-                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-4 py-3 text-left">
-                  <span className="text-sm text-zinc-200">{row.label}</span>
-                  <span className="text-[10px] text-zinc-500">{row.cells.filter(({ status, action }) => status === 'matched' && action === 'Show').length} Show matches · offline</span>
-                </summary>
-                <AuditCardGrid>
-                  {row.cells.map((cell) => (
-                    <AuditOutcomeCard
-                      key={cell.item.id}
-                      onClick={() => setSelection({ rowId: row.id, itemId: cell.item.id })}
-                      label={cell.item.label}
-                      outcome={cell.status === 'matched' ? `${cell.action} · rule #${(cell.index ?? -1) + 1}` : cell.status}
-                      title={`${cell.status}${cell.action ? ` · ${cell.action}` : ''}: ${cell.reason}`}
-                      className={outcomeClass(cell)}
-                      style={{
-                        color: cssColor(cell.style?.textColor),
-                        backgroundColor: cssColor(cell.style?.backgroundColor),
-                        borderColor: cssColor(cell.style?.borderColor),
-                      }}
-                    />
-                  ))}
-                </AuditCardGrid>
-              </details>
+          {selectedPreset ? (
+            <article key={selectedPreset.presetId} className="overflow-hidden rounded-xl border border-ink-700 bg-ink-800/30">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span className="text-sm text-zinc-200">{selectedPreset.presetLabel}</span>
+                <span className="text-[10px] text-zinc-500">{selectedPresetRows.length} phase / strictness variants · offline</span>
+              </div>
+              {selectedPresetRows.map((row, index) => (
+                <details
+                  key={row.id}
+                  open={index === 0}
+                  className="group border-t border-ink-700"
+                >
+                  <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-ink-800/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400 open:bg-ink-800/50">
+                    <span className="flex min-w-0 items-center gap-2.5 text-xs font-semibold text-zinc-200">
+                      <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded border border-ink-600 bg-ink-950/60 text-xs text-gold-300 transition-transform group-open:rotate-90">›</span>
+                      <span>{row.label}</span>
+                    </span>
+                    <span className="shrink-0 rounded-full border border-ink-700 bg-ink-950/60 px-2.5 py-1 text-[10px] text-emerald-300">
+                      {row.cells.filter(({ status, action }) => status === 'matched' && action === 'Show').length} show matches
+                    </span>
+                  </summary>
+                  <AuditCardGrid>
+                    {row.cells.map((cell) => (
+                      <AuditOutcomeCard
+                        key={cell.item.id}
+                        onClick={() => setSelection({ rowId: row.id, itemId: cell.item.id })}
+                        label={cell.item.label}
+                        outcome={cell.status === 'matched' ? `${cell.action} · rule #${(cell.index ?? -1) + 1}` : cell.status}
+                        title={`${cell.status}${cell.action ? ` · ${cell.action}` : ''}: ${cell.reason}`}
+                        className={outcomeClass(cell)}
+                        style={{
+                          color: cssColor(cell.style?.textColor),
+                          backgroundColor: cssColor(cell.style?.backgroundColor),
+                          borderColor: cssColor(cell.style?.borderColor),
+                        }}
+                      />
+                    ))}
+                  </AuditCardGrid>
+                </details>
+              ))}
             </article>
-          ))}
-          {filtered.length === 0 && <p className="py-8 text-center text-sm text-zinc-500">No matching candidate selections.</p>}
+          ) : <p className="py-8 text-center text-sm text-zinc-500">No candidate selections are available.</p>}
         </main>
       </div>
       <SiteFooter />

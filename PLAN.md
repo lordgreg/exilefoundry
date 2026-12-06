@@ -449,7 +449,7 @@ tiers, and it keeps the no-account, no-analytics promise for using the site.
 - React 19 + Vite 8 + TypeScript 5.9, Tailwind 4
 - Multi-page Vite build: catalogue (`index.html`, `builds.html`), guide
   (`build.html`), builder (`filter.html`), changelog (`changelog.html`), loot
-  simulator (`demo.html`) and behaviour audit (`tests.html`)
+  simulator (`demo.html`) and behaviour audit (`filter-audit.html`)
 - YAML presets compiled to JSON by a build script; JSON Schema validation with
   Ajv. No YAML parser in the browser.
 - Vitest for unit and golden-file tests
@@ -523,7 +523,7 @@ src/
     platform.ts          OS detection and folder hints
   ui/                    wizard, loot simulator, URL state
     Changelog.tsx        release history page
-    TestsPage.tsx        behaviour audit page (tests.html)
+    TestsPage.tsx        behaviour audit page (filter-audit.html)
     Wizard.tsx           builder shell
     demo/                loot simulator
     rules/               locked pane and rule editor
@@ -663,7 +663,7 @@ Mechanism — one source of truth:
   keeps its invariants, `src/core/audit/report.test.ts` asserts the catalog has
   an expected outcome for every case, and `src/core/audit/golden.test.ts` diffs
   the behaviour golden.
-- `tests.html` (a fourth Vite entry, like `changelog.html`) renders the same
+- `filter-audit.html` (a fourth Vite entry, like `changelog.html`) renders the same
   report. Presets collapse by default; each cell names the rule and the
   emitted line, so a screenshot in a bug report points straight at the source.
   The page header carries the app version and preset hash, tying a report to
@@ -678,7 +678,7 @@ Deployment: generate the report at build time and deploy it as part of the
 Pages site. It is a view over `src/core`, so it stays offline
 and always matches the deployed version, and a cell can be deep-linked from an
 issue. The same generator also runs in the required `ci.yml` workflow (`Core validation`
-job) and uploads `tests.html` as an artifact, so a pre-merge report exists
+job) and uploads `filter-audit.html` as an artifact, so a pre-merge report exists
 without a second site. Only the behaviour golden is
 committed; the full report is not (too noisy).
 
@@ -896,7 +896,7 @@ already reports.
 
 **Phase 6 - polish (0.39.0). Done.** The loot-simulator background went from a
 2 MB truecolour PNG to a 574 KB 128-colour palette (RMSE 1.3%) on both the
-simulator and the builder preview. `tests.html` is `noindex`, the build-code,
+simulator and the builder preview. `filter-audit.html` is `noindex`, the build-code,
 build-name and audit-filter inputs carry aria-labels, and a test walks `src/core`
 and fails on any React import. The README now matches the app: status, features,
 layout with the four Vite entries, the verified-snapshot rule instead of the

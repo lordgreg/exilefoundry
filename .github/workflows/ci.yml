@@ -84,7 +84,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: behaviour-audit
-          # The whole build, so tests.html loads its own scripts and styles.
+          # The whole build, so filter-audit.html loads its own scripts and styles.
           path: dist
           if-no-files-found: error
 
