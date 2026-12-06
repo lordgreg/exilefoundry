@@ -185,6 +185,17 @@ export function officialAssetsDevPlugin(
           `Static official-asset builds require an explicit ${OFFICIAL_ASSETS_DIR_ENV}; the local OpenCode cache is never a build input`,
         );
       }
+      const localOnlySources = sources.filter((source) =>
+        officialTreeSources.some((officialSource) =>
+          officialSource.id === source.id
+          && officialSource.commit === source.commit,
+        ),
+      );
+      if (localOnlySources.length > 0) {
+        throw new Error(
+          `Cannot bundle local-only official assets for static hosting: ${localOnlySources.map((source) => source.id).join(', ')}`,
+        );
+      }
       const cacheRoot = configuredCacheRoot ?? officialAssetsCacheRoot(process.env);
       const projectRoot = resolve(options.projectRoot ?? process.cwd());
       const resolvedCacheRoot = resolve(cacheRoot);

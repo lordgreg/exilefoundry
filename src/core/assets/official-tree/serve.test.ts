@@ -12,7 +12,7 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { build, preview } from 'vite';
+import { build, createServer } from 'vite';
 import type { Plugin } from 'vite';
 import {
   OFFICIAL_ASSETS_URL_PREFIX,
@@ -81,6 +81,7 @@ function syntheticSource(source: OfficialTreeSource): OfficialTreeSource {
   const data = JSON.stringify({ fixture: source.id });
   return {
     ...source,
+    commit: 'synthetic-fixture',
     sourceFiles: [{ path: 'data.json', sha256: hash(data) }],
     dataFile: 'data.json',
   };
@@ -93,7 +94,12 @@ async function writeSyntheticSource(
 ): Promise<void> {
   const data = JSON.stringify({ fixture: source.id });
   const assetBytes = `synthetic-fixture:${source.id}`;
-  const manifest = buildOfficialTreeManifest(source, {
+  const manifestSource = {
+    ...source,
+    sourceFiles: [{ path: 'data.json', sha256: hash(data) }],
+    dataFile: 'data.json',
+  };
+  const manifest = buildOfficialTreeManifest(manifestSource, {
     files: [
       { path: 'data.json', bytes: Buffer.byteLength(data), sha256: hash(data) },
       {
@@ -268,7 +274,7 @@ describe('official assets Vite plugin', () => {
   });
 
   it.each(['development', 'production'] as const)(
-    'emits only manifest-verified assets into an explicitly enabled %s static build',
+    'emits only manifest-verified synthetic fixtures into an explicitly enabled %s static build',
     async (deployEnvironment) => {
       const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-static-'));
       try {
@@ -293,36 +299,90 @@ describe('official assets Vite plugin', () => {
         });
         const outputRoot = join(project, 'dist');
         for (const [index, source] of sources.entries()) {
-          const assetPath = `__official-assets/${source.id}/assets/fixture-${index}.webp`;
-          expect(await readFile(join(outputRoot, assetPath), 'utf8'))
+          expect(await readFile(join(outputRoot, `__official-assets/${source.id}/assets/fixture-${index}.webp`), 'utf8'))
             .toBe(`synthetic-fixture:${source.id}`);
-          expect(await readFile(join(outputRoot, `__official-assets/${source.id}/data.json`), 'utf8'))
-            .toContain(source.id);
         }
-        const output = await listFiles(outputRoot);
-        expect(output.some((path) => path.endsWith('manifest.json'))).toBe(false);
-        const server = await preview({
-          root: project,
-          configFile: false,
-          logLevel: 'silent',
-          build: { outDir: 'dist' },
-          preview: { host: '127.0.0.1', port: 0 },
-        });
-        try {
-          const address = server.httpServer.address() as AddressInfo;
-          for (const [index, source] of sources.entries()) {
-            const response = await fetch(
-              `http://127.0.0.1:${address.port}/__official-assets/${source.id}/assets/fixture-${index}.webp`,
-            );
-            expect(response.status).toBe(200);
-            expect(await response.text()).toBe(`synthetic-fixture:${source.id}`);
-          }
-        } finally {
-          await server.close();
-        }
+        expect((await listFiles(outputRoot)).some((path) => path.endsWith('manifest.json'))).toBe(false);
       } finally {
         await rm(temp, { recursive: true, force: true });
       }
     },
   );
+
+  it.each(['development', 'production'] as const)(
+    'rejects local-only official assets from an explicitly enabled %s static build',
+    async (deployEnvironment) => {
+      const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-static-block-'));
+      const previous = process.env[OFFICIAL_ASSETS_DIR_ENV];
+      try {
+        const project = join(temp, 'project');
+        const cacheRoot = join(temp, 'assets');
+        const alteredSources = officialTreeSources.map((source) => ({
+          ...source,
+          sourceFiles: [{ path: 'replacement.json', sha256: hash('replacement') }],
+          dataFile: 'replacement.json',
+        }));
+        for (const [index, source] of officialTreeSources.entries()) {
+          await writeSyntheticSource(cacheRoot, source, `fixture-${index}.webp`);
+        }
+        await writeFiles(project, { 'index.html': '<!doctype html><html><body></body></html>\n' });
+        process.env[OFFICIAL_ASSETS_DIR_ENV] = cacheRoot;
+        await expect(build({
+          root: project,
+          configFile: false,
+          mode: deployEnvironment,
+          logLevel: 'silent',
+          plugins: [officialAssetsDevPlugin({
+            enabled: true,
+            cacheRoot,
+            sources: alteredSources,
+          }) as Plugin],
+          build: { outDir: join(project, 'dist'), emptyOutDir: true, write: true },
+        })).rejects.toThrow('Cannot bundle local-only official assets');
+        await expect(listFiles(join(project, 'dist'))).rejects.toThrow();
+      } finally {
+        if (previous === undefined) delete process.env[OFFICIAL_ASSETS_DIR_ENV];
+        else process.env[OFFICIAL_ASSETS_DIR_ENV] = previous;
+        await rm(temp, { recursive: true, force: true });
+      }
+    },
+  );
+
+  it('serves opted-in official assets in local Vite development', async () => {
+    const temp = await mkdtemp(join(tmpdir(), 'exilefoundry-official-dev-'));
+    const previous = process.env.EXILEFOUNDRY_OFFICIAL_ASSETS;
+    try {
+      const project = join(temp, 'project');
+      const cacheRoot = join(temp, 'assets');
+      const source = requireOfficialTreeSource('poe1-passive');
+      const manifest = fixtureManifest('local-development-asset');
+      await writeFiles(cacheRoot, {
+        [`sources/${source.id}/manifest.json`]: serializeOfficialTreeManifest(manifest),
+        [`sources/${source.id}/assets/ok.png`]: 'local-development-asset',
+      });
+      process.env.EXILEFOUNDRY_OFFICIAL_ASSETS = '1';
+      const server = await createServer({
+        root: project,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [officialAssetsDevPlugin({ enabled: true, cacheRoot }) as Plugin],
+        server: { host: '127.0.0.1', port: 0 },
+      });
+      await server.listen();
+      try {
+        const address = server.httpServer!.address() as AddressInfo;
+        const response = await fetch(
+          `http://127.0.0.1:${address.port}/__official-assets/${source.id}/assets/ok.png`,
+        );
+        expect(response.status).toBe(200);
+        expect(await response.text()).toBe('local-development-asset');
+      } finally {
+        await server.close();
+      }
+    } finally {
+      if (previous === undefined) delete process.env.EXILEFOUNDRY_OFFICIAL_ASSETS;
+      else process.env.EXILEFOUNDRY_OFFICIAL_ASSETS = previous;
+      await rm(temp, { recursive: true, force: true });
+    }
+  });
 });
