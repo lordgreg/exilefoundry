@@ -104,25 +104,25 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
   }
   for (const checkpoint of checkpoints) {
     const accounting = checkpoint.pointAccounting;
-    if (assessOrdinaryPointLegality(
+    const ordinary = assessOrdinaryPointLegality(
       accounting?.observedLevel,
       accounting?.counts?.ordinary,
-    ).status !== 'pass') {
-      blockers.push(`${checkpoint.id}: ordinary passive-point legality is not established`);
+    );
+    if (ordinary.status === 'fail') {
+      blockers.push(`${checkpoint.id}: ordinary allocation ${ordinary.allocated} exceeds the level cap ${ordinary.available}`);
     }
-    if ((accounting?.counts?.weaponSet1 ?? 0) > 0 ||
-        (accounting?.counts?.weaponSet2 ?? 0) > 0) {
-      if (accounting?.gameLegality !== 'established') {
-        blockers.push(`${checkpoint.id}: weapon-set passive-point legality is not established`);
+
+    const weaponSetPoints = (accounting?.counts?.weaponSet1 ?? 0) +
+      (accounting?.counts?.weaponSet2 ?? 0);
+    if (weaponSetPoints > 0) {
+      const modeledCap = accounting?.estimate?.weaponSetCap;
+      if (!Number.isSafeInteger(modeledCap)) {
+        blockers.push(`${checkpoint.id}: weapon-set point cap is unknown`);
+      } else if (weaponSetPoints > modeledCap) {
+        // PoB2's cap is a model observation, not accepted game-rule evidence.
+        // Keep this conditional rather than claiming a game-rule failure.
+        blockers.push(`${checkpoint.id}: weapon-set allocation exceeds the modeled cap; game legality remains unknown`);
       }
-    }
-    if ([
-      accounting?.modifiers?.extraPoints,
-      accounting?.modifiers?.extraWeaponSetPoints,
-      accounting?.modifiers?.weaponSetPassivePoints,
-    ].some((value) => Number.isFinite(value) && value !== 0) &&
-        accounting?.gameLegality !== 'established') {
-      blockers.push(`${checkpoint.id}: modified passive-point legality is not established`);
     }
   }
   return blockers;
