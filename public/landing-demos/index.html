@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>ExileFoundry — landing demos</title>
+    <style>
+      :root {
+        --ink-950: #0b0d11;
+        --ink-900: #0f1115;
+        --ink-800: #161a21;
+        --gold-400: #d9b26a;
+        --gold-300: #e8c98f;
+        --text: #d4d4d8;
+        --muted: #a1a1aa;
+        --faint: #71717a;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+        --serif: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(60rem 34rem at 72% -10rem, #1d2734 0%, transparent 66%),
+          linear-gradient(#0f1115, #0b0d11);
+        color: var(--text);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1100px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 54px 0 34px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .brand img {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px rgba(217, 178, 106, 0.25);
+      }
+
+      .eyebrow {
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        gap: 10px;
+        margin: 30px 0 0;
+        color: var(--gold-400);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.7;
+      }
+
+      h1 {
+        margin: 16px 0 0;
+        color: #fff;
+        font-family: var(--serif);
+        font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+        font-weight: 500;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+
+      h1 em {
+        color: var(--gold-300);
+        font-style: italic;
+      }
+
+      .intro {
+        max-width: 40rem;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .note {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 22px 0 0;
+        padding: 12px 16px;
+        border: 1px solid rgba(217, 178, 106, 0.16);
+        border-radius: 8px;
+        background: rgba(217, 178, 106, 0.04);
+        color: var(--faint);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .note strong {
+        color: var(--gold-300);
+        font-weight: 600;
+      }
+
+      main {
+        display: grid;
+        gap: 18px;
+        padding: 34px 0 20px;
+      }
+
+      .demo {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        min-height: 220px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        background: var(--ink-800);
+        isolation: isolate;
+        transition: border-color 220ms ease, transform 220ms ease,
+          box-shadow 220ms ease;
+      }
+
+      .demo:hover {
+        border-color: rgba(217, 178, 106, 0.45);
+        transform: translateY(-3px);
+        box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.95);
+      }
+
+      .demo:focus-visible {
+        outline: 2px solid var(--gold-400);
+        outline-offset: 3px;
+      }
+
+      .demo-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(22px, 3vw, 34px);
+      }
+
+      .demo-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold-400);
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .letter {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid rgba(217, 178, 106, 0.4);
+        border-radius: 50%;
+        font-family: var(--serif);
+        font-size: 12px;
+        font-style: italic;
+        letter-spacing: 0;
+      }
+
+      .demo h2 {
+        margin: 12px 0 0;
+        color: #fff;
+        font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .demo p {
+        max-width: 27rem;
+        margin: 9px 0 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+
+      .traits {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 15px 0 0;
+      }
+
+      .traits span {
+        padding: 3px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: rgba(212, 212, 216, 0.72);
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+
+      .open {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        color: var(--gold-300);
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .open svg {
+        transition: transform 180ms ease;
+      }
+
+      .demo:hover .open svg {
+        transform: translateX(4px);
+      }
+
+      .demo-art {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .demo-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.8) brightness(0.78);
+        transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .demo-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to right, var(--ink-800) 0%, rgba(22, 26, 33, 0.42) 38%, transparent 78%);
+      }
+
+      .demo:hover .demo-art img {
+        transform: scale(1.05);
+      }
+
+      .demo-b .demo-art {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .demo-b .demo-art img:first-child {
+        object-position: 62% 40%;
+      }
+
+      .demo-b .demo-art img:last-child {
+        object-position: 50% 40%;
+        filter: saturate(0.62) brightness(0.7) hue-rotate(-10deg);
+      }
+
+      .demo-b .demo-art::before {
+        background: linear-gradient(to right, var(--ink-800) 0%, rgba(22, 26, 33, 0.42) 38%, transparent 70%);
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 24px;
+        padding: 26px 0 44px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        color: #5b5b63;
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+
+      footer a {
+        color: #8d8d95;
+      }
+
+      footer a:hover {
+        color: var(--gold-300);
+      }
+
+      @media (max-width: 780px) {
+        .demo {
+          grid-template-columns: 1fr;
+        }
+
+        .demo-art {
+          order: -1;
+          aspect-ratio: 16 / 8;
+        }
+
+        .demo-art::before {
+          background: linear-gradient(to top, var(--ink-800) 0%, rgba(22, 26, 33, 0.38) 44%, transparent 82%);
+        }
+
+        .demo-body {
+          margin-top: -26px;
+          padding-top: 0;
+        }
+
+        .demo-b .demo-art::before {
+          background: linear-gradient(to top, var(--ink-800) 0%, rgba(22, 26, 33, 0.38) 44%, transparent 82%);
+        }
+
+        footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="../">
+          <img src="../brand/exilefoundry-icon-512.webp" alt="" width="32" height="32" />
+          <span>ExileFoundry</span>
+        </a>
+        <p class="eyebrow">Entry page study</p>
+        <h1>Three ways to open the <em>foundry.</em></h1>
+        <p class="intro">
+          Static HTML prototypes for the game-chooser landing page. Same copy,
+          same art, three different appetites: cinematic, confrontational and
+          editorial. Nothing here is wired into the site build.
+        </p>
+        <p class="note">
+          <span><strong>Open a demo</strong> by clicking a card, or open the HTML file directly from this folder.</span>
+          <span>Artwork loads from <code>../brand</code> and <code>../builds</code>; links into the site need the dev server.</span>
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <a class="demo demo-a" href="./1-forge-gate.html">
+        <div class="demo-body">
+          <span class="demo-top"><span class="letter">A</span> Forge Gate</span>
+          <h2>Cinematic game gates</h2>
+          <p>
+            A centred crest, embers and two wide art gates. Reads like a title
+            screen: pick a game and walk in.
+          </p>
+          <div class="traits">
+            <span>Hero-first</span><span>Embers</span><span>Gold sweep</span>
+          </div>
+          <span class="open">
+            Open demo A
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="demo-art">
+          <img src="../builds/lightning-arrow-deadeye.webp" alt="" width="1400" height="788" />
+        </div>
+      </a>
+
+      <a class="demo demo-b" href="./2-twin-gates.html">
+        <div class="demo-body">
+          <span class="demo-top"><span class="letter">B</span> Twin Gates</span>
+          <h2>Split-screen choice</h2>
+          <p>
+            Two full-height gates, warm PoE 1 on the left and cold PoE 2 on the
+            right, with the crest as the seal between them.
+          </p>
+          <div class="traits">
+            <span>50 / 50 split</span><span>Hover expansion</span><span>Bottom rail</span>
+          </div>
+          <span class="open">
+            Open demo B
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="demo-art">
+          <img src="../builds/righteous-fire-chieftain.webp" alt="" width="1400" height="788" />
+          <img src="../builds/grim-pillars-spell-totem-oracle.webp" alt="" width="1400" height="788" />
+        </div>
+      </a>
+
+      <a class="demo demo-c" href="./3-atlas.html">
+        <div class="demo-body">
+          <span class="demo-top"><span class="letter">C</span> The Atlas</span>
+          <h2>Editorial product page</h2>
+          <p>
+            Serif headline, build collage, game banners, featured builds and a
+            three-step promise. More page, more reasons to trust the catalogue.
+          </p>
+          <div class="traits">
+            <span>Serif display</span><span>Build collage</span><span>Process strip</span>
+          </div>
+          <span class="open">
+            Open demo C
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+        <div class="demo-art">
+          <img src="../builds/grim-pillars-spell-totem-oracle.webp" alt="" width="1400" height="788" />
+        </div>
+      </a>
+    </main>
+
+    <footer class="wrap">
+      <span>ExileFoundry isn't affiliated with or endorsed by Grinding Gear Games.</span>
+      <span>Prototype only · <a href="../">site home</a></span>
+    </footer>
+  </body>
+</html>
