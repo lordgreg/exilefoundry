@@ -1,5 +1,6 @@
 import type { GameId } from '../core/games/types.ts';
 import { REPO_URL, SITE_NAME } from '../core/site.ts';
+import { APP_VERSION } from '../version.ts';
 import {
   filterToolHref,
   gameSelectionDestination,
@@ -132,17 +133,6 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           >
             Docs
           </a>
-          <a
-            href="./changelog.html"
-            aria-current={active === 'changelog' ? 'page' : undefined}
-            className={
-              active === 'changelog'
-                ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
-            }
-          >
-            Changelog
-          </a>
           <span className="flex-1" aria-hidden="true" />
           <SiteSearch game={game} />
           <a
@@ -154,6 +144,20 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             <GitHubIcon />
+          </a>
+          <a
+            href="./changelog.html"
+            aria-current={active === 'changelog' ? 'page' : undefined}
+            aria-label="Changelog"
+            className={
+              active === 'changelog'
+                ? 'flex items-center rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'flex items-center rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+            }
+          >
+            <kbd className="rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-600">
+              v{APP_VERSION}
+            </kbd>
           </a>
         </nav>
       </div>

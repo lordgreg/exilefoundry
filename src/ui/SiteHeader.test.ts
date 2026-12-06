@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { SITE_NAME } from '../core/site.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import {
@@ -76,7 +77,7 @@ describe('site header game selection', () => {
     expect(markup).not.toContain('Filter unavailable');
   });
 
-  it('offers search for both games and drops the version badge', () => {
+  it('offers search for both games and shows the changelog version badge', () => {
     for (const game of ['poe1', 'poe2'] as const) {
       const markup = renderToStaticMarkup(
         createElement(SiteHeader, { active: 'builds', game }),
@@ -85,7 +86,12 @@ describe('site header game selection', () => {
       expect(markup).not.toContain('Search unavailable');
       expect(markup).not.toContain('Search currently covers');
       expect(markup).toContain('href="./changelog.html"');
-      expect(markup).not.toContain(`v${APP_VERSION}`);
+      expect(markup).toContain('aria-label="Changelog"');
+      expect(markup).toContain(`>v${APP_VERSION}</kbd>`);
+      expect(markup).not.toContain('>Changelog<');
+      expect(markup.indexOf(`${SITE_NAME} on GitHub`)).toBeLessThan(
+        markup.indexOf('href="./changelog.html"'),
+      );
     }
   });
 });
