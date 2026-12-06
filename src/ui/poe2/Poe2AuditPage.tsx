@@ -16,6 +16,7 @@ import SiteFooter from '../SiteFooter.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import { ThemeSelector } from '../ThemeSelector.tsx';
 import type { StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
+import { AuditCardGrid, AuditOutcomeCard } from '../audit/AuditCards.tsx';
 
 type AuditKind = 'from-scratch' | 'family' | 'ascendancy' | 'build';
 type AuditItem = {
@@ -239,31 +240,23 @@ export default function Poe2AuditPage() {
                   <span className="text-sm text-zinc-200">{row.label}</span>
                   <span className="text-[10px] text-zinc-500">{row.cells.filter(({ status, action }) => status === 'matched' && action === 'Show').length} Show matches · offline</span>
                 </summary>
-                <div className="grid gap-2 border-t border-ink-700 p-3 sm:grid-cols-2 lg:grid-cols-4">
+                <AuditCardGrid>
                   {row.cells.map((cell) => (
-                    <button
+                    <AuditOutcomeCard
                       key={cell.item.id}
-                      type="button"
                       onClick={() => setSelection({ rowId: row.id, itemId: cell.item.id })}
+                      label={cell.item.label}
+                      outcome={cell.status === 'matched' ? `${cell.action} · rule #${(cell.index ?? -1) + 1}` : cell.status}
                       title={`${cell.status}${cell.action ? ` · ${cell.action}` : ''}: ${cell.reason}`}
-                      className={`min-h-16 rounded-lg p-2 text-left text-xs text-zinc-200 ${outcomeClass(cell)}`}
-                    >
-                      <span
-                        className="block rounded border px-1.5 py-1 font-medium"
-                        style={{
-                          color: cssColor(cell.style?.textColor),
-                          backgroundColor: cssColor(cell.style?.backgroundColor),
-                          borderColor: cssColor(cell.style?.borderColor),
-                        }}
-                      >
-                        {cell.item.label}
-                      </span>
-                      <span className="mt-1 block text-[10px] text-zinc-400">
-                        {cell.status === 'matched' ? `${cell.action} · rule #${(cell.index ?? -1) + 1}` : cell.status}
-                      </span>
-                    </button>
+                      className={outcomeClass(cell)}
+                      style={{
+                        color: cssColor(cell.style?.textColor),
+                        backgroundColor: cssColor(cell.style?.backgroundColor),
+                        borderColor: cssColor(cell.style?.borderColor),
+                      }}
+                    />
                   ))}
-                </div>
+                </AuditCardGrid>
               </details>
             </article>
           ))}
