@@ -16,6 +16,8 @@ describe('PoE 2 Behaviour audit page', () => {
     expect(html).toContain('Waystone');
     expect(html).toContain('Orb of Transmutation');
     expect(html).toContain('No candidate match');
+    expect(html).toContain('grid-cols-1');
+    expect(html).toContain('aria-pressed="false"');
     expect(html).not.toContain('GO');
     expect(html).not.toContain('STOP');
   });
