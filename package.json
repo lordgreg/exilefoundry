@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "performance:browser": "node scripts/browser/performance.mjs",
     "tree:browser": "node scripts/browser/tree-ux.mjs",
-    "test": "npm run yaml:validate && npm run presets:build && npm run presets:build:poe2 && npm run builds:build && vitest run && node --experimental-strip-types --test scripts/assets/report-synthetic.test.mjs scripts/assets/upstream-report.test.mjs scripts/ci/classify-changes.test.mjs scripts/ci/propose-refresh.test.mjs scripts/ci/runtime-cache.test.mjs scripts/builds-poe1/lock.test.mjs scripts/builds-poe1/dispatch.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-poe2-registry.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/economy-poe1.test.mjs scripts/economy-isolation.test.mjs scripts/docs/build-docs.test.mjs",
+    "test": "npm run yaml:validate && npm run presets:build && npm run presets:build:poe2 && npm run builds:build && vitest run && node --experimental-strip-types --test scripts/assets/report-synthetic.test.mjs scripts/assets/upstream-report.test.mjs scripts/ci/classify-changes.test.mjs scripts/ci/propose-refresh.test.mjs scripts/ci/runtime-cache.test.mjs scripts/builds-poe1/lock.test.mjs scripts/builds-poe1/dispatch.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-registry-poe2.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/economy-poe1.test.mjs scripts/economy-isolation.test.mjs scripts/docs/build-docs.test.mjs",
     "test:watch": "vitest",
     "browser:shared-site": "node scripts/browser/shared-site.mjs",
     "typecheck": "tsc -b",
@@ -42,8 +42,8 @@
     "ascendancies:check": "node scripts/refresh-ascendancies-poe2.mjs --check",
     "league:refresh": "node scripts/refresh-league-poe2.mjs",
     "league:check": "node scripts/refresh-league-poe2.mjs --check",
-    "registry:refresh:poe2": "node scripts/refresh-poe2-registry.mjs",
-    "registry:check:poe2": "node scripts/refresh-poe2-registry.mjs --check"
+    "registry:refresh:poe2": "node scripts/refresh-registry-poe2.mjs",
+    "registry:check:poe2": "node scripts/refresh-registry-poe2.mjs --check"
   },
   "dependencies": {
     "react": "^19.3.1",

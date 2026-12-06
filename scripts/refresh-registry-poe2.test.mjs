@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeRegistry, registryHash } from './refresh-poe2-registry.mjs';
+import { mergeRegistry, registryHash } from './refresh-registry-poe2.mjs';
 
 const review = {
   targetBuildId: '1',

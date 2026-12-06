@@ -3,8 +3,8 @@
  * Refreshes the PoE 2 filter registry from the wiki item classes and the
  * poe.ninja currency snapshot.
  *
- *   node scripts/refresh-poe2-registry.mjs
- *   node scripts/refresh-poe2-registry.mjs --check
+ *   node scripts/refresh-registry-poe2.mjs
+ *   node scripts/refresh-registry-poe2.mjs --check
  *
  * Client-probed entries are preserved. New wiki or poe.ninja names are added
  * as `clientLoad: not-tested` so the registry never claims evidence it does
