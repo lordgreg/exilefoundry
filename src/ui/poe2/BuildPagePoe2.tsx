@@ -30,6 +30,8 @@ import {
   type Poe2GuideStep,
 } from '../../compiled-data/poe2Guides.ts';
 import { guideChips, titleCase } from './guideChips.ts';
+import { allocatedAscendancyAwards } from './poe2Ascendancy.ts';
+import { usePoe2AscendancyIds } from './poe2TreeGeometry.ts';
 import { poe2TrialMilestone } from './poe2Trials.ts';
 import type { Poe2Phase, Poe2Strictness } from './candidateState.ts';
 
@@ -179,6 +181,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   const currentStepView = currentStep(roots, step);
   const treeLabel = currentStepView ? stepRangeLabel(currentStepView) : guide.name;
   const selectedAscendancy = guide.tree.ascendancyAllocations?.[step] ?? [];
+  const ascendancySlugIds = usePoe2AscendancyIds(guide.ascendancy);
+  const visibleAscendancyOrder = allocatedAscendancyAwards(
+    guide.ascendancyOrder,
+    ascendancySlugIds,
+    selectedAscendancy,
+  );
   const selectedGear = guide.gear?.[step] ??
     orderedSteps
       .slice(0, Math.max(stepIndex + 1, 0))
@@ -378,6 +386,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               note="authored gear"
               showFlasks={false}
               slotLabels={{ 'Weapon 2': 'Offhand' }}
+              game="poe2"
             />
           ) : (
             <p className="rounded-lg border border-ink-700 bg-ink-900/30 p-3 text-xs text-zinc-500">
@@ -431,31 +440,37 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             selectedNodeIds={selectedAscendancy}
           />
         </div>
-        <ol className="mt-3 space-y-2 text-sm text-zinc-300">
-          {guide.ascendancyOrder.map((entry) => {
-            const milestone = poe2TrialMilestone(entry.award);
-            return (
-              <li
-                key={`${entry.award}-${entry.node}`}
-                className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2"
-              >
-                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                  {milestone
-                    ? `${milestone.points} · ${milestone.trial} · ${milestone.when}`
-                    : `Award ${entry.award}`}
-                </p>
-                {milestone && (
-                  <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
-                    {milestone.requirement}
+        {ascendancySlugIds === undefined ? null : visibleAscendancyOrder.length === 0 ? (
+          <p className="mt-3 text-xs text-zinc-500">
+            No ascendancy points are allocated at this step.
+          </p>
+        ) : (
+          <ol className="mt-3 space-y-2 text-sm text-zinc-300">
+            {visibleAscendancyOrder.map((entry) => {
+              const milestone = poe2TrialMilestone(entry.award);
+              return (
+                <li
+                  key={`${entry.award}-${entry.node}`}
+                  className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2"
+                >
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                    {milestone
+                      ? `${milestone.points} · ${milestone.trial} · ${milestone.when}`
+                      : `Award ${entry.award}`}
                   </p>
-                )}
-                <p className="mt-1 text-sm font-medium text-white">
-                  {titleCase(entry.node)}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
+                  {milestone && (
+                    <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                      {milestone.requirement}
+                    </p>
+                  )}
+                  <p className="mt-1 text-sm font-medium text-white">
+                    {titleCase(entry.node)}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </section>
 
       {guide.pob ? (

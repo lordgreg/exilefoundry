@@ -14,6 +14,10 @@ ExileFoundry is provided "as is", without warranty of any kind, express or impli
 
 When using folder writing via the File System Access API, ExileFoundry verifies file snapshots and writes `.bak` backups before replacing a connected filter, but you remain responsible for keeping backups of any custom filters in your game directory.
 
+## Illustrative PoE 2 item art
+
+Some Path of Exile 2 guide inventory slots show original AI-generated artwork labelled **AI generated**. These images illustrate a slot and defensive or weapon archetype; they are not official game art and may not match the exact item's appearance. See [Licensing](./licensing.html) for provenance.
+
 ## Editorial ratings are not guarantees
 
 - **Gate validation** confirms only that a build met the published numeric floors under a pinned configuration and synthesised gear budget.

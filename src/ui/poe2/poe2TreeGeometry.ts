@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export interface Poe2TreeGeometryNode {
   id: string;
@@ -54,6 +54,35 @@ export function usePoe2TreeGeometry(): {
   }, []);
 
   return { geometry, failed };
+}
+
+/** The authored award ids use lowercase hyphenated node names. */
+export function ascendancySlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Map the guide's authored award slugs onto the tree's numeric node ids. The
+ * ascendancy panel already loads the same geometry, so this shares its cache.
+ */
+export function usePoe2AscendancyIds(
+  ascendancyName: string,
+): Readonly<Record<string, string>> | undefined {
+  const { geometry } = usePoe2TreeGeometry();
+  return useMemo(() => {
+    if (!geometry) return undefined;
+    const ids: Record<string, string> = {};
+    for (const node of geometry.nodes) {
+      if (node.ascendancyName === ascendancyName) {
+        ids[ascendancySlug(node.name)] = node.id;
+      }
+    }
+    return ids;
+  }, [geometry, ascendancyName]);
 }
 
 /** An SVG viewBox that encloses the nodes, with a fraction of their span as padding. */

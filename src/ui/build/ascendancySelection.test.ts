@@ -1,17 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import arc from '../../generated/poe1/builds/arc-elementalist.json';
+import absolution from '../../generated/poe1/builds/absolution-guardian.json';
 import boneshatter from '../../generated/poe1/builds/boneshatter-juggernaut.json';
 import type { Build } from '../../core/builds/types.ts';
 import { ascendancySelectionForStep } from './ascendancySelection.ts';
 
-const arcBuild = arc as unknown as Pick<
-  Build,
-  'ascendancyId' | 'ascendancyOrder' | 'tree'
->;
-const boneshatterBuild = boneshatter as unknown as Pick<
-  Build,
-  'ascendancyId' | 'ascendancyOrder' | 'tree'
->;
+type SelectionBuild = Pick<Build, 'ascendancyId' | 'ascendancyOrder' | 'tree' | 'steps'>;
+
+const arcBuild = arc as unknown as SelectionBuild;
+const absolutionBuild = absolution as unknown as SelectionBuild;
+const boneshatterBuild = boneshatter as unknown as SelectionBuild;
 
 describe('ascendancySelectionForStep', () => {
   it('uses the exact selected Arc checkpoint allocation, including path nodes', () => {
@@ -47,5 +45,18 @@ describe('ascendancySelectionForStep', () => {
       selected: [],
       selectedNodeIds: [],
     });
+  });
+
+  it('marks authored lab choices even when the checkpoint has no measured ascendancy path', () => {
+    const selection = ascendancySelectionForStep(absolutionBuild, 'endgame-pinnacle');
+
+    expect(selection.selectedNodeIds).toEqual([]);
+    expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder);
+  });
+
+  it('stops at the authored lab count before all four points are taken', () => {
+    const selection = ascendancySelectionForStep(absolutionBuild, 'leveling-38-68');
+
+    expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder.slice(0, 3));
   });
 });
