@@ -15,7 +15,7 @@
  *     --category economy \
  *     --branch automation/refresh-economy \
  *     --title "chore(economy): refresh tiers" \
- *     --paths src/generated/economy.json,src/generated/presets.json \
+ *     --paths src/generated/poe1/economy.json,src/generated/poe1/presets.json \
  *     --body-file /tmp/body.md
  *
  * Environment: GH_TOKEN, GITHUB_REPOSITORY (owner/repo).

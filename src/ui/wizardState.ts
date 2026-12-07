@@ -7,15 +7,10 @@ import {
 } from '../core/filter/presets.ts';
 import { coerceThemeId, type ThemeId } from '../core/filter/themes.ts';
 import { configKey } from '../core/rules/key.ts';
-import { getAscendancy } from '../meta/ascendancies.ts';
-import { getBuildEntry } from '../meta/builds.ts';
-import { getSkill } from '../meta/index.ts';
-import {
-  coerceSelection,
-  CURRENT_LEAGUE_ID,
-  legacySelection,
-} from '../meta/index.ts';
-import type { BuildMode, BuildSelection, FamilyId } from '../meta/types.ts';
+import { getAscendancy } from '../compiled-data/ascendancies.ts';
+import { getBuildEntry } from '../compiled-data/builds.ts';
+import { coerceSelection } from '../compiled-data/index.ts';
+import type { BuildMode, BuildSelection, FamilyId } from '../compiled-data/types.ts';
 
 /** The build modes plus `start`, the empty builder with nothing selected. */
 export type WizardMode = BuildMode | 'start';
@@ -34,8 +29,6 @@ export interface WizardState {
   mode: WizardMode;
   familyId: FamilyId;
   ascendancyId: string;
-  leagueId: string;
-  skillId: string;
   buildId: string;
   scratchStart: 'hide' | 'show';
   phase: Phase;
@@ -46,15 +39,12 @@ export interface WizardState {
 
 const DEFAULT_FAMILY: FamilyId = 'minion';
 const DEFAULT_ASCENDANCY = 'necromancer';
-const DEFAULT_SKILL = 'summon-skeletons';
 
 export const DEFAULT_STATE: WizardState = {
   name: '',
   mode: 'start',
   familyId: DEFAULT_FAMILY,
   ascendancyId: DEFAULT_ASCENDANCY,
-  leagueId: CURRENT_LEAGUE_ID,
-  skillId: DEFAULT_SKILL,
   buildId: '',
   scratchStart: 'hide',
   phase: 'leveling',
@@ -65,21 +55,36 @@ export const DEFAULT_STATE: WizardState = {
 
 const PHASES: Phase[] = ['leveling', 'endgame'];
 
+export const RETIRED_PRESET_NOTICE =
+  'This PoE 1 meta preset was retired. Choose a new filter. Existing files and My rules were not changed.';
+
+export function isRetiredPresetState(input: unknown): boolean {
+  return input !== null && typeof input === 'object' &&
+    'mode' in input && input.mode === 'meta';
+}
+
+function isSupportedMode(mode: string | null): mode is BuildMode {
+  return mode === 'family' || mode === 'ascendancy' ||
+    mode === 'build' || mode === 'scratch';
+}
+
+export function isRetiredPresetHash(hash: string): boolean {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const mode = params.get('mode');
+  if (mode === 'meta') return true;
+  if (isSupportedMode(mode) || mode === 'start' || params.has('build')) return false;
+  return params.has('archetype') || params.has('skill');
+}
+
 function fill(selection: BuildSelection): Pick<
   WizardState,
   | 'mode'
   | 'familyId'
   | 'ascendancyId'
-  | 'leagueId'
-  | 'skillId'
   | 'buildId'
   | 'scratchStart'
 > {
   const build = selection.buildId ? getBuildEntry(selection.buildId) : undefined;
-  const skill = getSkill(
-    selection.leagueId ?? CURRENT_LEAGUE_ID,
-    selection.skillId ?? DEFAULT_SKILL,
-  );
   return {
     mode: selection.mode,
     buildId: selection.buildId ?? '',
@@ -88,15 +93,13 @@ function fill(selection: BuildSelection): Pick<
       selection.familyId ??
       (selection.ascendancyId
         ? getAscendancy(selection.ascendancyId).defaultFamily
-        : skill?.family ?? DEFAULT_FAMILY),
+        : DEFAULT_FAMILY),
     ascendancyId:
       build?.ascendancyId ??
       selection.ascendancyId ??
       (selection.familyId === 'minion'
         ? 'necromancer'
         : DEFAULT_ASCENDANCY),
-    leagueId: selection.leagueId ?? CURRENT_LEAGUE_ID,
-    skillId: selection.skillId ?? skill?.id ?? DEFAULT_SKILL,
     scratchStart: selection.scratchStart === 'show' ? 'show' : 'hide',
   };
 }
@@ -108,15 +111,9 @@ export function coerceWizardState(input: Partial<WizardState>): WizardState {
   const name =
     typeof input.name === 'string' ? input.name.trim().slice(0, 80) : '';
 
-  const mode = input.mode;
+  const mode = input.mode ?? null;
   // Missing or `start`: a brand-new, empty filter with nothing selected.
-  if (
-    mode !== 'family' &&
-    mode !== 'ascendancy' &&
-    mode !== 'meta' &&
-    mode !== 'build' &&
-    mode !== 'scratch'
-  ) {
+  if (!isSupportedMode(mode)) {
     return { ...DEFAULT_STATE, name, phase, strictness, theme };
   }
 
@@ -124,8 +121,6 @@ export function coerceWizardState(input: Partial<WizardState>): WizardState {
     mode,
     familyId: input.familyId,
     ascendancyId: input.ascendancyId,
-    leagueId: input.leagueId,
-    skillId: input.skillId,
     buildId: input.buildId,
     scratchStart: input.scratchStart,
   });
@@ -159,36 +154,25 @@ export function parseWizardHash(hash: string): WizardState {
     sections: DEFAULT_SECTIONS,
   };
 
-  const legacyId = params.get('archetype');
-  if (legacyId) {
-    const legacy = legacySelection(legacyId);
-    if (legacy) return { ...fill(legacy), ...common };
+  const modeParam = params.get('mode');
+  if (modeParam === 'start' || isRetiredPresetHash(hash)) {
+    return { ...DEFAULT_STATE, ...common };
   }
 
-  const modeParam = params.get('mode') as WizardMode | null;
-  if (modeParam === 'start') return { ...DEFAULT_STATE, ...common };
-
-  const hasSkill = params.get('skill') !== null;
   const hasBuild = params.get('build') !== null;
   const hasFamily = params.get('family') !== null;
   const hasAscendancy = params.get('ascendancy') !== null;
 
   // An empty hash opens the empty builder, not the old family default.
-  if (modeParam === null && !hasSkill && !hasFamily && !hasAscendancy && !hasBuild) {
+  if (modeParam === null && !hasFamily && !hasAscendancy && !hasBuild) {
     return { ...DEFAULT_STATE, ...common };
   }
 
   const mode: BuildMode =
-    modeParam === 'family' ||
-    modeParam === 'ascendancy' ||
-    modeParam === 'meta' ||
-    modeParam === 'build' ||
-    modeParam === 'scratch'
+    isSupportedMode(modeParam)
       ? modeParam
       : hasBuild
         ? 'build'
-        : hasSkill
-        ? 'meta'
         : hasAscendancy && !hasFamily
           ? 'ascendancy'
           : 'family';
@@ -197,8 +181,6 @@ export function parseWizardHash(hash: string): WizardState {
     mode,
     familyId: (params.get('family') as FamilyId | null) ?? undefined,
     ascendancyId: params.get('ascendancy') ?? undefined,
-    leagueId: params.get('league') ?? undefined,
-    skillId: params.get('skill') ?? undefined,
     buildId: params.get('build') ?? undefined,
     scratchStart:
       params.get('scratchStart') === 'show' ? 'show' : 'hide',

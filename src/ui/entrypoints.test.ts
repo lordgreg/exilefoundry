@@ -8,19 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (name: string) => readFileSync(resolve(root, name), 'utf8');
 
 describe('site entrypoints', () => {
-  it('makes the build catalogue the landing page', () => {
-    const index = read('index.html');
-    expect(index).toContain('/src/builds-main.tsx');
-    expect(index).toContain('./filter.html');
-    expect(index).toContain('window.location.hash');
-  });
-
-  it('keeps the filter builder on its own page', () => {
-    expect(read('filter.html')).toContain('/src/main.tsx');
-    expect(read('builds.html')).toContain('/src/builds-main.tsx');
-  });
-
-  it('forwards a legacy selection hash unchanged and leaves the catalogue as the no-hash landing page', () => {
+  it('forwards a legacy selection hash unchanged and leaves the game chooser as the no-hash landing page', () => {
     const inlineScript = read('index.html').match(
       /<script>\s*([\s\S]*?)\s*<\/script>/,
     )?.[1];
@@ -43,14 +31,14 @@ describe('site entrypoints', () => {
 
   it('waits for route preflight before mounting PoE 1 sessions', () => {
     const wizard = read('src/ui/Wizard.tsx');
-    const demo = read('src/ui/DemoPage.tsx');
+    const demo = read('src/ui/FilterSimulatorPage.tsx');
     expect(wizard).toContain('const route = useHashRoute(');
     expect(wizard.indexOf("route.status === 'pending'")).toBeLessThan(
-      wizard.indexOf('return <Poe1Wizard key='),
+      wizard.indexOf('return <FilterPageBody key='),
     );
     expect(demo).toContain('const route = useHashRoute(');
     expect(demo.indexOf("route.status === 'pending'")).toBeLessThan(
-      demo.indexOf('return <Poe1DemoPage key='),
+      demo.indexOf('return <Poe1FilterSimulatorPage key='),
     );
     expect(demo.indexOf('gameFromHash(`#${hash}`)')).toBeLessThan(
       demo.indexOf('setState(parseWizardHash(`#${hash}`))'),

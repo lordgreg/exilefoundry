@@ -32,6 +32,9 @@ export interface PreviewItem {
   quality?: number;
   stackSize?: number;
   mapTier?: number;
+  baseArmour?: number;
+  baseEvasion?: number;
+  baseEnergyShield?: number;
   corrupted?: boolean;
   identified?: boolean;
   /** Names of the item's explicit mods, e.g. "Veiled" or "of Renewal". */

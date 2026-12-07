@@ -7,23 +7,18 @@ import {
   type Strictness,
 } from '../filter/presets.ts';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';
-import { ASCENDANCIES } from '../../meta/ascendancies.ts';
-import { FAMILIES } from '../../meta/families.ts';
-import {
-  CURRENT_LEAGUE_ID,
-  getAscendanciesForSkill,
-  getSnapshot,
-  LEAGUE_IDS,
-  PRESET_VERSION,
-} from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+import { ASCENDANCIES } from '../../compiled-data/ascendancies.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
+import { PRESET_VERSION } from '../../compiled-data/index.ts';
+import { ECONOMY } from '../data/economy.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import { APP_VERSION } from '../../version.ts';
 import { AUDIT_CASES, type AuditCategory, type AuditCase } from './cases.ts';
 
 export const AUDIT_PHASES: Phase[] = ['leveling', 'endgame'];
 export const AUDIT_STRICTNESS: Strictness[] = STRICTNESS_ORDER;
 
-export type AuditKind = 'family' | 'ascendancy' | 'meta';
+export type AuditKind = 'family' | 'ascendancy';
 
 /** Where a cell's shown/hidden decision came from. */
 export interface AuditProvenance {
@@ -84,7 +79,7 @@ interface BuildRef {
   selection: BuildSelection;
 }
 
-/** Every family, ascendancy and meta build the report covers. */
+/** Every family and ascendancy the report covers. */
 export function auditBuildRefs(): BuildRef[] {
   const builds: BuildRef[] = [];
 
@@ -102,24 +97,6 @@ export function auditBuildRefs(): BuildRef[] {
       kind: 'ascendancy',
       selection: { mode: 'ascendancy', ascendancyId: ascendancy.id },
     });
-  }
-
-  for (const leagueId of LEAGUE_IDS) {
-    for (const skill of getSnapshot(leagueId).skills) {
-      const ascendancy = getAscendanciesForSkill(skill)[0];
-      if (!ascendancy) continue;
-      builds.push({
-        label: `meta:${leagueId}:${skill.id}:${ascendancy.id}`,
-        kind: 'meta',
-        selection: {
-          mode: 'meta',
-          leagueId,
-          familyId: skill.family,
-          skillId: skill.id,
-          ascendancyId: ascendancy.id,
-        },
-      });
-    }
   }
 
   return builds;
@@ -190,7 +167,7 @@ export function buildAuditReport(
   return {
     version,
     presetVersion: PRESET_VERSION,
-    league: getSnapshot(CURRENT_LEAGUE_ID).league.name,
+    league: ECONOMY.league.name,
     cases: AUDIT_CASES.map((auditCase: AuditCase): AuditCaseSummary => ({
       id: auditCase.id,
       label: auditCase.label,

@@ -1,0 +1,593 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: physical-flicker
+id: flicker-strike-slayer
+name: Flicker Strike Slayer
+class: Duelist
+ascendancyId: slayer
+family: melee
+mainSkill: Flicker Strike
+summary: >-
+  Flicker Strike on the Slayer shell. The build spends frenzy charges to
+  teleport-strike through a pack, and Blood Rage plus Slayer leech keep the
+  charges and life coming back. No required unique.
+
+pros:
+  - { weight: 3, text: "Fast, hands-off clear" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 2, text: "Forgiving boss leech" }
+  - { weight: 2, text: "Easy frenzy charges" }
+  - { weight: 1, text: "Fun high mobility" }
+
+cons:
+  - { weight: 3, text: "Teleports into danger" }
+  - { weight: 3, text: "Frenzy downtime stops it" }
+  - { weight: 2, text: "Needs the chain" }
+  - { weight: 2, text: "Melee range" }
+  - { weight: 1, text: "Mana issues while leveling" }
+
+ratings:
+  tankiness: 5
+  singleTarget: 7
+  clear: 8
+  cost: 7
+  leveling: 5
+
+gearProfile: melee
+
+# The melee family filter keeps a shield slot; this build is a two-hander.
+filter:
+  slots:
+    weapon:
+      itemClasses: [ "Two Hand Axe" ]
+    offhand: null
+
+config:
+  - { name: useFrenzyCharges, value: 'boolean="true"' }
+  - { name: overrideFrenzyCharges, value: 'number="3"' }
+
+tree:
+  keystones:
+    - Resolute Technique
+  targets:
+    - increased physical damage
+    - increased attack speed
+    - increased maximum life
+    - increased melee damage
+    - increased area of effect
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Double Strike
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Double Strike
+              - Melee Splash
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood and Sand
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Slam attacks are mana-hungry.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - "Physical damage is the whole build: upgrade the weapon whenever a
+            higher-DPS base drops."
+          - Use Flicker Strike as soon as it is available; do not chase attack
+            speed over raw damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: A rare axe is better than any unique here.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the axe has a free suffix.
+      - id: leveling-12-28
+        level: 28
+        main: Flicker Strike
+        trigger: { from: 12, skill: Flicker Strike }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Close Combat
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Flicker Strike; keep Enduring Cry on a movement or
+            left-click bind.
+          - Keep Blood Rage up; frenzy charge downtime stops the build.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
+      - id: leveling-28-38
+        level: 38
+        main: Flicker Strike
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Multistrike replaces Close Combat in the four-link. Cast when Damage
+          Taken with Immortal Call comes online; the fifth link waits for 68 and
+          the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Multistrike
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Flicker Strike; keep Enduring Cry on a movement or
+            left-click bind.
+          - Keep Blood Rage up; frenzy charge downtime stops the build.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
+      - id: leveling-38-68
+        level: 68
+        main: Flicker Strike
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Multistrike
+              - Close Combat
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Flicker Strike and reach 2,000 life; cap elemental
+            resistances.
+          - Take the labs when they unlock; the ascendancy is a large defence
+            step.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: Do not replace a good rare with a worse unique.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Flicker Strike
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Multistrike
+              - Close Combat
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: The weapon is still the main damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Flicker Strike
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Multistrike
+              - Close Combat
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Do not stand in the hit; the build is not a tank even with armour.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: Upgrade the weapon before the jewellery.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the red-map gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Flicker Strike
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Flicker Strike
+              - Melee Splash
+              - Melee Physical Damage
+              - Multistrike
+              - Close Combat
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Blood Rage
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Flicker Strike and awakened supports; keep the defensive
+            flasks.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Critical strike chance
+            note: The endgame weapon is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Critical strike multiplier
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Critical strike multiplier
+            note: Life and leech are the defence.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - { node: headsman, lab: 1 }
+  - { node: brutal-fervour, lab: 2 }
+  - { node: endless-hunger, lab: 3 }
+  - { node: bane-of-legends, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces physical damage taken, which is most of what kills a
+    flicker build.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Flicker Strike Slayer is a fast melee build. Blood Rage and Slayer leech keep the frenzy
+      chain alive, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
+  leveling:
+    text: >-
+      Level with Double Strike until Flicker Strike and Blood Rage are available.
+    facts: []
+  maps:
+    text: >-
+      Keep Blood Rage up, cap the resistances, and let the filter hide the rest.
+    facts: []
+  bossing:
+    text: >-
+      Keep a frenzy source for the boss and use the Slayer leech window instead of standing
+      still.
+    facts: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

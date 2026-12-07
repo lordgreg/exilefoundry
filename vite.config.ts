@@ -7,7 +7,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
-import { officialAssetsDevEnabled } from './src/core/assets/official-tree/cache.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -17,24 +16,41 @@ const pkg = JSON.parse(
 
 const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
-const officialAssetsPlugin = officialAssetsDevPlugin({
-  enabled: officialAssetsDevEnabled(process.env),
-  projectRoot: root,
-});
+const officialAssetsPlugin = officialAssetsDevPlugin();
 
 const PAGE_FILES = {
   main: 'index.html',
   filter: 'filter.html',
   changelog: 'changelog.html',
-  demo: 'demo.html',
-  tests: 'tests.html',
+  filterSimulator: 'filter-simulator.html',
+  filterAudit: 'filter-audit.html',
   build: 'build.html',
   builds: 'builds.html',
-  poe2builds: 'poe2-builds.html',
-  poe2filter: 'poe2-filter.html',
 } as const;
 
-const NOINDEX_PAGES = new Set<string>(['tests.html', 'poe2-filter.html']);
+const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);
+
+/**
+ * Vite serves `public/docs/index.html` at `/docs/index.html` but falls back to
+ * the app shell for `/docs/` in dev. Production hosts resolve the directory
+ * index themselves; this keeps the dev Docs link working too.
+ */
+function docsIndexPlugin(): Plugin {
+  return {
+    name: 'exilefoundry-docs-index',
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const url = request.url ?? '';
+        if (url === '/docs' || url.startsWith('/docs?')) {
+          request.url = '/docs/index.html';
+        } else if (url.startsWith('/docs/') && !url.includes('.')) {
+          request.url = '/docs/index.html';
+        }
+        next();
+      });
+    },
+  };
+}
 
 function deployEnvironmentPlugin(env: 'production' | 'development'): Plugin {
   return {
@@ -107,16 +123,14 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    docsIndexPlugin(),
     deployEnvironmentPlugin(deployEnv),
-    ...(officialAssetsPlugin ? [officialAssetsPlugin] : []),
+    officialAssetsPlugin,
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
-    __COMMIT_SHA__: JSON.stringify(commitSha),
-    'import.meta.env.EXILEFOUNDRY_OFFICIAL_ASSETS': JSON.stringify(
-      process.env.EXILEFOUNDRY_OFFICIAL_ASSETS ?? '',
-    ),
+    __COMMIT_SHA__: JSON.stringify(commitSha)
   },
   envPrefix: ['VITE_'],
   build: {
@@ -128,6 +142,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'agents/skills/*/tests/**/*.test.ts'],
+    include: ['src/**/*.test.ts'],
   },
 });

@@ -1,0 +1,669 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+id: skeletons-of-mages-necromancer
+name: Skeletons of Mages Necromancer
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Summon Skeletons of Mages
+gearProfile: minion-mages
+summary: >-
+  The mage skeletons cast projectile spells from range, so clear starts where
+  the melee skeleton build is still walking to the pack. Bone Offering and
+  Mistress of Sacrifice turn the offering into a defensive layer for the
+  character, and the Covens bodyguard viscera puts hits on the minions first.
+  Level on plain skeletons, take the transfigured gem from the Divine Font, and
+  no unique is required.
+
+dad: true
+
+pros:
+  - { weight: 3, text: "Ranged minions clear on their own" }
+  - { weight: 3, text: "Block shell from Bone Offering" }
+  - { weight: 2, text: "No required uniques" }
+  - { weight: 2, text: "Minions take the hits" }
+  - { weight: 1, text: "Same tree as the skeleton guide" }
+
+cons:
+  - { weight: 3, text: "Needs the transfigured gem" }
+  - { weight: 3, text: "Random mage element resists damage scaling" }
+  - { weight: 2, text: "Minion AI" }
+  - { weight: 2, text: "Offering needs corpses" }
+  - { weight: 1, text: "Expensive endgame links" }
+
+ratings:
+  tankiness: 7
+  singleTarget: 8
+  clear: 8
+  cost: 8
+  leveling: 6
+
+guide:
+  summary:
+    text: >-
+      Skeletons of Mages Necromancer summons ranged casters instead of melee skeletons, so the
+      pack dies before it reaches you.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-29T00:00:00Z" }
+  leveling:
+    text: >-
+      Level on plain Summon Skeletons: the transfigured gem is a Divine Font reward, so the
+      mage link only exists after the first Labyrinth.
+    facts: []
+  maps:
+    text: >-
+      Recask the mages at the edge of the pack, keep Bone Offering up, and let the projectiles
+      do the walking.
+    facts: []
+  bossing:
+    text: >-
+      Put the mages on the boss, keep a corpse under Bone Offering, and refresh before the
+      burst window rather than after it.
+    facts: []
+minionCount: 7
+
+tree:
+  targets:
+    - minions deal increased damage
+    - minion damage
+    - minions have increased cast speed
+    - minions have increased maximum life
+    - maximum life
+    - chance to block
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Raise Zombie
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons
+              - Minion Damage
+          - slot: Weapon 1
+            gems:
+              - Summon Raging Spirit
+          - slot: Shield
+            gems:
+              - Clarity
+          - slot: Helmet
+            gems:
+              - Flesh Offering
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3, then medium.
+          - slot: mana
+            name: Small Mana Flask
+            note: Skeletons are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Raise Zombie and plain Summon Skeletons; the mage gem is
+            a Divine Font reward and does not exist yet.
+          - Life and a 3-link matter more than minion damage in Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+      - id: leveling-12-28
+        level: 28
+        main: Summon Skeletons
+        trigger: { from: 12, skill: Summon Skeletons }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons
+              - Minion Damage
+              - Minion Speed
+              - Added Fire Damage
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Helmet
+            gems:
+              - Summon Raging Spirit
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Run Summon Skeletons with Minion Damage and take the first Labyrinth
+            for the Divine Font.
+          - "Keep Desecrate in the sockets: the offering shell needs a corpse to
+            stand on."
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Summon Skeletons of Mages
+        trigger: { from: 28, skill: Summon Skeletons of Mages }
+        points: 42
+        # The Normal Labyrinth unlocks at 33; the Divine Font is where the
+        # transfigured gem comes from, so a level-38 step has two ascendancy
+        # points and is the first step that can run mages.
+        labs: 1
+        measure: true
+        watch: >-
+          The Divine Font at the end of the Normal Labyrinth supplies Summon
+          Skeletons of Mages. Take it there, put it in the four-link with Minion
+          Damage, Elemental Army and Elemental Focus, and drop Multistrike: the
+          mages cast, they do not swing. The zombies stay as a wall in front of
+          you.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons of Mages
+              - Minion Damage
+              - Elemental Army
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Bone Offering
+              - Faster Casting
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Run Summon Skeletons with Minion Damage and take the first Labyrinth
+            for the Divine Font.
+          - "Keep Desecrate in the sockets: the offering shell needs a corpse to
+            stand on."
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Summon Skeletons of Mages
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons of Mages
+              - Minion Damage
+              - Elemental Army
+              - Elemental Focus
+              - Empower
+          - slot: Weapon 1
+            gems:
+              - Bone Offering
+              - Faster Casting
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through your own minions.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - "Swap to Summon Skeletons of Mages at the Divine Font and add
+            Elemental Army: the mages cast, so attack-speed supports are dead
+            links."
+          - Determination and Bone Offering are the defensive pair; reach 2,000
+            life and cap elemental resistances.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: The fifth link is the damage step here; the sixth waits for red maps.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the mages alive through their twenty-second duration.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Summon Skeletons of Mages
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons of Mages
+              - Minion Damage
+              - Elemental Army
+              - Elemental Focus
+              - Empower
+          - slot: Weapon 1
+            gems:
+              - Bone Offering
+              - Faster Casting
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin suffix.
+          - slot: utility
+            name: Jade Flask
+            note: Evasion against attack-based bosses.
+          - slot: utility
+            name: Amethyst Flask
+            note: Swap for a damage flask once chaos is capped.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps on its own; start saving for the 6-link
+            body.
+          - Reach 3,000 life, cap resistances and wear the Ornate Torso viscera
+            so hits are taken by the minions first.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Summon Skeletons of Mages
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons of Mages
+              - Minion Damage
+              - Elemental Army
+              - Elemental Focus
+              - Minion Speed
+              - Empower
+          - slot: Weapon 1
+            gems:
+              - Bone Offering
+              - Faster Casting
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the mage link and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the offerings cover
+            block, not every hit. Pierce replaces Minion Speed if you want pack
+            coverage instead of damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the mages alive.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Summon Skeletons of Mages
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Skeletons of Mages
+              - Elemental Army
+              - Awakened Minion Damage
+              - Elemental Focus
+              - Minion Speed
+              - Empower
+          - slot: Weapon 1
+            gems:
+              - Bone Offering
+              - Faster Casting
+          - slot: Shield
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Raise Zombie
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Faster Casting
+        # Chaos resistance is 75 from gear at this step, so the Amethyst flask
+        # is a dead slot: the pinnacle set trades it for a damage flask.
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin suffix.
+          - slot: utility
+            name: Jade Flask
+            note: Evasion against attack-based bosses.
+          - slot: utility
+            name: Sulphur Flask
+            note: Damage and consecrated ground, because chaos is already capped.
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Summon Skeletons of Mages with Awakened Minion Damage and
+            a +1 minion-gems amulet; Minion Speed and Elemental Focus are the
+            measured boss slots.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the mages alive.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
+
+ascendancyOrder:
+  - node: mindless-aggression
+    lab: 1
+  # Bone Barrier before the offering: physical reduction and life leech are what
+  # keep the character alive while the mage link is still short.
+  - node: bone-barrier
+    lab: 2
+  - node: mistress-of-sacrifice
+    lab: 3
+  - node: commander-of-darkness
+    lab: 4
+
+bandit: kill-all
+
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Swap the major to Solaris for pinnacle bosses with physical slams.
+
+uniques:
+  core: []
+  optional: []
+changelog:
+  - season: covens
+    date: "2026-11-29"
+    notes:
+      - "First guide for the Covens league: ranged mage skeletons with a Bone
+        Offering block shell and the bodyguard viscera."
+game: poe1

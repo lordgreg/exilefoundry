@@ -1,4 +1,4 @@
-import type { BuildSelection } from '../../meta/types.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 
 /**
  * Key for a build's My rules. Rules follow the selected build, not the phase,
@@ -16,14 +16,5 @@ export function configKey(selection: BuildSelection): string {
     return `ascendancy:${selection.ascendancyId ?? 'necromancer'}`;
   }
 
-  if (selection.mode === 'build') {
-    return `build:${selection.buildId ?? ''}`;
-  }
-
-  return [
-    'meta',
-    selection.leagueId ?? '',
-    selection.skillId ?? '',
-    selection.ascendancyId ?? '',
-  ].join(':');
+  return `build:${selection.buildId ?? ''}`;
 }

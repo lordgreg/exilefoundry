@@ -9,7 +9,6 @@ export interface CatalogueCardModel {
   subtitle?: string;
   summary?: string;
   chips?: BuildChip[];
-  metrics?: { label: string; value: string; compactValue?: string }[];
   badge?: ReactNode;
   image?: string;
   draft?: boolean;
@@ -31,43 +30,6 @@ function Backdrop({ image }: { image?: string }) {
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ink-950/85 via-ink-950/65 to-ink-950/45" />
     </>
-  );
-}
-
-function Metrics({
-  metrics,
-  compact = false,
-}: {
-  metrics?: CatalogueCardModel['metrics'];
-  compact?: boolean;
-}) {
-  if (!metrics?.length) return null;
-  if (compact) {
-    return (
-      <p className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-zinc-500">
-        {metrics.map((metric, index) => (
-          <span key={metric.label}>
-            {index > 0 && <span aria-hidden="true" className="mr-2 text-zinc-700">·</span>}
-            {metric.label}{' '}
-            <span className="text-zinc-200">
-              {metric.compactValue ?? metric.value}
-            </span>
-          </span>
-        ))}
-      </p>
-    );
-  }
-  return (
-    <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
-      {metrics.map((metric) => (
-        <div key={metric.label}>
-          <dt className="text-[10px] uppercase tracking-wide text-zinc-600">{metric.label}</dt>
-          <dd className="text-zinc-200">
-            {metric.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -95,7 +57,6 @@ export function CatalogueCard({ model }: { model: CatalogueCardModel }) {
           <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{model.summary}</p>
         )}
         {model.chips && <BuildChips chips={model.chips} ariaLabel={model.chipsLabel} />}
-        <Metrics metrics={model.metrics} />
       </div>
     </article>
   );
@@ -123,7 +84,6 @@ export function CatalogueRow({ model }: { model: CatalogueCardModel }) {
           )}
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             {model.chips && <BuildChips chips={model.chips} bare ariaLabel={model.chipsLabel} />}
-            <Metrics metrics={model.metrics} compact />
           </div>
         </div>
       </div>

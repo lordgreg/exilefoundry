@@ -85,11 +85,18 @@ describe('game capability contract', () => {
     ).sort();
     expect(beta).toEqual(
       [
+        'area-level',
+        'base-armour',
+        'base-energy-shield',
+        'base-evasion',
         'continue',
+        'gem-level',
+        'item-level',
         'linked-sockets',
         'map-tier',
         'operators',
         'quality',
+        'rarity',
         'show-hide',
         'sockets',
         'stack-size',

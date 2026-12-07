@@ -89,7 +89,7 @@ export function ItemTooltipContent({
   return (
     <div>
       <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-gold-400">
-        {annotation ?? (item.rarity === 'UNIQUE' ? 'Suggested unique — not measured' : 'Build gear recommendation')}
+        {annotation ?? (item.rarity === 'UNIQUE' ? 'Suggested unique' : 'Build gear recommendation')}
       </span>
       {uniqueName && <strong className={`block ${colour}`}>{uniqueName}</strong>}
       <span className={`block ${colour}`}>{item.base}</span>
@@ -374,31 +374,43 @@ export default function InventoryPanel({
   flasks = [],
   uniques = [],
   checkpointBand,
+  note = 'budget gear',
+  showFlasks = true,
+  slotLabels,
 }: {
   gear: GearItem[];
   flasks?: FlaskChoice[];
   uniques?: readonly UniqueRef[];
   checkpointBand?: string;
+  note?: string;
+  showFlasks?: boolean;
+  slotLabels?: Partial<Record<string, string>>;
 }) {
   const { bySlot, jewels } = splitGear(gear);
   const flaskSlots = Array.from({ length: FLASK_COUNT }, (_, index) => flasks[index]);
+  const slots = INVENTORY_SLOTS.map((entry) => ({
+    ...entry,
+    label: slotLabels?.[entry.slot] ?? entry.label,
+  }));
 
   return (
     <InventorySheet
       label="Inventory"
-      note="budget gear"
-      slots={INVENTORY_SLOTS}
+      note={note}
+      slots={slots}
       items={gear}
       areas={INVENTORY_AREAS}
       uniqueNames={new Map(INVENTORY_SLOTS.map(({ slot }) => [
         slot, uniqueNameForItem(bySlot.get(slot), uniques, checkpointBand),
       ]))}
     >
-      <div className="mx-auto mt-2 grid w-full max-w-[34rem] grid-cols-5 gap-2 border-t border-[#3a3529] pt-2">
-        {flaskSlots.map((flask, index) => (
-          <FlaskCell key={`flask-${index}`} flask={flask} index={index} />
-        ))}
-      </div>
+      {showFlasks && (
+        <div className="mx-auto mt-2 grid w-full max-w-[34rem] grid-cols-5 gap-2 border-t border-[#3a3529] pt-2">
+          {flaskSlots.map((flask, index) => (
+            <FlaskCell key={`flask-${index}`} flask={flask} index={index} />
+          ))}
+        </div>
+      )}
 
       {jewels.length > 0 && (
         <div className="mt-3 border-t border-[#3a3529] pt-2">

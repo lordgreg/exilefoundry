@@ -68,7 +68,6 @@ describe('PoE 2 catalogue', () => {
           name: 'Witchhunter',
           characterClass: 'Mercenary',
           defaultFamily: 'crossbow',
-          availabilityEvidence: { targetClient: 'unverified' },
         },
       ],
       fromScratch: { id: 'from-scratch', name: 'From Scratch' },
@@ -156,6 +155,35 @@ describe('PoE 2 catalogue', () => {
     expect(
       updatePoe2State(state, { mode: 'meta' as never }, testCatalogue),
     ).toBeNull();
+  });
+
+  it('describes a build with its class and ascendancy', () => {
+    const builds = [
+      {
+        id: 'grim-pillars',
+        name: 'Grim Pillars Spell Totem Oracle',
+        summary: 'Druid Oracle spell-totem build.',
+        className: 'Druid',
+        ascendancy: 'Oracle',
+      },
+    ];
+    const state = {
+      mode: 'build' as const,
+      buildId: 'grim-pillars',
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    expect(describePoe2Selection(testCatalogue, state, builds)).toMatchObject({
+      title: 'Grim Pillars Spell Totem Oracle',
+      eyebrow: 'Druid / Oracle',
+    });
+    expect(
+      describePoe2Selection(
+        testCatalogue,
+        state,
+        [{ id: 'grim-pillars', name: 'Grim Pillars', summary: 'No class.' }],
+      ).eyebrow,
+    ).toBe('Build candidate');
   });
 
   it('describes each selection with the catalogue labels', () => {

@@ -15,8 +15,8 @@ const ROOT_SITE_PAGES = new Set([
   '/builds.html',
   '/build.html',
   '/changelog.html',
-  '/demo.html',
-  '/tests.html',
+  '/filter-simulator.html',
+  '/filter-audit.html',
 ]);
 
 const ALLOWED_EXTERNAL_PREFIXES = [
@@ -31,13 +31,11 @@ function stripHash(href) {
 
 test('docs generator builds all manifest pages with valid links and metadata', async () => {
   const manifest = JSON.parse(
-    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+    await readFile(resolve(ROOT, 'docs/manifest.json'), 'utf8'),
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
-  const authoredSlugs = new Set(
-    allPages.filter((p) => p.source.startsWith('docs/site/')).map((p) => p.slug),
-  );
-  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs/site/*.md pages');
+  const authoredSlugs = new Set(allPages.map((page) => page.slug));
+  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs pages');
 
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
   try {
@@ -84,11 +82,8 @@ test('docs generator builds all manifest pages with valid links and metadata', a
         `${file}: missing meta description`,
       );
 
-      // Historical/technical reference pages (PLAN.md, PLAN-BUILDS.md, docs/RATINGS.md,
-      // docs/STEPS.md, docs/BUILD-REVIEW.md, docs/DEPLOYMENT.md, docs/REBRANDING.md,
-      // docs/BRAND.md, CHANGELOG.md, LICENSE) still contain the old brand name because
-      // renaming their prose is a separate task. Enforce the brand check on the ten
-      // authored docs/site/*.md pages and the generated hub index.html.
+      // Every published page is authored documentation, so the legacy brand check
+      // applies to all pages and the generated hub index.
       if (slug === null || authoredSlugs.has(slug)) {
         assert.ok(
           !html.includes('BuildPath') && !html.includes('buildpath'),
@@ -167,7 +162,7 @@ async function withDeployEnv(value, run) {
 
 test('development builds are noindex and omit the production canonical', async () => {
   const manifest = JSON.parse(
-    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+    await readFile(resolve(ROOT, 'docs/manifest.json'), 'utf8'),
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-dev-'));

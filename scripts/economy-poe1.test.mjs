@@ -291,6 +291,6 @@ test('ETag cache only replays validated bodies for the matching endpoint', async
 });
 
 test('resolves repository data paths inside the checkout', () => {
-  assert.match(POE1_ECONOMY_OUTPUT, /\/src\/generated\/economy\.json$/);
-  assert.equal(existsSync(resolve(dirname(POE1_ECONOMY_OUTPUT), '../core/data/known-base-types.json')), true);
+  assert.match(POE1_ECONOMY_OUTPUT, /\/src\/generated\/poe1\/economy\.json$/);
+  assert.equal(existsSync(resolve(dirname(POE1_ECONOMY_OUTPUT), '../../core/data/known-base-types.json')), true);
 });

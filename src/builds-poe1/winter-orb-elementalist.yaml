@@ -1,0 +1,627 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: cold-spell
+id: winter-orb-elementalist
+name: Winter Orb Elementalist
+class: Witch
+ascendancyId: elementalist
+family: caster
+mainSkill: Winter Orb
+summary: >-
+  Winter Orb is a channel-and-run cold skill: hold the button until the orb is
+  charged, then move while it keeps firing. The Elementalist shell adds chill,
+  exposure and a lightning-free damage package, so the build maps with almost no
+  aiming and no required unique.
+
+pros:
+  - { weight: 3, text: "Damage while moving" }
+  - { weight: 3, text: "Chill and freeze defence" }
+  - { weight: 2, text: "No required unique" }
+  - { weight: 2, text: "Gear slots for defences" }
+  - { weight: 1, text: "Easy cold spell pivot" }
+
+cons:
+  - { weight: 3, text: "Channel roots you" }
+  - { weight: 3, text: "Sustained single target" }
+  - { weight: 2, text: "Slow vs cold bosses" }
+  - { weight: 2, text: "Mana hungry" }
+  - { weight: 1, text: "No elemental reflect" }
+
+ratings:
+  tankiness: 5
+  singleTarget: 6
+  clear: 8
+  cost: 7
+  leveling: 5
+
+gearProfile: spell-winter-orb
+tree:
+  targets:
+    - increased maximum life
+    - increased cold damage
+    - increased spell damage
+    - increased cast speed
+    - increased maximum mana
+    - increased elemental damage
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Freezing Pulse
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Freezing Pulse
+              - Added Cold Damage
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+          - slot: Helmet
+            gems:
+              - name: Clarity
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - Frostblink
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Winter Orb; a spell damage wand and a 3-link are enough.
+          - Life, resistances and movement speed carry Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+            note: A magic wand is enough.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+      - id: leveling-12-28
+        level: 28
+        main: Freezing Pulse
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Freezing Pulse
+              - Added Cold Damage
+              - Controlled Destruction
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+              - name: Clarity
+                maxLevel: 1
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Added Cold Damage and Controlled Destruction to Winter Orb.
+          - Herald of Ice and Hatred are the damage auras.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Cold damage
+            note: Rare wand or sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Winter Orb
+        trigger: { from: 28, skill: Winter Orb }
+        points: 42
+        measure: true
+        watch: >-
+          Winter Orb replaces Freezing Pulse now that the gem is available. The
+          four-link is unchanged at 38. Keep Clarity at its listed cap; Added
+          Cold Damage is capped while the early-budget dexterity is short. The
+          fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Winter Orb
+              - name: Added Cold Damage
+                maxLevel: 8
+                note: "Dexterity 59: level 9 asks for 61."
+              - Controlled Destruction
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+              - name: Clarity
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Added Cold Damage and Controlled Destruction to Winter Orb.
+          - Herald of Ice and Hatred are the damage auras.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Cold damage
+            note: Rare wand or sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Winter Orb
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Winter Orb
+              - name: Added Cold Damage
+                maxLevel: 17
+                note: "Dexterity 99: level 18 asks for 102."
+              - Controlled Destruction
+              - Elemental Focus
+              - name: Cold Penetration
+                maxLevel: 16
+                note: "Dexterity 99: level 17 asks for 102."
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+              - name: Clarity
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through the pack.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Winter Orb and reach 2,000 life; cap elemental resistances.
+          - The 6-link and gem levels are the damage step.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Cold damage
+            note: Do not drop cast speed.
+          - slot: Jewels
+            mods:
+              - Life
+              - Cast speed
+            note: Life first, cast speed second.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Winter Orb
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Winter Orb
+              - name: Added Cold Damage
+                maxLevel: 17
+                note: "Dexterity 99: level 18 asks for 102."
+              - Controlled Destruction
+              - Elemental Focus
+              - name: Cold Penetration
+                maxLevel: 16
+                note: "Dexterity 99: level 17 asks for 102."
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+              - name: Clarity
+                maxLevel: 1
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 3
+                note: "Held at level 3 for the shared white-map guard; strength 104 supports
+                  it."
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through the pack.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the wand.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Cold damage
+            note: The wand is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists on rings.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cold damage
+            note: Bench elemental damage on a free prefix.
+      - id: maps-red
+        level: 90
+        main: Winter Orb
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Winter Orb
+              - Added Cold Damage
+              - Controlled Destruction
+              - Elemental Focus
+              - Cold Penetration
+              - Hypothermia
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+              - name: Clarity
+                maxLevel: 1
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Critical strike or Elemental Overload is the red-map damage upgrade.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Critical strike chance
+            note: Crit wand.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link.
+          - slot: Jewels
+            mods:
+              - Critical strike multiplier
+              - Life
+            note: Crit multi.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Winter Orb
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Winter Orb
+              - Added Cold Damage
+              - Controlled Destruction
+              - Elemental Focus
+              - Cold Penetration
+              - Hypothermia
+          - slot: Weapon 1
+            gems:
+              - Frost Bomb
+              - Frostblink
+          - slot: Shield
+            gems:
+              - Hatred
+          - slot: Helmet
+            gems:
+              - Herald of Ice
+              - name: Clarity
+                maxLevel: 1
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Winter Orb and awakened elemental supports.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Cold Skill Gems
+              - Spell damage
+              - Cast speed
+            note: +1 elemental gems is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Cold Skill Gems
+              - Critical strike multiplier
+              - Life
+            note: Amulet carries gem levels.
+          - slot: Jewels
+            mods:
+              - Critical strike multiplier
+              - Life
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - { node: shaper-of-winter, lab: 1 }
+  - { node: heart-of-destruction, lab: 2 }
+  - { node: mastermind-of-discord, lab: 3 }
+  - { node: bastion-of-elements, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a channeling caster.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Winter Orb Elementalist channels a floating orb that keeps firing while you move. It
+      needs no unique.
+    facts: [ mainSkill, ascendancyId ]
+  leveling:
+    text: >-
+      Level with Freezing Pulse, then switch to Winter Orb as soon as it is available.
+    facts: []
+  maps:
+    text: >-
+      Charge the orb for a moment, then move through the pack while it fires.
+    facts: []
+  bossing:
+    text: >-
+      Keep the orb charged, apply exposure, and move out of the slam instead of holding the
+      channel. The setup reserves Hatred and Herald of Ice. Release the channel and let the
+      orb fire while you move and recover mana; use the mana flask for longer bursts.
+    facts: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

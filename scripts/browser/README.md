@@ -20,13 +20,14 @@ PERF_ITERATIONS=10 node scripts/browser/performance.mjs
 
 The runner forces `DEPLOY_ENV=production` and removes
 `VITE_POE2_BETA_CANDIDATE`, runs the full production build, then launches Vite
-preview against `dist/` and measures `/filter.html` (PoE 1 builder) and
-`/poe2-builds.html` (the production PoE 2 guides route), and the published PoE 1
-guide `/build.html#build=absolution-guardian&step=endgame-pinnacle` in headless
-Chromium. The guide sample waits for its passive-tree SVG and reports elapsed
-render readiness from navigation start plus the rendered SVG circle/line element
-counts. It also reports the geometry chunk transfer when the emitted resource is
-identifiable by its `tree-geometry` name; otherwise that value is `null`.
+preview against `dist/` and measures `/filter.html` (PoE 1 builder),
+`/builds.html?game=poe2` (the production PoE 2 guides route), and the published
+PoE 1 guide `/build.html#build=absolution-guardian&step=endgame-pinnacle` in
+headless Chromium. The guide sample waits for its passive-tree SVG and reports
+elapsed render readiness from navigation start plus the rendered SVG
+circle/line element counts. It also reports the geometry chunk transfer when the
+emitted resource is identifiable by its `tree-geometry` name; otherwise that
+value is `null`.
 It reports each page's title, heading and visible main text alongside raw
 navigation samples, script transfer bytes, and per-file production JavaScript
 sizes (raw, gzip, Brotli). It also reports browser, OS, CPU and runtime
@@ -51,26 +52,25 @@ its shared site header outside that landmark.
 The measurements cover static route loading and initial passive-tree render
 only, not saved-state restoration, user interactions, exports,
 mobile/network throttling, real folder pickers or the PoE 2 candidate flow. The
-production `/poe2-builds.html` route is measured with candidate mode disabled;
-on the recorded baseline it displayed no published verified guides. This
-route-shell result does not represent a populated guide catalogue or imply that
-the local candidate flow is public.
+production `/builds.html?game=poe2` route is measured with candidate mode
+disabled; on the recorded baseline it displayed no published verified guides.
+This route-shell result does not represent a populated guide catalogue or imply
+that the local candidate flow is public.
 
 ## Tree interaction proof
 
 After building the production site and installing the pinned browser runtime,
-run `npm run tree:browser`. It opens the published PoE 1 Absolution guide and
-the explicitly enabled local PoE 2 draft in Chromium at 1365×900 and 375×812.
-It captures each game's actual SVG before and after **Fit**, then records
-node/edge counts and animation-frame intervals during twelve real wheel events
-and a 12-step drag (mouse on desktop, emulated touch at the mobile viewport).
-The runner checks that both renderers expose a zoom control and that neither
-route logs browser errors. Screenshots are written to `docs/review/tree-135/`.
+run `npm run tree:browser`. It opens the published PoE 1 Absolution guide in
+Chromium at 1365×900 and 375×812. It captures the actual SVG before and after
+**Fit**, then records node/edge counts and animation-frame intervals during
+twelve real wheel events and a 12-step drag (mouse on desktop, emulated touch at
+the mobile viewport). The runner checks that the renderer exposes a zoom control
+and that the route logs no browser errors. Screenshots are written to
+`docs/review/tree-135/`.
 
-The PoE 2 sample uses the local Spark draft only; it is not a verified or
-published guide. The probe is a repeatable local observation, not a performance
-budget or mobile-device simulation. Frame intervals include browser scheduling
-and machine load; results should be compared only under similar conditions.
+The probe is a repeatable local observation, not a performance budget or
+mobile-device simulation. Frame intervals include browser scheduling and machine
+load; results should be compared only under similar conditions.
 
 The directory is an OPFS directory handle, not a handle returned by the
 operating-system directory picker. This proves Chromium IndexedDB structured
@@ -111,8 +111,8 @@ the visible game selector navigates to the PoE 2 local-candidate hash, and the
 downloaded bytes exactly match the same local candidate compiler's validated
 output for that hash state and an empty My rules list. It also checks the
 compiler-provided filename. This is a local beta artifact consistency check; it
-does not certify the filter for game use. PoE 2 guides remain unpublished; no
-PoB/export artifact is tested.
+does not certify the filter for game use. The PoE 2 guide route currently shows a
+placeholder only; no PoB/export artifact is tested.
 
 The keyboard slice opens the local PoE 2 candidate route and uses only Tab and
 Enter to compile and download a candidate filter. It checks the exact
@@ -122,8 +122,7 @@ focus-visibility/contrast certification.
 
 The tree slice renders a deterministic allocation fixture in Chromium, checks
 the accessible tree name, node/edge/DOM counts and a pinned screenshot SHA-256.
-It supplements `scripts/poe2/tree/render-evidence.test.mjs`; it does not claim
-browser-tree timing as a general performance measurement.
+It does not claim browser-tree timing as a general performance measurement.
 
 Uncaught page errors and console errors fail each tested page: the persistence
 fixture, cross-game builder route/export, keyboard candidate route, and tree

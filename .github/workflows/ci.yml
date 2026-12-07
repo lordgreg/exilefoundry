@@ -26,9 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      builds: ${{ steps.filter.outputs.builds }}
-      poe2_builds: ${{ steps.filter.outputs.poe2_builds }}
-      skill: ${{ steps.filter.outputs.skill }}
       meta: ${{ steps.filter.outputs.meta }}
       assets: ${{ steps.filter.outputs.assets }}
       promotion: ${{ steps.filter.outputs.promotion }}
@@ -68,12 +65,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # Offline PoE 1 baseline and cross-game isolation gate. Runs on every PR,
-      # not path-filtered, because shared code can regress it.
-      - run: npm run test:compat:poe2
       # tsc -b in `npm run build` covers src and vite.config.ts only.
-      - name: Typecheck the compatibility gate
-        run: npx tsc -p scripts/compat/tsconfig.json
       - run: npm run build
       # The DEV artifact is what the owner accepts on dev.exilefoundry.app.
       # Validate it on promotion PRs without duplicating it on every develop PR.
@@ -90,33 +82,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: behaviour-audit
-          # The whole build, so tests.html loads its own scripts and styles.
+          # The whole build, so filter-audit.html loads its own scripts and styles.
           path: dist
           if-no-files-found: error
-
-  builds:
-    name: Validate builds
-    needs: changes
-    if: needs.changes.outputs.builds == 'true'
-    uses: ./.github/workflows/validate-builds.yml
-    permissions:
-      contents: read
-
-  poe2_builds:
-    name: Validate PoE 2 build artifacts
-    needs: changes
-    if: needs.changes.outputs.poe2_builds == 'true'
-    uses: ./.github/workflows/validate-poe2-builds.yml
-    permissions:
-      contents: read
-
-  skill:
-    name: Validate skill
-    needs: changes
-    if: needs.changes.outputs.skill == 'true'
-    uses: ./.github/workflows/validate-skill.yml
-    permissions:
-      contents: read
 
   assets:
     name: Validate synthetic asset workflow
@@ -131,7 +99,7 @@ jobs:
     # selected specialist job succeeded (or was deliberately skipped).
     name: Required validation
     if: always()
-    needs: [changes, validate, builds, poe2_builds, skill, assets]
+    needs: [changes, validate, assets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -139,13 +107,7 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           VALIDATE: ${{ needs.validate.result }}
-          BUILDS: ${{ needs.builds.result }}
-          POE2_BUILDS: ${{ needs.poe2_builds.result }}
-          SKILL: ${{ needs.skill.result }}
           ASSETS: ${{ needs.assets.result }}
-          BUILDS_SELECTED: ${{ needs.changes.outputs.builds }}
-          POE2_BUILDS_SELECTED: ${{ needs.changes.outputs.poe2_builds }}
-          SKILL_SELECTED: ${{ needs.changes.outputs.skill }}
           ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
         run: |
           set -euo pipefail
@@ -170,8 +132,5 @@ jobs:
           }
           check_always changes "$CHANGES"
           check_always validate "$VALIDATE"
-          check_selected builds "$BUILDS" "$BUILDS_SELECTED"
-          check_selected poe2_builds "$POE2_BUILDS" "$POE2_BUILDS_SELECTED"
-          check_selected skill "$SKILL" "$SKILL_SELECTED"
           check_selected assets "$ASSETS" "$ASSETS_SELECTED"
           exit "$failed"

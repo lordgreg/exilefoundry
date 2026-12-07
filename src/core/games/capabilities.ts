@@ -42,6 +42,13 @@ export type CapabilityId =
   | 'socket-group'
   | 'quality'
   | 'stack-size'
+  | 'rarity'
+  | 'area-level'
+  | 'item-level'
+  | 'gem-level'
+  | 'base-armour'
+  | 'base-evasion'
+  | 'base-energy-shield'
   | 'unknown-name-rejection';
 
 export const CAPABILITY_IDS: readonly CapabilityId[] = Object.freeze([
@@ -57,6 +64,13 @@ export const CAPABILITY_IDS: readonly CapabilityId[] = Object.freeze([
   'socket-group',
   'quality',
   'stack-size',
+  'rarity',
+  'area-level',
+  'item-level',
+  'gem-level',
+  'base-armour',
+  'base-evasion',
+  'base-energy-shield',
   'unknown-name-rejection',
 ]);
 
@@ -211,6 +225,41 @@ const POE2_CAPABILITIES: Readonly<Record<CapabilityId, Capability>> =
       'parser-accepted',
       'The stack-size probe loaded. No matching item was available.',
       'StackSize is assumed: load only, no positive match.',
+    ),
+    rarity: beta(
+      'documented',
+      'Rarity appears in the public FilterBlade PoE 2 campaign reference and official filter documentation.',
+      'Rarity is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'area-level': beta(
+      'documented',
+      'AreaLevel appears in the public FilterBlade PoE 2 campaign reference and official filter documentation.',
+      'AreaLevel is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'item-level': beta(
+      'documented',
+      'ItemLevel appears in the public FilterBlade PoE 2 campaign reference and official filter documentation.',
+      'ItemLevel is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'gem-level': beta(
+      'documented',
+      'GemLevel appears in the public FilterBlade PoE 2 campaign reference and official filter documentation.',
+      'GemLevel is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-armour': beta(
+      'documented',
+      'BaseArmour appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseArmour is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-evasion': beta(
+      'documented',
+      'BaseEvasion appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseEvasion is assumed: documented syntax, no recorded target-client match.',
+    ),
+    'base-energy-shield': beta(
+      'documented',
+      'BaseEnergyShield appears in the public FilterBlade PoE 2 campaign reference.',
+      'BaseEnergyShield is assumed: documented syntax, no recorded target-client match.',
     ),
     'unknown-name-rejection': recorded(
       'target-verified',

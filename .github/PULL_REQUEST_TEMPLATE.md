@@ -43,7 +43,7 @@ For non-visual changes, delete this section.
 - [ ] `npm run typecheck` / `npm run build`
 - [ ] Browser check at desktop and mobile viewports (UI changes)
 - [ ] `Required validation` green — run: <!-- link -->
-- [ ] Specialist checks if paths matched — `validate-builds.yml` / `validate-poe2-builds.yml` / `validate-skill.yml` / `validate-assets.yml`
+- [ ] Specialist checks if paths matched — `validate-assets.yml`
 - [ ] Generated data committed and unchanged (`src/generated`)
 
 ## Known noncritical follow-ups

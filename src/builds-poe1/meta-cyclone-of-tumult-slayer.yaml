@@ -1,0 +1,695 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: physical-melee
+id: meta-cyclone-of-tumult-slayer
+name: Cyclone of Tumult Slayer
+class: Duelist
+ascendancyId: slayer
+family: melee
+mainSkill: Cyclone of Tumult
+summary: "Cyclone of Tumult Slayer: a staff crit cyclone with Unwavering Stance,
+  Versatile Combatant and a block/armour shell. The trade version uses The
+  Stampede as its one core unique; Mageblood and Headhunter are optional min-max
+  items. Level with Splitting Steel and Static Strike, swap to Cyclone after the
+  first lab, and change to the transfigured gem once it is available."
+pros:
+  - weight: 3
+    text: Fast staff clear
+  - weight: 3
+    text: Strong crit scaling
+  - weight: 2
+    text: Block and armour shell
+  - weight: 2
+    text: One core unique
+  - weight: 1
+    text: League-start friendly
+cons:
+  - weight: 3
+    text: Staff and crit are expensive
+  - weight: 3
+    text: Melee uptime
+  - weight: 2
+    text: Block needs gear
+  - weight: 2
+    text: Mageblood is optional
+  - weight: 1
+    text: Reflect and no-leech maps
+ratings:
+  tankiness: 7
+  singleTarget: 8
+  clear: 8
+  cost: 4
+  leveling: 6
+guide:
+  summary:
+    text: >-
+      The staff crit cyclone layers Unwavering Stance, Versatile Combatant and a block/armour
+      shell; The Stampede is the core unique, while Mageblood and Headhunter are optional.
+    facts: [ mainSkill, ascendancyId, uniques.core ]
+  leveling:
+    text: >-
+      Level with Ground Slam, then Cyclone after the first lab.
+    facts: []
+  maps:
+    text: >-
+      Keep the staff current and the block/armour flasks up.
+    facts: []
+  bossing:
+    text: >-
+      Use the bossing link and keep the staff crit window up. Frostblink is capped below its
+      maximum level to stay inside the same budget. Lifetap pays the channel cost with life.
+      Keep striking enemies so leech covers the cost, and release the channel when there is
+      nothing to hit. The mana pool is left for utility skills.
+    facts: []
+gearProfile: cyclone-staff
+filter:
+  slots:
+    weapon:
+      itemClasses:
+        - Staff
+        - Warstaff
+      bases:
+        - Primitive Staff
+        - Long Staff
+        - Ezomyte Staff
+    boots:
+      itemClasses:
+        - Boots
+      bases:
+        - Steel Greaves
+        - Antique Greaves
+        - Titan Greaves
+        - Brimstone Treads
+        - Leviathan Greaves
+        - Assassin's Boots
+tree:
+  targets:
+    - increased physical damage
+    - increased attack speed
+    - increased maximum life
+    - increased armour
+    - chance to block
+    - increased critical strike chance
+    - increased critical strike multiplier
+    - increased area of effect
+  keystones:
+    - Unwavering Stance
+    - Versatile Combatant
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Ground Slam
+        measure: true
+        gems:
+          - slot: Weapon 1
+            gems:
+              - Ground Slam
+              - Chance to Bleed
+              - Maim
+          - slot: Gloves
+            gems:
+              - Frostblink
+              - Decoy Totem
+          - slot: Boots
+            gems:
+              - Leap Slam
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+          - slot: mana
+            name: Medium Mana Flask
+          - slot: utility
+            name: Quicksilver Flask
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Ground Slam; life and a 3-link come first.
+          - Upgrade the staff whenever a higher physical-DPS base drops.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Added physical damage
+              - Attack speed
+            note: A fast staff is the whole build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
+      - id: leveling-12-28
+        level: 28
+        main: Ground Slam
+        trigger:
+          from: 12
+        measure: true
+        gems:
+          - slot: Weapon 1
+            gems:
+              - Ground Slam
+              - Chance to Bleed
+              - Maim
+              - Ruthless
+          - slot: Gloves
+            gems:
+              - Intimidating Cry
+              - Frostblink
+              - Leap Slam
+              - Faster Attacks
+          - slot: Helmet
+            gems:
+              - Herald of Ash
+              - Blood and Sand
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+          - slot: mana
+            name: Giant Mana Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Quicksilver Flask
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Switch to Cyclone after the first lab; Ground Slam carries the first
+            acts.
+          - Keep Blood and Sand and Flesh and Stone up while the links fill out.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The staff is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the campaign.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Cyclone
+        trigger:
+          from: 28
+        points: 42
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Pulverise
+              - Shockwave
+          - slot: Weapon 1
+            gems:
+              - Autoexertion
+              - General's Cry
+              - Sunder
+              - Melee Physical Damage
+          - slot: Boots
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - Frostblink
+              - Leap Slam
+              - Faster Attacks
+          - slot: Helmet
+            gems:
+              - Blood and Sand
+              - Purity of Elements
+              - Blood Rage
+        flasks:
+          - slot: life
+            name: Colossal Life Flask
+          - slot: mana
+            name: Colossal Mana Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Quicksilver Flask
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Switch to Cyclone after the first lab; Ground Slam carries the first
+            acts.
+          - Keep Blood and Sand and Flesh and Stone up while the links fill out.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The staff is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the campaign.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Cyclone
+        trigger:
+          from: 38
+          link: 5
+        measure: true
+        gems:
+          - slot: Weapon 1
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Pulverise
+              - Shockwave
+              - Brutality
+          - slot: Body Armour
+            gems:
+              - Autoexertion
+              - General's Cry
+              - Sunder
+              - Melee Physical Damage
+              - Pulverise
+          - slot: Boots
+            gems:
+              - Mark On Hit
+              - Assassin's Mark
+              - Lifetap
+          - slot: Gloves
+            gems:
+              - name: Frostblink
+                maxLevel: 13
+                note: "Intelligence 109: level 14 asks for 117."
+              - name: Blood Rage
+                maxLevel: 17
+                note: "Dexterity 143: level 18 asks for 146."
+              - Molten Shell
+              - Automation
+          - slot: Helmet
+            gems:
+              - Blood and Sand
+              - Purity of Elements
+              - name: Precision
+                maxLevel: 1
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: mana
+            name: Hallowed Mana Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link Cyclone and reach 2,000 life; cap elemental resistances.
+          - Add Brutality, Blood Rage and Molten Shell/Automation.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The staff is still the main damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life before damage.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Cyclone
+        trigger:
+          from: 68
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Pulverise
+              - Brutality
+              - name: Increased Critical Strikes
+                maxLevel: 19
+                note: "Intelligence 109: level 20 asks for 111."
+          - slot: Weapon 1
+            gems:
+              - Autoexertion
+              - General's Cry
+              - Sunder
+              - Melee Physical Damage
+          - slot: Boots
+            gems:
+              - Mark On Hit
+              - Assassin's Mark
+              - Lifetap
+          - slot: Gloves
+            gems:
+              - name: Frostblink
+                maxLevel: 13
+                note: "Intelligence 109: level 14 asks for 117."
+              - name: Blood Rage
+                maxLevel: 19
+                note: "Dexterity 153: level 20 asks for 155."
+              - Molten Shell
+              - Automation
+          - slot: Helmet
+            gems:
+              - Blood and Sand
+              - Purity of Elements
+              - name: Precision
+                maxLevel: 1
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Diamond Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Reach 3,000 life, cap resistances and start the crit swap.
+          - The Stampede is the first trade unique and carries the movement
+            speed.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Attack speed
+              - Critical strike multiplier
+            note: Crit multi is the first trade affix.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Boots
+            mods:
+              - The Stampede
+              - Movement speed
+              - Life
+            note: The Stampede is the core unique.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed until the crit staff.
+      - id: maps-red
+        level: 90
+        main: Cyclone of Tumult
+        trigger:
+          from: 80
+          skill: Cyclone of Tumult
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Cyclone of Tumult
+                variant: CycloneAltX
+              - Lifetap
+              - Void Shockwave
+              - Pulverise
+              - Melee Physical Damage
+              - Brutality
+          - slot: Weapon 1
+            gems:
+              - Purity of Elements
+              - Herald of Purity
+              - Blood and Sand
+          - slot: Boots
+            gems:
+              - Assassin's Mark
+              - Mark On Hit
+              - Lifetap
+              - name: Frostblink
+                maxLevel: 15
+                note: "Intelligence 124: level 16 asks for 130."
+          - slot: Helmet
+            gems:
+              - Blood Rage
+          - slot: Gloves
+            gems:
+              - Automation
+              - Molten Shell
+              - More Duration
+              - Cooldown Recovery
+          - slot: Ring 2
+            gems:
+              - Vulnerability
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Diamond Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Swap to Cyclone of Tumult and keep Unwavering Stance plus block.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Critical strike multiplier
+            note: The staff is the damage.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life first.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Cyclone of Tumult
+        trigger:
+          from: 90
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Cyclone of Tumult
+                variant: CycloneAltX
+              - Lifetap
+              - Void Shockwave
+              - Pulverise
+              - Melee Physical Damage
+              - Brutality
+          - slot: Weapon 1
+            gems:
+              - Purity of Elements
+              - Herald of Purity
+              - Blood and Sand
+          - slot: Boots
+            gems:
+              - Assassin's Mark
+              - Mark On Hit
+              - Lifetap
+              - name: Frostblink
+                maxLevel: 15
+                note: "Intelligence 124: level 16 asks for 130."
+          - slot: Helmet
+            gems:
+              - Blood Rage
+          - slot: Gloves
+            gems:
+              - Automation
+              - Molten Shell
+              - More Duration
+              - Cooldown Recovery
+          - slot: Ring 2
+            gems:
+              - Vulnerability
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quicksilver Flask
+          - slot: utility
+            name: Diamond Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 gems and the bossing link; Mageblood/Headhunter are
+            optional.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+              - Critical strike multiplier
+            note: The rare staff beats the bridge unique.
+          - slot: Amulet
+            mods:
+              - Critical strike multiplier
+              - Life
+              - Chaos resistance
+            note: The amulet fixes chaos resistance.
+          - slot: Jewels
+            mods:
+              - Life
+              - Physical damage
+              - Attack speed
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+ascendancyOrder:
+  - node: headsman
+    lab: 1
+  - node: bane-of-legends
+    lab: 2
+  - node: brutal-fervour
+    lab: 3
+  - node: impact
+    lab: 4
+bandit: kill-all
+pantheon:
+  major: arakaali
+  minor: shakari
+  note: Arakaali and Shakari reduce the chaos and damage-over-time hits that catch
+    a melee character.
+uniques:
+  core:
+    - displayName: The Stampede
+      slot: boots
+      baseType: Assassin's Boots
+      ssfSource: Trade boots; the movement speed is the defensive layer.
+  optional:
+    - displayName: The Yielding Mortality
+      slot: weapon
+      baseType: Imperial Staff
+    - displayName: Carnage Heart
+      slot: amulet
+      baseType: Onyx Amulet
+    - displayName: Rumi's Concoction
+      slot: flask
+      baseType: Granite Flask
+    - displayName: Mageblood
+      slot: belt
+      baseType: Heavy Belt
+    - displayName: Headhunter
+      slot: belt
+      baseType: Leather Belt
+changelog:
+  - season: covens
+    date: 2026-11-29
+    notes:
+      - "First META guide: staff Cyclone of Tumult Slayer."
+meta: true
+budgetOverrides:
+  maps-red: trade
+  pinnacle: trade
+game: poe1

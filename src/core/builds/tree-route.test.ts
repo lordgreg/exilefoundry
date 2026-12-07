@@ -211,9 +211,9 @@ describe('treeAllocationDelta', () => {
  * exactly one direction, and the numbering has no holes.
  */
 describe('committed routes', () => {
-  const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/builds');
+  const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/poe1/builds');
   const geometry = JSON.parse(readFileSync(
-    resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/tree-geometry.json'),
+    resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/poe1/tree-geometry.json'),
     'utf8',
   )) as { edges: [number, number][] };
   const adjacent = new Map<number, number[]>();
@@ -236,7 +236,7 @@ describe('committed routes', () => {
     return seen.size === ids.size;
   };
   const builds = readdirSync(dir)
-    .filter((name) => name.endsWith('.json') && name !== 'calibration.json')
+    .filter((name) => name.endsWith('.json'))
     .map((name) => JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Build)
     .filter((build) => build.tree?.route && build.measurements);
 

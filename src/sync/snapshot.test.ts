@@ -111,9 +111,9 @@ describe('hashText', () => {
 
 describe('stable keys', () => {
   it('ignores key order', () => {
-    expect(selectionKey({ mode: 'meta', skillId: 'a', leagueId: 'b' })).toBe(
-      selectionKey({ leagueId: 'b', skillId: 'a', mode: 'meta' }),
-    );
+    expect(
+      selectionKey({ mode: 'build', buildId: 'b', ascendancyId: 'a' }),
+    ).toBe(selectionKey({ ascendancyId: 'a', buildId: 'b', mode: 'build' }));
   });
 
   it('ignores rule key order but not list order', () => {

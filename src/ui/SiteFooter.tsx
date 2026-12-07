@@ -1,15 +1,17 @@
 import { REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
+import { BUILD_VERSION } from '../compiled-data/builds.ts';
+import { APP_VERSION } from '../version.ts';
 
 /**
  * Footer links use root-relative paths because the site is served from its own
  * origin (SITE_ORIGIN), the same way the header links to `/docs/`.
  */
 const LINKS = [
-  { href: '/', label: 'Builds' },
+  { href: '/', label: 'Home' },
   { href: '/filter.html', label: 'Filter' },
   { href: '/docs/', label: 'Docs' },
   { href: '/changelog.html', label: 'Changelog' },
-  { href: '/docs/ratings.html', label: 'Ratings' },
+  { href: '/docs/validation.html', label: 'Validation' },
 ] as const;
 
 const LINK_CLASS =
@@ -75,6 +77,9 @@ export default function SiteFooter() {
             >
               MIT licence
             </a>
+          </p>
+          <p className="pt-1 text-zinc-600">
+            builds {BUILD_VERSION} · app {APP_VERSION}
           </p>
         </div>
       </div>

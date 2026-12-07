@@ -83,7 +83,7 @@ describe('BuildIntroduction', () => {
     expect(html).toContain('Jump to progression guide');
     expect(html).toContain('focus-visible:ring-2');
     expect(html).toContain('How ratings work');
-    expect(html).toContain('docs/RATINGS.md');
+    expect(html).toContain('/docs/validation.html');
     expect(html.indexOf('Keep the rare shield until fire sustain is ready.')).toBeLessThan(
       html.indexOf('<details id="play-notes"'),
     );

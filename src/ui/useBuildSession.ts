@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule } from '../core/filter/types.ts';
-import { coerceSelection } from '../meta/index.ts';
+import { coerceSelection } from '../compiled-data/index.ts';
 import { buildHash } from './buildSnapshot.ts';
 import {
   loadGoodState,
@@ -14,7 +14,9 @@ import {
 import {
   asSelected,
   DEFAULT_STATE,
+  isRetiredPresetHash,
   parseWizardHash,
+  RETIRED_PRESET_NOTICE,
   ruleKey,
   wizardHash,
   type WizardState,
@@ -34,6 +36,7 @@ export interface BuildSession {
   setRules: (rules: Rule[]) => void;
   /** Adopt a build as both the live state and the new good state. */
   load: (state: WizardState, rules: Rule[], notices?: string[]) => void;
+  cancelImport: () => void;
   /** Mark the current live build as the good state (e.g. after a download). */
   commit: (state: WizardState, rules: Rule[]) => void;
   /** Discard edits and go back to the good state. */
@@ -48,6 +51,7 @@ interface Resolved {
   customRules: Rule[];
   good: GoodState;
   notices: string[];
+  preserveStoredGood?: boolean;
 }
 
 function readLiveHash(): string | null {
@@ -76,6 +80,17 @@ function resolveInitial(): Resolved {
       customRules: [],
       good: { state: parsed, customRules: [] },
       notices: [],
+      preserveStoredGood: true,
+    };
+  }
+
+  if (isRetiredPresetHash(hash)) {
+    return {
+      state: DEFAULT_STATE,
+      customRules: [],
+      good: { state: DEFAULT_STATE, customRules: [] },
+      notices: [RETIRED_PRESET_NOTICE],
+      preserveStoredGood: true,
     };
   }
 
@@ -99,6 +114,7 @@ function resolveInitial(): Resolved {
       customRules: stored.customRules,
       good: stored,
       notices: stored.notices,
+      preserveStoredGood: stored.retired,
     };
   }
 
@@ -124,9 +140,9 @@ export function useBuildSession(initialSharePending = false): BuildSession {
 
   // The good state is the durable copy; drafts never overwrite it.
   useEffect(() => {
-    if (sharePending) return;
+    if (sharePending || (initial.preserveStoredGood && good === initial.good)) return;
     if (!saveGoodState(good)) setStorageFailed(true);
-  }, [good, sharePending]);
+  }, [good, initial, sharePending]);
 
   // Switching build loads that build's My rules. Loads and resets save their
   // rules under the key first, so reading them back here is a no-op.
@@ -174,6 +190,10 @@ export function useBuildSession(initialSharePending = false): BuildSession {
       if (!event.persisted) return;
       const stored = loadGoodState();
       if (!stored) return;
+      if (stored.retired) {
+        setNotices(stored.notices);
+        return;
+      }
       setState(stored.state);
       setCustomRules(stored.customRules);
       setGood(stored);
@@ -233,6 +253,7 @@ export function useBuildSession(initialSharePending = false): BuildSession {
   }, []);
 
   const clearNotices = useCallback(() => setNotices([]), []);
+  const cancelImport = useCallback(() => setSharePending(false), []);
 
   const dirty = useMemo(
     () => buildHash(state, customRules) !== buildHash(good.state, good.customRules),
@@ -249,6 +270,7 @@ export function useBuildSession(initialSharePending = false): BuildSession {
     update,
     setRules,
     load,
+    cancelImport,
     commit,
     reset,
     startNew,

@@ -1,0 +1,748 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: physical-melee
+id: crushing-fist-gladiator
+name: Crushing Fist Gladiator
+class: Duelist
+ascendancyId: gladiator
+family: melee
+mainSkill: Crushing Fist
+summary: >-
+  A block tank that hits back. Retaliation skills in 3.30 cannot be used until
+  you block a hit, so the build is built around blocking: Determined Survivor
+  turns any equipped shield into a flat 50% block chance, More Than Skill makes
+  the roll lucky, and Crushing Fist - a slam with 2193% damage effectiveness at
+  gem level 20 - is the payoff. The axe and shield are rares, so nothing here
+  waits on a unique; the defence is armour, 75% block and life.
+
+dad: true
+# The Dad chip is the low-APM label, not a lower bar. Crushing Fist is a
+# cooldown skill, so the damage floors are the standard ones only if the build
+# clears them; the profile is measured, not assumed.
+
+pros:
+  - { weight: 3, text: "75% block with a rare shield" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 2, text: "Damage only needs one button" }
+  - { weight: 2, text: "Armour and life stack with the block" }
+  - { weight: 1, text: "Cheap to start: the main skill is an act 1 reward" }
+
+cons:
+  - { weight: 3, text: "Retaliation needs a block first" }
+  - { weight: 2, text: "Cooldown-gated single target" }
+  - { weight: 2, text: "Melee range" }
+  - { weight: 2, text: "Slower clear than a hit build" }
+  - { weight: 1, text: "One-handed axe caps the damage" }
+
+ratings:
+  # Editorial estimates; only tankiness and cost feed the catalogue medal.
+  tankiness: 8
+  singleTarget: 8
+  clear: 6
+  cost: 8
+  leveling: 6
+
+guide:
+  summary:
+    text: >-
+      Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. A rare axe,
+      a rare tower shield and the Gladiator block nodes carry it; no unique is required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-29T22:46:46.430Z" }
+  leveling:
+    text: >-
+      Level with Cleave, because retaliation skills cannot be used until you block and the
+      shield block only exists after the normal lab. Take Determined Survivor first, then swap
+      to Crushing Fist when Brutality unlocks and the fifth link is there.
+    facts: []
+  maps:
+    text: >-
+      Determination and War Banner are the auras; Cast when Damage Taken carries Molten Shell
+      only. Block is the defensive layer, so hold position in packs rather than kiting: every
+      blocked hit is a Crushing Fist.
+    facts: []
+  bossing:
+    text: >-
+      War of Attrition ramps while the boss is in your presence, so the fight gets easier the
+      longer it lasts. Keep Enduring Cry up and do not chase: the retaliation window is two
+      seconds after a block, and Measured Retaliation adds another two.
+    facts: []
+gearProfile: melee-block
+
+# The family default already allows a shield for a Duelist; the axe is scoped so
+# the filter shows one-handed axe bases rather than every weapon.
+filter:
+  slots:
+    weapon:
+      itemClasses: [ "One Hand Axe" ]
+
+tree:
+  # No Resolute Technique: Crushing Fist has "Can't Be Evaded", so accuracy is
+  # not a stat this build spends on. Block first - it is both the defence and
+  # the trigger - then retaliation, then life, armour and physical damage.
+  targets:
+    - chance to block
+    - retaliation
+    - increased maximum life
+    - increased armour
+    - increased physical damage
+    - attack speed
+
+# Each step is read and measured at its `level`. The 28-38 step is where the
+# normal lab's Determined Survivor turns the shield into fifty percent block,
+# and where retaliation takes over, because Fist of War unlocks at 38 and makes
+# the four-link beat Double Strike.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Cleave
+        watch: >-
+          Cleave is the Duelist's first reward; buy Double Strike from Nessa and
+          use it on anything that does not die to one Cleave. Take Crushing Fist
+          as the act 1 reward anyway - the swap is at 38, and the gem levels in
+          the stash until then. Added Fire joins at 8 and Faster Attacks at the
+          same quest. Keep a mana flask; nothing leeches yet.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cleave
+              - Added Fire Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - War Banner
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - {
+              slot: life,
+              name: "Medium Life Flask",
+              note: "Small until level 3, then medium."
+            }
+          - {
+              slot: mana,
+              name: "Small Mana Flask",
+              note: "Cleave is mana-hungry before leech."
+            }
+          - { slot: utility, name: "Quicksilver Flask", note: "Act 2 quest reward." }
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - "Level with Cleave: retaliation skills do nothing until you block,
+            so the swap waits for Determined Survivor."
+          - Take Crushing Fist as the act 1 reward and let it level in the
+            stash; it is the 33 swap, not the leveling skill.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: Any one-handed axe is fine; do not buy a rare yet.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+            note: A tower shield is armour and life now and 50% block after the lab.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed only if the axe has a free suffix.
+
+      - id: leveling-12-28
+        level: 28
+        main: Double Strike
+        trigger: { from: 12 }
+        watch: >-
+          The four-link carries acts 2 to 4: Melee Physical Damage joins at 18.
+          Take a tower shield as soon as one drops - it is armour and life now,
+          and it becomes fifty percent block at the normal lab. Do not buy a
+          rare axe yet; the weapon is the last thing to fix, not the first.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Double Strike
+              - Added Fire Damage
+              - Faster Attacks
+              - Melee Physical Damage
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - War Banner
+              - Blood and Sand
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Giant Life Flask", note: "Drops from level 24." }
+          - { slot: mana, name: "Greater Mana Flask", note: "Nothing leeches yet." }
+          - {
+              slot: utility,
+              name: "Granite Flask",
+              note: "Armour is the defensive layer."
+            }
+          - {
+              slot: utility,
+              name: "Basalt Flask",
+              note: "Physical damage reduction, from level 27."
+            }
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Four-link Cleave and keep the shield current; the normal lab is the
+            step that changes the build.
+          - Fix elemental resistances on rings before spending on damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the last thing to fix, not the first.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+              - Elemental resistances
+            note: The shield is the build; a better base is worth more than an axe.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resists before damage.
+        crafting:
+          - slot: Shield
+            mods:
+              - Life
+            note: Bench life on a free prefix.
+
+      - id: leveling-28-38
+        level: 38
+        main: Double Strike
+        trigger: { from: 28 }
+        # The normal lab lands around 33, so a level-38 character has one lab
+        # and two ascendancy points. A level-38 character has 37 points from
+        # levels alone, so the step authors the reviewed 42-point budget.
+        points: 42
+        labs: 1
+        watch: >-
+          The normal lab is what turns this into a tank: Determined Survivor
+          gives fifty percent block from any equipped shield, so every blocked
+          hit opens the retaliation window. Stay on Double Strike through this
+          step anyway: a four-link Crushing Fist measures below it at this
+          level, so the swap waits for Brutality and the fifth link. Pulverise
+          is already bought and levelling. Molten Shell is self-cast until Cast
+          when Damage Taken exists.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Double Strike
+              - Melee Physical Damage
+              - Added Fire Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - War Banner
+          - slot: Boots
+            gems:
+              - Molten Shell
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Giant Life Flask", note: "Divine drops at 60." }
+          - { slot: utility, name: "Granite Flask", note: "Armour is the mitigation." }
+          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Chaos resistance from level 18."
+            }
+        band: until-28
+        budget: early
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Four-link Cleave and keep the shield current; the normal lab is the
+            step that changes the build.
+          - Fix elemental resistances on rings before spending on damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the last thing to fix, not the first.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+              - Elemental resistances
+            note: The shield is the build; a better base is worth more than an axe.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resists before damage.
+        crafting:
+          - slot: Shield
+            mods:
+              - Life
+            note: Bench life on a free prefix.
+
+      - id: leveling-38-68
+        level: 68
+        main: Crushing Fist
+        trigger: { from: 38, skill: Crushing Fist }
+        watch: >-
+          Crushing Fist takes over when Brutality unlocks and the fifth link is
+          available: nothing in the link converts physical damage, so the slam
+          is pure physical. Retaliation is only usable after a block, so the
+          weapon swap and the block chance come first. War Banner replaces Blood
+          and Sand; Cast when Damage Taken carries Molten Shell, which is armour
+          as well as a shield. Take the labs as they unlock: Determined
+          Survivor, More Than Skill, then Measured Retaliation.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Crushing Fist
+              - Melee Physical Damage
+              - Pulverise
+              - Fist of War
+              - Brutality
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - War Banner
+          - slot: Gloves
+            gems:
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Molten Shell,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Divine Life Flask", note: "Instant prefix." }
+          - {
+              slot: utility,
+              name: "Granite Flask",
+              note: "Iron Skin suffix once it is available."
+            }
+          - {
+              slot: utility,
+              name: "Basalt Flask",
+              note: "The other half of the physical defence."
+            }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Chaos resistance until it is capped."
+            }
+          - {
+              slot: utility,
+              name: "Silver Flask",
+              note: "Onslaught covers the walk between packs."
+            }
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Take Determined Survivor at the normal lab; the swap to Crushing
+            Fist waits for Brutality and the fifth link.
+          - "Five links from 38: Fist of War and Brutality both unlock there."
+          - Cast when Damage Taken carries Molten Shell only; the mana pool
+            cannot pay a curse as well.
+          - Take More Than Skill at the cruel lab and Measured Retaliation at
+            the merciless lab.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Armour
+              - Elemental resistances
+            note: The fifth link is Fist of War; the six-link is the maps-red step.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+              - Elemental resistances
+            note: Armour on the shield is damage reduction and nothing else here.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Crushing Fist
+        trigger: { from: 68, budget: ssf-start }
+        watch: >-
+          The five-link clears white maps, so the first currency goes to the
+          shield and the resistances, not the chest. Block is capped by the tree
+          and Determined Survivor by now; More Than Skill makes the roll lucky,
+          which is what turns a pack into a retaliation window.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Crushing Fist
+              - Melee Physical Damage
+              - Pulverise
+              - Fist of War
+              - Brutality
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - War Banner
+          - slot: Gloves
+            gems:
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Molten Shell,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Divine Life Flask", note: "Instant prefix." }
+          - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
+          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
+          - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
+          - { slot: utility, name: "Silver Flask", note: "Onslaught." }
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A five-link clears white maps; start the six-link and keep the
+            shield current.
+          - Reach 3,000 life, cap resistances and fit Determination with Herald
+            of Purity.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: One-handed axe damage is the ceiling; upgrade it before jewellery.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+              - Elemental resistances
+            note: Determined Survivor ignores the shield's own block value, so buy armour
+              and life.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
+
+      - id: maps-red
+        level: 90
+        main: Crushing Fist
+        trigger: { from: 80, link: 6 }
+        watch: >-
+          The sixth link is Expert Retaliation: 78% more cooldown recovery and a
+          longer use window, which is what makes the slam available often enough
+          to matter. Twenty percent quality and capped resistances are the rest
+          of the red-map gate. Swap Expert Retaliation for Concentrated Effect
+          on a boss you can block reliably and the average hit goes up.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Crushing Fist
+              - Melee Physical Damage
+              - Pulverise
+              - Fist of War
+              - Brutality
+              - Expert Retaliation
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - War Banner
+          - slot: Gloves
+            gems:
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Molten Shell,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
+          - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
+          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Caps chaos resistance for pinnacle bosses."
+            }
+          - { slot: utility, name: "Silver Flask", note: "Onslaught." }
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 12,000 effective life.
+          - "Expert Retaliation is the sixth link: cooldown recovery and a
+            longer window."
+          - Hold position in packs. Blocking is the trigger, so kiting turns the
+            build off.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Upgrade the weapon before the jewellery.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Armour
+              - Elemental resistances
+            note: The six-link is the red-map gate; armour is the other half of max hit.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+              - Spell block
+              - Elemental resistances
+            note: Spell block is the only shield roll that still matters to a Determined
+              Survivor.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
+
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Crushing Fist
+        trigger: { from: 90, budget: trade }
+        watch: >-
+          War of Attrition is the last lab and the boss answer: 1% more damage
+          per second the rare or unique has been in your presence, to 100%. Cap
+          chaos resistance, keep Enduring Cry up, and stand still - the build
+          damages nothing while it kites.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Crushing Fist
+              - Melee Physical Damage
+              - Pulverise
+              - Fist of War
+              - Brutality
+              - Expert Retaliation
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - War Banner
+          - slot: Gloves
+            gems:
+              - {
+                  name: Cast when Damage Taken,
+                  maxLevel: 5,
+                  note: "Level 1-5 only: higher levels need bigger hits before it triggers."
+                }
+              - {
+                  name: Molten Shell,
+                  maxLevel: 7,
+                  note: "Level 7 is the highest a level-5 CWDT can support."
+                }
+          - slot: Boots
+            gems:
+              - Shield Charge
+        flasks:
+          - { slot: life, name: "Divine Life Flask", note: "Keep the instant prefix." }
+          - { slot: utility, name: "Granite Flask", note: "Iron Skin." }
+          - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
+          - {
+              slot: utility,
+              name: "Amethyst Flask",
+              note: "Chaos resistance at the cap."
+            }
+          - { slot: utility, name: "Silver Flask", note: "Onslaught." }
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - "War of Attrition is the last lab: the longer the boss stays in your
+            presence, the harder the slam hits."
+          - Keep Enduring Cry up and stand still; the retaliation window is two
+            seconds, four with Measured Retaliation.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The endgame axe is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Physical damage
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Physical damage
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  # Determined Survivor is the build: it is what makes the retaliation skill
+  # usable before the tree has any block. More Than Skill makes the roll lucky,
+  # Measured Retaliation doubles the window, and War of Attrition is the boss
+  # ramp.
+  - node: determined-survivor
+    lab: 1
+  - node: more-than-skill
+    lab: 2
+  - node: measured-retaliation
+    lab: 3
+  - node: war-of-attrition
+    lab: 4
+
+bandit: kill-all
+
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Both reduce physical damage taken, which is what a block tank still eats
+    when the roll fails.
+
+uniques:
+  core: []
+  optional:
+    - displayName: Bitter Instinct
+      slot: offhand
+      baseType: Spiny Round Shield
+      ssfSource: Drops from the Uber Incarnation of Neglect in Moment of Loneliness
+changelog:
+  - season: covens
+    date: "2026-11-29"
+    notes:
+      - "First guide for the Covens league: a Gladiator block tank built around
+        the 3.30 retaliation skills."
+      - "Crushing Fist is the measured main skill from the fifth link; Cleave
+        and Double Strike carry acts 1-4 because retaliation needs a block
+        first."
+      - "Determined Survivor, More Than Skill, Measured Retaliation and War of
+        Attrition are the four labs."
+game: poe1

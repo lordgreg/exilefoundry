@@ -1,0 +1,36 @@
+name: Import official assets
+
+# Clones the pinned GGG tree exports and imports them into the gitignored
+# `.cache/official-assets` cache. Deployment downloads the artifact and bundles
+# it; nothing is committed and no asset bytes enter the repository.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Clone and import the pinned exports
+        run: npm run assets:official:sync
+      - name: Verify every manifest was installed
+        run: |
+          for source in poe1-passive poe1-atlas poe2-passive; do
+            test -f ".cache/official-assets/sources/$source/manifest.json"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: official-assets
+          path: .cache/official-assets
+          retention-days: 1
+          if-no-files-found: error

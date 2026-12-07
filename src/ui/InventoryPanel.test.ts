@@ -63,7 +63,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     }, 'Doryani’s Catalyst');
 
-    expect(html).toContain('Suggested unique — not measured');
+    expect(html).toContain('Suggested unique');
     expect(html).toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
@@ -99,7 +99,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     });
 
-    expect(html).toContain('Suggested unique — not measured');
+    expect(html).toContain('Suggested unique');
     expect(html).not.toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');

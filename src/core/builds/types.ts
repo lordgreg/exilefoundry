@@ -1,15 +1,10 @@
 import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
-import type {
-  BuildMedal,
-  BuildRatingEvidence,
-  BuildRatingSummary,
-  BuildRatings,
-} from './ratings.ts';
+import type { BuildMedal, BuildRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
 import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
-import type { FamilyId } from '../../meta/types.ts';
+import type { FamilyId } from '../../compiled-data/types.ts';
 
 /** What a build seed compiles to on the site. */
 export type BuildStatus = 'draft' | 'verified' | 'stale';
@@ -18,15 +13,6 @@ export type BuildStatus = 'draft' | 'verified' | 'stale';
  * The list entry `builds.html` and the builder read. Everything here is small:
  * the detailed build lives in its own JSON file (see `Build`).
  */
-/** One measured build step, small enough to ship in the catalogue index. */
-export interface BuildStepSummary {
-  id: string;
-  level: number;
-  dps: number;
-  /** Progression band the step belongs to, when applicable. */
-  band?: string;
-}
-
 /** A short catalogue badge, e.g. SSF, Minion, HC-ready. */
 export interface BuildChip {
   label: string;
@@ -115,14 +101,10 @@ export interface BuildIndexEntry {
   status: BuildStatus;
   /** Hash of the seed it was compiled from; changes when the seed changes. */
   seedHash: string;
-  /** Measured damage per step, so `builds.html` needs only the index. */
-  measuredSteps?: BuildStepSummary[];
-  /** Differentiators for the catalogue: SSF, playstyle, measured defence. */
+  /** Differentiators for the catalogue: SSF, playstyle, defence. */
   chips?: BuildChip[];
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
-  /** Compact per-axis status, so the catalogue never shows a legacy 10 as verified. */
-  ratingSummary?: BuildRatingSummary;
   medal?: BuildMedal;
   /** Digest of the editorial content (ratings, guide, season); moves without the mechanics hash. */
   editorialHash?: string;
@@ -151,7 +133,7 @@ export interface BuildIndexEntry {
 
 /**
  * A mid-bracket gem change, e.g. Sunder from 12 until Boneshatter at 28. It is
- * editorial advice, not a measured checkpoint, so it stays out of `seedHash`.
+ * editorial advice, not a snapshot checkpoint, so it stays out of `seedHash`.
  */
 export interface LevelingSwap {
   /** The gem to use from `fromLevel`. */
@@ -241,30 +223,10 @@ export interface BuildTradeoff {
   weight: 1 | 2 | 3;
 }
 
-/** What the PoB oracle measured at one checkpoint. */
-export interface CheckpointMetrics {
-  dps: number;
-  dpsSource: 'player' | 'minion';
-  life: number;
-  energyShield: number;
-  ehp: number;
-  physicalMaxHit: number;
-  fireResist: number;
-  coldResist: number;
-  lightningResist: number;
-  chaosResist: number;
-  /** Mana left after reservations; 0 means the character cannot pay a mana cost. */
-  manaUnreserved?: number;
-  manaCost?: number;
-  nodes: number;
-  ascendancy: number;
-}
-
 /**
- * A hand-curated build seed, compiled to JSON. The pipeline proves it against
- * Path of Building and either publishes it or rejects it; it never invents one.
+ * A hand-curated build seed, compiled to JSON. The compiler never invents a
+ * guide; it resolves the authored steps, snapshots and prose.
  */
-/** What the PoB oracle measured at one checkpoint, as published. */
 export interface GearImplicit {
   /** Which Eldritch currency applies the implicit. */
   currency: 'ember' | 'ichor';
@@ -297,9 +259,8 @@ export interface GemGroup {
 }
 
 /**
- * What bounded repair changed at one checkpoint (PLAN-BUILDS.md §7.5, R12).
- * `seedTree` is the tree before repair. It stays in the data as provenance;
- * the page draws the complete tree attached to this measurement.
+ * The authored snapshot a checkpoint displays: its tree, gear, gems and flasks.
+ * The numeric report is gone; this is guide content, not a measured score.
  */
 export interface CheckpointMeasurement {
   level: number;
@@ -309,12 +270,6 @@ export interface CheckpointMeasurement {
   flasks?: FlaskChoice[];
   /** Exact allocated ascendancy path nodes; excludes the free ascendancy start. */
   ascendancyNodeIds?: number[];
-  metrics: Omit<CheckpointMetrics, 'physicalMaxHit' | 'fireResist' | 'coldResist' | 'lightningResist'> & {
-    maxHit: number;
-    minionCount?: number;
-    resists: number[];
-    sockets?: number;
-  };
   tree?: TreeView;
 }
 
@@ -377,9 +332,9 @@ export interface BuildTree {
    * can say "go this way first" without the tree's stats or full geometry.
    */
   route?: Record<string, StepRoute>;
-  /** Exact node additions/refunds between measured steps, keyed by stable step id. */
+  /** Exact node additions/refunds between snapshot steps, keyed by stable step id. */
   allocations?: Record<string, TreeAllocationDelta>;
-  /** Exact allocated ascendancy path nodes by measured step, not the full planned route. */
+  /** Exact allocated ascendancy path nodes by snapshot step, not the full planned route. */
   ascendancyAllocations?: Record<string, number[]>;
 }
 
@@ -393,9 +348,8 @@ export interface Build extends BuildIndexEntry {
   tree?: BuildTree;
   pipeline?: BuildPipelineInfo;
   /**
-   * The published Path of Building code (D19). It is the `checkpoint` gear set
-   * serialised by the same writer the oracle measured, so importing it shows
-    * what the oracle measured. Generated by `npm run builds:verify`, never in the app.
+   * The published Path of Building code (D19). It is a frozen export of the
+   * selected step's tree, gear and skills; the app never generates it.
    */
   pob?: {
     ref: string;
@@ -410,8 +364,8 @@ export interface Build extends BuildIndexEntry {
   cons: BuildTradeoff[];
   leveling: { swaps?: LevelingSwap[]; brackets: LevelingBracket[] };
   /**
-   * Guide steps as three roots of authored sub-steps (D32–D37, PLAN-BUILDS.md
-   * §9.3). Absent until a seed migrates off `leveling.brackets`.
+   * Guide steps as three roots of authored sub-steps.
+   * Absent until a seed migrates off `leveling.brackets`.
    */
   steps?: BuildStepRoot[];
   ascendancyOrder: AscendancyPoint[];
@@ -430,8 +384,6 @@ export interface Build extends BuildIndexEntry {
   changelog?: BuildChangelogEntry[];
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
-  /** A flagship requires a signed summary; breadth pages may auto-publish. */
-  flagship?: boolean;
   /** Tanky, low-APM, forgiving build; tagged Dad in the catalogue. */
   dad?: boolean;
   /** PoB spectre metadata ids, for a Raise Spectre build. */
@@ -440,12 +392,6 @@ export interface Build extends BuildIndexEntry {
   config?: { name: string; value: string }[];
   /** Resolved, checked prose. The seed YAML is the authoring home. */
   guide?: BuildGuide;
-  /**
-   * The structured support behind each number on `ratings` (docs/RATINGS.md
-   * §5). A legacy numeric seed resolves every axis as UNMEASURED/provisional
-   * until a record is authored and signed.
-   */
-  ratingEvidence?: BuildRatingEvidence;
   /** Covens league Wickerman recommendations, resolved from the seed profile. */
   wickerman?: BuildWickerman;
   /** Per-checkpoint goals, gear targets and crafting, resolved from the seed profile. */

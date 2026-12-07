@@ -1,4 +1,4 @@
-import type { BuildIndexEntry, BuildStepSummary } from '../core/builds/types.ts';
+import type { BuildChip } from '../core/builds/types.ts';
 import type { BuildMedal } from '../core/builds/ratings.ts';
 import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
 import { readMigratedItem, writeItem } from './legacyStorage.ts';
@@ -12,7 +12,7 @@ import { readMigratedItem, writeItem } from './legacyStorage.ts';
 export const CATALOGUE_VIEWS = ['cards', 'list'] as const;
 export type CatalogueView = (typeof CATALOGUE_VIEWS)[number];
 
-export const CATALOGUE_SORTS = ['tier', 'dps', 'newest'] as const;
+export const CATALOGUE_SORTS = ['tier', 'newest'] as const;
 export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
 
 export type SortDirection = 'asc' | 'desc';
@@ -94,13 +94,26 @@ export function clearCatalogueState(): void {
   }
 }
 
+/**
+ * The minimal catalogue record both games' adapters provide. `BuildIndexEntry`
+ * satisfies it directly; the PoE 2 adapter maps authored guides onto it.
+ */
+export interface CatalogueEntry {
+  id: string;
+  name: string;
+  class: string;
+  chips?: BuildChip[];
+  medal?: BuildMedal;
+  verifiedAt?: string;
+}
+
 export interface CatalogueOptions {
   classes: string[];
   tags: string[];
 }
 
 /** The class and chip filters that exist in the published catalogue. */
-export function catalogueOptions(builds: BuildIndexEntry[]): CatalogueOptions {
+export function catalogueOptions(builds: readonly CatalogueEntry[]): CatalogueOptions {
   const classes = new Set<string>();
   const tags = new Set<string>();
   for (const build of builds) {
@@ -118,7 +131,7 @@ export function catalogueOptions(builds: BuildIndexEntry[]): CatalogueOptions {
  * an AND (Templar with SSF). An empty facet means "all", which is the only
  * reading that keeps the reset button honest.
  */
-export function filterBuilds(builds: BuildIndexEntry[], state: CatalogueState): BuildIndexEntry[] {
+export function filterBuilds<T extends CatalogueEntry>(builds: readonly T[], state: CatalogueState): T[] {
   return builds.filter((build) => {
     if (state.classes.length > 0 && !state.classes.includes(build.class)) return false;
     if (state.tags.length > 0) {
@@ -129,30 +142,11 @@ export function filterBuilds(builds: BuildIndexEntry[], state: CatalogueState): 
   });
 }
 
-/** The checkpoint a band names, whether the seed uses a band or a legacy id. */
-export function catalogueStep(
-  build: BuildIndexEntry,
-  band: string,
-): BuildStepSummary | undefined {
-  return (
-    build.measuredSteps?.find((step) => step.band === band) ??
-    build.measuredSteps?.find((step) => step.id === band)
-  );
-}
-
-/** The red-map damage the card shows; a build without that step uses its best. */
-export function catalogueDps(build: BuildIndexEntry): number {
-  // The band is what "red maps" means; the id is only a name a seed chose.
-  const red = catalogueStep(build, 'maps-red');
-  if (red) return red.dps;
-  return build.measuredSteps?.reduce((best, step) => Math.max(best, step.dps), 0) ?? 0;
-}
-
-function newestKey(build: BuildIndexEntry): string {
+function newestKey(build: CatalogueEntry): string {
   return build.verifiedAt ?? '';
 }
 
-function nameOrder(a: BuildIndexEntry, b: BuildIndexEntry): number {
+function nameOrder(a: CatalogueEntry, b: CatalogueEntry): number {
   return a.name.localeCompare(b.name);
 }
 
@@ -169,20 +163,16 @@ function compareValues(
  * The catalogue order. Ties fall back to the build name so the same controls
  * always produce the same page, whatever order the generated index arrives in.
  */
-export function sortBuilds(
-  builds: BuildIndexEntry[],
+export function sortBuilds<T extends CatalogueEntry>(
+  builds: readonly T[],
   sort: CatalogueSort,
   direction: SortDirection,
-): BuildIndexEntry[] {
+): T[] {
   const sorted = [...builds];
   sorted.sort((a, b) => {
     if (sort === 'tier') {
       const rank = compareValues(MEDAL_RANK[a.medal ?? 'C'] ?? 0, MEDAL_RANK[b.medal ?? 'C'] ?? 0, direction);
       return rank === 0 ? nameOrder(a, b) : rank;
-    }
-    if (sort === 'dps') {
-      const damage = compareValues(catalogueDps(a), catalogueDps(b), direction);
-      return damage === 0 ? nameOrder(a, b) : damage;
     }
     // A build that has never been verified stays last in both directions; an
     // empty key is "unknown", not "the oldest".
@@ -195,10 +185,9 @@ export function sortBuilds(
   return sorted;
 }
 
-/** Readable direction label; tier and damage are best-first, newest is recent-first. */
+/** Readable direction label; tier is best-first, newest is recent-first. */
 export function directionLabel(sort: CatalogueSort, direction: SortDirection): string {
   if (sort === 'newest') return direction === 'desc' ? 'Newest first' : 'Oldest first';
-  if (sort === 'dps') return direction === 'desc' ? 'Highest DPS first' : 'Lowest DPS first';
   return direction === 'desc' ? 'Best tier first' : 'Lowest tier first';
 }
 

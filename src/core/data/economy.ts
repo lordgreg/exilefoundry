@@ -19,7 +19,7 @@ export interface CompiledEconomy {
 
 /**
  * The economy snapshot with the hand-written overrides already applied. The raw
- * fetch stays in `generated/economy.json`; `presets:build` merges the overrides
+ * fetch stays in `generated/poe1/economy.json`; `presets:build` merges the overrides
  * and validates that every override names a real tier entry.
  */
 export function getGameEconomy(gameId: GameId): CompiledEconomy {

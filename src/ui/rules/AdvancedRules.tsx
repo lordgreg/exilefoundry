@@ -5,7 +5,11 @@ import { colorToHex, hexToColor } from '../../core/filter/style-utils.ts';
 import { getGameEquipmentClasses } from '../../core/data/classes.ts';
 import { getGameBaseTypeNames } from '../../core/data/game-base-registry.ts';
 import { parseItemText } from '../../core/demo/parse-item.ts';
-import { evaluateRules } from '../../core/preview/match.ts';
+import {
+  evaluateRules,
+  type MatchResult,
+  type PreviewItem,
+} from '../../core/preview/match.ts';
 import { TEMPLATES } from '../../core/rules/templates.ts';
 import { rulesOverlap, templateIsCovered } from '../../core/rules/coverage.ts';
 import { emittedRuleOrder } from '../../core/rules/order.ts';
@@ -529,6 +533,13 @@ export default function AdvancedRules({
   prefill,
   onChange,
   resetKey,
+  classOptions = CLASS_OPTIONS,
+  knownBases = KNOWN_BASES,
+  chips = CHIPS,
+  templates = TEMPLATES,
+  parseItem = parseItemText,
+  evaluate = evaluateRules,
+  defaultCustomStyle = SLOT_STYLES.accessory,
 }: {
   baseRules: Rule[];
   customRules: Rule[];
@@ -537,6 +548,13 @@ export default function AdvancedRules({
   prefill?: RulePrefill;
   onChange: (rules: Rule[]) => void;
   resetKey?: number;
+  classOptions?: readonly string[];
+  knownBases?: ReadonlySet<string>;
+  chips?: typeof CHIPS;
+  templates?: typeof TEMPLATES;
+  parseItem?: (text: string, options?: { areaLevel?: number }) => PreviewItem[];
+  evaluate?: (rules: readonly Rule[], item: PreviewItem) => MatchResult;
+  defaultCustomStyle?: Rule['style'];
 }) {
   const [draft, setDraft] = useState<Draft>(() => ({
     ...EMPTY_DRAFT,
@@ -677,7 +695,7 @@ export default function AdvancedRules({
 
   const addDraft = () => {
     const typed = splitList(draft.bases);
-    const unknown = typed.filter((base) => !KNOWN_BASES.has(base));
+    const unknown = typed.filter((base) => !knownBases.has(base));
     if (unknown.length > 0) {
       setMessage(`Unknown base type(s): ${unknown.join(', ')}`);
       return;
@@ -721,7 +739,9 @@ export default function AdvancedRules({
         ? { mapTier: { min: Number(draft.mapTierMin) } }
         : {}),
       ...(draft.continue ? { continue: true } : {}),
-      ...(draft.action === 'Show' ? { style: SLOT_STYLES.accessory } : {}),
+      ...(draft.action === 'Show' && defaultCustomStyle
+        ? { style: defaultCustomStyle }
+        : {}),
     };
     const problem = customRuleProblem(rule);
     if (problem) {
@@ -805,7 +825,7 @@ export default function AdvancedRules({
       return;
     }
     const unknown = (rule.baseTypes ?? []).filter(
-      (base) => !KNOWN_BASES.has(base),
+      (base) => !knownBases.has(base),
     );
     if (unknown.length > 0) {
       warnings.push(`Unknown base type(s): ${unknown.join(', ')}`);
@@ -813,12 +833,12 @@ export default function AdvancedRules({
   });
 
   const testItem = () => {
-    const [item] = parseItemText(testText, { areaLevel: testAreaLevel });
+    const [item] = parseItem(testText, { areaLevel: testAreaLevel });
     if (!item) {
       setTestResult('No item block found.');
       return;
     }
-    const result = evaluateRules(emittedRuleOrder(baseRules, customRules), item);
+    const result = evaluate(emittedRuleOrder(baseRules, customRules), item);
     setTestResult(
       `${result.shown ? 'Shown' : 'Hidden'} by ${
         result.index >= 0 ? `rule #${result.index + 1}` : 'default'
@@ -913,7 +933,7 @@ export default function AdvancedRules({
                 className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
               >
                 <option value="">Add item class...</option>
-                {CLASS_OPTIONS.map((entry) => (
+                {classOptions.map((entry) => (
                   <option key={entry} value={entry}>
                     {entry}
                   </option>
@@ -939,12 +959,13 @@ export default function AdvancedRules({
                 ))}
               </div>
             )}
+            {chips.length > 0 && (
             <div className="mt-2">
               <p className="text-[10px] uppercase tracking-wide text-zinc-500">
                 Quick chips
               </p>
               <div className="mt-1 flex flex-wrap gap-1">
-                {CHIPS.map((chip) => {
+                {chips.map((chip) => {
                   const active = draft.chips.includes(chip.id);
                   return (
                     <button
@@ -978,6 +999,7 @@ export default function AdvancedRules({
                 </p>
               )}
             </div>
+            )}
             <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
               Base types (comma separated)
               <input
@@ -1102,6 +1124,7 @@ export default function AdvancedRules({
             </RuleEditorCard>
           )}
 
+          {templates.length > 0 && (
           <div className="mt-3">
             <p className="text-[10px] uppercase tracking-wide text-zinc-600">
               Templates
@@ -1113,7 +1136,7 @@ export default function AdvancedRules({
               </p>
             )}
             <div className="mt-1 flex flex-wrap gap-1.5">
-              {TEMPLATES.map((template) => {
+              {templates.map((template) => {
                 const inPreset = coveredTemplates.has(template.id);
                 return (
                   <button
@@ -1157,6 +1180,7 @@ export default function AdvancedRules({
             </div>
           </div>
 
+          )}
           <ol className="mt-3 space-y-2">
             {customRules.map((rule, index) => (
               <li

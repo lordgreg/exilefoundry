@@ -193,7 +193,7 @@ export async function encodePoe2CandidateShare(
 }
 
 /**
- * Canonical selection hash accepted by `classifyHashRouteForLocalCandidate`.
+ * Canonical selection hash accepted by the shared hash router.
  * It always carries an explicit PoE 2 identity so a missing or conflicting
  * identity can never fall back to PoE 1.
  */
