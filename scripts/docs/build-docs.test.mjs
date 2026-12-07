@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { buildDocs } from './build-docs.mjs';
+import { readDeployEnv } from '../deploy-env.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
@@ -196,7 +197,18 @@ test('rejects an unknown DEPLOY_ENV', async () => {
           outDir: join(tmpdir(), 'exilefoundry-docs-invalid-env'),
         }),
       ),
-    /Invalid DEPLOY_ENV "staging": expected "production" or "development"\./,
+    /Invalid DEPLOY_ENV "staging": expected "production", "development" or "preview"\./,
+  );
+});
+
+test('Cloudflare preview lane resolves to preview, not development', () => {
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'preview' }), 'preview');
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'develop' }), 'development');
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'master' }), 'production');
+  assert.equal(readDeployEnv({ DEPLOY_ENV: 'preview' }), 'preview');
+  assert.throws(
+    () => readDeployEnv({ DEPLOY_ENV: 'staging' }),
+    /Invalid DEPLOY_ENV "staging": expected "production", "development" or "preview"\./,
   );
 });
 

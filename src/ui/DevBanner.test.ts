@@ -28,6 +28,22 @@ describe('DevBanner', () => {
     expect(html).toContain('href="https://exilefoundry.app"');
   });
 
+  it('labels the preview lane separately and does not link to a PR', () => {
+    const html = renderToStaticMarkup(
+      createElement(DevBanner, {
+        env: 'preview',
+        commitSha: '1234567890abcdef',
+        repoUrl: 'https://github.com/lordgreg/exilefoundry',
+        prodUrl: 'https://exilefoundry.app',
+      }),
+    );
+    expect(html).toContain('PREVIEW ENVIRONMENT');
+    expect(html).not.toContain('DEV ENVIRONMENT');
+    expect(html).toContain('aria-label="Preview environment"');
+    expect(html).not.toContain('/pull/');
+    expect(html).toContain('https://github.com/lordgreg/exilefoundry/commit/1234567890abcdef');
+  });
+
   it('renders plain-text short SHA when REPO_URL is unavailable', () => {
     const html = renderToStaticMarkup(
       createElement(DevBanner, {
