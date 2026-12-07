@@ -185,9 +185,10 @@ These steps require repository admin / Cloudflare account access and are not aut
      - `NODE_VERSION` = `22`
 3. Under **Settings → Builds & deployments**, keep **Preview deployments** disabled. The production branch `preview` is the only deployment target; it is the derived on-demand lane described above.
 4. Create the `dev-preview` label under GitHub **Issues → Labels**.
-5. Merge the preview workflow to `develop` and let the resulting push run once so the `preview` branch exists before selecting it as the production branch. Re-run that Actions run if a rebuild is needed.
-6. Under **Custom domains**, add `dev.exilefoundry.app`.
-7. Add the DNS record in Cloudflare DNS for `exilefoundry.app`:
+5. Create the `preview` branch by merging the preview workflow to `develop` and letting the resulting push run once. If you want that first push to deploy directly, set the production branch to `preview` before the push.
+6. Changing the production branch alone does not deploy an existing commit. If you switch after `preview` exists, create a deploy hook for `preview` (Settings → Build → Add deploy hook) and POST the hook URL once.
+7. Under **Custom domains**, add `dev.exilefoundry.app`.
+8. Add the DNS record in Cloudflare DNS for `exilefoundry.app`:
    - **Type:** `CNAME`
    - **Name:** `dev`
    - **Target:** `<cloudflare-pages-project>.pages.dev` (e.g. `exilefoundry-dev.pages.dev`)
