@@ -36,6 +36,9 @@ REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
+npm run icons:poe1:refresh   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
+npm run icons:poe1:import    # download/verify the manifest-listed blocks into .cache/poe1-icons
+npm run icons:poe1:check     # offline coverage check of the committed icon manifest
 ```
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.

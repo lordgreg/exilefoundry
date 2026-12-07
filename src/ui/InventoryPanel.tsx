@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { FlaskChoice, GearItem, UniqueRef } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
 import Tooltip from './Tooltip.tsx';
+import Poe1ItemIcon from './assets/Poe1ItemIcon.tsx';
 import {
   FLASK_COUNT,
   INVENTORY_AREAS,
@@ -194,6 +195,15 @@ export function InventorySlotCell({
       }
     >
       <SlotGlyph slot={entry.glyph ?? entry.slot} tall={tall} />
+      {item && (
+        <Poe1ItemIcon
+          kind={uniqueName ? 'unique' : 'base'}
+          name={uniqueName ?? item.base}
+          size={compact ? 32 : tall ? 64 : 48}
+          decorative
+          className="relative z-10 mx-auto -mt-1"
+        />
+      )}
       <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
         {entry.label}
       </span>
@@ -327,6 +337,9 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
       className="relative flex min-h-[6.4rem] flex-col justify-between rounded-[3px] border border-[#3a3529] bg-[#090c12]/80 p-1.5 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
     >
       <SlotGlyph slot="Flask" />
+      {flask && (
+        <Poe1ItemIcon kind="flask" name={flask.name} size={40} decorative className="relative z-10 mx-auto" />
+      )}
       <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
         Flask {index + 1}
       </span>
@@ -420,6 +433,7 @@ export default function InventoryPanel({
           <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {jewels.map((jewel) => {
               const rarity = jewel.rarity ?? 'RARE';
+              const jewelUnique = uniqueNameForItem(jewel, uniques, checkpointBand);
               return (
                 <Tooltip
                   key={jewel.slot}
@@ -430,7 +444,7 @@ export default function InventoryPanel({
                     <ItemTooltipContent
                       item={jewel}
                       slotLabel={jewel.slot}
-                      uniqueName={uniqueNameForItem(jewel, uniques, checkpointBand)}
+                      uniqueName={jewelUnique}
                     />
                   }
                 >
@@ -440,6 +454,13 @@ export default function InventoryPanel({
                     className="group relative flex min-h-[4rem] flex-col justify-between rounded-[3px] border border-[#3f4f8f] bg-[#090c12]/80 p-2 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
                   >
                     <SlotGlyph slot="Jewel" />
+                    <Poe1ItemIcon
+                      kind={jewelUnique ? 'unique' : 'base'}
+                      name={jewelUnique ?? jewel.base}
+                      size={40}
+                      decorative
+                      className="relative z-10 mx-auto"
+                    />
                     <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
                       {jewel.slot}
                     </span>
