@@ -9,7 +9,6 @@ import {
   stepRangeLabel,
   stepView,
 } from '../../core/builds/stepView.ts';
-import { BANDITS } from '../../compiled-data/pantheon.ts';
 import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
@@ -90,8 +89,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'gear', label: 'Gear', nested: true },
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
-  { id: 'pantheon', label: 'Pantheon', nested: true },
-  { id: 'bandits', label: 'Bandits', nested: true },
+  { id: 'pantheon', label: 'Pantheon & Bandits', nested: true },
   { id: 'wickerman', label: 'Wickerman', nested: true },
   { id: 'pob', label: 'Path of Building' },
   { id: 'filter', label: 'Filter' },
@@ -528,43 +526,19 @@ export default function BuildPagePoe1() {
               id="pantheon"
               className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
-              Pantheon
+              Pantheon &amp; Bandits
             </h3>
+            <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
+              Three permanent choices, fixed for this build. The full catalogue is
+              one click away.
+            </p>
             <div className="mt-3">
               <PantheonPanel
                 major={build.pantheon.major}
                 minor={build.pantheon.minor}
+                bandit={build.bandit}
                 note={build.pantheon.note}
               />
-            </div>
-          </section>
-
-          <section aria-labelledby="bandits">
-            <h3
-              id="bandits"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
-            >
-              Bandits
-            </h3>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {Object.entries(BANDITS).map(([id, choice]) => (
-                <article
-                  key={id}
-                  className={
-                    id === build.bandit
-                      ? 'rounded-lg border border-gold-400/60 bg-gold-400/10 p-3'
-                      : 'rounded-lg border border-ink-700 bg-ink-900/40 p-3 opacity-70'
-                  }
-                >
-                  <p className="text-sm text-zinc-200">{choice.name}</p>
-                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">{choice.effect}</p>
-                  {id === build.bandit && (
-                    <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-gold-300">
-                      selected
-                    </p>
-                  )}
-                </article>
-              ))}
             </div>
           </section>
 

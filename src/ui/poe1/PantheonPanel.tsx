@@ -1,168 +1,243 @@
-import type { CSSProperties } from 'react';
 import {
+  BANDITS,
   PANTHEON_MAJOR,
   PANTHEON_MINOR,
+  getBandit,
   getMajorGod,
   getMinorGod,
 } from '../../compiled-data/pantheon.ts';
-import type { PantheonGod } from '../../compiled-data/pantheon.ts';
+import PantheonSigil, { type SigilSize } from './PantheonSigil.tsx';
 
-interface GodNode {
+interface CatalogueEntry {
   id: string;
-  god: PantheonGod;
+  name: string;
+  effect: string;
+  type: 'Major' | 'Minor' | 'Bandit';
 }
 
-function shortName(name: string): string {
-  return name.replace(/^The /, '');
-}
-
-function GodCircle({
-  entry,
-  selected,
-  major,
-  style,
+function PickCard({
+  role,
+  sigilId,
+  name,
+  effect,
+  meta,
+  sigil,
+  bandit = false,
 }: {
-  entry: GodNode;
-  selected: boolean;
-  major: boolean;
-  style: CSSProperties;
+  role: string;
+  sigilId: string;
+  name: string;
+  effect: string;
+  meta: string;
+  sigil: SigilSize;
+  bandit?: boolean;
 }) {
   return (
-    <div
-      className="absolute -translate-x-1/2 -translate-y-1/2"
-      style={style}
-      title={`${entry.god.name}: ${entry.god.effect}`}
+    <article
+      className={`flex min-w-0 flex-col gap-3 rounded-2xl border p-4 ${
+        bandit
+          ? 'border-[#332c22] bg-[#1f1b15]/40 shadow-[0_22px_40px_-38px_#000]'
+          : 'border-ink-700 bg-ink-800/40 shadow-[0_22px_40px_-38px_#000]'
+      }`}
     >
-      <div
-        className={
-          major
-            ? `flex h-14 w-14 items-center justify-center rounded-full border-2 text-center text-[8px] leading-none ${
-                selected
-                  ? 'border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_18px_rgba(224,192,112,0.35)]'
-                  : 'border-[#5b4a28] bg-ink-950/80 text-zinc-400'
-              }`
-            : `flex h-10 w-10 items-center justify-center rounded-full border text-center text-[7px] leading-none ${
-                selected
-                  ? 'border-gold-300 bg-gold-400/15 text-gold-200 shadow-[0_0_14px_rgba(224,192,112,0.3)]'
-                  : 'border-[#3f3a2d] bg-ink-950/80 text-zinc-400'
-              }`
-        }
-      >
-        <span className="max-w-[3.2rem] break-words px-0.5">{shortName(entry.god.name)}</span>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-[9px] uppercase leading-4 tracking-[0.16em] text-zinc-400">
+          {role}
+        </p>
+        <span className="rounded-full border border-gold-400/40 bg-gold-400/[0.08] px-2 py-0.5 text-[8.5px] uppercase tracking-[0.14em] text-gold-300">
+          Build pick
+        </span>
       </div>
-    </div>
+      <div className="flex items-center gap-3">
+        <PantheonSigil id={sigilId} size={sigil} lit />
+        <h4 className="text-base font-semibold leading-tight tracking-[-0.01em] text-[#f4f0e6]">
+          {name}
+        </h4>
+      </div>
+      <p className="text-xs leading-relaxed text-zinc-400">{effect}</p>
+      <p className="mt-auto flex items-center gap-1 border-t border-ink-800 pt-2 text-[9px] uppercase tracking-[0.12em] text-zinc-400">
+        {meta}
+      </p>
+    </article>
   );
 }
 
-function position(radius: number, angle: number): CSSProperties {
-  const radians = (angle * Math.PI) / 180;
-  return {
-    left: `${50 + radius * Math.cos(radians)}%`,
-    top: `${50 + radius * Math.sin(radians)}%`,
-  };
-}
-
 /**
- * The pantheon read as a wheel: four major gods on the outer ring, eight minor
- * gods inside, with the build's choices lit. The table below is the reference
- * the game's own panel hides behind the god tooltips.
+ * The pantheon and bandit choices read as one decision block: the two gods and
+ * the bandit the build keeps, the reason, and the full catalogue one click
+ * away. The gods are a fixed recommendation, so nothing here is interactive
+ * except the disclosure.
  */
 export default function PantheonPanel({
   major,
   minor,
+  bandit,
   note,
 }: {
   major: string;
   minor: string;
+  bandit: string;
   note?: string;
 }) {
-  const majors = Object.entries(PANTHEON_MAJOR).map(([id, god]) => ({ id, god }));
-  const minors = Object.entries(PANTHEON_MINOR).map(([id, god]) => ({ id, god }));
   const selectedMajor = getMajorGod(major);
   const selectedMinor = getMinorGod(minor);
+  const selectedBandit = getBandit(bandit);
+
+  const otherBandits = Object.entries(BANDITS).filter(([id]) => id !== bandit);
+
+  const catalogue: CatalogueEntry[] = [
+    ...Object.entries(PANTHEON_MAJOR).map(([id, god]) => ({
+      id,
+      ...god,
+      type: 'Major' as const,
+    })),
+    ...Object.entries(PANTHEON_MINOR).map(([id, god]) => ({
+      id,
+      ...god,
+      type: 'Minor' as const,
+    })),
+    ...Object.entries(BANDITS).map(([id, choice]) => ({
+      id,
+      ...choice,
+      type: 'Bandit' as const,
+    })),
+  ];
 
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <div
-          className="relative mx-auto aspect-square w-full max-w-[20rem] overflow-hidden rounded-full border border-[#4a3f27]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 50% 40%, rgba(91, 74, 40, 0.35), transparent 55%), radial-gradient(circle at 50% 50%, #151a22 0%, #0a0d12 70%)',
-          }}
-        >
-          <div className="absolute inset-[8%] rounded-full border border-[#3a3529]" />
-          <div className="absolute inset-[23%] rounded-full border border-[#2d2a22]" />
-          <div className="absolute inset-[39%] rounded-full border border-[#2d2a22]" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <p className="text-[9px] uppercase tracking-[0.28em] text-[#8d7a4c]">Pantheon</p>
-              <p className="mt-1 text-xs font-semibold text-gold-200">
-                {selectedMajor?.name ?? major}
-              </p>
-              <p className="text-[11px] text-zinc-400">{selectedMinor?.name ?? minor}</p>
-            </div>
-          </div>
-          {majors.map((entry, index) => (
-            <GodCircle
-              key={entry.id}
-              entry={entry}
-              selected={entry.id === major}
-              major
-              style={position(39, -135 + index * 90)}
-            />
-          ))}
-          {minors.map((entry, index) => (
-            <GodCircle
-              key={entry.id}
-              entry={entry}
-              selected={entry.id === minor}
-              major={false}
-              style={position(23, -90 + index * 45)}
-            />
+      <div className="grid gap-3 md:grid-cols-[1.15fr_1.15fr_0.9fr]">
+        <PickCard
+          role="Major god"
+          sigilId={major}
+          name={selectedMajor?.name ?? major}
+          effect={selectedMajor?.effect ?? ''}
+          meta="Permanent · all steps"
+          sigil="xl"
+        />
+        <PickCard
+          role="Minor god"
+          sigilId={minor}
+          name={selectedMinor?.name ?? minor}
+          effect={selectedMinor?.effect ?? ''}
+          meta="Permanent · all steps"
+          sigil="xl"
+        />
+        <PickCard
+          role="Bandit"
+          sigilId={bandit}
+          name={selectedBandit?.name ?? bandit}
+          effect={selectedBandit?.effect ?? ''}
+          meta="Act 2 · permanent"
+          sigil="lg"
+          bandit
+        />
+      </div>
+
+      <div className="mt-3 rounded-xl border border-ink-700 bg-ink-900/40 px-3.5 py-3">
+        <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-400">
+          Other bandit options
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {otherBandits.map(([id, choice]) => (
+            <span
+              key={id}
+              title={`${choice.name}: ${choice.effect}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-800/50 py-1 pl-1 pr-2.5 text-[10.5px] text-zinc-400"
+            >
+              <PantheonSigil id={id} size="xs" framed={false} />
+              <span className="font-medium text-zinc-200">
+                {choice.name.replace(/^Help /, '')}
+              </span>
+              <span className="text-zinc-400">{choice.effect.replace(/\.$/, '')}</span>
+            </span>
           ))}
         </div>
+      </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[30rem] text-left text-xs">
+      {note && (
+        <p className="mt-3 border-l-2 border-gold-400/50 bg-gold-400/5 px-3 py-2 text-xs leading-relaxed text-zinc-400">
+          <span className="mr-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-300">
+            Why
+          </span>
+          {note}
+        </p>
+      )}
+
+      <details className="group mt-3 rounded-xl border border-ink-700 bg-ink-900/50">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-3.5 py-2.5 text-[10px] uppercase tracking-[0.12em] text-[#8a8577] [&::-webkit-details-marker]:hidden">
+          All pantheon and bandit choices
+          <span
+            aria-hidden="true"
+            className="text-sm leading-none text-gold-400 group-open:hidden"
+          >
+            +
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden text-sm leading-none text-gold-400 group-open:inline"
+          >
+            −
+          </span>
+        </summary>
+        <div className="overflow-x-auto px-3.5 pb-3.5">
+          <table className="w-full border-collapse text-left text-xs sm:min-w-[34rem]">
             <thead>
-              <tr className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                <th className="py-1 pr-3 font-normal">God</th>
-                <th className="py-1 pr-3 font-normal">Type</th>
-                <th className="py-1 font-normal">What it gives</th>
+              <tr className="text-[9px] uppercase tracking-[0.14em] text-zinc-400">
+                <th scope="col" className="pb-1.5 pr-2.5 font-normal">
+                  Choice
+                </th>
+                <th scope="col" className="hidden pb-1.5 pr-2.5 font-normal sm:table-cell">
+                  Type
+                </th>
+                <th scope="col" className="pb-1.5 font-normal">
+                  What it gives
+                </th>
               </tr>
             </thead>
             <tbody>
-              {[
-                ...majors.map((entry) => ({ ...entry, type: 'Major' })),
-                ...minors.map((entry) => ({ ...entry, type: 'Minor' })),
-              ].map((entry) => {
-                const selected = entry.id === major || entry.id === minor;
+              {catalogue.map((entry) => {
+                const selected =
+                  entry.id === major || entry.id === minor || entry.id === bandit;
                 return (
                   <tr
                     key={`${entry.type}-${entry.id}`}
                     className={`border-t border-ink-800/80 ${selected ? 'bg-gold-400/5' : ''}`}
                   >
-                    <td className={`py-1.5 pr-3 ${selected ? 'text-gold-200' : 'text-zinc-300'}`}>
-                      {selected && <span className="mr-1 text-gold-300">●</span>}
-                      {entry.god.name}
-                    </td>
-                    <td className="py-1.5 pr-3 text-[10px] uppercase tracking-wide text-zinc-400">
+                    <th scope="row" className="py-1.5 pr-2.5 font-normal">
+                      <span
+                        className={`flex items-center gap-2 whitespace-nowrap ${
+                          selected ? 'text-gold-200' : 'text-zinc-300'
+                        }`}
+                      >
+                        <PantheonSigil
+                          id={entry.id}
+                          size="xs"
+                          framed={false}
+                          lit={selected}
+                        />
+                        <span>
+                          {entry.name}
+                          <span className="ml-1.5 text-[8px] uppercase tracking-[0.1em] text-zinc-400 sm:hidden">
+                            {entry.type}
+                          </span>
+                        </span>
+                      </span>
+                    </th>
+                    <td className="hidden py-1.5 pr-2.5 text-[9px] uppercase tracking-[0.12em] text-zinc-400 sm:table-cell">
                       {entry.type}
                     </td>
-                    <td className="py-1.5 leading-snug text-zinc-400">{entry.god.effect}</td>
+                    <td
+                      className={`py-1.5 leading-snug ${selected ? 'text-gold-200' : 'text-zinc-400'}`}
+                    >
+                      {entry.effect}
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-      </div>
-      {note && (
-        <p className="mt-3 rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-400">
-          {note}
-        </p>
-      )}
+      </details>
     </div>
   );
 }
