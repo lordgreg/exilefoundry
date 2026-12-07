@@ -124,7 +124,7 @@ export default function GuideSectionNav({
       <nav
         ref={rail}
         aria-label="Contents"
-        className="hidden text-xs text-zinc-500 lg:sticky lg:top-[var(--site-header-height)] lg:mt-2 lg:block lg:max-h-[calc(100dvh_-_var(--site-header-height)_-_1.5rem)] lg:overflow-y-auto"
+        className="hidden text-xs text-zinc-500 lg:sticky lg:top-[calc(var(--site-header-height)_+_0.5rem)] lg:block lg:max-h-[calc(100dvh_-_var(--site-header-height)_-_2rem)] lg:overflow-y-auto"
       >
         <div className="mb-5">
           <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
