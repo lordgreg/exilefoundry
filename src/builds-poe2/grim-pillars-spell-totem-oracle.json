@@ -9,7 +9,7 @@
   "ascendancyId": "oracle",
   "family": "caster",
   "mainSkill": "Grim Pillars",
-  "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totems casting Grim Pillars once Ancestral Bond and enough Spirit are available, then moves through a critical-strike respec into a life-based endgame and finally a Chaos Inoculation energy-shield min-max. This guide is authored from four public 0.5.5 guides and is pinned to the repository's PoE 2 0.5.0 / PoB2 v0.23.1 facts; it is authored and not verified.",
+  "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totem Grim Pillars once Ancestral Bond and enough Spirit are available, then pivots into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; it is pinned to the repository 0.5.0 facts and is authored, not measured.",
   "pros": [
     {
       "text": "Strong league starter",
@@ -20,15 +20,15 @@
       "weight": 3
     },
     {
+      "text": "Mana pool doubles as the defence layer",
+      "weight": 3
+    },
+    {
       "text": "Freeze and shatter control",
       "weight": 2
     },
     {
-      "text": "No required unique",
-      "weight": 2
-    },
-    {
-      "text": "Scales to pinnacles",
+      "text": "Scales into pinnacle bosses",
       "weight": 2
     }
   ],
@@ -38,27 +38,27 @@
       "weight": 3
     },
     {
-      "text": "Tight mana sustain",
-      "weight": 2
+      "text": "Mana sustain is the real constraint",
+      "weight": 3
     },
     {
       "text": "Grim Pillars is a drop",
       "weight": 2
     },
     {
-      "text": "Totem playstyle",
+      "text": "Low life is intentional and unforgiving",
       "weight": 2
     },
     {
-      "text": "ES respec trades damage",
+      "text": "Lineage gems are expensive",
       "weight": 2
     }
   ],
   "ratings": {
-    "tankiness": 8,
+    "tankiness": 7,
     "singleTarget": 9,
     "clear": 9,
-    "cost": 7,
+    "cost": 5,
     "leveling": 7
   },
   "tree": {
@@ -67,8 +67,8 @@
       "increased cast speed",
       "increased spell damage",
       "increased cold damage",
-      "increased maximum life",
-      "increased energy shield"
+      "increased maximum mana",
+      "increased critical strike chance"
     ],
     "checkpoints": {
       "campaign-start": [
@@ -466,8 +466,6 @@
         17584,
         6898,
         17517,
-        13233,
-        19873,
         17655,
         64299,
         12462,
@@ -478,13 +476,6 @@
         51052,
         22616,
         14654,
-        21017,
-        26969,
-        16861,
-        27303,
-        55789,
-        41665,
-        50562,
         58295,
         23930,
         46024,
@@ -509,7 +500,7 @@
         41615,
         10534,
         46205,
-        2174,
+        33209,
         19249,
         49192,
         43396,
@@ -523,8 +514,8 @@
         4140,
         59093,
         14110,
-        6355,
-        38124,
+        22484,
+        5398,
         51820,
         5088,
         49537,
@@ -538,14 +529,6 @@
         2244,
         54067,
         27626,
-        36880,
-        31238,
-        1433,
-        15782,
-        56703,
-        28839,
-        56762,
-        20032,
         50104,
         47168,
         54521,
@@ -557,8 +540,7 @@
         19955,
         41972,
         17505,
-        52106,
-        44005,
+        28774,
         10295,
         45202,
         29652,
@@ -571,10 +553,6 @@
         30781,
         63772,
         37888,
-        59039,
-        28223,
-        6100,
-        20963,
         25570,
         44560,
         12940,
@@ -587,280 +565,298 @@
         45400
       ],
       "endgame-life": [
-        50084,
-        28446,
-        12430,
-        17584,
-        6898,
-        17517,
-        13233,
-        19873,
-        17655,
-        64299,
-        12462,
-        50558,
-        32194,
-        55933,
-        22558,
-        51052,
-        22616,
-        14654,
-        21017,
-        26969,
-        16861,
-        27303,
-        55789,
-        41665,
-        50562,
-        58295,
-        23930,
-        46024,
-        50629,
-        3218,
-        40803,
-        47263,
-        38707,
-        18448,
-        30141,
-        55190,
-        20989,
-        42984,
-        21184,
-        20251,
-        10100,
-        56757,
-        11292,
-        2575,
-        41615,
-        10534,
-        46205,
-        2174,
-        19249,
-        49192,
-        43396,
-        28002,
-        49938,
-        26196,
-        11741,
-        39131,
-        55596,
-        45569,
-        2672,
-        28267,
-        47931,
-        33722,
-        4140,
-        59093,
-        14110,
-        6355,
-        38124,
-        51820,
-        5088,
-        49537,
-        58016,
-        16596,
-        38535,
-        23382,
-        7960,
-        48552,
-        43036,
-        2244,
-        54067,
-        27626,
-        15628,
-        36880,
-        31238,
         1433,
-        15782,
-        56703,
-        28839,
-        56762,
-        20032,
-        50104,
-        47168,
-        54521,
-        45885,
-        59362,
-        41669,
-        44455,
-        60515,
-        19955,
-        41972,
-        62677,
-        46554,
-        10131,
+        2244,
+        2672,
+        2999,
         3251,
-        21984,
-        55947,
-        46088,
-        13823,
-        17505,
-        52106,
-        44005,
-        10295,
-        45202,
-        29652,
-        6008,
-        58096,
-        34096,
-        61444,
-        11464,
-        27405,
-        30781,
-        63772,
-        37888,
-        59039,
-        28223,
+        3567,
+        4140,
+        4295,
+        4828,
+        5284,
+        5398,
         6100,
+        6898,
+        7960,
+        8660,
+        10131,
+        10159,
+        10295,
+        10314,
+        10534,
+        11464,
+        11741,
+        12430,
+        12462,
+        13233,
+        13823,
+        14110,
+        14446,
+        14654,
+        15782,
+        15913,
+        17505,
+        17517,
+        17584,
+        17655,
+        18448,
+        18846,
+        19044,
+        19249,
+        19873,
+        20032,
         20963,
-        25570,
-        44560,
-        12940,
-        63170,
-        65192,
-        33423,
+        21017,
+        21245,
+        21984,
+        22484,
+        22558,
+        22616,
+        22949,
+        23382,
+        25026,
+        26196,
+        26969,
         27096,
+        27405,
+        27626,
+        28002,
+        28223,
+        28267,
+        28446,
+        28516,
+        28774,
+        28839,
+        28950,
+        29240,
+        30141,
+        30781,
+        30834,
+        31238,
+        31692,
+        31977,
+        32194,
+        32599,
+        32745,
+        33209,
+        33423,
+        33722,
+        34248,
+        34840,
+        35171,
         36197,
+        36379,
+        37327,
+        38707,
+        39131,
+        39567,
+        41615,
+        41665,
+        43036,
+        43396,
+        44872,
+        45202,
+        45400,
+        45569,
+        45702,
+        45885,
+        45918,
+        46088,
+        46197,
+        46205,
+        46554,
+        46628,
+        47168,
+        47263,
+        47759,
+        47931,
+        48552,
+        48618,
+        49192,
+        49734,
+        49938,
+        50084,
+        50104,
+        50216,
+        50558,
+        50562,
+        50816,
+        51052,
+        51820,
+        54067,
+        54521,
+        55048,
+        55190,
+        55596,
+        55789,
+        55933,
+        55947,
+        56703,
+        56762,
+        57178,
+        57513,
+        57967,
+        58295,
+        59039,
+        59093,
+        59362,
         59908,
-        45400
+        61179,
+        61333,
+        61403,
+        62677,
+        63170,
+        63772,
+        64299,
+        65192
       ],
       "endgame-es-ci": [
-        50084,
-        28446,
-        12430,
-        17584,
-        6898,
-        48305,
-        8406,
-        35426,
-        48631,
-        22616,
-        14654,
-        58295,
-        23930,
-        46024,
-        50629,
-        3218,
-        40803,
-        47263,
-        38707,
-        18448,
-        30141,
-        55190,
-        28982,
-        41768,
-        29611,
-        32474,
-        47931,
-        33722,
-        4140,
-        59093,
-        14110,
-        6355,
-        38124,
-        51820,
-        5088,
-        49537,
-        58016,
-        16596,
-        38535,
-        23382,
-        7960,
-        48552,
-        43036,
-        2244,
-        54067,
-        27626,
-        15628,
-        36880,
-        31238,
         1433,
-        15782,
-        56703,
-        28839,
-        56762,
-        20032,
-        50104,
-        47168,
-        6006,
-        38105,
-        44299,
-        54521,
-        45885,
-        59362,
-        41669,
-        44455,
-        60515,
-        19955,
-        41972,
-        62677,
-        46554,
-        10131,
-        3251,
-        21984,
-        61403,
-        56349,
-        29009,
-        5314,
-        61419,
-        49512,
-        15885,
-        11679,
-        7424,
-        1823,
-        25363,
-        34531,
-        17505,
-        52106,
-        44005,
-        10295,
-        45202,
-        39131,
-        11741,
-        26196,
-        55596,
-        45569,
+        2244,
         2672,
-        28267,
-        55888,
-        49256,
-        14439,
-        5728,
-        31290,
-        37609,
-        21213,
-        20989,
-        42984,
-        21184,
-        20251,
-        10100,
-        56757,
-        11292,
-        2575,
-        41615,
+        2999,
+        3251,
+        3567,
+        4140,
+        4295,
+        4828,
+        5284,
+        5398,
+        6100,
+        6898,
+        7960,
+        8660,
+        10131,
+        10159,
+        10295,
+        10314,
         10534,
-        46205,
-        33209,
-        19249,
-        49192,
-        43396,
-        17517,
-        13233,
         11464,
-        27405,
-        30781,
-        63772,
-        37888,
-        25570,
-        44560,
-        12940,
-        63170,
-        65192,
-        33423,
+        11741,
+        12430,
+        12462,
+        13233,
+        13823,
+        14110,
+        14446,
+        14654,
+        15782,
+        15913,
+        17505,
+        17517,
+        17584,
+        17655,
+        18448,
+        18846,
+        19044,
+        19249,
+        19873,
+        20032,
+        20963,
+        21017,
+        21245,
+        21984,
+        22484,
+        22558,
+        22616,
+        22949,
+        23382,
+        25026,
+        26196,
+        26969,
         27096,
+        27405,
+        27626,
+        28002,
+        28223,
+        28267,
+        28446,
+        28516,
+        28774,
+        28839,
+        28950,
+        29240,
+        30141,
+        30781,
+        30834,
+        31238,
+        31692,
+        31977,
+        32194,
+        32599,
+        32745,
+        33209,
+        33423,
+        33722,
+        34248,
+        34840,
+        35171,
         36197,
+        36379,
+        37327,
+        38707,
+        39131,
+        39567,
+        41615,
+        41665,
+        43036,
+        43396,
+        44872,
+        45202,
+        45400,
+        45569,
+        45702,
+        45885,
+        45918,
+        46088,
+        46197,
+        46205,
+        46554,
+        46628,
+        47168,
+        47263,
+        47759,
+        47931,
+        48552,
+        48618,
+        49192,
+        49734,
+        49938,
+        50084,
+        50104,
+        50216,
+        50558,
+        50562,
+        50816,
+        51052,
+        51820,
+        54067,
+        54521,
+        55048,
+        55190,
+        55596,
+        55789,
+        55933,
+        55947,
+        56703,
+        56762,
+        57178,
+        57513,
+        57967,
+        58295,
+        59039,
+        59093,
+        59362,
         59908,
-        45400
+        61179,
+        61333,
+        61403,
+        62677,
+        63170,
+        63772,
+        64299,
+        65192
       ]
     },
     "ascendancyAllocations": {
@@ -1288,7 +1284,7 @@
           "level": 52,
           "label": "Spell Totem respec",
           "main": "Grim Pillars",
-          "summary": "Act 4 is the respec point. Take Ancestral Bond and the totem wheel, put Spell Totem and Grim Pillars on Weapon Set 1, and move every utility skill to Weapon Set 2. The cited InsaneBuild page says Spell Totem becomes available at level 22, but the Maxroll planner waits until Act 4 because the complete setup also needs Ancestral Bond, Spirit and a Purity sceptre. Grim Pillars acquisition in 0.5.5 is UNKNOWN; if it has not dropped, stay on the plant clear setup and farm Expedition zones or trade for it.",
+          "summary": "Act 4 is the respec point. Take Ancestral Bond and the totem wheel, put Spell Totem and Grim Pillars on Weapon Set 1, and move every utility skill to Weapon Set 2. This version starts the mana plan early: the sceptre carries Purity of Fire, and the tree stays on the totem package until the level-96 respec.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1303,14 +1299,10 @@
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1 for the rest of the game; Biting Frost I consumes the ice crystals without needing Entangle damage."
-                },
-                "Biting Frost I",
-                "Living Lightning",
-                "Branching Fissures I"
+                "Entangle",
+                "Branching Fissures I",
+                "Magnified Area I",
+                "Efficiency II"
               ]
             },
             {
@@ -1334,6 +1326,7 @@
               "slot": "Frost Bomb (Weapon Set 2)",
               "gems": [
                 "Frost Bomb",
+                "Potent Exposure",
                 "Efficiency II"
               ]
             },
@@ -1347,16 +1340,13 @@
               ]
             }
           ],
-          "watch": "This is a real respec, not an added link. Drop the self-cast clear package, allocate Ancestral Bond and the totem notables, and put Spell Totem on Weapon Set 1. Totems inherit Weapon Set 1 passives regardless of the active set, so all utility and debuff points go on Weapon Set 2. Grim Pillars level is the damage scalar; Spell Totem level sets totem life, mana, totem resistances and the base totem limit (2 at level 14-22, 3 at 23+). Use a sceptre with a Purity skill so aura supports cost no Spirit.",
+          "watch": "This is a real respec. Drop the self-cast clear package, allocate Ancestral Bond and the totem notables, and put Spell Totem on Weapon Set 1. Totems inherit Weapon Set 1 passives regardless of the active set, so all utility and debuff points go on Weapon Set 2. Grim Pillars level is the damage scalar; Spell Totem level sets totem life, mana, totem resistances and the base totem limit. Use a sceptre with a Purity skill so aura supports cost no Spirit.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "maps",
           "goals": [
-            "Allocate Ancestral Bond and the totem damage, cast-speed, placement-speed and area wheel.",
-            "Reach 16 weapon-set passive points now; the remaining 8 come from the Interludes for 24 total.",
-            "If Grim Pillars is still missing, stay on the plant clear setup; do not force the totem respec.",
-            "Keep Entangle at level 1 and level Grim Pillars as high as the available Thaumaturgic Flux allows.",
-            "Use a Purity of Fire, Purity of Ice or Purity of Lightning sceptre; other sceptres do not support the aura tech.",
-            "Check vendors and trade for Spirit on the sceptre, body armour and amulet."
+            "Take Ancestral Bond and the first totem notables.",
+            "Buy or craft a Purity of Fire sceptre and a +2 spell wand.",
+            "Cap fire, cold and lightning resistance before adding damage."
           ],
           "lookFor": [
             {
@@ -1364,7 +1354,7 @@
               "mods": [
                 "Spirit",
                 "increased Spirit",
-                "Purity of Fire, Purity of Ice or Purity of Lightning"
+                "Purity of Fire"
               ]
             },
             {
@@ -1380,7 +1370,7 @@
               "slot": "body armour",
               "mods": [
                 "Spirit",
-                "life",
+                "mana",
                 "resistances"
               ]
             },
@@ -1389,14 +1379,14 @@
               "mods": [
                 "Spirit",
                 "plus to level of all spell skills",
-                "attributes"
+                "mana"
               ]
             },
             {
               "slot": "boots",
               "mods": [
                 "movement speed",
-                "life",
+                "mana",
                 "resistances"
               ]
             }
@@ -1409,9 +1399,9 @@
         {
           "id": "interludes",
           "level": 60,
-          "label": "Interlude upgrades",
+          "label": "Interlude mana setup",
           "main": "Grim Pillars",
-          "summary": "The Interludes add Spirit and weapon-set passive points, and the links upgrade to tier II supports. This is still the two-ascendancy totem setup with The Unseen Path and The Lesser Harm; Forced Outcome waits for level 80 and the third Trial.",
+          "summary": "The Interludes add the curse and Mana Tempest packages. The build is still a totem build, but the mana pool and Spirit start to matter more than life.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1426,15 +1416,11 @@
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1; Biting Frost I does the crystal consumption."
-                },
-                "Biting Frost I",
-                "Living Lightning II",
+                "Entangle",
                 "Branching Fissures I",
-                "Rapid Casting II"
+                "Magnified Area II",
+                "Living Lightning II",
+                "Efficiency II"
               ]
             },
             {
@@ -1447,20 +1433,20 @@
               ]
             },
             {
-              "slot": "Elemental Weakness (Weapon Set 2)",
+              "slot": "Blasphemy (Weapon Set 2)",
               "gems": [
-                "Elemental Weakness",
-                "Efficiency II",
-                "Cursed Ground",
-                "Heightened Curse"
+                "Blasphemy",
+                "Temporal Chains",
+                "Magnified Area I",
+                "Ritualistic Curse"
               ]
             },
             {
               "slot": "Frost Bomb (Weapon Set 2)",
               "gems": [
                 "Frost Bomb",
-                "Spell Echo",
-                "Overabundance I",
+                "Potent Exposure",
+                "Cooldown Recovery II",
                 "Efficiency II"
               ]
             },
@@ -1474,14 +1460,13 @@
               ]
             }
           ],
-          "watch": "No ascendancy change yet. Upgrade the Entangle, Frost Bomb and curse links, finish the Interlude quests for Spirit and weapon-set points, and keep the totem link on Weapon Set 1. The source targets 100 Spirit from the campaign and Interludes before gear Spirit is added.",
+          "watch": "Add the curse and Mana Tempest links, finish the Interlude quests for Spirit and weapon-set points, and keep the totem link on Weapon Set 1. Do not switch to Archmage yet: the mana pool is too small until the level-68 gear and the level-96 tree.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "maps",
           "goals": [
-            "Complete every Interlude for Spirit and the remaining weapon-set points (24 total).",
-            "Reach level 80 and finish the third Trial of Ascendancy.",
-            "Push Grim Pillars level and keep Entangle at level 1.",
-            "Keep elemental resistances capped and build chaos resistance where possible."
+            "Finish the Blasphemy and Mana Tempest links.",
+            "Push Spirit on the sceptre, body armour and amulet.",
+            "Keep resistances capped while adding mana."
           ],
           "lookFor": [
             {
@@ -1489,7 +1474,7 @@
               "mods": [
                 "Spirit",
                 "increased Spirit",
-                "Purity of Fire, Purity of Ice or Purity of Lightning"
+                "Purity of Fire"
               ]
             },
             {
@@ -1505,7 +1490,7 @@
               "slot": "body armour",
               "mods": [
                 "Spirit",
-                "life",
+                "mana",
                 "resistances",
                 "chaos resistance"
               ]
@@ -1515,13 +1500,12 @@
               "mods": [
                 "Spirit",
                 "plus to level of all spell skills",
-                "attributes"
+                "mana"
               ]
             },
             {
               "slot": "rings",
               "mods": [
-                "life",
                 "mana",
                 "resistance",
                 "cast speed"
@@ -1535,9 +1519,9 @@
         {
           "id": "maps-entry",
           "level": 68,
-          "label": "Maps and Spirit push",
+          "label": "Maps and mana push",
           "main": "Grim Pillars",
-          "summary": "Enter maps with the two-ascendancy totem setup. The immediate job is Spirit, resistances and Grim Pillars levels, not the critical-strike respec. The totem limit is not Spirit alone: at Spell Totem level 14-22, Ancestral Bond doubles the base two to four; five or six need a higher Spell Totem limit (23+ with plus-level gear) or the fourth Oracle award.",
+          "summary": "Maps add Archmage, Arctic Armour and Mana Remnants. The build now spends mana as its main resource; life is only a buffer, and the low-life plan is prepared but not yet taken.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1552,63 +1536,76 @@
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1; Biting Frost I does the crystal consumption."
-                },
-                "Biting Frost I",
+                "Entangle",
+                "Branching Fissures II",
+                "Magnified Area II",
                 "Living Lightning II",
-                "Branching Fissures I",
-                "Rapid Casting II"
+                "Efficiency II"
               ]
             },
             {
-              "slot": "Mana Tempest (Weapon Set 2)",
+              "slot": "Archmage (Weapon Set 2)",
               "gems": [
-                "Mana Tempest",
-                "Advancing Storm",
-                "Efficiency II",
+                "Archmage",
                 "Lightning Mastery"
               ]
             },
             {
-              "slot": "Elemental Weakness (Weapon Set 2)",
+              "slot": "Blasphemy (Weapon Set 2)",
               "gems": [
-                "Elemental Weakness",
-                "Efficiency II",
-                "Cursed Ground",
-                "Heightened Curse"
+                "Blasphemy",
+                "Temporal Chains",
+                "Repulsion",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Arctic Armour (Weapon Set 2)",
+              "gems": [
+                "Arctic Armour",
+                "Clarity I",
+                "Knockback",
+                "Vitality I",
+                "Freeze"
               ]
             },
             {
               "slot": "Frost Bomb (Weapon Set 2)",
               "gems": [
                 "Frost Bomb",
-                "Spell Echo",
-                "Overabundance I",
                 "Potent Exposure",
-                "Efficiency II"
+                "Cooldown Recovery II",
+                "Efficiency II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mana Remnants (Weapon Set 2)",
+              "gems": [
+                "Mana Remnants",
+                "Fleeting Remnants II",
+                "Interlude III"
               ]
             },
             {
               "slot": "Purity sceptre (Weapon Set 2)",
               "gems": [
                 "Purity of Fire",
-                "Mysticism II",
+                "Vitality II",
                 "Clarity II",
-                "Vitality II"
+                "Strong Hearted",
+                "Cool Headed"
               ]
             }
           ],
-          "watch": "Do not take Forced Outcome yet. Stay on the totem tree, finish the third Trial at level 80, and bank Spirit. Each totem reserves 75 Spirit, but Spirit only pays for totems up to the current limit; the source cites 150-210 Spirit from a good sceptre and up to 65 from a Solar Amulet. If Grim Pillars is still missing, stay on the plant clear setup.",
+          "watch": "Do not take Forced Outcome yet. Stay on the totem tree, finish the third Trial at level 80, and build the mana pool. The mana plan needs Eldritch Battery, Mind Over Matter and Pain Attunement; those are part of the level-96 respec, not this step.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "maps",
           "goals": [
-            "Reach level 80 and complete the third Trial of Ascendancy.",
-            "Build toward the current totem limit (four at Spell Totem 14-22 with Ancestral Bond); five or six need a higher Spell Totem limit or Unnamed Heartwood.",
-            "Cap elemental resistances and improve chaos resistance.",
-            "Keep saving for a better Spirit sceptre and a plus-level wand."
+            "Complete Archmage, Arctic Armour and Mana Remnants.",
+            "Reach the third Trial and take Forced Outcome at level 80.",
+            "Bank Spirit and mana; do not chase life rolls."
           ],
           "lookFor": [
             {
@@ -1616,14 +1613,14 @@
               "mods": [
                 "Spirit",
                 "increased Spirit",
-                "Purity of Fire, Purity of Ice or Purity of Lightning"
+                "Purity of Fire"
               ]
             },
             {
               "slot": "body armour",
               "mods": [
                 "Spirit",
-                "life",
+                "mana",
                 "resistances",
                 "chaos resistance"
               ]
@@ -1633,7 +1630,7 @@
               "mods": [
                 "Spirit",
                 "plus to level of all spell skills",
-                "attributes"
+                "mana"
               ]
             },
             {
@@ -1641,7 +1638,7 @@
               "mods": [
                 "totem damage",
                 "cast speed",
-                "life",
+                "mana",
                 "resistances"
               ]
             }
@@ -1653,9 +1650,9 @@
         {
           "id": "maps-crit-respec",
           "level": 80,
-          "label": "Critical-strike respec",
+          "label": "Crit gear and gem swap",
           "main": "Grim Pillars",
-          "summary": "At level 80 and with the third Ascendancy, take Forced Outcome and respec into spell critical strikes. The source reports up to double damage from this swap, but that number is a source claim here. Keep the totem link on Weapon Set 1 and move the new crit and utility points to Weapon Set 2 where they do not serve the totems.",
+          "summary": "Level 80 is the gear and gem crit swap, not the tree respec. The totem tree stays unchanged because the old level-80 refund was not legal; the full mana respec is taken at level 96. Add Cold Mastery, the second Branching Fissures tier and the full curse link.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1671,16 +1668,57 @@
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1; Biting Frost I does the crystal consumption."
-                },
-                "Biting Frost I",
+                "Entangle",
+                "Branching Fissures II",
+                "Magnified Area II",
+                "Morrigan's Insight",
                 "Living Lightning II",
-                "Branching Fissures I",
-                "Rapid Casting II",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Archmage (Weapon Set 2)",
+              "gems": [
+                "Archmage",
+                "Lightning Mastery"
+              ]
+            },
+            {
+              "slot": "Blasphemy (Weapon Set 2)",
+              "gems": [
+                "Blasphemy",
+                "Temporal Chains",
+                "Repulsion",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Arctic Armour (Weapon Set 2)",
+              "gems": [
+                "Arctic Armour",
+                "Clarity I",
+                "Knockback",
+                "Vitality I",
+                "Freeze"
+              ]
+            },
+            {
+              "slot": "Frost Bomb (Weapon Set 2)",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Cooldown Recovery II",
+                "Efficiency II",
                 "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mana Remnants (Weapon Set 2)",
+              "gems": [
+                "Mana Remnants",
+                "Fleeting Remnants II",
+                "Interlude III"
               ]
             },
             {
@@ -1693,43 +1731,23 @@
               ]
             },
             {
-              "slot": "Elemental Weakness (Weapon Set 2)",
-              "gems": [
-                "Elemental Weakness",
-                "Efficiency II",
-                "Cursed Ground",
-                "Heightened Curse",
-                "Ritualistic Curse"
-              ]
-            },
-            {
-              "slot": "Frost Bomb (Weapon Set 2)",
-              "gems": [
-                "Frost Bomb",
-                "Spell Echo",
-                "Overabundance I",
-                "Potent Exposure",
-                "Efficiency II"
-              ]
-            },
-            {
               "slot": "Purity sceptre (Weapon Set 2)",
               "gems": [
                 "Purity of Fire",
                 "Vitality II",
-                "Mysticism II",
-                "Clarity II"
+                "Clarity II",
+                "Strong Hearted",
+                "Cool Headed"
               ]
             }
           ],
-          "watch": "The third Ascendancy point goes into Forced Outcome, which makes critical hits inevitable. Respec the ordinary tree into spell critical chance and critical damage bonus, but keep the totem wheel and Ancestral Bond. Add critical chance on the wand and critical damage on jewels. Do not remove the Purity sceptre or the Spirit that keeps the totem count up.",
+          "watch": "The level-80 change is gear, gems and the third Ascendancy point. The tree stays on the maps-entry checkpoint; the full respec is at 96. Cold Mastery and the second Branching Fissures tier are the damage swaps. Keep the Purity sceptre and the mana rolls.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "maps",
           "goals": [
-            "Take Forced Outcome as the third Oracle notable.",
-            "Respec into spell critical chance and critical damage bonus without losing Ancestral Bond or the totem wheel.",
-            "Get critical hit chance for spells on the wand and critical damage bonus on jewels.",
-            "Keep the current totem limit active and keep elemental resistances capped."
+            "Take Forced Outcome at the third Trial.",
+            "Add Cold Mastery and Branching Fissures II.",
+            "Move to crit and mana rares; do not add life."
           ],
           "lookFor": [
             {
@@ -1748,8 +1766,7 @@
                 "critical damage bonus",
                 "totem damage",
                 "cast speed",
-                "life",
-                "resistances"
+                "mana"
               ]
             },
             {
@@ -1757,7 +1774,7 @@
               "mods": [
                 "Spirit",
                 "increased Spirit",
-                "Purity of Fire, Purity of Ice or Purity of Lightning"
+                "Purity of Fire"
               ]
             },
             {
@@ -1765,7 +1782,7 @@
               "mods": [
                 "Spirit",
                 "plus to level of all spell skills",
-                "attributes"
+                "mana"
               ]
             }
           ],
@@ -1779,10 +1796,10 @@
       "sub": [
         {
           "id": "endgame-life",
-          "level": 92,
-          "label": "Fourth Ascendancy life build",
+          "level": 96,
+          "label": "Mana EB/MoM low-life respec",
           "main": "Grim Pillars",
-          "summary": "The life-based endgame takes Unnamed Heartwood as the fourth Oracle notable. Totems now die six seconds after their life is reduced to 0, so they are effectively disposable; set the total Spell Totem level to exactly 14 to cut mana while keeping the base totem limit at two. This is the life setup the source calls the standard endgame version; expect four to six totems depending on Spell Totem level and how the Heartwood +1 interacts with Ancestral Bond.",
+          "summary": "The level-96 respec is the real tree change: Eldritch Battery converts energy shield to mana, Mind Over Matter spends mana before life, Pain Attunement rewards low life, and Whispers of Doom adds the second curse. Life is intentionally low; the mana pool is the defence.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1790,52 +1807,19 @@
                 "Spell Totem",
                 "Grim Pillars",
                 "Urgent Totems III",
-                "Efficiency II",
-                "Magnified Area II",
-                "Cold Mastery"
+                "Vorana's Siege",
+                "Rakiata's Flow",
+                "Execute III"
               ]
             },
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1; Biting Frost I does the crystal consumption."
-                },
-                "Biting Frost I",
+                "Entangle",
+                "Branching Fissures II",
+                "Magnified Area II",
+                "Morrigan's Insight",
                 "Living Lightning II",
-                "Branching Fissures I",
-                "Rapid Casting II",
-                "Magnified Area II"
-              ]
-            },
-            {
-              "slot": "Mana Tempest (Weapon Set 2)",
-              "gems": [
-                "Mana Tempest",
-                "Advancing Storm",
-                "Efficiency II",
-                "Lightning Mastery"
-              ]
-            },
-            {
-              "slot": "Elemental Weakness (Weapon Set 2)",
-              "gems": [
-                "Elemental Weakness",
-                "Efficiency II",
-                "Cursed Ground",
-                "Heightened Curse",
-                "Ritualistic Curse"
-              ]
-            },
-            {
-              "slot": "Frost Bomb (Weapon Set 2)",
-              "gems": [
-                "Frost Bomb",
-                "Spell Echo",
-                "Overabundance I",
-                "Potent Exposure",
                 "Efficiency II"
               ]
             },
@@ -1843,23 +1827,75 @@
               "slot": "Purity sceptre (Weapon Set 2)",
               "gems": [
                 "Purity of Fire",
-                "Mysticism II",
-                "Clarity II",
                 "Vitality II",
-                "Her Declaration",
-                "Seraph's Heart"
+                "Clarity II",
+                "Strong Hearted",
+                "Cool Headed"
+              ]
+            },
+            {
+              "slot": "Archmage (Weapon Set 2)",
+              "gems": [
+                "Archmage",
+                "Lightning Mastery"
+              ]
+            },
+            {
+              "slot": "Blasphemy (Weapon Set 2)",
+              "gems": [
+                "Blasphemy",
+                "Temporal Chains",
+                "Repulsion",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Arctic Armour (Weapon Set 2)",
+              "gems": [
+                "Arctic Armour",
+                "Clarity I",
+                "Knockback",
+                "Vitality I",
+                "Freeze"
+              ]
+            },
+            {
+              "slot": "Frost Bomb (Weapon Set 2)",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Cooldown Recovery II",
+                "Efficiency II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mana Remnants (Weapon Set 2)",
+              "gems": [
+                "Mana Remnants",
+                "Fleeting Remnants II",
+                "Interlude III"
+              ]
+            },
+            {
+              "slot": "Mana Tempest (Weapon Set 2)",
+              "gems": [
+                "Mana Tempest",
+                "Advancing Storm",
+                "Blood Magic",
+                "Efficiency II",
+                "Lightning Mastery"
               ]
             }
           ],
-          "watch": "Fourth Ascendancy goes into Unnamed Heartwood. Set the total Spell Totem level to exactly 14 after taking it; the source warns that extra Spell Totem levels raise mana without raising Grim Pillars damage, while 23+ also raises the base totem limit from 2 to 3. Keep Grim Pillars as high as possible, keep Entangle at level 1, and spend Spirit on the current totem limit.",
+          "watch": "This is the full mana respec. Take Eldritch Battery, Mind Over Matter and Pain Attunement, and keep Ancestral Bond and the totem wheel. Life is 5% increased at most; do not add life nodes. The sceptre must carry Purity of Fire so the aura supports cost no Spirit. Rakiata's Flow and Vorana's Siege are the expensive Lineage swap; use Cold Mastery and Efficiency II until you own them.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "endgame",
           "goals": [
-            "Take Unnamed Heartwood as the fourth Oracle notable.",
-            "Set total Spell Totem level to exactly 14 to keep the base limit at 2 and control mana; adjust for plus-level gear.",
-            "Reach the current totem limit (four to six) with Spirit on the sceptre, body armour and amulet.",
-            "Cap elemental resistances, build chaos resistance, and keep enough mana to place totems.",
-            "Upgrade Grim Pillars with the highest Thaumaturgic Flux you can use."
+            "Take Eldritch Battery, Mind Over Matter and Pain Attunement.",
+            "Move the rare slots to mana, crit and energy shield.",
+            "Keep fire, cold and lightning at 75% and chaos as high as possible."
           ],
           "lookFor": [
             {
@@ -1877,16 +1913,16 @@
               "mods": [
                 "Spirit",
                 "increased Spirit",
-                "Purity of Fire, Purity of Ice or Purity of Lightning"
+                "Purity of Fire"
               ]
             },
             {
               "slot": "body armour",
               "mods": [
+                "Morior Invictus",
                 "Spirit",
-                "life",
-                "resistances",
-                "chaos resistance"
+                "mana",
+                "resistances"
               ]
             },
             {
@@ -1894,7 +1930,7 @@
               "mods": [
                 "Spirit",
                 "plus to level of all spell skills",
-                "attributes"
+                "mana"
               ]
             },
             {
@@ -1903,8 +1939,7 @@
                 "critical damage bonus",
                 "totem damage",
                 "cast speed",
-                "life",
-                "resistances"
+                "mana"
               ]
             }
           ],
@@ -1916,9 +1951,9 @@
         {
           "id": "endgame-es-ci",
           "level": 100,
-          "label": "CI energy-shield min-max",
+          "label": "Level 100 min-max",
           "main": "Grim Pillars",
-          "summary": "The level-100 target respecs into Chaos Inoculation and Hallowed, then scales energy shield on every slot. The source says this costs about 30% of the damage for roughly three times the toughness. It is a distinct min-max target, not starter gear: high energy-shield bases, percent energy-shield jewels and faster energy-shield recharge are required to make the respec feel good.",
+          "summary": "The level-100 target is the same tree with perfect rares, jewels and flasks. The tree is complete at 96; the last levels are gear and jewel improvements, not new allocations.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1926,52 +1961,19 @@
                 "Spell Totem",
                 "Grim Pillars",
                 "Urgent Totems III",
-                "Efficiency II",
-                "Magnified Area II",
-                "Cold Mastery"
+                "Vorana's Siege",
+                "Rakiata's Flow",
+                "Execute III"
               ]
             },
             {
               "slot": "Entangle (Weapon Set 2)",
               "gems": [
-                {
-                  "name": "Entangle",
-                  "maxLevel": 1,
-                  "note": "Keep at level 1; Biting Frost I does the crystal consumption."
-                },
-                "Biting Frost I",
+                "Entangle",
+                "Branching Fissures II",
+                "Magnified Area II",
+                "Morrigan's Insight",
                 "Living Lightning II",
-                "Branching Fissures I",
-                "Rapid Casting II",
-                "Magnified Area II"
-              ]
-            },
-            {
-              "slot": "Mana Tempest (Weapon Set 2)",
-              "gems": [
-                "Mana Tempest",
-                "Advancing Storm",
-                "Efficiency II",
-                "Lightning Mastery"
-              ]
-            },
-            {
-              "slot": "Elemental Weakness (Weapon Set 2)",
-              "gems": [
-                "Elemental Weakness",
-                "Efficiency II",
-                "Cursed Ground",
-                "Heightened Curse",
-                "Ritualistic Curse"
-              ]
-            },
-            {
-              "slot": "Frost Bomb (Weapon Set 2)",
-              "gems": [
-                "Frost Bomb",
-                "Spell Echo",
-                "Overabundance I",
-                "Potent Exposure",
                 "Efficiency II"
               ]
             },
@@ -1979,23 +1981,75 @@
               "slot": "Purity sceptre (Weapon Set 2)",
               "gems": [
                 "Purity of Fire",
+                "Vitality II",
+                "Clarity II",
+                "Strong Hearted",
+                "Cool Headed"
+              ]
+            },
+            {
+              "slot": "Archmage (Weapon Set 2)",
+              "gems": [
+                "Archmage",
+                "Lightning Mastery"
+              ]
+            },
+            {
+              "slot": "Blasphemy (Weapon Set 2)",
+              "gems": [
+                "Blasphemy",
+                "Temporal Chains",
+                "Repulsion",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Arctic Armour (Weapon Set 2)",
+              "gems": [
+                "Arctic Armour",
                 "Clarity I",
-                "Mysticism II",
-                "Her Declaration",
-                "Seraph's Heart",
-                "Fire Mastery"
+                "Knockback",
+                "Vitality I",
+                "Freeze"
+              ]
+            },
+            {
+              "slot": "Frost Bomb (Weapon Set 2)",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Cooldown Recovery II",
+                "Efficiency II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mana Remnants (Weapon Set 2)",
+              "gems": [
+                "Mana Remnants",
+                "Fleeting Remnants II",
+                "Interlude III"
+              ]
+            },
+            {
+              "slot": "Mana Tempest (Weapon Set 2)",
+              "gems": [
+                "Mana Tempest",
+                "Advancing Storm",
+                "Blood Magic",
+                "Efficiency II",
+                "Lightning Mastery"
               ]
             }
           ],
-          "watch": "This is a full defensive respec. Chaos Inoculation sets life to 1 and grants chaos and bleeding immunity, so life rolls stop mattering and stun and ailment thresholds fall; Hallowed is the compensation. Respec into energy shield, keep the totem wheel and Ancestral Bond, and use jewels with both percent maximum energy shield and faster start of energy shield recharge. The optional final swap uses the Lineage support gems Rakiata's Flow and Vorana's Siege on the totem link, replacing Magnified Area II and Cold Mastery in the source's aspirational variant; the source's fuller swap also moves Biting Frost I to Morrigan's Insight on Entangle. Remove Elemental Weakness and Frost Bomb when using Rakiata's Flow because inverting negative resistances can backfire.",
+          "watch": "Do not change the tree. Upgrade the rares, add crit and mana jewels, and keep the Purity sceptre. The only optional swap is a perfect +5 spell wand; do not drop the Spirit sceptre for damage.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "endgame",
           "goals": [
-            "Respec into Chaos Inoculation and Hallowed.",
-            "Build high energy shield on every slot and use percent energy-shield plus faster-recharge jewels.",
-            "Keep the current totem limit active (four to six) and keep Ancestral Bond allocated.",
-            "Only consider the Rakiata's Flow Lineage swap if you also remove Elemental Weakness and Frost Bomb.",
-            "Treat the cited 30% damage loss and triple toughness as source claims."
+            "Perfect the wand, sceptre, amulet and jewels.",
+            "Keep the mana pool above the totem and aura costs.",
+            "Do not add life; the build is intentionally low-life."
           ],
           "lookFor": [
             {
@@ -2003,6 +2057,7 @@
               "mods": [
                 "energy shield",
                 "percent increased energy shield",
+                "mana",
                 "resistances"
               ]
             },
@@ -2012,6 +2067,7 @@
                 "energy shield",
                 "percent increased energy shield",
                 "Spirit",
+                "mana",
                 "resistances"
               ]
             },
@@ -2020,6 +2076,7 @@
               "mods": [
                 "energy shield",
                 "percent increased energy shield",
+                "mana",
                 "resistances"
               ]
             },
@@ -2029,16 +2086,17 @@
                 "energy shield",
                 "percent increased energy shield",
                 "movement speed",
+                "mana",
                 "resistances"
               ]
             },
             {
               "slot": "jewels",
               "mods": [
-                "percent maximum energy shield",
-                "faster start of energy shield recharge",
                 "critical damage bonus",
-                "totem damage"
+                "totem damage",
+                "cast speed",
+                "mana"
               ]
             },
             {
@@ -2079,30 +2137,21 @@
   ],
   "guide": {
     "summary": {
-      "text": "Grim Pillars Spell Totem Oracle is a Druid Oracle caster. Spell Totems repeatedly cast Grim Pillars, leaving ice crystals; Entangle supported by Biting Frost I consumes the crystals for the burst. The build levels as a physical spell caster with Contagion, Volcano, Bone Cage, Bonestorm and Entangle, respecs to totems once Ancestral Bond and enough Spirit exist, then moves through a critical-strike respec into a life-based endgame and finally a Chaos Inoculation energy-shield min-max. The cited guides target Path of Exile 2 0.5.5; this guide is pinned to the repository's 0.5.0 / PoB2 v0.23.1 facts and is authored and not verified.",
+      "text": "Grim Pillars Spell Totem Oracle is a Druid Oracle that starts as a physical spell caster, respecs to Spell Totem Grim Pillars in Act 4, and then moves into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; the repository is pinned to 0.5.0 and PoB2 v0.23.1, so the guide is authored and not measured.",
       "facts": []
     },
     "leveling": {
-      "text": "Follow campaign-start (level 1), campaign-bone-cage (6), campaign-bonestorm (14) and campaign-entangle (30) in order. Contagion carries the first levels, Bone Cage with Spell Cascade is the clear skill from level 6, Bonestorm plus Thunderstorm with Living Lightning is the boss combo from level 14, and Entangle with Branching Fissures I takes over clear in Act 3. Take The Unseen Path at the first Trial and The Lesser Harm at the second. The totem respec is a separate step at level 52 because it needs Ancestral Bond, Spirit and a Purity sceptre, not just the Spell Totem gem.",
+      "text": "Follow campaign-start (1), campaign-bone-cage (6), campaign-bonestorm (14) and campaign-entangle (30). Contagion carries the first levels, Bone Cage with Spell Cascade is the clear skill from 6, Bonestorm plus Thunderstorm with Living Lightning is the boss combo from 14, and Entangle with Branching Fissures takes over clear in Act 3. Take The Unseen Path at the first Trial and The Lesser Harm at the second. The totem respec is a separate step at 52 because it needs Ancestral Bond, Spirit and a Purity sceptre, not just the Spell Totem gem.",
       "facts": []
     },
     "maps": {
-      "text": "Follow totem-respec (52), interludes (60), maps-entry (68) and maps-crit-respec (80). Put Spell Totem and Grim Pillars on Weapon Set 1 and all utility and debuff skills on Weapon Set 2; totems inherit Weapon Set 1 passives regardless of the active set. Build Spirit toward the current totem limit; the limit comes from Spell Totem level, Ancestral Bond and later Unnamed Heartwood, not from Spirit alone. Do not take Forced Outcome before level 80 and the third Trial. The critical-strike respec is a real tree change, not a cosmetic link swap.\n\nUse the Path of Exile 2 tree only. The mandatory keystone is Ancestral Bond (node 45202): your totem limit is doubled, placing totems needs no charge, and each totem reserves 75 Spirit. Weapon Set 1 takes the totem package: totem damage, totem cast and attack speed, totem placement speed, totem area, Ancestral Conduits (51820), Supportive Ancestors (19249), Ancestral Reach (43396), Mighty Trunk (45400), Rustle of the Leaves (27096) and Stormcharged (38535). Weapon Set 2 takes utility: cast speed, area, mana regeneration, Arcane Surge on critical hit, Touch the Arcane (27626), Overzealous (10295), Casting Cascade (44005) and attributes. The life endgame also uses All Natural (58016), Endless Blizzard (19955), Glaciation (41972), Sigil of Lightning (46024), Sigil of Ice (40803), Desensitisation (28267), Controlling Magic (13823), Limitless Pursuit (37888) and Cower Before the First Ones (12940). Cold Nature (26518) is used at 80 and refunded at 92. The 80 crit respec adds Vulgar Methods (27303), Barbaric Strength (50562) and Calculated Hunter (20963), keeps Cold Nature, and adds Cold Mastery to the totem link. The 92 life respec adds Desensitisation and Controlling Magic and refunds Cold Nature while taking Unnamed Heartwood. The 100 energy-shield respec adds Chaos Inoculation (56349), Hallowed (34531), Ancient Aegis (5728), Enhanced Barrier (44299), Illuminated Crown (1823) and Cirel of Tarth's Light (21213), and refunds Bolstering Presence (64299), Vulgar Methods (27303), Barbaric Strength (50562), Controlling Magic (13823), Lasting Incantations (58096), Wasting Casts (61444) and Calculated Hunter (20963). The step schema has no per-step tree field, so this paragraph is the authoritative added/refunded list. Respec at The Hooded One when attributes or pathing change; never substitute Path of Exile 1 nodes. Pinned PoB2 v0.23.1 does not model Ancestral Bond's doubled totem limit or charge removal, so these counts are authored.\n\nThe pinned 0.5.0 names differ from the 0.5.5 names used by the cited planner. Mapping: Arcane Tempo becomes Rapid Casting I/II/III, Inspiration becomes Efficiency I/II, Magnified Effect becomes Magnified Area I/II, Ancestral Urgency becomes Urgent Totems I/II/III, Explosive Growth becomes Accelerated Growth, Concentrated Effect becomes Concentrated Area, Strip Away becomes Potent Exposure, Fast Forward becomes Compressed Duration I/II, Lightning Infusion becomes Lightning Attunement, Burgeon becomes Burgeon I/II, Swift Affliction becomes Swift Affliction I/II/III, Zenith becomes Zenith I/II, Clarity becomes Clarity I/II, and Overabundance becomes Overabundance I/II. Keep Entangle at level 1 because Biting Frost I consumes the ice crystals without needing Entangle damage. Level Grim Pillars as high as possible; Spell Totem level sets totem life, mana, totem resistances and the base totem limit (2 at level 14-22, 3 at 23+). After Unnamed Heartwood, set total Spell Totem level to exactly 14.\n\nOracle order from the source: The Unseen Path (5571), The Lesser Harm (34313), Forced Outcome (55135), Unnamed Heartwood (52374). Each two-point award buys the major notable plus its paired minor: the first pair adds a passive point, the second adds Critical Damage Bonus on You (25092), the third adds Critical Hit Chance (378), and the fourth adds Totem Cast and Attack Speed (15275). The first pair is taken in campaign-bonestorm and the second in campaign-entangle. The Unseen Path reveals Comradery (49153) and additional totem and critical nodes. The Lesser Harm is the defensive pair. Forced Outcome makes critical hits inevitable and enables the level-80 crit respec. Unnamed Heartwood adds one maximum totem and makes totems die six seconds after their life is reduced to 0. Do not take Forced Outcome before level 80 and the third Trial; do not take Unnamed Heartwood before the fourth Trial.\n\nSpirit is the build's gating resource, but it only pays for totems up to the current limit. The source targets 100 Spirit from the campaign and Interludes, 150-210 from a good sceptre, up to 65 from a Solar Amulet implicit, and a Spirit prefix on body armour or amulet. There is no helmet Spirit affix in the pinned data. Each totem reserves 75 Spirit; extra Spirit above the totem cap is wasted. Use a sceptre with Purity of Fire, Purity of Ice or Purity of Lightning so Mysticism, Vitality and Clarity cost no Spirit; other sceptres do not support this tech. Gear priorities are Spirit, plus levels to spells and Grim Pillars, maximum life before the CI respec, energy shield after it, elemental and chaos resistances, then mana and cast speed. Take enough Strength, Intelligence and Dexterity to meet gem and gear requirements; respec attributes at The Hooded One if an upgrade breaks a requirement. Use charms for stun, freeze and slow safety; the source's endgame examples are a stun charm, Nascent Hope for freeze and The Fall of the Axe for slow. The cited uniques are Nascent Hope, The Fall of the Axe, Darkness Enthroned and Mageblood; Rakiata's Flow and Vorana's Siege are Lineage support gems, not items. Grim Pillars itself is a special/Expedition gem; acquisition in 0.5.5 is UNKNOWN, with the plant clear setup as the fallback. Acquisition of the uniques is UNKNOWN outside the cited guides; the fallback for every unique is a rare Spirit, resistance and mana piece.",
+      "text": "Follow totem-respec (52), interludes (60), maps-entry (68) and maps-crit-respec (80). Put Spell Totem and Grim Pillars on Weapon Set 1 and every utility skill on Weapon Set 2; totems inherit Weapon Set 1 passives regardless of the active set. The mana plan comes online in three stages: Archmage and Mana Remnants at 68, the crit gear and Cold Mastery swap at 80, and the full tree respec at 96. The 80 checkpoint deliberately keeps the 68 tree because the old 80 refund was not a legal respec; the 96 checkpoint is the real tree change. Do not add life nodes: Eldritch Battery and Mind Over Matter turn the mana pool into the defence layer. The source build runs 409 Spirit with 43 unreserved; keep enough unreserved for the utility links. The main totem six-link follows the source, while the curse and Frost Bomb links use Heightened Curse and Magnified Area instead. Fallbacks: a rare energy-shield/Spirit body for Morior Invictus, a rare Sapphire Ring for Dream Fragments, magic charms for Rite of Passage and For Utopia, and the level-80 six-link until you own Vorana's Siege and Rakiata's Flow.",
       "facts": []
     },
     "bossing": {
-      "text": "Follow endgame-life (92) and endgame-es-ci (100). The life version takes Unnamed Heartwood as the fourth ascendancy and sets total Spell Totem level to exactly 14 to control mana and keep the base limit at 2. The level-100 target respecs into Chaos Inoculation and Hallowed and scales energy shield on every slot. The Rakiata's Flow Lineage swap is optional only if Elemental Weakness and Frost Bomb are removed. Both endgame snapshots are authored targets.\n\nSources read on 2026-12-06: Maxroll Grim Pillars Spell Totem Oracle guide and planner z7coxn0y (https://maxroll.gg/poe2/build-guides/grim-pillars-spell-totem-oracle-build-guide), InsaneBuild Oracle Grim Pillars Spell Totem (https://insanebuild.gg/blog/path-of-exile-2/build-guide/oracle-grim-pillars-spell-totem-build), Guides Factory Grim Pillars Spell Totem Oracle (https://guides-factory.com/guides/poe-2-grim-pillars-spell-totem-oracle) and poebuilds.app Grim Pillars Spell Totem Oracle (https://poebuilds.app/builds/grim-pillars-spell-totem-oracle). The sources target 0.5.5 and disagree on the earliest Grim Pillars timing: InsaneBuild says level 22, while the Maxroll planner places the complete respec in Act 4 at level 52. This guide follows the Maxroll planner. The repository pins game 0.5.0, PoB2 v0.23.1 and commit 7d6f530cbdab20389ff8bc6ba97a37ac27f74e41; generated PoE 2 build data is empty. The published PoB2 export is an authored maps-entry scaffold (tree, Oracle allocations and gem groups); it carries no full item snapshot and is not a feasibility proof. No feasibility fixture or verified acquisition exists for this guide. Pinned PoB2 v0.23.1 does not model Ancestral Bond's doubled totem limit or its charge removal, and its parsed joined line can read as a Spirit more multiplier, so the totem counts here are authored. Schema validation is not proof of correctness.",
+      "text": "Follow endgame-life (96) and endgame-es-ci (100). The 96 respec takes Eldritch Battery, Mind Over Matter, Pain Attunement and Whispers of Doom; life is intentionally low and mana is the buffer. The 100 target is the same tree with perfect rares, jewels and flasks. Rakiata's Flow and Vorana's Siege are the expensive Lineage swap; remove Frost Bomb, and Elemental Weakness if you use it, when you equip Rakiata's Flow, because inverting negative resistances can backfire. Grim Pillars acquisition in 0.5.5 is UNKNOWN; stay on the plant clear setup until it drops or trade for it. Sources read on 2026-12-07: poebuilds.cc BalorMage Grim Pillars Oracle (https://www.poebuilds.cc/poe2/build/_1tQabgAKZ8) and the public PoB (https://pobb.in/Q6-lXxCU3a0A). The source is 0.5.5; this guide is pinned to 0.5.0 and PoB2 v0.23.1. The endgame rares are renamed and their rolls are varied; the tree is the source allocation with the ascendancy nodes stored separately. The repository has no numerical PoE2 verifier; npm run verify:poe2 checks the structure, so the guide is authored and not measured.",
       "facts": []
     }
-  },
-  "pob": {
-    "ref": "v0.23.1",
-    "checkpoint": "maps-entry",
-    "code": "eJztWltv27gSfvevIATs03IbXnXpsbNIu2k2QNrmNOn28YCVxjZRifKhqDT59wek5FuiNI4d4PShL4TMGQ6_b2ZIURyP_7ytSnQDttG1mUT0FYkQmLwutJlNos_X7_5Ioz-PR-NL5eYfp29aXXoJOx4hNA6_0I2G7-_rAibR9afT0wjlc2VV7sBewA2UJ62rO-lUlQ1EyCk7A_fPckLyHxqhSmlzVeffwJ3Zul1MIhqhvFRN80FVMIn-sq0uIqSaHEzxdt3_0aq8hAiVfqJJFKfRUcB19U2XZYNU7vQNhB9X4LxRL13Kr8AhXax7l_0BzMl66FtV5s0kYtF9QegDo76WUEwiZ1tYWUJofAYVyuvWhHnRjbJaGXdeTKL34NTVAsryunZQRcioCq4WkE-i0Iv67p4TZRH6b6tK7e4mEYlQ42f2Zq7aqqqNNxYGrC1eluoO7BLZWVl_VSXt8aEZVEsMhXLq6NxB1Ryd-SZwOoPqPr5thke7UDyzurrUZalss8nPd6NV_1MEN4wcSmkLzx58PtsZGBf80Vy1i0Vt3fXcAmyS63S66DXo_Px8zfDRCAZLm8Y7or3tfdk-jnYP6qfTqc41mPxuaep7vUl7LUe7U14P6gl7m_vSHUa4B9X3amb0VENxYkENs12pIK_zDMZbtl-A9KNYH-E97kbutNPRgZ2O7rPTnRqnzKzcWibrvicct1Q8dO2vJ9wjJd5op83sna0b1zt5k0snRUGMdk6FDZuHchuCtwfLC32jzexCz-bOaDMbTv1OCa20npH89-y_QPr_APE-UbbK5HPvSd00rYVmKNZLHbRUekbE79s_OO6PAt6D_Se10MVb1bhHQx80UK_yjLhvWn6BoD8G9Gfa8t4ro66hWkDjtt8bRqFV_1Mnnw0jBx_mNvHskRwnxY0yuXe4q201sC5WCiho7Joa23YPZfkIyl_HnR_v-v3u-V41DuzdQHDXm32vs_uOv2370AA_ivVnWvunJVRgnCq_gPpmoNn69lkJ0Vr61D7wwODBZ6GHCH-tkR9RfdvaBgp_J2GKgfXRiVEn35Xpps1DAzqIb1-ep9Mp5EPn3L_BLz8wUKCg-CymndUXIXoP4M-09sMZ_E1dfd30W_dh0PU-tdZXBg711AaSPRIhXPyc5vN6IA266ykv3DUBVtYOJfUQ1h7czk1uQTVwoSs9lOYfb8Cqr60plMlh99P9ltlDiQ5j3IPsZe3AuNPbRe0_EAbYdgpoqbEr2227h9J9BOWvl9L_ZRO7bK12dx-n77TdurPp-lE9RZ3kqb1s087BGbKFaZ9bvbvG6Vw31XBerMTPucxbjnmJi7whePu8wUvlHTVMshc-g2I_4gUIDgDbg94_2gWww_yW0mcQXA55AYZD2HZZ1v2PK3ChaNX9asJzmKWvX_nn7fKV71mWrj4F775Gnz-c__vz6ehCT6FZWD0bnTjX-hPbF2WK0Xm1KHWuXfMa0dGZVcY1KEz3GoUiHaIoXFH8ZZU2o98ZQa5GlbrVVVsFyeh37rs65XqKVFmi7jzQoR5R8hvS_curuyvycihGFwD5HBpEf_PjljY9TvR9Dgbd1W2nrjqD4-DiDaa-Tue0K30dEKaqLV30oG5X1i6kwyT6AmpRG0QjpF0XOrrh_oeKbK1IhhX_hrIC96Tam7q4Qye2qlv7pO5ZWd9As4PJ2u2gBeXT6E6qttyBxCf_rU93UxvyXBe8VUaHNA6PH2oHzfHopHXz2kKBLus3DMGtXy9oWlt0eqtLeOc_Y-zda-TmgCq1aP4A4-wdWqim0TeAnAXAqCv69sVg5V_oyhR-naKZrx03r9CHOiBDjVGLZl47pBufm2VbQPEv1ACECc5AWdRA7nRtAga1BNdVqJtX6AwMWOWgQFNbV2HUrNUFIL8VYGRqn7WBSgXKn2D81_WrQL0njND42gIsS9Fht1qXoReQB1IbxXDZF769W1fPxoE1KmxflG7VwbsE33DGpm4om9MImboAX8FmQmAmE4k5oykWVBAsSZpiybMUS5lQHBOS4jjNUpxkMcGUUOJblklMieQCU8oyhinlXGJKRex7EkExZYIT38YMU5YJgqmg1LexFJjGMosxTSSRvqWJb1OBaRJLiWkqRIppxkSGaZZJiRlhkmJGsjTDjNJUYMZEaKVMMWMxjTHjPGWY8YwTzCTJGGZSJgSzmGYxZrGkKWYJ8c-JIBKzJGYxZikhDLNUCP-cJAKzLJYMc0IFxZwkKfXeyQTmnJEMcy4Yx5wnjGEuvDUuOOWYxzRLME_SNMU8lVxiniYkwTyjnGJBUsKxoDGVvo0zLGiWMCxYlgosOOExFpxnvo0lx0IIKbEQMiZYSEYYFlIQ_5ymEouYMIFFzIjEIqFxikXCYo5Fkvm5Upr4VkqGRUYz30qeYJFlPMWSkFRgSSjxrfeeJDHLsKREMixpygiWgsQJlkIyiqXMOMcyTmSCZUpo7NvMtz4HZEYyjmXGY4ZllvlcIZJKHFMhBI45TQiOeZIwHAuWZTiWNAv_mwiXdt3nezOJouOx_9ayuoDmeHzinNVfWwfLPtQ4-6FL2ZCjfRZ2edblU8iYgWwI0e1j2UcxRM7HJkIF3PZ2I6SN65_7kHWuHnBv59jOmcGNnes23XXfOdHR8fhog-KRX-ndluh3g-PR-OjB32n-BwCzg-k=",
-    "codeHash": "f22b66d9f69fd4abc8e6b8be375b7d32d2043f6764ce1af00542f1b49d233ec7",
-    "steps": [
-      "maps-entry"
-    ]
   },
   "changelog": [
     {
@@ -2113,9 +2162,20 @@
         "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored.",
         "Converted to the standard three-root guide structure with a four-section guide."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Re-authored the L52-L100 endgame around the public BalorMage mana EB/MoM low-life variant (poebuilds.cc, pobb.in/Q6-lXxCU3a0A).",
+        "Replaced the Maxroll late-game gear and tree; rares renamed and rolls varied.",
+        "Deferred the tree crit respec to L96 because the old L80 refund was not legal; the structural verifier now passes.",
+        "Removed the stale PoB export; numerical evidence is the source build, not a guide measurement.",
+        "Kept the stable step ids for existing URLs even though endgame-life is now the mana low-life respec and endgame-es-ci is the level-100 min-max."
+      ]
     }
   ],
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "gear": {
     "campaign-start": [
       {
@@ -2468,810 +2528,873 @@
     "totem-respec": [
       {
         "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "Gain 10 charges per minute",
-          "+2 Charm Slots",
-          "+29% to Fire Resistance",
-          "+28% to Lightning Resistance",
-          "+101 to maximum Life",
-          "+75 to maximum Mana"
-        ],
+        "base": "Rare Wide Belt",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+70 to maximum Life",
+          "+40 to maximum Mana",
+          "+25% to Fire Resistance",
+          "+25% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
-        "mods": [
-          "64% increased Spell Damage",
-          "+2 to Level of all Spell Skills",
-          "14% increased Cast Speed",
-          "Gain 6% of Damage as extra Lightning Damage"
-        ],
+        "base": "Rare Bone Wand",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "60% increased Spell Damage",
+          "12% increased Cast Speed",
+          "+90 to maximum Mana"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Rare Solar Amulet",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+20 to Spirit",
+          "+20 to maximum Life",
+          "+40 to maximum Mana"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+24% to Fire Resistance",
-          "+19% to Lightning Resistance",
-          "+99 to maximum Life",
-          "+83 to maximum Mana"
-        ],
+        "base": "Rare Kamasan Tiara",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "30% increased Energy Shield",
+          "+50 to maximum Life",
+          "+60 to maximum Mana",
+          "+20% to Fire Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Purity Sceptre",
-        "mods": [
-          "37% increased Spirit"
-        ],
+        "base": "Rare Shrine Sceptre",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+80 to Spirit",
+          "30% increased Spirit",
+          "Grants Skill: Level 12 Purity of Fire",
+          "+15 to maximum Mana"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+92 to maximum Life",
-          "+46 to Spirit"
-        ],
+        "base": "Rare Vile Robe",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+30 to Spirit",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+30% to Cold Resistance",
-          "+29% to Lightning Resistance",
-          "+93 to maximum Life",
-          "+74 to maximum Mana"
-        ],
+        "base": "Rare Opulent Gloves",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Energy Shield",
+          "40% increased Energy Shield",
+          "+60 to maximum Mana",
+          "+25% to Cold Resistance"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
-        "mods": [
-          "20% increased Movement Speed"
-        ],
+        "base": "Rare Elegant Slippers",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+50 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+40 to maximum Mana"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Topaz Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+40 to maximum Mana",
+          "10% increased Cast Speed",
+          "+15 to Strength"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Sapphire Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance",
+          "+40 to maximum Mana",
+          "10% increased Cast Speed",
+          "+15 to Intelligence"
+        ]
       }
     ],
     "interludes": [
       {
         "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "Gain 10 charges per minute",
-          "+2 Charm Slots",
-          "+29% to Fire Resistance",
-          "+28% to Lightning Resistance",
-          "+101 to maximum Life",
-          "+75 to maximum Mana"
-        ],
+        "base": "Rare Wide Belt",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+85 to maximum Life",
+          "+50 to maximum Mana",
+          "+28% to Fire Resistance",
+          "+28% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Lifesprig",
+        "base": "Rare Bone Wand",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
         "mods": [
-          "+2 to Level of all Spell Skills",
-          "8% increased Cast Speed",
-          "+15 to maximum Mana",
-          "Leech 1% of maximum Life on Spell Cast",
-          "Gain 10% of Damage as extra Lightning Damage"
-        ],
-        "rarity": "UNIQUE",
-        "ilvl": 99,
-        "budget": "authored"
+          "+3 to Level of all Spell Skills",
+          "75% increased Spell Damage",
+          "16% increased Cast Speed",
+          "+120 to maximum Mana"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Rare Solar Amulet",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+30 to Spirit",
+          "+25 to maximum Life",
+          "+50 to maximum Mana"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+24% to Fire Resistance",
-          "+19% to Lightning Resistance",
-          "+99 to maximum Life",
-          "+83 to maximum Mana"
-        ],
+        "base": "Rare Kamasan Tiara",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Energy Shield",
+          "35% increased Energy Shield",
+          "+55 to maximum Life",
+          "+75 to maximum Mana",
+          "+22% to Fire Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Purity Sceptre",
-        "mods": [
-          "37% increased Spirit"
-        ],
+        "base": "Rare Shrine Sceptre",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+110 to Spirit",
+          "45% increased Spirit",
+          "Grants Skill: Level 15 Purity of Fire",
+          "+18 to maximum Mana"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+92 to maximum Life",
-          "+46 to Spirit"
-        ],
+        "base": "Rare Vile Robe",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+35 to Spirit",
+          "+32% to Cold Resistance",
+          "+32% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+30% to Cold Resistance",
-          "+29% to Lightning Resistance",
-          "+93 to maximum Life",
-          "+74 to maximum Mana"
-        ],
+        "base": "Rare Opulent Gloves",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Energy Shield",
+          "50% increased Energy Shield",
+          "+70 to maximum Mana",
+          "+26% to Cold Resistance"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
-        "mods": [
-          "20% increased Movement Speed"
-        ],
+        "base": "Rare Elegant Slippers",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+60 to maximum Life",
+          "+32% to Lightning Resistance",
+          "+50 to maximum Mana"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Topaz Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+50 to maximum Mana",
+          "12% increased Cast Speed",
+          "+18 to Strength"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Sapphire Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+22% to Cold Resistance",
+          "+50 to maximum Mana",
+          "12% increased Cast Speed",
+          "+18 to Intelligence"
+        ]
       }
     ],
     "maps-entry": [
       {
         "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "Gain 10 charges per minute",
-          "+2 Charm Slots",
-          "+29% to Fire Resistance",
-          "+28% to Lightning Resistance",
-          "+101 to maximum Life",
-          "+75 to maximum Mana"
-        ],
+        "base": "Rare Wide Belt",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+95 to maximum Life",
+          "+55 to maximum Mana",
+          "+30% to Fire Resistance",
+          "+30% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Lifesprig",
+        "base": "Rare Bone Wand",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
         "mods": [
-          "+2 to Level of all Spell Skills",
-          "8% increased Cast Speed",
-          "+15 to maximum Mana",
-          "Leech 1% of maximum Life on Spell Cast",
-          "Gain 10% of Damage as extra Lightning Damage"
-        ],
-        "rarity": "UNIQUE",
-        "ilvl": 99,
-        "budget": "authored"
+          "+3 to Level of all Spell Skills",
+          "85% increased Spell Damage",
+          "20% increased Cast Speed",
+          "+130 to maximum Mana"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Strength",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Rare Solar Amulet",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+40 to Spirit",
+          "+30 to maximum Life",
+          "+60 to maximum Mana"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+24% to Fire Resistance",
-          "+19% to Lightning Resistance",
-          "+99 to maximum Life",
-          "+83 to maximum Mana"
-        ],
+        "base": "Rare Kamasan Tiara",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Energy Shield",
+          "38% increased Energy Shield",
+          "+60 to maximum Life",
+          "+85 to maximum Mana",
+          "+25% to Fire Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Purity Sceptre",
-        "mods": [
-          "37% increased Spirit"
-        ],
+        "base": "Rare Shrine Sceptre",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+140 to Spirit",
+          "55% increased Spirit",
+          "Grants Skill: Level 18 Purity of Fire",
+          "+20 to maximum Mana"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+92 to maximum Life",
-          "+46 to Spirit"
-        ],
+        "base": "Rare Vile Robe",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+40 to Spirit",
+          "+34% to Cold Resistance",
+          "+34% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+30% to Cold Resistance",
-          "+29% to Lightning Resistance",
-          "+93 to maximum Life",
-          "+74 to maximum Mana"
-        ],
+        "base": "Rare Opulent Gloves",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "60% increased Energy Shield",
+          "+80 to maximum Mana",
+          "+28% to Cold Resistance"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
-        "mods": [
-          "20% increased Movement Speed"
-        ],
+        "base": "Rare Elegant Slippers",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+34% to Lightning Resistance",
+          "+60 to maximum Mana"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Topaz Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+24% to Lightning Resistance",
+          "+60 to maximum Mana",
+          "14% increased Cast Speed",
+          "+20 to Strength"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+48 to maximum Life",
-          "+67 to maximum Mana",
-          "17% increased Cast Speed"
-        ],
+        "base": "Rare Sapphire Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+24% to Cold Resistance",
+          "+60 to maximum Mana",
+          "14% increased Cast Speed",
+          "+20 to Intelligence"
+        ]
       }
     ],
     "maps-crit-respec": [
       {
         "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "20% of Flask recovery applied instantly",
-          "+2 Charm Slots",
-          "+26 to Strength",
-          "+40% to Fire Resistance",
-          "+39% to Cold Resistance",
-          "+166 to maximum Life",
-          "+118 to maximum Mana"
-        ],
+        "base": "Rare Wide Belt",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+90 to maximum Life",
+          "+50 to maximum Mana",
+          "+20% to Cold Resistance",
+          "+30% to Lightning Resistance",
+          "+10% to Chaos Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
-        "mods": [
-          "78% increased Spell Damage",
-          "+3 to Level of all Spell Skills",
-          "26% increased Cast Speed",
-          "51% increased Critical Hit Chance for Spells",
-          "Gain 21% of Damage as extra Lightning Damage",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Rare Bone Wand",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+4 to Level of all Spell Skills",
+          "90% increased Spell Damage",
+          "40% increased Critical Hit Chance for Spells",
+          "60% increased Elemental Damage",
+          "+120 to maximum Mana",
+          "+1 to Level of all Spell Skills",
+          "30% increased Cast Speed"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Spirit",
-          "+2 to Level of all Spell Skills",
-          "+40 to Spirit"
-        ],
+        "base": "Rare Solar Amulet",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "Allocates Efficient Casting",
+          "+12 to Spirit",
+          "+25 to maximum Life",
+          "+55 to maximum Mana",
+          "+35 to Spirit",
+          "+1 to Level of all Spell Skills",
+          "+20 to Strength",
+          "+20% to Cold Resistance"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+29% to Cold Resistance",
-          "+29% to Lightning Resistance",
-          "+14% to Chaos Resistance",
-          "+157 to maximum Life",
-          "+132 to maximum Mana",
-          "+18% to Lightning Resistance"
-        ],
+        "base": "Rare Kamasan Tiara",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Energy Shield",
+          "35% increased Energy Shield",
+          "+40 to maximum Life",
+          "+100 to maximum Mana",
+          "+25% to Fire Resistance",
+          "+30% to Cold Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Gale Song",
-        "mods": [
-          "81% increased Spirit",
-          "+34 to maximum Mana",
-          "15% increased Spirit"
-        ],
+        "base": "Rare Shrine Sceptre",
         "rarity": "RARE",
         "ilvl": 80,
-        "budget": "authored"
+        "budget": "authored",
+        "mods": [
+          "+160 to Spirit",
+          "60% increased Spirit",
+          "Grants Skill: Level 18 Purity of Fire",
+          "+20 to maximum Mana"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
-        "mods": [
-          "+25 to Spirit",
-          "+25% to Cold Resistance",
-          "+34% to Lightning Resistance",
-          "+14% to Chaos Resistance",
-          "+206 to maximum Life",
-          "+52 to Spirit",
-          "+18% to Fire Resistance"
-        ],
+        "base": "Rare Vile Robe",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Energy Shield",
+          "50% increased Energy Shield",
+          "+50 to Spirit",
+          "+100 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+32% to Fire Resistance",
-          "+33% to Lightning Resistance",
-          "+13% to Chaos Resistance",
-          "+109 to maximum Life",
-          "+95 to maximum Mana",
-          "+18% to Cold Resistance"
-        ],
+        "base": "Rare Opulent Gloves",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "80% increased Energy Shield",
+          "+80 to maximum Mana",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
-        "mods": [
-          "+25% to Cold Resistance",
-          "+25% to Lightning Resistance",
-          "+107 to maximum Life",
-          "+77 to maximum Mana",
-          "30% increased Movement Speed"
-        ],
+        "base": "Rare Elegant Slippers",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "70% increased Energy Shield",
+          "+80 to maximum Mana",
+          "+30% to Fire Resistance",
+          "+30% to Lightning Resistance",
+          "30% increased Movement Speed"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+104 to maximum Life",
-          "+157 to maximum Mana",
-          "23% increased Cast Speed"
-        ],
+        "base": "Rare Topaz Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+22% increased Lightning Damage",
+          "+110 to maximum Mana",
+          "18% increased Cast Speed",
+          "+25 to Strength"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+104 to maximum Life",
-          "+157 to maximum Mana",
-          "23% increased Cast Speed"
-        ],
+        "base": "Rare Sapphire Ring",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+110 to maximum Mana",
+          "18% increased Cast Speed",
+          "+25 to Intelligence"
+        ]
       }
     ],
     "endgame-life": [
       {
         "slot": "Belt",
-        "base": "Rare Belt",
-        "mods": [
-          "20% of Flask recovery applied instantly",
-          "+2 Charm Slots",
-          "+26 to Strength",
-          "+40% to Fire Resistance",
-          "+39% to Cold Resistance",
-          "+166 to maximum Life",
-          "+118 to maximum Mana"
-        ],
+        "base": "Thread of Tides",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 81,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "28% increased Flask Charges gained",
+          "+110 to Armour",
+          "+55 to maximum Mana",
+          "+20% to Cold Resistance",
+          "+35% to Lightning Resistance",
+          "+15% to Chaos Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Rare Wand",
-        "mods": [
-          "80% increased Spell Damage",
-          "+5 to Level of all Cold Spell Skills",
-          "35% increased Cast Speed",
-          "48% increased Critical Hit Chance for Spells",
-          "Gain 23% of Damage as extra Lightning Damage",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Glyph Song",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+4 to Level of all Spell Skills",
+          "105% increased Spell Damage",
+          "50% increased Critical Hit Chance for Spells",
+          "75% increased Elemental Damage",
+          "+180 to maximum Mana",
+          "+1 to Level of all Spell Skills",
+          "40% increased Cast Speed",
+          "Gain 10% of Elemental Damage as Extra Cold Damage",
+          "+1 to Level of all Spell Skills"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
-        "mods": [
-          "+13 to Spirit",
-          "+2 to Level of all Spell Skills",
-          "+40 to Spirit"
-        ],
+        "base": "Spirit Nexus",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 53,
+        "budget": "authored",
+        "mods": [
+          "Allocates Efficient Casting",
+          "+12 to Spirit",
+          "+28 to maximum Life",
+          "+65 to maximum Mana",
+          "+42 to Spirit",
+          "+1 to Level of all Spell Skills",
+          "+22 to Strength",
+          "+25% to Cold Resistance"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Helmet",
-        "mods": [
-          "+29% to Cold Resistance",
-          "+29% to Lightning Resistance",
-          "+14% to Chaos Resistance",
-          "+157 to maximum Life",
-          "+132 to maximum Mana",
-          "+18% to Lightning Resistance"
-        ],
+        "base": "Thought Crown",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 81,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Energy Shield",
+          "35% increased Energy Shield",
+          "+45 to maximum Life",
+          "+120 to maximum Mana",
+          "12% increased Rarity of Items found",
+          "+30% to Fire Resistance",
+          "+35% to Cold Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Gale Song",
-        "mods": [
-          "81% increased Spirit",
-          "+34 to maximum Mana",
-          "15% increased Spirit"
-        ],
+        "base": "Dawn Chorus",
         "rarity": "RARE",
-        "ilvl": 80,
-        "budget": "authored"
+        "ilvl": 69,
+        "budget": "authored",
+        "mods": [
+          "+180 to Spirit",
+          "65% increased Spirit",
+          "Grants Skill: Level 15 Purity of Fire",
+          "+20 to maximum Mana",
+          "15% increased Spirit"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Body Armour",
+        "base": "Morior Invictus",
+        "rarity": "UNIQUE",
+        "ilvl": 84,
+        "budget": "authored",
         "mods": [
-          "+25 to Spirit",
-          "+25% to Cold Resistance",
-          "+34% to Lightning Resistance",
-          "+14% to Chaos Resistance",
-          "+206 to maximum Life",
-          "+52 to Spirit",
-          "+18% to Fire Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+          "374% increased Armour, Evasion and Energy Shield",
+          "+10% to Chaos Resistance per Socket filled",
+          "+60 to maximum Mana per Socket filled",
+          "+14 to Spirit per Socket filled",
+          "+200 to maximum Mana",
+          "50% reduced effect of Curses on you",
+          "+80 to maximum Life",
+          "+80 to maximum Mana",
+          "8% increased Curse Magnitudes"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Gloves",
-        "mods": [
-          "+32% to Fire Resistance",
-          "+33% to Lightning Resistance",
-          "+13% to Chaos Resistance",
-          "+109 to maximum Life",
-          "+95 to maximum Mana",
-          "+18% to Cold Resistance"
-        ],
+        "base": "Grasp of Tides",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Energy Shield",
+          "88% increased Energy Shield",
+          "+100 to maximum Mana",
+          "+20% to Fire Resistance",
+          "+24% to Cold Resistance",
+          "Leech 9% of Physical Attack Damage as Life"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Boots",
-        "mods": [
-          "+25% to Cold Resistance",
-          "+25% to Lightning Resistance",
-          "+107 to maximum Life",
-          "+77 to maximum Mana",
-          "30% increased Movement Speed"
-        ],
+        "base": "Wanderer's Stride",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "75% increased Energy Shield",
+          "+105 to maximum Mana",
+          "17% increased Rarity of Items found",
+          "+35% to Fire Resistance",
+          "+32% to Lightning Resistance",
+          "30% increased Movement Speed"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Ring",
-        "mods": [
-          "9% increased Cast Speed",
-          "+104 to maximum Life",
-          "+157 to maximum Mana",
-          "23% increased Cast Speed"
-        ],
+        "base": "Storm Loop",
         "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "22% increased Lightning Damage",
+          "+150 to maximum Mana",
+          "20% increased Cast Speed",
+          "+30 to Strength",
+          "+25% to Lightning Resistance",
+          "4% increased maximum Mana"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Ring",
+        "base": "Dream Fragments",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "authored",
         "mods": [
-          "9% increased Cast Speed",
-          "+104 to maximum Life",
-          "+157 to maximum Mana",
-          "23% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 99,
-        "budget": "authored"
+          "+22% to Cold Resistance",
+          "12% increased maximum Mana",
+          "49% increased Mana Regeneration Rate",
+          "You cannot be Chilled or Frozen"
+        ]
       }
     ],
     "endgame-es-ci": [
       {
         "slot": "Belt",
-        "base": "Darkness Enthroned",
+        "base": "Thread of Tides",
+        "rarity": "RARE",
+        "ilvl": 81,
+        "budget": "authored",
         "mods": [
-          "Gain 10 charges per minute",
-          "Socketed items apply as if Body Armour",
-          "100% increased effect of Socketed Items"
-        ],
-        "rarity": "UNIQUE",
-        "ilvl": 99,
-        "budget": "authored"
+          "Has 2 Charm Slots",
+          "30% increased Flask Charges gained",
+          "+120 to Armour",
+          "+65 to maximum Mana",
+          "+25% to Cold Resistance",
+          "+40% to Lightning Resistance",
+          "+20% to Chaos Resistance"
+        ]
       },
       {
         "slot": "Weapon 1",
-        "base": "Phoenix Weaver",
-        "mods": [
-          "Gain 30% of Damage as extra Lightning Damage",
-          "+5 to Level of all Cold Spell Skills",
-          "Gain 25% of Damage as extra Cold Damage",
-          "82% increased Elemental Damage",
-          "48% increased Critical Hit Chance for Spells",
-          "39% increased Cast Speed",
-          "Gain 14% of Elemental Damage as extra Cold Damage",
-          "+1 to Level of all Spell Skills"
-        ],
+        "base": "Glyph Song",
         "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored"
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+5 to Level of all Spell Skills",
+          "115% increased Spell Damage",
+          "55% increased Critical Hit Chance for Spells",
+          "85% increased Elemental Damage",
+          "+200 to maximum Mana",
+          "+1 to Level of all Spell Skills",
+          "45% increased Cast Speed",
+          "Gain 12% of Elemental Damage as Extra Cold Damage",
+          "+1 to Level of all Spell Skills"
+        ]
       },
       {
         "slot": "Amulet",
-        "base": "Maelstrom Noose",
-        "mods": [
-          "+6 to all Attributes",
-          "maximum energy shield +%: 57",
-          "+3 to Level of all Spell Skills",
-          "+45 to Spirit"
-        ],
+        "base": "Spirit Nexus",
         "rarity": "RARE",
-        "ilvl": 79,
-        "budget": "authored"
+        "ilvl": 53,
+        "budget": "authored",
+        "mods": [
+          "Allocates Efficient Casting",
+          "+15 to Spirit",
+          "+35 to maximum Life",
+          "+75 to maximum Mana",
+          "+50 to Spirit",
+          "+2 to Level of all Spell Skills",
+          "+25 to Strength",
+          "+30% to Cold Resistance"
+        ]
       },
       {
         "slot": "Helmet",
-        "base": "Victory Star",
-        "mods": [
-          "+31% to Cold Resistance",
-          "+43% to Lightning Resistance",
-          "+57 to maximum Energy Shield",
-          "135% increased Energy Shield",
-          "+38 to maximum Life",
-          "20% increased Armour, Evasion and Energy Shield"
-        ],
+        "base": "Thought Crown",
         "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored"
+        "ilvl": 81,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Energy Shield",
+          "40% increased Energy Shield",
+          "+50 to maximum Life",
+          "+130 to maximum Mana",
+          "15% increased Rarity of Items found",
+          "+35% to Fire Resistance",
+          "+40% to Cold Resistance"
+        ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Gale Song",
-        "mods": [
-          "81% increased Spirit",
-          "+34 to maximum Mana",
-          "15% increased Spirit"
-        ],
+        "base": "Dawn Chorus",
         "rarity": "RARE",
-        "ilvl": 80,
-        "budget": "authored"
+        "ilvl": 69,
+        "budget": "authored",
+        "mods": [
+          "+180 to Spirit",
+          "70% increased Spirit",
+          "Grants Skill: Level 15 Purity of Fire",
+          "+25 to maximum Mana",
+          "15% increased Spirit"
+        ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rage Carapace",
+        "base": "Morior Invictus",
+        "rarity": "UNIQUE",
+        "ilvl": 84,
+        "budget": "authored",
         "mods": [
-          "+33% to Fire Resistance",
-          "+29% to Cold Resistance",
-          "+37% to Lightning Resistance",
-          "+94 to maximum Energy Shield",
-          "109% increased Energy Shield",
-          "+53 to Spirit",
-          "40% increased Armour, Evasion and Energy Shield"
-        ],
-        "rarity": "RARE",
-        "ilvl": 79,
-        "budget": "authored"
+          "374% increased Armour, Evasion and Energy Shield",
+          "+10% to Chaos Resistance per Socket filled",
+          "+60 to maximum Mana per Socket filled",
+          "+14 to Spirit per Socket filled",
+          "+200 to maximum Mana",
+          "50% reduced effect of Curses on you",
+          "+80 to maximum Life",
+          "+80 to maximum Mana",
+          "8% increased Curse Magnitudes"
+        ]
       },
       {
         "slot": "Gloves",
-        "base": "Phoenix Claw",
-        "mods": [
-          "+36% to Cold Resistance",
-          "+44 to maximum Energy Shield",
-          "93% increased Energy Shield",
-          "attack minimum added physical damage: 7",
-          "attack maximum added physical damage: 17",
-          "+32% to Critical Damage Bonus",
-          "17% increased Rarity of Items found",
-          "dummy display stat rune create jewel socket: 1"
-        ],
+        "base": "Grasp of Tides",
         "rarity": "RARE",
-        "ilvl": 81,
-        "budget": "authored"
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Energy Shield",
+          "95% increased Energy Shield",
+          "+110 to maximum Mana",
+          "+25% to Fire Resistance",
+          "+28% to Cold Resistance",
+          "Leech 9% of Physical Attack Damage as Life"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Agony Slippers",
-        "mods": [
-          "+41% to Cold Resistance",
-          "+45% to Lightning Resistance",
-          "+43 to maximum Energy Shield",
-          "93% increased Energy Shield",
-          "35% increased Movement Speed",
-          "5% increased Movement Speed"
-        ],
+        "base": "Wanderer's Stride",
         "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored"
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "80% increased Energy Shield",
+          "+115 to maximum Mana",
+          "20% increased Rarity of Items found",
+          "+40% to Fire Resistance",
+          "+35% to Lightning Resistance",
+          "35% increased Movement Speed"
+        ]
       },
       {
         "slot": "Ring 1",
-        "base": "Horror Coil",
-        "mods": [
-          "10% increased Rarity of Items found",
-          "+28% to Fire Resistance",
-          "+32% to Cold Resistance",
-          "+114 to maximum Mana",
-          "17% increased Rarity of Items found",
-          "24% increased Cast Speed"
-        ],
+        "base": "Storm Loop",
         "rarity": "RARE",
-        "ilvl": 71,
-        "budget": "authored"
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "25% increased Lightning Damage",
+          "+170 to maximum Mana",
+          "22% increased Cast Speed",
+          "+35 to Strength",
+          "+25% to Lightning Resistance",
+          "4% increased maximum Mana"
+        ]
       },
       {
         "slot": "Ring 2",
-        "base": "Horror Coil",
+        "base": "Dream Fragments",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "authored",
         "mods": [
-          "10% increased Rarity of Items found",
-          "+28% to Fire Resistance",
-          "+32% to Cold Resistance",
-          "+114 to maximum Mana",
-          "17% increased Rarity of Items found",
-          "24% increased Cast Speed"
-        ],
-        "rarity": "RARE",
-        "ilvl": 71,
-        "budget": "authored"
+          "+22% to Cold Resistance",
+          "12% increased maximum Mana",
+          "49% increased Mana Regeneration Rate",
+          "You cannot be Chilled or Frozen"
+        ]
       }
     ]
   },
@@ -3356,7 +3479,7 @@
     ],
     "totem-respec": [
       {
-        "slot": "Charm 2",
+        "slot": "Charm 1",
         "base": "Stun Charm",
         "mods": [
           "Used when Stunned"
@@ -3366,20 +3489,20 @@
         "budget": "authored"
       },
       {
-        "slot": "Charm 3",
-        "base": "Poison Charm",
+        "slot": "Charm 2",
+        "base": "Cold Charm",
         "mods": [
-          "Used when Poisoned"
+          "Used when you take Cold Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 52,
         "budget": "authored"
       },
       {
-        "slot": "Charm 1",
-        "base": "Cold Charm",
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when you take Lightning Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 52,
@@ -3388,10 +3511,20 @@
     ],
     "interludes": [
       {
-        "slot": "Charm 2",
+        "slot": "Charm 1",
         "base": "Stun Charm",
         "mods": [
           "Used when Stunned"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "mods": [
+          "Used when you take Cold Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 60,
@@ -3402,16 +3535,6 @@
         "base": "Lightning Charm",
         "mods": [
           "Used when you take Lightning Damage"
-        ],
-        "rarity": "MAGIC",
-        "ilvl": 60,
-        "budget": "authored"
-      },
-      {
-        "slot": "Charm 1",
-        "base": "Cold Charm",
-        "mods": [
-          "Used when you take Cold Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 60,
@@ -3420,10 +3543,20 @@
     ],
     "maps-entry": [
       {
-        "slot": "Charm 2",
+        "slot": "Charm 1",
         "base": "Stun Charm",
         "mods": [
           "Used when Stunned"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "mods": [
+          "Used when you take Cold Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 68,
@@ -3438,21 +3571,11 @@
         "rarity": "MAGIC",
         "ilvl": 68,
         "budget": "authored"
-      },
-      {
-        "slot": "Charm 1",
-        "base": "Cold Charm",
-        "mods": [
-          "Used when you take Cold Damage"
-        ],
-        "rarity": "MAGIC",
-        "ilvl": 68,
-        "budget": "authored"
       }
     ],
     "maps-crit-respec": [
       {
-        "slot": "Charm 2",
+        "slot": "Charm 1",
         "base": "Stun Charm",
         "mods": [
           "Used when Stunned"
@@ -3462,7 +3585,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Charm 3",
+        "slot": "Charm 2",
         "base": "Nascent Hope",
         "mods": [
           "Used when Frozen",
@@ -3474,10 +3597,11 @@
         "budget": "authored"
       },
       {
-        "slot": "Charm 1",
-        "base": "Charm",
+        "slot": "Charm 3",
+        "base": "Silver Charm",
         "mods": [
-          "Used when Slowed"
+          "Used when Slowed",
+          "Recover Mana when Used"
         ],
         "rarity": "MAGIC",
         "ilvl": 80,
@@ -3486,71 +3610,73 @@
     ],
     "endgame-life": [
       {
-        "slot": "Charm 2",
-        "base": "Stun Charm",
+        "slot": "Charm 1",
+        "base": "Rite of Passage",
         "mods": [
-          "Used when Stunned"
+          "Used when you kill a Rare or Unique enemy",
+          "Possessed by Spirit Of The Ox for 19 seconds on use"
         ],
-        "rarity": "MAGIC",
-        "ilvl": 92,
+        "rarity": "UNIQUE",
+        "ilvl": 81,
+        "budget": "authored"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "For Utopia",
+        "mods": [
+          "Used when you become Stunned",
+          "Defend with 200% of Armour during effect"
+        ],
+        "rarity": "UNIQUE",
+        "ilvl": 75,
         "budget": "authored"
       },
       {
         "slot": "Charm 3",
-        "base": "Nascent Hope",
+        "base": "Oceanic Silver Charm of the Endless",
         "mods": [
-          "Used when Frozen",
-          "Energy Shield Recharge starts when used",
-          "Chance to gain a Flask Charge on Kill"
+          "Used when you are affected by a Slow",
+          "Recover 209 Mana when Used",
+          "46% increased Charges gained"
         ],
-        "rarity": "UNIQUE",
-        "ilvl": 92,
-        "budget": "authored"
-      },
-      {
-        "slot": "Charm 1",
-        "base": "The Fall of the Axe",
-        "mods": [
-          "Used when Slowed",
-          "Gain Onslaught during effect"
-        ],
-        "rarity": "UNIQUE",
-        "ilvl": 92,
+        "rarity": "MAGIC",
+        "ilvl": 70,
         "budget": "authored"
       }
     ],
     "endgame-es-ci": [
       {
-        "slot": "Charm 2",
-        "base": "Stun Charm",
+        "slot": "Charm 1",
+        "base": "Rite of Passage",
         "mods": [
-          "Used when Stunned"
+          "Used when you kill a Rare or Unique enemy",
+          "Possessed by Spirit Of The Ox for 19 seconds on use"
         ],
-        "rarity": "MAGIC",
-        "ilvl": 100,
+        "rarity": "UNIQUE",
+        "ilvl": 81,
+        "budget": "authored"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "For Utopia",
+        "mods": [
+          "Used when you become Stunned",
+          "Defend with 200% of Armour during effect"
+        ],
+        "rarity": "UNIQUE",
+        "ilvl": 75,
         "budget": "authored"
       },
       {
         "slot": "Charm 3",
-        "base": "Nascent Hope",
+        "base": "Oceanic Silver Charm of the Endless",
         "mods": [
-          "Used when Frozen",
-          "Energy Shield Recharge starts when used",
-          "Chance to gain a Flask Charge on Kill"
+          "Used when you are affected by a Slow",
+          "Recover 209 Mana when Used",
+          "46% increased Charges gained"
         ],
-        "rarity": "UNIQUE",
-        "ilvl": 100,
-        "budget": "authored"
-      },
-      {
-        "slot": "Charm 1",
-        "base": "The Fall of the Axe",
-        "mods": [
-          "Used when Slowed",
-          "Gain Onslaught during effect"
-        ],
-        "rarity": "UNIQUE",
-        "ilvl": 100,
+        "rarity": "MAGIC",
+        "ilvl": 70,
         "budget": "authored"
       }
     ]
