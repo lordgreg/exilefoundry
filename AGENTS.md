@@ -55,14 +55,17 @@ screenshots, and keep evidence out of production bundles.
 
 ## Permanent delivery policy (#282, 2026-12-05)
 
-Feature branches target `develop`; the owner merges the green PR. A derived
-`preview` branch is rebuilt from `develop` plus at most one open PR labelled
-`dev-preview` and is the Cloudflare Pages production branch for DEV
-(`https://dev.exilefoundry.app`). `master` is the production baseline, and
+Feature branches target `develop`; the owner merges the green PR. `develop`
+deploys automatically to DEV (Cloudflare Pages,
+`https://dev.exilefoundry.app`). A derived `preview` branch is rebuilt from
+`develop` plus at most one open PR labelled `dev-preview` and is served on
+`https://preview.exilefoundry.app`. `master` is the production baseline, and
 **merging to `master` never deploys**:
 
 ```
-feature/* ──green PR──▶ develop ──rebuild──▶ preview ──auto──▶ dev.exilefoundry.app
+feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.app
+                          │
+                          └──rebuild──▶ preview ──auto──▶ preview.exilefoundry.app
                           │                                      │ owner acceptance
                           ▼                                      ▼
                    (no production)   promotion PR ──▶ master
@@ -76,11 +79,12 @@ feature/* ──green PR──▶ develop ──rebuild──▶ preview ──a
 - The required PR check is the `CI` workflow's `Required validation` job. Rename
   the workflow and the job together with the branch ruleset.
 - `preview` is rebuilt by `dev-preview.yml` from `develop` plus at most one open
-  PR labelled `dev-preview`; removing the label removes the PR from DEV. Build
-  steps are read-only and the write token is confined to the publish job.
-- There is still one Cloudflare Pages project (production branch `preview`) and
-  one GitHub Pages site; Cloudflare preview deployments for other branches stay
-  disabled.
+  PR labelled `dev-preview`; removing the label removes the PR from the preview
+  domain. Build steps are read-only and the write token is confined to the
+  publish job.
+- There is still one Cloudflare Pages project and one GitHub Pages site:
+  `dev` points at the production branch `develop`, `preview` at the `preview`
+  branch alias. No separate project or worker.
 - There is no manual production dispatch: only a pushed `v*` tag releases.
 
 ### On-demand DEV preview
@@ -93,17 +97,20 @@ feature/* ──green PR──▶ develop ──rebuild──▶ preview ──a
 - A failed merge or build leaves the last good `preview` deployment in place and
   comments on the PR. `develop` is never modified, so promotion and
   `Required validation` are unaffected.
-- Cloudflare Pages must use `preview` as its production branch with preview
-  deployments disabled. Changing the production branch alone does not deploy an
-  existing commit: set it before the first `preview` push, or trigger one build
-  with a deploy hook for `preview`.
+- Cloudflare Pages must allow preview deployments for the `preview` branch and
+  attach `preview.exilefoundry.app` to its branch alias. `dev` stays on the
+  production branch `develop`; no production-branch switch is needed.
+- Owner setup: keep production branch `develop`; set Preview branch control to
+  Custom and include `preview`; after the first `preview` build, add
+  `preview.exilefoundry.app` as a custom domain and point its proxied CNAME at
+  `preview.<project>.pages.dev`.
 
 ## GitHub workflows
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | every PR, `workflow_dispatch` | `Core validation`: `yaml:validate`, preset and build compilation, tests, `tsc -b`, build, generated-data integrity. Detects changed areas and calls the specialist checks below (comprehensive for `master` promotion PRs). Exposes the stable required check `Required validation`. |
-| `dev-preview.yml` | `dev-preview` label, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus at most one labelled PR, validates the merge, and force-pushes it for Cloudflare DEV. Removing the label rebuilds without the PR. |
+| `dev-preview.yml` | `dev-preview` label, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus at most one labelled PR, validates the merge, and force-pushes it for the `preview.exilefoundry.app` branch alias. Removing the label rebuilds without the PR. |
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog. |

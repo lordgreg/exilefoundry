@@ -1,6 +1,7 @@
 /** Cloudflare branches that produce the development artifact.
- * `preview` is the derived DEV lane rebuilt from `develop` plus the PR carrying
- * the `dev-preview` label. Every other branch fails closed as production.
+ * `preview` is the derived preview lane rebuilt from `develop` plus the PR
+ * carrying the `dev-preview` label. Every other branch fails closed as
+ * production.
  */
 const DEVELOPMENT_BRANCHES = new Set(['develop', 'preview']);
 

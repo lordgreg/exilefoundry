@@ -54,7 +54,8 @@ For non-visual changes, delete this section.
 
 <!-- Concrete blockers, or "None". -->
 
-## Hosted DEV acceptance steps (after merge or with the `dev-preview` label)
+## Hosted acceptance steps
 
-1. Open `https://dev.exilefoundry.app/...`
-2. <!-- expected result -->
+1. With the `dev-preview` label: open `https://preview.exilefoundry.app/...`
+2. After merge: open `https://dev.exilefoundry.app/...`
+3. <!-- expected result -->

@@ -1,9 +1,10 @@
 name: DEV preview
 
 # Rebuilds the derived `preview` branch from `develop` plus the open PR that
-# carries the `dev-preview` label. Cloudflare Pages deploys `preview` to
-# https://dev.exilefoundry.app. `develop` is never modified, so removing the
-# label only rebuilds the branch without that PR.
+# carries the `dev-preview` label. Cloudflare Pages serves the `preview` branch
+# alias at https://preview.exilefoundry.app. `develop` keeps publishing to
+# https://dev.exilefoundry.app and is never modified, so removing the label
+# only rebuilds the preview branch without that PR.
 #
 # One PR at a time keeps the preview attributable and avoids merge-conflict
 # guesswork. The repository owner adds the label. Build steps run with a
@@ -248,4 +249,4 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          gh pr comment "$PR" --repo "$REPO" --body "The DEV preview update failed. \`dev.exilefoundry.app\` still serves the last successful preview. See the [workflow run]($RUN_URL)."
+          gh pr comment "$PR" --repo "$REPO" --body "The preview update failed. \`preview.exilefoundry.app\` still serves the last successful preview. See the [workflow run]($RUN_URL)."
