@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { generateFilter, type FilterConfig } from './generate.ts';
 import type { Phase, Strictness } from './presets.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 
 const CASES: FilterConfig[] = [
   {

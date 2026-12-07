@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { BuildChip, BuildIndexEntry, BuildStepSummary } from '../core/builds/types.ts';
+import type { BuildChip, BuildIndexEntry } from '../core/builds/types.ts';
 import { discardLegacyBuilds } from './presets/storage.ts';
 import {
-  catalogueDps,
-  catalogueStep,
   catalogueOptions,
   coerceCatalogueState,
   filterBuilds,
@@ -35,7 +33,6 @@ function build(
     class?: BuildIndexEntry['class'];
     medal?: BuildIndexEntry['medal'];
     chips?: BuildChip[];
-    measuredSteps?: BuildStepSummary[];
     verifiedAt?: string;
     name?: string;
   } = {},
@@ -52,14 +49,9 @@ function build(
     seedHash: id,
     medal: options.medal,
     chips: options.chips ?? [{ label: 'SSF', kind: 'ssf' }],
-    measuredSteps: options.measuredSteps,
     verifiedAt: options.verifiedAt,
   };
 }
-
-const dpsSteps = (dps: number): BuildStepSummary[] => [
-  { id: 'maps-red', level: 90, dps },
-];
 
 const state = (overrides: Partial<CatalogueState> = {}): CatalogueState => ({
   ...DEFAULT_CATALOGUE_STATE,
@@ -79,11 +71,11 @@ describe('catalogue settings', () => {
 
   it('round-trips every control and clears back to defaults', () => {
     saveCatalogueState(
-      state({ view: 'list', sort: 'dps', direction: 'asc', classes: ['Witch'], tags: ['SSF'] }),
+      state({ view: 'list', sort: 'newest', direction: 'asc', classes: ['Witch'], tags: ['SSF'] }),
     );
     expect(readCatalogueState()).toEqual({
       view: 'list',
-      sort: 'dps',
+      sort: 'newest',
       direction: 'asc',
       classes: ['Witch'],
       tags: ['SSF'],
@@ -114,10 +106,10 @@ describe('catalogue settings', () => {
   it('keeps its own key when the builder discards legacy saved builds', () => {
     // The builder deletes `filterpath.builds.v1` on load. The catalogue used to
     // share that key, so opening the filter page reset the card/list choice.
-    saveCatalogueState(state({ view: 'list', sort: 'dps' }));
+    saveCatalogueState(state({ view: 'list', sort: 'newest' }));
     data.set('filterpath.builds.v1', '[]');
     discardLegacyBuilds();
-    expect(readCatalogueState()).toEqual(state({ view: 'list', sort: 'dps' }));
+    expect(readCatalogueState()).toEqual(state({ view: 'list', sort: 'newest' }));
   });
 
   it('keeps only selections that still exist', () => {
@@ -203,21 +195,18 @@ describe('catalogue order', () => {
       name: 'Alpha',
       class: 'Witch',
       medal: 'B',
-      measuredSteps: dpsSteps(20_000),
       verifiedAt: '2026-11-26T18:00:00.000Z',
     }),
     build('b', {
       name: 'Bravo',
       class: 'Templar',
       medal: 'S',
-      measuredSteps: dpsSteps(90_000),
       verifiedAt: '2026-11-26T19:00:00.000Z',
     }),
     build('c', {
       name: 'Charlie',
       class: 'Ranger',
       medal: 'A',
-      measuredSteps: dpsSteps(50_000),
       verifiedAt: '2026-11-26T17:00:00.000Z',
     }),
   ];
@@ -225,32 +214,6 @@ describe('catalogue order', () => {
   it('orders by medal with the best first by default', () => {
     expect(sortBuilds(builds, 'tier', 'desc').map((b) => b.id)).toEqual(['b', 'c', 'a']);
     expect(sortBuilds(builds, 'tier', 'asc').map((b) => b.id)).toEqual(['a', 'c', 'b']);
-  });
-
-  it('orders by red-map damage, using the best step when there is no red-map step', () => {
-    expect(sortBuilds(builds, 'dps', 'desc').map((b) => b.id)).toEqual(['b', 'c', 'a']);
-    expect(sortBuilds(builds, 'dps', 'asc').map((b) => b.id)).toEqual(['a', 'c', 'b']);
-    const noRed = build('d', {
-      measuredSteps: [
-        { id: 'until-12', level: 12, dps: 90 },
-        { id: 'pinnacle', level: 96, dps: 9_000 },
-      ],
-    });
-    expect(catalogueDps(noRed)).toBe(9_000);
-  });
-
-  it('finds a checkpoint by band before falling back to a legacy id', () => {
-    const migrated = build('e', {
-      measuredSteps: [
-        { id: 'maps-red', level: 90, dps: 50_000, band: 'maps-red' },
-        { id: 'endgame-pinnacle', level: 96, dps: 90_000, band: 'pinnacle' },
-      ],
-    });
-    expect(catalogueStep(migrated, 'pinnacle')?.id).toBe('endgame-pinnacle');
-    const legacy = build('f', {
-      measuredSteps: [{ id: 'pinnacle', level: 96, dps: 90_000 }],
-    });
-    expect(catalogueStep(legacy, 'pinnacle')?.id).toBe('pinnacle');
   });
 
   it('orders by verification date and keeps unknown dates last in both directions', () => {
@@ -277,7 +240,7 @@ describe('catalogue order', () => {
 
   it('does not mutate the input order', () => {
     const original = builds.map((b) => b.id);
-    sortBuilds(builds, 'dps', 'asc');
+    sortBuilds(builds, 'newest', 'asc');
     expect(builds.map((b) => b.id)).toEqual(original);
   });
 
@@ -285,7 +248,7 @@ describe('catalogue order', () => {
     const data = installStorage();
     const legacyState: CatalogueState = {
       view: 'list',
-      sort: 'dps',
+      sort: 'newest',
       direction: 'asc',
       classes: ['Witch'],
       tags: ['SSF'],

@@ -4,13 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { compileSeedFields } from '../../../scripts/builds/seed-fields.mjs';
-// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { measuredCheckpointsFor } from '../../../scripts/builds/pipeline.mjs';
+import { compileSeedFields } from '../../../scripts/builds-poe1/seed-fields.mjs';
+import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const seedsDir = resolve(root, 'src/builds');
-const buildsDir = resolve(root, 'src/generated/builds');
+const seedsDir = resolve(root, 'src/builds-poe1');
+const buildsDir = resolve(root, 'src/generated/poe1/builds');
 
 describe('seed-derived fields', () => {
   it('derive exactly what the compiler published for every seed', () => {
@@ -43,7 +42,6 @@ describe('seed-derived fields', () => {
         'pantheon',
         'bandit',
         'ascendancyOrder',
-        'leveling',
       ]) {
         expect(compiled[key], `${seed.id}/${key}`).toEqual(fields.output[key]);
       }
@@ -67,6 +65,6 @@ describe('seed-derived fields', () => {
       .flatMap((root: { sub: { id: string; band?: string }[] }) => root.sub)
       .find((step: { id: string; band?: string }) => step.id === 'endgame-minmax');
     expect(endpoint?.band).toBe('pinnacle');
-    expect(measuredCheckpointsFor(seed).at(-1)?.band).toBe('pinnacle');
+    expect(measuredSteps(fields.output.steps).map(resolveMeasuredStep).at(-1)?.band).toBe('pinnacle');
   });
 });

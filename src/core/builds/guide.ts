@@ -1,5 +1,5 @@
 /**
- * The prose claim check (PLAN-BUILDS.md R1, §12.2).
+ * The prose claim check for measured facts and placeholders.
  *
  * Prose may state a number only through a `{{path|format}}` placeholder, and
  * the formats are a closed set. This module is framework-free and deterministic
@@ -75,16 +75,6 @@ export function formatGuideValue(value: unknown, format?: string): string | null
 export function getGuidePath(source: unknown, path: string): unknown {
   let cursor: unknown = source;
   const segments = path.split('.');
-  // Keep signed legacy claims and authored prose readable while their fact
-  // paths migrate from the old report key to measurements.
-  if (
-    segments[0] === 'gates' &&
-    source !== null &&
-    typeof source === 'object' &&
-    'measurements' in source
-  ) {
-    segments[0] = 'measurements';
-  }
   for (const segment of segments) {
     if (cursor === null || cursor === undefined || typeof cursor !== 'object') {
       return undefined;

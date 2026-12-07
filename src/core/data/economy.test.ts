@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { ECONOMY, ECONOMY_TIERS } from './economy.ts';
-import raw from '../../generated/economy.json';
+import raw from '../../generated/poe1/economy.json';
 
 const overrides = parse(
   readFileSync(
-    new URL('../../presets/economy-overrides.yaml', import.meta.url),
+    new URL('../../presets/poe1/filter/global-presets.yaml', import.meta.url),
     'utf8',
   ),
 ) as { tiers?: Record<string, Record<string, number>> };

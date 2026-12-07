@@ -1,12 +1,16 @@
-import { StrictMode } from 'react';
+import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
-import BuildsPage from './ui/BuildsPage.tsx';
 import DevBanner from './ui/DevBanner.tsx';
+import { pageGame } from './ui/siteHeaderNavigation.ts';
 import './index.css';
+
+const BuildsPage = lazy(() => import('./ui/BuildsPage.tsx'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <DevBanner />
-    <BuildsPage />
+    <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+      <BuildsPage game={pageGame(window.location.search)} />
+    </Suspense>
   </StrictMode>,
 );

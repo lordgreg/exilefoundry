@@ -1,0 +1,63 @@
+name: Check quest rewards
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-quest-rewards
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare the wiki data with the committed baseline
+        run: |
+          node scripts/refresh-quest-rewards.mjs --check > "$RUNNER_TEMP/quest-rewards.json"
+          node scripts/quest-rewards-report.mjs "$RUNNER_TEMP/quest-rewards.json" > "$RUNNER_TEMP/quest-rewards.md"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quest-rewards-check
+          path: |
+            ${{ runner.temp }}/quest-rewards.json
+            ${{ runner.temp }}/quest-rewards.md
+          if-no-files-found: error
+      - name: Did the wiki data move?
+        id: detect
+        run: |
+          changed=$(node -e "const r=require(process.argv[1]); console.log(r.some((entry) => entry.changed))" "$RUNNER_TEMP/quest-rewards.json")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - if: steps.detect.outputs.changed == 'true'
+        name: Open or update the review issue
+        run: |
+          existing=$(gh issue list --state open \
+            --search '"[data] Quest rewards changed" in:title' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/quest-rewards.md"
+          else
+            gh issue create \
+              --title "[data] Quest rewards changed" \
+              --body-file "$RUNNER_TEMP/quest-rewards.md"
+          fi
+      - if: steps.detect.outputs.changed == 'false'
+        name: No change
+        run: echo "Quest-reward baseline matches the current wiki data."

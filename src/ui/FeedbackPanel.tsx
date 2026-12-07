@@ -1,4 +1,4 @@
-import { getFeedback, FEEDBACK_FETCHED_AT } from '../meta/feedback.ts';
+import { getFeedback, FEEDBACK_FETCHED_AT } from '../compiled-data/feedback.ts';
 
 function votesLabel(counts: { up: number; down: number }): string {
   const total = counts.up + counts.down;
@@ -13,7 +13,25 @@ function votesLabel(counts: { up: number; down: number }): string {
  */
 export default function FeedbackPanel({ buildId }: { buildId: string }) {
   const feedback = getFeedback(buildId);
-  if (!feedback) return null;
+  if (!feedback) {
+    return (
+      <section
+        aria-labelledby="feedback"
+        className="rounded-lg border border-ink-700 bg-ink-900/40 p-3"
+      >
+        <h3
+          id="feedback"
+          className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500"
+        >
+          Player feedback
+        </h3>
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+          No public feedback thread is open for this guide yet. Votes are never a
+          popularity ranking and never change the editorial rating.
+        </p>
+      </section>
+    );
+  }
   return (
     <section
       aria-labelledby="feedback"

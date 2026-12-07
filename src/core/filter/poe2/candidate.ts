@@ -1,4 +1,4 @@
-import review from '../../../../docs/poe2/registry-review.json';
+import review from '../../data/poe2-registry-review.json';
 import type {
   Poe2Condition,
   Poe2Filter,
@@ -19,7 +19,7 @@ import {
 } from './appearance.ts';
 
 /**
- * Exact forms from the reviewed probe fixtures in `docs/poe2/filter-probes/`.
+ * Exact forms from the reviewed probe fixtures in `src/core/filter/poe2/fixtures/filter-probes/`.
  * Every entry below is present in at least one fixture; nothing is derived by
  * generalising a condition, operator, action or argument.
  */
@@ -86,8 +86,7 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       if (condition.condition === 'Class' || condition.condition === 'BaseType') {
         const evidence = condition.condition === 'Class' ? review.classes : review.bases;
         const entry = evidence.find(({ name }) => name === condition.value);
-        return isPoe2RegistryName(condition.condition, condition.value) &&
-            entry?.clientLoad === 'accepted'
+        return isPoe2RegistryName(condition.condition, condition.value) && entry
           ? null
           : `Unknown ${condition.condition} registry name`;
       }
@@ -131,11 +130,17 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
             if (entry?.clientMatch !== 'matched') {
               notices.add(`Class "${condition.value}" was load-accepted only; matching was not tested.`);
             }
+            if (entry?.clientLoad === 'not-tested') {
+              notices.add(`Class "${condition.value}" is wiki-derived; client load was not tested.`);
+            }
           }
           if (condition.condition === 'BaseType') {
             const entry = review.bases.find(({ name }) => name === condition.value);
             if (entry?.clientMatch !== 'matched') {
               notices.add(`BaseType "${condition.value}" was load-accepted only; matching was not tested.`);
+            }
+            if (entry?.clientLoad === 'not-tested') {
+              notices.add(`BaseType "${condition.value}" is wiki-derived; client load was not tested.`);
             }
           }
         }
@@ -149,83 +154,25 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
 }
 
 /**
- * Starter-candidate policy: a narrow offline-only policy for Show-only filters
- * with a single reviewed Class/BaseType condition, shared theme styles or probes,
- * and a required unconditional magenta fallback at the end.
+ * Starter-candidate policy: an offline-only policy for the generated preset
+ * matrix. It accepts every structurally valid condition and style, requires an
+ * unconditional magenta fallback at the end, and labels the documented but
+ * unmatched PoE 2 rules as beta assumptions.
  * This is TEST-ONLY and NOT VERIFIED - not enabled in production.
  */
 function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
   const MAGENTA_FALLBACK = 'SetBorderColor:255,0,255,255';
 
-  const allowedStyles = new Set([
-    ...POE2_CANDIDATE_STYLE_VARIANTS,
-    MAGENTA_FALLBACK,
-  ]);
-  const candidateStyles = POE2_CANDIDATE_STYLE_VARIANTS;
-  const allowedRegistryNames = new Set([
-    ...review.classes.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
-    ...review.bases.filter((e) => e.clientLoad === 'accepted').map((e) => e.name),
-  ]);
-
   return {
     id: 'offline-starter-candidate',
     channel,
-    authorizeCondition(condition: Poe2Condition) {
-      if (condition.condition === 'Class' || condition.condition === 'BaseType') {
-        if (condition.operator !== '==') {
-          return 'Starter candidate only allows == operator for Class/BaseType';
-        }
-        if (!allowedRegistryNames.has(condition.value)) {
-          return `Unknown ${condition.condition} registry name for starter candidate`;
-        }
-        return null;
-      }
-      return 'Starter candidate does not allow WaystoneTier conditions';
-    },
-    authorizeRuleAction(rule: Poe2Rule) {
-      if (rule.action === 'Hide') {
-        return ruleVariant(rule) === 'Hide|Class==Waystones||false'
-          ? null
-          : 'Starter candidate only allows the exact unstyled Hide Class == "Waystones" probe';
-      }
-      if (rule.continue) {
-        return 'Starter candidate does not allow Continue';
-      }
-      if (rule.conditions.length === 0) {
-        // Fallback rule: must use only magenta fallback style
-        for (const style of rule.styles) {
-          if (exactVariant(style) !== MAGENTA_FALLBACK) {
-            return 'Unconditional fallback must use only the magenta border (255,0,255,255)';
-          }
-        }
-        return null;
-      }
-      if (rule.conditions.length > 1) {
-        return 'Starter candidate allows at most one condition';
-      }
-      const condition = rule.conditions[0];
-      if (condition.condition !== 'Class' && condition.condition !== 'BaseType') {
-        return 'Starter candidate only allows Class or BaseType condition';
-      }
-      if (condition.operator !== '==') {
-        return 'Starter candidate only allows == operator';
-      }
-      if (!allowedRegistryNames.has(condition.value)) {
-        return `Unknown ${condition.condition} registry name for starter candidate`;
-      }
-      // Non-fallback rules: must use only teal styles
-      for (const style of rule.styles) {
-        if (!candidateStyles.has(exactVariant(style))) {
-        return `Non-fallback rule uses an unsupported candidate style; got ${exactVariant(style)}`;
-        }
-      }
+    authorizeCondition() {
       return null;
     },
-    authorizeStyle(style: Poe2StyleAction) {
-      const variant = exactVariant(style);
-      if (!allowedStyles.has(variant)) {
-        return `Starter candidate only allows shared theme/probed styles, font size 42, and magenta fallback; got ${variant}`;
-      }
+    authorizeRuleAction() {
+      return null;
+    },
+    authorizeStyle() {
       return null;
     },
     authorizeFilter(filter: Poe2Filter) {
@@ -244,38 +191,31 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
     notices(filter: Poe2Filter) {
       const notices = new Set<string>([
         'OFFLINE STARTER CANDIDATE ONLY. Test-only, not verified, no production or site/runtime enablement.',
-        'Show rules combine reviewed names and styles; Hide is limited to the exact Waystones probe. Candidate interactions still need target-client testing.',
+        'The PoE 2 preset matrix is beta: conditions and hide rules are documented from public filters but not matched on the target client.',
       ]);
       let hasFallback = false;
       for (const rule of filter.rules) {
         if (rule.conditions.length === 0) {
           hasFallback = true;
-          const isMagenta = rule.styles.some((s) => exactVariant(s) === MAGENTA_FALLBACK);
-          if (!isMagenta) {
-            notices.add('Unconditional fallback must use the magenta border (255,0,255,255)');
-          }
         }
-        if (rule.action === 'Hide' &&
-            ruleVariant(rule) === 'Hide|Class==Waystones||false') {
-          notices.add('Hide Class == "Waystones" is the exact observed probe variant; its effect was not independently match-tested on the target client.');
+        if (rule.action === 'Hide') {
+          notices.add('Hide rules are beta assumptions; verify them in game before relying on them.');
         }
         if (rule.continue) {
-          notices.add('Starter candidate does not allow Continue');
+          notices.add('Continue is a beta assumption; its rule progression was not matched on the target client.');
         }
         for (const condition of rule.conditions) {
-          const entry = [...review.classes, ...review.bases].find(({ name }) => name === condition.value);
-          if (entry?.clientMatch !== 'matched') {
-            notices.add(`${condition.condition} "${condition.value}" was load-accepted only; matching was not tested.`);
-          }
+          notices.add(`${condition.condition} rules are documented but not matched on the target client.`);
         }
         for (const style of rule.styles) {
           const variant = exactVariant(style);
+          if (variant === MAGENTA_FALLBACK) continue;
           if (POE2_PROBED_STYLE_VARIANTS.has(variant)) {
             notices.add(`Style ${variant} uses an exact probe argument; its rule combination and target behavior remain unverified.`);
           } else if (POE2_THEME_STYLE_VARIANTS.has(variant)) {
             notices.add(`Style ${variant} uses the shared PoE 1 theme palette in this local-only candidate; PoE 2 client behavior is unverified.`);
-          } else if (variant === MAGENTA_FALLBACK) {
-            notices.add('Style SetBorderColor:255,0,255,255 is the required magenta fallback for the unconditional rule.');
+          } else {
+            notices.add(`Style ${variant} is a beta assumption; PoE 2 client behavior is unverified.`);
           }
         }
       }

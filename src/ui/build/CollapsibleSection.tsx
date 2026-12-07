@@ -4,7 +4,7 @@ import { usePersistedOpen } from '../usePersistedOpen.ts';
 
 /**
  * The filter page's collapsible section, shared with the build guide so the
- * measurement report and changelog read as the same control.
+ * guide changelog reads as the same control.
  */
 export default function CollapsibleSection({
   id,

@@ -3,10 +3,11 @@ import type { Rule } from '../core/filter/types.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import { decodeShare, encodeShare } from '../core/share/codec.ts';
 import { classifyHashRoute } from './gameRoute.tsx';
-import { loadCustomRules, saveCustomRules } from './rules/storage.ts';
+import { saveCustomRules } from './rules/storage.ts';
 import { chooseImportedRules } from './wizardShareImport.ts';
 import {
   coerceWizardState,
+  isRetiredPresetState,
   parseWizardHash,
   ruleKey,
   wizardHash,
@@ -50,54 +51,41 @@ describe('choosing My rules for a share import', () => {
     expect(confirm).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ['__proto__', '__proto__'],
-    ['constructor', 'constructor'],
-    ['toString', 'toString'],
-    ['array', ['standard']],
-    ['object', { toString: null, valueOf: null }],
-  ])('uses the normal fallback and preserves My rules for invalid share league %s', async (_label, leagueId) => {
-    const data = new Map<string, string>();
-    const setItem = vi.fn((key: string, value: string) => data.set(key, value));
-    vi.stubGlobal('localStorage', {
-      getItem: (key: string) => data.get(key) ?? null,
-      setItem,
-    });
-    const fallbackKey = ruleKey(
-      parseWizardHash('#mode=meta&family=minion&skill=summon-skeletons&ascendancy=necromancer'),
-    );
-    saveCustomRules(fallbackKey, existing);
-    saveCustomRules('family:bow', imported);
-    const before = [...data];
-    setItem.mockClear();
+  it.each(['__proto__', 'constructor', 'a', 'covens'])(
+    'leaves My rules and storage untouched for a retired meta share (league %s)',
+    async (leagueId) => {
+      const data = new Map<string, string>();
+      const setItem = vi.fn((key: string, value: string) => data.set(key, value));
+      vi.stubGlobal('localStorage', {
+        getItem: (key: string) => data.get(key) ?? null,
+        setItem,
+      });
+      saveCustomRules('start', existing);
+      const before = [...data];
+      setItem.mockClear();
 
-    const { code } = await encodeShare({
-      v: 2,
-      game: 'poe1',
-      label: 'Imported build',
-      presetVersion: 'x',
-      state: {
-        mode: 'meta',
-        leagueId,
-        familyId: 'minion',
-        skillId: 'summon-skeletons',
-        ascendancyId: 'necromancer',
-      },
-      customRules: [],
-    });
-    const route = await classifyHashRoute(`#code=${code}`);
-    expect(route.status).toBe('ready');
-    if (route.status !== 'ready' || !route.payload) throw new Error('Expected a ready share route');
-
-    const key = ruleKey(coerceWizardState(route.payload.state as Partial<WizardState>));
-    expect(key).toBe(fallbackKey);
-    const confirm = vi.fn(() => true);
-    const { rules } = shapeRules(route.payload.customRules ?? route.payload.rules ?? []);
-    saveCustomRules(key, chooseImportedRules(rules, loadCustomRules(key), confirm));
-    expect(confirm).not.toHaveBeenCalled();
-    expect(setItem.mock.calls).toEqual(before);
-    expect([...data]).toEqual(before);
-  });
+      const { code } = await encodeShare({
+        v: 2,
+        game: 'poe1',
+        label: 'Imported build',
+        presetVersion: 'x',
+        state: {
+          mode: 'meta',
+          leagueId,
+          familyId: 'minion',
+          skillId: 'summon-skeletons',
+          ascendancyId: 'necromancer',
+        } as never,
+        customRules: [],
+      });
+      const route = await classifyHashRoute(`#code=${code}`);
+      expect(route.status).toBe('ready');
+      if (route.status !== 'ready' || !route.payload) throw new Error('Expected a ready share route');
+      expect(isRetiredPresetState(route.payload.state)).toBe(true);
+      expect(setItem.mock.calls).toEqual([]);
+      expect([...data]).toEqual(before);
+    },
+  );
 
   it.each([
     ['canonical', 'strict', 'contrast', 'strict', 'contrast'],

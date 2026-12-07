@@ -16,10 +16,10 @@ import {
 } from './propose-refresh.mjs';
 
 test('normalizeRepoPath strips leading and trailing separators', () => {
-  assert.equal(normalizeRepoPath('./src/generated/economy.json'), 'src/generated/economy.json');
-  assert.equal(normalizeRepoPath('src/generated/economy.json/'), 'src/generated/economy.json');
-  assert.equal(normalizeRepoPath('src//generated/./economy.json'), 'src/generated/economy.json');
-  assert.equal(normalizeRepoPath('src\\generated\\economy.json'), 'src/generated/economy.json');
+  assert.equal(normalizeRepoPath('./src/generated/poe1/economy.json'), 'src/generated/poe1/economy.json');
+  assert.equal(normalizeRepoPath('src/generated/poe1/economy.json/'), 'src/generated/poe1/economy.json');
+  assert.equal(normalizeRepoPath('src//generated/./poe1/economy.json'), 'src/generated/poe1/economy.json');
+  assert.equal(normalizeRepoPath('src\\generated\\poe1\\economy.json'), 'src/generated/poe1/economy.json');
 });
 
 test('normalizeRepoPath rejects absolute, escaping, and empty paths', () => {
@@ -34,34 +34,34 @@ test('normalizeRepoPath rejects absolute, escaping, and empty paths', () => {
 test('parseAllowlist normalizes, drops blanks, and de-duplicates', () => {
   assert.deepEqual(
     parseAllowlist(
-      './src/generated/economy.json, src/generated/poe2/economy.json ,, ' +
-        'src/generated/economy.json',
+      './src/generated/poe1/economy.json, src/generated/poe2/economy.json ,, ' +
+        'src/generated/poe1/economy.json',
     ),
-    ['src/generated/economy.json', 'src/generated/poe2/economy.json'],
+    ['src/generated/poe1/economy.json', 'src/generated/poe2/economy.json'],
   );
 });
 
 test('isAllowedPath matches exact files and directory descendants', () => {
   const allowlist = [
-    'src/generated/economy.json',
+    'src/generated/poe1/economy.json',
     'src/core/filter/__golden__',
   ];
-  assert.equal(isAllowedPath('src/generated/economy.json', allowlist), true);
+  assert.equal(isAllowedPath('src/generated/poe1/economy.json', allowlist), true);
   assert.equal(isAllowedPath('src/core/filter/__golden__/poe1.txt', allowlist), true);
   assert.equal(isAllowedPath('src/core/filter/__golden__/nested/poe1.txt', allowlist), true);
-  assert.equal(isAllowedPath('src/generated/economy.json.bak', allowlist), false);
+  assert.equal(isAllowedPath('src/generated/poe1/economy.json.bak', allowlist), false);
   assert.equal(isAllowedPath('src/generated/poe2/economy.json', allowlist), false);
   assert.equal(isAllowedPath('src/core/filter/__golden__x/file', allowlist), false);
 });
 
 test('unexpectedPaths reports only paths the allowlist does not cover', () => {
-  const allowlist = ['src/generated/feedback.json'];
+  const allowlist = ['src/generated/poe1/feedback.json'];
   assert.deepEqual(
     unexpectedPaths(
-      ['src/generated/feedback.json', 'src/generated/economy.json', 'src/ui/App.tsx'],
+      ['src/generated/poe1/feedback.json', 'src/generated/poe1/economy.json', 'src/ui/App.tsx'],
       allowlist,
     ),
-    ['src/generated/economy.json', 'src/ui/App.tsx'],
+    ['src/generated/poe1/economy.json', 'src/ui/App.tsx'],
   );
 });
 

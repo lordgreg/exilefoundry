@@ -1,0 +1,599 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+id: poison-ranged-animate-weapon-necromancer
+name: Poison Ranged Animate Weapons
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Animate Weapon of Ranged Arms
+summary: >-
+  Animate Weapon of Ranged Arms turns dropped ranged weapons into a poison
+  firing line: each animated bow keeps shooting while you move, and the
+  Necromancer shell keeps the swarm alive. The build needs no unique, only
+  weapons on the ground and a Necromancer to command them.
+
+pros:
+  - { weight: 3, text: "Weapons fire while you move" }
+  - { weight: 3, text: "Poison keeps ticking" }
+  - { weight: 2, text: "Minion scaling, not gear" }
+  - { weight: 2, text: "No required unique" }
+  - { weight: 1, text: "Safer than melee minions" }
+
+cons:
+  - { weight: 3, text: "Needs ranged weapons" }
+  - { weight: 3, text: "Weapons expire" }
+  - { weight: 2, text: "Poison needs ramp" }
+  - { weight: 2, text: "Minion AI" }
+  - { weight: 1, text: "Slow clear" }
+
+ratings:
+  tankiness: 6
+  singleTarget: 7
+  clear: 6
+  cost: 8
+  leveling: 5
+
+gearProfile: bow
+minionCount: 8
+
+tree:
+  targets:
+    - minions deal increased damage
+    - minions have increased attack speed
+    - minion damage
+    - increased skill effect duration
+    - minions have increased maximum life
+    - increased maximum life
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Animate Weapon
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Animate Weapon
+                maxLevel: 2
+              - Minion Damage
+              - Chance to Poison
+          - slot: Weapon 1
+            gems:
+              - Summon Skeletons
+          - slot: Helmet
+            gems:
+              - Clarity
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Animating is expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Summon Skeletons until ranged weapons start dropping.
+          - Animate every bow you find; Chance to Poison turns the volley into
+            damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Any wand; the animated weapon does the damage.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
+      - id: leveling-12-28
+        level: 28
+        main: Animate Weapon
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Animate Weapon
+                maxLevel: 6
+              - Minion Damage
+              - Chance to Poison
+              - Minion Speed
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Minion Speed and start Desecrate plus Flesh Offering.
+          - Take the first two labs when they unlock; Mindless Aggression is the
+            army.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Minion wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the swarm.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Animate Weapon
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Vile Toxins replaces Minion Speed in the four-link. Cast when Damage
+          Taken with Immortal Call comes online; the fifth link waits for 68 and
+          the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Animate Weapon
+                maxLevel: 6
+              - Minion Damage
+              - Chance to Poison
+              - Vile Toxins
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Minion Speed and start Desecrate plus Flesh Offering.
+          - Take the first two labs when they unlock; Mindless Aggression is the
+            army.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Minion wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the swarm.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Animate Weapon
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Animate Weapon
+                maxLevel: 16
+              - Minion Damage
+              - Chance to Poison
+              - Vile Toxins
+              - Deadly Ailments
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through your own minions.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link the animate group and reach 2,000 life.
+          - Add Vile Toxins and Deadly Ailments; the poison does the heavy
+            lifting.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Minion attack speed
+            note: The wand is the minion slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Minion damage first.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Animate Weapon
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Animate Weapon
+              - Minion Damage
+              - Chance to Poison
+              - Vile Toxins
+              - Deadly Ailments
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through your own minions.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Reach 3,000 life and cap resistances in white maps.
+          - Unbound Ailments is the sixth link; keep the swarm refreshed.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Minion attack speed
+            note: Minion wand.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Resistances before damage.
+        crafting:
+          - slot: Rings
+            mods:
+              - Elemental resistances
+            note: Bench the resistance the gear is missing.
+      - id: maps-red
+        level: 90
+        main: Animate Weapon of Ranged Arms
+        trigger: { from: 80, skill: Animate Weapon of Ranged Arms }
+        measure: true
+        gems: &id001
+          - slot: Body Armour
+            gems:
+              - Animate Weapon of Ranged Arms
+              - Minion Damage
+              - Chance to Poison
+              - Vile Toxins
+              - Deadly Ailments
+              - Unbound Ailments
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through your own minions.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance for pinnacle bosses.
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Keep a Desecrate and Flesh Offering on the bar for every pack.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Minion attack speed
+            note: Gem levels beat everything for minions.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Minion damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Animate Weapon of Ranged Arms
+        trigger: { from: 90 }
+        measure: true
+        gems: *id001
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 gems and a +1 minion gems wand for bosses.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Minion attack speed
+            note: The wand carries gem levels.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Minion damage
+            note: The amulet carries gem levels.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Keep minion life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - { node: mindless-aggression, lab: 1 }
+  - { node: unnatural-strength, lab: 2 }
+  - { node: plaguebringer, lab: 3 }
+  - { node: commander-of-darkness, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a summoner in a bad position.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      The animated bows poison from range while you position, and the build needs no unique.
+    facts: [ mainSkill, ascendancyId ]
+  leveling:
+    text: >-
+      Level the melee Animate Weapon through the campaign and into white maps. Keep it at the
+      gem level shown in each campaign step until you have the Dexterity for the next upgrade.
+      Animate Weapon of Ranged Arms is transfigured, so it only arrives from the Divine Font
+      or from trade, and the guide recommends the swap only then.
+    facts: []
+  maps:
+    text: >-
+      Animate the first pack's bows, then keep the swarm moving with Flesh Offering.
+    facts: []
+  bossing:
+    text: >-
+      Stack the bows before the burst, refresh Flesh Offering, and recast Animate Weapon when
+      the oldest ones expire.
+    facts: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

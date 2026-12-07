@@ -52,7 +52,7 @@ jobs:
       - name: Did the PoE 1 tiers move?
         id: detect
         run: |
-          if git status --porcelain --untracked-files=all -- src/generated/economy.json | grep -q .; then
+          if git status --porcelain --untracked-files=all -- src/generated/poe1/economy.json | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -68,7 +68,7 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
-          allowed=(src/generated/economy.json src/generated/presets.json src/core/filter/__golden__ src/core/audit/__golden__)
+          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__)
           status=0
           while IFS= read -r path; do
             [ -z "$path" ] && continue
@@ -89,8 +89,8 @@ jobs:
         name: Package the validated PoE 1 snapshot
         run: |
           tar -czf "$RUNNER_TEMP/economy-poe1.tar.gz" \
-            src/generated/economy.json \
-            src/generated/presets.json \
+            src/generated/poe1/economy.json \
+            src/generated/poe1/presets.json \
             src/core/filter/__golden__ \
             src/core/audit/__golden__
       - if: steps.detect.outputs.changed == 'true'
@@ -156,8 +156,6 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         run: npm test
       - if: steps.detect.outputs.changed == 'true'
-        run: npm run test:compat:poe2
-      - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
           unexpected="$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' | grep -Fxv 'src/generated/poe2/economy.json' || true)"
@@ -213,7 +211,7 @@ jobs:
           fi
       - name: Verify only expected paths changed
         run: |
-          allowed=(src/generated/economy.json src/generated/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json)
+          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json)
           status=0
           while IFS= read -r path; do
             [ -z "$path" ] && continue
@@ -249,5 +247,5 @@ jobs:
             --category economy \
             --branch automation/refresh-economy \
             --title "chore(economy): refresh tiers" \
-            --paths "src/generated/economy.json,src/generated/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json" \
+            --paths "src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json" \
             --body-file "$RUNNER_TEMP/refresh-economy-body.md"

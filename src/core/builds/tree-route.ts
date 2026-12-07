@@ -7,7 +7,7 @@
  * rather than the one the guide cares about. This module names each limb, the
  * notable it reaches and the order to take them in.
  *
- * It runs once per step in `scripts/builds/compile-builds.mjs` and the result is
+ * It runs once per step in `scripts/builds-poe1/compile-builds.mjs` and the result is
  * committed inside the build JSON. The browser therefore never needs the tree's
  * stats or full geometry to answer "which way first": it draws what was decided
  * here. Keeping the rule here and not in the UI is also what makes the order
@@ -33,7 +33,7 @@ export type CompassWord =
   | 'west'
   | 'north-west';
 
-/** The tree facts the route needs, copied from `src/generated/tree-geometry.json`. */
+/** The tree facts the route needs, copied from `src/generated/poe1/tree-geometry.json`. */
 export interface RouteTreeNode {
   id: number;
   x: number;

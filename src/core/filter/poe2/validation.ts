@@ -8,6 +8,7 @@ import type {
   Poe2Condition,
   Poe2Color,
   Poe2Filter,
+  Poe2NumericConditionName,
   Poe2Policy,
   Poe2Result,
   Poe2Rule,
@@ -21,8 +22,33 @@ const SHAPES = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'K
 const CAPABILITY: Record<Poe2Condition['condition'], CapabilityId> = {
   Class: 'class',
   BaseType: 'basetype',
+  Rarity: 'rarity',
   WaystoneTier: 'map-tier',
+  AreaLevel: 'area-level',
+  ItemLevel: 'item-level',
+  StackSize: 'stack-size',
+  Quality: 'quality',
+  GemLevel: 'gem-level',
+  Sockets: 'sockets',
+  LinkedSockets: 'linked-sockets',
+  BaseArmour: 'base-armour',
+  BaseEvasion: 'base-evasion',
+  BaseEnergyShield: 'base-energy-shield',
 };
+const RARITIES = ['Normal', 'Magic', 'Rare', 'Unique'];
+const NUMERIC_CONDITIONS = new Set([
+  'WaystoneTier',
+  'AreaLevel',
+  'ItemLevel',
+  'StackSize',
+  'Quality',
+  'GemLevel',
+  'Sockets',
+  'LinkedSockets',
+  'BaseArmour',
+  'BaseEvasion',
+  'BaseEnergyShield',
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -106,12 +132,28 @@ export function validatePoe2Condition(input: unknown): Poe2Condition | string {
     }
     return { condition: input.condition, operator: '==', value: input.value };
   }
-  if (input.condition === 'WaystoneTier') {
-    if ((input.operator !== '<=' && input.operator !== '>=') ||
-        !integer(input.value, 0, 999)) {
-      return 'WaystoneTier requires <= or >= and a safe integer from 0 through 999';
+  if (input.condition === 'Rarity') {
+    if (input.operator !== '==' || typeof input.value !== 'string' ||
+        !RARITIES.includes(input.value)) {
+      return 'Rarity requires == and Normal, Magic, Rare or Unique';
     }
-    return { condition: input.condition, operator: input.operator, value: input.value };
+    return { condition: input.condition, operator: '==', value: input.value as 'Normal' | 'Magic' | 'Rare' | 'Unique' };
+  }
+  if (typeof input.condition === 'string' && NUMERIC_CONDITIONS.has(input.condition)) {
+    const max = input.condition === 'StackSize'
+      ? 999999
+      : ['BaseArmour', 'BaseEvasion', 'BaseEnergyShield'].includes(input.condition)
+        ? 99999
+        : 999;
+    if ((input.operator !== '<=' && input.operator !== '>=') ||
+        !integer(input.value, 0, max)) {
+      return `${input.condition} requires <= or >= and a safe integer from 0 through ${max}`;
+    }
+    return {
+      condition: input.condition as Poe2NumericConditionName,
+      operator: input.operator,
+      value: input.value,
+    };
   }
   return `Unsupported condition "${String(input.condition)}"`;
 }
@@ -125,9 +167,12 @@ function validatePoe2StructureUnsafe(input: unknown): Poe2Result<Poe2Filter> {
   }
   let header: string[] | undefined;
   if (input.header !== undefined) {
-    if (!denseArray(input.header) || input.header.length > 10 ||
+    // Parity with the PoE 1 header: app/version, game, build, phase, the
+    // campaign stage note, selection, presets, generated-at, disclaimer and the
+    // restore metadata comment, with headroom for future note lines.
+    if (!denseArray(input.header) || input.header.length > 16 ||
         !input.header.every((line) => typeof line === 'string' && HEADER_LINE.test(line))) {
-      return fail('Header must contain at most 10 safe ASCII metadata comment lines');
+      return fail('Header must contain at most 16 safe ASCII metadata comment lines');
     }
     header = [...input.header] as string[];
   }
@@ -188,14 +233,8 @@ export function contractPoe2Policy(channel: 'beta' | 'production'): Poe2Policy {
       if (!enabled(CAPABILITY[condition.condition])) {
         return `${condition.condition} is not enabled on the ${channel} contract`;
       }
-      if (condition.condition === 'WaystoneTier') {
-        if (!((condition.operator === '<=' && condition.value === 14) ||
-              (condition.operator === '>=' && condition.value === 15))) {
-          return 'WaystoneTier operator/value variant is not enabled by the evidence contract';
-        }
-      }
-      if (condition.operator !== '==') {
-        if (!enabled('operators')) return `Operator ${condition.operator} is not enabled on the ${channel} contract`;
+      if (condition.operator !== '==' && !enabled('operators')) {
+        return `Operator ${condition.operator} is not enabled on the ${channel} contract`;
       }
       return null;
     },
@@ -204,30 +243,8 @@ export function contractPoe2Policy(channel: 'beta' | 'production'): Poe2Policy {
       if (rule.conditions.length === 0) {
         return 'A rule without conditions is not enabled by the evidence contract';
       }
-      // Class and BaseType are only allowed in specific reviewed combinations.
-      const hasWaystoneTier = rule.conditions.some((c) => c.condition === 'WaystoneTier');
-      const hasWaystoneClass = rule.conditions.some(
-        (c) => c.condition === 'Class' && c.value === 'Waystones',
-      );
-      // WaystoneTier conditions must be paired with Class==Waystones.
-      if (hasWaystoneTier && (
-        !hasWaystoneClass || rule.conditions.length !== 2 || rule.action !== 'Show'
-      )) {
-        return 'The WaystoneTier rule requires exactly Class == "Waystones" and the tier condition in a Show rule';
-      }
-      // Class/BaseType without WaystoneTier: only the exact reviewed probe variants allowed.
-      if (!hasWaystoneTier) {
-        return 'Class/BaseType conditions without WaystoneTier are not enabled on the contract';
-      }
-      if (rule.continue) {
-        if (!enabled('continue')) return 'Continue is not enabled on this channel';
-        const hasTier15 = rule.conditions.some(
-          (condition) => condition.condition === 'WaystoneTier' &&
-            condition.operator === '>=' && condition.value === 15,
-        );
-        if (!hasWaystoneClass || !hasTier15) {
-          return 'Continue is enabled only for the exact Waystones / WaystoneTier >= 15 probe variant';
-        }
+      if (rule.continue && !enabled('continue')) {
+        return 'Continue is not enabled on this channel';
       }
       return null;
     },

@@ -8,6 +8,10 @@ import {
 function emitRule(rule: Poe2Rule): string[] {
   const lines: string[] = [rule.action];
   for (const condition of rule.conditions) {
+    if (condition.condition === 'Rarity') {
+      lines.push(`    Rarity ${condition.value}`);
+      continue;
+    }
     const value = typeof condition.value === 'string'
       ? `"${condition.value}"`
       : String(condition.value);

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import registry from '../../../docs/poe2/filter-registry.json';
-import review from '../../../docs/poe2/registry-review.json';
+import registry from './poe2-registry.json';
+import review from './poe2-registry-review.json';
 import { POE2_TARGET } from '../games/capabilities.ts';
 
 describe('PoE 2 development registry', () => {
@@ -17,14 +17,16 @@ describe('PoE 2 development registry', () => {
     expect(registry.bases).toEqual(review.bases.map(({ name }) => name).sort());
   });
 
-  it('only carries names with an exact client probe', () => {
+  it('gives every client-probed name an exact probe fixture', () => {
     for (const [condition, entries] of [
       ['Class', review.classes],
       ['BaseType', review.bases],
     ] as const) {
-      for (const { name, probe } of entries) {
+      for (const { name, probe, clientLoad } of entries) {
+        if (clientLoad !== 'accepted') continue;
+        if (probe === null) throw new Error(`${name} has no probe fixture`);
         const path = new URL(
-          `../../../docs/poe2/filter-probes/${probe}.filter`,
+          `../filter/poe2/fixtures/filter-probes/${probe}.filter`,
           import.meta.url,
         );
         const lines = readFileSync(path, 'utf8').split('\n').map((line) => line.trim());
@@ -35,10 +37,11 @@ describe('PoE 2 development registry', () => {
 
   it('records load and matching outcomes separately for all reviewed names', () => {
     const entries = [...review.classes, ...review.bases];
-    expect(entries).toHaveLength(17);
+    expect(entries).toHaveLength(92);
     expect(entries.filter(({ clientLoad }) => clientLoad === 'accepted')).toHaveLength(17);
+    expect(entries.filter(({ clientLoad }) => clientLoad === 'not-tested')).toHaveLength(75);
     expect(entries.filter(({ clientMatch }) => clientMatch === 'matched').map(({ name }) => name).sort())
       .toEqual(['Gold', 'Waystones']);
-    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(15);
+    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(90);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAMILIES } from '../../meta/families.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';
 import { compileFilter } from './generate.ts';
 import { STRICTNESS_ORDER } from './presets.ts';

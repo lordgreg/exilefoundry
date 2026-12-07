@@ -131,6 +131,6 @@ export function buildRegistry(
 }
 
 // JSON Schema for asset registry validation.
-// Imported from ./asset-registry.schema.json; use with Ajv or similar validator.
-import schema from './asset-registry.schema.json' with { type: 'json' };
+// Imported from src/schema/asset-registry.schema.json; use with Ajv or similar validator.
+import schema from '../../schema/asset-registry.schema.json' with { type: 'json' };
 export const assetRegistrySchema = schema;

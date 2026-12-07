@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FilterFileInfo } from '../../sync/fileSystem.ts';
-import { listBuilds, type SavedBuild } from '../presets/storage.ts';
+import { listBuilds as defaultListBuilds, type SavedBuild } from '../presets/storage.ts';
 import type { FiltersFolder } from './useFiltersFolder.ts';
 
 /**
@@ -11,10 +11,12 @@ export default function ResumePanel({
   folder,
   onLoadBuild,
   onLoadFile,
+  listBuilds = defaultListBuilds,
 }: {
   folder: FiltersFolder;
   onLoadBuild: (build: SavedBuild) => void;
   onLoadFile: (file: FilterFileInfo) => void;
+  listBuilds?: () => SavedBuild[];
 }) {
   const [builds] = useState<SavedBuild[]>(() => listBuilds());
   const handle = folder.handle;

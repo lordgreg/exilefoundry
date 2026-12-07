@@ -25,8 +25,8 @@ import {
 } from '../../sync/handles.ts';
 import { autoWriteVerified, snapshotFor, type AutoWriteResult } from '../../sync/snapshot.ts';
 import { FILTER_FORMAT_VERSION } from '../../core/filter/version.ts';
-import { PRESET_VERSION } from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+import { PRESET_VERSION } from '../../compiled-data/index.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import type { Rule } from '../../core/filter/types.ts';
 import { SITE_NAME } from '../../core/site.ts';
 import { APP_VERSION } from '../../version.ts';

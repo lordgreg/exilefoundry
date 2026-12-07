@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import arc from '../../generated/builds/arc-elementalist.json';
-import boneshatter from '../../generated/builds/boneshatter-juggernaut.json';
+import arc from '../../generated/poe1/builds/arc-elementalist.json';
+import boneshatter from '../../generated/poe1/builds/boneshatter-juggernaut.json';
 import type { Build } from '../../core/builds/types.ts';
 import { ascendancySelectionForStep } from './ascendancySelection.ts';
 

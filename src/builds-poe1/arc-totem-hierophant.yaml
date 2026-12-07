@@ -1,0 +1,734 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: lightning-totem
+id: arc-totem-hierophant
+name: Arc Totem Hierophant
+class: Templar
+ascendancyId: hierophant
+family: caster
+# The default measured link is Lightning Tendrils of Eccentricity on two Spell
+# Totems; Arc keeps the four-link helmet for open layouts. The gate measures one
+# totem casting the default link, and the guide says the number is per totem.
+# The id stays arc-totem-hierophant because it is a frozen share-link slug, and
+# the name stays because Arc is still the guide's clear swap.
+mainSkill: Lightning Tendrils of Eccentricity
+# The Dad chip is a playstyle label, not a lower bar. The build clears the
+# standard floors at every checkpoint, so it is measured on them; the Dad
+# damage floor would hide how far the measured numbers sit above the gate.
+dad: true
+summary: >-
+  The Tendrils totem is the default link: Lightning Tendrils of Eccentricity
+  channels a semicircle in front of the totem, and every fifth pulse is stronger
+  (a much larger area and an automatic critical strike). Marylene's Fallacy
+  multiplies that guaranteed critical strike into the boss hit and Lioneye's
+  Remorse is the armour and life behind the flasks; Arc sits in the four-link
+  helmet for open layouts. The measured damage is per totem. Both required
+  uniques are cheap common drops; there is no expensive required unique.
+
+# The gem tables list 20 levels for every gem, so the two late brackets cap the
+# Awakened supports at 5 and Awakened Empower at 4 explicitly. Without the cap
+# the gate measures gem levels the game cannot produce, which is how this build
+# once published a 917k pinnacle that a legal character could not reach.
+
+pros:
+  - { weight: 3, text: "Totems clear and boss" }
+  - { weight: 3, text: "Cheap required uniques" }
+  - { weight: 2, text: "Real physical layer" }
+  - { weight: 2, text: "Safe while moving" }
+  - { weight: 1, text: "Arc clears without aiming" }
+
+cons:
+  - { weight: 3, text: "Totems die to area damage" }
+  - { weight: 3, text: "Needs transfigured gem" }
+  - { weight: 2, text: "Slow between packs" }
+  - { weight: 2, text: "Tight mana" }
+  - { weight: 1, text: "Expensive endgame gems" }
+
+ratings:
+  # Editorial estimates; only tankiness and cost feed the catalogue medal.
+  tankiness: 8
+  singleTarget: 8
+  clear: 7
+  cost: 8
+  leveling: 6
+
+gearProfile: spell
+
+tree:
+  # Life first: the life pool is what turns the flask and Determination layer
+  # into a real max hit. Lightning and cast speed come next so the default link
+  # keeps its damage, and mana raises the Hierophant recovery margin. The
+  # rejected orders were tested and lose more than they gain: elemental before
+  # lightning and dropping cast speed both cost life and EHP without a damage
+  # gain, and spell damage instead of elemental is flat. The fire and cold
+  # walkers this order buys are a shared-planner artifact (their damage and
+  # cast-speed lines are fire/cold-scoped), not a damage claim.
+  targets:
+    - increased maximum life
+    - increased lightning damage
+    - increased cast speed
+    - increased elemental damage
+    - increased maximum mana
+    - totem damage
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Rolling Magma
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Rolling Magma
+              - Added Lightning Damage
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Rolling Magma; life and a 3-link first.
+          - Do not buy totem gear before the main skill is online.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+            note: Magic wand.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+      - id: leveling-12-28
+        level: 28
+        main: Lightning Tendrils
+        trigger: { from: 12, skill: Lightning Tendrils }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Tendrils
+              - Added Lightning Damage
+              - Controlled Destruction
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Self-cast Lightning Tendrils with Added Lightning Damage, Controlled
+            Destruction and Arcane Surge.
+          - Cap resistances; the totem swap waits for Spell Totem.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Rare sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed.
+      - id: leveling-28-38
+        level: 38
+        main: Lightning Tendrils
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Spell Totem and Lightning Penetration replace Controlled Destruction
+          and Arcane Surge in the four-link; a second Spell Totem setup for Arc
+          moves to the helmet, and Determination comes online. The fifth link
+          waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Tendrils
+              - Spell Totem
+              - Added Lightning Damage
+              - Lightning Penetration
+          - slot: Helmet
+            gems:
+              - Arc
+              - Spell Totem
+              - Added Lightning Damage
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - name: Clarity
+                maxLevel: 5
+                note: 'Keep it low: the reservation buys regeneration, not a pool.'
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Self-cast Lightning Tendrils with Added Lightning Damage, Controlled
+            Destruction and Arcane Surge.
+          - Cap resistances; the totem swap waits for Spell Totem.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Rare sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed.
+      - id: leveling-38-68
+        level: 68
+        main: Lightning Tendrils
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Tendrils
+              - Spell Totem
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Controlled Destruction
+          - slot: Helmet
+            gems:
+              - Arc
+              - Spell Totem
+              - Added Lightning Damage
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - name: Clarity
+                maxLevel: 5
+                note: 'Keep it low: the reservation buys regeneration, not a pool.'
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link Lightning Tendrils on Spell Totem and reach 2,000 life.
+          - Keep Arc in the helmet as the clear link; add Determination and
+            low-level Clarity.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: The sceptre is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five-link Tendrils.
+          - slot: Jewels
+            mods:
+              - Life
+              - Cast speed
+            note: Life first.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Lightning Tendrils of Eccentricity
+        trigger: { from: 68, skill: Lightning Tendrils of Eccentricity }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Lightning Tendrils of Eccentricity
+                note: 'Transfigured gem: Divine Font in the Merciless Labyrinth or trade, not
+                  the Act 1 quest row.'
+              - Spell Totem
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Elemental Focus
+          - slot: Helmet
+            gems:
+              - Arc
+              - Spell Totem
+              - Added Lightning Damage
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - name: Clarity
+                maxLevel: 5
+                note: Keep it low.
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the six-link and the Arc helmet.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Rare sceptre.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Lightning damage
+            note: Bench elemental damage.
+      - id: maps-red
+        level: 90
+        main: Lightning Tendrils of Eccentricity
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Lightning Tendrils of Eccentricity
+                note: 'Transfigured gem: Divine Font in the Merciless Labyrinth or trade, not
+                  the Act 1 quest row.'
+              - Spell Totem
+              - name: Awakened Added Lightning Damage
+                maxLevel: 5
+              - Lightning Penetration
+              - name: Empower
+                maxLevel: 3
+              - Concentrated Effect
+          - slot: Helmet
+            gems:
+              - Arc
+              - Spell Totem
+              - Added Lightning Damage
+              - Faster Casting
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - name: Clarity
+                maxLevel: 1
+                note: Low reservation; buy a fresh level 1, since the campaign gem cannot be
+                  unlevelled.
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Blasphemy
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: The aura package leaves little room.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link Lightning Tendrils of Eccentricity and 20% quality gems.
+          - Add Blasphemy Conductivity, Lioneye's Remorse and capped chaos.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link Tendrils.
+          - slot: Shield
+            mods:
+              - Armour
+              - Life
+            note: Lioneye's Remorse.
+          - slot: Amulet
+            mods:
+              - Critical strike multiplier
+              - Life
+            note: Marylene's Fallacy.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Lightning Tendrils of Eccentricity
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Lightning Tendrils of Eccentricity
+                note: 'Transfigured gem: Divine Font in the Merciless Labyrinth or trade, not
+                  the Act 1 quest row.'
+              - Spell Totem
+              - name: Awakened Added Lightning Damage
+                maxLevel: 5
+              - name: Awakened Lightning Penetration
+                maxLevel: 5
+              - name: Awakened Elemental Focus
+                maxLevel: 5
+              - name: Awakened Empower
+                maxLevel: 4
+          - slot: Helmet
+            gems:
+              - Arc
+              - Spell Totem
+              - name: Awakened Added Lightning Damage
+                maxLevel: 5
+              - Faster Casting
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - name: Clarity
+                maxLevel: 1
+                note: Low reservation; a fresh level 1.
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Blasphemy
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: The aura package leaves little room.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Tendrils of Eccentricity, Awakened supports and Empower.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link boss link.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Lightning Skill Gems
+              - Spell damage
+              - Cast speed
+            note: +1 lightning gems.
+          - slot: Jewels
+            mods:
+              - Spell damage
+              - Cast speed
+              - Life
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  # Pursuit of Faith is the second totem, so it comes first. Ritual of
+  # Awakening and Arcane Blessing are the damage layer; Conviction of Power
+  # is the endurance charges that make the life pool stay up.
+  - { node: pursuit-of-faith, lab: 1 }
+  - { node: ritual-of-awakening, lab: 2 }
+  - { node: arcane-blessing, lab: 3 }
+  - { node: conviction-of-power, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch you while the next totem is
+    placed.
+uniques:
+  # Both are common drops. The amulet turns the guaranteed critical strike into
+  # the boss hit; the shield is the armour and life behind the flasks.
+  core:
+    - displayName: "Marylene's Fallacy"
+      slot: amulet
+      baseType: "Lapis Amulet"
+      ssfSource: "Common unique amulet; any Lapis Amulet."
+    - displayName: "Lioneye's Remorse"
+      slot: offhand
+      baseType: "Pinnacle Tower Shield"
+      ssfSource: "Common unique shield; any Pinnacle Tower Shield."
+  optional: []
+
+# The filter follows the build (D15): the uniques drop on their own bases, so
+# highlight those next to the leveling rares the same slots use.
+filter:
+  slots:
+    amulet:
+      itemClasses: [ "Amulet" ]
+      bases: [ "Lapis Amulet", "Coral Amulet", "Onyx Amulet" ]
+    offhand:
+      itemClasses: [ "Shield" ]
+      bases:
+        [
+          "Pinnacle Tower Shield",
+          "Chiming Spirit Shield",
+          "Twig Spirit Shield",
+          "Yew Spirit Shield"
+        ]
+
+guide:
+  summary:
+    text: >-
+      Arc Totem Hierophant runs Lightning Tendrils of Eccentricity on two Spell Totems as its
+      default clear and boss link, with Marylene's Fallacy multiplying the stronger pulse's
+      guaranteed critical strike and Lioneye's Remorse for the armour, and keeps Arc in a
+      four-link helmet for open layouts. The channel covers a semicircle in front of the
+      totem, and every fifth pulse is stronger (a much larger area and an automatic critical
+      strike), so the same link clears packs and delivers the boss hit. No expensive unique is
+      required.
+    facts: [ mainSkill, ascendancyId, uniques.core ]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with Rolling Magma, then self-cast Lightning Tendrils: the channel hits harder
+      than self-cast Arc before the totem links, and it is the same skill the default link
+      upgrades. Put the Tendrils on Spell Totem, put Arc in the helmet as a three-link
+      alongside the totem body, transfigure a Tendrils at the Divine Font in the Merciless
+      Labyrinth for the upgraded version, and add Faster Casting when the helmet becomes a
+      four-link at red maps.
+    facts: []
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  maps:
+    text: >-
+      It runs Concentrated Effect, so swap the support for Increased Area of Effect (or use
+      the Arc helmet) when a pack is spread; the swap costs some damage. This is the step
+      where the uniques arrive: Marylene's Fallacy multiplies the guaranteed critical strike
+      on the stronger pulse into the boss hit and Lioneye's Remorse is the armour and life
+      behind the flasks. The channel covers a semicircle in front of the totem, so the totem
+      clears the pack it is placed in; Arc swaps into the four-link helmet when an open layout
+      wants a chain. Blasphemy with Conductivity is the damage aura, and Determination with a
+      Granite and a Basalt flask is the physical layer. Cap the elemental resistances and keep
+      both Tendrils totems ahead of you; the Arc helmet shares the two-totem cap, so carrying
+      it costs one Tendrils totem. The week-one budget covers the rares; the paste's Awakened
+      support and Empower are trade or drop gems, and the solo-self-found substitutes cost
+      damage, so expect less. The tree's fire and cold walkers are planner artifacts: their
+      damage and cast-speed lines are fire/cold-scoped, so a hand-built tree should cut them
+      for a lightning or life cluster.
+    facts: [ uniques.core ]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  bossing:
+    text: >-
+      Place both Tendrils totems before the burst (they expire on a timer, so recast them
+      before they run out) and keep Conductivity on the boss. Replace a totem after every
+      phase that clears the arena; the stronger pulse is the damage window, so the totem has
+      to be channelling before the boss commits to a slam. Awakened Empower in the six-link is
+      the pinnacle damage bill; the red-map paste uses the regular support and keeps the
+      import cheap. Awakened Elemental Focus cannot inflict ailments, so this link does not
+      shock; the red-map link can.
+    facts: []
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "Lightning Tendrils of Eccentricity on Spell Totems is the default link;
+        Arc stays as the four-link clear swap."
+      - "Arcane Blessing and Blasphemy/Conductivity are the damage layers;
+        Determination, granite/basalt flasks and Conviction of Power are the
+        physical layer."
+      - "Withdrew the S+ after the gate was found measuring level-16 Awakened
+        supports; legal caps give 295k per totem at pinnacle and 187k at red
+        maps."
+      - "Ratings are 10/8/8/9 and the medal is S; two cheap common-drop uniques
+        are required at red maps and pinnacle."
+      - "The 28-38 step shows the four-link and the gems that unlock at 38; the
+        fifth link waits for 68 and the sixth for red maps."
+game: poe1

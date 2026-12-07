@@ -4,7 +4,6 @@ export type SitePage =
   | 'filter'
   | 'builds'
   | 'build'
-  | 'poe2builds'
   | 'demo'
   | 'changelog'
   | 'tests';
@@ -16,60 +15,33 @@ export function pageGame(search: string): GameId {
   return new URLSearchParams(search).get('game') === 'poe2' ? 'poe2' : 'poe1';
 }
 
+/** The one catalogue route; the game is selected by its query string. */
+export function buildsPageHref(game: GameId): string {
+  return `./builds.html?game=${game}`;
+}
+
 /** Selecting another game starts at that game's matching tool or catalogue. */
-export function gameSelectionDestination(
-  game: GameId,
-  active: SitePage,
-  poe2Candidate: boolean,
-): string {
+export function gameSelectionDestination(game: GameId, active: SitePage): string {
   if (game === 'poe1') {
     if (active === 'filter') return './filter.html';
-    if (active === 'demo') return './demo.html';
-    return './';
+    if (active === 'demo') return './filter-simulator.html';
+    return buildsPageHref('poe1');
   }
 
-  if (poe2Candidate && active === 'filter') {
-    return './poe2-filter.html#game=poe2';
-  }
-  if (poe2Candidate && active === 'demo') {
-    return './demo.html#game=poe2';
-  }
-  return './builds.html?game=poe2';
+  if (active === 'filter') return './filter.html?game=poe2';
+  if (active === 'demo') return './filter-simulator.html#game=poe2';
+  return buildsPageHref('poe2');
 }
 
-export function sharedNavHref(
-  item: SharedNavItem,
-  game: GameId,
-  poe2Candidate: boolean,
-): string | null {
-  if (item === 'builds') {
-    return game === 'poe2' ? './builds.html?game=poe2' : './';
-  }
-  if (game === 'poe2' && !poe2Candidate) return null;
-  return game === 'poe2'
-    ? './poe2-filter.html#game=poe2'
-    : './filter.html';
+export function sharedNavHref(item: SharedNavItem, game: GameId): string {
+  if (item === 'builds') return buildsPageHref(game);
+  return game === 'poe2' ? './filter.html?game=poe2' : './filter.html';
 }
 
-export function filterToolHref(
-  tool: FilterTool,
-  game: GameId,
-  poe2Candidate: boolean,
-): string | null {
+export function filterToolHref(tool: FilterTool, game: GameId): string {
+  if (tool === 'filter') return sharedNavHref('filter', game);
   if (tool === 'tests') {
-    return game === 'poe1'
-      ? './tests.html'
-      : poe2Candidate
-        ? './tests.html#game=poe2'
-        : null;
+    return game === 'poe1' ? './filter-audit.html' : './filter-audit.html#game=poe2';
   }
-  if (game === 'poe2' && !poe2Candidate) return null;
-
-  const page =
-    tool === 'filter'
-      ? game === 'poe2'
-        ? 'poe2-filter.html'
-        : 'filter.html'
-      : 'demo.html';
-  return `./${page}${game === 'poe2' ? '#game=poe2' : ''}`;
+  return game === 'poe1' ? './filter-simulator.html' : './filter-simulator.html#game=poe2';
 }

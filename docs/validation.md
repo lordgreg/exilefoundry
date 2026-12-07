@@ -1,0 +1,60 @@
+# Validation and evidence
+
+Build evidence is committed and reproducible. Historical calibration and
+no-flask reports remain available as records; neither establishes a current
+performance requirement or publication verdict.
+
+## Technical correctness
+
+The compiler validates authored steps, legal connected trees, point budgets,
+gem/support compatibility, item bases, resource reservation and pinned game
+data. Demonstrably impossible configurations fail. Unknown acquisition
+information is identified as uncertain and accompanied by practical
+alternatives rather than being presented as automatic unlocks.
+
+Every authored YAML file and PoE 2 build seed is checked by
+`scripts/yaml-validator.mjs` against its JSON Schema before compilation; the
+compilers do not carry their own schema validators.
+
+Guide snapshots — the passive tree, gear, gems and flasks shown per step — are
+authored or frozen. The numeric PoB report was removed; no damage, life or
+resistance figure gates a guide step or publication.
+
+## Patch facts and game isolation
+
+`src/generated/poe1/patch-facts.json` records the pinned PoE 1 tree and gem
+data used by the committed guides. PoE 2 filter data keeps its own generated
+tree, gem and preset namespaces, so changing one game's facts never substitutes
+or overwrites the other game's data.
+
+The shared `builds:*` dispatcher is PoE 1 only. PoE 2 verification is not
+available. The schema validator checks JSON guides in `src/builds-poe2/`, and
+the PoE 2 guide route is wired into the catalogue.
+
+## Filter evidence
+
+Filter quality is independently tested against a labelled drop catalogue in
+[`src/core/audit/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/audit).
+Generated filters are run through the real rule matcher, and the compact
+summary is pinned by golden tests.
+
+## Reproducible commands
+
+All checks run offline:
+
+```bash
+npm test                 # compile presets + builds and run unit + audit tests
+npm run builds:build     # validate YAML seeds -> src/generated/poe1/builds/
+```
+
+Build scripts acquire `.cache/builds/pipeline.lock`, so two runs cannot write the
+same generated artifacts at once.
+
+## Further reading
+
+- [Methodology](./methodology.html) — how guides are compiled and rated.
+- Build review — correctness and constructive review.
+- [Architecture](./architecture.html) — generated data and audit data.
+- [Development](./development.html) — local build commands.
+- [Supported games](./games.html) — game data and pipeline isolation.
+- [Usage](./usage.html) — guide steps and tooling.

@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>ExileFoundry — The Atlas (demo C)</title>
+    <style>
+      :root {
+        --ink-950: #0b0d11;
+        --ink-900: #0f1115;
+        --ink-800: #161a21;
+        --ink-700: #1e242d;
+        --ink-600: #2a3240;
+        --gold-400: #d9b26a;
+        --gold-300: #e8c98f;
+        --text: #d4d4d8;
+        --muted: #a1a1aa;
+        --faint: #71717a;
+        --hairline: rgba(217, 178, 106, 0.18);
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+        --serif: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(60rem 34rem at 78% -8rem, #1c2634 0%, transparent 66%),
+          radial-gradient(40rem 26rem at 8% 22%, rgba(217, 178, 106, 0.05), transparent 70%),
+          linear-gradient(#0f1115, #0b0d11);
+        color: var(--text);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .demo-badge {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 90;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 11px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: rgba(11, 13, 17, 0.88);
+        backdrop-filter: blur(8px);
+        color: var(--faint);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 160ms ease, border-color 160ms ease;
+      }
+
+      .demo-badge:hover,
+      .demo-badge:focus-visible {
+        color: var(--gold-300);
+        border-color: rgba(217, 178, 106, 0.55);
+        outline: none;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* ---------- nav ---------- */
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(11, 13, 17, 0.78);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 66px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.02rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px rgba(217, 178, 106, 0.25);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-left: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        transition: color 140ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--gold-300);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+      }
+
+      .nav-gh {
+        color: var(--faint);
+        font-size: 12px;
+      }
+
+      .nav-gh:hover {
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: transform 180ms ease, background 180ms ease,
+          border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .btn-gold {
+        padding: 10px 17px;
+        border: 1px solid #e3c283;
+        background: linear-gradient(180deg, #f0d9a8, var(--gold-400));
+        color: #1a1305;
+        box-shadow: 0 10px 30px -14px rgba(217, 178, 106, 0.7);
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-1px);
+        background: linear-gradient(180deg, #f7e5bd, #e0bc7c);
+        box-shadow: 0 14px 34px -12px rgba(217, 178, 106, 0.8);
+      }
+
+      .btn-ghost {
+        padding: 10px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(217, 178, 106, 0.5);
+        color: var(--gold-300);
+        transform: translateY(-1px);
+      }
+
+      /* ---------- hero ---------- */
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: center;
+        gap: clamp(36px, 6vw, 88px);
+        padding: clamp(56px, 8vh, 96px) 0 clamp(52px, 8vh, 88px);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 8%;
+        left: -14%;
+        width: 44rem;
+        height: 30rem;
+        background: radial-gradient(closest-side, rgba(217, 178, 106, 0.075), transparent);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--gold-400);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.7;
+      }
+
+      h1 {
+        position: relative;
+        margin: 20px 0 0;
+        color: #fff;
+        font-family: var(--serif);
+        font-size: clamp(2.6rem, 5.1vw, 4.35rem);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+
+      h1 em {
+        color: var(--gold-300);
+        font-style: italic;
+      }
+
+      .hero-copy {
+        max-width: 30rem;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .hero-actions .btn {
+        padding: 12px 20px;
+        font-size: 13px;
+      }
+
+      .hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        margin: 38px 0 0;
+        padding: 20px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        list-style: none;
+      }
+
+      .hero-stats li {
+        padding-right: 26px;
+      }
+
+      .hero-stats li + li {
+        padding-left: 26px;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-stats strong {
+        display: block;
+        color: #f4f4f5;
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-stats small {
+        display: block;
+        margin-top: 3px;
+        color: var(--faint);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- showcase ---------- */
+
+      .showcase {
+        position: relative;
+        height: clamp(420px, 46vw, 540px);
+      }
+
+      .shot {
+        position: absolute;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        background: var(--ink-800);
+        box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .shot:hover img {
+        transform: scale(1.045);
+      }
+
+      .shot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5, 7, 10, 0.92), transparent 62%);
+      }
+
+      .shot-main {
+        top: 0;
+        left: 0;
+        width: 78%;
+        height: 78%;
+        z-index: 1;
+      }
+
+      .shot-main img {
+        object-position: 58% 30%;
+      }
+
+      .shot-small {
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        width: 54%;
+        height: 58%;
+        border-color: rgba(217, 178, 106, 0.4);
+        box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.95);
+      }
+
+      .shot-small img {
+        object-position: 50% 36%;
+      }
+
+      .shot-label {
+        position: absolute;
+        right: 14px;
+        bottom: 13px;
+        left: 14px;
+        z-index: 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .shot-label b {
+        display: block;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .shot-label span {
+        display: block;
+        margin-top: 3px;
+        color: rgba(212, 212, 216, 0.66);
+        font-size: 9.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .shot-tag {
+        flex-shrink: 0;
+        padding: 4px 8px;
+        border: 1px solid rgba(217, 178, 106, 0.4);
+        border-radius: 4px;
+        background: rgba(11, 13, 17, 0.7);
+        color: var(--gold-300);
+        font-size: 8.5px;
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .stamp {
+        position: absolute;
+        top: 6%;
+        right: 3%;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border: 1px solid rgba(217, 178, 106, 0.5);
+        border-radius: 50%;
+        background: rgba(11, 13, 17, 0.82);
+        backdrop-filter: blur(6px);
+        color: var(--gold-300);
+        font-size: 7.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        line-height: 1.5;
+        text-align: center;
+        text-transform: uppercase;
+        transform: rotate(8deg);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      }
+
+      .stamp b {
+        display: block;
+        color: #fff;
+        font-family: var(--serif);
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      /* ---------- sections ---------- */
+
+      .section {
+        padding: clamp(48px, 7vh, 76px) 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .section-head h2 {
+        margin: 10px 0 0;
+        color: #fff;
+        font-family: var(--serif);
+        font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+
+      .section-head p {
+        max-width: 26rem;
+        margin: 0;
+        color: var(--faint);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .text-link {
+        flex-shrink: 0;
+        color: var(--gold-300);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .text-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* ---------- game banners ---------- */
+
+      .games {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .game-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        min-height: 246px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+        background: var(--ink-800);
+        isolation: isolate;
+        transition: border-color 220ms ease, transform 220ms ease;
+      }
+
+      .game-card:hover {
+        border-color: rgba(217, 178, 106, 0.48);
+        transform: translateY(-3px);
+      }
+
+      .game-card:focus-visible {
+        outline: 2px solid var(--gold-400);
+        outline-offset: 3px;
+      }
+
+      .game-body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 26px;
+      }
+
+      .game-num {
+        color: var(--gold-400);
+        font-family: var(--serif);
+        font-size: 11px;
+        font-style: italic;
+        letter-spacing: 0.18em;
+      }
+
+      .game-card h3 {
+        margin: 8px 0 0;
+        color: #fff;
+        font-size: 1.32rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      .game-card p {
+        margin: 9px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .game-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+      }
+
+      .game-meta span {
+        padding: 3px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 999px;
+        color: rgba(212, 212, 216, 0.72);
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+
+      .game-go {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 18px;
+        color: var(--gold-300);
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .game-go svg {
+        transition: transform 180ms ease;
+      }
+
+      .game-card:hover .game-go svg {
+        transform: translateX(4px);
+      }
+
+      .game-art {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .game-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.85) brightness(0.9);
+        transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .game-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to right, var(--ink-800) 0%, rgba(22, 26, 33, 0.55) 34%, transparent 74%);
+      }
+
+      .game-card:hover .game-art img {
+        transform: scale(1.06);
+      }
+
+      /* ---------- featured builds ---------- */
+
+      .build-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .build-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        background: var(--ink-800);
+        transition: border-color 200ms ease, transform 200ms ease;
+      }
+
+      .build-card:hover {
+        border-color: rgba(217, 178, 106, 0.45);
+        transform: translateY(-3px);
+      }
+
+      .build-art {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .build-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .build-card:hover .build-art img {
+        transform: scale(1.06);
+      }
+
+      .build-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(11, 13, 17, 0.6), transparent 60%);
+      }
+
+      .build-info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 13px 14px 15px;
+      }
+
+      .build-info b {
+        color: #f4f4f5;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .build-info small {
+        margin-top: 4px;
+        color: var(--faint);
+        font-size: 10px;
+      }
+
+      .build-info .medal {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 5px;
+        margin-top: 12px;
+        color: var(--gold-300);
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .medal i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold-400);
+        box-shadow: 0 0 6px var(--gold-400);
+      }
+
+      /* ---------- process ---------- */
+
+      .process {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: rgba(22, 26, 33, 0.45);
+      }
+
+      .step {
+        position: relative;
+        padding: 26px 26px 30px;
+      }
+
+      .step + .step {
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--gold-400);
+        font-family: var(--serif);
+        font-size: 12px;
+        font-style: italic;
+        letter-spacing: 0.12em;
+      }
+
+      .step-num::after {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: rgba(217, 178, 106, 0.4);
+      }
+
+      .step h3 {
+        margin: 14px 0 0;
+        color: #f4f4f5;
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .step p {
+        margin: 8px 0 0;
+        color: var(--faint);
+        font-size: 11.5px;
+        line-height: 1.65;
+      }
+
+      /* ---------- footer ---------- */
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 30px;
+        padding: 26px 0 40px;
+        color: #5b5b63;
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-inner a {
+        color: #8d8d95;
+      }
+
+      .footer-inner a:hover {
+        color: var(--gold-300);
+      }
+
+      /* ---------- responsive ---------- */
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 46px;
+        }
+
+        .hero-copy {
+          max-width: 36rem;
+        }
+
+        .showcase {
+          max-width: 640px;
+          height: clamp(380px, 62vw, 500px);
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .games {
+          grid-template-columns: 1fr;
+        }
+
+        .build-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .process {
+          grid-template-columns: 1fr;
+        }
+
+        .step + .step {
+          border-top: 1px solid rgba(255, 255, 255, 0.07);
+          border-left: 0;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+
+        .nav-inner {
+          height: 58px;
+          gap: 12px;
+        }
+
+        .nav-gh {
+          display: none;
+        }
+
+        .nav-actions .btn-gold {
+          padding: 8px 12px;
+          font-size: 11.5px;
+        }
+
+        .hero {
+          padding-top: 40px;
+        }
+
+        .hero-actions {
+          gap: 8px;
+        }
+
+        .hero-actions .btn {
+          flex: 1 1 100%;
+        }
+
+        .hero-stats {
+          gap: 16px 0;
+        }
+
+        .hero-stats li {
+          flex: 1 1 33%;
+          padding-right: 12px;
+        }
+
+        .hero-stats li + li {
+          padding-left: 12px;
+        }
+
+        .hero-stats strong {
+          font-size: 1.2rem;
+        }
+
+        .showcase {
+          height: 380px;
+        }
+
+        .shot-main {
+          width: 88%;
+          height: 70%;
+        }
+
+        .shot-small {
+          width: 62%;
+          height: 50%;
+        }
+
+        .stamp {
+          top: 3%;
+          right: 0;
+          width: 70px;
+          height: 70px;
+          font-size: 6.5px;
+        }
+
+        .stamp b {
+          font-size: 14px;
+        }
+
+        .shot-label {
+          right: 10px;
+          bottom: 10px;
+          left: 10px;
+        }
+
+        .shot-label b {
+          font-size: 11.5px;
+        }
+
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .game-card {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+
+        .game-art {
+          order: -1;
+          aspect-ratio: 16 / 8;
+        }
+
+        .game-art::before {
+          background: linear-gradient(to top, var(--ink-800) 0%, rgba(22, 26, 33, 0.4) 42%, transparent 80%);
+        }
+
+        .game-body {
+          margin-top: -34px;
+          padding-top: 0;
+        }
+
+        .build-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .build-card {
+          flex-direction: row;
+        }
+
+        .build-art {
+          width: 42%;
+          aspect-ratio: auto;
+          flex-shrink: 0;
+        }
+
+        .build-info {
+          justify-content: center;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="demo-badge" href="./">Demo C · The Atlas ↗</a>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="./">
+          <img src="../brand/exilefoundry-icon-512.webp" alt="" width="34" height="34" />
+          <span>ExileFoundry</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../builds.html?game=poe1">Builds</a>
+          <a href="../filter.html">Filter builder</a>
+          <a href="../filter-simulator.html">Loot simulator</a>
+          <a href="../changelog.html">Changelog</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-gh" href="https://github.com/lordgreg/exilefoundry">GitHub</a>
+          <a class="btn btn-gold" href="../builds.html?game=poe1">Browse builds</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <p class="eyebrow">Path of Exile 1 &amp; 2 · Verified guides</p>
+          <h1>Builds that hold up<br />in the <em>deep end.</em></h1>
+          <p class="hero-copy">
+            Authored Path of Exile guides with data-checked steps, passive tree
+            routes, Path of Building codes and a loot filter generated for the
+            character you actually play.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="../builds.html?game=poe1">
+              Path of Exile 1
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="../builds.html?game=poe2">
+              Path of Exile 2
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>25</strong><small>PoE 1 builds</small></li>
+            <li><strong>2</strong><small>Games, one catalogue</small></li>
+            <li><strong>0</strong><small>Account or upload</small></li>
+          </ul>
+        </div>
+
+        <div class="showcase" aria-hidden="true">
+          <div class="shot shot-main">
+            <img src="../builds/lightning-arrow-deadeye.webp" alt="" width="1400" height="788" />
+            <div class="shot-label">
+              <div>
+                <b>Lightning Arrow Deadeye</b>
+                <span>PoE 1 · Endgame</span>
+              </div>
+              <em class="shot-tag">PoB ready</em>
+            </div>
+          </div>
+          <div class="shot shot-small">
+            <img src="../builds/grim-pillars-spell-totem-oracle.webp" alt="" width="1400" height="788" />
+            <div class="shot-label">
+              <div>
+                <b>Grim Pillars Oracle</b>
+                <span>PoE 2 · Spell totem</span>
+              </div>
+            </div>
+          </div>
+          <div class="stamp"><span><b>PoB</b>checked<br />every step</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Choose your game</p>
+              <h2>Two exiles, two datasets.</h2>
+            </div>
+            <p>
+              Each game keeps its own builds, patch facts and filter rules. A
+              PoE 2 guide never falls back to PoE 1 numbers.
+            </p>
+          </div>
+
+          <div class="games">
+            <a class="game-card" href="../builds.html?game=poe1">
+              <div class="game-body">
+                <span class="game-num">I</span>
+                <h3>Path of Exile 1</h3>
+                <p>
+                  League start to pinnacle bosses, with curated archetypes,
+                  budget gear and endgame upgrades.
+                </p>
+                <div class="game-meta">
+                  <span>Campaign</span><span>Maps</span><span>Uber</span>
+                </div>
+                <span class="game-go">
+                  Browse PoE 1 builds
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-art">
+                <img src="../builds/righteous-fire-chieftain.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+            </a>
+
+            <a class="game-card" href="../builds.html?game=poe2">
+              <div class="game-body">
+                <span class="game-num">II</span>
+                <h3>Path of Exile 2</h3>
+                <p>
+                  Verified PoE 2 guides in the shared catalogue, with separate
+                  filter candidates and their own patch facts.
+                </p>
+                <div class="game-meta">
+                  <span>Act 1–6</span><span>Maps</span><span>Filters</span>
+                </div>
+                <span class="game-go">
+                  Browse PoE 2 builds
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <div class="game-art">
+                <img src="../builds/grim-pillars-spell-totem-oracle.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">From the catalogue</p>
+              <h2>Start with a proven archetype.</h2>
+            </div>
+            <a class="text-link" href="../builds.html?game=poe1">All builds →</a>
+          </div>
+
+          <div class="build-grid">
+            <a class="build-card" href="../builds.html?game=poe1">
+              <div class="build-art">
+                <img src="../builds/lightning-arrow-deadeye.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+              <div class="build-info">
+                <b>Lightning Arrow Deadeye</b>
+                <small>Ranger · Bow</small>
+                <span class="medal"><i></i> Verified route</span>
+              </div>
+            </a>
+            <a class="build-card" href="../builds.html?game=poe1">
+              <div class="build-art">
+                <img src="../builds/righteous-fire-chieftain.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+              <div class="build-info">
+                <b>Righteous Fire Chieftain</b>
+                <small>Templar · Fire</small>
+                <span class="medal"><i></i> League start</span>
+              </div>
+            </a>
+            <a class="build-card" href="../builds.html?game=poe1">
+              <div class="build-art">
+                <img src="../builds/boneshatter-juggernaut.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+              <div class="build-info">
+                <b>Boneshatter Juggernaut</b>
+                <small>Marauder · Melee</small>
+                <span class="medal"><i></i> Budget gear</span>
+              </div>
+            </a>
+            <a class="build-card" href="../builds.html?game=poe1">
+              <div class="build-art">
+                <img src="../builds/cyclone-juggernaut.webp" alt="" width="1400" height="788" loading="lazy" />
+              </div>
+              <div class="build-info">
+                <b>Cyclone Juggernaut</b>
+                <small>Duelist · Melee</small>
+                <span class="medal"><i></i> Step-by-step</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">How a guide is made</p>
+              <h2>Same discipline, every build.</h2>
+            </div>
+          </div>
+          <div class="process">
+            <div class="step">
+              <span class="step-num">01</span>
+              <h3>Choose a game and archetype</h3>
+              <p>
+                Filter the catalogue by class, tag and budget. PoE 1 and PoE 2
+                read from their own data, never a shared guess.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <h3>Follow the authored route</h3>
+              <p>
+                Passive tree jumps, gear snapshots and gem links unlock at the
+                level they belong to — written, not generated.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <h3>Export the code and filter</h3>
+              <p>
+                Copy the PoB code, then generate a matching filter in the
+                browser. No account, no upload, no runtime calls.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>
+          ExileFoundry isn't affiliated with or endorsed by Grinding Gear Games.
+        </span>
+        <div class="footer-links">
+          <a href="../builds.html?game=poe1">Builds</a>
+          <a href="../filter.html">Filter builder</a>
+          <a href="../changelog.html">Changelog</a>
+          <a href="./">Back to demos</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

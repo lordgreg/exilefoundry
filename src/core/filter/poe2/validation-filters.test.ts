@@ -9,7 +9,7 @@ import { poe2FilterFileName } from '../../../sync/poe2File.ts';
 import { poe2CandidateHeader, preparePoe2StarterFilter } from './starter.ts';
 import type { Poe2PresetSelection } from './presets.ts';
 
-const OUTPUT_DIR = fileURLToPath(new URL('../../../../docs/poe2/validation-filters/', import.meta.url));
+const OUTPUT_DIR = fileURLToPath(new URL('./fixtures/validation-filters/', import.meta.url));
 const WRITE = process.env.POE2_WRITE_VALIDATION_FILTERS === '1';
 
 /**
@@ -44,10 +44,26 @@ describe('pinned PoE 2 validation filters', () => {
       const prepared = preparePoe2StarterFilter(
         state,
         [],
-        poe2CandidateHeader(APP_VERSION, catalogue.version),
+        poe2CandidateHeader(APP_VERSION, catalogue.version, {
+          phase: state.phase,
+          strictness: state.strictness,
+        }),
       );
       expect(prepared.ok, prepared.ok ? '' : prepared.diagnostics[0]?.message).toBe(true);
       if (!prepared.ok) return;
+
+      const header = prepared.text.split('\n\n')[0]!.split('\n');
+      const phaseName = catalogue.phases.find(({ id }) => id === state.phase)!.name;
+      const strictnessName = catalogue.strictness.find(
+        ({ id }) => id === state.strictness,
+      )!.name;
+      expect(header).toEqual(expect.arrayContaining([
+        '# Build-specific loot filter - local candidate',
+        `# Phase: ${phaseName} - ${strictnessName}`,
+        '# Generated at https://exilefoundry.app/',
+        '# Not affiliated with or endorsed by Grinding Gear Games.',
+      ]));
+      expect(header.length).toBeLessThanOrEqual(16);
 
       const fileName = poe2FilterFileName(`validation-${name}`);
       const checked = validatePoe2ArtifactOwnership({
@@ -60,7 +76,6 @@ describe('pinned PoE 2 validation filters', () => {
         text: prepared.text,
       });
       expect(checked.ok).toBe(true);
-      expect(prepared.text).not.toMatch(/\bHide\b/);
       expect(prepared.text).toMatch(/\nShow\n {4}SetBorderColor 255 0 255 255\n$/);
 
       const path = `${OUTPUT_DIR}${fileName}`;

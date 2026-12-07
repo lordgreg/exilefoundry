@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
-import { getPobLink } from '../../meta/pob-links.ts';
+import { getPobLink } from '../../compiled-data/pob-links.ts';
 import { copyText } from '../download.ts';
 
 /**
@@ -10,23 +10,25 @@ import { copyText } from '../download.ts';
 export default function PobCode({
   buildId,
   pob,
+  game = 'poe1',
 }: {
   buildId: string;
   pob: NonNullable<Build['pob']>;
+  game?: 'poe1' | 'poe2';
 }) {
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const code = pob.code;
   const link = getPobLink(buildId, pob.codeHash);
+  const isPoe2 = game === 'poe2';
   return (
     <section aria-labelledby="pob">
       <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
         Path of Building
       </h3>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
-        One code, every step: each measured step is its own passive tree, item set and
-        skill set, and the notes carry the introduction and what changes at each step.
-        PoB opens on the red-map step; switch tree, item set or skill set to read another
-        step. Measurements above are bound to each exact step setup.
+        {isPoe2
+          ? 'The authored PoB2 export carries the maps-entry checkpoint’s passive tree, Oracle allocations and gem groups. It is not a full item snapshot; use the Gear section for the authored targets.'
+          : 'One code, every step: each measured step is its own passive tree, item set and skill set, and the notes carry the introduction and what changes at each step. PoB opens on the red-map step; switch tree, item set or skill set to read another step. Measurements above are bound to each exact step setup.'}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button
@@ -34,7 +36,13 @@ export default function PobCode({
           onClick={async () => setCopied((await copyText(code)) ? 'ok' : 'fail')}
           className="rounded border border-ink-600 bg-ink-800/60 px-3 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200"
         >
-          {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Copy failed' : 'Copy full PoB code'}
+          {copied === 'ok'
+            ? 'Copied'
+            : copied === 'fail'
+              ? 'Copy failed'
+              : isPoe2
+                ? 'Copy full PoB2 code'
+                : 'Copy full PoB code'}
         </button>
         {link ? (
           <a
@@ -62,7 +70,7 @@ export default function PobCode({
           rows={4}
           spellCheck={false}
           className="mt-2 w-full resize-y rounded border border-ink-700 bg-ink-950/60 p-2 font-mono text-[10px] leading-snug text-zinc-400"
-          aria-label="Path of Building code"
+          aria-label={isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
         />
       </details>
     </section>

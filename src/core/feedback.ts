@@ -3,7 +3,7 @@
  *
  * The site is static and makes no runtime network calls, so votes live on a
  * per-build GitHub issue and a scheduled Action bakes the counts into
- * `src/generated/feedback.json`. This module is the pure half: reaction
+ * `src/generated/poe1/feedback.json`. This module is the pure half: reaction
  * counting and the issue text, with no Node or browser APIs.
  */
 

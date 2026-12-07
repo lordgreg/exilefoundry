@@ -62,7 +62,7 @@ const campaign = buildPoe2Preset({
 const prepared = preparePoe2StarterFilter(
   { mode: 'family', familyId: 'crossbow', phase: 'campaign', strictness: 'soft' },
   [],
-  poe2CandidateHeader('test', 'test'),
+  poe2CandidateHeader('test', 'test', { phase: 'campaign', strictness: 'soft' }),
 );
 
 function parseOne(text: string) {
@@ -72,6 +72,18 @@ function parseOne(text: string) {
 }
 
 describe('actual target clipboard samples', () => {
+  it('carries the campaign phase and stage notes in the candidate header', () => {
+    expect(prepared.ok).toBe(true);
+    if (!prepared.ok) return;
+    const header = prepared.text.split('\n\n')[0]!.split('\n');
+    expect(header).toEqual(expect.arrayContaining([
+      '# Build-specific loot filter - local candidate',
+      '# Phase: Campaign - Soft',
+      '# Campaign stages: quest items and uncut gems always shown - gear gates rise with strictness',
+    ]));
+    expect(header.length).toBeLessThanOrEqual(16);
+  });
+
   it('parses currency, gem, gear and a Normal Waystone', () => {
     expect(parseOne(CURRENCY)).toMatchObject({
       usable: true,
@@ -118,7 +130,7 @@ describe('actual target clipboard samples', () => {
     );
     expect(currency.match?.action).toBe('Show');
     const currencyStyles = campaign.rules[currency.match!.ruleIndex]!.styles;
-    const expectedCurrencyColors = themeColors('rarity', 'valuable-currency');
+    const expectedCurrencyColors = themeColors('rarity', 'currency');
     expect(currencyStyles).toContainEqual({
       action: 'SetTextColor',
       values: expectedCurrencyColors.textColor,
@@ -139,8 +151,13 @@ describe('actual target clipboard samples', () => {
         ({ conditions }) => valuesOf(conditions) === 'Uncut Skill Gems',
       ),
     );
-    expect(matchPoe2StarterCandidate(campaign, parseOne(GEAR).item).match)
-      .toMatchObject({ action: 'Show', ruleIndex: campaign.rules.length - 1 });
+    const gear = matchPoe2StarterCandidate(campaign, parseOne(GEAR).item);
+    expect(gear.match?.action).toBe('Hide');
+    expect(campaign.rules[gear.match!.ruleIndex]!.conditions).toContainEqual({
+      condition: 'Class',
+      operator: '==',
+      value: 'Body Armours',
+    });
     expect(
       matchPoe2StarterCandidate(campaign, parseOne(WAYSTONE).item).match
         ?.ruleIndex,

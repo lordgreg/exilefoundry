@@ -6,6 +6,7 @@ import {
   stepRangeLabel,
   stepView,
   type StepViewSource,
+  type StepViewStep,
 } from './stepView.ts';
 import type { BuildStepRoot } from './steps.ts';
 
@@ -18,6 +19,14 @@ const legacy: StepViewSource = {
     'maps-red': { level: 90 },
     pinnacle: { level: 96 },
   },
+};
+
+const levelingWindow: StepViewStep = {
+  id: 'until-12',
+  root: 'leveling',
+  level: 12,
+  from: 7,
+  measured: true,
 };
 
 const authored: BuildStepRoot[] = [
@@ -87,6 +96,8 @@ describe('step view of an unmigrated build', () => {
       measured: true,
       measurementKey: 'until-28',
     });
+    // A projected build has no authored `main`, so it cannot name a milestone.
+    expect(leveling!.steps[1]!.milestone).toBeUndefined();
   });
 
   it('has no roots when the build has not been verified', () => {
@@ -104,6 +115,7 @@ describe('step view of a migrated build', () => {
       level: 12,
       measured: true,
       measurementKey: 'leveling-1-12',
+      milestone: 'Cleave',
       watch: 'Cleave carries the first acts.',
     });
   });
@@ -168,15 +180,17 @@ describe('choosing the step to open', () => {
 });
 
 describe('step range label', () => {
-  it('prints a window inside Leveling and a single level elsewhere', () => {
+  it('prints the level first and the authored milestone when there is one', () => {
     const roots = stepView({ steps: authored });
-    expect(stepRangeLabel(roots[0]!.steps[1]!)).toBe('Lv 13–28');
-    expect(stepRangeLabel(roots[1]!.steps[0]!)).toBe('Lv 80');
+    expect(stepRangeLabel(roots[0]!.steps[1]!)).toBe('Lv 28 — Sunder');
+    expect(stepRangeLabel(roots[1]!.steps[0]!)).toBe('Lv 80 — Boneshatter');
   });
 
-  it('prints a window for the last leveling checkpoint', () => {
+  it('keeps the window and single-level wording for steps without a milestone', () => {
     const roots = stepView(legacy);
     expect(stepRangeLabel(roots[0]!.steps[2]!)).toBe('Lv 29–68');
     expect(stepRangeLabel(roots[2]!.steps[0]!)).toBe('Lv 96');
+    expect(stepRangeLabel({ ...levelingWindow, milestone: undefined })).toBe('Lv 7–12');
+    expect(stepRangeLabel({ ...levelingWindow, root: 'endgame', from: 12 })).toBe('Lv 12');
   });
 });

@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   if (selected.length === 0) {
     throw new Error(`No --source supplied\n\n${IMPORT_USAGE}`);
   }
-  const cacheRoot = args.cacheRoot ?? officialAssetsCacheRoot(process.env);
+  const cacheRoot = args.cacheRoot ?? officialAssetsCacheRoot();
   const report = await importOfficialTreeSources({
     sources: selected,
     sourcePaths: args.sourcePaths,
