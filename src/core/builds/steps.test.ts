@@ -268,6 +268,55 @@ describe('measurement', () => {
   });
 });
 
+describe('checkpoint band', () => {
+  const resolveOne = (sub: Record<string, unknown>) =>
+    resolveSteps(
+      {
+        leveling: {
+          sub: [
+            {
+              id: 'leveling-1-12',
+              level: 12,
+              main: 'Cleave',
+              watch: 'Cleave.',
+              band: 'until-12',
+              budget: 'starting',
+              points: 12,
+              labs: 0,
+              enemyLevel: 13,
+              measure: true,
+            },
+            sub as never,
+          ],
+        },
+      },
+      { requiredLevel, requireCheckpoint: true },
+    );
+
+  const step = (band: string) => ({
+    id: 'leveling-28-38',
+    level: 38,
+    main: 'Sunder',
+    watch: 'Sunder.',
+    band,
+    trigger: { from: 12 },
+    measure: true,
+    budget: 'early',
+    points: 42,
+    labs: 0,
+    enemyLevel: 28,
+  });
+
+  it('rejects a band that ends before the step level', () => {
+    const { errors } = resolveOne(step('until-28'));
+    expect(errors.join('\n')).toContain('band "until-28" ends at 28');
+  });
+
+  it('accepts a band that matches the step level', () => {
+    expect(resolveOne(step('until-38')).errors).toEqual([]);
+  });
+});
+
 describe('measured step inputs', () => {
   it('reads every measurement input from the step itself', () => {
     const step = resolveSteps(

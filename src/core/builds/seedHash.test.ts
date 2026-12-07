@@ -41,3 +41,65 @@ describe('mechanics hash input', () => {
     expect(JSON.stringify(after)).not.toBe(JSON.stringify(before));
   });
 });
+
+describe('step prose in the mechanics hash', () => {
+  function stepSeed(overrides: Record<string, unknown> = {}) {
+    return {
+      schemaVersion: 1,
+      game: 'poe1',
+      id: 'sample-build',
+      name: 'Sample Build',
+      steps: {
+        leveling: {
+          sub: [
+            {
+              id: 'leveling-28-38',
+              level: 38,
+              points: 42,
+              enemyLevel: 28,
+              main: 'Arc',
+              band: 'until-38',
+              goals: ['Switch to Arc and add Faster Casting.'],
+              lookFor: [
+                { slot: 'Weapon', mods: ['Spell damage'], note: 'A magic wand is enough.' },
+              ],
+              watch: 'Nothing changes at 38.',
+              gems: [{ slot: 'Body Armour', gems: [{ name: 'Clarity', maxLevel: 5, note: 'Low.' }] }],
+              ...overrides,
+            },
+          ],
+        },
+      },
+    };
+  }
+
+  it('leaves step advice, the checkpoint label and gem notes out of the hash', () => {
+    const step = mechanicsOf(stepSeed()).steps as {
+      leveling: { sub: Record<string, unknown>[] };
+    };
+    for (const key of ['goals', 'lookFor', 'watch', 'band']) {
+      expect(step.leveling.sub[0], key).not.toHaveProperty(key);
+    }
+    const gems = step.leveling.sub[0]!.gems as { gems: Record<string, unknown>[] }[];
+    expect(gems[0]!.gems[0]).not.toHaveProperty('note');
+  });
+
+  it('does not move when only step advice changes', () => {
+    const before = mechanicsOf(stepSeed());
+    const after = mechanicsOf(
+      stepSeed({
+        goals: ['Level with Spark instead.'],
+        watch: 'Rewritten advice.',
+        band: 'until-38',
+        lookFor: [{ slot: 'Weapon', mods: ['Spell damage'] }],
+      }),
+    );
+    expect(JSON.stringify(after)).toBe(JSON.stringify(before));
+  });
+
+  it('still moves when a step mechanics field changes', () => {
+    const before = mechanicsOf(stepSeed());
+    const after = mechanicsOf(stepSeed({ points: 44 }));
+    expect(JSON.stringify(after)).not.toBe(JSON.stringify(before));
+  });
+});

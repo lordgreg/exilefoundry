@@ -57,8 +57,9 @@ guide:
       Mission, and add Added Fire when it unlocks. Brutality is already usable before the
       swap; the guide moves to Boneshatter at the next step because the Sunder step is the
       progression checkpoint. A better two-handed axe is an upgrade, not a gate. The mana
-      flask covers the early stretch; Mana Leech takes over in the next leveling step, and the
-      Karui Chopper adds weapon leech when the build swaps to Boneshatter.
+      flask covers the early stretch and Mana Leech takes over in the next leveling step. The
+      Karui Chopper base carries no leech of its own: the axe needs a mana leech suffix
+      before the flask can be dropped.
     facts: []
   maps:
     text: >-
@@ -304,9 +305,9 @@ steps:
           unreserved pool is 67 mana, and Immortal Call plus Vulnerability would
           cost 109, so self-cast the curse. Herald of Ash and Determination are
           the auras here. Mana Leech replaces Faster Attacks and pays for the
-          attacks, so this step does not need a mana flask; swap Ash for Herald
-          of Purity at 39 when Brutality replaces Added Fire and the Karui
-          Chopper supplies the leech.
+          attacks, but only while it is linked; the Karui Chopper base supplies
+          no leech, so keep the mana flask until the axe has a mana leech suffix.
+          Swap Ash for Herald of Purity at 39 when Brutality replaces Added Fire.
         measure: true
         gems:
           - slot: Body Armour
@@ -364,7 +365,7 @@ steps:
             }
           - { slot: utility, name: "Basalt Flask", note: "Physical damage reduction." }
           - { slot: utility, name: "Amethyst Flask", note: "Chaos resistance." }
-        band: until-28
+        band: until-38
         budget: early
         gemLevelCap: 20
         gemQuality: 0

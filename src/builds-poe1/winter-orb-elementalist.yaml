@@ -88,7 +88,7 @@ steps:
         gemQuality: 0
         enemyLevel: 13
         goals:
-          - Level with Winter Orb; a spell damage wand and a 3-link are enough.
+          - Level with Freezing Pulse until Winter Orb unlocks at character level 28; a spell damage wand and a 3-link are enough.
           - Life, resistances and movement speed carry Act 1.
         lookFor:
           - slot: Weapon
@@ -228,15 +228,17 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
-        band: until-28
+        band: until-38
         budget: early
         labs: 0
         gemLevelCap: 20
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - Add Added Cold Damage and Controlled Destruction to Winter Orb.
-          - Herald of Ice and Hatred are the damage auras.
+          - At 38 the body link is Winter Orb, Added Cold Damage, Controlled Destruction,
+            Elemental Focus.
+          - Winter Orb keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
         lookFor:
           - slot: Weapon
             mods:

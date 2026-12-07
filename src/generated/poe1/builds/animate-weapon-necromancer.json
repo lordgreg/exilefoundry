@@ -6,7 +6,7 @@
   "ascendancyId": "necromancer",
   "family": "minion",
   "mainSkill": "Animate Weapon",
-  "summary": "Animate Weapon turns the weapons a map drops into a temporary melee army. Each cast adds another animated blade, so the build snowballs through a map and then carries the same swarm into the boss room. It needs no unique, only weapons on the ground and a Necromancer shell to keep them alive.",
+  "summary": "Animate Weapon turns the identified weapons a map drops into a temporary melee army. Each cast adds another animated blade, so the build snowballs through a map and, for a boss, rebuilds the swarm from identified weapons you carried in. It needs no unique, only weapons on the ground and a Necromancer shell to keep them alive.",
   "pros": [
     {
       "weight": 3,
@@ -1549,15 +1549,16 @@
               "note": "Movement, not damage."
             }
           ],
-          "band": "until-28",
+          "band": "until-38",
           "budget": "early",
           "labs": 0,
           "gemLevelCap": 20,
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "Swap to Animate Weapon and add Minion Damage; the minions start carrying packs.",
-            "Keep Flesh Offering and Desecrate for the offering buff."
+            "At 38 the body link is Animate Weapon, Minion Damage, Melee Physical Damage, Multistrike.",
+            "Gems new at 38 are Cast when Damage Taken, Immortal Call.",
+            "Animate Weapon keeps this link until 68, and the 42 points stay on the notables already chosen."
           ],
           "lookFor": [
             {
@@ -9694,8 +9695,9 @@
     },
     "leveling-28-38": {
       "goals": [
-        "Swap to Animate Weapon and add Minion Damage; the minions start carrying packs.",
-        "Keep Flesh Offering and Desecrate for the offering buff."
+        "At 38 the body link is Animate Weapon, Minion Damage, Melee Physical Damage, Multistrike.",
+        "Gems new at 38 are Cast when Damage Taken, Immortal Call.",
+        "Animate Weapon keeps this link until 68, and the 42 points stay on the notables already chosen."
       ],
       "lookFor": [
         {
@@ -10317,7 +10319,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "8543b2b137ff",
+  "seedHash": "63cf47487a6b",
   "guide": {
     "summary": {
       "text": "Animate Weapon Necromancer turns dropped weapons into a temporary melee army that snowballs through a map. It needs no unique.",
@@ -10344,7 +10346,7 @@
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "Stack the blades before the burst, refresh Flesh Offering, and recast Animate Weapon when the oldest blades expire.",
+      "text": "Stack the blades before the burst, refresh Flesh Offering, and recast Animate Weapon when the oldest blades expire. A boss arena has no drops, so carry two identified weapons in and drop them on the floor to rebuild the swarm.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

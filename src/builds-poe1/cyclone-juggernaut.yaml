@@ -265,15 +265,17 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
-        band: until-28
+        band: until-38
         budget: early
         labs: 0
         gemLevelCap: 20
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.
-          - Cyclone is channeled; area and movement speed matter.
+          - At 38 the body link is Cyclone, Melee Physical Damage, Brutality, Pulverise.
+          - Gems new at 38 are Cast when Damage Taken, Immortal Call.
+          - Cyclone keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
         lookFor:
           - slot: Weapon
             mods:
@@ -578,7 +580,6 @@ steps:
             mods:
               - Life
               - Chaos resistance
-              - Critical strike multiplier
             note: Fix chaos resistance on the amulet.
           - slot: Jewels
             mods:
