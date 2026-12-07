@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "performance:browser": "node scripts/browser/performance.mjs",
     "tree:browser": "node scripts/browser/tree-ux.mjs",
-    "test": "npm run yaml:validate && npm run presets:build && npm run presets:build:poe2 && npm run builds:build && npm run icons:poe1:check && vitest run && node --experimental-strip-types --test scripts/assets/report-synthetic.test.mjs scripts/assets/upstream-report.test.mjs scripts/ci/classify-changes.test.mjs scripts/ci/propose-refresh.test.mjs scripts/ci/runtime-cache.test.mjs scripts/builds-poe1/lock.test.mjs scripts/builds-poe1/dispatch.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-registry-poe2.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/economy-poe1.test.mjs scripts/economy-isolation.test.mjs scripts/docs/build-docs.test.mjs",
+    "test": "npm run yaml:validate && npm run presets:build && npm run presets:build:poe2 && npm run builds:build && npm run icons:poe1:check && vitest run && node --experimental-strip-types --test scripts/assets/report-synthetic.test.mjs scripts/assets/upstream-report.test.mjs scripts/ci/classify-changes.test.mjs scripts/ci/propose-refresh.test.mjs scripts/ci/runtime-cache.test.mjs scripts/builds-poe1/lock.test.mjs scripts/builds-poe1/dispatch.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-registry-poe2.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/economy-poe1.test.mjs scripts/economy-isolation.test.mjs scripts/docs/build-docs.test.mjs scripts/assets/poe1-icons/png.test.ts",
     "test:watch": "vitest",
     "browser:shared-site": "node scripts/browser/shared-site.mjs",
     "typecheck": "tsc -b",

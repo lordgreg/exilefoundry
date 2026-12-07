@@ -31,7 +31,8 @@ export interface Poe1IconEntry {
   readonly file: string;
   /** RePoE `visual_identity.dds_file`, e.g. `Art/2DItems/Gems/Arc.dds`. */
   readonly artPath: string;
-  readonly sha256: string;
+  /** SHA-256 over the decoded RGBA pixels; stable across CDN re-encodes. */
+  readonly pixelSha256: string;
   readonly bytes: number;
   /**
    * How the art was resolved. `base-gem` means a transfigured gem without its
@@ -86,7 +87,7 @@ export function parsePoe1IconManifest(value: unknown): Poe1IconManifest {
   for (const [key, raw] of Object.entries(value.icons)) {
     if (!ICON_KEY.test(key)) throw new Error(`Invalid PoE 1 icon key "${key}"`);
     if (!isRecord(raw)) throw new Error(`PoE 1 icon "${key}" must be an object`);
-    const { kind, name, file, artPath, sha256, bytes, artVia } = raw;
+    const { kind, name, file, artPath, pixelSha256, bytes, artVia } = raw;
     if (!isPoe1IconKind(kind) || typeof name !== 'string' || name.length === 0) {
       throw new Error(`PoE 1 icon "${key}" has an invalid kind or name`);
     }
@@ -97,8 +98,8 @@ export function parsePoe1IconManifest(value: unknown): Poe1IconManifest {
     if (typeof artPath !== 'string' || !ART_PATH.test(artPath) || artPath.includes('..')) {
       throw new Error(`PoE 1 icon "${key}" has an invalid art path`);
     }
-    if (typeof sha256 !== 'string' || !SHA256.test(sha256)) {
-      throw new Error(`PoE 1 icon "${key}" has an invalid sha256`);
+    if (typeof pixelSha256 !== 'string' || !SHA256.test(pixelSha256)) {
+      throw new Error(`PoE 1 icon "${key}" has an invalid pixel hash`);
     }
     if (typeof bytes !== 'number' || !Number.isInteger(bytes) || bytes <= 0) {
       throw new Error(`PoE 1 icon "${key}" has an invalid byte count`);
@@ -106,7 +107,7 @@ export function parsePoe1IconManifest(value: unknown): Poe1IconManifest {
     if (typeof artVia !== 'string' || !ART_VIA.has(artVia as Poe1IconArtVia)) {
       throw new Error(`PoE 1 icon "${key}" has an invalid artVia`);
     }
-    icons[key] = Object.freeze({ kind, name, file, artPath, sha256, bytes, artVia: artVia as Poe1IconArtVia });
+    icons[key] = Object.freeze({ kind, name, file, artPath, pixelSha256, bytes, artVia: artVia as Poe1IconArtVia });
   }
 
   return Object.freeze({

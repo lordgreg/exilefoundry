@@ -17,7 +17,7 @@ function validManifest(): Record<string, unknown> {
         name: 'Arc',
         file: 'arc.png',
         artPath: 'Art/2DItems/Gems/Arc.dds',
-        sha256: 'a'.repeat(64),
+        pixelSha256: 'a'.repeat(64),
         bytes: 1234,
         artVia: 'base-item',
       },
@@ -53,8 +53,8 @@ describe('PoE 1 icon manifest', () => {
 
   it('rejects bad checksums and byte counts', () => {
     const badSha = validManifest();
-    ((badSha.icons as Record<string, Record<string, unknown>>)['gem:Arc']!).sha256 = 'not-a-sha';
-    expect(() => parsePoe1IconManifest(badSha)).toThrow(/sha256/);
+    ((badSha.icons as Record<string, Record<string, unknown>>)['gem:Arc']!).pixelSha256 = 'not-a-sha';
+    expect(() => parsePoe1IconManifest(badSha)).toThrow(/pixel hash/);
 
     const badBytes = validManifest();
     ((badBytes.icons as Record<string, Record<string, unknown>>)['gem:Arc']!).bytes = 0;

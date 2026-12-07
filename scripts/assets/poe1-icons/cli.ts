@@ -31,13 +31,13 @@ import {
   type ResolvedPoe1Icon,
 } from '../../../src/core/assets/poe1-icons-resolve.ts';
 import { collectPoe1IconRefs } from './collect.ts';
+import { pngPixelSha256 } from './png.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const BUILDS_DIR = resolve(ROOT, 'src/generated/poe1/builds');
 const MANIFEST_PATH = resolve(ROOT, 'src/generated/poe1/icons.json');
 const BASE_TYPES_PATH = resolve(ROOT, 'src/core/data/base-types.json');
 const DEFAULT_CACHE_ROOT = resolve(ROOT, POE1_ICON_CACHE_DIR);
-const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const CONCURRENCY = 6;
 const ATTEMPTS = 3;
 
@@ -101,9 +101,9 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
 
   const files = assignFileNames([...byArtPath.keys()].sort());
   const downloads = await mapLimit([...byArtPath.keys()].sort(), CONCURRENCY, async (artPath) => {
-    const { body, sha256 } = await downloadIcon(artPath);
+    const { body, pixelSha256 } = await downloadIcon(artPath);
     await writeAtomic(join(options.cacheRoot, files.get(artPath)!), body);
-    return { artPath, sha256, bytes: body.byteLength };
+    return { artPath, pixelSha256, bytes: body.byteLength };
   });
   const downloaded = new Map(downloads.map((entry) => [entry.artPath, entry]));
 
@@ -116,7 +116,7 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
       name: icon.name,
       file,
       artPath: icon.artPath,
-      sha256: bytes.sha256,
+      pixelSha256: bytes.pixelSha256,
       bytes: bytes.bytes,
       artVia: icon.artVia,
     });
@@ -152,11 +152,11 @@ async function importIcons(options: Options): Promise<Record<string, unknown>> {
       const target = join(options.cacheRoot, file);
       if (existsSync(target)) {
         const existing = await readFile(target);
-        if (sha256(existing) === entry.sha256) return { file, state: 'cached' as const };
+        if (pngPixelSha256(existing) === entry.pixelSha256) return { file, state: 'cached' as const };
       }
       try {
-        const { body, sha256: actual } = await downloadIcon(entry.artPath);
-        if (actual !== entry.sha256) {
+        const { body, pixelSha256: actual } = await downloadIcon(entry.artPath);
+        if (actual !== entry.pixelSha256) {
           throw new Error(`artwork changed upstream (${entry.artPath}); run \`npm run icons:poe1:refresh\``);
         }
         await writeAtomic(target, body);
@@ -216,15 +216,12 @@ function assignFileNames(artPaths: readonly string[]): Map<string, string> {
   return files;
 }
 
-async function downloadIcon(artPath: string): Promise<{ body: Buffer; sha256: string }> {
+async function downloadIcon(artPath: string): Promise<{ body: Buffer; pixelSha256: string }> {
   const response = await fetchWithRetry(poe1IconUrl(artPath));
   const type = response.headers.get('content-type') ?? '';
   if (!type.startsWith('image/png')) throw new Error(`${artPath}: unexpected content-type ${type}`);
   const body = Buffer.from(await response.arrayBuffer());
-  if (body.byteLength < PNG_MAGIC.length || !body.subarray(0, PNG_MAGIC.length).equals(PNG_MAGIC)) {
-    throw new Error(`${artPath}: response is not a PNG`);
-  }
-  return { body, sha256: sha256(body) };
+  return { body, pixelSha256: pngPixelSha256(body) };
 }
 
 async function fetchWithRetry(url: string): Promise<Response> {

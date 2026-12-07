@@ -5,7 +5,6 @@
  * emitted. A checkout without an import still builds: missing or mismatched
  * files are skipped and the UI keeps its neutral placeholder.
  */
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join, resolve } from 'node:path';
@@ -18,6 +17,7 @@ import {
   type Poe1IconEntry,
   type Poe1IconManifest,
 } from '../../../src/core/assets/poe1-icons.ts';
+import { pngPixelSha256 } from './png.ts';
 
 export interface Poe1ItemIconsDevPluginOptions {
   /** Test seam; defaults to the repository `.cache/poe1-icons` directory. */
@@ -72,8 +72,7 @@ function entryByFile(manifest: Poe1IconManifest): Map<string, Poe1IconEntry> {
 async function readVerified(file: string, entry: Poe1IconEntry, cacheRoot: string): Promise<Buffer | null> {
   try {
     const body = await readFile(join(cacheRoot, file));
-    const digest = createHash('sha256').update(body).digest('hex');
-    return digest === entry.sha256 ? body : null;
+    return pngPixelSha256(body) === entry.pixelSha256 ? body : null;
   } catch {
     return null;
   }
