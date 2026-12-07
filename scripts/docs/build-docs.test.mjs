@@ -205,15 +205,17 @@ test('rejects an unknown DEPLOY_ENV', async () => {
   );
 });
 
-test('Cloudflare develop automatically selects development for generated docs', async () => {
+test('Cloudflare development branches automatically select development for generated docs', async () => {
   const previous = process.env.CF_PAGES_BRANCH;
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-cloudflare-'));
   try {
-    process.env.CF_PAGES_BRANCH = 'develop';
-    await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
-    const html = await readFile(join(outDir, 'index.html'), 'utf8');
-    assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
-    assert.ok(!html.includes('rel="canonical"'));
+    for (const branch of ['develop', 'preview']) {
+      process.env.CF_PAGES_BRANCH = branch;
+      await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
+      const html = await readFile(join(outDir, 'index.html'), 'utf8');
+      assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
+      assert.ok(!html.includes('rel="canonical"'));
+    }
 
     for (const branch of ['master', 'feature/example']) {
       process.env.CF_PAGES_BRANCH = branch;

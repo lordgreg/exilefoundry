@@ -72,9 +72,9 @@ release mechanics; the PR body follows
 ### Branch, environment and release flow
 
 ```
-feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.app
-                          │                       │ owner acceptance
-                          ▼                       ▼
+feature/* ──green PR──▶ develop ──rebuild──▶ preview ──auto──▶ dev.exilefoundry.app
+                          │                                    │ owner acceptance
+                          ▼                                    ▼
                    (no production)   authorized promotion PR ──▶ master
                                                                      │
                                                 owner-authorized v* tag
@@ -86,12 +86,16 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 ```
 
 - Feature branches target `develop`; the owner merges the green PR.
-- `develop` deploys automatically to Cloudflare DEV.
+- `preview` is rebuilt by `.github/workflows/dev-preview.yml` from `develop`
+  plus at most one open PR labelled `dev-preview`, and deploys automatically to
+  Cloudflare DEV. `develop` itself is never modified; removing the label removes
+  the PR from DEV.
 - **Merging to `master` must not deploy production.** Production deploy and the
   GitHub Release are triggered only by an owner-authorized `v*` tag on
   validated `master` ancestry.
-- No automatic PR preview deployments, and no second hosting environment or
-  worker.
+- There is still one Cloudflare Pages project (production branch `preview`) and
+  one GitHub Pages site; Cloudflare preview deployments for other branches stay
+  disabled.
 - The required PR check is the stable `CI` workflow job named
   `Required validation`, which depends on the `Core validation` job that runs the
   test suite, typecheck, build and generated-data check. The owner adds it once

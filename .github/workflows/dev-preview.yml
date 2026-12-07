@@ -1,0 +1,246 @@
+name: DEV preview
+
+# Rebuilds the derived `preview` branch from `develop` plus the open PR that
+# carries the `dev-preview` label. Cloudflare Pages deploys `preview` to
+# https://dev.exilefoundry.app. `develop` is never modified, so removing the
+# label only rebuilds the branch without that PR.
+#
+# One PR at a time keeps the preview attributable and avoids merge-conflict
+# guesswork. The repository owner adds the label. Build steps run with a
+# read-only token; the write token is confined to the publish job, which only
+# performs git operations and never executes pull-request code.
+
+on:
+  pull_request_target:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-preview
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: Select the previewed PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      skip: ${{ steps.resolve.outputs.skip }}
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+      base_sha: ${{ steps.resolve.outputs.base_sha }}
+    steps:
+      - name: Resolve the preview target
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          LABEL: ${{ github.event.label.name }}
+          SENDER: ${{ github.event.sender.login }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          EVENT_NUMBER: ${{ github.event.pull_request.number }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels) }}
+        run: |
+          set -euo pipefail
+
+          skip() {
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "$1"
+            exit 0
+          }
+
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            if [ "$BASE_REF" != "develop" ]; then
+              skip "PR does not target develop."
+            fi
+            if [ "$HEAD_REPO" != "$REPO" ]; then
+              skip "PR comes from a fork; dev-preview supports this repository's branches only."
+            fi
+
+            case "$ACTION" in
+              labeled|unlabeled)
+                if [ "$LABEL" != "dev-preview" ]; then
+                  skip "Label '$LABEL' is not 'dev-preview'."
+                fi
+                ;;
+              closed)
+                if [ "$MERGED" = "true" ]; then
+                  skip "Merged PR; the develop push rebuilds the preview."
+                fi
+                if ! jq -e 'any(.[]?; .name == "dev-preview")' <<<"$PR_LABELS" >/dev/null; then
+                  skip "PR does not carry the dev-preview label."
+                fi
+                ;;
+              synchronize|reopened)
+                if ! jq -e 'any(.[]?; .name == "dev-preview")' <<<"$PR_LABELS" >/dev/null; then
+                  skip "PR does not carry the dev-preview label."
+                fi
+                ;;
+            esac
+
+            if [ "$ACTION" = "labeled" ] && [ "$SENDER" != "$OWNER" ]; then
+              gh pr comment "$EVENT_NUMBER" --repo "$REPO" \
+                --body "Only @$OWNER can add the \`dev-preview\` label."
+              skip "Label was added by '$SENDER', not '$OWNER'."
+            fi
+          fi
+
+          base_sha="$(gh api "repos/$REPO/git/ref/heads/develop" --jq '.object.sha')"
+          echo "base_sha=$base_sha" >> "$GITHUB_OUTPUT"
+
+          prs="$(gh pr list --repo "$REPO" --state open --base develop --label dev-preview \
+            --json number,isCrossRepository,headRefOid --limit 20)"
+
+          cross_repo="$(jq -r '.[] | select(.isCrossRepository == true) | .number' <<<"$prs")"
+          if [ -n "$cross_repo" ]; then
+            while read -r number; do
+              gh pr comment "$number" --repo "$REPO" \
+                --body "The \`dev-preview\` label only supports pull requests from this repository."
+            done <<< "$cross_repo"
+            prs="$(jq '[.[] | select(.isCrossRepository == false)]' <<<"$prs")"
+          fi
+
+          count="$(jq 'length' <<<"$prs")"
+          case "$count" in
+            0)
+              echo "pr_number=" >> "$GITHUB_OUTPUT"
+              echo "head_sha=" >> "$GITHUB_OUTPUT"
+              echo "No dev-preview PR; preview rebuilds from develop."
+              ;;
+            1)
+              echo "pr_number=$(jq -r '.[0].number' <<<"$prs")" >> "$GITHUB_OUTPUT"
+              echo "head_sha=$(jq -r '.[0].headRefOid' <<<"$prs")" >> "$GITHUB_OUTPUT"
+              echo "Previewing PR $(jq -r '.[0].number' <<<"$prs")."
+              ;;
+            *)
+              while read -r number; do
+                gh pr comment "$number" --repo "$REPO" \
+                  --body "Only one pull request can carry \`dev-preview\` at a time. Remove the label from the other PR, then re-add it here."
+              done < <(jq -r '.[].number' <<<"$prs")
+              echo "::error::More than one open PR carries the dev-preview label."
+              exit 1
+              ;;
+          esac
+
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Validate the preview merge
+    needs: select
+    if: needs.select.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Merge the selected PR onto develop
+        env:
+          BASE_SHA: ${{ needs.select.outputs.base_sha }}
+          PR_NUMBER: ${{ needs.select.outputs.pr_number }}
+          HEAD_SHA: ${{ needs.select.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "exilefoundry-preview"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$BASE_SHA"
+          if [ -n "$PR_NUMBER" ]; then
+            git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+            merged_head="$(git rev-parse FETCH_HEAD)"
+            if [ "$merged_head" != "$HEAD_SHA" ]; then
+              echo "::error::PR #$PR_NUMBER moved after selection; rerun the preview."
+              exit 1
+            fi
+            git merge --no-ff -m "Preview PR #$PR_NUMBER" "$merged_head"
+          fi
+      - run: npm ci
+      - run: npm test
+      - name: Build the development artifact
+        run: npm run build
+        env:
+          DEPLOY_ENV: development
+      - name: Committed generated data matches the sources
+        run: |
+          git status --porcelain -- src/generated
+          test -z "$(git status --porcelain -- src/generated)"
+
+  publish:
+    name: Publish the preview branch
+    needs: [select, build]
+    if: needs.select.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recreate the validated merge
+        env:
+          BASE_SHA: ${{ needs.select.outputs.base_sha }}
+          PR_NUMBER: ${{ needs.select.outputs.pr_number }}
+          HEAD_SHA: ${{ needs.select.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "exilefoundry-preview"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$BASE_SHA"
+          if [ -n "$PR_NUMBER" ]; then
+            git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+            merged_head="$(git rev-parse FETCH_HEAD)"
+            if [ "$merged_head" != "$HEAD_SHA" ]; then
+              echo "::error::PR #$PR_NUMBER moved after validation; rerun the preview."
+              exit 1
+            fi
+            git merge --no-ff -m "Preview PR #$PR_NUMBER" "$merged_head"
+          fi
+      - name: Force-push the preview branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:refs/heads/preview
+
+  report:
+    name: Report a failed preview
+    needs: [select, build, publish]
+    if: failure() && needs.select.result == 'success' && needs.select.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Comment on the previewed PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ needs.select.outputs.pr_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR" --repo "$REPO" --body "The DEV preview update failed. \`dev.exilefoundry.app\` still serves the last successful preview. See the [workflow run]($RUN_URL)."
