@@ -82,7 +82,8 @@ describe('AscendancyPanelPoe1 official topology', () => {
     expect(markup).toContain('data-group-background="half"');
     expect(markup).toContain('opacity="0.6"');
     expect(markup).not.toContain('mix-blend-mode');
-    expect(markup).toContain('class="h-96 w-full"');
+    expect(markup).toContain('class="max-h-[28rem] overflow-auto"');
+    expect(markup).toContain('class="h-[34rem] w-full min-w-[44rem]"');
     expect(markup).toMatch(/id="[^"]*-0"/);
     expect(markup).toMatch(/clip-path="url\(#[^)]*-0\)"/);
     expect(markup).toContain('<circle cx="110" cy="200" r="12"></circle>');

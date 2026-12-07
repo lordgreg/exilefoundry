@@ -100,12 +100,13 @@ function OfficialAscendancyGraph({
   const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
-      <svg
-        role="img"
-        aria-label={`${ascendancy.name} official ascendancy topology`}
-        viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
-        className="h-96 w-full"
-      >
+      <div className="max-h-[28rem] overflow-auto">
+        <svg
+          role="img"
+          aria-label={`${ascendancy.name} official ascendancy topology`}
+          viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
+          className="h-[34rem] w-full min-w-[44rem]"
+        >
         <defs>
           {backgrounds.map((background, index) => (
             <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
@@ -296,7 +297,8 @@ function OfficialAscendancyGraph({
             </g>
           );
         })}
-      </svg>
+        </svg>
+      </div>
       {tooltip && (
         <div
           className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"

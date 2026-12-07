@@ -131,13 +131,14 @@ export default function AscendancyPanelPoe2({
 
   return (
     <div className="rounded-lg border border-ink-700 bg-ink-950/60 p-2">
-      <svg
-        role="img"
-        aria-label={`${ascendancyName} ascendancy topology`}
-        viewBox={`${view.bounds.x} ${view.bounds.y} ${view.bounds.width} ${view.bounds.height}`}
-        className="h-72 w-full"
-        preserveAspectRatio="xMidYMid meet"
-      >
+      <div className="max-h-[28rem] overflow-auto">
+        <svg
+          role="img"
+          aria-label={`${ascendancyName} ascendancy topology`}
+          viewBox={`${view.bounds.x} ${view.bounds.y} ${view.bounds.width} ${view.bounds.height}`}
+          className="h-[32rem] w-full min-w-[40rem]"
+          preserveAspectRatio="xMidYMid meet"
+        >
         {background && view.backgroundAnchor && (
           <g opacity={0.3} aria-hidden="true" data-ascendancy-background pointerEvents="none">
             <svg
@@ -304,7 +305,8 @@ export default function AscendancyPanelPoe2({
             </g>
           );
         })}
-      </svg>
+        </svg>
+      </div>
       {tooltip && (
         <div
           className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
