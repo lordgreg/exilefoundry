@@ -54,12 +54,12 @@ function docsIndexPlugin(): Plugin {
   };
 }
 
-function deployEnvironmentPlugin(env: 'production' | 'development'): Plugin {
+function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'): Plugin {
   return {
     name: 'exilefoundry-deploy-env',
     transformIndexHtml(html, ctx) {
       const pageName = basename(ctx.filename);
-      if (env === 'development') {
+      if (env !== 'production') {
         const cleaned = html.replace(
           /\s*<meta\s+name=["']robots["'][^>]*>\s*/gi,
           '\n    ',

@@ -13,8 +13,8 @@ const DEFAULT_SHA =
   typeof __COMMIT_SHA__ === 'string' ? __COMMIT_SHA__ : '';
 
 /**
- * Development-only banner rendered above the sticky site header so visitors
- * and testers can tell at a glance they are not on production.
+ * Non-production banner rendered above the sticky site header so visitors
+ * and testers can tell at a glance whether they are on DEV or a PR preview.
  */
 export default function DevBanner({
   env = DEFAULT_ENV,
@@ -22,10 +22,11 @@ export default function DevBanner({
   repoUrl = REPO_URL,
   prodUrl = SITE_ORIGIN,
 }: DevBannerProps) {
-  if (env !== 'development') {
+  if (env !== 'development' && env !== 'preview') {
     return null;
   }
 
+  const preview = env === 'preview';
   const trimmedSha = commitSha.trim();
   const shortSha = trimmedSha ? trimmedSha.slice(0, 7) : '';
   const trimmedRepo = repoUrl.trim().replace(/\/+$/, '');
@@ -33,13 +34,13 @@ export default function DevBanner({
   return (
     <div
       role="status"
-      aria-label="Development environment"
+      aria-label={preview ? 'Preview environment' : 'Development environment'}
       className="border-b border-gold-400/40 bg-ink-950 px-5 py-2 text-xs text-zinc-300 sm:px-8"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="rounded border border-gold-400/40 bg-gold-400/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-300">
-            DEV ENVIRONMENT
+            {preview ? 'PREVIEW ENVIRONMENT' : 'DEV ENVIRONMENT'}
           </span>
           {shortSha && (
             <span className="font-mono text-zinc-400">
