@@ -50,10 +50,17 @@ directly; do not create a tracking issue for it unless the owner asks:
 6. Add a caption saying what changed, plus the tested commit SHA and the DEV
    acceptance URL.
 
-Use durable references (images uploaded to the PR, or committed files served
-from the repository). Local paths, session temp files and expiring CI artifact
-URLs are not evidence. No credentials, private data or unauthorized artwork in
-screenshots, and keep evidence out of production bundles.
+Upload the images to the GitHub PR description itself and verify they render
+there. Do not commit evidence images to the repository; `docs/evidence/` is
+legacy review material, not the destination for new PR evidence. Local paths,
+session temp files and expiring CI artifact URLs are not evidence in a PR.
+
+When no PR is involved, capture the local before/after images, store them under
+`${XDG_CACHE_HOME:-$HOME/.cache}/opencode` or `/tmp`, and present them to the
+user. Those files are review material, not repository content.
+
+No credentials, private data or unauthorized artwork in screenshots, and never
+place review screenshots in `public/` or another production bundle.
 
 ## Permanent delivery policy (#282, 2026-12-05)
 
