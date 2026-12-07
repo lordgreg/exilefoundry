@@ -95,6 +95,8 @@ export interface OfficialPoe1AscendancyTopology {
   backgrounds: readonly OfficialPoe1TreeBackground[];
   /** Centre of the ascendancy start group, when the export records one. */
   center?: { x: number; y: number };
+  /** Skill id of the ascendancy start node, when the export records one. */
+  startId?: number;
 }
 
 interface Poe2Node {
@@ -342,16 +344,20 @@ export function buildPoe1AscendancyTopology(
       edges.set(key, from < to ? [from, to] : [to, from]);
     }
   }
-  const startGroup = Object.values(data.nodes)
-    .filter((node) => node.ascendancyName === ascendancyName && node.orbit === 0 && node.group !== undefined)
-    .map((node) => data.groups?.[String(node.group)])
-    .find((group) => group !== undefined);
+  const startNodes = Object.values(data.nodes).filter((node) =>
+    node.ascendancyName === ascendancyName &&
+    node.orbit === 0 &&
+    node.group !== undefined &&
+    Number.isInteger(node.skill));
+  const startNode = startNodes.find((node) => node.name === ascendancyName) ?? startNodes[0];
+  const startGroup = startNode ? data.groups?.[String(startNode.group)] : undefined;
   const center = startGroup ? { x: startGroup.x, y: startGroup.y } : undefined;
   return {
     nodes,
     edges: [...edges.values()].sort(([a1, a2], [b1, b2]) => a1 - b1 || a2 - b2),
     backgrounds: buildPoe1TreeBackgrounds(data, ascendancyGroups),
     ...(center ? { center } : {}),
+    ...(startNode?.skill !== undefined ? { startId: startNode.skill } : {}),
   };
 }
 
