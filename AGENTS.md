@@ -103,6 +103,9 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
   build, and force-pushes `preview`.
 - Only one open PR may carry the label; the workflow comments and stops if two
   do. Remove the label (or close the PR) to rebuild from `develop` alone.
+- A new trigger cancels the previous build and publish, so only the latest
+  preview reaches the `preview` branch. No-op events on unlabelled PRs do not
+  cancel a live preview.
 - A failed merge or build leaves the last good `preview` deployment in place and
   comments on the PR. `develop` is never modified, so promotion and
   `Required validation` are unaffected.
