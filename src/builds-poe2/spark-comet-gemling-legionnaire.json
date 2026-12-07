@@ -9,7 +9,7 @@
   "ascendancyId": "gemling-legionnaire",
   "family": "caster",
   "mainSkill": "Spark",
-  "summary": "A Mercenary that casts a Sorceress spell: Spark fills the screen with piercing lightning projectiles, and every freeze, shock and ignite those projectiles apply feeds Cast on Elemental Ailment until it drops a Comet on the pack. Spark's critical hits charge Cast on Critical for Arc as the clear supplement. Gemling Legionnaire is the enabler, not a flavour choice: Adaptive Capability carries Spark's Intelligence requirement on a Strength and Dexterity class, Neurological Implants adds gem levels, Advanced Thaumaturgy doubles what gem quality gives, and Gem Studded pays for the repeated Comets. The guide is re-authored from Legi's Maxroll Spark Comet guide and Captain Boby's 0.5.5 Adonia Gemling, both 0.5.5 Forbidden Rites, with Squishy's Spark Gemling used only for leveling feasibility; the repository tree is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+  "summary": "A Mercenary that casts a Sorceress spell: Spark fills the screen with piercing lightning projectiles, and every freeze, shock and ignite those projectiles apply feeds Cast on Elemental Ailment until it drops a Comet on the pack. Spark's critical hits charge Cast on Critical for Arc as the clear supplement. Gemling Legionnaire is the enabler, not a flavour choice: Adaptive Capability carries Spark's Intelligence requirement on a Strength and Dexterity class, Gem Studded turns support colours into bonuses, Advanced Thaumaturgy doubles what gem quality gives, and Gem Studded pays for the repeated Comets. The guide is re-authored from Legi's Maxroll Spark Comet guide and Captain Boby's 0.5.5 Adonia Gemling, both 0.5.5 Forbidden Rites, with Squishy's Spark Gemling used only for leveling feasibility; the repository tree is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
   "pros": [
     {
       "text": "Spark clears screens with one button and pierces",
@@ -38,7 +38,7 @@
       "weight": 3
     },
     {
-      "text": "Three Spirit links compete for one reservation pool",
+      "text": "Four reservation links plus two trigger metas compete for one Spirit pool",
       "weight": 3
     },
     {
@@ -556,23 +556,23 @@
       "maps-entry": [
         14429,
         11641,
-        37397
+        53108
       ],
       "maps-atlas": [
         14429,
         11641,
-        37397
+        53108
       ],
       "endgame-archon": [
         14429,
         11641,
-        37397,
+        53108,
         30996
       ],
       "endgame-minmax": [
         14429,
         11641,
-        37397,
+        53108,
         30996
       ]
     }
@@ -652,7 +652,7 @@
               "gems": [
                 "Spark",
                 "Unleash",
-                "Pierce"
+                "Pierce I"
               ]
             },
             {
@@ -723,7 +723,7 @@
               "gems": [
                 "Spark",
                 "Unleash",
-                "Pierce",
+                "Pierce I",
                 "Innervate"
               ]
             },
@@ -806,9 +806,9 @@
               "gems": [
                 "Spark",
                 "Unleash",
-                "Pierce",
+                "Pierce I",
                 "Innervate",
-                "Arcane Tempo"
+                "Rapid Casting I"
               ]
             },
             {
@@ -880,7 +880,7 @@
           "id": "maps-entry",
           "level": 52,
           "label": "Siphon Elements and Convalescence",
-          "summary": "The endgame skeleton: Siphon Elements generates elemental infusions on its own, so Spark is cold-infused without a Frost Bomb cast, Mana Remnants keeps the mana pool overflowing, and Convalescence forces Energy Shield recharge when a pack closes in. Advanced Thaumaturgy and Gem Studded should be online, and the tree has crossed from projectile damage into lightning and Energy Shield.",
+          "summary": "The endgame skeleton: Siphon Elements generates elemental infusions on its own, so Spark is cold-infused without a Frost Bomb cast, Mana Remnants keeps the mana pool overflowing, and Convalescence forces Energy Shield recharge when a pack closes in. Advanced Thaumaturgy, Essence of Virtue and Adaptive Capability should be online, and the tree has crossed from projectile damage into lightning and Energy Shield.",
           "main": "Spark",
           "gems": [
             {
@@ -888,9 +888,9 @@
               "gems": [
                 "Spark",
                 "Arbiter's Ignition",
-                "Pierce",
+                "Pierce I",
                 "Innervate",
-                "Arcane Tempo",
+                "Rapid Casting I",
                 "Zenith II"
               ]
             },
@@ -971,7 +971,7 @@
           "id": "maps-atlas",
           "level": 70,
           "label": "Adonia's Ego and Pinnacle of Power",
-          "summary": "Adonia's Ego turns the build on. Pinnacle of Power consumes maximum power charges for a large more-elemental-damage buff, the second Adonia's Ego in the other weapon set exists only for its Legacy modifier and its power-charge rune, and Firestorm with Power Siphon generates the charges. Maligaro's Virtuosity caps critical damage bonus, which frees every critical suffix on the tree and gear for something else.",
+          "summary": "Adonia's Ego turns the build on. Pinnacle of Power consumes maximum power charges for a large more-elemental-damage buff, the second Adonia's Ego in the other weapon set exists only for its second Power Siphon and its power-charge roll, and Firestorm with Power Siphon generates the charges. Maligaro's Virtuosity sets your Critical Damage Bonus to 250%, which frees every critical damage suffix on the tree and gear for something else.",
           "main": "Spark",
           "gems": [
             {
@@ -979,7 +979,7 @@
               "gems": [
                 "Spark",
                 "Arbiter's Ignition",
-                "Pierce",
+                "Pierce I",
                 "Innervate",
                 "Zenith II",
                 "Mobility"
@@ -1076,7 +1076,7 @@
               "gems": [
                 "Spark",
                 "Arbiter's Ignition",
-                "Pierce",
+                "Pierce I",
                 "Innervate",
                 "Zenith II",
                 "Mobility"
@@ -1179,7 +1179,7 @@
               "gems": [
                 "Spark",
                 "Arbiter's Ignition",
-                "Pierce",
+                "Pierce I",
                 "Innervate",
                 "Zenith II",
                 "Mobility"
@@ -1281,7 +1281,7 @@
       "award": 2
     },
     {
-      "node": "neurological-implants",
+      "node": "adaptive-capability",
       "award": 3
     },
     {
@@ -1296,7 +1296,8 @@
         "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
         "Comet is triggered by Cast on Elemental Ailment; Arc is the Cast on Critical supplement.",
         "Spark is an Intelligence skill cast by a Strength and Dexterity class; Adaptive Capability is the enabler.",
-        "Nothing in this guide is measured in PoB 2."
+        "Nothing in this guide is measured in PoB 2.",
+        "Adonia's Ego applies -10% to all Elemental Resistances per Power Charge; budget resistance caps after charges."
       ]
     },
     "leveling": {
@@ -1308,7 +1309,7 @@
       ]
     },
     "maps": {
-      "text": "At 52 the shell is complete: Siphon Elements generates infusions so Spark is cold-infused without a cast, Mana Remnants keeps mana overflowing, Convalescence forces Energy Shield recharge when a pack closes in, and Blink replaces the dodge roll. Advanced Thaumaturgy, Essence of Virtue and Gem Studded should all be allocated. The map loop is Spark into the pack, Orb of Storms on the first group so the shock and freeze land, and Comet and Arc fire themselves. At 70 Adonia's Ego arrives and changes the rotation: Firestorm with Power Siphon builds maximum power charges, Pinnacle of Power consumes them for a large more-elemental-damage buff, and the second Adonia's Ego sits in the other weapon set only for its Legacy modifier. Maligaro's Virtuosity caps critical damage bonus, so no critical damage bonus point or suffix is worth buying after it. Both weapon sets hold a focus in the off-hand; this guide has no off-hand gear slot, so the focus is described here: any rare focus with maximum Energy Shield, maximum mana or spell damage is enough. Run a life flask and a mana flask, because mana is the resource the whole build fights over.",
+      "text": "At 52 the shell is complete: Siphon Elements generates infusions so Spark is cold-infused without a cast, Mana Remnants keeps mana overflowing, Convalescence forces Energy Shield recharge when a pack closes in, and Blink replaces the dodge roll. Advanced Thaumaturgy, Essence of Virtue and Adaptive Capability should all be allocated, with Gem Studded as the fourth award. The map loop is Spark into the pack, Orb of Storms on the first group so the shock and freeze land, and Comet and Arc fire themselves. At 70 Adonia's Ego arrives and changes the rotation: Firestorm with Power Siphon builds maximum power charges, Pinnacle of Power consumes them for a large more-elemental-damage buff, and the second Adonia's Ego sits in the other weapon set only for its Legacy modifier. Maligaro's Virtuosity caps critical damage bonus, so no critical damage bonus point or suffix is worth buying after it. Both weapon sets hold a focus in the off-hand; this guide has no off-hand gear slot, so the focus is described here: any rare focus with maximum Energy Shield, maximum mana or spell damage is enough. Run a life flask and a mana flask, because mana is the resource the whole build fights over.",
       "facts": [
         "Two weapon sets: damage and triggers on Set 1, power charges on Set 2.",
         "Mana cost efficiency is the most important gear affix.",
@@ -1902,11 +1903,14 @@
         "rarity": "UNIQUE",
         "ilvl": 75,
         "budget": "authored",
-        "note": "Exact 0.5.0 modifier text is UNKNOWN; verify the maximum power charge roll before buying.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
           "+3 to Level of all Spell Skills",
-          "+1 to Maximum Power Charge"
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -1915,11 +1919,14 @@
         "rarity": "UNIQUE",
         "ilvl": 75,
         "budget": "authored",
-        "note": "Weapon Set 2 copy of the wand, kept for its Legacy modifier and power charge rune. Whether an off-hand wand is legal at 0.5.0 is UNKNOWN; if it is not, put a focus in that off-hand instead.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
-          "+1 to Maximum Power Charge",
-          "Quality 20%"
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -1952,10 +1959,14 @@
         "rarity": "UNIQUE",
         "ilvl": 75,
         "budget": "authored",
-        "note": "Exact 0.5.0 wording of the critical damage cap is UNKNOWN; do not invest in critical damage bonus anywhere.",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
         "mods": [
-          "Critical Damage Bonus is capped at 250%",
-          "+60 to maximum Energy Shield"
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
         ]
       },
       {
@@ -2026,12 +2037,14 @@
         "rarity": "UNIQUE",
         "ilvl": 90,
         "budget": "authored",
-        "note": "Exact 0.5.0 modifier text is UNKNOWN; verify the maximum power charge roll before buying.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
-          "+4 to Level of all Spell Skills",
-          "+1 to Maximum Power Charge",
-          "Quality 20%"
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -2040,11 +2053,14 @@
         "rarity": "UNIQUE",
         "ilvl": 90,
         "budget": "authored",
-        "note": "Weapon Set 2 copy of the wand, kept for its Legacy modifier and power charge rune. Whether an off-hand wand is legal at 0.5.0 is UNKNOWN; if it is not, put a focus in that off-hand instead.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
-          "+1 to Maximum Power Charge",
-          "Quality 20%"
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -2077,10 +2093,14 @@
         "rarity": "UNIQUE",
         "ilvl": 90,
         "budget": "authored",
-        "note": "Exact 0.5.0 wording of the critical damage cap is UNKNOWN; do not invest in critical damage bonus anywhere.",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
         "mods": [
-          "Critical Damage Bonus is capped at 250%",
-          "+80 to maximum Energy Shield"
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
         ]
       },
       {
@@ -2151,12 +2171,14 @@
         "rarity": "UNIQUE",
         "ilvl": 100,
         "budget": "authored",
-        "note": "Exact 0.5.0 modifier text is UNKNOWN; verify the maximum power charge roll before buying.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
-          "+4 to Level of all Spell Skills",
-          "+2 to Maximum Power Charges",
-          "Quality 20%"
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -2165,11 +2187,14 @@
         "rarity": "UNIQUE",
         "ilvl": 100,
         "budget": "authored",
-        "note": "Weapon Set 2 copy of the wand, kept for its Legacy modifier and power charge rune. Whether an off-hand wand is legal at 0.5.0 is UNKNOWN; if it is not, put a focus in that off-hand instead.",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
         "mods": [
-          "Grants Skill: Level 20 Pinnacle of Power",
-          "+1 to Maximum Power Charge",
-          "Quality 20%"
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
         ]
       },
       {
@@ -2202,11 +2227,14 @@
         "rarity": "UNIQUE",
         "ilvl": 100,
         "budget": "authored",
-        "note": "Exact 0.5.0 wording of the critical damage cap is UNKNOWN; do not invest in critical damage bonus anywhere.",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
         "mods": [
-          "Critical Damage Bonus is capped at 250%",
-          "+100 to maximum Energy Shield",
-          "Quality 20%"
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
         ]
       },
       {

@@ -818,7 +818,7 @@
           "level": 14,
           "label": "Stormcaller Arrow and the poison pivot",
           "summary": "Stormcaller Arrow becomes the reliable clear skill once Herald of Thunder is up, and Crippling Toxins plus Vile Wounds start the tree on poison without dropping your lightning damage yet. This is the last step where lightning is the main skill.",
-          "main": "Lightning Arrow",
+          "main": "Stormcaller Arrow",
           "gems": [
             {
               "slot": "Clear",
@@ -1028,7 +1028,7 @@
               ]
             }
           ],
-          "watch": "The 0.5.5 gem text for Poisonburst Arrow says it does not Hit but poisons as though Hitting. Which on-hit supports actually apply is UNKNOWN; keep Fork and Bursting Plague, and if Deadly Poison II does nothing, replace it with Multishot II or Magnified Area II rather than guessing.",
+          "watch": "The pinned gem text says Poisonburst Arrow creates a burst of Poison on hit, but which on-hit supports actually apply to that burst is UNTESTED; keep Fork and Bursting Plague, and if Deadly Poison II does nothing, replace it with Multishot II or Magnified Area II rather than guessing.",
           "reason": "Authored from the cited 0.5.5 references. The support interaction with a non-hitting poison skill is UNKNOWN at the pinned patch and is called out in the watch text.",
           "goals": [
             "Cap fire, cold and lightning resistance before adding damage.",
@@ -1399,10 +1399,10 @@
               "gems": [
                 "Poisonburst Arrow",
                 "Bursting Plague",
-                "Deadly Poison III",
+                "Deadly Poison II",
                 "Fork",
                 "Mobility",
-                "Multishot III"
+                "Multishot II"
               ]
             },
             {
@@ -1412,7 +1412,7 @@
                 "Concentrated Area",
                 "Heft",
                 "Rapid Attacks III",
-                "Long Fuse III",
+                "Long Fuse II",
                 "Arakaali's Lust"
               ]
             },
@@ -1420,7 +1420,7 @@
               "slot": "Detonator",
               "gems": [
                 "Gas Arrow",
-                "Magnified Area III",
+                "Magnified Area II",
                 "Persistent Ground III"
               ]
             },
@@ -1441,7 +1441,7 @@
               "slot": "Defence",
               "gems": [
                 "Ghost Dance",
-                "Clarity III",
+                "Clarity II",
                 "Wind Dancer"
               ]
             },
@@ -1456,7 +1456,7 @@
               "slot": "Utility",
               "gems": [
                 "Vine Arrow",
-                "Magnified Area III"
+                "Magnified Area II"
               ]
             }
           ],
@@ -1549,7 +1549,7 @@
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence. Fire Vine Arrow before the boss becomes damageable, cast Despair to cut chaos resistance, then place Toxic Growth and poison the pustules with Gas Arrow or Poisonburst Arrow so they detonate. Repeat Toxic Growth and refresh Despair; Vine Arrow and Withering Presence are maintenance, not burst. Overwhelming Toxicity lets the target hold twice as many poisons but also cuts poison duration in the pinned data, so the burst window is shorter than the 0.5.5 reference implies; treat the duration value as a patch difference, not a fixed number. The 0.5.5 gem text for Poisonburst Arrow says it does not Hit but poisons as though Hitting, so which on-hit supports apply is UNKNOWN: keep Fork and Bursting Plague as the safe core and swap the questionable supports for area or projectile supports. The same applies to Voltaxic Rift, which the references rate differently against a high physical rare bow.",
+      "text": "Single target is a fixed sequence. Fire Vine Arrow before the boss becomes damageable, cast Despair to cut chaos resistance, then place Toxic Growth and poison the pustules with Gas Arrow or Poisonburst Arrow so they detonate. Repeat Toxic Growth and refresh Despair; Vine Arrow and Withering Presence are maintenance, not burst. Overwhelming Toxicity lets the target hold twice as many poisons but also cuts poison duration in the pinned data, so the burst window is shorter than the 0.5.5 reference implies; treat the duration value as a patch difference, not a fixed number. The pinned gem text says Poisonburst Arrow creates a burst of Poison on hit, but which on-hit supports actually apply is UNTESTED: keep Fork and Bursting Plague as the safe core and swap the questionable supports for area or projectile supports. The same applies to Voltaxic Rift, which the references rate differently against a high physical rare bow.",
       "facts": [
         "Boss order: Despair, Toxic Growth, poison the pustules, detonate, repeat.",
         "The pinned Overwhelming Toxicity duration penalty differs from the 0.5.5 editorial value.",
