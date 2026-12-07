@@ -52,16 +52,11 @@ function parseArgs(args) {
   return result;
 }
 
-function defaultGuide() {
-  const files = readdirSync(BUILDS)
+function allGuides() {
+  return readdirSync(BUILDS)
     .filter((name) => name.endsWith('.json'))
-    .sort();
-  if (files.length !== 1) {
-    throw new Error(
-      `expected exactly one PoE 2 guide in src/builds-poe2, found ${files.length}; pass --guide <path>`,
-    );
-  }
-  return resolve(BUILDS, files[0]);
+    .sort()
+    .map((name) => resolve(BUILDS, name));
 }
 
 function flattenSteps(steps) {
@@ -100,15 +95,15 @@ function loadGeometry() {
     }
     return null;
   };
-  const start = classStart('Druid');
-  if (start !== null) {
-    // The centre start node is implicit in the authored checkpoints. Add the
-    // virtual edge to the first small passive so ordered allocations can be
-    // checked without changing the guide's data.
+  // The centre start node is implicit in the authored checkpoints. Add the
+  // virtual edge to the first small passive so ordered allocations can be
+  // checked without changing the guide's data.
+  const withStartEdge = (start) => {
+    if (start === null) return;
     const first = geometry.nodes.find((node) => (node.connections ?? []).includes(String(start)));
     if (first) addEdge(start, Number(first.id));
-  }
-  return { geometry, nodeById, adjacency, start };
+  };
+  return { geometry, nodeById, adjacency, classStart, withStartEdge };
 }
 
 function connectedIds(adjacency, ids) {
@@ -142,9 +137,20 @@ function edgesFromAdjacency(adjacency) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const guidePath = args.guide ? resolve(ROOT, args.guide) : defaultGuide();
+  const guides = args.guide ? [resolve(ROOT, args.guide)] : allGuides();
+  let failed = false;
+  for (const guidePath of guides) {
+    if (!verifyGuide(guidePath)) failed = true;
+  }
+  process.exitCode = failed ? 1 : 0;
+}
+
+function verifyGuide(guidePath) {
   const guide = JSON.parse(readFileSync(guidePath, 'utf8'));
-  const { nodeById, adjacency, start } = loadGeometry();
+  const helpers = loadGeometry();
+  const { nodeById, adjacency } = helpers;
+  const start = helpers.classStart(guide.className ?? '');
+  helpers.withStartEdge(start);
   const edges = edgesFromAdjacency(adjacency);
   const errors = [];
   const warnings = [];
@@ -152,6 +158,9 @@ function main() {
   const idLabel = relative(ROOT, guidePath);
 
   if (guide.game !== 'poe2') errors.push(`${idLabel}: game must be "poe2"`);
+  if (start === null) {
+    errors.push(`${idLabel}: unknown class "${guide.className ?? ''}" for the pinned tree`);
+  }
 
   const steps = flattenSteps(guide.steps);
   if (steps.length === 0) errors.push(`${idLabel}: no steps found`);
@@ -225,7 +234,7 @@ function main() {
     if (start !== null && !numeric.includes(start)) {
       const touchesStart = numeric.some((id) => (adjacency.get(id) ?? new Set()).has(start));
       if (!touchesStart) {
-        errors.push(`${idLabel}: checkpoint "${stepId}" does not touch the Druid start`);
+        errors.push(`${idLabel}: checkpoint "${stepId}" does not touch the ${guide.className} start`);
       }
     }
     if (numeric.length > stepLevel(checkpoints, steps, stepId) + POINT_ALLOWANCE) {
@@ -257,8 +266,10 @@ function main() {
     for (const id of nodeIds) {
       const node = nodeById.get(Number(id));
       if (!node) errors.push(`${idLabel}: ascendancy allocation "${stepId}" has unknown node ${id}`);
-      else if (node.ascendancyName !== 'Oracle') {
-        errors.push(`${idLabel}: ascendancy allocation "${stepId}" contains non-Oracle node ${id}`);
+      else if (node.ascendancyName !== guide.ascendancy) {
+        errors.push(
+          `${idLabel}: ascendancy allocation "${stepId}" contains non-${guide.ascendancy} node ${id}`,
+        );
       }
     }
   }
@@ -337,7 +348,7 @@ function main() {
   }
   if (errors.length === 0 && warnings.length === 0) lines.push('No structural issues found.', '');
   console.log(lines.join('\n'));
-  process.exitCode = errors.length > 0 ? 1 : 0;
+  return errors.length === 0;
 }
 
 function stepLevel(checkpoints, steps, stepId) {

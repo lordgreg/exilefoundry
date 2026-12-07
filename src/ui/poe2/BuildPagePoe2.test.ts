@@ -24,9 +24,23 @@ function renderGuide(hash = GUIDE_HASH): string {
 }
 
 describe('PoE 2 guide route', () => {
-  it('keeps the single PoE 2 guide separate from PoE 1 progression', () => {
+  it('keeps the PoE 2 guides separate from PoE 1 progression', () => {
     const guide = getPoe2Guide('grim-pillars-spell-totem-oracle');
-    expect(POE2_GUIDES).toHaveLength(1);
+    expect(POE2_GUIDES.map((entry) => entry.id)).toEqual([
+      'grim-pillars-spell-totem-oracle',
+      'twister-gemling-legionnaire',
+      'whirling-assault-martial-artist',
+      'twister-spirit-walker-huntress',
+      'ice-shot-deadeye-poe2',
+      'djinn-minion-disciple-of-varashta',
+      'minion-army-infernalist',
+      'boneshatter-titan',
+      'spark-comet-gemling-legionnaire',
+      'arc-stormweaver',
+      'poisonburst-arrow-pathfinder',
+      'minion-army-lich',
+      'lightning-spear-amazon',
+    ]);
     expect(guide?.id).toBe('grim-pillars-spell-totem-oracle');
     expect(guide?.name).toBe('Grim Pillars Spell Totem Oracle');
     expect(guide?.tree.targets.length).toBeGreaterThan(0);
