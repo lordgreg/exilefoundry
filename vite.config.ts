@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
+import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(
@@ -17,6 +18,7 @@ const pkg = JSON.parse(
 const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 const officialAssetsPlugin = officialAssetsDevPlugin();
+const poe1ItemIconsPlugin = poe1ItemIconsDevPlugin();
 
 const PAGE_FILES = {
   main: 'index.html',
@@ -126,6 +128,7 @@ export default defineConfig({
     docsIndexPlugin(),
     deployEnvironmentPlugin(deployEnv),
     officialAssetsPlugin,
+    poe1ItemIconsPlugin,
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
