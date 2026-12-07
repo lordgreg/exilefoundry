@@ -2,7 +2,7 @@ import grimPillars from '../builds-poe2/grim-pillars-spell-totem-oracle.json';
 import twisterGemling from '../builds-poe2/twister-gemling-legionnaire.json';
 import whirlingAssaultMartialArtist from '../builds-poe2/whirling-assault-martial-artist.json';
 import twisterSpiritWalker from '../builds-poe2/twister-spirit-walker-huntress.json';
-import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye.json';
+import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye-poe2.json';
 import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
 import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
 import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';

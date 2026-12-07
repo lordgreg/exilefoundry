@@ -31,7 +31,7 @@ describe('PoE 2 guide route', () => {
       'twister-gemling-legionnaire',
       'whirling-assault-martial-artist',
       'twister-spirit-walker-huntress',
-      'ice-shot-deadeye',
+      'ice-shot-deadeye-poe2',
       'djinn-minion-disciple-of-varashta',
       'minion-army-infernalist',
       'boneshatter-titan',
