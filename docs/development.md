@@ -72,7 +72,7 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 
 ## Release workflow
 
-1. Merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
+1. Optionally add the `dev-preview` label to an open PR to check it on `https://preview.exilefoundry.app/`; remove the label to return the preview domain to `develop`. Then merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
 2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
 3. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
 4. Re-sign guide sections only after their declared facts have been reviewed.
