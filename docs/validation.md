@@ -45,7 +45,21 @@ All checks run offline:
 ```bash
 npm test                 # compile presets + builds and run unit + audit tests
 npm run builds:build     # validate YAML seeds -> src/generated/poe1/builds/
+npm run verify:poe2      # structural PoE 2 guide checks (advisory)
 ```
+
+`verify:poe2` checks node existence, connected checkpoints, legal
+checkpoint-to-checkpoint respecs, ascendancy allocation, gear slots and gem-link
+sizes against the pinned 0.5.0 tree geometry. It is not a Path of Building
+measurement and does not prove damage, life or Spirit.
+
+### Optional PoB 2 numerical check
+
+The cached PoB 2 fork at `.cache/poe2-spike/upstream` has a headless wrapper that
+can load a build XML and expose `build.calcsTab.mainOutput`. It is local-only,
+not committed and not CI-gated. It requires LuaJIT plus `lua-utf8`; install the
+module with `devbox global add lua51Packages.luautf8`. Use the result as evidence
+for the source build, not as a measurement of an authored guide.
 
 Build scripts acquire `.cache/builds/pipeline.lock`, so two runs cannot write the
 same generated artifacts at once.

@@ -16,6 +16,24 @@ does not authorize publication. Follow the [catalogue backlog](references/catalo
 Spark Chronomancer first, with owner acceptance on desktop and mobile before
 expansion. Never substitute PoE 1 facts or commands.
 
+## Sources and evidence
+
+Use creator-submitted build archives for comparison: `poebuilds.cc` and
+`pobarchives.com`. Treat their builds as dated editorial references, not as
+ladder truth. Record the URL, author, league, date read and the exact variant
+used. Keep the repository pin: game 0.5.0 and PoB2 v0.23.1. If a source is
+0.5.5, say so and do not present its numbers as 0.5.0 proof.
+
+Do not scrape poe.ninja, `pathofexile2.com/ladders`, GGG APIs or any character
+ladder. Do not use undocumented internal endpoints. Do not add popularity or
+"top 10" claims. A manual, non-automated look at public ladder rank and level is
+allowed only as context, never as build data.
+
+Re-author gear, gems and tree from at least two independent references when they
+agree. Keep mandatory interactions, but change rare item names, rolls and pathing
+so the guide is not a copy of one source. Mark any unverified acquisition or
+interaction `UNKNOWN` and give a fallback.
+
 ## Output
 
 Create `src/builds-poe2/<id>.json` with `game: "poe2"`.

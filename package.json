@@ -17,6 +17,7 @@
     "browser:shared-site": "node scripts/browser/shared-site.mjs",
     "typecheck": "tsc -b",
     "yaml:validate": "node scripts/yaml-validator.mjs",
+    "verify:poe2": "node --experimental-strip-types scripts/builds-poe2/verify.mjs",
     "presets:build": "node scripts/build-presets-poe1.mjs",
     "presets:build:poe2": "node scripts/build-presets-poe2.mjs",
     "economy:refresh": "node scripts/refresh-economy-poe1.mjs",
