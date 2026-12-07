@@ -1,15 +1,25 @@
 // @vitest-environment happy-dom
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import grimPillars from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
 import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
 import BuildPagePoe2, { guideAnchorHash, parsePoe2GuideHash } from './BuildPagePoe2.tsx';
 
+vi.mock('./poe2TreeGeometry.ts', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./poe2TreeGeometry.ts')>(),
+  usePoe2AscendancyIds: () => ({
+    'the-unseen-path': '5571',
+    'the-lesser-harm': '34313',
+    'forced-outcome': '55135',
+    'unnamed-heartwood': '52374',
+  }),
+}));
+
 const GUIDE_HASH = '#build=grim-pillars-spell-totem-oracle&step=totem-respec';
 
-function renderGuide(): string {
-  window.location.hash = GUIDE_HASH;
+function renderGuide(hash = GUIDE_HASH): string {
+  window.location.hash = hash;
   return renderToStaticMarkup(createElement(BuildPagePoe2));
 }
 
@@ -57,7 +67,9 @@ describe('PoE 2 guide route', () => {
   });
 
   it('awards ascendancy points through trials instead of labs', () => {
-    const guide = renderGuide();
+    // At the full eight-point step every authored notable is allocated, so the
+    // trial wording is visible alongside all four awards.
+    const guide = renderGuide('#build=grim-pillars-spell-totem-oracle&step=endgame-life');
     expect(guide).not.toContain('Lab ');
     expect(guide).toContain('Points 1–2');
     expect(guide).toContain('Points 3–4');

@@ -81,9 +81,12 @@ describe('AscendancyPanelPoe1 official topology', () => {
     // about the group centre, both inside a circular clip.
     expect(markup).toContain('data-group-background="half"');
     expect(markup).toContain('opacity="0.6"');
-    expect(markup).not.toContain('mix-blend-mode');
-    expect(markup).toContain('class="max-h-[28rem] overflow-auto"');
-    expect(markup).toContain('class="h-[34rem] w-full min-w-[44rem]"');
+    // The official group frame is additive art: blending it keeps the dark
+    // stone backdrop from turning into an opaque rectangle behind the nodes.
+    expect(markup).toContain('style="mix-blend-mode:screen"');
+    expect(markup).not.toContain('overflow-auto');
+    expect(markup).not.toContain('min-w-');
+    expect(markup).toContain('class="block h-auto w-full"');
     expect(markup).toMatch(/id="[^"]*-0"/);
     expect(markup).toMatch(/clip-path="url\(#[^)]*-0\)"/);
     expect(markup).toContain('<circle cx="110" cy="200" r="12"></circle>');
@@ -92,7 +95,7 @@ describe('AscendancyPanelPoe1 official topology', () => {
     expect(markup).toContain('width="24" height="16"');
     expect(markup).toContain('viewBox="0 0 12 8"');
     // The viewBox covers the mirrored background extents, not just the nodes.
-    expect(markup).toMatch(/viewBox="93\.8[^"]* 179\.8[^"]* 50\.4[^"]* 40\.4[^"]*"/);
+    expect(markup).toContain('viewBox="96.32 182.32 45.36 35.36"');
     expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
     expect(markup).toContain('stroke="#e5be68"');
     expect(markup).toContain('fill="#252d37"');

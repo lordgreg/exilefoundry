@@ -1,5 +1,5 @@
 import type { Build, GemAvailability, GemGroup } from '../../core/builds/types.ts';
-import Poe1ItemIcon from '../assets/Poe1ItemIcon.tsx';
+import Poe1ItemArt from '../assets/Poe1ItemArt.tsx';
 import Tooltip from '../Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 
@@ -181,14 +181,11 @@ export default function GemsPoe1({
                           }
                           style={{ color: gemColour(gemInfo?.[gem.name]?.color) }}
                         >
-                          <Poe1ItemIcon
+                          <Poe1ItemArt
                             kind="gem"
                             name={gem.name}
-                            width={40}
-                            height={14}
-                            fit="contain"
-                            decorative
-                            className="mr-1 align-middle"
+                            frames="pair"
+                            className="relative mr-1 inline-block h-4 w-6 shrink-0 align-middle"
                           />
                           {gem.name}
                           <span className="ml-1 text-[10px] text-zinc-500">{gem.level}</span>

@@ -95,18 +95,17 @@ function OfficialAscendancyGraph({
   const maxX = Math.max(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.maxX));
   const minY = Math.min(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.minY));
   const maxY = Math.max(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.maxY));
-  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
+  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.04;
   const tooltipLeft = tooltip ? Math.max(8, Math.min(tooltip.x + 14, window.innerWidth - 320)) : 0;
   const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
-      <div className="max-h-[28rem] overflow-auto">
-        <svg
-          role="img"
-          aria-label={`${ascendancy.name} official ascendancy topology`}
-          viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
-          className="h-[34rem] w-full min-w-[44rem]"
-        >
+      <svg
+        role="img"
+        aria-label={`${ascendancy.name} official ascendancy topology`}
+        viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
+        className="block h-auto w-full"
+      >
         <defs>
           {backgrounds.map((background, index) => (
             <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
@@ -156,6 +155,7 @@ function OfficialAscendancyGraph({
               key={`background-${index}`}
               opacity={0.6}
               clipPath={`url(#${clipPrefix}-${index})`}
+              style={{ mixBlendMode: 'screen' }}
               data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
               pointerEvents="none"
@@ -297,8 +297,7 @@ function OfficialAscendancyGraph({
             </g>
           );
         })}
-        </svg>
-      </div>
+      </svg>
       {tooltip && (
         <div
           className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
