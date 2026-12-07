@@ -1,5 +1,5 @@
 import type { Rule } from '../core/filter/types.ts';
-import type { BuildSelection } from '../meta/types.ts';
+import type { BuildSelection } from '../compiled-data/types.ts';
 import type { FilterHeader } from './fileSystem.ts';
 
 /**

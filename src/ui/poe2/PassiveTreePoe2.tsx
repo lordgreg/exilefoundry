@@ -1,0 +1,1012 @@
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react';
+import type { View } from '../treeView.ts';
+import { boundsOf, fitView, focalPoint, panView, zoomView } from '../treeView.ts';
+import { directionForKey, nextNodeInDirection } from '../treeKeyboard.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+import { usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
+import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
+import {
+  useOfficialPoe2TreeBackgrounds,
+  useOfficialTreeArtwork,
+} from '../assets/officialTreeArtwork.ts';
+import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
+
+type NodeChange = 'new' | 'retained' | 'refunded';
+
+interface Tooltip {
+  node: Poe2TreeGeometryNode;
+  x: number;
+  y: number;
+}
+
+/** Node radius in CSS pixels at the whole-tree view. */
+const NODE_PX = 2.4;
+/** Largest a node gets when you zoom in. */
+const NODE_MAX_PX = 7;
+/** Hit target radius in CSS pixels. */
+const HIT_PX = 7;
+/** How much bigger an allocated node is drawn than an unallocated one. */
+const TAKEN_SCALE = 1.35;
+
+const spriteImages = new Map<string, Promise<HTMLImageElement | null>>();
+
+function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
+  let image = spriteImages.get(url);
+  if (!image) {
+    image = new Promise((resolve) => {
+      const element = new Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => resolve(null);
+      element.src = url;
+    });
+    spriteImages.set(url, image);
+  }
+  return image;
+}
+
+/**
+ * Measures the SVG so node radius can be a fixed number of CSS pixels.
+ *
+ * Takes the element, not a ref: the SVG only exists after the geometry loads,
+ * so a ref-based effect would run once against null and never see it.
+ */
+function useElementSize(element: SVGSVGElement | null) {
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    if (!element) return;
+    const update = () => setSize({ w: element.clientWidth, h: element.clientHeight });
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element]);
+  return size;
+}
+
+function nodeKind(node: Poe2TreeGeometryNode): string {
+  if (node.keystone) return 'Keystone';
+  if (node.notable) return 'Notable';
+  if (node.classesStart?.length) return 'Class start';
+  return 'Passive';
+}
+
+function nodeFill(node: Poe2TreeGeometryNode, allocated: boolean, change?: NodeChange): string {
+  if (change === 'new') return '#78d6a0';
+  if (allocated) return node.notable || node.keystone ? '#e0c070' : '#c9b27a';
+  return node.keystone ? '#2a2118' : '#0b0d12';
+}
+
+function nodeStroke(node: Poe2TreeGeometryNode, allocated: boolean, change?: NodeChange): string {
+  if (change === 'new') return TREE_CONNECTION.colors.poe2New;
+  if (change === 'refunded') return '#ff8b8b';
+  if (allocated) return TREE_CONNECTION.colors.poe2Allocated;
+  if (node.classesStart?.length) return '#4a7fb5';
+  if (node.keystone) return '#8a6d3b';
+  return '#3a4a60';
+}
+
+/**
+ * Draws the PoE 2 constellation around the selected checkpoint's allocation.
+ *
+ * Same interaction model as the PoE 1 tree: whole-tree default, wheel zoom
+ * around the pointer, drag pan, `fit`/`all` controls and arrow-key navigation
+ * that never changes the allocation. Official node sprites and class-start
+ * rings are drawn on a canvas behind the SVG hit layer; a neutral SVG tree is
+ * used until the pinned artwork is available.
+ */
+export default function PassiveTreePoe2({
+  allocated,
+  label,
+  previousAllocated,
+}: {
+  allocated: readonly number[];
+  label: string;
+  /** An earlier checkpoint to compare against; omitted in the current guide. */
+  previousAllocated?: readonly number[];
+}) {
+  const { geometry, failed } = usePoe2TreeGeometry();
+  const artwork = useOfficialTreeArtwork('poe2-passive');
+  const backgrounds = useOfficialPoe2TreeBackgrounds();
+
+  const [view, setView] = useState<View | null>(null);
+  const [tooltip, setTooltip] = useState<Tooltip | null>(null);
+  const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const artworkCanvas = useRef<HTMLCanvasElement | null>(null);
+  const [keyboardNode, setKeyboardNode] = useState<number | null>(null);
+  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const instructionsId = useId();
+  const size = useElementSize(svg);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const pinned = useRef(false);
+
+  const hideTooltip = useCallback(() => {
+    pinned.current = false;
+    setKeyboardNode(null);
+    setTooltip(null);
+    setAnnouncement(null);
+  }, []);
+
+  // Picking a node supersedes a dismissal notice.
+  useEffect(() => {
+    if (tooltip) setAnnouncement(null);
+  }, [tooltip]);
+
+  // The tooltip is fixed-positioned, so scrolling or resizing dismisses it.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') hideTooltip();
+    };
+    window.addEventListener('scroll', hideTooltip, true);
+    window.addEventListener('resize', hideTooltip);
+    window.addEventListener('blur', hideTooltip);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', hideTooltip, true);
+      window.removeEventListener('resize', hideTooltip);
+      window.removeEventListener('blur', hideTooltip);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [hideTooltip]);
+
+  useEffect(() => {
+    if (!svg) return;
+    const onDown = (event: PointerEvent) => {
+      if (!svg.contains(event.target as Node)) hideTooltip();
+    };
+    window.addEventListener('pointerdown', onDown, true);
+    return () => window.removeEventListener('pointerdown', onDown, true);
+  }, [svg, hideTooltip]);
+
+  const tree = useMemo(() => {
+    if (!geometry) return null;
+    const nodes = geometry.nodes.filter((node) =>
+      !node.ascendancyName && Number.isFinite(node.x) && Number.isFinite(node.y));
+    const byId = new Map(nodes.map((node) => [node.id, node]));
+    const edges = geometry.edges.filter(([from, to]) => byId.has(from) && byId.has(to));
+    const allocatedSet = new Set(allocated.map(String));
+    const previousSet = previousAllocated
+      ? new Set(previousAllocated.map(String))
+      : null;
+    const changeById = new Map<string, NodeChange>();
+    if (previousSet) {
+      for (const node of nodes) {
+        if (allocatedSet.has(node.id)) {
+          changeById.set(node.id, previousSet.has(node.id) ? 'retained' : 'new');
+        } else if (previousSet.has(node.id)) {
+          changeById.set(node.id, 'refunded');
+        }
+      }
+    }
+    // Allocated nodes draw last so they sit above the unallocated constellation.
+    const ordered = [...nodes].sort((a, b) =>
+      Number(allocatedSet.has(a.id)) - Number(allocatedSet.has(b.id)));
+    return {
+      nodes: ordered,
+      byId,
+      edges,
+      allocatedSet,
+      previousSet,
+      changeById,
+      bounds: boundsOf(nodes),
+      allocatedNotables: nodes.filter((node) =>
+        allocatedSet.has(node.id) && (node.notable || node.keystone)),
+    };
+  }, [geometry, allocated, previousAllocated]);
+
+  useEffect(() => {
+    if (!tree) return;
+    setView((current) => current ?? tree.bounds);
+  }, [tree]);
+
+  const points = useMemo(() => {
+    const map = new Map<string, { x: number; y: number }>();
+    for (const node of tree?.nodes ?? []) map.set(node.id, { x: node.x, y: node.y });
+    return map;
+  }, [tree]);
+
+  const keyboardNodes = useMemo(() => (tree?.nodes ?? []).flatMap((node) => {
+    const id = Number(node.id);
+    return Number.isFinite(id) ? [{ id, x: node.x, y: node.y }] : [];
+  }), [tree]);
+
+  const scale =
+    view && size.w > 0 && size.h > 0
+      ? Math.min(size.w / view.w, size.h / view.h)
+      : 0;
+  const fullScale = tree && size.w > 0 && size.h > 0
+    ? Math.min(size.w / tree.bounds.w, size.h / tree.bounds.h)
+    : 0;
+  const zoom = fullScale > 0 ? Math.max(scale / fullScale, 1) : 1;
+  const radiusPx = Math.min(NODE_PX * Math.sqrt(zoom), NODE_MAX_PX);
+  const radius = scale > 0 ? radiusPx / scale : 0;
+  const notableRadius = radius * 1.5;
+  const hitRadius = scale > 0 ? Math.min(HIT_PX, radiusPx * 2.2) / scale : 0;
+  const strokeWidth = TREE_CONNECTION.inactive.width;
+
+  const baseRadius = useCallback((node: Poe2TreeGeometryNode) => {
+    if (node.classesStart?.length) return notableRadius * 1.15;
+    if (node.keystone) return notableRadius;
+    if (node.notable) return notableRadius * 0.92;
+    return radius;
+  }, [notableRadius, radius]);
+
+  const artworkNodes = useMemo(() => (tree?.nodes ?? []).map((node) => {
+    const taken = tree?.allocatedSet.has(node.id) ?? false;
+    return {
+      node,
+      taken,
+      change: tree?.changeById.get(node.id),
+      frame: artwork(node.id, taken),
+    };
+  }), [artwork, tree]);
+
+  const artworkUrls = useMemo(() => [...new Set([
+    ...artworkNodes.flatMap(({ frame }) => frame
+      ? [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]
+      : []),
+    ...backgrounds.map(({ frame }) => frame.href),
+  ])], [artworkNodes, backgrounds]);
+
+  useEffect(() => {
+    const canvas = artworkCanvas.current;
+    if (!canvas || !artwork.available || !tree || !view || size.w <= 0 || size.h <= 0) return;
+    let cancelled = false;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(size.w * dpr);
+    canvas.height = Math.round(size.h * dpr);
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    void Promise.all(artworkUrls.map(async (url) => [url, await loadSpriteImage(url)] as const))
+      .then((loaded) => {
+        if (cancelled) return;
+        const images = new Map(loaded);
+        context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        context.clearRect(0, 0, size.w, size.h);
+        context.fillStyle = '#0b0d12';
+        context.fillRect(0, 0, size.w, size.h);
+        const pixelsPerUnit = Math.min(size.w / view.w, size.h / view.h);
+        const offsetX = (size.w - view.w * pixelsPerUnit) / 2;
+        const offsetY = (size.h - view.h * pixelsPerUnit) / 2;
+        const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
+        const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
+        const segmentVisible = (ax: number, ay: number, bx: number, by: number) =>
+          Math.max(ax, bx) >= 0 && Math.min(ax, bx) <= size.w &&
+          Math.max(ay, by) >= 0 && Math.min(ay, by) <= size.h;
+        const nodeVisible = (cx: number, cy: number, r: number) =>
+          cx + r >= 0 && cx - r <= size.w && cy + r >= 0 && cy - r <= size.h;
+
+        for (const background of backgrounds) {
+          const image = images.get(background.frame.href);
+          if (!image) continue;
+          const width = background.width * pixelsPerUnit;
+          const height = background.height * pixelsPerUnit;
+          const centerX = x(background.x);
+          const centerY = y(background.y);
+          if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) continue;
+          context.globalAlpha = 0.45;
+          context.drawImage(
+            image,
+            background.frame.x,
+            background.frame.y,
+            background.frame.width,
+            background.frame.height,
+            centerX - width / 2,
+            centerY - height / 2,
+            width,
+            height,
+          );
+        }
+        context.globalAlpha = 1;
+
+        const nodeRadii = new Map<string, number>();
+        for (const { node, taken, frame } of artworkNodes) {
+          const base = baseRadius(node);
+          const iconDiameter = frame
+            ? Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4) * pixelsPerUnit
+            : base * (taken ? TAKEN_SCALE : 1) * 2 * pixelsPerUnit;
+          const frameDiameter = frame?.overlay
+            ? iconDiameter * (frame.overlay.width / frame.width)
+            : iconDiameter;
+          nodeRadii.set(node.id, Math.max(iconDiameter, frameDiameter) / 2);
+        }
+
+        context.beginPath();
+        context.strokeStyle = TREE_CONNECTION.inactive.color;
+        context.globalAlpha = TREE_CONNECTION.inactive.opacity;
+        context.lineWidth = TREE_CONNECTION.inactive.width;
+        for (const [from, to] of tree.edges) {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) continue;
+          const ax = x(a.x);
+          const ay = y(a.y);
+          const bx = x(b.x);
+          const by = y(b.y);
+          if (!segmentVisible(ax, ay, bx, by)) continue;
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          if (!line) continue;
+          context.moveTo(line.from.x, line.from.y);
+          context.lineTo(line.to.x, line.to.y);
+        }
+        context.stroke();
+        context.globalAlpha = 1;
+
+        const activeEdges = tree.edges.flatMap(([from, to]) => {
+          if (!tree.allocatedSet.has(from) || !tree.allocatedSet.has(to)) return [];
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return [];
+          const ax = x(a.x);
+          const ay = y(a.y);
+          const bx = x(b.x);
+          const by = y(b.y);
+          if (!segmentVisible(ax, ay, bx, by)) return [];
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          return line ? [{
+            ...line,
+            isNew: tree.previousSet !== null &&
+              (!tree.previousSet.has(from) || !tree.previousSet.has(to)),
+          }] : [];
+        });
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.beginPath();
+        for (const edge of activeEdges) {
+          context.moveTo(edge.from.x, edge.from.y);
+          context.lineTo(edge.to.x, edge.to.y);
+        }
+        context.strokeStyle = TREE_CONNECTION.active.casingColor;
+        context.lineWidth = TREE_CONNECTION.active.casingWidth;
+        context.stroke();
+        for (const isNew of [false, true]) {
+          context.beginPath();
+          for (const edge of activeEdges) {
+            if (edge.isNew !== isNew) continue;
+            context.moveTo(edge.from.x, edge.from.y);
+            context.lineTo(edge.to.x, edge.to.y);
+          }
+          context.strokeStyle = isNew
+            ? TREE_CONNECTION.colors.poe2New
+            : TREE_CONNECTION.colors.poe2Allocated;
+          context.globalAlpha = TREE_CONNECTION.active.opacity;
+          context.lineWidth = TREE_CONNECTION.active.coreWidth;
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+
+        const paintFrame = (
+          frame: TreeSpriteFrame,
+          centerX: number,
+          centerY: number,
+          diameter: number,
+          rounded = false,
+        ) => {
+          const image = images.get(frame.href);
+          if (!image) return;
+          const aspect = frame.width / frame.height;
+          const width = aspect >= 1 ? diameter : diameter * aspect;
+          const height = aspect >= 1 ? diameter / aspect : diameter;
+          if (rounded) {
+            context.save();
+            context.beginPath();
+            context.arc(centerX, centerY, diameter / 2, 0, Math.PI * 2);
+            context.clip();
+          }
+          context.drawImage(
+            image,
+            frame.x,
+            frame.y,
+            frame.width,
+            frame.height,
+            centerX - width / 2,
+            centerY - height / 2,
+            width,
+            height,
+          );
+          if (rounded) context.restore();
+        };
+        for (const { node, taken, frame } of artworkNodes) {
+          if (!frame) continue;
+          const base = baseRadius(node);
+          const diameter = Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4)
+            * pixelsPerUnit;
+          const centerX = x(node.x);
+          const centerY = y(node.y);
+          if (!nodeVisible(centerX, centerY, diameter / 2)) continue;
+          context.globalAlpha = taken ? 1 : 0.62;
+          paintFrame(frame, centerX, centerY, diameter, true);
+          if (frame.overlay) {
+            paintFrame(
+              frame.overlay,
+              centerX,
+              centerY,
+              diameter * (frame.overlay.width / frame.width),
+            );
+          }
+          context.globalAlpha = 1;
+        }
+
+        for (const { node, taken, change, frame } of artworkNodes) {
+          const nodeRadius = baseRadius(node) * (taken ? TAKEN_SCALE : 1) * pixelsPerUnit;
+          const centerX = x(node.x);
+          const centerY = y(node.y);
+          if (!nodeVisible(centerX, centerY, nodeRadius)) continue;
+          context.beginPath();
+          context.arc(centerX, centerY, nodeRadius, 0, Math.PI * 2);
+          context.fillStyle = nodeFill(node, taken, change);
+          if (!frame || !images.get(frame.href)) context.fill();
+          context.strokeStyle = nodeStroke(node, taken, change);
+          context.lineWidth = strokeWidth;
+          context.stroke();
+        }
+      });
+
+    return () => { cancelled = true; };
+  }, [
+    artwork.available,
+    artworkNodes,
+    artworkUrls,
+    backgrounds,
+    baseRadius,
+    points,
+    size.h,
+    size.w,
+    strokeWidth,
+    tree,
+    view,
+  ]);
+
+  const staticLayer = useMemo(() => {
+    if (!tree || artwork.available) return null;
+    return (
+      <g
+        stroke={TREE_CONNECTION.inactive.color}
+        strokeOpacity={TREE_CONNECTION.inactive.opacity}
+        strokeWidth={strokeWidth}
+        vectorEffect="non-scaling-stroke"
+      >
+        {tree.edges.map(([from, to]) => {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return null;
+          const line = trimConnectionToNodes(
+            a,
+            b,
+            Math.max(baseRadius(tree.byId.get(from)!), 2),
+            Math.max(baseRadius(tree.byId.get(to)!), 2),
+          );
+          if (!line) return null;
+          return (
+            <line
+              key={`e${from}-${to}`}
+              x1={line.from.x}
+              y1={line.from.y}
+              x2={line.to.x}
+              y2={line.to.y}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
+        })}
+      </g>
+    );
+  }, [artwork.available, baseRadius, points, strokeWidth, tree]);
+
+  const backgroundLayer = artwork.available ? null : (
+    <g aria-hidden="true">
+      {backgrounds.map((background, index) => {
+        const { frame } = background;
+        const left = background.x - background.width / 2;
+        const top = background.y - background.height / 2;
+        return (
+          <g key={`background-${index}`} opacity={0.45}>
+            <svg
+              x={left}
+              y={top}
+              width={background.width}
+              height={background.height}
+              viewBox={`0 0 ${frame.width} ${frame.height}`}
+              preserveAspectRatio="none"
+              overflow="hidden"
+            >
+              <image
+                href={frame.href}
+                x={-frame.x}
+                y={-frame.y}
+                width={frame.sheetWidth}
+                height={frame.sheetHeight}
+                preserveAspectRatio="none"
+              />
+            </svg>
+          </g>
+        );
+      })}
+    </g>
+  );
+
+  const takenLayer = useMemo(() => {
+    if (!tree || artwork.available) return null;
+    const activeEdges = tree.edges.flatMap(([from, to]) => {
+      if (!tree.allocatedSet.has(from) || !tree.allocatedSet.has(to)) return [];
+      const a = points.get(from);
+      const b = points.get(to);
+      const fromNode = tree.byId.get(from);
+      const toNode = tree.byId.get(to);
+      if (!a || !b || !fromNode || !toNode) return [];
+      const line = trimConnectionToNodes(
+        a,
+        b,
+        Math.max(baseRadius(fromNode), 2) * TAKEN_SCALE,
+        Math.max(baseRadius(toNode), 2) * TAKEN_SCALE,
+      );
+      return line ? [{
+        ...line,
+        isNew: tree.previousSet !== null &&
+          (!tree.previousSet.has(from) || !tree.previousSet.has(to)),
+      }] : [];
+    });
+    return (
+      <g
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        pointerEvents="none"
+      >
+        <g
+          stroke={TREE_CONNECTION.active.casingColor}
+          strokeWidth={TREE_CONNECTION.active.casingWidth}
+        >
+          {activeEdges.map((edge, index) => (
+            <line
+              key={`tc${index}`}
+              x1={edge.from.x}
+              y1={edge.from.y}
+              x2={edge.to.x}
+              y2={edge.to.y}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </g>
+        {[false, true].map((isNew) => (
+          <g
+            key={String(isNew)}
+            stroke={isNew ? TREE_CONNECTION.colors.poe2New : TREE_CONNECTION.colors.poe2Allocated}
+            strokeOpacity={TREE_CONNECTION.active.opacity}
+            strokeWidth={TREE_CONNECTION.active.coreWidth}
+          >
+            {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
+              <line
+                key={`${isNew}-${index}`}
+                x1={edge.from.x}
+                y1={edge.from.y}
+                x2={edge.to.x}
+                y2={edge.to.y}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </g>
+        ))}
+      </g>
+    );
+  }, [artwork.available, baseRadius, points, tree]);
+
+  const nodeLayer = useMemo(() => {
+    if (!tree || artwork.available) return null;
+    return (
+      <g>
+        {tree.nodes.map((node) => {
+          const taken = tree.allocatedSet.has(node.id);
+          const change = tree.changeById.get(node.id);
+          const r = baseRadius(node) * (taken ? TAKEN_SCALE : 1);
+          return (
+            <circle
+              key={`g${node.id}`}
+              cx={node.x}
+              cy={node.y}
+              r={r}
+              fill={nodeFill(node, taken, change)}
+              stroke={nodeStroke(node, taken, change)}
+              strokeWidth={strokeWidth}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
+        })}
+      </g>
+    );
+  }, [artwork.available, baseRadius, strokeWidth, tree]);
+
+  const hitLayer = useMemo(() => {
+    if (!tree) return null;
+    return (
+      <g>
+        {tree.nodes.map((node) => (
+          <circle
+            key={`h${node.id}`}
+            cx={node.x}
+            cy={node.y}
+            r={hitRadius}
+            fill="transparent"
+            pointerEvents="all"
+            data-node={node.id}
+          />
+        ))}
+      </g>
+    );
+  }, [hitRadius, tree]);
+
+  const pick = useCallback((event: ReactMouseEvent | ReactPointerEvent) => {
+    const target = event.target as SVGElement;
+    const id = target.dataset?.node;
+    if (!id) return null;
+    const node = tree?.byId.get(id);
+    if (!node) return null;
+    return { node, x: event.clientX, y: event.clientY };
+  }, [tree]);
+
+  const onPointerMove = useCallback(
+    (event: ReactPointerEvent<SVGSVGElement>) => {
+      const last = drag.current;
+      if (last) {
+        const dx = event.clientX - last.x;
+        const dy = event.clientY - last.y;
+        drag.current = { x: event.clientX, y: event.clientY };
+        hideTooltip();
+        setView((current) =>
+          current && tree ? panView(current, dx, dy, scale, tree.bounds) : current,
+        );
+        return;
+      }
+      const hit = pick(event);
+      if (hit) {
+        setTooltip(hit);
+        setKeyboardNode(Number(hit.node.id));
+      } else if (!pinned.current) {
+        setTooltip(null);
+      }
+    },
+    [pick, scale, tree, hideTooltip],
+  );
+
+  const onPointerLeave = useCallback(() => {
+    drag.current = null;
+    if (!pinned.current) setTooltip(null);
+  }, []);
+
+  const onPointerDown = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    down.current = { x: event.clientX, y: event.clientY };
+    drag.current = down.current;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }, []);
+
+  const onPointerUp = useCallback(() => {
+    drag.current = null;
+  }, []);
+
+  const onPointerCancel = useCallback(() => {
+    drag.current = null;
+    down.current = null;
+  }, []);
+
+  const onClick = useCallback(
+    (event: ReactMouseEvent<SVGSVGElement>) => {
+      const start = down.current;
+      down.current = null;
+      // A drag that moved more than a few pixels is a pan, not a click.
+      if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 4) {
+        return;
+      }
+      const hit = pick(event);
+      pinned.current = Boolean(hit);
+      if (hit) setKeyboardNode(Number(hit.node.id));
+      setTooltip(hit);
+    },
+    [pick],
+  );
+
+  // Native listener so preventDefault works; React's wheel handler is passive.
+  useEffect(() => {
+    if (!svg || !tree) return;
+    const handler = (event: WheelEvent) => {
+      event.preventDefault();
+      const factor = Math.exp(event.deltaY * 0.0015);
+      const rect = svg.getBoundingClientRect();
+      hideTooltip();
+      setView((current) => {
+        if (!current) return current;
+        const { fx, fy } = focalPoint(current, rect, event.clientX, event.clientY);
+        return zoomView(current, current.w * factor, fx, fy, tree.bounds);
+      });
+    };
+    svg.addEventListener('wheel', handler, { passive: false });
+    return () => svg.removeEventListener('wheel', handler);
+  }, [svg, tree, hideTooltip]);
+
+  if (failed) {
+    return (
+      <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-200">
+        PoE 2 tree geometry could not be loaded.
+      </p>
+    );
+  }
+
+  if (!geometry || !tree || !view) {
+    return (
+      <div className="grid min-h-64 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-400">
+        Loading the Path of Exile 2 passive tree…
+      </div>
+    );
+  }
+
+  const tooltipLeft = Math.min(tooltip ? tooltip.x + 14 : 0, window.innerWidth - 320);
+  const tooltipTop = Math.min(tooltip ? tooltip.y + 14 : 0, window.innerHeight - 220);
+
+  const describeNode = (node: Poe2TreeGeometryNode): string => {
+    const change = tree.changeById.get(node.id);
+    const status = change === 'new'
+      ? 'new since the comparison'
+      : change === 'retained'
+        ? 'allocated at both checkpoints'
+        : change === 'refunded'
+          ? 'refunded since the comparison'
+          : tree.allocatedSet.has(node.id)
+            ? 'allocated'
+            : 'not allocated';
+    const stats = node.stats?.length ? node.stats.join('. ') : 'No stats recorded';
+    const classes = node.classesStart?.length
+      ? ` Starts the ${node.classesStart.join(' and ')} class.`
+      : '';
+    return `${node.name || `Node ${node.id}`}. ${nodeKind(node)}. ${status}.${classes} ${stats}.`;
+  };
+
+  const onTreeKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      pinned.current = false;
+      setTooltip(null);
+      setAnnouncement(
+        keyboardNode === null
+          ? 'Node details dismissed.'
+          : 'Node details dismissed. Keyboard position preserved.',
+      );
+      return;
+    }
+    const direction = directionForKey(event.key);
+    if (!direction || !svg) return;
+    // The focused tree owns the arrow keys even at an edge.
+    event.preventDefault();
+    const next = nextNodeInDirection(keyboardNodes, keyboardNode, direction);
+    if (!next) return;
+    const node = tree.byId.get(String(next.id));
+    if (!node) return;
+    const rect = svg.getBoundingClientRect();
+    pinned.current = true;
+    setKeyboardNode(next.id);
+    setTooltip({ node, x: rect.left + 16, y: rect.top + 48 });
+  };
+
+  return (
+    <figure className="relative">
+      <div className="relative">
+        {artwork.available && (
+          <canvas
+            ref={artworkCanvas}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full rounded-lg"
+          />
+        )}
+        <svg
+          ref={setSvg}
+          viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+          role="group"
+          tabIndex={0}
+          aria-label={`Path of Exile 2 passive tree at ${label}: ${allocated.length} points, ${tree.allocatedNotables.length} notables`}
+          aria-describedby={instructionsId}
+          aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft"
+          className={`relative h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 ${
+            artwork.available ? 'bg-transparent' : 'bg-[#0b0d12]'
+          } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400`}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          onPointerLeave={onPointerLeave}
+          onClick={onClick}
+          onKeyDown={onTreeKeyDown}
+          onBlur={hideTooltip}
+        >
+          {backgroundLayer}
+          {staticLayer}
+          {takenLayer}
+          {nodeLayer}
+          {tooltip && (
+            <circle
+              cx={tooltip.node.x}
+              cy={tooltip.node.y}
+              r={notableRadius * 1.9}
+              fill="none"
+              stroke="#f3e6bd"
+              strokeWidth={strokeWidth * 1.6}
+              vectorEffect="non-scaling-stroke"
+              pointerEvents="none"
+            />
+          )}
+          {hitLayer}
+        </svg>
+      </div>
+
+      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+        <span>
+          <span className="text-sm font-semibold normal-case tracking-normal text-zinc-100">
+            {allocated.length}
+          </span>{' '}
+          passive points
+        </span>
+        <span className="text-zinc-700">·</span>
+        <span>{tree.allocatedNotables.length} notables</span>
+      </div>
+
+      <div className="absolute right-3 top-12 sm:top-3 flex gap-1">
+        <button
+          type="button"
+          onClick={() => {
+            hideTooltip();
+            setView((current) =>
+              current ? zoomView(current, current.w * 1.35, 0.5, 0.5, tree.bounds) : current,
+            );
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+          aria-label="Zoom out"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            hideTooltip();
+            setView((current) =>
+              current ? zoomView(current, current.w / 1.35, 0.5, 0.5, tree.bounds) : current,
+            );
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+          aria-label="Zoom in"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            hideTooltip();
+            setView(fitView(tree.allocatedSet.size > 0
+              ? tree.nodes.filter((node) => tree.allocatedSet.has(node.id))
+              : tree.nodes, tree.bounds));
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >
+          fit
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            hideTooltip();
+            setView(tree.bounds);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >
+          all
+        </button>
+      </div>
+
+      {tooltip && (
+        <div
+          className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
+          style={{ left: tooltipLeft, top: tooltipTop }}
+        >
+          <p className="font-semibold text-gold-300">
+            {tooltip.node.name || `Node ${tooltip.node.id}`}
+          </p>
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+            {nodeKind(tooltip.node)}
+            {tree.changeById.has(tooltip.node.id)
+              ? ` · ${tree.changeById.get(tooltip.node.id)}`
+              : tree.allocatedSet.has(tooltip.node.id)
+                ? ' · allocated'
+                : ''}
+          </p>
+          {tooltip.node.classesStart?.length ? (
+            <p className="mt-1 text-[11px] text-zinc-400">
+              {tooltip.node.classesStart.join(' · ')}
+            </p>
+          ) : null}
+          {tooltip.node.stats?.length ? (
+            <ul className="mt-2 space-y-1 text-zinc-300">
+              {tooltip.node.stats.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-zinc-400">No stats recorded for this node.</p>
+          )}
+        </div>
+      )}
+
+      <p id={instructionsId} className="sr-only">
+        Path of Exile 2 passive tree, one focus stop. Use the arrow keys to move
+        to the nearest node in that direction; its name, type, allocation and
+        stats are announced. Escape dismisses the node details but keeps your
+        place, so the next arrow key continues from the same node; moving focus
+        away dismisses them. Arrow keys never change the allocation or the zoom.
+      </p>
+
+      <figcaption className="mt-2 text-xs text-zinc-400">
+        {allocated.length} points and {tree.allocatedNotables.length} notables at {label}.
+        Hover a node to read it; click to pin it, and scrolling or Escape dismisses
+        it. With the tree focused, the arrow keys step between neighbouring nodes
+        and announce them. Scroll to zoom; drag pans once you are zoomed in.{' '}
+        <span className="text-zinc-300">fit</span> frames the points you took,{' '}
+        <span className="text-zinc-300">all</span> shows the whole tree.
+      </figcaption>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {tooltip ? describeNode(tooltip.node) : announcement ?? ''}
+      </p>
+
+      <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-zinc-400">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#d4a84f]" /> allocated
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#48566b]" /> notable / keystone
+        </span>
+        <span>{allocated.length} nodes at this step</span>
+      </div>
+
+      {tree.previousSet && (
+        <ul
+          aria-label="Tree allocation changes"
+          className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400"
+        >
+          <li><span className="text-emerald-300">●</span> New</li>
+          <li><span className="text-gold-300">●</span> Retained</li>
+          <li><span className="text-rose-300">○</span> Refunded</li>
+        </ul>
+      )}
+
+      {tree.allocatedNotables.length > 0 && (
+        <div className="mt-2 border-t border-ink-800 px-1 pt-2">
+          <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-400">
+            Allocated notables
+          </p>
+          <p className="mt-1 text-[10px] leading-relaxed text-zinc-400">
+            {tree.allocatedNotables.map((node) => node.name).filter(Boolean).join(' · ')}
+          </p>
+        </div>
+      )}
+    </figure>
+  );
+}

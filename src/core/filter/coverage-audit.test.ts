@@ -1,12 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { ASCENDANCIES } from '../../meta/ascendancies.ts';
-import { FAMILIES } from '../../meta/families.ts';
-import {
-  getAscendanciesForSkill,
-  getSnapshot,
-  LEAGUE_IDS,
-} from '../../meta/index.ts';
-import type { BuildSelection } from '../../meta/types.ts';
+import { ASCENDANCIES } from '../../compiled-data/ascendancies.ts';
+import { FAMILIES } from '../../compiled-data/families.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import type { Archetype } from '../archetypes/types.ts';
 import { baseTypes, type BaseType } from '../data/base-types.ts';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';
@@ -154,23 +149,6 @@ const BUILD_SELECTIONS: { label: string; selection: BuildSelection }[] = [
     },
   })),
 ];
-
-for (const leagueId of LEAGUE_IDS) {
-  for (const skill of getSnapshot(leagueId).skills) {
-    const ascendancy = getAscendanciesForSkill(skill)[0];
-    if (!ascendancy) continue;
-    BUILD_SELECTIONS.push({
-      label: `meta:${leagueId}:${skill.id}:${ascendancy.id}`,
-      selection: {
-        mode: 'meta',
-        leagueId,
-        familyId: skill.family,
-        skillId: skill.id,
-        ascendancyId: ascendancy.id,
-      },
-    });
-  }
-}
 
 describe('preset coverage audit', () => {
   let totalChecks = 0;
@@ -342,7 +320,7 @@ describe('preset coverage audit', () => {
   }
 
   afterAll(() => {
-    expect(BUILD_SELECTIONS.length).toBeGreaterThanOrEqual(64);
+    expect(BUILD_SELECTIONS.length).toBeGreaterThanOrEqual(26);
     expect(totalChecks).toBeGreaterThan(10_000);
   });
 });

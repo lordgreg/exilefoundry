@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 
 const fieldClass =
-  'text-[10px] uppercase tracking-wide text-zinc-500';
+  'text-[10px] uppercase tracking-wide text-zinc-400';
 const selectClass =
   'mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200';
 

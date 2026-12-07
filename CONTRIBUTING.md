@@ -2,7 +2,7 @@
 
 Thank you for contributing to ExileFoundry (`https://github.com/lordgreg/exilefoundry`).
 
-For full contributor guidelines, see [`docs/site/contributing.md`](./docs/site/contributing.md) (published at <https://exilefoundry.app/docs/contributing.html>).
+For full contributor guidelines, see [`docs/contributing.md`](./docs/contributing.md) (published at <https://exilefoundry.app/docs/contributing.html>).
 
 ## Essentials
 

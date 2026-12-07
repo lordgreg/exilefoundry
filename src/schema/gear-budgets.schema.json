@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PoE 1 gear budgets",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "tier",
+      "ilvl",
+      "links",
+      "quality",
+      "slots"
+    ],
+    "properties": {
+      "tier": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "rarity": {
+        "type": "string"
+      },
+      "ilvl": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "links": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "quality": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "jewels": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "slots": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "affixes"
+          ],
+          "properties": {
+            "base": {
+              "type": "string",
+              "minLength": 1
+            },
+            "affixes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "implicits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -18,15 +18,27 @@ const GLYPHS: Record<string, string> = {
  * enough silhouette to make the inventory read at a glance, and quiet enough
  * that the item name and mods stay legible.
  */
-export default function SlotGlyph({ slot, tall = false }: { slot: string; tall?: boolean }) {
+export default function SlotGlyph({
+  slot,
+  tall = false,
+  inline = false,
+}: {
+  slot: string;
+  tall?: boolean;
+  inline?: boolean;
+}) {
   const path = GLYPHS[slot] ?? GLYPHS.Jewel;
   return (
     <svg
       viewBox="0 0 64 64"
       aria-hidden
-      className={`pointer-events-none absolute inset-0 m-auto text-gold-300/80 ${
-        tall ? 'h-24 w-24' : 'h-16 w-16'
-      } opacity-[0.08]`}
+      className={
+        inline
+          ? 'h-6 w-6 flex-none text-gold-300/80'
+          : `pointer-events-none absolute inset-0 m-auto text-gold-300/80 ${
+              tall ? 'h-24 w-24' : 'h-16 w-16'
+            } opacity-[0.08]`
+      }
       fill="none"
       stroke="currentColor"
       strokeWidth="1.4"

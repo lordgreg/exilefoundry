@@ -52,15 +52,6 @@ function waitForServer() {
   });
 }
 
-async function assertProductionExcludesSpark() {
-  const assetDirectory = path.join(repository, 'dist/assets');
-  const assets = await readdir(assetDirectory);
-  const scripts = await Promise.all(assets
-    .filter((name) => name.endsWith('.js'))
-    .map((name) => readFile(path.join(assetDirectory, name), 'utf8')));
-  assert(!scripts.some((script) => script.includes('spark-sorceress-chronomancer-draft')),
-    'Production JavaScript contains the local Spark draft identifier');
-}
 
 async function assertNoOverflow(page, width) {
   const size = await page.evaluate(() => ({
@@ -78,7 +69,6 @@ async function assertNoOverflow(page, width) {
 }
 
 try {
-  await assertProductionExcludesSpark();
   const address = await waitForServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
@@ -114,48 +104,29 @@ try {
       await page.waitForURL((url) => url.pathname.endsWith('/builds.html') && url.search === '?game=poe2');
       await page.getByRole('heading', { name: 'Builds', exact: true }).waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
-      const sparkCard = page.getByTestId('poe2-guide-card').filter({
-        has: page.getByRole('link', { name: /Spark Sorceress/ }),
-      }).first();
-      await sparkCard.waitFor({ state: 'visible' });
-
-      const sorceress = page.getByRole('button', { name: 'Sorceress', exact: true });
-      await sorceress.click();
-      assert.equal(await sorceress.getAttribute('aria-pressed'), 'true');
-      await page.getByTestId('poe2-catalogue-count').getByText('1/1 shown').waitFor();
-      await sorceress.click();
-      await page.getByTestId('poe2-catalogue-count').getByText('1/1 shown').waitFor();
-      await sorceress.click();
-      await page.getByRole('button', { name: 'Reset', exact: true }).click();
-      await sparkCard.waitFor({ state: 'visible' });
+      const guideLink = page
+        .getByRole('link', { name: 'Grim Pillars Spell Totem Oracle', exact: true })
+        .first();
+      await guideLink.waitFor({ state: 'visible' });
       await assertNoOverflow(page, viewport.width);
 
-      const sparkLink = sparkCard.getByRole('link', { name: /Spark Sorceress/ });
-      assert((await sparkLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
+      assert((await guideLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
         'PoE 2 catalogue does not use the shared build details route');
-      await sparkLink.click();
+      await guideLink.click();
       await page.waitForURL((url) => url.pathname.endsWith('/build.html') && url.search === '?game=poe2');
-       await page.getByText('Draft · local review only · not in the verified catalogue').waitFor();
-      assert.match(await page.title(), /Spark Sorceress/);
+      await page.getByRole('heading', { name: 'Grim Pillars Spell Totem Oracle', exact: true }).waitFor();
+      assert.match(await page.title(), /Grim Pillars Spell Totem Oracle/i);
 
-      const steps = page.getByRole('navigation', { name: 'Guide steps' });
-      await steps.getByRole('button', { name: 'Second trial', exact: true }).click();
-      await page.getByRole('heading', { name: 'Gems at level 42', exact: true }).waitFor();
-      await steps.getByRole('button', { name: /^Endgame/ }).click();
-      const endgameStep = steps.getByRole('button', { name: 'Level 100 optimization', exact: true });
-      await endgameStep.waitFor({ state: 'visible' });
-      await endgameStep.click();
-      await page.getByRole('heading', { name: 'Gems at level 100', exact: true }).waitFor();
-      assert.equal(await endgameStep.getAttribute('aria-current'), 'step');
-      await page.locator('[aria-label^="Level 100 optimization passive tree"]').waitFor();
+      await page.getByRole('button', { name: /Maps/ }).first().click();
+      await page.getByText(/Lv 52 — Spell Totem respec/).waitFor();
       await assertNoOverflow(page, viewport.width);
       await page.screenshot({
-        path: path.join(repository, '.cache', 'browser', `build-v3-spark-${viewport.width}.png`),
+        path: path.join(repository, '.cache', 'browser', `build-v3-poe2-grim-pillars-${viewport.width}.png`),
         fullPage: true,
       });
 
       await page.getByLabel('Site').getByRole('link', { name: 'Filter', exact: true }).click();
-      await page.waitForURL((url) => url.pathname.endsWith('/poe2-filter.html') && url.hash === '#game=poe2');
+      await page.waitForURL((url) => url.pathname.endsWith('/filter.html') && url.search === '?game=poe2');
       await page.getByRole('heading', { name: 'Filter', exact: true }).waitFor();
       await page.getByRole('tab', { name: /From scratch/ }).click();
       await page.getByRole('button', { name: 'Download .filter', exact: true }).waitFor();

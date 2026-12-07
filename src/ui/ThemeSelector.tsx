@@ -13,7 +13,7 @@ export function ThemeSelector({
     <section aria-labelledby={`${id}-heading`}>
       <h2
         id={`${id}-heading`}
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
       >
         Theme
       </h2>

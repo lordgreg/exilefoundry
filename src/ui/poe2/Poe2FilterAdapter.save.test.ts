@@ -1,0 +1,103 @@
+// @vitest-environment happy-dom
+import { act } from 'react';
+import { createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseFilterHeader, type FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './localCandidate.ts';
+import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
+
+const folderState = vi.hoisted(() => ({ value: null as Poe2FiltersFolder | null }));
+vi.mock('../save/usePoe2FiltersFolder.ts', () => ({
+  usePoe2FiltersFolder: () => folderState.value,
+}));
+
+const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+afterEach(() => {
+  for (const { host, root } of mounted.splice(0)) {
+    act(() => root.unmount());
+    host.remove();
+  }
+});
+
+describe('PoE 2 shared page folder restore', () => {
+  it('restores the validated selection and rules through the shared save panel', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+    const family = catalogue.families[0]!;
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'family',
+        familyId: family.id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      rules: [{ action: 'Hide', Class: 'Waystones' }],
+    });
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+
+    const header = parseFilterHeader(compiled.artifact.text);
+    const file: FilterFileInfo = {
+      name: compiled.artifact.fileName,
+      size: compiled.artifact.text.length,
+      modified: 0,
+      appVersion: header.appVersion,
+      formatVersion: header.formatVersion,
+      presetVersion: header.presetVersion,
+      build: header.build,
+      selection: header.selection,
+      game: header.game,
+      ambiguous: header.ambiguous,
+    };
+    const fileHandle = {
+      getFile: async () => new File([compiled.artifact.text], file.name),
+    };
+    const handle = {
+      name: 'Path of Exile 2',
+      queryPermission: async () => 'granted' as const,
+      getFileHandle: async () => fileHandle,
+    } as unknown as FileSystemDirectoryHandle;
+    folderState.value = {
+      supported: true,
+      platform: 'linux',
+      handle,
+      permission: 'granted',
+      files: [file],
+      status: null,
+      probe: 'ok',
+      busy: false,
+      choose: async () => undefined,
+      grant: async () => undefined,
+      test: async () => undefined,
+      write: async () => ({ ok: true, message: 'written' }),
+      remove: async () => undefined,
+      forget: async () => undefined,
+    };
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+    });
+
+    const load = [...host.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === 'Load');
+    expect(load).toBeTruthy();
+    await act(async () => {
+      load!.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(host.textContent).toContain(`${family.name}`);
+  });
+});

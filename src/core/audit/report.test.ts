@@ -34,8 +34,26 @@ describe('audit catalog', () => {
 });
 
 describe('audit matrix', () => {
-  it('covers every family, ascendancy and meta build', () => {
-    expect(auditBuildRefs().length).toBeGreaterThanOrEqual(64);
+  it('carries the selected theme style for matched items', () => {
+    const rarity = report;
+    const contrast = buildAuditReport({ theme: 'contrast' });
+    const rarityStyles = rarity.builds.flatMap((build) =>
+      build.variants.flatMap((variant) =>
+        variant.cells.map((cell) => cell.provenance.style),
+      ),
+    );
+    const contrastStyles = contrast.builds.flatMap((build) =>
+      build.variants.flatMap((variant) =>
+        variant.cells.map((cell) => cell.provenance.style),
+      ),
+    );
+
+    expect(rarityStyles.some(Boolean)).toBe(true);
+    expect(contrastStyles).not.toEqual(rarityStyles);
+  });
+
+  it('covers every family and ascendancy', () => {
+    expect(auditBuildRefs().length).toBeGreaterThanOrEqual(26);
     expect(report.builds).toHaveLength(auditBuildRefs().length);
   });
 

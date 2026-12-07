@@ -28,9 +28,9 @@ export default function AdvancedRulesShell({
           <CollapseChevron open={open} />
           Advanced rules
         </span>
-        <span className="text-xs text-zinc-500">{counts}</span>
+        <span className="text-xs text-zinc-400">{counts}</span>
       </summary>
-      <div className="mt-2 text-xs text-zinc-500">{description}</div>
+      <div className="mt-2 text-xs text-zinc-400">{description}</div>
       {children}
     </details>
   );

@@ -1,7 +1,24 @@
 import type { ThemeId } from '../themes.ts';
 
 export type Poe2Operator = '==' | '<=' | '>='
-export type Poe2ConditionName = 'Class' | 'BaseType' | 'WaystoneTier'
+export type Poe2Rarity = 'Normal' | 'Magic' | 'Rare' | 'Unique'
+export type Poe2NumericConditionName =
+  | 'WaystoneTier'
+  | 'AreaLevel'
+  | 'ItemLevel'
+  | 'StackSize'
+  | 'Quality'
+  | 'GemLevel'
+  | 'Sockets'
+  | 'LinkedSockets'
+  | 'BaseArmour'
+  | 'BaseEvasion'
+  | 'BaseEnergyShield'
+export type Poe2ConditionName =
+  | 'Class'
+  | 'BaseType'
+  | 'Rarity'
+  | Poe2NumericConditionName
 export type Poe2Color =
   | 'Red' | 'Green' | 'Blue' | 'Brown' | 'White' | 'Yellow'
   | 'Cyan' | 'Grey' | 'Orange' | 'Pink' | 'Purple'
@@ -12,7 +29,8 @@ export type Poe2Theme = ThemeId;
 
 export type Poe2Condition =
   | { condition: 'Class' | 'BaseType'; operator: '=='; value: string }
-  | { condition: 'WaystoneTier'; operator: '<=' | '>='; value: number }
+  | { condition: 'Rarity'; operator: '=='; value: Poe2Rarity }
+  | { condition: Poe2NumericConditionName; operator: '<=' | '>='; value: number }
 
 export type Poe2StyleAction =
   | { action: 'SetFontSize'; values: [number] }

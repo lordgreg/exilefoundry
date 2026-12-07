@@ -1,0 +1,622 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: physical-melee
+id: cyclone-juggernaut
+name: Cyclone Juggernaut
+class: Marauder
+ascendancyId: juggernaut
+family: melee
+mainSkill: Cyclone
+summary: >-
+  Two-handed Cyclone on the Juggernaut shell. The axe and the budget armour are
+  the damage and defence; the ascendancy supplies endurance charges, recovery
+  and stun immunity. No required unique.
+
+pros:
+  - { weight: 3, text: "Very tanky" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 2, text: "Damage while moving" }
+  - { weight: 2, text: "Strong single target" }
+  - { weight: 1, text: "Comfortable lab runner" }
+
+cons:
+  - { weight: 3, text: "Melee range" }
+  - { weight: 3, text: "Needs attack speed" }
+  - { weight: 2, text: "Slow clear" }
+  - { weight: 2, text: "Spin locks movement" }
+  - { weight: 1, text: "Mana issues while leveling" }
+
+ratings:
+  tankiness: 7
+  singleTarget: 8
+  clear: 8
+  cost: 8
+  leveling: 6
+
+guide:
+  summary:
+    text: >-
+      Cyclone Juggernaut is a two-handed melee build. Armour, endurance charges and the
+      ascendancy carry the defence; the rare axe carries the damage, and no unique is
+      required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with Cleave until Cyclone unlocks, then switch to the two-handed axe and keep
+      spinning. Enduring Cry and a mana flask cover the early sustain.
+    facts: []
+  maps:
+    text: >-
+      Keep the axe current, cap elemental resistances, and use the filter to hide the rest.
+    facts: []
+  bossing:
+    text: >-
+      Hold the spin through small hits, then move out of the telegraphed slams instead of
+      trying to out-armour them.
+    facts: []
+gearProfile: melee
+
+# The melee family filter keeps a shield slot; this build is a two-hander.
+filter:
+  slots:
+    weapon:
+      itemClasses: [ "Two Hand Axe" ]
+    offhand: null
+
+tree:
+  keystones:
+    - Resolute Technique
+  targets:
+    - increased physical damage
+    - increased attack speed
+    - increased maximum life
+    - increased armour
+    - increased area of effect
+    - increased melee damage
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Cleave
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cleave
+              - Ruthless
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+          - slot: Boots
+            gems:
+              - Blood and Sand
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Slam attacks are mana-hungry.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - "Physical damage is the whole build: upgrade the weapon whenever a
+            higher-DPS base drops."
+          - Use Cyclone as soon as it is available; do not chase attack speed
+            over raw damage.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Highest physical DPS
+              - Attack speed
+            note: A rare axe is better than any unique here.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the axe has a free suffix.
+      - id: leveling-12-28
+        level: 28
+        main: Cyclone
+        trigger: { from: 12, skill: Cyclone }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Close Combat
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Decoy Totem
+              - Blood and Sand
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Granite Flask
+            note: Armour is the defensive layer.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Cyclone; keep Enduring Cry on a movement or left-click bind.
+          - Cyclone is channeled; area and movement speed matter.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
+      - id: leveling-28-38
+        level: 38
+        main: Cyclone
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Brutality and Pulverise replace Close Combat and Faster Attacks in the
+          four-link. Determination and Cast when Damage Taken with Immortal Call
+          come online; the fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Brutality
+              - Pulverise
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Decoy Totem
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Granite Flask
+            note: Armour is the defensive layer.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-38
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Cyclone, Melee Physical Damage, Brutality, Pulverise.
+          - Gems new at 38 are Cast when Damage Taken, Immortal Call.
+          - Cyclone keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is the build.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link is enough.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists before damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage % on a free prefix.
+      - id: leveling-38-68
+        level: 68
+        main: Cyclone
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Brutality
+              - Pulverise
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Decoy Totem
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin suffix.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Cyclone and reach 2,000 life; cap elemental resistances.
+          - Take the labs when they unlock; the ascendancy is a large defence
+            step.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Do not replace a good rare with a worse unique.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Cyclone
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Brutality
+              - Pulverise
+              - Close Combat
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Decoy Totem
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Iron Skin.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the weapon.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The weapon is still the main damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the weapon has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Cyclone
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Brutality
+              - Pulverise
+              - Close Combat
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Decoy Totem
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Do not stand in the hit; the build is not a tank even with armour.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: Upgrade the weapon before the jewellery.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the red-map gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+            note: Bench physical damage %.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Cyclone
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Cyclone
+              - Melee Physical Damage
+              - Brutality
+              - Pulverise
+              - Close Combat
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Leap Slam
+              - Enduring Cry
+          - slot: Helmet
+            gems:
+              - Determination
+              - Blood and Sand
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Decoy Totem
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Cyclone and awakened supports; keep the defensive flasks.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical damage %
+              - Added physical damage
+              - Attack speed
+            note: The endgame weapon is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+            note: Fix chaos resistance on the amulet.
+          - slot: Jewels
+            mods:
+              - Life
+              - Attack speed
+              - Critical strike multiplier
+            note: Life is the defence; armour is the mitigation.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - { node: unflinching, lab: 1 }
+  - { node: undeniable, lab: 2 }
+  - { node: unbreakable, lab: 3 }
+  - { node: unrelenting, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces physical damage taken, which is most of what kills a
+    melee build.
+uniques:
+  core: []
+  optional: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

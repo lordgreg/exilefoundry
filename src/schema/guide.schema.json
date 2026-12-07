@@ -1,0 +1,1233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/lordgreg/exilefoundry/src/schema/guide.schema.json",
+  "title": "Guide",
+  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "game",
+    "id",
+    "name",
+    "steps"
+  ],
+  "properties": {
+    "game": {
+      "enum": [
+        "poe1",
+        "poe2"
+      ],
+      "description": "Which game the guide belongs to. It selects the required game-specific blocks."
+    },
+    "treeAllocationDeltas": {
+      "type": "boolean",
+      "description": "Emit per-step allocation deltas only for guides whose routes have been reviewed."
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable slug, used in URLs and filter file names."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "class": {
+      "enum": [
+        "Scion",
+        "Marauder",
+        "Ranger",
+        "Duelist",
+        "Witch",
+        "Templar",
+        "Shadow"
+      ]
+    },
+    "ascendancyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "enum": [
+        "caster",
+        "minion",
+        "bow",
+        "melee",
+        "hybrid"
+      ]
+    },
+    "mainSkill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "season": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "League id this guide was created for or last updated for. Must match a season in src/presets/poe1/league.yaml and the newest changelog entry."
+    },
+    "changelog": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Guide updates, oldest first in the seed. The newest entry's season must match `season`.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "season",
+          "date",
+          "notes"
+        ],
+        "properties": {
+          "season": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    },
+    "wickerman": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "description": "Covens league Wickerman profile; resolves the four Viscera slots for leveling, maps and bossing.",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      }
+    },
+    "meta": {
+      "type": "boolean",
+      "description": "A META build mirrors a current poe.ninja ladder build. It uses the trade budget, gets a META chip and never claims SSF."
+    },
+    "budgetOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "starting",
+          "early",
+          "leveling",
+          "ssf-start",
+          "ssf-week1",
+          "trade"
+        ]
+      },
+      "description": "Checkpoint-band budget overrides, e.g. { maps-red: trade, pinnacle: trade } for a META build."
+    },
+    "ratings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tankiness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "singleTarget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "clear": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "10 = cheapest to self-fund; 1 = expensive required gear."
+        },
+        "leveling": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "dad": {
+      "type": "boolean",
+      "description": "Tanky, low-APM, forgiving build, tagged Dad in the catalogue."
+    },
+    "gemQualityFrom": {
+      "enum": [
+        "leveling"
+      ],
+      "description": "Show and measure 20% gem quality from the first checkpoint only for a guide built around a Vaal gem. Defaults to maps-red."
+    },
+    "spectres": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      },
+      "description": "PoB spectre metadata ids, e.g. Metadata/Monsters/TemplarSlaveDriver/TemplarSlaveDriver."
+    },
+    "config": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "value": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      },
+      "description": "Extra PoB config inputs, e.g. useFrenzyCharges boolean=true."
+    },
+    "pros": {
+      "$ref": "#/$defs/tradeoffs"
+    },
+    "cons": {
+      "$ref": "#/$defs/tradeoffs"
+    },
+    "steps": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "PoE 1 guide steps as three roots over authored sub-steps. A sub-step is authored, never generated from its trigger; `level` is the level it is read at.",
+          "properties": {
+            "leveling": {
+              "$ref": "#/$defs/stepRoot"
+            },
+            "maps": {
+              "$ref": "#/$defs/stepRoot"
+            },
+            "endgame": {
+              "$ref": "#/$defs/stepRoot"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "description": "A legacy compact step list retained for older PoE 2 seeds. New PoE 2 guides use the same three-root step shape as PoE 1.",
+          "items": {
+            "$ref": "#/$defs/stepSub"
+          }
+        }
+      ]
+    },
+    "ascendancyOrder": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Ordered ascendancy notables. PoE 1 pairs carry the Labyrinth number in `lab`; PoE 2 pairs carry the two-point trial award index in `award`.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "lab"
+            ]
+          },
+          {
+            "required": [
+              "award"
+            ]
+          }
+        ],
+        "properties": {
+          "node": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lab": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "award": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "PoE 2 two-point trial award index. Points come from trials, not labs."
+          }
+        }
+      }
+    },
+    "minionCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Minions whose damage the DPS figure represents. PoB reports one minion."
+    },
+    "gearProfile": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Which entry in src/presets/poe1/gear/profiles.yaml supplies the bases. Defaults to `caster`, the budget's shared slot table."
+    },
+    "gear": {
+      "type": "object",
+      "description": "PoE 2 authored per-step inventory snapshots, keyed by stable step id.",
+      "additionalProperties": {
+        "$ref": "#/$defs/gearItemList"
+      }
+    },
+    "charms": {
+      "type": "object",
+      "description": "PoE 2 authored per-step charm snapshots, keyed by stable step id.",
+      "additionalProperties": {
+        "$ref": "#/$defs/gearItemList"
+      }
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Filter slot overrides for this build (D15). A null slot removes the family/ascendancy default, e.g. no shield on a two-handed build.",
+      "properties": {
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/slotSpec"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targets"
+      ],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "Stat substrings the tree planner aims for, in priority order."
+        },
+        "keystones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "Keystone names the build must allocate, e.g. Resolute Technique. Bought before the notable loop, inside the same point budget."
+        },
+        "planSwap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "remove",
+            "add"
+          ],
+          "description": "An equal-cost branch replacement on the generated endgame plan before checkpoint pruning.",
+          "properties": {
+            "remove": {
+              "$ref": "#/$defs/passiveNodeIds"
+            },
+            "add": {
+              "$ref": "#/$defs/passiveNodeIds"
+            }
+          }
+        },
+        "checkpoints": {
+          "type": "object",
+          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id.",
+          "additionalProperties": {
+            "$ref": "#/$defs/passiveNodeIds"
+          }
+        },
+        "ascendancyAllocations": {
+          "type": "object",
+          "description": "PoE 2 per-step ascendancy node allocations, keyed by stable step id.",
+          "additionalProperties": {
+            "$ref": "#/$defs/passiveNodeIds"
+          }
+        }
+      }
+    },
+    "skillGroups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/skillGroup"
+      }
+    },
+    "flasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "leveling": {
+          "$ref": "#/$defs/flaskList"
+        },
+        "maps": {
+          "$ref": "#/$defs/flaskList"
+        },
+        "endgame": {
+          "$ref": "#/$defs/flaskList"
+        }
+      }
+    },
+    "bandit": {
+      "enum": [
+        "kill-all",
+        "oak",
+        "kraityn",
+        "alira"
+      ]
+    },
+    "pantheon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "major",
+        "minor"
+      ],
+      "properties": {
+        "major": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "uniques": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "core": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unique"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unique"
+          }
+        }
+      }
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "leveling",
+        "maps",
+        "bossing"
+      ],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/section"
+        },
+        "leveling": {
+          "$ref": "#/$defs/section"
+        },
+        "maps": {
+          "$ref": "#/$defs/section"
+        },
+        "bossing": {
+          "$ref": "#/$defs/section"
+        }
+      }
+    },
+    "className": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ascendancy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "pob": {
+      "type": "object",
+      "description": "An exported Path of Building code for the published guide. PoE 2 seeds may omit it.",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "checkpoint",
+        "code",
+        "codeHash"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeHash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "body"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gearItemList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "base",
+          "mods"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "rarity": {
+            "enum": [
+              "NORMAL",
+              "MAGIC",
+              "RARE",
+              "UNIQUE"
+            ]
+          },
+          "ilvl": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "budget": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "passiveNodeIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "stepRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sub"
+      ],
+      "properties": {
+        "sub": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Ordered sub-steps; levels ascend and the first of the leveling root opens the character.",
+          "items": {
+            "$ref": "#/$defs/stepSub"
+          }
+        }
+      }
+    },
+    "stepTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from"
+      ],
+      "maxProperties": 2,
+      "description": "What made the step start: `from` plus at most one of the six triggers. No kind named is a level boundary.",
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Must be the previous sub-step's level."
+        },
+        "skill": {
+          "type": "string",
+          "minLength": 2
+        },
+        "support": {
+          "type": "string",
+          "minLength": 2
+        },
+        "link": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 6
+        },
+        "jewel": {
+          "type": "string",
+          "minLength": 3
+        },
+        "slot": {
+          "enum": [
+            "weapon",
+            "offhand",
+            "helmet",
+            "body",
+            "gloves",
+            "boots",
+            "belt",
+            "amulet",
+            "ring",
+            "quiver",
+            "jewel",
+            "flask"
+          ]
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "stepSub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Stable step id; the URL, PoB paste key and measurement report use it."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "The level the step is read at."
+        },
+        "main": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The skill the step is built around; it must be usable at `level`."
+        },
+        "gems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/skillGroup"
+          }
+        },
+        "flasks": {
+          "$ref": "#/$defs/flaskList"
+        },
+        "watch": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What changes here, in the guide's own words. Numbers only through {{steps.<id>.metrics.*}}."
+        },
+        "measure": {
+          "type": "boolean",
+          "description": "True when this step records a pinned PoB measurement."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Why this authored transition has no PoB measurement. Required when `measure` is not true."
+        },
+        "trigger": {
+          "$ref": "#/$defs/stepTrigger"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "Pre-refactor step ids this step replaces, so old share links still land."
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gemLevelCap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "gemQuality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "labs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 130
+        },
+        "enemyLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "treeExtensionNodeIds": {
+          "$ref": "#/$defs/passiveNodeIds",
+          "description": "Explicit additional PoE 1 node IDs appended to the preceding tree for a level-100 Endgame extension."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "band": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reviewed checkpoint band this step belongs to, e.g. maps-red. Measurement values below are authored per step."
+        },
+        "goals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What to work on at this step, in priority order."
+        },
+        "lookFor": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slot",
+              "mods"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mods": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "Gear bases, links and modifiers worth looking for at this step."
+        },
+        "crafting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slot",
+              "mods"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mods": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "Crafting advice for this step."
+        }
+      }
+    },
+    "skillGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "gems"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 2
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "maxLevel": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 40
+                  },
+                  "variant": {
+                    "type": "string",
+                    "minLength": 2,
+                    "description": "PoB granted-effect id for a transfigured gem, e.g. StormBurstAltX."
+                  },
+                  "skillPart": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "PoB skill part for a multi-part skill, e.g. 2 for the Storm Burst explosion."
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 4
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "tradeoffs": {
+      "type": "array",
+      "minItems": 5,
+      "description": "At least five weighted pros or cons. Weight 3 is the reason to play or avoid the build; 1 is a minor note.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "weight"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 8
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "flaskList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "name"
+        ],
+        "properties": {
+          "slot": {
+            "enum": [
+              "life",
+              "mana",
+              "utility"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unique": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "displayName",
+        "slot",
+        "baseType"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "weapon",
+            "offhand",
+            "helmet",
+            "body",
+            "gloves",
+            "boots",
+            "belt",
+            "amulet",
+            "ring",
+            "quiver",
+            "jewel",
+            "flask"
+          ]
+        },
+        "baseType": {
+          "type": "string",
+          "description": "The base the filter highlights; a unique name is never a valid BaseType."
+        },
+        "ssfSource": {
+          "type": "string"
+        },
+        "from": {
+          "enum": [
+            "pinnacle"
+          ],
+          "description": "Only equip this unique at the named checkpoint band; earlier checked steps use the synthesised rare."
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "facts"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Declared fact paths this prose was written against (D25)."
+        },
+        "signed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "at"
+          ],
+          "properties": {
+            "by": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "slotSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemClasses"
+      ],
+      "properties": {
+        "itemClasses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "defence": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "armour",
+              "evasion",
+              "energy-shield",
+              "ward"
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "planEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "mods"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "game": {
+            "const": "poe1"
+          }
+        },
+        "required": [
+          "game"
+        ]
+      },
+      "then": {
+        "required": [
+          "class",
+          "ascendancyId",
+          "family",
+          "mainSkill",
+          "summary",
+          "pros",
+          "cons",
+          "guide",
+          "tree",
+          "ascendancyOrder",
+          "bandit",
+          "pantheon",
+          "season",
+          "changelog",
+          "wickerman"
+        ],
+        "properties": {
+          "steps": {
+            "type": "object"
+          },
+          "ascendancyOrder": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "required": [
+                "node",
+                "lab"
+              ],
+              "not": {
+                "required": [
+                  "award"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game": {
+            "const": "poe2"
+          }
+        },
+        "required": [
+          "game"
+        ]
+      },
+      "then": {
+        "required": [
+          "className",
+          "ascendancy",
+          "mainSkill",
+          "summary",
+          "steps",
+          "tree",
+          "ascendancyOrder",
+          "guide",
+          "updatedAt"
+        ],
+        "properties": {
+          "steps": {
+            "type": "object"
+          },
+          "ascendancyOrder": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "required": [
+                "node",
+                "award"
+              ],
+              "not": {
+                "required": [
+                  "lab"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

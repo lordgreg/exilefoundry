@@ -63,7 +63,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     }, 'Doryani’s Catalyst');
 
-    expect(html).toContain('Suggested unique — not measured');
+    expect(html).toContain('Suggested unique');
     expect(html).toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
@@ -99,7 +99,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     });
 
-    expect(html).toContain('Suggested unique — not measured');
+    expect(html).toContain('Suggested unique');
     expect(html).not.toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
@@ -187,5 +187,24 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(markup).toContain('Jewels socketed');
     expect(markup).toContain('Cobalt Jewel');
     expect(markup).toContain('grid-template-areas');
+  });
+
+  it('uses labelled generated art instead of a broken image for PoE 2 gear', () => {
+    const markup = renderToStaticMarkup(createElement(InventoryPanel, {
+      game: 'poe2',
+      gear: [{
+        slot: 'Body Armour',
+        base: 'Tattered Robe',
+        mods: ['+20 to maximum Energy Shield'],
+        rarity: 'NORMAL',
+        budget: 'authored',
+        ilvl: 1,
+      }],
+    }));
+
+    expect(markup).toContain('data-poe2-art-key="body-es"');
+    expect(markup).toContain('/assets/poe2/ai/body-es.webp');
+    expect(markup).toContain('AI generated');
+    expect(markup).not.toContain('__poe1-icons');
   });
 });

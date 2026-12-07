@@ -55,7 +55,7 @@ describe('official tree manifest', () => {
     expect(serializeOfficialTreeManifest(first)).toBe(serializeOfficialTreeManifest(second));
     expect(first.files.map((file) => file.path)).toEqual(['assets/frame-0.png', 'data.json']);
     expect(first.source.originUrl).toBe('https://github.com/example/synthetic-tree.git');
-    expect(first.permissions.publicDisplay).toBe('prohibited');
+    expect(first.permissions.publicDisplay).toBe('allowed');
   });
 
   it('round-trips through the pinned-source parser', () => {
@@ -82,12 +82,12 @@ describe('official tree manifest', () => {
     expect(() => parseOfficialTreeManifest(JSON.stringify(manifest), source)).toThrow(/totalFiles/);
   });
 
-  it('rejects a manifest that claims public rights or a different pin', () => {
+  it('rejects a manifest with altered rights or a different pin', () => {
     const source = syntheticSource();
     const document = JSON.parse(serializeOfficialTreeManifest(
       buildOfficialTreeManifest(source, manifestInput),
     )) as { permissions: Record<string, string> };
-    document.permissions.publicDisplay = 'allowed';
+    document.permissions.publicDisplay = 'prohibited';
     expect(() => parseOfficialTreeManifest(JSON.stringify(document), source)).toThrow(/publicDisplay/);
     expect(() => parseOfficialTreeManifest(
       serializeOfficialTreeManifest(buildOfficialTreeManifest(source, manifestInput)),

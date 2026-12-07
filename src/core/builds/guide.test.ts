@@ -8,7 +8,6 @@ import {
 
 const build = {
   mainSkill: 'Cyclone',
-  measurements: { 'maps-red': { metrics: { dps: 1_500_000 } } },
 };
 
 describe('guide prose rules', () => {
@@ -24,25 +23,21 @@ describe('guide prose rules', () => {
   });
 
   it('resolves declared paths and reports misses', () => {
-    expect(resolveProse('{{measurements.maps-red.metrics.dps|dps}}', build)).toEqual({
-      text: '1.50M',
+    expect(resolveProse('{{mainSkill}}', build)).toEqual({
+      text: 'Cyclone',
       errors: [],
     });
-    expect(resolveProse('{{measurements.nope.dps|dps}}', build).errors).toHaveLength(1);
-    expect(resolveProse('{{gates.maps-red.metrics.dps|dps}}', build)).toEqual({
-      text: '1.50M',
-      errors: [],
-    });
+    expect(resolveProse('{{missing.path}}', build).errors).toHaveLength(1);
   });
 
   it('allows only the closed digit token set', () => {
     expect(validateProseDigits('T16 and 6-link and 20/20 and Act 5 and +2')).toEqual([]);
     expect(validateProseDigits('it does 120000 damage')).toHaveLength(1);
-    expect(validateProseDigits('{{gates.maps-red.metrics.dps|dps}} is fine')).toEqual([]);
+    expect(validateProseDigits('{{mainSkill}} is fine')).toEqual([]);
   });
 
   it('checks declared facts resolve', () => {
-    expect(validateFacts(build, ['mainSkill', 'gates.maps-red.metrics.dps'])).toEqual([]);
-    expect(validateFacts(build, ['gates.nope'])).toHaveLength(1);
+    expect(validateFacts(build, ['mainSkill'])).toEqual([]);
+    expect(validateFacts(build, ['missing.path'])).toHaveLength(1);
   });
 });

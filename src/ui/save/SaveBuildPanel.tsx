@@ -4,19 +4,19 @@ import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import { SITE_NAME } from '../../core/site.ts';
-import { PRESET_VERSION } from '../../meta/index.ts';
+import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
-  filterUpdateKind,
-  isOwnedFilterFile,
-  staleFilterFiles,
+  filterUpdateKind as defaultFilterUpdateKind,
+  isOwnedFilterFile as defaultIsOwnedFilterFile,
+  staleFilterFiles as defaultStaleFilterFiles,
   type FilterFileInfo,
 } from '../../sync/fileSystem.ts';
 import { copyText, downloadFilter } from '../download.ts';
 import {
-  deleteBuild,
-  listBuilds,
-  saveBuild,
-  updateBuild,
+  deleteBuild as defaultDeleteBuild,
+  listBuilds as defaultListBuilds,
+  saveBuild as defaultSaveBuild,
+  updateBuild as defaultUpdateBuild,
   type SavedBuild,
 } from '../presets/storage.ts';
 import type { WizardState } from '../wizardState.ts';
@@ -48,6 +48,15 @@ export default function SaveBuildPanel({
   onWritten,
   onDownloaded,
   onDeleted,
+  presetVersion = PRESET_VERSION,
+  listBuilds = defaultListBuilds,
+  saveBuild = defaultSaveBuild,
+  updateBuild = defaultUpdateBuild,
+  deleteBuild = defaultDeleteBuild,
+  onDownload,
+  staleFilterFiles = defaultStaleFilterFiles,
+  isOwnedFilterFile = defaultIsOwnedFilterFile,
+  fileUpdateKind = defaultFilterUpdateKind,
   children,
 }: {
   state: WizardState;
@@ -71,6 +80,15 @@ export default function SaveBuildPanel({
   /** Called after the generated .filter is downloaded. */
   onDownloaded: () => void;
   onDeleted: (id: string) => void;
+  presetVersion?: string;
+  listBuilds?: () => SavedBuild[];
+  saveBuild?: (name: string, state: WizardState, rules?: Rule[]) => SavedBuild;
+  updateBuild?: (id: string, name: string, state: WizardState, rules?: Rule[]) => SavedBuild | null;
+  deleteBuild?: (id: string) => void;
+  onDownload?: () => void;
+  staleFilterFiles?: typeof defaultStaleFilterFiles;
+  isOwnedFilterFile?: typeof defaultIsOwnedFilterFile;
+  fileUpdateKind?: typeof defaultFilterUpdateKind;
   children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
@@ -103,7 +121,7 @@ export default function SaveBuildPanel({
     folder.files,
     fileName,
     appVersion,
-    PRESET_VERSION,
+    presetVersion,
   );
 
   const writeToFolder = async (): Promise<WriteResult> => {
@@ -206,7 +224,7 @@ export default function SaveBuildPanel({
                   </span>
                 )}
               </span>
-              <span className="text-[10px] text-zinc-600">
+              <span className="text-[10px] text-zinc-400">
                 {build.customRules?.length
                   ? `${build.customRules.length} custom rules`
                   : 'preset only'}
@@ -249,13 +267,13 @@ export default function SaveBuildPanel({
 
       <div className="mt-4 border-t border-ink-700 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
             Filters folder
           </h3>
-          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-600">
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-400">
             Detected: {platformLabel}
           </span>
-          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-500">
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-400">
             {!folder.supported
               ? 'download only'
               : !folder.handle
@@ -307,7 +325,7 @@ export default function SaveBuildPanel({
               <button
                 type="button"
                 onClick={() => void folder.forget()}
-                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500"
+                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-400"
               >
                 Forget
               </button>
@@ -420,7 +438,8 @@ export default function SaveBuildPanel({
           <button
             type="button"
             onClick={() => {
-              downloadFilter(fileName, text);
+              if (onDownload) onDownload();
+              else downloadFilter(fileName, text);
               onDownloaded();
             }}
             className="hidden rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 lg:inline-flex"
@@ -454,7 +473,7 @@ export default function SaveBuildPanel({
         {folder.files.length > 0 && (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-[11px] text-zinc-400">
-              <thead className="text-[10px] uppercase tracking-wide text-zinc-600">
+              <thead className="text-[10px] uppercase tracking-wide text-zinc-400">
                 <tr>
                   <th className="py-1 pr-3">File</th>
                   <th className="py-1 pr-3">Version</th>
@@ -463,10 +482,10 @@ export default function SaveBuildPanel({
               </thead>
               <tbody>
                 {folder.files.map((file) => {
-                  const updateKind = filterUpdateKind(
+                  const updateKind = fileUpdateKind(
                     file,
                     appVersion,
-                    PRESET_VERSION,
+                    presetVersion,
                   );
                   return (
                     <tr key={file.name} className="border-t border-ink-800">

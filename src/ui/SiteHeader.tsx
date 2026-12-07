@@ -1,7 +1,6 @@
-import { APP_VERSION } from '../version.ts';
 import type { GameId } from '../core/games/types.ts';
 import { REPO_URL, SITE_NAME } from '../core/site.ts';
-import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+import { APP_VERSION } from '../version.ts';
 import {
   filterToolHref,
   gameSelectionDestination,
@@ -36,30 +35,24 @@ function GitHubIcon() {
 
 /**
  * One header for every page. It carries the product name, the page nav and the
- * build version, so the filter builder and the build guide read as one site
+ * shared search, so the filter builder and the build guide read as one site
  * instead of two applications that happen to share a palette.
- *
- * The version badge is the changelog link: a release history is not a
- * destination people browse, it is the answer to "what changed in this
- * version".
  */
 export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage; game?: GameId }) {
   const showTools = active === 'filter' || active === 'demo' || active === 'tests';
-  const poe2Candidate = POE2_LOCAL_CANDIDATE;
   const selectGame = (nextGame: GameId) => {
     if (nextGame === game) return;
     window.location.assign(
-      gameSelectionDestination(nextGame, active, poe2Candidate),
+      gameSelectionDestination(nextGame, active),
     );
   };
-  const buildsHref = sharedNavHref('builds', game, poe2Candidate)!;
-  const filterHref = sharedNavHref('filter', game, poe2Candidate);
+  const buildsHref = sharedNavHref('builds', game);
   return (
     <header className="sticky top-0 z-40 border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a
-            href={buildsHref}
+            href="./"
             className="group flex items-center gap-3"
             aria-label={`${SITE_NAME} home`}
           >
@@ -109,86 +102,62 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           <a
             href={buildsHref}
             aria-current={
-              active === 'builds' ||
-              active === 'build' ||
-              active === 'poe2builds'
-                ? 'page'
-                : undefined
+              active === 'builds' || active === 'build' ? 'page' : undefined
             }
             className={
-              active === 'builds' ||
-              active === 'build' ||
-              active === 'poe2builds'
+              active === 'builds' || active === 'build'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }
           >
             Builds
           </a>
-          {filterHref ? (
-            <a
-              href={filterHref}
-              aria-current={
-                active === 'filter' || active === 'demo' || active === 'tests'
-                  ? 'page'
-                  : undefined
-              }
-              className={
-                active === 'filter' || active === 'demo' || active === 'tests'
-                  ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                  : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
-              }
-            >
-              Filter
-            </a>
-          ) : (
-            <span
-              aria-disabled="true"
-              title="PoE 2 filter support is not available in production."
-              className="cursor-not-allowed rounded-md px-2.5 py-1.5 text-zinc-600"
-            >
-              Filter unavailable
-            </span>
-          )}
+          <a
+            href={sharedNavHref('filter', game)}
+            aria-current={
+              active === 'filter' || active === 'demo' || active === 'tests'
+                ? 'page'
+                : undefined
+            }
+            className={
+              active === 'filter' || active === 'demo' || active === 'tests'
+                ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+            }
+          >
+            Filter
+          </a>
           <a
             href="/docs/"
-            className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+            className="rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             Docs
           </a>
           <span className="flex-1" aria-hidden="true" />
-          {game === 'poe1' ? (
-            <SiteSearch />
-          ) : (
-            <span
-              aria-disabled="true"
-              title="Search currently covers Path of Exile 1 only."
-              className="cursor-not-allowed rounded-md px-2.5 py-1.5 text-zinc-600"
-            >
-              Search unavailable
-            </span>
-          )}
+          <SiteSearch game={game} />
           <a
             href={REPO_URL}
             target="_blank"
             rel="noreferrer noopener"
             aria-label={`${SITE_NAME} on GitHub`}
             title={`${SITE_NAME} on GitHub`}
-            className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+            className="rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             <GitHubIcon />
           </a>
           <a
             href="./changelog.html"
-            title="Changelog"
             aria-current={active === 'changelog' ? 'page' : undefined}
+            aria-label="Changelog"
             className={
               active === 'changelog'
-                ? 'rounded border border-gold-400/40 bg-gold-400/10 px-2 py-0.5 text-[10px] text-gold-200'
-                : 'rounded border border-ink-700 px-2 py-0.5 text-[10px] text-zinc-600 transition-colors hover:border-ink-500 hover:text-zinc-300'
+                ? 'flex items-center rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'flex items-center rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }
           >
-            v{APP_VERSION}
+            <kbd className="rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-400">
+              v{APP_VERSION}
+            </kbd>
           </a>
         </nav>
       </div>
@@ -199,11 +168,11 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             aria-label="Filter tools"
             className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 gap-y-1 px-5 py-1.5 text-[11px] sm:px-8"
           >
-            <span className="mr-2 text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+            <span className="mr-2 text-[9px] uppercase tracking-[0.18em] text-zinc-400">
               Filter tools
             </span>
             {FILTER_TOOLS.map((tool) => {
-              const href = filterToolHref(tool.id, game, poe2Candidate);
+              const href = filterToolHref(tool.id, game);
               if (!href) return null;
               const current = tool.id === active;
               return (
@@ -213,8 +182,8 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
                   aria-current={current ? 'page' : undefined}
                   className={
                     current
-                      ? 'rounded px-2 py-0.5 font-medium text-gold-200'
-                      : 'rounded px-2 py-0.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                      ? 'inline-flex min-h-6 items-center rounded px-2 font-medium text-gold-200'
+                      : 'inline-flex min-h-6 items-center rounded px-2 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
                   }
                 >
                   {tool.label}

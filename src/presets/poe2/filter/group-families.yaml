@@ -1,0 +1,135 @@
+# Authored gear-focus archetypes. Every ascendancy below maps to one of these
+# families; the filter compiler validates the item classes against the PoE 2
+# registry.
+schemaVersion: 1
+game: poe2
+families:
+  - id: mace-shield
+    name: Mace & Shield
+    summary: Prioritizes one- and two-handed maces with shields.
+    attributes: [str]
+    jewelTag: strjewel
+    armourTags: [str_armour]
+    shieldTags: [str_armour]
+    weapon:
+      itemClasses: [One Hand Maces, Two Hand Maces]
+    offhand:
+      itemClasses: [Shields]
+  - id: bow-quiver
+    name: Bow & Quiver
+    summary: Prioritizes bows with quivers.
+    attributes: [dex]
+    jewelTag: dexjewel
+    armourTags: [dex_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Bows]
+    offhand:
+      itemClasses: [Quivers]
+  - id: spear-shield
+    name: Spear & Shield
+    summary: Prioritizes spears with bucklers or shields.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: [dex_armour, dex_int_armour]
+    weapon:
+      itemClasses: [Spears]
+    offhand:
+      itemClasses: [Bucklers, Shields]
+  - id: wand-focus
+    name: Wand & Focus
+    summary: Prioritizes wands with foci.
+    attributes: [int]
+    jewelTag: intjewel
+    armourTags: [int_armour]
+    shieldTags: [int_armour]
+    weapon:
+      itemClasses: [Wands]
+    offhand:
+      itemClasses: [Foci]
+  - id: staff
+    name: Staff
+    summary: Prioritizes staves.
+    attributes: [int]
+    jewelTag: intjewel
+    armourTags: [int_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Staves]
+    offhand: null
+  - id: crossbow
+    name: Crossbow
+    summary: Prioritizes crossbows.
+    attributes: [str, dex]
+    jewelTag: strjewel
+    armourTags: [str_dex_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Crossbows]
+    offhand: null
+  - id: quarterstaff
+    name: Quarterstaff
+    summary: Prioritizes quarterstaves.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Quarterstaves]
+    offhand: null
+  - id: caster
+    name: Caster
+    summary: Intelligence weapons with foci or shields, mirroring the PoE 1 caster preset.
+    attributes: [int]
+    jewelTag: intjewel
+    armourTags: [int_armour, str_int_armour]
+    shieldTags: [int_armour, str_int_armour]
+    weapon:
+      itemClasses: [Wands, Staves, Sceptres]
+    offhand:
+      itemClasses: [Foci, Shields]
+  - id: minion
+    name: Minion
+    summary: Intelligence weapons for minion builds, mirroring the PoE 1 minion preset.
+    attributes: [int]
+    jewelTag: intjewel
+    armourTags: [int_armour, str_int_armour]
+    shieldTags: [int_armour, str_int_armour]
+    weapon:
+      itemClasses: [Wands, Sceptres]
+    offhand:
+      itemClasses: [Foci, Shields]
+  - id: bow
+    name: Bow
+    summary: Bows and crossbows with quivers, mirroring the PoE 1 bow preset.
+    attributes: [dex]
+    jewelTag: dexjewel
+    armourTags: [dex_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Bows, Crossbows]
+    offhand:
+      itemClasses: [Quivers]
+  - id: melee
+    name: Melee
+    summary: Strength weapons with shields, mirroring the PoE 1 melee preset.
+    attributes: [str]
+    jewelTag: strjewel
+    armourTags: [str_armour]
+    shieldTags: [str_armour]
+    weapon:
+      itemClasses: [One Hand Maces, Two Hand Maces, One Hand Axes, Two Hand Axes, One Hand Swords, Two Hand Swords, Flails]
+    offhand:
+      itemClasses: [Shields]
+  - id: hybrid
+    name: Hybrid
+    summary: Dexterity/intelligence weapons with bucklers, shields or foci, mirroring the PoE 1 hybrid preset.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: [dex_armour, dex_int_armour]
+    weapon:
+      itemClasses: [Spears, Quarterstaves, Claws, Daggers]
+    offhand:
+      itemClasses: [Bucklers, Shields, Foci]

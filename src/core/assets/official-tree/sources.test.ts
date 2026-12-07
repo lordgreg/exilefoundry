@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
-  OFFICIAL_ASSETS_ENV,
+  OFFICIAL_ASSETS_CACHE_DIR,
   OFFICIAL_ASSETS_URL_PREFIX,
   officialAssetsCacheRoot,
-  officialAssetsDevEnabled,
   parseOfficialAssetRequestPath,
 } from './cache.ts';
 import {
@@ -77,19 +76,9 @@ describe('pinned official tree sources', () => {
 });
 
 describe('official assets cache and dev URL', () => {
-  it('uses the mandated external cache root', () => {
-    expect(officialAssetsCacheRoot({ XDG_CACHE_HOME: '/var/cache/dev' }))
-      .toBe(join('/var/cache/dev', 'opencode', 'exilefoundry', 'official-assets'));
-    expect(officialAssetsCacheRoot({ HOME: '/home/tester' }))
-      .toBe(join('/home/tester', '.cache', 'opencode', 'exilefoundry', 'official-assets'));
-    expect(() => officialAssetsCacheRoot({})).toThrow(/XDG_CACHE_HOME/);
-  });
-
-  it('requires the exact opt-in switch', () => {
-    expect(officialAssetsDevEnabled({ [OFFICIAL_ASSETS_ENV]: '1' })).toBe(true);
-    for (const value of [undefined, '', '0', 'true', 'yes']) {
-      expect(officialAssetsDevEnabled({ [OFFICIAL_ASSETS_ENV]: value })).toBe(false);
-    }
+  it('uses the repository cache directory', () => {
+    expect(officialAssetsCacheRoot()).toBe(resolve(OFFICIAL_ASSETS_CACHE_DIR));
+    expect(OFFICIAL_ASSETS_CACHE_DIR).toBe(join('.cache', 'official-assets'));
   });
 
   it('parses only manifest-style safe paths under known sources', () => {

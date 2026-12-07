@@ -1,0 +1,2802 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "forbidden-rites",
+  "id": "minion-army-lich",
+  "name": "Minion Army Lich",
+  "className": "Witch",
+  "ascendancy": "Lich",
+  "ascendancyId": "lich",
+  "family": "minion",
+  "mainSkill": "Bind Spectre",
+  "summary": "A Witch that never takes the hit herself: Energy Shield is the only life pool that matters, and three Lich notables turn it into the defence. Soulless Form keeps the mana engine running, Eternal Life freezes life while any Energy Shield remains, and Necromantic Conduit hands Unholy Might to every ally in your Presence.",
+  "pros": [
+    {
+      "text": "No unique is required to finish the campaign",
+      "weight": 3
+    },
+    {
+      "text": "Energy Shield plus Eternal Life covers poison and bleeding",
+      "weight": 3
+    },
+    {
+      "text": "Soulless Form solves the Necromantic Conduit mana drain",
+      "weight": 2
+    },
+    {
+      "text": "Spectres carry single target without a second damage skill",
+      "weight": 2
+    },
+    {
+      "text": "Sceptre and focus leave both hands free of attack requirements",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Minion pathing decides clear speed, not your aim",
+      "weight": 3
+    },
+    {
+      "text": "Necromantic Conduit drains 5% maximum Mana per second",
+      "weight": 3
+    },
+    {
+      "text": "Vaal Guard spectres can hurt frame rate",
+      "weight": 2
+    },
+    {
+      "text": "The Presence radius forces you to stand near the army",
+      "weight": 2
+    },
+    {
+      "text": "Level 1 damage is slow until Raging Spirits arrives",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 9,
+    "singleTarget": 7,
+    "clear": 9,
+    "cost": 6,
+    "leveling": 7
+  },
+  "tree": {
+    "targets": [
+      "increased minion damage",
+      "increased minion maximum life",
+      "increased maximum energy shield",
+      "increased presence area of effect",
+      "increased reservation efficiency of minion skills",
+      "increased spirit"
+    ],
+    "checkpoints": {
+      "campaign-sniper": [
+        44871,
+        30346,
+        34006
+      ],
+      "campaign-spirits": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636
+      ],
+      "campaign-curse": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972
+      ],
+      "campaign-spectre": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240
+      ],
+      "maps-entry": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        95,
+        8737,
+        41511,
+        35560,
+        29432,
+        4061,
+        27491,
+        14666,
+        9642
+      ],
+      "maps-es": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        95,
+        8737,
+        41511,
+        35560,
+        29432,
+        4061,
+        27491,
+        14666,
+        9642,
+        11672,
+        48030,
+        62436,
+        3215,
+        23382,
+        59093,
+        4140,
+        33722,
+        47931,
+        32474,
+        29611,
+        30554,
+        18245,
+        21164,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777
+      ],
+      "maps-atlas": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        95,
+        8737,
+        41511,
+        35560,
+        29432,
+        4061,
+        27491,
+        14666,
+        9642,
+        11672,
+        48030,
+        62436,
+        3215,
+        23382,
+        59093,
+        4140,
+        33722,
+        47931,
+        32474,
+        29611,
+        30554,
+        18245,
+        21164,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        59541,
+        48290,
+        49088,
+        39131,
+        11741,
+        26196,
+        39710,
+        51821,
+        20115,
+        63243,
+        48160,
+        37778,
+        47168,
+        54521,
+        45885,
+        59362,
+        50720,
+        30523
+      ],
+      "endgame-es": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        95,
+        8737,
+        41511,
+        35560,
+        29432,
+        4061,
+        27491,
+        14666,
+        9642,
+        11672,
+        48030,
+        62436,
+        3215,
+        23382,
+        59093,
+        4140,
+        33722,
+        47931,
+        32474,
+        29611,
+        30554,
+        18245,
+        21164,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        59541,
+        48290,
+        49088,
+        39131,
+        11741,
+        26196,
+        39710,
+        51821,
+        20115,
+        63243,
+        48160,
+        37778,
+        47168,
+        54521,
+        45885,
+        59362,
+        50720,
+        30523,
+        6006,
+        38105,
+        44299,
+        62677,
+        46554,
+        50816,
+        37974,
+        62230
+      ],
+      "endgame-minmax": [
+        44871,
+        30346,
+        34006,
+        15408,
+        2254,
+        13769,
+        59636,
+        60685,
+        1826,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        30979,
+        44733,
+        10742,
+        8357,
+        38972,
+        34552,
+        14945,
+        61026,
+        1433,
+        15782,
+        53675,
+        59498,
+        54814,
+        40783,
+        15358,
+        10320,
+        14548,
+        3443,
+        55180,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        95,
+        8737,
+        41511,
+        35560,
+        29432,
+        4061,
+        27491,
+        14666,
+        9642,
+        11672,
+        48030,
+        62436,
+        3215,
+        23382,
+        59093,
+        4140,
+        33722,
+        47931,
+        32474,
+        29611,
+        30554,
+        18245,
+        21164,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        59541,
+        48290,
+        49088,
+        39131,
+        11741,
+        26196,
+        39710,
+        51821,
+        20115,
+        63243,
+        48160,
+        37778,
+        47168,
+        54521,
+        45885,
+        59362,
+        50720,
+        30523,
+        6006,
+        38105,
+        44299,
+        62677,
+        46554,
+        50816,
+        37974,
+        62230,
+        48611,
+        4271,
+        62887,
+        4725,
+        49593,
+        34493,
+        17229,
+        34840,
+        29148,
+        11679,
+        15885,
+        56956,
+        54632,
+        36507,
+        11376,
+        31644,
+        14739,
+        49235,
+        42077
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-spectre": [
+        33570
+      ],
+      "maps-entry": [
+        33570,
+        26085
+      ],
+      "maps-es": [
+        33570,
+        26085,
+        28431
+      ],
+      "maps-atlas": [
+        33570,
+        26085,
+        28431
+      ],
+      "endgame-es": [
+        33570,
+        26085,
+        28431,
+        23352
+      ],
+      "endgame-minmax": [
+        33570,
+        26085,
+        28431,
+        23352
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-sniper",
+          "level": 1,
+          "label": "Skeletal Sniper and Volcano",
+          "summary": "The first two gems are Skeletal Sniper and Volcano, because the Sniper's Command gas arrow detonates on anything Volcano has ignited. Contagion is a short-lived Act 1 filler and Frost Bomb is the exposure button; neither survives the first Spirit gem.",
+          "main": "Skeletal Sniper",
+          "gems": [
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I"
+              ]
+            },
+            {
+              "slot": "Ignite",
+              "gems": [
+                "Volcano",
+                "Ignite I"
+              ]
+            },
+            {
+              "slot": "Bone constructs",
+              "gems": [
+                "Unearth"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Filler",
+              "gems": [
+                "Contagion"
+              ]
+            }
+          ],
+          "watch": "Do not spend Spirit on extra Skeletal Warriors from the starting sceptre. Every point of Spirit goes to the Sniper count until Raging Spirits exists.",
+          "reason": "Authored from the cited 0.5.5 leveling notes; the repository has no pinned PoB2 checkpoint for level 1.",
+          "goals": [
+            "Buy a Rattling Sceptre from the Act 1 vendor as soon as one sells.",
+            "Keep the Sniper Command on a comfortable key; it is the whole boss damage.",
+            "Take Energy Shield on the tree first, not minion damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "increased Spirit",
+                "increased Minion Damage"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "increased Energy Shield",
+                "maximum Energy Shield"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-spirits",
+          "level": 7,
+          "label": "Raging Spirits from Volcano",
+          "summary": "The King in the Mists Spirit gem goes into Raging Spirits, found under the Sorceress tab. Volcano now spawns two Spirits per cast and the Sniper Command still detonates the ignite, so the same two buttons scale both the army and the burst.",
+          "main": "Skeletal Sniper",
+          "gems": [
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Ignite",
+              "gems": [
+                "Volcano",
+                "Ignite I"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            }
+          ],
+          "watch": "Right-click the Raging Spirits icon in the Skills panel so the buff is active; without it Volcano spawns nothing.",
+          "reason": "Authored from the cited 0.5.5 references; the Spirit gem handoff and the buff toggle are stated by the Maxroll guide.",
+          "goals": [
+            "Hold ten Raging Spirits on every boss attempt.",
+            "Take Open Mind before the mana drain of Necromantic Conduit exists.",
+            "Keep a spare Last Gasp for the Sniper when Fire Attunement moves."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "increased Energy Shield",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "increased Spirit",
+                "+1 to Level of all Minion Skills"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Raging Spirits"
+          }
+        },
+        {
+          "id": "campaign-curse",
+          "level": 17,
+          "label": "Elemental Weakness and Pain Offering",
+          "summary": "Elemental Weakness supported by Spell Cascade replaces Volcano as the Spirit generator and doubles as the resistance shred for the whole army. Pain Offering arrives in the same act and is the first real minion multiplier; the Cleric keeps the army alive.",
+          "main": "Skeletal Sniper",
+          "gems": [
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield I"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            }
+          ],
+          "watch": "Elemental Weakness has a cast delay; cast it at the pack, not on the mob already in melee, or the Spirits spawn behind you.",
+          "reason": "Authored from the cited 0.5.5 references. The Spell Cascade Spirit interaction is a 0.5.5 statement and is UNKNOWN at the pinned 0.5.0 patch; if it does not spawn two Spirits, keep Volcano on the bar as the fallback generator.",
+          "goals": [
+            "Take the Act 2 Spirit reward and put it into the army, not a Warrior.",
+            "Cut a second Skeletal Cleric if the front line keeps dying.",
+            "Do not chase Skeletal Arsonists yet; the Sniper Command is stronger without Enfolding Dawn."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "increased Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "life",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 7,
+            "skill": "Elemental Weakness"
+          }
+        },
+        {
+          "id": "campaign-spectre",
+          "level": 33,
+          "label": "Vaal Guard spectres and the first award",
+          "summary": "At Utzaal the damage moves to spectres: bind the Vaal Guard that throws bombs with Bind Spectre, keep the Sniper as a second Command, and add Wolf Pack in front. The first two ascendancy points buy Soulless Form, which is what makes a mana-hungry curse rotation and the later Conduit drain survivable.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Minion Mastery",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Prolonged Duration I",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Meat Shield II"
+              ]
+            }
+          ],
+          "watch": "Three different monsters are named Vaal Guard: one melee at 50 Spirit, one ranged at 60, and the bomber at 50. Bind only the bomber. Which of the three the pinned 0.5.0 tree exposes is UNKNOWN; if you cannot confirm it in game, stay on Skeletal Sniper and revisit the swap in maps.",
+          "reason": "Authored from the cited 0.5.5 references; both bind Vaal Guards, but the exact spectre variant and Spirit cost are unverified at the pinned patch.",
+          "goals": [
+            "Bind the bomber Vaal Guard and confirm the Command animation.",
+            "Take Soulless Form at the first trial before spending more tree points.",
+            "Add Wolf Pack only once four spectres are up; they need a front line."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "increased Energy Shield",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "increased Energy Shield",
+                "increased Spirit",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 17,
+            "skill": "Bind Spectre"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Necromantic Conduit and a real Spirit pool",
+          "summary": "The second trial buys Necromantic Conduit: you and every ally in your Presence gain Unholy Might while you are not on low Mana, at the cost of 5% maximum Mana per second. Open Mind and Soulless Form pay that bill. Gear now switches to one purpose, maximum Energy Shield on every slot plus minion levels on sceptre, helmet and amulet.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Minion Mastery",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Muster",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield II",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty"
+              ]
+            }
+          ],
+          "watch": "Unholy Might only applies inside your Presence, and the base radius is about 4 metres. Standing at range to be safe removes the Conduit bonus from the spectres.",
+          "reason": "Authored from the cited 0.5.5 references; the Presence radius and the mana drain are stated by the Maxroll guide.",
+          "goals": [
+            "Take Necromantic Conduit at the second trial.",
+            "Cap fire, cold and lightning resistance before buying minion levels.",
+            "Keep a mana flask for the drain; Lavianga's Spirits is the usual fix."
+          ],
+          "lookFor": [
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "increased Spirit",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "increased Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "increased Energy Shield",
+                "increased Spirit",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 33,
+            "slot": "amulet"
+          }
+        },
+        {
+          "id": "maps-es",
+          "level": 68,
+          "label": "Eternal Life and the focus",
+          "summary": "Eternal Life is the third award and the reason the build stops caring about life on gear: while any Energy Shield remains your life cannot change, so poison and bleeding cannot finish you. Melding, Fleshcrafting and a high Energy Shield focus push the pool; the spectres gain extra Energy Shield from your minion life.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Minion Mastery",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Last Gasp",
+                "Minion Splash I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Muster",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield II",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            }
+          ],
+          "watch": "Eternal Life makes life immovable while Energy Shield is up, so Energy Shield recovery is your only healing. Do not trade the focus for a shield.",
+          "reason": "Authored from the cited 0.5.5 references. The exact interaction of Eternal Life with poison and bleeding is a 0.5.5 claim and is UNKNOWN at the pinned 0.5.0 patch; the fallback is a life flask and chaos resistance on gear.",
+          "goals": [
+            "Allocate Melding and Fleshcrafting on the tree.",
+            "Reach roughly 3,000 Energy Shield before adding minion damage.",
+            "Keep one rare focus with pure Energy Shield for boss invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "focus",
+              "mods": [
+                "increased Energy Shield",
+                "maximum Energy Shield",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "increased Energy Shield",
+                "increased Spirit",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "energy shield",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "slot": "body"
+          }
+        },
+        {
+          "id": "maps-atlas",
+          "level": 80,
+          "label": "Vaal Guard army and Cleric uptime",
+          "summary": "This is the full Vaal Guard setup: four or more bombers, two Clerics, Wolf Pack in front and Pain Offering on every rare. Necrotised Flesh and Dead can Dance keep the army alive, Splintering Force turns their physical hits into armour breaks, and Self Sacrificing pays for the reservation.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Minion Mastery",
+                "Elemental Armament II",
+                "Minion Splash I"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Last Gasp",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Muster",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield II",
+                "Minion Mastery",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure"
+              ]
+            }
+          ],
+          "watch": "Vaal Guard bombers are loud and can tank frame rate. If the game stutters, drop to two bombers and keep Skeletal Snipers; the damage loss is smaller than the deaths from unreadable ground.",
+          "reason": "Authored from the cited 0.5.5 references; the performance warning is stated by the Maxroll guide.",
+          "goals": [
+            "Run at least four bomber spectres before adding a third Cleric.",
+            "Take Self Sacrificing only when reservation is actually tight.",
+            "Add chaos resistance until it is at least 30% before deeper maps."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "increased Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "minions deal increased Damage",
+                "resistance",
+                "energy shield"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 68,
+            "slot": "belt"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-es",
+          "level": 90,
+          "label": "Enfolding Dawn and the fourth award",
+          "summary": "Enfolding Dawn is the last defensive piece: Spirit for another spectre plus an armour and energy shield body, at the cost of no inherent bonus from Intelligence. The fourth award is Rupture the Soul, which makes cursed enemies killed by the army explode, so Elemental Weakness becomes clear speed instead of only a resist shred.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Minion Mastery",
+                "Elemental Armament II",
+                "Minion Splash I",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Muster",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield II",
+                "Minion Mastery",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            }
+          ],
+          "watch": "Rupture the Soul only triggers on cursed enemies killed by you or by allies in your Presence. If you fight outside the Presence the explosions stop. Enfolding Dawn's exact 0.5.0 modifier wording and values are UNKNOWN; the slot only records the effect, so re-read the item in game before pricing it.",
+          "reason": "Authored from the cited 0.5.5 references. The Maxroll guide lists only three awards; Rupture the Soul is the authored fourth pick for clear speed and its damage at the pinned patch is UNKNOWN.",
+          "goals": [
+            "Runeforge Enfolding Dawn before buying anything else.",
+            "Take Rupture the Soul at the fourth trial.",
+            "Keep one rare Energy Shield body for fights where Spirit does not matter."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "Enfolding Dawn",
+                "high maximum Energy Shield",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "increased Energy Shield",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 80,
+            "slot": "body"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Plague Harvester swap and level 25 spectres",
+          "summary": "Around level 92 the bomber Vaal Guards become Plague Harvesters, which clear without the burning ground and the frame drops. Supports move to Feeding Frenzy II, Muster, Minion Splash II, Heft and Minion Mastery, and every remaining point goes into Energy Shield or minion life. This is the authored min-max target, not a measured level-100 character.",
+          "main": "Bind Spectre",
+          "gems": [
+            {
+              "slot": "Harvesters",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Muster",
+                "Minion Splash II",
+                "Heft",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Spell Cascade",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Danse Macabre",
+                "Sacrificial Offering",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Meat Shield II",
+                "Minion Mastery",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Front line",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            }
+          ],
+          "watch": "Plague Harvester is a spectre choice, not a gem: rebind the same Bind Spectre gem and confirm the corpse you bind. If the pinned patch does not expose it, four bomber Vaal Guards remain the fallback.",
+          "reason": "Authored from the cited 0.5.5 references; the Harvester swap and its supports follow MinionCasualMaster's setup, but the exact Harvester stats at the pinned patch are UNKNOWN.",
+          "goals": [
+            "Reach 6,000 or more Energy Shield before chasing the last minion node.",
+            "Quality every spectre support and the Cleric gem.",
+            "Keep a second focus with minion levels for boss invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+4 to Level of all Minion Skills",
+                "increased Spirit",
+                "allies in your Presence deal increased Damage",
+                "quality"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "increased Energy Shield",
+                "maximum Energy Shield",
+                "+1 to Level of all Minion Skills",
+                "quality"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "minion damage",
+                "minion life",
+                "increased Energy Shield"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 90,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "soulless-form",
+      "award": 1
+    },
+    {
+      "node": "necromantic-conduit",
+      "award": 2
+    },
+    {
+      "node": "eternal-life",
+      "award": 3
+    },
+    {
+      "node": "rupture-the-soul",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Minion Army Lich is the Energy Shield Witch: Soulless Form keeps the mana engine alive, Eternal Life freezes your life total while Energy Shield holds, and Necromantic Conduit gives every ally in your Presence Unholy Might. The army levels on Skeletal Snipers, Raging Spirits and Skeletal Clerics, then moves to Vaal Guard spectres from Utzaal and to Plague Harvesters near level 92. The build needs no unique to finish the campaign, uses a sceptre and a focus instead of a shield, and is authored from Helm Breaker's Maxroll guide at and MinionCasualMaster's poebuilds.cc entry at Both references are 0.5.5 Forbidden Rites; the repository pin is game 0.5.0 and PoB2 v0.23.1, so nothing here is measured and no 0.5.5 damage, Energy Shield or Spirit number is treated as 0.5.0 proof.",
+      "facts": [
+        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Both references were read on 2026-12-07 and both are 0.5.5 Forbidden Rites.",
+        "Sceptre plus focus; no shield and no block scaling.",
+        "No required campaign unique."
+      ]
+    },
+    "leveling": {
+      "text": "Acts 1 to 3 are a two-button army: Volcano ignites, the Skeletal Sniper Command detonates the ignite, and Unearth tops up bone constructs from corpses. After the King in the Mists put the Spirit gem into Raging Spirits and right-click the buff so Volcano spawns two Spirits per cast; keep ten up on bosses. Elemental Weakness with Spell Cascade replaces Volcano as the generator in Act 2, and Pain Offering plus one or two Skeletal Clerics arrive with it. The first trial buys Soulless Form. At Utzaal, bind the bomber Vaal Guard with Bind Spectre and add Wolf Pack in front; the exact bomber variant is UNKNOWN at the pin, so keep the Sniper setup if you cannot confirm it. Skeletal Arsonists are a Maxroll option only with Enfolding Dawn; without it the Sniper Command is better.",
+      "facts": [
+        "Ten Raging Spirits on every boss attempt.",
+        "No Spirit on extra Skeletal Warriors from the sceptre.",
+        "Soulless Form at the first trial; it pays for the Elemental Weakness rotation."
+      ]
+    },
+    "maps": {
+      "text": "Mapping is the Energy Shield conversion. The second trial buys Necromantic Conduit, which drains 5% maximum Mana per second, so Open Mind and a mana flask become mandatory and Soulless Form covers the recovery. The third trial buys Eternal Life and the character stops caring about life rolls: every rare slot becomes Energy Shield, Spirit or minion levels, and the focus is the largest single pool. Elemental Weakness stays on the bar for the Conduit Presence and the resistance shred, with Frost Bomb for exposure. The fourth trial buys Rupture the Soul so cursed kills explode. Gear order is body, focus, sceptre, then jewellery; do not buy damage before the pool holds.",
+      "facts": [
+        "Necromantic Conduit drains 5% maximum Mana per second.",
+        "Energy Shield recovery is the only healing once Eternal Life is up.",
+        "Stay inside the Presence or the army loses Unholy Might."
+      ]
+    },
+    "bossing": {
+      "text": "Open with Elemental Weakness on the boss so the curses and Rupture the Soul are live, drop Frost Bomb for exposure, then place Pain Offering and command the spectres. Keep the Sniper Command for the ignite window and refresh Raging Spirits between phases. Stand close enough that the boss and your army share the Presence; Unholy Might from Necromantic Conduit is most of the single-target damage and it turns off outside the radius. On pinnacle fights, swap to the pure Energy Shield focus and drop Wolf Pack if the arena punishes melee minions. Any interaction that does not behave as written is UNKNOWN at the pinned patch, not a 0.5.5 guarantee. Sources: https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide , https://poebuilds.cc/poe2/build/u8dKAuFzwr8. .",
+      "facts": [
+        "Curse first, exposure second, Offering third, Command last.",
+        "Presence radius is the damage radius.",
+        "Wolf Pack is optional on pinnacle bosses."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Initial guide authored from Helm Breaker (Maxroll) and MinionCasualMaster (poebuilds.cc) 0.5.5 Lich minion references.",
+        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07",
+  "gear": {
+    "campaign-sniper": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rattling Sceptre",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "10% increased Spirit"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tasalian Focus",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "+12 to maximum Energy Shield",
+          "12% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "+18 to maximum Energy Shield",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "+24 to maximum Energy Shield",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance",
+          "+12 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-spirits": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rattling Sceptre",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "14% increased Spirit"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tasalian Focus",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Energy Shield",
+          "16% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+26 to maximum Energy Shield",
+          "+28 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+34 to maximum Energy Shield",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Energy Shield Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+22 to maximum Energy Shield",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+22 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Fine Belt",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+18% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+18 to maximum Mana",
+          "+15 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance",
+          "+16 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+16 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-curse": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "22% increased Spirit",
+          "Allies in your Presence deal 18% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Energy Shield",
+          "28% increased Energy Shield",
+          "+18% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+55 to maximum Energy Shield",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Energy Shield",
+          "26% increased Energy Shield",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "+40 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+45 to maximum Energy Shield",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+25 to Spirit",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+28% to Fire Resistance",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+12 to Spirit"
+        ]
+      }
+    ],
+    "campaign-spectre": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "26% increased Spirit",
+          "Allies in your Presence deal 22% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Energy Shield",
+          "34% increased Energy Shield",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+80 to maximum Energy Shield",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Energy Shield",
+          "32% increased Energy Shield",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Energy Shield",
+          "+55 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+65 to maximum Energy Shield",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "Has 2 Charm Slots",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+32 to Spirit",
+          "+25 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+32% to Fire Resistance",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+32% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+16 to Spirit"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "32% increased Spirit",
+          "Allies in your Presence deal 28% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Energy Shield",
+          "44% increased Energy Shield",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+120 to maximum Energy Shield",
+          "+36% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+170 to maximum Energy Shield",
+          "40% increased Energy Shield",
+          "+36% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+95 to maximum Energy Shield",
+          "+60 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 2 Charm Slots",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "+30 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+36% to Fire Resistance",
+          "+50 to maximum Life",
+          "+20 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+36% to Lightning Resistance",
+          "+50 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "36% increased Spirit",
+          "Allies in your Presence deal 32% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+160 to maximum Energy Shield",
+          "52% increased Energy Shield",
+          "+36% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+150 to maximum Energy Shield",
+          "+40% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+220 to maximum Energy Shield",
+          "46% increased Energy Shield",
+          "+40% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Energy Shield",
+          "+85 to maximum Life",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+120 to maximum Energy Shield",
+          "+75 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+45 to Spirit",
+          "+32 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+40% to Fire Resistance",
+          "+55 to maximum Life",
+          "+22 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+40% to Lightning Resistance",
+          "+55 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "40% increased Spirit",
+          "Allies in your Presence deal 36% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+200 to maximum Energy Shield",
+          "58% increased Energy Shield",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+180 to maximum Energy Shield",
+          "+42% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+260 to maximum Energy Shield",
+          "52% increased Energy Shield",
+          "+42% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+150 to maximum Energy Shield",
+          "+90 to maximum Life",
+          "+34% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+140 to maximum Energy Shield",
+          "+85 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 3 Charm Slots",
+          "+38% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+50 to Spirit",
+          "+36 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+42% to Fire Resistance",
+          "+60 to maximum Life",
+          "+24 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+42% to Lightning Resistance",
+          "+60 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "44% increased Spirit",
+          "Allies in your Presence deal 40% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+230 to maximum Energy Shield",
+          "64% increased Energy Shield",
+          "+42% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+200 to maximum Energy Shield",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Pinned text. The Intelligence penalty is real: do not rely on Intelligence on this character for requirements."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+170 to maximum Energy Shield",
+          "+95 to maximum Life",
+          "+36% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+160 to maximum Energy Shield",
+          "+90 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+105 to maximum Life",
+          "Has 3 Charm Slots",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+55 to Spirit",
+          "+38 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+44% to Fire Resistance",
+          "+65 to maximum Life",
+          "+26 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+44% to Lightning Resistance",
+          "+65 to maximum Life",
+          "+32% to Chaos Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+4 to Level of all Minion Skills",
+          "48% increased Spirit",
+          "Allies in your Presence deal 45% increased Damage",
+          "20% increased Quality"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Tasalian Focus",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+260 to maximum Energy Shield",
+          "70% increased Energy Shield",
+          "+1 to Level of all Minion Skills",
+          "20% increased Quality"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+220 to maximum Energy Shield",
+          "+48% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Pinned text. The Intelligence penalty is real: do not rely on Intelligence on this character for requirements."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+190 to maximum Energy Shield",
+          "+100 to maximum Life",
+          "+40% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+180 to maximum Energy Shield",
+          "+95 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "Has 3 Charm Slots",
+          "+42% to Cold Resistance",
+          "+1 to Level of all Minion Skills"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+60 to Spirit",
+          "+40 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+46% to Fire Resistance",
+          "+70 to maximum Life",
+          "+28 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+46% to Lightning Resistance",
+          "+70 to maximum Life",
+          "+35% to Chaos Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-sniper": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-spirits": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "campaign-curse": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "campaign-spectre": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ]
+  }
+}

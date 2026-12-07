@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import economy from '../../generated/economy.json';
+import economy from '../../generated/poe1/economy.json';
 import known from '../data/known-base-types.json';
 import { generateFilter } from './generate.ts';
 

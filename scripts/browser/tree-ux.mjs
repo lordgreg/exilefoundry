@@ -54,17 +54,12 @@ async function stopServer(server) {
   if (server.process.exitCode === null) server.process.kill('SIGKILL');
 }
 
-async function sample(page, game, viewport, outputDirectory, urls) {
+async function sample(page, viewport, outputDirectory, url) {
   await page.setViewportSize(viewport);
-  const url = game === 'poe1'
-    ? '/build.html#build=absolution-guardian&step=endgame-pinnacle'
-    : '/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft&step=endgame-level-90';
-  await page.goto(`${game === 'poe1' ? urls.poe1 : urls.poe2}${url}`, {
+  await page.goto(`${url}/build.html#build=absolution-guardian&step=endgame-pinnacle`, {
     waitUntil: 'load',
   });
-  const tree = game === 'poe1'
-    ? page.locator('svg[aria-label^="Passive tree at "]')
-    : page.locator('svg[aria-label*="allocated passive nodes"]');
+  const tree = page.locator('svg[aria-label^="Passive tree at "]');
   await tree.waitFor({ state: 'visible', timeout: 30_000 });
   await page.waitForFunction((selector) => {
     const element = document.querySelector(selector);
@@ -186,13 +181,6 @@ const prod = await startServer(
   ],
   { ...process.env, DEPLOY_ENV: 'production' },
 );
-const candidate = await startServer(
-  (port) => [
-    path.join(repository, 'node_modules/vite/bin/vite.js'),
-    '--config', path.join(directory, 'vite.config.mjs'), '--host', '127.0.0.1', '--port', String(port), '--strictPort',
-  ],
-  { ...process.env, VITE_POE2_BETA_CANDIDATE: '1' },
-);
 let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -211,14 +199,12 @@ try {
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
-    for (const game of ['poe1', 'poe2']) {
-      results.push(await sample(page, game, viewport, outputDirectory, { poe1: prod.url, poe2: candidate.url }));
-    }
+    results.push(await sample(page, viewport, outputDirectory, prod.url));
     assert.deepEqual(errors, [], `Browser errors at ${viewport.width}px`);
     await context.close();
   }
   console.log(JSON.stringify({ browser: browser.version(), results }, null, 2));
 } finally {
   await browser?.close();
-  await Promise.all([stopServer(prod), stopServer(candidate)]);
+  await stopServer(prod);
 }

@@ -1,0 +1,2761 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "forbidden-rites",
+  "id": "twister-spirit-walker-huntress",
+  "name": "Twister Spirit Walker",
+  "className": "Huntress",
+  "ascendancy": "Spirit Walker",
+  "ascendancyId": "spirit-walker",
+  "family": "hybrid",
+  "mainSkill": "Twister",
+  "summary": "A Huntress that keeps Twister as the main skill and builds a beast pack around it: Whirling Slash feeds the whirlwind, Barrage repeats the cast, The Taming supplies every elemental ground type, and Wild Protector, The Natural Order and The Catha's Balance turn the same spear into companion damage.",
+  "pros": [
+    {
+      "text": "Twister clears, the pack finishes stragglers",
+      "weight": 3
+    },
+    {
+      "text": "No required unique to finish the campaign",
+      "weight": 3
+    },
+    {
+      "text": "Companions keep dealing damage while you dodge",
+      "weight": 2
+    },
+    {
+      "text": "One spear pays for both halves of the build",
+      "weight": 2
+    },
+    {
+      "text": "Tamed beast choice adapts to the map",
+      "weight": 1
+    }
+  ],
+  "cons": [
+    {
+      "text": "Spirit is contested by banner, bear and beasts",
+      "weight": 3
+    },
+    {
+      "text": "Companions despawn when their weapon set is inactive",
+      "weight": 3
+    },
+    {
+      "text": "Finding a beast with the right aura is RNG",
+      "weight": 2
+    },
+    {
+      "text": "Boss damage leans on the Barrage window",
+      "weight": 2
+    },
+    {
+      "text": "Idolatry's resistance penalty punishes runes",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 9,
+    "cost": 6,
+    "leveling": 7
+  },
+  "tree": {
+    "targets": [
+      "increased projectile damage",
+      "increased projectile speed",
+      "increased attack speed",
+      "companions deal increased damage",
+      "increased elemental damage with attacks",
+      "increased evasion",
+      "increased critical hit chance"
+    ],
+    "checkpoints": {
+      "campaign-twister": [
+        56651,
+        35234,
+        35660
+      ],
+      "campaign-links": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781
+      ],
+      "campaign-barrage": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795
+      ],
+      "campaign-beast": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266
+      ],
+      "maps-entry": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266,
+        38814,
+        39298,
+        21274,
+        64665,
+        51847,
+        21871,
+        37872,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433
+      ],
+      "maps-atlas": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266,
+        38814,
+        39298,
+        21274,
+        64665,
+        51847,
+        21871,
+        37872,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        24922,
+        34201,
+        46882,
+        38463,
+        30657,
+        24786,
+        12893,
+        65167,
+        712
+      ],
+      "maps-effigy": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266,
+        38814,
+        39298,
+        21274,
+        64665,
+        51847,
+        21871,
+        37872,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        24922,
+        34201,
+        46882,
+        38463,
+        30657,
+        24786,
+        12893,
+        65167,
+        712,
+        16460,
+        24825,
+        29479,
+        34136,
+        13411,
+        5702,
+        24647,
+        56045,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        11672,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777
+      ],
+      "endgame-gigantic": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266,
+        38814,
+        39298,
+        21274,
+        64665,
+        51847,
+        21871,
+        37872,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        24922,
+        34201,
+        46882,
+        38463,
+        30657,
+        24786,
+        12893,
+        65167,
+        712,
+        16460,
+        24825,
+        29479,
+        34136,
+        13411,
+        5702,
+        24647,
+        56045,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        11672,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        30979,
+        44733,
+        1433,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365,
+        40760,
+        21779,
+        57204,
+        42794,
+        11825,
+        10648,
+        26400,
+        8904,
+        56935,
+        60230,
+        10192,
+        3823
+      ],
+      "endgame-minmax": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        6789,
+        22795,
+        42781,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        16489,
+        48568,
+        26786,
+        42250,
+        16484,
+        18923,
+        17118,
+        32185,
+        3665,
+        52568,
+        22368,
+        29930,
+        47088,
+        37266,
+        38814,
+        39298,
+        21274,
+        64665,
+        51847,
+        21871,
+        37872,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        24922,
+        34201,
+        46882,
+        38463,
+        30657,
+        24786,
+        12893,
+        65167,
+        712,
+        16460,
+        24825,
+        29479,
+        34136,
+        13411,
+        5702,
+        24647,
+        56045,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        11672,
+        39037,
+        57710,
+        4456,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        30979,
+        44733,
+        1433,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365,
+        40760,
+        21779,
+        57204,
+        42794,
+        11825,
+        10648,
+        26400,
+        8904,
+        56935,
+        60230,
+        10192,
+        3823,
+        48198,
+        15975,
+        62984,
+        17702,
+        28142,
+        44684,
+        5191,
+        46034,
+        41029,
+        13748,
+        9141,
+        5703,
+        38338,
+        5257
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-beast": [
+        62743
+      ],
+      "maps-entry": [
+        62743,
+        39887
+      ],
+      "maps-atlas": [
+        62743,
+        39887
+      ],
+      "maps-effigy": [
+        62743,
+        39887,
+        765
+      ],
+      "endgame-gigantic": [
+        62743,
+        39887,
+        765,
+        56489
+      ],
+      "endgame-minmax": [
+        62743,
+        39887,
+        765,
+        56489
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-twister",
+          "level": 1,
+          "label": "Whirling Slash into Twister",
+          "summary": "The Huntress opens with both halves of the loop already in hand. Whirling Slash kicks up a three-stage Whirlwind; cast Twister while you are still standing in it and the twister consumes the Whirlwind, splitting into extra twisters that deal 180% more damage per stage. Rolling out of the whirlwind first collapses it and the bonus is gone.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat I"
+              ]
+            },
+            {
+              "slot": "Whirlwind",
+              "gems": [
+                "Whirling Slash",
+                "Rage I"
+              ]
+            },
+            {
+              "slot": "Fallback",
+              "gems": [
+                "Spear Throw"
+              ]
+            }
+          ],
+          "watch": "Stand inside the whirlwind, then cast. Retreat I only pays out projectile damage if you have hit with a melee swing in the last two seconds, which Whirling Slash already supplies, so the order Whirling Slash then Twister is also the damage order.",
+          "reason": "No previous step. The opening follows the Twister leveling notes in both Maxroll Spirit Walker guides and is mapped to pinned gem names, not to a measured PoB 2 checkpoint.",
+          "goals": [
+            "Learn the swing-then-cast rhythm on the first beach mobs so it is automatic by the first boss.",
+            "Buy the fastest spear the Act 1 vendor offers; attack speed beats flat damage while the whirlwind stages are slow.",
+            "Ignore attributes on the tree until a gem actually refuses to equip."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "increased attack speed",
+                "added physical damage"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added damage to attacks",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "cold resistance"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-links",
+          "level": 6,
+          "label": "War Banner and the first supports",
+          "summary": "The King in the Mists hands over the first Uncut Spirit Gem, and War Banner is the best thing a Str/Dex spear build can do with it: it is a flat damage buff you drop before a pack or a boss. Tier-one supports land on Twister and Whirling Slash in the same window.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat I",
+                "Elemental Armament I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Whirlwind",
+              "gems": [
+                "Whirling Slash",
+                "Rage I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Fallback",
+              "gems": [
+                "Spear Throw"
+              ]
+            }
+          ],
+          "watch": "War Banner is a reservation, so it competes with every companion you add later. Bank the Act 1 Spirit reward and keep the banner until the first tame actually out-damages it, then drop the banner rather than the beast.",
+          "reason": "The Spirit gem reward and the tier-one support order come from the 0.5.5 leveling sections of the Minion Army Spirit Walker guide; no pinned PoB 2 checkpoint exists at this level.",
+          "goals": [
+            "Take the Act 1 Spirit reward from the King in the Mists.",
+            "Keep both resistance rings from the Act 1 quest rewards instead of selling them.",
+            "Add a second attack-speed cluster on the tree before any critical node."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "elemental resistance",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "attributes",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "War Banner"
+          }
+        },
+        {
+          "id": "campaign-barrage",
+          "level": 14,
+          "label": "Barrage and Sniper's Mark",
+          "summary": "Barrage is the reason Twister stops being a one-cast skill: it empowers your next repeatable projectile spear attack to repeat several times, and Twister is a repeatable projectile spear attack. Sniper's Mark then pays a frenzy charge on the crit that consumes it, which feeds the next Barrage.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat I",
+                "Elemental Armament I",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting I",
+                "Cooldown Recovery I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Whirlwind",
+              "gems": [
+                "Whirling Slash",
+                "Rage I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration I"
+              ]
+            }
+          ],
+          "watch": "Barrage, then Twister, never the other way around. One cast of Barrage is a five second window; if you spend it repositioning you have paid the cooldown for nothing. Set Twister as your left mouse skill so the repeats fire while you keep moving inside the whirlwind.",
+          "reason": "Barrage repeating Twister is stated in the 0.5.5 Twister plus Summoner Spirit Walker skill list and in the Gemling Twister reference; the pairing is authored, not measured.",
+          "goals": [
+            "Take Catapult and Precision Salvo for projectile speed, which is also Twister's damage stat.",
+            "Start carrying one charm at all times; stun is what kills a spear build that has to stand in melee.",
+            "Look for a Helmet with plus levels to minion skills before Act 3, it will be needed after the first ascendancy."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "plus to level of projectile skills",
+                "added physical damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "plus to level of minion skills",
+                "maximum life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 6,
+            "skill": "Barrage"
+          }
+        },
+        {
+          "id": "campaign-beast",
+          "level": 22,
+          "label": "Wild Protector and the first tame",
+          "summary": "The Act 2 trial buys Wild Protector: a bear spirit that mauls, maims and roars to intimidate, and that does not count against your companion limit. Tame Beast then converts one wild beast into a second body. The beast you want is a melee animal with a damage or haste aura, so it fights next to the bear instead of standing behind you.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat I",
+                "Elemental Armament I",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting I",
+                "Cooldown Recovery I"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Loyalty",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Tame",
+              "gems": [
+                "Tame Beast",
+                "Loyalty",
+                "Feeding Frenzy I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "Taming costs Spirit, so this step is a budget decision, not a free upgrade. If the banner plus the bear plus the beast overspend, cut War Banner first. Disable your companions before you walk into the Hunting Grounds or you will kill the beast you meant to tame.",
+          "reason": "The ascendancy award, the taming routine and the Spirit competition are stated by both Maxroll Spirit Walker guides at 0.5.5; the Spirit totals themselves are not pinned at 0.5.0.",
+          "goals": [
+            "Finish the Act 2 trial and take Wild Protector as award one.",
+            "Tame in the Hunting Grounds, not on a map, so a bad beast costs nothing but a walk back.",
+            "Take Bond of the Owl and Sic 'Em: both scale your hits and the companions at the same time."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon 2",
+              "mods": [
+                "plus to spirit",
+                "plus to level of minion skills",
+                "companion damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum life",
+                "elemental resistance",
+                "evasion rating"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "maximum life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 14,
+            "skill": "Tame Beast"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 31,
+          "label": "The Natural Order and unique beasts",
+          "summary": "The Act 3 trial's award is The Natural Order: Tame Beast can now capture Unique Beasts, you may keep one Unique Tamed Beast, and that beast is possessed by a rotating Azmeri spirit every twenty seconds. A unique beast is the first companion that justifies the sceptre swap, the Spirit investment and the tree points you have been paying since Act 2.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat II",
+                "Elemental Armament II",
+                "Prolonged Duration II",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting II",
+                "Cooldown Recovery II",
+                "Perpetual Charge"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Loyalty",
+                "Muster",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Tame",
+              "gems": [
+                "Tame Beast",
+                "Loyalty",
+                "Feeding Frenzy II",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Charge Profusion II",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Whirlwind",
+              "gems": [
+                "Whirling Slash",
+                "Rage II",
+                "Rapid Attacks II"
+              ]
+            }
+          ],
+          "watch": "Deliberation is the honest Twister support: it slows you while casting and pays 20% more damage for it. Keep it only if you are comfortable standing still for the cast, otherwise run Projectile Acceleration instead and lose nothing but projectile speed.",
+          "reason": "Ascendancy behaviour is taken from the pinned ascendancy data; the taming routine and the support priorities are authored from the three 0.5.5 references and are not measured at 0.5.0.",
+          "goals": [
+            "Tame a Unique Beast as soon as the trial is done; the Jungle Ruins beasts are the usual first target.",
+            "Cap fire, cold and lightning resistance before buying any damage.",
+            "Take Presence Present: 35% increased attack damage while an ally is in your presence is always on for this build."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon 1",
+              "mods": [
+                "added physical damage",
+                "increased attack speed",
+                "plus to level of projectile skills"
+              ]
+            },
+            {
+              "slot": "weapon 2",
+              "mods": [
+                "plus to spirit",
+                "plus to level of minion skills"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "plus to level of minion skills",
+                "maximum life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 22,
+            "skill": "The Natural Order"
+          }
+        },
+        {
+          "id": "maps-atlas",
+          "level": 45,
+          "label": "The Taming and a second companion",
+          "summary": "The Taming is the single largest Twister item in the build. It makes Wind skills that can be boosted by elemental ground count as being boosted by ignited, shocked and chilled ground at once, so every twister gains fire, cold and lightning damage without you casting a single ground effect. A second companion, ideally a beast with a haste or damage aura, fills the presence with bodies.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat III",
+                "Elemental Armament II",
+                "Prolonged Duration II",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting II",
+                "Cooldown Recovery II",
+                "Perpetual Charge"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Loyalty",
+                "Muster",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Tame (unique)",
+              "gems": [
+                "Tame Beast",
+                "Loyalty",
+                "Feeding Frenzy II",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Tame (aura)",
+              "gems": [
+                "Tame Beast",
+                "Loyalty",
+                "Muster",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Charge Profusion II",
+                "Eternal Mark"
+              ]
+            }
+          ],
+          "watch": "Two Tame Beast groups only work if the beast cap allows it. Confirm the second tame actually stays out before you spend the Spirit; if it does not, keep one tamed beast and put the freed reservation into Herald of Ice or a defensive aura instead.",
+          "reason": "The Taming modifier is read from the 0.5.5 item text in the Twister plus Summoner Spirit Walker export; the second companion is authored from the two Maxroll guides, which disagree on how many companions a tamer can hold.",
+          "goals": [
+            "Buy The Taming before any other damage item; nothing else changes the Twister element package this cheaply.",
+            "Take Bond of the Ape for area and companion area, the cheapest way to keep the pack fighting inside the twisters.",
+            "Start saving for a spirit sceptre with plus levels to minion skills."
+          ],
+          "lookFor": [
+            {
+              "slot": "ring",
+              "mods": [
+                "The Taming",
+                "elemental resistance",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion rating",
+                "maximum life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "increased attack speed",
+                "added damage to attacks",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 31,
+            "slot": "ring"
+          }
+        },
+        {
+          "id": "maps-effigy",
+          "level": 62,
+          "label": "Sylvan's Effigy and The Catha's Balance",
+          "summary": "Sylvan's Effigy turns the sceptre slot into a companion engine: it grants a level 20 Azmerian Wolf and Discipline, it removes the one-of-each-type restriction, and it carries a large amount of increased Spirit. The third ascension award, The Catha's Balance, then gives every companion added attack damage equal to 60% of your main hand weapon damage, which is why the spear you cast Twister with is also the companions' weapon.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat III",
+                "Projectile Acceleration III",
+                "Prolonged Duration II",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting II",
+                "Cooldown Recovery II",
+                "Perpetual Charge"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Wolf",
+              "gems": [
+                "Azmerian Wolf",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II"
+              ]
+            },
+            {
+              "slot": "Wolf Pack",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Muster",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Charge Profusion II",
+                "Eternal Mark",
+                "Mark of Siphoning II"
+              ]
+            }
+          ],
+          "watch": "Everything on the sceptre set now matters twice. The Spirit roll decides how many companions fit, the plus levels decide their damage, and the wolf is granted by the item, so it disappears the moment the sceptre leaves the slot. Bind the companion skills to the set that holds the sceptre and only swap to the attack set to cast.",
+          "reason": "The sceptre behaviour, the companion supports and the Catha's Balance conversion are stated by the 0.5.5 sceptre export, the pinned ascendancy data and both Maxroll guides; no 0.5.0 measurement exists.",
+          "goals": [
+            "Finish the third trial and take The Catha's Balance.",
+            "Push the sceptre to 60%+ increased Spirit and plus levels to minion skills before anything else on it.",
+            "Take Emboldening Lead and Deadly Swarm so the pack keeps hitting while you cast."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon 2",
+              "mods": [
+                "Sylvan's Effigy",
+                "increased spirit",
+                "plus to level of minion skills"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "plus to level of minion skills",
+                "plus to spirit",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "evasion rating",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "slot": "weapon"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-gigantic",
+          "level": 85,
+          "label": "Gigantic Following and idols",
+          "summary": "Gigantic Following makes every minion gigantic and is the tree's companion payoff, and it also costs 25% reduced reservation efficiency of minion skills, so it is taken after the companion count is already solved. The fourth award, Idolatry, then converts your equipment into companion damage and reservation efficiency: 2% reservation efficiency and 10% companion damage per Idol, with a 4% elemental resistance penalty for every non-Idol augment. Forgotten Warden adds a Spirit Vessel companion and 45% companion maximum life on the body slot.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat III",
+                "Projectile Acceleration III",
+                "Prolonged Duration III",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting II",
+                "Cooldown Recovery II",
+                "Perpetual Charge",
+                "Heightened Charges"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Wolf",
+              "gems": [
+                "Azmerian Wolf",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II"
+              ]
+            },
+            {
+              "slot": "Vessel",
+              "gems": [
+                "Spirit Vessel",
+                "Loyalty",
+                "Feeding Frenzy II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Charge Profusion II",
+                "Eternal Mark",
+                "Mark of Siphoning II"
+              ]
+            }
+          ],
+          "watch": "The Idolatry resistance penalty is the trap. Count your non-Idol augments before you socket runes or soul cores, because two of them cancel a ring's resistances. If the penalties plus the Gigantic Following reservation cut stack past your caps or your Spirit, unsocket the augments or drop one companion rather than one idol.",
+          "reason": "Idolatry and the idol priority are described by Zizaran's 0.5.5 guide and the idol layout in the Twister plus Summoner export; the resistance arithmetic is authored and not measured at 0.5.0.",
+          "goals": [
+            "Finish the fourth trial and take Idolatry last, after the companion count is already solved.",
+            "Socket Idol of Ralakesh in the helmet and a reservation idol in the body before filler idols.",
+            "Take Critical Exploit and Death from Afar once the spear has real critical chance, not before."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "Soul Shelter",
+                "plus to level of minion skills",
+                "idol socket"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Forgotten Warden",
+                "companion maximum life",
+                "evasion and energy shield"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "The Taming",
+                "elemental resistance",
+                "added damage to attacks"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 62,
+            "skill": "Idolatry"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 spear and idol min-max",
+          "summary": "The finished character stops treating the spear as a caster stick: a Runemastered Tyranny's Grip carries the physical damage that The Catha's Balance converts into companion damage, while a Skysliver stays in the bag for the lightning-only Whirlwind that turns Twister into pure elemental damage. Every damage support is tier three or a lineage support, the sceptre is quality 20 with 70%+ Spirit, and the belt is a three charm Headhunter.",
+          "main": "Twister",
+          "gems": [
+            {
+              "slot": "Wind",
+              "gems": [
+                "Twister",
+                "Retreat III",
+                "Projectile Acceleration III",
+                "Prolonged Duration III",
+                "Deliberation",
+                "Life Leech III"
+              ]
+            },
+            {
+              "slot": "Volley",
+              "gems": [
+                "Barrage",
+                "Rapid Casting II",
+                "Cooldown Recovery II",
+                "Perpetual Charge",
+                "Heightened Charges"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Romira's Requital",
+                "Muster",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Wolf",
+              "gems": [
+                "Azmerian Wolf",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Wolf Pack",
+              "gems": [
+                "Wolf Pack",
+                "Loyalty",
+                "Muster",
+                "Feeding Frenzy II",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Charge Profusion II",
+                "Eternal Mark",
+                "Mark of Siphoning II",
+                "Overabundance II"
+              ]
+            }
+          ],
+          "watch": "This is a two spear build, not a bigger one spear build. Tyranny's Grip is the default because its physical damage feeds the companions through The Catha's Balance; swap in Skysliver only when you want the lightning Whirlwind and the shock for Twister, and accept that the companions lose damage while it is equipped. Whether added lightning alone is what makes the Whirlwind count as elemental is UNKNOWN at the pinned patch: if the elemental twisters do not appear, put Tyranny's Grip back and let The Taming supply the element package.",
+          "reason": "This step is an authored level-100 target assembled from the 0.5.5 exports and both Maxroll guides; nothing in it is a measured 0.5.0 character.",
+          "goals": [
+            "Quality 20 on Twister, Barrage, Whirling Slash and every companion skill before chasing another rare.",
+            "Keep one Skysliver and one Runemastered Tyranny's Grip and swap by map, not by pull.",
+            "Finish the last evasion and energy shield clusters; the tree is complete before the gear is."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon 1",
+              "mods": [
+                "Tyranny's Grip",
+                "increased physical damage",
+                "quality 20"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "Headhunter",
+                "three charm slots",
+                "attributes"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "companion damage",
+                "companion critical damage bonus",
+                "projectile speed"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "wild-protector",
+      "award": 1
+    },
+    {
+      "node": "the-natural-order",
+      "award": 2
+    },
+    {
+      "node": "the-catha-s-balance",
+      "award": 3
+    },
+    {
+      "node": "idolatry",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Twister Spirit Walker is a Huntress that fights with two damage engines at once. The spear half is the Twister loop: Whirling Slash builds a three-stage Whirlwind, Twister consumes it for extra twisters at 180% more damage per stage, Barrage repeats the cast and Sniper's Mark pays frenzy charges for the next repeat. The beast half is Wild Protector's bear spirit plus tamed beasts, and from the third trial The Catha's Balance turns 60% of your main hand weapon damage into companion attack damage, so the spear that casts Twister is also the companions' weapon. This spec is authored from Zizaran's Companion Spirit Walker and Helm Breaker's Minion Army Spirit Walker guides on Maxroll plus Uberjager's Twister + Summoner Spirit Walker archive on poebuilds.cc; all three are 0.5.5 Forbidden Rites, while the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step here is authored and nothing is measured.",
+      "facts": [
+        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Twister consumes a Whirlwind for 180% more damage per stage.",
+        "No unique is required to finish the campaign."
+      ]
+    },
+    "leveling": {
+      "text": "Play the Huntress you intend to keep; there is no class handoff here. Twister and Whirling Slash are both available at level 1, and the whole campaign rhythm is one melee swing to build the whirlwind and one cast inside it. Take War Banner from the first Uncut Spirit Gem, add Barrage and Sniper's Mark at 14, and do not cut the banner for a companion until the companion actually out-damages it. The first ascendancy is Wild Protector, which is a free bear that ignores the companion limit; Tame Beast on a melee beast comes immediately after, and the Act 3 trial unlocks The Natural Order so a Unique Beast can be tamed. Both Maxroll guides disagree on the opening: Zizaran levels with Explosive Grenade on a crossbow until Act 3, Helm Breaker uses Twister or a crossbow only up to the first ascendancy. This spec follows Uberjager and keeps Twister, because the tree and the gear both pay for it.",
+      "facts": [
+        "Whirling Slash first, Twister second, always inside the whirlwind.",
+        "War Banner before the first companion.",
+        "Wild Protector is award one, The Natural Order is award two."
+      ]
+    },
+    "maps": {
+      "text": "Mapping adds three things in order. The Natural Order makes unique tames possible, and a Unique Beast is the first companion worth its Spirit. The Taming makes Wind skills count as boosted by ignited, shocked and chilled ground simultaneously, which is the cheapest elemental package Twister will ever get. Sylvan's Effigy then converts the sceptre slot into a companion engine: a level 20 Azmerian Wolf, Discipline, no one-of-each-type restriction and a large Spirit roll, with The Catha's Balance at the third award tying companion damage to your spear. Keep companions on the set that holds the sceptre and cast Twister from the spear set; the two sets exist because a spear and a sceptre cannot be the same weapon, not because the build wants to spend time swapping.",
+      "facts": [
+        "The Taming is the largest single Twister item.",
+        "The Catha's Balance converts 60% of main hand weapon damage into companion damage.",
+        "Community reports say companions bound to an inactive weapon set despawn; treat that as UNKNOWN at the pinned patch and re-summon after every swap."
+      ]
+    },
+    "bossing": {
+      "text": "Single target is a fixed script. Pre-cast War Banner, swing Whirling Slash three times to reach the third whirlwind stage, cast Barrage, then Twister while still standing in the whirlwind, then Sniper's Mark on the crit window and Twister again. Do not dodge-roll out of the whirlwind before the cast: rolling out collapses it and the twisters lose the stage bonus. Because Twister pierces all targets and ricochets off terrain, pull pinnacle bosses toward walls and avoid open arenas. The companions do their own damage during all of this, which is why the build tolerates the long setup; if a beast dies, its damage is gone until it revives, so Loyalty and the companion life nodes are part of the boss plan, not a luxury. Zizaran's 0.5.5 guide also casts Pain Offering here; that skill is not confirmed at the pinned 0.5.0 and is treated as UNKNOWN. Sources: https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide , https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide , https://poebuilds.cc/poe2/build/uFGhPu_eVGU .",
+      "facts": [
+        "Boss order: banner, three Whirling Slash stages, Barrage, Twister, mark, Twister.",
+        "Walls and closed arenas are damage.",
+        "A dead companion is a lost damage multiplier, not a lost tank."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Initial spec authored from Zizaran and Helm Breaker (Maxroll) plus Uberjager's Twister + Summoner Spirit Walker (poebuilds.cc).",
+        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Nine steps across leveling, maps and endgame with authored gear and charm sets; companion weapon-set despawn and Spirit costs left as UNKNOWN with fallbacks."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07",
+  "gear": {
+    "campaign-twister": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Winged Spear",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+12% to Fire Resistance"
+        ]
+      }
+    ],
+    "campaign-links": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Winged Spear",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage",
+          "11% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+18% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+18% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 5 Physical Damage to Attacks",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+18% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+18% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+12 to Dexterity",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      }
+    ],
+    "campaign-barrage": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Winged Spear",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 16 Physical Damage",
+          "13% increased Attack Speed",
+          "+1 to Level of all Projectile Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Stoic Sceptre",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+35 to Spirit",
+          "+1 to Level of all Minion Skills",
+          "Companions deal 15% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+25% to Fire Resistance",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 9 Physical Damage to Attacks",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+25 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-beast": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Ironhead Spear",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage",
+          "14% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Stoic Sceptre",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+45 to Spirit",
+          "+1 to Level of all Minion Skills",
+          "Companions deal 22% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+70 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+28% to Lightning Resistance",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Physical Damage to Attacks",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+28% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+28% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+40 to Spirit"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+28% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Ironhead Spear",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Adds 22 to 40 Physical Damage",
+          "17% increased Attack Speed",
+          "+1 to Level of all Projectile Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Stoic Sceptre",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+55 to Spirit",
+          "+2 to Level of all Minion Skills",
+          "Companions deal 30% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+85 to maximum Life",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+35% to Lightning Resistance",
+          "280 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "+55 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+55 to maximum Life",
+          "220 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+50 to Spirit",
+          "+25 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30 to Strength"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Ironhead Spear",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 26 to 46 Physical Damage",
+          "18% increased Attack Speed",
+          "+2 to Level of all Projectile Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Stoic Sceptre",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+60 to Spirit",
+          "+2 to Level of all Minion Skills",
+          "Companions deal 35% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+90 to maximum Life",
+          "+38% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+38% to Lightning Resistance",
+          "320 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage to Attacks",
+          "8% increased Attack Speed",
+          "+60 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+60 to maximum Life",
+          "260 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "The Taming",
+        "rarity": "UNIQUE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Wind skills count as boosted by Ignited, Shocked and Chilled Ground",
+          "+8% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+14% to all Elemental Resistances",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+55 to Spirit",
+          "+30 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "Has 3 Charm Slots",
+          "+32 to Strength"
+        ]
+      }
+    ],
+    "maps-effigy": [
+      {
+        "slot": "Weapon 1",
+        "base": "Tyranny's Grip",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Runemastered Ironhead Spear",
+          "160% increased Physical Damage",
+          "Grants Skill: Spear Throw"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sylvan's Effigy",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Stoic Sceptre",
+          "66% increased Spirit",
+          "Grants Skill: Level 20 Azmerian Wolf",
+          "Grants Skill: Level 20 Discipline",
+          "You can have any number of Companions of different types"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+100 to maximum Life",
+          "+40% to Fire Resistance",
+          "160 to Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Life",
+          "+40% to Lightning Resistance",
+          "360 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Secured Wraps",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 24 Fire damage to Attacks",
+          "35% increased Projectile Speed",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Dragonscale Boots",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+36% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "The Taming",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Wind skills count as boosted by Ignited, Shocked and Chilled Ground",
+          "+10% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "+16% to all Elemental Resistances",
+          "+45 to maximum Life",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+55 to Spirit",
+          "+40% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35 to Strength"
+        ]
+      }
+    ],
+    "endgame-gigantic": [
+      {
+        "slot": "Weapon 1",
+        "base": "Skysliver",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Winged Spear",
+          "No Physical Damage",
+          "Adds 1 to 105 Lightning Damage",
+          "35% increased Attack Speed",
+          "117% increased chance to Shock"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sylvan's Effigy",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Stoic Sceptre",
+          "71% increased Spirit",
+          "Grants Skill: Level 20 Azmerian Wolf",
+          "Allies in your Presence Regenerate 80 Life per second",
+          "Companions deal 73% increased damage to your Marked targets"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Soul Shelter",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Ancestral Tiara",
+          "+2 to Level of all Minion Skills",
+          "+163 to maximum Life",
+          "+37% to Fire Resistance",
+          "32% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Forgotten Warden",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Primal Markings",
+          "Grants Skill: Level 20 Spirit Vessel",
+          "Companions have 45% increased maximum Life",
+          "290% increased Evasion and Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Secured Wraps",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 16 to 28 Fire damage to Attacks",
+          "38% increased Projectile Speed",
+          "+42% to Cold Resistance",
+          "+42% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Dragonscale Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+85 to maximum Life",
+          "32% increased Evasion Rating",
+          "+38% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "The Taming",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Wind skills count as boosted by Ignited, Shocked and Chilled Ground",
+          "+14% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+18% to all Elemental Resistances",
+          "Adds 12 to 22 Physical Damage to Attacks",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+60 to Spirit",
+          "+42% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 3 Charm Slots",
+          "+38 to Strength",
+          "+35 to Dexterity"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Tyranny's Grip",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Runemastered Ironhead Spear",
+          "Quality 20%",
+          "190% increased Physical Damage",
+          "2x Greater Rune of Leadership"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sylvan's Effigy",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Stoic Sceptre",
+          "Quality 22%",
+          "75% increased Spirit",
+          "+12 to all Attributes",
+          "Hawk Idol socketed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Soul Shelter",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Ancestral Tiara",
+          "+2 to Level of all Minion Skills",
+          "+170 to maximum Life",
+          "Idol of Ralakesh socketed",
+          "32% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Forgotten Warden",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Primal Markings",
+          "Companions have 45% increased maximum Life",
+          "Grants Skill: Level 20 Spirit Vessel",
+          "Idol socketed"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Secured Wraps",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 18 to 30 Fire damage to Attacks",
+          "40% increased Projectile Speed",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Dragonscale Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+95 to maximum Life",
+          "400 to Evasion Rating",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "The Taming",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Wind skills count as boosted by Ignited, Shocked and Chilled Ground",
+          "+18% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage to Attacks",
+          "+45 to maximum Life",
+          "+42% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+65 to Spirit",
+          "+45% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Headhunter",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Heavy Belt",
+          "Has 3 Charm Slots",
+          "+45 to maximum Life",
+          "When you kill a Rare monster, you gain its Modifiers for 60 seconds"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-twister": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      }
+    ],
+    "campaign-links": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-barrage": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-beast": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Golden Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Golden Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy"
+        ]
+      }
+    ],
+    "maps-effigy": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Nascent Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen",
+          "25% chance to gain a Charge when you kill an enemy"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Rite of Passage",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "authored",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy",
+          "Possessed by Spirit Of The Boar for 20 seconds on use"
+        ]
+      }
+    ],
+    "endgame-gigantic": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Nascent Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen",
+          "25% chance to gain a Charge when you kill an enemy"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Rite of Passage",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy",
+          "Possessed by Spirit Of The Boar for 20 seconds on use"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Nascent Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen",
+          "Energy Shield Recharge starts on use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Rite of Passage",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy",
+          "Possessed by Spirit Of The Boar for 20 seconds on use"
+        ]
+      }
+    ]
+  }
+}

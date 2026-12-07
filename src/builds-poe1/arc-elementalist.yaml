@@ -1,0 +1,823 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: lightning-spell
+id: arc-elementalist
+name: Arc Elementalist
+class: Witch
+ascendancyId: elementalist
+family: caster
+mainSkill: Arc
+summary: >-
+  Arc Elementalist casts one lightning spell and lets the chains do the aiming,
+  then pays for the single target with the tools the ascendancy already owns.
+  Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of
+  Conviction exposure stronger, and Elemental Overload keeps its damage bonus up
+  from Arc's own critical strikes. The defence is a large life pool, capped
+  resistances, Saffell's Frame's maximum resistances, Determination armour,
+  Arctic Armour while stationary and the endurance charges from Enduring Cry.
+  Cerberus Limb and Saffell's Frame are the only required uniques, both cheap.
+
+pros:
+  - { weight: 3, text: "Great pack clear" }
+  - { weight: 3, text: "Very tanky caster" }
+  - { weight: 3, text: "Strong single target" }
+  - { weight: 2, text: "Cheap required uniques" }
+  - { weight: 1, text: "Easy gear pivot" }
+
+cons:
+  - { weight: 3, text: "Self-casting roots you" }
+  - { weight: 3, text: "Needs debuff window" }
+  - { weight: 2, text: "Mana hungry" }
+  - { weight: 2, text: "Flasks carry chaos res" }
+  - { weight: 1, text: "No elemental reflect" }
+
+ratings:
+  # Editorial estimates; only tankiness and cost feed the catalogue medal.
+  tankiness: 8
+  singleTarget: 8
+  clear: 8
+  cost: 8
+  leveling: 6
+
+gearProfile: spell
+
+# Cerberus Limb (Blood Sceptre) and Saffell's Frame (Branded Kite Shield) are
+# the two uniques in the measured gear. Saffell's base is a
+# strength/intelligence shield while the leveling shields are intelligence
+# bases, so the filter has to name every shield the build wears. D15: the filter
+# follows the build.
+filter:
+  slots:
+    offhand:
+      itemClasses: [ "Shield" ]
+      bases:
+        [
+          "Twig Spirit Shield",
+          "Yew Spirit Shield",
+          "Chiming Spirit Shield",
+          "Branded Kite Shield"
+        ]
+
+treeAllocationDeltas: true
+tree:
+  # Elemental Overload is the cheap crit package: Arc already lands critical
+  # strikes, and the keystone converts them into a flat more-multiplier without
+  # spending points on critical multiplier. It is deferred at the first steps
+  # and bought once the budget can afford the path.
+  keystones:
+    - Elemental Overload
+  # Lightning first, then life, elemental, spell and cast speed; the
+  # resistance passives come last because the gear and Saffell's cover most of
+  # the cap. Mana is not a target: Determination and Arctic Armour reserve most
+  # of the bar and the flask covers the rest.
+  targets:
+    - increased lightning damage
+    - increased maximum life
+    - increased elemental damage
+    - increased spell damage
+    - increased cast speed
+    - resistance
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Rolling Magma
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Rolling Magma
+              - Added Lightning Damage
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - name: Clarity
+                maxLevel: 5
+                note: Low level keeps the reservation small.
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 1 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Rolling Magma; a spell damage wand and a 3-link are
+            enough.
+          - Life, resistances and movement speed carry Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+            note: A magic wand is enough.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+      - id: leveling-12-28
+        level: 28
+        main: Arc
+        trigger: { from: 12, skill: Arc }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Faster Casting
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - name: Clarity
+                maxLevel: 5
+                note: Low level keeps the reservation small.
+          - slot: Gloves
+            gems:
+              - Wave of Conviction
+              - Physical to Lightning
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement is a defensive stat while leveling.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Arc with Added Lightning Damage, Faster Casting and Arcane
+            Surge.
+          - Add Wave of Conviction linked to Physical to Lightning for exposure.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Rare wand or sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Arc
+        trigger: { from: 28 }
+        points: 42
+        labs: 1
+        measure: true
+        watch: >-
+          After completing the Normal Labyrinth, Lightning Penetration replaces
+          Faster Casting in the four-link. Without that award, keep the previous
+          ascendancy allocation. Determination, Conductivity and Enduring Cry
+          come online; the fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - name: Clarity
+                maxLevel: 5
+                note: Low level keeps the reservation small.
+          - slot: Boots
+            gems:
+              - Determination
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Wave of Conviction
+              - Physical to Lightning
+              - Enduring Cry
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement is a defensive stat while leveling.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-38
+        budget: early
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Arc, Added Lightning Damage, Lightning Penetration,
+            Arcane Surge.
+          - Gems new at 38 are Determination, Conductivity, Enduring Cry.
+          - Arc keeps this link until 68, and the 42 points stay on the notables already
+            chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Rare wand or sceptre.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Cast speed
+            note: Bench cast speed on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Arc
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Arcane Surge
+              - Inspiration
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - name: Clarity
+                maxLevel: 5
+                note: Low level keeps the reservation small.
+          - slot: Boots
+            gems:
+              - Determination
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Wave of Conviction
+              - Physical to Lightning
+              - Enduring Cry
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour is half of the physical layer.
+          - slot: utility
+            name: Quicksilver Flask
+            note: The Basalt Flask starts at the map steps.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link Arc and reach 2,000 life; cap elemental resistances.
+          - Add Conductivity, Enduring Cry and Determination; keep Saffell's
+            Frame when it drops.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five-link Arc.
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Cerberus Limb is the cheap unique upgrade.
+          - slot: Jewels
+            mods:
+              - Life
+              - Cast speed
+            note: Life first, cast speed second.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Arc
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Arcane Surge
+              - Inspiration
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Arctic Armour
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Wave of Conviction
+              - Physical to Lightning
+              - Enduring Cry
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: White maps still use the budget flask.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and add Arctic Armour.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: The sceptre is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists on rings.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Lightning damage
+            note: Bench elemental damage on a free prefix.
+      - id: maps-red
+        level: 90
+        main: Arc
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Arcane Surge
+              - Inspiration
+              - Spell Echo
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Arctic Armour
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Wave of Conviction
+              - Physical to Lightning
+              - Enduring Cry
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link Arc, 20% quality gems, 4,500 life and Elemental Overload.
+          - Saffell's Frame and positive chaos resistance are the defensive
+            upgrades; the Amethyst Flask covers chaos until the suffixes cap it
+            at pinnacle.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Cerberus Limb or a rare sceptre.
+          - slot: Shield
+            mods:
+              - Maximum elemental resistances
+              - Life
+            note: Saffell's Frame.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Arc
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Arc
+              - Added Lightning Damage
+              - Lightning Penetration
+              - Arcane Surge
+              - Inspiration
+              - Spell Echo
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Arctic Armour
+          - slot: Gloves
+            gems:
+              - Conductivity
+              - Wave of Conviction
+              - Physical to Lightning
+              - Enduring Cry
+          - slot: Boots
+            gems:
+              - Determination
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: The build does not work without it.
+          - slot: utility
+            name: Granite Flask
+            note: Armour.
+          - slot: utility
+            name: Basalt Flask
+            note: Physical damage reduction.
+          - slot: utility
+            name: Amethyst Flask
+            note: "The measured set keeps it; the chaos suffixes already reach the cap, so
+              it is the first slot to swap."
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Arc and Spell Echo; the six-link is the damage bill.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Six-link Arc.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Lightning Skill Gems
+              - Life
+              - Chaos resistance
+            note: Amulet carries gem levels.
+          - slot: Jewels
+            mods:
+              - Spell damage
+              - Cast speed
+              - Life
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+      - id: endgame-level-100
+        level: 100
+        main: Arc
+        trigger: { from: 96, budget: trade }
+        points: 123
+        labs: 4
+        treeExtensionNodeIds: [ 6446, 11551, 22285, 43000, 44429, 53118, 53793, 55649, 62017 ]
+        watch: >-
+          Required measured level-100 min-max snapshot. It preserves the exact
+          accepted level-96 tree as a prefix and adds the named nine-point
+          route. Keep the existing loadout as the starting configuration;
+          compare the new measurement before changing gear or gems. Trade gear
+          and quest completion are not automatic level rewards.
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              [
+                Arc,
+                Added Lightning Damage,
+                Lightning Penetration,
+                Arcane Surge,
+                Inspiration,
+                Spell Echo
+              ]
+          - slot: Weapon 1
+            gems: [ Flame Dash ]
+          - slot: Helmet
+            gems: [ { name: Arctic Armour, maxLevel: 15 } ]
+          - slot: Gloves
+            gems: [ Conductivity, Wave of Conviction, Physical to Lightning, Enduring Cry ]
+          - slot: Boots
+            gems: [ Determination ]
+        flasks:
+          - { slot: life, name: Divine Life Flask, note: Keep the instant prefix. }
+          - {
+              slot: mana,
+              name: Eternal Mana Flask,
+              note: The build does not work without it.
+            }
+          - { slot: utility, name: Granite Flask, note: Armour. }
+          - { slot: utility, name: Basalt Flask, note: Physical damage reduction. }
+          - {
+              slot: utility,
+              name: Amethyst Flask,
+              note: "The measured set keeps it; the chaos suffixes already reach the cap, so
+                it is the first slot to swap."
+            }
+        band: level-100
+        budget: trade
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Use the measured level-100 endpoint as an optional tree extension;
+            compare its damage and defences with pinnacle.
+          - Keep the six-link Arc, capped resistances and the mana flask unless
+            a measured replacement preserves sustain.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+              - Lightning damage
+            note: Compare any trade upgrade at the same configuration before replacing
+              Cerberus Limb.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Lightning Skill Gems
+              - Life
+              - Chaos resistance
+            note: Gem levels and capped chaos resistance remain priorities.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the suffix is open.
+
+ascendancyOrder:
+  - { node: shaper-of-storms, lab: 1 }
+  - { node: heart-of-destruction, lab: 2 }
+  - { node: mastermind-of-discord, lab: 3 }
+  - { node: bastion-of-elements, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a caster in a bad position;
+    Lunaris covers the projectiles you cannot see.
+uniques:
+  core:
+    - displayName: "Cerberus Limb"
+      slot: weapon
+      baseType: "Blood Sceptre"
+      ssfSource: "Common Delve boss drop; the spell damage and cast speed matter, the
+        shield leech is a bonus."
+    - displayName: "Saffell's Frame"
+      slot: offhand
+      baseType: "Branded Kite Shield"
+      ssfSource: "Common map-tier drop; the maximum resistances matter more than the
+        spell damage roll."
+  optional: []
+
+# What PoB was evaluated with. The seven input names and types were checked
+# against the pinned PoB's ConfigOptions.lua: the three booleans are `check`,
+# the three counts are `count` (conditionStationary is seconds, not a boolean)
+# and the exposure selector is a `list`, so none of them is silently dropped.
+# This config is global to every checkpoint: the early steps are measured with
+# the same inputs even though their sources arrive later, and the early gates
+# are far above their floors. Shaper of Storms makes every hit shock for at
+# least the listed effect, and the Wave of Conviction cast applies the lightning
+# exposure; the Physical to Lightning link is what makes that exposure lightning
+# rather than fire. Both are debuffs this build applies itself. The socketed
+# Conductivity carries the curse; removing the gloves group removes the curse
+# and the exposure together. Heart of Destruction grants Convergence when you
+# hit a unique enemy, so the pinnacle figure is the Convergence window; with
+# Convergence off the same gear and tree give 520k (676k / 1.30). Enduring Cry
+# fills the three charges a character can hold without a +1 maximum charge
+# passive, and Arctic Armour only pays out while stationary, which is where a
+# self-cast Arc stands. PoB treats a skill with any critical strike chance as
+# having crit recently, so Elemental Overload needs no separate input; in game
+# Arc lands enough hits in a pack, and the boss rotation wants a critical strike
+# before the burst. The Onyx Amulet and the attribute passives leave the
+# character at 184 strength and 422 intelligence, so the Blood Sceptre and
+# Branded Kite Shield requirements are met.
+config:
+  - { name: conditionEnemyShocked, value: 'boolean="true"' }
+  - { name: conditionShockEffect, value: 'number="25"' }
+  - { name: waveOfConvictionExposureType, value: 'string="Lightning"' }
+  - { name: useEnduranceCharges, value: 'boolean="true"' }
+  - { name: overrideEnduranceCharges, value: 'number="3"' }
+  - { name: conditionStationary, value: 'number="2"' }
+  - { name: conditionConvergence, value: 'boolean="true"' }
+
+guide:
+  summary:
+    text: >-
+      Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays
+      for the single target with the tools the ascendancy already owns. Shaper of Storms
+      guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure
+      stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical
+      strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum
+      resistances, Determination armour, Arctic Armour while stationary and the endurance
+      charges from Enduring Cry. Two cheap uniques are required. The guide assumes the
+      declared shock, exposure, Elemental Overload, Convergence, endurance charges, active
+      flasks and stationary Arctic Armour.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with Rolling Magma until Arc unlocks, then hold Arc and let it chain. Wave of
+      Conviction linked to Physical to Lightning applies the lightning exposure once the gem
+      pair is available, Conductivity arrives with the curse package, and Determination plus
+      Enduring Cry start the physical layer. Treat the early steps as a leveling rotation, not
+      a scaled-down endgame setup. Drop Clarity for Arctic Armour when the reservation fits,
+      and treat the mana flask as a slot you never remove.
+    facts: []
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  maps:
+    text: >-
+      Keep Conductivity and the Wave of Conviction exposure up, refresh the mana flask, and
+      let the chains clear the pack. Keep the Physical to Lightning link: it is what makes the
+      exposure lightning. The Onyx Amulet's attributes cover Cerberus Limb's strength
+      requirement. The Amethyst Flask is what keeps chaos resistance positive at this step;
+      Enduring Cry and the granite and basalt flasks are the physical layer, and Arctic Armour
+      pays out while you stand and cast, so keep the flasks up and hold position while
+      casting.
+    facts: []
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  bossing:
+    text: >-
+      Open with Wave of Conviction to apply the exposure, keep the Physical to Lightning link
+      so the exposure is lightning, and reapply the wave between Arc bursts. Keep Conductivity
+      on the boss and cast Arc through the shock and exposure window; land a critical strike
+      first so Elemental Overload is up. Heart of Destruction's Convergence window is the
+      strongest burst, so use it on the boss. Apply the exposure, curse and shock before the
+      burst rather than casting into a naked target. The rotation spends the mana bar, so
+      start it on a full flask.
+    facts: []
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "Re-measured after the jewel caps were fixed: Elemental Overload, Wave
+        of Conviction exposure and Conductivity are the damage package."
+      - "Inspiration replaces Faster Casting in the six-link; Cerberus Limb and
+        Saffell's Frame are the required uniques."
+      - "Determination, Arctic Armour, Enduring Cry and the granite/basalt
+        flasks are the physical layer."
+      - "Pinnacle measures 676k DPS, 6.8k life, 53.4k EHP and capped chaos; red
+        maps measure 541k DPS. Ratings are 8 tankiness, 8 single target, 8 clear, 8 cost and 6 leveling."
+      - "The 28-38 step shows the four-link and the gems that unlock at 38; the
+        fifth link waits for 68 and the sixth for red maps."
+  - season: covens
+    date: "2026-12-05"
+    notes:
+      - "Added a separately measured optional level-100 extension; the existing
+        campaign, maps and pinnacle steps remain authored in place."
+game: poe1

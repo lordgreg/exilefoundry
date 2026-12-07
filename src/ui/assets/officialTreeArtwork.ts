@@ -62,6 +62,25 @@ export interface OfficialPoe1TreeBackground {
   half: boolean;
 }
 
+/** A background frame already scaled from the 0.5 export atlas to tree units. */
+export interface OfficialPoe2TreeBackground {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  frame: TreeSpriteFrame;
+}
+
+export interface OfficialPoe2AscendancyBackground {
+  /** Display size in tree units. */
+  width: number;
+  height: number;
+  /** Offset from the ascendancy's start node, in tree units. */
+  offsetX: number;
+  offsetY: number;
+  frame: TreeSpriteFrame;
+}
+
 export interface OfficialPoe1AscendancyTopology {
   nodes: readonly {
     id: number;
@@ -73,6 +92,11 @@ export interface OfficialPoe1AscendancyTopology {
     keystone: boolean;
   }[];
   edges: readonly (readonly [number, number])[];
+  backgrounds: readonly OfficialPoe1TreeBackground[];
+  /** Centre of the ascendancy start group, when the export records one. */
+  center?: { x: number; y: number };
+  /** Skill id of the ascendancy start node, when the export records one. */
+  startId?: number;
 }
 
 interface Poe2Node {
@@ -99,7 +123,12 @@ interface Poe2Export {
   nodes: Record<string, Poe2Node>;
   classes?: readonly {
     name: string;
-    ascendancies?: readonly { id: string; name: string | null }[];
+    ascendancies?: readonly {
+      id: string;
+      name: string | null;
+      offsetX?: number;
+      offsetY?: number;
+    }[];
   }[];
 }
 
@@ -138,11 +167,14 @@ export interface OfficialPoe2AscendancyTopology {
 
 interface Poe2Atlas {
   frames: Record<string, { frame: SpriteRect }>;
-  meta: { image: string; size: { w: number; h: number } };
+  meta: {
+    image: string;
+    /** Export scale; 0.5 means every frame pixel is two tree units. */
+    scale?: string | number;
+    size: { w: number; h: number };
+  };
 }
 
-const DEV_ENABLED = import.meta.env.DEV
-  && import.meta.env.EXILEFOUNDRY_OFFICIAL_ASSETS === '1';
 const BASE = '/__official-assets';
 const LOADS = new Map<GameSource, Promise<TreeArtMap>>();
 let poe1ExportPromise: Promise<Poe1Export> | null = null;
@@ -272,7 +304,12 @@ export function buildPoe1AscendancyTopology(
   ascendancyName: string,
 ): OfficialPoe1AscendancyTopology {
   const { skillsPerOrbit, orbitRadii } = data.constants ?? {};
-  if (!skillsPerOrbit || !orbitRadii) return { nodes: [], edges: [] };
+  if (!skillsPerOrbit || !orbitRadii) {
+    return { nodes: [], edges: [], backgrounds: [] };
+  }
+  const ascendancyGroups = new Set(Object.values(data.nodes)
+    .filter((node) => node.ascendancyName === ascendancyName && node.group !== undefined)
+    .map((node) => String(node.group)));
   const nodes = Object.entries(data.nodes)
     .filter(([, node]) => node.ascendancyName === ascendancyName &&
       Number.isInteger(node.skill) && Number.isInteger(node.group) &&
@@ -307,17 +344,74 @@ export function buildPoe1AscendancyTopology(
       edges.set(key, from < to ? [from, to] : [to, from]);
     }
   }
+  const startNodes = Object.values(data.nodes).filter((node) =>
+    node.ascendancyName === ascendancyName &&
+    node.orbit === 0 &&
+    node.group !== undefined &&
+    Number.isInteger(node.skill));
+  const startNode = startNodes.find((node) => node.name === ascendancyName) ?? startNodes[0];
+  const startGroup = startNode ? data.groups?.[String(startNode.group)] : undefined;
+  const center = startGroup ? { x: startGroup.x, y: startGroup.y } : undefined;
   return {
     nodes,
     edges: [...edges.values()].sort(([a1, a2], [b1, b2]) => a1 - b1 || a2 - b2),
+    backgrounds: buildPoe1TreeBackgrounds(data, ascendancyGroups),
+    ...(center ? { center } : {}),
+    ...(startNode?.skill !== undefined ? { startId: startNode.skill } : {}),
   };
 }
 
-export function buildPoe1TreeBackgrounds(data: Poe1Export): OfficialPoe1TreeBackground[] {
+/**
+ * Ascendancy nodes use their own round frames, not the passive-tree frames.
+ * Allocated notables and path nodes get the gold ascendancy frame; the start
+ * node uses the middle emblem. Icons are the same export sprites.
+ */
+export function buildPoe1AscendancyArtMap(
+  data: Poe1Export,
+  ascendancyName: string,
+): TreeArtMap {
+  const source: GameSource = 'poe1-passive';
+  if (!isRecord(data.nodes) || !isRecord(data.sprites)) return new Map();
+  const frames = new Map<string, NodeArtStates>();
+  const withFrame = (
+    iconFrame: TreeSpriteFrame | undefined,
+    frameKey: string,
+  ): TreeSpriteFrame | undefined => {
+    if (!iconFrame) return undefined;
+    const overlay = poe1Frame(data, source, 'ascendancy', frameKey);
+    return overlay ? { ...iconFrame, overlay } : iconFrame;
+  };
+  for (const [id, node] of Object.entries(data.nodes)) {
+    if (!node || typeof node !== 'object' || node.ascendancyName !== ascendancyName) continue;
+    if (node.orbit === 0) {
+      const middle = poe1Frame(data, source, 'ascendancy', 'AscendancyMiddle');
+      if (middle) frames.set(id, { active: middle, inactive: middle });
+      continue;
+    }
+    const type = node.isKeystone ? 'keystone' : node.isNotable ? 'notable' : 'normal';
+    const large = node.isKeystone === true || node.isNotable === true;
+    const active = withFrame(
+      poe1Frame(data, source, `${type}Active`, node.icon),
+      large ? 'AscendancyFrameLargeAllocated' : 'AscendancyFrameSmallAllocated',
+    );
+    const inactive = withFrame(
+      poe1Frame(data, source, `${type}Inactive`, node.icon),
+      large ? 'AscendancyFrameLargeNormal' : 'AscendancyFrameSmallNormal',
+    );
+    if (active || inactive) frames.set(id, { active, inactive });
+  }
+  return frames;
+}
+
+export function buildPoe1TreeBackgrounds(
+  data: Poe1Export,
+  groupIds?: ReadonlySet<string>,
+): OfficialPoe1TreeBackground[] {
   const sheet = data.sprites.groupBackground?.['0.5'];
   const href = sheet && safeLocalAssetUrl('poe1-passive', sheet.filename);
   if (!sheet || !href) return [];
-  return Object.values(data.groups ?? {}).flatMap((group) => {
+  return Object.entries(data.groups ?? {}).flatMap(([id, group]) => {
+    if (groupIds && !groupIds.has(id)) return [];
     const background = group.background;
     const crop = background && sheet.coords[background.image];
     if (!background || !crop || !validRect(crop)) return [];
@@ -384,9 +478,41 @@ function loadPoe2Export(): Promise<Poe2Export> {
   return poe2ExportPromise;
 }
 
-/** Returns the local, pinned export only when the development asset gate is on. */
-export function loadLocalPoe2PassiveExport(): Promise<Poe2Export> | undefined {
-  return DEV_ENABLED ? loadPoe2Export() : undefined;
+/** Returns the pinned export; callers treat a failed load as no artwork. */
+export function loadLocalPoe2PassiveExport(): Promise<Poe2Export> {
+  return loadPoe2Export();
+}
+
+let poe2GroupBackgroundPromise: Promise<Poe2Atlas> | null = null;
+const poe2ClassBackgroundPromises = new Map<string, Promise<Poe2Atlas>>();
+
+/**
+ * The official export ships atlases at half resolution, so one atlas pixel is
+ * two tree units. Read the declared scale instead of assuming it.
+ */
+function poe2AtlasScale(atlas: Poe2Atlas): number {
+  const scale = Number(atlas.meta?.scale);
+  return Number.isFinite(scale) && scale > 0 ? 1 / scale : 2;
+}
+
+function loadPoe2GroupBackground(): Promise<Poe2Atlas> {
+  poe2GroupBackgroundPromise ??= getJson<Poe2Atlas>(
+    `${BASE}/poe2-passive/assets/group-background.json`,
+  );
+  return poe2GroupBackgroundPromise;
+}
+
+function loadPoe2ClassBackground(className: string): Promise<Poe2Atlas> {
+  const file = className.toLowerCase();
+  if (!/^[a-z0-9]+$/.test(file)) {
+    return Promise.reject(new Error(`Unsupported PoE 2 class background (${className})`));
+  }
+  let load = poe2ClassBackgroundPromises.get(file);
+  if (!load) {
+    load = getJson<Poe2Atlas>(`${BASE}/poe2-passive/assets/background-${file}.json`);
+    poe2ClassBackgroundPromises.set(file, load);
+  }
+  return load;
 }
 
 export function buildPoe2AscendancyTopology(
@@ -427,6 +553,76 @@ export function buildPoe2AscendancyTopology(
     edges: [...edges.values()].sort(([a1, a2], [b1, b2]) =>
       a1.localeCompare(b1) || a2.localeCompare(b2)),
   };
+}
+
+/**
+ * One `startNode:MainCircle` ring per class-start node. The six shared starts
+ * cover both classes in each pair, which is exactly how the game draws them.
+ */
+export function buildPoe2TreeBackgrounds(
+  data: Poe2Export,
+  groupBackground: Poe2Atlas,
+): OfficialPoe2TreeBackground[] {
+  if (!isRecord(data.nodes)) return [];
+  const frame = poe2Frame('poe2-passive', groupBackground, 'startNode:MainCircle');
+  if (!frame) return [];
+  const scale = poe2AtlasScale(groupBackground);
+  return Object.values(data.nodes)
+    .flatMap((node) => {
+      if (!(node.classStartIndex?.length) || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
+        return [];
+      }
+      return [{
+        x: node.x!,
+        y: node.y!,
+        width: frame.width * scale,
+        height: frame.height * scale,
+        frame,
+      }];
+    })
+    .sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+function poe2AscendancyClassName(
+  data: Poe2Export,
+  ascendancyName: string,
+): string | undefined {
+  return (data.classes ?? []).find((characterClass) =>
+    (characterClass.ascendancies ?? []).some((ascendancy) => ascendancy.name === ascendancyName),
+  )?.name;
+}
+
+/**
+ * The class art frame for one ascendancy. `Class<index>` matches the
+ * ascendancy's position in that class's exported ascendancy array; the frame
+ * is drawn around the ascendancy start node with the export's own offset.
+ */
+export function buildPoe2AscendancyBackground(
+  data: Poe2Export,
+  atlas: Poe2Atlas,
+  ascendancyName: string,
+): OfficialPoe2AscendancyBackground | undefined {
+  for (const characterClass of data.classes ?? []) {
+    const ascendancies = characterClass.ascendancies ?? [];
+    const index = ascendancies.findIndex((ascendancy) => ascendancy.name === ascendancyName);
+    if (index < 0) continue;
+    const frame = poe2Frame(
+      'poe2-passive',
+      atlas,
+      `class${characterClass.name}:Class${index}`,
+    );
+    if (!frame) return undefined;
+    const scale = poe2AtlasScale(atlas);
+    const ascendancy = ascendancies[index]!;
+    return {
+      width: frame.width * scale,
+      height: frame.height * scale,
+      offsetX: Number.isFinite(ascendancy.offsetX) ? ascendancy.offsetX! : 0,
+      offsetY: Number.isFinite(ascendancy.offsetY) ? ascendancy.offsetY! : 0,
+      frame,
+    };
+  }
+  return undefined;
 }
 
 /** Uses the pinned export's exact `skill` IDs for coordinates and topology. */
@@ -578,35 +774,117 @@ function loadTreeArt(source: GameSource): Promise<TreeArtMap> {
   return load;
 }
 
+export interface TreeArtLookup {
+  (nodeId: number | string, allocated: boolean): TreeSpriteFrame | undefined;
+  /** True once the pinned export resolved, successfully or not. */
+  ready: boolean;
+  /** True when at least one node frame resolved. */
+  available: boolean;
+}
+
 /**
- * Loads official sprite metadata only when the Vite dev server is explicitly
- * enabled. Production and ordinary development return no artwork and preserve
- * the existing neutral tree rendering.
+ * Loads official sprite metadata. A checkout without imported exports keeps its
+ * neutral artwork because the request fails into an empty map.
+ *
+ * `ready` and `available` let callers keep the neutral SVG render until real
+ * frames exist, then switch to the canvas artwork pass.
  */
-export function useOfficialTreeArtwork(source: GameSource) {
-  const [frames, setFrames] = useState<TreeArtMap>(() => new Map());
+export function useOfficialTreeArtwork(source: GameSource): TreeArtLookup {
+  const [state, setState] = useState<{ frames: TreeArtMap; ready: boolean }>(
+    () => ({ frames: new Map(), ready: false }),
+  );
   useEffect(() => {
-    if (!DEV_ENABLED) return;
     let active = true;
     void loadTreeArt(source).then((result) => {
-      if (active) setFrames(result);
+      if (active) setState({ frames: result, ready: true });
+    }).catch(() => {
+      if (active) setState({ frames: new Map(), ready: true });
     });
     return () => { active = false; };
   }, [source]);
 
   return useMemo(() => {
-    if (!DEV_ENABLED) return undefined;
-    return (nodeId: number | string, allocated: boolean) => {
-      const node = frames.get(String(nodeId));
+    const lookup = ((nodeId: number | string, allocated: boolean) => {
+      const node = state.frames.get(String(nodeId));
       return allocated ? node?.active ?? node?.inactive : node?.inactive ?? node?.active;
-    };
-  }, [frames]);
+    }) as TreeArtLookup;
+    lookup.ready = state.ready;
+    lookup.available = state.frames.size > 0;
+    return lookup;
+  }, [state]);
+}
+
+/** Official ascendancy node frames (round gold frames), keyed by skill id. */
+export function useOfficialPoe1AscendancyArt(ascendancyName: string): TreeArtLookup {
+  const [state, setState] = useState<{ frames: TreeArtMap; ready: boolean }>(
+    () => ({ frames: new Map(), ready: false }),
+  );
+  useEffect(() => {
+    let active = true;
+    setState({ frames: new Map(), ready: false });
+    void loadPoe1Export().then((data) => {
+      if (active) setState({ frames: buildPoe1AscendancyArtMap(data, ascendancyName), ready: true });
+    }).catch(() => {
+      if (active) setState({ frames: new Map(), ready: true });
+    });
+    return () => { active = false; };
+  }, [ascendancyName]);
+
+  return useMemo(() => {
+    const lookup = ((nodeId: number | string, allocated: boolean) => {
+      const node = state.frames.get(String(nodeId));
+      return allocated ? node?.active ?? node?.inactive : node?.inactive ?? node?.active;
+    }) as TreeArtLookup;
+    lookup.ready = state.ready;
+    lookup.available = state.frames.size > 0;
+    return lookup;
+  }, [state]);
+}
+
+/** Class-start rings plus the group-background atlas; empty without exports. */
+export function useOfficialPoe2TreeBackgrounds() {
+  const [backgrounds, setBackgrounds] = useState<readonly OfficialPoe2TreeBackground[]>([]);
+  useEffect(() => {
+    let active = true;
+    void Promise.all([loadPoe2Export(), loadPoe2GroupBackground()])
+      .then(([data, atlas]) => {
+        if (active) setBackgrounds(buildPoe2TreeBackgrounds(data, atlas));
+      })
+      .catch(() => {
+        if (active) setBackgrounds([]);
+      });
+    return () => { active = false; };
+  }, []);
+  return backgrounds;
+}
+
+/** The class art frame behind the selected ascendancy, when the class has one. */
+export function useOfficialPoe2AscendancyBackground(ascendancyName: string) {
+  const [background, setBackground] = useState<OfficialPoe2AscendancyBackground>();
+  useEffect(() => {
+    let active = true;
+    setBackground(undefined);
+    void loadPoe2Export()
+      .then(async (data) => {
+        const className = poe2AscendancyClassName(data, ascendancyName);
+        if (!className) return undefined;
+        const atlas = await loadPoe2ClassBackground(className);
+        return buildPoe2AscendancyBackground(data, atlas, ascendancyName);
+      })
+      .then((result) => {
+        if (active) setBackground(result);
+      })
+      .catch(() => {
+        if (active) setBackground(undefined);
+      });
+    return () => { active = false; };
+  }, [ascendancyName]);
+  return background;
 }
 
 export function useOfficialPoe1TreeBackgrounds() {
   const [backgrounds, setBackgrounds] = useState<readonly OfficialPoe1TreeBackground[]>([]);
   useEffect(() => {
-    if (!DEV_ENABLED) return;
     let active = true;
     void loadPoe1Export().then((data) => {
       if (active) setBackgrounds(buildPoe1TreeBackgrounds(data));
@@ -615,30 +893,28 @@ export function useOfficialPoe1TreeBackgrounds() {
     });
     return () => { active = false; };
   }, []);
-  return DEV_ENABLED ? backgrounds : [];
+  return backgrounds;
 }
 
 export function useOfficialPoe1AscendancyTopology(ascendancyName: string) {
   const [topology, setTopology] = useState<OfficialPoe1AscendancyTopology>();
   useEffect(() => {
-    if (!DEV_ENABLED) return;
     let active = true;
     setTopology(undefined);
     void loadPoe1Export().then((data) => {
       if (active) setTopology(buildPoe1AscendancyTopology(data, ascendancyName));
     }).catch(() => {
-      if (active) setTopology({ nodes: [], edges: [] });
+      if (active) setTopology({ nodes: [], edges: [], backgrounds: [] });
     });
     return () => { active = false; };
   }, [ascendancyName]);
-  return DEV_ENABLED ? topology : undefined;
+  return topology;
 }
 
-/** Official class portrait from the pinned PoE 1 export, local-dev only. */
+/** Official class portrait from the pinned PoE 1 export when explicitly enabled. */
 export function useOfficialAscendancyPortrait(ascendancyName: string) {
   const [frame, setFrame] = useState<TreeSpriteFrame>();
   useEffect(() => {
-    if (!DEV_ENABLED) return;
     let active = true;
     void loadPoe1Export().then((data) => {
       const result = buildPoe1AscendancyPortrait(data, ascendancyName);
@@ -648,5 +924,5 @@ export function useOfficialAscendancyPortrait(ascendancyName: string) {
     });
     return () => { active = false; };
   }, [ascendancyName]);
-  return DEV_ENABLED ? frame : undefined;
+  return frame;
 }

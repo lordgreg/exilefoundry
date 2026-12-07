@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withRoute } from '../../../scripts/builds/route.mjs';
+import { withRoute } from '../../../scripts/builds-poe1/route.mjs';
 
 describe('checkpoint allocation contract', () => {
   it('keeps allocated ascendancy nodes separate from the complete planned ascendancy', () => {

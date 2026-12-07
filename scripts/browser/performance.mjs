@@ -88,7 +88,7 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const routes = [
     { name: 'poe1-builder', path: '/filter.html', expectedHeading: 'Filter' },
-    { name: 'poe2-production-guides-route', path: '/poe2-builds.html', expectedHeading: 'Builds' },
+    { name: 'poe2-production-guides-route', path: '/builds.html?game=poe2', expectedHeading: 'Builds' },
     {
       name: 'poe1-guide-absolution-guardian',
       path: '/build.html#build=absolution-guardian&step=endgame-pinnacle',

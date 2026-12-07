@@ -1,0 +1,640 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+id: meta-animate-weapon-ranged-arms-necromancer
+name: Ranged Animate Weapons Necromancer
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Animate Weapon of Ranged Arms
+summary: "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line
+  of animated bows, supported by spectres and an Animate Guardian. The trade
+  version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is
+  pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block
+  shell, and levels with Absolution until the transfigured weapon gem is
+  available."
+pros:
+  - weight: 3
+    text: Weapons fire while you move
+  - weight: 3
+    text: Poison scales without your gear
+  - weight: 2
+    text: Spectres and Animate Guardian buffs
+  - weight: 2
+    text: Block-capped Necromancer shell
+  - weight: 1
+    text: Cheap guide uniques before pinnacle
+cons:
+  - weight: 3
+    text: Needs ranged weapons on the ground
+  - weight: 3
+    text: Weapons expire
+  - weight: 2
+    text: Animate Guardian can die
+  - weight: 2
+    text: Poison needs ramp
+  - weight: 1
+    text: Wealthy pinnacle uniques
+ratings:
+  tankiness: 7
+  singleTarget: 7
+  clear: 7
+  cost: 4
+  leveling: 5
+gearProfile: minion-caster
+minionCount: 8
+tree:
+  targets:
+    - minions deal increased damage
+    - increased maximum life
+    - minions have increased attack speed
+    - minion damage
+    - increased skill effect duration
+    - minions have increased maximum life
+    - chance to block
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Summon Raging Spirit
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Added Lightning Damage
+              - Chance to Poison
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Minion Damage
+              - Summon Phantasm
+          - slot: Weapon 1
+            gems:
+              - Shield Charge
+              - Faster Attacks
+          - slot: Boots
+            gems:
+              - Flame Dash
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Summon Raging Spirit and Raise Zombie; life and a 3-link
+            first.
+          - Keep a mana flask until the Absolution swap.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+            note: Any wand; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence.
+      - id: leveling-12-28
+        level: 28
+        main: Summon Raging Spirit
+        trigger:
+          from: 12
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Added Lightning Damage
+              - Chance to Poison
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+              - Minion Damage
+              - Minion Speed
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Summon Raging Spirit carries the early acts; start Absolution when
+            it unlocks.
+          - Keep Raise Zombie, spectres and Flesh Offering alive for the
+            Absolution steps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Cast speed
+            note: Absolution scales with minion gems and cast speed.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the campaign.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Absolution
+        trigger:
+          from: 28
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Physical to Lightning
+              - Spell Echo
+              - Minion Damage
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+          - slot: mana
+            name: Greater Mana Flask
+          - slot: utility
+            name: Amethyst Flask
+          - slot: utility
+            name: Quicksilver Flask
+        band: until-38
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Absolution, Physical to Lightning, Spell Echo, Minion
+            Damage.
+          - Absolution keeps this link until 68, and the 30 points stay on the notables
+            already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Cast speed
+            note: Absolution scales with minion gems and cast speed.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Body Armour
+            mods:
+              - 4-link
+              - Life
+            note: Four links carry the campaign.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Absolution
+        trigger:
+          from: 38
+          link: 5
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Physical to Lightning
+              - Spell Echo
+              - Minion Damage
+              - Controlled Destruction
+          - slot: Helmet
+            gems:
+              - Raise Zombie
+              - Summon Phantasm
+              - Raise Spectre
+              - Minion Life
+          - slot: Boots
+            gems:
+              - Flesh Offering
+              - Desecrate
+              - Conductivity
+          - slot: Shield
+            gems:
+              - Purity of Elements
+          - slot: Weapon 1
+            gems:
+              - Herald of Purity
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+          - slot: mana
+            name: Hallowed Mana Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quartz Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Five-link Absolution and reach 2,000 life; cap elemental resistances
+            first.
+          - Add Physical to Lightning and Spell Echo; keep the spectre package.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion damage
+              - Minion gem levels
+              - Cast speed
+            note: The wand is the minion slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Five links.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+            note: Minion damage first.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 68
+          skill: Animate Weapon of Ranged Arms
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Animate Weapon of Ranged Arms
+              - Chance to Poison
+              - Minion Damage
+              - Added Chaos Damage
+              - Void Manipulation
+          - &a1
+            slot: Gloves
+            gems:
+              - Bone Offering
+              - Desecrate
+              - Convocation
+          - &a2
+            slot: Boots
+            gems:
+              - Raise Spectre
+              - Minion Life
+              - Animate Guardian
+              - Despair
+          - &a3
+            slot: Shield
+            gems:
+              - Determination
+              - Clarity
+          - &a4
+            slot: Weapon 1
+            gems:
+              - Shield Charge
+              - Faster Attacks
+        flasks: &a5
+          - slot: life
+            name: Divine Life Flask
+          - slot: mana
+            name: Eternal Mana Flask
+          - slot: utility
+            name: Granite Flask
+          - slot: utility
+            name: Quartz Flask
+          - slot: utility
+            name: Amethyst Flask
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - Swap to Animate Weapon of Ranged Arms when the transfigured gem is
+            available.
+          - Reach 3,000 life, cap resistances and add Bone Offering plus
+            Desecrate.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Cast speed
+            note: Gem levels are the minion damage.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: Start the six-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Chaos resistance
+            note: Resistances before damage.
+        crafting:
+          - slot: Rings
+            mods:
+              - Elemental resistances
+            note: Bench the resistance the gear is missing.
+      - id: maps-red
+        level: 90
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 80
+        measure: true
+        gems: &a6
+          - slot: Body Armour
+            gems:
+              - Animate Weapon of Ranged Arms
+              - Minion Damage
+              - Void Manipulation
+              - Greater Unleash
+              - Pierce
+              - Greater Multiple Projectiles
+          - *a1
+          - *a2
+          - *a3
+          - *a4
+        flasks: *a5
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the bows, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Wear The Covenant and Darkness Enthroned; keep Bone Offering and
+            spectres up.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion damage
+              - Minion attack speed
+            note: Gem levels beat everything for minions.
+          - slot: Body Armour
+            mods:
+              - The Covenant
+              - 6-link
+              - Minion damage
+            note: The Covenant is the trade damage body.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+              - Chaos resistance
+            note: Minion damage first.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion damage
+            note: Bench minion damage.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Animate Weapon of Ranged Arms
+        trigger:
+          from: 90
+        measure: true
+        gems: *a6
+        flasks: *a5
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Equip Ashes of the Stars, cap chaos resistance at 75% and reach
+            5,000 life.
+          - Use 21/20 gems and keep the Animate Guardian out of the first slam.
+        lookFor:
+          - slot: Amulet
+            mods:
+              - Ashes of the Stars
+              - Life
+              - Attributes
+            note: Ashes adds minion gem levels and reservation.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+              - Chaos resistance
+            note: The shield fixes the last chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion damage
+              - Minion life
+              - Chaos resistance
+            note: Keep minion life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+ascendancyOrder:
+  - node: mindless-aggression
+    lab: 1
+  - node: unnatural-strength
+    lab: 2
+  - node: mistress-of-sacrifice
+    lab: 3
+  - node: commander-of-darkness
+    lab: 4
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a summoner in a bad position.
+uniques:
+  core:
+    - displayName: The Covenant
+      slot: body
+      baseType: Spidersilk Robe
+      ssfSource: Trade body; the minion damage is the reason to wear it.
+    - displayName: Darkness Enthroned
+      slot: belt
+      baseType: Stygian Vise
+      ssfSource: Trade belt; the abyss jewels carry the minion poison chance.
+    - displayName: Ashes of the Stars
+      slot: amulet
+      baseType: Onyx Amulet
+      from: pinnacle
+      ssfSource: Pinnacle unique; quality is the minion gem level and reservation.
+  optional:
+    - displayName: Kalandra's Touch
+      slot: ring
+      baseType: Ring
+    - displayName: Mageblood
+      slot: belt
+      baseType: Heavy Belt
+    - displayName: Leer Cast
+      slot: helmet
+      baseType: Festival Mask
+    - displayName: Kingmaker
+      slot: weapon
+      baseType: Despot Axe
+    - displayName: Gravebind
+      slot: gloves
+      baseType: Hydrascale Gauntlets
+    - displayName: Windscream
+      slot: boots
+      baseType: Reinforced Greaves
+    - displayName: Crown of the Tyrant
+      slot: helmet
+      baseType: Magistrate Crown
+guide:
+  summary:
+    text: >-
+      The animated bows poison from range while you position; The Covenant and Darkness
+      Enthroned carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone
+      Offering, Mistress of Sacrifice and the spectres keep the swarm alive.
+    facts: [ mainSkill, ascendancyId, uniques.core ]
+  leveling:
+    text: >-
+      Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle
+      campaign and the spectre/offering package stays alive. Look for Strength on jewellery
+      before switching to Absolution, then on the belt before maps. Use Herald of Purity
+      without supports in the Absolution steps to leave room to cast.
+    facts: []
+  maps:
+    text: >-
+      Keep Bone Offering and the spectres up, and recast the bows only when the old ones
+      expire.
+    facts: []
+  bossing:
+    text: >-
+      Stack the bows before the burst, refresh the offering, and keep the Animate Guardian out
+      of the first slam.
+    facts: []
+changelog:
+  - season: covens
+    date: 2026-11-29
+    notes:
+      - "First META guide: Ranged Animate Weapons Necromancer."
+meta: true
+budgetOverrides:
+  maps-red: trade
+  pinnacle: trade
+spectres:
+  - Metadata/Monsters/BloodChieftain/MonkeyChiefBloodEnrage
+  - Metadata/Monsters/LeagueAzmeri/SpecialCorpses/RobotArgusMid
+  - Metadata/Monsters/LeagueAzmeri/SpecialCorpses/VikingMid
+filter:
+  slots:
+    weapon:
+      itemClasses:
+        - Wand
+      bases:
+        - Driftwood Wand
+        - Convoking Wand
+    offhand:
+      itemClasses:
+        - Shield
+      bases:
+        - Twig Spirit Shield
+        - Yew Spirit Shield
+        - Bone Spirit Shield
+        - Chiming Spirit Shield
+game: poe1

@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BUILDS } from '../meta/builds.ts';
-import { searchSite, type SearchResult } from './search.ts';
+import type { GameId } from '../core/games/types.ts';
+import { BUILDS } from '../compiled-data/builds.ts';
+import { POE2_GUIDES } from '../compiled-data/poe2Guides.ts';
+import {
+  poe1SearchEntry,
+  poe2SearchEntry,
+  searchPages,
+  searchSite,
+  type SearchResult,
+} from './search.ts';
 
 function SearchIcon() {
   return (
@@ -33,26 +41,36 @@ function ResultRow({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-sm font-medium text-zinc-100">{result.title}</span>
-        <span className="text-[9px] uppercase tracking-wide text-zinc-600">
+        <span className="text-[9px] uppercase tracking-wide text-zinc-400">
           {result.kind === 'build' ? 'Build' : 'Page'}
         </span>
       </div>
-      <p className="mt-0.5 text-[11px] text-zinc-500">{result.subtitle}</p>
+      <p className="mt-0.5 text-[11px] text-zinc-400">{result.subtitle}</p>
       {result.chips && result.chips.length > 0 && (
-        <p className="mt-1 text-[10px] text-zinc-600">{result.chips.join(' · ')}</p>
+        <p className="mt-1 text-[10px] text-zinc-400">{result.chips.join(' · ')}</p>
       )}
     </a>
   );
 }
 
 /** Global search: Ctrl/Cmd+K, title/skill/ascendancy/tag matches and site pages. */
-export default function SiteSearch() {
+export default function SiteSearch({ game }: { game: GameId }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => searchSite(query, BUILDS), [query]);
+  const entries = useMemo(
+    () =>
+      game === 'poe2'
+        ? POE2_GUIDES.map(poe2SearchEntry)
+        : BUILDS.map(poe1SearchEntry),
+    [game],
+  );
+  const results = useMemo(
+    () => searchSite(query, entries, searchPages(game)),
+    [query, entries, game],
+  );
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -95,11 +113,11 @@ export default function SiteSearch() {
         aria-label="Search (Ctrl+K)"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+        className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
       >
         <SearchIcon />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-600 sm:inline">
+        <kbd className="hidden rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-400 sm:inline">
           Ctrl K
         </kbd>
       </button>
@@ -118,7 +136,7 @@ export default function SiteSearch() {
               className="w-full max-w-2xl overflow-hidden rounded-xl border border-ink-600 bg-ink-900 shadow-2xl"
             >
               <div className="flex items-center gap-2 border-b border-ink-700 px-3 py-2.5">
-                <span className="text-zinc-500">
+                <span className="text-zinc-400">
                   <SearchIcon />
                 </span>
                 <input
@@ -142,19 +160,19 @@ export default function SiteSearch() {
                   }}
                   placeholder="Search builds, ascendancies, pages…"
                   aria-label="Search"
-                  className="w-full bg-transparent text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+                  className="w-full bg-transparent text-sm text-zinc-100 outline-none placeholder:text-zinc-400"
                 />
                 <button
                   type="button"
                   onClick={close}
-                  className="rounded border border-ink-700 px-1.5 py-0.5 text-[10px] text-zinc-500 hover:text-zinc-200"
+                  className="rounded border border-ink-700 px-1.5 py-0.5 text-[10px] text-zinc-400 hover:text-zinc-200"
                 >
                   Esc
                 </button>
               </div>
               <div className="max-h-[60vh] overflow-y-auto p-2">
                 {results.length === 0 ? (
-                  <p className="px-3 py-6 text-center text-sm text-zinc-500">
+                  <p className="px-3 py-6 text-center text-sm text-zinc-400">
                     No builds or pages match “{query}”.
                   </p>
                 ) : (
@@ -162,7 +180,7 @@ export default function SiteSearch() {
                     {results.map((result, index) => (
                       <div key={`${result.kind}-${result.id}`}>
                         {(index === 0 || results[index - 1]!.kind !== result.kind) && (
-                          <p className="px-3 pt-2 pb-1 text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+                          <p className="px-3 pt-2 pb-1 text-[9px] uppercase tracking-[0.18em] text-zinc-400">
                             {result.kind === 'build' ? 'Builds' : 'Pages'}
                           </p>
                         )}
@@ -176,7 +194,7 @@ export default function SiteSearch() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-wrap gap-3 border-t border-ink-700 px-3 py-2 text-[10px] text-zinc-600">
+              <div className="flex flex-wrap gap-3 border-t border-ink-700 px-3 py-2 text-[10px] text-zinc-400">
                 <span>↑↓ to move</span>
                 <span>Enter to open</span>
                 <span>Esc to close</span>

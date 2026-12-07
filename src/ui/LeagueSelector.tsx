@@ -20,7 +20,7 @@ export function LeagueSelector({
     <section aria-labelledby={`${id}-heading`}>
       <h2
         id={`${id}-heading`}
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
       >
         League
       </h2>
@@ -41,7 +41,7 @@ export function LeagueSelector({
           <svg
             viewBox="0 0 12 12"
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 top-1/2 size-3 -translate-y-1/2 text-zinc-500"
+            className="pointer-events-none absolute right-2 top-1/2 size-3 -translate-y-1/2 text-zinc-400"
           >
             <path
               d="M2 4.5L6 8l4-3.5"
@@ -53,7 +53,7 @@ export function LeagueSelector({
             />
           </svg>
         </div>
-        {note && <p className="text-[11px] text-zinc-600">{note}</p>}
+        {note && <p className="text-[11px] text-zinc-400">{note}</p>}
       </div>
     </section>
   );

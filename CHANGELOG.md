@@ -765,7 +765,7 @@ Goals, gear targets and crafting, step by step.
 The Wickerman, and quality earns its place at red maps.
 
 - Every build guide now has a **Wickerman** section for the Covens league mechanic. It shows the four Viscera slots — head, torso, upper limb and lower limb — and follows the selected guide step, so leveling, mapping and bossing each have their own set.
-- A reviewed [`viscera.yaml`](./src/builds/config/viscera.yaml) carries 36 best-in-slot Viscera with tier effects, source and area. Eleven archetype profiles cover all sixteen builds; the compiler rejects an item that does not exist, does not fit the slot, or does not have the named tier.
+- A reviewed [`viscera.yaml`](./src/presets/poe1/3_30-viscera.yaml) carries 36 best-in-slot Viscera with tier effects, source and area. Eleven archetype profiles cover all sixteen builds; the compiler rejects an item that does not exist, does not fit the slot, or does not have the named tier.
 - The picks are tailored: Spectre Necromancer takes **Nightmarish Wings of Catarina** for +1 maximum Spectres, Flicker Slayer takes **Eater of Worlds' Head** for frenzy charges on crit, and Righteous Fire takes **Goatman's Horn** with **Searing Exarch's Descry**.
 - **Gem quality and Vaal levels are now endgame investments.** They are measured and shown only at `maps-red` and `pinnacle`; `until-68` and `maps-early` use 0% quality and uncorrupted gems. A guide built around a Vaal gem can opt in earlier with `gemQualityFrom: leveling`.
 - The checkpoint config is part of the calibration hash, so moving quality, gem caps, levels or budgets invalidates the report. Calibration is green at 96 must-pass observations, ten must-fail mutations and one ablation probe; the Dad maps-early damage floor moves to 4,500 because the minion builds without quality gems honestly measure 4,770 and 4,793.
@@ -1863,7 +1863,7 @@ Economy tiers and the daily refresh.
   divination cards and high-value unique bases.
 - Tiering converts chaos to divine, filters names to valid BaseTypes, and falls
   back to static lists when data is missing.
-- Hand-written overrides in `src/presets/economy-overrides.yaml` always win.
+- Hand-written overrides in `src/presets/poe1/filter/global-presets.yaml` always win.
 - A daily GitHub Actions workflow refreshes the snapshot and opens a PR when
   tiers change; manual dispatch is available.
 

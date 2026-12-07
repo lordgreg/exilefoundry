@@ -1,0 +1,627 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+id: absolution-guardian
+name: Absolution Guardian
+class: Templar
+ascendancyId: guardian
+family: minion
+mainSkill: Absolution
+summary: >-
+  Absolution turns a single cast into a squad of lightning sentinels that keep
+  attacking while you move. The Guardian shell supplies the defences and the
+  relic army, so the build is a relaxed mapper that still has a real boss
+  rotation, and it needs no unique.
+
+pros:
+  - { weight: 3, text: "Minions fight for you" }
+  - { weight: 3, text: "Forgiving Guardian defences" }
+  - { weight: 2, text: "No required unique" }
+  - { weight: 2, text: "Good pack clear" }
+  - { weight: 1, text: "Relaxed league starter" }
+
+cons:
+  - { weight: 3, text: "Minion AI" }
+  - { weight: 3, text: "Needs setup for bosses" }
+  - { weight: 2, text: "Recasting loses damage" }
+  - { weight: 2, text: "Slower mapper" }
+  - { weight: 1, text: "No elemental reflect" }
+
+ratings:
+  tankiness: 7
+  singleTarget: 8
+  clear: 6
+  cost: 8
+  leveling: 7
+
+gearProfile: caster
+minionCount: 3
+
+tree:
+  targets:
+    - minions deal increased damage
+    - minion damage
+    - minions have increased attack speed
+    - increased lightning damage
+    - maximum life
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Absolution
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+          - slot: Weapon 1
+            gems:
+              - Holy Flame Totem
+          - slot: Helmet
+            gems:
+              - Clarity
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Sentinels are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Absolution; life and a 3-link matter more than minion
+            damage in Act 1.
+          - Keep the weapon current, but do not spend currency on a rare yet.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+      - id: leveling-12-28
+        level: 28
+        main: Absolution
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Holy Flame Totem
+          - slot: Shield
+            gems:
+              - Determination
+              - Convocation
+          - slot: Helmet
+            gems:
+              - Clarity
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Absolution and add Minion Damage; the minions start carrying
+            packs.
+          - Take the first two labs when they unlock; the relics are a large
+            damage step.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Absolution
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          The four-link is unchanged at 38. Convocation, Clarity, Desecrate and
+          Cast when Damage Taken with Immortal Call come online; the fifth link
+          waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+          - slot: Weapon 1
+            gems:
+              - Convocation
+              - Clarity
+          - slot: Shield
+            gems:
+              - Determination
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+        band: until-38
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - The body link is unchanged at 38.
+          - Gems new at 38 are Desecrate, Cast when Damage Taken, Immortal Call.
+          - Absolution keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Absolution
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+              - Controlled Destruction
+          - slot: Weapon 1
+            gems:
+              - Convocation
+              - Clarity
+          - slot: Shield
+            gems:
+              - Determination
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through the sentinels.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance until it is capped.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Absolution and reach 2,000 life; cap elemental resistances
+            first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Absolution
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+              - Predator
+          - slot: Weapon 1
+            gems:
+              - Convocation
+              - Clarity
+          - slot: Shield
+            gems:
+              - Determination
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing through the sentinels.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Absolution
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+              - Predator
+              - Lightning Penetration
+          - slot: Weapon 1
+            gems:
+              - Convocation
+              - Clarity
+          - slot: Shield
+            gems:
+              - Determination
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Absolution
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Absolution
+              - Added Lightning Damage
+              - Minion Damage
+              - Elemental Focus
+              - Predator
+              - Lightning Penetration
+          - slot: Weapon 1
+            gems:
+              - Convocation
+              - Clarity
+          - slot: Shield
+            gems:
+              - Determination
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Absolution and awakened minion supports; defence stays the
+            priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life keeps the sentinels alive through bosses.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
+
+ascendancyOrder:
+  - { node: time-of-need, lab: 1 }
+  - { node: radiant-crusade, lab: 2 }
+  - { node: bastion-of-hope, lab: 3 }
+  - { node: unwavering-crusade, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a caster in a bad position.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Absolution Guardian turns one cast into a squad of lightning sentinels that keep
+      attacking while you move. It needs no unique.
+    facts: [ mainSkill, ascendancyId ]
+  leveling:
+    text: >-
+      Level with Holy Flame Totem until Absolution is available, then keep the sentinels
+      between you and the pack.
+    facts: []
+  maps:
+    text: >-
+      Keep the sentinels refreshed ahead of the pack and let the filter hide the rest.
+    facts: []
+  bossing:
+    text: >-
+      Recast Absolution before the burst, keep Convocation ready, and move when the slam
+      lands.
+    facts: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

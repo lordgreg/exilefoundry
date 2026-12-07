@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   isSafeRelativePath,
   splitSafeRelativePath,
@@ -8,35 +8,18 @@ import {
   officialTreeSourceIds,
 } from './sources.ts';
 
-export const OFFICIAL_ASSETS_ENV = 'EXILEFOUNDRY_OFFICIAL_ASSETS';
 export const OFFICIAL_ASSETS_URL_PREFIX = '/__official-assets/';
 
-export interface OfficialAssetsCacheEnvironment {
-  readonly XDG_CACHE_HOME?: string;
-  readonly HOME?: string;
-}
+/** Repository-local import cache. Gitignored; the deploy build bundles it. */
+export const OFFICIAL_ASSETS_CACHE_DIR = join('.cache', 'official-assets');
 
 /**
- * External cache root mandated for local development assets:
- * `${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets`.
- *
- * The repository, CI artifacts and production build never contain these files.
+ * The imported official exports live beside the other pinned caches. They are
+ * never committed; `npm run build` copies the manifest-verified files into the
+ * deployed output, and the dev server serves them from the same place.
  */
-export function officialAssetsCacheRoot(environment: OfficialAssetsCacheEnvironment): string {
-  const configured = environment.XDG_CACHE_HOME?.trim();
-  const home = environment.HOME?.trim();
-  const base = configured || (home ? join(home, '.cache') : undefined);
-  if (!base) {
-    throw new Error(`Set XDG_CACHE_HOME or HOME to resolve the ${OFFICIAL_ASSETS_ENV} cache; refusing to default to a temporary directory`);
-  }
-  return join(base, 'opencode', 'exilefoundry', 'official-assets');
-}
-
-/** The switch is opt-in and exact; any other value leaves the dev route off. */
-export function officialAssetsDevEnabled(
-  environment: Readonly<Record<string, string | undefined>>,
-): boolean {
-  return environment[OFFICIAL_ASSETS_ENV] === '1';
+export function officialAssetsCacheRoot(): string {
+  return resolve(OFFICIAL_ASSETS_CACHE_DIR);
 }
 
 export function officialAssetsSourceDir(cacheRoot: string, sourceId: string): string {
@@ -56,8 +39,8 @@ export interface OfficialAssetRequest {
 }
 
 /**
- * Parse a development URL. Only exact, safe relative paths under a known
- * source can produce a request; everything else returns null.
+ * Parse an asset URL. Only exact, safe relative paths under a known source can
+ * produce a request; everything else returns null.
  */
 export function parseOfficialAssetRequestPath(pathname: string): OfficialAssetRequest | null {
   if (typeof pathname !== 'string' || !pathname.startsWith(OFFICIAL_ASSETS_URL_PREFIX)) {

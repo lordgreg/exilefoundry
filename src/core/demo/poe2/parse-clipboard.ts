@@ -5,6 +5,9 @@ export interface Poe2ClipboardItem {
   waystoneTier?: number;
   itemLevel?: number;
   stackSize?: number;
+  baseArmour?: number;
+  baseEvasion?: number;
+  baseEnergyShield?: number;
 }
 
 export interface Poe2ClipboardDiagnostic {
@@ -169,6 +172,29 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
     }
   } else if (itemLevelFields.length > 1) {
     diagnostics.push(diag(itemLevelFields[1]!, 'Repeated Item Level field; level omitted.'));
+  }
+  const defenceField = (name: string): number | undefined => {
+    const fields = entries.filter((entry) => isField(entry, name));
+    if (fields.length === 0) return undefined;
+    if (fields.length > 1) {
+      diagnostics.push(diag(fields[1]!, `Repeated ${name} field; value omitted.`));
+      return undefined;
+    }
+    const raw = fields[0]!.value.slice(name.length + 1).trim();
+    const match = /^(\d+)/.exec(raw);
+    if (!match || !Number.isSafeInteger(Number(match[1]))) {
+      diagnostics.push(diag(fields[0]!, `Invalid ${name}; value omitted.`));
+      return undefined;
+    }
+    return Number(match[1]);
+  };
+  item.baseArmour = defenceField('Armour');
+  item.baseEvasion = defenceField('Evasion');
+  item.baseEnergyShield = defenceField('Energy Shield');
+  if (className === 'Body Armours' || className === 'Bucklers') {
+    item.baseArmour ??= 0;
+    item.baseEvasion ??= 0;
+    item.baseEnergyShield ??= 0;
   }
   const stackFields = entries.filter((entry) => isField(entry, 'Stack Size'));
   if (stackFields.length === 1) {

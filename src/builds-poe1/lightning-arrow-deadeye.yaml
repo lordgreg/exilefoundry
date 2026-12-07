@@ -1,0 +1,657 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: lightning-bow
+id: lightning-arrow-deadeye
+name: Lightning Arrow Deadeye
+class: Ranger
+ascendancyId: deadeye
+family: bow
+mainSkill: Lightning Arrow
+summary: >-
+  League-start bow build. One skill in the body armour, a physical bow with
+  attack speed, and gem levels carry the damage: nothing here needs a unique, so
+  the same gear works on day one of a solo league. It is the second build the
+  pipeline proves, and the first that is not a minion one.
+
+pros:
+  - { weight: 3, text: "Fast ranged clear" }
+  - { weight: 3, text: "Strong league starter" }
+  - { weight: 2, text: "Scales hard into maps" }
+  - { weight: 2, text: "Safe ranged play" }
+  - { weight: 1, text: "Easy bow upgrades" }
+
+cons:
+  - { weight: 3, text: "Evasion can fail" }
+  - { weight: 3, text: "Needs single-target investment" }
+  - { weight: 2, text: "Expensive crit gear" }
+  - { weight: 2, text: "Physical burst kills" }
+  - { weight: 1, text: "Mana issues while leveling" }
+
+ratings:
+  tankiness: 4
+  singleTarget: 6
+  clear: 8
+  cost: 8
+  leveling: 5
+
+guide:
+  summary:
+    text: >-
+      Lightning Arrow Deadeye is a fast bow build. A rare bow, added lightning and critical
+      strikes carry the damage; no unique is required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with Split Arrow until Lightning Arrow unlocks, then add added lightning and the
+      critical supports as they unlock. Keep the mana flask and follow the listed Precision
+      cap through white maps.
+    facts: []
+  maps:
+    text: >-
+      Keep the bow current, cap the elemental resistances, and let the filter hide the rest.
+    facts: []
+  bossing:
+    text: >-
+      Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee.
+      At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask
+      equipped and pause between bursts when charges run out.
+    facts: []
+gearProfile: bow
+
+tree:
+  targets:
+    - increased damage with bows
+    - increased projectile damage
+    - increased maximum life
+    - increased physical damage
+    - increased attack speed
+    - increased critical strike chance
+    - critical strike multiplier
+    - increased elemental damage
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Lightning Arrow
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+          - slot: Helmet
+            gems:
+              - Split Arrow
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Clarity
+                maxLevel: 1
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3, then medium.
+          - slot: mana
+            name: Small Mana Flask
+            note: Lightning Arrow is mana-hungry before leech.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Lightning Arrow; a physical bow with attack speed is the
+            first upgrade.
+          - Life, a 3-link and movement speed carry Act 1.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+            note: A magic bow is enough in Act 1.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Attack speed
+            note: Bench attack speed if the bow has a free suffix.
+      - id: leveling-12-28
+        level: 28
+        main: Lightning Arrow
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Faster Attacks
+              - Increased Critical Strikes
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - name: Precision
+                maxLevel: 1
+              - Flame Dash
+          - slot: Gloves
+            gems:
+              - Frenzy
+          - slot: Boots
+            gems:
+              - Grace
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits, from level 27.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Added Lightning Damage and Faster Attacks to Lightning Arrow.
+          - Herald of Thunder and Grace are the core auras.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is the damage slot.
+          - slot: Quiver
+            mods:
+              - Life
+              - Elemental resistances
+              - Critical strike multiplier
+            note: Quiver is cheap damage and defence.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Quiver
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Lightning Arrow
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Elemental Damage with Attacks replaces Faster Attacks in the
+          four-link. Grace and Flame Dash come online; the campaign caps hold
+          Elemental Damage with Attacks and Flame Dash inside the early-budget
+          attributes. The fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - name: Elemental Damage with Attacks
+                maxLevel: 5
+                note: "Strength 34: level 6 asks for 37."
+              - Increased Critical Strikes
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 6
+                note: "Intelligence 79: level 7 asks for 85."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 7
+                note: "Intelligence 79: level 8 asks for 83."
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24; medium is too small by now.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits, from level 27.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement, not damage.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance from level 18.
+        band: until-38
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Lightning Arrow, Added Lightning Damage, Elemental
+            Damage with Attacks, Increased Critical Strikes.
+          - Lightning Arrow keeps this link until 68, and the 42 points stay on the
+            notables already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is the damage slot.
+          - slot: Quiver
+            mods:
+              - Life
+              - Elemental resistances
+              - Critical strike multiplier
+            note: Quiver is cheap damage and defence.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Quiver
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Lightning Arrow
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - name: Added Lightning Damage
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - name: Elemental Damage with Attacks
+                maxLevel: 17
+                note: "Strength 64: level 18 asks for 66."
+              - name: Increased Critical Strikes
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 8
+                note: "Intelligence 94: level 9 asks for 98."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 9
+                note: "Intelligence 94: level 10 asks for 96."
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Drops from level 60; instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits; the biggest single damage flask.
+          - slot: utility
+            name: Silver Flask
+            note: 'Onslaught: attack speed while it lasts.'
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing to walk out of a pack.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Lightning Arrow and reach 2,000 life; cap elemental
+            resistances.
+          - The bow and quiver carry the damage; do not over-invest in armour.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: A rare bow is still the main slot.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Crit multi is the damage stat.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Lightning Arrow
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - name: Added Lightning Damage
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - Elemental Damage with Attacks
+              - name: Increased Critical Strikes
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
+              - name: Increased Critical Damage
+                maxLevel: 14
+                note: "Intelligence 94: level 15 asks for 96."
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - name: Herald of Thunder
+                maxLevel: 8
+                note: "Intelligence 94: level 9 asks for 98."
+          - slot: Helmet
+            gems:
+              - Grace
+              - name: Precision
+                maxLevel: 1
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 2
+                note: "Strength 84: level 3 asks for 88."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 9
+                note: "Intelligence 94: level 10 asks for 96."
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Diamond Flask
+            note: Lucky crits.
+          - slot: utility
+            name: Silver Flask
+            note: Onslaught.
+          - slot: utility
+            name: Amethyst Flask
+            note: Caps chaos resistance for pinnacle bosses.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link and upgrade the bow.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: The bow is the damage slot.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Quiver
+            mods:
+              - Life
+              - Critical strike multiplier
+              - Elemental resistances
+            note: Quiver fixes resists and damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike chance
+            note: Bench crit chance if the bow has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Lightning Arrow
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Elemental Damage with Attacks
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - Precision
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 11
+                note: "Strength 124: level 12 asks for 125."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 15
+                note: "Shared bow red-map cap; intelligence 179 would allow a higher level."
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
+          - Critical strike multiplier is the red-map damage upgrade.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: Upgrade the bow before the quiver.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link is the gate.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Crit multi.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Critical strike multiplier
+            note: Bench crit multi on a free suffix.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Lightning Arrow
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Lightning Arrow
+              - Added Lightning Damage
+              - Elemental Damage with Attacks
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - Faster Attacks
+          - slot: Weapon 1
+            gems:
+              - Sniper's Mark
+              - Herald of Thunder
+          - slot: Helmet
+            gems:
+              - Precision
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: 'Level 1-5 only: higher levels need bigger hits before it triggers.'
+              - name: Immortal Call
+                maxLevel: 16
+                note: "Strength 144: level 17 asks for 146."
+          - slot: Boots
+            gems:
+              - name: Flame Dash
+                maxLevel: 16
+                note: "Shared bow pinnacle cap; intelligence 174 would allow a higher level."
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Lightning Arrow and awakened elemental supports.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Physical DPS
+              - Attack speed
+              - Critical strike chance
+            note: The endgame bow is the last big purchase.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Critical strike multiplier
+            note: Fix chaos resistance here.
+          - slot: Jewels
+            mods:
+              - Life
+              - Critical strike multiplier
+            note: Keep life on every jewel.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - node: gathering-winds
+    lab: 1
+  - node: far-shot
+    lab: 2
+  - node: endless-munitions
+    lab: 3
+  - node: focal-point
+    lab: 4
+
+bandit: kill-all
+
+pantheon:
+  major: brineking
+  minor: gruthkul
+  note: Brineking stops the stun lock that ends a dodge build; swap the minor to
+    Ralakesh if bleeding is the problem.
+
+uniques:
+  core: []
+  optional: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

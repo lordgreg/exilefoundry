@@ -13,6 +13,16 @@
   --color-gold-300: #e8c98f;
 }
 
+/*
+ * Height of the sticky site header on the guide pages at `lg`, where neither
+ * row wraps: 12px padding + 48px brand row + 12px gap + 39px page nav + 12px
+ * padding + 1px border = 124px. The guide step rail docks below this, so a
+ * change to SiteHeader's rows has to update this value with it.
+ */
+:root {
+  --site-header-height: 7.75rem;
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -58,5 +68,20 @@
   pre::-webkit-scrollbar-thumb {
     background: var(--color-ink-600);
     border-radius: 4px;
+  }
+}
+
+/*
+ * The page is a reading surface: honour a reduced-motion preference for every
+ * transition and animation rather than only the landing prototypes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

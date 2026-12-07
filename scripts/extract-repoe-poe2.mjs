@@ -13,7 +13,7 @@ export const PIN = Object.freeze({
 });
 
 const ROOT = 'https://raw.githubusercontent.com/repoe-fork/poe2';
-const REVIEW_PATH = new URL('../docs/poe2/registry-review.json', import.meta.url);
+const REVIEW_PATH = new URL('../src/core/data/poe2-registry-review.json', import.meta.url);
 const SOURCE_PATHS = {
   baseItems: 'data/base_items.json',
   itemClasses: 'data/item_classes.json',
@@ -48,11 +48,15 @@ function assertUniqueRows(rows, label) {
       if (ids.has(row.sourceId)) fail(`Duplicate ${label} sourceId "${row.sourceId}"`);
       ids.add(row.sourceId);
     }
-    if (typeof row.probe !== 'string' || !/^[a-z0-9-]+$/.test(row.probe)) {
-      fail(`${label}[${index}] must have client probe evidence`);
+    if (row.probe !== null &&
+        (typeof row.probe !== 'string' || !/^[a-z0-9-]+$/.test(row.probe))) {
+      fail(`${label}[${index}].probe must be a lowercase slug or null`);
     }
-    if (row.clientLoad !== 'accepted') {
-      fail(`${label}[${index}].clientLoad must be "accepted"`);
+    if (row.clientLoad === 'accepted' && row.probe === null) {
+      fail(`${label}[${index}] needs a probe when clientLoad is "accepted"`);
+    }
+    if (!['accepted', 'not-tested'].includes(row.clientLoad)) {
+      fail(`${label}[${index}].clientLoad must be "accepted" or "not-tested"`);
     }
     if (!['matched', 'not-tested'].includes(row.clientMatch)) {
       fail(`${label}[${index}].clientMatch must be "matched" or "not-tested"`);

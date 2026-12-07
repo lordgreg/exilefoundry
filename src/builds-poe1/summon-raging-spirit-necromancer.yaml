@@ -1,0 +1,615 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: minion
+id: summon-raging-spirit-necromancer
+name: Summon Raging Spirit Necromancer
+class: Witch
+ascendancyId: necromancer
+family: minion
+mainSkill: Summon Raging Spirit
+summary: >-
+  League-start minion build that trades skeletons for a swarm of raging spirits.
+  The spirits are temporary, aggressive and scale with minion damage, so the
+  same budget caster gear that proves the skeleton build proves this one. No
+  required unique.
+
+dad: true
+
+pros:
+  - { weight: 3, text: "No required unique" }
+  - { weight: 3, text: "Spirits seek enemies" }
+  - { weight: 2, text: "High damage uptime" }
+  - { weight: 2, text: "Shared caster gear" }
+  - { weight: 1, text: "Strong boss setup" }
+
+cons:
+  - { weight: 3, text: "Spirits expire" }
+  - { weight: 3, text: "Fragile without minions" }
+  - { weight: 2, text: "Slow clear" }
+  - { weight: 2, text: "Many gem slots" }
+  - { weight: 1, text: "Clunky early leveling" }
+
+ratings:
+  tankiness: 5
+  singleTarget: 8
+  clear: 6
+  cost: 8
+  leveling: 7
+
+guide:
+  summary:
+    text: >-
+      Summon Raging Spirit Necromancer is a league-start minion build. The spirits seek
+      enemies on their own, the caster gear is shared with the skeleton build, and no unique
+      is required.
+    facts: [ mainSkill, ascendancyId ]
+    signed: { by: "maintainer", at: "2026-11-26T00:00:00Z" }
+  leveling:
+    text: >-
+      Level with raging spirits and a minion damage support; they are available early and keep
+      moving while you do. A mana flask covers the repeated casts.
+    facts: []
+  maps:
+    text: >-
+      The spirits cannot body-block - enemies pass through them and they cannot taunt - so treat them as ranged damage, cap elemental resistances, and let the filter
+      hide the rest.
+    facts: []
+  bossing:
+    text: >-
+      Refresh the swarm before the burst, keep Flesh Offering up, and recast after every phase
+      change.
+    facts: []
+minionCount: 10
+
+tree:
+  targets:
+    - minions deal increased damage
+    - minions have increased attack speed
+    - minions have increased maximum life
+    - increased maximum life
+    - increased skill effect duration
+    - increased fire damage
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Summon Raging Spirit
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Added Fire Damage
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+          - slot: Helmet
+            gems:
+              - Clarity
+          - slot: Boots
+            gems:
+              - Raise Zombie
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spirits are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Summon Raging Spirit; life and a 3-link matter more than
+            minion damage in Act 1.
+          - Keep the weapon current, but do not spend currency on a rare yet.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Minion gem levels
+              - Cast speed
+            note: A +1 minion wand is the first real upgrade.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: A 3-link is enough.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Movement speed is defence while leveling.
+      - id: leveling-12-28
+        level: 28
+        main: Summon Raging Spirit
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Minion Speed
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Desecrate
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Convocation
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Swap to Summon Raging Spirit and add Minion Damage; the minions
+            start carrying packs.
+          - Keep Flesh Offering and Desecrate for the offering buff.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-28-38
+        level: 38
+        main: Summon Raging Spirit
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Multistrike replaces Minion Speed in the four-link. Generosity,
+          Desecrate and Cast when Damage Taken with Immortal Call come online;
+          the fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Multistrike
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+        band: until-38
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Summon Raging Spirit, Minion Damage, Melee Physical
+            Damage, Multistrike.
+          - Gems new at 38 are Generosity, Cast when Damage Taken, Immortal Call.
+          - Summon Raging Spirit keeps this link until 68, and the 42 points stay on the
+            notables already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Gem levels beat added damage for minions.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Stay defensive; the minions do the damage.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+            note: Any minion jewel is useful.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage on a free suffix.
+      - id: leveling-38-68
+        level: 68
+        main: Summon Raging Spirit
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Multistrike
+              - Feeding Frenzy
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Summon Raging Spirit and reach 2,000 life; cap elemental
+            resistances first.
+          - The 6-link is the largest damage step; do not skip it for a rare
+            chest.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the damage step.
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: Do not replace a +1 wand with a rare without it.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance; do not chase minion mods on the chest.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Summon Raging Spirit
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Multistrike
+              - Feeding Frenzy
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Movement.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start saving for the 6-link body.
+          - Cap resistances and reach 3,000 life before red maps.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: The wand is the stable damage slot.
+          - slot: Body Armour
+            mods:
+              - 5-link
+              - Life
+              - Elemental resistances
+            note: 5-link now, 6-link next.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+              - Minion Damage
+            note: Rings fix resists cheaply.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage if the wand has a free suffix.
+      - id: maps-red
+        level: 90
+        main: Summon Raging Spirit
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Multistrike
+              - Feeding Frenzy
+              - Added Fire Damage
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link the main skill and move to 20% quality gems from this step.
+          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
+            for you.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: This is the last slot to downgrade for defence.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: The 6-link is the red-map damage gate.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Minion Damage
+            note: Bench minion damage; keep a spare before corrupting.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Summon Raging Spirit
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Summon Raging Spirit
+              - Minion Damage
+              - Melee Physical Damage
+              - Multistrike
+              - Feeding Frenzy
+              - Added Fire Damage
+          - slot: Weapon 1
+            gems:
+              - Flesh Offering
+              - Generosity
+          - slot: Helmet
+            gems:
+              - Desecrate
+          - slot: Gloves
+            gems:
+              - name: Cast when Damage Taken
+                maxLevel: 5
+                note: Level 1-5 only.
+              - Immortal Call
+          - slot: Boots
+            gems:
+              - Flame Dash
+              - Arcane Surge
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
+            bosses.
+          - Use 21/20 Summon Raging Spirit and awakened minion supports; defence
+            stays the priority.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Minion Damage
+              - Cast speed
+            note: A +2 minion wand is the endgame goal.
+          - slot: Amulet
+            mods:
+              - +1 to Level of all Minion Skill Gems
+              - Life
+              - Chaos resistance
+            note: Use the amulet to fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Minion Damage
+              - Minion Life
+              - Life
+            note: Minion life is less important than minion damage for SRS.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance if the amulet has a free suffix.
+
+ascendancyOrder:
+  - { node: mindless-aggression, lab: 1 }
+  - { node: commander-of-darkness, lab: 2 }
+  - { node: mistress-of-sacrifice, lab: 3 }
+  - { node: bone-barrier, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a caster in a bad position.
+uniques:
+  core: []
+  optional: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

@@ -1,4 +1,4 @@
-import registry from '../../../../docs/poe2/filter-registry.json';
+import registry from '../../data/poe2-registry.json';
 
 export const POE2_FILTER_REGISTRY = Object.freeze({
   classes: Object.freeze([...registry.classes]),

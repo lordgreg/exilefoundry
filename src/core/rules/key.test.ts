@@ -9,14 +9,9 @@ describe('configKey', () => {
     expect(
       configKey({ mode: 'ascendancy', ascendancyId: 'necromancer' }),
     ).toBe('ascendancy:necromancer');
-    expect(
-      configKey({
-        mode: 'meta',
-        leagueId: 'l',
-        skillId: 's',
-        ascendancyId: 'a',
-      }),
-    ).toBe('meta:l:s:a');
+    expect(configKey({ mode: 'build', buildId: 'arc-elementalist' })).toBe(
+      'build:arc-elementalist',
+    );
   });
 
   it('shares one scratch key for both starting points', () => {

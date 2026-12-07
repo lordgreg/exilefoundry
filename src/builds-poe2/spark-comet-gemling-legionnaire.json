@@ -1,0 +1,2520 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "forbidden-rites",
+  "id": "spark-comet-gemling-legionnaire",
+  "name": "Spark Comet Gemling Legionnaire",
+  "className": "Mercenary",
+  "ascendancy": "Gemling Legionnaire",
+  "ascendancyId": "gemling-legionnaire",
+  "family": "caster",
+  "mainSkill": "Spark",
+  "summary": "A Mercenary that casts a Sorceress spell: Spark fills the screen with piercing lightning projectiles, and every freeze, shock and ignite those projectiles apply feeds Cast on Elemental Ailment until it drops a Comet on the pack. Spark's critical hits charge Cast on Critical for Arc as the clear supplement.",
+  "pros": [
+    {
+      "text": "Spark clears screens with one button and pierces",
+      "weight": 3
+    },
+    {
+      "text": "Comet is triggered, not cast, so boss damage is passive",
+      "weight": 3
+    },
+    {
+      "text": "Gem quality and gem levels scale both damage and utility",
+      "weight": 3
+    },
+    {
+      "text": "Energy Shield and Mana stacking give a large effective pool",
+      "weight": 2
+    },
+    {
+      "text": "No required unique until maps",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Mana is the real limit: Comet triggers are expensive",
+      "weight": 3
+    },
+    {
+      "text": "Four reservation links plus two trigger metas compete for one Spirit pool",
+      "weight": 3
+    },
+    {
+      "text": "Boss rotation is several buttons before Spark",
+      "weight": 2
+    },
+    {
+      "text": "No evasion or armour: recovery is Energy Shield only",
+      "weight": 2
+    },
+    {
+      "text": "Endgame wants Adonia's Ego and Maligaro's Virtuosity",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 8,
+    "clear": 9,
+    "cost": 4,
+    "leveling": 6
+  },
+  "tree": {
+    "targets": [
+      "increased projectile damage",
+      "increased lightning damage",
+      "increased chance to shock",
+      "increased cast speed",
+      "increased critical hit chance for spells",
+      "increased maximum energy shield",
+      "lightning penetration"
+    ],
+    "checkpoints": {
+      "campaign-spark": [
+        59915,
+        2455,
+        48588
+      ],
+      "campaign-flame-wall": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210
+      ],
+      "campaign-ailment-trigger": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578
+      ],
+      "campaign-archon": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        42250,
+        16484,
+        18923,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        5295,
+        5961,
+        11315,
+        48846,
+        44566,
+        18882,
+        30047,
+        21280,
+        28050,
+        60505,
+        65009,
+        29517,
+        32701,
+        26598,
+        54176,
+        55463,
+        27875
+      ],
+      "maps-entry": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        42250,
+        16484,
+        18923,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        5295,
+        5961,
+        11315,
+        48846,
+        44566,
+        18882,
+        30047,
+        21280,
+        28050,
+        60505,
+        65009,
+        29517,
+        32701,
+        26598,
+        54176,
+        55463,
+        27875,
+        50469,
+        29479,
+        34136,
+        13411,
+        48198,
+        15975,
+        62984,
+        5702,
+        24647,
+        56045,
+        11604,
+        17088,
+        51416,
+        26596,
+        17254,
+        61196,
+        8975,
+        53960,
+        30555,
+        4203,
+        42736,
+        60685,
+        2254,
+        14666,
+        9642
+      ],
+      "maps-atlas": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        42250,
+        16484,
+        18923,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        5295,
+        5961,
+        11315,
+        48846,
+        44566,
+        18882,
+        30047,
+        21280,
+        28050,
+        60505,
+        65009,
+        29517,
+        32701,
+        26598,
+        54176,
+        55463,
+        27875,
+        50469,
+        29479,
+        34136,
+        13411,
+        48198,
+        15975,
+        62984,
+        5702,
+        24647,
+        56045,
+        11604,
+        17088,
+        51416,
+        26596,
+        17254,
+        61196,
+        8975,
+        53960,
+        30555,
+        4203,
+        42736,
+        60685,
+        2254,
+        14666,
+        9642,
+        47307,
+        36302,
+        22290,
+        32404,
+        5501,
+        15618,
+        57710,
+        8616,
+        46819,
+        3472,
+        26682,
+        10398,
+        4456,
+        4776,
+        14363,
+        61338
+      ],
+      "endgame-archon": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        42250,
+        16484,
+        18923,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        5295,
+        5961,
+        11315,
+        48846,
+        44566,
+        18882,
+        30047,
+        21280,
+        28050,
+        60505,
+        65009,
+        29517,
+        32701,
+        26598,
+        54176,
+        55463,
+        27875,
+        50469,
+        29479,
+        34136,
+        13411,
+        48198,
+        15975,
+        62984,
+        5702,
+        24647,
+        56045,
+        11604,
+        17088,
+        51416,
+        26596,
+        17254,
+        61196,
+        8975,
+        53960,
+        30555,
+        4203,
+        42736,
+        60685,
+        2254,
+        14666,
+        9642,
+        47307,
+        36302,
+        22290,
+        32404,
+        5501,
+        15618,
+        57710,
+        8616,
+        46819,
+        3472,
+        26682,
+        10398,
+        4456,
+        4776,
+        14363,
+        61338,
+        39037,
+        11672,
+        48030,
+        62436,
+        3215,
+        47177,
+        8569,
+        46034,
+        41029,
+        25557,
+        55668,
+        29240,
+        31977,
+        4828,
+        19044,
+        53188,
+        39567,
+        50755,
+        10131,
+        55947,
+        46088,
+        13823
+      ],
+      "endgame-minmax": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        49657,
+        58109,
+        14340,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        42250,
+        16484,
+        18923,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        5295,
+        5961,
+        11315,
+        48846,
+        44566,
+        18882,
+        30047,
+        21280,
+        28050,
+        60505,
+        65009,
+        29517,
+        32701,
+        26598,
+        54176,
+        55463,
+        27875,
+        50469,
+        29479,
+        34136,
+        13411,
+        48198,
+        15975,
+        62984,
+        5702,
+        24647,
+        56045,
+        11604,
+        17088,
+        51416,
+        26596,
+        17254,
+        61196,
+        8975,
+        53960,
+        30555,
+        4203,
+        42736,
+        60685,
+        2254,
+        14666,
+        9642,
+        47307,
+        36302,
+        22290,
+        32404,
+        5501,
+        15618,
+        57710,
+        8616,
+        46819,
+        3472,
+        26682,
+        10398,
+        4456,
+        4776,
+        14363,
+        61338,
+        39037,
+        11672,
+        48030,
+        62436,
+        3215,
+        47177,
+        8569,
+        46034,
+        41029,
+        25557,
+        55668,
+        29240,
+        31977,
+        4828,
+        19044,
+        53188,
+        39567,
+        50755,
+        10131,
+        55947,
+        46088,
+        13823,
+        46554,
+        62677,
+        11873,
+        50150,
+        37279,
+        41159,
+        27434,
+        15984,
+        15991,
+        11736,
+        18651,
+        63863,
+        8821,
+        26905,
+        28975
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-ailment-trigger": [
+        14429
+      ],
+      "campaign-archon": [
+        14429,
+        11641
+      ],
+      "maps-entry": [
+        14429,
+        11641,
+        53108
+      ],
+      "maps-atlas": [
+        14429,
+        11641,
+        53108
+      ],
+      "endgame-archon": [
+        14429,
+        11641,
+        53108,
+        30996
+      ],
+      "endgame-minmax": [
+        14429,
+        11641,
+        53108,
+        30996
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-spark",
+          "level": 1,
+          "label": "Spark and Flame Wall",
+          "summary": "Spark is the whole build from the first gem: a spray of lightning projectiles that pierces, keeps travelling and applies shock. Flame Wall adds fire damage to every projectile that passes through it, and Frost Bomb supplies the cold hit and the chill. A Mercenary cannot ignore Spark's Intelligence requirement, so the first passives and the amulet matter more than damage.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash"
+              ]
+            },
+            {
+              "slot": "Fire infusion",
+              "gems": [
+                "Flame Wall"
+              ]
+            },
+            {
+              "slot": "Cold",
+              "gems": [
+                "Frost Bomb"
+              ]
+            }
+          ],
+          "watch": "Spark is an Intelligence skill and a Mercenary starts with almost none of it. Take the +5 Intelligence passives, wear the Intelligence amulet and only then socket Spark. Adaptive Capability later makes the requirement moot. The exact level-1 attribute gate at the pinned patch is UNKNOWN; if Spark stays unusable, level with Explosive Grenade until an Intelligence amulet drops.",
+          "reason": "The loadout and gem handoff are authored from the cited 0.5.5 references and mapped to pinned gem names; there is no PoB 2 checkpoint at level 1.",
+          "goals": [
+            "Get Spark castable before spending anything on damage.",
+            "Put Flame Wall between you and the pack so every projectile is empowered.",
+            "Take the Act 1 Spirit reward and hold it for Herald of Thunder."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to lightning spell skills",
+                "increased cast speed",
+                "adds lightning damage to spells"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "intelligence",
+                "maximum mana"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "lightning resistance",
+                "maximum mana"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-flame-wall",
+          "level": 8,
+          "label": "Orb of Storms and Herald of Thunder",
+          "summary": "Orb of Storms and Herald of Thunder carry the clear while Spark is still small. The orb shocks and freezes weak monsters so Spark's own ailments land, and the herald adds lightning damage on every kill. Flame Wall stays for single target and Frost Bomb for the cold hit.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Pierce I"
+              ]
+            },
+            {
+              "slot": "Shock",
+              "gems": [
+                "Orb of Storms",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Fire infusion",
+              "gems": [
+                "Flame Wall"
+              ]
+            },
+            {
+              "slot": "Cold",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            }
+          ],
+          "watch": "Herald of Thunder only pays while something is dying, so it is a mapping tool. On a boss it does nothing; keep the Spirit for the trigger links instead of adding a second herald.",
+          "reason": "Authored from the cited 0.5.5 references; not a measured checkpoint.",
+          "goals": [
+            "Buy a second wand for the swap set as soon as the vendor offers one.",
+            "Keep every resistance ring from Act 1 rewards.",
+            "Finish the Act 1 Spirit and skill point rewards."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to spell skills",
+                "increased cast speed",
+                "maximum mana"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum energy shield",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Orb of Storms"
+          }
+        },
+        {
+          "id": "campaign-ailment-trigger",
+          "level": 18,
+          "label": "Cast on Elemental Ailment and Comet",
+          "summary": "Cast on Elemental Ailment is the first trigger: every freeze, shock and ignite Spark applies feeds it energy, and at full energy the link drops a Comet. Comet is the single-target finisher, and you keep casting Spark while it fires. Efficiency II is not optional, because a repeated Comet empties the mana pool without it.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Pierce I",
+                "Innervate"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Shock",
+              "gems": [
+                "Orb of Storms",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Cold",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            }
+          ],
+          "watch": "The trigger needs ailments to fire, so open with Orb of Storms or Frost Bomb instead of Spark alone. The exact unlock level and Spirit cost of Cast on Elemental Ailment at 0.5.0 are UNKNOWN; if the gem is not offered yet, cast Comet by hand and add the link at the next act.",
+          "reason": "Authored from the cited 0.5.5 references, which both run Comet on a trigger rather than on a self cast.",
+          "goals": [
+            "Take the first two ascendancy points in the Trial of Sekhemas.",
+            "Cap fire, cold and lightning resistance before Act 3.",
+            "Bank the Act 2 and Act 3 Spirit rewards for the trigger links."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to lightning spell skills",
+                "increased spell damage",
+                "increased cast speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to spell skills",
+                "intelligence",
+                "maximum mana"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "maximum mana",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 8,
+            "skill": "Cast on Elemental Ailment"
+          }
+        },
+        {
+          "id": "campaign-archon",
+          "level": 31,
+          "label": "Cast on Critical, Arc and Blink",
+          "summary": "Cast on Critical is the second trigger: Spark's critical hits charge it and it fires Arc into the pack, which is the clear supplement both 0.5.5 references describe. Blink replaces the dodge roll, and Gemling quality pushes its range past seven metres. Comet stays on Cast on Elemental Ailment, so bosses take both.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Pierce I",
+                "Innervate",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Critical trigger",
+              "gems": [
+                "Cast on Critical",
+                "Arc"
+              ]
+            },
+            {
+              "slot": "Cold",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Mana Remnants",
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Cast on Critical is the most expensive thing in the build. Maxroll only runs it once the amulet supplies the reservation for free; if mana or Spirit collapses, drop this link and keep Comet rather than running both triggers badly.",
+          "reason": "Authored from the cited 0.5.5 references; the two-trigger split and the Blink range are stated by both.",
+          "goals": [
+            "Take Essence of Virtue as the second ascendancy award.",
+            "Assign Spark and both triggers to Weapon Set 1, everything else to Weapon Set 2.",
+            "Finish the campaign with capped elemental resistance, not with damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to lightning spell skills",
+                "gain damage as extra cold damage",
+                "increased cast speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum energy shield",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 18,
+            "skill": "Cast on Critical"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Siphon Elements and Convalescence",
+          "summary": "The endgame skeleton: Siphon Elements generates elemental infusions on its own, so Spark is cold-infused without a Frost Bomb cast, Mana Remnants keeps the mana pool overflowing, and Convalescence forces Energy Shield recharge when a pack closes in. Advanced Thaumaturgy, Essence of Virtue and Adaptive Capability should be online, and the tree has crossed from projectile damage into lightning and Energy Shield.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Arbiter's Ignition",
+                "Pierce I",
+                "Innervate",
+                "Rapid Casting I",
+                "Zenith II"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Ixchel's Torment"
+              ]
+            },
+            {
+              "slot": "Critical trigger",
+              "gems": [
+                "Cast on Critical",
+                "Arc",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Siphon Elements",
+                "Mana Remnants",
+                "Convalescence",
+                "Blink"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Frost Bomb",
+                "Powered by Verisium"
+              ]
+            }
+          ],
+          "watch": "Arbiter's Ignition is a Lineage support and the documented way to keep Elemental Archon up. Whether it exists at 0.5.0 is UNKNOWN; until you own it, keep Herald of Thunder in that socket and generate infusions with Frost Bomb.",
+          "reason": "Authored from the cited 0.5.5 references; the Spirit and mana shell is stated by both, and Squishy's variant agrees on the mana engine.",
+          "goals": [
+            "Reach 75% elemental resistance before adding any damage affix.",
+            "Buy the two cheap trigger links before any unique.",
+            "Take Neurological Implants as the third ascendancy award."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to lightning spell skills",
+                "mana cost efficiency",
+                "increased cast speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum energy shield",
+                "resistance",
+                "maximum mana"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "maximum mana",
+                "cast speed",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 31,
+            "skill": "Siphon Elements"
+          }
+        },
+        {
+          "id": "maps-atlas",
+          "level": 70,
+          "label": "Adonia's Ego and Pinnacle of Power",
+          "summary": "Adonia's Ego turns the build on. Pinnacle of Power consumes maximum power charges for a large more-elemental-damage buff, the second Adonia's Ego in the other weapon set exists only for its second Power Siphon and its power-charge roll, and Firestorm with Power Siphon generates the charges. Maligaro's Virtuosity sets your Critical Damage Bonus to 250%, which frees every critical damage suffix on the tree and gear for something else.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Arbiter's Ignition",
+                "Pierce I",
+                "Innervate",
+                "Zenith II",
+                "Mobility"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Ixchel's Torment"
+              ]
+            },
+            {
+              "slot": "Critical trigger",
+              "gems": [
+                "Cast on Critical",
+                "Arc",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Power charges",
+              "gems": [
+                "Firestorm",
+                "Power Siphon",
+                "Charge Profusion II",
+                "Heightened Charges",
+                "Pinnacle of Power"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Siphon Elements",
+                "Mana Remnants",
+                "Convalescence",
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Pinnacle of Power only fires at maximum power charges, and only the Weapon Set 1 copy of the skill is used. Heightened Charges gives a chance to double the buff, so refresh before a boss instead of fighting without it. Exact Adonia's Ego modifier text at 0.5.0 is UNKNOWN; check the maximum power charge roll on both copies before buying.",
+          "reason": "Authored from the cited 0.5.5 references. The unique interaction is described generically because the pinned patch text is unverified.",
+          "goals": [
+            "Buy Adonia's Ego before any rare with more damage.",
+            "Keep the second Adonia's Ego in Weapon Set 2 only, never in the set you fight with.",
+            "Take Gem Studded as the fourth ascendancy award and balance blue and green supports."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Adonia's Ego",
+                "maximum power charge",
+                "quality"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "Maligaro's Virtuosity",
+                "energy shield"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to spell skills",
+                "spirit",
+                "maximum mana"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "skill": "Arbiter's Ignition"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-archon",
+          "level": 85,
+          "label": "Archon uptime and Energy Shield",
+          "summary": "Elemental Archon is the build's largest multiplier, and this step is about holding it near 100% while the Energy Shield pool grows. Mana Tempest is the on-demand damage boost, Orb of Storms with Ice Bite II is the shock and freeze opener, and the tree finishes the Archon and critical clusters before any further damage affix.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Arbiter's Ignition",
+                "Pierce I",
+                "Innervate",
+                "Zenith II",
+                "Mobility"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Ixchel's Torment"
+              ]
+            },
+            {
+              "slot": "Critical trigger",
+              "gems": [
+                "Cast on Critical",
+                "Arc",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Power charges",
+              "gems": [
+                "Firestorm",
+                "Power Siphon",
+                "Charge Profusion II",
+                "Heightened Charges",
+                "Pinnacle of Power"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Siphon Elements",
+                "Mana Remnants",
+                "Convalescence",
+                "Blink",
+                "Mana Tempest"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "gems": [
+                "Orb of Storms",
+                "Ice Bite II",
+                "Prolonged Duration II"
+              ]
+            }
+          ],
+          "watch": "Archon uptime is a tree and support problem, not a gear problem: fix the Archon nodes and the Arbiter's Ignition link before buying damage. Convalescence is the only recovery layer, so it never comes off for a damage aura.",
+          "reason": "Authored from the cited 0.5.5 references; the two defensive shells disagree and this one follows the Energy Shield variant.",
+          "goals": [
+            "Hold Elemental Archon through a whole map before chasing damage.",
+            "Reach 8,000 Energy Shield with capped elemental resistance.",
+            "Keep a second Body Armour with more resistance for invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum energy shield",
+                "resistance",
+                "maximum mana"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "maximum mana",
+                "cast speed",
+                "critical hit chance for spells"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "damage as extra lightning",
+                "cast speed",
+                "maximum energy shield"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 70,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 critical min-max",
+          "summary": "The level-100 target keeps the same shell and spends the last points on critical hit chance for spells, lightning penetration and the two Embodiment immunities, which turn Archon from a damage buff into a defensive one. Every gem is 20/20 or better, the wands are quality Adonia's Ego copies, and a Split Personality jewel refunds the travel points the tree still carries.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Spark",
+                "Arbiter's Ignition",
+                "Pierce I",
+                "Innervate",
+                "Zenith II",
+                "Mobility"
+              ]
+            },
+            {
+              "slot": "Ailment trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Ixchel's Torment"
+              ]
+            },
+            {
+              "slot": "Critical trigger",
+              "gems": [
+                "Cast on Critical",
+                "Arc",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Power charges",
+              "gems": [
+                "Firestorm",
+                "Power Siphon",
+                "Charge Profusion II",
+                "Heightened Charges",
+                "Pinnacle of Power"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Siphon Elements",
+                "Mana Remnants",
+                "Convalescence",
+                "Blink"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "gems": [
+                "Orb of Storms",
+                "Ice Bite II",
+                "Prolonged Duration II"
+              ]
+            }
+          ],
+          "watch": "Do not move points into critical damage bonus: Maligaro's Virtuosity caps it, so those points are wasted. Spend the last levels on critical hit chance, lightning penetration and Energy Shield. This is an authored target, not a measured level-100 character.",
+          "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character.",
+          "goals": [
+            "Instil the last two jewel sockets and a Split Personality.",
+            "Quality every damage and trigger gem with Gemcutter's Prisms.",
+            "Keep one rare amulet with more Spirit for invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "gloves",
+              "mods": [
+                "Maligaro's Virtuosity",
+                "quality 20%"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "Split Personality",
+                "damage as extra lightning",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to spell skills",
+                "spirit",
+                "critical hit chance for spells"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "slot": "gloves"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "advanced-thaumaturgy",
+      "award": 1
+    },
+    {
+      "node": "essence-of-virtue",
+      "award": 2
+    },
+    {
+      "node": "adaptive-capability",
+      "award": 3
+    },
+    {
+      "node": "gem-studded",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Spark Comet Gemling Legionnaire is a caster shell on a Mercenary chassis. Spark is the clear skill: a wide spray of piercing lightning projectiles that shocks, chills and ignites, and keeps travelling after it hits. Those ailments feed Cast on Elemental Ailment, which drops Comet on the pack; Spark's critical hits feed Cast on Critical, which fires Arc as the clear supplement. Comet is the boss finisher and it is triggered, not cast, so your hands stay on Spark. Gemling Legionnaire is what makes a Strength and Dexterity class able to do this: Adaptive Capability satisfies Spark's Intelligence requirement with your highest attribute, Neurological Implants adds two levels to every Intelligence skill, Advanced Thaumaturgy gives every quality point a second effect, Essence of Virtue supplies mana regeneration, and Gem Studded pays for the repeated Comets and removes the movement penalty while casting. The build is re-authored from Legi's Maxroll Spark Comet guide (0.5.5 Forbidden Rites, updated 4 September 2026) and Captain Boby's 0.5.5 Adonia Gemling (poebuilds.cc, 0.5.5 Forbidden Rites), with Squishy's 0.5.5 Spark Gemling on Mobalytics used only to confirm that Spark leveling is workable. All three are 0.5.5 editorial references; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every number-free step here is authored and nothing is measured.",
+      "facts": [
+        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Comet is triggered by Cast on Elemental Ailment; Arc is the Cast on Critical supplement.",
+        "Spark is an Intelligence skill cast by a Strength and Dexterity class; Adaptive Capability is the enabler.",
+        "Nothing in this guide is measured in PoB 2.",
+        "Adonia's Ego applies -10% to all Elemental Resistances per Power Charge; budget resistance caps after charges."
+      ]
+    },
+    "leveling": {
+      "text": "Level Spark from the first gem, but treat Intelligence as the first stat: a Mercenary cannot socket an Intelligence skill without it, so the +5 Intelligence passives and an Intelligence amulet come before any damage node. Flame Wall sits between you and the pack so every projectile gains fire damage, Frost Bomb supplies the cold hit, and Orb of Storms plus Herald of Thunder carry the clear while Spark is small. At 18 the identity arrives: Cast on Elemental Ailment linked to Comet, with Efficiency II so the repeated Comets do not empty the pool. At 31 add Cast on Critical with Arc, take Essence of Virtue as the second ascendancy award, and finish the campaign on capped elemental resistance rather than damage. If the level-1 Intelligence gate turns out to be harsher at 0.5.0 than the 0.5.5 references show, level with Explosive Grenade until an Intelligence amulet drops and keep the Spark gems in the stash.",
+      "facts": [
+        "Intelligence comes before damage on a Mercenary Spark.",
+        "Cast on Elemental Ailment and Comet arrive together at 18.",
+        "Cast on Critical with Arc is the 31 addition, and it is the first thing to cut if mana fails."
+      ]
+    },
+    "maps": {
+      "text": "At 52 the shell is complete: Siphon Elements generates infusions so Spark is cold-infused without a cast, Mana Remnants keeps mana overflowing, Convalescence forces Energy Shield recharge when a pack closes in, and Blink replaces the dodge roll. Advanced Thaumaturgy, Essence of Virtue and Adaptive Capability should all be allocated, with Gem Studded as the fourth award. The map loop is Spark into the pack, Orb of Storms on the first group so the shock and freeze land, and Comet and Arc fire themselves. At 70 Adonia's Ego arrives and changes the rotation: Firestorm with Power Siphon builds maximum power charges, Pinnacle of Power consumes them for a large more-elemental-damage buff, and the second Adonia's Ego sits in the other weapon set only for its Legacy modifier. Maligaro's Virtuosity caps critical damage bonus, so no critical damage bonus point or suffix is worth buying after it. Both weapon sets hold a focus in the off-hand; this guide has no off-hand gear slot, so the focus is described here: any rare focus with maximum Energy Shield, maximum mana or spell damage is enough. Run a life flask and a mana flask, because mana is the resource the whole build fights over.",
+      "facts": [
+        "Two weapon sets: damage and triggers on Set 1, power charges on Set 2.",
+        "Mana cost efficiency is the most important gear affix.",
+        "Maligaro's Virtuosity makes critical damage bonus investment wasted."
+      ]
+    },
+    "bossing": {
+      "text": "On a boss, the rotation is the damage: Frost Bomb and Powered by Verisium for infusions, Firestorm and Power Siphon to maximum power charges, Pinnacle of Power, then Spark until Comet triggers. Keep Elemental Archon up through Arbiter's Ignition; if the buff falls off, the boss fight doubles in length. Mana Tempest is the burst button and it is also the fastest way to run dry, so use it on the opener and not on the tail, and keep a mana flask for the recovery. Defensively the build has Energy Shield, a large mana pool and the freeze from cold-infused Spark, and nothing else: Convalescence is the recovery layer and it does not come off for a damage aura. When a boss ignores freeze, drop Orb of Storms for Mana Remnants uptime and fight from Blink range. Sources: https://maxroll.gg/poe2/build-guides/spark-comet-gemling-legionnaire-build-guide , https://poebuilds.cc/poe2/build/_BVxpSc2U10 , https://mobalytics.gg/poe-2/profile/squishy/builds/0-5-5-squishy-s-1-button-spark-gemling .",
+      "facts": [
+        "Elemental Archon uptime is the largest single damage lever on bosses.",
+        "The rotation is infusions, power charges, Pinnacle of Power, then Spark.",
+        "There is no avoidance layer; Energy Shield, mana and freeze are the defence."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Initial guide authored from Legi (Maxroll) and Captain Boby (poebuilds.cc) Spark Comet Gemling references, with Squishy (Mobalytics) for leveling feasibility.",
+        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Eight steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07",
+  "gear": {
+    "campaign-spark": [
+      {
+        "slot": "Weapon 1",
+        "base": "Magic Attuned Wand",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Lightning Damage to Spells",
+          "+8 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Magic Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Energy Shield",
+          "+10 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Magic Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Energy Shield",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Magic Energy Shield Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Mana",
+          "+8% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Magic Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+10 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Magic Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+8 to Intelligence",
+          "+15 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Magic Topaz Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Magic Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-flame-wall": [
+      {
+        "slot": "Weapon 1",
+        "base": "Magic Attuned Wand",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 5 Lightning Damage to Spells",
+          "10% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Magic Attuned Wand",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+15 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Magic Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Energy Shield",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Magic Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Energy Shield",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Magic Energy Shield Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Mana",
+          "+12% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Magic Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+20 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Magic Belt",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Mana",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Magic Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+10 to Intelligence",
+          "+20 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Magic Topaz Ring",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+15 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Magic Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-ailment-trigger": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Attuned Wand",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Lightning Spell Skills",
+          "25% increased Spell Damage",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Attuned Wand",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+40 to maximum Mana",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Energy Shield",
+          "+25% to Cold Resistance",
+          "+40 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Energy Shield",
+          "+20% to Fire Resistance",
+          "+15 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Mana",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+50 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Mana",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+15 to Intelligence",
+          "+40 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+30 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+30 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-archon": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Siphoning Wand",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Lightning Spell Skills",
+          "Gain 10% of Damage as Extra Cold Damage",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Siphoning Wand",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+60 to maximum Mana",
+          "18% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Energy Shield",
+          "+30% to Cold Resistance",
+          "+55 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Energy Shield",
+          "+30% to Fire Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Mana",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+80 to maximum Energy Shield",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Mana",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+20 to Intelligence",
+          "+60 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+45 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+45 to maximum Mana",
+          "10% increased Cast Speed"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Siphoning Wand",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Lightning Spell Skills",
+          "Gain 14% of Damage as Extra Cold Damage",
+          "18% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Siphoning Wand",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+90 to maximum Mana",
+          "20% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Energy Shield",
+          "+40% to Cold Resistance",
+          "+80 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+220 to maximum Energy Shield",
+          "+40% to Lightning Resistance",
+          "+40 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Mana",
+          "+30% to Fire Resistance",
+          "Mana Cost Efficiency"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+140 to maximum Energy Shield",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Mana",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+50 to Spirit",
+          "+80 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+35% to Lightning Resistance",
+          "+70 to maximum Mana",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+35% to Fire Resistance",
+          "+70 to maximum Mana"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Weapon 1",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 75,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 75,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+180 to maximum Energy Shield",
+          "+45% to Lightning Resistance",
+          "+100 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+320 to maximum Energy Shield",
+          "+45% to Cold Resistance",
+          "+60 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Maligaro's Virtuosity",
+        "rarity": "UNIQUE",
+        "ilvl": 75,
+        "budget": "authored",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
+        "mods": [
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+180 to maximum Energy Shield",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Mana",
+          "Has 3 Charm Slots",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+60 to Spirit",
+          "+100 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+40% to Lightning Resistance",
+          "+90 to maximum Mana",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+40% to Fire Resistance",
+          "+90 to maximum Mana",
+          "Mana Regeneration Rate"
+        ]
+      }
+    ],
+    "endgame-archon": [
+      {
+        "slot": "Weapon 1",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 90,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 90,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+220 to maximum Energy Shield",
+          "+48% to Lightning Resistance",
+          "+120 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+380 to maximum Energy Shield",
+          "+48% to Cold Resistance",
+          "+80 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Maligaro's Virtuosity",
+        "rarity": "UNIQUE",
+        "ilvl": 90,
+        "budget": "authored",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
+        "mods": [
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+220 to maximum Energy Shield",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Mana",
+          "Has 3 Charm Slots",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "+70 to Spirit",
+          "+120 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+45% to Lightning Resistance",
+          "+110 to maximum Mana",
+          "18% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+45% to Fire Resistance",
+          "+110 to maximum Mana",
+          "Mana Regeneration Rate"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Adonia's Ego",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "note": "Pinned text. The per-Power-Charge resistance penalty is part of the item; cap resistances after charges.",
+        "mods": [
+          "Grants Skill: Level 20 Power Siphon",
+          "Grants Skill: Pinnacle of Power",
+          "+3 to Level of all Spell Skills",
+          "(15-30)% increased Cast Speed",
+          "-10% to all Elemental Resistances per Power Charge",
+          "+(-1-1) to Maximum Power Charges"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+260 to maximum Energy Shield",
+          "+48% to all Elemental Resistances",
+          "+140 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+450 to maximum Energy Shield",
+          "+48% to all Elemental Resistances",
+          "+100 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Maligaro's Virtuosity",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "note": "Pinned text; the item sets Critical Damage Bonus to 250%, it does not cap a bonus you build.",
+        "mods": [
+          "(60-80)% increased Evasion Rating",
+          "(20-30)% increased Critical Hit Chance",
+          "5% increased Attack Speed",
+          "+(10-20) to Dexterity",
+          "Your Critical Hit Chance cannot be Rerolled",
+          "Your Critical Damage Bonus is 250%"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+250 to maximum Energy Shield",
+          "+40% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+160 to maximum Mana",
+          "Has 3 Charm Slots",
+          "+40% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "+80 to Spirit",
+          "+150 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+45% to Lightning Resistance",
+          "+130 to maximum Mana",
+          "20% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+45% to Fire Resistance",
+          "+130 to maximum Mana",
+          "Critical Hit Chance for Spells"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-spark": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-flame-wall": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-ailment-trigger": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 23,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-archon": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-archon": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ]
+  }
+}

@@ -34,6 +34,9 @@ export interface Poe2BuildFilterOption {
   id: string;
   name: string;
   summary: string;
+  className?: string;
+  ascendancy?: string;
+  mainSkill?: string;
   phaseNotice?: Partial<Record<Poe2Phase, string>>;
 }
 
@@ -80,8 +83,8 @@ export const POE2_MODES = [
   },
   {
     id: 'build',
-    label: 'By build',
-    hint: 'Development fixture priorities from authored build inputs.',
+    label: 'Our builds',
+    hint: 'One of our authored builds.',
   },
   {
     id: 'from-scratch',
@@ -301,7 +304,7 @@ export function toPoe2Catalogue(value: unknown): Poe2CatalogueValidation {
     const family = readCompiledEntity(
       entry,
       ['id', 'name'],
-      ['kind', 'summary', 'gearFocus'],
+      ['kind', 'summary', 'gearFocus', 'armourTags', 'shieldTags'],
       errors,
     );
     if (family) {
@@ -318,7 +321,7 @@ export function toPoe2Catalogue(value: unknown): Poe2CatalogueValidation {
     const ascendancy = readCompiledEntity(
       entry,
       ['id', 'name', 'characterClass'],
-      ['kind', 'defaultFamily', 'availabilityEvidence'],
+      ['kind', 'defaultFamily'],
       errors,
     );
     if (ascendancy) {
@@ -478,9 +481,13 @@ export function describePoe2Selection(
   if (state.mode === 'build') {
     const build = builds.find(({ id }) => id === state.buildId);
     const phaseNotice = build?.phaseNotice?.[state.phase];
+    const eyebrow =
+      build?.className && build.ascendancy
+        ? `${build.className} / ${build.ascendancy}`
+        : 'Build candidate';
     return {
       title: build?.name ?? state.buildId,
-      eyebrow: 'Build candidate',
+      eyebrow,
       summary: [build?.summary, phaseNotice].filter(Boolean).join(' '),
     };
   }
@@ -488,6 +495,6 @@ export function describePoe2Selection(
     title: 'From Scratch',
     eyebrow: 'Custom filter',
     summary:
-      'No preset gear focus. My rules are the only changes on top of the beta priority policy.',
+      'No preset gear focus. The currency, gem and waystone matrix still applies; My rules are added on top.',
   };
 }

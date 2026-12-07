@@ -1,0 +1,69 @@
+schemaVersion: 1
+game: poe2
+fromScratch:
+  id: from-scratch
+  name: From Scratch
+  kind: from-scratch
+phases:
+  - id: campaign
+    name: Campaign
+  - id: maps
+    name: Maps
+  - id: endgame
+    name: Endgame
+strictness:
+  - id: soft
+    name: Soft
+  - id: strict
+    name: Strict
+  - id: uber
+    name: Uber
+
+# The priority list is the base order. The compiler adds the authored matrix
+# and still ends with the generic Show fallback for unlisted drops.
+visibility:
+  fallback: show
+  hideUnlisted: false
+  priorities:
+    - id: gold
+      condition:
+        baseTypes: [ Gold ]
+      alwaysVisible: true
+    - id: known-currency-bases
+      condition:
+        baseTypes: [ Divine Orb, Exalted Orb, Orb of Transmutation ]
+      alwaysVisible: true
+    - id: currency-stack-class
+      condition:
+        classes: [ Stackable Currency ]
+      alwaysVisible: true
+    - id: skill-gem-materials
+      condition:
+        classes: [ Uncut Skill Gems, Uncut Support Gems, Uncut Spirit Gems ]
+      alwaysVisible: true
+    - id: socketables
+      condition:
+        classes: [ Augment ]
+      alwaysVisible: true
+    - id: waystones
+      condition:
+        classes: [ Waystones ]
+      alwaysVisible: true
+    - id: quest-items
+      condition:
+        classes: [ Quest Items ]
+      alwaysVisible: true
+    - id: gear-focus
+      familySpecific: true
+      alwaysVisible: true
+
+# The compiler adds the authored gear, gem, currency and waystone matrix from
+# `src/core/filter/poe2/presets.ts`. Its thresholds and hide rules are beta
+# assumptions taken from public PoE 2 filters, not target-client matches.
+presentation:
+  campaign: prioritize-progression
+  maps: prioritize-mapping
+  endgame: prioritize-endgame
+  soft: balanced
+  strict: emphasize-selected-focus
+  uber: strongly-emphasize-selected-focus

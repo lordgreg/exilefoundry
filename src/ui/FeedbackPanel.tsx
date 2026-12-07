@@ -1,4 +1,4 @@
-import { getFeedback, FEEDBACK_FETCHED_AT } from '../meta/feedback.ts';
+import { getFeedback, FEEDBACK_FETCHED_AT } from '../compiled-data/feedback.ts';
 
 function votesLabel(counts: { up: number; down: number }): string {
   const total = counts.up + counts.down;
@@ -13,7 +13,25 @@ function votesLabel(counts: { up: number; down: number }): string {
  */
 export default function FeedbackPanel({ buildId }: { buildId: string }) {
   const feedback = getFeedback(buildId);
-  if (!feedback) return null;
+  if (!feedback) {
+    return (
+      <section
+        aria-labelledby="feedback"
+        className="rounded-lg border border-ink-700 bg-ink-900/40 p-3"
+      >
+        <h3
+          id="feedback"
+          className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400"
+        >
+          Player feedback
+        </h3>
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+          No public feedback thread is open for this guide yet. Votes are never a
+          popularity ranking and never change the editorial rating.
+        </p>
+      </section>
+    );
+  }
   return (
     <section
       aria-labelledby="feedback"
@@ -23,7 +41,7 @@ export default function FeedbackPanel({ buildId }: { buildId: string }) {
         <div>
           <h3
             id="feedback"
-            className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500"
+            className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400"
           >
             Player feedback
           </h3>
@@ -34,7 +52,7 @@ export default function FeedbackPanel({ buildId }: { buildId: string }) {
             <span title="Thumbs down">
               <span aria-hidden="true">👎</span> {feedback.down}
             </span>
-            <span className="text-[10px] text-zinc-600">{votesLabel(feedback)}</span>
+            <span className="text-[10px] text-zinc-400">{votesLabel(feedback)}</span>
           </p>
         </div>
         <a
@@ -46,7 +64,7 @@ export default function FeedbackPanel({ buildId }: { buildId: string }) {
           Vote on GitHub
         </a>
       </div>
-      <p className="mt-2 text-[10px] leading-relaxed text-zinc-600">
+      <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
         Votes live on GitHub, so they need a GitHub account and are public.
         Counts last updated {FEEDBACK_FETCHED_AT.slice(0, 10)}. This is feedback,
         not a ranking: it never changes the catalogue order or the editorial

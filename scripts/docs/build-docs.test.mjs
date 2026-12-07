@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { buildDocs } from './build-docs.mjs';
+import { readDeployEnv } from '../deploy-env.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
@@ -15,8 +16,8 @@ const ROOT_SITE_PAGES = new Set([
   '/builds.html',
   '/build.html',
   '/changelog.html',
-  '/demo.html',
-  '/tests.html',
+  '/filter-simulator.html',
+  '/filter-audit.html',
 ]);
 
 const ALLOWED_EXTERNAL_PREFIXES = [
@@ -31,13 +32,11 @@ function stripHash(href) {
 
 test('docs generator builds all manifest pages with valid links and metadata', async () => {
   const manifest = JSON.parse(
-    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+    await readFile(resolve(ROOT, 'docs/manifest.json'), 'utf8'),
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
-  const authoredSlugs = new Set(
-    allPages.filter((p) => p.source.startsWith('docs/site/')).map((p) => p.slug),
-  );
-  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs/site/*.md pages');
+  const authoredSlugs = new Set(allPages.map((page) => page.slug));
+  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs pages');
 
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
   try {
@@ -84,11 +83,8 @@ test('docs generator builds all manifest pages with valid links and metadata', a
         `${file}: missing meta description`,
       );
 
-      // Historical/technical reference pages (PLAN.md, PLAN-BUILDS.md, docs/RATINGS.md,
-      // docs/STEPS.md, docs/BUILD-REVIEW.md, docs/DEPLOYMENT.md, docs/REBRANDING.md,
-      // docs/BRAND.md, CHANGELOG.md, LICENSE) still contain the old brand name because
-      // renaming their prose is a separate task. Enforce the brand check on the ten
-      // authored docs/site/*.md pages and the generated hub index.html.
+      // Every published page is authored documentation, so the legacy brand check
+      // applies to all pages and the generated hub index.
       if (slug === null || authoredSlugs.has(slug)) {
         assert.ok(
           !html.includes('BuildPath') && !html.includes('buildpath'),
@@ -167,7 +163,7 @@ async function withDeployEnv(value, run) {
 
 test('development builds are noindex and omit the production canonical', async () => {
   const manifest = JSON.parse(
-    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+    await readFile(resolve(ROOT, 'docs/manifest.json'), 'utf8'),
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-dev-'));
@@ -201,19 +197,32 @@ test('rejects an unknown DEPLOY_ENV', async () => {
           outDir: join(tmpdir(), 'exilefoundry-docs-invalid-env'),
         }),
       ),
-    /Invalid DEPLOY_ENV "staging": expected "production" or "development"\./,
+    /Invalid DEPLOY_ENV "staging": expected "production", "development" or "preview"\./,
   );
 });
 
-test('Cloudflare develop automatically selects development for generated docs', async () => {
+test('Cloudflare preview lane resolves to preview, not development', () => {
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'preview' }), 'preview');
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'develop' }), 'development');
+  assert.equal(readDeployEnv({ CF_PAGES_BRANCH: 'master' }), 'production');
+  assert.equal(readDeployEnv({ DEPLOY_ENV: 'preview' }), 'preview');
+  assert.throws(
+    () => readDeployEnv({ DEPLOY_ENV: 'staging' }),
+    /Invalid DEPLOY_ENV "staging": expected "production", "development" or "preview"\./,
+  );
+});
+
+test('Cloudflare development branches automatically select development for generated docs', async () => {
   const previous = process.env.CF_PAGES_BRANCH;
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-cloudflare-'));
   try {
-    process.env.CF_PAGES_BRANCH = 'develop';
-    await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
-    const html = await readFile(join(outDir, 'index.html'), 'utf8');
-    assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
-    assert.ok(!html.includes('rel="canonical"'));
+    for (const branch of ['develop', 'preview']) {
+      process.env.CF_PAGES_BRANCH = branch;
+      await withDeployEnv(undefined, () => buildDocs({ rootDir: ROOT, outDir }));
+      const html = await readFile(join(outDir, 'index.html'), 'utf8');
+      assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/);
+      assert.ok(!html.includes('rel="canonical"'));
+    }
 
     for (const branch of ['master', 'feature/example']) {
       process.env.CF_PAGES_BRANCH = branch;

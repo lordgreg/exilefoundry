@@ -1,0 +1,554 @@
+schemaVersion: 1
+season: covens
+wickerman:
+  profile: chaos-dot
+id: essence-drain-occultist
+name: Essence Drain Occultist
+class: Witch
+ascendancyId: occultist
+family: caster
+mainSkill: Essence Drain
+dad: true
+summary: >-
+  Chaos damage over time on the Occultist shell. Essence Drain and Contagion
+  spread through a pack, Wither and Despair amplify the damage, and the build
+  spends most of its time moving. No required unique.
+
+pros:
+  - { weight: 3, text: "Damage while moving" }
+  - { weight: 3, text: "No required unique" }
+  - { weight: 2, text: "Contagion pack clear" }
+  - { weight: 2, text: "Strong boss curses" }
+  - { weight: 1, text: "Safe caster" }
+
+cons:
+  - { weight: 3, text: "Delayed damage" }
+  - { weight: 3, text: "Needs Wither uptime" }
+  - { weight: 2, text: "Slow clear" }
+  - { weight: 2, text: "Hard to cap chaos res" }
+  - { weight: 1, text: "Wants a six-link" }
+
+ratings:
+  tankiness: 5
+  singleTarget: 6
+  clear: 7
+  cost: 8
+  leveling: 5
+
+gearProfile: chaos
+
+tree:
+  targets:
+    - increased chaos damage
+    - damage over time
+    - increased spell damage
+    - increased cast speed
+    - increased maximum life
+    - increased energy shield
+
+# Steps. Each step is read and measured at its `level`;
+# the pre-refactor checkpoints survive as `aliases`, so old links still land.
+steps:
+  leveling:
+    sub:
+      - id: leveling-1-12
+        level: 12
+        main: Essence Drain
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Essence Drain
+              - Efficacy
+              - Arcane Surge
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Freezing Pulse
+              - Clarity
+        flasks:
+          - slot: life
+            name: Medium Life Flask
+            note: Small until level 3.
+          - slot: mana
+            name: Small Mana Flask
+            note: Spells are expensive early.
+          - slot: utility
+            name: Quicksilver Flask
+            note: Act 2 quest reward.
+        band: until-12
+        budget: starting
+        points: 12
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 13
+        goals:
+          - Level with Essence Drain and Contagion; life and a 3-link first.
+          - Do not chase chaos damage before resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Spell damage
+              - Cast speed
+            note: Magic wand.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 3-link.
+          - slot: Boots
+            mods:
+              - Movement speed
+              - Life
+            note: Keep moving.
+      - id: leveling-12-28
+        level: 28
+        main: Essence Drain
+        trigger: { from: 12 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Essence Drain
+                maxLevel: 3
+              - Efficacy
+              - Controlled Destruction
+              - Faster Casting
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-28
+        budget: early
+        points: 30
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - Add Efficacy and Controlled Destruction to Essence Drain.
+          - Cap resistances and keep Despair on the boss.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Spell damage
+              - Cast speed
+            note: Rare wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+            note: Bench chaos damage.
+      - id: leveling-28-38
+        level: 38
+        main: Essence Drain
+        trigger: { from: 28 }
+        points: 42
+        measure: true
+        watch: >-
+          Swift Affliction replaces Faster Casting in the four-link, and Wither
+          comes online. The fifth link waits for 68 and the sixth for red maps.
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Essence Drain
+                maxLevel: 6
+              - Efficacy
+              - Controlled Destruction
+              - Swift Affliction
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+          - slot: Boots
+            gems:
+              - Wither
+        flasks:
+          - slot: life
+            name: Giant Life Flask
+            note: Drops from level 24.
+          - slot: mana
+            name: Greater Mana Flask
+            note: Drops from level 12.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-38
+        budget: early
+        labs: 0
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 28
+        goals:
+          - At 38 the body link is Essence Drain, Efficacy, Controlled Destruction, Swift
+            Affliction.
+          - Gems new at 38 are Wither.
+          - Essence Drain keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Spell damage
+              - Cast speed
+            note: Rare wand.
+          - slot: Shield
+            mods:
+              - Life
+              - Elemental resistances
+            note: Defensive shield.
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: 4-link.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+            note: Bench chaos damage.
+      - id: leveling-38-68
+        level: 68
+        main: Essence Drain
+        trigger: { from: 38, link: 5 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Essence Drain
+                maxLevel: 18
+              - Efficacy
+              - Controlled Destruction
+              - Swift Affliction
+              - Void Sphere
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+          - slot: Boots
+            gems:
+              - Wither
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Instant prefix.
+          - slot: mana
+            name: Hallowed Mana Flask
+            note: Drops from level 42.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: until-68
+        budget: ssf-start
+        points: 78
+        labs: 3
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 68
+        goals:
+          - Six-link Essence Drain and reach 2,000 life; cap resistances.
+          - Void Sphere and Wither are utility, not damage links.
+        lookFor:
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link.
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Spell damage
+              - Cast speed
+            note: The wand is the damage slot.
+          - slot: Jewels
+            mods:
+              - Life
+              - Chaos damage
+            note: Life first.
+        crafting:
+          - slot: Body Armour
+            mods:
+              - Life
+              - Elemental resistances
+            note: Craft the missing resistance.
+  maps:
+    sub:
+      - id: maps-white
+        level: 80
+        main: Essence Drain
+        trigger: { from: 68 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Essence Drain
+              - Efficacy
+              - Controlled Destruction
+              - Swift Affliction
+              - Void Sphere
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+          - slot: Boots
+            gems:
+              - Wither
+        flasks: &id002
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance.
+        band: maps-early
+        budget: ssf-start
+        points: 90
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 0
+        enemyLevel: 75
+        goals:
+          - A 5-link clears white maps; start the 6-link.
+          - Reach 3,000 life and cap resistances.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Spell damage
+              - Cast speed
+            note: Rare wand.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: Start the 6-link.
+          - slot: Rings
+            mods:
+              - Life
+              - Elemental resistances
+            note: Fix resists.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+            note: Bench chaos damage.
+      - id: maps-red
+        level: 90
+        main: Essence Drain
+        trigger: { from: 80 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Essence Drain
+              - Efficacy
+              - Controlled Destruction
+              - Swift Affliction
+              - Void Sphere
+              - Faster Casting
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+          - slot: Boots
+            gems:
+              - Wither
+        flasks: *id002
+        band: maps-red
+        budget: ssf-week1
+        points: 105
+        labs: 4
+        gemLevelCap: 20
+        gemQuality: 20
+        enemyLevel: 83
+        goals:
+          - Six-link, 20% quality gems, 4,500 life.
+          - Chaos damage over time multiplier is the red-map upgrade.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Damage over time multiplier
+              - Cast speed
+            note: Chaos wand.
+          - slot: Body Armour
+            mods:
+              - 6-link
+              - Life
+              - Elemental resistances
+            note: 6-link.
+          - slot: Jewels
+            mods:
+              - Life
+              - Chaos damage
+            note: Chaos damage.
+        crafting:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+            note: Bench chaos damage.
+  endgame:
+    sub:
+      - id: endgame-pinnacle
+        level: 96
+        main: Essence Drain
+        trigger: { from: 90 }
+        measure: true
+        gems:
+          - slot: Body Armour
+            gems:
+              - Essence Drain
+              - Efficacy
+              - Controlled Destruction
+              - Swift Affliction
+              - Void Sphere
+              - Faster Casting
+          - slot: Weapon 1
+            gems:
+              - Contagion
+              - Flame Dash
+          - slot: Helmet
+            gems:
+              - Clarity
+              - Despair
+          - slot: Boots
+            gems:
+              - Wither
+        flasks: *id002
+        band: pinnacle
+        budget: trade
+        points: 113
+        labs: 4
+        gemLevelCap: 21
+        gemQuality: 20
+        enemyLevel: 84
+        goals:
+          - Cap chaos resistance at 75% and reach 5,000 life.
+          - Use 21/20 Essence Drain and awakened chaos supports.
+        lookFor:
+          - slot: Weapon
+            mods:
+              - Chaos damage
+              - Damage over time multiplier
+              - Cast speed
+            note: Endgame wand.
+          - slot: Amulet
+            mods:
+              - Life
+              - Chaos resistance
+              - Chaos damage
+            note: Fix chaos resistance.
+          - slot: Jewels
+            mods:
+              - Life
+              - Chaos damage
+            note: Keep life.
+        crafting:
+          - slot: Amulet
+            mods:
+              - Chaos resistance
+              - Life
+            note: Bench chaos resistance.
+
+ascendancyOrder:
+  - { node: void-beacon, lab: 1 }
+  - { node: withering-presence, lab: 2 }
+  - { node: profane-bloom, lab: 3 }
+  - { node: vile-bastion, lab: 4 }
+
+bandit: kill-all
+pantheon:
+  major: lunaris
+  minor: gruthkul
+  note: Gruthkul reduces the physical hits that catch a caster in a bad position.
+uniques:
+  core: []
+  optional: []
+
+guide:
+  summary:
+    text: >-
+      Essence Drain Occultist is a chaos damage-over-time build. The damage keeps working
+      while you move, and no unique is required.
+    facts: [ mainSkill, ascendancyId ]
+  leveling:
+    text: >-
+      Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair Essence Drain
+      with Contagion and keep it at the step's listed gem level until your Dexterity can
+      support the next upgrade. Add the DoT supports as they unlock.
+    facts: []
+  maps:
+    text: >-
+      Spread Contagion, keep Wither on the rare, and cap the resistances.
+    facts: []
+  bossing:
+    text: >-
+      Apply Despair and Wither before the burst, then keep moving while the DoT works.
+    facts: []
+changelog:
+  - season: covens
+    date: "2026-11-26"
+    notes:
+      - "First guide for the Covens league."
+  - season: covens
+    date: "2026-11-27"
+    notes:
+      - "A 28-38 step now shows the four-link and the gems that unlock at 38;
+        the fifth link waits for 68 and the sixth for red maps."
+game: poe1

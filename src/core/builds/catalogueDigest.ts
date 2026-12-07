@@ -19,7 +19,6 @@ function sha256Hex16(input: string): string {
  */
 export function editorialDigestFor(build: {
   ratings?: unknown;
-  ratingEvidence?: unknown;
   season?: unknown;
   changelog?: unknown;
   wickerman?: unknown;
@@ -29,7 +28,6 @@ export function editorialDigestFor(build: {
   return sha256Hex16(
     JSON.stringify({
       ratings: build.ratings ?? null,
-      ratingEvidence: build.ratingEvidence ?? null,
       season: build.season ?? null,
       changelog: build.changelog ?? null,
       wickerman: build.wickerman ?? null,

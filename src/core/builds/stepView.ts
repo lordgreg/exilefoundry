@@ -1,5 +1,5 @@
 /**
- * The page's view of a build's steps (PLAN-BUILDS.md §9.3).
+ * The page's view of a build's steps.
  *
  * A seed that declares `steps` is read as authored. A seed that has not migrated
  * is *projected*: its six checkpoints become three roots, so the page can name
@@ -35,6 +35,8 @@ export interface StepViewStep {
   root: StepRootId;
   /** Level the step is read and measured at. */
   level: number;
+  /** Short milestone from the authored `main` skill, shown after the level. */
+  milestone?: string;
   /** First level it covers; equals `level` outside Leveling. */
   from: number;
   /** False for an editorial step: no measurement or numbers of its own. */
@@ -43,7 +45,7 @@ export interface StepViewStep {
   measurementKey?: string;
   /** What changes at this step. Authored on a migrated seed. */
   watch?: string;
-  /** Why an editorial step is unmeasured. */
+  /** Why an editorial step has no snapshot. */
   reason?: string;
 }
 
@@ -69,6 +71,7 @@ export function stepView(build: StepViewSource): StepViewRoot[] {
         id: step.id,
         root: root.id,
         level: step.level,
+        milestone: step.main,
         from: step.from,
         measured: step.measure,
         ...(step.measure ? { measurementKey: step.id } : {}),
@@ -116,7 +119,7 @@ export function resolveStepId(
 }
 
 /** The step being read, or undefined when the build has none. */
-export function currentStep(roots: StepViewRoot[], id: string): StepViewStep | undefined {
+export function currentStep(roots: readonly StepViewRoot[], id: string): StepViewStep | undefined {
   return roots.flatMap((root) => root.steps).find((step) => step.id === id);
 }
 
@@ -140,10 +143,13 @@ export function measuredFallback(
 }
 
 /**
- * "Lv 13–28" for a leveling step, "Lv 90" elsewhere: a Maps step is read at a
- * level, not over a range, even though it technically covers up to the next one.
+ * "Lv 12 — Rolling Magma" when the step has an authored milestone: the level
+ * first is the contract from #306. Without one it keeps the older wording,
+ * "Lv 13–28" for a leveling window and "Lv 90" elsewhere, because a projected
+ * legacy build has no `main` to name.
  */
 export function stepRangeLabel(step: StepViewStep): string {
+  if (step.milestone) return `Lv ${step.level} — ${step.milestone}`;
   return step.root === 'leveling' && step.from < step.level
     ? `Lv ${step.from}–${step.level}`
     : `Lv ${step.level}`;

@@ -46,7 +46,7 @@ test('rejects duplicate records and malformed evidence', () => {
   assert.throws(() => buildRegistry({
     review: { ...review, bases: [{ ...review.bases[0], probe: '' }] },
     baseItems, itemClasses,
-  }), /client probe evidence/);
+  }), /probe must be a lowercase slug or null/);
   for (const [field, value] of [
     ['clientLoad', undefined],
     ['clientLoad', 'rejected'],
@@ -69,6 +69,20 @@ test('rejects duplicate records and malformed evidence', () => {
     review: { ...review, removedBases: [{ name: 'Gold', probe: 'basetype-rejected' }] },
     baseItems, itemClasses,
   }), /Base "Gold" is both included and removed/);
+});
+
+test('accepts wiki-derived supplements without claiming a client load', () => {
+  const result = buildRegistry({
+    review: {
+      ...review,
+      classes: [...review.classes, {
+        sourceId: null, name: 'Bows', probe: 'wiki-class-bows',
+        clientLoad: 'not-tested', clientMatch: 'not-tested',
+      }],
+    },
+    baseItems, itemClasses,
+  });
+  assert.deepEqual(result.classes, ['Bows', 'Waystones']);
 });
 
 test('allows explicit source-less supplements without inventing their source rows', () => {

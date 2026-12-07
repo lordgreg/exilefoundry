@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FilterFileInfo } from '../../sync/fileSystem.ts';
-import { listBuilds, type SavedBuild } from '../presets/storage.ts';
+import { listBuilds as defaultListBuilds, type SavedBuild } from '../presets/storage.ts';
 import type { FiltersFolder } from './useFiltersFolder.ts';
 
 /**
@@ -11,10 +11,12 @@ export default function ResumePanel({
   folder,
   onLoadBuild,
   onLoadFile,
+  listBuilds = defaultListBuilds,
 }: {
   folder: FiltersFolder;
   onLoadBuild: (build: SavedBuild) => void;
   onLoadFile: (file: FilterFileInfo) => void;
+  listBuilds?: () => SavedBuild[];
 }) {
   const [builds] = useState<SavedBuild[]>(() => listBuilds());
   const handle = folder.handle;
@@ -39,7 +41,7 @@ export default function ResumePanel({
       <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 text-zinc-200">
         Resume a saved filter
         {available > 0 && (
-          <span className="text-[11px] text-zinc-500">
+          <span className="text-[11px] text-zinc-400">
             {available} available
           </span>
         )}
@@ -47,7 +49,7 @@ export default function ResumePanel({
 
       {builds.length > 0 && (
         <div className="mt-3">
-          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
             Saved in this browser
           </h3>
           <ul className="mt-2 space-y-1.5">
@@ -59,7 +61,7 @@ export default function ResumePanel({
                 <span className="min-w-0 flex-1 truncate text-zinc-300">
                   {build.name}
                 </span>
-                <span className="text-[10px] text-zinc-600">
+                <span className="text-[10px] text-zinc-400">
                   {(build.updatedAt ?? build.createdAt).slice(0, 10)}
                 </span>
                 <button
@@ -77,7 +79,7 @@ export default function ResumePanel({
 
       {(loadableFiles.length > 0 || needsPermission) && (
         <div className="mt-3">
-          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
             Filters folder
           </h3>
           {needsPermission ? (

@@ -25,7 +25,7 @@ function SlotList({
             ))}
           </div>
           {entry.note && (
-            <p className="mt-1 text-[10px] leading-snug text-zinc-500">{entry.note}</p>
+            <p className="mt-1 text-[10px] leading-snug text-zinc-400">{entry.note}</p>
           )}
         </li>
       ))}
