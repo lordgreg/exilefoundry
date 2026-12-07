@@ -35,6 +35,11 @@ describe('PoE 2 guide route', () => {
       'djinn-minion-disciple-of-varashta',
       'minion-army-infernalist',
       'boneshatter-titan',
+      'spark-comet-gemling-legionnaire',
+      'arc-stormweaver',
+      'poisonburst-arrow-pathfinder',
+      'minion-army-lich',
+      'lightning-spear-amazon',
     ]);
     expect(guide?.id).toBe('grim-pillars-spell-totem-oracle');
     expect(guide?.name).toBe('Grim Pillars Spell Totem Oracle');

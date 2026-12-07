@@ -6,6 +6,11 @@ import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye.json';
 import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
 import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
 import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';
+import sparkCometGemling from '../builds-poe2/spark-comet-gemling-legionnaire.json';
+import arcStormweaver from '../builds-poe2/arc-stormweaver.json';
+import poisonburstPathfinder from '../builds-poe2/poisonburst-arrow-pathfinder.json';
+import minionArmyLich from '../builds-poe2/minion-army-lich.json';
+import lightningSpearAmazon from '../builds-poe2/lightning-spear-amazon.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -105,6 +110,11 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   djinnDisciple as unknown as Poe2Guide,
   minionArmyInfernalist as unknown as Poe2Guide,
   boneshatterTitan as unknown as Poe2Guide,
+  sparkCometGemling as unknown as Poe2Guide,
+  arcStormweaver as unknown as Poe2Guide,
+  poisonburstPathfinder as unknown as Poe2Guide,
+  minionArmyLich as unknown as Poe2Guide,
+  lightningSpearAmazon as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {

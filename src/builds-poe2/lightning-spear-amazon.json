@@ -1,0 +1,2857 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "forbidden-rites",
+  "id": "lightning-spear-amazon",
+  "name": "Lightning Spear Amazon",
+  "className": "Huntress",
+  "ascendancy": "Amazon",
+  "ascendancyId": "amazon",
+  "family": "hybrid",
+  "mainSkill": "Lightning Spear",
+  "summary": "A spear Huntress that clears with Lightning Spear and kills bosses with lodged Storm Lances detonated by Explosive Spear. The Amazon identity is accuracy: Penetrate turns weapon accuracy into added physical damage and Critical Strike turns excess accuracy into critical hit chance, so spear rolls matter more than almost any passive. The guide is re-authored from two independent 0.5.5 references and pinned to the repository 0.5.0 tree and PoB2 v0.23.1; nothing here is measured. Sources: https://maxroll.gg/poe2/build-guides/lightning-spear-amazon (Crouching_Tuna, updated 6 December 2026), https://dving.net/guides/path-of-exile-2-guides/lightning-spear-build (Roxarius, updated 18 October 2026).",
+  "pros": [
+    {
+      "text": "One button clears entire screens",
+      "weight": 3
+    },
+    {
+      "text": "Accuracy on the weapon converts into damage and crit",
+      "weight": 3
+    },
+    {
+      "text": "No required unique to start mapping",
+      "weight": 3
+    },
+    {
+      "text": "Boss burst is a short, repeatable rotation",
+      "weight": 2
+    },
+    {
+      "text": "Evasion plus energy shield shell scales into endgame",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Act 1 is rough until Lightning Spear exists",
+      "weight": 3
+    },
+    {
+      "text": "Gear reliant, especially the spear",
+      "weight": 3
+    },
+    {
+      "text": "Squishy until the hybrid defence is online",
+      "weight": 2
+    },
+    {
+      "text": "Two weapon sets and a detonation combo to learn",
+      "weight": 2
+    },
+    {
+      "text": "Outscaled by the top endgame builds",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 4,
+    "singleTarget": 8,
+    "clear": 10,
+    "cost": 5,
+    "leveling": 6
+  },
+  "tree": {
+    "targets": [
+      "increased accuracy rating",
+      "increased critical hit chance",
+      "increased projectile damage",
+      "increased attack speed",
+      "increased lightning damage",
+      "increased elemental damage with attacks",
+      "increased evasion rating"
+    ],
+    "checkpoints": {
+      "campaign-spear": [
+        56651,
+        35234,
+        35660
+      ],
+      "campaign-lightning": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795
+      ],
+      "campaign-boss": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999
+      ],
+      "campaign-ascend": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941
+      ],
+      "maps-entry": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941,
+        54984,
+        34015,
+        24287,
+        24786,
+        21225,
+        9240,
+        36677,
+        36071,
+        13895,
+        10265
+      ],
+      "maps-hybrid": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941,
+        54984,
+        34015,
+        24287,
+        24786,
+        21225,
+        9240,
+        36677,
+        36071,
+        13895,
+        10265,
+        14340,
+        58109,
+        49657,
+        63526,
+        28370,
+        7628,
+        41646,
+        48670,
+        49231,
+        5049,
+        42177,
+        10648,
+        26400,
+        8904,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        40760,
+        21779,
+        57204,
+        61112,
+        9227
+      ],
+      "maps-crit": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941,
+        54984,
+        34015,
+        24287,
+        24786,
+        21225,
+        9240,
+        36677,
+        36071,
+        13895,
+        10265,
+        14340,
+        58109,
+        49657,
+        63526,
+        28370,
+        7628,
+        41646,
+        48670,
+        49231,
+        5049,
+        42177,
+        10648,
+        26400,
+        8904,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        40760,
+        21779,
+        57204,
+        61112,
+        9227,
+        48635,
+        21755,
+        54127,
+        15182,
+        54818,
+        47157,
+        516,
+        48215,
+        26598,
+        14658,
+        12253,
+        41017,
+        45012,
+        64462,
+        53150,
+        15625,
+        23253,
+        22811
+      ],
+      "endgame-accuracy": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941,
+        54984,
+        34015,
+        24287,
+        24786,
+        21225,
+        9240,
+        36677,
+        36071,
+        13895,
+        10265,
+        14340,
+        58109,
+        49657,
+        63526,
+        28370,
+        7628,
+        41646,
+        48670,
+        49231,
+        5049,
+        42177,
+        10648,
+        26400,
+        8904,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        40760,
+        21779,
+        57204,
+        61112,
+        9227,
+        48635,
+        21755,
+        54127,
+        15182,
+        54818,
+        47157,
+        516,
+        48215,
+        26598,
+        14658,
+        12253,
+        41017,
+        45012,
+        64462,
+        53150,
+        15625,
+        23253,
+        22811,
+        11604,
+        17088,
+        61834,
+        51741,
+        57821,
+        26034,
+        42805,
+        56838,
+        34324,
+        46034,
+        41029,
+        25557,
+        29763,
+        39423,
+        53207,
+        47635
+      ],
+      "endgame-minmax": [
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        43923,
+        19104,
+        29582,
+        35987,
+        48401,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        61312,
+        21280,
+        28050,
+        63888,
+        9275,
+        5704,
+        62166,
+        19337,
+        16489,
+        48568,
+        26786,
+        42250,
+        44014,
+        11855,
+        30829,
+        56999,
+        35901,
+        60735,
+        11825,
+        42794,
+        31433,
+        60505,
+        65009,
+        29517,
+        32701,
+        21746,
+        43691,
+        24647,
+        56045,
+        62841,
+        53941,
+        54984,
+        34015,
+        24287,
+        24786,
+        21225,
+        9240,
+        36677,
+        36071,
+        13895,
+        10265,
+        14340,
+        58109,
+        49657,
+        63526,
+        28370,
+        7628,
+        41646,
+        48670,
+        49231,
+        5049,
+        42177,
+        10648,
+        26400,
+        8904,
+        61196,
+        58329,
+        31950,
+        8569,
+        47177,
+        40760,
+        21779,
+        57204,
+        61112,
+        9227,
+        48635,
+        21755,
+        54127,
+        15182,
+        54818,
+        47157,
+        516,
+        48215,
+        26598,
+        14658,
+        12253,
+        41017,
+        45012,
+        64462,
+        53150,
+        15625,
+        23253,
+        22811,
+        11604,
+        17088,
+        61834,
+        51741,
+        57821,
+        26034,
+        42805,
+        56838,
+        34324,
+        46034,
+        41029,
+        25557,
+        29763,
+        39423,
+        53207,
+        47635,
+        55668,
+        35896,
+        53266,
+        53560,
+        46157,
+        37806,
+        13748,
+        9141,
+        5703
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-boss": [
+        55796
+      ],
+      "campaign-ascend": [
+        55796,
+        35187
+      ],
+      "maps-entry": [
+        55796,
+        9294,
+        41008
+      ],
+      "maps-hybrid": [
+        55796,
+        35187,
+        9294,
+        41008
+      ],
+      "maps-crit": [
+        55796,
+        35187,
+        9294,
+        41008
+      ],
+      "endgame-accuracy": [
+        55796,
+        35187,
+        9294,
+        41008
+      ],
+      "endgame-minmax": [
+        55796,
+        35187,
+        9294,
+        41008
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-spear",
+          "level": 1,
+          "label": "Explosive Spear and Frost Bomb",
+          "summary": "The Huntress opens with Explosive Spear for anything that stands still and a Frost Bomb plus Contagion pair for packs. Lightning Spear is not usable yet, so do not plan the first levels around it. Keep every gem at level 1 while mana is the real limit.",
+          "main": "Explosive Spear",
+          "gems": [
+            {
+              "slot": "Single target",
+              "gems": [
+                "Explosive Spear"
+              ]
+            },
+            {
+              "slot": "Ranged filler",
+              "gems": [
+                "Spear Throw"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Pack damage",
+              "gems": [
+                "Contagion"
+              ]
+            }
+          ],
+          "watch": "Frost Bomb applies exposure but costs Intelligence. If the gem stops equipping, take one attribute node or leave Frost Bomb at its current level instead of dropping exposure from the build.",
+          "reason": "No previous step. Both 0.5.5 references describe Explosive Spear with Frost Bomb and Contagion for the first levels and Lightning Spear from about level 5; this opening is authored, not a measured PoB 2 state.",
+          "goals": [
+            "Buy the fastest spear the Act 1 vendor offers; attack speed beats flat damage while Explosive Spear is the only attack.",
+            "Take projectile damage on the tree first, then attack speed.",
+            "Bank the first Uncut Skill Gem for Lightning Spear rather than spending it on a support."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added damage to attacks",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "cold resistance"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-lightning",
+          "level": 14,
+          "label": "Lightning Spear, Martial Tempo and the weapon sets",
+          "summary": "Lightning Spear takes over clear the moment it is available: the spear bursts on impact and the secondary bolts cover the pack. Martial Tempo speeds up the throw while Primal Armament adds elemental damage, and Storm Lance with Explosive Spear is already the boss answer. Put Lightning Spear on Weapon Set 1 and keep that off-hand empty.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Lightning Attunement",
+                "Martial Tempo",
+                "Primal Armament"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Primal Armament"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Magnified Effect"
+              ]
+            },
+            {
+              "slot": "Frenzy",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
+            }
+          ],
+          "watch": "Assign the weapon sets now. Lightning Spear belongs to the set with an empty off-hand and Storm Lance plus Explosive Spear to the other set; swapping them later breaks the Dance with Death plan and the boss rotation.",
+          "reason": "Authored from the 0.5.5 Maxroll rotation and its embedded gem setup, checked against the dving.net write-up; the level 14 checkpoint is not a measured state.",
+          "goals": [
+            "Take Honed Instincts and Blur on the tree for projectile speed, attack speed and evasion.",
+            "Keep Explosive Spear's supports cheap; it is a detonator, not a second main skill.",
+            "Check vendors every level for a Winged Spear with added damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon set 1 spear",
+              "mods": [
+                "increased attack speed",
+                "added physical damage"
+              ]
+            },
+            {
+              "slot": "weapon set 2 spear",
+              "mods": [
+                "added physical damage",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added damage to attacks",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Lightning Spear"
+          }
+        },
+        {
+          "id": "campaign-boss",
+          "level": 25,
+          "label": "Storm Lance, Explosive Spear and Predatory Instinct",
+          "summary": "The single-target loop is Storm Lance, then Explosive Spear to detonate the lodged spears while they are still planted; three detonations is the usual count. Overabundance and Short Fuse make the burst immediate. The first Trial of the Sekhemas lands around here and Predatory Instinct is the first ascendancy point.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Lightning Attunement",
+                "Martial Tempo",
+                "Primal Armament"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Primal Armament",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Magnified Effect"
+              ]
+            },
+            {
+              "slot": "Frenzy",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
+            }
+          ],
+          "watch": "Storm Lance only zaps while the spear is lodged. Place it and circle the boss instead of running out of range, or the damage simply stops.",
+          "reason": "Authored from the 0.5.5 boss rotation (Storm Lance then Explosive Spear detonations) and the ascendancy order; no pinned PoB 2 checkpoint exists here.",
+          "goals": [
+            "Finish the Trial of the Sekhemas and take Predatory Instinct.",
+            "Take the Valley of the Titans reward: charm effect duration and the extra charm slot.",
+            "Keep Frost Bomb at a low level so its Intelligence requirement does not eat gear budget."
+          ],
+          "lookFor": [
+            {
+              "slot": "ring",
+              "mods": [
+                "accuracy rating",
+                "added lightning damage to attacks"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "maximum life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "spirit",
+                "dexterity",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 14,
+            "skill": "Storm Lance"
+          }
+        },
+        {
+          "id": "campaign-ascend",
+          "level": 40,
+          "label": "The second trial and Wind Dancer",
+          "summary": "The second trial adds In for the Kill, which turns an enemy with an Open Weakness into movement speed and skill speed. Wind Dancer joins Herald of Thunder as the second Spirit reservation, and Primal Armament II replaces the tier I link on the clear shot. This is still campaign and early Interlude content.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Lightning Attunement",
+                "Martial Tempo",
+                "Primal Armament II"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot I",
+                "Primal Armament",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning"
+              ]
+            },
+            {
+              "slot": "Frenzy",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
+            }
+          ],
+          "watch": "In for the Kill is temporary. At the third trial it is refunded for Critical Strike and Penetrate, so do not rebuild gear around open-weakness uptime.",
+          "reason": "Authored from the 0.5.5 ascendancy order (Predatory Instinct, then In for the Kill, refunded later) and the Spirit setup; nothing here is measured.",
+          "goals": [
+            "Finish the Trial of Chaos for the second pair of ascendancy points and take In for the Kill.",
+            "Add Catalysis and Shimmering on the tree before raw life nodes.",
+            "Keep the evasion body armour; Wind Dancer only pays out with evasion to scale."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "high accuracy rating",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion rating",
+                "maximum life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "evasion rating"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 25,
+            "support": "Primal Armament II"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Seaglass Spear, Sniper's Mark and Penetrate",
+          "summary": "First maps step: buy or craft a Seaglass Spear at 51, add Sniper's Mark with Mark of Siphoning, and take the third trial. The third award refunds In for the Kill into Critical Strike and Penetrate, and that is the point where weapon accuracy becomes damage: Penetrate adds physical damage equal to 25% of the accuracy rating on the weapon.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Fork",
+                "Primal Armament II",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot I",
+                "Lightning Attunement",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I",
+                "Expedite I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                {
+                  "name": "Frost Bomb",
+                  "maxLevel": 7,
+                  "note": "Keep it low level so the Intelligence requirement stays affordable."
+                },
+                "Magnified Effect"
+              ]
+            }
+          ],
+          "watch": "Penetrate reads accuracy on the weapon, not global accuracy from rings or the tree. A spear with a high accuracy roll beats a higher flat-damage spear with no accuracy, which is the opposite of the campaign priority.",
+          "reason": "Authored from the 0.5.5 maps setup and the stated ascendancy refund; the level 52 checkpoint is not a measured PoB 2 state.",
+          "goals": [
+            "Refund In for the Kill and take Critical Strike plus Penetrate at the third trial.",
+            "Cap fire, cold and lightning resistance before buying any damage.",
+            "Start collecting critical hit chance jewels for the endgame clusters."
+          ],
+          "lookFor": [
+            {
+              "slot": "spear",
+              "mods": [
+                "accuracy rating",
+                "critical hit chance",
+                "added physical damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion rating",
+                "maximum life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "accuracy rating",
+                "added physical damage to attacks",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 40,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "maps-hybrid",
+          "level": 66,
+          "label": "Tangletongue, Ghost Dance and the hybrid shell",
+          "summary": "Tangletongue is the cheap maps weapon: Bifurcates Critical Hits rolls critical chance twice and doubles the critical damage bonus when both rolls succeed. Ghost Dance turns evasion into energy shield recovery, and Mindful Awareness with Shimmering starts the evasion-plus-energy-shield hybrid the reference calls the endgame defensive shell.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Fork",
+                "Primal Armament II",
+                "Deliberation",
+                "Longshot I"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot II",
+                "Lightning Attunement",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I",
+                "Expedite I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer",
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                {
+                  "name": "Frost Bomb",
+                  "maxLevel": 7,
+                  "note": "Low level keeps the Intelligence cost down."
+                },
+                "Magnified Effect"
+              ]
+            }
+          ],
+          "watch": "Ghost Dance only recovers energy shield if the character has some. Wear an energy shield helmet before reserving it, or the Spirit buys nothing.",
+          "reason": "Authored from the 0.5.5 gear and defence notes (Tangletongue, Ghost Dance, evasion plus energy shield); not measured.",
+          "goals": [
+            "Buy Tangletongue instead of a rare spear; it is the cheap maps weapon both references point to.",
+            "Wear an energy shield helmet and keep body armour evasion high for Ghost Dance.",
+            "Take Mindful Awareness and Shimmering before more projectile damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon set 2",
+              "mods": [
+                "Tangletongue",
+                "Bifurcates Critical Hits"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "energy shield",
+                "maximum life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "jewel",
+              "mods": [
+                "critical hit chance",
+                "accuracy rating",
+                "attack speed with spears"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "skill": "Ghost Dance"
+          }
+        },
+        {
+          "id": "maps-crit",
+          "level": 78,
+          "label": "Critical clusters and Mirage Archer",
+          "summary": "Critical Exploit, Headshot and Sharp Sight come online as the spear finally carries critical chance. Mirage Archer joins once Spirit reaches the threshold and repeats Lightning Spear for free, while Sniper's Mark keeps refunding frenzy charges on critical hits.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Fork",
+                "Primal Armament II",
+                "Deliberation",
+                "Longshot II",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot II",
+                "Lightning Attunement",
+                "Deliberation",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I",
+                "Expedite I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer",
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Mirage Archer"
+              ]
+            }
+          ],
+          "watch": "Mirage Archer is a Spirit reservation, not a free extra. When Spirit is short, decide between the archer and a Herald for the map you are running instead of dropping Ghost Dance.",
+          "reason": "Authored from the 0.5.5 endgame gem setup and critical-cluster notes; the pinned 0.5.0 client is not measured.",
+          "goals": [
+            "Move the next points into Death from Afar, Headshot and Sharp Sight.",
+            "Reserve Mirage Archer only after Ghost Dance and Wind Dancer are stable.",
+            "Roll critical hit chance on the spear before buying critical damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon set 1",
+              "mods": [
+                "critical hit chance",
+                "accuracy rating",
+                "levels to projectile skills"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to projectile skills",
+                "spirit",
+                "critical hit chance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added damage to attacks",
+                "accuracy rating",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 66,
+            "skill": "Mirage Archer"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-accuracy",
+          "level": 85,
+          "label": "Spectral Ward and Penetrate scaling",
+          "summary": "Spectral Ward turns body-armour evasion into flat energy shield, and Overload adds lightning penetration. Accuracy stacking is now the whole damage plan: Penetrate and Critical Strike both convert accuracy into damage and critical chance, so a rare Akoyan Spear replaces Tangletongue on the clear set while Tangletongue keeps the boss set.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Fork",
+                "Primal Armament II",
+                "Deliberation",
+                "Longshot II",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot II",
+                "Lightning Attunement",
+                "Deliberation",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I",
+                "Expedite II",
+                "Fire Penetration"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer",
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning II",
+                "Charged Mark"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Mirage Archer"
+              ]
+            }
+          ],
+          "watch": "Overload's larger penetration only applies on low mana. Treat the small penetration as the reliable half and do not plan the boss burst around being on low mana.",
+          "reason": "Authored from the 0.5.5 Spectral Ward and Penetrate notes; the exact energy shield total is not stated by any source, so it is UNKNOWN.",
+          "goals": [
+            "Swap Weapon Set 1 to a rare Akoyan Spear with accuracy, critical chance and skill levels.",
+            "Add an energy shield helmet and keep body armour evasion high so Spectral Ward has a base.",
+            "Cap elemental resistances first and treat chaos resistance as the last upgrade."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon set 1",
+              "mods": [
+                "Akoyan Spear",
+                "accuracy rating",
+                "critical hit chance",
+                "levels to projectile skills"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to projectile skills",
+                "spirit",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "energy shield",
+                "evasion rating",
+                "maximum life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 78,
+            "slot": "amulet"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 accuracy and critical min-max",
+          "summary": "The level-100 target is the same shell with perfect accuracy and critical rolls: a rare Akoyan Spear on Weapon Set 1, Tangletongue on Weapon Set 2 for the boss burst, Branching Bolts and Echoing Thunder on the tree, and quality on every damage gem. This is an authored target, not a measured level-100 character.",
+          "main": "Lightning Spear",
+          "gems": [
+            {
+              "slot": "Clear (Weapon Set 1)",
+              "gems": [
+                "Lightning Spear",
+                "Fork",
+                "Primal Armament II",
+                "Deliberation",
+                "Longshot II",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Boss (Weapon Set 2)",
+              "gems": [
+                "Storm Lance",
+                "Multishot II",
+                "Lightning Attunement",
+                "Deliberation",
+                "Lightning Penetration",
+                "Primal Armament II"
+              ]
+            },
+            {
+              "slot": "Detonate (Weapon Set 2)",
+              "gems": [
+                "Explosive Spear",
+                "Overabundance I",
+                "Short Fuse I",
+                "Expedite II",
+                "Fire Penetration"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Thunder",
+                "Wind Dancer",
+                "Ghost Dance",
+                "Elemental Focus"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark",
+                "Mark of Siphoning II",
+                "Charged Mark"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Mirage Archer"
+              ]
+            }
+          ],
+          "watch": "If a 0.5.0 client does not offer the 0.5.5 bases or support names, keep the affix priorities and take the closest available spear base and support role. Base and support availability at the pin is UNKNOWN.",
+          "reason": "Authored min-max target from the 0.5.5 references; no pinned level-100 PoB 2 measurement exists and nothing is claimed as one.",
+          "goals": [
+            "Finish the accuracy and critical clusters, then Branching Bolts for the extra chain.",
+            "Quality Lightning Spear, Storm Lance and Explosive Spear with Gemcutter's Prisms.",
+            "Keep one energy shield helmet and one pure evasion helmet for swapping into boss invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon set 1",
+              "mods": [
+                "Akoyan Spear",
+                "high accuracy rating",
+                "critical hit chance",
+                "levels to projectile skills",
+                "quality"
+              ]
+            },
+            {
+              "slot": "jewel",
+              "mods": [
+                "critical hit chance",
+                "critical damage bonus",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "accuracy rating",
+                "added lightning damage to attacks",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "predatory-instinct",
+      "award": 1
+    },
+    {
+      "node": "critical-strike",
+      "award": 2
+    },
+    {
+      "node": "penetrate",
+      "award": 3
+    },
+    {
+      "node": "in-for-the-kill",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy rather than charges. Predatory Instinct reveals weaknesses on rares and uniques, Critical Strike converts excess chance to hit into critical hit chance, Penetrate adds physical damage based on the accuracy rating on your weapon, and In for the Kill converts open-weakness uptime into movement and skill speed. Maxroll's 0.5.5 guide by Crouching_Tuna (updated 6 December 2026, read 7 December 2026) is the primary reference; Roxarius's independent write-up on dving.net (updated 18 October 2026, read 7 December 2026) agrees on the shell and on the 0.3.0 change that removed the damage bonus from spending a Frenzy Charge. A 0.5.5 recheck on onlyfarms.gg and MrLlamaSC's 0.3 poe-vault page were used as corroboration only, because the former restates Maxroll's gem table and the latter is an older league. The repository pin is game 0.5.0 and PoB2 v0.23.1, so every step is authored, not measured. Sources: https://maxroll.gg/poe2/build-guides/lightning-spear-amazon , https://dving.net/guides/path-of-exile-2-guides/lightning-spear-build , https://www.poe-vault.com/poe2/huntress/amazon/amazon-lightning-spear-build .",
+      "facts": [
+        "Editorial references are 0.5.5 (Maxroll, onlyfarms) and 0.3 (poe-vault); the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Accuracy on the weapon is a damage stat because of Penetrate, not only a hit-chance stat.",
+        "Lightning Spear clears; Storm Lance plus Explosive Spear is the boss rotation."
+      ]
+    },
+    "leveling": {
+      "text": "Start with Explosive Spear for single targets and Frost Bomb with Contagion for packs, then switch clear to Lightning Spear as soon as it is available and put Martial Tempo and Primal Armament on it. Assign the weapon sets at that point: Lightning Spear on the set with an empty off-hand, Storm Lance and Explosive Spear on the other set. Around the first trial, Storm Lance becomes the boss opener and Explosive Spear detonates the lodged spears three times. Take Predatory Instinct at the Trial of the Sekhemas and In for the Kill at the Trial of Chaos; In for the Kill is a campaign loan that is refunded at the third trial. Keep Frost Bomb at a low level so its Intelligence requirement does not crowd out life and resistance gear. Follow the campaign-* checkpoints in order; their trees are authored allocations under the pinned geometry.",
+      "facts": [
+        "Lightning Spear is the clear skill from about level 5; Explosive Spear is the early single-target skill.",
+        "Storm Lance then Explosive Spear, three detonations, is the boss loop.",
+        "In for the Kill is a loan: taken at the second trial, refunded at the third for Critical Strike and Penetrate, and re-taken with the fourth award."
+      ]
+    },
+    "maps": {
+      "text": "Maps are where the weapon sets matter. Lightning Spear stays on the set with an empty off-hand, and Storm Lance, Explosive Spear and a shield such as Lycosidae sit on the second set. Lycosidae doubles accuracy, which feeds Critical Strike, and Maxroll states that using a shield on the second set does not disable Dance with Death; treat that per-set behaviour as 0.5.5 editorial until you test it on the pinned 0.5.0 client. The reference specs the Dance with Death keystone while the off-hand is empty and refunds it once an off-hand such as Guiding Palm of the Mind is worth more than the skill speed; this guide's fixed tree omits it and keeps the off-hand empty on Weapon Set 1 instead, so take it yourself only if you are willing to refund it later. Buy a Seaglass Spear at 51, then move to Tangletongue as the cheap maps weapon because Bifurcates Critical Hits rolls critical chance twice. The third trial refunds In for the Kill into Critical Strike and Penetrate, and the fourth award buys In for the Kill back; from that point the spear's accuracy roll is the most valuable affix on the item. Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance, Spectral Ward and an energy shield helmet. Follow maps-entry, maps-hybrid and maps-crit before adding more critical clusters.",
+      "facts": [
+        "Empty off-hand on the Lightning Spear set is a requirement, not a preference.",
+        "Penetrate reads accuracy on the weapon, not global accuracy.",
+        "Ghost Dance and Spectral Ward need actual energy shield to be worth their cost."
+      ]
+    },
+    "bossing": {
+      "text": "Single target is Storm Lance, then three Explosive Spear detonations while the spears are lodged. On a rare, some creators open with Fury of the Mountain because the frenzy charge makes Storm Lance fire faster, then repeat the Storm Lance and Explosive Spear loop; it is an optional pickup, not part of the pinned loadout. Lightning Spear is the fallback when the boss moves out of the lodged spears. Sniper's Mark is worth casting once critical chance is real, because a critical hit refunds a frenzy charge through Mark of Siphoning. Parry then Disengage turns a blocked boss swing into a frenzy charge. The build deliberately does not chase charge generation for clear, so do not replace Fork or the penetration links with charge supports. Anything that does not behave as described here at the pinned patch is UNKNOWN; fall back to the plain Storm Lance and Explosive Spear loop and report it rather than assuming the 0.5.5 behaviour survived.",
+      "facts": [
+        "Boss order: Storm Lance, Explosive Spear x3, repeat.",
+        "Frenzy charges speed up Storm Lance; since 0.3.0 they no longer add damage to Lightning Spear.",
+        "Mark of Siphoning turns critical hits into frenzy charges."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Initial guide authored from Crouching_Tuna's Maxroll Lightning Spear Amazon guide and Roxarius's dving.net write-up, with onlyfarms.gg and poe-vault as corroboration.",
+        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Nine steps across leveling, maps and endgame with authored gear, charms and ascendancy allocations."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07",
+  "gear": {
+    "campaign-spear": [
+      {
+        "slot": "Weapon 1",
+        "base": "Spear",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage",
+          "5% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+8% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      }
+    ],
+    "campaign-lightning": [
+      {
+        "slot": "Weapon 1",
+        "base": "Winged Spear",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Winged Spear",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 2 to 4 Physical Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+12% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+8 to Dexterity",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      }
+    ],
+    "campaign-boss": [
+      {
+        "slot": "Weapon 1",
+        "base": "Winged Spear",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 12 Physical Damage",
+          "10% increased Attack Speed",
+          "+80 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Winged Spear",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 5 to 10 Physical Damage",
+          "+60 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage to Attacks",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage to Attacks",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+20 to Spirit",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 1 Charm Slot",
+          "+15% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-ascend": [
+      {
+        "slot": "Weapon 1",
+        "base": "Winged Spear",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 20 Physical Damage",
+          "12% increased Attack Speed",
+          "+120 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Winged Spear",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 8 to 16 Physical Damage",
+          "+100 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+200 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 10 Physical Damage to Attacks",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+25 to Spirit",
+          "+15 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Seaglass Spear",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 28 Physical Damage",
+          "14% increased Attack Speed",
+          "+180 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Seaglass Spear",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 12 to 24 Physical Damage",
+          "+160 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+300 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 16 Physical Damage to Attacks",
+          "+50 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+50 to maximum Life",
+          "+200 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 12 Physical Damage to Attacks",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "+30 to Spirit"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-hybrid": [
+      {
+        "slot": "Weapon 1",
+        "base": "Seaglass Spear",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Adds 18 to 36 Physical Damage",
+          "16% increased Attack Speed",
+          "+220 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tangletongue",
+        "rarity": "UNIQUE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Bifurcates Critical Hits",
+          "Doubles Critical Damage Bonus when both rolls succeed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion and Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "+150 to maximum Energy Shield",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+400 to Evasion Rating",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 20 Physical Damage to Attacks",
+          "+60 to maximum Life",
+          "+100 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+60 to maximum Life",
+          "+250 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 16 Physical Damage to Attacks",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "+40 to Spirit",
+          "+120 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-crit": [
+      {
+        "slot": "Weapon 1",
+        "base": "Seaglass Spear",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 20 to 40 Physical Damage",
+          "18% increased Attack Speed",
+          "+260 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tangletongue",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Bifurcates Critical Hits",
+          "Doubles Critical Damage Bonus when both rolls succeed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion and Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+180 to maximum Energy Shield",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+450 to Evasion Rating",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 22 Physical Damage to Attacks",
+          "+65 to maximum Life",
+          "+120 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+65 to maximum Life",
+          "+280 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "+45 to Spirit",
+          "+150 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-accuracy": [
+      {
+        "slot": "Weapon 1",
+        "base": "Akoyan Spear",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 48 Physical Damage",
+          "22% increased Attack Speed",
+          "+300 to Accuracy Rating",
+          "+2 to Level of all Projectile Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tangletongue",
+        "rarity": "UNIQUE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Bifurcates Critical Hits",
+          "Doubles Critical Damage Bonus when both rolls succeed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+220 to maximum Energy Shield",
+          "+40% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "+125 to maximum Life",
+          "+500 to Evasion Rating",
+          "+40% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage to Attacks",
+          "+70 to maximum Life",
+          "+140 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+300 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage to Attacks",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+35% to Fire Resistance",
+          "+30 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Projectile Skills",
+          "+50 to Spirit",
+          "+180 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Akoyan Spear",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+340 to Accuracy Rating",
+          "35% increased Critical Hit Chance",
+          "+3 to Level of all Projectile Skills",
+          "25% increased Attack Speed",
+          "Quality 20%"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tangletongue",
+        "rarity": "UNIQUE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Bifurcates Critical Hits",
+          "Doubles Critical Damage Bonus when both rolls succeed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+260 to maximum Energy Shield",
+          "+45% to Lightning Resistance",
+          "+200 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion and Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Life",
+          "+550 to Evasion Rating",
+          "+250 to maximum Energy Shield",
+          "+45% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 16 to 30 Physical Damage to Attacks",
+          "+75 to maximum Life",
+          "+160 to Accuracy Rating",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+75 to maximum Life",
+          "+320 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 24 Physical Damage to Attacks",
+          "+40% to Lightning Resistance",
+          "+120 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+40% to Fire Resistance",
+          "+35 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Pearlescent Amulet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Projectile Skills",
+          "+55 to Spirit",
+          "+200 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 3 Charm Slots",
+          "+40% to Cold Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-spear": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-lightning": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-boss": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 29,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-ascend": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "maps-hybrid": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "maps-crit": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-accuracy": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 89,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ]
+  }
+}
