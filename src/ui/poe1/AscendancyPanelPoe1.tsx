@@ -6,8 +6,8 @@ import { LAB_MILESTONES } from './labs.ts';
 import TreeSprite from '../assets/TreeSprite.tsx';
 import {
   useOfficialAscendancyPortrait,
+  useOfficialPoe1AscendancyArt,
   useOfficialPoe1AscendancyTopology,
-  useOfficialTreeArtwork,
   type OfficialPoe1AscendancyTopology,
 } from '../assets/officialTreeArtwork.ts';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
@@ -34,6 +34,7 @@ function OfficialAscendancyGraph({
   selectedNodeIds,
   topology,
   art,
+  portrait,
   ascendancyId,
 }: {
   ascendancy: NonNullable<ReturnType<typeof getFullAscendancy>>;
@@ -42,6 +43,7 @@ function OfficialAscendancyGraph({
   selectedNodeIds: readonly number[];
   topology?: OfficialPoe1AscendancyTopology;
   art?: (nodeId: number | string, allocated: boolean) => TreeSpriteFrame | undefined;
+  portrait?: TreeSpriteFrame;
 }) {
   const [tooltip, setTooltip] = useState<{
     node: OfficialPoe1AscendancyTopology['nodes'][number];
@@ -63,6 +65,7 @@ function OfficialAscendancyGraph({
   if (!topology?.nodes.length) return null;
   const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
   const selectedIds = new Set(selectedNodeIds.filter((id) => bySkill.has(id)));
+  const labBySkill = new Map<number, number>();
   const unresolved: string[] = [];
   const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
   for (const point of selected) {
@@ -72,41 +75,80 @@ function OfficialAscendancyGraph({
       ? undefined
       : topology.nodes.find((candidate) =>
         candidate.id === officialId && candidate.notable && candidate.name === authored?.name);
-    if (node) selectedIds.add(node.id);
-    else unresolved.push(point.node);
+    if (node) {
+      selectedIds.add(node.id);
+      labBySkill.set(node.id, point.lab);
+    } else {
+      unresolved.push(point.node);
+    }
   }
   const positions = topology.nodes;
   const backgrounds = topology.backgrounds ?? [];
+  // The ascendancy class art is the correct backdrop. The group-frame atlas is
+  // a passive-tree asset and stays only as a fallback for alt ascendancies.
+  const portraitRadius = portrait ? portrait.width : 0;
+  const center = topology.center
+    ?? (portraitRadius > 0
+      ? {
+        x: (Math.min(...positions.map((node) => node.x)) + Math.max(...positions.map((node) => node.x))) / 2,
+        y: (Math.min(...positions.map((node) => node.y)) + Math.max(...positions.map((node) => node.y))) / 2,
+      }
+      : undefined);
   // A half image is only the top half of the group frame; the mirrored copy
   // completes it below the group centre. Include both halves in the viewBox so
   // the backdrop is not clipped by the node bounds.
-  const backgroundBounds = backgrounds.map((background) => {
-    const halfHeight = background.half
-      ? background.frame.height * 2
-      : background.frame.height;
-    return {
-      minX: background.x - background.frame.width,
-      maxX: background.x + background.frame.width,
-      minY: background.y - halfHeight,
-      maxY: background.y + halfHeight,
-    };
-  });
-  const minX = Math.min(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.minX));
-  const maxX = Math.max(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.maxX));
-  const minY = Math.min(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.minY));
-  const maxY = Math.max(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.maxY));
-  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
+  const backgroundBounds = portrait
+    ? []
+    : backgrounds.map((background) => {
+      const halfHeight = background.half
+        ? background.frame.height * 2
+        : background.frame.height;
+      return {
+        minX: background.x - background.frame.width,
+        maxX: background.x + background.frame.width,
+        minY: background.y - halfHeight,
+        maxY: background.y + halfHeight,
+      };
+    });
+  const portraitBounds = portrait && center
+    ? [{
+      minX: center.x - portraitRadius,
+      maxX: center.x + portraitRadius,
+      minY: center.y - portraitRadius,
+      maxY: center.y + portraitRadius,
+    }]
+    : [];
+  const minX = Math.min(
+    ...positions.map((node) => node.x),
+    ...backgroundBounds.map((b) => b.minX),
+    ...portraitBounds.map((b) => b.minX),
+  );
+  const maxX = Math.max(
+    ...positions.map((node) => node.x),
+    ...backgroundBounds.map((b) => b.maxX),
+    ...portraitBounds.map((b) => b.maxX),
+  );
+  const minY = Math.min(
+    ...positions.map((node) => node.y),
+    ...backgroundBounds.map((b) => b.minY),
+    ...portraitBounds.map((b) => b.minY),
+  );
+  const maxY = Math.max(
+    ...positions.map((node) => node.y),
+    ...backgroundBounds.map((b) => b.maxY),
+    ...portraitBounds.map((b) => b.maxY),
+  );
+  const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.04;
   const tooltipLeft = tooltip ? Math.max(8, Math.min(tooltip.x + 14, window.innerWidth - 320)) : 0;
   const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
-      <div className="max-h-[28rem] overflow-auto">
-        <svg
-          role="img"
-          aria-label={`${ascendancy.name} official ascendancy topology`}
-          viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
-          className="h-[34rem] w-full min-w-[44rem]"
-        >
+      <svg
+        role="img"
+        aria-label={`${ascendancy.name} official ascendancy topology`}
+        viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
+        className="block h-auto w-full"
+      >
         <defs>
           {backgrounds.map((background, index) => (
             <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
@@ -120,10 +162,44 @@ function OfficialAscendancyGraph({
               />
             </clipPath>
           ))}
+          {portrait && center && (
+            <clipPath id={`${clipPrefix}-portrait`}>
+              <circle cx={center.x} cy={center.y} r={portraitRadius} />
+            </clipPath>
+          )}
         </defs>
-        {backgrounds.map((background, index) => {
-          // The export ships group frames at 0.5 scale, so one atlas pixel is
-          // two tree units. The crop is drawn around the group origin.
+        {portrait && center && (
+          <g
+            clipPath={`url(#${clipPrefix}-portrait)`}
+            opacity={0.72}
+            data-ascendancy-background="portrait"
+            aria-hidden="true"
+            pointerEvents="none"
+          >
+            <svg
+              x={center.x - portraitRadius}
+              y={center.y - portraitRadius}
+              width={portraitRadius * 2}
+              height={portraitRadius * 2}
+              viewBox={`0 0 ${portrait.width} ${portrait.height}`}
+              preserveAspectRatio="none"
+              overflow="hidden"
+            >
+              <image
+                href={portrait.href}
+                x={-portrait.x}
+                y={-portrait.y}
+                width={portrait.sheetWidth}
+                height={portrait.sheetHeight}
+                preserveAspectRatio="none"
+              />
+            </svg>
+          </g>
+        )}
+        {!portrait && backgrounds.map((background, index) => {
+          // Alt ascendancies have no class art; keep their group frames as the
+          // only backdrop. The export ships them at 0.5 scale, so one atlas
+          // pixel is two tree units.
           const { frame } = background;
           const width = frame.width * 2;
           const height = frame.height * 2;
@@ -154,7 +230,7 @@ function OfficialAscendancyGraph({
           return (
             <g
               key={`background-${index}`}
-              opacity={0.6}
+              opacity={0.55}
               clipPath={`url(#${clipPrefix}-${index})`}
               data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
@@ -217,7 +293,7 @@ function OfficialAscendancyGraph({
               tabIndex={0}
               role="img"
               aria-label={`${node.name}${chosen ? ', allocated at this checkpoint' : ', not allocated at this checkpoint'}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}`}
-              opacity={chosen ? 1 : 0.72}
+              opacity={chosen ? 1 : 0.5}
               className="cursor-pointer"
               onPointerEnter={(event) => setTooltip({
                 node,
@@ -239,6 +315,15 @@ function OfficialAscendancyGraph({
                 if (event.key === 'Escape') setTooltip(null);
               }}
             >
+              {/* Transparent hit target: the art layer ignores pointer events,
+                  so without this only selected fallback shapes opened a tooltip. */}
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={diameter * 0.8}
+                fill="transparent"
+                data-node-hit="true"
+              />
               {frame && (
                 <TreeSprite
                   frame={frame}
@@ -283,22 +368,62 @@ function OfficialAscendancyGraph({
                 />
               ))}
               {chosen && (
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={diameter * 0.46}
-                  fill="none"
-                  stroke="#e5be68"
-                  strokeWidth="1.25"
-                  vectorEffect="non-scaling-stroke"
+                <>
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r={diameter * 0.82}
+                    fill="none"
+                    stroke="#f4dca0"
+                    strokeWidth="2.5"
+                    opacity="0.95"
+                    vectorEffect="non-scaling-stroke"
+                    aria-hidden="true"
+                  />
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r={diameter * 0.96}
+                    fill="none"
+                    stroke="#e5be68"
+                    strokeWidth="1"
+                    opacity="0.55"
+                    vectorEffect="non-scaling-stroke"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+              {chosen && labBySkill.has(node.id) && (
+                <g
+                  transform={`translate(${node.x} ${node.y + diameter * 0.78})`}
                   aria-hidden="true"
-                />
+                >
+                  <rect
+                    x={-14}
+                    y={-8}
+                    width={28}
+                    height={15}
+                    rx={7.5}
+                    fill="#0b0e14"
+                    stroke="#e5be68"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={0}
+                    y={3}
+                    textAnchor="middle"
+                    fontSize="9.5"
+                    fontWeight="600"
+                    fill="#f4dca0"
+                  >
+                    L{labBySkill.get(node.id)}
+                  </text>
+                </g>
               )}
             </g>
           );
         })}
-        </svg>
-      </div>
+      </svg>
       {tooltip && (
         <div
           className="pointer-events-none fixed z-50 w-72 rounded-lg border border-ink-600 bg-ink-900/95 p-3 text-xs shadow-xl"
@@ -329,11 +454,11 @@ function OfficialAscendancyGraph({
         </div>
       )}
       <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-400">
-        Node positions and connections come from the pinned PoE 1 export; its
-        group background frames are drawn behind the nodes when the export is
-        available. Selected path nodes and connections use exact checkpoint
-        allocation IDs; major lab labels resolve through the authored node
-        mapping. Neutral node frames remain the fallback when the export is
+        Node positions and connections come from the pinned PoE 1 export, with
+        the ascendancy class art behind the nodes when the export is available.
+        Selected notables use their gold ascendancy frame and lab badge; the
+        exact path nodes and connections use the measured checkpoint allocation
+        IDs. Neutral node frames remain the fallback when the export is
         unavailable.
         {unresolved.length > 0 && ` Unresolved authored IDs: ${unresolved.join(', ')}.`}
       </p>
@@ -358,7 +483,7 @@ export default function AscendancyPanelPoe1({
   const ascendancy = getFullAscendancy(ascendancyId);
   const portrait = useOfficialAscendancyPortrait(ascendancy?.name ?? '');
   const topology = useOfficialPoe1AscendancyTopology(ascendancy?.name ?? '');
-  const treeArt = useOfficialTreeArtwork('poe1-passive');
+  const treeArt = useOfficialPoe1AscendancyArt(ascendancy?.name ?? '');
   if (!ascendancy) {
     return <p className="text-sm text-zinc-400">No ascendancy data for {ascendancyId}.</p>;
   }
@@ -376,6 +501,7 @@ export default function AscendancyPanelPoe1({
           selectedNodeIds={selectedNodeIds}
           topology={topology}
           art={treeArt}
+          portrait={portrait}
         />
       ) : <div
         className="relative mx-auto aspect-square w-full max-w-[28rem] overflow-hidden rounded-full border border-[#4a3f27]"

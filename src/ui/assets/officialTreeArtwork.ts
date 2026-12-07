@@ -93,6 +93,8 @@ export interface OfficialPoe1AscendancyTopology {
   }[];
   edges: readonly (readonly [number, number])[];
   backgrounds: readonly OfficialPoe1TreeBackground[];
+  /** Centre of the ascendancy start group, when the export records one. */
+  center?: { x: number; y: number };
 }
 
 interface Poe2Node {
@@ -340,11 +342,59 @@ export function buildPoe1AscendancyTopology(
       edges.set(key, from < to ? [from, to] : [to, from]);
     }
   }
+  const startGroup = Object.values(data.nodes)
+    .filter((node) => node.ascendancyName === ascendancyName && node.orbit === 0 && node.group !== undefined)
+    .map((node) => data.groups?.[String(node.group)])
+    .find((group) => group !== undefined);
+  const center = startGroup ? { x: startGroup.x, y: startGroup.y } : undefined;
   return {
     nodes,
     edges: [...edges.values()].sort(([a1, a2], [b1, b2]) => a1 - b1 || a2 - b2),
     backgrounds: buildPoe1TreeBackgrounds(data, ascendancyGroups),
+    ...(center ? { center } : {}),
   };
+}
+
+/**
+ * Ascendancy nodes use their own round frames, not the passive-tree frames.
+ * Allocated notables and path nodes get the gold ascendancy frame; the start
+ * node uses the middle emblem. Icons are the same export sprites.
+ */
+export function buildPoe1AscendancyArtMap(
+  data: Poe1Export,
+  ascendancyName: string,
+): TreeArtMap {
+  const source: GameSource = 'poe1-passive';
+  if (!isRecord(data.nodes) || !isRecord(data.sprites)) return new Map();
+  const frames = new Map<string, NodeArtStates>();
+  const withFrame = (
+    iconFrame: TreeSpriteFrame | undefined,
+    frameKey: string,
+  ): TreeSpriteFrame | undefined => {
+    if (!iconFrame) return undefined;
+    const overlay = poe1Frame(data, source, 'ascendancy', frameKey);
+    return overlay ? { ...iconFrame, overlay } : iconFrame;
+  };
+  for (const [id, node] of Object.entries(data.nodes)) {
+    if (!node || typeof node !== 'object' || node.ascendancyName !== ascendancyName) continue;
+    if (node.orbit === 0) {
+      const middle = poe1Frame(data, source, 'ascendancy', 'AscendancyMiddle');
+      if (middle) frames.set(id, { active: middle, inactive: middle });
+      continue;
+    }
+    const type = node.isKeystone ? 'keystone' : node.isNotable ? 'notable' : 'normal';
+    const large = node.isKeystone === true || node.isNotable === true;
+    const active = withFrame(
+      poe1Frame(data, source, `${type}Active`, node.icon),
+      large ? 'AscendancyFrameLargeAllocated' : 'AscendancyFrameSmallAllocated',
+    );
+    const inactive = withFrame(
+      poe1Frame(data, source, `${type}Inactive`, node.icon),
+      large ? 'AscendancyFrameLargeNormal' : 'AscendancyFrameSmallNormal',
+    );
+    if (active || inactive) frames.set(id, { active, inactive });
+  }
+  return frames;
 }
 
 export function buildPoe1TreeBackgrounds(
@@ -746,6 +796,33 @@ export function useOfficialTreeArtwork(source: GameSource): TreeArtLookup {
     });
     return () => { active = false; };
   }, [source]);
+
+  return useMemo(() => {
+    const lookup = ((nodeId: number | string, allocated: boolean) => {
+      const node = state.frames.get(String(nodeId));
+      return allocated ? node?.active ?? node?.inactive : node?.inactive ?? node?.active;
+    }) as TreeArtLookup;
+    lookup.ready = state.ready;
+    lookup.available = state.frames.size > 0;
+    return lookup;
+  }, [state]);
+}
+
+/** Official ascendancy node frames (round gold frames), keyed by skill id. */
+export function useOfficialPoe1AscendancyArt(ascendancyName: string): TreeArtLookup {
+  const [state, setState] = useState<{ frames: TreeArtMap; ready: boolean }>(
+    () => ({ frames: new Map(), ready: false }),
+  );
+  useEffect(() => {
+    let active = true;
+    setState({ frames: new Map(), ready: false });
+    void loadPoe1Export().then((data) => {
+      if (active) setState({ frames: buildPoe1AscendancyArtMap(data, ascendancyName), ready: true });
+    }).catch(() => {
+      if (active) setState({ frames: new Map(), ready: true });
+    });
+    return () => { active = false; };
+  }, [ascendancyName]);
 
   return useMemo(() => {
     const lookup = ((nodeId: number | string, allocated: boolean) => {

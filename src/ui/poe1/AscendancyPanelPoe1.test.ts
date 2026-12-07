@@ -48,6 +48,7 @@ const { topology } = vi.hoisted(() => ({
       },
       half: true,
     }],
+    center: { x: 120, y: 200 },
   },
 }));
 const originalTopologyNodes = [...topology.nodes];
@@ -63,48 +64,45 @@ vi.mock('../assets/officialTreeArtwork.ts', () => ({
     height: 190,
   }),
   useOfficialPoe1AscendancyTopology: () => topology,
-  useOfficialTreeArtwork: () => undefined,
+  useOfficialPoe1AscendancyArt: () => undefined,
 }));
 
 import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 
 describe('AscendancyPanelPoe1 official topology', () => {
-  it('renders the official group background and exact selected path IDs', () => {
+  it('draws the class portrait backdrop, not the passive group frame', () => {
     const markup = renderToStaticMarkup(createElement(AscendancyPanelPoe1, {
       ascendancyId: 'elementalist',
       selected: [{ node: 'shaper-of-storms', lab: 1 }],
       selectedNodeIds: [27038, 58998],
     }));
 
-    expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
-    // The half frame is drawn twice: the original top half plus its mirror
-    // about the group centre, both inside a circular clip.
-    expect(markup).toContain('data-group-background="half"');
-    expect(markup).toContain('opacity="0.6"');
-    expect(markup).not.toContain('mix-blend-mode');
-    expect(markup).toContain('class="max-h-[28rem] overflow-auto"');
-    expect(markup).toContain('class="h-[34rem] w-full min-w-[44rem]"');
-    expect(markup).toMatch(/id="[^"]*-0"/);
-    expect(markup).toMatch(/clip-path="url\(#[^)]*-0\)"/);
-    expect(markup).toContain('<circle cx="110" cy="200" r="12"></circle>');
-    expect(markup).toContain('transform="translate(0 400) scale(1 -1)"');
-    // The group frame is centred on its origin at twice the 0.5-scale crop.
-    expect(markup).toContain('width="24" height="16"');
-    expect(markup).toContain('viewBox="0 0 12 8"');
-    // The viewBox covers the mirrored background extents, not just the nodes.
-    expect(markup).toMatch(/viewBox="93\.8[^"]* 179\.8[^"]* 50\.4[^"]* 40\.4[^"]*"/);
-    expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
-    expect(markup).toContain('stroke="#e5be68"');
-    expect(markup).toContain('fill="#252d37"');
+    // The ascendancy class art is the correct backdrop; the passive-tree group
+    // frame must not appear on top of it.
+    expect(markup).toContain('data-ascendancy-background="portrait"');
+    expect(markup).toContain('href="/__official-assets/poe1-passive/assets/ascendancy-0.webp"');
+    expect(markup).toContain('<circle cx="120" cy="200" r="190"></circle>');
+    expect(markup).toContain('width="380" height="380"');
+    expect(markup).not.toContain('data-group-background');
+    expect(markup).not.toContain('overflow-auto');
+    expect(markup).not.toContain('min-w-');
+    expect(markup).toContain('class="block h-auto w-full"');
     expect(markup).toContain('data-node-id="27038"');
     expect(markup).toContain('data-node-id="58998"');
     expect(markup).toContain('data-node-id="90000"');
     expect(markup).toContain('data-node-type="notable"');
     expect(markup).toContain('data-node-type="small"');
     expect(markup).toContain('data-selected="true"');
-    expect(markup).toContain('opacity="0.72"');
+    expect(markup).toContain('data-selected="false"');
+    // Selected nodes stay lit while unselected nodes recede.
+    expect(markup).toContain('opacity="0.5"');
     expect(markup).toContain('data-node-frame="notable"');
     expect(markup).toContain('data-node-frame="small"');
+    // Every node carries a transparent hit target, so the tooltip opens on
+    // unallocated points too.
+    expect(markup.match(/data-node-hit="true"/g)).toHaveLength(3);
+    // The allocated notable carries its lab badge.
+    expect(markup).toContain('>L1</text>');
     expect(markup).toContain('aria-label="Shaper of Storms, allocated at this checkpoint — Shocks always increase damage taken by at least 15%."');
     expect(markup).toContain('aria-label="Unallocated Passive, not allocated at this checkpoint — Unallocated"');
     expect(markup.match(/tabindex="0"/g)).toHaveLength(3);

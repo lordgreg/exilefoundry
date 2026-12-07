@@ -188,4 +188,23 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(markup).toContain('Cobalt Jewel');
     expect(markup).toContain('grid-template-areas');
   });
+
+  it('uses labelled generated art instead of a broken image for PoE 2 gear', () => {
+    const markup = renderToStaticMarkup(createElement(InventoryPanel, {
+      game: 'poe2',
+      gear: [{
+        slot: 'Body Armour',
+        base: 'Tattered Robe',
+        mods: ['+20 to maximum Energy Shield'],
+        rarity: 'NORMAL',
+        budget: 'authored',
+        ilvl: 1,
+      }],
+    }));
+
+    expect(markup).toContain('data-poe2-art-key="body-es"');
+    expect(markup).toContain('/assets/poe2/ai/body-es.webp');
+    expect(markup).toContain('AI generated');
+    expect(markup).not.toContain('__poe1-icons');
+  });
 });

@@ -140,6 +140,10 @@ describe('AscendancyPanelPoe2', () => {
     expect(markup.match(/data-node-hit="true"/g)).toHaveLength(3);
     expect(markup).toContain('aria-label="Time Manipulation, allocated at this step — A measured effect"');
     expect(markup).toContain('2 ascendancy nodes at this step');
+    // The graph fits its panel; no inner scrollbar hides nodes on narrow screens.
+    expect(markup).not.toContain('overflow-auto');
+    expect(markup).not.toContain('min-w-');
+    expect(markup).toContain('class="block h-auto w-full"');
     expect(markup).not.toContain('<text');
   });
 
