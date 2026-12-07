@@ -29,7 +29,7 @@ Economy-based currency, divination card, and unique item tiers are compiled at b
 - **No accounts** — ExileFoundry has no user accounts, login, or server-side user profiles.
 - **No telemetry or analytics** — the site includes no tracking scripts, cookies, or third-party analytics.
 - **Local-only state** — saved builds, custom rules, and folder-sync handles are stored strictly in your own browser.
-- **Static hosting** — production builds are served as static files on GitHub Pages (`https://exilefoundry.app/`), and development previews are served on Cloudflare Pages (`https://dev.exilefoundry.app/`).
+- **Static hosting** — production builds are served as static files on GitHub Pages (`https://exilefoundry.app/`), and development builds and PR previews are served on Cloudflare Pages (`https://dev.exilefoundry.app/` and `https://preview.exilefoundry.app/`).
 
 ## Summary of site guarantees
 

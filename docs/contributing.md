@@ -29,7 +29,7 @@ Before requesting review, verify that:
 
 ## Branch and release flow
 
-- Open feature pull requests against `develop`, which deploys to the development environment (`https://dev.exilefoundry.app/`). The owner accepts a merged change there.
+- Open feature pull requests against `develop`, which deploys to the development environment (`https://dev.exilefoundry.app/`). Add the `dev-preview` label to preview an open PR on `https://preview.exilefoundry.app/`; the owner accepts the merged change on DEV.
 - Promotion into `master` is an authorized pull request. **Merging to `master` does not deploy production.** Production (`https://exilefoundry.app/`) is published only by an owner-authorized `v*` tag: `.github/workflows/release.yml` validates the tag, the `package.json` version and `master` ancestry, calls the reusable `.github/workflows/deploy.yml` (which re-runs `npm test` and `npm run build` before publishing to Pages), and then creates the GitHub Release from the matching `CHANGELOG.md` section.
 - The required pull-request check is the `CI` workflow job named `Required validation`. Specialist `validate-*.yml` checks run on matching path changes and comprehensively for promotion PRs.
 - Scheduled automation refreshes assets, economy tiers (both games, independently) and feedback through `refresh-assets.yml` (02:17 UTC), `refresh-economy.yml` (04:23 UTC) and `refresh-feedback.yml` (05:37 UTC).
