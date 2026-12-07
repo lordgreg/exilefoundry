@@ -1,0 +1,2415 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "forbidden-rites",
+  "id": "djinn-minion-disciple-of-varashta",
+  "name": "Djinn Minion Disciple of Varashta",
+  "className": "Sorceress",
+  "ascendancy": "Disciple of Varashta",
+  "ascendancyId": "disciple-of-varashta",
+  "family": "minion",
+  "mainSkill": "Kelari, the Tainted Sands",
+  "summary": "A Sorceress that never fights alone: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Skeletal Snipers fill the screen, and a Skeletal Cleric keeps the army standing. Barya of Kelari and Kelari's Deception unlock the command skills, Barya of Ruzhan adds a second Djinn that attacks whenever you cast Frost Bomb, and the defence is Energy Shield, block and eventually Chaos Inoculation. The guide is re-authored from Helm Breaker's Maxroll Disciple of Varashta minion guide, ImSidVicious's Sand and Ice archive entry and ExFluent's Kelari build archive; the repository pin is game 0.5.0 and PoB2 v0.23.1 while every citation is a 0.5.5 editorial reference, so nothing here is measured. Sources: https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide , https://poebuilds.cc/poe2/build/0pJ5YY10ECU , https://poebuilds.cc/poe2/build/SZuUO0CHuw8 .",
+  "pros": [
+    {
+      "text": "Kelari and Ruzhan are invulnerable: you cannot lose your main damage",
+      "weight": 3
+    },
+    {
+      "text": "No required unique to finish the campaign",
+      "weight": 3
+    },
+    {
+      "text": "Energy Shield plus block is a real defensive layer, not a dodge build",
+      "weight": 3
+    },
+    {
+      "text": "+ to Level of all Minion Skills scales damage and minion life at once",
+      "weight": 2
+    },
+    {
+      "text": "The army clears while you Command from range",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Command skills make the rotation button-heavy",
+      "weight": 3
+    },
+    {
+      "text": "Minions and Djinn effects hide ground hazards",
+      "weight": 3
+    },
+    {
+      "text": "Damage depends on gear with + to Level of all Minion Skills",
+      "weight": 3
+    },
+    {
+      "text": "Spirit budget forces a choice between bodies and buffs",
+      "weight": 2
+    },
+    {
+      "text": "Chaos Inoculation only works after the Energy Shield pool exists",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 9,
+    "clear": 7,
+    "cost": 6,
+    "leveling": 7
+  },
+  "tree": {
+    "targets": [
+      "minions deal increased damage",
+      "increased maximum energy shield",
+      "minions deal increased damage with command skills",
+      "increased reservation efficiency of minion skills",
+      "increased block chance",
+      "chaos inoculation"
+    ],
+    "checkpoints": {
+      "campaign-spark": [
+        4739,
+        18845
+      ],
+      "campaign-skeletons": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777
+      ],
+      "campaign-command": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560
+      ],
+      "campaign-army": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560,
+        15782,
+        46628,
+        40894,
+        1218,
+        14945,
+        32194,
+        55933,
+        22558,
+        51052,
+        761,
+        22133,
+        39857,
+        39037,
+        1826,
+        60685,
+        2254
+      ],
+      "maps-entry": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560,
+        15782,
+        46628,
+        40894,
+        1218,
+        14945,
+        32194,
+        55933,
+        22558,
+        51052,
+        761,
+        22133,
+        39857,
+        39037,
+        1826,
+        60685,
+        2254,
+        34552,
+        61026,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365
+      ],
+      "maps-archon": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560,
+        15782,
+        46628,
+        40894,
+        1218,
+        14945,
+        32194,
+        55933,
+        22558,
+        51052,
+        761,
+        22133,
+        39857,
+        39037,
+        1826,
+        60685,
+        2254,
+        34552,
+        61026,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        56926,
+        59541,
+        29009,
+        59362,
+        50720,
+        11376,
+        45885,
+        4345,
+        14598,
+        50837,
+        43979,
+        26926
+      ],
+      "endgame-ci": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560,
+        15782,
+        46628,
+        40894,
+        1218,
+        14945,
+        32194,
+        55933,
+        22558,
+        51052,
+        761,
+        22133,
+        39857,
+        39037,
+        1826,
+        60685,
+        2254,
+        34552,
+        61026,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        56926,
+        59541,
+        29009,
+        59362,
+        50720,
+        11376,
+        45885,
+        4345,
+        14598,
+        50837,
+        43979,
+        26926,
+        5695,
+        32309,
+        59070,
+        11672,
+        48030,
+        62436,
+        3215,
+        62677,
+        46554,
+        10131,
+        3251,
+        40313,
+        56844,
+        40929,
+        43633,
+        10841,
+        41394,
+        21984,
+        61403,
+        56349,
+        50755,
+        19355,
+        62230,
+        15885,
+        56956,
+        54632,
+        36507
+      ],
+      "endgame-max": [
+        4739,
+        18845,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        34058,
+        36286,
+        14033,
+        34553,
+        59376,
+        46358,
+        50423,
+        38856,
+        49357,
+        58651,
+        5777,
+        57710,
+        40783,
+        15358,
+        44255,
+        41905,
+        8616,
+        46819,
+        61419,
+        5314,
+        54733,
+        7104,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        41511,
+        35560,
+        15782,
+        46628,
+        40894,
+        1218,
+        14945,
+        32194,
+        55933,
+        22558,
+        51052,
+        761,
+        22133,
+        39857,
+        39037,
+        1826,
+        60685,
+        2254,
+        34552,
+        61026,
+        34840,
+        29148,
+        11679,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        46365,
+        31238,
+        48552,
+        7960,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        56926,
+        59541,
+        29009,
+        59362,
+        50720,
+        11376,
+        45885,
+        4345,
+        14598,
+        50837,
+        43979,
+        26926,
+        5695,
+        32309,
+        59070,
+        11672,
+        48030,
+        62436,
+        3215,
+        62677,
+        46554,
+        10131,
+        3251,
+        40313,
+        56844,
+        40929,
+        43633,
+        10841,
+        41394,
+        21984,
+        61403,
+        56349,
+        50755,
+        19355,
+        62230,
+        15885,
+        56956,
+        54632,
+        36507,
+        55011,
+        31773,
+        14666,
+        9642,
+        6744,
+        10156,
+        28950,
+        36746,
+        40691,
+        25893,
+        51169
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-command": [
+        13289
+      ],
+      "campaign-army": [
+        13289,
+        23265
+      ],
+      "maps-entry": [
+        13289,
+        23265,
+        34207
+      ],
+      "maps-archon": [
+        13289,
+        23265,
+        34207
+      ],
+      "endgame-ci": [
+        13289,
+        23265,
+        34207,
+        46091
+      ],
+      "endgame-max": [
+        13289,
+        23265,
+        34207,
+        46091
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-spark",
+          "level": 1,
+          "label": "Firebolt, Spark and a Rattling Sceptre",
+          "summary": "The first levels are a plain caster: Firebolt for single targets, Spark for packs, and a Rattling Sceptre from Una the moment one appears. The sceptre carries two free Skeletal Warriors, which is the whole army until Act 1 unlocks the real minion gems.",
+          "main": "Spark",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Firebolt"
+              ]
+            },
+            {
+              "slot": "Sceptre minions",
+              "gems": [
+                "Skeletal Warrior"
+              ]
+            }
+          ],
+          "watch": "Do not spend Spirit on extra Skeletal Warriors. The two that come with the sceptre are free; every further Warrior eats the Spirit you need for Raging Spirits later.",
+          "reason": "Authored from the cited 0.5.5 references, which all open on Firebolt and Spark before the first minion gem. There is no pinned PoB2 checkpoint at level 1.",
+          "goals": [
+            "Buy or loot a Rattling Sceptre before leaving the first zone.",
+            "Take the two nearby Spell Damage passives; they carry the first ten levels.",
+            "Keep the sceptre upgraded every few levels from the vendor."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Rattling Sceptre base",
+                "+ to Level of all Minion Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-skeletons",
+          "level": 12,
+          "label": "Skeletal Snipers, Unearth and Raging Spirits",
+          "summary": "Volcano is the first real skill gem and doubles as the ignite source: Skeletal Snipers fire a gas arrow on Command that explodes on ignited enemies, and that is the campaign's single-target damage. Unearth adds temporary bone constructs, Frost Bomb applies exposure, and the King in the Mists Spirit gem buys Raging Spirits so every Volcano spawns two more bodies.",
+          "main": "Skeletal Sniper",
+          "gems": [
+            {
+              "slot": "Ignite",
+              "gems": [
+                "Volcano",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Snipers",
+              "gems": [
+                "Skeletal Sniper",
+                "Multishot I",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Temporary army",
+              "gems": [
+                "Unearth"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Raging Spirits"
+              ]
+            }
+          ],
+          "watch": "Raging Spirits must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns your pool long before the damage matters.",
+          "reason": "Authored from the cited 0.5.5 references; the Volcano-then-gas-arrow sequence and the Raging Spirits toggle are stated by both Maxroll and the archive entries.",
+          "goals": [
+            "Cut Volcano from the Primal tab, then Skeletal Sniper from the Occult tab.",
+            "Bank the King in the Mists Spirit gem for Raging Spirits.",
+            "Take Emboldening Lead so the army gains damage while you are hitting."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "Spirit",
+                "attributes"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "life",
+                "minion damage"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Skeletal Sniper"
+          }
+        },
+        {
+          "id": "campaign-command",
+          "level": 24,
+          "label": "Barya of Kelari and the command rotation",
+          "summary": "The first two ascendancy points go into Barya of Kelari and Kelari's Deception, which is what makes the build a Djinn build: Kelari is invulnerable, only acts when Commanded, and Kelari's Deception hits a wide area for heavy physical damage. Skeletal Arsonists replace the Snipers for pack clearing, Freezing Mark armour-breaks bosses, and Wolf Pack is the cheapest Spirit body that still counts as a different minion type for Muster.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinn",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding I",
+                "Muster",
+                "Brutality III"
+              ]
+            },
+            {
+              "slot": "Pack clear",
+              "gems": [
+                "Skeletal Arsonist",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Ignite",
+              "gems": [
+                "Volcano"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Mark for Death",
+                "Armour Demolisher I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Raging Spirits",
+                "Wolf Pack",
+                "Loyalty"
+              ]
+            }
+          ],
+          "watch": "Kelari never attacks on his own. The whole shell is broken if you stop pressing the Command key, so bind Kelari's Deception to a comfortable slot next to Frost Bomb. Never level Freezing Mark, it is a debuff application, not damage.",
+          "reason": "Authored from the cited 0.5.5 references; the command-only behaviour and the Barya-of-Kelari-first order are stated by all three.",
+          "goals": [
+            "Finish the first Trial of the Sekhemas and take Barya of Kelari and Kelari's Deception.",
+            "Spend the first Lesser Jeweller's Orb on the Raging Spirits gem.",
+            "Take At your Command and Mentorship so Command skills carry the damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "energy shield",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "energy shield",
+                "Spirit",
+                "life",
+                "resistances"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 12,
+            "skill": "Kelari, the Tainted Sands"
+          }
+        },
+        {
+          "id": "campaign-army",
+          "level": 38,
+          "label": "Barya of Ruzhan and the Skeletal Cleric",
+          "summary": "The second ascendancy adds Barya of Ruzhan: any damaging cast, including Frost Bomb, now also sends Ruzhan at the enemy, and Ruzhan's Trap leaves fire tornadoes behind. A Skeletal Cleric heals the reviving army and a Vaal Guard Spectre bound in Utzaal adds bombs on top, which is the last big campaign power step before maps.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinns",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding II",
+                "Muster",
+                "Brutality III"
+              ]
+            },
+            {
+              "slot": "Second Djinn",
+              "gems": [
+                "Ruzhan, the Blazing Sword",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Arsonist",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Support minion",
+              "gems": [
+                "Skeletal Cleric"
+              ]
+            },
+            {
+              "slot": "Spectre",
+              "gems": [
+                "Bind Spectre",
+                "Multishot I",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Frost Bomb"
+              ]
+            }
+          ],
+          "watch": "Three different monsters are called Vaal Guard. Bind the bomber, the one that costs 50 Spirit and throws bombs, not the melee or the ranged version. A wrong bind is invisible until you wonder why the Spectre does nothing.",
+          "reason": "Authored from the cited 0.5.5 references; the Vaal Guard naming trap and the Ruzhan-on-cast behaviour are stated by Maxroll and confirmed by the archive entries.",
+          "goals": [
+            "Finish the second ascendancy and take Barya of Ruzhan.",
+            "Bind a Vaal Guard bomber in Utzaal before the Act 4 boss.",
+            "Take Gigantic Following and Lord of Horrors; the Djinn damage is worth the Spirit tax."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "Spirit",
+                "energy shield"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "life",
+                "resistances"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 24,
+            "skill": "Ruzhan, the Blazing Sword"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Powered Zealots and Elemental Weakness",
+          "summary": "Early mapping swaps the Vaal Guard bombers for Powered Zealot Spectres that cast Spark, which is the single-target Spectre the references settle on. Elemental Weakness goes on a Cursed Ground setup so the army hits harder, Pain Offering buffs the whole Presence for bosses, and Discipline starts converting the build's mana and gear into an Energy Shield pool.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinn",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding II",
+                "Muster",
+                "Brutality III",
+                "Kurgal's Leash"
+              ]
+            },
+            {
+              "slot": "Second Djinn",
+              "gems": [
+                "Ruzhan, the Blazing Sword",
+                "Magnified Area II",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Muster",
+                "Wildshards II",
+                "Pierce III"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Cleric",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Cursed Ground",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Prolonged Duration II",
+                "Meat Shield II"
+              ]
+            }
+          ],
+          "watch": "Only bind Powered Zealots after Wildshards II and Pierce III exist, and never put Projectile Acceleration III on them: it lowers their damage. Several monsters share the name, so watch for the large blue lightning ball before binding.",
+          "reason": "Authored from the cited 0.5.5 references; the Spectre swap and the Projectile Acceleration warning are Maxroll statements, the Spectre supports appear in the archive entry.",
+          "goals": [
+            "Cap fire, cold and lightning resistance at 75% before buying damage.",
+            "Get one source of Minions Break Armour on a ring or instill it.",
+            "Keep Discipline running and rebuild the armour and amulet for Energy Shield."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Minions Break Armour",
+                "resistance",
+                "energy shield"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "energy shield",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "energy shield",
+                "+ to Level of all Minion Skills"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 38,
+            "skill": "Bind Spectre"
+          }
+        },
+        {
+          "id": "maps-archon",
+          "level": 68,
+          "label": "Archon of Undeath and a Spirit budget",
+          "summary": "Archon of Undeath is the mid-game payoff: every Command has a chance to grant the buff, which is the reason the rotation never stops. Lord of Horrors and Gigantic Following pull in opposite directions on Spirit, so the body armour and amulet have to carry Spirit before more bodies are added. Necrotised Flesh and Necrotic Touch keep the reviving Skeletons alive and critting while the first real Energy Shield pieces replace life gear.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinn",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding III",
+                "Muster",
+                "Concentrated Area",
+                "Kurgal's Leash"
+              ]
+            },
+            {
+              "slot": "Second Djinn",
+              "gems": [
+                "Ruzhan, the Blazing Sword",
+                "Magnified Area II",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Muster",
+                "Wildshards II",
+                "Pierce III"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Arsonist",
+                "Skeletal Cleric",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Discipline"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Cursed Ground"
+              ]
+            }
+          ],
+          "watch": "Do not take Heavy Buffer. It reads as a large Energy Shield notable but its damage-bypass line makes Chaos Inoculation lethal, which is the exact trap the Maxroll FAQ calls out.",
+          "reason": "Authored from the cited 0.5.5 references; the Archon buff chain and the Heavy Buffer warning are Maxroll statements, ES stacking appears in both archive entries.",
+          "goals": [
+            "Reach roughly 5,000 Energy Shield before considering Chaos Inoculation.",
+            "Run Discipline permanently and put Spirit on the body armour and amulet.",
+            "Take Archon of Undeath, then Necrotised Flesh and Necrotic Touch for the army."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "Sacramental Robe or Vile Robe base",
+                "high energy shield",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Bones of Ullr",
+                "movement speed",
+                "reservation efficiency"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+ to Level of all Minion Skills",
+                "energy shield",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Evergrasping Ring",
+                "resistance",
+                "attributes"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "slot": "body"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-ci",
+          "level": 85,
+          "label": "Chaos Inoculation at a safe pool",
+          "summary": "Chaos Inoculation around level 83 is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. The step finishes the Archon chain first: Enduring, Energising and Invigorating Archon turn constant Commanding into resistances, movement speed and faster recharge, and Melding plus Patient Barrier grow the pool that the keystone depends on. The fourth ascendancy award, The Fourth Teaching, is the recharge multiplier that makes the 1-life swap survivable.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinn",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding III",
+                "Muster",
+                "Concentrated Area",
+                "Kurgal's Leash"
+              ]
+            },
+            {
+              "slot": "Second Djinn",
+              "gems": [
+                "Ruzhan, the Blazing Sword",
+                "Magnified Area II",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Muster",
+                "Wildshards II",
+                "Pierce III"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Cleric",
+                "Muster",
+                "Skeletal Reaver",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Discipline"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Prolonged Duration II",
+                "Brutus' Brain"
+              ]
+            }
+          ],
+          "watch": "Nothing equipped may say damage taken bypasses Energy Shield once Chaos Inoculation is allocated. If the pool is under about 5,000, delay the keystone by a level rather than dying to the first physical pack.",
+          "reason": "Authored from the cited 0.5.5 references; the level-83 Chaos Inoculation timing and the bypass warning are Maxroll statements. Whether the pinned 0.5.0 tree grants the same point total is UNKNOWN.",
+          "goals": [
+            "Allocate Chaos Inoculation only with a fully Energy Shield gear set.",
+            "Take The Fourth Teaching for the recharge recovery.",
+            "Add block chance and a shield if the physical max hit is still low."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "Spirit",
+                "allies in your Presence deal increased Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "high energy shield",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "energy shield",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "energy shield",
+                "+2 to Level of all Minion Skills"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 68,
+            "skill": "Discipline"
+          }
+        },
+        {
+          "id": "endgame-max",
+          "level": 100,
+          "label": "Level 100 Djinn commander min-max",
+          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Devoted Protector converts armour into elemental mitigation while Dampening Shield turns the Energy Shield pool into stun and ailment threshold. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree is complete around 96, so the last levels are jewels and rolls.",
+          "main": "Kelari, the Tainted Sands",
+          "gems": [
+            {
+              "slot": "Djinn",
+              "gems": [
+                "Kelari, the Tainted Sands",
+                "Bidding III",
+                "Muster",
+                "Concentrated Area",
+                "Kurgal's Leash"
+              ]
+            },
+            {
+              "slot": "Second Djinn",
+              "gems": [
+                "Ruzhan, the Blazing Sword",
+                "Xoph's Pyre",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Muster",
+                "Wildshards II",
+                "Pierce III",
+                "Feeding Frenzy II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Cleric",
+                "Skeletal Reaver",
+                "Skeletal Storm Mage",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Discipline",
+                "Clarity II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Prolonged Duration II",
+                "Brutus' Brain"
+              ]
+            }
+          ],
+          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the physical mitigation that keeps a 1-life character alive.",
+          "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character, and neither archive entry is a level-100 min-max.",
+          "goals": [
+            "Instill the amulet and replace the last rare ring with a second minion ring.",
+            "Take Resurging Archon and Soul Bloom so the CI pool recovers between packs.",
+            "Keep one physical-mitigation swap for pinnacle invitations."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "+ maximum stacks of Puppet Master",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "high energy shield",
+                "+2 to Level of all Minion Skills"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "minions deal increased damage",
+                "increased maximum energy shield",
+                "faster start of Energy Shield Recharge"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "slot": "amulet"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "barya-of-kelari",
+      "award": 1
+    },
+    {
+      "node": "kelari-s-deception",
+      "award": 2
+    },
+    {
+      "node": "barya-of-ruzhan",
+      "award": 3
+    },
+    {
+      "node": "the-fourth-teaching",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Djinn Minion Disciple of Varashta is a Sorceress that Commands rather than casts. Kelari, the Tainted Sands is invulnerable and only acts when you Command him, which makes Kelari's Deception the main damage button; Barya of Ruzhan adds a second Djinn that attacks whenever you cast Frost Bomb, and Skeletal Arsonists, Snipers, a Cleric and bound Spectres fill the rest of the screen. Defence is Energy Shield, block and, from the mid-eighties, Chaos Inoculation at one life. The build needs no unique to finish the campaign, though Enfolding Dawn, Bones of Ullr and Evergrasping Ring are the documented upgrades. This guide is re-authored from three 0.5.5 editorial references read on 2026-12-07: Helm Breaker's Maxroll Disciple of Varashta minion guide, ImSidVicious's Djinn Varashta Sand and Ice archive entry and ExFluent's Kelari archive entry. The repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every number-bearing claim that follows is an authored target, not a measurement. Two things are UNKNOWN at the pin: whether 0.5.0 offers the fifth ascendancy notable that Sacred Rituals would need, and whether Command timing still matches 0.5.5; the fallbacks are The Fourth Teaching plus Frost Bomb exposure and the Spectre army. Sources: https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/0pJ5YY10ECU (ImSidVicious, 0.5.5 Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/SZuUO0CHuw8 (ExFluent, 0.5.5 Forbidden Rites, read 2026-12-07).",
+      "facts": [
+        "References are 0.5.5, read 2026-12-07; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Kelari and Ruzhan are invulnerable Djinns that only act on Command.",
+        "No required campaign unique.",
+        "UNKNOWN: whether 0.5.0 grants a fifth ascendancy notable for Sacred Rituals; fallback is The Fourth Teaching."
+      ]
+    },
+    "leveling": {
+      "text": "Level 1 to 12 is a normal caster: Firebolt, Spark, and the first Rattling Sceptre you can buy, because its two free Skeletal Warriors cost no Spirit. At 12 the real shell starts. Volcano ignites, Skeletal Snipers fire a Command gas arrow that explodes on ignited enemies, Unearth adds temporary constructs, and the King in the Mists Spirit gem pays for Raging Spirits, which you must toggle on in the Skills panel. The first ascension at 24 is the turning point: Barya of Kelari plus Kelari's Deception, and from then on every pack is a Command. Do not level Volcano past gem level 7 and never level Freezing Mark, which is a debuff application rather than damage. By the end of the campaign the army is Kelari, Ruzhan, Skeletal Arsonists, a Skeletal Cleric and a bound Vaal Guard bomber.",
+      "facts": [
+        "Volcano stays at gem level 7 or lower.",
+        "Raging Spirits needs the Skills-panel toggle.",
+        "Bind the Vaal Guard that throws bombs, 50 Spirit, not the melee or ranged variants."
+      ]
+    },
+    "maps": {
+      "text": "Mapping is about replacing temporary bodies with permanent ones and turning the gear into an Energy Shield pool. Swap the Vaal Guard bombers for Powered Zealots that cast Spark, but only after Wildshards II and Pierce III exist and never with Projectile Acceleration III. Elemental Weakness on Cursed Ground and Pain Offering are the two buffs worth casting on cooldown. On the tree, Archon of Undeath converts Command presses into the Archon buff and Enduring, Resurging, Invigorating and Energising Archon keep it up. Heavy Buffer is the trap: its damage-bypass line is fatal once Chaos Inoculation is allocated. Aim for roughly 5,000 Energy Shield before the keystone, then take it around level 83.",
+      "facts": [
+        "Powered Zealot Spectres need Wildshards II and Pierce III first.",
+        "Heavy Buffer must never be allocated with Chaos Inoculation.",
+        "Chaos Inoculation is an endgame swap, not a campaign choice."
+      ]
+    },
+    "bossing": {
+      "text": "Bossing is a fixed opening: pre-cast Elemental Weakness and Pain Offering, pre-Command Ruzhan's Trap so the fire tornadoes are already on the floor, cast Frost Bomb for exposure and to send Ruzhan in, then Command Kelari's Brutality once for the Critical Weakness debuff and follow with Kelari's Deception, which deals 50% more damage when cast consecutively into the previous area. Keep Commanding Deception while the cooldown allows instead of re-summoning anything, because Kelari cannot die. Ruzhan's Trap is the second Command to refresh whenever the tornadoes expire. If a Command does not behave as described here at the pinned patch, treat it as UNKNOWN and fall back to elemental exposure plus the Spectre army rather than assuming 0.5.5 behaviour carried over.",
+      "facts": [
+        "Kelari's Deception deals 50% more damage when repeated in the same area.",
+        "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
+        "Kelari cannot die, so Command uptime is the only damage gate."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-07",
+      "notes": [
+        "Initial guide authored from Helm Breaker (Maxroll), ImSidVicious and ExFluent (poebuilds.cc) Disciple of Varashta minion references.",
+        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Eight steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-07",
+  "gear": {
+    "campaign-spark": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior"
+        ],
+        "note": "The focus or shield in the second weapon slot is described in prose; there is no modelled off-hand slot."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "20 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+15 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-skeletons": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "20% increased Spirit"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "35 to maximum Energy Shield",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Minions deal 10% increased Damage",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+20 to Spirit"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      }
+    ],
+    "campaign-command": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "25% increased Spirit",
+          "Allies in your Presence deal 30% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "50 to maximum Energy Shield",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "60 to maximum Energy Shield",
+          "+25 to Spirit",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "25 to maximum Energy Shield",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+35 to maximum Life",
+          "30 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "Minions deal 15% increased Damage",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+10% to all Elemental Resistances",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+30 to Spirit",
+          "20 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-army": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "30% increased Spirit",
+          "Allies in your Presence deal 35% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "70 to maximum Energy Shield",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Sacramental Robe",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "90 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+30 to Spirit",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "40 to maximum Energy Shield",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life",
+          "45 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Minions Break Armour equal to 10% of Physical Damage dealt",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "30 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "45% increased Spirit",
+          "Allies in your Presence deal 45% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "90 to maximum Energy Shield",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Sacramental Robe",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "180 to maximum Energy Shield",
+          "+80 to maximum Life",
+          "+40 to Spirit",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "70 to maximum Energy Shield",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+60 to maximum Life",
+          "80 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Minions Break Armour equal to 12% of Physical Damage dealt",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+14% to all Elemental Resistances",
+          "+55 to maximum Life",
+          "+25 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+50 to Spirit",
+          "40 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-archon": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "55% increased Spirit",
+          "Allies in your Presence deal 50% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "120 to maximum Energy Shield",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Sacramental Robe",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "260 to maximum Energy Shield",
+          "+60 to maximum Life",
+          "+40 to Spirit",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "100 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "movement speed",
+          "reservation efficiency",
+          "summons an additional minion"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Minions deal extra Chaos damage",
+          "reduced nearby enemy chaos resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+16% to all Elemental Resistances",
+          "+30 to Intelligence",
+          "+50 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+55 to Spirit",
+          "60 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-ci": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "Grants Skill: Skeletal Warrior",
+          "60% increased Spirit",
+          "Allies in your Presence deal 55% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "160 to maximum Energy Shield",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "high maximum Energy Shield",
+          "Spirit",
+          "recovery when you take damage"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "140 to maximum Energy Shield",
+          "+50 to maximum Life",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "movement speed",
+          "reservation efficiency",
+          "summons an additional minion",
+          "Runic Ward"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Minions deal extra Chaos damage"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+16% to all Elemental Resistances",
+          "+40 to Intelligence",
+          "100 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+60 to Spirit",
+          "100 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 3 Charm Slots",
+          "+40% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-max": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+4 maximum stacks of Puppet Master",
+          "60% increased Spirit",
+          "Allies in your Presence deal 60% increased Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "200 to maximum Energy Shield",
+          "+45% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "runeforged high maximum Energy Shield",
+          "Spirit",
+          "Runic Ward"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Adherent Cuffs",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "170 to maximum Energy Shield",
+          "+50 to maximum Life",
+          "+45% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "runeforged",
+          "30% increased Movement Speed",
+          "reservation efficiency",
+          "Runic Ward"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Minions deal extra Chaos damage"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+18% to all Elemental Resistances",
+          "Minions deal 20% increased Damage",
+          "120 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+60 to Spirit",
+          "instilled with Splintering Force",
+          "140 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 3 Charm Slots",
+          "+45% to Cold Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-skeletons": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-command": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 30,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-army": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Cold Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "maps-archon": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Also grants Guard when used"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-ci": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Also grants Guard when used"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Lightning Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Lightning Damage"
+        ]
+      }
+    ],
+    "endgame-max": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Also grants Guard when used",
+          "increased Charges gained"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Poison Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Poisoned"
+        ]
+      }
+    ],
+    "campaign-spark": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ]
+  }
+}

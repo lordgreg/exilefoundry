@@ -1,5 +1,11 @@
 import grimPillars from '../builds-poe2/grim-pillars-spell-totem-oracle.json';
 import twisterGemling from '../builds-poe2/twister-gemling-legionnaire.json';
+import whirlingAssaultMartialArtist from '../builds-poe2/whirling-assault-martial-artist.json';
+import twisterSpiritWalker from '../builds-poe2/twister-spirit-walker-huntress.json';
+import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye.json';
+import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
+import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
+import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -93,6 +99,12 @@ export interface Poe2Guide {
 export const POE2_GUIDES: readonly Poe2Guide[] = [
   grimPillars as unknown as Poe2Guide,
   twisterGemling as unknown as Poe2Guide,
+  whirlingAssaultMartialArtist as unknown as Poe2Guide,
+  twisterSpiritWalker as unknown as Poe2Guide,
+  iceShotDeadeye as unknown as Poe2Guide,
+  djinnDisciple as unknown as Poe2Guide,
+  minionArmyInfernalist as unknown as Poe2Guide,
+  boneshatterTitan as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
