@@ -381,6 +381,8 @@ export default function BuildPagePoe1() {
               level={measurement.level}
               showQuality={showGemQuality}
               gemInfo={build.gemInfo}
+              gear={measurement.gear}
+              mainSkill={build.mainSkill}
             />
           )}
 

@@ -1,12 +1,19 @@
 import type { GemAvailability, GemLink } from '../../core/builds/types.ts';
 
+export type GemTooltipRole =
+  | 'main skill'
+  | 'support'
+  | 'trigger'
+  | 'linked skill'
+  | 'solo skill';
+
 export default function BuildGemTooltipFacts({
   gem,
   role,
   availability,
 }: {
   gem: GemLink;
-  role: 'main skill' | 'support';
+  role: GemTooltipRole;
   availability: GemAvailability | undefined;
 }) {
   return (
