@@ -32,27 +32,18 @@ export function poe2ClipboardItemToPreviewItem(
 
 function buildSimulatorPreviewItems(): PreviewItem[] {
   // Flatten the parsed blocks first so the index is unique even if a fixture
-  // ever expands to more than one item.
+  // ever expands to more than one item. The fixture test asserts the minimum
+  // pool size and id uniqueness; production never throws at module scope.
   const parsed = POE2_SIMULATOR_SAMPLES.flatMap((text) =>
     parsePoe2ClipboardText(text).filter(({ usable }) => usable),
   );
-  const items = parsed.flatMap(({ item }, index) => {
+  return parsed.flatMap(({ item }, index) => {
     const converted = poe2ClipboardItemToPreviewItem(
       item,
       `poe2-sample-${index}`,
     );
     return converted ? [converted] : [];
   });
-  if (items.length < MINIMUM_POE2_SIMULATOR_POOL_SIZE) {
-    throw new Error(
-      `PoE 2 simulator pool has ${items.length} items; expected at least ${MINIMUM_POE2_SIMULATOR_POOL_SIZE}.`,
-    );
-  }
-  const ids = new Set(items.map(({ id }) => id));
-  if (ids.size !== items.length) {
-    throw new Error('PoE 2 simulator pool contains duplicate item ids.');
-  }
-  return items;
 }
 
 export const POE2_SIMULATOR_PREVIEW_ITEMS: readonly PreviewItem[] =
