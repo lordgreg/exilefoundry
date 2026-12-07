@@ -1,79 +1,265 @@
+import type { CSSProperties } from 'react';
 import { SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
-import SiteFooter from './SiteFooter.tsx';
 import SkipLink from './SkipLink.tsx';
 import { buildsPageHref } from './siteHeaderNavigation.ts';
 
 const GAMES = [
   {
     id: 'poe1',
+    number: 'I',
     name: 'Path of Exile 1',
-    href: buildsPageHref('poe1'),
-    description: 'Authored builds with technical validation at every step.',
+    tag: 'The original',
+    description:
+      'League-start to pinnacle bosses, from budget gear to endgame upgrades, with PoB codes and step-by-step tree routes.',
+    chips: ['Campaign', 'Maps', 'Endgame'],
+    image: '/builds/lightning-arrow-deadeye.webp',
   },
   {
     id: 'poe2',
+    number: 'II',
     name: 'Path of Exile 2',
-    href: buildsPageHref('poe2'),
-    description: 'Authored Path of Exile 2 guides in the shared catalogue.',
+    tag: 'The sequel',
+    description:
+      'Guides built from PoE 2 data and its own patch facts. No PoE 1 numbers, no borrowed assumptions, no fallback rules.',
+    chips: ['Act 1–6', 'Maps', 'Filters'],
+    image: '/builds/grim-pillars-spell-totem-oracle.webp',
   },
 ] as const;
 
+const EMBERS = [
+  { x: '8%', size: '3px', duration: '14s', delay: '0s' },
+  { x: '16%', size: '2px', duration: '18s', delay: '3s' },
+  { x: '27%', size: '4px', duration: '16s', delay: '7s' },
+  { x: '38%', size: '2px', duration: '20s', delay: '1.5s' },
+  { x: '51%', size: '3px', duration: '15s', delay: '9s' },
+  { x: '63%', size: '2px', duration: '19s', delay: '5s' },
+  { x: '74%', size: '3px', duration: '17s', delay: '11s' },
+  { x: '84%', size: '2px', duration: '21s', delay: '2.5s' },
+  { x: '92%', size: '4px', duration: '16s', delay: '12s' },
+  { x: '45%', size: '2px', duration: '22s', delay: '14s' },
+  { x: '69%', size: '2px', duration: '18s', delay: '8s' },
+  { x: '21%', size: '3px', duration: '20s', delay: '16s' },
+] as const;
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function StepsIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+      <path
+        d="M3 13.5 13 3.5M13 3.5H6M13 3.5v7"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+      <path
+        d="m3 8.5 3.2 3.2L13 5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+      <path
+        d="M8 1.8 13 4v3.7c0 3-2 5.6-5 6.5-3-.9-5-3.5-5-6.5V4l5-2.2Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /**
- * The game chooser at `/`. It replaces the old PoE 1 catalogue landing page so
- * that neither game is presented as the default; the catalogue itself stays at
- * `builds.html?game=poe1` or `builds.html?game=poe2`.
+ * The root entry page. It is deliberately a game chooser first: the two gates
+ * are the only build entries, and the header carries no duplicated catalogue
+ * links. The catalogue itself stays at `builds.html?game=poe1` or
+ * `builds.html?game=poe2`.
  */
 export default function LandingPage() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="landing-page">
       <SkipLink />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-16 sm:px-8"
-      >
+
+      <div className="embers" aria-hidden="true">
+        {EMBERS.map((ember) => (
+          <span
+            key={ember.x}
+            style={
+              {
+                '--x': ember.x,
+                '--s': ember.size,
+                '--d': ember.duration,
+                '--delay': ember.delay,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+
+      <header className="topbar">
+        <a className="brand" href="/" aria-label={`${SITE_NAME} home`}>
+          <img
+            src="/brand/exilefoundry-icon-512.webp"
+            alt=""
+            width={38}
+            height={38}
+            aria-hidden="true"
+          />
+          <span>{SITE_NAME}</span>
+        </a>
+        <nav className="topnav" aria-label="Primary">
+          <a href="/docs/">Docs</a>
+          <a href="/changelog.html">Changelog</a>
+        </nav>
+      </header>
+
+      <main id="main-content" tabIndex={-1} className="hero">
         <img
+          className="watermark"
           src="/brand/exilefoundry-icon-512.webp"
           alt=""
-          width={96}
-          height={96}
+          width={430}
+          height={430}
           aria-hidden="true"
-          className="size-24 shrink-0 rounded-xl"
         />
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          {SITE_NAME}
+
+        <p className="eyebrow">Path of Exile 1 &amp; 2 · Build guides</p>
+        <h1>
+          Exile<em>Foundry</em>
         </h1>
-        <p className="mt-2 text-sm text-zinc-400">{SITE_TAGLINE}</p>
-        <p className="mt-6 max-w-md text-center text-sm leading-relaxed text-zinc-400">
-          Choose a game to browse its build guides.
+        <p className="tagline">{SITE_TAGLINE}</p>
+        <p className="lede">
+          Pick the game you play. Every guide is authored, checked against its
+          own patch data, and paired with a loot filter built for the character
+          you actually level.
         </p>
 
-        <nav
-          aria-label="Choose a game"
-          className="mt-8 grid w-full gap-4 sm:grid-cols-2"
-        >
+        <div className="gates">
           {GAMES.map((game) => (
             <a
               key={game.id}
-              href={game.href}
+              className={`gate gate-${game.id}`}
+              href={buildsPageHref(game.id)}
               data-game={game.id}
-              className="group rounded-xl border border-ink-700 bg-ink-900/50 p-5 transition-colors hover:border-gold-400/60 hover:bg-ink-800/60 focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:outline-none"
             >
-              <span className="block text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-gold-200">
-                {game.name}
+              <img
+                className="gate-art"
+                src={game.image}
+                alt=""
+                loading="lazy"
+                width={1400}
+                height={788}
+              />
+              <span className="gate-num" aria-hidden="true">
+                {game.number}
               </span>
-              <span className="mt-2 block text-sm leading-relaxed text-zinc-400">
-                {game.description}
-              </span>
-              <span className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-gold-300">
-                Browse builds
-                <span aria-hidden="true">→</span>
-              </span>
+              <div className="gate-body">
+                <span className="gate-tag">{game.tag}</span>
+                <h2>{game.name}</h2>
+                <p>{game.description}</p>
+                <span className="gate-footer">
+                  <span className="gate-chips">
+                    {game.chips.map((chip) => (
+                      <span key={chip}>{chip}</span>
+                    ))}
+                  </span>
+                  <span className="gate-cta">
+                    Browse builds
+                    <ArrowIcon />
+                  </span>
+                </span>
+              </div>
             </a>
           ))}
-        </nav>
+        </div>
+
+        <ul className="proof">
+          <li>
+            <span className="mark" aria-hidden="true">
+              <StepsIcon />
+            </span>
+            <span>
+              <strong>Authored steps</strong>
+              <small>
+                Written by hand, triggered at the level they belong to.
+              </small>
+            </span>
+          </li>
+          <li>
+            <span className="mark" aria-hidden="true">
+              <CheckIcon />
+            </span>
+            <span>
+              <strong>Data-checked</strong>
+              <small>
+                Base types, quest rewards and patch facts verified offline.
+              </small>
+            </span>
+          </li>
+          <li>
+            <span className="mark" aria-hidden="true">
+              <ShieldIcon />
+            </span>
+            <span>
+              <strong>Matching filters</strong>
+              <small>
+                A loot filter generated for the build, not a generic preset.
+              </small>
+            </span>
+          </li>
+        </ul>
       </main>
-      <SiteFooter />
+
+      <footer className="site-footer">
+        <span>
+          {SITE_NAME} isn&apos;t affiliated with or endorsed by Grinding Gear
+          Games.
+        </span>
+        <span>
+          Base item data from RePoE; economy data, when shown, from{' '}
+          <a
+            href="https://poe.ninja/"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            poe.ninja
+          </a>
+          .
+        </span>
+      </footer>
     </div>
   );
 }

@@ -20,11 +20,13 @@ Refs #
 ## Visual evidence (required for visual and design changes)
 
 <!--
-Before/after only, embedded directly in this description so they render in
-GitHub (uploaded images or committed files served from the repo). No local
+Before/after only, uploaded/attached directly to this PR description so they
+render in GitHub. Do not commit evidence images to the repository. Upload the
+files to this PR (drag-and-drop, or `gh pr comment --attach` to obtain the
+attachment URLs) and embed the returned `user-attachments` URLs here. No local
 paths, session temp files or expiring CI artifact URLs. Desktop and mobile,
 comparable data, states, themes and viewports. No credentials, private data or
-unauthorized artwork. Do not ship these images in production bundles.
+unauthorized artwork.
 For non-visual changes, delete this section.
 -->
 
