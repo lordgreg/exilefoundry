@@ -20,6 +20,7 @@ import {
   type HashRoute,
 } from './gameRoute.tsx';
 import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
+import { reloadOnStaleChunk } from './reloadOnStaleChunk.ts';
 
 function latestBuilderHash(): string | null {
   try {
@@ -140,7 +141,9 @@ function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status
   );
 }
 
-const Poe2FilterSimulatorPage = lazy(() => import('./poe2/Poe2FilterSimulator.tsx'));
+const Poe2FilterSimulatorPage = lazy(() =>
+  import('./poe2/Poe2FilterSimulator.tsx').catch(reloadOnStaleChunk),
+);
 const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS;
 
 export default function FilterSimulatorPage() {

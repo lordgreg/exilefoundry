@@ -73,8 +73,11 @@ import {
 } from './poe2/localCandidate.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
 import { poe2BuildIds } from './poe2/catalogue.ts';
+import { reloadOnStaleChunk } from './reloadOnStaleChunk.ts';
 
-const Poe2FilterAdapter = lazy(() => import('./poe2/Poe2FilterAdapter.tsx'));
+const Poe2FilterAdapter = lazy(() =>
+  import('./poe2/Poe2FilterAdapter.tsx').catch(reloadOnStaleChunk),
+);
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },

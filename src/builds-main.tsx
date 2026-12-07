@@ -3,10 +3,11 @@ import { createRoot } from 'react-dom/client';
 import DevBanner from './ui/DevBanner.tsx';
 import ErrorBoundary from './ui/ErrorBoundary.tsx';
 import PageLoading from './ui/PageLoading.tsx';
+import { reloadOnStaleChunk } from './ui/reloadOnStaleChunk.ts';
 import { pageGame } from './ui/siteHeaderNavigation.ts';
 import './index.css';
 
-const BuildsPage = lazy(() => import('./ui/BuildsPage.tsx'));
+const BuildsPage = lazy(() => import('./ui/BuildsPage.tsx').catch(reloadOnStaleChunk));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
