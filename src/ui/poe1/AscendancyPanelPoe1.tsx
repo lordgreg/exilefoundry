@@ -104,7 +104,7 @@ function OfficialAscendancyGraph({
         role="img"
         aria-label={`${ascendancy.name} official ascendancy topology`}
         viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
-        className="h-72 w-full"
+        className="h-96 w-full"
       >
         <defs>
           {backgrounds.map((background, index) => (
@@ -155,7 +155,6 @@ function OfficialAscendancyGraph({
               key={`background-${index}`}
               opacity={0.6}
               clipPath={`url(#${clipPrefix}-${index})`}
-              style={{ mixBlendMode: 'screen' }}
               data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
               pointerEvents="none"

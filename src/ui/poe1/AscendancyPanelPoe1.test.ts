@@ -78,10 +78,11 @@ describe('AscendancyPanelPoe1 official topology', () => {
 
     expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
     // The half frame is drawn twice: the original top half plus its mirror
-    // about the group centre, both inside a circular clip and screen blend.
+    // about the group centre, both inside a circular clip.
     expect(markup).toContain('data-group-background="half"');
     expect(markup).toContain('opacity="0.6"');
-    expect(markup).toContain('style="mix-blend-mode:screen"');
+    expect(markup).not.toContain('mix-blend-mode');
+    expect(markup).toContain('class="h-96 w-full"');
     expect(markup).toMatch(/id="[^"]*-0"/);
     expect(markup).toMatch(/clip-path="url\(#[^)]*-0\)"/);
     expect(markup).toContain('<circle cx="110" cy="200" r="12"></circle>');
