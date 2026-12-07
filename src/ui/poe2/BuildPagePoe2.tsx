@@ -32,6 +32,10 @@ import {
 import { guideChips, titleCase } from './guideChips.ts';
 import { poe2TrialMilestone } from './poe2Trials.ts';
 import type { Poe2Phase, Poe2Strictness } from './candidateState.ts';
+import { JsonLd } from '../seo/JsonLd.tsx';
+import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
+import { SITE_ORIGIN } from '../../core/site.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
@@ -217,8 +221,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             <img
               src={`./builds/${guide.id}.webp`}
               alt={`${guide.name} key art`}
+              width={1400}
+              height={788}
               className="h-48 w-full object-cover object-center sm:h-64"
               loading="eager"
+              fetchPriority="high"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/20 to-transparent" />
             <figcaption className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
@@ -231,7 +238,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           />
           {chips.length > 0 && <BuildChips chips={chips} />}
           {guide.ratings && (
-            <p className="mt-2 text-[11px] text-zinc-500">
+            <p className="mt-2 text-[11px] text-zinc-400">
               tankiness {guide.ratings.tankiness}/10 · single target{' '}
               {guide.ratings.singleTarget ?? '—'}/10 · clear {guide.ratings.clear ?? '—'}/10
               · cost {guide.ratings.cost}/10
@@ -259,7 +266,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           >
             Guide
           </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+          <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
             Pick a root step, then a sub-step. Everything below follows that choice:
             tree, gems and gear. On smaller screens the Steps bar at the bottom
             opens the same menu.
@@ -272,7 +279,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
 
         {stepData && (
           <div className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
               Lv {stepData.level} — {stepData.label ?? stepData.id}
             </p>
             {stepData.main && (
@@ -290,11 +297,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <section aria-labelledby="step-plan">
             <h3
               id="step-plan"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               This step
             </h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
               What to prioritise at this step, the modifiers worth paying for on
               each slot, and the crafting recipes that are actually available now.
             </p>
@@ -308,7 +315,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <section aria-labelledby="changes">
             <h3
               id="changes"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               What changes here
             </h3>
@@ -336,7 +343,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         >
           Passive Tree
         </h2>
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
           Pinned 0.5.0 tree geometry with this step&apos;s normal allocations
           highlighted. The tree follows the selected step; the full node and
           respec notes are in the Maps play notes below.
@@ -367,7 +374,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         >
           Gear
         </h2>
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
           Inventory authored from the cited Maxroll planner. Item modifiers are
           authored source targets.
         </p>
@@ -380,14 +387,14 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               slotLabels={{ 'Weapon 2': 'Offhand' }}
             />
           ) : (
-            <p className="rounded-lg border border-ink-700 bg-ink-900/30 p-3 text-xs text-zinc-500">
+            <p className="rounded-lg border border-ink-700 bg-ink-900/30 p-3 text-xs text-zinc-400">
               No authored inventory for this step yet.
             </p>
           )}
         </div>
         {selectedCharms.length > 0 && (
           <div className="mt-3 border-t border-ink-700 pt-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
               Charms
             </h3>
             <ul className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -396,12 +403,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
                   key={charm.slot}
                   className="rounded border border-ink-700 bg-ink-900/40 p-2"
                 >
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                     {charm.slot}
                   </p>
                   <p className="mt-0.5 text-xs text-zinc-200">{charm.base}</p>
                   {charm.mods.length > 0 && (
-                    <p className="mt-0.5 text-[10px] leading-snug text-zinc-500">
+                    <p className="mt-0.5 text-[10px] leading-snug text-zinc-400">
                       {charm.mods.join(' · ')}
                     </p>
                   )}
@@ -419,7 +426,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         >
           Ascendancy
         </h2>
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
           {guide.ascendancy} · ascendancy points come from trials. Each two-point
           award can come from either trial; the campaign introduces the Trial of
           the Sekhemas and then the Trial of Chaos, and either trial grants
@@ -439,7 +446,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
                 key={`${entry.award}-${entry.node}`}
                 className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2"
               >
-                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                   {milestone
                     ? `${milestone.points} · ${milestone.trial} · ${milestone.when}`
                     : `Award ${entry.award}`}
@@ -464,11 +471,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         <section aria-labelledby="pob">
           <h3
             id="pob"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             Path of Building
           </h3>
-          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
             No PoB2 export is published for this guide yet.
           </p>
         </section>
@@ -481,7 +488,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         >
           Filter
         </h2>
-        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
           The filter is generated from this guide&apos;s build data, not from a
           family tag: the bases, gems and phases are the ones shown above. Pick
           the phase that matches where you are.
@@ -494,7 +501,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
             >
               {entry.label}
-              <span className="mt-0.5 block text-[10px] text-zinc-600">
+              <span className="mt-0.5 block text-[10px] text-zinc-400">
                 open in the filter builder
               </span>
             </a>
@@ -506,7 +513,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         <BuildChangelog changelog={guide.changelog} />
       )}
 
-      <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
+      <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
         Pinned game 0.5.0 / PoB2 v0.23.1. Schema validation is not proof of
         correctness.
       </p>
@@ -524,12 +531,41 @@ export default function BuildPagePoe2() {
     return () => window.removeEventListener('hashchange', update);
   }, []);
 
-  useEffect(() => {
-    document.title = `${selected.name} · ExileFoundry`;
-  }, [selected]);
+  usePageMeta({
+    title: `${selected.name} Build Guide | ExileFoundry`,
+    description: truncateDescription(selected.summary),
+    canonicalPath: '/build.html?game=poe2',
+    sharePath: `/build.html?game=poe2#build=${encodeURIComponent(selected.id)}`,
+    ogType: 'article',
+    ogImage: `${SITE_ORIGIN}/builds/${selected.id}.webp`,
+    ogImageAlt: `${selected.name} key art`,
+    ogImageWidth: 1400,
+    ogImageHeight: 788,
+  });
 
   return (
     <GuidePageShell game="poe2">
+      <JsonLd
+        data={buildArticleNode({
+          id: selected.id,
+          name: selected.name,
+          summary: selected.summary,
+          game: 'poe2',
+          className: selected.className,
+          ascendancy: selected.ascendancy,
+          mainSkill: selected.mainSkill,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbNode([
+          { name: 'Home', path: '/' },
+          { name: 'Path of Exile 2 builds', path: '/builds.html?game=poe2' },
+          {
+            name: selected.name,
+            path: `/build.html?game=poe2#build=${encodeURIComponent(selected.id)}`,
+          },
+        ])}
+      />
       <GuidePage key={selected.id} guide={selected} stepId={route.stepId} />
     </GuidePageShell>
   );

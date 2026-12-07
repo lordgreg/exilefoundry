@@ -39,12 +39,12 @@ function GodCircle({
             ? `flex h-14 w-14 items-center justify-center rounded-full border-2 text-center text-[8px] leading-none ${
                 selected
                   ? 'border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_18px_rgba(224,192,112,0.35)]'
-                  : 'border-[#5b4a28] bg-ink-950/80 text-zinc-500'
+                  : 'border-[#5b4a28] bg-ink-950/80 text-zinc-400'
               }`
             : `flex h-10 w-10 items-center justify-center rounded-full border text-center text-[7px] leading-none ${
                 selected
                   ? 'border-gold-300 bg-gold-400/15 text-gold-200 shadow-[0_0_14px_rgba(224,192,112,0.3)]'
-                  : 'border-[#3f3a2d] bg-ink-950/80 text-zinc-600'
+                  : 'border-[#3f3a2d] bg-ink-950/80 text-zinc-400'
               }`
         }
       >
@@ -126,7 +126,7 @@ export default function PantheonPanel({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-left text-xs">
             <thead>
-              <tr className="text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+              <tr className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                 <th className="py-1 pr-3 font-normal">God</th>
                 <th className="py-1 pr-3 font-normal">Type</th>
                 <th className="py-1 font-normal">What it gives</th>
@@ -147,10 +147,10 @@ export default function PantheonPanel({
                       {selected && <span className="mr-1 text-gold-300">●</span>}
                       {entry.god.name}
                     </td>
-                    <td className="py-1.5 pr-3 text-[10px] uppercase tracking-wide text-zinc-600">
+                    <td className="py-1.5 pr-3 text-[10px] uppercase tracking-wide text-zinc-400">
                       {entry.type}
                     </td>
-                    <td className="py-1.5 leading-snug text-zinc-500">{entry.god.effect}</td>
+                    <td className="py-1.5 leading-snug text-zinc-400">{entry.god.effect}</td>
                   </tr>
                 );
               })}

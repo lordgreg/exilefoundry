@@ -22,10 +22,10 @@ export default function PobCode({
   const isPoe2 = game === 'poe2';
   return (
     <section aria-labelledby="pob">
-      <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+      <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
         Path of Building
       </h3>
-      <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+      <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
           ? 'The authored PoB2 export carries the maps-entry checkpoint’s passive tree, Oracle allocations and gem groups. It is not a full item snapshot; use the Gear section for the authored targets.'
           : 'One code, every step: each measured step is its own passive tree, item set and skill set, and the notes carry the introduction and what changes at each step. PoB opens on the red-map step; switch tree, item set or skill set to read another step. Measurements above are bound to each exact step setup.'}
@@ -54,14 +54,14 @@ export default function PobCode({
             Open build on pobb.in
           </a>
         ) : (
-          <span className="text-[10px] text-zinc-600">
+          <span className="text-[10px] text-zinc-400">
             No current public paste; copy this locally importable code instead.
           </span>
         )}
-        <span className="text-[10px] text-zinc-600">{(code.length / 1024).toFixed(1)} KB</span>
+        <span className="text-[10px] text-zinc-400">{(code.length / 1024).toFixed(1)} KB</span>
       </div>
       <details className="mt-2">
-        <summary className="cursor-pointer text-[11px] text-zinc-500 hover:text-zinc-300">
+        <summary className="cursor-pointer text-[11px] text-zinc-400 hover:text-zinc-300">
           show the code
         </summary>
         <textarea

@@ -97,7 +97,7 @@ export function ItemTooltipContent({
       <span className={`block ${colour}`}>
         {RARITY_LABEL[item.rarity ?? 'RARE'] ?? item.rarity ?? 'Rare'} item
       </span>
-      <span className="block text-zinc-500">{details.join(' · ')}</span>
+      <span className="block text-zinc-400">{details.join(' · ')}</span>
       {item.implicits && item.implicits.length > 0 && (
         <span className="mt-2 block border-t border-ink-700 pt-1.5">
           <span className="block text-[9px] uppercase tracking-[0.14em] text-[#8f7ad6]">
@@ -106,7 +106,7 @@ export function ItemTooltipContent({
           {item.implicits.map((implicit) => (
             <span key={`${implicit.currency}-${implicit.mod}`} className="block text-[#b7a6ef]">
               {implicit.mod}
-              <span className="ml-1 text-[9px] uppercase tracking-wide text-zinc-600">
+              <span className="ml-1 text-[9px] uppercase tracking-wide text-zinc-400">
                 {implicit.currency === 'ember' ? 'Ember' : 'Ichor'}
               </span>
             </span>
@@ -226,7 +226,7 @@ export function InventorySlotCell({
               </span>
             ))}
             {item.mods.length > modLimit && (
-              <span className="block text-[9px] text-zinc-600">
+              <span className="block text-[9px] text-zinc-400">
                 +{item.mods.length - modLimit} more
               </span>
             )}
@@ -348,7 +348,7 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
           <span className="relative z-10 mt-1 block text-[11px] leading-tight text-[#8fb4ff]">
             {flask.name}
           </span>
-          <span className="relative z-10 mt-0.5 block text-[9px] uppercase tracking-wide text-zinc-600">
+          <span className="relative z-10 mt-0.5 block text-[9px] uppercase tracking-wide text-zinc-400">
             {flask.slot}
           </span>
         </>
@@ -367,7 +367,7 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
       content={
         <div>
           <strong className="block text-[#8fb4ff]">{flask.name}</strong>
-          <span className="block text-zinc-500">{flask.slot} flask</span>
+          <span className="block text-zinc-400">{flask.slot} flask</span>
           {flask.note && <span className="mt-1 block">{flask.note}</span>}
         </div>
       }
@@ -478,7 +478,7 @@ export default function InventoryPanel({
                         </span>
                       ))}
                       {jewel.mods.length > 3 && (
-                        <span className="block text-zinc-600">
+                        <span className="block text-zinc-400">
                           +{jewel.mods.length - 3} more
                         </span>
                       )}

@@ -28,13 +28,17 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6"
+      >
         <h1 className="text-2xl font-semibold text-white">
           Something went wrong
         </h1>
         <p className="text-sm leading-relaxed text-zinc-400">
-          The builder hit an error while rendering. Your saved builds and the
-          filters in your folder are untouched.
+          The page hit an error while rendering. Saved builds and filters in
+          your folder are untouched.
         </p>
         <pre className="max-h-64 w-full overflow-auto rounded-lg border border-ink-700 bg-ink-900/60 p-3 text-xs text-red-200">
           {this.state.error.message}

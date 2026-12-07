@@ -18,7 +18,7 @@ export default function AdvancedRuleRowActions({
         aria-label={`Move rule ${index + 1} up`}
         disabled={index === 0}
         onClick={() => onMove(index, -1)}
-        className="px-1 text-xs text-zinc-500 hover:text-white disabled:opacity-30"
+        className="px-1 text-xs text-zinc-400 hover:text-white disabled:opacity-30"
       >
         up
       </button>
@@ -27,7 +27,7 @@ export default function AdvancedRuleRowActions({
         aria-label={`Move rule ${index + 1} down`}
         disabled={index === count - 1}
         onClick={() => onMove(index, 1)}
-        className="px-1 text-xs text-zinc-500 hover:text-white disabled:opacity-30"
+        className="px-1 text-xs text-zinc-400 hover:text-white disabled:opacity-30"
       >
         down
       </button>
@@ -35,7 +35,7 @@ export default function AdvancedRuleRowActions({
         type="button"
         aria-label={`Duplicate rule ${index + 1}`}
         onClick={() => onDuplicate(index)}
-        className="px-1 text-xs text-zinc-500 hover:text-white"
+        className="px-1 text-xs text-zinc-400 hover:text-white"
       >
         copy
       </button>

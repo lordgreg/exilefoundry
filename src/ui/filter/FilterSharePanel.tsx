@@ -15,7 +15,7 @@ export default function FilterSharePanel({
 }) {
   return (
     <div className="mt-4 border-t border-ink-700 pt-3">
-      <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+      <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
         Share or restore this filter
       </h3>
       <button
@@ -41,7 +41,7 @@ export default function FilterSharePanel({
           Import code
         </button>
       </div>
-      <p className="mt-2 text-[11px] text-zinc-500">
+      <p className="mt-2 text-[11px] text-zinc-400">
         One build code carries the selection and My rules. Copy it to save or
         share, then paste it here to restore.
       </p>

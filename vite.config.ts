@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
-import type { Plugin } from 'vite';
+import type { HtmlTagDescriptor, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
+import { siteGraph } from './src/core/seo.ts';
+import { RELEASES } from './src/changelog.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
 
@@ -31,6 +33,36 @@ const PAGE_FILES = {
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);
+
+const docsManifest = JSON.parse(
+  readFileSync(new URL('./docs/manifest.json', import.meta.url), 'utf8'),
+) as { sections: { pages: { slug: string }[] }[] };
+
+/** Static docs pages built into `public/docs` by `npm run docs:build`. */
+const DOC_PATHS = [
+  '/docs/',
+  ...docsManifest.sections.flatMap((section) =>
+    section.pages.map((page) => `/docs/${page.slug}.html`),
+  ),
+];
+
+/**
+ * `lastmod` has to be useful: the newest release date moves when the site's
+ * content moves, while a build timestamp would change on every deploy.
+ */
+const LATEST_RELEASE_DATE = RELEASES[0]?.date ?? '';
+
+/** Site-wide identity graph, emitted into the static HTML of every page. */
+function siteGraphTags(): HtmlTagDescriptor[] {
+  return [
+    {
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      children: JSON.stringify(siteGraph()).replace(/</g, '\\u003c'),
+      injectTo: 'head',
+    },
+  ];
+}
 
 /**
  * Vite serves `public/docs/index.html` at `/docs/index.html` but falls back to
@@ -72,6 +104,7 @@ function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'):
               attrs: { name: 'robots', content: 'noindex, nofollow' },
               injectTo: 'head',
             },
+            ...siteGraphTags(),
           ],
         };
       }
@@ -83,18 +116,25 @@ function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'):
           attrs: { rel: 'canonical', href: `${SITE_ORIGIN}${pagePath}` },
           injectTo: 'head',
         },
+        ...siteGraphTags(),
       ];
     },
     generateBundle() {
       if (env === 'production') {
-        const urls = Object.values(PAGE_FILES)
-          .filter((page) => !NOINDEX_PAGES.has(page))
-          .map((page) => `${SITE_ORIGIN}${page === 'index.html' ? '/' : `/${page}`}`);
+        const urls = [
+          ...Object.values(PAGE_FILES)
+            .filter((page) => !NOINDEX_PAGES.has(page))
+            .map((page) => `${SITE_ORIGIN}${page === 'index.html' ? '/' : `/${page}`}`),
+          ...DOC_PATHS.map((path) => `${SITE_ORIGIN}${path}`),
+        ];
 
+        const lastmod = LATEST_RELEASE_DATE
+          ? `<lastmod>${LATEST_RELEASE_DATE}</lastmod>`
+          : '';
         const sitemap = [
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-          ...urls.map((url) => `  <url><loc>${url}</loc></url>`),
+          ...urls.map((url) => `  <url><loc>${url}</loc>${lastmod}</url>`),
           '</urlset>',
           '',
         ].join('\n');

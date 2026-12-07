@@ -15,6 +15,7 @@ import { lootLabelStyle, LOOT_LABEL_CLASS, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
+import SkipLink from '../SkipLink.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import { LEGACY_STORAGE_PREFIX, SITE_NAME, STORAGE_PREFIX } from '../../core/site.ts';
 import { readMigratedItem, writeItem } from '../legacyStorage.ts';
@@ -238,8 +239,13 @@ export default function LootSimulator({
 
   return (
     <div className="min-h-dvh">
+      <SkipLink />
       <SiteHeader active="demo" game={game} />
-      <div className="mx-auto flex max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-10">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-10"
+      >
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <PageHeading
@@ -253,7 +259,7 @@ export default function LootSimulator({
               </>
             }
           />
-          <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+          <p className="mt-2 max-w-xl text-[11px] text-zinc-400">
             Editing{' '}
             <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
               {fileName}
@@ -345,16 +351,16 @@ export default function LootSimulator({
       </section>
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-        <p className="text-zinc-500">
+        <p className="text-zinc-400">
           {rows.length} of {pool.length} pooled drops:{' '}
           <span className="text-emerald-300">
             {game === 'poe2' ? `${shown} candidate matches` : `${shown} shown`}
           </span>,{' '}
-          <span className="text-zinc-500">
+          <span className="text-zinc-400">
             {game === 'poe2' ? `${hidden} without a candidate match` : `${hidden} hidden`}
           </span>
         </p>
-        <p className="text-zinc-600">
+        <p className="text-zinc-400">
           Click a shown label to preview its matched cue; click any label to inspect its rule.
         </p>
       </div>
@@ -495,7 +501,7 @@ export default function LootSimulator({
                 )}
               </div>
               <div className="space-y-0.5 px-3 py-2 text-center text-zinc-300">
-                <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-500">
+                <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-400">
                   {selected.item.itemClass}
                 </p>
                 <p>
@@ -508,13 +514,13 @@ export default function LootSimulator({
                   </p>
                 )}
                 {base && (
-                  <p className="text-zinc-500">Drop level {base.dropLevel}</p>
+                  <p className="text-zinc-400">Drop level {base.dropLevel}</p>
                 )}
                 {(selected.item.sockets !== undefined ||
                   selected.item.quality !== undefined ||
                   selected.item.stackSize !== undefined ||
                   selected.item.mapTier !== undefined) && (
-                  <p className="text-zinc-500">
+                  <p className="text-zinc-400">
                     {[
                       selected.item.sockets !== undefined
                         ? `${selected.item.sockets} sockets`
@@ -541,7 +547,7 @@ export default function LootSimulator({
                   className={
                     selected.result.shown
                       ? 'text-emerald-300'
-                      : 'text-zinc-500'
+                      : 'text-zinc-400'
                   }
                 >
                   {game === 'poe2'
@@ -583,7 +589,7 @@ export default function LootSimulator({
                     Create custom rule
                   </a>
                 </p>}
-                <p className="mt-1 text-[9px] text-zinc-600">
+                <p className="mt-1 text-[9px] text-zinc-400">
                   Click to pin, then follow a link. Representative base; stat
                   rolls not simulated.
                 </p>
@@ -595,7 +601,7 @@ export default function LootSimulator({
 
       {legend ?? <SoundLegend />}
 
-      <div className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+      <div className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-400">
         <p>
           Simulation only. Background is original ExileFoundry art. Labels
           approximate the in-game filter and do not imply real stat rolls.
@@ -604,7 +610,7 @@ export default function LootSimulator({
           {game === 'poe2' && ' Offline candidate matches do not establish PoE 2 client behavior.'}
         </p>
       </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

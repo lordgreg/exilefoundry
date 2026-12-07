@@ -107,7 +107,7 @@ export default function SoundLegend({
         >
           Legend
         </h2>
-        <p className="text-[11px] text-zinc-500">
+        <p className="text-[11px] text-zinc-400">
           Which minimap icon and alert each drop gets. Click a cue for the
           tone; say speaks the alert.
         </p>
@@ -119,7 +119,7 @@ export default function SoundLegend({
             key={group.title}
             className="rounded-xl border border-ink-700 bg-ink-800/30 p-3"
           >
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
               {group.title}
             </h3>
             <ul className="mt-2 space-y-2">
@@ -136,7 +136,7 @@ export default function SoundLegend({
                           />
                         ))
                       ) : (
-                        <span className="text-[10px] text-zinc-600">none</span>
+                        <span className="text-[10px] text-zinc-400">none</span>
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -150,14 +150,14 @@ export default function SoundLegend({
                             onClick={() => playAlertVoice(spoken)}
                             title={`Say "${spokenAlertLabel(spoken)}"`}
                             aria-label={`Say ${spokenAlertLabel(spoken)}`}
-                            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-[10px] text-zinc-500 hover:bg-ink-700 hover:text-zinc-200"
+                            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-[10px] text-zinc-400 hover:bg-ink-700 hover:text-zinc-200"
                           >
                             <SpeakerIcon />
                             say
                           </button>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[11px] leading-snug text-zinc-500">
+                      <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
                         {row.detail}
                       </p>
                       <p className="mt-1 flex flex-wrap gap-1">
@@ -174,7 +174,7 @@ export default function SoundLegend({
                             </button>
                           ))
                         ) : (
-                          <span className="text-[10px] text-zinc-600">
+                          <span className="text-[10px] text-zinc-400">
                             silent
                           </span>
                         )}
@@ -188,7 +188,7 @@ export default function SoundLegend({
         ))}
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-zinc-600">
+      <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">
         Preview cues and spoken labels are {SITE_NAME}&apos;s own sounds, not the
         game's audio files. The downloaded filter stores only{' '}
         <code>PlayAlertSound</code> ids; Path of Exile plays its own sounds,

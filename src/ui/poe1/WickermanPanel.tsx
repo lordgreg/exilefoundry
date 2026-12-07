@@ -41,10 +41,10 @@ function SlotCard({ slot, pick }: { slot: WickermanSlot; pick: WickermanPick }) 
   return (
     <article className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500">
+        <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-400">
           {SLOT_LABEL[slot]}
         </p>
-        <span className="text-[9px] uppercase tracking-wide text-zinc-600">
+        <span className="text-[9px] uppercase tracking-wide text-zinc-400">
           {SLOT_HINT[slot]}
         </span>
       </div>
@@ -53,13 +53,13 @@ function SlotCard({ slot, pick }: { slot: WickermanSlot; pick: WickermanPick }) 
         <span className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-zinc-300">
           {TIER_LABEL[pick.tier]}
         </span>
-        <span className="text-[10px] text-zinc-500">
+        <span className="text-[10px] text-zinc-400">
           {pick.source} · {pick.area}
         </span>
       </div>
       <p className="mt-2 text-xs leading-snug text-zinc-300">{pick.effect}</p>
       {pick.note && (
-        <p className="mt-1.5 text-[10px] leading-snug text-zinc-500">{pick.note}</p>
+        <p className="mt-1.5 text-[10px] leading-snug text-zinc-400">{pick.note}</p>
       )}
     </article>
   );
@@ -79,7 +79,7 @@ export default function WickermanPanel({
         <span className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-300">
           {phase}
         </span>
-        <span className="text-[10px] text-zinc-600">
+        <span className="text-[10px] text-zinc-400">
           profile {wickerman.profile} · follows the step picker
         </span>
       </div>

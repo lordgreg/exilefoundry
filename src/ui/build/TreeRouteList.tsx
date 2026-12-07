@@ -72,10 +72,10 @@ export default function TreeRouteList({
 
   return (
     <div className="mt-2 rounded-md border border-ink-700 bg-ink-900/60 px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+      <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
         {added} points this step · spend them in this order
       </p>
-      <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-600">
+      <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400">
         The numbers on the tree follow the same order. Hover a line to isolate that
         direction; click to pin it and bring its notable into view.
       </p>
@@ -115,7 +115,7 @@ export default function TreeRouteList({
                   <span className="block truncate text-[12px] text-zinc-200">
                     {limb.payoff!.name}
                   </span>
-                  <span className="block text-[10.5px] text-zinc-500">{detail(limb)}</span>
+                  <span className="block text-[10.5px] text-zinc-400">{detail(limb)}</span>
                 </span>
                 <span className="shrink-0 text-[11px] tabular-nums text-gold-300">
                   +{limb.points}
@@ -126,7 +126,7 @@ export default function TreeRouteList({
         })}
       </ol>
       {loosePoints > 0 && (
-        <p className="mt-2 text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
           Also open: {loosePoints} loose point{loosePoints === 1 ? '' : 's'} in{' '}
           {loose.length} spot{loose.length === 1 ? '' : 's'} that reach nothing — take them
           while you walk past, not as a trip of their own.

@@ -167,7 +167,7 @@ function variantViews(
     id: `${variant.phase}-${variant.strictness}`,
     label: (
       <>
-        {variant.phase} <span className="text-zinc-600">/</span>{' '}
+        {variant.phase} <span className="text-zinc-400">/</span>{' '}
         {STRICTNESS_LABELS_PUBLIC[variant.strictness]}
       </>
     ),

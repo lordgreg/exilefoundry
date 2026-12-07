@@ -46,7 +46,7 @@ export default function FilterPreview({
           <CollapseChevron open={open} />
           Generated filter
         </h2>
-        <span className="min-w-0 break-words text-xs text-zinc-500">
+        <span className="min-w-0 break-words text-xs text-zinc-400">
           {fileName}
         </span>
         {warnings.length > 0 && (
@@ -57,7 +57,7 @@ export default function FilterPreview({
         <span className="ml-auto flex items-center gap-3">
           <span className="flex gap-4 text-right text-xs text-zinc-400">
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-zinc-600">
+              <span className="block text-[10px] uppercase tracking-wider text-zinc-400">
                 Rules
               </span>
               <span className="block font-medium text-zinc-200">
@@ -65,7 +65,7 @@ export default function FilterPreview({
               </span>
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-zinc-600">
+              <span className="block text-[10px] uppercase tracking-wider text-zinc-400">
                 Bases
               </span>
               <span className="block font-medium text-zinc-200">
@@ -73,7 +73,7 @@ export default function FilterPreview({
               </span>
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-zinc-600">
+              <span className="block text-[10px] uppercase tracking-wider text-zinc-400">
                 Lines
               </span>
               <span className="block font-medium text-zinc-200">

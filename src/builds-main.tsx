@@ -1,6 +1,8 @@
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import DevBanner from './ui/DevBanner.tsx';
+import ErrorBoundary from './ui/ErrorBoundary.tsx';
+import PageLoading from './ui/PageLoading.tsx';
 import { pageGame } from './ui/siteHeaderNavigation.ts';
 import './index.css';
 
@@ -9,8 +11,10 @@ const BuildsPage = lazy(() => import('./ui/BuildsPage.tsx'));
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <DevBanner />
-    <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
-      <BuildsPage game={pageGame(window.location.search)} />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoading label="Loading build catalogue…" />}>
+        <BuildsPage game={pageGame(window.location.search)} />
+      </Suspense>
+    </ErrorBoundary>
   </StrictMode>,
 );

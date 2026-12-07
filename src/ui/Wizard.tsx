@@ -619,7 +619,7 @@ function FilterPageBody({
             }
           />
           {filter && (
-            <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+            <p className="mt-2 max-w-xl text-[11px] text-zinc-400">
               Editing{' '}
               <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
                 {filter.fileName}
@@ -628,7 +628,7 @@ function FilterPageBody({
           )}
       </div>
 
-      <main className="mt-8 flex-1 space-y-6">
+      <main id="main-content" tabIndex={-1} className="mt-8 flex-1 space-y-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <FilterSelectionControls
             game="poe1"

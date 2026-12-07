@@ -1111,7 +1111,7 @@ export default function PassiveTreePoe1({
   }
 
   if (!geometry || !view) {
-    return <p className="text-sm text-zinc-500">Loading the tree…</p>;
+    return <p className="text-sm text-zinc-400">Loading the tree…</p>;
   }
 
   const tooltipLeft = Math.min(tooltip ? tooltip.x + 14 : 0, window.innerWidth - 320);
@@ -1228,7 +1228,7 @@ export default function PassiveTreePoe1({
       </svg>
       </div>
 
-      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
         <span>
           <span className="text-sm font-semibold normal-case tracking-normal text-zinc-100">
             {tree.nodes.length}
@@ -1302,7 +1302,7 @@ export default function PassiveTreePoe1({
           <p className="font-semibold text-gold-300">
             {tooltip.node.name || `Node ${tooltip.node.id}`}
           </p>
-          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             {tooltip.node.keystone
               ? 'Keystone'
               : tooltip.node.notable
@@ -1328,11 +1328,11 @@ export default function PassiveTreePoe1({
               ))}
             </ul>
           ) : tooltip.node.name.endsWith('Mastery') ? (
-            <p className="mt-2 text-zinc-500">
+            <p className="mt-2 text-zinc-400">
               Mastery — choose one effect when you allocate it.
             </p>
           ) : (
-            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+            <p className="mt-2 text-zinc-400">No stats recorded for this node.</p>
           )}
         </div>
       )}
@@ -1346,7 +1346,7 @@ export default function PassiveTreePoe1({
         change the allocation, the route or the zoom.
       </p>
 
-      <figcaption className="mt-2 text-xs text-zinc-500">
+      <figcaption className="mt-2 text-xs text-zinc-400">
         {tree.nodes.length} points and {tree.notables.length} notables at {label}. Hover a
         node to read it; click to pin it, and scrolling or Escape dismisses it. With the
         tree focused, the arrow keys step between neighbouring nodes and announce them.
@@ -1388,7 +1388,7 @@ export default function PassiveTreePoe1({
                 <button
                   type="button"
                   onClick={() => focusJewel(jewel.node)}
-                  className="rounded border border-transparent px-1 py-0.5 text-left underline-offset-2 hover:border-[#3f4f8f] hover:text-[#b7d7ff] hover:underline focus:border-[#3f4f8f] focus:outline-none"
+                  className="inline-flex min-h-6 items-center rounded border border-transparent px-1.5 py-0.5 text-left underline-offset-2 hover:border-[#3f4f8f] hover:text-[#b7d7ff] hover:underline focus:border-[#3f4f8f] focus:outline-none"
                 >
                   <span className="text-[#b7d7ff]">{jewel.label}</span> {jewel.base}
                 </button>

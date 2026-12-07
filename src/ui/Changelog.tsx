@@ -6,11 +6,13 @@ import {
 } from '../changelog.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
+import SkipLink from './SkipLink.tsx';
 import { PageHeading } from './PageHeading.tsx';
 
 export default function Changelog() {
   return (
     <div className="min-h-dvh">
+      <SkipLink />
       <SiteHeader active="changelog" />
       <div className="mx-auto flex max-w-3xl flex-col px-5 py-8 sm:px-8 sm:py-12">
       <header>
@@ -21,7 +23,7 @@ export default function Changelog() {
         />
       </header>
 
-      <main className="mt-8 space-y-4">
+      <main id="main-content" tabIndex={-1} className="mt-8 space-y-4">
         {RELEASES.map((release) => (
           <article
             key={release.version}
@@ -34,7 +36,7 @@ export default function Changelog() {
               </h2>
               <time
                 dateTime={release.date}
-                className="text-xs text-zinc-500"
+                className="text-xs text-zinc-400"
               >
                 {release.date}
               </time>
@@ -43,7 +45,7 @@ export default function Changelog() {
             <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-zinc-400">
               {release.notes.map((note) => (
                 <li key={note} className="flex gap-2">
-                  <span aria-hidden="true" className="text-zinc-600">
+                  <span aria-hidden="true" className="text-zinc-400">
                     -
                   </span>
                   <span>{note}</span>
@@ -53,7 +55,7 @@ export default function Changelog() {
 
             {release.commits.length > 0 && (
               <div className="mt-4">
-                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
                   Commits
                 </h3>
                 <ul className="mt-2 space-y-1 text-xs">
@@ -78,14 +80,14 @@ export default function Changelog() {
               {release.compare && (
                 <a
                   href={compareUrl(release.compare)}
-                  className="text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline"
+                  className="text-zinc-400 underline-offset-4 hover:text-zinc-300 hover:underline"
                 >
                   Compare {release.compare}
                 </a>
               )}
               <a
                 href={releaseUrl(release.version)}
-                className="text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline"
+                className="text-zinc-400 underline-offset-4 hover:text-zinc-300 hover:underline"
               >
                 Release on GitHub
               </a>

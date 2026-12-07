@@ -307,7 +307,7 @@ function OfficialAscendancyGraph({
           <p className="font-semibold text-gold-300">
             {tooltip.node.name || `Node ${tooltip.node.id}`}
           </p>
-          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             {tooltip.node.keystone
               ? 'Keystone'
               : tooltip.node.notable
@@ -324,11 +324,11 @@ function OfficialAscendancyGraph({
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+            <p className="mt-2 text-zinc-400">No stats recorded for this node.</p>
           )}
         </div>
       )}
-      <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-500">
+      <p className="px-3 pb-2 text-[10px] leading-relaxed text-zinc-400">
         Node positions and connections come from the pinned PoE 1 export; its
         group background frames are drawn behind the nodes when the export is
         available. Selected path nodes and connections use exact checkpoint
@@ -360,7 +360,7 @@ export default function AscendancyPanelPoe1({
   const topology = useOfficialPoe1AscendancyTopology(ascendancy?.name ?? '');
   const treeArt = useOfficialTreeArtwork('poe1-passive');
   if (!ascendancy) {
-    return <p className="text-sm text-zinc-500">No ascendancy data for {ascendancyId}.</p>;
+    return <p className="text-sm text-zinc-400">No ascendancy data for {ascendancyId}.</p>;
   }
   const chosen = new Map(selected.map((point) => [point.node, point]));
   const notables = ascendancy.nodes.filter((node) => node.notable);
@@ -408,7 +408,7 @@ export default function AscendancyPanelPoe1({
               {ascendancy.class}
             </p>
             <p className="mt-1 text-sm font-semibold text-gold-200">{ascendancy.name}</p>
-            <p className="text-[10px] text-zinc-500">
+            <p className="text-[10px] text-zinc-400">
               {notables.length} notables · {small.length} path nodes
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function AscendancyPanelPoe1({
                 className={`relative flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-xl border-2 px-1 text-center text-[8px] leading-tight transition-colors sm:h-[5rem] sm:w-[5rem] ${
                   point
                     ? 'border-gold-300 bg-gold-400/20 text-gold-100 shadow-[0_0_18px_rgba(224,192,112,0.35)]'
-                    : 'border-[#45402f] bg-[#0b0e14]/90 text-zinc-500 opacity-65'
+                    : 'border-[#45402f] bg-[#0b0e14]/90 text-zinc-400 opacity-65'
                 }`}
               >
                 <span className="max-h-[3.8rem] overflow-hidden break-words">{shortLabel(node)}</span>
@@ -461,7 +461,7 @@ export default function AscendancyPanelPoe1({
             <div className={`flex h-12 w-12 items-center justify-center rounded-full border px-0.5 text-center text-[6px] leading-tight ${
               chosen.has(node.id)
                 ? 'border-gold-300 bg-gold-400/20 text-gold-100'
-                : 'border-[#3f3a2d] bg-[#0b0e14]/90 text-zinc-600 opacity-60'
+                : 'border-[#3f3a2d] bg-[#0b0e14]/90 text-zinc-400 opacity-60'
             }`}>
               <span className="max-h-[2.4rem] overflow-hidden break-words">{shortLabel(node)}</span>
             </div>
@@ -469,7 +469,7 @@ export default function AscendancyPanelPoe1({
         ))}
       </div>}
       {!topology?.nodes.length && (
-        <p className="mt-2 text-[10px] leading-relaxed text-zinc-600">
+        <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
           Neutral node overview only: canonical positions and connections are not included in the public fallback.
           The pinned official topology and sprites are used whenever the export is available.
         </p>
@@ -491,7 +491,7 @@ export default function AscendancyPanelPoe1({
                 <span className="text-[10px] uppercase tracking-[0.14em] text-gold-300">
                   {pointIndex ? `point ${pointIndex}` : milestone.name}
                 </span>
-                <span className="text-[10px] text-zinc-600">
+                <span className="text-[10px] text-zinc-400">
                   {milestone.name} · level ~{milestone.level}
                 </span>
               </div>
@@ -499,7 +499,7 @@ export default function AscendancyPanelPoe1({
                 {node ? node.name : 'No notable taken yet'}
               </span>
               {node && (
-                <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-zinc-500">
+                <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-zinc-400">
                   {node.effect.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
@@ -511,20 +511,20 @@ export default function AscendancyPanelPoe1({
       </div>
 
       <details className="mt-3 rounded-lg border border-ink-700 bg-ink-900/30 px-3 py-2">
-        <summary className="cursor-pointer text-[11px] text-zinc-500 hover:text-zinc-300">
+        <summary className="cursor-pointer text-[11px] text-zinc-400 hover:text-zinc-300">
           All nodes and effects
         </summary>
         <ul className="mt-2 grid gap-1.5 text-[11px] sm:grid-cols-2">
           {ascendancy.nodes.map((node) => {
             const point = chosen.get(node.id);
             return (
-              <li key={node.id} className={point ? 'text-gold-200' : 'text-zinc-500'}>
+              <li key={node.id} className={point ? 'text-gold-200' : 'text-zinc-400'}>
                 <span className="font-medium">{node.name}</span>
-                <span className="ml-1 text-[9px] uppercase tracking-wide text-zinc-600">
+                <span className="ml-1 text-[9px] uppercase tracking-wide text-zinc-400">
                   {node.notable ? 'notable' : 'path'}
                   {point ? ` · lab ${point.lab}` : ''}
                 </span>
-                <span className="mt-0.5 block leading-snug text-zinc-600">
+                <span className="mt-0.5 block leading-snug text-zinc-400">
                   {node.effect.join(' · ')}
                 </span>
               </li>

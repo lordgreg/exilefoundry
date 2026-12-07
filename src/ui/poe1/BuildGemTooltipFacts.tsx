@@ -11,16 +11,16 @@ export default function BuildGemTooltipFacts({
 }) {
   return (
     <>
-      <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+      <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-400">
         This build
       </span>
-      <span className="block text-zinc-500">
+      <span className="block text-zinc-400">
         Gem level {gem.level}
         {gem.quality ? ` · ${gem.quality}% quality` : ''} · {role}
       </span>
       {availability && (
         <>
-          <span className="mt-2 block border-t border-ink-700 pt-1.5 text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+          <span className="mt-2 block border-t border-ink-700 pt-1.5 text-[9px] uppercase tracking-[0.14em] text-zinc-400">
             Base gem data
           </span>
           <span className="block text-zinc-400">

@@ -606,7 +606,7 @@ export function Poe2FilterAdapter({
             }
           />
           {state && compiled?.ok && compiled.artifact && (
-            <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+            <p className="mt-2 max-w-xl text-[11px] text-zinc-400">
               Editing{' '}
               <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
                 {compiled.artifact.fileName}
@@ -615,7 +615,7 @@ export function Poe2FilterAdapter({
           )}
         </div>
 
-        <main className="mt-8 flex-1 space-y-6">
+        <main id="main-content" tabIndex={-1} className="mt-8 flex-1 space-y-6">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
             <FilterSelectionControls
               game="poe2"
@@ -780,7 +780,7 @@ export function Poe2FilterAdapter({
             </p>
           )}
           {copied && (
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-zinc-400">
               The code is on your clipboard. Paste it into another PoE 2
               session to restore the selection and My rules.
             </p>
@@ -798,7 +798,7 @@ export function Poe2FilterAdapter({
           />
         )}
 
-        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-400">
           PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.
         </p>
           </FilterPageShell>
