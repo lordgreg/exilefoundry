@@ -77,12 +77,20 @@ describe('AscendancyPanelPoe1 official topology', () => {
     }));
 
     expect(markup).toContain('href="/__official-assets/poe1-passive/assets/group.webp"');
-    expect(markup).toContain('data-ascendancy-background="true"');
-    expect(markup).toContain('opacity="0.18"');
+    // The half frame is drawn twice: the original top half plus its mirror
+    // about the group centre, both inside a circular clip and screen blend.
+    expect(markup).toContain('data-group-background="half"');
+    expect(markup).toContain('opacity="0.6"');
+    expect(markup).toContain('style="mix-blend-mode:screen"');
+    expect(markup).toMatch(/id="[^"]*-0"/);
+    expect(markup).toMatch(/clip-path="url\(#[^)]*-0\)"/);
+    expect(markup).toContain('<circle cx="110" cy="200" r="12"></circle>');
+    expect(markup).toContain('transform="translate(0 400) scale(1 -1)"');
     // The group frame is centred on its origin at twice the 0.5-scale crop.
     expect(markup).toContain('width="24" height="16"');
     expect(markup).toContain('viewBox="0 0 12 8"');
-    expect(markup).toContain('viewBox="96 196 48 9"');
+    // The viewBox covers the mirrored background extents, not just the nodes.
+    expect(markup).toMatch(/viewBox="93\.8[^"]* 179\.8[^"]* 50\.4[^"]* 40\.4[^"]*"/);
     expect(markup.match(/fill="#e5be68"/g)).toHaveLength(1);
     expect(markup).toContain('stroke="#e5be68"');
     expect(markup).toContain('fill="#252d37"');

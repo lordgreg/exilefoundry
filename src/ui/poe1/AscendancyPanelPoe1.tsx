@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../../core/builds/types.ts';
 import { getFullAscendancy, type FullAscendancyNode } from '../../compiled-data/ascendancies-full.ts';
@@ -48,6 +48,7 @@ function OfficialAscendancyGraph({
     x: number;
     y: number;
   } | null>(null);
+  const clipPrefix = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   useEffect(() => {
     const hide = () => setTooltip(null);
     window.addEventListener('scroll', hide, true);
@@ -75,10 +76,25 @@ function OfficialAscendancyGraph({
     else unresolved.push(point.node);
   }
   const positions = topology.nodes;
-  const minX = Math.min(...positions.map((node) => node.x));
-  const maxX = Math.max(...positions.map((node) => node.x));
-  const minY = Math.min(...positions.map((node) => node.y));
-  const maxY = Math.max(...positions.map((node) => node.y));
+  const backgrounds = topology.backgrounds ?? [];
+  // A half image is only the top half of the group frame; the mirrored copy
+  // completes it below the group centre. Include both halves in the viewBox so
+  // the backdrop is not clipped by the node bounds.
+  const backgroundBounds = backgrounds.map((background) => {
+    const halfHeight = background.half
+      ? background.frame.height * 2
+      : background.frame.height;
+    return {
+      minX: background.x - background.frame.width,
+      maxX: background.x + background.frame.width,
+      minY: background.y - halfHeight,
+      maxY: background.y + halfHeight,
+    };
+  });
+  const minX = Math.min(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.minX));
+  const maxX = Math.max(...positions.map((node) => node.x), ...backgroundBounds.map((b) => b.maxX));
+  const minY = Math.min(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.minY));
+  const maxY = Math.max(...positions.map((node) => node.y), ...backgroundBounds.map((b) => b.maxY));
   const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
   const tooltipLeft = tooltip ? Math.max(8, Math.min(tooltip.x + 14, window.innerWidth - 320)) : 0;
   const tooltipTop = tooltip ? Math.max(8, Math.min(tooltip.y + 14, window.innerHeight - 220)) : 0;
@@ -90,37 +106,65 @@ function OfficialAscendancyGraph({
         viewBox={`${minX - pad} ${minY - pad} ${Math.max(maxX - minX, 1) + pad * 2} ${Math.max(maxY - minY, 1) + pad * 2}`}
         className="h-72 w-full"
       >
-        {topology.backgrounds.map((background, index) => {
+        <defs>
+          {backgrounds.map((background, index) => (
+            <clipPath key={`clip-${index}`} id={`${clipPrefix}-${index}`}>
+              <circle
+                cx={background.x}
+                cy={background.y}
+                r={Math.min(
+                  background.frame.width,
+                  background.half ? background.frame.height * 2 : background.frame.height,
+                )}
+              />
+            </clipPath>
+          ))}
+        </defs>
+        {backgrounds.map((background, index) => {
           // The export ships group frames at 0.5 scale, so one atlas pixel is
-          // two tree units. The frame crop is drawn around the group origin.
-          const width = background.frame.width * 2;
-          const height = background.frame.height * 2;
+          // two tree units. The crop is drawn around the group origin.
+          const { frame } = background;
+          const width = frame.width * 2;
+          const height = frame.height * 2;
+          const x = background.x - width / 2;
+          // A half image is the top half of a frame whose group centre is at
+          // its bottom edge; a full image is centred on the group.
+          const y = background.half ? background.y - height : background.y - height / 2;
+          const sprite = (
+            <svg
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              viewBox={`0 0 ${frame.width} ${frame.height}`}
+              preserveAspectRatio="none"
+              overflow="hidden"
+            >
+              <image
+                href={frame.href}
+                x={-frame.x}
+                y={-frame.y}
+                width={frame.sheetWidth}
+                height={frame.sheetHeight}
+                preserveAspectRatio="none"
+              />
+            </svg>
+          );
           return (
             <g
               key={`background-${index}`}
-              opacity={background.half ? 0.18 : 0.14}
+              opacity={0.6}
+              clipPath={`url(#${clipPrefix}-${index})`}
+              style={{ mixBlendMode: 'screen' }}
+              data-group-background={background.half ? 'half' : 'full'}
               aria-hidden="true"
-              data-ascendancy-background="true"
               pointerEvents="none"
             >
-              <svg
-                x={background.x - width / 2}
-                y={background.y - height / 2}
-                width={width}
-                height={height}
-                viewBox={`0 0 ${background.frame.width} ${background.frame.height}`}
-                preserveAspectRatio="none"
-                overflow="hidden"
-              >
-                <image
-                  href={background.frame.href}
-                  x={-background.frame.x}
-                  y={-background.frame.y}
-                  width={background.frame.sheetWidth}
-                  height={background.frame.sheetHeight}
-                  preserveAspectRatio="none"
-                />
-              </svg>
+              {sprite}
+              {background.half && (
+                // Reflect the same sprite about the group centre to complete it.
+                <g transform={`translate(0 ${background.y * 2}) scale(1 -1)`}>{sprite}</g>
+              )}
             </g>
           );
         })}
@@ -138,28 +182,15 @@ function OfficialAscendancyGraph({
           if (!line) return null;
           return (
             <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
-              {!chosen && (
-                <line
-                  x1={line.from.x}
-                  y1={line.from.y}
-                  x2={line.to.x}
-                  y2={line.to.y}
-                  stroke={TREE_CONNECTION.active.casingColor}
-                  strokeWidth={TREE_CONNECTION.active.casingWidth}
-                  vectorEffect="non-scaling-stroke"
-                />
-              )}
-              {chosen && (
-                <line
-                  x1={line.from.x}
-                  y1={line.from.y}
-                  x2={line.to.x}
-                  y2={line.to.y}
-                  stroke={TREE_CONNECTION.active.casingColor}
-                  strokeWidth={TREE_CONNECTION.active.casingWidth}
-                  vectorEffect="non-scaling-stroke"
-                />
-              )}
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={TREE_CONNECTION.active.casingColor}
+                strokeWidth={TREE_CONNECTION.active.casingWidth}
+                vectorEffect="non-scaling-stroke"
+              />
               <line
                 x1={line.from.x}
                 y1={line.from.y}
