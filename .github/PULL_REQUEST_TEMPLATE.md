@@ -41,10 +41,15 @@ For non-visual changes, delete this section.
 
 ## Tests and CI
 
+<!--
+Agents: record the local checks you ran, open the PR, and end the turn. Do not
+wait for CI; the owner merges when `Required validation` is green.
+-->
+
 - [ ] `npm test`
 - [ ] `npm run typecheck` / `npm run build`
 - [ ] Browser check at desktop and mobile viewports (UI changes)
-- [ ] `Required validation` green — run: <!-- link -->
+- [ ] `Required validation` — run: <!-- link --> (the owner merges when green; the agent reports the run and does not wait for it)
 - [ ] Specialist checks if paths matched — `validate-assets.yml`
 - [ ] Generated data committed and unchanged (`src/generated`)
 
