@@ -10,6 +10,10 @@ name: DEV preview
 # guesswork. The repository owner adds the label. Build steps run with a
 # read-only token; the write token is confined to the publish job, which only
 # performs git operations and never executes pull-request code.
+#
+# Concurrency is per job, not per workflow: a no-op event (for example a
+# synchronize on an unlabelled PR) must not cancel a real preview while it is
+# still resolving. A second real preview cancels the previous build and publish.
 
 on:
   pull_request_target:
@@ -21,13 +25,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: dev-preview
-  cancel-in-progress: true
-
 jobs:
   select:
     name: Select the previewed PR
+    # Skip events that cannot publish a preview. The select step still handles
+    # ownership and the one-PR rule; this guard keeps reopened/synchronize
+    # events on unlabelled PRs, and other labels, from doing any work.
+    if: >
+      github.event_name != 'pull_request_target' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'dev-preview') ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'dev-preview') ||
+      ((github.event.action == 'synchronize' || github.event.action == 'reopened') && contains(github.event.pull_request.labels.*.name, 'dev-preview')) ||
+      (github.event.action == 'closed' && !github.event.pull_request.merged && contains(github.event.pull_request.labels.*.name, 'dev-preview'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -144,6 +153,9 @@ jobs:
     if: needs.select.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: dev-preview-build
+      cancel-in-progress: true
     permissions:
       contents: read
     steps:
@@ -194,6 +206,9 @@ jobs:
     if: needs.select.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: dev-preview-publish
+      cancel-in-progress: true
     permissions:
       contents: write
     steps:
@@ -234,7 +249,7 @@ jobs:
   report:
     name: Report a failed preview
     needs: [select, build, publish]
-    if: failure() && needs.select.result == 'success' && needs.select.outputs.pr_number != ''
+    if: failure() && needs.select.result == 'success' && needs.build.result != 'cancelled' && needs.publish.result != 'cancelled' && needs.select.outputs.pr_number != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
