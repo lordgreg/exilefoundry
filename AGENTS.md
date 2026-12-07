@@ -23,21 +23,23 @@ Onboarding for agents working in this repository. See
 - Keep large storage on disk: worktrees, clones, dependencies and caches go
   under `${XDG_CACHE_HOME:-$HOME/.cache}/opencode` (or the configured root),
   never `/tmp`, `/dev/shm` or another RAM-backed filesystem.
-- Fix critical defects in the current PR. File noncritical improvements as
-  focused follow-up issues instead of growing the PR.
+- Fix critical defects in the current PR. Report noncritical improvements to
+  the owner instead of growing the PR; do not create issues for them.
 - Use the assigned models; add no model, provider or fallback policy unless the
   owner asks.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`,
   `test:`). Never bundle unrelated changes, force-push or rewrite shared
   history.
-- Track work in the GitHub issue and its Project status. Use non-closing
-  references (`Refs #123`) until closure is authorized; never merge, publish or
-  release without explicit owner authorization.
+- A fix that needs before/after evidence ships as a new PR. Create that PR
+  directly and attach the evidence; do not create, comment on or update issues
+  as a side effect. Do issue work only when the owner explicitly asks for it.
+  Never merge, publish or release without explicit owner authorization.
 
 ## Visual changes need before/after evidence
 
 Any change to a page, component, layout, tree visual, theme or interaction
-requires images in the PR description:
+ships as a new PR and requires images in the PR description. Open the PR
+directly; do not create a tracking issue for it unless the owner asks:
 
 1. Capture the current implementation **before** editing.
 2. Capture the finished implementation at the **final tested revision**.
