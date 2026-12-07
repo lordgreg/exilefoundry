@@ -1,4 +1,5 @@
 import grimPillars from '../builds-poe2/grim-pillars-spell-totem-oracle.json';
+import twisterGemling from '../builds-poe2/twister-gemling-legionnaire.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -91,6 +92,7 @@ export interface Poe2Guide {
 
 export const POE2_GUIDES: readonly Poe2Guide[] = [
   grimPillars as unknown as Poe2Guide,
+  twisterGemling as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
