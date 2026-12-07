@@ -18,16 +18,21 @@ expansion. Never substitute PoE 1 facts or commands.
 
 ## Sources and evidence
 
-Use creator-submitted build archives for comparison: `poebuilds.cc` and
-`pobarchives.com`. Treat their builds as dated editorial references, not as
-ladder truth. Record the URL, author, league, date read and the exact variant
-used. Keep the repository pin: game 0.5.0 and PoB2 v0.23.1. If a source is
-0.5.5, say so and do not present its numbers as 0.5.0 proof.
+Use the [shared evidence sources](../references/sources.md): `poebuilds.cc`,
+`pobarchives.com`, the official ladder at `https://pathofexile2.com/ladders`,
+`poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat
+their builds as dated editorial references, not as ladder truth. Record the URL,
+author, league, date read and the exact variant used. Keep the repository pin:
+game 0.5.0 and PoB2 v0.23.1. If a source is 0.5.5, say so and do not present its
+numbers as 0.5.0 proof.
 
-Do not scrape poe.ninja, `pathofexile2.com/ladders`, GGG APIs or any character
-ladder. Do not use undocumented internal endpoints. Do not add popularity or
-"top 10" claims. A manual, non-automated look at public ladder rank and level is
-allowed only as context, never as build data.
+Do not scrape poe.ninja, the ladders, GGG APIs or any character ladder. Do not
+use undocumented internal endpoints or authenticated data. Do not add popularity
+or "top 10" claims. A manual, non-automated look at public ladder rank, level and
+character is allowed as directional context, never as proof of power.
+Top-ladder characters are usually level-100 min-maxed snapshots with re-created
+trees and expensive gear: use them for direction, never as the leveling plan,
+starter budget or a character to copy.
 
 Re-author gear, gems and tree from at least two independent references when they
 agree. Keep mandatory interactions, but change rare item names, rolls and pathing

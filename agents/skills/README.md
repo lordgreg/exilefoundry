@@ -4,6 +4,9 @@ The four `SKILL.md` files and the references they link to are the source of trut
 for build generation and review. Schemas and validators define what the
 repository accepts; [AGENTS.md](../../AGENTS.md) governs integration and release.
 The skills use the existing repository checks and maintain no separate scripts.
+Shared evidence policy: [references/sources.md](references/sources.md) lists the
+allowed manual sources, ladder interpretation and provenance fields for all four
+skills.
 
 | Game | Generator and primary output | Independent reviewer |
 |---|---|---|
