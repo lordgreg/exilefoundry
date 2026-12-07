@@ -232,16 +232,18 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance.
-        band: until-28
+        band: until-38
         budget: early
         labs: 0
         gemLevelCap: 20
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - Swap to Flicker Strike; keep Enduring Cry on a movement or
-            left-click bind.
-          - Keep Blood Rage up; frenzy charge downtime stops the build.
+          - At 38 the body link is Flicker Strike, Melee Splash, Melee Physical Damage,
+            Multistrike.
+          - Gems new at 38 are Cast when Damage Taken, Immortal Call.
+          - Flicker Strike keeps this link until 68, and the 42 points stay on the
+            notables already chosen.
         lookFor:
           - slot: Weapon
             mods:
@@ -327,7 +329,6 @@ steps:
             mods:
               - Physical damage %
               - Added physical damage
-              - Critical strike chance
             note: Do not replace a good rare with a worse unique.
           - slot: Jewels
             mods:
@@ -530,7 +531,6 @@ steps:
             mods:
               - Life
               - Chaos resistance
-              - Critical strike multiplier
             note: Fix chaos resistance on the amulet.
           - slot: Jewels
             mods:

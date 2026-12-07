@@ -233,6 +233,15 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
         }
       }
 
+      // A checkpoint band is a promise about the step's level: the Lv-38
+      // checkpoint cannot still be labelled `until-28`.
+      const bandLevel = /^until-(\d+)$/.exec(step.band ?? '');
+      if (bandLevel && Number(bandLevel[1]) < step.level) {
+        errors.push(
+          `${where}: band "${step.band}" ends at ${bandLevel[1]}, before the step's level ${step.level}`,
+        );
+      }
+
       if (step.measure !== true && !step.reason?.trim()) {
         errors.push(
           `${where}: a step without a snapshot needs a reason (set measure: true to record one)`,

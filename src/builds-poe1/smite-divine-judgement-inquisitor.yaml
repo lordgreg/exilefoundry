@@ -18,7 +18,7 @@ pros:
   - { weight: 3, text: "Hits target and nearby" }
   - { weight: 3, text: "Ignores elemental res" }
   - { weight: 2, text: "No required unique" }
-  - { weight: 2, text: "Shield and consecration" }
+  - { weight: 2, text: "Two-hander and consecration" }
   - { weight: 1, text: "Shared lightning gear" }
 
 cons:
@@ -93,7 +93,7 @@ steps:
             mods:
               - Added lightning damage
               - Attack speed
-            note: Any fast one-hand sword.
+            note: Any fast two-hand mace.
           - slot: Body Armour
             mods:
               - Life
@@ -156,11 +156,6 @@ steps:
               - Attack speed
               - Added physical damage
             note: The weapon is the damage slot.
-          - slot: Shield
-            mods:
-              - Life
-              - Elemental resistances
-            note: A kite shield is the defensive slot.
           - slot: Body Armour
             mods:
               - 4-link
@@ -219,16 +214,17 @@ steps:
           - slot: utility
             name: Quicksilver Flask
             note: Movement, not damage.
-        band: until-28
+        band: until-38
         budget: early
         labs: 0
         gemLevelCap: 20
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - Add Elemental Damage with Attacks and Ancestral Call.
-          - Take the first two labs when they unlock; Righteous Providence is
-            the crit.
+          - The body link is unchanged at 38.
+          - Gems new at 38 are Determination, Cast when Damage Taken, Immortal Call.
+          - Static Strike keeps this link until 68, and the 42 points stay on the notables
+            already chosen.
         lookFor:
           - slot: Weapon
             mods:
@@ -236,11 +232,6 @@ steps:
               - Attack speed
               - Added physical damage
             note: The weapon is the damage slot.
-          - slot: Shield
-            mods:
-              - Life
-              - Elemental resistances
-            note: A kite shield is the defensive slot.
           - slot: Body Armour
             mods:
               - 4-link
@@ -583,7 +574,7 @@ guide:
     facts: []
   maps:
     text: >-
-      Smite into the pack, keep the shield up, and let the second bolt finish the stragglers.
+      Smite into the pack from the edge of the group and let the second bolt finish the stragglers; the two-hander has no shield, so positioning is the defence.
     facts: []
   bossing:
     text: >-
