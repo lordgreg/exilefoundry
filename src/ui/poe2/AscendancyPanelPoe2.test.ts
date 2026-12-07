@@ -136,6 +136,8 @@ describe('AscendancyPanelPoe2', () => {
     expect(markup).toContain('data-node-id="101" data-node-type="notable" data-selected="true"');
     expect(markup).toContain('data-node-id="102" data-node-type="small" data-selected="false"');
     expect(markup).toContain('data-node-frame="small"');
+    // Every node keeps an invisible, larger hit target for the tooltip.
+    expect(markup.match(/data-node-hit="true"/g)).toHaveLength(3);
     expect(markup).toContain('aria-label="Time Manipulation, allocated at this step — A measured effect"');
     expect(markup).toContain('2 ascendancy nodes at this step');
     expect(markup).not.toContain('<text');
