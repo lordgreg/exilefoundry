@@ -184,7 +184,7 @@ export default function GemsPoe1({
                           <Poe1ItemArt
                             kind="gem"
                             name={gem.name}
-                            frames="pair"
+                            frames="composite"
                             className="relative mr-1 inline-block h-4 w-6 shrink-0 align-middle"
                           />
                           {gem.name}

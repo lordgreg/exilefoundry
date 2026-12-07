@@ -233,14 +233,14 @@ export function InventorySlotCell({
         (item ? ' focus-visible:ring-2 focus-visible:ring-gold-400/70' : '')
       }
     >
-      <SlotGlyph slot={entry.glyph ?? entry.slot} tall={tall} />
+      {!item && <SlotGlyph slot={entry.glyph ?? entry.slot} tall={tall} />}
       {item && (
         <>
           <SlotArt
             game={game}
             item={item}
             uniqueName={uniqueName}
-            className="absolute inset-0 flex items-center justify-center p-1"
+            className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
           />
           <ArtScrim />
         </>
@@ -388,14 +388,14 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
       aria-label={flask ? `${flask.name}, ${flask.slot} flask` : undefined}
       className="relative flex min-h-[6.4rem] flex-col justify-between rounded-[3px] border border-[#3a3529] bg-[#090c12]/80 p-1.5 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
     >
-      <SlotGlyph slot="Flask" />
+      {!flask && <SlotGlyph slot="Flask" />}
       {flask && (
         <>
           <Poe1ItemArt
             kind="flask"
             name={flask.name}
-            frames="pair"
-            className="absolute inset-0 flex items-center justify-center p-1"
+            frames="composite"
+            className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
           />
           <ArtScrim />
         </>
@@ -516,12 +516,13 @@ export default function InventoryPanel({
                     aria-label={`${jewel.base}, ${jewel.slot}`}
                     className="group relative flex min-h-[4rem] flex-col justify-between rounded-[3px] border border-[#3f4f8f] bg-[#090c12]/80 p-2 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
                   >
-                    <SlotGlyph slot="Jewel" />
+                    {/* The art layer is the jewel's glyph; the empty glyph
+                        would ghost through the low-opacity backdrop. */}
                     <SlotArt
                       game={game}
                       item={jewel}
                       uniqueName={jewelUnique}
-                      className="absolute inset-0 flex items-center justify-center p-1"
+                      className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
                     />
                     <ArtScrim />
                     {game === 'poe2' && (
