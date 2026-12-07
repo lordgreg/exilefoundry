@@ -9,9 +9,12 @@ description: Independently review Path of Exile 1 guides for correctness, practi
 
 Read the authored YAML in `src/builds-poe1/`, its compiled JSON and bound PoB
 evidence if available, the [generator's guide contract](../poe-build-generator/SKILL.md),
-and the cited patch and acquisition sources. Record the revision and build id.
-For a catalogue review, use `src/generated/builds/index.json` as the snapshot
-and reconcile the reviewed IDs with its verified entries.
+and the cited patch and acquisition sources. Use the
+[shared evidence sources](../references/sources.md) and require dated external
+references or an explicit manual ladder check. Record the revision, build id,
+league, mode, URL, date and character or author behind each claim. For a
+catalogue review, use `src/generated/builds/index.json` as the snapshot and
+reconcile the reviewed IDs with its verified entries.
 
 ## Output
 
@@ -28,8 +31,11 @@ respecs, point budgets, skills/supports, gear, attributes, resources, real
 acquisition and usable fallbacks. Check that each playable label starts with
 the selected snapshot's exact character level and names its milestone.
 Check that guide claims match the committed
-tree, gear, gems and prose facts. State what was not reproduced. Review
-ratings separately by dimension:
+tree, gear, gems and prose facts. Check that ladder and guide evidence is dated
+and matches the reviewed patch. Flag popularity or "top 10" claims, a starter
+step that assumes a level-100 re-created tree or luxury gear, and any verbatim
+copy of one character or guide. State what was not reproduced. Review ratings
+separately by dimension:
 tankiness, single target, map clear, cost (10 = cheapest), and campaign
 leveling. Don’t infer clear from single target or survivability from ratings alone. A new 9/10
 needs dimension-specific evidence, a named lower-scoring comparator, limits

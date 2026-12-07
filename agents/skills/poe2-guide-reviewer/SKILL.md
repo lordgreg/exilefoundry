@@ -26,15 +26,17 @@ changes, respecs, ordinary/ascendancy/weapon-set points, compatible skills
 and supports, gear acquisition and fallbacks, attributes and Spirit/reservation.
 Check that each playable label starts with the selected snapshot's exact
 `steps[].level` and names its milestone.
-Check the major-notable order and the legal level-100 target. Check source
+Check the major-notable order and the legal level-100 target. Use the
+[shared evidence sources](../references/sources.md). Check source
 provenance: the guide must name dated creator archives (`poebuilds.cc`,
 `pobarchives.com`) or explain a manual, non-automated ladder check. Flag
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
-and popularity or "top 10" claims. Check that 0.5.5 source data is not presented
-as 0.5.0 proof. Flag gear, gem and tree sets that are a verbatim copy of one
-external guide, especially reused rare item names. Record unavailable
-verification checks. Schema validation and feasibility fixtures do not verify
-the guide.
+authenticated data, and popularity or "top 10" claims. Check that 0.5.5 source
+data is not presented as 0.5.0 proof. Flag gear, gem and tree sets that are a
+verbatim copy of one external guide, especially reused rare item names, and a
+starter step that assumes a level-100 re-created tree or luxury gear. Record
+unavailable verification checks. Schema validation and feasibility fixtures do
+not verify the guide.
 
 ## Handoff
 

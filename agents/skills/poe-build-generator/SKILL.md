@@ -10,9 +10,15 @@ description: Author Path of Exile 1 build guides from reviewed authored data and
 Read `AGENTS.md`, the guide schema selected by `scripts/yaml-validator.mjs`,
 an existing guide in `src/builds-poe1/`, and the pinned PoE 1 data. Use the
 repository's PoE 1 quest rewards and gear presets for acquisition and budget
-assumptions. Record the patch, playstyle,
-budget and trade/SSF assumptions. Use public guides as manual research leads,
-not proof; no ladder or GGG API calls, cookies, or scraping. Never use PoE 2 data.
+assumptions. Record the patch, playstyle, budget and trade/SSF assumptions. Use
+the [shared evidence sources](../references/sources.md) for manual research: the
+official ladder, poe.ninja, the wiki, poedb, Maxroll, PoE Vault, poebuilds.cc,
+PoB Archives and the official class forums. Public guides and ladder characters
+are dated leads, not proof. Do not scrape ladders, call GGG or poe.ninja APIs,
+use authenticated sessions or bulk-extract data. Never use PoE 2 data.
+Top-ladder characters are usually level-100 min-maxed snapshots with re-created
+trees and expensive gear: use them for direction, never as the leveling plan,
+starter budget or a character to copy.
 
 ## Output
 
@@ -39,8 +45,11 @@ Run `npm run yaml:validate` and `npm run builds:build`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
 resource sustain, item parsing and guide facts. Label unknown acquisition with
 a realistic fallback. Compare a small number of promising tree, support or gear
-alternatives at matched level and budget. Editorial ratings are separate; use
-the reviewer rubric.
+alternatives at matched level and budget. Record source metadata (URL, league,
+mode, date, rank/level and character when relevant) and keep ladder-derived
+choices directional. Label late-respec trees, mandatory expensive items and any
+acquisition you could not verify. Editorial ratings are separate; use the
+reviewer rubric.
 
 ## Handoff
 
