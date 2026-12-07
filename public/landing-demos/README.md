@@ -1,9 +1,9 @@
 # Landing page demos
 
-Three static prototypes for the `/` game-chooser entry page. They share the
-site's copy, palette and artwork, but each takes a different amount of space
-and confidence. They live under `public/`, so Vite copies them verbatim and
-they deploy with the rest of the site.
+Static prototypes for the `/` game-chooser entry page. They share the site's
+copy, palette and artwork, but each takes a different amount of space and
+confidence. They live under `public/`, so Vite copies them verbatim and they
+deploy with the rest of the site.
 
 | File | Direction | What it is |
 |---|---|---|
@@ -11,6 +11,17 @@ they deploy with the rest of the site.
 | `1-forge-gate.html` | Cinematic | Centred crest, embers, two wide art gates with a gold hover sweep, and a proof strip. |
 | `2-twin-gates.html` | Bold | Full-height split screen with the crest on the seam; hovering a side widens it and a bottom rail keeps the site reachable. |
 | `3-atlas.html` | Editorial | Serif headline, build collage, game banners, featured builds and a three-step process section. |
+
+## Forge Gate entry-page variant
+
+`1c-forge-gate-minimal.html` is the chosen Forge Gate header variant. It keeps
+the hero and gates from demo A but reduces the header to the brand, `Docs` and
+`Changelog`. Each gate links straight to that game's build catalogue; there is
+no `Play` menu and no filter builder entry on this page.
+
+It uses `../builds.html`, `../docs/` and `../changelog.html` because it is
+served from `/landing-demos/`. When it becomes the root entry page, drop the
+`../` prefix.
 
 ## Where to see them
 
