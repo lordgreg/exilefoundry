@@ -154,6 +154,29 @@ function planFor(step: Poe2GuideStep | undefined): StepPlan | undefined {
   };
 }
 
+function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
+      <img
+        src={`./builds/${guide.id}.webp`}
+        alt={`${guide.name} key art`}
+        width={1400}
+        height={788}
+        className="h-48 w-full object-cover object-center sm:h-64"
+        loading="eager"
+        fetchPriority="high"
+        onError={() => setFailed(true)}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/20 to-transparent" />
+      <figcaption className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+        {guide.mainSkill} · generated key art
+      </figcaption>
+    </figure>
+  );
+}
+
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
   const roots = toStepRoots(guide);
   const step = resolveStepId(roots, stepId);
@@ -225,21 +248,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       onSelect={selectStep}
       header={
         <header>
-          <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
-            <img
-              src={`./builds/${guide.id}.webp`}
-              alt={`${guide.name} key art`}
-              width={1400}
-              height={788}
-              className="h-48 w-full object-cover object-center sm:h-64"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/20 to-transparent" />
-            <figcaption className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-              {guide.mainSkill} · generated key art
-            </figcaption>
-          </figure>
+          <GuideKeyArt guide={guide} />
           <PageHeading
             eyebrow={`${guide.className} / ${guide.ascendancy}`}
             title={guide.name}
