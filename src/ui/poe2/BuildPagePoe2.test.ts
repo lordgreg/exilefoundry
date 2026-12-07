@@ -47,6 +47,17 @@ describe('PoE 2 guide route', () => {
     );
   });
 
+  it('renders the pinned gem socket board with the table toggle', () => {
+    window.localStorage.setItem('exilefoundry.ui.poe2-gems-view', 'board');
+    const guide = renderGuide('#build=grim-pillars-spell-totem-oracle&step=campaign-start');
+    expect(guide).toContain('Gems at this step');
+    expect(guide).toContain('Table view');
+    expect(guide).toContain('Contagion');
+    expect(guide).toContain('Unleash');
+    expect(guide).toContain('1/5 sockets');
+    expect(guide).toContain('data-gem-colour="blue"');
+  });
+
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
     const guide = renderGuide();
     expect(guide).toContain('Spell Totem respec');
