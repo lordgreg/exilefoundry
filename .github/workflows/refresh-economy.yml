@@ -153,12 +153,31 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No PoE 2 economy changes; last-known-good snapshot left untouched."
           fi
+      # The pinned validation filters embed economy-derived tiers, so a tier
+      # change rewrites them. Both diffs travel with this proposal.
+      - if: steps.detect.outputs.changed == 'true'
+        name: Regenerate the pinned validation filters
+        run: POE2_WRITE_VALIDATION_FILTERS=1 npm test
       - if: steps.detect.outputs.changed == 'true'
         run: npm test
       - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
-          unexpected="$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' | grep -Fxv 'src/generated/poe2/economy.json' || true)"
+          allowed=(src/generated/poe2/economy.json src/core/filter/poe2/fixtures/validation-filters)
+          unexpected=""
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            ok=0
+            for entry in "${allowed[@]}"; do
+              if [ "$path" = "$entry" ] || [[ "$path" == "$entry/"* ]]; then
+                ok=1
+                break
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              unexpected+="$path"$'\n'
+            fi
+          done < <(git status --porcelain --untracked-files=all | sed -E 's/^.. //')
           if [ -n "$unexpected" ]; then
             echo "::error::Validation changed files outside the PoE 2 economy snapshot:"
             printf '%s\n' "$unexpected"
@@ -167,7 +186,9 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         name: Package the validated PoE 2 snapshot
         run: |
-          tar -czf "$RUNNER_TEMP/economy-poe2.tar.gz" src/generated/poe2/economy.json
+          tar -czf "$RUNNER_TEMP/economy-poe2.tar.gz" \
+            src/generated/poe2/economy.json \
+            src/core/filter/poe2/fixtures/validation-filters
       - if: steps.detect.outputs.changed == 'true'
         uses: actions/upload-artifact@v7
         with:
@@ -211,7 +232,7 @@ jobs:
           fi
       - name: Verify only expected paths changed
         run: |
-          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json)
+          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json src/core/filter/poe2/fixtures/validation-filters)
           status=0
           while IFS= read -r path; do
             [ -z "$path" ] && continue
@@ -234,7 +255,7 @@ jobs:
           Automated poe.ninja economy refresh for both games.
 
           - **PoE 1**: poe.ninja economy tiers; golden filters, the behaviour summary and the compiled presets are regenerated to match.
-          - **PoE 2**: poe.ninja PoE 2 currency snapshot, refreshed only when `vars.POE2_LEAGUE` or the dispatch `league` input configures a league.
+          - **PoE 2**: poe.ninja PoE 2 currency snapshot and the pinned validation filters it drives, refreshed only when `vars.POE2_LEAGUE` or the dispatch `league` input configures a league.
           - Each game refreshes independently. A failed refresh leaves the last-known-good snapshot untouched and is never proposed.
           - The refresh scripts only write when the data changes, so a timestamp-only run produces no diff and no PR.
           - One rolling branch (`automation/refresh-economy`) and one rolling PR are updated by later runs; no new PR is opened per day.
@@ -247,5 +268,5 @@ jobs:
             --category economy \
             --branch automation/refresh-economy \
             --title "chore(economy): refresh tiers" \
-            --paths "src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json" \
+            --paths "src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json,src/core/filter/poe2/fixtures/validation-filters" \
             --body-file "$RUNNER_TEMP/refresh-economy-body.md"
