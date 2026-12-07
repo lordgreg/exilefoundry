@@ -37,7 +37,7 @@ npm run extract:repoe:poe2   # refresh PoE 2 base types
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 npm run icons:poe1:refresh   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
-npm run icons:poe1:import    # download/verify the manifest-listed blocks into .cache/poe1-icons
+npm run icons:poe1:import    # download/verify the manifest-listed files into .cache/poe1-icons
 npm run icons:poe1:check     # offline coverage check of the committed icon manifest
 ```
 
