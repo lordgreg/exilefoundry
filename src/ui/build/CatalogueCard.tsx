@@ -11,19 +11,27 @@ export interface CatalogueCardModel {
   chips?: BuildChip[];
   badge?: ReactNode;
   image?: string;
+  /**
+   * 480px backdrop variant. Cards paint the art at 22% opacity, so the
+   * full-size guide hero (138-250 KB) is pure waste here; see
+   * `scripts/assets/build-thumbnails.mjs`.
+   */
+  thumbnail?: string;
   draft?: boolean;
   testId?: string;
   chipsLabel?: string;
 }
 
-function Backdrop({ image }: { image?: string }) {
+function Backdrop({ image, thumbnail }: { image?: string; thumbnail?: string }) {
   if (!image) return null;
   return (
     <>
       <img
-        src={image}
+        src={thumbnail ?? image}
         alt=""
         aria-hidden="true"
+        width={480}
+        height={270}
         loading="lazy"
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-[0.22] transition-opacity duration-300 group-hover:opacity-[0.28]"
@@ -41,15 +49,15 @@ export function CatalogueCard({ model }: { model: CatalogueCardModel }) {
       }`}
       data-testid={model.testId}
     >
-      <Backdrop image={model.image} />
+      <Backdrop image={model.image} thumbnail={model.thumbnail} />
       <div className="relative flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">{model.classLine}</p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">{model.classLine}</p>
             <h2 className="mt-1 text-lg font-semibold leading-tight text-white">
               <a href={model.href} className="underline-offset-4 hover:underline">{model.name}</a>
             </h2>
-            <p className="mt-0.5 text-[11px] text-zinc-500">{model.subtitle}</p>
+            <p className="mt-0.5 text-[11px] text-zinc-400">{model.subtitle}</p>
           </div>
           {model.badge && <div className="flex shrink-0 items-center gap-2">{model.badge}</div>}
         </div>
@@ -70,17 +78,17 @@ export function CatalogueRow({ model }: { model: CatalogueCardModel }) {
       }`}
       data-testid={model.testId}
     >
-      <Backdrop image={model.image} />
+      <Backdrop image={model.image} thumbnail={model.thumbnail} />
       <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         {model.badge && <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">{model.badge}</div>}
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">{model.classLine}</p>
+          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">{model.classLine}</p>
           <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
             <a href={model.href} className="underline-offset-4 hover:underline">{model.name}</a>
           </h2>
-          {model.subtitle && <p className="mt-0.5 text-[11px] text-zinc-500">{model.subtitle}</p>}
+          {model.subtitle && <p className="mt-0.5 text-[11px] text-zinc-400">{model.subtitle}</p>}
           {model.summary && (
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">{model.summary}</p>
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{model.summary}</p>
           )}
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             {model.chips && <BuildChips chips={model.chips} bare ariaLabel={model.chipsLabel} />}

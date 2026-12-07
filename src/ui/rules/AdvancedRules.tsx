@@ -143,7 +143,7 @@ function ListField({
   }, [value, focused]);
 
   return (
-    <label className="text-[10px] text-zinc-500">
+    <label className="text-[10px] text-zinc-400">
       {label}
       <input
         value={draft}
@@ -278,11 +278,11 @@ function StyleEditor({
 
   return (
     <details className="mt-1">
-      <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-600">
+      <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-400">
         Style
       </summary>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Text
           <input
             type="color"
@@ -293,7 +293,7 @@ function StyleEditor({
             className="mt-0.5 block h-7 w-full rounded border border-ink-600 bg-ink-800"
           />
         </label>
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Border
           <input
             type="color"
@@ -304,7 +304,7 @@ function StyleEditor({
             className="mt-0.5 block h-7 w-full rounded border border-ink-600 bg-ink-800"
           />
         </label>
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Background
           <input
             type="color"
@@ -315,7 +315,7 @@ function StyleEditor({
             className="mt-0.5 block h-7 w-full rounded border border-ink-600 bg-ink-800"
           />
         </label>
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Font
           <input
             type="number"
@@ -326,7 +326,7 @@ function StyleEditor({
             className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
           />
         </label>
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Sound
           <select
             value={String(rule.style?.alertSound ?? 'None')}
@@ -371,7 +371,7 @@ function ConditionsEditor({
 }) {
   return (
     <details className="mt-1">
-      <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-600">
+      <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-400">
         Conditions
       </summary>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -394,7 +394,7 @@ function ConditionsEditor({
             })
           }
         />
-        <label className="text-[10px] text-zinc-500">
+        <label className="text-[10px] text-zinc-400">
           Rarity
           <select
             value={rule.rarity ?? 'Any'}
@@ -416,7 +416,7 @@ function ConditionsEditor({
           </select>
         </label>
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             ilvl min
             <input
               type="number"
@@ -432,7 +432,7 @@ function ConditionsEditor({
               className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
             />
           </label>
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             ilvl max
             <input
               type="number"
@@ -450,7 +450,7 @@ function ConditionsEditor({
           </label>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             Sockets
             <input
               type="number"
@@ -463,7 +463,7 @@ function ConditionsEditor({
               className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
             />
           </label>
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             Links
             <input
               type="number"
@@ -476,7 +476,7 @@ function ConditionsEditor({
               className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
             />
           </label>
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             Map tier
             <input
               type="number"
@@ -489,7 +489,7 @@ function ConditionsEditor({
           </label>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             Quality min
             <input
               type="number"
@@ -500,7 +500,7 @@ function ConditionsEditor({
               className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
             />
           </label>
-          <label className="text-[10px] text-zinc-500">
+          <label className="text-[10px] text-zinc-400">
             Stack min
             <input
               type="number"
@@ -512,7 +512,7 @@ function ConditionsEditor({
             />
           </label>
         </div>
-        <label className="flex items-center gap-2 text-[10px] text-zinc-500">
+        <label className="flex items-center gap-2 text-[10px] text-zinc-400">
           <input
             type="checkbox"
             checked={!!rule.continue}
@@ -876,7 +876,7 @@ export default function AdvancedRules({
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
               My rules ({customRules.length})
             </h3>
           </div>
@@ -917,7 +917,7 @@ export default function AdvancedRules({
                 </select>
               </RuleEditorField>
             </div>
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
+            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
               Item classes
               <select
                 value=""
@@ -961,7 +961,7 @@ export default function AdvancedRules({
             )}
             {chips.length > 0 && (
             <div className="mt-2">
-              <p className="text-[10px] uppercase tracking-wide text-zinc-500">
+              <p className="text-[10px] uppercase tracking-wide text-zinc-400">
                 Quick chips
               </p>
               <div className="mt-1 flex flex-wrap gap-1">
@@ -994,13 +994,13 @@ export default function AdvancedRules({
                 })}
               </div>
               {draft.chips.length > 0 && (
-                <p className="mt-1 text-[10px] text-zinc-600">
+                <p className="mt-1 text-[10px] text-zinc-400">
                   {unionChipBases(draft.chips).length} base types selected.
                 </p>
               )}
             </div>
             )}
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
+            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
               Base types (comma separated)
               <input
                 value={draft.bases}
@@ -1012,7 +1012,7 @@ export default function AdvancedRules({
               />
             </label>
             <div className="mt-2 grid grid-cols-3 gap-2">
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 ilvl min
                 <input
                   type="number"
@@ -1023,7 +1023,7 @@ export default function AdvancedRules({
                   className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
                 />
               </label>
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 ilvl max
                 <input
                   type="number"
@@ -1034,7 +1034,7 @@ export default function AdvancedRules({
                   className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
                 />
               </label>
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 Map tier min
                 <input
                   type="number"
@@ -1047,7 +1047,7 @@ export default function AdvancedRules({
               </label>
             </div>
             <div className="mt-2 grid grid-cols-4 gap-2">
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 Sockets
                 <input
                   type="number"
@@ -1058,7 +1058,7 @@ export default function AdvancedRules({
                   className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
                 />
               </label>
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 Links
                 <input
                   type="number"
@@ -1069,7 +1069,7 @@ export default function AdvancedRules({
                   className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
                 />
               </label>
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 Quality
                 <input
                   type="number"
@@ -1080,7 +1080,7 @@ export default function AdvancedRules({
                   className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
                 />
               </label>
-              <label className="text-[10px] text-zinc-500">
+              <label className="text-[10px] text-zinc-400">
                 Stack
                 <input
                   type="number"
@@ -1092,7 +1092,7 @@ export default function AdvancedRules({
                 />
               </label>
             </div>
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-500">
+            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
               Comment
               <input
                 value={draft.comment}
@@ -1102,7 +1102,7 @@ export default function AdvancedRules({
                 className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
               />
             </label>
-            <label className="mt-2 flex items-center gap-2 text-[10px] text-zinc-500">
+            <label className="mt-2 flex items-center gap-2 text-[10px] text-zinc-400">
               <input
                 type="checkbox"
                 checked={draft.continue}
@@ -1126,11 +1126,11 @@ export default function AdvancedRules({
 
           {templates.length > 0 && (
           <div className="mt-3">
-            <p className="text-[10px] uppercase tracking-wide text-zinc-600">
+            <p className="text-[10px] uppercase tracking-wide text-zinc-400">
               Templates
             </p>
             {coveredTemplates.size > 0 && (
-              <p className="mt-1 text-[10px] text-zinc-600">
+              <p className="mt-1 text-[10px] text-zinc-400">
                 “In preset” means the current preset already does this; adding
                 it only overrides the preset’s styling.
               </p>
@@ -1199,7 +1199,7 @@ export default function AdvancedRules({
                 )}
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="w-7 text-[10px] text-zinc-600">
+                  <span className="w-7 text-[10px] text-zinc-400">
                     #{index + 1}
                   </span>
                   <RuleActionSelect
@@ -1208,7 +1208,7 @@ export default function AdvancedRules({
                     onChange={(action) => updateRule(index, { action })}
                     className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[11px] text-zinc-200"
                   />
-                  <label className="flex items-center gap-1 text-[10px] text-zinc-500">
+                  <label className="flex items-center gap-1 text-[10px] text-zinc-400">
                     <input
                       type="checkbox"
                       className="size-3 accent-gold-400"
@@ -1237,7 +1237,7 @@ export default function AdvancedRules({
                     onDelete={remove}
                   />
                 </div>
-                <p className="mt-1 pl-7 text-[11px] text-zinc-600">
+                <p className="mt-1 pl-7 text-[11px] text-zinc-400">
                   {ruleSummary(rule)}
                 </p>
                 {overrides[index]!.length > 0 && (
@@ -1270,13 +1270,13 @@ export default function AdvancedRules({
             ))}
           </ol>
           {customRules.length === 0 && (
-            <p className="mt-2 text-xs text-zinc-600">
+            <p className="mt-2 text-xs text-zinc-400">
               No custom rules yet. Add one above or copy a preset rule.
             </p>
           )}
 
           <div className="mt-4 rounded-lg border border-ink-700 bg-ink-900/30 p-3">
-            <p className="text-[10px] uppercase tracking-wide text-zinc-600">
+            <p className="text-[10px] uppercase tracking-wide text-zinc-400">
               Test an item
             </p>
             <textarea
@@ -1285,7 +1285,7 @@ export default function AdvancedRules({
               placeholder="Paste an item block"
               className="mt-1 h-20 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-[10px] text-zinc-300"
             />
-            <label className="mt-1 flex items-center gap-2 text-[10px] text-zinc-500">
+            <label className="mt-1 flex items-center gap-2 text-[10px] text-zinc-400">
               Area level
               <input
                 type="number"
@@ -1297,7 +1297,7 @@ export default function AdvancedRules({
                 }
                 className="w-16 rounded border border-ink-600 bg-ink-950 px-1 py-0.5 font-mono text-[10px] text-zinc-300"
               />
-              <span className="text-zinc-600">
+              <span className="text-zinc-400">
                 leveling stages tighten on this
               </span>
             </label>
@@ -1316,7 +1316,7 @@ export default function AdvancedRules({
 
         <div className="min-w-0">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
               Locked preset ({lockedCount}{' '}
               {lockedCount === 1 ? 'rule' : 'rules'})
             </h3>
@@ -1329,7 +1329,7 @@ export default function AdvancedRules({
             className="mt-2 w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200 disabled:opacity-40"
           />
           {scratch ? (
-            <p className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-500">
+            <p className="mt-2 rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-400">
               From Scratch has no preset. Everything starts{' '}
               {baseRules.some(
                 (rule) =>
@@ -1357,7 +1357,7 @@ export default function AdvancedRules({
                   }}
                   className="rounded border border-ink-700/70"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between gap-2 px-2 py-1.5 text-[11px] uppercase tracking-wide text-zinc-500">
+                  <summary className="flex cursor-pointer items-center justify-between gap-2 px-2 py-1.5 text-[11px] uppercase tracking-wide text-zinc-400">
                     <span>
                       {SECTION_LABELS[section]} ({visibleRules.length})
                     </span>
@@ -1378,7 +1378,7 @@ export default function AdvancedRules({
                         key={rule.id}
                         id={`preset-rule-${rule.id}`}
                         className={cx(
-                          'flex items-start gap-2 rounded px-1 text-[11px] text-zinc-500 transition-colors',
+                          'flex items-start gap-2 rounded px-1 text-[11px] text-zinc-400 transition-colors',
                           highlightKey === `preset:${rule.id}` &&
                             'bg-gold-400/10 ring-1 ring-gold-400/40',
                         )}
@@ -1388,7 +1388,7 @@ export default function AdvancedRules({
                             'shrink-0 font-mono',
                             rule.action === 'Show'
                               ? 'text-emerald-400'
-                              : 'text-zinc-600',
+                              : 'text-zinc-400',
                           )}
                         >
                           {rule.action === 'Show' ? 'S' : 'H'}
@@ -1402,7 +1402,7 @@ export default function AdvancedRules({
                         <button
                           type="button"
                           onClick={() => copyRule(rule)}
-                          className="shrink-0 text-[10px] text-zinc-500 underline underline-offset-2 hover:text-zinc-300"
+                          className="shrink-0 text-[10px] text-zinc-400 underline underline-offset-2 hover:text-zinc-300"
                         >
                           copy
                         </button>

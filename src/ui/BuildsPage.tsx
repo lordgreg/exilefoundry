@@ -44,6 +44,7 @@ interface CatalogueItem extends CatalogueEntry {
   summary: string;
   href: string;
   image?: string;
+  thumbnail?: string;
 }
 
 /** Shared catalogue copy; only the entries differ between games. */
@@ -60,6 +61,7 @@ function cardModel(item: CatalogueItem): CatalogueCardModel {
     summary: item.summary,
     chips: item.chips,
     image: item.image,
+    thumbnail: item.thumbnail,
     badge: item.medal ? (
       <MedalBadge medal={item.medal} small />
     ) : (
@@ -90,6 +92,7 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     medal: presentableMedal(build, build.medal),
     verifiedAt: build.verifiedAt,
     image: `./builds/${build.id}.webp`,
+    thumbnail: `./builds/thumbs/${build.id}.webp`,
   };
 }
 
@@ -106,6 +109,7 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
     image: `./builds/${guide.id}.webp`,
+    thumbnail: `./builds/thumbs/${guide.id}.webp`,
   };
 }
 
@@ -132,7 +136,7 @@ function FilterRow({
 }) {
   return (
     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline">
-      <span className="w-12 shrink-0 text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+      <span className="w-12 shrink-0 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
         {label}
       </span>
       <div className="flex flex-wrap gap-1.5">
@@ -144,7 +148,7 @@ function FilterRow({
               type="button"
               aria-pressed={active}
               onClick={() => onToggle(option)}
-              className={`rounded-full border px-2 py-0.5 text-[11px] transition-colors ${active ? TOGGLE_ON : TOGGLE_OFF}`}
+              className={`inline-flex min-h-6 items-center rounded-full border px-2.5 text-[11px] transition-colors ${active ? TOGGLE_ON : TOGGLE_OFF}`}
             >
               {option}
             </button>
@@ -199,7 +203,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+          <span className="mr-1 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             Order
           </span>
           {CATALOGUE_SORTS.map((sort) => (
@@ -236,7 +240,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-[10px] text-zinc-600">
+          <span className="text-[10px] text-zinc-400">
             {visible.length}/{entries.length} shown
           </span>
           <div className="flex overflow-hidden rounded border border-ink-600" role="group" aria-label="Layout">
@@ -251,7 +255,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
                 className={`inline-flex items-center p-1.5 transition-colors ${
                   controls.view === view
                     ? 'bg-gold-400/15 text-gold-200'
-                    : 'text-zinc-500 hover:bg-ink-800/70 hover:text-zinc-200'
+                    : 'text-zinc-400 hover:bg-ink-800/70 hover:text-zinc-200'
                 }`}
               >
                 <ViewIcon view={view} />
@@ -268,7 +272,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
               controls.sort === DEFAULT_CATALOGUE_STATE.sort &&
               controls.direction === DEFAULT_CATALOGUE_STATE.direction
             }
-            className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-400 transition-colors hover:border-ink-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-zinc-400"
+            className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-400 transition-colors hover:border-ink-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink-600"
           >
             Reset
           </button>
@@ -317,7 +321,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       description={CATALOGUE_DESCRIPTION}
       countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
-        <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
+        <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
           The optional medal summarizes the tankiness and cost ratings, not a performance
           gate.{' '}
           <a
@@ -332,6 +336,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
         </p>
       }
       controls={controlsNode}
+      allEntries={entries.map(cardModel)}
       entries={visible.map(cardModel)}
       empty={emptyNode}
       view={controls.view}

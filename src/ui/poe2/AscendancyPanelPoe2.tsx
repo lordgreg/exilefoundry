@@ -112,7 +112,7 @@ export default function AscendancyPanelPoe2({
 
   if (!geometry) {
     return (
-      <div className="grid min-h-56 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-500">
+      <div className="grid min-h-56 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-400">
         Loading the {ascendancyName} ascendancy…
       </div>
     );
@@ -120,7 +120,7 @@ export default function AscendancyPanelPoe2({
 
   if (!view) {
     return (
-      <p className="rounded-lg border border-ink-700 bg-ink-950/60 p-3 text-xs text-zinc-500">
+      <p className="rounded-lg border border-ink-700 bg-ink-950/60 p-3 text-xs text-zinc-400">
         No pinned {ascendancyName} topology in this tree export.
       </p>
     );
@@ -313,7 +313,7 @@ export default function AscendancyPanelPoe2({
           <p className="font-semibold text-gold-300">
             {tooltip.node.name || `Node ${tooltip.node.id}`}
           </p>
-          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             {nodeKind(tooltip.node, ascendancyName)}
             {view.selected.has(tooltip.node.id)
               ? ' · allocated'
@@ -326,11 +326,11 @@ export default function AscendancyPanelPoe2({
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+            <p className="mt-2 text-zinc-400">No stats recorded for this node.</p>
           )}
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-3 border-t border-ink-800 px-1 pt-2 text-[10px] text-zinc-500">
+      <div className="flex flex-wrap items-center gap-3 border-t border-ink-800 px-1 pt-2 text-[10px] text-zinc-400">
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full bg-[#e5be68]" /> allocated
         </span>

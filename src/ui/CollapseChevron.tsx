@@ -4,7 +4,7 @@ export default function CollapseChevron({ open }: { open: boolean }) {
     <svg
       viewBox="0 0 12 12"
       aria-hidden="true"
-      className={`size-3 shrink-0 text-zinc-500 transition-transform ${
+      className={`size-3 shrink-0 text-zinc-400 transition-transform ${
         open ? 'rotate-90' : ''
       }`}
     >

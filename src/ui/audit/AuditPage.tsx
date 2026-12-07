@@ -101,13 +101,13 @@ export function AuditPage({
             title="Behaviour audit"
             description={model.description}
           />
-          {model.meta && <p className="mt-2 text-xs text-zinc-500">{model.meta}</p>}
+          {model.meta && <p className="mt-2 text-xs text-zinc-400">{model.meta}</p>}
           {model.notice && <p className="mt-2 text-xs text-amber-300">{model.notice}</p>}
         </header>
 
         <section className="mt-8 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-500 sm:max-w-2xl">
+            <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 sm:max-w-2xl">
               Audit preset
               <span className="relative block w-full">
                 <select
@@ -130,17 +130,17 @@ export function AuditPage({
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="none"
-                  className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500"
+                  className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400"
                 >
                   <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </label>
             {model.presetMeta && (
-              <span className="pb-2 text-[10px] text-zinc-500">{model.presetMeta}</span>
+              <span className="pb-2 text-[10px] text-zinc-400">{model.presetMeta}</span>
             )}
           </div>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-zinc-500">
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-zinc-400">
             {model.legend.map((item) => (
               <span key={item.label} className="flex items-center gap-1">
                 <span className={`inline-block size-3 rounded-sm ${item.className}`} />
@@ -151,7 +151,7 @@ export function AuditPage({
           <div className="mt-5 border-t border-ink-700 pt-4">
             <ThemeSelector theme={model.theme} onChange={model.onThemeChange} id={model.themeInputId} />
             {model.reporting && (
-              <p role="status" className="mt-2 flex items-center gap-2 text-[11px] text-zinc-500">
+              <p role="status" className="mt-2 flex items-center gap-2 text-[11px] text-zinc-400">
                 <span
                   aria-hidden="true"
                   className="size-3 animate-spin rounded-full border-2 border-ink-600 border-t-gold-300"
@@ -176,7 +176,7 @@ export function AuditPage({
               <button
                 type="button"
                 onClick={model.onCloseDetail}
-                className="text-xs text-zinc-500 hover:text-zinc-300"
+                className="text-xs text-zinc-400 hover:text-zinc-300"
               >
                 close
               </button>
@@ -206,7 +206,7 @@ export function AuditPage({
               {model.articleHeader && (
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                   <span className="text-sm text-zinc-200">{model.articleHeader.title}</span>
-                  <span className="text-[10px] text-zinc-500">{model.articleHeader.meta}</span>
+                  <span className="text-[10px] text-zinc-400">{model.articleHeader.meta}</span>
                 </div>
               )}
               <div className="border-t border-ink-700">
@@ -242,14 +242,14 @@ export function AuditPage({
               </div>
             </article>
           ) : (
-            <p className="rounded-xl border border-ink-700 bg-ink-800/30 px-4 py-6 text-center text-sm text-zinc-500">
+            <p className="rounded-xl border border-ink-700 bg-ink-800/30 px-4 py-6 text-center text-sm text-zinc-400">
               {model.emptyLabel}
             </p>
           )}
         </main>
 
         {model.footnote && (
-          <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] text-zinc-600">
+          <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] text-zinc-400">
             {model.footnote}
           </p>
         )}
@@ -262,7 +262,7 @@ export function AuditPage({
 function AuditField({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] uppercase tracking-wider text-zinc-600">{label}</dt>
+      <dt className="text-[10px] uppercase tracking-wider text-zinc-400">{label}</dt>
       <dd className="break-words text-zinc-300">{value}</dd>
     </div>
   );

@@ -224,7 +224,7 @@ export default function SaveBuildPanel({
                   </span>
                 )}
               </span>
-              <span className="text-[10px] text-zinc-600">
+              <span className="text-[10px] text-zinc-400">
                 {build.customRules?.length
                   ? `${build.customRules.length} custom rules`
                   : 'preset only'}
@@ -267,13 +267,13 @@ export default function SaveBuildPanel({
 
       <div className="mt-4 border-t border-ink-700 pt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
             Filters folder
           </h3>
-          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-600">
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-400">
             Detected: {platformLabel}
           </span>
-          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-500">
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-400">
             {!folder.supported
               ? 'download only'
               : !folder.handle
@@ -325,7 +325,7 @@ export default function SaveBuildPanel({
               <button
                 type="button"
                 onClick={() => void folder.forget()}
-                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500"
+                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-400"
               >
                 Forget
               </button>
@@ -473,7 +473,7 @@ export default function SaveBuildPanel({
         {folder.files.length > 0 && (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-[11px] text-zinc-400">
-              <thead className="text-[10px] uppercase tracking-wide text-zinc-600">
+              <thead className="text-[10px] uppercase tracking-wide text-zinc-400">
                 <tr>
                   <th className="py-1 pr-3">File</th>
                   <th className="py-1 pr-3">Version</th>

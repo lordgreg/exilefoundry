@@ -18,7 +18,7 @@ export default function FilterMobileDownloadBar({
       <div className="mx-auto flex max-w-6xl items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium text-zinc-100">{title}</p>
-          <p className="truncate text-[11px] text-zinc-500">
+          <p className="truncate text-[11px] text-zinc-400">
             {phaseLabel} - {strictnessLabel} - {ruleCount} rules
           </p>
         </div>

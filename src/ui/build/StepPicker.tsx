@@ -27,7 +27,7 @@ function StepRow({
       className={
         active
           ? 'flex w-full items-center justify-between gap-2 rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 text-left text-[11px] font-medium text-gold-200'
-          : 'flex w-full items-center justify-between gap-2 rounded-md border border-transparent px-2.5 py-1.5 text-left text-[11px] text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+          : 'flex w-full items-center justify-between gap-2 rounded-md border border-transparent px-2.5 py-1.5 text-left text-[11px] text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
       }
     >
       <span className="truncate">{stepLabel(entry)}</span>
@@ -100,11 +100,11 @@ export default function StepPicker({
                   if (!activeRoot) onSelect(root.steps[0]!.id);
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-md border border-transparent px-2.5 py-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-ink-800/70 hover:text-zinc-200 ${
-                  activeRoot ? 'text-zinc-300' : 'text-zinc-500'
+                  activeRoot ? 'text-zinc-300' : 'text-zinc-400'
                 }`}
               >
                 <span>{root.label}</span>
-                <span className="text-[10px] font-normal normal-case tracking-normal text-zinc-600">
+                <span className="text-[10px] font-normal normal-case tracking-normal text-zinc-400">
                   {activeRoot ? stepLabel(currentRoot!.steps.find((entry) => entry.id === step)!) : `${root.steps.length}`}
                 </span>
               </button>

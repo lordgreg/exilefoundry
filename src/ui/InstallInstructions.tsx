@@ -47,7 +47,7 @@ export function InstallInstructions({
       </ol>
       {game === 'poe1' ? (
         <>
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-xs text-zinc-400">
             Online filters synced to your PoE account appear in the same
             dropdown but are separate files. New entries start with{' '}
             <span className="text-zinc-300">{FILTER_PREFIX}</span>, and files
@@ -55,7 +55,7 @@ export function InstallInstructions({
             <span className="text-zinc-300">{LEGACY_FILTER_PREFIXES[0]}</span>{' '}
             name.
           </p>
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-2 text-xs text-zinc-400">
             Seeing items that should be hidden? Check which filter is selected;
             another filter can still be active.
           </p>
@@ -63,15 +63,15 @@ export function InstallInstructions({
         </>
       ) : (
         <div className="mt-3 border-t border-ink-700 pt-3">
-          <p className="text-[11px] leading-relaxed text-zinc-500">
+          <p className="text-[11px] leading-relaxed text-zinc-400">
             The PoE 2 client uses Steam application 2694490. Confirm the
             location with the game&apos;s Open Folder button when available.
           </p>
-          <p className="mt-1 break-all text-[11px] leading-relaxed text-zinc-500">
+          <p className="mt-1 break-all text-[11px] leading-relaxed text-zinc-400">
             {poe2FilterPathHint(platform)}
           </p>
           {platform === 'unknown' && (
-            <p className="mt-1 break-all text-[11px] leading-relaxed text-zinc-500">
+            <p className="mt-1 break-all text-[11px] leading-relaxed text-zinc-400">
               Windows: {POE2_WINDOWS_FILTER_PATH}
               <br />
               Linux / Proton under a Steam library: {POE2_LINUX_FILTER_PATH}

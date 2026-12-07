@@ -73,8 +73,11 @@ import {
 } from './poe2/localCandidate.ts';
 import type { Poe2CandidateState } from './poe2/candidateState.ts';
 import { poe2BuildIds } from './poe2/catalogue.ts';
+import { reloadOnStaleChunk } from './reloadOnStaleChunk.ts';
 
-const Poe2FilterAdapter = lazy(() => import('./poe2/Poe2FilterAdapter.tsx'));
+const Poe2FilterAdapter = lazy(() =>
+  import('./poe2/Poe2FilterAdapter.tsx').catch(reloadOnStaleChunk),
+);
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -619,7 +622,7 @@ function FilterPageBody({
             }
           />
           {filter && (
-            <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+            <p className="mt-2 max-w-xl text-[11px] text-zinc-400">
               Editing{' '}
               <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
                 {filter.fileName}
@@ -628,7 +631,7 @@ function FilterPageBody({
           )}
       </div>
 
-      <main className="mt-8 flex-1 space-y-6">
+      <main id="main-content" tabIndex={-1} className="mt-8 flex-1 space-y-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <FilterSelectionControls
             game="poe1"

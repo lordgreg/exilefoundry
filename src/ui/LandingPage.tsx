@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
 import SiteFooter from './SiteFooter.tsx';
+import SkipLink from './SkipLink.tsx';
 import { buildsPageHref } from './siteHeaderNavigation.ts';
 
 const GAMES = [
@@ -25,7 +26,12 @@ const GAMES = [
 export default function LandingPage() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-16 sm:px-8">
+      <SkipLink />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-16 sm:px-8"
+      >
         <img
           src="/brand/exilefoundry-icon-512.webp"
           alt=""

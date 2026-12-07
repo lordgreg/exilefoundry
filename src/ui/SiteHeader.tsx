@@ -107,7 +107,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             className={
               active === 'builds' || active === 'build'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }
           >
             Builds
@@ -122,14 +122,14 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             className={
               active === 'filter' || active === 'demo' || active === 'tests'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }
           >
             Filter
           </a>
           <a
             href="/docs/"
-            className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+            className="rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             Docs
           </a>
@@ -141,7 +141,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             rel="noreferrer noopener"
             aria-label={`${SITE_NAME} on GitHub`}
             title={`${SITE_NAME} on GitHub`}
-            className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+            className="rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             <GitHubIcon />
           </a>
@@ -152,10 +152,10 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             className={
               active === 'changelog'
                 ? 'flex items-center rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
-                : 'flex items-center rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                : 'flex items-center rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }
           >
-            <kbd className="rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-600">
+            <kbd className="rounded border border-ink-700 bg-ink-900 px-1 py-0.5 text-[9px] text-zinc-400">
               v{APP_VERSION}
             </kbd>
           </a>
@@ -168,7 +168,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             aria-label="Filter tools"
             className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 gap-y-1 px-5 py-1.5 text-[11px] sm:px-8"
           >
-            <span className="mr-2 text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+            <span className="mr-2 text-[9px] uppercase tracking-[0.18em] text-zinc-400">
               Filter tools
             </span>
             {FILTER_TOOLS.map((tool) => {
@@ -182,8 +182,8 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
                   aria-current={current ? 'page' : undefined}
                   className={
                     current
-                      ? 'rounded px-2 py-0.5 font-medium text-gold-200'
-                      : 'rounded px-2 py-0.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+                      ? 'inline-flex min-h-6 items-center rounded px-2 font-medium text-gold-200'
+                      : 'inline-flex min-h-6 items-center rounded px-2 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
                   }
                 >
                   {tool.label}

@@ -99,7 +99,7 @@ export function OptionButton({
     >
       <span className="block text-sm font-medium leading-tight">{title}</span>
       {subtitle && (
-        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-zinc-500">
+        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-zinc-400">
           {subtitle}
         </span>
       )}
@@ -212,7 +212,7 @@ export default function FilterSelectionControls({
               <span className="block text-sm font-medium text-white">
                 {mode.label}
               </span>
-              <span className="mt-0.5 block text-[11px] leading-tight text-zinc-500">
+              <span className="mt-0.5 block text-[11px] leading-tight text-zinc-400">
                 {mode.hint}
               </span>
             </button>
@@ -222,7 +222,7 @@ export default function FilterSelectionControls({
 
       {isStart && (
         <>
-          <p className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
+          <p className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-400">
             Nothing is selected yet. Choose a way to build to generate a
             filter. The import box appears once a mode is picked.
           </p>
@@ -242,7 +242,7 @@ export default function FilterSelectionControls({
         <section aria-labelledby="scratch-heading">
           <h2
             id="scratch-heading"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             1. Starting point
           </h2>
@@ -265,7 +265,7 @@ export default function FilterSelectionControls({
             ))}
           </div>
           {scratchNote && (
-            <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400">
               {scratchNote}
             </p>
           )}
@@ -276,7 +276,7 @@ export default function FilterSelectionControls({
         <section aria-labelledby="family-heading">
           <h2
             id="family-heading"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             1. Family
           </h2>
@@ -298,13 +298,13 @@ export default function FilterSelectionControls({
         <section aria-labelledby="ascendancy-heading">
           <h2
             id="ascendancy-heading"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             1. Ascendancy
           </h2>
           {groupedEntries.map(([className, entries]) => (
             <div key={className} className="mt-4">
-              <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
+              <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 {className}
               </h3>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -333,7 +333,7 @@ export default function FilterSelectionControls({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2
               id="build-heading"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               Our builds
             </h2>
@@ -349,7 +349,7 @@ export default function FilterSelectionControls({
                     'rounded border px-2 py-0.5 text-[10px]',
                     buildSort === sort.id
                       ? 'border-gold-400/60 bg-gold-400/10 text-gold-300'
-                      : 'border-ink-600 text-zinc-500 hover:text-zinc-300',
+                      : 'border-ink-600 text-zinc-400 hover:text-zinc-300',
                   )}
                 >
                   {sort.label}
@@ -357,13 +357,13 @@ export default function FilterSelectionControls({
               ))}
             </div>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+          <p className="mt-2 text-xs leading-relaxed text-zinc-400">
             Each seed is compiled from the authored guide. The filter
             highlights the bases that build wants, including its leveling
             steps.
           </p>
           {state.buildId && (
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-400">
               <a
                 href={guideHref(state.buildId)}
                 className="text-gold-300 underline underline-offset-2"
@@ -392,7 +392,7 @@ export default function FilterSelectionControls({
         <section aria-labelledby="phase-heading">
           <h2
             id="phase-heading"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             Phase
           </h2>
@@ -413,7 +413,7 @@ export default function FilterSelectionControls({
                 <span className="block text-sm font-medium text-white">
                   {phase.label}
                 </span>
-                <span className="text-xs text-zinc-500">{phase.hint}</span>
+                <span className="text-xs text-zinc-400">{phase.hint}</span>
               </button>
             ))}
           </div>
@@ -424,7 +424,7 @@ export default function FilterSelectionControls({
         <section aria-labelledby="strictness-heading">
           <h2
             id="strictness-heading"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             Strictness
           </h2>

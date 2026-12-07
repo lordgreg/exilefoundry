@@ -68,7 +68,7 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
     <details id="play-notes" className="group rounded-lg border border-ink-700 bg-ink-900/30">
       <summary className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-zinc-300 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400">
         More play notes
-        <span className="ml-2 text-[10px] text-zinc-600 group-open:hidden">
+        <span className="ml-2 text-[10px] text-zinc-400 group-open:hidden">
           show leveling, mapping and bossing tips
         </span>
       </summary>
@@ -77,7 +77,7 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
           <section key={id} aria-labelledby={`play-note-${id}`}>
             <h4
               id={`play-note-${id}`}
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500"
+              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400"
             >
               {PLAY_NOTE_LABEL[id]}
             </h4>
@@ -172,7 +172,7 @@ export default function BuildIntroduction({
           </ul>
         </section>
       </div>
-      <p className="-mt-2 text-[10px] text-zinc-600">
+      <p className="-mt-2 text-[10px] text-zinc-400">
         Stronger colour means a bigger factor in the guide’s trade-offs.
       </p>
 
@@ -191,7 +191,7 @@ export default function BuildIntroduction({
             href={RATING_METHODOLOGY_URL}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-[11px] text-zinc-500 underline-offset-2 hover:text-zinc-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            className="text-[11px] text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
           >
             How ratings work <span className="sr-only">(opens in a new tab)</span>
           </a>
@@ -213,7 +213,7 @@ export default function BuildIntroduction({
 
       {build.guide && (
         <>
-          <p className="-mt-2 text-[10px] text-zinc-600">
+          <p className="-mt-2 text-[10px] text-zinc-400">
             Step goals below carry the required swaps and gear checks; these phase notes add context.
           </p>
           <PlayNotes guide={build.guide} />

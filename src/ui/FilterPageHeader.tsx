@@ -22,8 +22,8 @@ export function FilterPageHeader({
         eyebrow={
           <>
             {game === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2'}{' '}
-            <span className="text-zinc-600">/</span>{' '}
-            <span className="text-zinc-500">v{version}</span>
+            <span className="text-zinc-400">/</span>{' '}
+            <span className="text-zinc-400">v{version}</span>
             {dirty && (
               <>
                 <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">

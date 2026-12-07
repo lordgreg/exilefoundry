@@ -34,6 +34,10 @@ import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { PageHeading } from '../PageHeading.tsx';
+import { JsonLd } from '../seo/JsonLd.tsx';
+import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
+import { SITE_ORIGIN } from '../../core/site.ts';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
@@ -123,9 +127,19 @@ export default function BuildPagePoe1() {
 
   const build = useMemo(() => buildById(id), [id]);
 
-  useEffect(() => {
-    document.title = buildGuideTitle(build?.name);
-  }, [build]);
+  usePageMeta({
+    title: buildGuideTitle(build?.name),
+    description: build
+      ? truncateDescription(build.summary)
+      : 'An ExileFoundry Path of Exile 1 build guide with leveling, ascendancy order, gear and a matching loot filter.',
+    canonicalPath: '/build.html',
+    sharePath: build ? `/build.html#build=${build.id}` : '/build.html',
+    ogType: 'article',
+    ogImage: build ? `${SITE_ORIGIN}/builds/${build.id}.webp` : undefined,
+    ogImageAlt: build ? `${build.name} key art` : undefined,
+    ogImageWidth: build ? 1400 : 1200,
+    ogImageHeight: build ? 788 : 630,
+  });
 
   if (!build) {
     return (
@@ -184,6 +198,25 @@ export default function BuildPagePoe1() {
 
   return (
     <GuidePageShell game="poe1">
+      <JsonLd
+        data={buildArticleNode({
+          id: build.id,
+          name: build.name,
+          summary: build.summary,
+          game: 'poe1',
+          className: build.class,
+          ascendancy: build.ascendancyId,
+          mainSkill: build.mainSkill,
+          verifiedAt: build.verifiedAt,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbNode([
+          { name: 'Home', path: '/' },
+          { name: 'Path of Exile 1 builds', path: '/builds.html?game=poe1' },
+          { name: build.name, path: `/build.html#build=${build.id}` },
+        ])}
+      />
       <GuidePageLayout
         sections={SECTIONS}
         roots={roots}
@@ -195,8 +228,11 @@ export default function BuildPagePoe1() {
               <img
                 src={`./builds/${build.id}.webp`}
                 alt={`${build.name} key art`}
+                width={1400}
+                height={788}
                 className="h-48 w-full object-cover object-center sm:h-64"
                 loading="eager"
+                fetchPriority="high"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/80 via-ink-950/20 to-transparent" />
               <figcaption className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-zinc-400">
@@ -239,7 +275,7 @@ export default function BuildPagePoe1() {
             >
               Guide
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
               Pick a root step, then a sub-step. Everything below follows that choice:
               tree, gems and gear for that setup. On smaller screens the Steps bar
               at the bottom opens the same menu.
@@ -254,11 +290,11 @@ export default function BuildPagePoe1() {
             <section aria-labelledby="step-plan">
               <h3
                 id="step-plan"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
               >
                 This step
               </h3>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
                 What to prioritise at this step, the modifiers worth paying for on
                 each slot, and the crafting recipes that are actually available now.
               </p>
@@ -272,12 +308,12 @@ export default function BuildPagePoe1() {
             <section aria-labelledby="tree">
               <h3
                 id="tree"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
               >
                 Passive Tree at level {measurement.level}
               </h3>
               {comparisonOptions.length > 0 && comparisonTree && (
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
                   <label
                     htmlFor="tree-comparison"
                     className="uppercase tracking-[0.14em] text-zinc-400"
@@ -321,11 +357,11 @@ export default function BuildPagePoe1() {
             <section aria-labelledby="gear">
               <h3
                 id="gear"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
               >
                 Gear at level {measurement.level}
               </h3>
-              <p className="mt-1 text-[11px] text-zinc-600">
+              <p className="mt-1 text-[11px] text-zinc-400">
                 Budget gear, not hand-picked items: this snapshot uses exactly these. Colours follow item rarity — blue magic, yellow rare. Hover a
                 slot for its mods; the five flasks and any socketed jewels are part
                 of the same sheet, and endgame armour shows its Eldritch implicits.
@@ -354,7 +390,7 @@ export default function BuildPagePoe1() {
             <section aria-labelledby="changes">
               <h3
                 id="changes"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
               >
                 {nextStep ? `Until you reach level ${nextStep.level}` : 'What changes here'}
               </h3>
@@ -373,7 +409,7 @@ export default function BuildPagePoe1() {
                 <>
                   {leveling.startSkills.length > 0 ? (
                     <div className="mt-3">
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-600">Use</p>
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Use</p>
                       <ul className="mt-1 grid gap-1">
                         {leveling.startSkills.map((skill) => {
                           const info = build.gemInfo?.[skill];
@@ -382,7 +418,7 @@ export default function BuildPagePoe1() {
                             <li key={skill} className="text-sm text-zinc-300">
                               <GemLink name={skill} colour={info?.color} />
                               {source && (
-                                <span className="text-[11px] text-zinc-500"> — {source}</span>
+                                <span className="text-[11px] text-zinc-400"> — {source}</span>
                               )}
                             </li>
                           );
@@ -428,7 +464,7 @@ export default function BuildPagePoe1() {
                                 <span className="font-semibold text-zinc-200">{upgrade.fromLevel}</span>
                                 {upgrade.untilLevel !== undefined && (
                                   <>
-                                    <span className="mx-1 text-zinc-600">·</span>
+                                    <span className="mx-1 text-zinc-400">·</span>
                                     until level{' '}
                                     <span className="font-semibold text-zinc-200">
                                       {upgrade.untilLevel}
@@ -444,14 +480,14 @@ export default function BuildPagePoe1() {
                                     name={upgrade.replaces}
                                     colour={build.gemInfo?.[upgrade.replaces]?.color}
                                   />
-                                  <span aria-hidden className="text-zinc-500">
+                                  <span aria-hidden className="text-zinc-400">
                                     →
                                   </span>
                                 </>
                               )}
                               <GemLink name={upgrade.gem} colour={info?.color} strong />
                             </p>
-                            {source && <p className="mt-1 text-[10px] text-zinc-500">{source}</p>}
+                            {source && <p className="mt-1 text-[10px] text-zinc-400">{source}</p>}
                             {upgrade.note && (
                               <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-400">
                                 {upgrade.note}
@@ -470,11 +506,11 @@ export default function BuildPagePoe1() {
           <section aria-labelledby="ascendancy">
             <h3
               id="ascendancy"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               Ascendancy
             </h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
               The selected step’s major choices are highlighted. Local official tree data
               also shows its exact allocated path nodes and connections.
             </p>
@@ -490,7 +526,7 @@ export default function BuildPagePoe1() {
           <section aria-labelledby="pantheon">
             <h3
               id="pantheon"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               Pantheon
             </h3>
@@ -506,7 +542,7 @@ export default function BuildPagePoe1() {
           <section aria-labelledby="bandits">
             <h3
               id="bandits"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               Bandits
             </h3>
@@ -521,7 +557,7 @@ export default function BuildPagePoe1() {
                   }
                 >
                   <p className="text-sm text-zinc-200">{choice.name}</p>
-                  <p className="mt-1 text-[11px] leading-snug text-zinc-500">{choice.effect}</p>
+                  <p className="mt-1 text-[11px] leading-snug text-zinc-400">{choice.effect}</p>
                   {id === build.bandit && (
                     <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-gold-300">
                       selected
@@ -536,15 +572,15 @@ export default function BuildPagePoe1() {
             <section aria-labelledby="wickerman">
               <h3
                 id="wickerman"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
               >
                 Wickerman
               </h3>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-zinc-600">
+              <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
                 {build.patch ? `${build.patch.split('.').slice(0, 2).join('.')} ` : ''}
                 {build.season?.name ?? 'Covens'} league mechanic
               </p>
-              <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+              <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
                 Four Viscera slots give permanent benefits; the recommendation
                 follows the selected step.
               </p>
@@ -559,11 +595,11 @@ export default function BuildPagePoe1() {
           <section aria-labelledby="filter">
             <h3
               id="filter"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
             >
               Filter
             </h3>
-            <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-600">
+            <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
               The filter is generated from this build object, not from a family tag:
               the bases, gems and tiers are the ones shown above. Pick the phase
               that matches where you are.
@@ -576,7 +612,7 @@ export default function BuildPagePoe1() {
                   className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
                 >
                   {entry.label}
-                  <span className="mt-0.5 block text-[10px] text-zinc-600">
+                  <span className="mt-0.5 block text-[10px] text-zinc-400">
                     open in the filter builder
                   </span>
                 </a>
@@ -589,7 +625,7 @@ export default function BuildPagePoe1() {
           <BuildChangelog changelog={build.changelog} />
         )}
 
-        <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
+        <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
           <p>
             Provenance: seed <code>{build.seedHash}</code>
             {build.pipeline?.checkedAt

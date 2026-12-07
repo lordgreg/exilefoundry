@@ -756,7 +756,7 @@ export default function PassiveTreePoe2({
 
   if (!geometry || !tree || !view) {
     return (
-      <div className="grid min-h-64 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-500">
+      <div className="grid min-h-64 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 text-xs text-zinc-400">
         Loading the Path of Exile 2 passive tree…
       </div>
     );
@@ -860,7 +860,7 @@ export default function PassiveTreePoe2({
         </svg>
       </div>
 
-      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
         <span>
           <span className="text-sm font-semibold normal-case tracking-normal text-zinc-100">
             {allocated.length}
@@ -930,7 +930,7 @@ export default function PassiveTreePoe2({
           <p className="font-semibold text-gold-300">
             {tooltip.node.name || `Node ${tooltip.node.id}`}
           </p>
-          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             {nodeKind(tooltip.node)}
             {tree.changeById.has(tooltip.node.id)
               ? ` · ${tree.changeById.get(tooltip.node.id)}`
@@ -950,7 +950,7 @@ export default function PassiveTreePoe2({
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-zinc-500">No stats recorded for this node.</p>
+            <p className="mt-2 text-zinc-400">No stats recorded for this node.</p>
           )}
         </div>
       )}
@@ -963,7 +963,7 @@ export default function PassiveTreePoe2({
         away dismisses them. Arrow keys never change the allocation or the zoom.
       </p>
 
-      <figcaption className="mt-2 text-xs text-zinc-500">
+      <figcaption className="mt-2 text-xs text-zinc-400">
         {allocated.length} points and {tree.allocatedNotables.length} notables at {label}.
         Hover a node to read it; click to pin it, and scrolling or Escape dismisses
         it. With the tree focused, the arrow keys step between neighbouring nodes
@@ -976,7 +976,7 @@ export default function PassiveTreePoe2({
         {tooltip ? describeNode(tooltip.node) : announcement ?? ''}
       </p>
 
-      <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-zinc-500">
+      <div className="mt-2 flex flex-wrap items-center gap-3 text-[10px] text-zinc-400">
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full bg-[#d4a84f]" /> allocated
         </span>
@@ -999,7 +999,7 @@ export default function PassiveTreePoe2({
 
       {tree.allocatedNotables.length > 0 && (
         <div className="mt-2 border-t border-ink-800 px-1 pt-2">
-          <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-600">
+          <p className="text-[9px] uppercase tracking-[0.16em] text-zinc-400">
             Allocated notables
           </p>
           <p className="mt-1 text-[10px] leading-relaxed text-zinc-400">

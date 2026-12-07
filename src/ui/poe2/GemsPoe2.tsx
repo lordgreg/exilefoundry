@@ -11,14 +11,14 @@ export default function GemsPoe2({ groups }: { groups: SkillGroup[] }) {
     <section aria-labelledby="gems">
       <h3
         id="gems"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
       >
         Gems at this step
       </h3>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full text-left text-sm text-zinc-300">
           <thead>
-            <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+            <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
               <th className="py-1 pr-4 font-normal">Gear slot</th>
               <th className="py-1 font-normal">Gems, main first</th>
             </tr>
@@ -32,7 +32,7 @@ export default function GemsPoe2({ groups }: { groups: SkillGroup[] }) {
                     const label = gemLabel(gem);
                     return (
                       <span key={`${label}-${index}`}>
-                        {index > 0 && <span className="text-zinc-600"> · </span>}
+                        {index > 0 && <span className="text-zinc-400"> · </span>}
                         {label}
                       </span>
                     );

@@ -143,7 +143,7 @@ const STYLES = `
   --gold-300: #e8c98f;
   --text-main: #e4e4e7;
   --text-muted: #a1a1aa;
-  --text-dim: #71717a;
+  --text-dim: #a1a1aa;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }

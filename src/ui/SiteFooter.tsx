@@ -15,7 +15,7 @@ const LINKS = [
 ] as const;
 
 const LINK_CLASS =
-  'rounded text-zinc-400 underline decoration-zinc-600 underline-offset-2 transition-colors hover:text-zinc-200 hover:decoration-zinc-300 focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:outline-none';
+  'inline-flex min-h-6 items-center rounded text-zinc-400 underline decoration-zinc-600 underline-offset-2 transition-colors hover:text-zinc-200 hover:decoration-zinc-300 focus-visible:ring-2 focus-visible:ring-gold-400/70 focus-visible:outline-none';
 
 /**
  * One footer for every page: identity, the links a reader needs once they have
@@ -34,7 +34,7 @@ export default function SiteFooter() {
             >
               {SITE_NAME}
             </a>
-            <p className="mt-1 text-zinc-500">{SITE_TAGLINE}</p>
+            <p className="mt-1 text-zinc-400">{SITE_TAGLINE}</p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
             {LINKS.map(({ href, label }) => (
@@ -53,7 +53,7 @@ export default function SiteFooter() {
             </a>
           </nav>
         </div>
-        <div className="space-y-1 text-zinc-500">
+        <div className="space-y-1 text-zinc-400">
           <p>
             {SITE_NAME} isn&apos;t affiliated with or endorsed by Grinding Gear
             Games.
@@ -78,7 +78,7 @@ export default function SiteFooter() {
               MIT licence
             </a>
           </p>
-          <p className="pt-1 text-zinc-600">
+          <p className="pt-1 text-zinc-400">
             builds {BUILD_VERSION} · app {APP_VERSION}
           </p>
         </div>

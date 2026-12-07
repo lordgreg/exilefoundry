@@ -73,12 +73,12 @@ export default function GemsPoe1({
     <section aria-labelledby="gems">
       <h3
         id="gems"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
       >
         Gems at level {level}
       </h3>
       {!showQuality && (
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
           Quality and Vaal corruption are not assumed at this step; they are
           endgame investments from red maps on.
         </p>
@@ -86,7 +86,7 @@ export default function GemsPoe1({
       <div className="mt-3">
         <table className="w-full text-left text-sm text-zinc-300">
           <thead>
-            <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+            <tr className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
               <th className="py-1 pr-4 font-normal">Gear slot</th>
               <th className="py-1 font-normal">Gems, main first</th>
             </tr>
@@ -98,7 +98,7 @@ export default function GemsPoe1({
                 <td className="py-2">
                   {group.gems.map((gem, index) => (
                     <span key={gem.name}>
-                      {index > 0 && <span className="text-zinc-600"> · </span>}
+                      {index > 0 && <span className="text-zinc-400"> · </span>}
                       <Tooltip
                         preferredSide="above"
                         className="w-64"
@@ -116,13 +116,13 @@ export default function GemsPoe1({
                               </span>
                             )}
                             {gemInfo?.[gem.name]?.support && (
-                              <span className="mt-1 block text-[10px] uppercase tracking-wide text-zinc-600">
+                              <span className="mt-1 block text-[10px] uppercase tracking-wide text-zinc-400">
                                 Support gem
                               </span>
                             )}
                             {gemInfo?.[gem.name]?.effect?.length ? (
                               <span className="mt-2 block border-t border-ink-700 pt-1.5">
-                                <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+                                <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-400">
                                   What it does
                                 </span>
                                 {gemInfo[gem.name].effect?.map((line) => (
@@ -133,12 +133,12 @@ export default function GemsPoe1({
                               </span>
                             ) : null}
                             {gemInfo?.[gem.name]?.tags?.length ? (
-                              <span className="mt-1 block text-[10px] text-zinc-600">
+                              <span className="mt-1 block text-[10px] text-zinc-400">
                                 Tags: {gemInfo[gem.name].tags?.join(', ')}
                               </span>
                             ) : null}
                             {showQuality && gemInfo?.[gem.name] && (
-                              <span className="mt-1 block text-zinc-500">
+                              <span className="mt-1 block text-zinc-400">
                                 {gemInfo?.[gem.name]?.qualityWorth === 'none'
                                   ? '20% quality: no effect.'
                                   : gemInfo?.[gem.name]?.qualityEffect
@@ -160,11 +160,11 @@ export default function GemsPoe1({
                             {/* The base line above already covers a level-only source. */}
                             {gemSourceLabel(gemInfo?.[gem.name]) &&
                               gemInfo?.[gem.name]?.source.kind !== 'level' && (
-                                <span className="mt-1 block text-zinc-500">
+                                <span className="mt-1 block text-zinc-400">
                                   {gemSourceLabel(gemInfo?.[gem.name])}
                                 </span>
                               )}
-                            <span className="mt-1 block text-zinc-500">
+                            <span className="mt-1 block text-zinc-400">
                               click for the wiki page
                             </span>
                           </>
@@ -188,7 +188,7 @@ export default function GemsPoe1({
                             className="relative mr-1 inline-block h-4 w-6 shrink-0 align-middle"
                           />
                           {gem.name}
-                          <span className="ml-1 text-[10px] text-zinc-500">{gem.level}</span>
+                          <span className="ml-1 text-[10px] text-zinc-400">{gem.level}</span>
                           {showQuality && gem.level > 20 && (
                             <span className="ml-1 rounded bg-amber-500/20 px-1 text-[9px] uppercase tracking-wide text-amber-300">
                               Vaaled
@@ -213,7 +213,7 @@ export default function GemsPoe1({
                             )}
                           {showQuality &&
                             gemInfo?.[gem.name]?.qualityWorth === 'none' && (
-                              <span className="ml-1 rounded bg-zinc-700/40 px-1 text-[9px] uppercase tracking-wide text-zinc-500">
+                              <span className="ml-1 rounded bg-zinc-700/40 px-1 text-[9px] uppercase tracking-wide text-zinc-400">
                                 no 20q
                               </span>
                             )}

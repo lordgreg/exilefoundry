@@ -124,15 +124,15 @@ export default function GuideSectionNav({
       <nav
         ref={rail}
         aria-label="Contents"
-        className="hidden text-xs text-zinc-500 lg:sticky lg:top-[calc(var(--site-header-height)_+_0.5rem)] lg:block lg:max-h-[calc(100dvh_-_var(--site-header-height)_-_2rem)] lg:overflow-y-auto"
+        className="hidden text-xs text-zinc-400 lg:sticky lg:top-[calc(var(--site-header-height)_+_0.5rem)] lg:block lg:max-h-[calc(100dvh_-_var(--site-header-height)_-_2rem)] lg:overflow-y-auto"
       >
         <div className="mb-5">
-          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-400">
             Your step
           </p>
           <StepPicker roots={roots} step={step} onSelect={onSelect} variant="menu" />
         </div>
-        <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+        <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-400">
           Contents
         </p>
         <ContentsList
@@ -160,7 +160,7 @@ export default function GuideSectionNav({
           className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
           <span className="min-w-0">
-            <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-600">
+            <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-400">
               Your step
             </span>
             <span className="mt-0.5 block truncate text-[12px] font-medium text-gold-200">
@@ -172,7 +172,7 @@ export default function GuideSectionNav({
           </span>
         </summary>
         <div className="absolute bottom-full left-0 right-0 max-h-[70dvh] overflow-y-auto border-t border-ink-700 bg-ink-950 p-4">
-          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-400">
             Your step
           </p>
           <StepPicker
@@ -184,7 +184,7 @@ export default function GuideSectionNav({
             }}
             variant="menu"
           />
-          <p className="mb-2 mt-4 text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+          <p className="mb-2 mt-4 text-[10px] uppercase tracking-[0.2em] text-zinc-400">
             Contents
           </p>
           <ContentsList
