@@ -16,10 +16,14 @@ Onboarding for agents working in this repository. See
   explicit file ownership and dependency order, never two writers in the same
   worktree, and one integrator who assembles the parts, runs the verification
   and owns the PR. Small, single-file changes stay in one agent.
-- Agents own the whole loop: worktree, dependencies, dev server, fixtures,
-  browser runs, tests, screenshots, CI monitoring and troubleshooting. The
-  owner reviews the PR and accepts the merged result on
-  `https://dev.exilefoundry.app`.
+- Agents own the implementation loop: worktree, dependencies, dev server,
+  fixtures, browser runs, tests, screenshots and opening the PR. Do not wait
+  for CI: once the PR is open or the local result/demo is delivered, report the
+  link and the checks still running, then end the turn. The owner reviews the
+  PR and accepts the merged result on `https://dev.exilefoundry.app`.
+- **CI is not an agent gate.** Never poll, sleep on or hold a turn open for a
+  workflow run. Report the run link and its pending state; the owner merges the
+  green PR.
 - Keep large storage on disk: worktrees, clones, dependencies and caches go
   under `${XDG_CACHE_HOME:-$HOME/.cache}/opencode` (or the configured root),
   never `/tmp`, `/dev/shm` or another RAM-backed filesystem.
