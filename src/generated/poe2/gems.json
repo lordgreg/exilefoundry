@@ -1,0 +1,1375 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "source": {
+    "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+    "commit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+    "path": "src/Data/Gems.lua",
+    "sha256": "1ccea00a77c66dded39ee6c5d477d705c0e2602348d752982d075ac56136ffe1",
+    "rule": "Colour follows the highest attribute weight; ties use Strength, then Dexterity, then Intelligence.",
+    "scope": "Only gem names referenced by src/builds-poe2/*.json.",
+    "aliases": {
+      "Blood Magic": "Lifetap",
+      "Fleeting Remnants II": "Harmonic Remnants II",
+      "Interlude III": "Remnant Potency III"
+    }
+  },
+  "gems": {
+    "Accelerated Growth": [
+      {
+        "name": "Accelerated Growth",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell",
+          "AoE",
+          "Trigger",
+          "Plant"
+        ],
+        "category": "Accelerated Growth",
+        "tier": 2,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Advancing Storm": [
+      {
+        "name": "Advancing Storm",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Storm"
+        ],
+        "category": "Advancing Storm",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Archmage": [
+      {
+        "name": "Archmage",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Persistent",
+          "Lightning"
+        ],
+        "tier": 14,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Arctic Armour": [
+      {
+        "name": "Arctic Armour",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell",
+          "Persistent",
+          "Sustained",
+          "Cold",
+          "Staged"
+        ],
+        "tier": 4,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Blasphemy": [
+      {
+        "name": "Blasphemy",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Persistent",
+          "AoE",
+          "Aura",
+          "Meta"
+        ],
+        "tier": 8,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Blood Magic": [
+      {
+        "name": "Blood Magic",
+        "sourceName": "Lifetap",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Lifetap",
+        "tier": 2,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Bone Cage": [
+      {
+        "name": "Bone Cage",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Physical",
+          "Duration",
+          "Nova",
+          "Repeatable"
+        ],
+        "tier": 3,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Bonestorm": [
+      {
+        "name": "Bonestorm",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Projectile",
+          "Physical",
+          "Channelling"
+        ],
+        "tier": 5,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Branching Fissures I": [
+      {
+        "name": "Branching Fissures I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Fissures",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Branching Fissures II": [
+      {
+        "name": "Branching Fissures II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Fissures",
+        "tier": 5,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Burgeon I": [
+      {
+        "name": "Burgeon I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Channelling"
+        ],
+        "category": "Burgeon",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Clarity I": [
+      {
+        "name": "Clarity I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Clarity",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Clarity II": [
+      {
+        "name": "Clarity II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Clarity",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Cold Mastery": [
+      {
+        "name": "Cold Mastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Cold"
+        ],
+        "category": "Mastery",
+        "tier": 5,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Concentrated Area": [
+      {
+        "name": "Concentrated Area",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE"
+        ],
+        "category": "Concentrated Area",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Contagion": [
+      {
+        "name": "Contagion",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Chaos",
+          "Duration",
+          "Repeatable"
+        ],
+        "tier": 1,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Controlled Destruction": [
+      {
+        "name": "Controlled Destruction",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell"
+        ],
+        "category": "Controlled Destruction",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Cool Headed": [
+      {
+        "name": "Cool Headed",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Cool Headed",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Cooldown Recovery II": [
+      {
+        "name": "Cooldown Recovery II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "category": "Cooldown Recovery",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Corrosion": [
+      {
+        "name": "Corrosion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "Physical",
+          "Chaos"
+        ],
+        "category": "Corrosion",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Cursed Ground": [
+      {
+        "name": "Cursed Ground",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Curse"
+        ],
+        "category": "Cursed Ground",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Efficiency II": [
+      {
+        "name": "Efficiency II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Efficiency",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Elemental Weakness": [
+      {
+        "name": "Elemental Weakness",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Lightning",
+          "Cold",
+          "Fire",
+          "Duration",
+          "Curse",
+          "Repeatable"
+        ],
+        "tier": 7,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Entangle": [
+      {
+        "name": "Entangle",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "red",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "AoE",
+          "Sustained",
+          "Physical",
+          "Duration",
+          "Repeatable",
+          "Plant"
+        ],
+        "tier": 1,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Essence Drain": [
+      {
+        "name": "Essence Drain",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Projectile",
+          "Chaos",
+          "Duration",
+          "Repeatable"
+        ],
+        "tier": 3,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Execute III": [
+      {
+        "name": "Execute III",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Execute",
+        "tier": 5,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Fleeting Remnants II": [
+      {
+        "name": "Fleeting Remnants II",
+        "sourceName": "Harmonic Remnants II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Remnant"
+        ],
+        "category": "Harmonic Remnants",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Freeze": [
+      {
+        "name": "Freeze",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Cold"
+        ],
+        "category": "Freeze",
+        "tier": 2,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Frost Bomb": [
+      {
+        "name": "Frost Bomb",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Cold",
+          "Duration",
+          "Orb",
+          "Remnant"
+        ],
+        "tier": 1,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Grim Pillars": [
+      {
+        "name": "Grim Pillars",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "AoE",
+          "Cold",
+          "Duration",
+          "Nova"
+        ],
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Heightened Curse": [
+      {
+        "name": "Heightened Curse",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Curse"
+        ],
+        "category": "Heightened Curse",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Interlude III": [
+      {
+        "name": "Interlude III",
+        "sourceName": "Remnant Potency III",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "Remnant"
+        ],
+        "category": "Remnant Potency",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Knockback": [
+      {
+        "name": "Knockback",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "category": "Knockback",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Lightning Attunement": [
+      {
+        "name": "Lightning Attunement",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "Lightning"
+        ],
+        "category": "Lightning Attunement",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Lightning Mastery": [
+      {
+        "name": "Lightning Mastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Lightning"
+        ],
+        "category": "Mastery",
+        "tier": 5,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Living Lightning": [
+      {
+        "name": "Living Lightning",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Minion",
+          "Trigger",
+          "Lightning",
+          "Duration"
+        ],
+        "category": "Living Lightning",
+        "tier": 2,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Living Lightning II": [
+      {
+        "name": "Living Lightning II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Minion",
+          "Trigger",
+          "Lightning",
+          "Duration"
+        ],
+        "category": "Living Lightning",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Magnified Area I": [
+      {
+        "name": "Magnified Area I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE"
+        ],
+        "category": "Increased Area of Effect",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Magnified Area II": [
+      {
+        "name": "Magnified Area II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE"
+        ],
+        "category": "Increased Area of Effect",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Mana Remnants": [
+      {
+        "name": "Mana Remnants",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Persistent",
+          "Remnant"
+        ],
+        "tier": 4,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Mana Tempest": [
+      {
+        "name": "Mana Tempest",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Lightning",
+          "Storm"
+        ],
+        "tier": 7,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Morrigan's Insight": [
+      {
+        "name": "Morrigan's Insight",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "Lineage",
+          "Trigger",
+          "Cold",
+          "Duration",
+          "Payoff"
+        ],
+        "category": "Biting Frost",
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Mysticism II": [
+      {
+        "name": "Mysticism II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Mysticism",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Potent Exposure": [
+      {
+        "name": "Potent Exposure",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell"
+        ],
+        "category": "Potent Exposure",
+        "tier": 2,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Purity of Fire": [
+      {
+        "name": "Purity of Fire",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "Persistent",
+          "Aura",
+          "Fire"
+        ],
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 25,
+          "dexterity": 0,
+          "intelligence": 75
+        }
+      }
+    ],
+    "Rakiata's Flow": [
+      {
+        "name": "Rakiata's Flow",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "Lineage"
+        ],
+        "category": "Rakiata's Flow",
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Rapid Casting I": [
+      {
+        "name": "Rapid Casting I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell"
+        ],
+        "category": "Rapid Casting",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Ravenous Swarm": [
+      {
+        "name": "Ravenous Swarm",
+        "kind": "skill",
+        "gemType": "Buff",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Minion",
+          "Persistent",
+          "Physical",
+          "Chaos",
+          "Duration"
+        ],
+        "tier": 4,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Repulsion": [
+      {
+        "name": "Repulsion",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "Attack",
+          "AoE",
+          "Trigger",
+          "Physical",
+          "Duration",
+          "Curse",
+          "Repeatable"
+        ],
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Ritualistic Curse": [
+      {
+        "name": "Ritualistic Curse",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Curse"
+        ],
+        "category": "Ritualistic Curse",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Spell Cascade": [
+      {
+        "name": "Spell Cascade",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE"
+        ],
+        "category": "Spell Cascade",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Spell Totem": [
+      {
+        "name": "Spell Totem",
+        "kind": "skill",
+        "gemType": "Totem",
+        "colour": "red",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "Spell",
+          "Duration",
+          "Conditional",
+          "Meta"
+        ],
+        "tier": 7,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Strong Hearted": [
+      {
+        "name": "Strong Hearted",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Strong Hearted",
+        "tier": 3,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Swift Affliction I": [
+      {
+        "name": "Swift Affliction I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "Duration"
+        ],
+        "category": "Swift Affliction",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Temporal Chains": [
+      {
+        "name": "Temporal Chains",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "AoE",
+          "Duration",
+          "Curse",
+          "Repeatable"
+        ],
+        "tier": 7,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Thrashing Vines": [
+      {
+        "name": "Thrashing Vines",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "red",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "AoE",
+          "Sustained",
+          "Physical",
+          "Duration",
+          "Plant"
+        ],
+        "tier": 9,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Thunderstorm": [
+      {
+        "name": "Thunderstorm",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "red",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "AoE",
+          "Sustained",
+          "Lightning",
+          "Duration",
+          "Storm"
+        ],
+        "tier": 5,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Unleash": [
+      {
+        "name": "Unleash",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Buff",
+          "Duration"
+        ],
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      },
+      {
+        "name": "Unleash",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell"
+        ],
+        "category": "Seal",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Urgent Totems III": [
+      {
+        "name": "Urgent Totems III",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "Totem"
+        ],
+        "category": "Urgent Totems",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Vitality I": [
+      {
+        "name": "Vitality I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Vitality",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Vitality II": [
+      {
+        "name": "Vitality II",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "Buff",
+          "Persistent"
+        ],
+        "category": "Vitality",
+        "tier": 4,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Volcano": [
+      {
+        "name": "Volcano",
+        "kind": "skill",
+        "gemType": "Spell",
+        "colour": "red",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "AoE",
+          "Projectile",
+          "Sustained",
+          "Fire",
+          "Duration",
+          "Channelling"
+        ],
+        "tier": 1,
+        "maxLevel": 20,
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Vorana's Siege": [
+      {
+        "name": "Vorana's Siege",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "Lineage",
+          "AoE"
+        ],
+        "category": "Increased Area of Effect, Concentrated Area",
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Zenith I": [
+      {
+        "name": "Zenith I",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "Spell"
+        ],
+        "category": "Zenith",
+        "tier": 1,
+        "maxLevel": 1,
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ]
+  }
+}

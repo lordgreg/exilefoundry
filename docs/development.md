@@ -34,6 +34,7 @@ npm run presets:build:poe2   # compile PoE 2 YAML presets
 npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
 REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
+npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned PoB2 Gems.lua
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 npm run icons:poe1:refresh   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
@@ -42,6 +43,8 @@ npm run icons:poe1:check     # offline coverage check of the committed icon mani
 ```
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
+
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned Path of Building PoE 2 `Gems.lua` table. It carries names, tags, support family, attribute weights, tier and maximum level, plus the 0.5.0 aliases the guide still uses; it does not carry descriptions or artwork. Pass `--source <path>` when the pinned PoB checkout is somewhere other than `.cache/poe2-spike/upstream`.
 
 ## Build compilation
 

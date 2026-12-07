@@ -340,7 +340,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         )}
 
         {stepData?.gems && stepData.gems.length > 0 && (
-          <GemsPoe2 groups={stepData.gems} />
+          <GemsPoe2 groups={stepData.gems} level={stepData.level} />
         )}
       </section>
 
