@@ -6,11 +6,15 @@ performance requirement or publication verdict.
 
 ## Technical correctness
 
-The compiler validates authored steps, legal connected trees, point budgets,
-gem/support compatibility, item bases, resource reservation and pinned game
-data. Demonstrably impossible configurations fail. Unknown acquisition
+The compiler validates authored steps, legal connected trees, point budgets, gem
+availability at the step's level, capped-trigger links, item bases and pinned
+game data. Demonstrably impossible configurations fail. Unknown acquisition
 information is identified as uncertain and accompanied by practical
 alternatives rather than being presented as automatic unlocks.
+
+It does not simulate the game: support-to-skill compatibility beyond a capped
+trigger, reservation and mana arithmetic, and any damage, life or resistance
+figure are not checked. Those claims are authored and reviewed, not compiled.
 
 Every authored YAML file and PoE 2 build seed is checked by
 `scripts/yaml-validator.mjs` against its JSON Schema before compilation; the
@@ -27,9 +31,10 @@ data used by the committed guides. PoE 2 filter data keeps its own generated
 tree, gem and preset namespaces, so changing one game's facts never substitutes
 or overwrites the other game's data.
 
-The shared `builds:*` dispatcher is PoE 1 only. PoE 2 verification is not
-available. The schema validator checks JSON guides in `src/builds-poe2/`, and
-the PoE 2 guide route is wired into the catalogue.
+The shared `builds:*` dispatcher is PoE 1 only. PoE 2 has a structural verifier
+(`npm run verify:poe2`) but no numerical one. The schema validator checks JSON
+guides in `src/builds-poe2/`, and the PoE 2 guide route is wired into the
+catalogue.
 
 ## Filter evidence
 
