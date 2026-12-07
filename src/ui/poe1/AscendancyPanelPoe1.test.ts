@@ -6,6 +6,15 @@ const { topology } = vi.hoisted(() => ({
   topology: {
     nodes: [
       {
+        id: 1,
+        x: 110,
+        y: 200,
+        name: 'Elementalist',
+        stats: [],
+        notable: false,
+        keystone: false,
+      },
+      {
         id: 27038,
         x: 100,
         y: 200,
@@ -33,7 +42,7 @@ const { topology } = vi.hoisted(() => ({
         keystone: false,
       },
     ],
-    edges: [[27038, 58998] as const, [58998, 90000] as const],
+    edges: [[1, 58998] as const, [58998, 27038] as const, [58998, 90000] as const],
     backgrounds: [{
       x: 110,
       y: 200,
@@ -49,6 +58,7 @@ const { topology } = vi.hoisted(() => ({
       half: true,
     }],
     center: { x: 120, y: 200 },
+    startId: 1,
   },
 }));
 const originalTopologyNodes = [...topology.nodes];
@@ -87,6 +97,7 @@ describe('AscendancyPanelPoe1 official topology', () => {
     expect(markup).not.toContain('overflow-auto');
     expect(markup).not.toContain('min-w-');
     expect(markup).toContain('class="block h-auto w-full"');
+    expect(markup).toContain('data-node-id="1"');
     expect(markup).toContain('data-node-id="27038"');
     expect(markup).toContain('data-node-id="58998"');
     expect(markup).toContain('data-node-id="90000"');
@@ -100,16 +111,31 @@ describe('AscendancyPanelPoe1 official topology', () => {
     expect(markup).toContain('data-node-frame="small"');
     // Every node carries a transparent hit target, so the tooltip opens on
     // unallocated points too.
-    expect(markup.match(/data-node-hit="true"/g)).toHaveLength(3);
+    expect(markup.match(/data-node-hit="true"/g)).toHaveLength(4);
     // The allocated notable carries its lab badge.
     expect(markup).toContain('>L1</text>');
     expect(markup).toContain('aria-label="Shaper of Storms, allocated at this checkpoint — Shocks always increase damage taken by at least 15%."');
     expect(markup).toContain('aria-label="Unallocated Passive, not allocated at this checkpoint — Unallocated"');
-    expect(markup.match(/tabindex="0"/g)).toHaveLength(3);
+    expect(markup.match(/tabindex="0"/g)).toHaveLength(4);
     expect(markup).toContain('stroke="#111318"');
     expect(markup).toContain('stroke-opacity="1"');
     expect(markup).toContain('Shaper of Storms');
     expect(markup).toContain('Attack and Cast Speed');
+  });
+
+  it('connects the start node to an authored notable without measured path IDs', () => {
+    const markup = renderToStaticMarkup(createElement(AscendancyPanelPoe1, {
+      ascendancyId: 'elementalist',
+      selected: [{ node: 'shaper-of-storms', lab: 1 }],
+      selectedNodeIds: [],
+    }));
+
+    // The start, the intermediate path node and the notable are lit; the
+    // sibling branch that leads nowhere stays dark.
+    expect(markup).toMatch(/data-node-id="1"[^>]*data-selected="true"/);
+    expect(markup).toMatch(/data-node-id="58998"[^>]*data-selected="true"/);
+    expect(markup).toMatch(/data-node-id="27038"[^>]*data-selected="true"/);
+    expect(markup).toMatch(/data-node-id="90000"[^>]*data-selected="false"/);
   });
 
   it('keeps the public fallback honest and keyboard-readable without topology or artwork', () => {

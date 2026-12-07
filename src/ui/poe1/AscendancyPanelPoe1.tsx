@@ -13,6 +13,7 @@ import {
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 import poe1AscendancyNodeIds from '../assets/poe1-ascendancy-node-ids.json';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+import { ascendancyPathIds } from './ascendancyPaths.ts';
 
 function shortLabel(node: FullAscendancyNode): string {
   if (node.notable) return node.name;
@@ -80,6 +81,16 @@ function OfficialAscendancyGraph({
       labBySkill.set(node.id, point.lab);
     } else {
       unresolved.push(point.node);
+    }
+  }
+  // Light the root and the path to every authored notable. Measured path IDs
+  // are a subset of that path, but a step without a measurement would
+  // otherwise leave the chosen notables floating away from the start node.
+  const startId = topology.startId
+    ?? topology.nodes.find((node) => node.name === ascendancy.name)?.id;
+  if (startId !== undefined) {
+    for (const id of ascendancyPathIds(topology.edges, startId, [...labBySkill.keys()])) {
+      selectedIds.add(id);
     }
   }
   const positions = topology.nodes;
