@@ -469,7 +469,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         game="poe2"
       />
 
-      <BuildPlannerExport guide={guide} step={step} />
+      <BuildPlannerExport guide={guide} />
 
       <section id="filter" aria-labelledby="filter-title">
         <h2

@@ -24,23 +24,23 @@ export interface BuildPlannerExportState {
 }
 
 /**
- * One export for every design variant: build the file, download it, and keep
- * the BuildPlanner folder state. The variants only choose how to show this.
+ * One export for every design variant: build the whole-guide file, download
+ * it, and keep the BuildPlanner folder state. The variants only choose how to
+ * show this.
  */
 export function useBuildPlannerExport(
   guide: Poe2Guide,
-  step: string,
 ): BuildPlannerExportState {
   const preview = useMemo<BuildPlannerPreview>(() => {
     try {
-      return { ok: true, value: buildPoe2BuildPlannerFile(guide, step) };
+      return { ok: true, value: buildPoe2BuildPlannerFile(guide) };
     } catch (error) {
       return {
         ok: false,
         error: error instanceof Error ? error.message : 'The export could not be built.',
       };
     }
-  }, [guide, step]);
+  }, [guide]);
 
   const folder = usePoe2BuildPlannerFolder();
   const [status, setStatus] = useState<string | null>(null);

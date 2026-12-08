@@ -9,11 +9,11 @@ export function BuildPlannerStats({
   className?: string;
 }) {
   if (!preview.ok) return null;
-  const { counts, stepLabel, fileName, warnings } = preview.value;
+  const { counts, coverage, fileName, warnings } = preview.value;
   return (
     <div className={className}>
       <p className="text-[11px] text-zinc-400">
-        <span className="text-zinc-200">{stepLabel}</span>
+        <span className="text-zinc-200">{coverage.label}</span>
         <span className="mx-1.5 text-ink-500">·</span>
         {counts.passives} passives
         <span className="mx-1.5 text-ink-500">·</span>

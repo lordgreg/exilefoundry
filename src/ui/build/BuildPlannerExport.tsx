@@ -10,19 +10,14 @@ import {
 import { useBuildPlannerExport } from './buildPlanner/useBuildPlannerExport.ts';
 
 /**
- * The PoE 2 Build Planner export: one local `.build` file built from the step
- * the reader is viewing, with an optional direct write into the game folder.
- * It uses the same section title treatment as the shared Path of Building
- * export and deliberately has no extra card chrome.
+ * The PoE 2 Build Planner export: one local `.build` file for the whole guide,
+ * built from every authored step with level intervals. It keeps the optional
+ * direct write into the game folder. It uses the same section title treatment
+ * as the shared Path of Building export and deliberately has no extra card
+ * chrome.
  */
-export default function BuildPlannerExport({
-  guide,
-  step,
-}: {
-  guide: Poe2Guide;
-  step: string;
-}) {
-  const state = useBuildPlannerExport(guide, step);
+export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
+  const state = useBuildPlannerExport(guide);
   const { preview, folder } = state;
 
   return (
@@ -31,16 +26,16 @@ export default function BuildPlannerExport({
       aria-labelledby="build-planner-title"
       className="mt-8"
     >
-      <h3
+      <h2
         id="build-planner-title"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
+        className="text-lg font-semibold tracking-tight text-white"
       >
         Build Planner
-      </h3>
+      </h2>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-        A local <code className="rounded bg-ink-900 px-1">.build</code> file for
-        the selected step. It highlights this step&apos;s passives, ascendancy
-        points, gems and gear slots in the game; it does not change your
+        One local <code className="rounded bg-ink-900 px-1">.build</code> file
+        covers the whole guide. As you level, the game highlights the passives,
+        ascendancy points, gems and gear for your level; it does not change your
         character.
       </p>
 

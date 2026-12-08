@@ -242,6 +242,8 @@ export interface GearItem {
   budget: string;
   ilvl: number;
   rarity?: 'NORMAL' | 'MAGIC' | 'RARE' | 'UNIQUE';
+  /** Authored caveat or sourcing note shown with the item hint. */
+  note?: string;
 }
 
 export interface GemLink {
