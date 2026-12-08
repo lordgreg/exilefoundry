@@ -159,7 +159,7 @@ describe('PoE 2 filter adapter UI', () => {
       buildProfiles: POE2_LOCAL_BUILDS,
       initialState: {
         mode: 'build',
-        buildId: POE2_LOCAL_BUILDS[0].id,
+        buildId: 'grim-pillars-spell-totem-oracle',
         phase: 'campaign',
         strictness: 'soft',
       },
@@ -170,6 +170,24 @@ describe('PoE 2 filter adapter UI', () => {
     expect(buildHtml).toContain('builds/grim-pillars-spell-totem-oracle.webp');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('item matching is not verified against the live client');
+  });
+
+  it('lists every authored build in Our builds', () => {
+    if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
+    const html = renderToStaticMarkup(createElement(Poe2FilterAdapter, {
+      catalogue: POE2_LOCAL_CATALOGUE,
+      buildProfiles: POE2_LOCAL_BUILDS,
+      initialState: {
+        mode: 'build',
+        buildId: 'arc-stormweaver',
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      compile: { compile: compileLocalPoe2Filter },
+    }));
+    expect(html).toContain('Arc Stormweaver');
+    expect(html).toContain('Boneshatter Titan');
+    expect(html).toContain('Grim Pillars Spell Totem Oracle');
   });
 
   it('keeps the customized generated preview byte-identical to the validated download', async () => {
