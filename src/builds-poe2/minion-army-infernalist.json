@@ -337,8 +337,7 @@
         51821,
         20115,
         63243,
-        48160,
-        37778
+        48160
       ],
       "endgame-es": [
         44871,
@@ -774,7 +773,7 @@
           "id": "campaign-arsonist",
           "level": 14,
           "label": "Skeletal Arsonists and splash",
-          "summary": "Act 2's uncut supports buy Minion Splash I and Infernal Legion I, which is the point where the Arsonists become an army instead of a novelty. Swap the Snipers out once four Arsonists fit; Enfolding Dawn brings that moment forward.",
+          "summary": "Act 2's uncut supports buy Minion Splash I and Infernal Legion I, which is the point where the Arsonists become an army instead of a novelty. Swap the Snipers out once four Arsonists fit; Enfolding Dawn brings that moment forward, but it is aspirational here: no checkpoint equips it, so treat the body slot as a rare Energy Shield chest until one drops.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
@@ -835,7 +834,8 @@
                 "Enfolding Dawn",
                 "energy shield",
                 "Spirit"
-              ]
+              ],
+              "note": "Enfolding Dawn is aspirational at this level: no checkpoint equips it and its 0.5.0 availability here is UNKNOWN. A rare energy shield chest with Spirit is the fallback."
             },
             {
               "slot": "belt",
@@ -940,11 +940,7 @@
             "from": 14,
             "skill": "Pain Offering"
           }
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
+        },
         {
           "id": "maps-spectre",
           "level": 31,
@@ -999,11 +995,11 @@
               ]
             }
           ],
-          "watch": "Three different monsters are called Vaal Guard: one melee at 50 Spirit, one ranged at 60 and the bomber at 50. Bind the bomber. If the burning ground tanks your frame rate, keep Arsonists with the same supports and lose nothing but damage. The tower shield sits in the second weapon set and only counts while that set is active.",
+          "watch": "Three different monsters are called Vaal Guard, and the Spirit cost does not separate them: the melee and bomber versions both sit at 50 in the source table, which is a 0.5.5 figure and UNKNOWN at the pin. Bind by animation: watch one attack, then take the bomber that plants and lobs a bomb, not the guard that swings in melee or the one that fires a projectile. If the burning ground tanks your frame rate, keep Arsonists with the same supports and lose nothing but damage. The tower shield is modelled in Weapon 2 because the snapshot has one main-hand slot: in game it is the second weapon set, the same sceptre plus the shield, and its block only counts while that set is active.",
           "reason": "Authored from the Utzaal spectre section of the Maxroll reference; the three-Vaal-Guard warning is quoted from that source. Spectre stat values at the pinned patch are UNKNOWN and unmeasured, and whether a weapon-set swap that changes Spirit drops bound minions is UNKNOWN: test it before binding anything to the shield set.",
           "goals": [
             "Bind the bomb Vaal Guard, then confirm the Spirit reservation before adding anything else.",
-            "Take Profane Commander for the larger presence, then Deadly Swarm and At your Command.",
+            "Take Profane Commander for the larger presence, then Deadly Swarm; At your Command arrives with the level 45 tree.",
             "Wear the Dousing Charm from the moment Altered Flesh is taken."
           ],
           "lookFor": [
@@ -1032,12 +1028,16 @@
               ]
             }
           ],
-          "band": "maps",
+          "band": "leveling",
           "trigger": {
             "from": 22,
             "skill": "Bind Spectre"
           }
-        },
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
         {
           "id": "maps-entry",
           "level": 45,
@@ -1201,7 +1201,7 @@
           "reason": "Authored from the summary, ascendancy and gear sections of both references. The Storm Mage shock package and Malice are stated by the LugoHQ reference; neither is measured here.",
           "goals": [
             "Run the third trial as soon as the resistance cap survives the life reservation.",
-            "Add Lord of Horrors first for the reservation, then Fleshcrafting and Self Sacrificing.",
+            "Add Lord of Horrors first for the reservation, then Fleshcrafting; Self Sacrificing arrives with the level 85 shield step.",
             "Buy a Spirit sceptre before a damage sceptre; one more spectre beats a better roll."
           ],
           "lookFor": [
@@ -1467,8 +1467,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty27a6vvdTYDTT6cWiZZ4PaZw1sZukmSZpdp02l2sgEpSwTQIsANrRuloPsZ9wP8meHyApUaZsybKznYY3iUSCwI__-OEDRD__55eyQFdESMrZ6cSZ2hNEWMozyuankz8-vT6OJ_98cfT8I1aL3_KzmhZwx31xhNBz_Q1dUXL9nmfkdPLp91evJigtsJQfcElOJ5-pShcTlC6wwKki4h25IsXLWnHTPseFJBOksJgT9Wcrgv0vZ4JKTNkFTy-JeiN4XZ1OnAnCMiUsO191_5blRDBcUKkmqIC-Tyd-MDnRwr1VpJQIp4peEfh8QdTpJJy8OHrefEM0090qqgpyOnl3hRz0v__5H3RxSQqicIEuGK2IQJhl6E9epJjxCaoluSApZ9lngivOdKdmGicbPbvrPYe659_xnLI5uqiooEqiXPDyPj17PZn9vtAvheSMSiW13LIqsFzs07m_3rnr6s7PayGJtNB5QQRNTc8fMWXotzwngrL5PgME6wN4RuV_YlygNzUWIDFJlSBmELUg6BdSFAtes2yfQcL1QfxAD_KyUESQDL0uiFzo7jESBOys7YEqzot9xoh6BjaaOiM0w-pHiT7TouimIBc8vUQVTi_xnOwzRLw-RGymcVbw9NJCry6QICm_ImLZjZPzWqgFwtdY7KWtpOdQtq3H0bGqv5WUHZf4yx09IvT8RMec_nhxSYuiDT_9ZRV_7df7BOAL8zQq8Ayi_aUolyZZvFyNdI6LVOqeN27oa4ThWUGy04kSNZm8eP6GlCjlNVP67hUWFDP1NjudtGIYKSaI4ZJcVCRd3WkFfE8Z5axLQc4E_VXjgqrl6cSeIAlD6w7rsuSs3638WOAl9G7EelPwGS6cRjg0JyU8-J4onGGFjX5P3sA_ekJvSLkpZX96J7fM731dKCoXXF3UVcWFWp9hdw-93WFa-vHukUNndFOuG3MybTd84e2cUUUeyxu6PL1SUnfpDgU17Q7VSzfc7iY2Khmwr7mxu3FN-0NnsCHObmY956KSRD6WXf9gBAu1WFdOd-kO3TTtDtVKN9xu-viZzOo8fyx1vBZcqjNeztYVoi8ic_UOnXTPH6qVNUF208trWhQw4OPo5Zwzhec6y6_0snbxDrV0LQ9Vy9qQW9Vy0hbYzVq7JyTdUHDT5rE0bCTpBllpuS9ip-pwi6p7_Ryq7g2hds-8L7OMZK-pID_jEs-HUjDcRC-VqhkpCVO7ZuKNjg-d4DY5d4u5Jwm_tjnGCL8eCn5tndM7LNUbLKuBKcEtBPd2nVDb16HzuSHTN4Imt7nxiCa_bTS5za7fM5rcppOviia3wqb9-bb_hzLZyjFYKNubN5gKf6da2c3xoarlStg96qUW_T0pCLnQWh6qm7oNMvf3qJ2bXR9cQ7fKuke2bcjtdwTg_lDWbRog02KP9Nvr-eA0PCznbunnia0ptsbDuKh4lEXFXcGOpSJiuT3QmwZ7xrl56IFifEPEbwRcbnX0EV0egi6fBpraatyvAqe2iv-RK8LUqy8Vl7UYMrRpgNoWu9q73--hU9si5beyuthq-6-2vNgKo--3s_ytQGnXHqH0CKW_DpT-XmGTyRKPHf7tKAPBb27dM_SbHPdQgd-KuYd3EKwuFpQUWaP3T9c9kAj3kWmA3u4e8V2vZma603t7x6CIO3oH1JLHco5XhV5Q4eIzwZeMyN5qsruJVnfv8o0bHR7qFwMSPgG9nRVYVgsCRXulr7WLd6mpa3qoetbG3E0tq7Ntj6MZgDmrMdZQcP9g3V0KWu_mYOzbE-mbZHC26mlkcL7etvDTWAZvdYVxGfzwy-Ctq777H_e9kWhMy0eDfwasmVF61YqyDHXXd8R8pvnBWK8v0_0PF2wivdX5gvseMDgM5g2J9x1n0bth50tRYvg0bM8VAG3b7WHYG2M8gIFvlfvpnC0amZ6R6RmZnifI9PxifvDzONH_Uv-ODLN0aSK2NUYz6Foq0LdR5zNNg93yQK_XgyvJ7SLvcUKPL3GhhjymubPz8TzT_ODTeRvy7D4TqKu3oGiNAPbF0Ot9Hrw4GJLvCTAyI5P1vTFZI20-0uYjz7k_z7mV07j3r4tHSuP-lMZrQuDNA68FYf9eDkdi0wSZNnsEY6_vB4jHrbKODM7I4IwMzsjgjAzOyOCMDM7I4IwMzjfP4OxU-YfM1Sv5O1ut1-uDMS09EZ8A2fL3IKluOdVS0ewcSwWnSAbxoG6BmiZ7QMH1nh8ABW4T9Am4yMjHjXzcN87Hfa_YcKQc96Yc7_uywZFxHBnHkXEcGceRcRwZx5FxHBnHvweqvKWGwZNDc9M3dq9b0PrwN6n1hNnx9zQA3x79nXqKi_K9fhn10Gv14C6C2_dMY133D_d6vZXAuzuDVuWALzQq3s0VdOODp9GTZA-ul84XilE2v4Um7drszZXe6P1gKniruCM1NnJAIwf0nXJA38PrQsftznG7c9zuHLc7v-ftznEP8NY9wK3c_iF_5Wfk90d-f-T3R35_5PdHfn_k90d-_2_OGIz8_sjvj_z-yO-P_P7I74_8_lOv1iO_P_L7I78_8vvfAr-vX0f5aPVa1wnN6faRDpWkKWN3K2zVx-FwdU2cJ6Ce97igaW-t0l65K7OZdgfXuWa0_an7pPen4Wxbc_fvQGj9raTsuMRfRpZ-ZOlHln5k6f9-LP13sLoZNyLGjYhxI2LciBg3IsaNiHEjYtyIGDcixo2IcSPi26rW40bEuBExbkSMGxHjRsS4EfF32YhAqPkm9edPghCEzcS15OEENisqkq7vUOj9idX6i9GKCP3Dgj95kWLGJ0gJQv4kQlLOTif2v4IJSgssJUjutJ-Z0im2uYZ1Bj5fa1WaQv0qz0mq5OlkghjPiDyduEmYBJZne35o-X4cOZOTm0KGWsj-33dEueDl1xLSDXwrCX3XcvwwDK2e0F7k3SK64_cV3NFsWsdSE0ePLH3gRJYTu6Glp-H7QWj5kZdYiR8Hzaxsz7Utx7c9z3L8wI-beTqBF8SWE_t2ZLmu7yS9mXu-HcSW5weBZ3mhG4eWl9heZHlJHIeWb0ext64dy4-CILCC0HVCKwgTL7CCKHJsK0gC37FCO4yDIQ3u_Hfhv4IWXQdUA1rq9OnZvmN5vu-taTb2guimeu1IO9ANJfuJH7SqDqLYbRTuJK5vD6ndTqJkSPlxErlDJrDjxLd8J0mczhyR57VGCWFcPwzduDWQFyaRFQRObA8ay4vCdZNZoWO74ZDh9vrTjo9rvCSw9rFfEEWRFUa-bywZR17fnE4Q7m_UKAr8_U0bBKHdGTgONs3sR_agsQPH2cPkfgLTDGzf9cD8UecEfuz4210hDgOncwg_iRu3CJIoCe5yjn3-RsZX8Y0odO7hH1GUeA_kJEFsd67iJX7nMJ4fb7iN43mt87hBEFtubNvukCO5TuLfx52C4Qxyq1MFgWcPupYdx5afOIHXuJmfJF7cOptjB-52lwsSzzvE8azQ8SPHCp0kigZxxe5vTXzqPhglob3miHEc-FacxN7tLulEvnNvx3ShzU33tB0nsFzHCf3OVT3P6Tts6CThym0dZ8N5Az1n7cKO68WtI7t-5FueB6NsdeoogJZRFMWDDu54Tufm4Ep9Z3dt-zCXD0Pfbx0_SjzH8mMntC0_DgL3llBwbL8fEE7sOl8hLGLfNcFhhZ7re0MhsuePj79emDiRDbHi3xIwrhM0UWOHzqGhY9sbARTYcRdGYbQlmCBQHjaknDC-JbDc0Akt1_MAsPu2l7ShFvmJ0wWc7-0Ydk4SBPcOvsiOHiQEvXjXQLSdcDAc3dDbCEob2t8RmpHn3xKgYPGBMPWiGD7H0HKnkHXBp28N3CABz7kjfF3fC00QW2EQ2MngUnTrYcSnHLWOb7eh6wZPMH5DEKuNYj-MHzyW7ShuI9rzYncjrr3Ie-jo9iLX7WLcT7yhSA9DN7lHvIMfPO2oDxJvr9gH_QegrLvygJ-E-2UDO_EeLif4nhutMgMQhcAO6k_nnOV03hCF5ssF0Two3O4atOeb28sIPX_LqlohVpczIk4nfmBY0tMJYaRc6ixjBltrLBVQNaeTD5yRXvO38oxL2bZ_ftINaqQ1X_XnD1wR-aLZggQ2vdtzgsNvkOByLmY0ywg7FlQRia7sqetNnaOjTwsqEZUIo89UpQvIf9AJhk7gf9brSi5IUUzRy1QhB55quEZUFTV0scmZnvOyxCz7ST_gIkGqAqdEaoxkmkh0TdViiAvkLDVACvEcHihRTtVP-lHCMrgInXpIXuPK9KhlzrkYpFdmQKmYwdbPd0_R4CadYVL15tKKkIEJO_YPqCBSokwfeUUKXxKG1ELwer5AzW4Uul7QgiCqUEGvgKADXLjUU7lmKCM5gblRiV4xIubLZkvB6n_to8oZgE00Iwuq-QDFr4lAUjecok_XHFX1rKApsqfBNECC5ETAIBLhOVDeHGTEjf2ewZRKdCYIviTiR4ne4y-CFwWa1zQjCCs94rt6zn_5rx9lz_4FwfOaIKmwUMCJK_RpQcCuXFLFxRJVlMHE5rgkWhbbkJL8zG1dzkKSA8sPk8FXFLQCTYieqgkcNCMFv0ZYEIRrteCCZBZiXKGSYNgOy35C1wsCd5HktUhhfsUSkS_accADjBqoAln0lkhBMoQlknW6mB4d6UCkbG4-wA2M1DU_ntVKcYakdgkipp1_51SA93PtZwqLOdFd0zmjCoRTC-0FZFsEtI_OYSgh-DXKiOIMQyhyhsCx_2AEw6KBm45SLioJ9ssycF4GV5hUok6bKeaCkCn6hC-Jbv8r7ANQ8-x7rYeGLhIEViH6kY3dAq12vYein5rVed72oHdsJKowI4WFIKQaRVwDHQCmMDpCmC3VgrK5yQnujxLVLIWkZrbzJJpzRJniaOOIqh78xknOLlJ0VCPFhxLDNeh6MzEY_2h0Z6w1J-UU_V6bS58ExUXzALoglwtSYolmJOdwkF4nEsIyo9mNsJ-i34mkUmEdT7pvq02TesNLIklSzjILFTQHXVKRmUQFGFInV9Y5MsJFwVOs4GkIb92uooyRrAmYOeElUWI5PTp6jysJ_1TauLLx-i7XScUriVjzu44lr6cmt2lr8nI2kAjBwH-of8N1UPUlIZVuvrYHY5JpjotihtNLRPPGO4Q-1TYXOhVmRCrBl9KktVxAvAusiJl3P6FQiciXqqApVSYLqa7mVETkXJSgWpSRlALaNqbEqNI5jjMy3aBEqZHQKN0ssp8h1_4BzFstlpKmuOjn5xlJeUkkSheYG79vmqe8yPT3oju2Z9qCnYlOVeYZ0blAo_UZgca8AkPiYrpBmDUialfoJAz0kNpHWoFMKFpQMNIFmtXL3tSaQ2EgXwl-2hazKTqrl218Nz7czJezJpPKlFRg77qaC5yR6dERgAnIeZ-0d0iJBFfGD6lswtlCKWwpWYjDBpKFUpO9pvp4X5cDaqZogRRhNxKKHs9CuKqKJXotuFToDPwQZnDzBX0WygSv-jtWTSotiDKKWN8dWUsBXFw2RRaShSC5AMdoBWxpmPNW_F9bNzd1HENZftZV661lHfqhCmWcSPBJyHO6l5Lrn6CsOswoGKXFX29b82vWvqAl1ZkJlF-01UO7Vg5OBxFJWFpwSTIkOC9vhHmKmc64lSA4m6KXTcpFeMZr1ZS6Nry7omqhN4SB07apquQZzSkR6AoXNZQdk3o-Y1nJdtXb7vKbMKV61uhaUAXG1kJRif748OuH3z5_QFit564Kq3QxRRe6HstnaKFUJZ-dnJQmFUzn85OKE_dkVtMiO9aJQZ4Y0Y5hlsd0BTOO1xoha9UVHBRYKprKprdj96QSPKcFOSnqOV_8dbxUx5fJJZOeGUeeRIkdZ3lCjl2CvWM_iqLjmZ9mxzPbt2d5HnlBTqZoenR0oUiFuMiIODpGuxwCMHs1DWrWgKjBsuCAolxabc3nFWFEaJ-45shADPms60bxBkZsRxE_yg5HKI1FAPmsoIQ2Vg9PYNZCk8bdph28ULVgsocwdHneRBgw1jlnCuvCrIGoeQrI_xZuw-AllZLIqVHanYcS9H1IQGYFsQFRoOEwlqEMfra4hBLKTJrsD9JmUAjsFgVccJESAUGt8GyKXum02MqRQkJj_BrJCl8zY5oGThgQAh5_1tS8diagWZM6IazWsq5a4BUUQqSQBOErTAuNrSgzs52it_naLCDpKr25siBYr2eWvLZM1gNfbF2q8wmjK0DOkDZlUyZNEGoc0hhhl-MVxnmHEdusXu6K1ozSm2xXccrUWu5ajduUVNwsKymTqpkyRoxfkUItp-hCI761hSEkt9UicNWbXga-YjkvNOz5GV8zNIPaIU0kNNk55wK8qlHKricmWsVI5OmbPgBwYxSjH6QPLz0bKGeoZhkRqHvJqbW-IG5KuRZwQXCxWrFaA0IAChW4rXvgcVBfuqV60WQWo3HFkbgN5TYa2OfogdGCurnYXqFHqLspZu2afsPiOhEODLXhMgUkJ6naMPrvuqwasEmLDM2J0rNuAb3mV2UDWDZAepdtmwqvK7fsSnxrPEAonBWUEZNttLNy1qhojw34LpG1KHRdtl4HzxBGOc1hZbeCp9YQ8my0ALox8KMFrLDa03C0U971YtmB7ApTIQGnaKWH9g__uIFZp63oTWrEZQ0IyzhXtgQ_hBgDBJ4RiRaQ1zFb9j2kjRmwfK6Jhybp77xjPNDOlCMMxwU1o2DSoDAoWVemPkSu8NIs0oZhsnbYL0rgNaz8Eg39lEr-VePMrK6NjJrzuPHjHWs1kwZQzwVmUFjNKUS9gpLoXFCllx1dMmiBuCkJTTGrBJFAyzSa228jsXM5TSBJqHSazoFCDDTTsw1eqFvLGy1dE1wBCiWNo6yfZrUafolxBSXL2HsLG9VwUFApm-Bcl5HKlYF_wRCXxm6NnQFFE7Fu7ZWhe-O1tWzb_kynDF35juHOipbRs4YVaaMfk8gUr2BASAsCszkBff3Da-Fxa15DRzY-h_U6sTnK2mHsOWAESb-sbrSlE9TWwO7jVOAc_GQDfss2BnWi1xFICjVFb5VZEWc019ydgiAWOAU1dcCo5d0KjjNeq3alPKPzOQB7s1tlJjk9OvrIz9ACw4AEzfUp27U-DWIwNSXlmYGpWrj9EiEUbg2BDTiU2i-B97AMiaQdjgtEFSn1ZyhXUP1bXwCw81O7aG3sB_tzDVkL5ip5RuBCI7M-EmxSeQlLE1BhimtJDLFglg1zgjXm7niXxj3gUHGrt5ZObIRjuIJ3Nkyfnxg-_ej5yUesFr_lZ1COKJu7L_4PnXLkCA==",
-    "codeHash": "e8d82ca5bf581ab09bfeab7af012399b2872398d94cfc84f54113c4020558e75",
+    "code": "eJztXdty2ziavvdToFQ11bM1tMzzIR1nKnYn6VQn6Ww73bmcgkhIwpoC2ABoR3O1D7FPuE-y9QMgJcqULVl21unwJpEEEPjxHz98gOTn__yyKNEVEZJydjryxu4IEZbzgrLZ6ej3T6-P09E_Xxw9_4jV_NfpWU1LaPFfHCH0XL9DV5Rcv-cFOR19-u3VqxHKSyzlB7wgp6PPVOXzEcrnWOBcEfGOXJHyZa246T_FpSQjpLCYEfVHI4L7L2-EFpiyC55fEvVG8Lo6HXkjhGVOWHG-Gv4tmxLBcEmlGqESxj4dhdHoRAv3VpGFRDhX9IrA6wuiTkfx6MXRc_sO0UIPq6gqyeno3RXy0P_-9_-gi0tSEoVLdMFoRQTCrEB_8DLHjI9QLckFyTkrPhNccaYHNcs42RjZXx851iP_hmeUzdBFRQVVEk0FX9xn5KAjc9gV-qWQnFGppJZbViWW830GD9cH9309-HktJJEOOi-JoLkZ-SOmDP06nRJB2WyfCaL1CQKj8j8wLtGbGguQmORKEDOJmhP0MynLOa9Zsc8k8fokYaQneVkqIkiBXpdEzvXwGAkCdtb2QBXn5T5zJB0DG02dEVpg9YNEn2lZtkuQc55fogrnl3hG9pkiXZ8iNcs4K3l-6aBXF0iQnF8RsWznmfJaqDnC11jspa2s41Cuq-fRsarfLSg7XuAvd4yI0PMTHXP65cUlLcsm_PSbVfw1b-8TgC_M06jEE4j2l2KxNMni5Wqmc1zmUo-80aA_IwxPSlKcjpSoyejF8zdkgXJeM6Vbr7CgmKm3xemoEcNIMUIML8hFRfJVSyPge8ooZ20K8kbozxqXVC1PR-4ISZhaD1gvFpx1h5UfS7yE0Y1Yb0o-waVnhUMzsoAH3xOFC6yw0e_JG_hHL-gNWWxK2V3eyS3re1-Xiso5Vxd1VXGh1lfYtqG3OyxLP94-cuiKbsp1Y02m74YvvJ0xqshjeUObp1dKaj-6Q0G236F6aafb3cRGJT32NQ27G9f0P3QFG-LsZtZzLipJ5GPZ9XdGsFDzdeW0H92hG9vvUK200-2mj5_IpJ5OH0sdrwWX6owvJusK0R8i8-kdOmmfP1Qra4LsppfXtCxhwsfRyzlnCs90ll_pZe3DO9TS9jxULWtTblXLSVNgN2vtnpB0Q8G2z2Np2EjSTrLSclfEVtXxFlV3xjlU3RtC7Z55XxYFKV5TQX7CCzzrS8HQiF4qVTOyIEztmok3Bj50gdvk3C3mniT82uYYA_x6KPi1dU3vsFRvsKx6lgRNCNp2XVAz1qHruSHTN4Imt7nxgCa_bTS5za7fM5rcppOviia3wqb9-bb_hzLZyNFbKJvGG0xFuFOtbNf4UNVyJewe9VKL_p6UhFxoLffVTd0HmfY9aufm0AfX0K2y7pFtLbn9jgDc78u6tgMyPfZIv52RD07D_XLuln6e2J5iazwMm4pH2VTcFexYKiKW2wPddtgzzs1DDxTjGyJ-I-Byq6MP6PIQdPk00NRW434VOLVV_I9cEaZefam4rEWfoU0H1PTY1d7dcQ9d2hYpv5XdxVbbf7XtxVYYfb-T5W8FSvvuAKUHKP11oPT3CptMlnjs8G9m6Ql-03TP0Lc57qECvxFzD-8gWF3MKSkLq_dP1x2QCO3IdEBvd4_4dlSzMj3ovb2jV8QdvQNqyWM5x6tSb6hw-ZngS0ZkZzfZNqJV612-cWPAQ_2iR8InoLezEstqTqBor_S19uFdamq7HqqetTl3U8vqbtvjaAZgzmqONRTcvVh3l4LWhzkY-3ZE-iYZnK16Ghicr3cs_DS2wVtdYdgGP_w2eOuu7_7XfW8kGtPz0eCfAWtmlk61oqxA7ec7Yj7T_WCs15Xp_pcLNpHe6n7BfS8YHAbz-sT7jrPo3bDzpVhgeNVvzxUAbfrtYdgbczyAgW-V--ncLRqYnoHpGZieJ8j0_Gy-8PM40f9Sf48Ms3xpIrYxhp10LRXoZtT6jO2wWx7ojHpwJbld5D1u6PElLlWfx9iWna_nme4H387bkGf3lUBdvQVFawSwL4ZeH_PgzUGffE-AkRmYrO-NyRpo84E2H3jO_XnOrZzGvb9dPFAa96c0XhMCvzzwWhD272V_JNouyPTZIxg7Yz9APG6VdWBwBgZnYHAGBmdgcAYGZ2BwBgZnYHC-eQZnp8rfZ65Oyd_Zap1RH4xp6Yj4BMiWvwZJdcutlooW51gquEXSiwd1D2S77AEF10d-ABS4TdAn4CIDHzfwcd84H_e9YsOBctybcrzvjw0OjOPAOA6M48A4DozjwDgOjOPAOP41UOUtNQye7Fubbti9bkHvw39JrSPMjt-nAfj26L-pp7hYvNc_Rt33s3rQiqD5nmmsHf7hfl5vJfDuzqBV2eMLVsW7uYLufPAyOpLswfXS2Vwxyma30KRtn7250hujH0wFbxV3oMYGDmjggL5TDuh7-LnQ4bhzOO4cjjuH487v-bhzOAO89QxwK7d_yF_5Gfj9gd8f-P2B3x_4_YHfH_j9gd__izMGA78_8PsDvz_w-wO_P_D7A7__1Kv1wO8P_P7A7w_8_rfA7-ufo3y0eq3rhOZ0u0iHSmLL2N0KW41xOFxdE-cJqOc9Lmne2as0n9yV2Uy_g-ucnW1_6j7r_Gk419Xc_TsQWr9bUHa8wF8Gln5g6QeWfmDp_3os_XewuxkOIoaDiOEgYjiIGA4ihoOI4SBiOIgYDiKGg4jhIOLbqtbDQcRwEDEcRAwHEcNBxHAQ8Vc5iEDIvpP69SdBCMJm4VryeASHFRXJ108o9PnEav_FaEWE_mLBH7zMMeMjpAQhfxAhKWenI_df0QjlJZYSJPea10zpFGs_wzoDn6_1WphC_Wo6JbmSp6MRYrwg8nTkZ3EWOYEbhLEThmnijU5uChlrIbt_3xFNBV98LSH9KHSyOPQdL4zj2OkIHSTBLaJ7YVfBLc2mdSw1cfTI0kde4nipHzt6GWEYxU6YBJmThWlkV-UGvut4oRsEjhdGYWrX6UVBlDpeGrqJ4_uhl3VWHoRulDpBGEWBE8R-GjtB5gaJE2RpGjuhm6TBunacMImiyIli34udKM6CyImSxHOdKItCz4ndOI36NLjz34X_Clr0PVANaKnVZ-CGnhOEYbCm2TSIkpvqdRPtQDeUHGZh1Kg6SlLfKtzL_NDtU7ubJVmf8tMs8ftM4KZZ6IRelnmtOZIgaIwSw7xhHPtpY6AgzhInirzU7TVWkMTrJnNiz_XjPsPt9acdH9d4WeTsY78oSRInTsLQWDJNgq45vSje36hJEoX7mzaKYrc1cBptmjlM3F5jR563h8nDDJYZuaEfgPmT1gnC1Au3u0IaR17rEGGWWreIsiSL7nKOff5GxlfxjST27uEfSZIFD-QkUeq2rhJkYeswQZhuuI0XBI3z-FGUOn7qun6fI_leFt7HnaL-DHKrU0VR4Pa6lpumTph5UWDdLMyyIG2czXMjf7vLRVkQHOJ4TuyFiefEXpYkvbhi919NfOo-mGSxu-aIaRqFTpqlwe0u6SWhd2_H9KHPTfd0PS9yfM-Lw9ZVg8DrOmzsZfHKbT1vw3kjvWbtwp4fpI0j-2ESOkEAs2x16iSCnj2u7QVe6-DgRF039133MGeP4zBsXD7JAs8JUy92nTCNIv-WIPDcsBsKXup7XyEg0tA3YeHEgR8GfcGx59eOv16AeIkLURLeEiq-F9l4cWPv0KBx3Y3Qidy0DaA42RJGECIPG0xenN4SUn7sxY4fBADVQzfImiBLwsxrQy0Mdgw4L4ui_cMuSZLUCdLETR4kBIN010B0vbg3HP042AhKF_rfEZpJEN4SoGDxnjANkhRep9Bzp5D1wadvDdwoA8-5I3z9MIhNEDtxFLlZ7yZ06zXEpxy1Xug2oetHTzB-YxCrieIwTh88lt0kbSI6CFJ_I66DJHjo6A4S329jPMyCvkiPYz-7R7yDHzztqI-yYK_YB_1HoKy78kCYxftlAzcLHi4nhIGfrDIDUITAC-pX55xN6cxShObNBdEMKDS3HZqbzc3HCD1_y6paIVYvJkScjsLI8KOnI8LIYqmzjJlsrbNUQNKcjj5wRjrd38ozLmXT__lJO6mR1rzVrz9wReQLe_gIPHp72gTX3iDBTbmY0KIg7FhQRSS6csd-MPaOjj7NqURUIow-U5XPIf_BIBgGgf9ZZyg5J2U5Ri9zhTx4yrKMqCprGGKTLT3niwVmxY_6AR8JUpU4J1JjJNNFomuq5n0sIGe5AVKIT-GBBZpS9aN-lLACPoRBAySvcWVG1DJPueglViZAppjJ1m92j1Hv8ZzhUPWx0oqKgQV77t9QSaREhb7sihS-JAypueD1bI7sORS6ntOSIKpQSa-AmgNcuNRLuWaoIFMCa6MSvWJEzJb2MMHpvu2iygmATTQhc6qZAMWviUBSdxyjT9ccVfWkpDlyx9E4QoJMiYBJJMIzILs5yIit_Z7BkhboTBB8ScQPEr3HXwQvSzSraUEQVmiuVCWfnZwsTMN4NjupOPFPJjUti2PdTZ4YTzkGrR_TlY8cr3XSor-rZ_zn__xBdhypJHhWEyQVFgpo9bU54SBgqWgu7bTH_kkl-JSW5KSsZ3z-5_FSHV9ml0wGRiB5kmRuWkwzcuwTHByHSZIcT8K8OJ64oTuZTpMgmhIHTbiaWwW9bsIB_abDQRBcgJJ814-PPf_YTcbo05yAx3JJFRdLVFEGJpvhBdGDuIZo5Wd-E0wOkhxOLsBM-IqCvaEL0UY0KQFNSMmvERYE4VrNuSCFgxhXaEEwHPEVP6LrOYFWJHktcrBcuUTkiw4J8G0jP1Ugiz7mKUmBsESyzufjoyOdYiibmRfQgJG65seTWinOkNTOTsS4jdwpFRDXXEeQwmJG9NB0xqgC4dRc-zfZFtvNozOYSgh-jQqiOMOgVc4QhOzvjGDYDnEzUM5FJcEziwLCksEnTCpR53aJU0HIGH3Cl0T3_wXONqh59r3Wg6XABIH9lX5k4wREq12fC-mnJvV02oygT6EkqjAjpYMgWVhFXAPFAaYwOkKYLdWcspnJdv4PEtUsh3RtjiglmnFEmeJo49qtnvzG7dQ2B-h8hRTvS3nXoOvNlGf8w-rOWGtGFmP0W20--iQoLu0D6IJczskCSzQhUw5fDtApkrDCaHYjoY3R7-rfGJcOxN9mYnXADYwzQpPNdwt-Bfmb23zak2mfoQnkKO23WvlcOz4s_5KQSn-2tmRIyNouEFetbrHJ6FNclhOcX47Rb0RSqbBOaVoJTlOp9GmjRJLknBUOKukUBKaiMLUCYLyub6yNOITLkudYwdOQYXW_ijJGChvZM8IXRInl-OjoPa7kkVFTVyG62kjFK4mY_U7NktdjU12ahfcoCNoE2aaPjYUjOrUeLPRtwpnQai-IVIIvpSkqUwG6E1gRs-RuOqcSkS9VSXOqTA1QbcWviJhysQCtooLkFPY6xt0wqnSF4YyMN6hoaiQ0-jYUxzPku38Dx6nmS0lzXHar44TkfEEkyueYm9i03XNeFvp92V6XNH3BxESnU_OMaK1vNT4h0JlXYENcjjeISiui9oJWwkhPqd2jEcikCwfKdT5Hk3rZWZq9jAfyLSCWGgcfo7N62eQgG2d2vZzZbC9zUoGt62omcEHGR0cA5SAvf9KeISUSXBkXpNKmHAflcJTnIA4Hdw7KTYYd62uVbZ6qmaIlUlC6NpKens9BuKrKJXotuFToDHwQVnDzhxEdVAhedU8KbboviUkHnVOptZjl4tJCHEhogkwFOEYjYEOCnTfi_9K4uUFRGEDRsxYrbQVVMA5VqOBEgk9CLtajLLj-6s9qwIKCURr0-7Yxvz4tKemC6uwJyi-bCqddawpOB2WBsLzkkhRIcL64EeI5ZroqVIARxuilLQsIT3itbDluQrst_A56Qxg4bZOlFrygU0oEusJlDaXRZJ3PWFay4Rya2xUmTKleNboWVIGxtVBUot8__PLh188fmoxt01aFVT4fowuNGeSzhwNwf1-Hio5dLvjwBoJyDIRa4af_0PZ7bFCH_m7Q5V6SjY-OLhSpEBcFEUfHaJfLHuZMzu6RNGq1tQscXiyWToODeEUYEdoHrzkysEs-a4dR3EKr7cjqB9liK6XxGaDBFbzSztHBWJg1cM2697iFXKoWTHZQl4Ysm6gL5jrnTGENVvS2wzwFhzzN5gomX1ApiRwbpd15-US3g0nMfnEDtkHHfnxHGXw9dQnVmpm03J2kydiQSBpkdMFFTgQkEYUnY_RKp-FGjhwSKOPXSFb4mhnTWIhlgBlE2Jmtsc1KQLMmVUMYr2V5NccreIhIKQnCV5iWGm9SZlY7Rm-na6uAJK_0IdpcbzWmkDodk2XBFxuXan3C6Ap2E5CmpS3LJug15LFG2OUajXHefhQ7qZe7IlijdJtdK06ZWsuVq3ltCceWRKBMKrtkjBi_IqVajtGFRsFrNAAk09WWfzWa3vS_YlNeaoj1E75maAK1SppIsNVgygV4lQMRZ3dHWFZUYIMQdPp8BsGaz0l-aYQnf9a0koiacqAEseqd8GKJZAn6BpQkoLB2t-b5nEhlKzGEkjaRNciut3Iao0gU6MYQNkTGIYxtkL4g96yndKOaFUSg9od0nXXqxcIWrZw5weWKG3F6hIBdASzQCAjeDrW0JYVKm9WMwhRH4rZdh9XAPtdbjBZu7j4gjizqBoyRY9awR30biJ6pNty1hMQoVRPC_1UvKgusaVmgGVHSbPjNBksz-dKCs41NU5vpLZrRKEW2cKYxHjgNZyVlxGQ6HSicWRXtccmjTaIN4l6XrTPAM4TRlE5hp72C4k4fyrZaAN0YqNWAc9h9a-jdKu96vmw3FBWmAuLFKD12__aPG_h83Ihu0zJe1IAmjXMVS_BDiG_YbRREojnUFMyWXQ9pYgYsP9UUly04O99K6OlnSiGGK6macjIpWJgdga6K3e1AhZdm09y_JdAO-0UJvLYveIn6vq4n_6xxYdgOI6MmxW58QcxZrcRuHmYCMyjq5qar3i1KdC6o0lusNhk0mw5TjmwhrQSRQABaze13ZN26nKYqJVRZTRwCCABC89kGA9lyK0ZL1wRXgLiJdZT1G9OOZTIZV1Aujb238J6W7YQqbYNzXUYqVwb-GUNcGrtZO8OOgYh1a68M3ZmvqaPbTgJbZeiqewwtK5psxVwY_ZhEpngFE0JaEJjNCOjrH0GzFWjMa4hv63NY74ntdel2PzEDfCLpl1VDS5CwotliHOcCT8FPNrYasolBneh1BJJSjdFbUx1RQaeaJVYQxALnoKYWlDXEbMlxwWvVsAITOpvBJsaci5pFjo-OPvIzNMdS18KZvsm9NqZBK6am5LwwEFkLt18iBNCg4bcBplL7JdA7jiH1tMNxgagiC_0ayhUgj8YXAGj92GzQrf3gJNgeC4C5Frwg8IGVWV87N6l8AdswUGGOa0kMiWK2SDOCNd5v6SXrHnBxvdFbQ-9a4Riu4HdBxs9PzMnN0fOTj1jNf52eQTmibOa_-D_VabNr",
+    "codeHash": "56e080ae40cb3b3cd6ec86561094b9de23b76cefc4cf70c222873e6431b74d34",
     "steps": [
       "campaign-command",
       "campaign-spirits",
@@ -1483,7 +1483,7 @@
   },
   "guide": {
     "summary": {
-      "text": "This is a Witch minion army on an Infernalist shell. Act 1 is Volcano plus a Skeletal Sniper Command; Act 2 replaces the Snipers with Skeletal Arsonists once four of them fit; the end of Act 3 swaps the army for Vaal Guard spectres bound with Bind Spectre. Summon Infernal Hound from Loyal Hellhound is 10% less damage taken through Loyalty while it lives, and your own defence is Energy Shield, Energy Shield recovery and block behind a tower shield. Two public 0.5.5 references agree on that shell: Helm Breaker's Maxroll guide at and LugoHQ's Infernalist league starter at The repository pin is game 0.5.0 and PoB2 v0.23.1, so gem behaviour and every number below are authored, not measured; where a source only exists for 0.5.5 it is labelled as such.",
+      "text": "This is a Witch minion army on an Infernalist shell. Act 1 is Volcano plus a Skeletal Sniper Command; Act 2 replaces the Snipers with Skeletal Arsonists once four of them fit; the end of Act 3 swaps the army for Vaal Guard spectres bound with Bind Spectre. Summon Infernal Hound from Loyal Hellhound is 10% less damage taken through Loyalty while it lives, and your own defence is Energy Shield, Energy Shield recovery and block behind a tower shield. Two public 0.5.5 references agree on that shell: Helm Breaker's Maxroll guide at https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide and LugoHQ's Infernalist league starter at https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe, both 0.5.5 Forbidden Rites read on 2026-12-07. The repository pin is game 0.5.0 and PoB2 v0.23.1, so gem behaviour and every number below are authored, not measured; where a source only exists for 0.5.5 it is labelled as such.",
       "facts": [
         "Two independent 0.5.5 references agree on the minion army, the Hound plus Loyalty and an Energy Shield and block defence.",
         "The guide is pinned to game 0.5.0 and PoB2 v0.23.1; no step is a PoB measurement.",
@@ -1491,7 +1491,7 @@
       ]
     },
     "leveling": {
-      "text": "Level as a two-button summoner. Volcano first so the target is ignited, then the Skeletal Sniper Command so the gas arrow detonates on it; Unearth on the corpses adds bone constructs for free. Take the King in the Mists Spirit reward for Raging Spirits and enable the buff in the skills panel, or Volcano will not summon anything. Act 2's uncut supports go into Minion Splash I and Infernal Legion I, and you swap to Skeletal Arsonists when four of them fit, not on the first gem. Run the Trial of the Sekhemas before Act 3 ends for Loyal Hellhound. Resistances first, minion levels second, life third; the tree is an authored allocation over the pinned 0.5.0 geometry.",
+      "text": "Level as a two-button summoner. Volcano first so the target is ignited, then the Skeletal Sniper Command so the gas arrow detonates on it; Unearth on the corpses adds bone constructs for free. Take the King in the Mists Spirit reward for Raging Spirits and enable the buff in the skills panel, or Volcano will not summon anything. Act 2's uncut supports go into Minion Splash I and Infernal Legion I, and you swap to Skeletal Arsonists when four of them fit, not on the first gem. Run the Trial of the Sekhemas before Act 3 ends for Loyal Hellhound. Utzaal, at the end of Act 3, is where the damage moves to bound Vaal Guard spectres: bind only the bomber and keep the Arsonists with the same supports as the fallback. Resistances first, minion levels second, life third; the tree is an authored allocation over the pinned 0.5.0 geometry.",
       "facts": [
         "Volcano ignites, the Sniper Command detonates, Unearth adds constructs.",
         "Raging Spirits must be enabled in the skills panel.",
@@ -1499,15 +1499,15 @@
       ]
     },
     "maps": {
-      "text": "Mapping is where the army stops needing you. Bind the bomb Vaal Guard spectre in Utzaal and keep the Arsonists as the fallback if the burning ground destroys your frame rate; the Maxroll guide is explicit that this is a performance decision, not a power one. Altered Flesh is the second award: 20% of physical damage taken becomes chaos and 20% of cold and lightning become fire, so chaos resistance stops being optional. Beidat's Will is the third award: 25% of life becomes Spirit, which buys the second Cleric and more spectres. Buy Spirit before damage on every sceptre upgrade.",
+      "text": "Utzaal is where the army stops needing you. Bind the bomb Vaal Guard spectre there and keep the Arsonists as the fallback if the burning ground destroys your frame rate; the Maxroll guide is explicit that this is a performance decision, not a power one. Altered Flesh is the second award: 20% of physical damage taken becomes chaos and 20% of cold and lightning become fire, so chaos resistance stops being optional. Beidat's Will is the third award: 25% of life becomes Spirit, which buys the second Cleric and more spectres. Buy Spirit before damage on every sceptre upgrade.",
       "facts": [
-        "Bind the 50 Spirit bomb Vaal Guard, not the melee or 60 Spirit ranged one.",
+        "Bind the Vaal Guard bomber by its throw animation; the Spirit cost is 0.5.5 source data and does not separate it from the melee version.",
         "Altered Flesh converts 20% of physical taken to chaos and 20% of cold and lightning taken to fire; chaos resistance is the requirement.",
         "Beidat's Will reserves 25% of life for Spirit."
       ]
     },
     "bossing": {
-      "text": "The boss rotation is summon, curse, offer, command. Cast Volcano until ten Raging Spirits are up, apply Frost Bomb and Elemental Weakness, drop Pain Offering, then let the spectres and Arsonists work while you refresh Volcano and the Command. Keep the hound alive: Loyalty is 10% less damage taken and it does nothing the moment the hound dies. Minion AI is the real limit on single target, so fight in enclosed rooms where the army cannot spread. Anything about 0.5.5 spectre behaviour, Genesis minion modifier values or the Wasps min-max variant that is not written here is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide , https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe. .",
+      "text": "The boss rotation is summon, curse, offer, command. Cast Volcano until ten Raging Spirits are up, apply Frost Bomb and Elemental Weakness, drop Pain Offering, then let the spectres and Arsonists work while you refresh Volcano and the Command. Keep the hound alive: Loyalty is 10% less damage taken and it does nothing the moment the hound dies. Minion AI is the real limit on single target, so fight in enclosed rooms where the army cannot spread. Anything about 0.5.5 spectre behaviour, Genesis minion modifier values or the Wasps min-max variant that is not written here is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe (LugoHQ, 0.5.5 The Forbidden Rites, read 2026-12-07).",
       "facts": [
         "Volcano to ten spirits, then curse, Offering and Command.",
         "Loyalty only applies while the Infernal Hound lives.",
@@ -1524,9 +1524,20 @@
         "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Restored the two 0.5.5 reference URLs in the summary and the bossing sources with author and read date.",
+        "Moved maps-spectre into the leveling root: the Vaal Guard swap is Act 3 campaign content, not a maps step.",
+        "Reworded the spectre goals so At your Command is attributed to the level 45 tree and identified the Vaal Guard bomber by animation instead of Spirit cost.",
+        "Clarified that Weapon 2 models the tower shield on the second weapon set and that Enfolding Dawn is aspirational.",
+        "Trimmed the Lv62 tree by one point, deferring Self Sacrificing to the level 85 step, and cleaned the dangling punctuation in the bossing section."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-command": [
       {

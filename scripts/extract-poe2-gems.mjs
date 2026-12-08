@@ -87,6 +87,7 @@ function project(guideName, record) {
   return {
     name: guideName,
     sourceName: record.base_item.display_name === guideName ? undefined : record.base_item.display_name,
+    id: record.base_item.id,
     kind: record.gem_type === 'support' ? 'support' : 'skill',
     gemType: record.gem_type === 'support'
       ? 'Support'

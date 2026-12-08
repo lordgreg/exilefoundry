@@ -375,7 +375,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               gear={selectedGear}
               note="authored gear"
               showFlasks={false}
-              slotLabels={{ 'Weapon 2': 'Offhand' }}
               game="poe2"
             />
           ) : (

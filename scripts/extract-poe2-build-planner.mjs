@@ -39,6 +39,7 @@ const DEFAULT_GEMS = resolve(
   ROOT,
   '.cache/poe2-spike/upstream-0.24.0/src/Data/Gems.lua',
 );
+const GEM_FACTS = resolve(ROOT, 'src/generated/poe2/gems.json');
 
 /**
  * Guide names that the pinned PoB table spells differently. The minion gems
@@ -48,7 +49,7 @@ const GEM_ALIASES = {
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
-  "Morrigan's Insight": "Mórrigan's Insight",
+  'Bind Spectre': 'Spectre: {0}',
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',
@@ -146,6 +147,34 @@ export function collectGemUsages(guides) {
  * game has several weapon-specific variants, the first id wins so the output
  * stays deterministic.
  */
+/**
+ * Fill ids that PoB's Gems.lua does not carry yet from the committed RePoE
+ * 0.5.5.10 gem facts. The facts use the game's BaseItemTypes path, which is the
+ * same id space the Build Planner reads.
+ */
+export async function applyGemFallback(gemIds) {
+  let data;
+  try {
+    data = JSON.parse(await readFile(GEM_FACTS, 'utf8'));
+  } catch {
+    return gemIds;
+  }
+  for (const [name] of [...gemIds.unresolved]) {
+    const facts = data.gems?.[name] ?? [];
+    const entry = {};
+    for (const fact of facts) {
+      if (!fact.id) continue;
+      if (fact.kind === 'support') entry.support = fact.id;
+      else entry.skill = fact.id;
+    }
+    if (Object.keys(entry).length > 0) {
+      gemIds.gems.set(name, entry);
+      gemIds.unresolved.delete(name);
+    }
+  }
+  return gemIds;
+}
+
 export function resolveGemIds(byName, names) {
   const gems = new Map();
   const unresolved = new Map();
@@ -209,7 +238,10 @@ async function main() {
   const resolvedPassives = resolvePassiveIds(data.nodes ?? {}, passiveIds);
   const resolvedAscendancies = resolveAscendancyIds(data.classes ?? [], ascendancies);
   const gemUsages = collectGemUsages(guides);
-  const gemIds = resolveGemIds(parseGemsLua(gemBytes.toString('utf8')), gemUsages);
+  const gemIds = await applyGemFallback(
+    resolveGemIds(parseGemsLua(gemBytes.toString('utf8')), gemUsages),
+  );
+  const gemFallback = JSON.parse(await readFile(GEM_FACTS, 'utf8')).source;
 
   // Some tree and gem ids the guides use have no official entry yet. Record
   // them so the exporter can skip them explicitly, never guess an id.
@@ -237,6 +269,12 @@ async function main() {
         commit: GEM_SOURCE.commit,
         path: GEM_SOURCE.path,
         sha256: GEM_SOURCE.sha256,
+      },
+      gemFallback: {
+        repository: gemFallback.repository,
+        commit: gemFallback.commit,
+        path: gemFallback.path,
+        sha256: gemFallback.sha256,
       },
       scope: 'Only ids referenced by src/builds-poe2/*.json.',
       missingPassives: resolvedPassives.missing,

@@ -15,6 +15,8 @@ export interface Poe2GemFact {
   name: string;
   /** Source record name when the guide uses an older name. */
   sourceName?: string;
+  /** RePoE BaseItemTypes id, used as the Build Planner fallback. */
+  id?: string;
   kind: Poe2GemKind;
   gemType: string;
   colour: Poe2GemColour;

@@ -606,36 +606,30 @@
       "maps-atlas": [
         8867,
         2857,
-        38578,
-        12882,
-        25618,
         49759,
         64789,
-        65413
+        7246,
+        39204
       ],
       "endgame-archon": [
         8867,
         2857,
-        38578,
-        39204,
-        7246,
-        12882,
-        25618,
         49759,
         64789,
-        65413
+        7246,
+        39204,
+        12488,
+        49189
       ],
       "endgame-minmax": [
         8867,
         2857,
-        38578,
-        39204,
-        7246,
-        12882,
-        25618,
         49759,
         64789,
-        65413
+        7246,
+        39204,
+        12488,
+        49189
       ]
     }
   },
@@ -964,7 +958,7 @@
               ]
             }
           ],
-          "watch": "The Maxroll reference states Sigil of Power requires a Chiming Staff in Weapon Set 2; whether the skill comes from the base or from a socket is UNKNOWN, so keep the staff equipped and fall back to Elemental Weakness plus Frost Bomb if the sigil will not cast. Long Fuse II slows Frost Bomb's pulse but the exposure lands harder, which is the intended trade.",
+          "watch": "The Maxroll reference says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN, so keep the staff equipped and fall back to Elemental Weakness plus Frost Bomb if the sigil will not cast. Long Fuse II slows Frost Bomb's pulse but the exposure lands harder, which is the intended trade.",
           "reason": "Authored from the Maxroll ascendancy order (Constant Gale first) and its level-25 Chiming Staff requirement; no measured checkpoint exists for level 31.",
           "goals": [
             "Take Constant Gale as the first ascendancy award, then plan the Trial of Chaos for level 40.",
@@ -1002,7 +996,7 @@
           "id": "maps-entry",
           "level": 55,
           "label": "Archmage and the mana pool",
-          "summary": "After the campaign Archmage goes in and the character stops being a lightning caster with mana and becomes a mana pool that casts lightning. Archmage reserves Spirit, so body armour and amulet together need about +60 Spirit, or about +51 with a 20% quality Archmage. Strike Twice is the second ascendancy award: two shocks on one target at 25% less magnitude each, which is why shock magnitude has to be bought back on the tree and on jewels.",
+          "summary": "After the campaign Archmage goes in and the character stops being a lightning caster with mana and becomes a mana pool that casts lightning. Archmage reserves Spirit, so body armour and amulet together need about +60 Spirit, or about +51 with a 20% quality Archmage. Strike Twice is the second ascendancy award from the Act 3 Trial of Chaos and is already allocated here: two shocks on one target at 25% less magnitude each, which is why shock magnitude has to be bought back on the tree and on jewels.",
           "main": "Arc",
           "gems": [
             {
@@ -1148,11 +1142,11 @@
               ]
             }
           ],
-          "watch": "Siphon Elements is the automation layer: it can spawn an Elemental Infusion remnant when you freeze, shock or ignite, which reduces how often you have to wait for an orb to expire. Its exact trigger behaviour at the pinned patch is UNKNOWN; fall back to Orb of Storms expiry if no remnants appear.",
+          "watch": "Siphon Elements is the automation layer: it can spawn an Elemental Infusion remnant when you freeze, shock or ignite, which reduces how often you have to wait for an orb to expire. Its exact trigger behaviour at the pinned patch is UNKNOWN; fall back to Orb of Storms expiry if no remnants appear. The third ascendancy award needs an endgame trial: a Djinn Barya at area level 60+ with three floors, or a ten-room Inscribed Ultimatum at area level 75+. Take Force of Will there when your mana pool can carry the split.",
           "reason": "Authored from the Maxroll Atlas transition to Chaos Inoculation; the shield threshold is authored guidance and explicitly unmeasured.",
           "goals": [
             "Reach Chaos Inoculation only with a shield pool you trust.",
-            "Take Multiplying Squalls so more elemental skills can be active at once.",
+            "Take Force of Will at the third trial (area 60+) for the mana-before-life split and the Arcane Surge scaling.",
             "Keep one non-Chaos-Inoculation chest for content that out-damages the shield."
           ],
           "lookFor": [
@@ -1260,7 +1254,7 @@
           "watch": "Neither Sione's Temper nor Arbiter's Ignition is an item: both are lineage supports in the pinned data, so there is no unique to buy for this step. Their exact 0.5.0 text is UNKNOWN here, and the rares are the fallback. Two Arcane Surge on Critical Hit smalls sit on the path to Touch the Arcane; they are pathing passives, not a crit plan.",
           "reason": "Authored from the Maxroll endgame outline; the two recommended uniques are named but never modelled and their modifier text is marked UNKNOWN.",
           "goals": [
-            "Take Force of Will as the fourth ascendancy award for the Arcane Surge scaling and the mana damage split.",
+            "Take Storm's Recollection at the fourth trial (area 75+) so Mana Remnants reappear and can be collected from further away.",
             "Take Archon of the Storm and keep Elemental Weakness on Cursed Ground for the proc.",
             "Buy Sione's Temper first if clear speed is the problem, Arbiter's Ignition first if bosses are."
           ],
@@ -1416,19 +1410,19 @@
       "award": 2
     },
     {
-      "node": "multiplying-squalls",
+      "node": "force-of-will",
       "award": 3
     },
     {
-      "node": "force-of-will",
+      "node": "storms-recollection",
       "award": 4
     }
   ],
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty4ziSffdXIBTR0bsztMw7RXe5JqqqL1uxdYt2TXfsvkxAJCRhTAIcALTLb_sR-4X7JRuZACVKlmzJcnVXd_HFIYkkkMg8eTuArGd_-1RX5JopzaW4GAVjf0SYKGTJxfxi9PePP55ORn97fvLsAzWL97OXLa_gSvj8hJBn-I5cc3bzVpbsYvTx5x9-GJGiolq_ozW7GF1KVTDFtB6RYkEVLQxTb9g1q160RtpnZrTSbEQMVXNmfunE8P8RjEhNubiUxRUzPynZNhejYESoLpgoX_WmMFLVN4xeMzUiFYx9MUqS0RkK-NqwWhNaGH7N4PUlMxejdPT85Jl7R3iJwxpuKnYxenNNAvJ___O_5LKh6sojPyqpDXkp6ymhoiQ_VrRm5FdaVSPSanbJCinKXxltpMCR7VrONoYP-8OnOPx7NSVyRlB2TaZsJhWzcx4ycLQmd4wjv1AFUaypaMH04SPG_RHDEEd8SwUlH1ndMG1QCz9UrGbC0Ir8yuiVQOvuP0XSnyKy2n4lhTZUGPITrRjOccnnvAIVfZA3YNj9x0_74ydJp5RFTed2aLNgpIY1NVIeZMesP3LmW8kXVGryWsiirajhUiynYIKp-S3RC86q8uC5Jv25JnYVK73DetxUL9SUG6a-1eT1XHCQ4JBp8jUE-XZN6KD4rubitKafzsm_Wlpxc4szUtIwNWOFIdrQ2eyB6Qh5doZeiC8vr3hVdQ6Jb1Ye2b19tEs-t0OQik4hCLyqGFU2iLxYzfeKVoXG8Tcu4GdM0GnFyouRUS0bPX_2E6tJIVth8Oo1VZwK87q8GDnPErRmlw0rlh-4ABSMOpVdjPwR0TDB8rEPFb0FTNvJfqrklFaBm5LMWQ03vmWGltRQq7uzn-APivkTq91U67Ke3SPsz7Th5SuqDRfzy7ZppDJ90fEycdfJ64cXYYfoj3rskrZKeGeB9vYNM7-UWhPZgLt9LmMj5ABxfa2tcPigwpbPH6umniD7W_8tnQs-46x8oRjdYv7ldQI37G__tXGPXdl2Ib8cBECUsXm_h4BeNfAQArrnj0bASpCdyjnrIulmUD2sEPmCwmk6hNPfKpyuAeJzmfu9mr6fdVOsNLcx9wPG7w1yrL7W5NkfCK9FoRjV7A2vudmChPfXTNFpK0oqCrY_EtaGPXZp22X8cgLrnql1FwiG1PpUqfWe3McYBJKfWS2oMHrLOv-DqloKXpDunv2Xujn68Qlyh7RfDuT3rCV2Qv6LqCX25B421PuWcvG59PpCFX2N4tsOg_EOXb5QxbFaxHmOKh4-3sh76ocjCggc-AlriN54-yz1lRRGyapi5fdMG9UWwE5siR6r-0jvxn2XvXWWY416v-gHqUDzkil2T724uqcz-gFLXx_9CZa9Q9w_avG40_OH6vEJq8cB_xb_37NpC4zo70xD7cL871ssf5CGCfPDp0bqVrEtQLA3kO6OfVGwPu6xS9sh5dfZEzxYBT52v-jLKAtDfygLh7JwKAufMC3uXLILCK1sNbyU24hTrgHa7s59V7s58LGL3SnoH7UE3hnlhhJ4KIGfvATuZ__PBX-YYzlFv7LqT_0Q-nuDHF9N9eTZHxk_zGa84EwUt1sgsbq4P-5Xzxy7oi2i7b8udxiEi3J7JWOvE7jhgDpmNeoTVDHbRdwP4a9aBQfWPg-0l7Xy6mhVDxNbDl49BPM7Ax4NjbsSHhAMQXc_zOD00LZtBMbnC8MEhEGr5D2D4GrUo8PfFgEPXF4JhxWXwFoL83iZ2OsHLc6N-SSr25Tvj0Rt7IT5QG08HbXxYNf_qCOcQ8s_tPxDy_8nbAOGln9o-Y9r-TfC3kbXf0zbf1Tc2ynq4PVD8z80_19l82-L2n-z33QhUBCH__7ZDkXDXO9n7htQPRVufDfqIbD3xzn6sPSaTANhMhAmA2EyECZfOWGyc5lvpJj_CF-P3JoK4SqBywckwm7EJ0iD24Q7nAs68Ou2Aws0sEADC_Qn7AcHFmhggQYW6Gvz-oEFemIWaMMJ-kTQo5mgo-C_XcKBDxr4oIEPGviggQ_aOyt-gH9tpoFQ-IwNL7bdG12v-2yP1hfvfIL-1834pegFcnP3dfA7xcLqwj7VwlN9S31dpMNZl6P_FdnAwww8zMDD_Ak7soGHGXiYgYf52rx-4GEGHmbgYQYeZuBhBh5m4GEGHmbgYZ6Uh_mNFXXJm4UULj7p9RQDV8jq0sM5pj_U8VlmXbDDiatj_q_9wFkNnNXAWf0Ju9eBsxo4q4Gz-tq8fuCsBs5q4KwGzmoXZ7X7yyNKVlLMWfl9q2ivmNpAx_I20t23D0h2Df4EWLlX7oGyGyi7gbI77N_qbjj85n_WPeZf6x7l6Dtl_VIIpoGhHBjKr5yhXFOY4x2N4vP55_vhlzf8mot5_zu3ve-C4rU9v7t7d6DHqmvXSIdQuk_xG6IDtTtQuwO1-yckeQZqd6B2B2r3a_P6gdodqN2B2h2o3YHaHajdgdodqN2B2h2o3YHaHajdgdr90qldQtw7ja8_KsYItVrBxaQjoH8bVvQ5X2R88fe-PbL6H5RI9PZ_19woxn4B_EpxMfL_kYxIUVGtX9vvs9vXwjAlaOU-o7pgonzV3YVW0oapW5tK9cVoRIQsGVgwSxIvzqLcCyaTOBmd3ZUzRTnXSBEyZTOpmPux8t9AwjBM4p6YXpgnfuiFeZonXuRHcepFaeSHXhzkaeLFURalXhxPsgAe8jMvCYJJvG1xu3-C_fOuKgkyD1cWTMLULi8K49CLQz-yC83jSeLlaRx6QZSluRfEaZruXr6fJIlTQpTGWe5FaZZNvCj3o6xTS4hquaOcOA9D36rIS6I89b0kDYPUS_I0Sr3UTyeJlwZ-mG1T4AG_Xvp7azSJgtibpEG6U7exn3UaDpLU98IwDnIvzKM8WNN5mE98fy_NR_lkkm7Vf-wnnRXSSZB3tshgtJ0WSfMo8ZIsC_x16_iTbGJt5KVBHOTbLLXvL878nmaKk9TaKs6y1IsniW-tlmR-5GWgskmS5taIk0maeXkQB-vmjCdLo0Zp9JBpoyyN9zNwkCe-F8V-MvGiJPGjB03uh_mDhvejeKv5_Tg9EgRRNLFQ8NI4m2wFxMP_dvY3h0I4STIv8uPgPlCEk01kpFkc7wUPP0jS3SBJ89hfg0qQ-3HsBXkY-17ox3m-DTxJkmReOPERPHjn_nAK8izzotAH8IRBHncAi6Mw2w2zySRJHw22KJk8ALk4jxLIClmSe4kfh9EShGmedVBM0nSyFZBR1mWOJM_y5LHgfMx_5_m94RqFSeDFfpI_BrhRnO-HXj-ahF4QTib3hDtbKu2P5yCfxNtQnaTB5BHYTuN4N8KjMA_3xHmyB9r9LFtiPgKtH4X8MEq24d-P88mDXgAWTNIkjdc9IsvDyWF-AcBYeYeXJnEQbfORA78I-JnrdNABuEgcRWt-EsdP5ixB4jwmjNPHuU2QZvB3kkW_rQtlcRR7YZaCRpw7-X5-iFP5OThGEEaTp3OwLITXW9ws9OPO2fwoiLzYz9HlrOMFYLQgysKtTuj3XDGNNh0yg0_2ccuJH_mAgCR80EUDgMn9jhr7aXaPu07iHU6bho913TDNsocc-JHHvgZH3urISZBsd-ck3ubUmR8m8DfJDnfwMEkmXhiCpM7Zozzy110-DcGpn8Dx0zT8M7p_Ek0iL07iPPPiZDJJPmtA8JPwobCQ5FF0SHCYhHny9CECmESgD_HVKylmfO6YRPvmkiGLCpeXN3RHSruPCXn2WjStIaKtp0xdjJLEMqsXIyZYfYvhxk7Wu1kbxcX8YvROCrZ2-2v9Umrd3f_sbDmplda-xdfvpGH6OZBpyBPeMHrNFEa4mVRTXpZMnCpumCbX_jiMxsHJyebNXBNKKth5FED_FhiliFlQQ4qKUaXJDTcLJOwgNDb0VsPghBsiWwMsBl01sOMN2pJr1zrMuWDn8MyMK6YJN5rIG0GKBeU47VRWRpObBRPkVrYoBaFEN6yqCMfzPPiMoiVvNQpSgfgg-5ul7K_FrIUQbcfhhrBPDUznLXsYf5yME6LYjCkmgHosmS4UnzK8yuF53LsrCNUk9P1vSA20a0mxX0dFaP6JsE9GUSu8HpNLLuYVI4aqOeACZJrxT6wkhaynErRhbiSRaqrXaGfmfq_H20LdeRscEZkpWRNKXi14DSu9hLSEq-rzgN7SVJZfKKS4ZgrP3db0E6_b2lqKCyPdGlaGt2sck-_ZDFSD6xBbmj4LDSZKTai52y6OyccF12Teosk0UeyUtmYh4WQYLmJBr2WRBum3mryln-BUKtmEJD7skV-44CXHs6r_9RFuh62FW8MLjU_gFgVIbueyebukhpXkLbtqEZFs2vKq1OOiIEwYdfsd2lmxRmpupLoFCRsuYMvdSDKHPQCAiI-jfZAvw85vPKIlYddM3RJtWIPa6ZYF9wppFiAL16RmFMxajk9O3jgRT1y9AZMEEdzkdiGENLCWc_veOdw9mxNENkwQKYiiS1yve9w_JRdoGVQPSQHIlDS0uMJnmSKKmoX1cIEKQ6jgxs7YIl8pjp5lgKzvPAcVCZAXc6aJXtCGnQOmwaEBeQZc7oUqrExSkKnUmukl9LsdDBxLanhfyBqnMbS4gh2fMXlhgN6GWwrYql9ObjqeG0XzdvDdMOvaGQNSUEGmjDSKnUJEAWwy8lFxip4FI1-yqwWrqSZzXPM6VwthrmGqpgJ-4-uFKqhg5LJVc7aKKOseOZXtfGEs0OHqi8KQqIup10yU0rmytU6YENMqoTe9XQrCBemfyhqjo1vAVHzGvC60KqZlqwqGYRO8e87OyRVjDV5Fs8IuHJqTumlthBUQy3GNuBZ6xVZkpGJzwIolgIQ0YJ41Ewr2yXTYKaoW1jcmuAsnVWmzCpqR1g3lc3H6F1IsWHHVSC6MRi-8JVSBhXt-VFWysFPCTuiCda5pXXLOZM2MurVKoKSQzS2ojHHEs1XDt5o0FF1xfHLyljYa_jRgIG2oMi6ZoeUbrrgh07acM3PudOnyApkpCthcMbWaCMZKGIdOIe39NfWXMdWNRAuFuJYlLK2WrVUsrduKQWhe8GIBerlZ3BKzkJqhb-hKGk0KqtQt-Ws3kijdXcw9TmilJbmBHfheyLbWRZvq8UpYC6l9I34vslnTQ0QGToNAdUKkIvNKXtt80Fkc7vFW6ac7HGBXRw3iT9_dotpAOZ3NpCqt54NjvjAV1cQoKjTyJzDcnfxyvlwYuAEplWw0hlUPgpPUnYgw37RyNtNGNqSmxjBYk3cPpYmW4Ew7jSy4CxpmoZheyKpEh9E33BRdvAc0djGfLJiyc3NN_v7uP9-9__Xdd-Cj0Ia6cokbwmfgJlxQO4W24CRgThj0VrZjcmkUv2Lk4w23yRjd2Z42tb0lhWO19Iaq0i5oygoKP9LHDeiwZJqEyTdEL2RxRWo4DmTa0sY02g2EFz0bYsF3p-2ttvl99cAUUgcX2jBagvjT9hbrRMUNL2iFKaFg45MTqFkh120phzT7Vwt-1bmubmh9jvBfT164H1zeSRW8nyVcqumlSFjSfcVUF03mmBQ2Sytvo4SyXF7RVZ3wIOSvMfmZzQADy096mc-lq848Dl0a5zELrsrvOo9f4EEFxciNVGZhq0ubicUt0VZz1k9BBpu01vzIIQHnJrbmMBLdwFa91odboUkJobIHimIBFtEY_UFly2APH-iGAWi7StuCnokSS6Jry3xgCAS8k1bwf7XsnFxyKSDkonBqBw2Ky624YFhn2KNornTpHTlxQOnyFQrAwa60MC4BGMg5K7-CjNZLEg01xQKDGWYadDNhSzqYagbVE2LZyG0YaZQsChDGUbpdfQDAHJPvJSLXFkE4aQU2s1VGQ7Xm1-wUXWjDL86hCahbAcwSlJ2QgjrlB2PfSk00vV09uLC2cjW4YrW87mpnnNnOhg7byypLpcyhKTH3pU8tAThdja4LCrm9xvLCRguKpZM2gApWLp0f61yXbWH9AAXlQLFc-5hcYiLW52RhTKPPz85qW-aP5_OzRrLwDLV4irPrM6qKU72q_U97F4m3GmJZ-rtRTt0wdwfo2oLT61X70Bup3xP0xDn70Lz_77ftIn1TF2R8cnIJRT6WMienZO-zQ3Z7tzAksHC2VT0tQCuPKfBtXMdC2ltvM4Q1IfYiVOvWVSseTopFhGKaqWtXTikstJZpw7q3bYa7JmxV_LhKCetXOKYjjdsI7JqKILYgUsy5oI1G4KnYbZR8hmM5hxlbFT50rGnL5VZUsrjqtzNj8j2EOijc-o9KQUomNMNGx6oN6vheRFuFQhe_iRTVraMj1nmHO3zDmPy6TijAS8c_wGhbGAhMonAN5T4NYlQlmsuWZ1iRuZ7bQWzXySj7MXZjcLFrnDDvAJ665g2-7rShwI3m7HwbCbLkQDQW1QLAVG5b0xZKxEM6hJYlRnob9bD_xGZcGwVfNlDk0tYZNjHSZRK7WcgKqm6qXYYGs7BPXBs9Jn8XhlcAW97NzzVpG88mZ5D1htErO6HT4P5Ho_a-z3acxMg5w7hHoUN1JWH3ZFmuqk7dUxyisKmwvgMiC-tUm9xtceSceiM3WzINOhpbTjyUq9EXuau0pi144g0XpbzpIobdznBdLG0VtfLbmmXVRnLwmAI-N10NeAVNn-3jS97hdM9jTXjTj1xwVzJtb7thcWsjdSnNthD9npu0zWodle1ce1kKJLjTu9qVrvfoG531MshsloWAX1pcIXsmFTtFG546Q8NvplstYRgpKl5PIY7wivVs5HqvzXBi9fjgaSB7eWbp2FUvvXpiLiEUrU5oAIpoAfdDwwPRFWF4l93FJhjncY2DZWJ6U1v-l-p-v9lrMW1ywQAFyQYhuL3xXbmOQCstu-fuSchN9sMksIJREvrfLPfjujkP6ohsc4HVDJb_UiwbEvDg5BtSgXevuhxGoXhc69E3O6cFRQeeso7lwWrSRS6sfxzz9U92Aw25tfIjjtXseMCteLNL3miIO2M-VT_sVm0Jil5T_BoDju1iDEUvQU-gS7y6UbiGEngmFZBIt6QCKzj2EfMjCA0eAwQcaRvL0Nqyf6oYtZTRPn02grDXavPZHafAuqa8dU3TWgvuzHXYCY-lA280DGuomCvkRu4OiZpaBYsAcqucwSdqjb3pcEnXM1ZTtT16VQGCwYmrGkpLXtes5NSwyhV7d8s86HiwkkGn25L7XIW1ZdmQaq4pr3r9uI0VthpaNXW9fu6ldMSbbR6_1aSWJXxFSdnGbolBNL3TEciI_eNDPd-qFt3R20FqxlKVVhU4bld0PepAAD7ycVXd-X6P7kDsQz2vF7B7hdrtBzQplptpXWyDZAMFvxvdBV9LRG2n-_DxXYReQZuGlb2cvqRAOs_mrHDdhQ1WbmtrPeKNyTvXbqC3ddw_lguuJ_gOtwHB722f6qpSWTdK1ly794yqiqMDQk6nRcEag_sjH-RLDDAQnuf4zZGeu-JC3XZSIUuGrRGuZJ_kOSaXSNJt6ZmtHjUzBLcxWY2vDQQP7HKl5ZMNa77rtnycZeEcSWl1Bem8liWDD5yk-OUWRKusuTGs7LUcy3Z7DgV7f_fIAQe-HtPRY8soZ4UTtNELacbPzux278mzsw_ULN7PXkJ3xcU8fP7_VlRhaQ==",
-    "codeHash": "dc32bd4af8914d994f5351917047de93d69e92768358525ddb4478c8d3744c72",
+    "code": "eJztXdty4ziSffdXIBTR0bsztMw7RXe5JqqqL1uxdYt2TXfsvkxAJCRhTAIcALTLb_sR-4X7JRuZACVKlmzJcnVXd_HFIYkkkMg8eTuArGd_-1RX5JopzaW4GAVjf0SYKGTJxfxi9PePP55ORn97fvLsAzWL97OXLa_gSvj8hJBn-I5cc3bzVpbsYvTx5x9-GJGiolq_ozW7GF1KVTDFtB6RYkEVLQxTb9g1q160RtpnZrTSbEQMVXNmfunE8P8RjEhNubiUxRUzPynZNhejYESoLpgoX_WmMFLVN4xeMzUiFYx9MUqS0RkK-NqwWhNaGH7N4PUlMxejdPT85Jl7R3iJwxpuKnYxenNNAvJ___O_5LKh6sojPyqpDXkp6ymhoiQ_VrRm5FdaVSPSanbJCinKXxltpMCR7VrONoYP-8OnOPx7NSVyRlB2TaZsJhWzcx4ycLQmd4wjv1AFUaypaMH04SPG_RHDEEd8SwUlH1ndMG1QCz9UrGbC0Ir8yuiVQOvuP0XSnyKy2n4lhTZUGPITrRjOccnnvAIVfZA3YNj9x0_74ydJp5RFTed2aLNgpIY1NVIeZMesP3LmW8kXVGryWsiirajhUiynYIKp-S3RC86q8uC5Jv25JnYVK73DetxUL9SUG6a-1eT1XHCQ4JBp8jUE-XZN6KD4rubitKafzsm_Wlpxc4szUtIwNWOFIdrQ2eyB6Qh5doZeiC8vr3hVdQ6Jb1Ye2b19tEs-t0OQik4hCLyqGFU2iLxYzfeKVoXG8Tcu4GdM0GnFyouRUS0bPX_2E6tJIVth8Oo1VZwK87q8GDnPErRmlw0rlh-4ABSMOpVdjPwR0TDB8rEPFb0FTNvJfqrklFaBm5LMWQ03vmWGltRQq7uzn-APivkTq91U67Ke3SPsz7Th5SuqDRfzy7ZppDJ90fEycdfJ64cXYYfoj3rskrZKeGeB9vYNM7-UWhPZgLt9LmMj5ABxfa2tcPigwpbPH6umniD7W_8tnQs-46x8oRjdYv7ldQI37G__tXGPXdl2Ib8cBECUsXm_h4BeNfAQArrnj0bASpCdyjnrIulmUD2sEPmCwmk6hNPfKpyuAeJzmfu9mr6fdVOsNLcx9wPG7w1yrL7W5NkfCK9FoRjV7A2vudmChPfXTNFpK0oqCrY_EtaGPXZp22X8cgLrnql1FwiG1PpUqfWe3McYBJKfWS2oMHrLOv-DqloKXpDunv2Xujn68Qlyh7RfDuT3rCV2Qv6LqCX25B421PuWcvG59PpCFX2N4tsOg_EOXb5QxbFaxHmOKh4-3sh76ocjCggc-AlriN54-yz1lRRGyapi5fdMG9UWwE5siR6r-0jvxn2XvXWWY416v-gHqUDzkil2T724uqcz-gFLXx_9CZa9Q9w_avG40_OH6vEJq8cB_xb_37NpC4zo70xD7cL871ssf5CGCfPDp0bqVrEtQLA3kO6OfVGwPu6xS9sh5dfZEzxYBT52v-jLKAtDfygLh7JwKAufMC3uXLILCK1sNbyU24hTrgHa7s59V7s58LGL3SnoH7UE3hnlhhJ4KIGfvATuZ__PBX-YYzlFv7LqT_0Q-nuDHF9N9eTZHxk_zGa84EwUt1sgsbq4P-5Xzxy7oi2i7b8udxiEi3J7JWOvE7jhgDpmNeoTVDHbRdwP4a9aBQfWPg-0l7Xy6mhVDxNbDl49BPM7Ax4NjbsSHhAMQXc_zOD00LZtBMbnC8MEhEGr5D2D4GrUo8PfFgEPXF4JhxWXwFoL83iZ2OsHLc6N-SSr25Tvj0Rt7IT5QG08HbXxYNf_qCOcQ8s_tPxDy_8nbAOGln9o-Y9r-TfC3kbXf0zbf1Tc2ynq4PVD8z80_19l82-L2n-z33QhUBCH__7ZDkXDXO9n7htQPRVufDfqIbD3xzn6sPSaTANhMhAmA2EyECZfOWGyc5lvpJj_CF-P3JoK4SqBywckwm7EJ0iD24Q7nAs68Ou2Aws0sEADC_Qn7AcHFmhggQYW6Gvz-oEFemIWaMMJ-kTQo5mgo-C_XcKBDxr4oIEPGviggQ_aOyt-gH9tpoFQ-IwNL7bdG12v-2yP1hfvfIL-1834pegFcnP3dfA7xcLqwj7VwlN9S31dpMNZl6P_FdnAwww8zMDD_Ak7soGHGXiYgYf52rx-4GEGHmbgYQYeZuBhBh5m4GEGHmbgYZ6Uh_mNFXXJm4UULj7p9RQDV8jq0sM5pj_U8VlmXbDDiatj_q_9wFkNnNXAWf0Ju9eBsxo4q4Gz-tq8fuCsBs5q4KwGzmoXZ7X7yyNKVlLMWfl9q2ivmNpAx_I20t23D0h2Df4EWLlX7oGyGyi7gbI77N_qbjj85n_WPeZf6x7l6Dtl_VIIpoGhHBjKr5yhXFOY4x2N4vP55_vhlzf8mot5_zu3ve-C4rU9v7t7d6DHqmvXSIdQuk_xG6IDtTtQuwO1-yckeQZqd6B2B2r3a_P6gdodqN2B2h2o3YHaHajdgdodqN2B2h2o3YHaHajdgdr90qldQtw7ja8_KsYItVrBxaQjoH8bVvQ5X2R88fe-PbL6H5RI9PZ_19woxn4B_EpxMfL_kYxIUVGtX9vvs9vXwjAlaOU-o7pgonzV3YVW0oapW5tK9cVoRIQsGVgwSxIvzqLcCyaTOBmd3ZUzRTnXSBEyZTOpmPux8t9AwjBM4p6YXpgnfuiFeZonXuRHcepFaeSHXhzkaeLFURalXhxPsgAe8jMvCYJJvG1xu3-C_fOuKgkyD1cWTMLULi8K49CLQz-yC83jSeLlaRx6QZSluRfEaZruXr6fJIlTQpTGWe5FaZZNvCj3o6xTS4hquaOcOA9D36rIS6I89b0kDYPUS_I0Sr3UTyeJlwZ-mG1T4AG_Xvp7azSJgtibpEG6U7exn3UaDpLU98IwDnIvzKM8WNN5mE98fy_NR_lkkm7Vf-wnnRXSSZB3tshgtJ0WSfMo8ZIsC_x16_iTbGJt5KVBHOTbLLXvL878nmaKk9TaKs6y1IsniW-tlmR-5GWgskmS5taIk0maeXkQB-vmjCdLo0Zp9JBpoyyN9zNwkCe-F8V-MvGiJPGjB03uh_mDhvejeKv5_Tg9EgRRNLFQ8NI4m2wFxMP_dvY3h0I4STIv8uPgPlCEk01kpFkc7wUPP0jS3SBJ89hfg0qQ-3HsBXkY-17ox3m-DTxJkmReOPERPHjn_nAK8izzotAH8IRBHncAi6Mw2w2zySRJHw22KJk8ALk4jxLIClmSe4kfh9EShGmedVBM0nSyFZBR1mWOJM_y5LHgfMx_5_m94RqFSeDFfpIfCNwwTh16ozjfD8J-NLkn2tlKaX84B_kkfhJQp3G8G9pRmIePAHjox1th7mfZEuwRqPsoyIdRsg34fpxPHoQ_WC1JkzRed4UsDyeHOQQg4n63OPC7f5-5NIfVg1fEUbTmGnH8ZP4RJMc6SZBm8HeSRV4QxpPJ53ebLI5iL8xS0IVzId_PD3EkPwdnCMJo8nROlYXwepdr-VEQebGfo4NZNwvAUEGUhVtdzu85Xhptul8Gn-zjhBM_8sHqSbh0yGCS3-OWAQDkfueM_TS7x0Un8Q5HTcPHumuYZtlup33k6a7Bebc6bxIk2104ibc5cuaHCfxNssOdOkySiReGIKlz8CiP_M7N0xAc-QmcPU3DP5fLJ9Ek8uIkzjMvTiaT5DcIAn4SPhQKkjyKDgkIkzBPnjIsAEkIzCC-eiXFjM8dSWjfXDIkSOHy8obutGj3MSHPXoumNUS09ZSpi1GSWNL0YsQEq28xxNjJejdro7iYX4zeScHWbn-tX0qtu_ufnS0ntdLat_j6nTRMPweeDCnAG0avmcKoNpNqysuSiVPFDdPk2h-H0Tg4Odm8mWtCSQWbigKY3QIjEzELakhRMao0ueFmgVwchMOG3moYnHBDZGuAoKCr3nS8wUhy7bqCORfsHJ6ZccU04UYTeSNIsaAcp53Kymhys2CC3MoWpSCU6IZVFeF4VAefUbTkrUZBKhAfZH-zlP21mLUQlu043BD2qYHpvGV74o-TcUIUmzHFBLCKJdOF4lOGVzk8j9tyBaGahL7_DamBUS0ptuKoCM0_EfbJKGqF12NyycW8YsRQNQdcgEwz_omVpJD1VII2zI0kUk31GqPM3E_xeFtYOW-D_iEzJWtCyasFr2Gll5CKcFV9is9bmspSB4UU10zhkdqafuJ1W1tLcWGkW8PK8HaNY_I9m4FqcB1iSz9nocFEqQk1dzvBMfm44JrMWzSZJoqd0tYsJBz6wkUs6LUs0iD9VpO39BMcOCWbkMSHPfILF7zkeAz1vz7C7bBrcGt4ofEJ3H0Aye1cNleX1LCSvGVXLSKSTVtelXpcFIQJo26_Qzsr1kjNjVS3IGHDBeymG0nmQO8DRHwc7YN8GXZ-4xEtCbtm6pZowxrUTrcsuFdIswBZuCY1o2DWcnxy8saJeOJqDJgkiOAmt8EgpIG1nNv3zuHu2XcgsmGCSEEUXeJ63eP-KblAy6B6SApApqShxRU-yxRR1CyshwtUGEIF92zGFvlKcfQsAzx85zmoSIC8mDNN9II27BwwDQ4NyDPgci9UYWWSgkyl1kwvod9tTuBYUsP7QtY4jaHFFWzmjMkLA8w13FLALvxyctNR2Ciat4PKhlnXjg-QggoyZaRR7BQiCmCTkY-KU_QsGPmSXS1YTTWZ45rXaVgIcw1TNRXw810vVEEFI5etmrNVRFn3yKls5wtjgQ5XXxSGRF1MvWailM6VrXXChJhWCb3p7VIQLkj_wNUYHd0CpuIz5nWhVTEtW1UwDJvg3XN2Tq4Ya_AqmhU22NCc1E1rI6yAWI5rxLXQK7biGRWbA1YstyOkAfOsmVCwT6bDTlG1sL4xwQ02qUqbVdCMtG4on4vTv5BiwYqrRnJhNHrhLaEKLNzzo6qShZ0SNjkXrHNN65JzJmtm1K1VAiWFbG5BZYwjnq0avtWkoeiK45OTt7TR8KcBA2lDlXHJDC3fcMUNmbblnJlzp0uXF8hMUcDmioTVRDBWwjh0Cmnvr6m_jKluJFooxLUsYWm1bK1iad1WDELzghcL0MvN4paYhdQMfUNX0mhSUKVuyV-7kUTp7mLucUIrLckNbK73Qra1LtpUj1fCWkjtG_F7kc2aHiIycBcEqhMiFZlX8trmg87icI-3Sj_dvr9dHTWIP31392kD5XQ2k6q0ng-O-cJUVBOjqNDIk8Bwd_LL-XJh4AakVLLRGFY9CE5SdyLCfNPK2Uwb2ZCaGsNgTd49bCVagjPtNLLgLmiYhWJ6IasSHUbfcFN08R7Q2MV8smDKzs01-fu7_3z3_td334GPQuvpyiVuCJ-Bm3BB7RTagpOAOWHQW9mOyaVR_IqRjzfcJmN0Z3uQ1PaTFE7M0huqSrugKSso_P4eN6DDkmkSJt8QvZDFFanhpI9pSxvTaDcQXvRsiAXfnba32ub31QNTSB1caMNoCeJP21usExU3vKAVpoSCjU9OoGaFXLelHNLsXy34Vee6uqH1OcJ_PXnhVm95J1XwfpZwqaaXImFJ9xVTXTSZY1LYLK28jRLKcnZFV3XCg5C_xuRnNgMMLD_pZT6XrjrzOHRpnMcsuCq_6zx-gWcQFCM3UpmFrS5tJha3RFvNWT8FGWzSWvMjhwScm9iaw0h0A1v1Wh9uhSYlhMoeKIoFWERj9AeVLYM9fKAbBqDtKm0LeiZKLImuLduBIRDwTlrB_9Wyc3LJpYCQi8KpHXQnLrfigmGdYU-ZudKld5rEAaXLVygAB7vSwrgEYCDnrPwKMlovSTTUFAsMZphp0M2ELelgqhlUT4hlI7dhpFGyKEAYR9129QEAc0y-l4hcWwThpBXYzFYZDdWaX7NTdKENvziHJqBuBbBJUHZCCuqUH4x9KzXR9Hb14MLaytXgitXyuqudcWY7GzpsL6sslTKHpsTclz61BOB0NbouKOT2GssLGy0olk7aACpYuXR-rHNdtoX1AxSUA8Vy7WNyiYlYn5OFMY0-PzurbZk_ns_PGsnCM9TiKc6uz6gqTvWq9j_tXSTeaohl6e9GOXXD3B2gawtOr1ftQ2-kfk_QE-fsQ_P-v9-2i_RNXZDxycklFPlYypyckr2PBdmd28KQwMLZVvW0AK08psC3cR0LaW-9zRDWhNiLUK1bV614OCkWEYpppq5dOaWw0FqmDevethnumrBV8eMqJaxf4QSONG6Pr2sqgtiCSDHngjYagadit1HyGY7lHGZsVfjQiaUtl1tRyeKq386MyfcQ6qBw6z8qBSmZ0AwbHas2qON7EW0VCl38JlJUt46OWOcd7vANY_LrOqEALx3_AKNtYSAwicI1lPs0iFGVaC5bnmFF5npuB7Fdh57sx9iNwcWuccK8A3jqmjf4JtOGAjeas_NtJMiSA9FYVAsAU7ltTVsoEQ_pEFqWGOlt1MP-E5txbRR8j0CRS1tn2MRIl0nsZiErqLqpdhkazMI-cW30mPxdGF4BbHk3P9ekbTybnEHWG0av7IROg_ufetr7PttxEiPnDOMehQ7VlYTdk2W5qjp1T3GIwqbC-g6ILKxTbXK3xZFz6o3cbMk06GhsOfFQrkZf5K7SmrbgiTdclPKmixh2C8N1sbRV1Mpva5ZVG8nBYwr43HQ14BU0fbaPL3mH0z1PLOFNP3LBXcm0ve2Gxa2N1KU020L0e27SNqt1VLZz7WUpkOBO72pXut6jb3TWyyCzWRYCfmlxheyZVOwUbXjqDA0_h261hGGkqHg9hTjCK9azkeu9NsOJ1eODB33s5ZmlY1e99OqJuYRQtDp8ASiiBdwPDQ9EV4ThXXYXm2CcxzUOlonpTW35X6r7_WavxbTJBQMUJBuE4PbGd-U6Aq207J67JyE32Q-TwApGSeh_s9yD6-Y8qCPaZGCW4LP9pGvQaKUYBaEt8eDaN9uYYCWErYMUy2YGvD_5hlQQGVYdEqNQeK7195td14Ki809ZxxBhJeqiHtZOjjX7J7uBZt4i5BGnbXY84LS12WFvNNMdEJ6ql3artuRGr6F-jcHKdkCGooehF9El1t0oXEP5PJMKCKhbUoEVHHOJuRWEBm8D8o60jWV3bcswVYxaummfHh0B3GvT-eyOQ2FNVN66hmutfXfmOuwUyNL5N5qNNVTMFfIqd4dETa0CTQB5Wc7gE7XG_HS4pOvZrqnaHjWrAMEQAKoaylJe16zk1LDKFYp3S0TolrAKQofdkjdddbZl2eB315RXvV7exhlbSa0awl4v-FI60s42nt9qUssSvrmkbFO4xCCa3ukIZMTe86F-cVXH7ugLIa1jmUurChy3K9gedYAAH_m4qgx9v0eVIPahF9AL2PlC7faDoRTLjbguLkKigmbBje4CtyWxtlOF-PguMrCgTcPKXj2wpE86z-ascJ2JDVZuW2w94o3JO9eqoLd1-wZYarh-4jvcQgS_tz2uq2hl3ShZc-3eM6oqjg4I9QAtCtYY3Fv5IF9igIHwPMcvlPTcFRfqtqIKWTJsq3Al-yTeMblEgm9Lv231qJkhuAXKanxtIHhghywtF21Y8123XeQsC-dOSqsrKAVqWTL4wEmK33lBtMqaG8PKXruybNXnUOz3d54ccOBbMx21toxyVjhBG72QZvzszG4Vnzw7-0DN4v3sJXRmXMzD5_8PDhhuyA==",
+    "codeHash": "a8330eaa805ea026814038919f4b66b6d648c79a8d108bf15a3a6a1ef5d88785",
     "steps": [
       "campaign-spark",
       "campaign-orb",
@@ -1454,7 +1448,7 @@
     "leveling": {
       "text": "Level 1 to 13 is Spark, not Arc: Spark clears, Frost Bomb and Flame Wall open on rares, and Orb of Storms joins at level 6 as a pack opener rather than a damage skill. Arc arrives at 14 and the build changes shape: orb first, then Arc, and on bosses two orbs before the boss becomes attackable. At 22 the curse and the tempest arrive, and Elemental Weakness on Cursed Ground can be pre-cast. The Trial of the Sekhemas gives Constant Gale for permanent Arcane Surge, and the Chiming Staff bought from the Act 3 caster vendor from level 25 turns Sigil of Power on in Weapon Set 2. Mana, not life, is the resource you manage: keep the skill gems at a level you can pay for and take the mana regeneration notables before the next damage cluster. Tree order is the campaign-* checkpoints; they are an authored allocation on the pinned 0.5.0 geometry, not a copy of either source's pathing.",
       "facts": [
-        "Weapon 1 and Weapon 2 are the two weapon sets, not a main hand and an off-hand: the main hand is a two-handed staff, so this build carries no off-hand item.",
+        "Weapon 1 and Weapon 2 are the two weapon sets, not a main hand and an off-hand: the snapshot models one caster weapon (wand or staff) per set and no off-hand item.",
         "Arc does not exist before level 14; the first act is a Spark act.",
         "Two orbs before a boss, and stand inside them, or the extra zaps never happen.",
         "Constant Gale first, then save the Trial of Chaos for around level 40."
@@ -1465,7 +1459,8 @@
       "facts": [
         "Archmage needs the Spirit on body and amulet before it can be equipped.",
         "Chaos Inoculation is a shield-pool decision, not a level decision.",
-        "Strike Twice makes shock magnitude a damage stat."
+        "Strike Twice makes shock magnitude a damage stat.",
+        "All eight ascendancy points go to Constant Gale, Strike Twice, Force of Will and Storm's Recollection; the crit spoke that holds Multiplying Squalls costs four points through two Spell Critical Chance smalls and Tempest Caller, so a build with no critical plan does not buy it."
       ]
     },
     "bossing": {
@@ -1487,9 +1482,18 @@
         "Nine steps across leveling, maps and endgame with per-step gear, charms and ascendancy allocations.",
         "The damage plan avoids passive-tree critical chance; the reported 1.0 crit removal is recorded as UNKNOWN rather than relied on."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Rebuilt the ascendancy path to exactly eight points: Constant Gale, Strike Twice, Force of Will and Storm's Recollection, one notable per two-point award and no crit nodes. Multiplying Squalls sits four points down the crit spoke, which this build does not buy.",
+        "Corrected the award timing to the area-60+ third trial and the area-75+ fourth trial, and moved the wand-or-staff gear fact off the two-handed-only wording.",
+        "Marked the Chiming Staff Sigil of Power grant as a Maxroll report with the pinned base text UNKNOWN, and gave the Act 1 belts a charm slot so every equipped charm has a home."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-spark": [
       {
@@ -1545,7 +1549,8 @@
         "slot": "Belt",
         "base": "Rawhide Belt",
         "mods": [
-          "+10 to maximum Life"
+          "+10 to maximum Life",
+          "Has 1 Charm Slot"
         ],
         "rarity": "NORMAL",
         "ilvl": 3,
@@ -1632,7 +1637,8 @@
         "base": "Linen Belt",
         "mods": [
           "+20 to maximum Life",
-          "+10% to Fire Resistance"
+          "+10% to Fire Resistance",
+          "Has 1 Charm Slot"
         ],
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -1911,13 +1917,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "30% increased Spell Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 34,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2026,13 +2032,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "45% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2144,13 +2150,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "55% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 72,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2262,13 +2268,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "65% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 88,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2383,13 +2389,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "80% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",

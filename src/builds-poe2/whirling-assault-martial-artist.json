@@ -612,6 +612,10 @@
       ]
     },
     "ascendancyAllocations": {
+      "campaign-storm-wave": [
+        34081,
+        19370
+      ],
       "maps-whirling-swap": [
         19370,
         39595,
@@ -723,7 +727,7 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Font of Rage"
+                "Rage I"
               ]
             },
             {
@@ -744,7 +748,7 @@
           "reason": "Authored from the cited 0.5.5 campaign plans; the locus detonation pattern is stated by Maxroll's leveling notes and is consistent with the PoE Vault variant, but it is not measured at 0.5.0.",
           "goals": [
             "Place Frozen Locus behind the pack and detonate it with the last Glacial Cascade spike.",
-            "Add Concentrated Effect and Rage to Glacial Cascade as the first two supports.",
+            "Add Concentrated Area and Rage I to Glacial Cascade as the first two supports.",
             "Start collecting cold resistance for the Act 2 boss."
           ],
           "lookFor": [
@@ -788,7 +792,7 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Font of Rage",
+                "Rage I",
                 "Elemental Armament I"
               ]
             },
@@ -863,7 +867,7 @@
               "slot": "Main",
               "gems": [
                 "Storm Wave",
-                "Font of Rage",
+                "Rage I",
                 "Elemental Armament I",
                 "Innervate"
               ]
@@ -910,7 +914,7 @@
           "reason": "Authored from the cited 0.5.5 references, which all put the Storm Wave swap at level 21-22; the exact 0.5.0 fissure overlap is UNKNOWN and unmeasured.",
           "goals": [
             "Take the Act 2 skill points and both resistance rewards.",
-            "Run the first Trial of the Sekhemas as soon as it is offered; the first ascendancy pair is Hollow Focus Technique.",
+            "Run the first Trial of the Sekhemas as soon as it is offered; the first award is Hollow Focus Technique plus the Area of Effect small passive.",
             "Keep a freeze source on the bar for the Act 3 bosses."
           ],
           "lookFor": [
@@ -951,8 +955,8 @@
         {
           "id": "maps-whirling-swap",
           "level": 45,
-          "label": "Whirling Assault in early maps",
-          "summary": "Whirling Assault is a very late skill and only feels correct with a quarterstaff that already carries roughly 400 physical DPS. Once it does, the spin replaces Storm Wave: Herald of Ash covers the packs the spin misses, Hollow Focus adds bells around you, and Charged Staff converts power charges into lightning waves.",
+          "label": "Whirling Assault in the late campaign",
+          "summary": "Whirling Assault is a very late skill and only feels correct with a quarterstaff that already carries roughly 400 physical DPS. Once it does, the spin replaces Storm Wave: Herald of Ash covers the packs the spin misses, Hollow Focus adds bells around you, and Charged Staff converts power charges into lightning waves. This is the last campaign stretch, not early maps; the level-62 step is the maps entry point.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1244,15 +1248,18 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Oil Barrage",
                 "Magnified Area II"
               ]
             }
           ],
-          "watch": "Spirit Vessel needs the Forgotten Warden body armour; without it the companion group is dead weight and a rare evasion/energy shield chest is better. Charged Staff can silently lose its buff after a weapon swap in 0.5.5, so re-cast it rather than trusting the icon.",
+          "watch": "Spirit Vessel is granted by the Forgotten Warden body armour, not socketed from a gem: without that chest the companion group is dead weight and a rare evasion/energy shield chest is better. Charged Staff can silently lose its buff after a weapon swap in 0.5.5, so re-cast it rather than trusting the icon.",
           "reason": "Authored from the cited 0.5.5 references. The Charged Staff weapon-swap bug and the Spirit Vessel behaviour are UNKNOWN at 0.5.0 and must be re-tested in game.",
           "goals": [
             "Buy Forgotten Warden before adding the companion supports.",
@@ -1390,9 +1397,12 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Magnified Area II",
                 "Romira's Requital",
                 "Amanamu's Tithe"
@@ -1539,9 +1549,12 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Magnified Area II",
                 "Romira's Requital",
                 "Amanamu's Tithe"
@@ -1612,8 +1625,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-whirling-swap",
-    "code": "eJztPdty2ziW7_4KlKp2M1NFybxTSseZcq7t2qSditOdxymYhCSsSYANgFbUT_sR-4X7JVsHICVSomzKspOOzReXTIKH545zg_TiX9-yFF0TISlnJwNnZA8QYTFPKJudDH7_8m44Hvzr5dGLT1jNz6evCprCHfflEUIv9H_ompLFR56Qk8GXz2_fDlCcYil_wxk5GXzk7GqA4jkWOFZEfCDXJD0tFDfLpziVZIAUFjOi_qgwsP_tDFCGKbvg8RVR7wUv8pOBM0BYxoQlr2vQsVAUp-hUKCrVAKUA_mTgB4Njjd6ZIplEOFb0msDnC6JOBsHg5dGL8j9EEw1ZUZWSk8GHa-Sg__uf_0XvUxwD4NdYxjghiOeESaTmBMU4yzGdsQEqJLkgMWfJV4JzzjRsQ9Dxxgvc-gtC_YJ3gv9FGPrA40IizBJ0FhP0iiqyD1yvgbivAf9KBE4TxKcaIkB-m5KMMKXZlGH4uM87_Po7XFe_40JxkaGv-Nq84Ff4w6fo9RwvixTvAz2oQ_cDDf3rnIqUshk6lRIXqUKUIYJFukQZzuU-0MMG3w3uv_I05Qv0TjP-kqSpYb8WraAKqULsJduo_o5obPiTUwD1B5GSpBp8zhdEaDOYEVTkimZ7CXpcf8nYsOkjZkpg4PsbIpUoYkU5W9FCGBGzJZJzSlJ4PU_3ed-koVi2rV-obVf_19SxjLJhhr_dAh-hF8faHPXHiyuqOa8tU_-zNs3q3wNs86UBglJ8Cf7gdUqwMC7ldP3G1ziNpX7Dxg19jTB8mZLkZKBEQQYvX7wnGYp5wZS-e40FxUydJSeDEp0SmwFiOCMXOYlXd9DqVumenAH6s8ApVcuTgT1AEt65DelTipdEVIi8T_klTp0SHTQjGTzxkSicYIUNZ4_fwx9NwnuSbeLVJOj45QuzcoNVb7_lXBaCPBS33gku1SueXdYZpS8ic_UWHq2eP5Q9NUR2cua4UsVNrdzLof-9lTH8eyjjTopecxYT8HSKJKeC4Isiz7lQddLqSxCsuVWLSiCbsA-lcieu3WzvVSEgiHkww_uLMK2eG6a3UttbdaIG4x7Mb41Od204iwnYVIsSVOaGzrpKv4R1KCWbKP1cfvYGUf8N_OydA9y_t891_N7p_gCnu5PclQJV-tNC77aSdfc0W_APpXk3wj_ZTrPTEvqt5i5bTa_hlYabFPyhVNzsQefTs7jh7xtb0-06XoNyKLsaCHVXi494xuiU7nTyq_vaw3dXhwbcQ2lrR_LnCrNu8nMPH2ftRP9UZLwQrwTBVyVjvyx4nRSzAOkV6Kyz_GtwDV0a7F1J24Hl_uHkHWqZG_r0EVP2ULqkMQFE6gJYo7fivWvvYn4F4FBdqmHSbzE3BwmMEXGN28OE6l7nKKF64OA4YQurnyws3KnifVjYh4WPJCzcqeN9WPjgYeFHLK4eTAkwS86nq15oTQ0226S3KkId0sGq0ETrx_PpnSDkL8pm5h31DcFcR-bG7TvCGszhW0IdpR_PopW3-0rwFSNStvvl9d3bmLUF8N788RqHbmzTrH6wtAxi1_OpTonqLNNRPp-i8sZt3KpBOZRPDYS6O-IPWCrKZvq5Fj_8hpAcVZzs5oLrEA8lqhW7nysvvynQ7PPy75WX32EK6Dvm5RUmJSINh7KBZAef0gR2sF_ZxO2wIG9DyzbjvEMCvYM0bSeue5BLUkI-zZeSxjh9gzM8a8vhfiX4eokuFpTNOtO6Dfjg0PYGXLtT_CuZtm0acLkrbbD28Bxkuu_u0JjR-8dMYKZI8s8HC9j1295tFibqSHSI1ddADmZYHZ89erZ6uPCT4NMCxmjbLdosQqtVe9j0Bvx7sOobMN6nAhcLgiX5QDOq2ok-vyYCXxYswSwme1DcAH0P9O5EtWN1jqTpQ9nAF5LlRCrzijXnysvIXL_NBmpADrWBBj57xE0shllYmHlI0x2RU7UEwZp9Yqc67PuInnbh-sR1_-nt4K3WbpyjfCiDN-CTC4Wn0-0NIkHljdtMvg7m4EGeBkrd9eKT4ClnM5K8KQRWO7e-1TJUretiDruA34NJ3Ij3XRsSG0SvexJ3a0ocZvPbmO3RmsguqVJEtHUkyluduxDl-oOLXZso_fgKYV9s7ovNfbH579H1O5Xz9q6fvtG163cq5_fV9dPv7QtCu8ZtFnSqTqfTlMa7gwa9CK1X7UHyBvx7IPoGjPeKKdFU8AzBjQcLL78ur4lgb8g1L0SzY2Gu3FomrT1_cI20gUtfUOlYlL_z4dm-NN-X5vvE_k5zVxtCbhu9OnT26iBh34j3Hhk7ZTmnTL0WVAEfG2l6eQ-tb3ajdxPooZLeRnKPrSPlkrzm2SXeIVm9AJkV-2wZa7j3sV20Y9n3aPoeTd-juXud-onXI1-llCXtJOtbewhXr78HyrZQ6htufcOtd2R9XP54Rmb6dmG_Pfftwr5d-CjbhTcUysTV-fSC5nPOKJvtKpWJK6BttWyvalnjBfdSL9uJ8o_Xj75N2rdJ-zZpX5x_Mm3S3Z6QCvIRS0XEsiWkgLuovN2V0BrEg31iC3J9B7jvAN9zB_juX23ct4D7FvB-6dvTbog-vUpb3wLuW8B9C_jRxRR956SvMfct4L4F3LeAH4cje3qB6U_RAn7KUWff6e6jkI5RCIbGUZW8tRh1uWLvPHMD8qHy3YXoPpvST_o1tLvbDnMeX73mLCnqRfxGzwFWoPWSzg2HJuSDvyt5B6J97aufdehnHbrPOty2IQOsFi9QbcuNwYROJZLkPqYT2pD78ar_SMY4-nmEvlPUzyMYsj_jnCanSuH4SrbTrFegcskeBNch3wO1uxDtmNzxLMdMR3MP9CMb2qeY9nVDY-p97Q4_tVEDc3AE2UDpqRv-j1GLc5q-wkLgWeOL-89pilaXb1OJNYhDFaKOzP5TG_fyW9H9AEc_wNEPcPR18n6A4zGX0vsBjn6Ao-979q2TfoCjH-DoBzgepSN7eoFpP8DxN486TTHioZyygX4-rRU6mjl3SyXkdi_dAvXw3y9sQXSvMJTL3SfU9O19j6jVYd5DZ2wbvz4A67on05Sq-QfKSLvDNvefSfR6TjMiO2_HdbCHSrgdxz6R6mfX-tm1fnatn13rZ9ceS9m_n13rZ9f62bV-dq2fXetn1_rZtSf4XTq78_RY0IyzNrqqW51z83L9wWn5JkrdHNYbMiUsfrAfZP9KWfIGyumNLwOCq6i6fOtszwrEwWM9NWR6Z9V3Dh5d1_Mzifm19qcPY83v51wqbUF1JumrqLx8mzWvQRwq_DoyffXx1v4SFlS1dgzMHbRHS0k_cHAasoHR32QiuB8U_1k3rs88owLLz-TPgqrW2qlZ8Uyiak3nsxJN0IcKdBeme8SfGWY4K-QXquatfSJz_5lEekXnWLQO9uCAtBXH_QfbJ_XBdse29WT7B6BH_7dOfuFbzDPKhhn-1g-yHzzIfqpwWtBXKedJSpRa18IaeqYXPZOovq6ztm294WCV241zd8LfY1FczTGTn4nk6XWbeVVLtCvRi7rSvAn84CBoF7L7HDG7olhh-S7lizanaW4_kwgWdD9dtgZ6sLtsQ7DfBh_9LyL0Y-r9mHo_3dlPSTyOgs0T25_6qfx-Kr_320--tt5P5fdT-f1Ufj-V_1PHm_1U_s-eN_ZT-f1Ufv_bqY-hUvj4zhP0U-b9lPkTnTLfTRpnMYGIXDVKTQ36akt0WawzkRuwD6Z0F677tOBWMduXuSCk2X-bwd6yx_c6VsFkCerubbdNpH686-pPCexxSuCsOabXGJTofkrg7PBJvQZCT70wvjvLFBkvxNtvecpl-_FBswKtlnRONJuQD041dyC6h2SLVFE55zuqaqvb-wi0euY-hNmG3j7DWZeFnLdOZcGN7sNYsPrwKawGMv2hgP5QQN-4eMQh2eNqmvenHPpTDv0ph_6UQ78T96ccHtspB4TK_6T-_EUQgrAxaE1dMICTEDmJ68cf9OGH9ymOqR7_kTFOCOI5YVJ_pX-MsxzTGRsgJQj5gwjwpScD-9_BAMUplhLIcezqH6aIYDitLmIZE5a8Xq0DJ6Nbxm-nUxIreTIYIMYTAg7I9kLf8t1xEA2Ot_EMNZ7vBP-LMPRBD_BCbbnqlTw4elEQhZbB0fEjN7A8bxyGlue7nmewtvyJ69ptuDu-Rr55rgSw3_42mwenI4hs19LEjCdRUFHkhDb8nXhjy_F8xylpdCJ7PLacyPXHljOeRLbl-qEfWZ4b-IHlueHYa_DBC_1oYnlhFI0tLwonjuVNJiBV2w7Hlu9GgV3xyvd8z_LHzmRs-GYF7mRsW4Hn-BMr8CahbQWBG4VWEHi-awWh7QdWEPqBZ4WOMwnb-Oy6ms8XiosMfcXXhslbPYiHVmQfqNFstgP_EF7bEye0XMfxXct1Ij8sue8Gk8ix3Gji2N0kEU48p5LHOIzC3VLxYE0pmzAau00J2aEXbMgpnIxBWt64TWbB2J10k5xvfl1k83QTogwRLNIlynAuv4PkwLhd2_KdIDIiDKOoixzdEORYl2agV4Z-aLdI1pl4W_L1vLApZX_sBpYbRLZdSTwEeblhMBmX0nfHdqD_ho7lTrTEXScImlrhRraz0g177Fie73jw2QnHlbYEY9CTYAIrWzTHG0829CeYBE0tcuxJuJcu-eGk0ih7PPatwHUnN2qX73TTMTuwA6NpVui4fmiF7th3rNCdjH0r9MbjsRX6ruO17jLGgzTOiVySNJWrn7iJIZpVhfgOG6LvW4EX1DTSd23wmQE4y0pBg8j26lrq20GpqkE4Mfo6cXznNqX1IlDOhup6YVQpcBjZGw4qGgf-hjL7XmS5dhhFuxXb9YKJ5XpR6B-m5HYASu5MAvuuCu-HrmN5QWDvp_yeN16bQOC2G4I7udUcbM_fMArbD-_dNAI7ajGQYOy5k8pM7HDiNo3FGXu-FYJ49jGcaGy23nq2p20m5wsiUGwKA0WuaPbwsVrDctyJFz6M-biBtzYiO9owJTd0LccPg-9nVrZvfy_jcqPQe1AT8yfeytC8cHKTuTnRXY1uHEXez296d_1ltu9vhZ736E3RmfjBXQwycruZpR06YJxR-LAm6no3Gqrtb5grKH1ltIEXPaTpRoHj72PATuCHVuBEYKjdjdkHfraZNHCsxbCjMVw_1LytMHBtv7WE0PFbKr6HUXtuqA079Gwrct3SwB3H28_Kw_HEucXUJz5kZKW9g3V0s3rfmey2fX8CnwPQKyeIoq7eIKj5BM95IM-gcbubf3Ank2DTS_j-ZC9f4f98HsMZR9Fuv-EHTriH9_AnXhD-EB_ihm2eJBgHE0hoXQ-8ihe69-NboEwMtWH96TVnUzory8Tmnwui6-Zwe7Wg-uqc6jJCL85YXijEiuySiJOBH5g6-smAMJIttZ8yL6stlkpQNjsZ_MYZaSw_k6-4lNX6F8erlxpszb_6829cEflyq1D0EQtFdR1VUam0q5xycUmThLChoIpIdG2PXG_kHB3d9jCVCEO5XygiJBxsQB85u0KLOZzMi1OCBboslOLMrFzQhCCZU6ZngIHEK1N4NA9IymYpQQoSoBK2hN-0Bs-tSwsWyrC4klvZkhyhxtfwIt2jNlX5Gc6lqYxZzWIFAKkfUEYJ1w9ccinRgosrSy9pnBhBMicsMYAbCCA1xwq9Ide8EBaCU7PTlMMsBvqkl9Uh6WnoXPCkiMkIfYFXFjRNECMkkYhxVDD6Z0GQ4kgQHM91Re8X9I6LGVeKMPQVi4SsA1Z7FIwClJrTR0iaNohEWEAsm8xwRlBafCsEBT6dpilSML6ASEIVFyBMQaZEwMyReUjDs9BiTkEYcyqRIDmXsHoJUgH5kQTQ07Bhua2R-cRfuZXuWEhyRGBSAElFci3NQs25IAmaCp4BA6QRPuzDaEZ4RpRYIoHVnAjgJ0MZwbIQJBkdHWkroWxmPiDcrnglOKy266P6CeDkkLN0iXK85NPpaKudk6eFbPZOtBpLdBoriZyh-xzlKY6J5nwKCyyUEMUZVgRRhRZUzc09ncZPKcMpqPwVMeqUErURj8RzTJl-RM4xnL-QI_QRfxM8TZ9J01UDOgQvFEEzTiQqGBYZScy7Sp3-hNMMfSHxXOvOL0ZumrN5ihlKSEovCYxJp0uUABDGFcJpymODuIUuSYwLaQiTIFgdx6A5NAcURzEWYqlvNtheapghTtsrWMkC52jBizQBIzd6SoUihCH907ByhM6mWtMltOrKpxLBc2k1CNI-ICUzqmgGeCqS5VxgsdQ8B1O7LJShUFvLtGAJSAErLeoRugBMFG80OhRyHQvhZKvfoWnQa_gUdEDqqvpprJBr6FP4yvBnSoVU6Iu2Hj7Vly7I1ZxkWIIzbTqalVRG6AsAMFYhiKRS6WP1AFr3SQ13kCALLBLzSq2s0MXNNxV-MScMUSWR4jxVNEeJHreC_anAabpElwSr0lUJck15IRFnZIQ-kWJGlIsyfEXkWtzm3RkXBF2mBVPp8jmoL5XzRncTcaOsK8WURBW5oaFk9pbtaSI0vhhcWooWBOecIfKNSiVHR0cfcS6PwBPuBKE1YQYbSjwn8ZVl9NdgYS49B1XlceiEKC9KwmOeTblQWsnA68k5TxPQAMGL2TxdIt-2UV6Oq6E3ny4q6uqcHqHfmaLgNgmzQFeXsGqtUSN0zkqHYCSjPSZOrY1NSbuWlnq5NkeNLXgaIHprazKPbmjr6jnYscC3v1tLS5KYg0GWpgdekeLUKOdXIKBUWsUZmcJODis_F4zG6CMRNKGYSQvFOAcfUW4Ya42VwMIo-I-aiiot3STRVX_NzTgtpPFm2ztXUu6hzSJoXE3egNmlYO9m56NTsGmqNR2Rb9Bwp9fEQleEgFUIvdNdY1lVcZoVnHhOSvrkFc0rtShfNBO8yBFhigqSLkdHRxBcwTZznhNWOtgNtmtHCFJqnHvYaFJ_JfiKESktcEqgd804wtLOrinjUvNAmMB5qdrrVJZhNURR21YiyxAG4FXhgY5ngEWXXM0RZRKCMLiBRTxq00eZ4wVDWHBwpkteGJ7CxHlCjBUvYRKeLxiag_9JjRIAzExv-xo3xcGJrZdqnEqdaGzyeIGXJiSgalSGS1VUBWgDqoJIXghtZFihGVal5i_mHLYP8mcB4ctz0BSt_YCAVBjCIJAhL1QF0toI6AD3ks8rHiUEJ2XcKtfukjKp4IYoGPiiFeNEVo3NgNou5jQ2JjiFO4nAVC9vFPdNaEUVSgS9JnJLjr8YOikUH7CpTlKJfv_tv347__ob2J526iYMy7GK55aRPJVoVmjxCu3724Kg0k2xBKectUfjYFeyQSAwsHQZMPoGweaVHKE_iKDTZS0IbfLWePmh9umXxawNcXRJprDjgPUBFmDBq-eIMvtBRpPhlM7maoQutBrI52iuVC6fHx9nJlIazWbHOSfusQ6lh5oL8nhR0j_Ehv5hZtKXIdbpy7C2GP2j2j0sHZK_q1Ii9FmnRGVQLEADXNsNh447tKN_WmtEYHhpqWgsS1yGJTLyeK45Ocxxmg1VFQwMKbvmV0QMU4JnBRlqdSVimJfq9o9S76zbX71YLEbwwmugcRTzzLAi4-zquEnx8VzvSEP4bQl4txF6kw-fl-wvsvOto6OjC4jnuUiIOBqiPeaiWpdRWQuodGwgc_AU4HdizNBlsdQ6acKxVzy7RDNtM7pU_y3nkCAYczHxDFXgldAcdhpRpldY0rgZPEmdm01hAKz2_ilZoBzHVxBilzt-eadgcaFgJM34JEgD1ciQf8u41fZdHcroJCJB_PK_SawM_qWLlRs-FiudA2tXC3E6AN_g4jNZTzQqngIbNGBBUoov0-UqUZHa1a4whB69rPwsHL8B1sDmRsAFcRRD0GSiS6t0cLQpWo3ASoIZwMhTSkTJoj2muloWNlRExoIQNtSVBFNggPDX5AG0jDSnVBBpXEmZUlnVzliSNQdHCIRlJdxRGypmb2iMr-aFnJtNouLwqm1UHckyErpQguboFPY2405Xumo6u4AeBC6yZFGngazNJYA_EAq5v8lr9FOCaO2SW8ZWun_twk3CUSV9oFxTKgFBiaB4kuK85GC9KDPaTplyELTsFAyZXV5gNivzxWauRb4pXVzBlZRKmTHyTdWphnijFO_U2FWJnOFkpwGpHUvg5To709GnYdEqxJ0SkkoUcyHAZHVsuJGSaWvDKfjMpY4TgTO7Uo0ybYAogENcsgpcVuJb0_x8d33L-KvVwxmFXGCz1AXxdjmcswrr2spbMWfXBKKmZnFLe4EUdmAdKizw9Upv9xgD0gvX5S6peA5rdcKjkR9ilgznPK9WzIkgrRFqIxidg1NsRNJQAtNKqbmi9XdYFhUl_Pqixt-Q_4kyk_dWP6ZpUq2tMsdWVqN3mzXbF1yoOZKFVJgCj0ao5ftYjCOoAvQ1h6TJgi6L6VSiAlIUrTNIPy-QDn1KfM1poc3yJqi2yX9KqewzY2I2qH1TtNpGAMGgqQee0xS9wkJAGQIyTWPJGyIoyxSXnJdpmRL4GixLWxTs-xX9xlflo2bltKFXK3FoBVuJQytsWWvQ-Y-J5n_ZUZk19TpZJQll5Qvs9xq2wHW9AyYIoJxZsvmO8wQ3PQRsj_U3lpV8UnxNFoCc6irxjgJ0W7HaugkTHTakS8iDF7KsWRJmuM-RLMQ1sACDW4Hi1wjVDopaqHYsa_WShExTYohZCWddO0zM4dZVcRncv7mScYjqpgVgY6KOyuRkjMFLV7FEt_buytloueoSNOQScsOR6mJd43mthZuHvTV15jSvtTaNrZL7Kgzd3lpWMaksQzhTWqsqPxWtcKdUwnX95ExVMZAu1Mm5Tu_lWiU1zmWxPeUQhQ0hKSJJ5e7X7msOwrI2VEHjY_ZcXY2Gktwn_kqHSZAkzvTJDI0YjiF_12-G4JrChriK9jnrvAFDaZaqMlXOsYSKjq5XW-W2C9kfF4gqkunPphsCuHJdOwCR_lIRbdpFegagLItDQJPxhMCFElt9gESH7zyDLzpKaiXvVeasS4z1ZsXKaylcFR2rtkSJHMM5nFc3PHN1oCcULCXy6Pb84DmCIzj_-WfB1S_vONN5Nhw1NVe0CBhHNKn8UJk961eZwiZAo7IianS0X8D9IO_vFM0-yJvv6JLruLzNtGcFN5rrduPZ2WHC6OaxHgqFF8emEXz04vgTVvPz6SsIriibuS__H4DFv70=",
-    "codeHash": "15d779bbbea9bd09ff0956b1146c538decf399c3c63a4a1a44c848f8f7b77195",
+    "code": "eJztPdty27iS7_4KlKp2c6aKknmXlIlzyrmOa5NJKs6ZPJ6CSEjEmgQ4AGhF87QfsV-4X7LVACmREhVTlp1MbL64LBJs9r0b3Q3p2T-_Zim6JkJSzs4GzsgeIMIiHlO2OBv86_Ob4WTwz-cnzz5ilXyYvyhoCnfc5ycIPdOf0DUly_c8JmeDz59evx6gKMVS_o4zcjZ4z9nVAEUJFjhSRLwj1yQ9LxQ3y-c4lWSAFBYLov6oMLD_7QxQhim75NEVUW8FL_KzgTNAWEaExS9r0LFQFKfoXCgq1QClAP5s4AeDU43ehSKZRDhS9JrA_5dEnQ2CwfOTZ-UnRGMNWVGVkrPBu2vkoP_7n_9Fb1McAeCXWEY4JojnhEmkEoIinOWYLtgAFZJckoiz-AvBOWcatiHodOsFbv0FoX7BG8H_Igy941EhEWYxuogIekEVOQSu10Dc14B_IwKnMeJzDREgv05JRpjSbMow_HvIO_z6O1xXv-NScZGhL_javOA3-MPn6GWCV0WKD4Ee1KH7gYb-JaEipWyBzqXERaoQZZrzKVa3Y3_YYL8h4TeepnyJ3mj-z0iaGiloCQuqkCrEQe8Y198xnhg25RRA_UGkJKkGn_MlEdoaFgQVuaLZQfKe1F8yMdx6j5kSGNj_ikglikhRzta0EEbEYoVkQkkKr-fpIe-bNvTLtvULtQnrT01VyygbZvjrDfARenaqrVL_e3lFNee1geoPGwutPh5hos8NEJTiGbiFlynBwniW880bX-I0kvoNWzf0NcLwLCXx2UCJggyeP3tLMhTxgil99xoLipm6iM8GJTolNgPEcEYucxKt76D1rdJLOQP0Z4FTqlZnA3uAJLxzF9LHFK-IqBB5m_IZTp0SHbQgGTzxnigcY4UNZ0_fwh9NwluSbePVJOj0-TOzcotVr7_mXBaC3Be33ggu1QuezeqM0heRuXoDj9bPH8ueGiJ7OXNaqeK2Vh7k1__eyhj-PZRxL0UvOYsIeDpF4nNB8GWR51yoOmn1JQjW3KhFJZBt2MdSuRfX7uR-wgvSQiJcRhdd6YLVx9LSQKSb73hRCMjF7s1x_EWYNq8t17E2uxt1ugbjDtzHBp3u4r2ICPiEFglX7qK7lEtYx1KyjdLPFSe-Ieq_QZy4dZ7-944Zjt8HjT5oHBw09uK_NoBK_1uI2TWS7qTtwD-Wzv0I_2SRcq8l96HyNqGy1_BKw00J5L5U3MTQD_OLqBGvGqH1Zh2vQTmWXQ2EuqvFe7xgdE73Bqn1fR2huqtDA-6xtLUj-XOlid_yc_efJ-5F_1xkvBAvBMFXJWM_L3mdFLMA6RXoorP8a3ANXRrsbUnbg-Xh6fAtSspb-vQeU3ZfuqQxAUTqAtigt-a9a-9jfgXgWF2qYdIngQ8hRO5Pchgj4hq3pznVvc5ZTvXA0XnODlY_WVq710T7tLZPax9IWrtXx_u09t7T2vdYXN2bEmAWf5ivW-o1Ndjutt-oCHVIR6tCE60fz6c3gpC_KFuYd9QDgrmOzI2bI8IGzPEhoY7Sj2fR2tt9IfiKESnb_fLm7k3M2gF4Z_54g0M3tmlW39u2EnLvD3O9pauzTO9S-ByVN27iVg3KsXxqINTdEb_DUlG20M-1-OFXhOSo4mQ3F1yHeCxRrdj9XHWFbyWafV3he9UVbj9M9h3LCxVCJT4Nv7KFawfX0gR2tHvZxu24XG9L2bbTvWPyvaMUbi-uB5BLUkI-JitJI5y-wll70eU3gq9X6HJJ2aIzrbuAj85wv4Frd4p_I_O22AGXu9IGa4_fiswPDRKNUc9_LARmisS_3Fvert_2Zrs-UUeiQ8q-AXI0w-r4HNA61zOqHwWfFzCU3W7RZhFarzrAprfg34FVfwPjQwpxkSBYknc0o6qd6A_XROBZwWLMInIAxQ3Qd0DvXlQ7FulImt6XDXwmWU6kMq_YcK68jMz1m2ygBuRYG2jgc0D6xCIYqYbRkzTdk0BVSxCsOSSFqsO-iyRqH66PXPcfXwRvtXbjHOV9GbwBH18qPJ_vBogYlTduMvk6mKPnqRooddeLj4KnnC1I_KoQWO0NfetlqFrXxRz2Ab8Dk_gm3rftS2wRvWlN3K43cZzN72J2QIcim1GliGhrTJS3OjcjyvVH17y2UfrxhcK-5tzXnPua89-j-Xcuk_bmn77Rtfl3LpO7av7p9_YFoX1TQ0s6V-fzeUqj_UmDXoQ2qw4geQv-HRD9DYwPyinRXPAMwY17Sy-_rK6JYK_INS9Es3FhrtxYJq09f3SNtIFLX1DpWJu_9RnsvjTfl-b7jf2txq-2hNw2gXXsCNZRwv4m3gfs2CnLOWXqpaAK-NjYppf30OZmN3q3gR4r6V0kDwgdKZfkJc9meI9k9QJkVhwSMjZw7yJctGPZ92j6Hk3fo7l9nfqR1yNfpJTF7STrWwcIV6-_A8p2UOobbn3DrXdkfV7-cEZm-nZhH577dmHfLnyQ7cJvFMrE1Yf5Jc0Tzihb7CuViSugbb3soGpZ4wV3Ui_bi_KP14--Tdq3Sfs2aV-cfzRt0v2ekAryHktFxKolpYC7qLzdldAaxKN9YgtyfQe47wDfcQf49t-Q3beA-xbwYdu3x90QfXyVtr4F3LeA-xbwg8sp-s5JX2PuW8B9C7hvAT8MR_b4EtOfogX8mLPOvtPdZyEdsxAMjaNq89Zi1OWKg_eZW5CPle8-RA8JSj_pt9HubzskPLp6yVlc1Iv4jZ4DrECbJZ0bDk3IR3_l8x5E-9pXP-vQzzp0n3W4KSADrBYvUIXlxmBCpxJJfBfTCW3I_XjVfyBjHP08Qt8p6ucRqh-JyGl8rhSOrmQ7zXoFKpccQHAd8h1Quw_Rjps7nuWYgcTuvZ9gvItpZDd0p97h7vDbITUwR-eSDZQeuwv40QrygaYvsBB40fhO_w80RevLNynHBsSxqlFH5vBJjjv5GfJ-qKMf6uiHOvraeT_U8ZDL6_1QRz_U0fdC-3ZKP9TRD3X0Qx0P0pE9vsS0H-r4m2edphhxX07ZQP8wrxU6mnvulkrIzV66BerxP23YguhBaSiX-0-t6duHHlurw7yDbtkufn0C1jUm05Sq5B1lpN1hm_tPJHqZ0IzIzuG4DvZYCbfj2G-k-nm2fp6tn2fr59n6ebaHUvbv59n6ebZ-nq2fZ-vn2fp5tn6e7RF-v87-fXokaMZZG13Vrc5783L90dvybZS6OaxXZE5YdG-_1f6FsvgVlNMbXxAEV1F1-cbZnjWIo8d6asj0zqrvHDy4rucnEvFr7U_vx5rfJlwqbUF1JumrqLx8kzVvQBwr_DoyffXxxv4SFlS1dgzMHXRAS0k_cPQ2ZAujv91scD88_rOGsE88owLLT-TPgqrWKqpZ8USiak3nkxRN0McKdB-mB2SiGWY4K-RnqpLWjpG5_0QivaJzVloHe3Rq2orj4SPu0_qIu2Pbesb9HdCjP222wfAd5xllwwx_7Ufajx5pP1c4LeiLlPM4JUptqmINPdOLnkhUX9dZ23becLTK7ce5O-FvsSiuEszkJyJ5et1mXtUS7Ur0oq40bwM_Oh3ah-whB9CuKFZYvkn5ss1pmttPJIIF3c-ebYAe7S7bEOzD4IP_vYR-YL0fWO_nPPt5iYdRunlk8amfz-_n83u__eir7P18fj-f38_n9_P5P3W-2c_n_-z7xn4-v5_P739Z9SFUCh_eyYJ-3ryfN3-k8-b7SeMsIpCRq0apqUFfbYkui3Umcgv20ZTuw_WQFtw6Z_ucCEKa_bcFxJYDvvWxSiZLULdvu20j9eNdV39e4IDzAhfNgb3GoET38wIXx8_sNRB67IXx_btMkfFCvP6ap1y2HyQ0K9B6SeeNZhPy0VvNPYgeINkiVVQmfE9VbX37EIFWz9yFMNvQO2Q4a1bIpHUqC250H8aC1cdPYTWQ6Y8H9McD-sbFA07JHlbTvD_v0J936M879Ocd-pjcn3d4uOcdECo_Sf3_Z0EIwsagNXXBAM5E5CSqH4TQxyDepjiiehBIRjgmiOeESf01_xHOckwXbICUIOQPIsCrng3sfwcDFKVYSiDHsasPTBHBcFpdxDIiLH65XgdORjePX8_nJFLybDBAjMcEHJDthb7lu5NgPDjdxTPUeL4R_C_C0Ds9ygtV5qprcu_ojYNxaBkcHX_sBpbnTcLQ8nzX8wzWlj91XbsNd8fXyDdPmAD2u99wc-90BGPbtTQxk-k4qChyQhv-Tr2J5Xi-45Q0OmN7MrGcsetPLGcyHduW64f-2PLcwA8szw0nXoMPXuiPp5YXjscTyxuHU8fyplOQqm2HE8t3x4Fd8cr3fM_yJ850YvhmBe50YluB5_hTK_CmoW0FgTsOrSDwfNcKQtsPrCD0A88KHWcatvHZdTWfLxUXGfqCrw2Td7oR963IPlCj2WwH_hG8dqYecNyeOqHlOo7vWq4z9sNSBm4wHTuWO546dqs87InTJpVw6jmVbCbhONwvIQ_WlHIKxxO3KS079IItmYXTCUjOm7TJL5i4025S9M2vj2yfeUKUaYeUYvU9vZIP9u7alu8EYyPVcDzuIlo3BNHWBRzolaEf2h2F7XlhU-T-xA0sNxjbdiX-EMTmhsF0UqqCO7ED_Td0LHeqBe86QdBUEXdsO1uK4njwvxNOKqUJJqAuwRRWtiiQN5luqVEwDZrK5NjT8CCV8sNppVj2ZOJbgetOv6lkvtNN1ezADozCWaHj-qEVuhPfsUJ3OvGt0JtMJlbou47XGniMU2kcIpmRNJXrX8KJIMFVhfg-2hh4QU0jfdcGNxqA_6wUNBjbXl1LfTsoVTUIp0Zfp47v3KS03hiUs6G6XjiuFDgc21s-azwJ_C1l9r2x5drheLxfsV0vmFquNw7945TcDkDJnWlg31bh_dB1LC8I7MOU3_MmGxMI3HZDcKc3moPt-VtGYfvhnZtGYI9bDCSYeO60MhM7nLpNY3Emnm-FIJ5DDGc8MdG4vgHUNpPzJREoMlWDIlc0u__0rWE57tQL78d83MDbGJE93jIlN3Qtxw-D72dWtm9_L-Nyx-F28nG3JuZPvbWheeH0W-bmjG9rdJPx2Pv5Te-2P-D2_a3Q8x68KTpTP7iNQY7dbmZphw4Y5zi8XxN1vW8aqu1vmSsofWW0gTe-T9MdB45_iAE7gR9agTMGQ-1uzD7ws82kgWMthj2ewPVjzdsKA9f2W6sKHb_C4nsYteeG2rBDz7bGrlsauON4h1l5OJk6N5j61IcdWWnvYB3drN53pvtt35_C_wHolROMx129QVDzCZ5zT55B43Y7_-BOp8G2l_D96UG-wv_5PIYzGY_3-w0_cMIDvIc_9YLwh_gQN2zzJMEkmMKG1vXAq3iheze-BSrHUC7W_73kbE4XZeXYfLgkupQOt9cLqu_VqS4j9OyC5YVCrMhmRJwN_MCU1s8GhJFspf2UeVltsVSCssXZ4HfOSGP5hXzBpazWPztdv9Rgaz7q_3_nisjnO_Wi91goqkurikqlXeWcixmNY8KGgioi0bU9cr2Rc3Jy08NUIgwdAKGIkHDqAb3n7AotEzi2F6UECzQrlOLMrFzSmCCZU6YHhIHEK1OLNA9IyhYpQQo2QCVsCT-HDZ5blxYslGFxJXd2S3KEGt_Wi3QD2xTqFziXiGCRrqxmsQKA1E8vo5jrB2ZcSrTk4srSSxrHSZDMCYsN4AYCSCVYoVfkmhfCQnCkdp5yGNRAH_WyOiQ9Kp0LHhcRGaHP8MqCpjFihMQSMY4KRv8sCFIcCYKjBGU4l7-iN1wsuFKEoS9YxGSTsNqjYBSg1BxNQtJ0RiTCAnLZeIEzgtLiayEo8Ok8TZGC2QZEYqq4AGEKMicCBpLMQxqehZYJBWEkVCJBci5h9QqkAvIjMaCnYcNyWyPzkb9wK92xkOSIwBgBkorkWpqFSrggMZoLngEDpBE-xGG0IDwjSqyQwCohAvjJUEawLASJRycn2kooW5h_EG5XvBIcVrtlUv0EcHLIWbpCOV7x-Xy00-HJ00I22ylajSU6j5REztB9ivIUR8TUXGGBhWKiOIPyK1VoSVVS1mNhGz-nDKeg8lfEqFNK1FY-EiW4LOHKBMPhDDlC7_FXwdP0iTSNNqBD8EIRtOBEooJhkZHYvKvU6Y84zdBnEiVad341ctOczVPMUExSOiMwQ52uUAxAGFcIpymPDOIWmpEIF9IQJkGwOo9BCfQLFEcRFmKlbzbYXmqYIU7bK1jJEudoyYs0BiM3ekqFIoQh_QuycoQu5lrTJXTvyqdiwXNpNQjSPiAlC6poBngqkuVcYLHSPAdTmxXKUKitZV6wGKSAlRb1CF0CJoo3eh8KuY6FcLzTAtE06DV8DjogdXH9PFLINfQpfGX4M6dCKvRZWw-f60uX5CohGZbgTJuOZi2VEfoMAIxVCCKpVPrMPYDWrVPDHSTIEovYvFIrKzR2822FXyaEIaokUpyniuYo1rNYEJ8KnKYrNCNYla5KkGvKC4k4IyP0kRQLolyU4SsiN-I27864IGiWFkylq6egvlQmjYYn4mW_oVJMSVSRGxpKZu_YniZC44vBpaVoSXDOGSJfqVRydHLyHufyBDzhXhBaExYQUKKERFeW0V-Dhbn0FFSVR6ETorwoCY94NudCaSUDrycTnsagAYIXiyRdId-2UV7OsqFXHy8r6uqcHqF_MUXBbRJmga6uYNVGo0boAysdgpGM9pg4tbaCknYtLfVybY4aW_A0QPROaDKPbmnr-jmIWODb32ykJUnEwSBL0wOvSHFqlPMLEFAqreKMzCGSw8pPBaMRek8EjSlm0kIRzsFHlAFjo7ESWDgO_qOmokpLN4511V9zM0oLabzZTuTSQzcG92YZ1FgBZaabZeIe1cI34pY8uiJwIGVBMh1hqKEjSojJRhTniHyFLj29Jha6IgTsRuhYeI1lVedp1njM06UV5pXilBNCC8GLHBGmqCDpanRyAukXBKIPOWGlC94SjHaVIMfGsYmtzvYXgq8YkdICtwWa2cw0LO0Om1pQ6iaIG2QjVXslyzLCgDxr145kmeQAvCqB0BkPsGjGVYIok5CmwQ0solGbxsocLxnCgoO7XfHC8BQG1mNi7HwFg_R8yVACHio1agIwjdg0boqDm9ss1TiVWtNIA_ASr0zSQNWoTKiqvAvQBlQFkbwQ2gyxQgusSttYJhwCDPmzgATnaaUwGgGpMCRKIENeqAqktZXyAe4ln9c8igmOy8xWbhwqZVLBDVEw8FZrxomsmrUB1V4mNDJGOoc7scBUL2-U_03yRRWKBb0mckeOvxo6KZQnsKlfUon-9ft__f7hy-9gndrtm0QtxypKLCN5KtGi0OIVOjq0pUmlI2MxTjlrz9fBrmSDQGBg6VRgXg7S0Ss5Qn8QQeerWpra5K2JA0Pt9WfFog1xNCNziElgfYAFWPD6OaJMxMhoPJzTRaJG6FKrgXyKEqVy-fT0NDO51GixOM05cU91sj3UXJCny5L-ITb0DzOzwRlivcEZ1hajf1TxxdJJ-5tq04Q-6U1TmTYL0ADXdsOh4w7t8S_WBhGYeFopGskSl2GJjDxNNCeHOU6zoarShSFl1_yKiGFK8KIgQ62uRAzzUt3-UeqddfOrl8vlCF54DTSOIp4ZVmScXZ02KT5NdMwawo9UwLuN0Jt8-LRif5G9bx2hcxEl9JrERgbwejIbYXNxxMUCPp_CE45rQzXE9qandy-tL3g1g83jexwllEECk6tCEGuDa7iN_OSX0cnJJWxXuIiJOBmiAybBWpdRWcsXdeojc3Bz4DQjzNCsWGmDMtnmC57N0EIbvO5EfM057H-MrZt0jSpwqSiBQCrK3SOWNGrmhlJvPecw8lZ7_5wsUY6jK9hBlAlNeadgUaEgqBqHCrtcNTLk3zBgtntXZ2p6jxQjPvtvEimDfxkf5FaAwEpv8XWcgG0IAN_i4hNZ30dVPAU2aMCCpBTP0tV6HyZ1nFhjCCMIsgoScPQIWAORmYD_5CiCnNAkz1bpnWlTtBqBtQQzgJGnlIiSRQfMsbUsbKiIjAQhbKgLJaZ-Atm92ebQMpGeU0Gk8YPljtGqwnpJVgJeHAjLSrijNlRMYGsM7OaFTEyEqzi87opVx9GMhC6VoDk6h8BsYsFaV03jGtCDrEuWLOo0gra9BPAHQqG0YbZt-ilBtHbJHWMrY5eOPyaTrPa0oFxzKgFBiaA2lOK85GC95jTa3RHmIGjZKZMzKYrAbFFuh5tbSfJV6doRrqRUyoyRr6pONSRLpXjnxq5K5AwnDxkD27MScNB7UL3YcGqdyM8JSSWKuBBguTq_3dp4aqPDKbjOlc51gUH7NlTl5ggyGQ651Tr5WktxQ_rT_VU847bWD2cUdjzbBb04Xo8grVPTtiJexNk1gcyvWcLTziCFLEKnO0t8DZuqz5AzlTaaQs69Zq5UgujMCvYmusJY7ljW2-Nh6K6rX0YzwVIYlLn0brtysd1HqfTCTclQKp7DWr1p1KwZYhYPE55XKxIiSGsO30jXE_C8jb0GlBG15mueayMZloVZCT90qbljmPuRMlM7qH631GxXd0pFOztDHdI2Ql1yoRIkC6kwBQmMUMsX3hhvU21hNhySZh85K-ZziQrYxGmNRPp5gXRyWOJrjmNtl4gpq3aIpVQOmdMxUXCnQBvHbZvc9d6yFm0gXTY11Q80RS-wEFDKgd26cRdbIihLPTPOy42rEvga7FbbKyQXFf2l2o2a1eeGXq3FoRVsLQ5tDmW9Ru8QzX7n1z3V7Y19GMaY6iF4h2uydk66WjMJtFGUbL7lTMa3HgK2R_or4Uo-Kb4hC0DOdaV9TxG_reBvfQsTnZukK6gULGVZ9yXMcJ8jWYhrYAEGpwUFxBGqncS1UO3c2_olMZmnxBCzFs6m_hqb08PrAj3EGHMl45A6zgvAxqQ2lcnJCEMMqBKWbi3ytbPRctWODHZbcstN64Jn43mthdun6TV15ri0tTGNnbbFOtfdDVzrxFeWeaIpT1bVs4pWuFMq4aYGdaEqJ6yLnTLRBRC5UUmNc9mwSDmkekPYiJC4CiYb95WAsKwtVdD4mMCuK_pQ1vzIX-hcDLbRC33gRSOGI6hw6DeX8SXi6y0FZ4dGeahyU1XWFHIsofSlS_9WGdthm8wFoopk-n_TWAKUuS6ygGR_rWg3nTc9TlF2GCB5ynhM4EKJtD6eo7cKPIMvlIpr3YN1iUFXa-t9n7XzUriq31YdnhI5hnP4XgDDOlcnlULBUiJPbu8rniI4-PSffxZc_fo60yYP9p3rXuLFhbmhBcU4onHF5LIKoTExJWR4BZUVzaOT7qZ0Xyg8OzVd3pNnpx-xSj7MX0DUp2zhPv9_95qQzA==",
+    "codeHash": "d25ac689cbc1a22608d1960caa0d9953fba158dae122eb1cb38d743c5c0ecf14",
     "steps": [
       "campaign-clearfell",
       "campaign-frozen-locus",
@@ -1645,19 +1658,20 @@
       ]
     },
     "maps": {
-      "text": "The swap to Whirling Assault is a gear check, not a level check: havoc616 puts the comfortable threshold at roughly 400 physical DPS on the quarterstaff. Until then, stay on Storm Wave. Once the staff is real, Herald of Ash plus Hollow Focus bells does the clearing and Tempest Bell plus Hand of Chayula does the bosses. Finish the second and third trials for Way of the Stonefist and Runic Meridians, cap all three resistances at 75%, and only then add critical clusters. Forgotten Warden adds the Spirit Vessel companion in late maps; if it is too expensive, keep a rare evasion and energy shield chest and skip the companion group entirely.",
+      "text": "The swap to Whirling Assault is a gear check, not a level check: havoc616 puts the comfortable threshold at roughly 400 physical DPS on the quarterstaff. Until then, stay on Storm Wave. Once the staff is real, Herald of Ash plus Hollow Focus bells does the clearing and Tempest Bell plus Hand of Chayula does the bosses. Finish the second and third trials for Way of the Stonefist and Runic Meridians, cap all three resistances at 75%, and only then add critical clusters. Forgotten Warden grants the Spirit Vessel skill in late maps; it is not a socketed gem, so if the chest is too expensive, keep a rare evasion and energy shield chest and skip the companion group entirely.",
       "facts": [
         "400+ physical DPS is the editorial swap threshold, not a 0.5.0 measurement.",
         "Way of the Stonefist transformed glove modifiers are UNKNOWN at 0.5.0; re-check them in game and fall back to a plain rare glove if a roll turns out worse.",
-        "Spirit Vessel requires Forgotten Warden."
+        "Spirit Vessel is granted by Forgotten Warden, not socketed from a gem."
       ]
     },
     "bossing": {
-      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff, drop Tempest Bell on the boss, cast Mantra of Destruction, then spin Whirling Assault so the bell and the boss are both inside the arc. Hollow Focus bells spawn around you and explode when your own hits land on them, so spin toward your own bell cluster rather than away from it. Power charges are the resource that gates the whole sequence: if the spin starts without charges, Charged Staff and Mantra are both dead buttons. Peuget2 instead runs a Hollow Form variant in which the form drains a power charge while it drives Whirling Assault; that interaction is UNKNOWN at the pinned patch, so this guide treats Whirling Assault as the standalone spinning strike and keeps Hollow Form out of the main links. Verify the 0.5.5 Charged Staff weapon-swap bug at the pinned patch before relying on a weapon-set swap mid-fight. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07), https://www.poe-vault.com/poe2/monk/martial-artist/herald-flicker-strike-build-guide (Rynze, 0.5.5, read 2026-12-07).",
+      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff, drop Tempest Bell on the boss, cast Mantra of Destruction, then spin Whirling Assault so the bell and the boss are both inside the arc. Hollow Focus bells spawn around you and explode when your own hits land on them, so spin toward your own bell cluster rather than away from it. Power charges are the resource that gates the whole sequence: if the spin starts without charges, Charged Staff and Mantra are both dead buttons. Peuget2 instead runs a Hollow Form variant in which the form drains a power charge while it drives Whirling Assault; that interaction is UNKNOWN at the pinned patch, so this guide treats Whirling Assault as the standalone spinning strike and keeps Hollow Form out of the main links. Verify the 0.5.5 Charged Staff weapon-swap bug at the pinned patch before relying on a weapon-set swap mid-fight. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07), https://www.poe-vault.com/poe2/monk/martial-artist/herald-flicker-strike-build-guide (Rynze, 0.5.5, read 2026-12-07). Archived: http://web.archive.org/web/20261206231039/https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (Wayback Machine capture, 2026-12-06, read 2026-12-08).",
       "facts": [
         "Boss order: mark, Charged Staff, Tempest Bell, Mantra, Whirling Assault.",
         "Hollow Focus bells explode on your own hits.",
-        "Power charges gate Charged Staff and Mantra of Destruction."
+        "Power charges gate Charged Staff and Mantra of Destruction.",
+        "Maxroll provenance is the 2026-12-06 Wayback capture in addition to the live page."
       ]
     }
   },
@@ -1670,9 +1684,20 @@
         "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Added the level-22 ascendancy allocation for Hollow Focus Technique and carried it forward.",
+        "Replaced the PoE 1 support names in the campaign goals with the pinned Concentrated Area and Rage I links.",
+        "Replaced the generic talisman with a real base and marked its implicit UNKNOWN, and clarified that Spirit Vessel is granted by Forgotten Warden rather than socketed.",
+        "Relabelled the level-45 step as the late-campaign swap and added a dated Wayback provenance capture.",
+        "Aligned the early charm counts with the belt slots."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-clearfell": [
       {
@@ -1728,6 +1753,17 @@
         "mods": [
           "Adds 1 to 2 Physical Damage to Attacks",
           "+8% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "Has 1 Charm Slot"
         ]
       }
     ],
@@ -1828,6 +1864,7 @@
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
+          "Has 2 Charm Slots",
           "+12% to Lightning Resistance"
         ]
       }
@@ -1932,6 +1969,7 @@
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
+          "Has 2 Charm Slots",
           "+18% to Cold Resistance"
         ]
       }
@@ -2407,7 +2445,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Talisman",
+        "base": "Rare Maji Talisman",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2416,7 +2454,7 @@
           "20% increased Skill Effect Duration",
           "10% increased Attack Speed"
         ],
-        "note": "Weapon set 2 only; it carries buffs, not damage."
+        "note": "Weapon set 2 only; it carries buffs, not damage. The talisman implicit at 0.5.0 is UNKNOWN, so re-check it before buying."
       },
       {
         "slot": "Helmet",
@@ -2541,7 +2579,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Talisman",
+        "base": "Rare Maji Talisman",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2550,7 +2588,7 @@
           "25% increased Skill Effect Duration",
           "12% increased Attack Speed"
         ],
-        "note": "Weapon set 2 only; keep the damage gem group on set 1."
+        "note": "Weapon set 2 only; keep the damage gem group on set 1. The talisman implicit at 0.5.0 is UNKNOWN, so re-check it before buying."
       },
       {
         "slot": "Helmet",
