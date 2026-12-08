@@ -108,12 +108,13 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Unnamed Heartwood');
   });
 
-  it('offers the PoE 2 Build Planner export and the published PoB2 code', () => {
+  it('offers the shared Path of Building block and the Build Planner underneath', () => {
     const guide = renderGuide();
-    expect(guide).toContain('PoE 2 Build Planner');
-    expect(guide).toContain('Download .build');
-    expect(guide).toContain('Path of Building 2 code');
+    expect(guide).toContain('>Export<');
+    expect(guide).toContain('Path of Building');
     expect(guide).toContain('Copy full PoB2 code');
+    expect(guide).toContain('Build Planner');
+    expect(guide).toContain('Download .build');
     expect(guide).not.toContain('No PoB2 share code is published');
   });
 

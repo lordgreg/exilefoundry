@@ -24,11 +24,11 @@ export default function PobCodeActions({
   return (
     <div className="mt-4 border-t border-ink-700 pt-4">
       <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        {isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
+        Path of Building
       </h3>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
-          ? `The authored PoB2 export carries the ${pob.checkpoint} checkpoint’s passive tree, ascendancy points and gem links. It is not a full item snapshot; use the Gear section for the authored targets.`
+          ? `One code, every step: each authored step is its own passive tree, skill set and item set. PoB opens on the ${pob.checkpoint} step; switch the tree, skill set or item set to read another step. PoB has one global character level, so each set title carries its step level. Items are omitted; use the Gear section for the authored targets.`
           : 'One code, every step: each measured step is its own passive tree, item set and skill set, and the notes carry the introduction and what changes at each step. PoB opens on the red-map step; switch tree, item set or skill set to read another step. Measurements above are bound to each exact step setup.'}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export default function PobCodeActions({
           rows={4}
           spellCheck={false}
           className="mt-2 w-full resize-y rounded border border-ink-700 bg-ink-950/60 p-2 font-mono text-[10px] leading-snug text-zinc-400"
-          aria-label={isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
+          aria-label="Path of Building code"
         />
       </details>
     </div>
