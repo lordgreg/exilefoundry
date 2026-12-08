@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 import {
   buildQuestPointLevels,
+  emptyCheckpointError,
   loadQuestPointLevels,
   passivePointBudget,
   pointBudget,
@@ -262,6 +263,41 @@ test('an odd number of newly added nodes is an error', () => {
     geometry,
   );
   assert.ok(errors.some((error) => /adds 3 node/.test(error)), errors.join('\n'));
+});
+
+test('an order notable that is never allocated is an error', () => {
+  const geometry = chainGeometry(10);
+  const allocations = { endgame: [2, 3, 4, 5, 6, 7, 8, 9] };
+  const errors = verifyAscendancy(
+    guide({
+      steps: [{ id: 'endgame', level: 100 }],
+      allocations,
+      order: [{ node: 'notable-9' }],
+    }),
+    geometry,
+  );
+  assert.ok(errors.some((error) => /never allocated/.test(error)), errors.join('\n'));
+});
+
+test('an order notable respecced out later is still legal', () => {
+  const geometry = respecGeometry();
+  const errors = verifyAscendancy(
+    guide({
+      steps: respecSteps(),
+      allocations: RESPEC_ALLOCATIONS,
+      order: [{ node: 'notable-0' }],
+    }),
+    geometry,
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('an empty checkpoint is an error after level 1', () => {
+  assert.equal(emptyCheckpointError('guide', 'level-1', 1), null);
+  assert.match(
+    emptyCheckpointError('guide', 'step-2', 2),
+    /checkpoint "step-2" is empty/,
+  );
 });
 
 test('an unconnected ascendancy node is an error', () => {

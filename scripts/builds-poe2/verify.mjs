@@ -154,6 +154,15 @@ export function verifyPointBudget(guide, label = 'guide', table = loadQuestPoint
 }
 
 /**
+ * A level-1 character has no passive points, so an empty checkpoint is honest
+ * there; every later step must allocate at least one node.
+ */
+export function emptyCheckpointError(label, stepId, level) {
+  if (level === 1) return null;
+  return `${label}: checkpoint "${stepId}" is empty`;
+}
+
+/**
  * The authored award ids use lowercase hyphenated node names. Same rule as
  * `src/ui/poe2/poe2TreeGeometry.ts`, duplicated here so the Node verifier does
  * not import the browser bundle.
@@ -217,6 +226,13 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
   const adjacency = topologyAdjacency(geometry);
   const allocated = guide.tree?.ascendancyAllocations ?? {};
   const entries = [];
+  // Every node the guide allocates at any step, including points it later
+  // respecs out. An authored order notable only has to appear here once.
+  const allocatedIds = new Set();
+  for (const nodeIds of Object.values(allocated)) {
+    if (!Array.isArray(nodeIds)) continue;
+    for (const id of nodeIds) allocatedIds.add(Number(id));
+  }
 
   for (const [stepId, nodeIds] of Object.entries(allocated)) {
     const step = stepById.get(stepId);
@@ -329,8 +345,13 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
     const node = ascendancyNodes.get(slug);
     if (!node) {
       errors.push(`${label}: ascendancy order node "${slug}" is not a ${guide.ascendancy} node`);
-    } else if (!node.notable) {
-      errors.push(`${label}: ascendancy order node "${slug}" is a small passive, not a notable`);
+    } else {
+      if (!node.notable) {
+        errors.push(`${label}: ascendancy order node "${slug}" is a small passive, not a notable`);
+      }
+      if (!allocatedIds.has(Number(node.id))) {
+        errors.push(`${label}: ascendancy order node "${slug}" is never allocated`);
+      }
     }
   }
 
@@ -476,10 +497,12 @@ function verifyGuide(guidePath) {
       continue;
     }
     if (nodeIds.length === 0) {
-      // A level-1 character has no passive points. An empty checkpoint is the
-      // honest snapshot there; every later step must allocate at least one node.
-      if (stepLevel(checkpoints, steps, stepId) === 1) continue;
-      errors.push(`${idLabel}: checkpoint "${stepId}" is empty`);
+      const error = emptyCheckpointError(
+        idLabel,
+        stepId,
+        stepLevel(checkpoints, steps, stepId),
+      );
+      if (error) errors.push(error);
       continue;
     }
     const numeric = nodeIds.map(Number);
