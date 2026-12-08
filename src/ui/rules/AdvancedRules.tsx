@@ -26,8 +26,6 @@ import AdvancedRulesShell from './AdvancedRulesShell.tsx';
 import AdvancedRuleRowActions from './AdvancedRuleRowActions.tsx';
 import {
   RuleActionSelect,
-  RuleEditorActions,
-  RuleEditorCard,
   RuleEditorField,
 } from './RuleEditorPrimitives.tsx';
 import { usePersistedOpen } from '../usePersistedOpen.ts';
@@ -57,46 +55,33 @@ const CLASS_OPTIONS = [
 const RARITIES = ['Any', 'Normal', 'Magic', 'Rare', 'Unique'] as const;
 const KNOWN_BASES = new Set(getGameBaseTypeNames('poe1'));
 
-interface Draft {
-  action: 'Show' | 'Hide';
-  classes: string[];
-  chips: ChipId[];
-  bases: string;
-  rarity: (typeof RARITIES)[number];
-  ilvlMin: string;
-  ilvlMax: string;
-  socketsMin: string;
-  linksMin: string;
-  qualityMin: string;
-  stackMin: string;
-  mapTierMin: string;
-  comment: string;
-  continue: boolean;
-}
-
-const EMPTY_DRAFT: Draft = {
-  action: 'Show',
-  classes: [],
-  chips: [],
-  bases: '',
-  rarity: 'Any',
-  ilvlMin: '',
-  ilvlMax: '',
-  socketsMin: '',
-  linksMin: '',
-  qualityMin: '',
-  stackMin: '',
-  mapTierMin: '',
-  comment: '',
-  continue: false,
-};
-
 /** Seeds the rule editor, e.g. when the demo asks to turn an item into a rule. */
 export interface RulePrefill {
   classes?: string[];
   bases?: string;
   rarity?: 'Normal' | 'Magic' | 'Rare' | 'Unique';
   ilvlMin?: string;
+}
+
+/**
+ * A new rule is a Rule draft, so the same grouped editor writes both unsaved
+ * and saved rules. Empty ranges and chips are removed by tidyRule.
+ */
+function defaultDraft(): Rule {
+  return { action: 'Show', section: 'custom' };
+}
+
+function draftFromPrefill(prefill: RulePrefill | undefined): Rule {
+  if (!prefill) return defaultDraft();
+  const bases = prefill.bases ? splitList(prefill.bases) : [];
+  const ilvl = prefill.ilvlMin ? number(prefill.ilvlMin) : undefined;
+  return tidyRule({
+    ...defaultDraft(),
+    ...(prefill.classes?.length ? { classNames: [...prefill.classes] } : {}),
+    ...(bases.length ? { baseTypes: bases } : {}),
+    ...(prefill.rarity ? { rarity: prefill.rarity } : {}),
+    ...(ilvl !== undefined ? { itemLevel: { min: ilvl } } : {}),
+  });
 }
 
 function cx(...parts: (string | false | undefined)[]): string {
@@ -238,6 +223,11 @@ function makeId(): string {
   return `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
+/** Stable editor key; older stored rules may not have an id. */
+function customRuleKey(rule: Rule, index: number): string {
+  return rule.id ?? `index-${index}`;
+}
+
 const RANGE_KEYS = [
   'itemLevel',
   'dropLevel',
@@ -362,40 +352,68 @@ function StyleEditor({
   );
 }
 
-function ConditionsEditor({
+function NumberField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value?: number;
+  onChange: (value: number | undefined) => void;
+}) {
+  return (
+    <label className="text-[10px] text-zinc-400">
+      {label}
+      <input
+        type="number"
+        min={0}
+        value={value ?? ''}
+        onChange={(event) => onChange(number(event.target.value))}
+        className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1.5 py-1 text-xs text-zinc-200"
+      />
+    </label>
+  );
+}
+
+/**
+ * The grouped Target / Conditions / Options editor shared by the new-rule
+ * draft and saved rules, so both surfaces stay identical.
+ */
+function RuleFields({
   rule,
   onChange,
+  classOptions,
+  chips,
+  showChips = false,
+  dropEmptyLists = false,
 }: {
   rule: Rule;
   onChange: (patch: Partial<Rule>) => void;
+  classOptions: readonly string[];
+  chips: typeof CHIPS;
+  showChips?: boolean;
+  dropEmptyLists?: boolean;
 }) {
+  const classNames = rule.classNames ?? [];
+  const commitList = (key: 'classNames' | 'baseTypes', values: string[]) => {
+    const next =
+      values.length > 0 || (!dropEmptyLists && (rule[key]?.length ?? 0) > 0)
+        ? values
+        : undefined;
+    if (key === 'classNames') onChange({ classNames: next });
+    else onChange({ baseTypes: next });
+  };
+
   return (
-    <details className="mt-1">
-      <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-400">
-        Conditions
-      </summary>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
-        <ListField
-          label="Classes (comma separated)"
-          value={rule.classNames}
-          onCommit={(values) =>
-            // Clearing an existing list keeps it, empty; see tidyRule.
-            onChange({
-              classNames: values.length || rule.classNames ? values : undefined,
-            })
-          }
-        />
-        <ListField
-          label="Base types (comma separated)"
-          value={rule.baseTypes}
-          onCommit={(values) =>
-            onChange({
-              baseTypes: values.length || rule.baseTypes ? values : undefined,
-            })
-          }
-        />
-        <label className="text-[10px] text-zinc-400">
-          Rarity
+    <div className="grid gap-3">
+      <div className="grid gap-2 sm:grid-cols-2">
+        <RuleEditorField label="Action">
+          <RuleActionSelect
+            action={rule.action}
+            onChange={(action) => onChange({ action })}
+          />
+        </RuleEditorField>
+        <RuleEditorField label="Rarity">
           <select
             value={rule.rarity ?? 'Any'}
             onChange={(event) =>
@@ -406,7 +424,7 @@ function ConditionsEditor({
                     : (event.target.value as Rule['rarity']),
               })
             }
-            className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
+            className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
           >
             {RARITIES.map((entry) => (
               <option key={entry} value={entry}>
@@ -414,105 +432,161 @@ function ConditionsEditor({
               </option>
             ))}
           </select>
+        </RuleEditorField>
+      </div>
+
+      <div>
+        <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+          Item classes
+        </p>
+        <select
+          value=""
+          aria-label="Add item class"
+          onChange={(event) => {
+            const value = event.target.value;
+            if (value && !classNames.includes(value)) {
+              commitList('classNames', [...classNames, value]);
+            }
+          }}
+          className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+        >
+          <option value="">Add item class…</option>
+          {classOptions.map((entry) => (
+            <option key={entry} value={entry}>
+              {entry}
+            </option>
+          ))}
+        </select>
+        {classNames.length > 0 && (
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {classNames.map((entry) => (
+              <button
+                key={entry}
+                type="button"
+                onClick={() =>
+                  commitList(
+                    'classNames',
+                    classNames.filter((name) => name !== entry),
+                  )
+                }
+                className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-300"
+              >
+                {entry} ×
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <ListField
+        label="Base types (comma separated)"
+        value={rule.baseTypes}
+        onCommit={(values) => commitList('baseTypes', values)}
+      />
+
+      {showChips && chips.length > 0 && (
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+            Quick chips
+          </p>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {chips.map((chip) => {
+              const active = rule.chips?.includes(chip.id) ?? false;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  title={chip.hint}
+                  aria-pressed={active}
+                  onClick={() =>
+                    onChange({
+                      chips: active
+                        ? (rule.chips ?? []).filter((id) => id !== chip.id)
+                        : [...(rule.chips ?? []), chip.id],
+                    })
+                  }
+                  className={cx(
+                    'rounded-full border px-2 py-0.5 text-[10px]',
+                    active
+                      ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
+                      : 'border-ink-600 text-zinc-300 hover:border-ink-500',
+                  )}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+          {rule.chips && rule.chips.length > 0 && (
+            <p className="mt-1 text-[10px] text-zinc-400">
+              {unionChipBases(rule.chips as ChipId[]).length} base types
+              selected.
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="border-t border-ink-700/60 pt-3">
+        <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+          Conditions
+        </p>
+        <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <NumberField
+            label="ilvl min"
+            value={rule.itemLevel?.min}
+            onChange={(min) =>
+              onChange({ itemLevel: { ...rule.itemLevel, min } })
+            }
+          />
+          <NumberField
+            label="ilvl max"
+            value={rule.itemLevel?.max}
+            onChange={(max) =>
+              onChange({ itemLevel: { ...rule.itemLevel, max } })
+            }
+          />
+          <NumberField
+            label="Sockets"
+            value={rule.sockets?.min}
+            onChange={(min) => onChange({ sockets: { min } })}
+          />
+          <NumberField
+            label="Links"
+            value={rule.linkedSockets?.min}
+            onChange={(min) => onChange({ linkedSockets: { min } })}
+          />
+          <NumberField
+            label="Map tier"
+            value={rule.mapTier?.min}
+            onChange={(min) => onChange({ mapTier: { min } })}
+          />
+          <NumberField
+            label="Quality"
+            value={rule.quality?.min}
+            onChange={(min) => onChange({ quality: { min } })}
+          />
+          <NumberField
+            label="Stack"
+            value={rule.stackSize?.min}
+            onChange={(min) => onChange({ stackSize: { min } })}
+          />
+        </div>
+      </div>
+
+      <div className="border-t border-ink-700/60 pt-3">
+        <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+          Options
+        </p>
+        <label className="mt-1.5 block text-[10px] uppercase tracking-wide text-zinc-400">
+          Comment
+          <input
+            value={rule.comment ?? ''}
+            onChange={(event) => onChange({ comment: event.target.value })}
+            placeholder="Rule name"
+            className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+          />
         </label>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10px] text-zinc-400">
-            ilvl min
-            <input
-              type="number"
-              value={rule.itemLevel?.min ?? ''}
-              onChange={(event) =>
-                onChange({
-                  itemLevel: {
-                    ...rule.itemLevel,
-                    min: number(event.target.value),
-                  },
-                })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-          <label className="text-[10px] text-zinc-400">
-            ilvl max
-            <input
-              type="number"
-              value={rule.itemLevel?.max ?? ''}
-              onChange={(event) =>
-                onChange({
-                  itemLevel: {
-                    ...rule.itemLevel,
-                    max: number(event.target.value),
-                  },
-                })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          <label className="text-[10px] text-zinc-400">
-            Sockets
-            <input
-              type="number"
-              value={rule.sockets?.min ?? ''}
-              onChange={(event) =>
-                onChange({
-                  sockets: { min: number(event.target.value) },
-                })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-          <label className="text-[10px] text-zinc-400">
-            Links
-            <input
-              type="number"
-              value={rule.linkedSockets?.min ?? ''}
-              onChange={(event) =>
-                onChange({
-                  linkedSockets: { min: number(event.target.value) },
-                })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-          <label className="text-[10px] text-zinc-400">
-            Map tier
-            <input
-              type="number"
-              value={rule.mapTier?.min ?? ''}
-              onChange={(event) =>
-                onChange({ mapTier: { min: number(event.target.value) } })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10px] text-zinc-400">
-            Quality min
-            <input
-              type="number"
-              value={rule.quality?.min ?? ''}
-              onChange={(event) =>
-                onChange({ quality: { min: number(event.target.value) } })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-          <label className="text-[10px] text-zinc-400">
-            Stack min
-            <input
-              type="number"
-              value={rule.stackSize?.min ?? ''}
-              onChange={(event) =>
-                onChange({ stackSize: { min: number(event.target.value) } })
-              }
-              className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-            />
-          </label>
-        </div>
-        <label className="flex items-center gap-2 text-[10px] text-zinc-400">
+        <label className="mt-2 flex items-center gap-2 text-[10px] text-zinc-400">
           <input
             type="checkbox"
             checked={!!rule.continue}
@@ -521,9 +595,48 @@ function ConditionsEditor({
           />
           Continue to later rules
         </label>
+        <StyleEditor rule={rule} onChange={onChange} />
       </div>
-    </details>
+    </div>
   );
+}
+
+/** A compact on/off switch for a rule row. */
+function RuleToggle({
+  on,
+  label,
+  onChange,
+}: {
+  on: boolean;
+  label: string;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={cx(
+        'mt-0.5 inline-flex h-4 w-7 shrink-0 items-center rounded-full border transition-colors',
+        on ? 'border-gold-400/50 bg-gold-400/30' : 'border-ink-600 bg-ink-800',
+      )}
+    >
+      <span
+        className={cx(
+          'block size-2.5 rounded-full transition-transform',
+          on ? 'translate-x-3.5 bg-gold-300' : 'translate-x-0.5 bg-zinc-500',
+        )}
+      />
+    </button>
+  );
+}
+
+function actionBadgeClass(action: Rule['action']): string {
+  return action === 'Show'
+    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+    : 'border-ink-600 bg-ink-800 text-zinc-400';
 }
 
 export default function AdvancedRules({
@@ -556,14 +669,9 @@ export default function AdvancedRules({
   evaluate?: (rules: readonly Rule[], item: PreviewItem) => MatchResult;
   defaultCustomStyle?: Rule['style'];
 }) {
-  const [draft, setDraft] = useState<Draft>(() => ({
-    ...EMPTY_DRAFT,
-    ...(prefill?.classes ? { classes: prefill.classes } : {}),
-    ...(prefill?.bases ? { bases: prefill.bases } : {}),
-    ...(prefill?.rarity ? { rarity: prefill.rarity } : {}),
-    ...(prefill?.ilvlMin ? { ilvlMin: prefill.ilvlMin } : {}),
-  }));
+  const [draft, setDraft] = useState<Rule>(() => draftFromPrefill(prefill));
   const [adding, setAdding] = useState(prefill !== undefined);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [open, setOpen] = usePersistedOpen('advanced-rules-open');
   const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
@@ -585,8 +693,27 @@ export default function AdvancedRules({
     if (previousResetKey.current !== resetKey) {
       previousResetKey.current = resetKey;
       setOpen(false);
+      setAdding(false);
+      setExpandedId(null);
+      setDraft(defaultDraft());
+      setMessage(null);
     }
   }, [resetKey, setOpen]);
+
+  const wasAdding = useRef(adding);
+  useEffect(() => {
+    if (adding && !wasAdding.current) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          editorRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+          });
+        });
+      });
+    }
+    wasAdding.current = adding;
+  }, [adding]);
 
   const scratch = baseRules.some((rule) => rule.id === 'scratch-base');
   const locked = groupRules(
@@ -619,10 +746,14 @@ export default function AdvancedRules({
 
   const reveal = (elementId: string, key: string) => {
     setHighlightKey(key);
+    // A deep link can expand the target row in this commit; wait for that
+    // layout before asking the browser where to scroll.
     requestAnimationFrame(() => {
-      document
-        .getElementById(elementId)
-        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      requestAnimationFrame(() => {
+        document
+          .getElementById(elementId)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
     window.setTimeout(() => setHighlightKey(null), 2500);
   };
@@ -634,7 +765,11 @@ export default function AdvancedRules({
   };
 
   const jumpToCustomRule = (index: number) => {
-    const key = customRules[index]?.id ?? String(index);
+    const rule = customRules[index];
+    if (!rule) return;
+    const key = customRuleKey(rule, index);
+    setAdding(false);
+    setExpandedId(key);
     reveal(`custom-rule-${key}`, `custom:${key}`);
   };
 
@@ -662,9 +797,9 @@ export default function AdvancedRules({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, pendingFocus]);
   const coveredTemplates = new Set(
-    TEMPLATES.filter((template) => templateIsCovered(template, baseRules)).map(
-      (template) => template.id,
-    ),
+    templates
+      .filter((template) => templateIsCovered(template, baseRules))
+      .map((template) => template.id),
   );
   const addRules = (rules: Rule[]) => {
     onChange([...customRules, ...rules]);
@@ -694,70 +829,65 @@ export default function AdvancedRules({
   };
 
   const addDraft = () => {
-    const typed = splitList(draft.bases);
-    const unknown = typed.filter((base) => !knownBases.has(base));
+    const bases = [
+      ...new Set([
+        ...(draft.baseTypes ?? []),
+        ...unionChipBases((draft.chips ?? []) as ChipId[]),
+      ]),
+    ].sort();
+    const unknown = bases.filter((base) => !knownBases.has(base));
     if (unknown.length > 0) {
       setMessage(`Unknown base type(s): ${unknown.join(', ')}`);
       return;
     }
-    const bases = [...new Set([...typed, ...unionChipBases(draft.chips)])].sort();
     const rule: Rule = {
-      action: draft.action,
+      ...draft,
       id: makeId(),
       section: 'custom',
-      comment: draft.comment || 'Custom rule',
-      ...(draft.chips.length ? { chips: draft.chips } : {}),
-      ...(draft.classes.length ? { classNames: draft.classes } : {}),
-      ...(bases.length ? { baseTypes: bases } : {}),
-      ...(draft.rarity !== 'Any' ? { rarity: draft.rarity } : {}),
-      ...(draft.ilvlMin !== ''
-        ? { itemLevel: { min: Number(draft.ilvlMin) } }
-        : {}),
-      ...(draft.ilvlMax !== ''
-        ? {
-            itemLevel: {
-              ...(draft.ilvlMin !== ''
-                ? { min: Number(draft.ilvlMin) }
-                : {}),
-              max: Number(draft.ilvlMax),
-            },
-          }
-        : {}),
-      ...(draft.socketsMin !== ''
-        ? { sockets: { min: Number(draft.socketsMin) } }
-        : {}),
-      ...(draft.linksMin !== ''
-        ? { linkedSockets: { min: Number(draft.linksMin) } }
-        : {}),
-      ...(draft.qualityMin !== ''
-        ? { quality: { min: Number(draft.qualityMin) } }
-        : {}),
-      ...(draft.stackMin !== ''
-        ? { stackSize: { min: Number(draft.stackMin) } }
-        : {}),
-      ...(draft.mapTierMin !== ''
-        ? { mapTier: { min: Number(draft.mapTierMin) } }
-        : {}),
-      ...(draft.continue ? { continue: true } : {}),
-      ...(draft.action === 'Show' && defaultCustomStyle
-        ? { style: defaultCustomStyle }
-        : {}),
+      comment: draft.comment?.trim() || 'Custom rule',
     };
+    if (bases.length) rule.baseTypes = bases;
+    else delete rule.baseTypes;
+    if (!rule.chips?.length) delete rule.chips;
+    if (!rule.continue) delete rule.continue;
+    if (rule.action === 'Show' && !rule.style && defaultCustomStyle) {
+      rule.style = defaultCustomStyle;
+    }
     const problem = customRuleProblem(rule);
     if (problem) {
       setMessage(`Rule not added: ${problem}`);
       return;
     }
     addRules([rule]);
-    setDraft(EMPTY_DRAFT);
+    setDraft(defaultDraft());
     setAdding(false);
+    setExpandedId(null);
     setMessage('Added rule to My rules.');
+    reveal(`custom-rule-${rule.id}`, `custom:${rule.id}`);
   };
 
   const cancelDraft = () => {
-    setDraft(EMPTY_DRAFT);
+    setDraft(defaultDraft());
     setAdding(false);
     setMessage(null);
+  };
+
+  const updateDraft = (patch: Partial<Rule>) => {
+    setDraft((current) => tidyRule({ ...current, ...patch }));
+  };
+
+  const startAdding = () => {
+    setExpandedId(null);
+    setAdding(true);
+    setMessage(null);
+  };
+
+  const toggleRule = (index: number) => {
+    const rule = customRules[index];
+    if (!rule) return;
+    const key = customRuleKey(rule, index);
+    setAdding(false);
+    setExpandedId((current) => (current === key ? null : key));
   };
 
   const updateRule = (index: number, patch: Partial<Rule>) => {
@@ -777,6 +907,8 @@ export default function AdvancedRules({
   };
 
   const remove = (index: number) => {
+    const rule = customRules[index];
+    if (rule && customRuleKey(rule, index) === expandedId) setExpandedId(null);
     onChange(customRules.filter((_, ruleIndex) => ruleIndex !== index));
   };
 
@@ -832,6 +964,13 @@ export default function AdvancedRules({
     }
   });
 
+  const expandedIndex =
+    expandedId === null
+      ? -1
+      : customRules.findIndex(
+          (rule, index) => customRuleKey(rule, index) === expandedId,
+        );
+
   const testItem = () => {
     const [item] = parseItem(testText, { areaLevel: testAreaLevel });
     if (!item) {
@@ -853,437 +992,329 @@ export default function AdvancedRules({
       counts={`${lockedCount} locked preset ${lockedCount === 1 ? 'rule' : 'rules'}, ${customRules.length} My ${customRules.length === 1 ? 'rule' : 'rules'}`}
       description={
         <>
-        The preset is locked. My rules are evaluated first, so a copied preset
-        rule overrides it until you remove the copy.
+          The preset is locked. My rules are evaluated first, so a copied preset
+          rule overrides it until you remove the copy.
         </>
       }
     >
-
-      {message && (
-        <p className="mt-3 rounded-lg border border-ink-600 bg-ink-900/60 px-3 py-2 text-xs text-zinc-300">
-          {message}
-        </p>
-      )}
-      {warnings.map((warning, index) => (
-        <p
-          key={`${index}-${warning}`}
-          className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
-        >
-          {warning}
-        </p>
-      ))}
-
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
               My rules ({customRules.length})
             </h3>
+            {!adding && (
+              <button
+                type="button"
+                onClick={startAdding}
+                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 transition-colors hover:border-ink-500"
+              >
+                + Add rule
+              </button>
+            )}
           </div>
 
-          {!adding ? (
-            <button
-              type="button"
-              onClick={() => setAdding(true)}
-              className="mt-2 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 transition-colors hover:border-ink-500"
-            >
-              Add rule
-            </button>
-          ) : (
-            <RuleEditorCard ref={editorRef} className="mt-2">
-              <div className="grid gap-2 sm:grid-cols-2">
-              <RuleEditorField label="Action">
-                <RuleActionSelect
-                  action={draft.action}
-                  onChange={(action) => setDraft({ ...draft, action })}
-                />
-              </RuleEditorField>
-              <RuleEditorField label="Rarity">
-                <select
-                  value={draft.rarity}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      rarity: event.target.value as Draft['rarity'],
-                    })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-                >
-                  {RARITIES.map((entry) => (
-                    <option key={entry} value={entry}>
-                      {entry}
-                    </option>
-                  ))}
-                </select>
-              </RuleEditorField>
-            </div>
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
-              Item classes
-              <select
-                value=""
-                onChange={(event) => {
-                  const value = event.target.value;
-                  if (value && !draft.classes.includes(value)) {
-                    setDraft({
-                      ...draft,
-                      classes: [...draft.classes, value],
-                    });
-                  }
-                }}
-                className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-              >
-                <option value="">Add item class...</option>
-                {classOptions.map((entry) => (
-                  <option key={entry} value={entry}>
-                    {entry}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {draft.classes.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1">
-                {draft.classes.map((entry) => (
-                  <button
-                    key={entry}
-                    type="button"
-                    onClick={() =>
-                      setDraft({
-                        ...draft,
-                        classes: draft.classes.filter((name) => name !== entry),
-                      })
-                    }
-                    className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-300"
-                  >
-                    {entry} ×
-                  </button>
-                ))}
-              </div>
-            )}
-            {chips.length > 0 && (
-            <div className="mt-2">
-              <p className="text-[10px] uppercase tracking-wide text-zinc-400">
-                Quick chips
-              </p>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {chips.map((chip) => {
-                  const active = draft.chips.includes(chip.id);
-                  return (
-                    <button
-                      key={chip.id}
-                      type="button"
-                      title={chip.hint}
-                      aria-pressed={active}
-                      onClick={() =>
-                        setDraft({
-                          ...draft,
-                          chips: active
-                            ? draft.chips.filter((id) => id !== chip.id)
-                            : [...draft.chips, chip.id],
-                        })
-                      }
-                      className={cx(
-                        'rounded-full border px-2 py-0.5 text-[10px]',
-                        active
-                          ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
-                          : 'border-ink-600 text-zinc-300 hover:border-ink-500',
-                      )}
-                    >
-                      {chip.label}
-                    </button>
-                  );
-                })}
-              </div>
-              {draft.chips.length > 0 && (
-                <p className="mt-1 text-[10px] text-zinc-400">
-                  {unionChipBases(draft.chips).length} base types selected.
-                </p>
-              )}
-            </div>
-            )}
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
-              Base types (comma separated)
-              <input
-                value={draft.bases}
-                onChange={(event) =>
-                  setDraft({ ...draft, bases: event.target.value })
-                }
-                placeholder="Convoking Wand, Bone Spirit Shield"
-                className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-              />
-            </label>
-            <div className="mt-2 grid grid-cols-3 gap-2">
-              <label className="text-[10px] text-zinc-400">
-                ilvl min
-                <input
-                  type="number"
-                  value={draft.ilvlMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, ilvlMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-              <label className="text-[10px] text-zinc-400">
-                ilvl max
-                <input
-                  type="number"
-                  value={draft.ilvlMax}
-                  onChange={(event) =>
-                    setDraft({ ...draft, ilvlMax: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-              <label className="text-[10px] text-zinc-400">
-                Map tier min
-                <input
-                  type="number"
-                  value={draft.mapTierMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, mapTierMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-            </div>
-            <div className="mt-2 grid grid-cols-4 gap-2">
-              <label className="text-[10px] text-zinc-400">
-                Sockets
-                <input
-                  type="number"
-                  value={draft.socketsMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, socketsMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-              <label className="text-[10px] text-zinc-400">
-                Links
-                <input
-                  type="number"
-                  value={draft.linksMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, linksMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-              <label className="text-[10px] text-zinc-400">
-                Quality
-                <input
-                  type="number"
-                  value={draft.qualityMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, qualityMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-              <label className="text-[10px] text-zinc-400">
-                Stack
-                <input
-                  type="number"
-                  value={draft.stackMin}
-                  onChange={(event) =>
-                    setDraft({ ...draft, stackMin: event.target.value })
-                  }
-                  className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
-                />
-              </label>
-            </div>
-            <label className="mt-2 block text-[10px] uppercase tracking-wide text-zinc-400">
-              Comment
-              <input
-                value={draft.comment}
-                onChange={(event) =>
-                  setDraft({ ...draft, comment: event.target.value })
-                }
-                className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-              />
-            </label>
-            <label className="mt-2 flex items-center gap-2 text-[10px] text-zinc-400">
-              <input
-                type="checkbox"
-                checked={draft.continue}
-                onChange={(event) =>
-                  setDraft({ ...draft, continue: event.target.checked })
-                }
-                className="size-3 accent-gold-400"
-              />
-              Continue to later rules
-            </label>
-              <div className="mt-3">
-                <RuleEditorActions
-                  saveLabel="Add rule"
-                  saveType="button"
-                  onSave={addDraft}
-                  onCancel={cancelDraft}
-                />
-              </div>
-            </RuleEditorCard>
-          )}
-
-          {templates.length > 0 && (
-          <div className="mt-3">
-            <p className="text-[10px] uppercase tracking-wide text-zinc-400">
-              Templates
+          {message && (
+            <p className="mt-2 rounded-lg border border-ink-600 bg-ink-900/60 px-3 py-2 text-xs text-zinc-300">
+              {message}
             </p>
-            {coveredTemplates.size > 0 && (
-              <p className="mt-1 text-[10px] text-zinc-400">
-                “In preset” means the current preset already does this; adding
-                it only overrides the preset’s styling.
-              </p>
-            )}
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {templates.map((template) => {
-                const inPreset = coveredTemplates.has(template.id);
+          )}
+          {warnings.map((warning, index) => (
+            <p
+              key={`${index}-${warning}`}
+              className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+            >
+              {warning}
+            </p>
+          ))}
+
+          {customRules.length > 0 && (
+            <div className="mt-2.5 flex flex-col gap-2">
+              {customRules.map((rule, index) => {
+                const key = customRuleKey(rule, index);
+                const isOpen = index === expandedIndex;
                 return (
-                  <button
-                    key={template.id}
-                    type="button"
-                    title={
-                      inPreset
-                        ? 'The current preset already covers this. Adding the template overrides its styling.'
-                        : template.description
-                    }
-                    onClick={() => {
-                      addRules(
-                        template.rules.map((rule) => ({
-                          ...JSON.parse(JSON.stringify(rule)),
-                          id: makeId(),
-                          section: 'custom',
-                        })),
-                      );
-                      setMessage(
-                        inPreset
-                          ? `Added ${template.name}. It is already in the preset; this copy overrides its style.`
-                          : `Added template: ${template.name}.`,
-                      );
-                    }}
+                  <div
+                    key={rule.id ?? index}
+                    id={`custom-rule-${key}`}
+                    draggable
+                    onDragStart={() => setDragged(index)}
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={() => drop(index)}
                     className={cx(
-                      'rounded-full border px-2.5 py-1 text-[10px]',
-                      inPreset
-                        ? 'border-emerald-500/40 text-emerald-200/90 hover:border-emerald-400/60'
-                        : 'border-ink-600 text-zinc-300 hover:border-ink-500',
+                      'rounded-lg border p-2.5 transition-colors',
+                      highlightKey === `custom:${key}`
+                        ? 'border-gold-400 bg-ink-900/50 ring-2 ring-gold-400/40'
+                        : isOpen
+                          ? 'border-ink-600 bg-ink-900/70'
+                          : 'border-ink-700 bg-ink-900/50',
+                      rule.disabled && 'opacity-50',
                     )}
                   >
-                    + {template.name}
-                    {inPreset && (
-                      <span className="ml-1.5 text-[9px] uppercase tracking-wide text-emerald-400">
-                        in preset
-                      </span>
+                    <div className="flex items-start gap-2">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleRule(index)}
+                        className="flex min-w-0 flex-1 items-start gap-2 rounded text-left"
+                      >
+                        <span
+                          title="Drag to reorder"
+                          className="w-6 shrink-0 cursor-grab pt-0.5 text-[10px] text-zinc-500"
+                        >
+                          #{index + 1}
+                        </span>
+                        <span
+                          className={cx(
+                            'mt-0.5 shrink-0 rounded border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide',
+                            actionBadgeClass(rule.action),
+                          )}
+                        >
+                          {rule.action}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-xs font-medium text-white">
+                            {rule.comment?.trim() || 'Custom rule'}
+                          </span>
+                          <span className="mt-0.5 block text-[11px] leading-4 text-zinc-400">
+                            {ruleSummary(rule)}
+                          </span>
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={1.6}
+                          className={cx(
+                            'mt-0.5 size-3 shrink-0 text-zinc-500 transition-transform',
+                            isOpen && 'rotate-180',
+                          )}
+                        >
+                          <path d="M4 6l4 4 4-4" />
+                        </svg>
+                      </button>
+                      <RuleToggle
+                        on={!rule.disabled}
+                        label={`Rule ${index + 1} enabled`}
+                        onChange={(on) => updateRule(index, { disabled: !on })}
+                      />
+                      <AdvancedRuleRowActions
+                        index={index}
+                        count={customRules.length}
+                        onMove={move}
+                        onDuplicate={duplicate}
+                        onDelete={remove}
+                      />
+                    </div>
+
+                    {overrides[index]!.length > 0 && (
+                      <p className="mt-1 flex min-w-0 items-baseline gap-1 pl-8 text-[10px] text-amber-300/80">
+                        <span className="shrink-0">Overrides preset</span>
+                        <button
+                          type="button"
+                          onClick={() => jumpToPresetRule(overrides[index]![0]!)}
+                          title={
+                            overrides[index]![0]!.comment ??
+                            ruleSummary(overrides[index]![0]!)
+                          }
+                          className="min-w-0 truncate text-left underline underline-offset-2 hover:text-amber-100"
+                        >
+                          {overrides[index]![0]!.comment ??
+                            ruleSummary(overrides[index]![0]!)}
+                        </button>
+                        {overrides[index]!.length > 1 && (
+                          <span className="shrink-0">
+                            +{overrides[index]!.length - 1} more
+                          </span>
+                        )}
+                      </p>
                     )}
-                  </button>
+
+                    {isOpen && (
+                      <div className="mt-3 border-t border-ink-700/60 pt-3">
+                        <RuleFields
+                          rule={rule}
+                          onChange={(patch) => updateRule(index, patch)}
+                          classOptions={classOptions}
+                          chips={chips}
+                        />
+                        <div className="mt-3 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedId(null)}
+                            className="rounded border border-ink-600 px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-ink-500"
+                          >
+                            Done
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
-          </div>
-
           )}
-          <ol className="mt-3 space-y-2">
-            {customRules.map((rule, index) => (
-              <li
-                key={rule.id ?? index}
-                id={`custom-rule-${rule.id ?? index}`}
-                draggable
-                onDragStart={() => setDragged(index)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={() => drop(index)}
-                className={cx(
-                  'rounded-lg border bg-ink-900/50 p-2.5 transition-colors',
-                  highlightKey === `custom:${rule.id ?? index}`
-                    ? 'border-gold-400 ring-2 ring-gold-400/40'
-                    : 'border-ink-700',
-                  rule.disabled && 'opacity-50',
-                )}
+
+          {customRules.length === 0 && !adding && (
+            <div className="mt-3 rounded-lg border border-dashed border-ink-700 px-4 py-6 text-center">
+              <p className="text-xs text-zinc-400">No custom rules yet.</p>
+              <p className="mt-1 text-[11px] text-zinc-500">
+                Add a rule, or start from a template.
+              </p>
+              <button
+                type="button"
+                onClick={startAdding}
+                className="mt-3 rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300"
               >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="w-7 text-[10px] text-zinc-400">
-                    #{index + 1}
-                  </span>
-                  <RuleActionSelect
-                    action={rule.action}
-                    ariaLabel={`Rule ${index + 1} action`}
-                    onChange={(action) => updateRule(index, { action })}
-                    className="rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[11px] text-zinc-200"
-                  />
-                  <label className="flex items-center gap-1 text-[10px] text-zinc-400">
-                    <input
-                      type="checkbox"
-                      className="size-3 accent-gold-400"
-                      checked={!rule.disabled}
-                      onChange={(event) =>
-                        updateRule(index, {
-                          disabled: !event.target.checked,
-                        })
-                      }
-                    />
-                    on
-                  </label>
-                  <input
-                    value={rule.comment ?? ''}
-                    onChange={(event) =>
-                      updateRule(index, { comment: event.target.value })
-                    }
-                    placeholder="comment"
-                    className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-0.5 text-[11px] text-zinc-200"
-                  />
-                  <AdvancedRuleRowActions
-                    index={index}
-                    count={customRules.length}
-                    onMove={move}
-                    onDuplicate={duplicate}
-                    onDelete={remove}
-                  />
-                </div>
-                <p className="mt-1 pl-7 text-[11px] text-zinc-400">
-                  {ruleSummary(rule)}
-                </p>
-                {overrides[index]!.length > 0 && (
-                  <p className="mt-1 pl-7 text-[11px] text-amber-300/80">
-                    Overrides preset{' '}
-                    <button
-                      type="button"
-                      onClick={() => jumpToPresetRule(overrides[index]![0]!)}
-                      className="underline underline-offset-2 hover:text-amber-100"
-                    >
-                      {overrides[index]![0]!.comment ??
-                        ruleSummary(overrides[index]![0]!)}
-                    </button>
-                    {overrides[index]!.length > 1
-                      ? ` and ${overrides[index]!.length - 1} more`
-                      : ''}
-                  </p>
-                )}
-                <div className="pl-7">
-                  <ConditionsEditor
-                    rule={rule}
-                    onChange={(patch) => updateRule(index, patch)}
-                  />
-                  <StyleEditor
-                    rule={rule}
-                    onChange={(patch) => updateRule(index, patch)}
-                  />
-                </div>
-              </li>
-            ))}
-          </ol>
-          {customRules.length === 0 && (
-            <p className="mt-2 text-xs text-zinc-400">
-              No custom rules yet. Add one above or copy a preset rule.
-            </p>
+                + Add your first rule
+              </button>
+            </div>
           )}
 
-          <div className="mt-4 rounded-lg border border-ink-700 bg-ink-900/30 p-3">
-            <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+          {adding && (
+            <div
+              ref={editorRef}
+              className="mt-2.5 rounded-lg border border-gold-400/30 bg-ink-900/50 p-3"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={cx(
+                    'rounded border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide',
+                    actionBadgeClass(draft.action),
+                  )}
+                >
+                  {draft.action}
+                </span>
+                <span className="text-xs font-medium text-white">New rule</span>
+                <span className="ml-auto text-[10px] text-zinc-500">
+                  Not added yet
+                </span>
+              </div>
+
+              {templates.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+                    Templates
+                  </p>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {templates.map((template) => {
+                      const inPreset = coveredTemplates.has(template.id);
+                      return (
+                        <button
+                          key={template.id}
+                          type="button"
+                          title={
+                            inPreset
+                              ? 'The current preset already covers this. Adding the template overrides its styling.'
+                              : template.description
+                          }
+                          onClick={() => {
+                            const added = template.rules.map((rule) => ({
+                              ...JSON.parse(JSON.stringify(rule)),
+                              id: makeId(),
+                              section: 'custom' as RuleSection,
+                            }));
+                            addRules(added);
+                            setMessage(
+                              inPreset
+                                ? `Added ${template.name}. It is already in the preset; this copy overrides its style.`
+                                : `Added template: ${template.name}.`,
+                            );
+                            if (
+                              !draft.comment?.trim() &&
+                              !hasConditions(draft) &&
+                              !draft.chips?.length
+                            ) {
+                              setDraft(defaultDraft());
+                              setAdding(false);
+                              const first = added[0];
+                              if (first?.id) {
+                                reveal(
+                                  `custom-rule-${first.id}`,
+                                  `custom:${first.id}`,
+                                );
+                              }
+                            }
+                          }}
+                          className={cx(
+                            'rounded-full border px-2.5 py-1 text-[10px]',
+                            inPreset
+                              ? 'border-emerald-500/40 text-emerald-200/90 hover:border-emerald-400/60'
+                              : 'border-ink-600 text-zinc-300 hover:border-ink-500',
+                          )}
+                        >
+                          + {template.name}
+                          {inPreset && (
+                            <span className="ml-1.5 hidden text-[9px] uppercase tracking-wide text-emerald-400 sm:inline">
+                              in preset
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {coveredTemplates.size > 0 && (
+                    <p className="mt-1 text-[10px] text-zinc-400">
+                      “In preset” means the current preset already does this;
+                      adding it only overrides the preset’s styling.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="mt-3 border-t border-ink-700/60 pt-3">
+                <RuleFields
+                  rule={draft}
+                  onChange={updateDraft}
+                  classOptions={classOptions}
+                  chips={chips}
+                  showChips
+                  dropEmptyLists
+                />
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-ink-700/60 pt-3">
+                <button
+                  type="button"
+                  onClick={addDraft}
+                  className="rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300"
+                >
+                  Add rule
+                </button>
+                <button
+                  type="button"
+                  onClick={cancelDraft}
+                  className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300 hover:border-ink-500"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          <details className="group mt-3 rounded-lg border border-ink-700 bg-ink-900/30 px-3 py-2">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-[11px] text-zinc-400 [&::-webkit-details-marker]:hidden">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.6}
+                className="size-3 shrink-0 text-zinc-500 transition-transform group-open:rotate-90"
+              >
+                <path d="M6 4l4 4-4 4" />
+              </svg>
               Test an item
-            </p>
+              <span className="ml-auto text-[10px] text-zinc-500">
+                paste an item block
+              </span>
+            </summary>
             <textarea
               value={testText}
               onChange={(event) => setTestText(event.target.value)}
               placeholder="Paste an item block"
-              className="mt-1 h-20 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-[10px] text-zinc-300"
+              className="mt-2 h-20 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-[10px] text-zinc-300"
             />
             <label className="mt-1 flex items-center gap-2 text-[10px] text-zinc-400">
               Area level
@@ -1311,7 +1342,7 @@ export default function AdvancedRules({
             {testResult && (
               <p className="mt-2 text-xs text-zinc-400">{testResult}</p>
             )}
-          </div>
+          </details>
         </div>
 
         <div className="min-w-0">
@@ -1341,78 +1372,78 @@ export default function AdvancedRules({
               ; add My rules to change that.
             </p>
           ) : (
-          <div className="mt-2 space-y-2">
-            {locked.map(([section, rules]) => {
-              const visibleRules = rules.filter((rule) => {
-                if (!search.trim()) return true;
-                const haystack = `${rule.comment ?? ''} ${ruleSummary(rule)}`;
-                return haystack.toLowerCase().includes(search.toLowerCase());
-              });
-              if (visibleRules.length === 0) return null;
-              return (
-                <details
-                  key={section}
-                  ref={(element) => {
-                    sectionRefs.current[section] = element;
-                  }}
-                  className="rounded border border-ink-700/70"
-                >
-                  <summary className="flex cursor-pointer items-center justify-between gap-2 px-2 py-1.5 text-[11px] uppercase tracking-wide text-zinc-400">
-                    <span>
-                      {SECTION_LABELS[section]} ({visibleRules.length})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        event.preventDefault();
-                        copyGroup(visibleRules);
-                      }}
-                      className="rounded border border-ink-600 px-1.5 py-0.5 text-[9px] normal-case tracking-normal text-zinc-400"
-                    >
-                      Copy group
-                    </button>
-                  </summary>
-                  <ul className="space-y-1 border-t border-ink-700/60 p-2">
-                    {visibleRules.map((rule) => (
-                      <li
-                        key={rule.id}
-                        id={`preset-rule-${rule.id}`}
-                        className={cx(
-                          'flex items-start gap-2 rounded px-1 text-[11px] text-zinc-400 transition-colors',
-                          highlightKey === `preset:${rule.id}` &&
-                            'bg-gold-400/10 ring-1 ring-gold-400/40',
-                        )}
+            <div className="mt-2 space-y-2">
+              {locked.map(([section, rules]) => {
+                const visibleRules = rules.filter((rule) => {
+                  if (!search.trim()) return true;
+                  const haystack = `${rule.comment ?? ''} ${ruleSummary(rule)}`;
+                  return haystack.toLowerCase().includes(search.toLowerCase());
+                });
+                if (visibleRules.length === 0) return null;
+                return (
+                  <details
+                    key={section}
+                    ref={(element) => {
+                      sectionRefs.current[section] = element;
+                    }}
+                    className="rounded border border-ink-700/70"
+                  >
+                    <summary className="flex cursor-pointer items-center justify-between gap-2 px-2 py-1.5 text-[11px] uppercase tracking-wide text-zinc-400">
+                      <span>
+                        {SECTION_LABELS[section]} ({visibleRules.length})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          copyGroup(visibleRules);
+                        }}
+                        className="rounded border border-ink-600 px-1.5 py-0.5 text-[9px] normal-case tracking-normal text-zinc-400"
                       >
-                        <span
+                        Copy group
+                      </button>
+                    </summary>
+                    <ul className="space-y-1 border-t border-ink-700/60 p-2">
+                      {visibleRules.map((rule) => (
+                        <li
+                          key={rule.id}
+                          id={`preset-rule-${rule.id}`}
                           className={cx(
-                            'shrink-0 font-mono',
-                            rule.action === 'Show'
-                              ? 'text-emerald-400'
-                              : 'text-zinc-400',
+                            'flex items-start gap-2 rounded px-1 text-[11px] text-zinc-400 transition-colors',
+                            highlightKey === `preset:${rule.id}` &&
+                              'bg-gold-400/10 ring-1 ring-gold-400/40',
                           )}
                         >
-                          {rule.action === 'Show' ? 'S' : 'H'}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="text-zinc-400">
-                            {rule.comment ?? 'rule'}
-                          </span>{' '}
-                          - {ruleSummary(rule)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => copyRule(rule)}
-                          className="shrink-0 text-[10px] text-zinc-400 underline underline-offset-2 hover:text-zinc-300"
-                        >
-                          copy
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              );
-            })}
-          </div>
+                          <span
+                            className={cx(
+                              'shrink-0 font-mono',
+                              rule.action === 'Show'
+                                ? 'text-emerald-400'
+                                : 'text-zinc-400',
+                            )}
+                          >
+                            {rule.action === 'Show' ? 'S' : 'H'}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="text-zinc-400">
+                              {rule.comment ?? 'rule'}
+                            </span>{' '}
+                            - {ruleSummary(rule)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => copyRule(rule)}
+                            className="shrink-0 text-[10px] text-zinc-400 underline underline-offset-2 hover:text-zinc-300"
+                          >
+                            copy
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                );
+              })}
+            </div>
           )}
         </div>
       </div>

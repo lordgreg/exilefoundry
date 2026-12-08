@@ -655,7 +655,7 @@ function FilterPageBody({
             showScratchStart
             themeId="poe1-filter-theme"
             classOrder={CLASS_ORDER}
-            scratchNote="Add rules under Advanced rules. Templates such as uniques, 6-links and T15 maps are one click away."
+            scratchNote="Add rules under Advanced rules. Start from a template such as uniques, 6-links or T15 maps."
             guideHref={(id) => `./build.html#build=${id}`}
           />
 
