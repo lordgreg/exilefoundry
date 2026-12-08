@@ -8,9 +8,15 @@ import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2File.ts';
 import { APP_VERSION } from '../../version.ts';
 import type { Poe2Evaluator, StyleFields } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
-import { describePoe2Selection, poe2BuildIds } from './catalogue.ts';
+import {
+  describePoe2Selection,
+  poe2BuildIds,
+  type Poe2BuildFilterOption,
+} from './catalogue.ts';
+import type { Poe2BuildFilterFocus } from '../../core/filter/poe2/presets.ts';
 import { DEFAULT_THEME, themeColors } from '../../core/filter/themes.ts';
 import {
+  POE2_FAMILY_GEAR_FOCUS,
   POE2_LOCAL_CATALOGUE,
   POE2_LOCAL_CATALOGUE_IDS,
   POE2_PRESET_VERSION,
@@ -19,35 +25,57 @@ import { validatePoe2CandidateState, type Poe2CandidateState } from './candidate
 import { encodePoe2CandidateHash } from './candidateState.ts';
 import { encodePoe2FilterMetadata } from './filterMetadata.ts';
 import { getPoe2Registry, validatePoe2MyRules } from './poe2Registry.ts';
+import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
 const LOCAL_BUILD_ID = 'grim-pillars-spell-totem-oracle';
 const reviewedClasses = new Set(getPoe2Registry().classes);
 // The authored guide is a caster Druid: it equips wands and sceptres, and
 // levels with a focus before the Spirit sceptre comes online.
-const buildClasses = ['Wands', 'Sceptres', 'Foci'].filter(
+const authoredBuildClasses = ['Wands', 'Sceptres', 'Foci'].filter(
   (name) => reviewedClasses.has(name),
 );
 
-export const POE2_LOCAL_BUILDS = [{
-  id: LOCAL_BUILD_ID,
-  name: 'Grim Pillars Spell Totem Oracle',
-  className: 'Druid',
-  ascendancy: 'Oracle',
-  mainSkill: 'Grim Pillars',
-  summary:
-    'Druid Oracle spell-totem build. Prioritizes caster weapons, foci and Spirit gear; item matching is not verified.',
-  phaseNotice: {
-    campaign: 'Campaign levels as a physical spell caster before the Spell Totem respec.',
-  },
-}] as const;
-export const POE2_LOCAL_BUILD_FOCUS = {
-  id: LOCAL_BUILD_ID,
-  classesByPhase: {
-    campaign: buildClasses,
-    maps: buildClasses,
-    endgame: buildClasses,
-  },
-} as const;
+function familyClasses(familyId: string): readonly string[] {
+  const focus = POE2_FAMILY_GEAR_FOCUS[familyId];
+  if (!focus) return [];
+  return [...new Set([...focus.weaponClasses, ...focus.offhandClasses])].filter(
+    (name) => reviewedClasses.has(name),
+  );
+}
+
+function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFocus {
+  const classes = build.id === LOCAL_BUILD_ID
+    ? authoredBuildClasses
+    : familyClasses(build.familyId);
+  return {
+    id: build.id,
+    classesByPhase: {
+      campaign: classes,
+      maps: classes,
+      endgame: classes,
+    },
+  };
+}
+
+/** The authored Oracle note; other builds carry only their guide summary. */
+const ORACLE_PHASE_NOTICE = {
+  campaign: 'Campaign levels as a physical spell caster before the Spell Totem respec.',
+};
+
+export const POE2_LOCAL_BUILDS: readonly Poe2BuildFilterOption[] =
+  generatedBuilds.builds.map((build) => ({
+    id: build.id,
+    name: build.name,
+    summary: build.summary,
+    className: build.className,
+    ascendancy: build.ascendancy,
+    mainSkill: build.mainSkill,
+    ...(build.id === LOCAL_BUILD_ID ? { phaseNotice: ORACLE_PHASE_NOTICE } : {}),
+  }));
+
+const buildFocuses = new Map(
+  generatedBuilds.builds.map((build) => [build.id, buildFocus(build)]),
+);
 
 export { POE2_LOCAL_CATALOGUE, POE2_LOCAL_CATALOGUE_IDS, POE2_PRESET_VERSION };
 
@@ -69,11 +97,12 @@ export function compileLocalPoe2Filter(input: {
   };
   const state = validatePoe2CandidateState(input.state, catalogueIds);
   if (!state) return failure('This PoE 2 preset selection is unavailable.');
-  const rules = validatePoe2MyRules(input.rules);
-  if (!rules.ok) return failure(rules.errors.join(' '));
-  if (state.mode === 'build' && state.buildId !== POE2_LOCAL_BUILD_FOCUS.id) {
+  const focus = state.mode === 'build' ? buildFocuses.get(state.buildId) : undefined;
+  if (state.mode === 'build' && !focus) {
     return failure('This authored build is not available in the local candidate.');
   }
+  const rules = validatePoe2MyRules(input.rules);
+  if (!rules.ok) return failure(rules.errors.join(' '));
   const defaultRuleColors = themeColors(state.theme ?? DEFAULT_THEME, 'fallback');
   const defaultRuleStyles: Poe2StyleAction[] = [
     { action: 'SetTextColor', values: [...(defaultRuleColors.textColor ?? [255, 255, 255, 255])] as [number, number, number, number] },
@@ -120,7 +149,7 @@ export function compileLocalPoe2Filter(input: {
     state,
     custom,
     header,
-    state.mode === 'build' ? POE2_LOCAL_BUILD_FOCUS : undefined,
+    focus,
   );
   if (!prepared.ok) return prepared;
 

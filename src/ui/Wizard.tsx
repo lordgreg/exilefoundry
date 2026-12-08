@@ -840,6 +840,7 @@ export default function Wizard({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
           compile={{ compile: compileLocalPoe2Filter }}
           initialState={route.state as Poe2CandidateState | undefined}
           initialRules={imported}
+          preserveStoredGood={route.payload !== undefined}
         />
       </Suspense>
     );
