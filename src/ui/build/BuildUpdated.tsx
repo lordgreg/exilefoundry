@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
-import type { GuideUpdate } from '../../core/builds/update.ts';
+import type { BuildChangelogEntry } from '../../core/builds/types.ts';
+import { guideUpdate } from '../../core/builds/update.ts';
 
 const ICON_CLASS = 'h-3 w-3 shrink-0';
 
@@ -41,10 +42,22 @@ export function openGuideChangelog(event: MouseEvent<HTMLAnchorElement>): void {
 /**
  * The guide header's freshness line: when the numbers were verified and when
  * the authored guide last changed, with the changelog one click away.
+ *
+ * Shared by both games: it renders whatever `guideUpdate()` can prove. PoE 1
+ * has a PoB verification stamp, PoE 2 has authored steps only, so a PoE 2
+ * guide shows the updated half by itself rather than a verified date nobody
+ * measured.
  */
-export default function BuildUpdated({ update }: { update: GuideUpdate }) {
+export default function BuildUpdated({
+  changelog,
+  verifiedAt,
+}: {
+  changelog?: readonly BuildChangelogEntry[];
+  verifiedAt?: string;
+}) {
+  const update = guideUpdate({ changelog, verifiedAt });
+  if (!update) return null;
   const { verified, updated } = update;
-  if (!verified && !updated) return null;
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] leading-snug text-zinc-400">
