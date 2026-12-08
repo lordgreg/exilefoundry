@@ -29,13 +29,13 @@ function poe2Sheet(image: string, keys: readonly string[]) {
 }
 
 describe('official tree-art metadata adapters', () => {
-  it('covers every authored PoE 1 ascendancy notable with a reviewed pinned skill ID', () => {
+  it('covers every authored PoE 1 ascendancy node with a reviewed pinned skill ID', () => {
     const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
     for (const [ascendancyId, ascendancy] of Object.entries(ascendancies.ascendancies)) {
-      const notableIds = ascendancy.nodes.filter((node) => node.notable).map((node) => node.id);
-      expect(Object.keys(mapping[ascendancyId] ?? {}).sort()).toEqual(notableIds.sort());
+      const nodeIds = ascendancy.nodes.map((node) => node.id);
+      expect(Object.keys(mapping[ascendancyId] ?? {}).sort()).toEqual(nodeIds.sort());
       expect(new Set(Object.values(mapping[ascendancyId] ?? {})).size)
-        .toBe(notableIds.length);
+        .toBe(nodeIds.length);
     }
     expect(poe1AscendancyNodeIds.source)
       .toContain('550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3');
