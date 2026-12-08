@@ -51,6 +51,9 @@ const ascendanciesFull = parse(
 const league = parse(
   readFileSync(resolve(presetsDir, 'league.yaml'), 'utf8'),
 );
+const questRewards = parse(
+  readFileSync(resolve(presetsDir, 'quest-rewards.yaml'), 'utf8'),
+);
 /**
  * The passive tree geometry, for the step routes. Committed data, so this never
  * reaches the network; absent or stale geometry simply means no route rather
@@ -72,25 +75,63 @@ const patchFacts = existsSync(patchFactsPath)
   : undefined;
 
 /**
- * Quest passive points granted by a PoE 1 character level, from PoB's acts
- * table (`src/Modules/Build.lua`). The `kill-all` bandit choice adds one more
- * from Act 3 onward; it is the only choice this repo publishes.
+ * Quest point books grouped by the act they are actually earned in, derived
+ * from `src/presets/poe1/quest-rewards.yaml`. An End to Hunger grants two
+ * points, Web of Secrets grants none, and The Way Forward is earned after
+ * reaching Act 2 even though the export labels it Act 1.
  */
-const QUEST_POINT_LEVELS = [
-  { maxLevel: 11, points: 0 },
-  { maxLevel: 21, points: 2 },
-  { maxLevel: 31, points: 4 },
-  { maxLevel: 39, points: 6 },
-  { maxLevel: 43, points: 7 },
-  { maxLevel: 49, points: 9 },
-  { maxLevel: 53, points: 12 },
-  { maxLevel: 59, points: 15 },
-  { maxLevel: 63, points: 18 },
-  { maxLevel: 66, points: 20 },
-  { maxLevel: 100, points: 23 },
-];
+const QUEST_BOOK_EXCEPTIONS = {
+  'An End to Hunger': { points: 2 },
+  'Web of Secrets': { points: 0 },
+  'The Way Forward': { act: 2 },
+};
+/** Act -> the level PoB 1 uses for that act (`src/Modules/Build.lua`). */
+const QUEST_ACT_LEVELS = {
+  1: 12,
+  2: 22,
+  3: 32,
+  4: 40,
+  5: 44,
+  6: 50,
+  7: 54,
+  8: 60,
+  9: 64,
+  10: 67,
+};
+const BANDIT_POINT_LEVEL = 22;
 /** A step that has cleared this many labs must have reached the lab's level. */
 const LAB_LEVEL_GATES = { 1: 33, 2: 55, 3: 68, 4: 75 };
+
+/** Cumulative quest points by level from per-act award totals. */
+function questPointLevels(pointsByAct, actLevels) {
+  const acts = Object.keys(actLevels).map(Number).sort((a, b) => a - b);
+  const table = [];
+  let cumulative = 0;
+  let previousLevel = 0;
+  for (const act of acts) {
+    const level = actLevels[act];
+    if (level > previousLevel + 1) table.push({ maxLevel: level - 1, points: cumulative });
+    cumulative += pointsByAct[act] ?? 0;
+    previousLevel = level;
+  }
+  table.push({ maxLevel: 100, points: cumulative });
+  return table;
+}
+
+const QUEST_POINT_LEVELS = (() => {
+  const pointsByAct = {};
+  for (const quest of questRewards.quests ?? []) {
+    const book = (quest.rewards ?? []).find((reward) =>
+      String(reward.item ?? '').startsWith('Book of Skill'),
+    );
+    if (!book) continue;
+    const exception = QUEST_BOOK_EXCEPTIONS[quest.name] ?? {};
+    if (exception.points === 0) continue;
+    const act = exception.act ?? quest.act;
+    pointsByAct[act] = (pointsByAct[act] ?? 0) + (exception.points ?? 1);
+  }
+  return questPointLevels(pointsByAct, QUEST_ACT_LEVELS);
+})();
 
 function questPoints(level) {
   for (const band of QUEST_POINT_LEVELS) {
@@ -119,10 +160,11 @@ function compiledSteps(build) {
 function pointAndLabErrors(build, ascendancies) {
   const errors = [];
   const steps = compiledSteps(build);
-  const banditBonus = build.bandit === 'kill-all' ? 1 : 0;
+  const hasBanditPoint = build.bandit === 'kill-all';
 
   for (const step of steps) {
     if (typeof step.points === 'number') {
+      const banditBonus = hasBanditPoint && step.level >= BANDIT_POINT_LEVEL ? 1 : 0;
       const budget = step.level - 1 + questPoints(step.level) + banditBonus;
       if (step.points > budget) {
         errors.push(

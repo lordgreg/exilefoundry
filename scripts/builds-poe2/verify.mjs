@@ -15,26 +15,17 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse as parseYaml } from 'yaml';
 import { treeAllocationDelta } from '../../src/core/builds/tree-route.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const GEOMETRY = resolve(ROOT, 'src/generated/poe2/tree-geometry.json');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
-/**
- * Quest passive points granted by a PoE 2 character level, from the pinned
- * PoB 2 0.5 data (`src/Data/QuestRewards.lua`) and `src/Modules/Build.lua`.
- * The level itself supplies one point per level from 2 to 100 (level - 1);
- * these are only the quest rewards, up to 24.
- */
-const QUEST_POINT_LEVELS = [
-  { maxLevel: 11, points: 0 },
-  { maxLevel: 27, points: 4 },
-  { maxLevel: 43, points: 8 },
-  { maxLevel: 50, points: 12 },
-  { maxLevel: 61, points: 16 },
-  { maxLevel: 63, points: 18 },
-  { maxLevel: 100, points: 24 },
-];
+const QUEST_REWARDS = resolve(ROOT, 'src/presets/poe2/quest-rewards.yaml');
+/** Act -> the level PoB 2 uses for that act's quest rewards (Interlude = 5). */
+const QUEST_ACT_LEVELS = { 1: 12, 2: 28, 3: 44, 4: 51, 5: 64 };
+/** In PoE 2 0.5.5 every weapon-set award also carries two normal points. */
+const WEAPON_SET_POINTS = 'Weapon Set Passive Skill Points';
 /** Ascendancy labs unlock two points at each trial, gated by character level. */
 const ASCENDANCY_TRIAL_GATES = [
   { count: 2, level: 22 },
@@ -94,28 +85,65 @@ function flattenSteps(steps) {
   return out;
 }
 
+/**
+ * Cumulative quest points by level from per-act award totals. Each band runs
+ * from its act's level to the level before the next act.
+ */
+export function buildQuestPointLevels(pointsByAct, actLevels = QUEST_ACT_LEVELS) {
+  const acts = Object.keys(actLevels).map(Number).sort((a, b) => a - b);
+  const table = [];
+  let cumulative = 0;
+  let previousLevel = 0;
+  for (const act of acts) {
+    const level = actLevels[act];
+    if (level > previousLevel + 1) table.push({ maxLevel: level - 1, points: cumulative });
+    cumulative += pointsByAct[act] ?? 0;
+    previousLevel = level;
+  }
+  table.push({ maxLevel: 100, points: cumulative });
+  return table;
+}
+
+let questPointLevels;
+/**
+ * The committed quest-reward data, read once. Every weapon-set award carries
+ * two normal passive points in PoE 2 0.5.5.
+ */
+export function loadQuestPointLevels(file = QUEST_REWARDS) {
+  if (file === QUEST_REWARDS && questPointLevels) return questPointLevels;
+  const data = parseYaml(readFileSync(file, 'utf8'));
+  const pointsByAct = {};
+  for (const reward of data.campaignRewards ?? []) {
+    if (!String(reward.reward ?? '').includes(WEAPON_SET_POINTS)) continue;
+    pointsByAct[reward.act] = (pointsByAct[reward.act] ?? 0) + 2;
+  }
+  const table = buildQuestPointLevels(pointsByAct, QUEST_ACT_LEVELS);
+  if (file === QUEST_REWARDS) questPointLevels = table;
+  return table;
+}
+
 /** Quest passive points alone; add level - 1 for the total passive budget. */
-export function pointBudget(level) {
-  for (const band of QUEST_POINT_LEVELS) {
+export function pointBudget(level, table = loadQuestPointLevels()) {
+  for (const band of table) {
     if (level <= band.maxLevel) return band.points;
   }
-  return QUEST_POINT_LEVELS.at(-1).points;
+  return table.at(-1).points;
 }
 
 /** One point per level from 2 to 100 plus the quest points earned by then. */
-export function passivePointBudget(level) {
-  return level - 1 + pointBudget(level);
+export function passivePointBudget(level, table = loadQuestPointLevels()) {
+  return level - 1 + pointBudget(level, table);
 }
 
 /** A checkpoint may never hold more nodes than the level has paid for. */
-export function verifyPointBudget(guide, label = 'guide') {
+export function verifyPointBudget(guide, label = 'guide', table = loadQuestPointLevels()) {
   const errors = [];
   const stepById = new Map(flattenSteps(guide.steps).map((step) => [step.id, step]));
   for (const [stepId, nodeIds] of Object.entries(guide.tree?.checkpoints ?? {})) {
     if (!Array.isArray(nodeIds)) continue;
     const level = stepById.get(stepId)?.level;
     if (!Number.isInteger(level)) continue;
-    const budget = passivePointBudget(level);
+    const budget = passivePointBudget(level, table);
     if (nodeIds.length > budget) {
       errors.push(
         `${label}: step "${stepId}" at level ${level} has ${nodeIds.length} passive nodes; budget is ${budget}`,

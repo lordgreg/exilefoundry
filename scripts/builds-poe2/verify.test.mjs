@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 import {
+  buildQuestPointLevels,
+  loadQuestPointLevels,
   passivePointBudget,
   pointBudget,
   verifyAscendancy,
@@ -48,9 +52,72 @@ test('quest point table', () => {
   assert.equal(pointBudget(64), 24);
 });
 
+test('the quest table is derived from per-act totals', () => {
+  const table = buildQuestPointLevels({ 1: 2, 2: 2 }, { 1: 10, 2: 20 });
+  assert.deepEqual(table, [
+    { maxLevel: 9, points: 0 },
+    { maxLevel: 19, points: 2 },
+    { maxLevel: 100, points: 4 },
+  ]);
+  assert.equal(pointBudget(9, table), 0);
+  assert.equal(pointBudget(10, table), 2);
+});
+
+test('PoE 2 quest rewards derive 24 points', () => {
+  const table = loadQuestPointLevels();
+  assert.equal(table.at(-1).points, 24);
+  assert.deepEqual(table, [
+    { maxLevel: 11, points: 0 },
+    { maxLevel: 27, points: 4 },
+    { maxLevel: 43, points: 8 },
+    { maxLevel: 50, points: 12 },
+    { maxLevel: 63, points: 16 },
+    { maxLevel: 100, points: 24 },
+  ]);
+});
+
+test('PoE 1 quest rewards derive 23 points, or 24 with kill-all', () => {
+  const data = parseYaml(
+    readFileSync(new URL('../../src/presets/poe1/quest-rewards.yaml', import.meta.url), 'utf8'),
+  );
+  const exceptions = {
+    'An End to Hunger': { points: 2 },
+    'Web of Secrets': { points: 0 },
+    'The Way Forward': { act: 2 },
+  };
+  const pointsByAct = {};
+  for (const quest of data.quests ?? []) {
+    const book = (quest.rewards ?? []).find((reward) =>
+      String(reward.item ?? '').startsWith('Book of Skill'),
+    );
+    if (!book) continue;
+    const exception = exceptions[quest.name] ?? {};
+    if (exception.points === 0) continue;
+    const act = exception.act ?? quest.act;
+    pointsByAct[act] = (pointsByAct[act] ?? 0) + (exception.points ?? 1);
+  }
+  const table = buildQuestPointLevels(pointsByAct, {
+    1: 12,
+    2: 22,
+    3: 32,
+    4: 40,
+    5: 44,
+    6: 50,
+    7: 54,
+    8: 60,
+    9: 64,
+    10: 67,
+  });
+  assert.equal(table.at(-1).points, 23);
+  assert.equal(pointBudget(12, table), 2);
+  assert.equal(pointBudget(54, table), 15);
+  assert.equal(table.at(-1).points + 1, 24);
+});
+
 test('passive budget is level - 1 plus quest points', () => {
   assert.equal(passivePointBudget(1), 0);
   assert.equal(passivePointBudget(12), 15);
+  assert.equal(passivePointBudget(24), 27);
   assert.equal(passivePointBudget(64), 87);
 });
 
