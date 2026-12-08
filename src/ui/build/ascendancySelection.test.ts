@@ -16,7 +16,10 @@ describe('ascendancySelectionForStep', () => {
     const selection = ascendancySelectionForStep(arcBuild, 'leveling-28-38');
 
     expect(selection.selectedNodeIds).toEqual([27038, 58998]);
-    expect(selection.selected).toEqual([{ node: 'shaper-of-storms', lab: 1 }]);
+    expect(selection.selected).toEqual([
+      { node: 'shaper-of-storms', lab: 1 },
+      { node: 'elemental-damage-lightning-ailment-effect', lab: 1 },
+    ]);
   });
 
   it('keeps pre-lab allocations empty and does not leak later ascendancy points', () => {
@@ -27,7 +30,7 @@ describe('ascendancySelectionForStep', () => {
     expect(after.selectedNodeIds).toEqual(
       arcBuild.tree!.ascendancyAllocations!['leveling-38-68'],
     );
-    expect(after.selected).toHaveLength(3);
+    expect(after.selected).toHaveLength(6);
   });
 
   it('binds Boneshatter lab choices to its exact checkpoint IDs', () => {
@@ -37,7 +40,10 @@ describe('ascendancySelectionForStep', () => {
     );
 
     expect(selection.selectedNodeIds).toEqual([1734, 49153]);
-    expect(selection.selected).toEqual([{ node: 'unflinching', lab: 1 }]);
+    expect(selection.selected).toEqual([
+      { node: 'unflinching', lab: 1 },
+      { node: 'armour-endurance-charge-duration-b', lab: 1 },
+    ]);
   });
 
   it('does not substitute final allocations when a step has no recorded allocation', () => {
@@ -54,9 +60,9 @@ describe('ascendancySelectionForStep', () => {
     expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder);
   });
 
-  it('stops at the authored lab count before all four points are taken', () => {
+  it('stops at the authored lab count before all eight points are taken', () => {
     const selection = ascendancySelectionForStep(absolutionBuild, 'leveling-38-68');
 
-    expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder.slice(0, 3));
+    expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder.slice(0, 6));
   });
 });
