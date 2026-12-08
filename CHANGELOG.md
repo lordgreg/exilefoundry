@@ -27,7 +27,9 @@ Points and ascendancy are a checked ledger
   rewards from `src/presets/poe1/quest-rewards.yaml` — most one point, `An End
   to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th. PoE 2
   reads `src/presets/poe2/quest-rewards.yaml`, where each
-  `+2 Weapon Set Passive Skill Points` row also carries two normal points.
+  `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: two
+  normal points in the normal budget and two weapon-set points for weapon-set
+  nodes, 24 of each across the campaign.
 
 ## 0.95.0 — 2026-12-08
 

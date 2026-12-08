@@ -49,11 +49,14 @@ does better on that axis.
   `An End to Hunger`, the zero-point `Web of Secrets` and the Act 2 placement of
   `The Way Forward`, plus the bandit point when the guide takes `kill-all`.
 - Check that `ascendancyOrder` holds exactly two nodes per lab, both real nodes
-  of the stated ascendancy, and eight in total for a level-100 guide.
+  of the stated ascendancy, and eight in total; every published guide takes all
+  four labs, so the compiler requires the full plan.
 - Check that each step that has cleared a lab meets the lab gate: 33, 55, 68 and
   75.
 - Accept a respec between steps with no note; a step may refund and respend
   points. Do not require the order list to repeat a node that was refunded.
+- PoE 1 connectivity is a manual check: the official ascendancy topology is not
+  committed. The compiler checks node existence, two per lab and the lab gates.
 - Quote the step id in every finding.
 - If a fact cannot be checked against the pinned data, mark it `UNVERIFIED`, not
   pass.

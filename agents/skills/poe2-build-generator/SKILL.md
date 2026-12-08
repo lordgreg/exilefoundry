@@ -62,10 +62,10 @@ owner authorization.
 
 - Passive points are a budget, not a target: `level - 1 + normal quest points`,
   with the quest points read from `src/presets/poe2/quest-rewards.yaml`.
-- Every `+2 Weapon Set Passive Skill Points` row also carries two normal passive
-  points; that is how the campaign reaches 24 normal points.
-- Weapon-set points are a separate pool. Do not spend them from the normal
-  budget or count them as normal points.
+- Each `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: it
+  grants two normal points, counted in the normal budget, and two weapon-set
+  points, spent only on weapon-set nodes. The campaign totals 24 normal and 24
+  weapon-set points.
 - There are no free class-start passives: level 1 has an empty tree, and the
   first point is spent at level 2.
 - Each trial awards two ascendancy points: four trials, eight points in total,
