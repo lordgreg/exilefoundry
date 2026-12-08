@@ -26,12 +26,12 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
       aria-labelledby="build-planner-title"
       className="mt-8"
     >
-      <h3
+      <h2
         id="build-planner-title"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
+        className="text-lg font-semibold tracking-tight text-white"
       >
         Build Planner
-      </h3>
+      </h2>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         One local <code className="rounded bg-ink-900 px-1">.build</code> file
         covers the whole guide. As you level, the game highlights the passives,

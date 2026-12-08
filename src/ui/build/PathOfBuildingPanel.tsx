@@ -17,12 +17,12 @@ export default function PathOfBuildingPanel({
   const isPoe2 = game === 'poe2';
   return (
     <section id="pob" aria-labelledby="pob-title">
-      <h3
+      <h2
         id="pob-title"
-        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
+        className="text-lg font-semibold tracking-tight text-white"
       >
         Path of Building
-      </h3>
+      </h2>
       {pob ? (
         <PobCodeActions buildId={buildId} pob={pob} game={game} />
       ) : (
