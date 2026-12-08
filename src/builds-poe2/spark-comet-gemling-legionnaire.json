@@ -547,33 +547,52 @@
     },
     "ascendancyAllocations": {
       "campaign-ailment-trigger": [
-        14429
+        14429,
+        11641,
+        34882,
+        45248
       ],
       "campaign-archon": [
         14429,
-        11641
+        11641,
+        34882,
+        45248
       ],
       "maps-entry": [
         14429,
         11641,
-        53108
+        53108,
+        1442,
+        34882,
+        45248
       ],
       "maps-atlas": [
         14429,
         11641,
-        53108
+        53108,
+        1442,
+        34882,
+        45248
       ],
       "endgame-archon": [
         14429,
         11641,
         53108,
-        30996
+        30996,
+        1442,
+        3084,
+        34882,
+        45248
       ],
       "endgame-minmax": [
         14429,
         11641,
         53108,
-        30996
+        30996,
+        1442,
+        3084,
+        34882,
+        45248
       ]
     }
   },
@@ -1274,11 +1293,11 @@
   "ascendancyOrder": [
     {
       "node": "advanced-thaumaturgy",
-      "award": 1
+      "award": 2
     },
     {
       "node": "essence-of-virtue",
-      "award": 2
+      "award": 1
     },
     {
       "node": "adaptive-capability",
@@ -1289,6 +1308,12 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJzlWEtvGzcQvudXEHvJZVrzNXwAlgPbdQwBdWLYbg69FPSKlhdecdVdyon-fUHqYcmWK6VK60MvA5IznPm-0ZArzuGHb6OaPPq2q5rQK9jPtCA-lM2gCsNe8dvNx59M8eHo3eGli_ef704mVZ00_OgdIYd5Rh4r__WiGfhecXN1dlaQsnZd98mNfK-48G3pg2unBSnvXevK6Ntf_aOvjyexme25c3XnCxJdO_TxywIG_YMVZOSqcN2UDz6et81k3CtYQVxX-jA4fQpx7kd1FYbkVz-smhBc1fqC1ClGr0BeHGSg_ehHHXFlrB59Gl_7mLwdHc4npBpk77GKte8Vv_g7N6ljcXB0eJC3ZifXD1VdL7zkydLNYjb3M1_IBI6fzE9dXXY5zjNFXvPB3dZ-0CtiO_HF0eG5H5GymYQcgjy6tnIh9ge94nrs2oeCBDfy12NfLhfmpDktyJ8TV1dx2itoQboUYbnvsnZT3y6indfNravZPCYZ-lEyvPDRDVx0M-4H50lknOd-NI-1Dvbgb9Aet7dV9G3XD8MqVk24nozHTRtX8c9N3nekPwzZaEmGvcZl5mXpfL5vX3avgt2d72WVan4Dy5mC9HflNrPfl9EzOLvz6Ifg20cXN1FZ6nblstywL52XqHZndOXG1eDUdbEKww2ksprM9bv_TKte92W3EeHuBH_3oYr38403X5tVdjMd6e_Ma7Zhxij7-qekXqJ6wWhm--_emimtn8NZ7Uc-RFcfV3UarKYoWZAmkKUNWRptu1oT_80B9i2J12DvXhVnd3dVWflQTjdXxpP-O6rjadMPqJDNCHdn-LGePPjN5Prfyntfv-_ITdOu_ZRb-GWXP4DaC2hvU_vNyK-X-mxhW1lns70reBbrDQ_9aVvFqnT1dWyrB7_pyC8svuekpz0_5nQ_x_c_PNv_RTEct-X6v85y-8993Jb7_6cs34jwdTW-bxbfjm7txZA15Em19e2w5mrvR8QzYG-SnQsX3JUfBfcsN2mdPCm2XggrbvbNyzqkN_pUhEdX-_TKLtevynXF9k_Hivn-n5C12G-SmJO6Cg9XvsvPj_xEfcpN1m3PyXMX-6blJaQ3yczHtuniSTO6XU1JXiSz1W15WTrYNyErSN4kE5fNV9_6wcn0i2-rrpqM1t7_MyW5nZIn9bbUvPC4dz_gJcRXU3WwaGsthrM-2E3r_aILlpnlhtfYlyQ0A9_1CglWAzINTEoOnKMELhGBG6lBcioAuUVATTmgVQy0lgwMtRwMKgvGagSrJAdGKQpglEsNjFpqgTHBEBhDbYAxRWWSkiWpOTAuhAYmqGHAhGQMmEzhmRSSZjgWmFRKAcMUhCmpaJJGZmmBaWoMMM1YknmvMYYDM5YLYFZqCpxxk6SWKsnETCqpgUvDEbhCq7I0wJU2Crg2OrGnSIEbkTwYZFmiAm6s5cCt1Ba4TWkTlMokEREEs0hBcE0ZCMmEAiETHoHWaBCWCg2ScUZBco5JiiyRJqmFAilSrqRQloGUQiJIiUqBlIoiSOTSgNRMa5CGWQPSSMpAGlRpjCZJJRCkMUIkKRVIq1ADUsENIJXKAjIhFCCTTAFyxhFQMGoAhVU0SwSUjOsktQKU3HBAKVlaURoBUSoBiCZVhaISAZVhBtAwagGN4EkaJgEtTXGt1hbQGsMArWUIiiJNUhkExZhVoJhgHBSTwoDiKeeKWyNBCeQKlBTIQSGltiCx9X6l_YzzPnY6T3YxDtG3wdXztZVWdFoR6fLoom-nZ3d3voxdr8iHKR2XfG5Om3BXDecnZzZZNpCX02UHuR_Gk0jCZHTr29zJzldJr_DBj6a5h568z6y62OZu_acm-DW7fnfSdF2GsYywHB-9Ozx43tX_CwrN7Vc=",
+    "codeHash": "b0ed5bc4f52c219fd1f61a9f4b4f3a18ea357a517ea4d06b1870416ce21ad2ca"
+  },
   "guide": {
     "summary": {
       "text": "Spark Comet Gemling Legionnaire is a caster shell on a Mercenary chassis. Spark is the clear skill: a wide spray of piercing lightning projectiles that shocks, chills and ignites, and keeps travelling after it hits. Those ailments feed Cast on Elemental Ailment, which drops Comet on the pack; Spark's critical hits feed Cast on Critical, which fires Arc as the clear supplement. Comet is the boss finisher and it is triggered, not cast, so your hands stay on Spark. Gemling Legionnaire is what makes a Strength and Dexterity class able to do this: Adaptive Capability satisfies Spark's Intelligence requirement with your highest attribute, Neurological Implants adds two levels to every Intelligence skill, Advanced Thaumaturgy gives every quality point a second effect, Essence of Virtue supplies mana regeneration, and Gem Studded pays for the repeated Comets and removes the movement penalty while casting. The build is re-authored from Legi's Maxroll Spark Comet guide (0.5.5 Forbidden Rites, updated 4 September 2026) and Captain Boby's 0.5.5 Adonia Gemling (poebuilds.cc, 0.5.5 Forbidden Rites), with Squishy's 0.5.5 Spark Gemling on Mobalytics used only to confirm that Spark leveling is workable. All three are 0.5.5 editorial references; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every number-free step here is authored and nothing is measured.",
