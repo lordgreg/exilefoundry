@@ -67,8 +67,8 @@ async function run() {
   const currentNodes = treeFixture.currentNodeIds;
   const previousNodes = treeFixture.previousNodeIds;
   const unionIds = new Set([...currentNodes, ...previousNodes]);
-  assert(treeFixture.gameVersion === '0.5.0', 'Fixture no longer targets the pinned PoE 2 game version');
-  assert(treeFixture.sourceBlobSha1 === '61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c',
+  assert(treeFixture.gameVersion === '0.5.5', 'Fixture no longer targets the pinned PoE 2 game version');
+  assert(treeFixture.sourceBlobSha1 === '2fcfcadf078bb5b589f0757f5f27de716ae8cd74',
     'Fixture no longer identifies the pinned passive-tree source');
   assert(currentNodes[0] === treeFixture.keyboardFirstNodeId, 'Fixture must begin with a measured allocation after a long unallocated prefix');
   assert(unionIds.size === 72, 'Fixture comparison allocation union changed; update the browser expectations');

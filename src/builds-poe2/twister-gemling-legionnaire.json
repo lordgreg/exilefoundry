@@ -310,15 +310,11 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
         28370,
         7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -335,9 +331,7 @@
         56714,
         63888,
         9275,
-        5704,
-        62166,
-        19337
+        5704
       ],
       "endgame-berserk": [
         59915,
@@ -403,15 +397,11 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
         28370,
         7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -429,8 +419,6 @@
         63888,
         9275,
         5704,
-        62166,
-        19337,
         14262,
         32763,
         48773,
@@ -515,15 +503,11 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
         28370,
         7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -541,8 +525,6 @@
         63888,
         9275,
         5704,
-        62166,
-        19337,
         14262,
         32763,
         48773,
@@ -581,54 +563,46 @@
     },
     "ascendancyAllocations": {
       "campaign-act2": [
-        11641,
-        63259,
         34882,
-        55582,
-        60287
+        11641
       ],
       "campaign-dance": [
-        11641,
-        63259,
         34882,
-        55582,
-        60287
+        11641,
+        45248,
+        14429
       ],
       "maps-entry": [
-        11641,
-        14429,
-        30996,
-        3084,
         34882,
-        45248
+        11641,
+        45248,
+        14429
       ],
       "maps-atlas": [
-        11641,
-        14429,
-        30996,
-        3084,
         34882,
-        45248
+        11641,
+        45248,
+        14429,
+        3084,
+        30996
       ],
       "endgame-berserk": [
-        11641,
-        14429,
-        30996,
-        57819,
-        3084,
-        18146,
         34882,
-        45248
+        11641,
+        45248,
+        14429,
+        3084,
+        30996
       ],
       "endgame-crit": [
-        11641,
-        14429,
-        30996,
-        57819,
-        3084,
-        18146,
         34882,
-        45248
+        11641,
+        45248,
+        14429,
+        3084,
+        30996,
+        18146,
+        57819
       ]
     }
   },
@@ -761,7 +735,7 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 4,
+            "from": 1,
             "skill": "Fangs of Frost"
           }
         },
@@ -830,15 +804,15 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 14,
+            "from": 6,
             "skill": "Barrage"
           }
         },
         {
           "id": "campaign-act2",
           "level": 22,
-          "label": "Freezing Mark and a trail beast",
-          "summary": "Freezing Mark adds a large damage buff once the marked target freezes, and a tamed trail beast supplies elemental ground so Twister keeps its damage gained as Cold without a cast.",
+          "label": "Freezing Mark and the cold conversion",
+          "summary": "Freezing Mark adds a large damage buff once the marked target freezes, and Herald of Ice turns the resulting cold hits into area damage. Ice-Tipped Arrows keeps supplying damage gained as Cold without a second cast, so this step is the first one where the whole rotation is online. The trail beast is not part of it yet: the Infested Barrens is Act 3 content and is tamed in the next step.",
           "main": "Twister",
           "gems": [
             {
@@ -865,12 +839,6 @@
               ]
             },
             {
-              "slot": "Companion",
-              "gems": [
-                "Tame Beast"
-              ]
-            },
-            {
               "slot": "Spirit",
               "gems": [
                 "Herald of Ice",
@@ -878,12 +846,12 @@
               ]
             }
           ],
-          "watch": "Refresh the Act 3 Infested Barrens waypoint until a beast carries a trail modifier, then tame it. Do not kill the beasts you are inspecting. Keep the companion on Weapon Set 2 only.",
-          "reason": "Authored from the cited 0.5.5 references. Companion behaviour after taming is UNKNOWN at the pinned patch and must be re-checked in game.",
+          "watch": "Freezing Mark only pays once the marked target actually freezes, so mark the rare and keep the Barrage volley on it rather than spreading damage. The Companion slot stays empty here: the Act 3 Infested Barrens is where the trail beast is tamed.",
+          "reason": "Authored from the cited 0.5.5 references. The trail beast is Act 3 content and moves to the level 31 step; companion behaviour after taming is UNKNOWN at the pinned patch and must be re-checked in game.",
           "goals": [
             "Take the Charm Charges gain option and the extra Charm slot in Valley of the Titans.",
             "Hold the Interludes until both weapon sets are correct.",
-            "Add Hail and Pressure Points on the tree."
+            "Add Hail and Essence of the Mountain on the tree; both add damage as extra Cold."
           ],
           "lookFor": [
             {
@@ -905,7 +873,7 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 22,
+            "from": 14,
             "skill": "Freezing Mark"
           }
         },
@@ -913,7 +881,7 @@
           "id": "campaign-dance",
           "level": 31,
           "label": "Dance with Death and Salvo",
-          "summary": "Salvo goes on Twister as the first tier-three support, and the Dance with Death keystone lands: with an empty off-hand and a one-handed martial weapon in the main hand, Whirling Slash gains 25% more skill speed. Thunderous Leap is an optional movement skill on Weapon Set 1.",
+          "summary": "Salvo goes on Twister as the first tier-three support, the Dance with Death keystone lands, and the trail beast can finally be tamed: the Infested Barrens is Act 3, which is where this level sits. With an empty off-hand and a one-handed martial weapon in the main hand, Whirling Slash gains 25% more skill speed. The second ascendancy award, Advanced Thaumaturgy plus a Skill Gem Quality, is taken here as well: run the Chimeral Inscribed Ultimatum in Act 3 for it. Thunderous Leap is an optional movement skill on Weapon Set 1.",
           "main": "Twister",
           "gems": [
             {
@@ -962,7 +930,7 @@
               ]
             }
           ],
-          "watch": "Dance with Death does nothing while an off-hand item is equipped on Weapon Set 1. Confirm the set is empty before spending the point.",
+          "watch": "Dance with Death does nothing while an off-hand item is equipped on Weapon Set 1. Confirm the set is empty before spending the point. Once Act 3 opens the Infested Barrens, refresh that waypoint until a beast carries a trail modifier and tame it without killing it; the companion then stays on Weapon Set 2 only.",
           "reason": "Authored from the cited 0.5.5 references; the keystone condition and the Salvo timing are stated by both sources.",
           "goals": [
             "Confirm Weapon Set 1 has an empty off-hand.",
@@ -989,7 +957,7 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 31,
+            "from": 22,
             "skill": "Salvo"
           }
         }
@@ -1001,7 +969,7 @@
           "id": "maps-entry",
           "level": 45,
           "label": "Dance with Death and budget maps",
-          "summary": "Take the Dance with Death keystone and keep the Weapon Set 1 off-hand empty: 25% more skill speed is what makes Whirling Slash the movement skill. Respec Motoric Implants into Advanced Thaumaturgy as soon as the core gems carry quality.",
+          "summary": "Early maps keep the campaign shell. Dance with Death is already allocated and the Weapon Set 1 off-hand stays empty, because 25% more skill speed is what makes Whirling Slash the movement skill. The ascendancy does not change at this step: the four campaign points are Essence of Virtue, Advanced Thaumaturgy and their two Skill Gem Quality smalls, and the third award needs an area-60 endgame trial. Buy The Taming as the first real unique and cap the three elemental resistances before any damage roll.",
           "main": "Twister",
           "gems": [
             {
@@ -1077,15 +1045,15 @@
           ],
           "band": "maps",
           "trigger": {
-            "from": 45,
+            "from": 31,
             "skill": "Salvo"
           }
         },
         {
           "id": "maps-atlas",
           "level": 62,
-          "label": "Loreweave explosions",
-          "summary": "Loreweave with the Polcirkeln modifier plus Herald of Ice and Armour Explosion turns every frozen kill into a chain explosion. Defensively the build moves to evasion and deflection rather than life.",
+          "label": "Explosion chain and the Loreweave chest",
+          "summary": "Herald of Ice plus Armour Explosion turns frozen kills into a chain explosion, and it only works when part of your damage is physical, which Material Solidification supplies on the tree. The third ascendancy award is reachable from here because it needs an endgame trial (a Djinn Barya at area level 60+ with three floors, or a ten-room Inscribed Ultimatum): Gem Studded plus a Reduced Attribute Requirements small. Defensively the build leans on evasion, then deflection from the level 100 tree, rather than life. Loreweave is only the resist-cap chest in this plan: the frozen-enemy explosion the earlier draft attributed to it belongs to the Polcirkeln ring, which this gear set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin.",
           "main": "Twister",
           "gems": [
             {
@@ -1138,8 +1106,8 @@
           "watch": "Herald of Ice plus Armour Explosion only chains when some of your damage is physical, which comes from the Material Solidification tree node. Without it the explosions do nothing.",
           "reason": "Authored from the cited 0.5.5 references. The Armour Explosion interaction is UNKNOWN at the pinned patch and is not measured.",
           "goals": [
-            "Reach 75% elemental resistance with Loreweave equipped.",
-            "Add Enhanced Reflexes and The Wild Cat for evasion and deflection.",
+            "Reach 75% fire, cold and lightning resistance; do not assume Loreweave does it while its modifier text is UNKNOWN.",
+            "Add Material Solidification, Ricochet and Swift Flight: the physical conversion and the projectile stats carry the explosion chain.",
             "Keep a plain evasion chest for boss invitations."
           ],
           "lookFor": [
@@ -1147,8 +1115,10 @@
               "slot": "body armour",
               "mods": [
                 "Loreweave",
-                "Polcirkeln"
-              ]
+                "evasion",
+                "fire, cold and lightning resistance"
+              ],
+              "note": "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; a rare evasion chest with capped elemental resistances is the fallback. Polcirkeln is a separate ring unique and is not equipped in this set."
             },
             {
               "slot": "boots",
@@ -1161,7 +1131,7 @@
           ],
           "band": "maps",
           "trigger": {
-            "from": 62,
+            "from": 45,
             "slot": "body"
           }
         }
@@ -1205,25 +1175,24 @@
             {
               "slot": "Berserk",
               "gems": [
-                "Berserk"
+                "Berserk",
+                "Vitality II"
               ]
             },
             {
               "slot": "Frenzy",
               "gems": [
-                "Combat Frenzy",
-                "Sniper's Mark"
+                "Combat Frenzy"
               ]
             },
             {
-              "slot": "Recovery",
+              "slot": "Mark",
               "gems": [
-                "Vitality I",
-                "Vitality II"
+                "Sniper's Mark"
               ]
             }
           ],
-          "watch": "Berserk degen is real. If you cannot hold it up, run Berserk in Weapon Set 2 only, which trades damage for a degen you can survive.",
+          "watch": "Berserk degen is real, and Vitality II is linked to it because that is where the recovery has to land. If you cannot hold it up, run Berserk in Weapon Set 2 only, which trades damage for a degen you can survive.",
           "reason": "Authored from the cited 0.5.5 references; degen management is stated by both sources.",
           "goals": [
             "Take Fervour for the extra frenzy charges.",
@@ -1249,7 +1218,7 @@
           ],
           "band": "endgame",
           "trigger": {
-            "from": 85,
+            "from": 62,
             "skill": "Berserk"
           }
         },
@@ -1257,7 +1226,7 @@
           "id": "endgame-crit",
           "level": 100,
           "label": "Level 100 critical min-max",
-          "summary": "The level-100 target is the same shell with critical clusters, a perfect spear and quality on every relevant gem. The tree is complete at 96; the last levels are gear and jewel upgrades.",
+          "summary": "The level-100 target is the same shell with critical clusters, a perfect spear and quality on every relevant gem, and the fourth ascendancy award finishes the ascendancy at eight points: Integrated Efficiency plus a Reduced Attribute Requirements small. The tree is complete at 96; the last levels are gear and jewel upgrades.",
           "main": "Twister",
           "gems": [
             {
@@ -1289,20 +1258,20 @@
             {
               "slot": "Berserk",
               "gems": [
-                "Berserk"
+                "Berserk",
+                "Vitality II"
               ]
             },
             {
               "slot": "Frenzy",
               "gems": [
-                "Combat Frenzy",
-                "Sniper's Mark"
+                "Combat Frenzy"
               ]
             },
             {
-              "slot": "Recovery",
+              "slot": "Mark",
               "gems": [
-                "Vitality II"
+                "Sniper's Mark"
               ]
             }
           ],
@@ -1333,7 +1302,7 @@
           ],
           "band": "endgame",
           "trigger": {
-            "from": 96,
+            "from": 85,
             "slot": "weapon"
           }
         }
@@ -1361,8 +1330,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXVtz2ziWfvevQKlqt2e2aJn3SxJnKkl3Z7zTuVQ70_24BZNHEsYkwAZAO-qn-RH7C_eXbB2AlChZsqTI9iQ9fHEkEgTOOfjO5TtkxBd_-VyV5AakYoKfj7yxOyLAc1EwPj0f_f3Tj6fp6C8vT158pHr2YfK6YSWe8V-eEPLCfCM3DG7fiQLOR59-_uGHEclLqtR7WsH56B3IHDiV8xHJZ1TSXIP8CW6gfNVoYa-Z0FLBiGgqp6B_6cRw_8cbkYoyfinya9BvpWjq85E3IlTlwIs3yyXeQlUyPiU_wZQJzimTMCIlrnE-CqPRmRH0QkOlCM01uwH8fAn6fBSPXp68aL8RVpjpNdMlnI9-uiEe-b9__i_5dcakmf6ypGpGKC_Ip1umNMgRaRRcQi548SvQWnAzp9XmbG1ivz9xbCb-kfKpImJCfpRCaTPxr1SS15Tzw-YOVoQOzeSvqZR0CmbWixxOP7G6hoK8klLcqkMmD_uT-76VXAL8jiZ5R-W1WYISLSkryRVQpQ-ZPupPH1iLf095DuSW6Rn5Hqi2Nr-k5Y04ZOa4P3MYbZ_5qimmoElF64MMk6zsqDXMT0LCLdAbIPC5LgUC-aA50_6cqZX5NUgFrZknEvjvc9LUmlVwyMTZCkRc10qLLmK-5ZJpltOSVIyfVvTzjqkJeXFm_Ml8vLxmZdm5lvmy9K3u6xc410t7MSnpFTryO3EDFXDrJ3kJVNro8Gq57Bta5soss3bCHANOr0oozkdaNjB6-eItVCQXDdfm7A2VjHJ9UZyPOpmMSCPCaQWXNeTLE6Q904YYb0R-a2jJ9Px85I6IwhXvzPOxpHP0aivF21Jc0dJrZSFTqPCCd6BpQTW1tj17i3-M_G-hWhNqVZmze7T5mU7hsqlrIXVfFzxMLnbq0F6Jo4_VYEWQQ-SvWfFKa5pfq4161Kwg7flDFFrOerxiGyS8o6Advgbq10Kpx4LxIkktjbU4tMNI7bhjDbNY7oDdBi2B6k0bbc8csMX2gqN3d02i_TbWpvTXorp6rO01K9gFlkbqL7vDSovrjzVQT5Cttjnr8sB6Sji4LNrgQI-fEfZwpXhwpeNdaasuP5Qm99Pylawoftqg1WIM6Qbtr-Cd-Y9VdbvA-8WPNzNWllCQqRQNLx4thqCrfZgYR1sJIysuuBPj_WmOjiYrIu1nrMuaSaYfrRyksqNkvVKwR9R2WGdx_c-gQN5QzQQ_uhpcyrS_E32UohR8CsX3jTRSbHCixRjSDdrDibZNfKyW2wXeDxcdZfhaiMJWhAxEYSAK-9dMh7d71v2CMv6vZB3hUCsNtdLD1UqPCeeLHKwrdY3TpQ03dFV3AXxttmMNd0e4_ez1iyhLmD-WxdpI1LfU4tAu-7QDj7XLYr0Dk8cbqjRmzm3Joz1_YPJor3qQ5LEu4VD8fTPF31bQD9XfUP19EwR3O4IHhvt0QW4rLfiSG7VfFzHw3a-OGJg-HOPTi3xTdLQd6vfwuVH7RpTehMeqs0m2gSZ8OzRhK9wHmnC_fQaaMNCEB6MJVF4_3i1am33tGv200cvKu-Hen-b4m7V9kfa8FyWqmnImHq80oBW8tg-O9YoDWgFpj-6sD7oJjq4QlpJ8DZX5X0HSsvgwuchXAqU9jPfnzIld1unNcqx9VgT6Giy0L3fZapyn5i47y_gDH4jcUOSQP9ln9ghO6f95KOj_PQp6g4cNOrUPzu6njRl8rB6rkgyU5F5K8kTe-sdlKCsG9B7NgANh-aYIy6dbsYuzHEtazBIPzVt6k-57h-OJHODQGx7bS67hhsfj3PBYw_zaPY8jbnochfRtgu4H8g81Ogf-z5SnRfunWcMLkKJRPwGtV4rcxRliT-0sdlemOrrmXRPsQA7_VORgoPQDpR8o_RH_E3Eg9gOxv58Wr6X7Tcz4WGp8VOK_V-4_YF9joPgDxR8o_kDxB4o_UPyB4h8Acnw27WlS5B_kjvxAUQeK-kUUdegJ7d0T2srm9_7dn4HBDwz-G6OwQw9iKwX5B-SalfAqz6GEHTykHUv6gw8wxObVHoaR7FBjYOWPx8o31u4LYn4EMz--dt8g6MDPB37-dPz8jm8gRf8Cjn6kK6zKMzD1gXcOvPPBeefQ79mj37OVfh72E7EDBx046B-eg84kwE4WejQNtas8OBHtTztQ0YGKDlR0oKIDFR2o6ENS0fUEuU5Gj2Gjx6XF7dLuh_q28n20gN9N3wv43aGdAd8OPDrgd-vtZ5AfTfn_WPZ4I6orqrs1lkaxx0l3Ypdp-tMcXRWviPQ1GOmSsxqkWuec9vB3ak_O2Zvl6IK7L9DhjPPQd4cMnHPgnAPn_PfhnOum2M46H4Z2HmeUfXQZqOdAPQfuNXCvgXsN3GvgXgP3ekruhe9WNN_syxU_SYDu1YpGFftaxRryg15UqiVA782qUfuK1gtL7-xnrkFyWrbHem9ZvbAvnagozjX_YTKBXKvz0YhwUYA6H2WJE2VJkjlRlnnmfavrAu71wtPHltEL3NRzvNCPQicMYzfaJfV-r1J9bLGTJPScLEz8hQJuGLVqeHGYZo6XhaHv-JGXuI4fJ2ns-GkUxU7gpr7rBEEapk7o-5HrhH7kuq3yYRIniROmUZwuDJGmnjWHE0deEm8yyr6vgH1Cs7iZmzmeF4feFhMtDJWmqe94aeYHndE8P3Ud30vC2PHDOEwWZoyydGFMN3Jbk_pZ5CVO4Lph0pnXj9PACfzE9VpTByGusmLwIM68zuxhloQL44eu122BH7meEwVemDlRFKX-pk1x_TRxYjdy8XPiuk7sBZ7vxIEfZU4cuW62feP2eLnuv2jPvNSP1nfOj79g_9A67S6GZufCzPcP2tE4um9fXS9ygtDHI2aPgyjDz2kYB7v2OzaYuH_XwywND9l7NwmiVQQEaZruwsHer0J-bDQEbhreDwkvRRhsA0YY-tkqPJIEzz4lSNwsi9eg4kbBLsBEWZrsB5vIx9i9FTyo3QYIbQDPNtjsAZh732392CDx07BFShBHvhMlbujESeI7iZ-FThL7qYVQ6ma-k4ZZ4GR-EnWIwr3wXD9MtqPL93HM_RgL4yhFjMXuGt5CL0HUuf5G7AVB0iLQy0JEVx-HXhJFh6AxibxggckgMcj0FvhMs8x_HJTGKEmQuH7cIjZIEV1BFriJE3quh399z10gOejhOUrSDtVBGgYLbKdBvBfCwzQOIifMUJfIDfzUiTw3ROR7frQJ_0EaBU4Uuhn6gucnThT6GE5D3KkuwKau70Rx4oVOlKb4N3P9jTXQNq_xwiB1Yt-LYycOIj_u_CgME2-XN-1-q_uju1TkeY6PWeahncscv9_FgiDc7Gh-7H-Bu3kh_g0jb4freRluupel6dINoyA5xBmjIAk3uWSSuNHDOaafoIs9lHu6fuKuOima1Qm9NAmOc9goi7M1t_W8eJPzpjHKkCa44l1H9nx01a3uHKUHOXWUZVHn2nEaek6UpF7mREmWuA_i7H4Urbl8kGX7Of4ed04fv-QKvKd3fy-NorUg4CfZ1x0K_MDP1gNCED9ZWEj9rAsOXuYGm0KEn2a787gfR04QxX6wPWgksed_Qejw3H0DiOuF94SR1P2Ggkmc4VUPFVI8lP8LAgt2CLEtaD69EXzCpm2H0H65BNMWxdOLAd2zHN1hQl5c8LrRhDfVFcjzURjZfun5CDhUcxOk7GK9wUpLxqfno_eCw8rwC_VaKNWNf3G2WNRKa7-az--FBvWy7UuSt1CZjuVPMGWCc8okmBg5EfKKFQXwU8k0KHLjjv1g7J2c3HchU4QSVQOV5B3IHDiVc6JnVBPzKlV1p0GqCNNq-cOipv3bb5t2IwpaYf_PnB8v2oFVU2pWlwwU0TNYXDMXDcmp0s7dXqFtk_E5UaKROWAnNF95zzuhRdGtNqWMQ4EivBFl4ZhrO63bpjVReO8GD8ANcN3QspyTKbuBO6qiFqoGnI8XCw3waD4zfQAtyDVA3ZWi-YzKKagx-TQDctWwsiAcoFCEC9Jw9ltjrpgwztTMaJ_TqqZsyh1yO2P5DPfidjYnTOMnHCAhF1UFvICCTJhUulMG12CKTBtWmC2UcEobPRMSB0pRkbdCUj2jpnn_WYqyXJihM7m5Fi3EKqgl4zko9Z0i7jgaR4tBs-aKCE7eYQN_rlne7ga55EK8fvVDGpFagFFVjfOcANdy_rwVvRaKaSHnKF_NOO6LFmSKP12Bi7hmqo_itd8B1SFK4KZI3COoDTQ7pXAsF3qGGjBFKqCqkVCMT06M0zE-PbnUVGrcekr-2nAtQSkieDkn-JAwAS6a6QwluGrmazvtLLFrtDPu4CBQ7EZVDv7l9g6I0W7pKohcxjXwooPDeB1HeQlUWsuh26jlcjPKixIUuRJK4XEcMoVK4dJzQnW7okduZyCBVJTTDholq5gek0_0Gsz3V7kmHrH_k45IuKWyMFKTN1LcXkFZtp5aC8a1FcaaWoJiShs828uer2DTghJXp_2hM1ECuUJ4Ahq8wGbYmLzSxAsd45D39v-tnZXC-XGxW_sAgAKtCHymuS7nzzbdmekmFfayCVW6jV2mJUc5garWcyImk1O07erG4iXUrt9O0MUonMJI7_tW-ruNeo24XenWE2YnueATUBqsdMDVmPwoylLcLkx4-l8kn0F-3ZqecSJkAdLa2bjhd8oUsQbxvAf6shS5fQzI_HyxuaB1pSmICrScj09O3tFa4Z-6dQ67XXdalTWdKyIa_WyLsVrwCw7mKxSkolIzWrbb46zvCAZbRfzoP0glZBvpbcA0nrxMESaGCk6uhMCQqkWtSEW1BmlC2c-gTNE_A6KhqoVEv3ontJAsJxdVXVKDWFOzU57PTWmOTifIq-IG1SzIpxltKqobOZ0TgYr3N37dH6mU8y4d2Ghtg6sEWpK6kfmMKrMZeOoTrRifdiG6oteYKBgvrL7K3lHFsHMlhIHB1ZzA4rm2NkWB5RVGGsWqumSTLgVKoc0Wj3u9QrNBePKjKHMmr6HkpBIFXiRJXTaKrPz_XjPtK1mJRpIfujZjFyhM9Dm1e5ADK40yV43GNGPTUz2bK8OoWndoncMg8k_vKG4TLcmlKBlKYAH5Z4x2-YwyvoA79r9PTQawoQ6_Ul2iZWCCANGiyU0AX1C4vGxwk9qU2dth4yBEzcTtQo8Jwx80n6COhpo9vwuRTuMudNUsv25qE6IlTHAftoOG6p4C45MTLM1MVmF8WgLRmNq1rZYm7DMURMFvDfAcnhGNz3_cBZnSyqYbLARMlEPU5KVoCqeLZG1iWbnTToRcjT_toBbRY_K9wFRIClFM4dTkdtFohILdbtEUOAV-6WTEyI3ZEQ3d-oVkuchnGHDFZEI0SEkZN35bN5gmGOc0xxhvUhPRAlMDuaUIeRMobgQriKiBEyqB0y7smBC1fJaxRDyrNvQCp-NFD6_LY6Zm0h32GM8loPfhGrlAG5ZsAqSAKfDnhE3aUpGjBVSjND4nzbRDZIP_Inb7D02bAgAjDD6nY6pIzNUSC3-DcopmBGXseQUz9D2qSAEql-wKCmITnyJ_f_-39x9-fU-wqDJxGMO0Ug2GBqOGLZvMFAwhqhp5wzrN25BdU53PxuTS1LHqGZlpXatnZ2eVrdDG0-lZLcA_M4g5NYlBnU1t2XZaLmv2U2338LQ3kDjL6RbFWjvjaTulOlsp9hbTLJeg0wZODVJA9mbs13g9Ec_e_Pff6xiu4JffL8j45OQSizbjuSenZI8HLDadNruxCFt4vMvclbhhfPp8cXGLH8QnhjNtkqRm5aJIgM9MIeL_hiX6uhQa66xFeaUEYgeLLqztgda9clHVtBpbhfZ4IGPTCES07tRapS4GgZ1Ghm4xbks5Z6G4zU1tZYdST9FGJpL11p0IaW1hHamVeJ-HMVZGmMXagHNn5LN-CYWZ-ratSTh81oS2T-eZ5JWLckHK-pWbbiTH8muZoI0ilKhcAvDTW8TyjXlGuOU4a0H9O0Wu2NSEDLu-qtl1p-5-j1lsGlMUGNlNMOrEvmomE1tLGPhReY0MxuaBCV7dVezUFIfFyhKqqS3LvVMKKLFQHdnCCllepa_GkhjaqckmrY47n0gwp-0ngxTB-9R8iSjNQJ7a3KXsg4xLzN2Z_RrmSuO2lZQX6ktLyK5kxqfViC3Q964pEQ4r7xBpq2Vx510n9qLVTOC11tvzPr4ZtOBW262Bl5kWAA7rL7c0ibHQs40q2WLdVB7Xd9sPbdDr6bQole9WPtvrGkWUELzb-hxFMBRztQpuA9z2m9ZrJx6kQrXBwNLQiRS_AyfGOG1IMOXlUoQx-R4mwBW7gXJuY78prQynxkgNN9RMi2sVMCnBZvl-zsZaotV11y3FlbNrxYqyReFazeKQmrLCRGJjnmXhYuP8L0y3HSjrbotmig3tKodaSyCmCsHqWtxgtbfypKr18pVq0cCvC68SaqD4OH4X_3fePrFIR91wyCkOWda6poZE4qtm2EGwkX29eHcIJTVIJDgtGUchu26b4Is-Qwk3lJsUZuv9jvLmoqpL0IBZOYuft5ZWbfdDYeFIpt28_4BbKElTTyUtQI1PTj6K12RGbU6ZmidNTSOO5hjwzAxtIsmRNWLBakLi_rFgTC5vmc4t3GvsWtxY2Z3Ol0Fjwc00VOazFsgkMRgKgzxsZj3vGlutYfEGlw3wbTu1ADzQymseiTV6i4ppQyohp43CcLRo-xmT9Htk7b7hQ7WOqWjpok_WCsdprWZCW6v56FpYFnPsLp_c7_7PsH9oUlhN_vO3RujnSze2D-hKe9jsBUcLKFHe4Im2zd7rFDPV6TU-2cMT7679MxjnmH_xkrv9wi5qF9j4ywcXq4uzoktubbVvLKytNF8uwINp_eLM3kQ4eXH2kerZh8lrDJ6MT_2X_w8BzoIj",
-    "codeHash": "309e4beedc1209e69914b24cfef5d8c28e78a51df2d0aaec702f78685b98f0a8",
+    "code": "eJztXd1227aWvvdTYGmtmaZnaJukSJFy4pyVpGmO5zRppk7by1kQuSWhJgEWAO2oV_MQ84TzJLM2AFKULEVSZKftKW8ciQSB_b_3twGFz_7-sSzILUjFBL8cBGf-gADPRM747HLw44dvT9PB35-fPHtP9fz76cuaFXgnfH5CyDPzjdwyuHsrcrgcfPjh9esByQqq1DtawuXgLcgMOJWLAcnmVNJMg_wObqF4UWthn5nSQsGAaCpnoH9qyPD_OxiQkjJ-LbIb0G-kqKvLQTAgVGXA81fLJd5AWTA-I9_BjAnOKZMwIAWucTmI4sG5IfRKQ6kIzTS7Bfx8DfpyMBo8P3nmvhGWm-k10wVcDr67JQH5v__5X_LznEkz_XVB1ZxQnpMPd0xpkANSK7iGTPD8Z6CV4GZOy8352sRhd-KRmfhbymeKiCn5VgqlzcQ_U0leUs4Pm3u4QnRkJn9JpaQzMLNeZXD6gVUV5OSFlOJOHTJ51J08DC3lEuA3FMlbKm_MEnoOJBNFTjLBnSEdskjcXWRo5f4N5RmQO6bn5Bug2kr-mha34pCZR92Zo3j7zJM6n4EmJa0OEk-yolcrntcfq0KgCNDiGW8F9J2QcAf0Fkg2B6UPWSbtLpNaNl6CVODkP5XAf1uQutKshEMmHq_Yju-bmY1_mm-ZZJpltCAl46cl_bhjakKenRtHMx-vb1hRND5nviydrvn6GV733D5MCjpBD38rbqEEbh0oK4BKGzZeLJd9RYtMmWXWbphrwOmkgPxyoGUNg-fP3kBJMlFzbe7eUsko11f55aChyZA0IJyWcF1BtrxB3B0Xe4IB-bWmBdOLy4E_IApXvDfP-4Iu0N0tFW8KMaFF4GghMyjxgbegaU41tbI9f4N_DP1voFwjapWZ809w8wOdwXVdVULqLi94mVzt5ME9iaOP5WCFkEPor1j-Qmua3aiNfFQsJ-7-IQwtZz2esQ0U3mPQDl8z6pdCqccy4zZ7LYXVXtohJDfuWMG0yx2gbdASqN6kaHvnABXbB47W7hpF-ynW5vqXopw8lnrNCnaBpZC6y-6QUvv8sQLqELJVNudNHlhPCQfXSxsc6PEzwh6uNOpd6XhX2srL68Lkflq8kCXFTxu4aseQZtD-DN6b_1hWtxO8X_x4NWdFATmZSVHz_NFiCLra91PjaCthZMUFd9p4d5qjo8kKSfsJ67pikulHKwepbLBapxTsILgd0mmf_wEUyFuqmeBHV4NLmvZ3ovdSFILPIP-mloaKDU7UjiHNoD2caNvEx3K5neD97KKBDH8UoLDVQnqg0AOF_Wumw_tA635BGf89UUfU10p9rfRwtdJjmvNVBtaVmo7qUoYb2q27DHxttmMFd4-4_eT1kygKWDyWxFwk6kqqvbRLPm7gsXJp1zswebyiSmPm3JY83P0Dk4d76kGSxzqFffH3pyn-thp9X_311d-fAuBut-Ae4X65ILcVFnz-Du4fCx6E_h8OHphuHOOzq2xTjLR96nfwsVb7xpXOhMeys4m2Hiz8ecDCVnPvwcKn5dODhR4sPBhYoPLm8TZqbQ62a3TTRic37zb37jTHb9l2Sfoj1KD_AEmL_PvpVbYSDOxl3IkyN3bJqDPLsSJaIeiPIKF9q_StwvnSVfrOgvXA04AbEjl5Yk-nEZwy_LovWv8aRauxhw08uVOj-3FjBh_Lxyolfdn9ybL7C3nrv24VviLA4NEE2Bflf6qi_MOd2FWXH1uYmyUeujbvTLpvL_8LOcChrf3tJVff2n-c1v6aza91949o7x9l6dsI3c_Iv6_QOfA3GF_W2j_Ma56DFLX6Dmi1UuS2d4i9tbPYXZnq6Jp3jbA9T06KsqIcw94XAge0hJdAVw9Q4kXiru4UWjPB0fJaUvJHAKw9pP_rQfrP-hleD-x7YP9pWLyW7jch42Oh8VGJ_5N0_wv2NXqI30P8HuL3EL-H-D3E7yH-AUaOp7C-TIrsd517iPpXhqh9T2jvntBWNH_Mf3rTg_oe1P_JUG3fltiKSn6BTLMCXmQZFLADmrixpDv4AEFsXu1hQMoONnqg_nhAfWM532L1I8D68eX8BkJ7yN5D9i8H2e_5BqL2z4DtR7rCKj09eO-haA9FHxyK9i2gPVpAWxHpYf8_ao9Bewz6L49B5xJgJwo9GobaVR4ciHan7aFoD0V7KNpD0R6K9lD0IaHoeoJcB6PHoNHj0uJ2avezelf5PlrAb6bvBPzm0s6AbwceHfCb9fY3gZ-YNvRsNujm7gFG3TzyAIa9ibb9VP2tATaPpelXopxQ3ayxlJa9Tpobu5Teneboen-FpP2x9WOJ6JqzCqRax9L28ldqTyzdmeVoINEl6HAkfegLQXos3WPpHkv_dbD0uii2o-mHgdPHCWUfXnpI3UPqHlP2mLLHlD2m7DFljyl7THk8psQXQZpv9k2QHyRA8x5Iw4p9B2QF2UGvW9USoPN-2Ni9aPbKwlb7mWuQnBbuWuddsVf2DRklxbkWr6dTyLS6HAwIFzmoy8E48eJxkoy9eDwOzFtj1wnc67Wtj01jMPTTwAuiMI68KBr58S6q93sh7GOTnSRR4I2jJGwZ8KPYsRGMonTsBeMoCr0wDhLfC0dJOvLCNI5H3tBPQ98bDtMo9aIwjH0vCmPfd8xHyShJvCiNR2kriDQNrDi8URwko01COexFtl9QOP7YH3tBMIqCLYJqxZWmaegF6TgcNqILwtT3wiCJRl4YjaKkFWY8TluR-rHvBBuO4yDxhr4fJY2Qw1E69IZh4gdO4MMIV1kR-3A0DhrhR-MkalUQ-UGjiDD2Ay8eBtF4k1L82Me_ie97o2AYhN4o9v3xdmXt8ULg30lDQRrG63oKR422oigcH6SzME0azUVGW9E4DA_S4ij-lC79IPaGUYhXjF6H8Rg_p9FouEvHcYjuNzLW8Gl9R-M02qV1PxnGje6HaZrusoC9X9z8u9pBkKLu97eGJMG7v5tN-PFwl2XE4zR5EPtAvh7dSg59_fZjG0uY2sgaecNRHHpx4kfeKElCLwnHkZeMwtTaU-qPQy-NxkNvHCZxY16onsAPo2S7qYUhjvm0wUWjOEWDG_lrxhcFCZqgH241xGAcoZF1zTFI4vgQo0ziYNia5jAxBhq0ZpqOx-F2Y_XH49HnmmzihyNnuMPx0E-8KPAD_BsGfmvKw45Bx0namPUwjYYHGHeUjoaxF42R8tgfhqkXB36ERh-E8UbT98f4NwgTL47CNPTiCHXhXCJO_dCLR0kQeXGa4t-xH26sbba5ShANU280jMNR4zZRlAS7nGf3S-Uf3V3iIPDCOA0f3HHM9U-7z3AYbXaicBR-hitFcbDVoYIxqjgYp-nSueJhcoiLxcMk2uRoSeLHD-duYYLuc4zT-WHir7oeis-LgjQZfq4bxuPReM0Zg2C0ySXTEa6eJrjWffcMQnTDbU46jNM9XTUej-PGYUdpFHhxMk78I503jOM1Fx6Ox_s58h57to_uysNh8OXdOUjjeM2pw2T84K4dRA_i4OEwHK-7-XD0xZw9DceNywdjf7jJ8cN0vDvnhqPYG8ajcLgpFCSjIDwoIAT-vmHBD6KNwSH1_xQhYjTGp5I0GD9EuAiQ8oOCBvbnsClnPr0SfMpmrj9nv1yDaUri7XZAc0KkuUzIsyte1ZrwupyAvBxEse1WXg6AQ7kwAcgu1hmstGR8djl4JzisDL9SL4VSzfhn5-2illr71Xx-JzSo564rSN5AafqF38GMCc4pk2Di31TICctz4KeSaVDk1j8Lh2fBycmnHmSKUKIqoJK8BZkBp3JB9JxqYt66qu61JxVhWi3_Z1bTfO02LZsROS2x-2bun7XNuLIuNKsKBsoglOaZhahJRpX27nfqzNyUL4gStcwA-5DZyivhCc3zZrUZZRxyJOGVKHLPPNtw7VrGROGOEF6AW-C6pkWxIDN2C_dYRS5UBTgfz1sO8Go2N7hcC3IDUDVlYzancgbqjHyYA5nUrMgJB8gV4YLUnP1amyemjDM1t203WlaUzbhH7uYsm6Mu7uYLwjR-wgESMlGWwHPIyZRJpRtmcA2myKxmuVGhhFNa67mQOFCKkrwRkuo5Na3zj1IURSuGRuTmWZQQK6GSjGeg1FeqvT2vJ0Rw8hYb5wvNMquHay7Eyxev0_grRSoBhkl1lmUEuJaLp47oKUhA-SjQRFWUK-KfxWfhKf6NrT6LgmjcjCN3IPERmuNqoR-OToPw1E-sECVUQjEt5AKZrBhH5WpBZvgfiOBsvpntvXgZNtbuESVQsxIVDZWx70YyOJYLPUcxMEVKoKqWkJ-dnBjPZXx2cq2p1Gg_lPyj5lqCUkTwYkHwXDYBLurZHCmY1Is1c_GWDoAMWp_y0NqstksP_3K7iWEEtfQ3NH_GNfC8samzdWPMCqDSKgF9Ty2Xm1OeF6DIRCiF13HIDEqFSy8I1W7FgNzNUdYl5bSxr4KVTJ-RD_QGzPcXmSYBsT9eJBLuqMwN1eSVFHcTKArn7pVgXFtirKglKKa0cQr72NMVA7eWjavT7tC5KIBM0MYBBZ5jh-uMvNAkiDzj1Z9s4Vs5K4Xz42J39myCAq0IfKSZLhYXmzZXmkmFfWxKlXYB0PTZKCdQVnpBxHR6irJdVSw-Qu36boIm0OEUhvowtNTf77Wv_IbVmriWlBVkgv8xDUoJNTDEVrwGri-IMGFmDuSKT0FpsNQDVzhWVMBRv8PAQ6eT4MLKHV0YBWFCINTNbXlzy5UiZ1PWcITOhGbwrSgKcdcq7fRv2DbKbpyyGSdC5iCtZk30-EqZutr4GO-4WVGIzJ6JMv9ttXnAOe8MRAlaLs5OTt7SSuGfyrmjNZB7Hc-KLhQRtb7Yoh7nboKD-Qo5KanUjBbOILx1G8AcoUgY_xsphXQJysZ5EzuWmc2EfsHJRAjMBFpUipRUa5AuAoMDCZRni2Wol6AqyC7Ia6VMFBRT8hOTurZm_CK_RQ5z8mFO65LqWs4WpCpqRfSdIHbDFbdJ_6vJViUtCkWotHYwFbVcupVVjXVRPWcyJxSdjzzBGa51neeQf-0oQw1JoKcjnwDPTQTVEsWEVGE8oDfWnLCvfEp1QV0sQVw0kxSN7_V0yjIGyK6LIEgPasUsu4w1vm_lY5OWBFqQqpbZnCpjLXjrAy0ZnzWpr6Q3mIAZz61ClN0nxkg8EcJY_mRBoD2F6FI_WCxm6FSsrAo0a5c7hTY2eLbqdVbWL2SJglw2Th07JsqeWs1nwApD4aTWmJOtGKv5Qhlo6dzeBQHjB0_eUjQOWpBrUTB0MesGX2NUN63Zs05PlrnMYnMmBsXTjFa2VWtc11RhVUH5hRW1FL8BPzWlI4GWcisCMgHMUApXwsHvRZExeQMFJ7IjZo1VA6blXAAaqybwa80qq-iWtK8UEXec2HTdxgoNH02I-vHdP999__M71LZzbOM3lEg0UrilrhMNTdTJqInay8CvWuuhRTGh2U0be4ztmVrCZrrWFMkEpuitWtSZyd8txM-KGoOzOjs5wXLaJHHGZwUQjeWYthXulH2EnCj4tUafvHDFx3qOpUorm92xeDOxFC0yK0Sde03icHl85WwCEXI13LtBLnOckW-EkXYu8hmcmnpM1BpN0lqdqHMibKBsaER5YTGC9aTLP5JlIptjfhPTKdEgJXXCr2rMyoxzmmFKNZUA0cJ45Z0NIBglbwXLXdqQwGkTc40al6daC7QB5TIdcHrW9kibssHUubpxAcYzCejZuEYmUIYFmwLJYQb8KWFTV95zlICqlcY9CqY9Imv8F12oe3zeeMUZ-QHwEI-p_LE0kgjWjLPRjvVOYI6uRBXJQWWSTSAnts5Y2ikWwiYJYQRUqsawY9iw9m2mYBgNVC1vWcO5y1cV1dn8jFwb7KEuyFzrSl2cn5e2qj6bzc4rAeG5sZhTkxXV-cyW2qfFEmedaqvD085A8sRV6Z4lxbN18LII_tpbrtfW4W7JU7emOl-p4Nt1ljTQWQ2nxpRAkicro71uYX5_eaPQhoJuud_h-fzVf_5YjWACP_12RZ60-GArS2cnJ9dYl5ta4uSU7HEMZtNtYwFtxMbrTXFWilvGZ0_bh53Nok9gJNemKtGsaOtA-MgUetk_EcqtU6GxlG4raCXQXrGuRgwItOogAlXR8swytMexmU0j0It0w9YqxDVW33BkYDnjtlr3WsZtrnXFO1I9QxkxrkV3XUwsRhbWeR3F-xyZWRlhFnNB7t7Ii26VDGUl7lwRyDGFUHc21OYGPHni4ki3ONe15Jgfly0CwwglKpMA_PQO_efWnFB3WLjJ4K42-kqRCZuZMGXXVxW7adg95DDMppE51lM2DDbET-rpdFmul1TeIFS1GWiKTzfQbLUasXy6EgB7I5jakIA50055WLU12tqgFUSLiqi6qooFPr2xE2KEjRmHEgWZwDhtui1KuJLAQeWlHaHol9nhzkC1pqRypQvjmzEMBuYKYbSYorssQF9sxTAreGdZipaQo4W3NoP0Od3tPBtjbttPxgME77amlhxqBvLU1gHKnhi1hfS9mW9goTTKo6A8V0uH67KdUY6dHdNMmoDlYAfXK10fK2imXKhRDCPSz58FeBrB4YFMYgHs3gjI6tOZSAfcUNsK2A5e6H3o4i1RRZOS76AoLkzaN02FOSvRGcgVb3L3j4VmOG_ZxLehCVimSbH6CiYHOsW9V0VZblZrisDZzp6nauyhCiqLhf1qmnwr_Qw1B-xq3psIiSow5S0aFOzaTvh0l6ClNm02MSr2sBlCawUbdWMNxQC0m_vNSpf6OjK4h1Dbqgnblxhv9dL5L7aiSwM972HZLbbgWGXyk2i240Id0PppmHpGXtaLDnBc9WWDMF2P1VShtHLzo3svYWMXgzhEgQWmi5mmonMp_KCTNWbsPjDThnuL5IjFuS6v2flbWGdFZIrjYkHuhLwxUYK3gXWBEzcF-BKWNkFlCxK1eYKB6uJWF8StKtZ83jaXaTbHE9C2tWycuTHUFhdjmFppKzyh5JtfGOcY9xYUjc0kMhvfRv5_WLexCpoWQkjlEdOv0riBIUS5KSx8fUE6rY0m9PwAeY2W-EJrySa1BvIDwlpptK6s0Z2Rb2AKXLFbcJjbgrwCqCk0GuDqapocpgVYxGGYNrCn3V9GqXkrwAIBz97g3gRoVNoubI-3gMoC4Xcu6dQUT5ZF0ylmB-H-GfY4Hxz8O4fZdZpm5e4ajlQWr6_BSY9UlOUm_htTWWJKWw63PzZx2dth3KYCVhlUWgIxABH7L-IWgfjKjy7cnkYXyJtY31ShEiqgWJM1ZfLOkwbm9ofGWE6NsbRtCAPv0UNM-nAF8HofwyOUVCBNU8e2pZHIZvPKGKrtuBdwS7mp9DsYwLXj1r3Ybjo1oL5zVxNgs7l2sf5iS7PvID_70LTDGDbxyqoAbXLNePTUaV25PqHNLbOGx1_gDgpSVzNJc8B-znvxksyphQEz8xMOs8dGM6zlzAyu9s9EDqavYTx5_0R_Rq7vmM5s9qxwL-EWnHO7xAuamPoDSvNZCwtoKW4jIajQUD1ttpuckvFcii243U5pDnjB0Wt-a2L4FiXTpq_pQqle7ugZkXR3rpwN4a9VPOO5tN29csRxWqm50FZqIcYQ7J5w3Dg-OTif2SiL2LMi__5rLfTT5YP2xzDSXjbqsT1vUdyaHGE31Tv7whgKLatnJ3v5kF3dLrDxv2i6Wl2ctVjBNW2MBLSlZpWAZ-d2K_3k2fl7quffT19iEmB8Fj7_f6DnITI=",
+    "codeHash": "2369e8b401a22fdc675dbdea0e350a187902ff29aded4965b6f07258abda099c",
     "steps": [
       "campaign-twister",
       "campaign-banner",
@@ -1377,31 +1346,31 @@
   },
   "guide": {
     "summary": {
-      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's 0.5.5 Twister hub on Mobalytics and a SnooBAE85 poebuilds.cc entry; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's Twister hub on Mobalytics and SnooBAE85's poebuilds.cc entry; the reference set spans 0.5.2-0.5.5 and all three were read on 2026-12-07. The repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.2-0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references span 0.5.2-0.5.5 and were all read on 2026-12-07; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
         "Two weapon sets are mandatory: speed on set 1, damage on set 2.",
         "No required campaign unique."
       ]
     },
     "leveling": {
-      "text": "Start as a Huntress only long enough to buy Whirling Slash, Twister and a spear, stash them, then level the Mercenary you intend to keep. Whirling Slash clears and moves, Twister handles bosses, and gems stay at level 1 where mana is the limit. Take the Act 1 Spirit reward, the Crowbell skill points and every resistance reward; the campaign is where a resistance hole becomes a death. At 14, add Barrage and Ice-Tipped Arrows and assign the weapon sets exactly: Whirling Slash and Barrage on the fast spear with an empty off-hand, Twister and the arrows on the damage spear. At 22, add Freezing Mark and tame a trail beast in the Infested Barrens. Follow campaign-* checkpoints in order; the guide's tree is an authored allocation under the pinned geometry.",
+      "text": "Start as a Huntress only long enough to buy Whirling Slash, Twister and a spear, stash them, then level the Mercenary you intend to keep. Whirling Slash clears and moves, Twister handles bosses, and gems stay at level 1 where mana is the limit. Take the Act 1 Spirit reward, the Crowbell skill points and every resistance reward; the campaign is where a resistance hole becomes a death. At 14, add Barrage and Ice-Tipped Arrows and assign the weapon sets exactly: Whirling Slash and Barrage on the fast spear with an empty off-hand, Twister and the arrows on the damage spear. At 22, add Freezing Mark and Herald of Ice. The trail beast is Act 3 content: once the Infested Barrens is open at 31, refresh the waypoint for a beast with a trail modifier and tame it. Follow campaign-* checkpoints in order; the guide's tree is an authored allocation under the pinned geometry.",
       "facts": [
         "Keep Whirling Slash at gem level 1.",
         "Barrage before Ice-Tipped Arrows at 14.",
-        "Tame a trail beast rather than killing it."
+        "Tame the trail beast in the Act 3 Infested Barrens at 31, not at 22, and do not kill it."
       ]
     },
     "maps": {
-      "text": "Mapping is where Dance with Death pays out: with an empty off-hand and a one-handed martial weapon, Whirling Slash gains 25% more skill speed, so movement speed on boots stops mattering. Respec the temporary Motoric Implants ascendancy node into Advanced Thaumaturgy once Twister and Whirling Slash carry quality. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Loreweave with the Polcirkeln modifier plus Herald of Ice and Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Follow maps-entry and maps-atlas before touching critical clusters. The ascendancy order shown is the final four nodes; Motoric Implants is the campaign pickup you refund into Advanced Thaumaturgy at maps-entry.",
+      "text": "Mapping is where Dance with Death pays out: with an empty off-hand and a one-handed martial weapon, Whirling Slash gains 25% more skill speed, so movement speed on boots stops mattering. The ascendancy needs no respec: Essence of Virtue and Advanced Thaumaturgy plus two Skill Gem Quality smalls are the four campaign points, the third award (Gem Studded) needs an area-60 endgame trial and is taken at maps-atlas, and Integrated Efficiency is the fourth award at level 100. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Herald of Ice plus Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Loreweave is only the resist-cap chest for that plan: the frozen-enemy explosion effect belongs to the Polcirkeln ring, which this set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin, so a rare evasion chest with capped resistances is the fallback. Follow maps-entry and maps-atlas before touching critical clusters.",
       "facts": [
         "Empty off-hand on Weapon Set 1 is a requirement, not a preference.",
-        "Loreweave pins all elemental resistances at 75%.",
+        "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; treat it as a resist-cap chest with a rare evasion chest as the fallback.",
         "Test the Armour Explosion chain in game before relying on it."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence: three Whirling Slash casts to build the wind cloud, Barrage, then Sniper's Mark or Freezing Mark, then Twister. Do not dodge-roll out of the cloud or the sequence restarts. Twister ricochets off terrain, so pull pinnacle bosses toward walls and avoid open arenas where the projectile leaves the arena. Berserk is the largest damage increase and costs life degen; if you cannot sustain it, run it on Weapon Set 2 only. Report any interaction that does not behave as described here as UNKNOWN rather than assuming the 0.5.5 behaviour survives the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide , https://mobalytics.gg/poe-2/builds/animeprincess-twister-gemling-league-starter , https://poebuilds.cc/poe2/build/CJUp6ebeVzI .",
+      "text": "Single target is a fixed sequence: three Whirling Slash casts to build the wind cloud, Barrage, then Sniper's Mark or Freezing Mark, then Twister. Do not dodge-roll out of the cloud or the sequence restarts. Twister ricochets off terrain, so pull pinnacle bosses toward walls and avoid open arenas where the projectile leaves the arena. Berserk is the largest damage increase and costs life degen; if you cannot sustain it, run it on Weapon Set 2 only. Report any interaction that does not behave as described here as UNKNOWN rather than assuming the 0.5.5 behaviour survives the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide (Goratha, 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/animeprincess-twister-gemling-league-starter (animeprincess, 0.5.2-0.5.5, read 2026-12-07) and https://poebuilds.cc/poe2/build/CJUp6ebeVzI (SnooBAE85, 0.5.5, read 2026-12-07).",
       "facts": [
         "Boss order: Whirling Slash x3, Barrage, Mark, Twister.",
         "Walls are damage.",
@@ -1418,9 +1387,21 @@
         "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Re-authored the ascendancy to the real award timing: two points at 22, four at 31, six at maps-atlas once an area-60 trial is available, and eight at level 100. The old Motoric Implants refund is gone because Advanced Thaumaturgy is now the second award.",
+        "Fixed all eight trigger.from values to the previous step's level.",
+        "Allocated the goal nodes that exist: Hail and Essence of the Mountain at 22, Material Solidification, Ricochet and Swift Flight at maps-atlas. Pressure Points, Enhanced Reflexes and The Wild Cat were never allocated and are no longer promised.",
+        "Trimmed the Lv62, Lv85 and Lv100 trees to 85, 104 and 119 points.",
+        "Replaced the invented Loreweave modifiers with an UNKNOWN note and the rare evasion chest fallback, and separated the Polcirkeln ring effect from the chest.",
+        "Moved the Infested Barrens taming instruction from 22 to 31, split the Frenzy and Recovery link groups, aligned the patch labels and added the read date."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-twister": [
       {
@@ -1982,9 +1963,10 @@
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",
@@ -2099,9 +2081,10 @@
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",
@@ -2218,9 +2201,10 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",

@@ -996,12 +996,12 @@
               ]
             }
           ],
-          "watch": "Two weapon sets are now doing different jobs. Put every damage skill on the bow set and Freezing Mark on the second set, or the mark overwrites itself and Called Shots has nothing to cast.",
+          "watch": "Two weapon sets are now doing different jobs. Put every damage skill on the bow set and Freezing Mark on the second set, or the mark overwrites itself and Called Shots has nothing to cast. Weapon 2 in the gear row is the quiver, not the mark set.",
           "reason": "Authored from the cited references; the weapon-set split for marks is stated by two of them.",
           "goals": [
             "Cap all three elemental resistances at 75% before buying damage.",
             "Take Called Shots at the second trial.",
-            "Add Snowpiercer and Locked On: cold penetration and critical chance against marked targets."
+            "Add Snowpiercer and Locked On: 15% cold penetration and a generic 15% attack critical chance plus 15% accuracy, not a mark-only bonus."
           ],
           "lookFor": [
             {
@@ -1460,10 +1460,11 @@
         "Editorial references are 0.5.5 and 1.0; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
         "Ice Shot is a mid-campaign unlock (Maxroll adds it at 31), not a level 1 skill.",
         "Glacial Lance is a spear skill, so it cannot run from the bow weapon set.",
-        "Ascendancy choices differ between sources; this guide keeps Gathering Winds, Called Shots, Bullseye and Mirage Deadeye. Point Blank is a tree keystone, not a Deadeye award, and is not taken.",
+        "Ascendancy choices differ between sources; this guide keeps Gathering Winds, Called Shots, Bullseye and Mirage Deadeye. Point Blank is a Deadeye ascendancy minor (node 41875) in the pinned tree, not a tree keystone, and is not allocated here.",
         "UNKNOWN at the pinned patch: Mirage Archer's Spirit cost and repeat rate. Fallback is Wind Dancer in the same Spirit slot.",
-        "No unique is required to finish the campaign; Hyrri's Ire is the upgrade chest.",
-        "UNKNOWN at the pinned patch: Snipe's burst size and Mirage Archer's repeat rate. Neither is measured here."
+        "No unique is required to finish the campaign; Hyrri's Ire is the upgrade chest, but its acquisition is UNKNOWN at the pinned patch. Fallback: the rare Slipstrike Vest from maps-crit with life, resistance and evasion.",
+        "UNKNOWN at the pinned patch: Snipe's burst size and Mirage Archer's repeat rate. Neither is measured here.",
+        "Dated archive checked 2026-12-08: DeathKing's 0.5 Ice Shot Deadeye on poebuilds.cc (https://www.poebuilds.cc/poe2/build/mGth8YbKK4o, posted 2026-08-07) confirms the Hyrri's Ire chest, a Visceral Quiver off-hand and the Ice Shot shell. It is a 0.5 archive, not a 0.5.5 measurement."
       ]
     },
     "leveling": {
@@ -1478,6 +1479,7 @@
       "text": "Mapping adds three things in order: Tornado Shot as the damage multiplier, Freezing Mark on the second weapon set so Called Shots casts it for you, and Mirage Archer once a Tier 7 Spirit gem drops. Beastial Skin doubles the evasion on your chest, which is also what makes the Deflect layer worth having, so buy the chest before the bow. The crit swap waits until the bow carries critical chance; a critical tree on a plain bow is a damage loss, and the freeze is what keeps you alive anyway. Bullseye at the third trial feeds Critical Weakness off the marks, and Herald of Ice plus the increased freeze duration do the clearing.",
       "facts": [
         "Damage skills live on the bow set; Freezing Mark lives on the second set.",
+        "The gear panel has one off-hand cell: the quiver is modelled as Weapon 2. The Freezing Mark and Glacial Lance weapon sets are described in prose and are not separate gear rows.",
         "Beastial Skin doubles body armour evasion, so upgrade the chest first.",
         "Critical strike is not worth it before the bow has critical chance."
       ]
@@ -1514,6 +1516,17 @@
         "budget": "authored",
         "mods": [
           "10% increased Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Broadhead Quiver",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage to Attacks",
+          "+20 to Accuracy Rating"
         ]
       },
       {
@@ -1561,12 +1574,13 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Shortbow",
+        "base": "Broadhead Quiver",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "12% increased Physical Damage"
+          "Adds 2 to 5 Cold Damage to Attacks",
+          "8% increased Attack Speed"
         ]
       },
       {
@@ -1668,13 +1682,14 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Composite Bow",
+        "base": "Sacral Quiver",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 14 Physical Damage to Attacks",
-          "8% increased Attack Speed"
+          "Adds 6 to 12 Cold Damage to Attacks",
+          "+12% to Critical Hit Chance",
+          "10% increased Attack Speed"
         ]
       },
       {
@@ -1782,13 +1797,14 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Dualstring Bow",
+        "base": "Blunt Quiver",
         "rarity": "RARE",
-        "ilvl": 34,
+        "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Adds 9 to 17 Physical Damage to Attacks",
-          "10% increased Attack Speed"
+          "Adds 10 to 20 Cold Damage to Attacks",
+          "+1 to Level of all Projectile Skills",
+          "12% increased Attack Speed"
         ]
       },
       {
@@ -1897,13 +1913,14 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rider Bow",
+        "base": "Serrated Quiver",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 22 Physical Damage to Attacks",
-          "+15 to Dexterity"
+          "Adds 14 to 26 Cold Damage to Attacks",
+          "+2 to Level of all Projectile Skills",
+          "15% increased Attack Speed"
         ]
       },
       {
@@ -2014,13 +2031,14 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Heavy Bow",
+        "base": "Volant Quiver",
         "rarity": "RARE",
         "ilvl": 66,
         "budget": "authored",
         "mods": [
-          "Adds 18 to 32 Physical Damage to Attacks",
-          "+15% to Critical Hit Chance"
+          "Adds 20 to 38 Cold Damage to Attacks",
+          "+2 to Level of all Projectile Skills",
+          "18% increased Attack Speed"
         ]
       },
       {
@@ -2132,13 +2150,15 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Warmonger Bow",
+        "base": "Visceral Quiver",
         "rarity": "RARE",
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "Adds 24 to 44 Physical Damage to Attacks",
-          "+30% to Critical Damage Bonus"
+          "Adds 28 to 52 Cold Damage to Attacks",
+          "+2 to Level of all Projectile Skills",
+          "+8% to Critical Hit Chance",
+          "18% increased Attack Speed"
         ]
       },
       {
@@ -2253,14 +2273,15 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Akoyan Spear",
+        "base": "Visceral Quiver",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 30 to 55 Cold Damage",
-          "15% increased Attack Speed",
-          "+25% to Critical Damage Bonus"
+          "Adds 34 to 62 Cold Damage to Attacks",
+          "+3 to Level of all Projectile Skills",
+          "+9% to Critical Hit Chance",
+          "20% increased Attack Speed"
         ]
       },
       {
@@ -2282,6 +2303,7 @@
         "rarity": "UNIQUE",
         "ilvl": 86,
         "budget": "authored",
+        "note": "Acquisition is UNKNOWN at the pinned patch; fallback is the rare Slipstrike Vest from maps-crit.",
         "mods": [
           "100 to 150% increased Evasion Rating",
           "Gain 10 to 20% of Damage as Extra Cold Damage",
@@ -2377,14 +2399,15 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Flying Spear",
+        "base": "Visceral Quiver",
         "rarity": "RARE",
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "Adds 40 to 72 Cold Damage",
-          "18% increased Attack Speed",
-          "+35% to Critical Damage Bonus",
+          "Adds 42 to 78 Cold Damage to Attacks",
+          "+3 to Level of all Projectile Skills",
+          "+10% to Critical Hit Chance",
+          "22% increased Attack Speed",
           "Quality 20%"
         ]
       },
@@ -2407,6 +2430,7 @@
         "rarity": "UNIQUE",
         "ilvl": 88,
         "budget": "authored",
+        "note": "Acquisition is UNKNOWN at the pinned patch; fallback is the rare Slipstrike Vest from maps-crit.",
         "mods": [
           "100 to 150% increased Evasion Rating",
           "Gain 10 to 20% of Damage as Extra Cold Damage",

@@ -52,6 +52,10 @@
     {
       "text": "Single target leans on a weapon swap most players skip",
       "weight": 2
+    },
+    {
+      "text": "The final Titan path spends an award on Colossal Capacity's inventory slots, not combat defence",
+      "weight": 2
     }
   ],
   "ratings": {
@@ -420,7 +424,6 @@
         7204,
         4985,
         25934,
-        52392,
         64312,
         23861,
         56997,
@@ -531,7 +534,6 @@
         7204,
         4985,
         25934,
-        52392,
         64312,
         23861,
         56997,
@@ -560,6 +562,7 @@
         51735,
         6689,
         45599,
+        52392,
         21684,
         10508,
         53823,
@@ -918,7 +921,7 @@
           "id": "maps-entry",
           "level": 31,
           "label": "Shockwaves, Sturdy Metal and capped resistances",
-          "summary": "Mapping starts by fixing the two things the campaign hides: resistances and area. Shockwaves gives 25% area after a two-hand stun, Sturdy Metal doubles the value of a body armour, and every rare you keep should trade damage for a capped resistance.",
+          "summary": "Mapping starts by fixing the two things the campaign hides: resistances and area. Shockwaves gives 25% area after a two-hand stun, Sturdy Metal adds 80% increased Armour from Equipped Body Armour, and every rare you keep should trade damage for a capped resistance.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1016,7 +1019,7 @@
           "id": "maps-shield",
           "level": 45,
           "label": "Giant's Blood, a shield and Hammer of the Gods",
-          "summary": "Giant's Blood lets a one-hand swing carry a two-hand mace, which frees the off-hand for a tower shield; that shield plus block nodes is the defensive layer the campaign never had. The second two-point award respecs Stone Skin into Colossal Capacity and Hulking Form, and a dual-mace weapon set adds Hammer of the Gods for rares.",
+          "summary": "Giant's Blood lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the defensive layer the campaign never had. The second two-point award adds Hulking Form behind Colossal Capacity, and a separate Hammer of the Gods weapon set adds the rare-only swap. Colossal Capacity itself only adds 20 inventory slots, so the respec trades Stone Skin's body-armour armour for small-passive scaling plus convenience.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1068,11 +1071,11 @@
               ]
             }
           ],
-          "watch": "Giant's Blood triples the attribute requirements of the mace and halves the life Strength gives you. Do not allocate it until the strength is already on gear and the tree, and prefer a mace with reduced attribute requirements over a higher damage one you cannot equip. The Weapon 2 entry is only the main hand of that pair: you need two one-hand maces of similar quality, which is exactly why Maxroll says to skip the swap until you own them.",
-          "reason": "Giant's Blood plus shield, the respec into Colossal Capacity and Hulking Form, and the Hammer of the Gods weapon swap are all stated by Maxroll; the second reference independently runs a one-hand mace with a tower shield on Titan. No PoB2 checkpoint is measured.",
+          "watch": "Giant's Blood triples the attribute requirements of the mace and halves the life Strength gives you. Do not allocate it until the strength is already on gear and the tree, and prefer a mace with reduced attribute requirements over a higher damage one you cannot equip. This snapshot shows the main set: the two-hand mace plus the tower shield. Hammer of the Gods lives on a second weapon set that this single inventory does not model, and Maxroll says to skip that swap until you own two comparable one-hand maces. Defender's Resolve is taken here for its 12% block chance, but its 'Heavy Stun buildup empties 50% faster' fights Boneshatter's priming; it is the first point to refund if you can path around it.",
+          "reason": "Giant's Blood plus a shield, the Colossal Capacity path into Hulking Form, and the Hammer of the Gods weapon set are all stated by Maxroll; the second reference independently runs a one-hand mace with a tower shield on Titan. The respec away from Stone Skin is forced by the pinned Titan topology, where Hulking Form sits behind Colossal Capacity. No PoB2 checkpoint is measured.",
           "goals": [
             "Only take Giant's Blood once the mace requirement is already met.",
-            "Respec Stone Skin into Colossal Capacity and Hulking Form.",
+            "Respec Stone Skin into the Colossal Capacity path and Hulking Form.",
             "Buy a tower shield with the highest armour value available."
           ],
           "lookFor": [
@@ -1082,6 +1085,15 @@
                 "levels to melee skills",
                 "reduced attribute requirements",
                 "increased physical damage"
+              ]
+            },
+            {
+              "slot": "shield",
+              "mods": [
+                "armour",
+                "block chance",
+                "maximum life",
+                "elemental resistance"
               ]
             },
             {
@@ -1104,7 +1116,7 @@
           "id": "maps-aftershock",
           "level": 62,
           "label": "Aftershocks and endgame armour",
-          "summary": "Aftershocks, Behemoth and Split the Earth stack slam aftershock chance, so a single Leap Slam starts covering the gaps between packs. Mysterious Lineage is the third award, and the tree stops buying damage to finish the armour and life shell.",
+          "summary": "Aftershocks gives 30% increased Aftershock Area of Effect, while Behemoth and Split the Earth add a chance for an extra aftershock, so a single Leap Slam starts covering the gaps between packs. Mysterious Lineage is the third award, and the tree stops buying damage to finish the armour and life shell.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1376,6 +1388,10 @@
   },
   "ascendancyOrder": [
     {
+      "node": "stone-skin",
+      "award": 1
+    },
+    {
       "node": "colossal-capacity",
       "award": 1
     },
@@ -1395,8 +1411,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1y27a2vvdTYDTTaTtDy-KvqDTOnsRt08xpmkzsNJd7IHJJxDZJcAOgFd3thzhPeJ7kzAJAiZSlSLbi1O7mTSKLILB-vrWw1gdKev6Pz0VObkBIxsvzgTscDQiUCU9ZOT8ffLz69TQe_OPFyfP3VGXvZq9qluMV78UJIc_1X-SGweItT-F8cPXhl18GJMmplH_QAs4Hn6gQjIsBSTIqaKJA_A43kL-sFTd3zGguYUAUFXNQfzZCjP7pDkhBWXnJk2tQrwWvq_OBOyBUJlCmF-sFrpii5YDkOOv5wHcHZ1qwNwoKSWii2A3g60tQ54Nw8OLkuf2LsFRPqJjK4Xzw-w1xyf_953_JW5oAuVSCXYNDPvA8Z-WcXOa0ILRMicqAzJiQirziJciMKgViQGoJl5DwMv0EtOKlXswodraxotdeMdIr_g60MitUghW4HK70Gwiap4TPyEuZ3WUFv6NToJf4VYusBKO5Qy4VL4FcXrNSL_SW1kZHVZfyLgsF7YU8Ty_0CxUqs2ZxyCUwWbCEXIilXuryus7zRNQyu5vRwvZKvvHTZcaT6wW9AYka1SJdkregaK4XSmhVQUoESCYVLRO4k2JRe7kg1Mu9ZrRU30vyKuc8dQglMmOQp8ZVtChAoKsQHq95eqfVxh1EGDO-nCkQEjWUegUo0zktgFBR8PpOpovbs8dGl9-A3izJBS8VTRRJaoNxXOcVCAni-i4LTDpwG40spG8g139Nc55c67mN7KRg5WlBP-9ZgpDnZzqE9cvLa5bnTTTrP9bh3Pz5NeP5hZmV5HSKSeVnULykCrMYpqSXazEuaJ5IvezGBf0elHSaQ3o-UKKGwYvnr6EgCa9Lpa_eUIGYepOeDzq5pKQFXFaQbLxtE5w7IP-uac7U8nwwGhCJi21M8T6nS7zDLP8651Oau1YIMocCh2OopFRRY-Sz1_iPFvw1FJ1luzqcfUkJUSst2GVdVVyojibNNfJmryb29tUtR6tzS65bOpmxG15_L1gBD-Zyi0QEYttQbYDutVRrjmON1BHnMPtcsnKeg924H8pM70HMIFEmftuGshdIc2WPqTrzHGusDaEOD5G3kAO8z5aSJTT_mRZ0DluCxaTnywUr54cGy5aJj1XyS7IeBpCfYUbrXBGqFE2uHwwhWk-7lvsbpvu2MVvpf68xtcpmiqMhsk2qnWY7azaxzf3sntXiI96_on7_-vr7106d3hQVTdSqVN6imRmxrqb3qrd9ymOV3CXoXbZqHQgFv4ECygfbkDD8NjftVUjuRXlz97HmWktxOBY-0IqlL3UulluAoC8Te_1wmLdnPboI2SbhEy5GdqGgL0a-fTFyWTHBHgwZZvt9N9NUTdt4HQ5nDyxakxxrr448dy87jqOQHnH14QZ9-dGXH0eUHztVvci5hAteTKnaoqa-Sszlw33YmvNYBbeJ90Rrq50x_FcWV2_pvGQzBulLAdRa-GrBu52oHUJwDHlzMAw6cxvl9NT33kx3yXq4ur_xfPkz4FHMNrTjVWIvH6pka8ajN78twj3hKnIn3vsy8kHLyN2pnpeILUFVJ4Q6-b41RIf7wSl_Y-6j8_4uWZ9c1bwzDL552fwNLXSZ0Bso55C-z6nSsbM20-oaWV3cZ6rN6Y61123x7t5rHHmK_IibDW_0ZJqNjVKl1W_ct-E4qkLZKl7fdvxN244v7A_0Zomcwi9lWgt8jMNO8q7sFE76MvIP1q0Ha3p7AaOwnv_-m8iXpH6iTdfOXNY3XX3TdWTTVbFrfD7rYeDdLiU6OaPz_j6Ut0cfa6nuyo_BRrbAuhDLTn25Lrv2G2g9xdE1ZUuYw4zziYoERz-Mcd6UMxAlzfMN8zTvH2afZvRXMFBXoLuc_81ZOb8Q2whmc62jyt5zPzvb8Yd-m2I9hsbrTq3pTq_3relma7o7gTzC1vRrPHbc96d9f9r3p31_2venfX_a96d9f_rk-9OdmnysMqA3NN8O9ObqHSDe3PIV0L1Ntsfg_b7z7jvvJ9d5X3EFxYNFRFNs2lVaUdFcIfbS3sjoTHV0dGwIdrj7X2IjqARFE-VbILC6TnDA4dVhZ95j1dsu5GMgGnoqpqdivsZHsncxMeQH8wFkgmu5P_bETE_M9MTM0yZmXuqvGnglgF43QMgEdDgZM4ToMeTN4WhtTW3xama-9767S9R7EzHfKJ_1vEzPyzwCXuYbob2naZ4CTfONwPDEWRtbG7dt5T2Yrcxi72ZXGZgvRmplni1fm7S3jetOd3T22ZTuv5bU-aageGrM3m4a7BsZrGfFelasZ8V6VmyDFbvHVwf2LFjPgvUs2G4WbMOVXSLs_kzYUf7cIWXPh_V8WM-H_TfyYXcqqjc8uVlXH1NYH-XJnbI-Qsanp_96-q-n_3r67-9A_-1U6YoJyEFu-3LI5tKh-jTjj1XnlkiPEOJ_CzLzo2IoU8_F7OJidqr2J9v5tX3NpcPJy-aOYxW6JdRjIOSeKGW5k327309r9ARcT8D1BFxPwPUEXE_A9QRcT8D1BFxPwPUEXE_A9QRcT8D1BNx_LQH3gc7hwXr-5lc9Wx1y89beXt8MPLrPb9Y70BqQ8Bt4uI-W93zkY-MjD9Vno15aq3RPnY6ql7bJdnce8b6_oNsziT2T2DOJPZPYM4k9k9gziT2T2DOJPZPYM4k9k9gziT2T2DOJPZPYM4k9k_gVmcS_BfNGiP1L6tdXAoBQ43utVThAdq6CpE3JaULuLU3A_jSnQz5w82Aftme6Q8V9b6Z_IbvDQykB8CcIyXh5Phj9MxyQJKdSvjHfaGdel0qHuH2PYr-QXjSjNDylArH8ZYa_zynPBwNS8hTk-cCf-JHjT8LYdYLI98LB2W3ZI0sm2uaVVIIVzROJGw9ePqisrjcaO1rgcOyOnCj2J47r-5Ox48e-5zdqhH7kG2WcMA69eJtKd_498gfWzB2PnE31Rm5odXTjOLKaukEUBo43CoOx43lhGDueF7mR4wXxaOx4E20H3w9Gjh8GXtS1jOt6Ucc-QRz5rhO6o9BzQteLxk4YexNrNycKgsDfZr27_8Liw5ov9CKnMaG1oxcF4X5j-hNf_xuPrGHdIJr4jhuNvdBxx-OJ67hxEMSNwV0_3jC7N_Hixvj6Lm_sTSLHG_tjv3HHyA3cuzhl7OHr267xx-7ECYPYdZ0wdCcjJxyPR37HZeFkPB7jv3HoRL7rBrudeM_fIvkGnhzF44PcGXoT49No4vl_jWPX7vUCN2qcHHjuX-ZqJwom_mSbw-_3jad_jb_dietbpwdBZDwfuF7sBFEU7sbAeOy59wSCG0fexHEngRfsA4UfjkeOF_k4Mgp9bwWQUex1YTIO3NjxxpNwhDBxww3I-MFkN3AilMfCJ460EUJ3vILSyF8BKojCyQpWI28_uFC2BmKe7-G_sX8XuI0iP3AiN8R_LfR8b7wPgId9uchjA1zojQ3qgkkcOmEUeF_AnzcKDAjjCGceeeEKj94I39mCytANN7DpRvEehLqTaLwXp95kHDqe72MKM5gNfbzrDsgN_Mlu_LqTkf8FFHtRuBvLcTz-AqLdYOI7gT8ex04QBKMWxtEZX0R6EEfjkROOvNDvot71JhMndCNEt-dN4lUchPGkiQYf0b07JoJR2ETGOA6infERTibBRpS4Ez9uYsUPQncjYnCb2Rk3B38s6LGFjo_-OCB-ovh2EEVe3I2kYLwtnrzYHe-IKndvbLmud2yEReNtcebHkbuKttHEu2fMebGPs8Whe2T8hUHo3zcKXRwZeN443BaRwXg07sZlGE4wUifRZE-MBhO8uidS3bEfNvHq-RNvHbXe-LDYDSY4m4ngaOLqfyfjrx_Nrrc9pkej3ZF9hwd1_qLY9tzg2wf4KBzF3zjMMbg6we5GcfD4Qn7kT0ZN4LuTMNwW_v5kHH8hCbjR9lSAgbwvIfhx8I3SQjAZ-8GXksPY66YIN_bcuyQKP8bk83jThROF4UgnDaQbkWPUry54OWNzSzeaPy5Bs654eTWgeSyweZuQ52_KqlakrIspiPOB7xoe9nwAJRRLnYDMYq3BUuEvDp4P_uDNbxHa4W_kKy5lM_752WpRI635U7_-gyuQL1p8JrliipY66824mLI0hfJUMAWS3IyGnj90T05uD2eSUFIge_qJCsG4ICqjSjORgJcqmlyTBVMZoR0-tSSpeaIRJGFq2CIxf-jQr1OYcQHkZYInQ4RWVc5A6iZYP0GUoqyaCSRSUQVOm6H9XhK5-gLVlNv7UlrQOThakDZRZqRsk2UZLdMctSiXKkOJtGqyFjfsBuTQWkDWLaEULa9ZCVISmhdcKi3eTAA8a7OY-KbZRRzyW51f49y_clHoC4AHGkQW-NBHRaVkN-CQt0vcHxivJfmdlUDnoMe64XekQPsU9DMr6oLkbAZDcpUBEfDvGqSClCSCSznlC3JjNinDIjBJpjXLU2OYkisCn5lURJOsSyJ5LRIgb_DwIEeiiSaZsRlTJKEl3rDg4ppQSRaCKQXlsw3b80WJZL-WhAnziJeGCy_hFG1LEC0Lbl4jhhwiORLtaA-myEzwgtC1_MzISckcqCBJxhnewvSsvFaSpaCdoE8mvpfthdFbqPK8toOEwRWtVcaFBQZPahwLRhjj3iG5aJZvg5_h7AkXKaRogY9__M8f7z794axPC2ieTxH6TBL4XOUsYeoZqXK61Jdx_iF5M7ulXXlawpwrhmcdDlYWVKGCFM0mIeFlShbmrFQC-kGIpek1CC0KbjQni4zl0BFXKrqUhJerxfF2h0wx73CSMNTZeryxgjRoz5ZTwVJCFRkNw-HIKriy5Ao8xpDob0n0_1RohDI1PDnRSYyVc_PCaFNyUdC8mzr05FrntvDU5JEln80cCwCpqFAghuRjqVjeSh4aw7J7hPO9tIc3mYEK2qBaP37YOvoh-jTRjJjTikxBLQBKncQQQfTaAAyzkUvM92kQAQsqTB7qnLk4ROH49mNq6IG1rJKbhQSvy5RkQHNJlrwmFGkYmwb-VReVRVWzuNHlCo9GCNVLs1LxdnqZQkJr2fA2jcpJBrQCqUgKMygTMHBgkui4scwi1rJD8mFNK5OEF9BkYZM68UbtX6qslEkGyXXFWal-MgGooSSJtHCXyCKZFMpKkrLZDASaY8FFKofk1dLkd639gpbo4U5eMKm5ypaSJTRfZ_AUw2_jbfNIKeRg84A5vZTGiFMjjy7H8zqFVliZqDAuuc22Ermglc5euQCaLgmVEgo8kByenLylldT_kCnMWWmkVQuOKUqAfIZsPboNHJJwS-jmbJ6pUseuIuPwOytfbQTM2DxDV1kPTjmuaF6jjRKM99mMi9RZObs9hkmywBRH9Ba0MpCAtE4U7gDoVKnzq0X1-rDBHBG1zhscs11r_HUoasLLfIkLtdLKZq631iow2ywylmQkB9XZA-QCjaAzmUFgx_F6l6igNBDms5m5pjdQovgCc5tmyYfkFVcZEaChheATdbnm0BusU5FkoJYV2ND_LHie6wJKNh2etNpUFQqmgwX3YKKPtc3eaiFj2jhaJksbiAJkBYlsx6KOzQuecyn1k5wVTfBYXXP6rZ3fwXUbcSoBMhFsCtKEk8oYRrncUgUMyc_c5MQ85wlVQC7wYG_9c9QS8YUbug7PZ6s1dLUkcUdi6EWd63Uyw6exdR4ShE7110YRxU2-JFhiMjyPMq60iWWR8RxMMTHEElFKTPWXrJznWBCJOdh9f8Y-A276KYhnqOSpVLhFdoowaR4QtFvVlEvZJB_cBrG4RrmdVfWIw4rbpZviiJGknTEzzdJJVZcW0c1GipGN_kgFxxek_TzQKRQVogy2HcEMV9Zs7fLGlDrr2ZRhwoQLlZGUo2dW-UFWVJjAkTivZAXLqWieskAlDBRZI6wukNhMJ4EMq1rE2Rxj0ZZP16xar41KXQNUXQsnywS3xiH5pMuEJAeKBZc2Csk51zKvdykNYL1l0uTaISlP50C00rxWjTVyWqZ6jva-vdpnU4uCzt10TllpwuljiQGYkoqK1YxTwWDmtOujqaiZxPPsjGLJobGB1pRY6OJ-pjhJbeA8a99oq1VMki3xHJvsEVm6hDEVvqmGtOlKTgRXVCdMxW2FMyRXukDBkEpyyopV6GA1LFvFoJ4D60CiC8GVM7HyuzQb5DOSKVXJZ2dnhQHScD4_qzh4ZzqaTnWNJc-ma6lPFRalp7ktqMwI8sNFpUrymoqp3hexUgsxrZgmjnxgOmTqKqVY6HkjLzodTU5HwY_OWgB8RmepWCKtDKfeWSX4jOVwllBRUsFqacSSZ6PT8NQk1tMFzfNT3HaEiWYjIPnhorlnJc6H2xJ44Y_aSo0QFQezwjBJWnY4u-KR4NPPs_jzgvzwiv4rAxDUTtzFnN68TMr_hKbXNfyPQ_Iyx-2P2qVd73Q0Hp6cXCqoTD46OSXHPAuk72v_3dTFGlS8JEzpfugZAkXnA0wX3BQgNkUaHK33zI3-dri7pjXN9q3gwxY7B2U7UxO-mwXvjJVMZoD1AlVYzOmxWjjdKuYwQ7bBhPfQWOngp442xgmocp3qujbtFORNNYPJPpecrHajpveUOoOb3aauTKVDFSnotdWzhM9d1-Qwp_lwQzJVi6amuAGh60S95eCHyFbaS5P8prXQhZot1LWfVnbDD0bM5zkIaa1z1weY9Oirbl0vjZgb1cUcMbVR629sxdJsujkial0-YhNB6A1lObaVphACKvLlkLwrV2W_syEXSmo_P_ir3kqrWmZd62OZSqDk9TwzZqEr3iK5bjggpiTkM2udOz-gdGs4lizYndpCQS_bnmBFK7VMk_GF2VQ04bGidYjA7VfPsEAE4C6BTq5IXQ27UmixqpyZnV3LY0Is4eUNiKYRWtcYxlFFq2syH3VDzmF9zG6tcr8nfmyyMnWq7oglNjgz9tlwVbqWNm2X7QBpUVE2L0mG28qzzlzmYAPosN0KzJHnIl74nb5kG9NWb2aKqY6oKa-nuQ3FG5rXurOk7e7ERLKxl3YAFjO6TJGZ5pqUoOnKaqbSv6W8Ndy9npy5fcsXmxK6yVEZWCGpt7cr-clShkacKq-bLkOf7jRRu9FjdH1V6qyc0bTTeqBIuqL_Gp0Hup6kNc1PTbO9JphomsptFkRN0XcNgA96gGRziENeQQYFtm3bwss0B1LvEaubSJKh-3XxRpt016JUTBRoGqcJgrlpzDtMzhY61frC9FraqGs2D9MjkYrjRLUm3Cw6sc3QO4EeZtU07f0MiMwgz62FDn1UYMsoE4XNWGk2bixIy6Xe_g1Pt8o8q8S33uM6VOCKEdcAoSWBz5DUCobkTzZnOZpXC_Q7XZJLBnNM_MYvbWSjAFjxahYG5TK4btzT8NHtd02TZQxXYSLX-OUzM2ho3D7FDxTDirSa8Rqx0PJHYyebeM0woZ3RkBBzKEGYkwWtYrPotJ7NrLWw6uBkimURM4GrmzLtNgF2AsbLZlM_-Dh4tZ3rEv0Uh65b4BUXZsgmhIdtBnUPJVVrWsg1i4JByRSbmzYkyWsErk3XZhqtEKYqPIMwxJehvPSgTXZM8Tlg1zMkV-hNvd1rhzrkY4kQr3SN8ErPZ7D8J9ds-nvBFRj6qIX5JrXR5Hp1qtLqqkgJC8vDcUEKQCSwhOAAxxTChklcFdbYd-tw0-iQw5OT9_yV9pdudfVHCRBPgiamuLuB3HL7CUceU5NFyLPed1sdkssFU0lmq2Z9AGMLJKMIJkbNbEOhXytuWguK9b4m26H6qTnGsY7HBwtS42usYQuOpXnaiK8_AoF7LOEFHqWkqzq4RbVrQ2F_oPvQVVNN8EMUDS9eAJU1XjPClbSSGVfD52fmtO_k-dl7qrJ3s1dYCLFy7r34f3YD2y8=",
-    "codeHash": "0cb742d6ae2eacde0729b97c929fbd9ce2ac7640873ffc731d0d74589bbd8ba7",
+    "code": "eJztXdty27a6vvdTYDSzJu0MLYtHSWmcNbGbppndNJnYaWZfrYFISMIyCXABoBXd7YfYT7ifZM__A5RIWbJlK06dljeJLIDAfz58gKQX__xS5OSaKc2lOO35_UGPMJHKjIvZae_T5S_Ho94_Xx69-EDN_P30rOI5jAQvjwh5gX-Ra84W72TGTnuXH1-_7pE0p1r_Tgt22vtMleJS9Ug6p4qmhqnf2DXLX1VG2iemNNesRwxVM2b-qIkY_MvvkYJycSHTK2beKFmVpz2_R6hOmcjO1xtcckNFj-Sw6mkv9HsnSNhbwwpNaGr4NYPXF8yc9uLey6MX7i_CM1zQcJOz095v18Qn__c__0ve0ZSRC6P4FfPIR5nnXMzIRU4LQkVGzJyRKVfakDMpmJ5TY5jqkUqzC5ZKkX1mtJQCN7OMnWzsGDR3THDH3xgt7Q6l4gVsBzv9yhTNMyKn5JWe32eHsMVThFv8giQbxWnukQsjBSMXV1zgRu9oZXk0ldD32ShqbhQEuNFrqszcicUjF4zrgqfkXC1xq4urKs9TVen5_YQWN3cKrZ4u5jK9WtBrpoGjSmVL8o4ZmuNGKS1LlhHFNNeGipTdi7GkuV0U43ZvOBXmmSZnuZSZRyjRc87yzKqKFgVToCowjzcyu9duw5ZFWDG-mhqmNHCocQcmshktGKGqkNW9RDdqrj6yvPzK6PWSnEthaGpIWlkbh33OmNJMXd1ng3HL3AYDZ9LXLMe_JrlMr3BtSzspuDgu6Jc7tiDkxQm6ML68uOJ5Xnsz_rF25_rPr-nPL-2qJKcTCCo_MyMFNRDFICS9WpNxTvNU47YbA_geE3SSs-y0Z1TFei9fvGEFSWUlDI5eUwU29TY77bViiaAFuyhZuvG2C3B-j_ynojk3y9PeoEc0bLaxxIecLuEJu_2bXE5o7jsiyIwVMB1cJaOGWiGfvIF_kPA3rGht2-bh5DYmVGWQsIuqLKUyLU7qMfL2Tk7c46tHDmbnBl03eLJzN7T-QfGCPZrKnSWCITYF1TTQOyXVWONQIbXI2U8-F1zMcuYS92OJ6QNTU5Ya679NQbkBUo_cIarWOocKa4Oo_V3kHcsZ-zBfap7S_Gda0Bnb4iw2PF8suJjt6yxbFj6Uydto3c9AfmZTWuWGUGNoevVoFoJ8ur38XyHcN4XZCP93ChNZtkscbCLbqNoptpM6iW3mswdWi084fyVd_vr6-WsnT2-LkqZmVSpv4czOWFfTd7K3fclDmdxF6H1SNTpCIa9ZwcSjJSRwv82kvXLJO628fvpQca2p2N8WPtKSZ68wFusthoDDxI3vb-bNVQ8uQrZR-B0XI7usoCtGvn0xclFyxR_NMmz6fT9FqKYpvBaGc4dZNBY5VF4teu5fdhwGIT3h6sOPuvKjKz8OKD92snqeS83OZTGhZgubOErs8P46bKx5KIPbyPtOa6udPvxnFlfv6EzwKWfZK8Wok_DlQrY7UTeFwBzydm8zaK1tmcOlH5xMd9G6P7u_ynz5M4OjmG3WDqPEDe_LZGPFg5PfFuK-4ypyp713ZeSjlpG7Q70UYFuKmpYLteJ9Ywq6-94hf2Ptg-P-Llq_u6p5pxt887L5G0roIqXXTMxY9iGnBn1nLabVGFkN3iWqzeUOlddN8u7faxx4ivyEm41g8N00GxulSqPfeGjDcVCFspW8ru34i7Ydt-QHer0ETOG1yCoF1zjcIu9Fq3DCYcAfnFr35vTmBpZhXP_hSeQ2qr_TpmtnLOuarq7pOrDpKvkV3M96HPNulhKtmNF6_y4rb84-VFLtnZ-CjFyBda6WrfpyXXbdLaD1EgfXlA1i9hPOZ6pSmP04wnkrpkwJmucb4qnf308-9eyvIKA2Qfc5_5txMTtX2wBmO9Zi5c5zP7fa4Yd-m2Q9hcbrXq3pTq13relma7o7gDzB1vRrXDvu-tOuP-36064_7frTrj_t-tOuP_3u-9OdnHwq54xe03y7odej9zDx-pGvYN3baHsK2u86767z_u4670tpWPFoHlEXm26XhlfUI8QN3ekZraUO9o4NwvZX_ytoBI2iIKJ8iwmsxglM2L86bK17KHvbiXwKQEMHxXRQzNf4SPYuJIb8YD-ATGAv_8cOmOmAmQ6Y-b6BmVf4VQNnitGr2hDmirUwGTuF4Bzydn9rbSzt7NWu_OC8u4vUBwMx3yiedbhMh8s8AVzmG1l7B9N8DzDNNzKG7xy1cbVxU1bBo8nKbvZ-ejln9ouRGpFny9cm3dnGtZc7OPpsUve3BXW-qVF8b8jebhjsGwmsQ8U6VKxDxTpUbAMVe8BXB3YoWIeCdSjYbhRsQ5VtIOzhSNhB-txBZYeHdXhYh4f9HfGwexXVG5rcrKsPKawP0uROWp8g4tPBfx3818F_Hfz3V4D_drJ0yRXLmd725ZD10L781PMPZecGSU_QxP8SYOYnw4GmDovZhcXsZO0PvvNr--qh_cHL-olDGbpB1FMA5L5TyHIn-vawn9boALgOgOsAuA6A6wC4DoDrALgOgOsAuA6A6wC4DoDrALgOgOsAuL8tAPeRztij9fz1r3o2OuT6rTt7fTvx4D6_3m9PabBUXrPH-2h5h0c-NTxyX3426qU1Sw_k6aB6aRtt98cRH_oLuh2S2CGJHZLYIYkdktghiR2S2CGJHZLYIYkdktghiR2S2CGJHZLYIYkdktghiV8RSfxLIG-EuL80vr5UjBFqdY9cxT1A50qWNiE5BOTe0ZS5n-b0yEdpL_ZBe4YdKuS9Kf5CdguHMoqxP5jSXIrT3uBfcY-kOdX6rf1GO_taGHRx9x6FfiE7r2eheWrD1PL1FH6fU5_2ekTIjOnTXjgOEy8cxyPfi5IwiHsnN2lPHJjomldSKl7UNxI3Ll4-Kq1-MBh6SHA89AdeMgrHnh-G46EXjsIgrNmIwyS0zHjxKA5G21i69--RPzJn_nDgbbI38GPHoz8aJY5TP0riyAsGcTT0giCOR14QJH7iBdFoMPSCMcohDKOBF8ZRkLQl4_tB0pJPNEpC34v9QRx4sR8kQy8eBWMnNy-JoijcJr37_8Li44ovDhKvFqGTY5BE8d3CDMch_jsaOMH6UTIOPT8ZBrHnD4dj3_NHUTSqBe6How2xB-NgVAsfnwqGwTjxgmE4DGt1DPzIv49ShgG8vqmacOiPvTga-b4Xx_544MXD4SBsqSweD4dD-HcUe0no-9FuJT7wt0i-gSYHo-Fe6oyDsdVpMg7CP0exa_UGkZ_USo4C_09TtZdE43C8TeEP-8bTP0ff_tgPndKjKLGaj_xg5EVJEu-2geEw8B9oCP4oCcaeP46C6C6jCOPhwAuSEGYmcRisDGQwCtpmMoz8kRcMx_EAzMSPN0wmjMa7DScBepz5jBIUQuwPV6Y0CFcGFSXxeGVWg-Bu4wLaahMLwgD-HYX3MbdBEkZe4sfwrzO9MBjeZYD7fbnIUzO4OBhaq4vGo9iLkyi4xf6CQWSNcJTAyoMgXtljMIB3tlhl7Mcbtuknozss1B8nwzvtNBgPYy8IQwhh1mbjEJ66h-VG4Xi3_frjQXiLFQdJvNuWR6PhLRbtR-PQi8LhcORFUTRo2Dgo41ZLj0bJcODFgyAO21bvB-OxF_sJWHcQjEcrP4hH49obQrDu3T4RDeLaM4ajKNnpH_F4HG14iT8OR7WvhFHsb3gMpJmdfrP3x4KemuuEoI89_CcZ3XSiJBi1PSkabvOnYOQPd3iVf6dv-X5wqIclw21-Fo4S_yBvC0YhrDOK_QM9L47i8KH-58PMKAiG8TZfjIaDYdsj43gMPjpOxnd4ZzSG0Tt81B-G8aanBsP9_DUawzrWa5Oxj_-Oh1_fg_1gux8PBru9-R6Xc_4kfw786Ns79SAejL6xa4NbtRzcT0bRg918MA4ex9kH4XhQu7w_juNtjh-Oh6Nb3N9PtgcBcOG7QkE4ir5RQIjGwzC6LSwMg3Zw8EeBX4eIIBwHdwWKcARh5-mGCy-J4wEGDYAYAVfEV-dSTPnMQYz2jwuGSCsMrybUVwHrtwl58VaUlSGiKiZMnfZC32Kvpz0mWLHEAGQ3a0zWBn5l8LT3u6x_f9BNf6vPpNb1_Bcnq00ttfZPfP27NEy_bGCY5JIbKjDqTaWa8Cxj4lhxwzS5HvSDsO8fHd2czjWhpADE9DNViktFzJwaRB8ZDJU0vSILbuaEtjBUQTJ7i5Fpwk2_AVz-0IJcJ2wqFSOvUjgNIrQsc840Nr54aygDWhH9I9pQw7wmKvtME7360tRMuucyWtAZ85CQJjhmqWwCZHMqshy4EEszB4qQNV2pa37NdN9JQFcNogwVV1wwrQnNC6kNkjdVjD1vIpdTFBMjKS1KymfCI79W-RXs8ItUBQ4zOMoguoDrHiXVml8zj7xbQpbgstLkNy4YnTGc68f_IAVIqaBfeFEVJOdT1ieXiFTDYRZkKKLYtBKZ3qSjtfOEpbTSDIkruRAsc0waWcpczpakrIzefGbORUbOZS61xhsqJU25WQJqIaQBpN4KTop8SWiWaRIMCBfXTBgJPObS6J9wy7rJzNiUiZSBcaFQ5YIph4B4NhF7dRYGLQK7Vp8rItAsUwmbcFxKUTNnaJwCR_BuIJ5OWEEp9p-KacMykiqp9UQuyLXN6RZo4ZpMKp5n1o6ENIR94doQxKGXRMtKpYy8hfOVHLA4ms4tSdyQlAp4YCHVFaGaLBQ3honnG6YqFwLOQ5ASruwtOGRDCnYMpkjAahbSvgaX84iWcBYBquCGTJUsgLeafm7ppGTGqCLpXHJ4hOOqsjKaZ1bReHjzTDc3BuMGlmeVm6SsG9LKzKVyfiTTCuYyS4w1lD45r7dvxgoOq6dSZSwDCXz6_b9-f__5d299oELzfAKRgmvCvpQ5T7l5TsqcLnEY1u-Tt9Mb3IljwWbScDAyD8ycGmCQgtg0S6XIyMIeJ2sGelBqadsxQotCWs7JYs5z1iJXG7rURIrV5vC4RyYQpiVJOfDsNF5LQVsbny8nimeEGjLox_2BY3AlyZXxWEGCvjXB_6lCb-Smf3SEMZ-LmX1huRFSFTRvR1pcHHluEk9t2F3K6dRzBqANVQYs_ZMwPG_EWrRh3T7leqbd-dbcmgrGgvUNzcbpGMEDVztjRksyYWbBmMCYDxZEr6yBQfD2if3KEaLYgiobtlvHUh4xML95kw80sKZVS7uRkpXIyJzRXJOlrAgFpMrFy39XRemsqt7c8nIJp0eE4tZcGNmMgnXQcxHFsZzOGS2ZNqtghObANUG_ceArBNY--bhG3iGysDpp2UwDD6J-qXFUpnOWXpWSC2PDnjUlTbQzdw0x0GYcLkjGp1OmQBwLqTLdJ2dLmw6R-wUVoOFWXLCZrJwvNU9pvk54Gbjfxtv21i3LmYsD9oBXWyFOLD3YveRVxhputQpK1j2sbm4i0033g2CWK0azJaFaswKOcPtHR-9oqfEfMmEzLizxZiEhYimmn8P5BmiReSSVDgLP-WxuBLqyIcP4H47cytI757M5aM4pdCJhR_saRJaC-0-nUkEycbpvzuGaLCDiEUzgK3kpllWpgYQAOtYYbp2Rr49n7KFa44TGs8UOmmML1LfpcIGDdZTZDP1OWgUzP0FYy5lxCbGlbc0xDbl7M35dbTWzJozDg3I6xQf75EyaOZQEYFlge6oS61OG2tSpSufMLEvmPP-LknmO5aau-2HtqC9L0Ab6CtQqzdTqLMY2vVSkS-eHWAo0S4nnNZnt0gOKl1bFobnRt5QdzhgV09DTY1ZseDvXEHtSlrUrhmfbqhJCFXMhdCtnZs6BDxtV9JbyrL8SmmJwe8FliXM4cF3_TDgkR7j4jvFMETrBb-giRtq4S6Cy58zVSE42kF5iBAmIYV9ccZVDNCfP_htW-ZU7-lebneVyoZ8h18-CumT82UWBGeVCGwdfQj0Nm7y2Gz-zJiXk6lJByQTNa1ljBkK-OAQKap1kneatxzIowoEBpLmCq04ypZBJK0xK4JlznGPLMMyE0MxAIrzgYgZlJFUzF0jIlH9hUBJlTD0npWLH2kAB0arotb1h6hL5RGpdh2YoEqBTg_7DW7UiMK242QcYaU2mkU_mKCdtKuEcvI5zC1oiv5mS8II0L5Qds6IEp2TbzvDWptKogaxYMSfAwlC4YdSQysxJJkEVq3CpS6psHNGwruYFz6mqr-kAE9ZTeU0sao9P15IHH5lBaHLF5RUv13sDU1eMlW0Jp8sUCoc--YxFVJozCuUoCoXkUiLN6xyOqRetmEINn8lsxggyLStTSyOnIsM1mlXNqgrJnBW0nkbztT75SUB8ykhJ1WrFieJs6jWrx4mquIYLEXMKBRnaBkhTQxsA2d5IkjGdKj5hz5sPuloeckaDvDroKOaqbtsu2loRRSckUdJQdA0jXf3XJ5foPNBBpDnlhXMj2yvoTR-CKplgmbxSJtTFF7Z8eE7mxpT6-clJYQ2pP5udlJIFJ9i4HGMFqk8ma6qPDQTY49yVm3YG-eG8NIK8oWqCVYMNNL_UiAD5yNFlqjJD5w0GQXI8GB8Poh-9NQFwyWtpeKodDcfBSanklOfsJKVKUMUrbcnSJ4Pj-NjmneMFzfNjyMLKerMlkPxwXj-zIufjTQqC-EeUUk1EKZndoZ-mDTmcXMpEycmX6ejLgvxwRv89Z0xRt3Db5jCX24z4GUSP-ejHPnmF8Zy6rf3geDDsHx1dGFbaeHR0TA65TIbPNf-uuwY0KikIRHa5EM_BUDAeQLiQtjxzIdLa0bqE2ABL-rsrfovc3HA-wGtyZhzMYd13sx2YcsH1nEH5RA2UurapB-Kwkc7ZFKAr6959K6W9r61tzFOszDHUtWXaalfq4g6Cfa4lWeXYujPXGMFtY1-VtvCjhhT0yvEpILU2JZGzGc37G5SZSgk7H_ohrKIx5cCnEFfcaxv8JpXCutW1MainldzgkzWzWc6UdtK57w04nH3Z7nq0JXOj-JqBTW10Qh60wum87oC0Tbo5WNS6moYWi9BrynOH7EC6oipf9sl7sWqKvA26gFL3AdRfMJWWlZ63pQ9VO2FCVrO5FQtdwV_pVQ0ocqNZPnXSufcNtxvTAWKA3t0VCrhtc4EVRtkQzVwubFJBOGiFERIF6RdXWIAFQJYAJZekKvttKpCsMuc2syM91sUQsFJ1m7iuMayiikZPaT8rCYjM-p6Gk8rDroy5YGXLeMQLNLR_U_7FAp_YdNimVLewSzKHtPK8tZY9JWO03-yMZgCaEig8Yci17Y3O1RZTbVKhQxgN_kG4SBWjGj_JiFaIVf3r_1Qc-TiD7s2OWNe2AkSNQHWDdYueIzRnFM1WYoR4SG9Kw0nyQXexbj7yFfu2DQ_daEraehEYgec0a3VhQAJCD7uasNvwXFAr0aykCorl27t9XBj7MKrYMaYpqCP7Nxd2Tn0rPrzZ1aEWm1j2M409_HENCzszkcoGkWOHoROdUgxLZV7pJkBcp6N9bj_dmGJNO2wb6mrcfvpWTok93fVqwJHNWQFd-LZwQDMQdToHa7RWKgj7YhRtODzKhNZhugGUWe9FcK523pnFV1r43JbThBpwX_e1a4wW-3BtJCxUIYzqnAjaI8xgOG0Dlyd6zvLcSXffOzJbZlkR13O1LTigkBZLLFss-rqKmKuAvc7NLYB3dSyEkRWFy9LKsD75g894jmIHgn6jS3LB2QwSlrlxGAEEQKWO2BrQZUERqzZvdRzTfNc2h1ZwJSQg9EU5tZP6Vv0T-CQ9W0GRU1mhTaz1UcvJJYza0WZsjSXNmGDKHq8hi_Wmk2o6ddKCakmSCZRz3NaGGIJQbYq5BbgUdTGy952IVRmCrcUxTF237iuE0wZBMA_XxGLvp01jWZYjGEbz44IbPrPtU5pXYLguzdhlkCHA9-EgzsKZFsjESZuYp5EzBt1an1yCNrFMcadLnwSYeIm1zRmuZ235D4lnJB-UNMwCHA2bd9YAfrU6Wmx0g0SwhUNXpSIFA0vgKYEJno16Fh9eNQSrMzu0Dt0_Ovogz1Bf2KLjZ2jAngBrwaL0muXuxCYFdEWWTCDs8eByoE8uFtykc1ft29hpCzvLCIR4PK9gBb420rZEFPoUPEJh5U_1KaZTPNyuyayuofYuJLQUWU0-fvYHEStZwAFZ1jiNXB2goKCgr8H-eQUGEPj0UH3aUTCqK4UQEhAnaKnn0vRfnNgj76MXJx-omb-fnkEBx8UsePn_GdTq7w==",
+    "codeHash": "8e21436b91c29982430fd20ea043c0609e52ff62d383c932ca674186376b6e76",
     "steps": [
       "campaign-prime",
       "campaign-brutal",
@@ -1411,7 +1427,7 @@
   },
   "guide": {
     "summary": {
-      "text": "Boneshatter Titan is a mace Warrior that primes a pack with a Slam and then detonates it. Leap Slam (Rolling Slam before Act 2) applies the Primed for Stun state, Boneshatter's shockwave does the damage, and Earthshatter with Seismic Cry handles anything that survives. Titan supplies the tankiness almost for free: Stone Skin for armour, Hulking Form for every small passive, Mysterious Lineage for 15% more maximum life. The requested crossbow version of this build does not exist in any source I could reach, and it cannot work as written: Boneshatter's own gem requirement is a one-hand or two-hand mace, so firing it from a crossbow is not a gear choice, it is outside the skill's requirements. This guide therefore authors the documented mace Titan. Crossbow Boneshatter is recorded as UNKNOWN, and the fallback is explicit: play the mace. If a crossbow is non-negotiable, treat it as a second weapon set carrying an ammo skill while Boneshatter stays on the mace set, but no cited source documents that hybrid at 0.5.0 and this guide does not author gems or gear for it.",
+      "text": "Boneshatter Titan is a mace Warrior that primes a pack with a Slam and then detonates it. Leap Slam (Rolling Slam before Act 2) applies the Primed for Stun state, Boneshatter's shockwave does the damage, and Earthshatter with Seismic Cry handles anything that survives. Titan supplies the tankiness almost for free: Stone Skin for the campaign, Hulking Form for every small passive, Mysterious Lineage for 15% more maximum life. The final tree refunds Stone Skin for Hulking Form because the pinned Titan topology puts Hulking Form behind Colossal Capacity, a notable that only adds 20 inventory slots; the endgame defence is the tower shield, block, armour and life, and Colossal is a convenience rather than a combat layer. The requested crossbow version of this build does not exist in any source I could reach, and it cannot work as written: Boneshatter's own gem requirement is a one-hand or two-hand mace, so firing it from a crossbow is not a gear choice, it is outside the skill's requirements. This guide therefore authors the documented mace Titan. Crossbow Boneshatter is recorded as UNKNOWN, and the fallback is explicit: play the mace. If a crossbow is non-negotiable, treat it as a second weapon set carrying an ammo skill while Boneshatter stays on the mace set, but no cited source documents that hybrid at 0.5.0 and this guide does not author gems or gear for it.",
       "facts": [
         "Repository pin: game 0.5.0, PoB2 v0.23.1. All editorial references are 0.5.5, so none of their numbers are 0.5.0 proof.",
         "Every step, gear list, tree allocation and charm set here is authored, not measured.",
@@ -1419,11 +1435,11 @@
         "Crossbow variant is UNKNOWN: no source documents it and the gem requirement rules it out; fallback is the mace shell in this guide.",
         "No Unique is required to finish the campaign.",
         "The poebuilds.cc Bajheera snapshot computes a quarterstaff strike, which contradicts its own Boneshatter title; it is used as archetype corroboration only, not for gear or gems.",
-        "Ascendancy order is the final setup; Stone Skin is the campaign pickup refunded at level 45 for Colossal Capacity."
+        "Ascendancy order is the final setup; Stone Skin is the campaign pickup, refunded at level 45 for the Colossal Capacity path to Hulking Form."
       ]
     },
     "leveling": {
-      "text": "Level as a normal mace Warrior and treat Boneshatter as a payoff, not a starter. Until Leap Slam exists, Rolling Slam's first hit is the primer and Mace Strike covers the gap between packs. Take the Act 1 Spirit reward for Herald of Ash, take Holy Descent on Leap Slam so the ground heals you after every jump, and take the first Trial award into Stone Skin because armour is the cheapest defence on this side of the tree. Resistances come before damage on gear at every checkpoint; the sources say the same thing in different words. By Act 2 you want a two-hand mace with physical damage, added physical damage and melee skill levels, and by the Interludes a second mace so the Hammer of the Gods swap is already assembled.",
+      "text": "Level as a normal mace Warrior and treat Boneshatter as a payoff, not a starter. Until Leap Slam exists, Rolling Slam's first hit is the primer and Mace Strike covers the gap between packs. Take the Act 1 Spirit reward for Herald of Ash, take Holy Descent on Leap Slam so the ground heals you after every jump, and take the first Trial award into Stone Skin because armour is the cheapest defence on this side of the tree. Resistances come before damage on gear at every checkpoint; the sources say the same thing in different words. By Act 2 you want a two-hand mace with physical damage, added physical damage and melee skill levels, and by the Interludes a second one-hand mace so the Hammer of the Gods weapon set is already assembled.",
       "facts": [
         "Rolling Slam until Leap Slam, then Leap Slam as the only primer.",
         "Mace Strike is the default attack and gets no support slot.",
@@ -1431,11 +1447,12 @@
       ]
     },
     "maps": {
-      "text": "Maps begin with two chores: cap fire, cold and lightning at 75%, and buy the highest armour body armour you can afford, because body armour is where most physical reduction comes from. Take Shockwaves and Sturdy Metal, then take Giant's Blood only when the mace requirement is already met, which lets a one-hand swing carry the two-hand mace and opens the off-hand for a tower shield. Both references run a shield on this archetype and Maxroll names block as the mapping defensive layer. The second ascendancy award respecs Stone Skin into Colossal Capacity and Hulking Form, as Maxroll prescribes; the third is Mysterious Lineage. Do not allocate Crushing Impacts at any point: Maxroll states plainly that it removes your ability to prime enemies, which is the whole build.",
+      "text": "Maps begin with two chores: cap fire, cold and lightning at 75%, and buy the highest armour body armour you can afford, because body armour is where most physical reduction comes from. Take Shockwaves and Sturdy Metal, then take Giant's Blood only when the mace requirement is already met; it lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand. Both references run a shield on this archetype and Maxroll names block as the mapping defensive layer. The second ascendancy award adds Hulking Form: in the pinned Titan tree Hulking Form sits behind Colossal Capacity, so the respec from Stone Skin is forced, and Colossal's 20 inventory slots are not a defensive layer. The third award is Mysterious Lineage. Maxroll reports that Crushing Impacts removes your ability to prime enemies; the pinned 0.5.5 node text only lists 'Your Hits are Crushing Blows' and '25% more Damage against Heavy Stunned Enemies' with no priming penalty, so treat that interaction as UNKNOWN and leave the node unallocated until you have tested it.",
       "facts": [
         "Giant's Blood triples martial weapon attribute requirements and halves Strength's life.",
-        "Never allocate Crushing Impacts.",
+        "Crushing Impacts is UNKNOWN: Maxroll reports it prevents priming, while the pinned node text has no such penalty.",
         "Block and armour, not evasion, are the defensive layers.",
+        "Hulking Form sits behind Colossal Capacity in the pinned Titan topology, so the level-45 respec away from Stone Skin is structural.",
         "Sources disagree on the weapon: Maxroll runs a two-hand mace with a shield after Giant's Blood, Carnarius runs a one-hand mace with a tower shield from level 22."
       ]
     },
@@ -1458,9 +1475,19 @@
         "Requested crossbow variant recorded as UNKNOWN: Boneshatter requires a mace, so the guide authors the documented mace Titan with an explicit fallback.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Added the tower shield to Weapon 2 from level 45 and clarified that Hammer of the Gods sits on a second weapon set.",
+        "Documented the forced Stone Skin to Colossal Capacity respec, the inventory-slot trade and the Defender's Resolve downside.",
+        "Softened the Crushing Impacts rule to a Maxroll report with an UNKNOWN priming penalty, and corrected the Sturdy Metal and Aftershocks wording.",
+        "Aligned the campaign charm counts with the belt slots and removed the level-85 tree overshoot."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-prime": [
       {
@@ -1516,6 +1543,17 @@
         "mods": [
           "Adds 1 to 3 Physical Damage to Attacks",
           "+14% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "Has 1 Charm Slot"
         ]
       }
     ],
@@ -1616,6 +1654,7 @@
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
+          "Has 2 Charm Slots",
           "+18% to Cold Resistance"
         ]
       }
@@ -1985,14 +2024,17 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare One Handed Mace",
+        "base": "Rare Ancestor Tower Shield",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "+2 to Level of all Melee Skills",
-          "60% increased Physical Damage"
-        ]
+          "+300 to Armour",
+          "20% increased Block chance",
+          "+60 to maximum Life",
+          "+25% to Fire Resistance"
+        ],
+        "note": "Off-hand of the main set: Giant's Blood carries the two-hand mace in one hand."
       },
       {
         "slot": "Helmet",
@@ -2110,14 +2152,17 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare One Handed Mace",
+        "base": "Rare Royal Tower Shield",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "+3 to Level of all Melee Skills",
-          "75% increased Physical Damage"
-        ]
+          "+420 to Armour",
+          "24% increased Block chance",
+          "+80 to maximum Life",
+          "+30% to Cold Resistance"
+        ],
+        "note": "Off-hand of the main set: Giant's Blood carries the two-hand mace in one hand."
       },
       {
         "slot": "Helmet",
@@ -2238,15 +2283,17 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare One Handed Mace",
+        "base": "Rare Tawhoan Tower Shield",
         "rarity": "RARE",
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "+3 to Level of all Melee Skills",
-          "90% increased Physical Damage",
-          "Adds 18 to 30 Physical Damage"
-        ]
+          "+520 to Armour",
+          "26% increased Block chance",
+          "+95 to maximum Life",
+          "+35% to Cold Resistance"
+        ],
+        "note": "Off-hand of the main set: Giant's Blood carries the two-hand mace in one hand."
       },
       {
         "slot": "Helmet",
@@ -2369,16 +2416,18 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare One Handed Mace",
+        "base": "Rare Tawhoan Tower Shield",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+4 to Level of all Melee Skills",
-          "105% increased Physical Damage",
-          "Adds 22 to 36 Physical Damage",
-          "Quality 20%"
-        ]
+          "+600 to Armour",
+          "28% increased Block chance",
+          "+110 to maximum Life",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
+        ],
+        "note": "Off-hand of the main set: Giant's Blood carries the two-hand mace in one hand."
       },
       {
         "slot": "Helmet",
@@ -2564,16 +2613,6 @@
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 3",
-        "base": "Staunching Charm",
-        "rarity": "MAGIC",
-        "ilvl": 27,
-        "budget": "authored",
-        "mods": [
-          "Used when you start Bleeding"
         ]
       }
     ],
