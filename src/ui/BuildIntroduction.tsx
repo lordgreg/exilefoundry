@@ -2,6 +2,7 @@ import type { Build } from '../core/builds/types.ts';
 import type { GuideSectionId } from '../core/builds/guide.ts';
 import { RATING_METHODOLOGY_URL } from './ratingView.ts';
 import { tradeoffClass } from './build/tradeoff.ts';
+import RatingsLedger from './build/RatingsLedger.tsx';
 
 const PLAY_NOTE_LABEL: Record<Exclude<GuideSectionId, 'summary'>, string> = {
   leveling: 'Leveling',
@@ -99,7 +100,7 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
 export default function BuildIntroduction({
   build,
 }: {
-  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide'>;
+  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings'>;
 }) {
   const overview = overviewPreview(build.summary);
   const summarySentences = new Set(
@@ -196,19 +197,28 @@ export default function BuildIntroduction({
             How ratings work <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
-        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-zinc-300">
-          {overview.preview}
-        </p>
-        {overview.rest && (
-          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
-            {overview.rest}
-          </p>
-        )}
-        {guideSummary && (
-          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
-            {guideSummary}
-          </p>
-        )}
+        <div
+          className={`mt-1.5 grid items-start gap-4 ${
+            build.ratings ? 'md:grid-cols-[minmax(0,1fr)_15rem]' : ''
+          }`}
+        >
+          <div>
+            <p className="max-w-3xl text-sm leading-relaxed text-zinc-300">
+              {overview.preview}
+            </p>
+            {overview.rest && (
+              <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
+                {overview.rest}
+              </p>
+            )}
+            {guideSummary && (
+              <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
+                {guideSummary}
+              </p>
+            )}
+          </div>
+          {build.ratings && <RatingsLedger ratings={build.ratings} />}
+        </div>
       </section>
 
       {build.guide && (

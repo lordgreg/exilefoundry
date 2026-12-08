@@ -32,6 +32,13 @@ const build = {
     'A cold caster freezes packs to stay safe. It trades some boss damage for clear mapping. The complete setup also requires a defensive shield.',
   pros: [{ weight: 3, text: 'Fast freeze clear' }],
   cons: [{ weight: 2, text: 'Needs single-target investment' }],
+  ratings: {
+    tankiness: 4,
+    singleTarget: 8,
+    clear: 9,
+    cost: 6,
+    leveling: 7,
+  },
   guide: {
     summary: {
       text: 'A distinct authored note explains the positioning. Keep the rare shield until fire sustain is ready. A cold caster freezes packs to stay safe.',
@@ -62,7 +69,7 @@ const build = {
       signed: null,
     },
   },
-} as unknown as Pick<Build, 'summary' | 'pros' | 'cons' | 'guide'>;
+} as unknown as Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings'>;
 
 describe('BuildIntroduction', () => {
   it('keeps pros and cons prominent, gives a concise overview and links directly to progression', () => {
@@ -84,6 +91,13 @@ describe('BuildIntroduction', () => {
     expect(html).toContain('focus-visible:ring-2');
     expect(html).toContain('How ratings work');
     expect(html).toContain('/docs/validation.html');
+    expect(html).toContain('Build ratings out of 10');
+    expect(html).toContain('>Tank</dt>');
+    expect(html).toContain('>Single target</dt>');
+    expect(html).toContain('>Clear</dt>');
+    expect(html).toContain('>Cost</dt>');
+    expect(html).toContain('>Leveling</dt>');
+    expect(html).toContain('out of 10');
     expect(html.indexOf('Keep the rare shield until fire sustain is ready.')).toBeLessThan(
       html.indexOf('<details id="play-notes"'),
     );
