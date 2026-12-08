@@ -851,9 +851,9 @@ ${sectionsHtml}
 export async function buildDocs({
   rootDir = resolve(dirname(new URL(import.meta.url).pathname), '../..'),
   outDir,
+  deployEnv = readDeployEnv(),
 } = {}) {
   const targetDir = outDir ?? resolve(rootDir, 'public/docs');
-  const deployEnv = readDeployEnv();
   const manifestPath = resolve(rootDir, 'docs/manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
