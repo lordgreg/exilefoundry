@@ -26,7 +26,7 @@ import { applyTheme, type ThemeId } from './themes.ts';
 import { filterNameFor, validateFilter, type FilterIssue } from './validate.ts';
 import { buildFileName } from './name.ts';
 import { DEFAULT_FILTER_VERSION, FILTER_FORMAT_VERSION } from './version.ts';
-import { SITE_NAME, SITE_URL, FILTER_PREFIX } from '../site.ts';
+import { SITE_NAME, SITE_ORIGIN, FILTER_PREFIX } from '../site.ts';
 
 export interface Sections {
   gear: boolean;
@@ -342,7 +342,7 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
     `Presets: ${PRESET_VERSION}`,
     `Rules: ${compiled.rules.length} - Base types: ${compiled.baseTypes.length}`,
     `Base data: RePoE ${baseTypeMeta.ref} (${baseTypeMeta.sha256.slice(0, 8)})`,
-    `Generated at ${SITE_URL}/`,
+    `Generated at ${SITE_ORIGIN}/`,
     'Not affiliated with or endorsed by Grinding Gear Games.',
     '========================================================================',
   ];

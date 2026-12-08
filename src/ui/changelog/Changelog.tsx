@@ -3,11 +3,11 @@ import {
   compareUrl,
   releaseUrl,
   RELEASES,
-} from '../changelog.ts';
-import SiteHeader from './SiteHeader.tsx';
-import SiteFooter from './SiteFooter.tsx';
-import SkipLink from './SkipLink.tsx';
-import { PageHeading } from './PageHeading.tsx';
+} from '../../content/changelog.ts';
+import SiteHeader from '../SiteHeader.tsx';
+import SiteFooter from '../SiteFooter.tsx';
+import SkipLink from '../SkipLink.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 
 export default function Changelog() {
   return (

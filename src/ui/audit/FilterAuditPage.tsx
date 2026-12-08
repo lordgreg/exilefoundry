@@ -4,22 +4,22 @@ import {
   type AuditBuild,
   type AuditReport,
   type AuditVariant,
-} from '../core/audit/report.ts';
-import { DEFAULT_THEME, type ThemeId } from '../core/filter/themes.ts';
-import { AuditPage } from './audit/AuditPage.tsx';
+} from '../../core/audit/report.ts';
+import { DEFAULT_THEME, type ThemeId } from '../../core/filter/themes.ts';
+import { AuditPage } from './AuditPage.tsx';
 import {
   buildPoe1AuditModel,
   encodePoe1Selection,
   readPoe1Selection,
   type Poe1Selection,
-} from './audit/poe1Audit.tsx';
+} from './poe1Audit.tsx';
 import type {
   Poe2AuditPreset,
   Poe2AuditRow,
   Poe2AuditSelection,
-} from './audit/poe2Audit.tsx';
+} from './poe2Audit.tsx';
 
-type Poe2AuditModule = typeof import('./audit/poe2Audit.tsx');
+type Poe2AuditModule = typeof import('./poe2Audit.tsx');
 
 type AuditGame = 'poe1' | 'poe2';
 
@@ -36,7 +36,7 @@ function readGame(): AuditGame {
     : 'poe1';
 }
 
-export default function TestsPage() {
+export default function FilterAuditPage() {
   const game = readGame();
   const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [reporting, setReporting] = useState(true);
@@ -68,7 +68,7 @@ export default function TestsPage() {
   useEffect(() => {
     if (game !== 'poe2') return;
     let active = true;
-    void import('./audit/poe2Audit.tsx').then((module) => {
+    void import('./poe2Audit.tsx').then((module) => {
       if (!active) return;
       setPoe2Module(module);
       setPoe2Presets(module.poe2AuditStateOptions());

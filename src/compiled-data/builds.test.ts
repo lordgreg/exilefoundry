@@ -161,7 +161,7 @@ describe('compiled build seeds', () => {
 
   it('keeps every Viscera profile complete and slot-correct', () => {
     const viscera = parse(
-      readFileSync(resolve(presetsDir, '3_30-viscera.yaml'), 'utf8'),
+      readFileSync(resolve(presetsDir, 'viscera.yaml'), 'utf8'),
     ) as {
       items: { name: string; slot: string; tiers: Record<string, string> }[];
       profiles: Record<string, Record<string, Record<string, { item: string; tier: string }>>>;
