@@ -183,7 +183,7 @@ npm run extract:repoe:poe2
 npm run economy:refresh        # poe.ninja tiers
 npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
 npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
-npm run builds:filter:poe2     # guides -> src/generated/poe2/filter-builds.json (filter build list)
+npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json (filter build list)
 npm run builds:sign -- --build <id> --section summary --by "name"
 ```
 
