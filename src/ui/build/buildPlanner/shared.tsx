@@ -41,7 +41,7 @@ export function BuildPlannerStats({
 export function BuildPlannerStatus({ status }: { status: string | null }) {
   if (!status) return null;
   return (
-    <p role="status" className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+    <p role="status" className="mt-2 break-words text-[11px] leading-relaxed text-zinc-400">
       {status}
     </p>
   );
