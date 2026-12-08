@@ -2,6 +2,83 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 0.95.0 — 2026-12-08
+
+Thirteen PoE 2 guides, socket-grid gems and the Forge Gate
+
+- **PoE 2 reaches thirteen guides.** Twelve authored guides join the Oracle:
+  Gemling Legionnaire Twister and Spark + Comet, Martial Artist Whirling
+  Assault, Spirit Walker Twister, Deadeye Ice Shot, Pathfinder Poisonburst
+  Arrow, Disciple of Varashta Djinn minions, Infernalist and Lich minion
+  armies, Stormweaver Arc, Amazon Lightning Spear and Titan Boneshatter. Each
+  carries leveling, maps and endgame roots with an authored tree, gear, charms,
+  ratings and its own key art, and the Grim Pillars Oracle endgame moves to the
+  0.5.5 mana-stacking crit variant. The guides stay authored and structurally
+  checked by `npm run verify:poe2`; damage, life and Spirit are still
+  unmeasured.
+- **PoE 1 gems read as socket grids.** The flat gem table becomes one panel per
+  worn item with the game's socket order, attribute-coloured rings and a gold
+  bar only between gems in the same link, so a shield's solo gems no longer
+  look linked to the gloves' trigger pair. Supports stay with the skill they
+  follow, trigger pairs stay together, socket caps come from the base type, and
+  at 390px the panels stack instead of squeezing into a table.
+- **Guide sections get smaller and clearer.** Pantheon and Bandits merge into
+  one decision block with major god, minor god and bandit cards, the other
+  options as chips, the full catalogue behind a disclosure and one section nav
+  entry instead of two. The ascendancy panel draws class art, marks the chosen
+  notables and fits without a nested scrollbar; the graph always lights its
+  start node, and the ascendancy state follows the selected checkpoint,
+  including none before the first lab. PoE 1 tree controls no longer overlap on
+  mobile.
+- **PoE 1 guides wear GGG's item art.** Item, gem, flask, unique and gear icons
+  resolve against the pinned RePoE export and are fetched from
+  `web.poecdn.com` at build time, pinned by decoded-pixel SHA-256 and bundled
+  into the deployment, with the existing neutral placeholder when a file is
+  missing. PoE 2 art is out of scope, no live trade or third-party mirror is
+  called, and `docs/licensing.md` records the source and the removal-on-request
+  policy.
+- **The entry page is the Forge Gate.** The root page is a cinematic hero with
+  two art gates into the PoE 1 and PoE 2 catalogues, a three-point proof strip
+  and a compact legal footer; the header keeps only the brand, Docs and
+  Changelog.
+- **Crawlable metadata and an accessibility baseline.** Every page has a
+  keyword-bearing title and description, Open Graph tags, a canonical URL and
+  JSON-LD; the sitemap grows from 6 to 17 URLs. 480px WebP catalogue thumbnails
+  cut the `/builds.html` transfer from 4.05 MB to 0.82 MB with no visible
+  change, and every page gains a skip link and landmark while guide tooltips
+  become keyboard-focusable.
+- **Both audit pages share one layout.** PoE 1's rotated heatmap becomes
+  labelled responsive item cards with theme-matched text, background and border
+  and lazy expansion; PoE 2 keeps its offline candidate outcomes and theme
+  controls.
+- **The simulator only sounds on a match.** A preview cue plays only when a
+  `Show` rule matches the item, with a persisted 0–100% volume control; hidden
+  and unmatched items stay inspectable without sound.
+- **The builder asks less and explains more.** PoE 1 rule panels start compact:
+  Add rule is explicit, Cancel discards an incomplete draft, and validation
+  errors appear before a rule is added. PoE 2 filter controls now say that phase
+  and strictness change visual emphasis only, that Gold thresholds are not
+  active, and that unlisted drops stay visible.
+- **Advice no longer unfreezes a build.** An independent read-only review of all
+  25 PoE 1 guides produced 157 findings, and every fix that needs no new
+  measurement is in. Step advice — goals, notes, crafting and watch text — is
+  editorial now and no longer moves `seedHash`, so a prose edit keeps the frozen
+  snapshots; the 25 seeds were re-stamped once with byte-identical mechanics,
+  the Lv-38 checkpoints lost their `until-28` band, and all 25 still compile
+  verified with their measurements carried.
+- **Uncertainty stays explicit.** Unknown PoE 2 point legality, reward
+  availability and trial timing remain recorded uncertainties instead of blanket
+  rejections, and compiled progression evidence is persisted and required for
+  production compilation. Pinned PoB PoE 2 gem metadata gives the new socket
+  boards attribute colours, tags and tiers, with neutral fallbacks for unknown
+  gems.
+- **Preview delivery is derived, not staged.** `dev-preview` rebuilds the
+  `preview` branch from `develop` plus at most one labelled PR for
+  `preview.exilefoundry.app`, a second trigger cancels the first, and the
+  preview header names the environment. The daily economy refresh now
+  regenerates the PoE 2 pinned filters too.
+- 1588 tests.
+
 ## 0.94.0 — 2026-12-02
 
 The site is ExileFoundry at exilefoundry.app.
