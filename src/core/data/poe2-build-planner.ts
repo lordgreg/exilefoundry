@@ -36,21 +36,6 @@ interface BuildPlannerData {
 export const POE2_BUILD_PLANNER_DATA = buildPlannerData as BuildPlannerData;
 export const POE2_BUILD_PLANNER_VERSION = POE2_BUILD_PLANNER_DATA.gameVersion;
 
-/** The official account page where an owner uploads one `.build` file. */
-export const POE2_BUILD_PLANNER_UPLOAD_URL =
-  'https://pathofexile2.com/my-account/builds/upload';
-
-/**
- * The official build page readers open to subscribe. Returns undefined until
- * the owner has uploaded the guide and recorded its build id.
- */
-export function poe2BuildPlannerSubscribeUrl(
-  buildId: string | undefined,
-): string | undefined {
-  const id = buildId?.trim();
-  return id ? `https://pathofexile2.com/build/${encodeURIComponent(id)}` : undefined;
-}
-
 /** `4739` -> `spells18`; undefined when the official table has no entry. */
 export function poe2BuildPassiveId(id: number | string): string | undefined {
   return POE2_BUILD_PLANNER_DATA.passives[String(id)];

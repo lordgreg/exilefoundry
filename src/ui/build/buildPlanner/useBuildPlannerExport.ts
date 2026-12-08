@@ -4,10 +4,6 @@ import {
   type BuildPlannerExport,
 } from '../../../compiled-data/poe2BuildPlanner.ts';
 import type { Poe2Guide } from '../../../compiled-data/poe2Guides.ts';
-import {
-  poe2BuildPlannerSubscribeUrl,
-  POE2_BUILD_PLANNER_UPLOAD_URL,
-} from '../../../core/data/poe2-build-planner.ts';
 import { hashText } from '../../../sync/snapshot.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
 import { copyText, downloadFilter } from '../../download.ts';
@@ -22,10 +18,7 @@ export interface BuildPlannerExportState {
   status: string | null;
   copied: boolean;
   changedSinceWrite: boolean;
-  subscribeUrl: string | undefined;
-  uploadUrl: string;
   download: () => void;
-  publish: () => void;
   copyJson: () => Promise<void>;
   write: () => Promise<void>;
 }
@@ -59,7 +52,6 @@ export function useBuildPlannerExport(
     preview.ok && written?.fileName === preview.value.fileName;
   const changedSinceWrite =
     writtenForCurrent && written !== null && written.hash !== currentHash;
-  const subscribeUrl = poe2BuildPlannerSubscribeUrl(guide.pathofexile2BuildId);
 
   const download = () => {
     if (!preview.ok) {
@@ -68,24 +60,6 @@ export function useBuildPlannerExport(
     }
     downloadFilter(preview.value.fileName, preview.value.text);
     setStatus(`Downloaded ${preview.value.fileName}.`);
-  };
-
-  const publish = () => {
-    if (!preview.ok) {
-      setStatus(preview.error);
-      return;
-    }
-    downloadFilter(preview.value.fileName, preview.value.text);
-    if (typeof window !== 'undefined') {
-      window.open(
-        POE2_BUILD_PLANNER_UPLOAD_URL,
-        '_blank',
-        'noopener,noreferrer',
-      );
-    }
-    setStatus(
-      `Downloaded ${preview.value.fileName}. Add it once on the official upload page that opened.`,
-    );
   };
 
   const copyJson = async () => {
@@ -114,10 +88,7 @@ export function useBuildPlannerExport(
     status: status ?? folder.status,
     copied,
     changedSinceWrite,
-    subscribeUrl,
-    uploadUrl: POE2_BUILD_PLANNER_UPLOAD_URL,
     download,
-    publish,
     copyJson,
     write,
   };

@@ -16,15 +16,6 @@ Opening a build guide presents:
 - **One-click PoB and filter links** — a one-click build link through `pobb.in` for the selected step, carrying that step's gear, gems and passive tree; a copy button for desktop Path of Building; and a **Filter** section that opens the filter builder pre-configured for that build and phase. The published per-build paste remains the canonical red-map code.
 - **Prose sign-off** — each guide section publishes its sign-off state (`signed`, `auto-breadth`, `auto-retry`, or `stale`).
 
-## Path of Exile 2 Build Planner
-
-Each Path of Exile 2 guide exports one `.build` file for the whole guide, with
-level ranges for every passive, gem and gear hint. Readers can save it to the
-local BuildPlanner folder, or subscribe to the guide owner's official build so
-updates arrive automatically in-game on PC and consoles. See
-[PoE 2 Build Planner publishing](./poe2-build-planner-publishing.md) for the
-owner and reader process.
-
 ## Filter builder
 
 The filter builder (`filter.html`) generates `.filter` files client-side with no account required.

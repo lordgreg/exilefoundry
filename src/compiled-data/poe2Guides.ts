@@ -97,11 +97,6 @@ export interface Poe2Guide {
   guide: Poe2GuideSections;
   /** A published Path of Building code; absent when the guide has no PoB2 export. */
   pob?: Build['pob'];
-  /**
-   * The official pathofexile2.com build id after the owner uploads the one
-   * `.build` file. It powers the reader-facing "Subscribe in-game" link.
-   */
-  pathofexile2BuildId?: string;
   changelog?: BuildChangelogEntry[];
   updatedAt: string;
 }
