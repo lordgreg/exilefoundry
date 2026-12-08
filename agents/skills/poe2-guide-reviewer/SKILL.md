@@ -24,8 +24,10 @@ wrong from what is unknown or merely a trade-off.
 Trace all three roots and the complete route. Check connected ordered tree
 changes, respecs, ordinary/ascendancy/weapon-set points, compatible skills
 and supports, gear acquisition and fallbacks, attributes and Spirit/reservation.
-Check that each playable label starts with the selected snapshot's exact
-`steps[].level` and names its milestone.
+Check that every `ascendancyOrder` slug resolves to the pinned ascendancy and
+that each step's `ascendancyAllocations` is a connected path from the
+ascendancy start. Check that each playable label starts with the selected
+snapshot's exact `steps[].level` and names its milestone.
 Check the major-notable order and the legal level-100 target. Use the
 [shared evidence sources](../references/sources.md). Check source
 provenance: the guide must name dated creator archives (`poebuilds.cc`,
@@ -37,6 +39,14 @@ verbatim copy of one external guide, especially reused rare item names, and a
 starter step that assumes a level-100 re-created tree or luxury gear. Record
 unavailable verification checks. Schema validation and feasibility fixtures do
 not verify the guide.
+
+Check the delivery assets: `public/builds/<id>.webp` exists at 1400 × 788; the
+guide has a `pob` block whose `checkpoint` is a real step, whose `codeHash`
+matches the code and whose decoded build imports at the pinned PoB2 version; and
+the Build Planner id map is current (`npm run build-planner:check:poe2`). The
+`.build` export must build for every authored step; `npm test` exercises this.
+Flag a missing asset, a code that drops intended nodes, or a planner export whose
+passives, gems or inventory hints disagree with the step the page shows.
 
 ## Handoff
 
