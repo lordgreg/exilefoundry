@@ -25,6 +25,7 @@ import StepPlanPanel from '../StepPlanPanel.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
+import BuildUpdated from '../build/BuildUpdated.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancySelection.ts';
 import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import StepPicker from '../build/StepPicker.tsx';
@@ -295,6 +296,10 @@ function BuildGuideBody({ build }: { build: Build }) {
             <PageHeading
               eyebrow={buildHeaderEyebrow(build)}
               title={build.name}
+            />
+            <BuildUpdated
+              changelog={build.changelog}
+              verifiedAt={catalogueEntry?.verifiedAt}
             />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
           </header>
