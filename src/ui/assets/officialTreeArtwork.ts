@@ -62,13 +62,22 @@ export interface OfficialPoe1TreeBackground {
   half: boolean;
 }
 
-/** A background frame already scaled from the 0.5 export atlas to tree units. */
-export interface OfficialPoe2TreeBackground {
-  x: number;
-  y: number;
+/** A frame already scaled from the 0.5 export atlas to tree units. */
+export interface OfficialPoe2ScaledFrame {
+  /** Display size in tree units. */
   width: number;
   height: number;
   frame: TreeSpriteFrame;
+}
+
+/** The class art and rings drawn at the tree root, centred on the origin. */
+export interface OfficialPoe2CenterBackground {
+  /** The selected class's base illustration. */
+  art?: OfficialPoe2ScaledFrame;
+  /** The ornate ring around the class art. */
+  ring?: OfficialPoe2ScaledFrame;
+  /** The bright start ring, rotated to point at the selected class's start. */
+  highlight?: OfficialPoe2ScaledFrame & { rotation: number };
 }
 
 export interface OfficialPoe2AscendancyBackground {
@@ -556,31 +565,64 @@ export function buildPoe2AscendancyTopology(
 }
 
 /**
- * One `startNode:MainCircle` ring per class-start node. The six shared starts
- * cover both classes in each pair, which is exactly how the game draws them.
+ * The class illustration shown at the tree root. `Class0` is the base class
+ * art; the export also ships one frame per ascendancy, which the ascendancy
+ * panel uses instead.
  */
-export function buildPoe2TreeBackgrounds(
+export function buildPoe2CenterArt(
+  atlas: Poe2Atlas,
+  className: string,
+  ascendancyIndex = 0,
+): OfficialPoe2ScaledFrame | undefined {
+  const frame = poe2Frame('poe2-passive', atlas, `class${className}:Class${ascendancyIndex}`);
+  if (!frame) return undefined;
+  const scale = poe2AtlasScale(atlas);
+  return { width: frame.width * scale, height: frame.height * scale, frame };
+}
+
+/**
+ * Clockwise degrees that put the highlight ring's marker on the class's start.
+ * The export's six starts sit at 60° intervals around the origin and the ring
+ * marker starts at the top, so the rotation is the start angle plus 90°.
+ */
+export function poe2ClassStartRotation(
+  data: Poe2Export,
+  className: string,
+): number | undefined {
+  const classIndex = (data.classes ?? []).findIndex((entry) => entry.name === className);
+  if (classIndex < 0) return undefined;
+  const start = Object.values(data.nodes ?? {}).find((node) =>
+    node.classStartIndex?.includes(classIndex) &&
+    Number.isFinite(node.x) && Number.isFinite(node.y));
+  if (!start) return undefined;
+  const degrees = (Math.atan2(start.y!, start.x!) * 180) / Math.PI;
+  return (degrees + 90 + 360) % 360;
+}
+
+/**
+ * The single ring pair drawn at the tree root: the ornate `startNode:MainCircle`
+ * ring around the class art and the bright `startNode:MainCircleActive` ring
+ * rotated towards the selected class's start. Without a class only the ornate
+ * ring resolves.
+ */
+export function buildPoe2CenterRings(
   data: Poe2Export,
   groupBackground: Poe2Atlas,
-): OfficialPoe2TreeBackground[] {
-  if (!isRecord(data.nodes)) return [];
-  const frame = poe2Frame('poe2-passive', groupBackground, 'startNode:MainCircle');
-  if (!frame) return [];
+  className?: string,
+): OfficialPoe2CenterBackground {
+  if (!isRecord(data.nodes)) return {};
   const scale = poe2AtlasScale(groupBackground);
-  return Object.values(data.nodes)
-    .flatMap((node) => {
-      if (!(node.classStartIndex?.length) || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
-        return [];
-      }
-      return [{
-        x: node.x!,
-        y: node.y!,
-        width: frame.width * scale,
-        height: frame.height * scale,
-        frame,
-      }];
-    })
-    .sort((a, b) => a.y - b.y || a.x - b.x);
+  const scaled = (key: string): OfficialPoe2ScaledFrame | undefined => {
+    const frame = poe2Frame('poe2-passive', groupBackground, key);
+    return frame ? { width: frame.width * scale, height: frame.height * scale, frame } : undefined;
+  };
+  const ring = scaled('startNode:MainCircle');
+  const highlight = scaled('startNode:MainCircleActive');
+  const rotation = className ? poe2ClassStartRotation(data, className) : undefined;
+  return {
+    ...(ring ? { ring } : {}),
+    ...(highlight && rotation !== undefined ? { highlight: { ...highlight, rotation } } : {}),
+  };
 }
 
 function poe2AscendancyClassName(
@@ -841,21 +883,40 @@ export function useOfficialPoe1AscendancyArt(ascendancyName: string): TreeArtLoo
   }, [state]);
 }
 
-/** Class-start rings plus the group-background atlas; empty without exports. */
-export function useOfficialPoe2TreeBackgrounds() {
-  const [backgrounds, setBackgrounds] = useState<readonly OfficialPoe2TreeBackground[]>([]);
+/**
+ * The class art and root rings for one class. Without a class the art is
+ * omitted; a checkout without exports keeps an empty centre.
+ */
+export function useOfficialPoe2CenterBackground(
+  className?: string,
+): OfficialPoe2CenterBackground {
+  const [background, setBackground] = useState<OfficialPoe2CenterBackground>({});
   useEffect(() => {
     let active = true;
-    void Promise.all([loadPoe2Export(), loadPoe2GroupBackground()])
-      .then(([data, atlas]) => {
-        if (active) setBackgrounds(buildPoe2TreeBackgrounds(data, atlas));
+    setBackground({});
+    void Promise.all([
+      loadPoe2Export(),
+      loadPoe2GroupBackground(),
+      className
+        ? loadPoe2ClassBackground(className).catch(() => undefined)
+        : Promise.resolve(undefined),
+    ])
+      .then(([data, groupBackground, classAtlas]) => {
+        if (!active) return;
+        const art = className && classAtlas
+          ? buildPoe2CenterArt(classAtlas, className)
+          : undefined;
+        setBackground({
+          ...buildPoe2CenterRings(data, groupBackground, className),
+          ...(art ? { art } : {}),
+        });
       })
       .catch(() => {
-        if (active) setBackgrounds([]);
+        if (active) setBackground({});
       });
     return () => { active = false; };
-  }, []);
-  return backgrounds;
+  }, [className]);
+  return background;
 }
 
 /** The class art frame behind the selected ascendancy, when the class has one. */

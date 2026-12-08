@@ -19,7 +19,7 @@ import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.t
 import { usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
 import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
 import {
-  useOfficialPoe2TreeBackgrounds,
+  useOfficialPoe2CenterBackground,
   useOfficialTreeArtwork,
 } from '../assets/officialTreeArtwork.ts';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
@@ -111,15 +111,18 @@ export default function PassiveTreePoe2({
   allocated,
   label,
   previousAllocated,
+  className,
 }: {
   allocated: readonly number[];
   label: string;
   /** An earlier checkpoint to compare against; omitted in the current guide. */
   previousAllocated?: readonly number[];
+  /** The guide's class; its illustration is drawn at the tree's centre. */
+  className?: string;
 }) {
   const { geometry, failed } = usePoe2TreeGeometry();
   const artwork = useOfficialTreeArtwork('poe2-passive');
-  const backgrounds = useOfficialPoe2TreeBackgrounds();
+  const center = useOfficialPoe2CenterBackground(className);
 
   const [view, setView] = useState<View | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
@@ -254,12 +257,15 @@ export default function PassiveTreePoe2({
     };
   }), [artwork, tree]);
 
+  const centerFrames = useMemo(() => [center.art, center.highlight, center.ring]
+    .flatMap((entry) => entry ? [entry.frame] : []), [center]);
+
   const artworkUrls = useMemo(() => [...new Set([
     ...artworkNodes.flatMap(({ frame }) => frame
       ? [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]
       : []),
-    ...backgrounds.map(({ frame }) => frame.href),
-  ])], [artworkNodes, backgrounds]);
+    ...centerFrames.map((frame) => frame.href),
+  ])], [artworkNodes, centerFrames]);
 
   useEffect(() => {
     const canvas = artworkCanvas.current;
@@ -290,28 +296,41 @@ export default function PassiveTreePoe2({
         const nodeVisible = (cx: number, cy: number, r: number) =>
           cx + r >= 0 && cx - r <= size.w && cy + r >= 0 && cy - r <= size.h;
 
-        for (const background of backgrounds) {
-          const image = images.get(background.frame.href);
-          if (!image) continue;
-          const width = background.width * pixelsPerUnit;
-          const height = background.height * pixelsPerUnit;
-          const centerX = x(background.x);
-          const centerY = y(background.y);
-          if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) continue;
-          context.globalAlpha = 0.45;
+        // The class art and its rings sit at the tree root, behind the nodes.
+        const drawCenter = (
+          entry: { width: number; height: number; frame: TreeSpriteFrame } | undefined,
+          rotation = 0,
+        ) => {
+          if (!entry) return;
+          const image = images.get(entry.frame.href);
+          if (!image) return;
+          const width = entry.width * pixelsPerUnit;
+          const height = entry.height * pixelsPerUnit;
+          const centerX = x(0);
+          const centerY = y(0);
+          if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) return;
+          context.save();
+          if (rotation) {
+            context.translate(centerX, centerY);
+            context.rotate((rotation * Math.PI) / 180);
+            context.translate(-centerX, -centerY);
+          }
           context.drawImage(
             image,
-            background.frame.x,
-            background.frame.y,
-            background.frame.width,
-            background.frame.height,
+            entry.frame.x,
+            entry.frame.y,
+            entry.frame.width,
+            entry.frame.height,
             centerX - width / 2,
             centerY - height / 2,
             width,
             height,
           );
-        }
-        context.globalAlpha = 1;
+          context.restore();
+        };
+        drawCenter(center.art);
+        drawCenter(center.highlight, center.highlight?.rotation ?? 0);
+        drawCenter(center.ring);
 
         const nodeRadii = new Map<string, number>();
         for (const { node, taken, frame } of artworkNodes) {
@@ -471,8 +490,8 @@ export default function PassiveTreePoe2({
     artwork.available,
     artworkNodes,
     artworkUrls,
-    backgrounds,
     baseRadius,
+    center,
     points,
     size.h,
     size.w,
@@ -516,35 +535,42 @@ export default function PassiveTreePoe2({
     );
   }, [artwork.available, baseRadius, points, strokeWidth, tree]);
 
+  const centerFrame = (
+    entry: { width: number; height: number; frame: TreeSpriteFrame } | undefined,
+    key: string,
+    rotation = 0,
+  ) => {
+    if (!entry) return null;
+    const { frame } = entry;
+    return (
+      <g key={key} transform={rotation ? `rotate(${rotation} 0 0)` : undefined}>
+        <svg
+          x={-entry.width / 2}
+          y={-entry.height / 2}
+          width={entry.width}
+          height={entry.height}
+          viewBox={`0 0 ${frame.width} ${frame.height}`}
+          preserveAspectRatio="none"
+          overflow="hidden"
+        >
+          <image
+            href={frame.href}
+            x={-frame.x}
+            y={-frame.y}
+            width={frame.sheetWidth}
+            height={frame.sheetHeight}
+            preserveAspectRatio="none"
+          />
+        </svg>
+      </g>
+    );
+  };
+
   const backgroundLayer = artwork.available ? null : (
     <g aria-hidden="true">
-      {backgrounds.map((background, index) => {
-        const { frame } = background;
-        const left = background.x - background.width / 2;
-        const top = background.y - background.height / 2;
-        return (
-          <g key={`background-${index}`} opacity={0.45}>
-            <svg
-              x={left}
-              y={top}
-              width={background.width}
-              height={background.height}
-              viewBox={`0 0 ${frame.width} ${frame.height}`}
-              preserveAspectRatio="none"
-              overflow="hidden"
-            >
-              <image
-                href={frame.href}
-                x={-frame.x}
-                y={-frame.y}
-                width={frame.sheetWidth}
-                height={frame.sheetHeight}
-                preserveAspectRatio="none"
-              />
-            </svg>
-          </g>
-        );
-      })}
+      {centerFrame(center.art, 'center-art')}
+      {centerFrame(center.highlight, 'center-highlight', center.highlight?.rotation ?? 0)}
+      {centerFrame(center.ring, 'center-ring')}
     </g>
   );
 
