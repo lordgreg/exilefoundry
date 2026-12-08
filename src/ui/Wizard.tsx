@@ -36,6 +36,7 @@ import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
+import SyncToast, { type SyncNotice } from './save/SyncToast.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
 import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
 import {
@@ -155,6 +156,7 @@ function FilterPageBody({
   const filenameNoticeRef = useRef<string | null>(null);
   /** The build arrived from a share code in this session. */
   const importedRef = useRef<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
   const [notice, setNotice] = useState<string | null>(() => {
     const clones = discardLegacyClones();
     const builds = discardLegacyBuilds();
@@ -348,23 +350,29 @@ function FilterPageBody({
       })
       .then((result) => {
         if (result.ok) {
-          setNotice(
-            updateKind === 'presets'
-              ? 'Your filter was updated with the latest presets.'
-              : 'Your filter was updated to the latest version.',
-          );
+          setSyncNotice({
+            kind: 'success',
+            title: 'Filter synced',
+            detail: `${filter.fileName} in ${folder.handle?.name} was updated with ${
+              updateKind === 'presets' ? 'the latest presets' : 'the latest version'
+            }.`,
+          });
           return;
         }
-        setNotice(
-          `${filter.fileName} in ${folder.handle?.name} was made with ${
+        setSyncNotice({
+          kind: 'error',
+          title: 'Filter sync failed',
+          detail: `${filter.fileName} in ${folder.handle?.name} was made with ${
             updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
           }. Check the build, then Save to update it; the old file is kept as .bak.`,
-        );
+        });
       })
       .catch(() => {
-        setNotice(
-          `Could not update ${filter.fileName}. Check the build, then Save to update it.`,
-        );
+        setSyncNotice({
+          kind: 'error',
+          title: 'Filter sync failed',
+          detail: `Could not update ${filter.fileName}. Check the build, then Save to update it.`,
+        });
       });
   }, [
     filter?.fileName,
@@ -776,6 +784,8 @@ function FilterPageBody({
           onDownload={() => void download()}
         />
       )}
+
+      <SyncToast notice={syncNotice} onDismiss={() => setSyncNotice(null)} />
     </FilterPageShell>
   );
 }
