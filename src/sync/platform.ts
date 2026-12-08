@@ -18,6 +18,18 @@ export const POE2_LINUX_FILTER_PATH =
 export const POE2_WINDOWS_FILTER_PATH =
   '%userprofile%\\Documents\\My Games\\Path of Exile 2';
 
+/**
+ * The in-game Build Planner watches a `BuildPlanner` folder inside the same
+ * Path of Exile 2 documents directory. The Windows path and the SteamOS shape
+ * are documented by GGG:
+ * https://www.pathofexile.com/developer/docs/game#buildplanner
+ */
+export const POE2_WINDOWS_BUILD_PLANNER_PATH =
+  '%userprofile%\\Documents\\My Games\\Path of Exile 2\\BuildPlanner';
+export const POE2_LINUX_BUILD_PLANNER_PATH =
+  'steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2/BuildPlanner';
+export const POE2_BUILD_PLANNER_FOLDER = 'BuildPlanner';
+
 export function platformFrom(value: string): Platform {
   if (/windows|win32|win64/i.test(value)) return 'windows';
   if (/linux|x11/i.test(value)) return 'linux';
@@ -56,6 +68,31 @@ export function poe2FilterPathHint(platform: Platform): string {
     return `Linux/Steam: under your Steam library, use ${POE2_LINUX_FILTER_PATH}.`;
   }
   return 'No verified PoE 2 filter-folder path is available for this platform.';
+}
+
+/** Where the game watches for `.build` files. */
+export function poe2BuildPlannerPathHint(platform: Platform): string {
+  if (platform === 'windows') {
+    return `Windows: choose ${POE2_WINDOWS_BUILD_PLANNER_PATH}. Create it if it does not exist.`;
+  }
+  if (platform === 'linux') {
+    return `Linux/Steam: choose the BuildPlanner folder inside your Path of Exile 2 prefix, e.g. ${POE2_LINUX_BUILD_PLANNER_PATH}.`;
+  }
+  return 'No verified PoE 2 BuildPlanner folder path is available for this platform.';
+}
+
+/** Why a folder write failed, in the terms of the Build Planner. */
+export function poe2BuildPlannerPermissionHint(platform: Platform): string {
+  if (platform === 'windows') {
+    return `Windows: give your user Modify permission on the Path of Exile 2 folder. ${poe2BuildPlannerPathHint(platform)}`;
+  }
+  if (platform === 'mac') {
+    return `macOS: allow your user to read and write the Path of Exile 2 folder. ${poe2BuildPlannerPathHint(platform)}`;
+  }
+  if (platform === 'linux') {
+    return `Linux/Steam: make the Path of Exile 2 folder writable for your user. ${poe2BuildPlannerPathHint(platform)}`;
+  }
+  return `Make the Build Planner folder writable for your user. ${poe2BuildPlannerPathHint(platform)}`;
 }
 export const BRAVE_FILE_ACCESS_FLAG = 'brave://flags/#file-system-access-api';
 

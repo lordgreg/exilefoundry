@@ -7,7 +7,7 @@ import { copyText } from '../download.ts';
  * One published code carries every measured step as its own tree, item set and
  * skill set. PoB opens on the red-map step; the notes explain the rest.
  */
-export default function PobCode({
+export default function PobCodeActions({
   buildId,
   pob,
   game = 'poe1',
@@ -21,9 +21,9 @@ export default function PobCode({
   const link = getPobLink(buildId, pob.codeHash);
   const isPoe2 = game === 'poe2';
   return (
-    <section aria-labelledby="pob">
-      <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        Path of Building
+    <div className="mt-4 border-t border-ink-700 pt-4">
+      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+        {isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
       </h3>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
@@ -73,6 +73,6 @@ export default function PobCode({
           aria-label={isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
         />
       </details>
-    </section>
+    </div>
   );
 }

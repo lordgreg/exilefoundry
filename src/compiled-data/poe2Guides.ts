@@ -120,3 +120,70 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
   return POE2_GUIDES.find((guide) => guide.id === id);
 }
+
+export const POE2_ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
+
+/** Every authored sub-step, in root order. */
+export function poe2OrderedSteps(guide: Poe2Guide): Poe2GuideStep[] {
+  return POE2_ROOT_IDS.flatMap((rootId) => guide.steps[rootId]?.sub ?? []);
+}
+
+/**
+ * The tree, gear and charms the page shows for one step. PoE 2 authors a
+ * checkpoint or inventory only where it changes, so later steps inherit the
+ * previous authored value. The guide page and the Build Planner export both
+ * read this one view so they can never disagree.
+ */
+export interface Poe2StepSnapshot {
+  step: string;
+  stepData: Poe2GuideStep | undefined;
+  tree: number[];
+  previousTree: number[];
+  ascendancy: number[];
+  gear: GearItem[];
+  charms: GearItem[];
+}
+
+export function poe2StepSnapshot(
+  guide: Poe2Guide,
+  step: string,
+): Poe2StepSnapshot {
+  const ordered = poe2OrderedSteps(guide);
+  const index = ordered.findIndex((entry) => entry.id === step);
+  const window = ordered.slice(0, Math.max(index + 1, 0));
+
+  const checkpointStep = window
+    .slice()
+    .reverse()
+    .find((entry) => guide.tree.checkpoints?.[entry.id])?.id;
+  const tree = checkpointStep
+    ? (guide.tree.checkpoints?.[checkpointStep] ?? [])
+    : [];
+  const previousCheckpoint = checkpointStep
+    ? ordered
+        .slice(0, ordered.findIndex((entry) => entry.id === checkpointStep))
+        .reverse()
+        .map((entry) => guide.tree.checkpoints?.[entry.id])
+        .find(Boolean)
+    : undefined;
+
+  const latest = <T>(value: Record<string, T[]> | undefined): T[] => {
+    const direct = value?.[step];
+    if (direct) return direct;
+    for (const entry of window.slice().reverse()) {
+      const found = value?.[entry.id];
+      if (found) return found;
+    }
+    return [];
+  };
+
+  return {
+    step,
+    stepData: index >= 0 ? ordered[index] : undefined,
+    tree,
+    previousTree: previousCheckpoint ?? [],
+    ascendancy: guide.tree.ascendancyAllocations?.[step] ?? [],
+    gear: latest(guide.gear),
+    charms: latest(guide.charms),
+  };
+}

@@ -18,6 +18,8 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 
 `src/changelog.ts` holds the site's release and commit data, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
 
+The PoE 2 guide also exports an in-game Build Planner file (`*.build`). `src/compiled-data/poe2BuildPlanner.ts` builds it from the same step snapshot the page renders, `src/generated/poe2/build-planner.json` maps guide node and gem names to the pinned official ids, and `src/sync/buildFiles.ts` reuses the folder-writing primitives while checking the filename, author and link before writing into the game's `BuildPlanner` folder.
+
 Inside `src/core/`, domain responsibilities are split into focused modules:
 
 - `archetypes/` — archetype types, validator, and curated matrix.

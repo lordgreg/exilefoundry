@@ -10,7 +10,7 @@ import InventoryPanel from '../InventoryPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
-import PobCode from '../build/PobCode.tsx';
+import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
@@ -26,6 +26,8 @@ import {
 import {
   getPoe2Guide,
   POE2_GUIDES,
+  poe2OrderedSteps,
+  poe2StepSnapshot,
   type Poe2Guide,
   type Poe2GuideStep,
 } from '../../compiled-data/poe2Guides.ts';
@@ -97,11 +99,11 @@ export function guideAnchorHash(buildId: string, stepId?: string): string {
   return `#build=${encodeURIComponent(buildId)}${stepId ? `&step=${encodeURIComponent(stepId)}` : ''}`;
 }
 
-function allSteps(guide: Poe2Guide): Poe2GuideStep[] {
-  return ROOT_IDS.flatMap((rootId) => guide.steps[rootId]?.sub ?? []);
-}
-
-/**
+/*
+ * The guide page uses the authored roots for navigation. The tree, gear and
+ * charm view comes from `poe2StepSnapshot`, shared with the Build Planner
+ * export.
+ *//**
  * Project the authored roots into the same step view the PoE 1 page uses.
  * The published PoE 1 compiler computes `from`; PoE 2 authors JSON directly,
  * so the page derives the same inclusive window here.
@@ -180,54 +182,24 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
   const roots = toStepRoots(guide);
   const step = resolveStepId(roots, stepId);
-  const orderedSteps = allSteps(guide);
+  const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
-  const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
   const plan = planFor(stepData);
   const chips = guideChips(guide);
-  const selectedTree = guide.tree.checkpoints?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.tree.checkpoints?.[entry.id])
-      .find(Boolean) ??
-    [];
-  const checkpointStep = guide.tree.checkpoints?.[step]
-    ? step
-    : orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .find((entry) => guide.tree.checkpoints?.[entry.id])?.id;
-  const previousCheckpoint = checkpointStep
-    ? orderedSteps
-      .slice(0, orderedSteps.findIndex((entry) => entry.id === checkpointStep))
-      .reverse()
-      .map((entry) => guide.tree.checkpoints?.[entry.id])
-      .find(Boolean)
-    : undefined;
+  const snapshot = poe2StepSnapshot(guide, step);
+  const selectedTree = snapshot.tree;
+  const previousCheckpoint = snapshot.previousTree;
   const currentStepView = currentStep(roots, step);
   const treeLabel = currentStepView ? stepRangeLabel(currentStepView) : guide.name;
-  const selectedAscendancy = guide.tree.ascendancyAllocations?.[step] ?? [];
+  const selectedAscendancy = snapshot.ascendancy;
   const ascendancySlugIds = usePoe2AscendancyIds(guide.ascendancy);
   const visibleAscendancyOrder = allocatedAscendancyAwards(
     guide.ascendancyOrder,
     ascendancySlugIds,
     selectedAscendancy,
   );
-  const selectedGear = guide.gear?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.gear?.[entry.id])
-      .find(Boolean) ??
-    [];
-  const selectedCharms = guide.charms?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.charms?.[entry.id])
-      .find(Boolean) ??
-    [];
+  const selectedGear = snapshot.gear;
+  const selectedCharms = snapshot.charms;
 
   const selectStep = (next: string) => {
     window.location.hash = guideAnchorHash(guide.id, next);
@@ -489,21 +461,13 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         )}
       </section>
 
-      {guide.pob ? (
-        <PobCode buildId={guide.id} pob={guide.pob} game="poe2" />
-      ) : (
-        <section aria-labelledby="pob">
-          <h3
-            id="pob"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
-          >
-            Path of Building
-          </h3>
-          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-            No PoB2 export is published for this guide yet.
-          </p>
-        </section>
-      )}
+      <PathOfBuildingPanel
+        buildId={guide.id}
+        pob={guide.pob}
+        game="poe2"
+        guide={guide}
+        step={step}
+      />
 
       <section id="filter" aria-labelledby="filter-title">
         <h2

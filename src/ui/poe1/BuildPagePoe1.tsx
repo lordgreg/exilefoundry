@@ -26,7 +26,7 @@ import FeedbackPanel from '../FeedbackPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancySelection.ts';
-import PobCode from '../build/PobCode.tsx';
+import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import StepPicker from '../build/StepPicker.tsx';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
@@ -566,7 +566,7 @@ export default function BuildPagePoe1() {
             </section>
           )}
 
-          {build.pob && <PobCode buildId={build.id} pob={build.pob} />}
+          {build.pob && <PathOfBuildingPanel buildId={build.id} pob={build.pob} />}
 
           <section aria-labelledby="filter">
             <h3
