@@ -3,13 +3,21 @@ import {
   ensurePermission,
   pickDirectory,
   probeDirectory,
+  readTextFile,
   supportsDirectoryPicker,
   type WriteProbe,
 } from '../../sync/fileSystem.ts';
 import { validateBuildArtifact, writeBuildFile } from '../../sync/buildFiles.ts';
 import {
+  syncBuildPlannerFile,
+  type BuildPlannerSyncResult,
+} from '../../sync/buildPlannerSync.ts';
+import { hashText } from '../../sync/snapshot.ts';
+import {
   clearDirectoryHandle,
+  loadBuildPlannerWriteSnapshot,
   loadDirectoryHandle,
+  saveBuildPlannerWriteSnapshot,
   saveDirectoryHandle,
 } from '../../sync/handles.ts';
 import {
@@ -39,13 +47,15 @@ export interface Poe2BuildPlannerFolder {
   grant: () => Promise<void>;
   test: () => Promise<void>;
   write: (fileName: string, text: string) => Promise<BuildPlannerWriteResult>;
+  /** Rewrites an outdated build only when the write is proven safe. */
+  autoWrite: (fileName: string, text: string) => Promise<BuildPlannerSyncResult>;
   forget: () => Promise<void>;
 }
 
 /**
  * PoE 2's BuildPlanner folder, restored from its own IndexedDB key so it never
  * shares a handle with the filter folder. Restore only queries permission;
- * the game watches writes, so there is no automatic rewrite.
+ * a verified rewrite runs separately so a changed or foreign file is kept.
  */
 export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
   const [supported] = useState(supportsDirectoryPicker);
@@ -215,6 +225,10 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         }
 
         const { backup } = await writeBuildFile(handle, checked.fileName, checked.text);
+        await saveBuildPlannerWriteSnapshot({
+          fileName: checked.fileName,
+          textHash: hashText(checked.text),
+        }, GAME);
         setProbe('ok');
         return {
           ok: true,
@@ -233,6 +247,38 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
       }
     },
     [abandonRestore, handle, platform],
+  );
+
+  const autoWrite = useCallback(
+    async (fileName: string, text: string): Promise<BuildPlannerSyncResult> => {
+      if (!handle) return { ok: false, reason: 'missing-file' };
+
+      const current = await ensurePermission(handle, false);
+      setPermission(current);
+      if (current !== 'granted') return { ok: false, reason: 'permission' };
+
+      setBusy(true);
+      try {
+        const result = await syncBuildPlannerFile(
+          {
+            readText: (name) => readTextFile(handle, name),
+            write: async (name, next) => {
+              await writeBuildFile(handle, name, next);
+            },
+          },
+          {
+            load: (name) => loadBuildPlannerWriteSnapshot(name, GAME),
+            save: (snapshot) => saveBuildPlannerWriteSnapshot(snapshot, GAME),
+          },
+          { fileName, text },
+        );
+        if (result.ok) setProbe('ok');
+        return result;
+      } finally {
+        setBusy(false);
+      }
+    },
+    [handle],
   );
 
   const forget = useCallback(async () => {
@@ -262,6 +308,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     grant,
     test,
     write,
+    autoWrite,
     forget,
   };
 }
