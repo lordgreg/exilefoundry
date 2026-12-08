@@ -49,7 +49,7 @@ export interface Poe2FiltersFolder {
   /** Re-requests write permission after a denial or restart. */
   grant: () => Promise<void>;
   test: () => Promise<void>;
-  write: (artifact: ValidatedPoe2Artifact) => Promise<Poe2WriteResult>;
+  write: (artifact: ValidatedPoe2Artifact, fileName?: string) => Promise<Poe2WriteResult>;
   /** Removes only PoE 2 files ExileFoundry wrote; PoE 1 files are skipped. */
   remove: (names: string[]) => Promise<void>;
   forget: () => Promise<void>;
@@ -229,7 +229,10 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
   }, [abandonRestore, grant, handle, permission, runProbe]);
 
   const write = useCallback(
-    async (artifact: ValidatedPoe2Artifact): Promise<Poe2WriteResult> => {
+    async (
+      artifact: ValidatedPoe2Artifact,
+      fileName = artifact.fileName,
+    ): Promise<Poe2WriteResult> => {
       if (!handle) {
         return {
           ok: false,
@@ -245,7 +248,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       const checked = validatePoe2ArtifactOwnership({
         compiled: artifact.compiled,
         game: artifact.game,
-        fileName: artifact.fileName,
+        fileName,
         text: artifact.text,
         appVersion: artifact.appVersion,
         presetVersion: artifact.presetVersion,
@@ -254,7 +257,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       if (!checked.ok) {
         return {
           ok: false,
-          message: `Refused to write ${artifact.fileName}: file validation failed (${checked.reason}).`,
+          message: `Refused to write ${fileName}: file validation failed (${checked.reason}).`,
         };
       }
 
