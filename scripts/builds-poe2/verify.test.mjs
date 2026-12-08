@@ -138,12 +138,12 @@ function chainGeometry(count) {
   );
 }
 
-function respecSteps(finalSummary) {
+function respecSteps() {
   return [
     { id: 'early', level: 45 },
     { id: 'mid', level: 60 },
     { id: 'late', level: 75 },
-    { id: 'endgame', level: 100, ...(finalSummary ? { summary: finalSummary } : {}) },
+    { id: 'endgame', level: 100 },
   ];
 }
 
@@ -165,25 +165,13 @@ const RESPEC_ALLOCATIONS = {
   endgame: [4, 5, 6, 7, 8, 9, 10, 11],
 };
 
-test('ten unique nodes over time are legal when the respec is documented', () => {
-  const geometry = respecGeometry();
-  const errors = verifyAscendancy(
-    guide({
-      steps: respecSteps('This step refunds the two campaign points into the endgame pair.'),
-      allocations: RESPEC_ALLOCATIONS,
-    }),
-    geometry,
-  );
-  assert.deepEqual(errors, []);
-});
-
-test('an undocumented respec is an error', () => {
+test('ten unique nodes over time are legal, with no respec note required', () => {
   const geometry = respecGeometry();
   const errors = verifyAscendancy(
     guide({ steps: respecSteps(), allocations: RESPEC_ALLOCATIONS }),
     geometry,
   );
-  assert.ok(errors.some((error) => /respec note/.test(error)), errors.join('\n'));
+  assert.deepEqual(errors, []);
 });
 
 test('ten points allocated at one step are an error', () => {

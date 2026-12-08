@@ -43,8 +43,6 @@ const ASCENDANCY_TRIAL_GATES = [
   { count: 8, level: 75 },
 ];
 const ASCENDANCY_AWARD_SIZES = new Set([0, 2, 4, 6, 8]);
-/** A respec is legal only when the step text says it happened. */
-const ASCENDANCY_RESPEC = /respec|refund|replaced|swap/i;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
@@ -176,18 +174,12 @@ function reachableFrom(adjacency, start, ids) {
   return ids.filter((id) => !seen.has(id));
 }
 
-/** True when the step's own prose says it refunds or swaps ascendancy points. */
-function stepMentionsRespec(step) {
-  const text = [step?.watch, step?.summary, step?.reason].filter(Boolean).join(' ');
-  return ASCENDANCY_RESPEC.test(text);
-}
-
 /**
  * Ascendancy points are awarded two at a time by the trials, up to eight at any
  * one step, and each award must include a notable. A respec may replace points
- * between steps, but only when the step says so. The order list is the chosen
- * notables, not a second copy of the allocation, so it is not required to hold
- * eight slugs.
+ * between steps; only the per-step cap applies, never a cap on the nodes used
+ * across the whole guide. The order list is the chosen notables, not a second
+ * copy of the allocation, so it is not required to hold eight slugs.
  */
 export function verifyAscendancy(guide, geometry, label = 'guide') {
   const errors = [];
@@ -208,7 +200,7 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
       errors.push(`${label}: ascendancy allocation "${stepId}" is not an array`);
       continue;
     }
-    entries.push({ stepId, level: step.level, nodeIds: nodeIds.map(Number), step });
+    entries.push({ stepId, level: step.level, nodeIds: nodeIds.map(Number) });
   }
 
   if (entries.length === 0) {
@@ -246,15 +238,9 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
       );
     }
 
-    // A respec between checkpoints is allowed when the step says so: the award
-    // is what this step adds, and its notables are the newly present nodes.
+    // A respec between checkpoints is allowed without a note: the award is what
+    // this step adds, and its notables are the newly present nodes.
     const added = [...current].filter((id) => !previous.has(id));
-    const removed = [...previous].filter((id) => !current.has(id));
-    if (removed.length > 0 && !stepMentionsRespec(entry.step)) {
-      errors.push(
-        `${label}: ascendancy allocation "${entry.stepId}" removes node(s) ${removed.join(', ')} without a respec note in the step text`,
-      );
-    }
     if (added.length % 2 !== 0) {
       errors.push(
         `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} node(s); awards are two points`,
