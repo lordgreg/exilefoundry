@@ -55,7 +55,7 @@ npm run verify:poe2      # structural PoE 2 guide checks (advisory)
 
 `verify:poe2` checks node existence, connected checkpoints, legal
 checkpoint-to-checkpoint respecs, ascendancy allocation, gear slots and gem-link
-sizes against the pinned 0.5.0 tree geometry. It is not a Path of Building
+sizes against the pinned 0.5.5 tree geometry. It is not a Path of Building
 measurement and does not prove damage, life or Spirit.
 
 ### Optional PoB 2 numerical check

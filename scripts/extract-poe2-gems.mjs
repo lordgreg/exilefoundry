@@ -1,91 +1,112 @@
 #!/usr/bin/env node
 /**
- * Extract the pinned Path of Building PoE 2 gem metadata used by the guide's
- * skills panel.
+ * Build the guide gem metadata from the pinned RePoE PoE 2 0.5.5.10 export.
  *
- * The source is the generated `src/Data/Gems.lua` table from the pinned
- * PathOfBuilding-PoE2 commit. It gives names, gem type, tags, support family,
- * attribute requirements, tier and natural maximum level. It does not contain
- * effect descriptions or artwork, so the guide does not claim either.
- *
- * Usage:
  *   node scripts/extract-poe2-gems.mjs
- *   node scripts/extract-poe2-gems.mjs --source /path/to/Gems.lua
+ *   node scripts/extract-poe2-gems.mjs --source /path/to/skill_gems.json
  *
- * The cached PoB checkout lives outside the repository
- * (`.cache/poe2-spike/upstream/...`), so this command is a maintenance tool,
- * not part of `npm test` or the deploy build. The generated JSON is committed.
+ * RePoE carries the game's own 0.5.5 gem list, including gems that PoB has not
+ * added yet (for example Prolonged Duration III). The generated JSON is
+ * committed; this is a maintenance command, not part of `npm test` or deploy.
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/gems.json');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
-const DEFAULT_SOURCE = resolve(
-  ROOT,
-  '.cache/poe2-spike/upstream/src/Data/Gems.lua',
-);
 
 export const SOURCE = Object.freeze({
-  repository: 'PathOfBuildingCommunity/PathOfBuilding-PoE2',
-  commit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
-  path: 'src/Data/Gems.lua',
-  sha256: '1ccea00a77c66dded39ee6c5d477d705c0e2602348d752982d075ac56136ffe1',
+  repository: 'repoe-fork/poe2',
+  commit: PIN.dataCommit,
+  path: 'data/skill_gems.json',
+  sha256: PIN.skillGemsSha256,
+  dataExport: PIN.dataExport,
 });
 
 /**
- * The guide is pinned to 0.5.0 names. The PoB table uses the 1.0 names for
- * these three supports; keep the guide label and record the source name.
+ * Guide labels that differ from the game's gem name. The minion suffix is
+ * handled separately because it is a regular guide convention.
  */
 export const ALIASES = Object.freeze({
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
+  "Morrigan's Insight": "Mórrigan's Insight",
 });
 
-const ATTRIBUTE_ORDER = [
-  ['strength', 'reqStr', 'Strength'],
-  ['dexterity', 'reqDex', 'Dexterity'],
-  ['intelligence', 'reqInt', 'Intelligence'],
-];
+const COLOURS = { b: 'blue', g: 'green', r: 'red', w: 'white' };
+const INTERNAL_TAGS = new Set([
+  'intelligence',
+  'strength',
+  'dexterity',
+  'grants_active_skill',
+  'support',
+]);
 
 function fail(message) {
   throw new Error(message);
 }
 
-function field(body, name) {
-  const match = new RegExp(`\\n\\t\\t${name} = "([^"]*)"`).exec(`\n${body}`);
-  return match?.[1];
+function sourceNameFor(guideName) {
+  const alias = ALIASES[guideName] ?? guideName;
+  return alias.endsWith(' Minion') ? alias.slice(0, -' Minion'.length) : alias;
 }
 
-function numberField(body, name) {
-  const match = new RegExp(`\\n\\t\\t${name} = (\\d+)`).exec(`\n${body}`);
-  return match ? Number(match[1]) : undefined;
+function attributeFor(weights) {
+  const entries = [
+    ['Strength', weights.strength ?? 0],
+    ['Dexterity', weights.dexterity ?? 0],
+    ['Intelligence', weights.intelligence ?? 0],
+  ];
+  const max = Math.max(...entries.map(([, value]) => value));
+  if (max <= 0) return 'None';
+  return entries.filter(([, value]) => value === max).map(([label]) => label).join(' / ');
 }
 
-export function parseGemsLua(text) {
+function canonical(records, kind) {
+  return records
+    .filter((record) => (kind === 'support' ? record.gem_type === 'support' : record.gem_type !== 'support'))
+    .sort((a, b) => {
+      const released = Number(b.base_item?.release_state === 'released') -
+        Number(a.base_item?.release_state === 'released');
+      if (released !== 0) return released;
+      const canonicalPath = Number(b.base_item?.id?.startsWith('Metadata/Items/Gems/')) -
+        Number(a.base_item?.id?.startsWith('Metadata/Items/Gems/'));
+      if (canonicalPath !== 0) return canonicalPath;
+      return String(a.base_item?.id ?? '').localeCompare(String(b.base_item?.id ?? ''));
+    })[0];
+}
+
+function project(guideName, record) {
+  const weights = record.requirement_weights ?? {};
+  const tags = (record.tags ?? []).filter((tag) => !INTERNAL_TAGS.has(tag));
+  return {
+    name: guideName,
+    sourceName: record.base_item.display_name === guideName ? undefined : record.base_item.display_name,
+    kind: record.gem_type === 'support' ? 'support' : 'skill',
+    gemType: record.gem_type === 'support'
+      ? 'Support'
+      : record.gem_type === 'spirit' ? 'Spirit' : 'Skill',
+    colour: COLOURS[record.color] ?? 'white',
+    attribute: attributeFor(weights),
+    tags,
+    requirements: {
+      strength: weights.strength ?? 0,
+      dexterity: weights.dexterity ?? 0,
+      intelligence: weights.intelligence ?? 0,
+    },
+  };
+}
+
+export function indexSkillGems(skillGems) {
   const byName = new Map();
-  for (const match of text.matchAll(/\n\t\["([^"]+)"\] = \{\n([\s\S]*?)\n\t\},/g)) {
-    const id = match[1];
-    const body = match[2];
-    const name = field(body, 'name');
+  for (const record of Object.values(skillGems)) {
+    const name = record?.base_item?.display_name;
     if (!name) continue;
-    const record = {
-      id,
-      name,
-      gemType: field(body, 'gemType') ?? 'Unknown',
-      tagString: field(body, 'tagString') ?? '',
-      category: field(body, 'gemFamily'),
-      support: body.includes('support = true'),
-      reqStr: numberField(body, 'reqStr') ?? 0,
-      reqDex: numberField(body, 'reqDex') ?? 0,
-      reqInt: numberField(body, 'reqInt') ?? 0,
-      tier: numberField(body, 'Tier'),
-      maxLevel: numberField(body, 'naturalMaxLevel'),
-    };
     const records = byName.get(name) ?? [];
     records.push(record);
     byName.set(name, records);
@@ -93,67 +114,28 @@ export function parseGemsLua(text) {
   return byName;
 }
 
-/** Colour follows the highest attribute weight; ties use Str, then Dex, then Int. */
-export function colourFor(record) {
-  const weights = [
-    { colour: 'red', attribute: 'Strength', weight: record.reqStr ?? 0 },
-    { colour: 'green', attribute: 'Dexterity', weight: record.reqDex ?? 0 },
-    { colour: 'blue', attribute: 'Intelligence', weight: record.reqInt ?? 0 },
-  ];
-  const max = Math.max(...weights.map((entry) => entry.weight));
-  if (max <= 0) return { colour: 'white', attribute: 'None' };
-  const chosen = weights.find((entry) => entry.weight === max);
-  return { colour: chosen.colour, attribute: chosen.attribute };
-}
-
-function attributeFor(record) {
-  return ATTRIBUTE_ORDER
-    .filter(([, key]) => (record[key] ?? 0) > 0)
-    .map(([, , label]) => label)
-    .join(' / ') || 'None';
-}
-
-function project(guideName, record) {
-  const colour = colourFor(record);
-  return {
-    name: guideName,
-    sourceName: record.name === guideName ? undefined : record.name,
-    kind: record.support ? 'support' : 'skill',
-    gemType: record.gemType,
-    colour: colour.colour,
-    attribute: attributeFor(record),
-    tags: record.tagString ? record.tagString.split(', ').filter(Boolean) : [],
-    category: record.category ?? undefined,
-    tier: record.tier && record.tier > 0 ? record.tier : undefined,
-    maxLevel: record.maxLevel && record.maxLevel > 0 ? record.maxLevel : undefined,
-    requirements: {
-      strength: record.reqStr ?? 0,
-      dexterity: record.reqDex ?? 0,
-      intelligence: record.reqInt ?? 0,
-    },
-  };
-}
-
 export function resolveGuideGems(byName, usages) {
   const gems = {};
   const missing = [];
-  for (const [guideName, roles] of [...usages].sort(([a], [b]) => a.localeCompare(b))) {
-    const sourceName = ALIASES[guideName] ?? guideName;
+  for (const [guideName] of [...usages].sort(([a], [b]) => a.localeCompare(b))) {
+    const sourceName = sourceNameFor(guideName);
     const records = byName.get(sourceName) ?? [];
     if (records.length === 0) {
       missing.push(guideName);
       continue;
     }
-    // Keep every source variant for a guide name. Unleash exists as both a
-    // skill and a support; the lookup chooses by the gem's position in a link.
-    const facts = records
-      .map((record) => project(guideName, record))
-      .sort((a, b) => a.kind.localeCompare(b.kind) || (a.sourceName ?? a.name).localeCompare(b.sourceName ?? b.name));
+    const facts = [];
+    for (const kind of ['skill', 'support']) {
+      const record = canonical(records, kind);
+      if (record) facts.push(project(guideName, record));
+    }
+    if (facts.length === 0) {
+      missing.push(guideName);
+      continue;
+    }
     gems[guideName] = facts;
   }
-  if (missing.length > 0) {
-    fail(`Pinned gem metadata is missing: ${missing.join(', ')}`);
-  }
+  if (missing.length > 0) fail(`Pinned 0.5.5 gem metadata is missing: ${missing.join(', ')}`);
   return gems;
 }
 
@@ -177,9 +159,21 @@ async function readUsages() {
   return usages;
 }
 
+async function readSource(path) {
+  if (path) {
+    const bytes = await readFile(path);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    if (digest !== SOURCE.sha256) {
+      fail(`skill_gems.json SHA-256 mismatch: expected ${SOURCE.sha256}, got ${digest}`);
+    }
+    return JSON.parse(bytes.toString('utf8'));
+  }
+  return fetchPinnedJson(SOURCE.path, SOURCE.sha256);
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  let source = DEFAULT_SOURCE;
+  let source = null;
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === '--source') {
       source = resolve(args[index + 1] ?? '');
@@ -189,23 +183,16 @@ async function main() {
     }
   }
 
-  const bytes = await readFile(source);
-  const digest = createHash('sha256').update(bytes).digest('hex');
-  if (digest !== SOURCE.sha256) {
-    fail(`Gems.lua SHA-256 mismatch: expected ${SOURCE.sha256}, got ${digest}`);
-  }
-
-  const byName = parseGemsLua(bytes.toString('utf8'));
-  const usages = await readUsages();
-  const gems = resolveGuideGems(byName, usages);
+  const skillGems = await readSource(source);
+  const gems = resolveGuideGems(indexSkillGems(skillGems), await readUsages());
 
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: '0.5.0',
+    gameVersion: '0.5.5',
     source: {
       ...SOURCE,
-      rule: 'Colour follows the highest attribute weight; ties use Strength, then Dexterity, then Intelligence.',
+      rule: 'Colour and attribute are the game data; attribute lists every tied requirement.',
       scope: 'Only gem names referenced by src/builds-poe2/*.json.',
       aliases: ALIASES,
     },

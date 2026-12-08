@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseGemsLua, SOURCE as GEM_SOURCE } from './extract-poe2-gems.mjs';
+import { parseGemsLua, SOURCE as GEM_SOURCE } from './poe2-gems-lua.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/build-planner.json');
@@ -37,7 +37,7 @@ const DEFAULT_MANIFEST = resolve(
 );
 const DEFAULT_GEMS = resolve(
   ROOT,
-  '.cache/poe2-spike/upstream/src/Data/Gems.lua',
+  '.cache/poe2-spike/upstream-0.24.0/src/Data/Gems.lua',
 );
 
 /**
@@ -48,6 +48,7 @@ const GEM_ALIASES = {
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
+  "Morrigan's Insight": "Mórrigan's Insight",
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',
@@ -217,7 +218,7 @@ async function main() {
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: sourceInfo.patch ?? data.tree ?? '0.5.0',
+    gameVersion: '0.5.5',
     source: {
       tree: {
         repository: sourceInfo.repository ?? 'grindinggear/poe2-skilltree-export',
@@ -225,6 +226,11 @@ async function main() {
         commit: sourceInfo.commit ?? null,
         path: 'data.json',
         sha256: createHash('sha256').update(bytes).digest('hex'),
+        verifiedAgainst: '0.5.5',
+        verificationSource: {
+          repository: 'PathOfBuildingCommunity/PathOfBuilding-PoE2',
+          commit: 'f97c134958d8d9b8288f8a2ccfe1087d5846e967',
+        },
       },
       gems: {
         repository: GEM_SOURCE.repository,

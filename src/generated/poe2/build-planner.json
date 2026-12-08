@@ -1,20 +1,25 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "gameVersion": "0.5.0",
+  "gameVersion": "0.5.5",
   "source": {
     "tree": {
       "repository": "https://github.com/grindinggear/poe2-skilltree-export",
       "tag": "0.5.0",
       "commit": "8d9b16743be1a43faa3cb150673a2335e66335a2",
       "path": "data.json",
-      "sha256": "2b2ea598d492bdb02af7afcf4e897988440da6f55692199f42d5615b22c6386e"
+      "sha256": "2b2ea598d492bdb02af7afcf4e897988440da6f55692199f42d5615b22c6386e",
+      "verifiedAgainst": "0.5.5",
+      "verificationSource": {
+        "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+        "commit": "f97c134958d8d9b8288f8a2ccfe1087d5846e967"
+      }
     },
     "gems": {
       "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "commit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+      "commit": "f97c134958d8d9b8288f8a2ccfe1087d5846e967",
       "path": "src/Data/Gems.lua",
-      "sha256": "1ccea00a77c66dded39ee6c5d477d705c0e2602348d752982d075ac56136ffe1"
+      "sha256": "9c748de5622b2e52d90f15b13277d7d5440a69b673dd57042ead49c23072765a"
     },
     "scope": "Only ids referenced by src/builds-poe2/*.json.",
     "missingPassives": [
@@ -30,6 +35,7 @@
       "Bind Spectre": "not-in-pinned-table",
       "Empowered Sparks II": "not-in-pinned-table",
       "Font of Rage": "not-in-pinned-table",
+      "Morrigan's Insight": "not-in-pinned-table",
       "Prolonged Duration III": "not-in-pinned-table"
     }
   },
@@ -1683,9 +1689,6 @@
     },
     "Mobility": {
       "support": "Metadata/Items/Gems/SkillGemMobilitySupport"
-    },
-    "Morrigan's Insight": {
-      "support": "Metadata/Items/Gems/SkillGemMorrigansInsightSupport"
     },
     "Multishot I": {
       "support": "Metadata/Items/Gems/SkillGemMultishotSupport"

@@ -85,7 +85,7 @@ function GemTooltip({
       </strong>
       {fact?.sourceName && (
         <span className="mt-0.5 block text-[10px] text-zinc-500">
-          Pinned 0.5.0 source record: {fact.sourceName}
+          Pinned 0.5.5 source record: {fact.sourceName}
         </span>
       )}
       {fact && fact.tags.length > 0 && (
@@ -122,7 +122,7 @@ function GemTooltip({
         <span className="mt-1 block text-zinc-400">{gem.note}</span>
       )}
       <span className="mt-1 block text-[10px] text-zinc-500">
-        Pinned 0.5.0 metadata; no measured quality or links.
+        Pinned 0.5.5 metadata; no measured quality or links.
       </span>
     </>
   );

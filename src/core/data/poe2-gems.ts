@@ -35,6 +35,7 @@ interface GemData {
     commit: string;
     path: string;
     sha256: string;
+    dataExport?: string;
     rule: string;
     scope: string;
     aliases: Record<string, string>;

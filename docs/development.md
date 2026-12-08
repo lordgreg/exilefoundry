@@ -44,7 +44,7 @@ npm run icons:poe1:check     # offline coverage check of the committed icon mani
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned Path of Building PoE 2 `Gems.lua` table. It carries names, tags, support family, attribute weights, tier and maximum level, plus the 0.5.0 aliases the guide still uses; it does not carry descriptions or artwork. Pass `--source <path>` when the pinned PoB checkout is somewhere other than `.cache/poe2-spike/upstream`.
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned PoB2 v0.24.0 0.5.5 tree. Pass `--source` when a cached export is somewhere other than the documented `.cache` path.
 
 ## Build compilation
 

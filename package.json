@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.95.0",
   "type": "module",
-  "description": "ExileFoundry \u2014 Build-specific Path of Exile loot filters in three clicks. Forged by AI. Validated by data.",
+  "description": "ExileFoundry — Build-specific Path of Exile loot filters in three clicks. Forged by AI. Validated by data.",
   "scripts": {
     "dev": "vite",
     "predev": "npm run docs:build",
@@ -47,7 +47,9 @@
     "league:refresh": "node scripts/refresh-league-poe2.mjs",
     "league:check": "node scripts/refresh-league-poe2.mjs --check",
     "registry:refresh:poe2": "node scripts/refresh-registry-poe2.mjs",
-    "registry:check:poe2": "node scripts/refresh-registry-poe2.mjs --check"
+    "registry:check:poe2": "node scripts/refresh-registry-poe2.mjs --check",
+    "tree:poe2:extract": "node scripts/extract-poe2-tree.mjs",
+    "items:poe2:extract": "node scripts/extract-poe2-items.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

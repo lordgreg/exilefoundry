@@ -170,7 +170,7 @@ describe('PoE 2 simulator samples', () => {
     );
   });
 
-  it('binds derived blocks to pinned 0.5.0 repository data', () => {
+  it('binds derived blocks to pinned 0.5.5 repository data', () => {
     const reviewedBases = new Map(
       registryReview.bases.map((entry) => [entry.name, entry]),
     );
