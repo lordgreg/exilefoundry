@@ -48,9 +48,10 @@ A guide is not ready for review without both assets:
   load it, so a missing file is a broken guide. Use only permitted artwork and
   check it on desktop and mobile.
 - **PoB export** in the guide's `pob` block. Publish a real exported code with
-  its `ref`, `checkpoint`, `code`, `codeHash` and measured `steps`; run
-  `npm run builds:build` after changing it. Never hand-write or guess a code,
-  and never let a label-only edit change the code or its steps.
+  its `ref`, `checkpoint`, `code`, `codeHash` and measured `steps` through the
+  existing PoE 1 `builds:*` workflow, then run `npm run builds:build`. Never
+  hand-write or guess a code, and never let a label-only edit change the code or
+  its steps.
 
 ## Checks
 
