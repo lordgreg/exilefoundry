@@ -1,4 +1,5 @@
 import type { WriteSnapshot } from './snapshot.ts';
+import type { BuildPlannerWriteSnapshot } from './buildPlannerSync.ts';
 import type { GameId } from '../core/games/types.ts';
 
 const DB_NAME = 'filterpath';
@@ -161,6 +162,39 @@ export async function saveWriteSnapshot(
       request.onsuccess = () => {
         const snapshots = request.result && typeof request.result === 'object'
           ? { ...request.result as Record<string, WriteSnapshot> }
+          : {};
+        snapshots[snapshot.fileName.toLowerCase()] = snapshot;
+        store.put(snapshots, snapshotKey);
+      };
+      return request;
+    });
+  } catch {
+    // Losing a snapshot only disables an automatic rewrite later.
+  }
+}
+
+/** What ExileFoundry last wrote to one Build Planner file, if remembered. */
+export async function loadBuildPlannerWriteSnapshot(
+  fileName: string,
+  game: GameId = 'poe2',
+): Promise<BuildPlannerWriteSnapshot | null> {
+  const snapshots = await readSnapshots(game, 'build-planner') as unknown as
+    Record<string, BuildPlannerWriteSnapshot>;
+  return snapshots[fileName.toLowerCase()] ?? null;
+}
+
+export async function saveBuildPlannerWriteSnapshot(
+  snapshot: BuildPlannerWriteSnapshot,
+  game: GameId = 'poe2',
+): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+  try {
+    const snapshotKey = keys(game, 'build-planner').snapshots;
+    await transaction('readwrite', (store) => {
+      const request = store.get(snapshotKey);
+      request.onsuccess = () => {
+        const snapshots = request.result && typeof request.result === 'object'
+          ? { ...request.result as Record<string, BuildPlannerWriteSnapshot> }
           : {};
         snapshots[snapshot.fileName.toLowerCase()] = snapshot;
         store.put(snapshots, snapshotKey);

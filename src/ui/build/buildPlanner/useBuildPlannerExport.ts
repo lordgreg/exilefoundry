@@ -1,11 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildPoe2BuildPlannerFile,
   type BuildPlannerExport,
 } from '../../../compiled-data/poe2BuildPlanner.ts';
 import type { Poe2Guide } from '../../../compiled-data/poe2Guides.ts';
 import { hashText } from '../../../sync/snapshot.ts';
+import type { BuildPlannerSyncReason } from '../../../sync/buildPlannerSync.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
+import type { SyncNotice } from '../../save/SyncToast.tsx';
 import { copyText, downloadFilter } from '../../download.ts';
 
 export type BuildPlannerPreview =
@@ -18,9 +20,26 @@ export interface BuildPlannerExportState {
   status: string | null;
   copied: boolean;
   changedSinceWrite: boolean;
+  autoSync: SyncNotice | null;
+  dismissAutoSync: () => void;
   download: () => void;
   copyJson: () => Promise<void>;
   write: () => Promise<void>;
+}
+
+function syncFailure(reason: BuildPlannerSyncReason): string {
+  switch (reason) {
+    case 'permission':
+      return 'Grant folder write access in the Build Planner section, then reload.';
+    case 'file-changed':
+      return 'The file in BuildPlanner changed outside ExileFoundry, so it was left untouched.';
+    case 'missing-file':
+      return 'The previous file is no longer in the BuildPlanner folder. Save it again from the section below.';
+    case 'no-snapshot':
+      return 'This folder does not have a file ExileFoundry wrote before.';
+    case 'write-failed':
+      return 'The folder write could not be completed. The existing file was kept.';
+  }
 }
 
 /**
@@ -46,12 +65,53 @@ export function useBuildPlannerExport(
   const [status, setStatus] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [written, setWritten] = useState<{ fileName: string; hash: string } | null>(null);
+  const [autoSync, setAutoSync] = useState<SyncNotice | null>(null);
+  const autoSyncKey = useRef<string | null>(null);
 
   const currentHash = preview.ok ? hashText(preview.value.text) : '';
   const writtenForCurrent =
     preview.ok && written?.fileName === preview.value.fileName;
   const changedSinceWrite =
     writtenForCurrent && written !== null && written.hash !== currentHash;
+
+  // Mirrors the filter rewrite: only a file ExileFoundry wrote before is
+  // replaced, and only while it still matches the stored snapshot.
+  useEffect(() => {
+    // Wait until restore has resolved the handle's permission; a later Grant
+    // access changes the key and retries.
+    if (!preview.ok || !folder.handle || folder.permission === 'unknown') return;
+    const value = preview.value;
+    const key = `${value.fileName}:${currentHash}:${folder.handle.name}:${folder.permission}`;
+    if (autoSyncKey.current === key) return;
+    autoSyncKey.current = key;
+
+    void folder.autoWrite(value.fileName, value.text).then((result) => {
+      if (result.ok) {
+        if (!result.wrote) return;
+        setWritten({ fileName: value.fileName, hash: currentHash });
+        setStatus(`Updated ${value.fileName} in ${folder.handle?.name}.`);
+        setAutoSync({
+          kind: 'success',
+          title: 'Build Planner synced',
+          detail: `${value.fileName} in ${folder.handle?.name} was updated for this guide.`,
+        });
+        return;
+      }
+      // No file was written by this site yet: the user has not opted into sync.
+      if (result.reason === 'no-snapshot') return;
+      setAutoSync({
+        kind: 'error',
+        title: 'Build Planner sync failed',
+        detail: syncFailure(result.reason),
+      });
+    }).catch(() => {
+      setAutoSync({
+        kind: 'error',
+        title: 'Build Planner sync failed',
+        detail: 'The folder write could not be completed. The existing file was kept.',
+      });
+    });
+  }, [preview, currentHash, folder.handle, folder.permission, folder.autoWrite]);
 
   const download = () => {
     if (!preview.ok) {
@@ -88,6 +148,8 @@ export function useBuildPlannerExport(
     status: status ?? folder.status,
     copied,
     changedSinceWrite,
+    autoSync,
+    dismissAutoSync: () => setAutoSync(null),
     download,
     copyJson,
     write,

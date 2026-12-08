@@ -8,6 +8,7 @@ import {
   WriteButton,
 } from './buildPlanner/shared.tsx';
 import { useBuildPlannerExport } from './buildPlanner/useBuildPlannerExport.ts';
+import SyncToast from '../save/SyncToast.tsx';
 
 /**
  * The PoE 2 Build Planner export: one local `.build` file for the whole guide,
@@ -85,6 +86,7 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
           </details>
         )}
       </div>
+      <SyncToast notice={state.autoSync} onDismiss={state.dismissAutoSync} />
     </section>
   );
 }
