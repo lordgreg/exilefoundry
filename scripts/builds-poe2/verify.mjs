@@ -317,7 +317,7 @@ function verifyGuide(guidePath) {
       errors.push(`${idLabel}: PoB codeHash is not a 64-character hex digest`);
     }
   } else {
-    warnings.push(`${idLabel}: no PoB block; numerical evidence is unavailable`);
+    errors.push(`${idLabel}: no PoB block; every published PoE 2 guide needs one`);
   }
 
   const prose = Object.values(guide.guide ?? {})
