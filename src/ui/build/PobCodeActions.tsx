@@ -4,10 +4,11 @@ import { getPobLink } from '../../compiled-data/pob-links.ts';
 import { copyText } from '../download.ts';
 
 /**
- * One published code carries every measured step as its own tree, item set and
- * skill set. PoB opens on the red-map step; the notes explain the rest.
+ * One published code per guide. PoE 1 carries every measured step; PoE 2
+ * carries one authored checkpoint because its gear is target data, not a
+ * measured item snapshot.
  */
-export default function PobCode({
+export default function PobCodeActions({
   buildId,
   pob,
   game = 'poe1',
@@ -21,13 +22,10 @@ export default function PobCode({
   const link = getPobLink(buildId, pob.codeHash);
   const isPoe2 = game === 'poe2';
   return (
-    <section aria-labelledby="pob">
-      <h3 id="pob" className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        Path of Building
-      </h3>
+    <div>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
-          ? 'The authored PoB2 export carries the maps-entry checkpoint’s passive tree, Oracle allocations and gem groups. It is not a full item snapshot; use the Gear section for the authored targets.'
+          ? `One code, every step: each authored step is its own passive tree, skill set and item set. PoB opens on the ${pob.checkpoint} step; switch the tree, skill set or item set to read another step. PoB has one global character level, so each set title carries its step level. Items are omitted; use the Gear section for the authored targets.`
           : 'One code, every step: each measured step is its own passive tree, item set and skill set, and the notes carry the introduction and what changes at each step. PoB opens on the red-map step; switch tree, item set or skill set to read another step. Measurements above are bound to each exact step setup.'}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -70,9 +68,9 @@ export default function PobCode({
           rows={4}
           spellCheck={false}
           className="mt-2 w-full resize-y rounded border border-ink-700 bg-ink-950/60 p-2 font-mono text-[10px] leading-snug text-zinc-400"
-          aria-label={isPoe2 ? 'Path of Building 2 code' : 'Path of Building code'}
+          aria-label="Path of Building code"
         />
       </details>
-    </section>
+    </div>
   );
 }

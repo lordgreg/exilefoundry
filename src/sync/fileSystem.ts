@@ -202,9 +202,9 @@ export function staleFilterFiles<
 export class ForeignBackupError extends Error {
   readonly backup: string;
 
-  constructor(backup: string) {
+  constructor(backup: string, kind = 'filter') {
     super(
-      `${backup} holds a filter ExileFoundry did not write. Move or rename it, then try again.`,
+      `${backup} holds a ${kind} ExileFoundry did not write. Move or rename it, then try again.`,
     );
     this.name = 'ForeignBackupError';
     this.backup = backup;
@@ -238,8 +238,15 @@ export async function readFilterHeader(
   return rest;
 }
 
-/** The whole text of a file in the folder, or null when it is not there. */
 export async function readFilterText(
+  handle: FileSystemDirectoryHandle,
+  name: string,
+): Promise<string | null> {
+  return readTextFile(handle, name);
+}
+
+/** The whole text of a file in the folder, or null when it is not there. */
+export async function readTextFile(
   handle: FileSystemDirectoryHandle,
   name: string,
 ): Promise<string | null> {
@@ -259,6 +266,11 @@ export function supportsDirectoryPicker(): boolean {
 }
 
 export async function pickFiltersDirectory(): Promise<FileSystemDirectoryHandle> {
+  return pickDirectory();
+}
+
+/** Generic directory picker; filters and the Build Planner use their own keys. */
+export async function pickDirectory(): Promise<FileSystemDirectoryHandle> {
   return window.showDirectoryPicker({
     mode: 'readwrite',
     startIn: 'documents',
@@ -285,6 +297,17 @@ export interface DirectoryProbe {
 
 /** Writes and removes a temporary file to prove the folder is writable. */
 export async function probeFilterDirectory(
+  handle: FileSystemDirectoryHandle,
+): Promise<DirectoryProbe> {
+  return probeDirectory(handle);
+}
+
+/**
+ * Writes and removes a temporary file to prove the folder is writable. The
+ * read check lists filters; any readable directory passes, so the Build
+ * Planner can reuse it.
+ */
+export async function probeDirectory(
   handle: FileSystemDirectoryHandle,
 ): Promise<DirectoryProbe> {
   let readable = true;
@@ -349,7 +372,10 @@ const fallbackWriteQueues = new Map<string, Promise<void>>();
  * serialization guarantee.
  * New writes use the new prefix; legacy keys are read for compatibility.
  */
-async function withFilterFileLock<T>(name: string, operation: () => Promise<T>): Promise<T> {
+export async function withFileLock<T>(
+  name: string,
+  operation: () => Promise<T>,
+): Promise<T> {
   const newKey = `${LOCK_PREFIX}${name.toLowerCase()}`;
   const legacyKey = `${LEGACY_LOCK_PREFIX}${name.toLowerCase()}`;
 
@@ -390,7 +416,7 @@ export async function removeFilterFile(
   name: string,
   game?: GameId,
 ): Promise<void> {
-  return withFilterFileLock(name, async () => {
+  return withFileLock(name, async () => {
     const header = await readHeader(handle, name);
     const targetGame = game ?? 'poe1';
     if (!header || !isOwnedFilterFile({ name, ...header }, targetGame)) {
@@ -419,7 +445,7 @@ export async function writeFilter(
   text: string,
   options?: { game: GameId; allowForeignOverwrite?: boolean },
 ): Promise<{ backup: string | null }> {
-  return withFilterFileLock(name, async () => {
+  return withFileLock(name, async () => {
     // The omitted-options form preserves the existing PoE 1 UI's post-confirm
     // overwrite flow. New game adapters must pass an explicit game.
     const game = options?.game ?? 'poe1';

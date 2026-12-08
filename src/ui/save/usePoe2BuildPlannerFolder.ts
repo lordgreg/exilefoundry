@@ -1,0 +1,267 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ensurePermission,
+  pickDirectory,
+  probeDirectory,
+  supportsDirectoryPicker,
+  type WriteProbe,
+} from '../../sync/fileSystem.ts';
+import { validateBuildArtifact, writeBuildFile } from '../../sync/buildFiles.ts';
+import {
+  clearDirectoryHandle,
+  loadDirectoryHandle,
+  saveDirectoryHandle,
+} from '../../sync/handles.ts';
+import {
+  poe2BuildPlannerPathHint,
+  poe2BuildPlannerPermissionHint,
+  type Platform,
+} from '../../sync/platform.ts';
+import { detectPlatform } from '../../sync/platform.ts';
+import { SITE_NAME } from '../../core/site.ts';
+
+const GAME = 'poe2' as const;
+
+export interface BuildPlannerWriteResult {
+  ok: boolean;
+  message: string;
+}
+
+export interface Poe2BuildPlannerFolder {
+  supported: boolean;
+  platform: Platform;
+  handle: FileSystemDirectoryHandle | null;
+  permission: PermissionState | 'unknown';
+  status: string | null;
+  probe: WriteProbe | null;
+  busy: boolean;
+  choose: () => Promise<void>;
+  grant: () => Promise<void>;
+  test: () => Promise<void>;
+  write: (fileName: string, text: string) => Promise<BuildPlannerWriteResult>;
+  forget: () => Promise<void>;
+}
+
+/**
+ * PoE 2's BuildPlanner folder, restored from its own IndexedDB key so it never
+ * shares a handle with the filter folder. Restore only queries permission;
+ * the game watches writes, so there is no automatic rewrite.
+ */
+export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
+  const [supported] = useState(supportsDirectoryPicker);
+  const [platform] = useState<Platform>(detectPlatform);
+  const [handle, setHandle] = useState<FileSystemDirectoryHandle | null>(null);
+  const [permission, setPermission] = useState<PermissionState | 'unknown'>('unknown');
+  const [status, setStatus] = useState<string | null>(null);
+  const [probe, setProbe] = useState<WriteProbe | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const restoreEpoch = useRef(0);
+  const abandonRestore = useCallback(() => {
+    restoreEpoch.current += 1;
+  }, []);
+
+  const runProbe = useCallback(
+    async (directory: FileSystemDirectoryHandle) => {
+      setBusy(true);
+      try {
+        const result = await probeDirectory(directory);
+        setProbe(result.write);
+        if (!result.read) {
+          setStatus('The folder could not be read. Choose it again.');
+        } else if (result.write === 'ok') {
+          setStatus(
+            `Using ${directory.name}: read/write OK. ${SITE_NAME} cannot confirm this is the game's BuildPlanner folder.`,
+          );
+        } else {
+          setStatus(
+            `Using ${directory.name}: read only. ${poe2BuildPlannerPermissionHint(platform)}`,
+          );
+        }
+      } catch {
+        setProbe('error');
+        setStatus(
+          `Could not test ${directory.name}. ${poe2BuildPlannerPermissionHint(platform)}`,
+        );
+      } finally {
+        setBusy(false);
+      }
+    },
+    [platform],
+  );
+
+  useEffect(() => {
+    const epoch = restoreEpoch.current + 1;
+    restoreEpoch.current = epoch;
+    void (async () => {
+      try {
+        const stored = await loadDirectoryHandle(GAME, 'build-planner');
+        if (restoreEpoch.current !== epoch || !stored) return;
+        setHandle(stored);
+        const current = await ensurePermission(stored, false);
+        if (restoreEpoch.current !== epoch) return;
+        setPermission(current);
+        setProbe(null);
+        if (current !== 'granted') {
+          setStatus(
+            `Restored the BuildPlanner folder ${stored.name}. Grant write access to write builds.`,
+          );
+          return;
+        }
+        setStatus(
+          `Restored the BuildPlanner folder ${stored.name}. Choose Test access to prove writing.`,
+        );
+      } catch {
+        if (restoreEpoch.current === epoch) {
+          setStatus('The saved BuildPlanner folder could not be restored. Choose it again.');
+        }
+      }
+    })();
+    return () => {
+      restoreEpoch.current += 1;
+    };
+  }, []);
+
+  const choose = useCallback(async () => {
+    if (!supported) return;
+    abandonRestore();
+    setBusy(true);
+    try {
+      const directory = await pickDirectory();
+      const current = await ensurePermission(directory);
+      setHandle(directory);
+      setPermission(current);
+      try {
+        await saveDirectoryHandle(directory, GAME, 'build-planner');
+      } catch {
+        setStatus('The folder works now, but could not be remembered.');
+      }
+      if (current === 'granted') {
+        await runProbe(directory);
+      } else {
+        setProbe(null);
+        setStatus('Folder selected, but write permission was not granted. Retry access below.');
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setStatus('Could not open that folder.');
+    } finally {
+      setBusy(false);
+    }
+  }, [abandonRestore, runProbe, supported]);
+
+  const grant = useCallback(async () => {
+    if (!handle) return;
+    abandonRestore();
+    setBusy(true);
+    try {
+      const current = await ensurePermission(handle);
+      setPermission(current);
+      if (current === 'granted') {
+        await runProbe(handle);
+      } else {
+        setStatus(
+          `Write permission was not granted. ${poe2BuildPlannerPermissionHint(platform)} Retry when the folder is writable.`,
+        );
+      }
+    } catch {
+      setStatus(
+        `Write permission could not be checked. ${poe2BuildPlannerPermissionHint(platform)}`,
+      );
+    } finally {
+      setBusy(false);
+    }
+  }, [abandonRestore, handle, platform, runProbe]);
+
+  const test = useCallback(async () => {
+    if (!handle) return;
+    abandonRestore();
+    if (permission !== 'granted') {
+      await grant();
+      return;
+    }
+    await runProbe(handle);
+  }, [abandonRestore, grant, handle, permission, runProbe]);
+
+  const write = useCallback(
+    async (fileName: string, text: string): Promise<BuildPlannerWriteResult> => {
+      if (!handle) {
+        return {
+          ok: false,
+          message: 'No BuildPlanner folder is connected. Choose the folder first.',
+        };
+      }
+
+      abandonRestore();
+
+      // The UI state is not trusted: re-validate the exact bytes first.
+      const checked = validateBuildArtifact(fileName, text);
+      if (!checked.ok) {
+        return {
+          ok: false,
+          message: `Refused to write ${String(fileName)}: validation failed (${checked.reason}).`,
+        };
+      }
+
+      setBusy(true);
+      try {
+        const current = await ensurePermission(handle);
+        setPermission(current);
+        if (current !== 'granted') {
+          return {
+            ok: false,
+            message: `Folder write permission was not granted. ${poe2BuildPlannerPermissionHint(platform)}`,
+          };
+        }
+
+        const { backup } = await writeBuildFile(handle, checked.fileName, checked.text);
+        setProbe('ok');
+        return {
+          ok: true,
+          message: backup
+            ? `Build written. Previous version copied to ${backup}.`
+            : `Build written to ${handle.name}.`,
+        };
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        return {
+          ok: false,
+          message: `Could not write the Build Planner file.${detail} ${poe2BuildPlannerPermissionHint(platform)}`,
+        };
+      } finally {
+        setBusy(false);
+      }
+    },
+    [abandonRestore, handle, platform],
+  );
+
+  const forget = useCallback(async () => {
+    abandonRestore();
+    try {
+      await clearDirectoryHandle(GAME, 'build-planner');
+    } catch {
+      // Clearing local state below is still the safe outcome.
+    }
+    setHandle(null);
+    setPermission('unknown');
+    setProbe(null);
+    setStatus('BuildPlanner folder forgotten.');
+  }, [abandonRestore]);
+
+  const pathHint = poe2BuildPlannerPathHint(platform);
+
+  return {
+    supported,
+    platform,
+    handle,
+    permission,
+    status: status ?? (handle ? null : pathHint),
+    probe,
+    busy,
+    choose,
+    grant,
+    test,
+    write,
+    forget,
+  };
+}

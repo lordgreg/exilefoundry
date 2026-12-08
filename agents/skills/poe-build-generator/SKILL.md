@@ -39,21 +39,37 @@ and aim for a major notable per two ascendancy points where legal. Next actions
 are advice, not equip or use requirements. Keep step ids stable when updating
 a guide. Never hand-edit compiled JSON.
 
+### Delivery assets
+
+A guide is not ready for review without both assets:
+
+- **Cover art** at `public/builds/<id>.webp`, 1400 × 788, generated for this
+  guide's class, ascendancy and main skill. The guide header and OG metadata
+  load it, so a missing file is a broken guide. Use only permitted artwork and
+  check it on desktop and mobile.
+- **PoB export** in the guide's `pob` block. Publish a real exported code with
+  its `ref`, `checkpoint`, `code`, `codeHash` and measured `steps` through the
+  existing PoE 1 `builds:*` workflow, then run `npm run builds:build`. Never
+  hand-write or guess a code, and never let a label-only edit change the code or
+  its steps.
+
 ## Checks
 
 Run `npm run yaml:validate` and `npm run builds:build`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
-resource sustain, item parsing and guide facts. Label unknown acquisition with
-a realistic fallback. Compare a small number of promising tree, support or gear
-alternatives at matched level and budget. Record source metadata (URL, league,
-mode, date, rank/level and character when relevant) and keep ladder-derived
-choices directional. Label late-respec trees, mandatory expensive items and any
-acquisition you could not verify. Editorial ratings are separate; use the
-reviewer rubric.
+resource sustain, item parsing and guide facts. Confirm the cover art exists at
+the guide id and the `.pob` source/`pob` block is current for the tested
+revision. Label unknown acquisition with a realistic fallback. Compare a small
+number of promising tree, support or gear alternatives at matched level and
+budget. Record source metadata (URL, league, mode, date, rank/level and
+character when relevant) and keep ladder-derived choices directional. Label
+late-respec trees, mandatory expensive items and any acquisition you could not
+verify. Editorial ratings are separate; use the reviewer rubric.
 
 ## Handoff
 
-Report the authored path, checks run, trade-offs and unresolved gaps.
-Use `poe-guide-reviewer` for one independent review; fix material findings and
-recheck affected data. Keep drafts isolated. Only the owner authorizes
-publication; preserve asset provenance, patch pinning and evidence integrity.
+Report the authored path, cover art path, PoB `ref`/`checkpoint`, checks run,
+trade-offs and unresolved gaps. Use `poe-guide-reviewer` for one independent
+review; fix material findings and recheck affected data. Keep drafts isolated.
+Only the owner authorizes publication; preserve asset provenance, patch pinning
+and evidence integrity.
