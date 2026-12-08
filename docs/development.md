@@ -85,7 +85,7 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 3. Bump `package.json` and add the release to both `src/content/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
 4. Re-sign guide sections only after their declared facts have been reviewed.
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
-6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm test` and `npm run build` with `DEPLOY_ENV=production` and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
+6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 
 ## Repository status badges
 
