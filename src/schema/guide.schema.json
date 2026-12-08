@@ -378,9 +378,15 @@
         },
         "checkpoints": {
           "type": "object",
-          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id.",
+          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id. A level-1 step is empty because level 1 grants no passive point.",
           "additionalProperties": {
-            "$ref": "#/$defs/passiveNodeIds"
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
         "ascendancyAllocations": {
