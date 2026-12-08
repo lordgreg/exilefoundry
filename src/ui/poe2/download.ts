@@ -6,11 +6,12 @@ import {
 
 export function downloadValidatedPoe2Artifact(
   artifact: ValidatedPoe2Artifact,
+  fileName = artifact.fileName,
 ): { ok: boolean; message: string } {
   const checked = validatePoe2ArtifactOwnership({
     compiled: artifact.compiled,
     game: artifact.game,
-    fileName: artifact.fileName,
+    fileName,
     text: artifact.text,
     appVersion: artifact.appVersion,
     presetVersion: artifact.presetVersion,
@@ -19,7 +20,7 @@ export function downloadValidatedPoe2Artifact(
   if (!checked.ok) {
     return {
       ok: false,
-      message: `Refused to download ${artifact.fileName}: file validation failed (${checked.reason}).`,
+      message: `Refused to download ${fileName}: file validation failed (${checked.reason}).`,
     };
   }
   downloadFilter(checked.artifact.fileName, checked.artifact.text);

@@ -18,13 +18,16 @@ export interface BuildPlannerExportState {
   preview: BuildPlannerPreview;
   folder: ReturnType<typeof usePoe2BuildPlannerFolder>;
   status: string | null;
+  fileName: string;
+  autoFileName: string;
+  setFileName: (name: string | null) => void;
   copied: boolean;
   changedSinceWrite: boolean;
   autoSync: SyncNotice | null;
   dismissAutoSync: () => void;
-  download: () => void;
+  download: (fileName?: string) => void;
   copyJson: () => Promise<void>;
-  write: () => Promise<void>;
+  write: (fileName?: string) => Promise<void>;
 }
 
 function syncFailure(reason: BuildPlannerSyncReason): string {
@@ -64,15 +67,23 @@ export function useBuildPlannerExport(
   const folder = usePoe2BuildPlannerFolder();
   const [status, setStatus] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [written, setWritten] = useState<{ fileName: string; hash: string } | null>(null);
   const [autoSync, setAutoSync] = useState<SyncNotice | null>(null);
   const autoSyncKey = useRef<string | null>(null);
 
+  const autoFileName = preview.ok ? preview.value.fileName : '';
+  const fileName = fileNameOverride ?? autoFileName;
   const currentHash = preview.ok ? hashText(preview.value.text) : '';
-  const writtenForCurrent =
-    preview.ok && written?.fileName === preview.value.fileName;
+  const writtenForCurrent = preview.ok && written?.fileName === fileName;
   const changedSinceWrite =
     writtenForCurrent && written !== null && written.hash !== currentHash;
+
+  // A different guide is a different artifact; an override from the previous
+  // guide must not silently rename this one.
+  useEffect(() => {
+    setFileNameOverride(null);
+  }, [guide.id]);
 
   // Mirrors the filter rewrite: only a file ExileFoundry wrote before is
   // replaced, and only while it still matches the stored snapshot.
@@ -81,19 +92,19 @@ export function useBuildPlannerExport(
     // access changes the key and retries.
     if (!preview.ok || !folder.handle || folder.permission === 'unknown') return;
     const value = preview.value;
-    const key = `${value.fileName}:${currentHash}:${folder.handle.name}:${folder.permission}`;
+    const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}`;
     if (autoSyncKey.current === key) return;
     autoSyncKey.current = key;
 
-    void folder.autoWrite(value.fileName, value.text).then((result) => {
+    void folder.autoWrite(fileName, value.text).then((result) => {
       if (result.ok) {
         if (!result.wrote) return;
-        setWritten({ fileName: value.fileName, hash: currentHash });
-        setStatus(`Updated ${value.fileName} in ${folder.handle?.name}.`);
+        setWritten({ fileName, hash: currentHash });
+        setStatus(`Updated ${fileName} in ${folder.handle?.name}.`);
         setAutoSync({
           kind: 'success',
           title: 'Build Planner synced',
-          detail: `${value.fileName} in ${folder.handle?.name} was updated for this guide.`,
+          detail: `${fileName} in ${folder.handle?.name} was updated for this guide.`,
         });
         return;
       }
@@ -111,15 +122,15 @@ export function useBuildPlannerExport(
         detail: 'The folder write could not be completed. The existing file was kept.',
       });
     });
-  }, [preview, currentHash, folder.handle, folder.permission, folder.autoWrite]);
+  }, [preview, fileName, currentHash, folder.handle, folder.permission, folder.autoWrite]);
 
-  const download = () => {
+  const download = (name = fileName) => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    downloadFilter(preview.value.fileName, preview.value.text);
-    setStatus(`Downloaded ${preview.value.fileName}.`);
+    downloadFilter(name, preview.value.text);
+    setStatus(`Downloaded ${name}.`);
   };
 
   const copyJson = async () => {
@@ -130,22 +141,25 @@ export function useBuildPlannerExport(
     setStatus(ok ? 'Copied the .build JSON.' : 'Copy failed.');
   };
 
-  const write = async () => {
+  const write = async (name = fileName) => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    const result = await folder.write(preview.value.fileName, preview.value.text);
+    const result = await folder.write(name, preview.value.text);
     setStatus(result.message);
     if (result.ok) {
-      setWritten({ fileName: preview.value.fileName, hash: currentHash });
+      setWritten({ fileName: name, hash: currentHash });
     }
   };
 
   return {
     preview,
     folder,
-    status: status ?? folder.status,
+    status,
+    fileName,
+    autoFileName,
+    setFileName: setFileNameOverride,
     copied,
     changedSinceWrite,
     autoSync,
