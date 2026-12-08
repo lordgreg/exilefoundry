@@ -21,7 +21,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -263,6 +263,8 @@ function main() {
 
   const tree = runLua('tree');
   const gems = runLua('gems');
+  const workDir = join(ROOT, '.cache/poe2-spike');
+  mkdirSync(workDir, { recursive: true });
   const paths = args.guide
     ? [resolve(ROOT, args.guide)]
     : readdirSync(BUILDS)
