@@ -2,6 +2,33 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## Unreleased
+
+Points and ascendancy are a checked ledger
+
+- **Points and ascendancy become a checked ledger.** `npm test` now runs
+  `npm run verify:poe2`, which enforces the passive budget, the two-point
+  ascendancy awards, the trial gates, node existence and connectivity from the
+  ascendancy start. The PoE 1 compiler applies the same budget and lab checks to
+  every seed, so a guide that overspends or lists one node per lab fails the
+  build instead of shipping. It still proves nothing about damage, life or
+  Spirit.
+- **The PoE 2 campaign fits the legal budget.** Step checkpoints are now capped
+  at `level - 1` plus the normal quest points, with weapon-set points in their
+  own pool. The Djinn minion guide's level-24 campaign step sits inside its
+  27-point budget (23 from levels, 4 from Act 1), and every other authored step
+  passes the same check.
+- **PoE 1 guides show two ascendancy points per lab.** `ascendancyOrder` lists
+  the notable and its partner for each of the four labs, eight points at level
+  100, with the level 33/55/68/75 gates. Two PoE 1 follow-ups stay open: the
+  `flicker-strike-slayer` PoB code no longer matches its authored steps, and
+  `righteous-fire-chieftain` still needs its bossing section re-signed.
+- **The quest-point sources are committed data.** PoE 1 reads Book of Skill
+  rewards from `src/presets/poe1/quest-rewards.yaml` — most one point, `An End
+  to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th. PoE 2
+  reads `src/presets/poe2/quest-rewards.yaml`, where each
+  `+2 Weapon Set Passive Skill Points` row also carries two normal points.
+
 ## 0.95.0 — 2026-12-08
 
 Thirteen PoE 2 guides, socket-grid gems and the Forge Gate

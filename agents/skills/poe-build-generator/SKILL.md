@@ -39,6 +39,24 @@ and aim for a major notable per two ascendancy points where legal. Next actions
 are advice, not equip or use requirements. Keep step ids stable when updating
 a guide. Never hand-edit compiled JSON.
 
+### Point and ascendancy ledger
+
+- Passive points are a budget, not a target: `level - 1 + quest points`, with
+  quest points read from the Book of Skill rewards in
+  `src/presets/poe1/quest-rewards.yaml`.
+- Most books award one point. `An End to Hunger` awards two, `Web of Secrets`
+  awards none, and `The Way Forward` is earned after reaching Act 2.
+- A `kill-all` bandit choice adds the 24th point; the full campaign total is 24.
+- `ascendancyOrder` lists both nodes each lab awards: the notable and its
+  partner, two per lab, four labs, eight points in total.
+- Lab gates are level 33, 55, 68 and 75; a step that has cleared a lab must have
+  reached its level.
+- Respecs are allowed at any step without a note. A step may refund points and
+  spend them elsewhere as long as the total stays legal.
+- Never exceed the budget. `npm run builds:build` fails a step that spends more
+  points than its level and quests pay for, lists a lab early or assigns the
+  wrong number of ascendancy nodes.
+
 ### Delivery assets
 
 A guide is not ready for review without both assets:

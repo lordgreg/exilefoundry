@@ -164,7 +164,7 @@ or runtime network calls. Production is a static GitHub Pages site at
 npm install
 npm run dev        # http://localhost:5173/ (builds docs first)
 npm run compile    # regenerate committed preset/build data only
-npm test           # compile + typecheck + vitest + node tests
+npm test           # compile + PoE 2 verifier + typecheck + vitest + node tests
 npm run build      # full package: test + official assets + docs + vite build
 npm run build:site # docs + vite build, reusing already-generated data
 npm run typecheck  # tsc -b

@@ -42,6 +42,22 @@ needs dimension-specific evidence, a named lower-scoring comparator, limits
 and human sign-off; a 10 also needs evidence that no published peer clearly
 does better on that axis.
 
+### Point and ascendancy ledger
+
+- Recompute the budget independently from the quest-reward data: `level - 1`
+  plus the Book of Skill points earned by then, including the two-point
+  `An End to Hunger`, the zero-point `Web of Secrets` and the Act 2 placement of
+  `The Way Forward`, plus the bandit point when the guide takes `kill-all`.
+- Check that `ascendancyOrder` holds exactly two nodes per lab, both real nodes
+  of the stated ascendancy, and eight in total for a level-100 guide.
+- Check that each step that has cleared a lab meets the lab gate: 33, 55, 68 and
+  75.
+- Accept a respec between steps with no note; a step may refund and respend
+  points. Do not require the order list to repeat a node that was refunded.
+- Quote the step id in every finding.
+- If a fact cannot be checked against the pinned data, mark it `UNVERIFIED`, not
+  pass.
+
 ## Handoff
 
 Review once, read-only. Do not repair the build, change ratings, or run a
