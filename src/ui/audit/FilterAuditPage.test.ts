@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import TestsPage from './TestsPage.tsx';
+import FilterAuditPage from './FilterAuditPage.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -32,7 +32,7 @@ describe('PoE 1 Behaviour audit page', () => {
     const { host, root } = mount();
 
     await act(async () => {
-      root.render(createElement(TestsPage));
+      root.render(createElement(FilterAuditPage));
     });
     expect(host.textContent).toContain('Building the Path of Exile 1 behaviour audit');
 
@@ -61,7 +61,7 @@ describe('PoE 2 Behaviour audit page', () => {
     const { host, root } = mount();
 
     await act(async () => {
-      root.render(createElement(TestsPage));
+      root.render(createElement(FilterAuditPage));
     });
     expect(host.textContent).toContain('Running the Path of Exile 2 behaviour audit');
 

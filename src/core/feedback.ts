@@ -1,3 +1,5 @@
+import { SITE_ORIGIN } from './site.ts';
+
 /**
  * Visitor feedback on a build guide, collected as GitHub reactions.
  *
@@ -28,7 +30,6 @@ export interface FeedbackData {
 
 export const FEEDBACK_LABEL = 'guide-feedback';
 export const FEEDBACK_REPO = 'lordgreg/exilefoundry';
-export const SITE_URL = 'https://exilefoundry.app';
 
 /** GitHub reaction content values: thumbs up and thumbs down only. */
 export function summariseReactions(contents: readonly string[]): FeedbackCounts {
@@ -61,7 +62,7 @@ export function feedbackIssueBody(build: { id: string; name: string }): string {
     '',
     `This thread is **guide feedback, not a popularity ranking**. The catalogue order stays editorial, and votes never change a build's rating.`,
     '',
-    `Guide: ${SITE_URL}/build.html#build=${build.id}`,
+    `Guide: ${SITE_ORIGIN}/build.html#build=${build.id}`,
     '',
     feedbackIssueMarker(build.id),
   ].join('\n');

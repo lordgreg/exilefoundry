@@ -1,14 +1,14 @@
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
-import DevBanner from './ui/DevBanner.tsx';
-import ErrorBoundary from './ui/ErrorBoundary.tsx';
-import PageLoading from './ui/PageLoading.tsx';
-import { reloadOnStaleChunk } from './ui/reloadOnStaleChunk.ts';
-import { pageGame } from './ui/siteHeaderNavigation.ts';
-import './index.css';
+import DevBanner from '../ui/DevBanner.tsx';
+import ErrorBoundary from '../ui/ErrorBoundary.tsx';
+import PageLoading from '../ui/PageLoading.tsx';
+import { reloadOnStaleChunk } from '../ui/reloadOnStaleChunk.ts';
+import { pageGame } from '../ui/siteHeaderNavigation.ts';
+import '../index.css';
 
 const BuildPage = lazy(() =>
-  import('./ui/guide/BuildGuidePage.tsx').catch(reloadOnStaleChunk),
+  import('../ui/guide/BuildGuidePage.tsx').catch(reloadOnStaleChunk),
 );
 
 createRoot(document.getElementById('root')!).render(

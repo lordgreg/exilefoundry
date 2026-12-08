@@ -192,13 +192,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Build the development artifact
-        run: npm run build
+        run: |
+          npm run build:assets
+          npm run build:site
         env:
           DEPLOY_ENV: development
       - name: Committed generated data matches the sources
-        run: |
-          git status --porcelain -- src/generated
-          test -z "$(git status --porcelain -- src/generated)"
+        run: node scripts/ci/verify-generated.mjs
 
   publish:
     name: Publish the preview branch

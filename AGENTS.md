@@ -163,8 +163,10 @@ or runtime network calls. Production is a static GitHub Pages site at
 ```bash
 npm install
 npm run dev        # http://localhost:5173/ (builds docs first)
-npm test           # yaml:validate + presets + builds + vitest + node tests
-npm run build      # validate + presets + builds + docs + tsc -b + vite build
+npm run compile    # regenerate committed preset/build data only
+npm test           # compile + typecheck + vitest + node tests
+npm run build      # full package: test + official assets + docs + vite build
+npm run build:site # docs + vite build, reusing already-generated data
 npm run typecheck  # tsc -b
 npm run browser:shared-site   # shared-site browser check
 ```
@@ -289,7 +291,7 @@ agents/skills/    guide generator/reviewer instructions
 | Filter output | `src/core/filter/` (`generate.ts`, `emit.ts`) |
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
-| Behaviour audit page / report | `src/core/audit/`, `src/ui/TestsPage.tsx` |
+| Behaviour audit page / report | `src/core/audit/`, `src/ui/audit/FilterAuditPage.tsx` |
 | Visitor feedback | `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |

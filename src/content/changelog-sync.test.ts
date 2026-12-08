@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RELEASES } from './changelog.ts';
 
 const markdown = readFileSync(
-  new URL('../CHANGELOG.md', import.meta.url),
+  new URL('../../CHANGELOG.md', import.meta.url),
   'utf8',
 );
 

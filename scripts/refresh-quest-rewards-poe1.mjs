@@ -2,8 +2,8 @@
 /**
  * Refreshes the committed quest-reward baselines.
  *
- *   node scripts/refresh-quest-rewards.mjs
- *   node scripts/refresh-quest-rewards.mjs --check
+ *   node scripts/refresh-quest-rewards-poe1.mjs
+ *   node scripts/refresh-quest-rewards-poe1.mjs --check
  *
  * PoE 1 comes from the PoE Wiki Cargo tables `quest_rewards` and
  * `vendor_rewards`. PoE 2 comes from the "List of quest rewards" page, which

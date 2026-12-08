@@ -68,23 +68,9 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
-          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__)
-          status=0
-          while IFS= read -r path; do
-            [ -z "$path" ] && continue
-            ok=0
-            for entry in "${allowed[@]}"; do
-              if [ "$path" = "$entry" ] || [[ "$path" == "$entry/"* ]]; then
-                ok=1
-                break
-              fi
-            done
-            if [ "$ok" -eq 0 ]; then
-              echo "::error::Unexpected change outside the PoE 1 economy refresh: $path"
-              status=1
-            fi
-          done < <(git status --porcelain --untracked-files=all | sed -E 's/^.. //')
-          exit "$status"
+          node scripts/ci/changed-paths.mjs \
+            --allow src/generated/poe1/economy.json,src/generated/poe1/presets.json \
+            --allow-dir src/core/filter/__golden__,src/core/audit/__golden__
       - if: steps.detect.outputs.changed == 'true'
         name: Package the validated PoE 1 snapshot
         run: |
@@ -158,12 +144,7 @@ jobs:
       - if: steps.detect.outputs.changed == 'true'
         name: Reject changes outside the validated snapshot
         run: |
-          unexpected="$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' | grep -Fxv 'src/generated/poe2/economy.json' || true)"
-          if [ -n "$unexpected" ]; then
-            echo "::error::Validation changed files outside the PoE 2 economy snapshot:"
-            printf '%s\n' "$unexpected"
-            exit 1
-          fi
+          node scripts/ci/changed-paths.mjs --allow src/generated/poe2/economy.json
       - if: steps.detect.outputs.changed == 'true'
         name: Package the validated PoE 2 snapshot
         run: |
@@ -211,23 +192,9 @@ jobs:
           fi
       - name: Verify only expected paths changed
         run: |
-          allowed=(src/generated/poe1/economy.json src/generated/poe1/presets.json src/core/filter/__golden__ src/core/audit/__golden__ src/generated/poe2/economy.json)
-          status=0
-          while IFS= read -r path; do
-            [ -z "$path" ] && continue
-            ok=0
-            for entry in "${allowed[@]}"; do
-              if [ "$path" = "$entry" ] || [[ "$path" == "$entry/"* ]]; then
-                ok=1
-                break
-              fi
-            done
-            if [ "$ok" -eq 0 ]; then
-              echo "::error::Unexpected path extracted from the artifacts: $path"
-              status=1
-            fi
-          done < <(git status --porcelain --untracked-files=all | sed -E 's/^.. //')
-          exit "$status"
+          node scripts/ci/changed-paths.mjs \
+            --allow src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/generated/poe2/economy.json \
+            --allow-dir src/core/filter/__golden__,src/core/audit/__golden__
       - name: Write the pull request body
         run: |
           cat > "$RUNNER_TEMP/refresh-economy-body.md" <<'EOF'

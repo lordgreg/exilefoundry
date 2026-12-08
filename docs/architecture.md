@@ -6,6 +6,8 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 
 | Path | Role |
 |---|---|
+| `src/entries/` | One browser entry per HTML page (home, filter, builds, build, simulator, audit, changelog) |
+| `src/content/` | Authored site content; the release changelog data lives here |
 | `src/core/` | Framework-free domain logic (no React imports allowed) |
 | `src/ui/` | React UI pages and components (catalogue, guide, filter wizard, simulator, audit, shared header) |
 | `src/sync/` | Client-side download, clipboard helpers, and File System Access API folder writing |
@@ -16,7 +18,7 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/generated/` | Committed compiled JSON for presets, economy snapshots, and verified builds |
 | `scripts/` | YAML compilers, RePoE and poe.ninja data extractors, build verification pipeline, and YAML schema validation |
 
-`src/changelog.ts` holds the site's release and commit data, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
+`src/content/changelog.ts` holds the site's release and commit data, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
 
 The PoE 2 guide also exports an in-game Build Planner file (`*.build`). `src/compiled-data/poe2BuildPlanner.ts` builds it from the same step snapshot the page renders, `src/generated/poe2/build-planner.json` maps guide node and gem names to the pinned official ids, and `src/sync/buildFiles.ts` reuses the folder-writing primitives while checking the filename, author and link before writing into the game's `BuildPlanner` folder. `src/sync/buildPlannerSync.ts` rewrites a previously written file only when its stored hash still matches the file on disk, mirroring the filter snapshot contract.
 

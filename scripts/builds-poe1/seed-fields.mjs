@@ -22,7 +22,7 @@ const gemLevels = JSON.parse(
 export const gearProfiles =
   parse(readFileSync(resolve(presetsDir, 'gear/profiles.yaml'), 'utf8')).profiles ?? {};
 export const budgets = parse(readFileSync(resolve(presetsDir, 'gear/budgets.yaml'), 'utf8'));
-const viscera = parse(readFileSync(resolve(presetsDir, '3_30-viscera.yaml'), 'utf8'));
+const viscera = parse(readFileSync(resolve(presetsDir, 'viscera.yaml'), 'utf8'));
 const questRewards = parse(
   readFileSync(resolve(presetsDir, 'quest-rewards.yaml'), 'utf8'),
 );
@@ -273,7 +273,7 @@ function resolveWickerman(seed) {
   const profileId = seed.wickerman?.profile;
   const profile = viscera.profiles?.[profileId];
   if (!profile) {
-    throw new Error(`unknown wickerman profile "${profileId}" (see src/presets/poe1/3_30-viscera.yaml)`);
+    throw new Error(`unknown wickerman profile "${profileId}" (see src/presets/poe1/viscera.yaml)`);
   }
   const steps = {};
   for (const step of WICKERMAN_STEPS) {
@@ -285,7 +285,7 @@ function resolveWickerman(seed) {
       if (!pick) throw new Error(`wickerman ${profileId}/${step} is missing ${slot}`);
       const item = visceraByName.get(pick.item);
       if (!item) {
-        throw new Error(`wickerman item "${pick.item}" is not in src/presets/poe1/3_30-viscera.yaml`);
+        throw new Error(`wickerman item "${pick.item}" is not in src/presets/poe1/viscera.yaml`);
       }
       if (item.slot !== slot) {
         throw new Error(`wickerman item "${pick.item}" is ${item.slot}, not ${slot}`);

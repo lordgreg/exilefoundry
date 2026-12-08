@@ -4,7 +4,9 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { TreeView } from '../../core/builds/types.ts';
 
-vi.mock('../../generated/poe1/tree-geometry.json', () => Promise.reject(new Error('geometry unavailable')));
+vi.mock('../../generated/poe1/tree-geometry.json', () => {
+  throw new Error('geometry unavailable');
+});
 
 import PassiveTreePoe1 from './PassiveTreePoe1.tsx';
 
@@ -36,8 +38,9 @@ describe('PassiveTreePoe1 rejected geometry import', () => {
 
     await act(async () => {
       root.render(createElement(PassiveTreePoe1, { tree, label: 'Act 10' }));
-      await Promise.resolve();
-      await Promise.resolve();
+    });
+    await vi.waitFor(() => {
+      expect(host.querySelector('[role="alert"]')).not.toBeNull();
     });
 
     expect(host.querySelector('[role="alert"]')?.textContent).toContain(

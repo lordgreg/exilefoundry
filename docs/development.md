@@ -7,9 +7,11 @@ This page covers local setup, common scripts, build-pipeline prerequisites, and 
 ```bash
 npm install
 npm run dev        # http://localhost:5173/
-npm test           # compile presets + builds and run unit + audit tests
+npm run compile    # regenerate the committed preset and build data only
+npm test           # compile + typecheck + unit and script tests
 npm run typecheck  # tsc -b
-npm run build      # presets (both games) + builds + official assets + docs + tsc + vite build
+npm run build      # full package: test + official assets + docs + vite build
+npm run build:site # docs + vite build, reusing already-generated data
 ```
 
 All tests and site builds run offline against committed generated data.
@@ -24,7 +26,7 @@ npm run dev                    # serves /__official-assets/ and shows the offici
 npm run build                  # bundles the imported files into dist/
 ```
 
-`npm run build` runs `assets:official:sync --ensure`, so it imports the pinned exports only when the cache is missing or incomplete. Deployment imports the assets once in `.github/workflows/import-official-assets.yml`, and the build reuses that artifact. A development server without an import still runs with neutral artwork. `npm run assets:official:import -- --help` documents importing an already-cloned export.
+`npm run build` runs the full gate once: `npm test`, then `assets:official:sync --ensure` and `icons:poe1:import`, then the docs and Vite build. Deployment imports the official assets once in `.github/workflows/import-official-assets.yml`, and the build reuses that artifact. A development server without an import still runs with neutral artwork. `npm run assets:official:import -- --help` documents importing an already-cloned export.
 
 ## Data and preset scripts
 
@@ -80,10 +82,10 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 
 1. Optionally add the `dev-preview` label to an open PR to check it on `https://preview.exilefoundry.app/`; remove the label to return the preview domain to `develop`. Then merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
 2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
-3. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
+3. Bump `package.json` and add the release to both `src/content/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
 4. Re-sign guide sections only after their declared facts have been reviewed.
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
-6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm test` and `npm run build` with `DEPLOY_ENV=production` and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
+6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 
 ## Repository status badges
 
