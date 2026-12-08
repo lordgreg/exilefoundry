@@ -41,8 +41,9 @@ unavailable verification checks. Schema validation and feasibility fixtures do
 not verify the guide.
 
 Check the delivery assets: `public/builds/<id>.webp` exists at 1400 × 788; the
-guide has a `pob` block whose `checkpoint` is a real step, whose `codeHash`
-matches the code and whose decoded build imports at the pinned PoB2 version; and
+guide has a `pob` block whose `checkpoint` is a real step, whose `steps` lists
+every authored step, whose `codeHash` matches the code and whose decoded build
+imports at the pinned PoB2 version; and
 the Build Planner id map is current (`npm run build-planner:check:poe2`). The
 `.build` export must build for every authored step; `npm test` exercises this.
 Flag a missing asset, a code that drops intended nodes, or a planner export whose

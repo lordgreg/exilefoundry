@@ -67,9 +67,11 @@ A guide is not ready for review without all three assets:
 - **PoB2 export** in the guide's `pob` block. Generate it with the pinned PoB 2
   runtime, never by hand:
   `npm run pob2:export:poe2 -- --guide src/builds-poe2/<id>.json`.
-  The block carries `ref`, `checkpoint`, `code` and `codeHash`; the checkpoint
-  is `maps-entry` or the first `maps-*` step, and the code carries that step's
-  passive tree, ascendancy points and gem links. It is not an item snapshot.
+  The block carries `ref`, `checkpoint`, `code`, `codeHash` and `steps`. One
+  code carries every authored step as its own passive-tree spec, skill set and
+  item set; it opens on `maps-entry` (or the first `maps-*` step). PoB has one
+  global character level, so each set title carries its modeled level. It is
+  not an item snapshot.
 - **Build Planner export** for every step. It is generated in the browser from
   the guide through `src/compiled-data/poe2BuildPlanner.ts`; keep the pinned id
   map current with `npm run build-planner:refresh:poe2` after changing passives
