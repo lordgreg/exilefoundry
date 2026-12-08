@@ -323,7 +323,7 @@ describe('official tree-art metadata adapters', () => {
     expect(buildPoe2CenterArt(atlas, 'Witch')).toBeUndefined();
   });
 
-  it('selects the PoE 2 class art frame by the ascendancy position', () => {
+  it('selects the PoE 2 ascendancy art, not the base class frame', () => {
     const data = {
       classes: [
         {
@@ -355,9 +355,18 @@ describe('official tree-art metadata adapters', () => {
       },
     }) as unknown as Parameters<typeof buildPoe2AscendancyBackground>[1];
 
+    // Class0 is the base class illustration; the first ascendancy starts at
+    // Class1.
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1']),
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
+      'Infernalist',
+    )).toMatchObject({
+      frame: { x: 1500, y: 0 },
+    });
+    expect(buildPoe2AscendancyBackground(
+      data,
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
       'Blood Mage',
     )).toMatchObject({
       width: 3000,
@@ -366,23 +375,25 @@ describe('official tree-art metadata adapters', () => {
       offsetY: 1332,
       frame: {
         href: '/__official-assets/poe2-passive/assets/background-witch.webp',
-        x: 1500,
-        y: 0,
+        x: 0,
+        y: 1500,
       },
     });
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-sorceress', ['classSorceress:Class0', 'classSorceress:Class1']),
+      atlas('background-sorceress', ['classSorceress:Class0', 'classSorceress:Class1', 'classSorceress:Class2']),
       'Chronomancer',
     )).toMatchObject({
       offsetX: -2.5,
       frame: expect.objectContaining({
         href: '/__official-assets/poe2-passive/assets/background-sorceress.webp',
+        x: 0,
+        y: 1500,
       }),
     });
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1']),
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
       'Unknown Ascendancy',
     )).toBeUndefined();
   });

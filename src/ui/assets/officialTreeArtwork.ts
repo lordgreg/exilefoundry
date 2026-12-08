@@ -635,9 +635,10 @@ function poe2AscendancyClassName(
 }
 
 /**
- * The class art frame for one ascendancy. `Class<index>` matches the
- * ascendancy's position in that class's exported ascendancy array; the frame
- * is drawn around the ascendancy start node with the export's own offset.
+ * The class art frame for one ascendancy. `Class0` is the base class
+ * illustration, so each ascendancy uses `Class<index + 1>` for its position in
+ * that class's exported ascendancy array; the frame is drawn around the
+ * ascendancy start node with the export's own offset.
  */
 export function buildPoe2AscendancyBackground(
   data: Poe2Export,
@@ -651,7 +652,7 @@ export function buildPoe2AscendancyBackground(
     const frame = poe2Frame(
       'poe2-passive',
       atlas,
-      `class${characterClass.name}:Class${index}`,
+      `class${characterClass.name}:Class${index + 1}`,
     );
     if (!frame) return undefined;
     const scale = poe2AtlasScale(atlas);
