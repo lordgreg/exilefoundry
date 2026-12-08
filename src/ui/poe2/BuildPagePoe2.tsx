@@ -212,6 +212,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     pros: guide.pros ?? [],
     cons: guide.cons ?? [],
     guide: guide.guide as unknown as BuildGuide,
+    ratings: guide.ratings,
   };
 
   return (
@@ -228,13 +229,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             title={guide.name}
           />
           {chips.length > 0 && <BuildChips chips={chips} />}
-          {guide.ratings && (
-            <p className="mt-2 text-[11px] text-zinc-400">
-              tankiness {guide.ratings.tankiness}/10 · single target{' '}
-              {guide.ratings.singleTarget ?? '—'}/10 · clear {guide.ratings.clear ?? '—'}/10
-              · cost {guide.ratings.cost}/10
-            </p>
-          )}
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>

@@ -91,6 +91,15 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Grim Pillars · generated key art');
   });
 
+  it('shows the ratings ledger in the introduction instead of the header', () => {
+    const guide = renderGuide();
+    expect(guide).toContain('Build ratings out of 10');
+    expect(guide).toContain('>Tank</dt>');
+    expect(guide).toContain('>Single target</dt>');
+    expect(guide).toContain('>Leveling</dt>');
+    expect(guide).not.toContain('tankiness 7/10');
+  });
+
   it('awards ascendancy points through trials instead of labs', () => {
     // At the full eight-point step every authored notable is allocated, so the
     // trial wording is visible alongside all four awards.
