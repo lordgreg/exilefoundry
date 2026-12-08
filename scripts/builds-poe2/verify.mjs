@@ -471,7 +471,14 @@ function verifyGuide(guidePath) {
   const checkpoints = guide.tree?.checkpoints ?? {};
   for (const [stepId, nodeIds] of Object.entries(checkpoints)) {
     if (!stepIds.has(stepId)) errors.push(`${idLabel}: checkpoint "${stepId}" has no matching step`);
-    if (!Array.isArray(nodeIds) || nodeIds.length === 0) {
+    if (!Array.isArray(nodeIds)) {
+      errors.push(`${idLabel}: checkpoint "${stepId}" is not an array`);
+      continue;
+    }
+    if (nodeIds.length === 0) {
+      // A level-1 character has no passive points. An empty checkpoint is the
+      // honest snapshot there; every later step must allocate at least one node.
+      if (stepLevel(checkpoints, steps, stepId) === 1) continue;
       errors.push(`${idLabel}: checkpoint "${stepId}" is empty`);
       continue;
     }
