@@ -43,6 +43,8 @@ const ASCENDANCY_TRIAL_GATES = [
   { count: 8, level: 75 },
 ];
 const ASCENDANCY_AWARD_SIZES = new Set([0, 2, 4, 6, 8]);
+/** A respec is legal only when the step text says it happened. */
+const ASCENDANCY_RESPEC = /respec|refund|replaced|swap/i;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
@@ -174,10 +176,18 @@ function reachableFrom(adjacency, start, ids) {
   return ids.filter((id) => !seen.has(id));
 }
 
+/** True when the step's own prose says it refunds or swaps ascendancy points. */
+function stepMentionsRespec(step) {
+  const text = [step?.watch, step?.summary, step?.reason].filter(Boolean).join(' ');
+  return ASCENDANCY_RESPEC.test(text);
+}
+
 /**
- * Ascendancy points are awarded two at a time by the trials, up to eight, and
- * each award must include a notable. The order list is the chosen notables, not
- * a second copy of the allocation, so it is not required to hold eight slugs.
+ * Ascendancy points are awarded two at a time by the trials, up to eight at any
+ * one step, and each award must include a notable. A respec may replace points
+ * between steps, but only when the step says so. The order list is the chosen
+ * notables, not a second copy of the allocation, so it is not required to hold
+ * eight slugs.
  */
 export function verifyAscendancy(guide, geometry, label = 'guide') {
   const errors = [];
@@ -198,7 +208,7 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
       errors.push(`${label}: ascendancy allocation "${stepId}" is not an array`);
       continue;
     }
-    entries.push({ stepId, level: step.level, nodeIds: nodeIds.map(Number) });
+    entries.push({ stepId, level: step.level, nodeIds: nodeIds.map(Number), step });
   }
 
   if (entries.length === 0) {
@@ -207,7 +217,6 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
   }
 
   entries.sort((a, b) => a.level - b.level);
-  const seen = new Set();
   let previous = new Set();
   for (const entry of entries) {
     const ids = entry.nodeIds;
@@ -236,33 +245,27 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
         `${label}: ascendancy allocation "${entry.stepId}" awards ${count} points; awards are 0, 2, 4, 6 or 8`,
       );
     }
-    if (count < previous.size) {
+
+    // A respec between checkpoints is allowed when the step says so: the award
+    // is what this step adds, and its notables are the newly present nodes.
+    const added = [...current].filter((id) => !previous.has(id));
+    const removed = [...previous].filter((id) => !current.has(id));
+    if (removed.length > 0 && !stepMentionsRespec(entry.step)) {
       errors.push(
-        `${label}: ascendancy allocation "${entry.stepId}" goes backwards from ${previous.size} to ${count} points`,
+        `${label}: ascendancy allocation "${entry.stepId}" removes node(s) ${removed.join(', ')} without a respec note in the step text`,
       );
     }
-    // Cumulative snapshots repeat earlier nodes by design; this tracks the
-    // union for the eight-node ceiling.
-    for (const id of current) seen.add(id);
-
-    // A respec between checkpoints is allowed: the award is the count delta,
-    // and its notables are the nodes newly present at this step.
-    const added = [...current].filter((id) => !previous.has(id));
-    const delta = count - previous.size;
-    if (delta > 0) {
+    if (added.length % 2 !== 0) {
+      errors.push(
+        `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} node(s); awards are two points`,
+      );
+    }
+    if (added.length > 0) {
       const notables = added.filter((id) => nodesById.get(id)?.notable).length;
-      const required = Math.ceil(delta / 2);
+      const required = Math.ceil(added.length / 2);
       if (notables < required) {
         errors.push(
-          `${label}: ascendancy award at step "${entry.stepId}" adds ${delta} points with ${notables} notable(s); needs at least ${required}`,
-        );
-      }
-    }
-
-    for (const gate of ASCENDANCY_TRIAL_GATES) {
-      if (count >= gate.count && entry.level < gate.level) {
-        errors.push(
-          `${label}: ascendancy allocation "${entry.stepId}" has ${count} points at level ${entry.level}; ${gate.count} points need level ${gate.level}`,
+          `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} points with ${notables} notable(s); needs at least ${required}`,
         );
       }
     }
@@ -281,13 +284,21 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
     previous = current;
   }
 
-  if (seen.size > 8) {
-    errors.push(`${label}: ascendancy allocation has ${seen.size} unique nodes; the maximum is 8`);
+  // Each gate applies to the first step that reaches its count; a later respec
+  // and re-add does not re-trigger it.
+  for (const gate of ASCENDANCY_TRIAL_GATES) {
+    const first = entries.find((entry) => new Set(entry.nodeIds).size >= gate.count);
+    if (first && first.level < gate.level) {
+      errors.push(
+        `${label}: ascendancy allocation "${first.stepId}" first reaches ${gate.count} points at level ${first.level}; ${gate.count} points need level ${gate.level}`,
+      );
+    }
   }
+
   const final = entries.at(-1);
-  if (final && final.nodeIds.length !== 8) {
+  if (final && new Set(final.nodeIds).size !== 8) {
     errors.push(
-      `${label}: the final ascendancy allocation "${final.stepId}" has ${final.nodeIds.length} points; it must be 8`,
+      `${label}: the final ascendancy allocation "${final.stepId}" has ${new Set(final.nodeIds).size} points; it must be 8`,
     );
   }
 

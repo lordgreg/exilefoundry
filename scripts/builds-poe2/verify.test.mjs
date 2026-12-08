@@ -130,6 +130,85 @@ test('an ascendancy award before level 22 is an error', () => {
   assert.ok(errors.some((error) => /level 22/.test(error)), errors.join('\n'));
 });
 
+/** A connected chain of notables, all reachable from the start node 1. */
+function chainGeometry(count) {
+  return geometryFor(
+    Array.from({ length: count }, (_, index) => notable(index + 2, `Notable ${index}`)),
+    [[1, 2], ...Array.from({ length: count - 1 }, (_, index) => [index + 2, index + 3])],
+  );
+}
+
+function respecSteps(finalSummary) {
+  return [
+    { id: 'early', level: 45 },
+    { id: 'mid', level: 60 },
+    { id: 'late', level: 75 },
+    { id: 'endgame', level: 100, ...(finalSummary ? { summary: finalSummary } : {}) },
+  ];
+}
+
+/**
+ * Two branches from the start: the campaign pair 2-3 and the endgame run
+ * 4-11, so a refunded campaign pair does not disconnect the new allocation.
+ */
+function respecGeometry() {
+  const nodes = Array.from({ length: 10 }, (_, index) => notable(index + 2, `Notable ${index}`));
+  const edges = [[1, 2], [2, 3], [1, 4]];
+  for (let id = 4; id < 11; id += 1) edges.push([id, id + 1]);
+  return geometryFor(nodes, edges);
+}
+
+const RESPEC_ALLOCATIONS = {
+  early: [2, 3],
+  mid: [2, 3, 4, 5, 6, 7],
+  late: [2, 3, 4, 5, 6, 7, 8, 9],
+  endgame: [4, 5, 6, 7, 8, 9, 10, 11],
+};
+
+test('ten unique nodes over time are legal when the respec is documented', () => {
+  const geometry = respecGeometry();
+  const errors = verifyAscendancy(
+    guide({
+      steps: respecSteps('This step refunds the two campaign points into the endgame pair.'),
+      allocations: RESPEC_ALLOCATIONS,
+    }),
+    geometry,
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('an undocumented respec is an error', () => {
+  const geometry = respecGeometry();
+  const errors = verifyAscendancy(
+    guide({ steps: respecSteps(), allocations: RESPEC_ALLOCATIONS }),
+    geometry,
+  );
+  assert.ok(errors.some((error) => /respec note/.test(error)), errors.join('\n'));
+});
+
+test('ten points allocated at one step are an error', () => {
+  const geometry = chainGeometry(10);
+  const allocations = { endgame: Array.from({ length: 10 }, (_, index) => index + 2) };
+  const errors = verifyAscendancy(
+    guide({ steps: [{ id: 'endgame', level: 100 }], allocations }),
+    geometry,
+  );
+  assert.ok(errors.some((error) => /awards 10 points/.test(error)), errors.join('\n'));
+});
+
+test('an odd number of newly added nodes is an error', () => {
+  const geometry = chainGeometry(10);
+  const allocations = { early: [2, 3], endgame: [2, 3, 4, 5, 6] };
+  const errors = verifyAscendancy(
+    guide({
+      steps: [{ id: 'early', level: 45 }, { id: 'endgame', level: 100 }],
+      allocations,
+    }),
+    geometry,
+  );
+  assert.ok(errors.some((error) => /adds 3 node/.test(error)), errors.join('\n'));
+});
+
 test('an unconnected ascendancy node is an error', () => {
   const geometry = geometryFor([notable(2, 'A'), notable(3, 'B')], [[1, 2]]);
   const allocations = { endgame: [2, 3] };
