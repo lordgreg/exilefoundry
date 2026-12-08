@@ -178,9 +178,9 @@ function addItemWindow(entry: ItemWindow, window: StepWindow): void {
 
 function rangeNote(start: number, end: number): string | undefined {
   if (start <= 1 && end >= 100) return undefined;
-  if (start <= 1) return `<grey>{Until Lv ${end}}</grey>`;
-  if (end >= 100) return `<grey>{From Lv ${start}}</grey>`;
-  return `<grey>{Lv ${start}-${end}}</grey>`;
+  if (start <= 1) return `<grey>{Until Lv ${end}}`;
+  if (end >= 100) return `<grey>{From Lv ${start}}`;
+  return `<grey>{Lv ${start}-${end}}`;
 }
 
 function combineNotes(...notes: (string | undefined)[]): string | undefined {
@@ -207,9 +207,9 @@ function itemText(item: GearItem, start: number, end: number): string {
   const lines = [`<b>{${escapeMarkup(item.base)}}`];
   for (const mod of item.mods) lines.push(escapeMarkup(mod));
   for (const implicit of item.implicits ?? []) {
-    lines.push(`<grey>{${escapeMarkup(implicit.mod)}}</grey>`);
+    lines.push(`<grey>{${escapeMarkup(implicit.mod)}}`);
   }
-  if (item.note) lines.push(`<grey>{${escapeMarkup(item.note)}}</grey>`);
+  if (item.note) lines.push(`<grey>{${escapeMarkup(item.note)}}`);
   const note = rangeNote(start, end);
   if (note) lines.push(note);
   return lines.join('\n');
@@ -251,7 +251,7 @@ export function buildPoe2BuildPlannerFile(
     for (const group of mergeWindows(passiveWindows.get(id)!)) {
       const note =
         group.end < 100
-          ? `<grey>{Respec after Lv ${group.end}}</grey>`
+          ? `<grey>{Respec after Lv ${group.end}}`
           : undefined;
       passives.push({
         id,
