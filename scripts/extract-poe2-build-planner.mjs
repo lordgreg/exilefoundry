@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseGemsLua, SOURCE as GEM_SOURCE } from './poe2-gems-lua.mjs';
+import { parseGemsLua, SOURCE as GEM_SOURCE } from './gems-lua-poe2.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/build-planner.json');

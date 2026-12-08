@@ -2,13 +2,13 @@
 /**
  * Formats the quest-reward drift check as a GitHub issue body.
  *
- *   node scripts/quest-rewards-report.mjs <check.json>
+ *   node scripts/quest-rewards-report-poe1.mjs <check.json>
  */
 import { readFileSync } from 'node:fs';
 
 const path = process.argv[2];
 if (!path) {
-  console.error('usage: node scripts/quest-rewards-report.mjs <check.json>');
+  console.error('usage: node scripts/quest-rewards-report-poe1.mjs <check.json>');
   process.exit(1);
 }
 const results = JSON.parse(readFileSync(path, 'utf8'));
