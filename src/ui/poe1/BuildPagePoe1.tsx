@@ -91,7 +91,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pantheon', label: 'Pantheon & Bandits', nested: true },
   { id: 'wickerman', label: 'Wickerman', nested: true },
-  { id: 'pob', label: 'Export' },
+  { id: 'pob', label: 'Path of Building' },
   { id: 'filter', label: 'Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];

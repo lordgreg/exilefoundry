@@ -12,6 +12,8 @@ import { useBuildPlannerExport } from './buildPlanner/useBuildPlannerExport.ts';
 /**
  * The PoE 2 Build Planner export: one local `.build` file built from the step
  * the reader is viewing, with an optional direct write into the game folder.
+ * It uses the same section title treatment as the shared Path of Building
+ * export and deliberately has no extra card chrome.
  */
 export default function BuildPlannerExport({
   guide,
@@ -24,28 +26,26 @@ export default function BuildPlannerExport({
   const { preview, folder } = state;
 
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-ink-700 bg-gradient-to-br from-ink-900/80 via-ink-900/40 to-ink-950/60">
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-ink-800 px-4 py-3">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300/80">
-            PoE 2 Build Planner
-          </p>
-          <h3 className="mt-0.5 text-sm font-semibold text-white">
-            Put this build in the game
-          </h3>
-        </div>
-        <span className="rounded border border-ink-700 bg-ink-950/60 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
-          .build
-        </span>
-      </div>
+    <section
+      id="build-planner"
+      aria-labelledby="build-planner-title"
+      className="mt-8"
+    >
+      <h3
+        id="build-planner-title"
+        className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
+      >
+        Build Planner
+      </h3>
+      <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
+        A local <code className="rounded bg-ink-900 px-1">.build</code> file for
+        the selected step. It highlights this step&apos;s passives, ascendancy
+        points, gems and gear slots in the game; it does not change your
+        character.
+      </p>
 
-      <div className="p-4">
+      <div className="mt-3">
         <BuildPlannerStats preview={preview} />
-        <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The in-game Build Planner reads one JSON file and highlights this
-          step&apos;s passives, ascendancy points, gems and gear slots. It does not
-          change your character.
-        </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
@@ -90,6 +90,6 @@ export default function BuildPlannerExport({
           </details>
         )}
       </div>
-    </div>
+    </section>
   );
 }

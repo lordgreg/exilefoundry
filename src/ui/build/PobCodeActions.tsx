@@ -22,10 +22,7 @@ export default function PobCodeActions({
   const link = getPobLink(buildId, pob.codeHash);
   const isPoe2 = game === 'poe2';
   return (
-    <div className="mt-4 border-t border-ink-700 pt-4">
-      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        Path of Building
-      </h3>
+    <div>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
           ? `One code, every step: each authored step is its own passive tree, skill set and item set. PoB opens on the ${pob.checkpoint} step; switch the tree, skill set or item set to read another step. PoB has one global character level, so each set title carries its step level. Items are omitted; use the Gear section for the authored targets.`

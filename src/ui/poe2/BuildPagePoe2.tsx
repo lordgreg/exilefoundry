@@ -11,6 +11,7 @@ import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
 import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
+import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
@@ -49,7 +50,8 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'gear', label: 'Gear', nested: true },
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
-  { id: 'pob', label: 'Export' },
+  { id: 'pob', label: 'Path of Building' },
+  { id: 'build-planner', label: 'Build Planner' },
   { id: 'filter', label: 'Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
@@ -465,9 +467,9 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         buildId={guide.id}
         pob={guide.pob}
         game="poe2"
-        guide={guide}
-        step={step}
       />
+
+      <BuildPlannerExport guide={guide} step={step} />
 
       <section id="filter" aria-labelledby="filter-title">
         <h2
