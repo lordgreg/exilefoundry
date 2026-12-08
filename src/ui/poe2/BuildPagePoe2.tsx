@@ -9,6 +9,7 @@ import StepPlanPanel from '../StepPlanPanel.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
+import BuildUpdated from '../build/BuildUpdated.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
 import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
@@ -228,6 +229,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             eyebrow={`${guide.className} / ${guide.ascendancy}`}
             title={guide.name}
           />
+          <BuildUpdated changelog={guide.changelog} />
           {chips.length > 0 && <BuildChips chips={chips} />}
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
