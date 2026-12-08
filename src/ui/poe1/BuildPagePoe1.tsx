@@ -38,6 +38,7 @@ import { truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
 import { SITE_ORIGIN } from '../../core/site.ts';
 import PageLoading from '../PageLoading.tsx';
+import { reloadOnStaleChunk } from '../reloadOnStaleChunk.ts';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
@@ -108,7 +109,7 @@ const SECTIONS: readonly GuideSection[] = [
 export default function BuildPagePoe1() {
   const [id, setId] = useState(currentId);
   const [build, setBuild] = useState<Build | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<'missing' | 'stale' | null>(null);
 
   useEffect(() => {
     const onHash = () => setId(currentId());
@@ -119,22 +120,41 @@ export default function BuildPagePoe1() {
   useEffect(() => {
     const load = buildModule(id);
     setBuild(null);
-    setFailed(false);
-    if (!load) return;
+    setFailed(null);
+    if (!load) {
+      setFailed('missing');
+      return;
+    }
     let cancelled = false;
     load()
       .then((module) => {
         if (!cancelled) setBuild(module.default);
       })
+      .catch((error) => {
+        if (cancelled) return;
+        // A deploy replaces the hashed chunk; reload once to pick up the new
+        // HTML, then fall through to the authored message if it is still gone.
+        return reloadOnStaleChunk(error);
+      })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setFailed('stale');
       });
     return () => {
       cancelled = true;
     };
   }, [id]);
 
-  if (failed) {
+  if (failed === 'missing') {
+    return (
+      <main className="mx-auto max-w-3xl px-5 py-12">
+        <p className="text-zinc-400">
+          No build has been compiled yet. Run <code>npm run builds:build</code>.
+        </p>
+      </main>
+    );
+  }
+
+  if (failed === 'stale') {
     return (
       <main className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-zinc-400">

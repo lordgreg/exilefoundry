@@ -63,10 +63,12 @@ export default function SiteSearch({ game }: { game: GameId }) {
     Partial<Record<GameId, SearchEntry[]>>
   >({});
   const [loadingGame, setLoadingGame] = useState<GameId | null>(null);
+  const [errorGame, setErrorGame] = useState<GameId | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const entries = entriesByGame[game] ?? EMPTY_ENTRIES;
   const entriesLoading = loadingGame === game;
+  const entriesErrored = errorGame === game;
   const results = useMemo(
     () => searchSite(query, entries, searchPages(game)),
     [query, entries, game],
@@ -77,6 +79,7 @@ export default function SiteSearch({ game }: { game: GameId }) {
     if (!open || entriesByGame[game]) return;
     let cancelled = false;
     setLoadingGame(game);
+    setErrorGame((current) => (current === game ? null : current));
     loadSearchEntries(game)
       .then((loaded) => {
         if (cancelled) return;
@@ -84,7 +87,9 @@ export default function SiteSearch({ game }: { game: GameId }) {
         setLoadingGame((current) => (current === game ? null : current));
       })
       .catch(() => {
-        if (!cancelled) setLoadingGame(null);
+        if (cancelled) return;
+        setLoadingGame(null);
+        setErrorGame(game);
       });
     return () => {
       cancelled = true;
@@ -190,15 +195,24 @@ export default function SiteSearch({ game }: { game: GameId }) {
                 </button>
               </div>
               <div className="max-h-[60vh] overflow-y-auto p-2">
+                {entriesLoading && (
+                  <p
+                    role="status"
+                    className="px-3 py-2 text-center text-[11px] text-zinc-400"
+                  >
+                    Loading builds…
+                  </p>
+                )}
+                {!entriesLoading && entriesErrored && (
+                  <p
+                    role="status"
+                    className="px-3 py-2 text-center text-[11px] text-zinc-400"
+                  >
+                    Builds could not be loaded. Close and reopen search to try again.
+                  </p>
+                )}
                 {results.length === 0 ? (
-                  entriesLoading && query.trim() ? (
-                    <p
-                      role="status"
-                      className="px-3 py-6 text-center text-sm text-zinc-400"
-                    >
-                      Loading builds…
-                    </p>
-                  ) : (
+                  entriesLoading || entriesErrored ? null : (
                     <p className="px-3 py-6 text-center text-sm text-zinc-400">
                       No builds or pages match “{query}”.
                     </p>
