@@ -344,6 +344,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             allocated={selectedTree}
             previousAllocated={previousCheckpoint}
             label={treeLabel}
+            className={guide.className}
           />
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">

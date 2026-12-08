@@ -22,6 +22,7 @@ const state = vi.hoisted(() => {
     failed: false,
     artAvailable: false,
     lookup,
+    center: {} as Record<string, unknown>,
     geometry: {
       game: 'poe2' as const,
       gameVersion: 'test',
@@ -68,7 +69,7 @@ vi.mock('../assets/officialTreeArtwork.ts', () => ({
     state.lookup.available = state.artAvailable;
     return state.lookup;
   },
-  useOfficialPoe2TreeBackgrounds: () => [],
+  useOfficialPoe2CenterBackground: () => state.center,
 }));
 
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
@@ -92,13 +93,13 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-async function mount(allocated: readonly number[]) {
+async function mount(allocated: readonly number[], className?: string) {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   mounted.push({ host, root });
   await act(async () => {
-    root.render(createElement(PassiveTreePoe2, { allocated, label: 'Test guide' }));
+    root.render(createElement(PassiveTreePoe2, { allocated, label: 'Test guide', className }));
   });
   for (let attempt = 0; attempt < 200 && !host.querySelector('svg[role="group"]'); attempt += 1) {
     await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
@@ -128,6 +129,47 @@ describe('PassiveTreePoe2', () => {
     expect(host.querySelectorAll('button')).toHaveLength(4);
     expect(svg!.querySelector('circle[fill="#e0c070"]')).not.toBeNull();
     expect(svg!.querySelector('circle[data-node="2"]')).not.toBeNull();
+  });
+
+  it('draws the class art and its rings at the tree root', async () => {
+    state.failed = false;
+    state.artAvailable = false;
+    const centerFrame = (href: string, sheetSize: number, rect: readonly number[]) => ({
+      href,
+      sheetWidth: sheetSize,
+      sheetHeight: sheetSize,
+      x: rect[0]!,
+      y: rect[1]!,
+      width: rect[2]!,
+      height: rect[3]!,
+    });
+    state.center = {
+      art: {
+        width: 3000,
+        height: 3000,
+        frame: centerFrame('/__official-assets/poe2-passive/assets/background-warrior.webp', 3000, [0, 0, 1500, 1500]),
+      },
+      highlight: {
+        width: 4000,
+        height: 4000,
+        rotation: 240,
+        frame: centerFrame('/__official-assets/poe2-passive/assets/group-background.webp', 4000, [0, 0, 2000, 2000]),
+      },
+      ring: {
+        width: 4000,
+        height: 4000,
+        frame: centerFrame('/__official-assets/poe2-passive/assets/group-background.webp', 4000, [2000, 0, 2000, 2000]),
+      },
+    };
+    try {
+      const host = await mount([2], 'Warrior');
+      const svg = host.querySelector('svg[role="group"]');
+      expect(svg!.querySelector('image[href="/__official-assets/poe2-passive/assets/background-warrior.webp"]'))
+        .not.toBeNull();
+      expect(svg!.querySelector('g[transform="rotate(240 0 0)"]')).not.toBeNull();
+    } finally {
+      state.center = {};
+    }
   });
 
   it('switches to the canvas artwork pass when the pinned node frames resolve', async () => {
