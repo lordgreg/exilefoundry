@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -8,6 +8,7 @@ import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
+import { loadGameGoodState } from '../goodState.ts';
 import {
   compileLocalPoe2Filter,
   POE2_LOCAL_BUILDS,
@@ -39,6 +40,10 @@ function render(extra: Record<string, unknown> = {}): string {
 }
 
 describe('PoE 2 filter adapter UI', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
   afterEach(() => {
     for (const { host, root } of mounted.splice(0)) {
       act(() => root.unmount());
@@ -56,6 +61,38 @@ describe('PoE 2 filter adapter UI', () => {
     expect(html).not.toContain('Editing filename');
     expect(html).not.toContain('Generate candidate filter');
     expect(html).toContain('How to install');
+  });
+
+  it('restores the last committed selection on a bare page', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue: testCatalogue,
+        economy,
+        now,
+        compile: { compile: () => ({ ok: false, diagnostics: [] }) },
+        initialState: {
+          mode: 'family',
+          familyId: 'crossbow',
+          phase: 'maps',
+          strictness: 'strict',
+        },
+      }));
+    });
+
+    expect(loadGameGoodState('poe2')?.state).toMatchObject({
+      mode: 'family',
+      familyId: 'crossbow',
+    });
+
+    const html = render();
+    expect(html).not.toContain('Nothing is selected yet');
+    expect(html).toContain('Family preset');
+    expect(html).toContain('Crossbow');
   });
 
   it('shows verification details only in expandable technical information', () => {

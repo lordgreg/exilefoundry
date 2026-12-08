@@ -3,8 +3,9 @@
  * and folder persistence; every visible control is the shared PoE 1 filter
  * component rendered by the same page route.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyText } from '../download.ts';
+import { loadGameGoodState, saveGameGoodState } from '../goodState.ts';
 import {
   defaultPoe2State,
   describePoe2Selection,
@@ -98,6 +99,8 @@ export interface Poe2FilterAdapterProps {
   onStateChange?: (state: Poe2CandidateState) => void;
   /** Build filter profiles supplied with the PoE 2 catalogue. */
   buildProfiles?: readonly Poe2BuildFilterOption[];
+  /** A share-code import must not overwrite the last committed filter. */
+  preserveStoredGood?: boolean;
 }
 
 function initialSelection(
@@ -105,16 +108,16 @@ function initialSelection(
   initialState: Poe2CandidateState | undefined,
   builds: readonly Poe2BuildFilterOption[],
 ): Poe2CandidateState | null {
-  if (
-    initialState &&
-    validatePoe2CandidateState(initialState, {
-      ...poe2CatalogueIds(catalogue),
-      builds: poe2BuildIds(builds),
-    })
-  ) {
-    return initialState;
+  const ids = {
+    ...poe2CatalogueIds(catalogue),
+    builds: poe2BuildIds(builds),
+  };
+  if (initialState) {
+    return validatePoe2CandidateState(initialState, ids) ? initialState : null;
   }
-  return null;
+  // A bare URL opens the last committed filter, mirroring PoE 1.
+  const stored = loadGameGoodState('poe2');
+  return stored ? validatePoe2CandidateState(stored.state, ids) : null;
 }
 
 export function Poe2FilterAdapter({
@@ -126,6 +129,7 @@ export function Poe2FilterAdapter({
   initialRules,
   onStateChange,
   buildProfiles = [],
+  preserveStoredGood = false,
 }: Poe2FilterAdapterProps) {
   const ids = useMemo(
     () => ({ ...poe2CatalogueIds(catalogue), builds: poe2BuildIds(buildProfiles) }),
@@ -164,6 +168,8 @@ export function Poe2FilterAdapter({
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [storageFailed, setStorageFailed] = useState(false);
+  const skipInitialSave = useRef(preserveStoredGood);
   const compiled = useMemo(
     () => state
       ? compile.compile({
@@ -197,6 +203,31 @@ export function Poe2FilterAdapter({
     window.addEventListener('beforeunload', protectDraft);
     return () => window.removeEventListener('beforeunload', protectDraft);
   }, [dirty]);
+
+  // The committed selection is the durable copy; drafts never overwrite it.
+  useEffect(() => {
+    if (!committed.state) return;
+    if (skipInitialSave.current) {
+      // A share-code link opens the import without replacing the stored filter.
+      skipInitialSave.current = false;
+      return;
+    }
+    if (
+      !saveGameGoodState('poe2', {
+        state: committed.state,
+        customRules: [...committed.rules],
+      })
+    ) {
+      setStorageFailed(true);
+    }
+  }, [committed]);
+
+  useEffect(() => {
+    if (!storageFailed) return;
+    setNotice(
+      'This browser blocked local storage, so the last PoE 2 filter is not remembered after you close the tab. Download the filter to keep it.',
+    );
+  }, [storageFailed]);
 
   const applyState = (next: Poe2CandidateState, message?: string) => {
     setState(next);
@@ -321,13 +352,16 @@ export function Poe2FilterAdapter({
         return;
       }
       const next = result.payload.state;
-      const saved = savePoe2Rules(next, result.payload.customRules ?? []);
+      const nextRules = result.payload.customRules ?? [];
+      const saved = savePoe2Rules(next, nextRules);
       setShareCode('');
       applyState(
         next,
         'Imported the PoE 2 selection and My rules from the code.',
       );
-      if (!saved.ok) setRuleNotices([saved.message]);
+      setRules(nextRules);
+      setRuleNotices(saved.ok ? [] : [saved.message]);
+      setCommitted({ state: next, rules: nextRules });
     } finally {
       }
   };
@@ -367,7 +401,9 @@ export function Poe2FilterAdapter({
     }
     const saved = savePoe2Rules(build.state, build.rules);
     applyState(build.state, `Loaded ${build.name}.`);
-    if (!saved.ok) setRuleNotices([saved.message]);
+    setRules(build.rules);
+    setRuleNotices(saved.ok ? [] : [saved.message]);
+    setCommitted({ state: build.state, rules: build.rules });
     setBuildName(build.name);
   };
 
