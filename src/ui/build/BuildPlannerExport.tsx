@@ -24,7 +24,7 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
     <section
       id="build-planner"
       aria-labelledby="build-planner-title"
-      className="mt-8"
+      className="mt-8 min-w-0"
     >
       <h2
         id="build-planner-title"
@@ -39,7 +39,7 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
         character.
       </p>
 
-      <div className="mt-3">
+      <div className="mt-3 min-w-0">
         <BuildPlannerStats preview={preview} />
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -75,11 +75,11 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
         <BuildPlannerStatus status={state.status} />
 
         {preview.ok && (
-          <details className="mt-3 border-t border-ink-800 pt-2">
+          <details className="mt-3 min-w-0 border-t border-ink-800 pt-2">
             <summary className="cursor-pointer text-[10px] uppercase tracking-wide text-zinc-500 hover:text-zinc-300">
               Show the file
             </summary>
-            <pre className="mt-2 max-h-56 overflow-auto rounded border border-ink-800 bg-ink-950/70 p-2 font-mono text-[10px] leading-snug text-zinc-500">
+            <pre className="mt-2 max-h-56 w-full min-w-0 max-w-full overflow-auto rounded border border-ink-800 bg-ink-950/70 p-2 font-mono text-[10px] leading-snug text-zinc-500">
               {preview.value.text}
             </pre>
           </details>
