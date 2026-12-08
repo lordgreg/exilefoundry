@@ -2,10 +2,14 @@
 /**
  * Generate the authored PoB 2 share code for every PoE 2 guide.
  *
- * The code is a zlib-compressed PathOfBuilding2 XML built from one authored
- * step. The pinned headless PoB 2 import is the authority: the script asks it
- * to load the XML, then asserts that every intended passive and ascendancy
- * node survived. Items are deliberately omitted; the guide's gear is authored
+ * One code carries every authored step as its own passive-tree spec, skill set
+ * and item set, the same shape the PoE 1 guides use. PoB 2 has a single global
+ * character level, so the code opens on the published checkpoint and each set
+ * title carries its modeled level.
+ *
+ * The pinned headless PoB 2 import is the authority: the script asks it to load
+ * the XML, then asserts that every intended passive and ascendancy node survived
+ * in every step. Items are deliberately omitted; the guide's gear is authored
  * target data, not a measured item snapshot.
  *
  * This step needs the pinned PoB 2 checkout and a LuaJIT with lua-utf8. It is
@@ -80,11 +84,15 @@ function orderedSteps(guide) {
   return ['leveling', 'maps', 'endgame'].flatMap((root) => guide.steps[root]?.sub ?? []);
 }
 
-/** The step the published code carries: maps-entry, else the first maps step. */
+/** The step the published code opens on: maps-entry, else the first maps step. */
 function checkpointFor(guide) {
   const ids = orderedSteps(guide).map((step) => step.id);
   if (ids.includes('maps-entry')) return 'maps-entry';
   return ids.find((id) => id.startsWith('maps-')) ?? ids[ids.length - 1];
+}
+
+function stepTitle(step) {
+  return `Lv ${step.level} — ${step.label ?? step.main ?? step.id}`;
 }
 
 /** Shortest path to each target; returns every node on those paths. */
@@ -117,16 +125,11 @@ function closure(targets, start, allowed, adjacency) {
   return { nodes, dropped };
 }
 
-function buildXml(guide, stepId, tree, gemsByName) {
+function buildStep(guide, step, tree, gemsByName) {
   const characterClass = tree.classes[guide.className];
   if (!characterClass) throw new Error(`unknown class ${guide.className}`);
   const ascendancy = characterClass.ascendancies[guide.ascendancy];
   if (!ascendancy) throw new Error(`unknown ascendancy ${guide.ascendancy}`);
-
-  const steps = orderedSteps(guide);
-  const index = steps.findIndex((step) => step.id === stepId);
-  if (index < 0) throw new Error(`unknown step ${stepId}`);
-  const step = steps[index];
 
   const adjacency = new Map();
   for (const [id, node] of Object.entries(tree.nodes)) {
@@ -134,7 +137,7 @@ function buildXml(guide, stepId, tree, gemsByName) {
   }
   const nodeById = (id) => tree.nodes[String(id)];
 
-  const normalTargets = (guide.tree.checkpoints?.[stepId] ?? []).map(Number);
+  const normalTargets = (guide.tree.checkpoints?.[step.id] ?? []).map(Number);
   const normal = closure(
     normalTargets,
     characterClass.startNodeId,
@@ -150,7 +153,7 @@ function buildXml(guide, stepId, tree, gemsByName) {
     adjacency,
   );
 
-  const ascendancyTargets = (guide.tree.ascendancyAllocations?.[stepId] ?? []).map(Number);
+  const ascendancyTargets = (guide.tree.ascendancyAllocations?.[step.id] ?? []).map(Number);
   const ascended = closure(
     ascendancyTargets,
     ascendancy.startNodeId,
@@ -169,7 +172,7 @@ function buildXml(guide, stepId, tree, gemsByName) {
   const fatal = dropped.filter((entry) => entry.reason !== 'only-image' && entry.reason !== 'start');
   if (fatal.length > 0) {
     throw new Error(
-      `${guide.id} ${stepId}: ${fatal
+      `${guide.id} ${step.id}: ${fatal
         .map((entry) => `${entry.id} (${entry.reason})`)
         .join(', ')}; fix the authored tree before exporting`,
     );
@@ -178,6 +181,7 @@ function buildXml(guide, stepId, tree, gemsByName) {
   const nodes = [...new Set([...normal.nodes, ...ascended.nodes])].sort((a, b) => a - b);
 
   const skills = [];
+  const warnings = [];
   let mainSocketGroup = 1;
   const mainName = String(step.main ?? '').toLowerCase();
   for (const group of step.gems ?? []) {
@@ -186,13 +190,19 @@ function buildXml(guide, stepId, tree, gemsByName) {
         const name = typeof gem === 'string' ? gem : gem.name;
         const records = gemsByName[GEM_ALIASES[name] ?? name] ?? [];
         if (records.length === 0) {
-          throw new Error(`${guide.id} ${stepId}: gem "${name}" is not in the pinned PoB 2 table`);
+          warnings.push(`Gem "${name}" has no id in the pinned PoB2 table and is omitted.`);
+          return null;
         }
         return { name, record: records[0] };
       })
       .filter(Boolean);
     const active = resolved.find((entry) => !entry.record.support);
-    if (!active) continue;
+    if (!active) {
+      warnings.push(
+        `Gem group "${group.slot ?? 'unnamed'}" has no resolvable active skill and is omitted.`,
+      );
+      continue;
+    }
     const supports = resolved.filter((entry) => entry.record.support && entry !== active);
     const extras = resolved.filter((entry) => entry !== active && !entry.record.support);
     const gemXml = (entry, support) => {
@@ -202,8 +212,9 @@ function buildXml(guide, stepId, tree, gemsByName) {
       return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"/>`;
     };
     const push = (main, supportsForGroup) => {
+      const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';
       skills.push(
-        `<Skill mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
+        `<Skill${label} mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
           .map((entry) => gemXml(entry, true))
           .join('')}</Skill>`,
       );
@@ -212,18 +223,102 @@ function buildXml(guide, stepId, tree, gemsByName) {
     push(active, supports);
     for (const extra of extras) push(extra, []);
   }
-  if (skills.length === 0) throw new Error(`${guide.id} ${stepId}: no resolvable gem groups`);
+  if (skills.length === 0) throw new Error(`${guide.id} ${step.id}: no resolvable gem groups`);
 
+  return {
+    step,
+    nodes,
+    skills,
+    mainSocketGroup,
+    dropped,
+    warnings,
+    characterClass,
+    ascendancy,
+  };
+}
+
+function guideNotes(guide, built, activeIndex) {
+  const sections = ['leveling', 'maps', 'bossing']
+    .map((key) => {
+      const text = guide.guide?.[key]?.text;
+      return text ? `${key[0].toUpperCase()}${key.slice(1)}\n${text}` : '';
+    })
+    .filter(Boolean)
+    .join('\n\n');
+  const stepList = built
+    .map((entry) => {
+      const summary = entry.step.summary ? ` — ${entry.step.summary}` : '';
+      return `- ${stepTitle(entry.step)}${summary}`;
+    })
+    .join('\n');
+  const active = built[activeIndex]?.step;
+  const exportWarnings = built.flatMap((entry) =>
+    entry.warnings.map((warning) => `${stepTitle(entry.step)}: ${warning}`),
+  );
+  return [
+    `${guide.name} — ${guide.season ?? 'PoE 2'} ${POB2_REF}`,
+    guide.guide?.summary?.text ?? guide.summary,
+    sections,
+    `Step order\n${stepList}`,
+    `PoB has one global character level. This code opens on ${active ? stepTitle(active) : 'the maps checkpoint'}. ` +
+      'Switch the passive tree, skill set or item set to read another step; every set is titled with its modeled level. ' +
+      'Items are omitted because this guide gear is authored target data, not a measured item snapshot.',
+    exportWarnings.length > 0
+      ? `PoB2 export notes\n${exportWarnings.join('\n')}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+function buildXml(guide, tree, gemsByName) {
+  const steps = orderedSteps(guide);
+  const activeIndex = steps.findIndex((step) => step.id === checkpointFor(guide));
+  if (activeIndex < 0) throw new Error(`${guide.id}: no checkpoint step`);
+  const built = steps.map((step) => buildStep(guide, step, tree, gemsByName));
+  const active = built[activeIndex];
+  const specAttributes = (entry) =>
+    `treeVersion="0_5" classId="${entry.characterClass.classId}" classInternalId="${entry.characterClass.integerId}" ascendClassId="${entry.ascendancy.ascendClassId}" masteryEffects=""`;
+  const specs = built
+    .map(
+      (entry) =>
+        `<Spec title="${xmlEscape(stepTitle(entry.step))}" ${specAttributes(entry)} nodes="${entry.nodes.join(',')}"/>`,
+    )
+    .join('\n');
+  const skillSets = built
+    .map(
+      (entry, index) =>
+        `<SkillSet id="${index + 1}" title="${xmlEscape(stepTitle(entry.step))}">${entry.skills.join('')}</SkillSet>`,
+    )
+    .join('\n');
+  const itemSets = built
+    .map(
+      (entry, index) =>
+        `<ItemSet id="${index + 1}" title="${xmlEscape(stepTitle(entry.step))}" useSecondWeaponSet="false"/>`,
+    )
+    .join('\n');
+  const notes = xmlEscape(guideNotes(guide, built, activeIndex));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-  <Build viewMode="TREE" className="${xmlEscape(guide.className)}" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="${mainSocketGroup}" ascendClassName="${xmlEscape(guide.ascendancy)}" level="${step.level}"/>
-  <Items activeItemSet="1"><ItemSet id="1" title="Default"/></Items>
-  <Skills activeSkillSet="1"><SkillSet id="1">${skills.join('')}</SkillSet></Skills>
-  <Tree activeSpec="1"><Spec nodes="${nodes.join(',')}" treeVersion="0_5" classId="${characterClass.classId}" classInternalId="${characterClass.integerId}" ascendClassId="${ascendancy.ascendClassId}" masteryEffects=""/></Tree>
-  <Config activeConfigSet="1"><ConfigSet id="1"><Input number="${step.level}" name="enemyLevel"/><Input string="None" name="enemyIsBoss"/></ConfigSet></Config>
+  <Build viewMode="TREE" className="${xmlEscape(guide.className)}" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="${active.mainSocketGroup}" ascendClassName="${xmlEscape(guide.ascendancy)}" level="${active.step.level}"/>
+  <Items activeItemSet="${activeIndex + 1}">
+${itemSets}
+  </Items>
+  <Skills activeSkillSet="${activeIndex + 1}">
+${skillSets}
+  </Skills>
+  <Tree activeSpec="${activeIndex + 1}">
+${specs}
+  </Tree>
+  <Config activeConfigSet="1">
+    <ConfigSet id="1">
+      <Input number="${active.step.level}" name="enemyLevel"/>
+      <Input string="None" name="enemyIsBoss"/>
+    </ConfigSet>
+  </Config>
+  <Notes>${notes}</Notes>
 </PathOfBuilding2>`;
-
-  return { xml, nodes, stepId, level: step.level, dropped };
+  return { xml, built, activeIndex, steps };
 }
 
 function main() {
@@ -275,58 +370,88 @@ function main() {
   let failed = false;
   for (const path of paths) {
     const guide = JSON.parse(readFileSync(path, 'utf8'));
-    const stepId = checkpointFor(guide);
-    const { xml, nodes, level, dropped } = buildXml(guide, stepId, tree, gems);
+    const { xml, built, activeIndex, steps } = buildXml(guide, tree, gems);
     const code = encode(xml);
 
-    // The pinned importer is the oracle: every intended node must survive.
-    const verifyPath = join(ROOT, `.cache/poe2-spike/verify-${guide.id}.xml`);
+    // The pinned importer is the oracle: every step's intended nodes and gems
+    // must survive, and the code must open on the published checkpoint.
+    const verifyPath = join(workDir, `verify-${guide.id}.xml`);
     writeFileSync(verifyPath, xml);
     const state = runLua('verify', verifyPath);
-    if (state.class !== guide.className || state.level !== level) {
-      throw new Error(`${guide.id}: PoB 2 loaded ${state.class}/${state.level}, expected ${guide.className}/${level}`);
-    }
-    const retained = new Set(state.nodes.map(String));
-    const missing = nodes.filter((id) => !retained.has(String(id)));
-    if (missing.length > 0) {
+    if (state.class !== guide.className || state.level !== built[activeIndex].step.level) {
       throw new Error(
-        `${guide.id}: PoB 2 dropped ${missing.length} intended node(s): ${missing.join(', ')}`,
+        `${guide.id}: PoB 2 loaded ${state.class}/${state.level}, expected ${guide.className}/${built[activeIndex].step.level}`,
       );
     }
-    const roundTripPath = join(ROOT, `.cache/poe2-spike/verify-${guide.id}-code.xml`);
+    if (state.specs.length !== steps.length || state.skillSets.length !== steps.length) {
+      throw new Error(
+        `${guide.id}: PoB 2 loaded ${state.specs.length} specs and ${state.skillSets.length} skill sets for ${steps.length} steps`,
+      );
+    }
+    if (state.activeSpec !== activeIndex + 1 || state.activeSkillSet !== activeIndex + 1) {
+      throw new Error(`${guide.id}: PoB 2 did not open on the published checkpoint`);
+    }
+    for (const [index, entry] of built.entries()) {
+      const specNodes = new Set(state.specs[index].nodes.map(String));
+      const missing = entry.nodes.filter((id) => !specNodes.has(String(id)));
+      if (missing.length > 0) {
+        throw new Error(
+          `${guide.id} ${entry.step.id}: PoB 2 dropped ${missing.length} intended node(s): ${missing.join(', ')}`,
+        );
+      }
+      if (state.skillSets[index].groups.length === 0) {
+        throw new Error(`${guide.id} ${entry.step.id}: PoB 2 loaded no gem groups`);
+      }
+    }
+
+    const roundTripPath = join(workDir, `verify-${guide.id}-code.xml`);
     writeFileSync(roundTripPath, decode(code));
     const roundTrip = runLua('verify', roundTripPath);
-    if (roundTrip.class !== guide.className || roundTrip.level !== level) {
+    if (
+      roundTrip.class !== guide.className ||
+      roundTrip.level !== built[activeIndex].step.level ||
+      roundTrip.specs.length !== steps.length
+    ) {
       throw new Error(`${guide.id}: the encoded code does not round-trip`);
     }
 
     const pob = {
       ref: POB2_REF,
-      checkpoint: stepId,
+      checkpoint: built[activeIndex].step.id,
       code,
       codeHash: createHash('sha256').update(code).digest('hex'),
+      steps: steps.map((step) => step.id),
     };
     if (args.check) {
       const current = guide.pob;
-      if (!current || current.code !== code || current.codeHash !== pob.codeHash) {
+      if (
+        !current ||
+        current.code !== code ||
+        current.codeHash !== pob.codeHash ||
+        JSON.stringify(current.steps) !== JSON.stringify(pob.steps)
+      ) {
         failed = true;
         console.error(`${guide.id}: ${relative(ROOT, path)} is out of date`);
       } else {
-        console.log(`${guide.id}: ok (${stepId}, ${nodes.length} nodes, ${(code.length / 1024).toFixed(1)} KB)`);
+        console.log(
+          `${guide.id}: ok (${steps.length} steps, opens ${pob.checkpoint}, ${(code.length / 1024).toFixed(1)} KB)`,
+        );
       }
       continue;
     }
 
     const output = {};
     for (const [key, value] of Object.entries(guide)) {
+      // Keep the freshly generated block; the existing `pob` must not overwrite it.
+      if (key === 'pob') continue;
       output[key] = value;
       if (key === 'ascendancyOrder') output.pob = pob;
     }
     if (!output.pob) output.pob = pob;
     writeFileSync(path, `${JSON.stringify(output, null, 2)}\n`);
-    const skipped = dropped.filter((entry) => entry.reason === 'only-image');
+    const skipped = built.flatMap((entry) => entry.dropped.filter((node) => node.reason === 'only-image'));
     console.log(
-      `${guide.id}: wrote ${stepId} (${nodes.length} nodes, ${(code.length / 1024).toFixed(1)} KB)` +
+      `${guide.id}: wrote ${steps.length} steps, opens ${pob.checkpoint} (${(code.length / 1024).toFixed(1)} KB)` +
         (skipped.length ? `, skipped ${skipped.length} only-image node(s)` : ''),
     );
   }

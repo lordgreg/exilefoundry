@@ -89,21 +89,49 @@ if mode == "verify" then
 	if not build or not build.spec or not build.spec.curClassName then
 		error("PoB 2 did not load the build")
 	end
-	local nodes = {}
-	for id in pairs(build.spec.allocNodes) do nodes[#nodes + 1] = id end
-	table.sort(nodes)
-	local groups = {}
-	for _, group in ipairs(build.skillsTab.socketGroupList) do
-		local names = {}
-		for _, gem in ipairs(group.gemList) do names[#names + 1] = gem.nameSpec end
-		groups[#groups + 1] = { slot = group.slot, gems = names }
+	local function specSummary(spec)
+		local nodes = {}
+		for id in pairs(spec.allocNodes) do nodes[#nodes + 1] = id end
+		table.sort(nodes)
+		return {
+			title = spec.title,
+			class = spec.curClassName,
+			ascendancy = spec.curAscendClassName,
+			nodes = nodes,
+		}
+	end
+	local function groupSummary(socketGroupList)
+		local groups = {}
+		for _, group in ipairs(socketGroupList) do
+			local names = {}
+			for _, gem in ipairs(group.gemList) do names[#names + 1] = gem.nameSpec end
+			groups[#groups + 1] = { slot = group.slot, gems = names }
+		end
+		return groups
+	end
+	local specs = {}
+	for _, spec in ipairs(build.treeTab.specList) do
+		specs[#specs + 1] = specSummary(spec)
+	end
+	local skillSets = {}
+	for _, id in ipairs(build.skillsTab.skillSetOrderList) do
+		local skillSet = build.skillsTab.skillSets[id]
+		skillSets[#skillSets + 1] = {
+			id = id,
+			title = skillSet.title,
+			groups = groupSummary(skillSet.socketGroupList),
+		}
 	end
 	print("POBJSON " .. json.encode({
 		class = build.spec.curClassName,
 		ascendancy = build.spec.curAscendClassName,
 		level = build.characterLevel,
-		nodes = nodes,
-		groups = groups,
+		activeSpec = build.treeTab.activeSpec,
+		activeSkillSet = build.skillsTab.activeSkillSetId,
+		nodes = specSummary(build.spec).nodes,
+		groups = groupSummary(build.skillsTab.socketGroupList),
+		specs = specs,
+		skillSets = skillSets,
 	}))
 	return
 end

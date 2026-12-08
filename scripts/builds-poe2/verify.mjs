@@ -316,6 +316,15 @@ function verifyGuide(guidePath) {
     if (!/^[a-f0-9]{64}$/i.test(guide.pob.codeHash ?? '')) {
       errors.push(`${idLabel}: PoB codeHash is not a 64-character hex digest`);
     }
+    if (!Array.isArray(guide.pob.steps) || guide.pob.steps.length !== stepIds.size) {
+      errors.push(`${idLabel}: PoB steps must list every authored step`);
+    } else {
+      for (const id of stepIds) {
+        if (!guide.pob.steps.includes(id)) {
+          errors.push(`${idLabel}: PoB steps is missing "${id}"`);
+        }
+      }
+    }
   } else {
     errors.push(`${idLabel}: no PoB block; every published PoE 2 guide needs one`);
   }
