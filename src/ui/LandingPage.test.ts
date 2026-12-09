@@ -32,7 +32,7 @@ describe('landing game chooser', () => {
     expect(html.match(/<main/g)).toHaveLength(1);
   });
 
-  it('hides the release rail once the newest release is over a year old', () => {
+  it('hides the release rail once the newest release is over a month old', () => {
     const latest = RELEASES[0]!;
     const released = new Date(`${latest.date}T00:00:00Z`);
     vi.useFakeTimers();
@@ -43,7 +43,7 @@ describe('landing game chooser', () => {
       'news-rail',
     );
 
-    vi.setSystemTime(new Date(released.getTime() + 366 * 24 * 60 * 60 * 1000));
+    vi.setSystemTime(new Date(released.getTime() + 31 * 24 * 60 * 60 * 1000));
 
     expect(showReleaseRail(latest.date)).toBe(false);
     expect(renderToStaticMarkup(createElement(LandingPage))).not.toContain(

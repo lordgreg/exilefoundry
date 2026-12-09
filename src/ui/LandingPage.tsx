@@ -69,10 +69,10 @@ const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
 });
 
 /**
- * A release older than a year is no longer "new". The header still links to
+ * A release older than a month is no longer "new". The header still links to
  * the changelog, so the rail can disappear without losing that entry point.
  */
-const RELEASE_RAIL_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+const RELEASE_RAIL_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 /** Whether the newest release still deserves the "What's new" label. */
 export function showReleaseRail(
