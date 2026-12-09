@@ -99,6 +99,8 @@ const QUEST_ACT_LEVELS = {
   10: 67,
 };
 const BANDIT_POINT_LEVEL = 22;
+/** Last Act 10 area level; a maps step cannot start before it. */
+const ACT_10_LEVEL = 68;
 /** A step that has cleared this many labs must have reached the lab's level. */
 const LAB_LEVEL_GATES = { 1: 33, 2: 55, 3: 68, 4: 75 };
 
@@ -142,13 +144,16 @@ function questPoints(level) {
 
 /** Compiled steps are grouped by root (`{ id, sub: [...] }`), not flat. */
 function compiledSteps(build) {
-  const roots = Array.isArray(build.steps)
-    ? build.steps
-    : ['leveling', 'maps', 'endgame'].map((root) => build.steps?.[root]).filter(Boolean);
+  const groups = Array.isArray(build.steps)
+    ? build.steps.map((group) => ({ name: group?.id, sub: group?.sub }))
+    : ['leveling', 'maps', 'endgame'].map((name) => ({
+        name,
+        sub: build.steps?.[name]?.sub,
+      }));
   const steps = [];
-  for (const root of roots) {
-    if (Array.isArray(root?.sub)) steps.push(...root.sub);
-    else if (root?.level !== undefined) steps.push(root);
+  for (const group of groups) {
+    if (!Array.isArray(group.sub)) continue;
+    for (const step of group.sub) steps.push({ root: group.name, ...step });
   }
   return steps;
 }
@@ -171,6 +176,11 @@ function pointAndLabErrors(build, ascendancies) {
           `step "${step.id}" at level ${step.level} spends ${step.points} points; budget is ${budget}`,
         );
       }
+    }
+    if (step.root === 'maps' && step.level < ACT_10_LEVEL) {
+      errors.push(
+        `step "${step.id}" is under maps at level ${step.level}; maps starts after Act 10 at level ${ACT_10_LEVEL}`,
+      );
     }
     if (step.labs !== undefined) {
       if (!Number.isInteger(step.labs) || step.labs < 0 || step.labs > 4) {

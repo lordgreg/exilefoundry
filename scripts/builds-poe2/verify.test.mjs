@@ -7,6 +7,7 @@ import {
   emptyCheckpointError,
   loadQuestPointLevels,
   passivePointBudget,
+  phaseError,
   pointBudget,
   verifyAscendancy,
   verifyPointBudget,
@@ -290,6 +291,12 @@ test('an order notable respecced out later is still legal', () => {
     geometry,
   );
   assert.deepEqual(errors, []);
+});
+
+test('a maps step cannot start before the campaign ends', () => {
+  assert.match(phaseError('maps', 45), /maps at level 45; maps starts at level 52/);
+  assert.equal(phaseError('maps', 52), null);
+  assert.equal(phaseError('leveling', 60), null);
 });
 
 test('an empty checkpoint is an error after level 1', () => {

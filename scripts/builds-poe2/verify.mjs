@@ -34,6 +34,8 @@ const ASCENDANCY_TRIAL_GATES = [
   { count: 8, level: 75 },
 ];
 const ASCENDANCY_AWARD_SIZES = new Set([0, 2, 4, 6, 8]);
+/** Last Act 4 area level; the Interlude is optional, so a legal maps step starts at 52. */
+const CAMPAIGN_END_LEVEL = 52;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
@@ -151,6 +153,14 @@ export function verifyPointBudget(guide, label = 'guide', table = loadQuestPoint
     }
   }
   return errors;
+}
+
+/** A maps step cannot start until the campaign has ended. */
+export function phaseError(root, level) {
+  if (root === 'maps' && level < CAMPAIGN_END_LEVEL) {
+    return `is under maps at level ${level}; maps starts at level ${CAMPAIGN_END_LEVEL} after the campaign`;
+  }
+  return null;
 }
 
 /**
@@ -465,6 +475,8 @@ function verifyGuide(guidePath) {
       warnings.push(`${idLabel}: step "${step.id}" goes backwards from level ${previousLevel} to ${step.level}`);
     }
     previousLevel = step.level;
+    const phase = phaseError(step.root, step.level);
+    if (phase) errors.push(`${idLabel}: step "${step.id}" ${phase}`);
     if (!step.label) warnings.push(`${idLabel}: step "${step.id}" has no label`);
     if (!Array.isArray(step.gems) || step.gems.length === 0) {
       errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
