@@ -1,3 +1,4 @@
+import './staleChunk.ts';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Changelog from '../ui/changelog/Changelog.tsx';

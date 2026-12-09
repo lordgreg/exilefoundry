@@ -1,3 +1,4 @@
+import './staleChunk.ts';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import FilterSimulatorPage from '../ui/FilterSimulatorPage.tsx';
