@@ -124,6 +124,7 @@ describe('parsePoe2ClipboardText', () => {
 
   it.each([
     ['Augment', 'Currency'],
+    ['Crossbows', 'Magic'],
     ['Crossbows', 'Rare'],
     ['Spears', 'Magic'],
     ['Spears', 'Rare'],
@@ -135,6 +136,17 @@ describe('parsePoe2ClipboardText', () => {
     expect(result).toMatchObject({ usable: true, item: { className: itemClass } });
     expect(result?.item.baseType).toBeUndefined();
     expect(result?.diagnostics[0]?.message).toContain('not interpreted');
+  });
+
+  it('accepts a full Magic Crossbow capture and keeps its item level', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Crossbows\nRarity: Magic\nFrozen Bleak Crossbow\n--------\nPhysical Damage: 27-109\nCold Damage: 33-64 (cold)\n--------\nItem Level: 77',
+    );
+    expect(result).toMatchObject({
+      usable: true,
+      item: { className: 'Crossbows', rarity: 'Magic', itemLevel: 77 },
+    });
+    expect(result?.item.baseType).toBeUndefined();
   });
 
   it('omits repeated tier values and does not accept a tier on currency', () => {

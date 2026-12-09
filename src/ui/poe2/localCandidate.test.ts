@@ -13,12 +13,20 @@ import oracleGuide from '../../builds-poe2/grim-pillars-spell-totem-oracle.json'
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
 const oracleBuild = POE2_LOCAL_BUILDS.find(({ id }) => id === oracleGuide.id)!;
 
-function classValues(rules: readonly { conditions: readonly { condition: string; value: string | number }[] }[]) {
-  return rules.flatMap((rule) =>
-    rule.conditions
-      .filter(({ condition }) => condition === 'Class')
-      .map(({ value }) => String(value)),
-  );
+function classValues(
+  rules: readonly {
+    action: string;
+    conditions: readonly { condition: string; value: string | number }[];
+  }[],
+  action?: 'Show' | 'Hide',
+) {
+  return rules
+    .filter((rule) => action === undefined || rule.action === action)
+    .flatMap((rule) =>
+      rule.conditions
+        .filter(({ condition }) => condition === 'Class')
+        .map(({ value }) => String(value)),
+    );
 }
 
 const CAMPAIGN_STAGES =
@@ -50,10 +58,14 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(oracle.ok, oracle.ok ? '' : JSON.stringify(oracle.diagnostics)).toBe(true);
     if (!oracle.ok) return;
-    const oracleClasses = classValues(oracle.rules ?? []);
+    const oracleClasses = classValues(oracle.rules ?? [], 'Show');
     expect(oracleClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
     // The authored focus is narrower than the caster family it belongs to.
     expect(oracleClasses).not.toContain('Staves');
+    // Off-focus equipment is hidden instead of falling through to the fallback.
+    expect(classValues(oracle.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Bows', 'Crossbows', 'Two Hand Maces', 'Staves']),
+    );
 
     const arc = compileLocalPoe2Filter({
       state: {
@@ -66,9 +78,35 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(arc.ok, arc.ok ? '' : JSON.stringify(arc.diagnostics)).toBe(true);
     if (!arc.ok) return;
-    const classes = classValues(arc.rules ?? []);
+    const classes = classValues(arc.rules ?? [], 'Show');
     expect(classes).toEqual(expect.arrayContaining(['Wands', 'Foci']));
     expect(classes).not.toContain('Bows');
+  });
+
+  it('hides off-focus weapons in the authored build filter', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: oracleBuild.id,
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+    expect(
+      compiled.evaluate({ className: 'Crossbows', rarity: 'Magic', itemLevel: 77 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Bows', rarity: 'Rare', itemLevel: 86 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Two Hand Maces', rarity: 'Rare', itemLevel: 86 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Wands', rarity: 'Magic', itemLevel: 90 }),
+    ).toMatchObject({ status: 'matched', action: 'Show' });
   });
 
   it('compiles every authored build selection', () => {

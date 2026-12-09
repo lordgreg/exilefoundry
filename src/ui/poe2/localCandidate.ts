@@ -49,6 +49,7 @@ function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFoc
     : familyClasses(build.familyId);
   return {
     id: build.id,
+    familyId: build.familyId,
     classesByPhase: {
       campaign: classes,
       maps: classes,

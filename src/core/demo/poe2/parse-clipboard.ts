@@ -4,6 +4,7 @@ export interface Poe2ClipboardItem {
   baseType?: string;
   waystoneTier?: number;
   itemLevel?: number;
+  areaLevel?: number;
   stackSize?: number;
   baseArmour?: number;
   baseEvasion?: number;
@@ -37,7 +38,7 @@ const SUPPORTED_CLASS_RARITIES = new Map<string, Set<string>>([
   ['Uncut Skill Gems', new Set(['Currency'])],
   ['Augment', new Set(['Currency'])],
   ['Body Armours', new Set(['Rare'])],
-  ['Crossbows', new Set(['Rare'])],
+  ['Crossbows', new Set(['Magic', 'Rare'])],
   ['Spears', new Set(['Magic', 'Rare'])],
   ['Bucklers', new Set(['Magic'])],
 ]);
