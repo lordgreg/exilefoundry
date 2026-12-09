@@ -1,134 +1,110 @@
 /**
- * Renders the generated parts of CHANGELOG.md from the site's changelog data.
+ * Compiles CHANGELOG.md into src/generated/changelog.json.
  *
- *   npm run changelog:build   # rewrite the Unreleased block and new releases
- *   npm run changelog:check   # fail when the committed file is stale
+ *   npm run changelog:build   # rewrite the compiled data
+ *   npm run changelog:check   # fail when src/generated/changelog.json is stale
  *
- * `src/content/changelog.ts` is the only authored source for the `Unreleased`
- * block and for any release that is not in the file yet. A published release
- * section is kept byte-for-byte: GitHub Releases are cut from those sections and
- * are not rewritten afterwards. The changelog page, the entry rail and this file
- * therefore read the same `RELEASES` entries.
+ * CHANGELOG.md is the only authored changelog source. A `## Unreleased` section
+ * stages the next release; a `## <version> — <date>` section is the release
+ * record that `.github/workflows/release.yml` copies into the GitHub Release.
+ * Each section holds a title line and a flat `- ` bullet list.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RELEASES, UNRELEASED } from '../../src/content/changelog.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const OUTPUT = resolve(ROOT, 'CHANGELOG.md');
-const WIDTH = 80;
-const INDENT = '  ';
-const INTRO = 'All notable changes to ExileFoundry. The same data powers the in-site changelog.';
+const SOURCE = resolve(ROOT, 'CHANGELOG.md');
+const OUTPUT = resolve(ROOT, 'src/generated/changelog.json');
+const HEADING = /^(\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})$/;
+
+/** The site renders notes as text, so drop the inline markdown markers. */
+const plain = (text) =>
+  text.replace(/`([^`]+)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');
 
 function fail(message) {
   console.error(message);
   process.exit(1);
 }
 
-/**
- * Greedy wrap over atoms that never split an inline code span: a backtick span
- * that opens on one line has to close on the same line, or the markdown stops
- * rendering it as code.
- */
-function atoms(text) {
-  const words = text.split(/\s+/).filter(Boolean);
-  const result = [];
-  let current = '';
-  let open = false;
-  for (const word of words) {
-    current = current ? `${current} ${word}` : word;
-    if ((word.match(/`/g) ?? []).length % 2 === 1) open = !open;
-    if (!open) {
-      result.push(current);
-      current = '';
-    }
-  }
-  if (current) result.push(current);
-  return result;
-}
-
-function wrap(text, limit) {
-  const lines = [];
-  let line = '';
-  for (const atom of atoms(text)) {
-    if (line && `${line} ${atom}`.length > limit) {
-      lines.push(line);
-      line = atom;
-    } else {
-      line = line ? `${line} ${atom}` : atom;
-    }
-  }
-  if (line) lines.push(line);
-  return lines.join(`\n${INDENT}`);
-}
-
-const bullet = (note) => `- ${wrap(note, WIDTH - INDENT.length)}`;
-
-const block = (heading, title, notes) =>
-  `${heading}\n\n${title}\n\n${notes.map(bullet).join('\n')}`;
-
-const renderUnreleased = () =>
-  block('Unreleased', UNRELEASED.title, UNRELEASED.notes);
-
-const renderRelease = (release) =>
-  block(`${release.version} — ${release.date}`, release.title, release.notes);
-
-/** Splits the committed file into its intro and one block per `## ` heading. */
-function parseMarkdown(markdown) {
-  const parts = markdown.split(/^## /m);
-  const intro = parts[0].replace(/\s+$/, '');
-  const blocks = parts.slice(1).map((raw) => {
-    const newline = raw.indexOf('\n');
-    const heading = raw.slice(0, newline).trimEnd();
-    const version = heading.match(/^(\d+\.\d+\.\d+) — /)?.[1] ?? null;
-    if (version === null && heading !== 'Unreleased') {
+/** One release section: heading, a title line and a flat bullet list. */
+function parseSection(heading, lines, releases) {
+  const match = heading.match(HEADING);
+  if (!match) {
+    if (heading.trim() !== 'Unreleased') {
       fail(`CHANGELOG.md has an unknown section heading: "## ${heading}".`);
     }
-    return { heading, version, text: raw.replace(/\s+$/, '') };
+    return;
+  }
+  const [, version, date] = match;
+  if (releases.some((release) => release.version === version)) {
+    fail(`CHANGELOG.md lists ${version} more than once.`);
+  }
+
+  const body = lines.map((line) => line.trimEnd());
+  const title = body.find((line) => line.trim().length > 0);
+  if (!title) fail(`CHANGELOG.md section ${version} has no title line.`);
+
+  const notes = [];
+  for (const line of body.slice(body.indexOf(title) + 1)) {
+    if (line.trim().length === 0) continue;
+    if (line.startsWith('- ')) {
+      notes.push(line.slice(2).trim());
+    } else if (line.startsWith('  ') && notes.length > 0) {
+      notes[notes.length - 1] = `${notes[notes.length - 1]} ${line.trim()}`;
+    } else {
+      fail(
+        `CHANGELOG.md section ${version} has a line that is not a bullet or its continuation: "${line.trim()}".`,
+      );
+    }
+  }
+  if (notes.length === 0) fail(`CHANGELOG.md section ${version} has no notes.`);
+
+  releases.push({
+    version,
+    date,
+    title: plain(title.trim()),
+    notes: notes.map(plain),
   });
-  return { intro, blocks };
 }
 
-function render(current) {
-  const { intro, blocks } = parseMarkdown(current);
-  if (!intro.startsWith('# Changelog')) {
+function parse(markdown) {
+  if (!markdown.startsWith('# Changelog')) {
     fail('CHANGELOG.md must start with "# Changelog".');
   }
-  const versions = new Set(RELEASES.map((release) => release.version));
-  const orphan = blocks.find((entry) => entry.version && !versions.has(entry.version));
-  if (orphan) {
-    fail(
-      `CHANGELOG.md has a section for ${orphan.version} with no RELEASES entry; remove it or add the release.`,
-    );
+  const releases = [];
+  for (const part of markdown.split(/^## /m).slice(1)) {
+    const [heading, ...lines] = part.split('\n');
+    parseSection(heading, lines, releases);
   }
-  const published = new Map(
-    blocks.filter((entry) => entry.version).map((entry) => [entry.version, entry.text]),
-  );
-
-  const rendered = [];
-  if (UNRELEASED) rendered.push(renderUnreleased());
-  for (const release of RELEASES) {
-    rendered.push(published.get(release.version) ?? renderRelease(release));
+  for (let index = 1; index < releases.length; index += 1) {
+    const left = releases[index - 1].version.split('.').map(Number);
+    const right = releases[index].version.split('.').map(Number);
+    for (let part = 0; part < 3; part += 1) {
+      if (left[part] !== right[part]) {
+        if (left[part] < right[part]) {
+          fail(
+            `CHANGELOG.md must list releases newest first; ${releases[index - 1].version} comes before ${releases[index].version}.`,
+          );
+        }
+        break;
+      }
+    }
   }
-
-  return `${intro}\n\n${rendered.map((text) => `## ${text}`).join('\n\n')}\n`;
+  return `${JSON.stringify({ releases }, null, 2)}\n`;
 }
 
-const current = await readFile(OUTPUT, 'utf8');
-const expected = render(current);
+const source = await readFile(SOURCE, 'utf8');
+const expected = parse(source);
+const current = await readFile(OUTPUT, 'utf8').catch(() => null);
 
 if (process.argv.includes('--check')) {
   if (current !== expected) {
-    const at = [...current].findIndex((char, index) => char !== expected[index]);
-    fail(
-      `CHANGELOG.md is stale; run npm run changelog:build (first difference at character ${at}).`,
-    );
+    fail('src/generated/changelog.json is stale; run npm run changelog:build.');
   }
-  console.log('CHANGELOG.md matches src/content/changelog.ts.');
+  console.log('src/generated/changelog.json matches CHANGELOG.md.');
 } else {
   await writeFile(OUTPUT, expected);
-  console.log(
-    `Updated CHANGELOG.md (${UNRELEASED ? 'Unreleased + ' : ''}${RELEASES.length} releases).`,
-  );
+  const { releases } = JSON.parse(expected);
+  console.log(`Compiled CHANGELOG.md (${releases.length} releases) -> src/generated/changelog.json.`);
 }

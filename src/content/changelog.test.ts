@@ -24,17 +24,10 @@ describe('changelog', () => {
     expect(versions).toEqual([...versions].sort(compare));
   });
 
-  it('uses valid commit references', () => {
+  it('uses valid dates and notes', () => {
     for (const release of RELEASES) {
       expect(release.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(release.notes.length).toBeGreaterThan(0);
-      for (const commit of release.commits) {
-        expect(commit.sha, release.version).toMatch(/^[0-9a-f]{7,40}$/);
-        expect(commit.message.length, release.version).toBeGreaterThan(0);
-      }
-      if (release.compare) {
-        expect(release.compare).toMatch(/^v[\d.]+\.\.\.v[\d.]+$/);
-      }
     }
   });
 });
