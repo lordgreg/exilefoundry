@@ -330,17 +330,31 @@ function FilterPageBody({
   // builder still holds the build that wrote it and the file is untouched.
   // Otherwise the user checks the build and saves it explicitly.
   useEffect(() => {
+    const clearSyncError = () => {
+      setSyncNotice((current) => (current?.kind === 'error' ? null : current));
+    };
     if (!filter) return;
-    if (!folder.handle) return;
+    if (!folder.handle) {
+      clearSyncError();
+      return;
+    }
     const existing = folder.files.find((file) =>
       sameFileName(file.name, resolvedFileName),
     );
-    if (!existing) return;
+    if (!existing) {
+      clearSyncError();
+      return;
+    }
 
     const updateKind = filterUpdateKind(existing, APP_VERSION, PRESET_VERSION);
-    if (!updateKind) return;
+    if (!updateKind) {
+      clearSyncError();
+      return;
+    }
 
-    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}`;
+    // Permission and the write probe re-arm the attempt: granting access, or
+    // fixing folder permissions and testing again, must retry the rewrite.
+    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
     if (outdatedNoticeRef.current === key) return;
     outdatedNoticeRef.current = key;
 
@@ -368,9 +382,11 @@ function FilterPageBody({
         setSyncNotice({
           kind: 'error',
           title: 'Filter sync failed',
-          detail: `${resolvedFileName} in ${folder.handle?.name} was made with ${
-            updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
-          }. Check the build, then Save to update it; the old file is kept as .bak.`,
+          detail: result.reason === 'write-failed'
+            ? `Could not write ${resolvedFileName} in ${folder.handle?.name}. Check the folder's write access, then try again; the old file is kept.`
+            : `${resolvedFileName} in ${folder.handle?.name} was made with ${
+                updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
+              }. Check the build, then Save to update it; the old file is kept as .bak.`,
         });
       })
       .catch(() => {
@@ -385,6 +401,8 @@ function FilterPageBody({
     resolvedFileName,
     folder.files,
     folder.handle,
+    folder.permission,
+    folder.probe,
     folder.autoWrite,
     state,
     customRules,

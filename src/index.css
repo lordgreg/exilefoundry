@@ -55,6 +55,30 @@
     }
   }
 
+  /*
+   * The sync toast stays mounted for one transition after dismissal so it can
+   * settle instead of disappearing abruptly. `data-visible` drives both
+   * directions; `@starting-style` covers the first appearance.
+   */
+  .sync-toast {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out;
+  }
+
+  .sync-toast[data-visible='false'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
+  @starting-style {
+    .sync-toast[data-visible='true'] {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
   pre {
     scrollbar-width: thin;
     scrollbar-color: var(--color-ink-600) transparent;
