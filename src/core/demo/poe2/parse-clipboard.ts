@@ -4,6 +4,7 @@ export interface Poe2ClipboardItem {
   baseType?: string;
   waystoneTier?: number;
   itemLevel?: number;
+  areaLevel?: number;
   stackSize?: number;
   baseArmour?: number;
   baseEvasion?: number;

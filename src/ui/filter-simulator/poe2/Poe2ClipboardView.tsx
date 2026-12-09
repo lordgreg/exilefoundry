@@ -41,6 +41,7 @@ export function toPoe2ClipboardItem(item: PreviewItem): Poe2ClipboardItem {
     ...(item.baseType ? { baseType: item.baseType } : {}),
     ...(item.mapTier !== undefined ? { waystoneTier: item.mapTier } : {}),
     ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
+    ...(item.areaLevel !== undefined ? { areaLevel: item.areaLevel } : {}),
     ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
     ...(item.baseArmour !== undefined ? { baseArmour: item.baseArmour } : {}),
     ...(item.baseEvasion !== undefined ? { baseEvasion: item.baseEvasion } : {}),
