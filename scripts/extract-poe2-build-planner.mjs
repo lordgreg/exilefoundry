@@ -5,9 +5,10 @@
  * The official Build Planner addresses passives by their PassiveSkills table
  * id (`spells18`), not the numeric `skill` id the guide stores. Ascendancies
  * use the GGG class id (`Sorceress1`) and gems use their BaseItemTypes id
- * (`Metadata/Items/Gems/SkillGemSpark`). The ids come from the pinned official
- * passive-tree export and the pinned PoB2 gem table, so a missing id is
- * reported and skipped instead of shipping a guessed hint.
+ * (`Metadata/Items/Gems/SkillGemSpark`). The passives come from the pinned
+ * official passive-tree export, the gems from the committed RePoE game facts
+ * with the pinned PoB2 gem table as fallback, so a missing id is reported and
+ * skipped instead of shipping a guessed hint.
  *
  * Scope is deliberately the ids referenced by `src/builds-poe2/*.json`; the
  * guide never needs the other 4,000 nodes. The generated JSON is committed so
@@ -141,25 +142,20 @@ export function collectGemUsages(guides) {
 }
 
 /**
- * Resolve guide gem names to BaseItemTypes ids. A name that exists as both a
- * skill and a support keeps both ids; the exporter picks by link position.
- * Names the pinned table cannot resolve are reported, never guessed. Where the
- * game has several weapon-specific variants, the first id wins so the output
- * stays deterministic.
+ * Prefer the committed RePoE 0.5.5.10 gem facts over PoB's Gems.lua. The facts
+ * carry the game's own BaseItemTypes path, which is the id space the Build
+ * Planner loads; PoB's table lags a patch and some of its `gameId` values are
+ * stale. The facts also cover gems PoB has not added yet, so any name they
+ * know is resolved here and only the rest keep the PoB id.
  */
-/**
- * Fill ids that PoB's Gems.lua does not carry yet from the committed RePoE
- * 0.5.5.10 gem facts. The facts use the game's BaseItemTypes path, which is the
- * same id space the Build Planner reads.
- */
-export async function applyGemFallback(gemIds) {
+export async function applyGemFacts(gemIds) {
   let data;
   try {
     data = JSON.parse(await readFile(GEM_FACTS, 'utf8'));
   } catch {
     return gemIds;
   }
-  for (const [name] of [...gemIds.unresolved]) {
+  for (const name of [...gemIds.gems.keys(), ...gemIds.unresolved.keys()]) {
     const facts = data.gems?.[name] ?? [];
     const entry = {};
     for (const fact of facts) {
@@ -175,6 +171,13 @@ export async function applyGemFallback(gemIds) {
   return gemIds;
 }
 
+/**
+ * Resolve guide gem names to BaseItemTypes ids. A name that exists as both a
+ * skill and a support keeps both ids; the exporter picks by link position.
+ * Names the pinned table cannot resolve are reported, never guessed. Where the
+ * game has several weapon-specific variants, the first id wins so the output
+ * stays deterministic.
+ */
 export function resolveGemIds(byName, names) {
   const gems = new Map();
   const unresolved = new Map();
@@ -238,7 +241,7 @@ async function main() {
   const resolvedPassives = resolvePassiveIds(data.nodes ?? {}, passiveIds);
   const resolvedAscendancies = resolveAscendancyIds(data.classes ?? [], ascendancies);
   const gemUsages = collectGemUsages(guides);
-  const gemIds = await applyGemFallback(
+  const gemIds = await applyGemFacts(
     resolveGemIds(parseGemsLua(gemBytes.toString('utf8')), gemUsages),
   );
   const gemFallback = JSON.parse(await readFile(GEM_FACTS, 'utf8')).source;
