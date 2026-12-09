@@ -35,12 +35,16 @@ export function numberField(body, name) {
 export function parseGemsLua(text) {
   const byName = new Map();
   for (const match of text.matchAll(/\n\t\["([^"]+)"\] = \{\n([\s\S]*?)\n\t\},/g)) {
-    const id = match[1];
+    const key = match[1];
     const body = match[2];
     const name = field(body, 'name');
     if (!name) continue;
+    // The table key is PoB's internal variant id; `gameId` is the
+    // BaseItemTypes path the game and the Build Planner load. PoB's own
+    // exporter writes `gameId`, so the key must never reach a `.build` file.
     const record = {
-      id,
+      id: field(body, 'gameId') ?? key,
+      key,
       name,
       gemType: field(body, 'gemType') ?? 'Unknown',
       tagString: field(body, 'tagString') ?? '',

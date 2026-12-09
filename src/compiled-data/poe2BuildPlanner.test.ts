@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import gemFacts from '../generated/poe2/gems.json';
 import { POE2_GUIDES, poe2OrderedSteps } from './poe2Guides.ts';
 import { buildPoe2BuildPlannerFile } from './poe2BuildPlanner.ts';
 
@@ -94,6 +95,32 @@ describe('PoE 2 Build Planner export', () => {
       (skill) => `${skill.id}:${skill.level_interval.join('-')}`,
     );
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('uses the game BaseItemTypes gem ids, not PoB internal variant keys', () => {
+    const knownIds = new Set(
+      Object.values(gemFacts.gems).flatMap((gems) =>
+        gems.map((gem) => gem.id),
+      ),
+    );
+    for (const guide of POE2_GUIDES) {
+      const exported = buildPoe2BuildPlannerFile(guide);
+      const ids = exported.document.skills.flatMap((skill) => [
+        skill.id,
+        ...(skill.support_skills ?? []).map((support) => support.id),
+      ]);
+      for (const id of ids) expect(knownIds.has(id)).toBe(true);
+    }
+
+    const guide = POE2_GUIDES.find(
+      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
+    )!;
+    const supports = buildPoe2BuildPlannerFile(guide).document.skills.flatMap(
+      (skill) => skill.support_skills ?? [],
+    );
+    expect(supports.map((support) => support.id)).toContain(
+      'Metadata/Items/Gems/SupportGemLightningMastery',
+    );
   });
 
   it('keeps unique item names and markup in gear hints', () => {
