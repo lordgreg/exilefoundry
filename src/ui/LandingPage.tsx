@@ -70,48 +70,48 @@ const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
 
 /**
  * A release older than a month is no longer "new". The header still links to
- * the changelog, so the rail can disappear without losing that entry point.
+ * the changelog, so the card can disappear without losing that entry point.
  */
-const RELEASE_RAIL_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+const RELEASE_CARD_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 /** Whether the newest release still deserves the "What's new" label. */
-export function showReleaseRail(
+export function showReleaseCard(
   date: string | undefined,
   now = Date.now(),
 ): boolean {
   if (!date) return false;
   const released = Date.parse(`${date}T00:00:00Z`);
-  return Number.isFinite(released) && now - released <= RELEASE_RAIL_MAX_AGE_MS;
+  return Number.isFinite(released) && now - released <= RELEASE_CARD_MAX_AGE_MS;
 }
 
 /**
- * One line above the hero that names the newest release. It reads the same
- * authored data as `changelog.html`, so a release never needs a second write-up,
- * and it keeps the two game gates as the only entries into the catalogues.
+ * The newest release, as one card under the two game gates. It reads the same
+ * compiled data as `changelog.html`, so a release needs no second write-up.
  */
-function ReleaseRail() {
+function ReleaseCard() {
   const latest = RELEASES[0];
-  if (!latest || !showReleaseRail(latest.date)) return null;
+  if (!latest || !showReleaseCard(latest.date)) return null;
   return (
-    <aside className="news-rail" aria-label="What's new">
-      <div className="news-rail-inner">
-        <span className="label">
+    <section className="news-card" aria-labelledby="news-card-title">
+      <div className="news-card-body">
+        <p className="news-card-eyebrow">
           <span className="news-dot" aria-hidden="true" />
-          What&apos;s new
-        </span>
-        <a className="item" href="./changelog.html">
-          <b>v{latest.version}</b>
-          <time className="news-date" dateTime={latest.date}>
+          <span className="news-card-label">What&apos;s new</span>
+          <span aria-hidden="true">·</span>
+          <span className="news-card-version">v{latest.version}</span>
+          <time dateTime={latest.date}>
             {RELEASE_DATE.format(new Date(`${latest.date}T00:00:00Z`))}
           </time>
-          <span className="title">{latest.title}</span>
-        </a>
-        <a className="all" href="./changelog.html">
-          All releases
-          <ArrowIcon />
-        </a>
+        </p>
+        <h2 id="news-card-title" className="news-card-title">
+          {latest.title}
+        </h2>
       </div>
-    </aside>
+      <a className="news-card-all" href="./changelog.html">
+        All releases
+        <ArrowIcon />
+      </a>
+    </section>
   );
 }
 
@@ -200,8 +200,6 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <ReleaseRail />
-
       <main id="main-content" tabIndex={-1} className="hero">
         <img
           className="watermark"
@@ -261,6 +259,8 @@ export default function LandingPage() {
             </a>
           ))}
         </div>
+
+        <ReleaseCard />
 
         <ul className="proof">
           <li>
