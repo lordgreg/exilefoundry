@@ -69,32 +69,32 @@ const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
 });
 
 /**
- * One line above the hero that names the newest release. It reads the same
- * authored data as `changelog.html`, so a release never needs a second write-up,
- * and it keeps the two game gates as the only entries into the catalogues.
+ * The newest release, as one card under the two game gates. It reads the same
+ * compiled data as `changelog.html`, so a release needs no second write-up.
  */
-function ReleaseRail() {
+function ReleaseCard() {
   const latest = RELEASES[0];
   return (
-    <aside className="news-rail" aria-label="What's new">
-      <div className="news-rail-inner">
-        <span className="label">
+    <section className="news-card" aria-labelledby="news-card-title">
+      <div className="news-card-body">
+        <p className="news-card-eyebrow">
           <span className="news-dot" aria-hidden="true" />
-          What&apos;s new
-        </span>
-        <a className="item" href="./changelog.html">
-          <b>v{latest.version}</b>
-          <time className="news-date" dateTime={latest.date}>
+          <span className="news-card-label">What&apos;s new</span>
+          <span aria-hidden="true">·</span>
+          <span className="news-card-version">v{latest.version}</span>
+          <time dateTime={latest.date}>
             {RELEASE_DATE.format(new Date(`${latest.date}T00:00:00Z`))}
           </time>
-          <span className="title">{latest.title}</span>
-        </a>
-        <a className="all" href="./changelog.html">
-          All releases
-          <ArrowIcon />
-        </a>
+        </p>
+        <h2 id="news-card-title" className="news-card-title">
+          {latest.title}
+        </h2>
       </div>
-    </aside>
+      <a className="news-card-all" href="./changelog.html">
+        All releases
+        <ArrowIcon />
+      </a>
+    </section>
   );
 }
 
@@ -183,8 +183,6 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <ReleaseRail />
-
       <main id="main-content" tabIndex={-1} className="hero">
         <img
           className="watermark"
@@ -244,6 +242,8 @@ export default function LandingPage() {
             </a>
           ))}
         </div>
+
+        <ReleaseCard />
 
         <ul className="proof">
           <li>
