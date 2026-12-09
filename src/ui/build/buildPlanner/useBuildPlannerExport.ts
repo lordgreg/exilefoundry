@@ -30,10 +30,15 @@ export interface BuildPlannerExportState {
   write: (fileName?: string) => Promise<void>;
 }
 
+/** A resolved sync clears its stale failure; a success notice is left alone. */
+function dismissSyncError(current: SyncNotice | null): SyncNotice | null {
+  return current?.kind === 'error' ? null : current;
+}
+
 function syncFailure(reason: BuildPlannerSyncReason): string {
   switch (reason) {
     case 'permission':
-      return 'Grant folder write access in the Build Planner section, then reload.';
+      return 'Grant folder write access in the Build Planner section; the sync retries automatically.';
     case 'file-changed':
       return 'The file in BuildPlanner changed outside ExileFoundry, so it was left untouched.';
     case 'missing-file':
@@ -88,17 +93,21 @@ export function useBuildPlannerExport(
   // Mirrors the filter rewrite: only a file ExileFoundry wrote before is
   // replaced, and only while it still matches the stored snapshot.
   useEffect(() => {
-    // Wait until restore has resolved the handle's permission; a later Grant
-    // access changes the key and retries.
+    // Wait until restore has resolved the handle's permission. A later Grant
+    // access, or a successful Test access, changes the key and retries.
     if (!preview.ok || !folder.handle || folder.permission === 'unknown') return;
     const value = preview.value;
-    const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}`;
+    const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
     if (autoSyncKey.current === key) return;
     autoSyncKey.current = key;
 
     void folder.autoWrite(fileName, value.text).then((result) => {
       if (result.ok) {
-        if (!result.wrote) return;
+        if (!result.wrote) {
+          // The recheck proved the file is current; the earlier failure is gone.
+          setAutoSync(dismissSyncError);
+          return;
+        }
         setWritten({ fileName, hash: currentHash });
         setStatus(`Updated ${fileName} in ${folder.handle?.name}.`);
         setAutoSync({
@@ -109,7 +118,11 @@ export function useBuildPlannerExport(
         return;
       }
       // No file was written by this site yet: the user has not opted into sync.
-      if (result.reason === 'no-snapshot') return;
+      // A stale permission failure must not outlive the recheck.
+      if (result.reason === 'no-snapshot') {
+        setAutoSync(dismissSyncError);
+        return;
+      }
       setAutoSync({
         kind: 'error',
         title: 'Build Planner sync failed',
@@ -122,7 +135,15 @@ export function useBuildPlannerExport(
         detail: 'The folder write could not be completed. The existing file was kept.',
       });
     });
-  }, [preview, fileName, currentHash, folder.handle, folder.permission, folder.autoWrite]);
+  }, [
+    preview,
+    fileName,
+    currentHash,
+    folder.handle,
+    folder.permission,
+    folder.probe,
+    folder.autoWrite,
+  ]);
 
   const download = (name = fileName) => {
     if (!preview.ok) {
@@ -150,6 +171,8 @@ export function useBuildPlannerExport(
     setStatus(result.message);
     if (result.ok) {
       setWritten({ fileName: name, hash: currentHash });
+      // The user resolved it by hand; the automatic failure is no longer true.
+      setAutoSync(dismissSyncError);
     }
   };
 
