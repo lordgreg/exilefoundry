@@ -15,6 +15,28 @@ export interface Release {
   compare?: string;
 }
 
+/**
+ * Notes staged for the next release. `npm run changelog:build` renders them as
+ * the `## Unreleased` section of `CHANGELOG.md`; the release commit moves them
+ * into a versioned `RELEASES` entry and bumps `package.json`.
+ */
+export interface Unreleased {
+  title: string;
+  notes: string[];
+}
+
+export const UNRELEASED: Unreleased | null = {
+  title: 'Points and ascendancy are a checked ledger',
+  notes: [
+    '**Points and ascendancy become a checked ledger.** `npm test` now runs `npm run verify:poe2`, which enforces the passive budget, the two-point ascendancy awards, the trial gates, node existence and connectivity from the ascendancy start. The PoE 1 compiler applies the same budget and lab checks to every seed, so a guide that overspends or lists one node per lab fails the build instead of shipping. It still proves nothing about damage, life or Spirit.',
+    '**The PoE 2 campaign fits the legal budget.** Step checkpoints are now capped at `level - 1` plus the normal quest points, with weapon-set points in their own pool. The Djinn minion guide\'s level-24 campaign step sits inside its 27-point budget (23 from levels, 4 from Act 1), and every other authored step passes the same check.',
+    '**PoE 1 guides show two ascendancy points per lab.** `ascendancyOrder` lists the notable and its partner for each of the four labs, eight points at level 100, with the level 33/55/68/75 gates. Two PoE 1 follow-ups stay open: the `flicker-strike-slayer` PoB code no longer matches its authored steps, and `righteous-fire-chieftain` still needs its bossing section re-signed.',
+    '**The quest-point sources are committed data.** PoE 1 reads Book of Skill rewards from `src/presets/poe1/quest-rewards.yaml` — most one point, `An End to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th. PoE 2 reads `src/presets/poe2/quest-rewards.yaml`, where each `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: two normal points in the normal budget and two weapon-set points for weapon-set nodes, 24 of each across the campaign.',
+    '**The entry page names the newest release.** A one-line rail above the Forge Gate\'s hero reads the same authored data as the changelog and shows the newest release\'s version, date and title, plus an `All releases` link. It wraps to two lines below 620px with the date hidden, keeps the title on one ellipsised line, and adds no second write-up for a release.',
+    '**PoE 2 builds still wait on 1.0 tooling.** The guides keep their pinned 0.5.5 data until Path of Building and GGG\'s `poe2-skilltree-export` (`https://github.com/grindinggear/poe2-skilltree-export`, pinned in `src/core/assets/official-tree/sources.ts`) are updated for 1.0. Moving the builds to 1.0 needs both refreshed first, so no PoE 2 numbers move in this release.',
+  ],
+};
+
 export const RELEASES: Release[] = [
   {
     version: '0.95.0',
