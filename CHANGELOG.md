@@ -30,11 +30,11 @@ Points and ascendancy are a checked ledger
   `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: two
   normal points in the normal budget and two weapon-set points for weapon-set
   nodes, 24 of each across the campaign.
-- **The entry page names the newest release.** A one-line rail above the Forge
-  Gate's hero reads the same authored data as the changelog and shows the newest
-  release's version, date and title, plus an `All releases` link. It wraps to
-  two lines below 620px with the date hidden, keeps the title on one ellipsised
-  line, and adds no second write-up for a release.
+- **The entry page names the newest release.** A card under the two game gates
+  reads the same compiled changelog data and shows the newest release's version,
+  date and title, with an `All releases` link. It stacks below 620px with the
+  title clamped to two lines, and keeps the gates as the only entries into the
+  catalogues.
 - **PoE 2 builds still wait on 1.0 tooling.** The guides keep their pinned 0.5.5
   data until Path of Building and GGG's `poe2-skilltree-export`
   (`https://github.com/grindinggear/poe2-skilltree-export`, pinned in

@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RELEASES } from '../content/changelog.ts';
-import LandingPage, { showReleaseRail } from './LandingPage.tsx';
+import LandingPage, { showReleaseCard } from './LandingPage.tsx';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -32,22 +32,22 @@ describe('landing game chooser', () => {
     expect(html.match(/<main/g)).toHaveLength(1);
   });
 
-  it('hides the release rail once the newest release is over a month old', () => {
+  it('hides the release card once the newest release is over a month old', () => {
     const latest = RELEASES[0]!;
     const released = new Date(`${latest.date}T00:00:00Z`);
     vi.useFakeTimers();
     vi.setSystemTime(released);
 
-    expect(showReleaseRail(latest.date)).toBe(true);
+    expect(showReleaseCard(latest.date)).toBe(true);
     expect(renderToStaticMarkup(createElement(LandingPage))).toContain(
-      'news-rail',
+      'news-card',
     );
 
     vi.setSystemTime(new Date(released.getTime() + 31 * 24 * 60 * 60 * 1000));
 
-    expect(showReleaseRail(latest.date)).toBe(false);
+    expect(showReleaseCard(latest.date)).toBe(false);
     expect(renderToStaticMarkup(createElement(LandingPage))).not.toContain(
-      'news-rail',
+      'news-card',
     );
   });
 });
