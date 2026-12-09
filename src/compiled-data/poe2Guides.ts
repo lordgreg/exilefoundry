@@ -133,6 +133,10 @@ export function poe2OrderedSteps(guide: Poe2Guide): Poe2GuideStep[] {
  * checkpoint or inventory only where it changes, so later steps inherit the
  * previous authored value. The guide page and the Build Planner export both
  * read this one view so they can never disagree.
+ *
+ * A level-1 checkpoint is empty on purpose: a new character has no passive
+ * points. With nothing allocated before it, the step previews the next
+ * authored checkpoint instead, so the opening route is visible from level 1.
  */
 export interface Poe2StepSnapshot {
   step: string;
@@ -167,6 +171,17 @@ export function poe2StepSnapshot(
         .find(Boolean)
     : undefined;
 
+  // Nothing allocated yet and this step's checkpoint is empty: preview the
+  // next authored checkpoint so the level-1 guide and the in-game planner
+  // point at the opening nodes instead of an empty tree.
+  const openingCheckpoint =
+    tree.length === 0 && !previousCheckpoint
+      ? ordered
+          .slice(index + 1)
+          .map((entry) => guide.tree.checkpoints?.[entry.id])
+          .find((nodes): nodes is number[] => Boolean(nodes && nodes.length > 0))
+      : undefined;
+
   const latest = <T>(value: Record<string, T[]> | undefined): T[] => {
     const direct = value?.[step];
     if (direct) return direct;
@@ -180,7 +195,7 @@ export function poe2StepSnapshot(
   return {
     step,
     stepData: index >= 0 ? ordered[index] : undefined,
-    tree,
+    tree: openingCheckpoint ?? tree,
     previousTree: previousCheckpoint ?? [],
     ascendancy: guide.tree.ascendancyAllocations?.[step] ?? [],
     gear: latest(guide.gear),
