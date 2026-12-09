@@ -69,12 +69,29 @@ const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
 });
 
 /**
+ * A release older than a year is no longer "new". The header still links to
+ * the changelog, so the rail can disappear without losing that entry point.
+ */
+const RELEASE_RAIL_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+
+/** Whether the newest release still deserves the "What's new" label. */
+export function showReleaseRail(
+  date: string | undefined,
+  now = Date.now(),
+): boolean {
+  if (!date) return false;
+  const released = Date.parse(`${date}T00:00:00Z`);
+  return Number.isFinite(released) && now - released <= RELEASE_RAIL_MAX_AGE_MS;
+}
+
+/**
  * One line above the hero that names the newest release. It reads the same
  * authored data as `changelog.html`, so a release never needs a second write-up,
  * and it keeps the two game gates as the only entries into the catalogues.
  */
 function ReleaseRail() {
   const latest = RELEASES[0];
+  if (!latest || !showReleaseRail(latest.date)) return null;
   return (
     <aside className="news-rail" aria-label="What's new">
       <div className="news-rail-inner">
