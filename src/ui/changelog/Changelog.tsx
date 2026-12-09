@@ -1,9 +1,4 @@
-import {
-  commitUrl,
-  compareUrl,
-  releaseUrl,
-  RELEASES,
-} from '../../content/changelog.ts';
+import { releaseUrl, RELEASES } from '../../content/changelog.ts';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
 import SkipLink from '../SkipLink.tsx';
@@ -19,7 +14,7 @@ export default function Changelog() {
         <PageHeading
           eyebrow="Path of Exile 1"
           title="Changelog"
-          description="Releases and the commits behind them. Every filter records the version that generated it."
+          description="Every release and what changed in it. Every filter records the version that generated it."
         />
       </header>
 
@@ -53,38 +48,7 @@ export default function Changelog() {
               ))}
             </ul>
 
-            {release.commits.length > 0 && (
-              <div className="mt-4">
-                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-                  Commits
-                </h3>
-                <ul className="mt-2 space-y-1 text-xs">
-                  {release.commits.map((commit) => (
-                    <li key={commit.sha}>
-                      <a
-                        href={commitUrl(commit.sha)}
-                        className="group flex flex-wrap items-baseline gap-2 text-zinc-400 hover:text-zinc-200"
-                      >
-                        <code className="rounded bg-ink-900 px-1.5 py-0.5 text-[11px] text-gold-400 group-hover:text-gold-300">
-                          {commit.sha}
-                        </code>
-                        <span>{commit.message}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
             <footer className="mt-4 flex flex-wrap gap-4 text-xs">
-              {release.compare && (
-                <a
-                  href={compareUrl(release.compare)}
-                  className="text-zinc-400 underline-offset-4 hover:text-zinc-300 hover:underline"
-                >
-                  Compare {release.compare}
-                </a>
-              )}
               <a
                 href={releaseUrl(release.version)}
                 className="text-zinc-400 underline-offset-4 hover:text-zinc-300 hover:underline"

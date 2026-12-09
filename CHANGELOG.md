@@ -24,12 +24,23 @@ Points and ascendancy are a checked ledger
   `flicker-strike-slayer` PoB code no longer matches its authored steps, and
   `righteous-fire-chieftain` still needs its bossing section re-signed.
 - **The quest-point sources are committed data.** PoE 1 reads Book of Skill
-  rewards from `src/presets/poe1/quest-rewards.yaml` — most one point, `An End
-  to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th. PoE 2
-  reads `src/presets/poe2/quest-rewards.yaml`, where each
+  rewards from `src/presets/poe1/quest-rewards.yaml` — most one point,
+  `An End to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th.
+  PoE 2 reads `src/presets/poe2/quest-rewards.yaml`, where each
   `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: two
   normal points in the normal budget and two weapon-set points for weapon-set
   nodes, 24 of each across the campaign.
+- **The entry page names the newest release.** A one-line rail above the Forge
+  Gate's hero reads the same authored data as the changelog and shows the newest
+  release's version, date and title, plus an `All releases` link. It wraps to
+  two lines below 620px with the date hidden, keeps the title on one ellipsised
+  line, and adds no second write-up for a release.
+- **PoE 2 builds still wait on 1.0 tooling.** The guides keep their pinned 0.5.5
+  data until Path of Building and GGG's `poe2-skilltree-export`
+  (`https://github.com/grindinggear/poe2-skilltree-export`, pinned in
+  `src/core/assets/official-tree/sources.ts`) are updated for 1.0. Moving the
+  builds to 1.0 needs both refreshed first, so no PoE 2 numbers move in this
+  release.
 
 ## 0.95.0 — 2026-12-08
 

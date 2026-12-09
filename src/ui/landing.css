@@ -4,6 +4,23 @@
  * Tailwind theme.
  */
 
+/*
+ * DEV and PR previews render a status banner above the page. The frame takes the
+ * viewport so the landing page fills only what the banner leaves, instead of
+ * forcing a second viewport height that pushes the footer below the fold.
+ */
+
+.home-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.home-frame > .landing-page {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
 .landing-page {
   --landing-gold-400: #d9b26a;
   --landing-gold-300: #e8c98f;
@@ -64,7 +81,7 @@
   gap: 20px;
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 22px 0;
+  padding: 18px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 
@@ -113,6 +130,111 @@
   outline-offset: 3px;
 }
 
+/* ---------- release rail ---------- */
+
+.landing-page .news-rail {
+  position: relative;
+  z-index: 15;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  background: linear-gradient(
+    to right,
+    rgba(217, 178, 106, 0.05),
+    rgba(217, 178, 106, 0.015) 40%,
+    transparent
+  );
+}
+
+.landing-page .news-rail-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 10px 0;
+  font-size: 12.5px;
+}
+
+.landing-page .news-rail .label {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--landing-gold-300);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.landing-page .news-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--landing-gold-400);
+  box-shadow: 0 0 0 3px rgba(217, 178, 106, 0.12);
+}
+
+.landing-page .news-rail .item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #c9c9d0;
+  transition: color 140ms ease;
+}
+
+.landing-page .news-rail .item:hover {
+  color: #e4e4e7;
+}
+
+.landing-page .news-rail .item b {
+  flex-shrink: 0;
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-page .news-rail .news-date {
+  flex-shrink: 0;
+  color: #8d8d95;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.landing-page .news-rail .title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.landing-page .news-rail .all {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--landing-gold-300);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.landing-page .news-rail .all svg {
+  transition: transform 180ms ease;
+}
+
+.landing-page .news-rail .all:hover svg {
+  transform: translateX(3px);
+}
+
+.landing-page .news-rail .item:focus-visible,
+.landing-page .news-rail .all:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--landing-gold-400);
+  outline-offset: 3px;
+}
+
 /* ---------- hero ---------- */
 
 .landing-page .hero {
@@ -124,7 +246,7 @@
   align-items: center;
   width: min(1060px, calc(100% - 40px));
   margin: 0 auto;
-  padding: clamp(44px, 7vh, 84px) 0 56px;
+  padding: clamp(24px, 3.5vh, 60px) 0 clamp(18px, 2.5vh, 40px);
   text-align: center;
 }
 
@@ -230,13 +352,13 @@
   gap: 18px;
   width: 100%;
   max-width: 940px;
-  margin-top: 36px;
+  margin-top: clamp(14px, 2vh, 28px);
 }
 
 .landing-page .gate {
   position: relative;
   display: block;
-  min-height: 302px;
+  min-height: clamp(260px, 32vh, 302px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
@@ -347,7 +469,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 302px;
+  min-height: clamp(260px, 32vh, 302px);
   padding: 26px;
 }
 
@@ -432,8 +554,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
   max-width: 940px;
-  margin: 36px 0 0;
-  padding: 18px 0 0;
+  margin: clamp(14px, 2vh, 28px) 0 0;
+  padding: 12px 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   list-style: none;
 }
@@ -488,7 +610,7 @@
   gap: 10px 24px;
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 16px 0 24px;
+  padding: 12px 0 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   color: #8d8d95;
   font-size: 11.5px;
@@ -601,6 +723,24 @@
   .landing-page .site-footer {
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 620px) {
+  .landing-page .news-rail-inner {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 9px 0;
+  }
+
+  .landing-page .news-rail .item {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .landing-page .news-rail .news-date {
+    display: none;
   }
 }
 

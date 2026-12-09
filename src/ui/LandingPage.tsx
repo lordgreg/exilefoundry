@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { RELEASES } from '../content/changelog.ts';
 import { SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
 import SkipLink from './SkipLink.tsx';
 import { buildsPageHref } from './siteHeaderNavigation.ts';
@@ -58,6 +59,42 @@ function ArrowIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
+
+/**
+ * One line above the hero that names the newest release. It reads the same
+ * authored data as `changelog.html`, so a release never needs a second write-up,
+ * and it keeps the two game gates as the only entries into the catalogues.
+ */
+function ReleaseRail() {
+  const latest = RELEASES[0];
+  return (
+    <aside className="news-rail" aria-label="What's new">
+      <div className="news-rail-inner">
+        <span className="label">
+          <span className="news-dot" aria-hidden="true" />
+          What&apos;s new
+        </span>
+        <a className="item" href="./changelog.html">
+          <b>v{latest.version}</b>
+          <time className="news-date" dateTime={latest.date}>
+            {RELEASE_DATE.format(new Date(`${latest.date}T00:00:00Z`))}
+          </time>
+          <span className="title">{latest.title}</span>
+        </a>
+        <a className="all" href="./changelog.html">
+          All releases
+          <ArrowIcon />
+        </a>
+      </div>
+    </aside>
   );
 }
 
@@ -145,6 +182,8 @@ export default function LandingPage() {
           <a href="/changelog.html">Changelog</a>
         </nav>
       </header>
+
+      <ReleaseRail />
 
       <main id="main-content" tabIndex={-1} className="hero">
         <img

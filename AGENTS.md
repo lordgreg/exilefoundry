@@ -187,7 +187,13 @@ npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
 npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
 npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json (filter build list)
 npm run builds:sign -- --build <id> --section summary --by "name"
+npm run changelog:build        # CHANGELOG.md -> src/generated/changelog.json; --check to compare
 ```
+
+- Changelog entries are authored in `CHANGELOG.md`. `npm run changelog:build`
+  compiles `src/generated/changelog.json`, `npm test` fails when the compiled
+  data is stale, and `release.yml` copies the matching section into the GitHub
+  Release.
 
 - The build compiler is offline and Node-only. `npm test` compiles every seed;
   there is no PoB oracle or measurement step.

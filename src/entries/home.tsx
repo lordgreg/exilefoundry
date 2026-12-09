@@ -7,7 +7,9 @@ import '../ui/landing.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <DevBanner />
-    <LandingPage />
+    <div className="home-frame">
+      <DevBanner />
+      <LandingPage />
+    </div>
   </StrictMode>,
 );
