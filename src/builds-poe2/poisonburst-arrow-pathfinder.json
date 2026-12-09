@@ -71,21 +71,13 @@
       "increased Critical Hit Chance"
     ],
     "checkpoints": {
-      "campaign-launch": [
-        56651,
-        35234,
-        35660
-      ],
+      "campaign-launch": [],
       "campaign-bow": [
         56651,
         35234,
         35660,
         18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987
+        28992
       ],
       "campaign-poison": [
         56651,
@@ -95,8 +87,6 @@
         28992,
         43923,
         19104,
-        29582,
-        35987,
         16460,
         6772,
         60505,
@@ -133,11 +123,7 @@
         35901,
         6951,
         23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598
+        29517
       ],
       "maps-entry": [
         56651,
@@ -177,7 +163,6 @@
         45304,
         6078,
         61119,
-        63431,
         33366,
         10944,
         55193,
@@ -635,57 +620,55 @@
         59881,
         44605,
         38779,
-        44836,
-        17283,
-        19156
+        44836
       ]
     },
     "ascendancyAllocations": {
       "campaign-trial": [
-        29074,
-        14508
+        14508,
+        29074
       ],
       "maps-entry": [
-        29074,
-        16433,
         12183,
-        14508
+        14508,
+        16433,
+        29074
       ],
       "maps-hybrid": [
-        29074,
-        16433,
-        24868,
         9798,
         12183,
-        14508
+        14508,
+        16433,
+        24868,
+        29074
       ],
       "maps-ailment": [
-        29074,
-        16433,
-        24868,
         9798,
         12183,
-        14508
+        14508,
+        16433,
+        24868,
+        29074
       ],
       "endgame-crit": [
-        29074,
-        16433,
-        24868,
-        61991,
         9798,
         12183,
         14508,
-        33736
+        16433,
+        24868,
+        29074,
+        33736,
+        61991
       ],
       "endgame-minmax": [
-        29074,
-        16433,
-        24868,
-        61991,
         9798,
         12183,
         14508,
-        33736
+        16433,
+        24868,
+        29074,
+        33736,
+        61991
       ]
     }
   },
@@ -720,7 +703,7 @@
               ]
             }
           ],
-          "watch": "No previous step. Keep both bow skills at the lowest gem level you can buy: early mana is the limit, not damage. Pick up every quiver you see, because the quiver is a second damage slot and it is easy to forget.",
+          "watch": "No previous step. Keep both bow skills at the lowest gem level you can buy: early mana is the limit, not damage. Pick up every quiver you see, because the quiver is a second damage slot and it is easy to forget. The tree is trimmed to the legal budget here; the next step adds the Projectile Damage and Attack Speed passives from the Ranger start.",
           "reason": "Authored from the cited 0.5.5 leveling notes and mapped to pinned gem names; there is no pinned PoB2 checkpoint for level 1.",
           "goals": [
             "Buy a second bow skill gem as soon as the vendor offers one.",
@@ -788,7 +771,7 @@
               ]
             }
           ],
-          "watch": "Herald of Thunder only pays out when you shock and kill, so keep Lightning Arrow as the clear skill here. Do not spend Spirit on a second herald yet; you need the reservation for Ghost Dance later.",
+          "watch": "Herald of Thunder only pays out when you shock and kill, so keep Lightning Arrow as the clear skill here. Do not spend Spirit on a second herald yet; you need the reservation for Ghost Dance later. The tree is trimmed to the legal budget here; later steps add Blur.",
           "reason": "Authored from the cited 0.5.5 leveling notes; not a measured checkpoint.",
           "goals": [
             "Take the Act 1 +30 Spirit reward from the King in the Mists before Act 2; the pinned quest table records only that one Act 1 Spirit reward.",
@@ -1396,7 +1379,7 @@
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 poison and defence min-max",
-          "summary": "The level-100 target keeps the same shell and pushes the last points into Shimmering, Feel no Pain and Immaterial so the hybrid pool survives pinnacle hits. Gear becomes a perfect physical bow, a critical quiver and quality on every poison gem; the tree is complete before the last gear upgrades.",
+          "summary": "The level-100 target keeps the same shell and pushes the last points into Shimmering and Feel no Pain so the hybrid pool survives pinnacle hits. Gear becomes a perfect physical bow, a critical quiver and quality on every poison gem; the tree is complete before the last gear upgrades.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
@@ -1465,10 +1448,10 @@
               ]
             }
           ],
-          "watch": "At this budget the choice is defence or a fourth damage cluster, not both. Do not buy a Voltaxic Rift unless you have tested it: the references disagree on whether it beats a high physical rare bow, and its shock interaction is UNKNOWN at the pinned patch.",
+          "watch": "At this budget the choice is defence or a fourth damage cluster, not both. Do not buy a Voltaxic Rift unless you have tested it: the references disagree on whether it beats a high physical rare bow, and its shock interaction is UNKNOWN at the pinned patch. The tree is trimmed to the legal budget here; Immaterial and one Evasion and Energy Shield Mastery are dropped from the level-100 tree.",
           "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character; the Voltaxic Rift comparison is UNKNOWN.",
           "goals": [
-            "Finish Shimmering, Feel no Pain and Immaterial.",
+            "Finish Shimmering and Feel no Pain.",
             "Quality Poisonburst Arrow and Toxic Growth to 20%.",
             "Keep one rare belt and one Headhunter for swapping."
           ],
@@ -1529,8 +1512,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziyvvdToHRxdreKlvkvKomzlf9N7WQmFWczVedmCyIhEWsQ4ACgFd2dhzhPeJ7kVAOgRP3ZkmVnMhPeuGQSBBqN7sbXX4PSs79_rRi6IVJRwS8HwdAfIMJzUVA-uxz86_Pb82zw9-dnzz5iXf4yfdlQBnfC52cIPTP_oRtK5h9EQS4Hnz-9eTNAOcNK_Ywrcjn4hPmMyAHKSyxxron8idwQ9qLRwj4wxUyRAdJYzoj-0srg_zsYoApTfiXya6LfSdHUl4NggLDKCS9erfoHoaaUFzAGg64vB0k4uDDCvdekUgjnmt4Q-HxF9OUgGTw_e-b-Q7QwvWqqGbkc_HSDAvR___O_6KWYI6Wx1AjzAv1EZ6XmlM_QCynFfIAaRa5ILnjxK8G14KZbO4-Ljb7Dbt-p6fsfgpMCvedKU55rZUb4B5GYFUhM0eeysXM5fIxoTf7YDHKlhaxyzBiRVmgzjC4JqgVVgqOa3gh9zChxd5QwNKP8ckPkvCSsAt18Fl9pTvXCjPQOq-OVlXSHSOwQH424k0Yq7SYyIbmoiDKTyRnBEqlrytgxA6Vrq5LZZVlMJC0QucFggWYShBM5WyBVUsKKY_ofdfvPfNP_K0k1zTFDb77WTFBrWVOG1TVSjdKY8mNGyLojjO0I_yC4KBuuiTR95-2AKseM8tkx3Y_XTMq3_RvHNf85G4JRCjIlPCeoovy8wl_vGAShZxfGKc3HK1i31j_NPysHbf-9n4c-t88jhicQEF6Bmdh48mI12CvMcmU637hhrhGOJ4wUlwMtGzJ4_uwdqVAuGq7N3RssKeb6fXE5WI7t7J3jilzVJO_caV3BxadggH5rMKN6cTnwB9Z8t3v6yPACAoEV5B0TE8wCJw6akQqe-EA0LrDGVqkX7-CPmcI7Um3KtT6hi1tm9AnXtHihNc6v1VVT10Lq7rTMbeTuo_d3Tst10e311LntlPDwCb4V8nrHxODyobOBtqfOYk2MLeltsw1LvqJ8xojbLR_doj-JYrc9mxuHWvMnUTyYLZuBD1PVm6-1UI0kj6Wlt1Io_VJUkzUTgovIXr1DP8vnTzajlSB7NXPRxtPN0HpvgPJ9h9i0D7F9iL0zxO6V_g0jFeEasxeywvBpx1SWbVDb6PCF2ur_1HnuF_gPu6_c6cKPv6_snckrwXPCtcSaFC8kwTvMo9sEQZtDbWOz71PnuFfWAy2jppI-mknYfeWX6TLtXSlwR058h2VsdHaq4rZk-2Phjn1a-j5wxwmkxbdEHh2RtrDHlrgrD4_3ufhGd6cuwbZ4J0GQz3NxCwo5AYaYjh8QiXT668FID0a-QZK7z6N7NPJYaKT3h-8Ygu31h2-OwfZ7BcOS6sUuZ7B3DrcI98DJtr8h0R8LT-5d8u8DUN63PrWhbVtvsoWlx9L4O6y2wGSnYOb0Hfp79N0-fqq6V2Ic7lTOdl9CPY7y2UeGZzDaah7tHdTeOszD1js8GRbvlvLwab4muGALawu7sbFt4cqTR2Djbs8PgI33CXr4VD_gGadTurYbb8x12cQghyMmu9b3A8x2r6yHRdJfak0Fx-xxvdsuhrG9LS_fqmbf7e2b3Z3qG9vi9W7xR00Zf0e0uB35V2BxI_TvNe31vh4KKh4f7V-VWKgPWGkid8JFuI3c_YMhY6fPk3HjLvkOM4ZXjVSPhhxfE1VjKtf93126a-1dw1NVsxzvMHV8Irm4Mav4SMiuFEq_xjxf8wxzFbnLd6K7ZRcn47uOMD9E2rQ3NzjtYNm35Jv_xOChTx16jPQ90eofxISy3ZGuvXVwnuPanzqTLZG-I77c0CfvpJjrsqsqcxm11--KR51OTtXVmjw9V74Xrk930eNw-dBZQdvTsfn0FtL7BypR7vTf10QLjrXoCccfhZ7aj__gBRilCTevvPBi94xXrZBtdsSkN0d4gHnfJnSfpt4jTe0pnJ7C6TmLH5uzuNc7aj1V0VMVPVXRUxXfA1WxfzYN01SVQu-B8-3tY5B8-8xDoPhd4vVETE_E9ETMn4iI2X8uWPDZW3iJfec04S6C20dMse3xAaa3S7jDp_ZC4muMGVU_NWqXMbb3_6IQtDh0fmvdnmqgu2XsebSeR-t5tJ5H63m0nke7L4_22n5TTU-jHUijbcTKJZN2PyrtpMC4Q7DvYs1_pbwwWl4LinAVtZfvWvNVF6eueVeY4-nGe35lVU849oRjTzj2hGNPOPaEY0849oRjTzj2hGNPOPaEY084ul5KSchdlOOpnKMd46FZx26vPe_Y844979jzjj3v-F2s-R-Pd1zTTvs9DI-lng9U4hl5IfNyXUH2Ompv3KUimHS3q5MZjDWxfuRc6E42-j4_b9BT0T0V3VPRPRXdU9E9Fd1T0T0V3VPRPRXdU9E9Fd1T0T0V3VPRPRXdU9E9Fd1T0T0VvaadX6k2bOxjKQd6B35KEkU2_GJ5E63u3q2qjQ5P19iWhEcADSmY4DNSvG4kBkp_z1s2bTPUtjvEg_Z1_hDv2dwm92F28y_tmKfHMZwvlJMttA0XD4Xbyw5ONZCOJD864L6zanH_X03uaxd97aKvXfS1i7520dcu-tpFX7t4zNrFJg24Wb04pXxxGv23X9q-hNGXMPoSxp8uo-pLGH0Joy9h9CWMvoTRlzD6EkZfwni0EkbP4feIcx-Hj5D7T5nPnyUhCNtFN7NMBsDz1yTvkvuG2n8p5khpLO0X46x-ON7pWktCvgAcFPxy4P87GaCcYaVgMmH7GV5n4Ji5a1jlhBevOq0qu0m-mU5JrtXlYIC4KIi6HERJGMVelKSp7yVpmgSDi20xU_vihOCkQO85sM25VkbYHb_s_ajiBkHse3EURF46ysZeEGVh5gVJ4o-8IEvizAvGgR97YTYeh144TrLQ684wSsbZyIujcRh5cRb7wf45B7GZ9JUWssoxY0S6n3eDacNPu7kyTE1vhP4ms_azqJ36KGznP8qidS2kcerv14WfjhMvirIgWeklXtdOlAUxDJSOQFOjON3Wl5f6iZ94aeL74126O-Jns38nxaXjJFjXXpz4t-gwCDPfC6PUz7wwBj2EcRYmXpgm48wLMz_xl3r2R7EXjuPRGHQejNY1H4784Db9w91DVsGP0_H6WgRREHppNErGXhplWbZ_dY7-4cJHjkCgfVinEPTUWSx_lG2tmD_2x_A3jr0ggBUIgixJvCAMYCXDMIk2VjVMQ_N31K5wnCaddY6idrXTGPzJrnmWZeFy5YMgvGv901GWeuFo5CdLW8gi-DwepZt2kWQ7rcOPR62N-Fk49iIzI2cv4SiNvCiK0tSLoth8NhYU-wfaUZSlYebFgR-MvDgME4ihfpbtsq_YD2IvTiI_9uIsCFJncXGWpJkXZ6NR5MXj8ThtbTBKxomXxOMs9pIkGEfOKpM0i0deko7H49ZC_VFk_qaxlwZBMF7abBwFh1nuoT9f8S0N1qzHympjuJuM_HCn_WZJOvbGo3G2Ycmpf5s9x8FmrDrSqlOwzGAEK7608OAWOw-iIG6tPRpFYPNBmiwtP41Hrf3HWQp3x2DVSZKMHtMjgnHiH-MXcRClXhQnoX-8jwR-OPbiIBst_SWMRuM7vcbP0tZ3Uj860IP8cRDu8qMkTTMvSf042eFTSeb7oZdkUXibfwXjtPWyIIviY3zt8O9u7L2t423xLp8bgYQ7PC8D29nrf8EIfCKK4ug4XwzD79wjQ2h5rF_6o9R_EO8M43jdR1NYi3gUwFOP56-j0I_XvDbJIvC_x_DdA990_zM4buh_K_cdZUn8wzrxCBz3d3Zl02bdoYPwMLceZePkGOcOUj_1kihI_DsdPd4JeR_A3YPxOPBSMI5drh_Habg_ABx1aPTPFgbicRsMwlEaPFJIiODZgwNDMA6S9HcJDwmM-wcMEuDt44cLFXHqJ14cZ1H6bcNGNI6DBwseyTjLgvuGkDCLg7sDCZDYwFybT68En9KZI7HtP1fEEPxwe9mgPbbeXkbo2XteNxrxppoQeTlIQsv2Xw4IJ9XCBCU7WKex0lB7uRz8LDhZa_5evRRKte2fXSwHtdLaf83nn4Um6vk2r_UR63JKgZ02QXEq5IQWBeHnkmqi0I0_DKNhcHZ265NUIdxG0YmYo0-Yz4gc7qDRplQSaGyv6RJr95xCBH6AFZlpIaqR-UFW9RRtnhBAqpYEF5aJU1rCSyaq7QVpYflnnF-beL5xGB3pRnLVpagLgnWpEOVaoNq2MbIpDynhmL6W-xMcbmot-BC9mGHKlUYSmwnxAk2EUo4gLETeVITD0UxFcsELSxaCnrpHUZ8gqhWqG6UbRhRSWkjSlW0hGoTrmi3c1mSObhFYI9NKEsCr5ljtuT1Wiwpc4Rnx0JzqckUkm8fdgRCEFVJEN_VwDwVdiGbCyJqOGK2oHiJTIlb0hrCFpUFLLHGu7frvJZycLKvqvmnSqfx6y6pBx6JsFm2qVta6GJ0Sd7VmDVypMMfuisRQngRz4gi3Kre6QLiReIg-lwTNGloQ6E2Sc9zoUkhSoKkUFXolRZOXlM_-_bnh-C8K-cNkmKAP-KsUjLkH_9rUhTltG_pheu6Pz_3sb06zWJf_pHy2fLAWZNJQVqhhniM4HLtAf62FgofxRDQa6blAleBgeRMybZcd7BrBGH_z0ETo0l4Q3I4YhOf-6KlrWAtFtZALmE5NORSftEAzXBEjgm8E-yhehq0HG3O2LqY0qY1SWx1AWy40KACuVwSrRpJieHZmwhHlM_sBbAdWoq3BrVzdg-ftbWczbQjYqNhZa8CIifm5qWN2GnwSVpS3EmzlpagmII11cygAOpVMiQSIplBBVC7phFgDgpCBpaREoRdQgQvM1dAMCCrHqC4XyuR4EzEfos_4muws271kjYQ4pTSoDIbH5rgsUjVxymqNXTXyht44n4ValwcfORBDdc1at-K23y-UEfQrnFdT0DE4dyGM3koMfQgkiQKoitG8FIygeUkIFNI16HG71mbcYKvG2KrsRa5RaOPXEL3QtmiMwtBDU8qpKk0jO8vPkmIGXcClK3JdkgorD2lQ0P4yVSXcxKGA7-KbFqug8xRNGhsnSjorTYhu9e88E8wHtJBjDkIVHgRaDAeHnQ1VUHLWTUGQjb_GV42u255KR7phjggjEHLt8qJCQFRmFVhSa9oQN6lGDdeUmYHFHMKF3Rmm1NrxvKQ5KIcq5_amJ1glSX5rqCS7djUI9dLqfYIlwhqqfNheEO6LGO2eZDcUs110CkodFWINNSg4U2-7E3NUYmVj_YYCnQ1bp5YEjkSa-CrJHEtrqNeE1AhDuDlXTGg0IUy3EafCtRqit4IxMUc5rmpMZ_yc4Ybnpbe6MBHzzn-dVGl5TRv7oRwJWRBpIxSkTSbG8E6YYUzk9t1Ua6rWbUzwmhFRES0Xw7OzD7hW8Kd24cju5wsxne5SvYUJ4N04v_a20UIuakp2gwVvCx0Q4HGLtsonZK2IstEFzMUoc47ZNeWz4dpG3oppwYFpXEuiADEgzBfW_AzYcRFDPTFICFHtLZELTLOFAhv7t5DbM7dyMQIoilRLdDBcbvSwM0hynmOlkcFlBp64-HvNwfhVjefcxm5V46oiBdg_M7ZR21kCmmn3faQl5oqaFcTaGNB5aetNTgG0gmMhmMOI5Am6aiaayGkzI3AS8toYBINNbdEaAynMxmSDiUDlHdUrNMHKwS3wRrDtupFkoxHEK6KHa6DDAj9sIoYBe-uPSGIMaeF1kQmawVKhCrylFakmErajmYUxdQOx1BkMdG0WORdcNc63qxW82YQwHQCDHQJwZQMLfJ6iN7xozNGvN4x-pVK1arYUA-b5Aqk5rhGdGpubiwamYsGQ2VRqIivM4ei2HYdYCsIipU8NtxuzUrhheog-gEBuiEY1mKEppqyR5AkCcGnkBdhLCqMGC9UhapECTBSjK1zXJdj1f8icMGtr5qlWvWCIJsy5GGQQblEAaKNfddnuDMoeLxp2WVpqMZ8NC6z52sBiGdTRRmYI_8OzM8iIALKsvXBmH5_SrwaS_9YAghiityDr6rhYF4uBuyxjtBULjjlBKASbcj6mBcobDUhYqE4IdjCgZjgn64HCGM39HN6hkUXH1T-RmmC9PYIkU0lU2Yr5tDtHi743zxQaC4RtSBNuZwCqNaPvSxQY0dZUnIZLwQqk5xQ6M8a9WKZ2E8BfTBllqWXm1X5RAeXdnQDOn3kt8rLTn1NeiDksoSqF1C3ShwYWby9BIQQgRol6ChsQ1jYZa8e5wawhDqRinZeooFP3XGtJ1kBsbm6D33J_qpAmXzVSeKF2bUMwXCezhQ3ITlNwCAye0YEFF4KfQ6hwRq6AQ2gwgyzP5HpUoX_9_PnN1ec3r5_YPQfejN2ZzTqIofDUbFc2JpmIAJd_a4gy2GPCyGo0QEEYjhIKiWop_kNyTTv37awVJBIgjtk7BfoimMZgZJ_oVK9AEunCcXgDcKlSDdNxKTI2CHCFXiBlthj8SjQyh82w1LpWTy4uKptxDWezi1qQ8MJkUecGiKmLeqX1cwxaP69XCaO37KObfHV6ufjn1evz_Evz379Or9Hw7OwKsiCDWM7O0WHHDe3BrZpw664tPjNBTBKzW_DtjMelq_syHhdvp8ARQ8phB3f5E2A_bzMpwkWhAKoIyNKWbIDF8naXH6LXNrOAzBOIjRa1OSiyIPrJrSB7A2laESClCGDGai1xIVw0s3JotXjEaci9LU0C1u6IdlqQL3OhwZLVkzWzhZzMW8vQPFSQr5rINlFZggnGkNKw-VRYm7rfVLcg1KoCPGe4Q1CLHVQp8mtSmP3LEUbkq5bYYXoLnFpbsAMZ7sQttlPQUUcn9zTtpg6SMGocvHMozaYPO1PDprZruZWhGitdS1GNIS6xPIhkJWsT6kIKuxkvRCM7rIDbwxeAwD5DHuUsnGFj3oChSyJJ5wm6mQU5XR1-VNK0e3tyYuutB9A9me2wM64TnWAJoVK71vNSrLJYqtBcSF22peWWrlAoZ6IBKFXXbfY4sy_YrWwJFtXudGubvKaVgefbG9F_BHUEJxO4MMRHm0It009jHmbV2vRyM7O0-j_2MOSe1qBvhQD_rR6w1KdttUYAOxZKIw2UHKRfRxHA3s59sjISbLO-Lt_bTuY4iA3dr7GrNr17uodYVYAyNQJmtWv2jkla2b3FNZSZ0F8D0i8MKCluiNRUAe9mQ-lhB_psjNhItFY093pbm5xKlyG5IGZ7XmKuGawnJGTqyIzM5EC249ZAdqZn8MTwNkbYiG9TqXZcI-kyizD8E9V0ZoCdXfP31YROCJCecyIdB6IMfgJDaBOtpnbaPfgI1_5mn8jUbAU5A2-HLWqGawWZMTjYkxYf_EWtTpfkpZmvia1GvW4rgk3cmWZTa1qRnVmjdAMCVnDbLvQxsTa1StMtbb6RKNZSVNRgg7Wf6HAkzZKlslvaRBQLuwDSpBjbrr4KUYUolhHjsMM1m21mwhRXrMKAoQJ1uFRvpQizDVnysg09bb_dbT5njTJsHLaxtOP1AJGhcgOSXzV5TpQ1_KsSyxpdwX7kobeSkEJUEG8-iBuTVJr-36gc1wR9IUyY_QdiykYZxGA4O-USS4MchGEFrLI6koBZKqRpft1BBkecSzANAagbRHkOjV2Mcj23GF6VhDFHVSz1ZnbiWlCuHY65KmlVmYTQQ2-BdOYCfQTbt45VAQUNW6mLEC4m1EKwJaFlEiWcM0ODqCF61y2cYeALgHlY4-A9hFdL-FtDb5zu3FtNYBGW23R6mJFqnVzMRVUzokk3bzdzMyGsqWcSF0QNoXj50mxzUMCbmTefOqtmVOhidi4KYGwJN_Z4jy1wiK7mVLvkqMbK0WaEeM5vYJcwPDSpzGcT1jCwtcLQNrBRPG0LNZa3MEdXXB0Nds1KFAQuOMHNu1oGdIqKaqgxtTR6h8U2GunWfJYFQ8i2bfLb1n2ccBzX8E0_Vn2hSTikIdOJOjvSXJ8geAXuv35rhH6685sK39t7ZpG4QEAorpECRgID_y14Uu1ch88ubGX77NkFlA9_mb6ErZXyWfj8_wFJir-I",
-    "codeHash": "caea0b0967a819f5a2840d0e6d86379c535cc069500ebdd73019f41437f35314",
+    "code": "eJztXd1y2ziyvvdToHRxdreKlvkvKomzlf9J7WQmFXszVedmCyIhEWsQ4ACgZd2dhzhPeJ7kVAOgRP3FUmRnMxPeuGQSBBqN7sbXX4PSs7_fVQzdEqmo4JeDYOgPEOG5KCifXQ7-ef32PBv8_fnZs49Yl79OXzaUwZ3w-RlCz8x_6JaS-QdRkMvB9ac3bwYoZ1ipX3BFLgefMJ8ROUB5iSXONZE_k1vCXjRa2AemmCkyQBrLGdGfWxn8fwUDVGHKr0R-Q_Q7KZr6chAMEFY54cWrVf8g1JTyAsZg0PXlIAkHF0a495pUCuFc01sCn6-Ivhwkg-dnz9x_iBamV001I5eDn29RgP7vf_4XvRRzpDSWGmFeoJ_prNSc8hl6IaWYD1CjyBXJBS9-I7gW3HRr53Gx0XfY7Ts1ff8kOCnQe6405blWZoSfiMSsQGKKrsvGzuXwMaI1-WMzyJUWssoxY0Raoc0wuiSoFlQJjmp6K_Qxo8TdUcLQjPLrLZHzkrAKdHMt7mhO9cKM9A6r45WVdIdI7BAfjbiTRirtJjIhuaiIMpPJGcESqRvK2DEDpWurktllWUwkLRC5xWCBZhKEEzlbIFVSwopj-h91-8980_8rSTXNMUNv7momqLWsKcPqBqlGaUz5MSNk3RHGdoSfCC7KhmsiTd95O6DKMaN8dkz34zWT8m3_xnHNf86GYJSCTAnPCaooP6_w3T2DIPTswjil-XgF69b6p_ln5aDtv1_noc_t84jhCQSEV2AmNp68WA32CrNcmc43bphrhOMJI8XlQMuGDJ4_e0cqlIuGa3P3FkuKuX5fXA6WYzt757giVzXJO3daV3DxKRig3xvMqF5cDvyBNd_tnj4yvIBAYAV5x8QEs8CJg2akgic-EI0LrLFV6sU7-GOm8I5Um3KtT-jiCzP6hGtavNAa5zfqqqlrIXV3WuY2cvfR-3un5bro9nrq3HZKePgE3wp5s2NicPnQ2UDbU2exJsaW9LbZhiVfUT5jxO2Wj27Rn0Sx257NjUOt-ZMoHsyWzcCHqerNXS1UI8ljaemtFEq_FNVkzYTgIrJX79HP8vmTzWglyF7NXLTxdDO0fjVA-b5DbNqH2D7E3hti90r_hpGKcI3ZC1lh-LRjKss2qG10-EJt9X_qPPcL_IfdV-514cffV_bO5JXgOeFaYk2KF5LgHebRbYKgzaG2sdn3qXPcK-uBllFTSR_NJOy-8ut0mfauFLgjJ77HMjY6O1VxW7L9sXDHPi19H7jjBNLiWyKPjkhb2GNL3JWHx_tcfKO7U5dgW7yTIMj1XHwBhZwAQ0zHD4hEOv31YKQHI98gyd3n0T0aeSw00vvDdwzB9vrDN8dg-72CYUn1Ypcz2DuHW4R74GTb35Doj4Un9y759wEov7Y-taFtW2-yhaXH0vg7rLbAZKdg5vQd-nv03T5-qrpXYhzuVM52X0I9jvLZR4ZnMNpqHu0d1N46zMPWOzwZFu-W8vBpvia4YAtrC7uxsW3hypNHYONuzw-AjfcJevhUP-AZp1O6thtvzHXZxCCHIya71vcDzHavrIdF0l9rTQXH7HG92y6Gsb0tL9-qZt_v7Zvdneob2-L1bvFHTRn_g2hxO_KvwOJG6N9r2ut9PRRUPD7avyqxUB-w0kTuhItwG7n7B0PGTp8n48Zd8h1mDK8aqR4NOb4mqsZUrvu_u3Tf2ruGp6pmOd5h6vhEcnFrVvGRkF0plH6Neb7mGeYqcpfvRXfLLk7Gdx1hfoi0aW9ucNrBsm_JN_-JwUOfOvQY6Xui1T-ICWW7I1176-A8x7U_dSZbIn1HfLmhT95JMddlV1XmMmqv3xePOp2cqqs1eXqufC9cn-6ix-HyobOCtqdj8-kXSO8fqES5039fEy041qInHH8Uemo__oMXYJQm3LzywovdM161QrbZEZPeHOEB5v0lofs09SvS1J7C6SmcnrP4sTmLr3pHracqeqqipyp6quJ7oCr2z6ZhmqpS6D1wvr19DJJvn3kIFL9LvJ6I6YmYnoj5ExEx-88FCz57Cy-x75wm3EVw-4gptj0-wPR2CXf41F5IfIMxo-rnRu0yxvb-XxSCFofOb63bUw10t4w9j9bzaD2P1vNoPY_W82hfy6O9tt9U09NoB9JoG7FyyaR9HZV2UmDcIdh3sea_UV4YLa8FRbiK2sv3rfmqi1PXvCvM8XTjV35lVU849oRjTzj2hGNPOPaEY0849oRjTzj2hGNPOPaEY084ul5KSch9lOOpnKMd46FZx26vPe_Y844979jzjj3v-F2s-R-Pd1zTTvs9DI-lng9U4hl5IfNyXUH2Ompv3KcimHS3q5MZjDWxfuRc6F42-mt-3qCnonsquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsqek07v1Ft2NjHUg70DvyUJIps-MXyJlrdvV9VGx2errEtCY8AGlIwwWekeN1IDJT-nrds2maobXeIB-3r_CHes_mS3IfZzT-1Y54ex3A-U0620DZcPBRuLzs41UA6kvzogPveqsXX_2pyX7voaxd97aKvXfS1i7520dcu-trFY9YuNmnAzerFKeWL0-i__dL2JYy-hNGXMP50GVVfwuhLGH0Joy9h9CWMvoTRlzD6EsajlTB6Dr9HnPs4fITcf8p8vpaEIGwX3cwyGQDPX5O8S-4bav-lmCOlsbRfjLP64Xinay0J-QxwUPDLgf-vZIByhpWCyYTtZ3idgWPmrmGVE1686rSq7Cb5ZjoluVaXgwHioiDw4WJbqtS-JyE4KdB7DuRyrpWRbccPeT-qdHEURF46ysZekCVx5oXZeBx6URJGsRclaep7SZomwa5JBLGZxZUWssoxY0S6n2eDecBPs7kySk1vhX7kaQRB7Huxn0Wem9AodLOKRlnkBVEWZl6QJP7IC9I49d1sg3Hgx27O4TjJQi_y03HiRVEWJCstxK0uomScjbwoC2IYKB2NvDgaxakXR-Mw8uIs9gOrLy_1Ez_x0sT3x7t0d8TPXv-HFJeOk2Bde3Hif0GHQZj5XhilPtiQn_hLrfqjGHQbjA7VsB8cr-cgCkIvjbIs26_zo39O8HE1H4FOQfshaKWzBP4o21oHf-yP4W8ce0GQhQn8TRIvCANYnzBMoo21CtPQ_B216xanSWf1oqhdwzRe-n6QZVm4XM8gCNdXNQathzGMHqbJOPPCdJSlXjga-clyzbMIPo9H6cb6x0kGf0fjDVvw41FrEX4Wjr3IzCgKR2AF4SiNvCiK0tSLoth8NlYT-wfaTpSlYebFgR-MvDgME9-LIz_LdtlU7AexFyeRH3txFgSps7I4S9LMi7PRKPLi8Xiceokfp2MviZJx4iXxOIu9JAnGkbPHJM3ikZek4_G4tU1_FJm_aeylQRCMl9Y6Ssb32eyhPyfxLU3VrMTKXmO4m4z8cKflZkk69sajcbZhw6n_JUuOg83Yc6Q9p2CTwQjWemnbwRcsPIiCuLXzaBSBtQdpsrT5NB61lh9nKdwdgz0nSTJ6TF8Ixol_jEfEQZR6UZyE_vHeEfjh2IuDbLT0lDAaje_1Fz9LW69J_ehA3_HHQbjLg5I0zbwk9eNkhzclme-HXpJF4Zc8KxinrX8FWRR7aRRHwWG-dvh3Kfbe1vG2eJfPjUDCHZ6Xge3s9b9gBD4RRXF0nC-G4XfukSG0PNYv_VHqP4h3hnG87qMprEU8CuCpx_PXUejHa16bZBH432P47oFvnv8ZHDf0v5X7jrIk_mGdeASO-x92ZdNm3aGD8DC3HmXj5BjnDlI_9ZIoSPx7HT3eCXYfwN2D8TjwUjCOXa4fx2m4PwAcdYizDwN_gjCQJOkfMhiAV48fLiTEqZ94cZxF6bcND9E4Dh4sSCTjLAu-NlSEWRzcHzCAPAbG2Hx6JfiUzhx5bP-5IoZYh9vLBu1x8fYyQs_e87rRiDfVhMjLQRJalv1yQDipFib42ME6jZWGmsfl4BfByVrz9-qlUKpt_-xiOaiV1v5rPv8iNFHPt5mrj1iXUwo0sQl-UyEntCgIP5dUE4Vu_WEYDYOzsy8-SRXCbbSciDn6hPmMyOEOomxKJYHG9pousXbPKUTgh0-RmRaiGpkfQlVP0WZlHqlaElxYrk1pCS93qLYXpIXljXF-Y-L2xiFwpBvJVZdaLgjWpUKUa4Fq28bIpjykhOPyWnZPcLipteBD9GKGKVcaSWwmxAs0EUo5CrAQeVMRDkciFckFLywdCHrqHgF9gqhWqG6UbhhRSGkhSVe2hWgQrmu2cFuQOTJFYI1MK0kAl5rjrOf2OCsqcIVnxENzqssVAWwedwcxEFZIEd3Uwz3UcSGaCSNrOmK0onqITGlW0VvCFpboLLHEubbrv5dYcrKsquqmSafi6i3Z_o5F2WzZVIusdTE6Je5qzRq4UmGO3RWJoSwI5sQRblVudYFwI_EQXZcEzRpaEOhNknPc6FJIUqCpFBV6JUWTl5TP_nXdcPwXhfxhMkzQB3wnBWPuwb82dWFOuYZ-mJ7743M_-5vTLNblPyifLR-sBZk0lBVqmOcIDqUu0F9roeBhPBGNRnouUCU4WN6ETNtlB7tGMMbfPDQRurQXBLcjBuG5P3rqGtZCUS3kAppjmJMdGMT5KF6Grd8aI7aOpTSpjSrbmUNbLjRMG65XBKtGkmJ4dmaCEOUz-wEsBvTfVrxWDu7B8_a2s5TW8TfqY9YGMGJifm6qhp0Gn4QV5a0EC3kpqglIY50bym1OEVMiAYApVBCVSzoh1mwgUGApKVHoBRTAAnM1NAOCojGqy4UyGdxEzIfoGt-QnVWzl6yREJ2UBpXB8NgcTkWqJk5ZrYmrRt7SW-epUJny4CMH2qeuWetM3Pb7mTKCfoPTYQo6BpcuhNFbiaEPgSRRAEQxmpeCETQvCYGytQY9blfGjPFvlfhalb3INQpt1BqiF9qWaFEYemhKOVWlaWRneS0pZtAFXLoiNyWpsPKQBgXtLypVwk0cyuUuqmmxCjVP0aSx0aGks9IE5lb_zh_BfEALOeYgVOFBeMVwTNfZUAUFXt0UBNmoazzU6LrtqXSUGuaIMAKB1i4vKgTEYlaBJbWmDdGSatRwTZkZWMwhSNj9YEqtHc9LmoNyqHLObnqCVZLk94ZKsmsvgwAvrd4nWCKsoSaH7QXhvvbQ7kR2GzGbRKdQ1FEh1lBbghPstjsxRyVWNsJvKNDZsHVqSeAAoomqksyxtIZ6Q0iNMASZc8WERhPCdBtnKlyrIXorGBNzlOOqxnTGzxlueF56qwsTMe_810mElte0sR_KkZAFkTYuQVJkYgzvhBnGRG7fBLWmat2GgwvOiKiIlovh2dkHXCv4U7twZHfxhZhOd6neggPwbpzfeNsYIRc1JbshgreFCQiwtEVbvROyVkTZ6ALmYpQ5x-yG8tlwbftuxbSQwDSuJVGAExDmC2t-BuK4iKGeGPyDqPaWeAWm2QKAjV1byO2ZW7kYAexEqiUmGC63d6pAiPMcK40MGjOgxMXfGw7Gr2o85zZ2qxpXFSnA_pmxjdrOEjBMu9sjLTFX1Kwg1saAzktbTXIKoBUcwsAcRiRP0FUz0UROmxmBc4c3xiAYbGWL1hhIYTYmG0wEKu-pTaEJVg5kgTeCbdeNJBuNIF4RPVyDGhbuYRMxDMRbf0QSY0gLr4tH0AyWClXgLa1INZGwHc0seKkbiKXOYKBrs8i54Kpxvl2tQM0mcOnAFuz2fVcUsHDnKXrDi8YctHrD6B2VqlWzJRAwzxdIzXGN6NTY3Fw0MBULgcymUhNZYQ4Hpe04xBIMFh99arjdmJXCDdND9AEEckM0qsEMTTFljSRPEEBKIy-AXVIYNViADlGLFGCiGF3hui7Brv9N5oRZWzNPteoFQzRhzsUgg2uLAqAavdNluzMoe5hn2OVgqUV6Niyw5q6BxTKoo43MEP6HZ2eQBwFkWXu9yz4-pXcGiP_eAIIYorcg6-pwVheBgbssY7QVCw4VQSgEm3I-pgXKGw34V6hOCHYwoGY4J-uBwhjN1zm8QyOLjqt_IjXBensESaaSqLIV82l3jhZzb57gMxYI25Am3M4AVGtG35ceMKKtqTgNl4IVSM8pdGaMe7FM6CaAv5gyylLLfKv9WgDKuzsBwFivRV52-nPKCzGHJVSlkLrF99DAgt0lKIQAxChRT2EDwtqmYO04t5g1xIFUrPMSFXTqnmstyRqIzcht8FvuTxXS5E4jhRdq1zYEw3XyWdiA7DQFh8DgGR1YcCH4OYQKZ-QKmIMGM8jtTIZHFfrnL9dvrq7fvH5i9xx4D3VnDusghsJTs13ZmGQiAlz-vSHKYI8JI6vRAAVhOLgnJKql-DfJNe3ct7NWuCJGHLN3CvRZMI3ByD7RqV6BJNKF4_C-3VKlGqbjEmNsEOAKvUCibDH4lWhkDpthqXWtnlxcVDbPGs5mF7Ug4YXJnc4NEFMX9Urr5xi0fl6v0kRv2Uc35er0cvGPq9fn-efmv3-b3qDh2dkVZEEGsZydo8MO99ljVjXh1l1bfGaCmCRmt-DbGY9LUvdlPC7eToEBhpTDDu7yJ8B-3mZShItCAVQRkKUtOQCL5e0uP0SvbWYB-SbQGS1qc1BkQfSTL4LsDaRpRYCUIoAZq7XEhXDRzMqh1eIRhxH3tjQJWLsj2mlBlsyFBktWT9bMFnIyby1D81BB7jSRbaKyBBOMIaVh86mwNlW9qW5BqFUFeM5wh6AWO6hS5DekMPuXo4nInZbYYXoLnFpbsAMZxsQttlPQUQcd9zTtpg6SMGocvHPYzKYPO1PDprZruZWhGitdS1GNIS6xPIhkJWsT6kIKuxkvRCM7rIDbwxeAwK4hj3IWzrAxb8DQJZGk8wTdzIKcrg4_2GjavT05sfXWA-iezHbYGdeJTrCEUKld63kpVlksVWgupC7bwnFLVyiUM9EAlKrrNnuc2dfZVrYEi2p3urVNXtPKwPPtjejfgjpakwlcGOKjTaGW6acxD7NqbXq5mVla_R97yHFPa9C3QoD_Vg9YwtO2WqN9HQulkQYiDtKvo2hfb-c-WRkJtrlel-9tJ3McxIbu1zhVm9493UOnKkCZGgGf2jV7xySt7N7iGspM6K8B6RcGlBS3RGqqgHezofSw43o2RmwkWitye72tTU6ly5BcELM9LzHXDNYTEjJ1ZEZmciDbcWsgO9MzeGL4JR7YiG9TqXZcI-kyizD8E9V0ZoCdXfP31YROCJCecyIdB6IMfgJDaBOtpnbaPfiA1v5mn8jUbAU5A2-HLWqGawWZMTjYkxYf_EWtzo7kpZmvia1GvW4rgk3cmWZTa1qRnVmjdAMCVnDbLvQxsTa1StMtWb6RKNZSVNRgg7UfxHAkzZKlslvaRBQLuwDSpBjbrr4KUYUolhHjsKMzm21mwpRUrMKAoQJ1uFRvpQizDVnysg09bb_dbT5njTJsHLaxtOP1AJGhXgOSXzV5TpQ1_KsSyxpdwX7kobeSkEJUEG8-iFuTVJr-36gc1wR9JkyY_Qdiykbxw2A4O-USS4MchGEFrLI6koBZKqRpftNBBkecOjANAagbRHkOjV2Mcj23GF6VhDFHVSz1ZnbiWlCuHY65KmlV2YTQYE3gnblAH83-Z6OCiwO1EGxJYpnkCOfMUB9qiN51S2QYOAJgG9Z4dw_h1bL93tBbpy_33hBYgeUz3dxnpFonFHNR1Yxo0s3VzXxM2GrqmcQFUUMoU740WxuU6mbm3aLOShm1uTidiwJYWsKNDX7FtjdEV3OqXUJUY-WoMkI85yuwMxjumVTmswllGBhaYaga2ByetsUZy1WYwyiuYgY7ZSUKAhec4OZtKAM0RUU1VJNa6rzDXBuNdOs8y9IgZNg24W1rPU44jmv4Lh2rvtAkGdIQ6ESdHWmiTxC8ZPZfvzdCP935XYDv7T2zSFwgIBHXiAAjgYH8FjCpdq7DZxe2hn327AIKhb9OX8J2SvksfP7_wTicmA==",
+    "codeHash": "e531214771946a7e2d6474733d0014c9bcdea5bc5674fef5f5f77229caaf2a92",
     "steps": [
       "campaign-launch",
       "campaign-bow",
@@ -1545,9 +1528,9 @@
   },
   "guide": {
     "summary": {
-      "text": "Poisonburst Arrow Pathfinder is a poison bow Ranger. Poisonburst Arrow fires a burst that poisons every enemy it covers; Herald of Plague spreads the strongest poison to the pack and Bursting Plague turns the poison deaths into plague bursts, so clear becomes one button. Against rares and bosses the documented second skill is Toxic Growth: its pustules store the poison you apply and detonate for the real single-target damage, with Gas Arrow and Despair as setup. Overwhelming Toxicity doubles the poison limit. Defensively the character is evasion and energy shield with Ghost Dance and Wind Dancer, and the Pathfinder flask layer is a life flask plus a mana flask rather than a second damage aura. The guide is re-authored from Crouching_Tuna's 0.5.5 Maxroll guide (updated 2026-09-08) and DeathKing's 0.5.5 poebuilds.cc entry (posted about two months before the read date), both read on 2026-12-07; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Poisonburst Arrow Pathfinder is a poison bow Ranger. Poisonburst Arrow fires a burst that poisons every enemy it covers; Herald of Plague spreads the strongest poison to the pack and Bursting Plague turns the poison deaths into plague bursts, so clear becomes one button. Against rares and bosses the documented second skill is Toxic Growth: its pustules store the poison you apply and detonate for the real single-target damage, with Gas Arrow and Despair as setup. Overwhelming Toxicity doubles the poison limit. Defensively the character is evasion and energy shield with Ghost Dance and Wind Dancer, and the Pathfinder flask layer is a life flask plus a mana flask rather than a second damage aura. The guide is re-authored from Crouching_Tuna's 0.5.5 Maxroll guide (updated 2026-09-08) and DeathKing's 0.5.5 poebuilds.cc entry (posted about two months before the read date), both read on 2026-12-07; the repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.5 Forbidden Rites; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5 Forbidden Rites; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Poisonburst Arrow clears; Toxic Growth is the documented single-target skill.",
         "The second ascendancy award is the Path Seeker notable; the pinned table also has a Passive Points node on the same branch, but this guide allocates Path Seeker.",
         "No required unique for the campaign; Headhunter is optional for mapping."
@@ -1585,7 +1568,7 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Crouching_Tuna (Maxroll) and DeathKing (poebuilds.cc) Poisonburst Arrow Pathfinder references.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
     }

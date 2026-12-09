@@ -9,7 +9,7 @@
   "ascendancyId": "oracle",
   "family": "caster",
   "mainSkill": "Grim Pillars",
-  "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totem Grim Pillars once Ancestral Bond and enough Spirit are available, then pivots into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; it is pinned to the repository 0.5.0 facts and is authored, not measured.",
+  "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totem Grim Pillars once Ancestral Bond and enough Spirit are available, then pivots into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; it follows the repository data 0.5.5 and is authored, not measured.",
   "pros": [
     {
       "text": "Strong league starter",
@@ -71,19 +71,13 @@
       "increased critical strike chance"
     ],
     "checkpoints": {
-      "campaign-start": [
-        50084,
-        28446
-      ],
+      "campaign-start": [],
       "campaign-bone-cage": [
         50084,
         28446,
         12430,
         17584,
-        6898,
-        17517,
-        17655,
-        64299
+        6898
       ],
       "campaign-bonestorm": [
         50084,
@@ -102,8 +96,7 @@
         6008,
         49938,
         58096,
-        34096,
-        61444
+        34096
       ],
       "campaign-entangle": [
         50084,
@@ -142,14 +135,7 @@
         48387,
         34415,
         48530,
-        39130,
-        14294,
-        55422,
-        54640,
-        56703,
-        28839,
-        56762,
-        20032
+        39130
       ],
       "totem-respec": [
         50084,
@@ -287,7 +273,6 @@
         47168,
         25570,
         44560,
-        12940,
         54067,
         27626,
         54521,
@@ -296,13 +281,7 @@
         23930,
         46024,
         47263,
-        10100,
-        50629,
-        3218,
-        40803,
-        48171,
-        43653,
-        26518
+        10100
       ],
       "maps-entry": [
         50084,
@@ -731,56 +710,54 @@
     },
     "ascendancyAllocations": {
       "campaign-entangle": [
-        11335,
         5571,
-        25092,
-        34313
+        11335
       ],
       "totem-respec": [
-        11335,
         5571,
+        11335,
         25092,
         34313
       ],
       "interludes": [
-        11335,
         5571,
+        11335,
         25092,
         34313
       ],
       "maps-entry": [
-        11335,
         5571,
+        11335,
         25092,
         34313
       ],
       "maps-crit-respec": [
-        11335,
+        378,
         5571,
+        11335,
         25092,
         34313,
-        378,
         55135
       ],
       "endgame-life": [
-        11335,
+        378,
         5571,
+        11335,
+        15275,
         25092,
         34313,
-        378,
-        55135,
-        15275,
-        52374
+        52374,
+        55135
       ],
       "endgame-es-ci": [
-        11335,
+        378,
         5571,
+        11335,
+        15275,
         25092,
         34313,
-        378,
-        55135,
-        15275,
-        52374
+        52374,
+        55135
       ]
     }
   },
@@ -823,7 +800,7 @@
               ]
             }
           ],
-          "watch": "No previous step. Use Contagion for packs, Volcano and Frost Bomb for bosses, and Essence Drain when you need range. Take every increased damage node you can reach and spend attributes only to meet gem and gear requirements.",
+          "watch": "No previous step. Use Contagion for packs, Volcano and Frost Bomb for bosses, and Essence Drain when you need range. Take every increased damage node you can reach and spend attributes only to meet gem and gear requirements. The tree is trimmed to the legal budget here; the next step adds Attack Area and Spell and Attack Damage.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "leveling",
           "goals": [
@@ -1002,7 +979,7 @@
           "goals": [
             "Complete the Bonestorm and Thunderstorm links.",
             "Push plus levels to physical and spell skills on the wand, focus and amulet.",
-            "Take The Unseen Path at the first Trial of Ascendancy as soon as it is available.",
+            "Take The Unseen Path at the first Trial of Ascendancy once it opens at level 30.",
             "Reach Act 3 and unlock Entangle with Branching Fissures I for plant clear."
           ],
           "lookFor": [
@@ -1096,11 +1073,11 @@
               ]
             }
           ],
-          "watch": "Entangle replaces Bone Cage for clear. Cast Entangle, then Thunderstorm to water the plants and explode the Accelerated Growth plants. Keep Bonestorm for bosses. The Unseen Path should already be taken from the first Trial; take The Lesser Harm at the second Trial.",
+          "watch": "Entangle replaces Bone Cage for clear. Cast Entangle, then Thunderstorm to water the plants and explode the Accelerated Growth plants. Keep Bonestorm for bosses. Take The Unseen Path at the first Trial here; The Lesser Harm arrives with the second Trial at level 52.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
           "band": "leveling",
           "goals": [
-            "Take The Lesser Harm at the second Trial of Ascendancy.",
+            "Take The Unseen Path at the first Trial of Ascendancy.",
             "Continue taking damage nodes and prepare the tree for Ancestral Bond.",
             "Collect Spirit on a sceptre, body armour or amulet before the totem respec.",
             "Finish the campaign with capped elemental resistances."
@@ -1144,17 +1121,13 @@
             "from": 14,
             "skill": "Entangle"
           }
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
+        },
         {
           "id": "totem-respec",
           "level": 52,
           "label": "Spell Totem respec",
           "main": "Grim Pillars",
-          "summary": "Act 4 is the respec point. Take Ancestral Bond and the totem wheel, put Spell Totem and Grim Pillars on Weapon Set 1, and move every utility skill to Weapon Set 2. This version starts the mana plan early: the sceptre carries Purity of Fire, and the tree stays on the totem package until the level-96 respec.",
+          "summary": "Act 4 is the respec point. Take Ancestral Bond and the totem wheel, put Spell Totem and Grim Pillars on Weapon Set 1, and move every utility skill to Weapon Set 2. This version starts the mana plan early: the sceptre carries Purity of Fire, and the tree stays on the totem package until the level-96 respec. The second Trial award is taken here: The Lesser Harm plus a Critical Damage Bonus small passive.",
           "gems": [
             {
               "slot": "Spell Totem (Weapon Set 1)",
@@ -1212,7 +1185,7 @@
           ],
           "watch": "This is a real respec. Drop the self-cast clear package, allocate Ancestral Bond and the totem notables, and put Spell Totem on Weapon Set 1. Whether totems use Weapon Set 1 passives while the other set is active is UNKNOWN at the pinned patch; build the weapon-set split as recommended, but if a totem's damage drops when you swap sets, put the utility points on Weapon Set 1 as a fallback. Grim Pillars level is the damage scalar; Spell Totem level sets totem life, mana, totem resistances and the base totem limit. Whether a Purity skill on the sceptre makes the aura supports free is UNKNOWN; pay those reservations from the Spirit budget if it does not.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
-          "band": "maps",
+          "band": "leveling",
           "goals": [
             "Take Ancestral Bond and the first totem notables.",
             "Buy or craft a Purity of Fire sceptre and a +2 spell wand.",
@@ -1332,7 +1305,7 @@
           ],
           "watch": "Add the curse and Mana Tempest links, finish the Interlude quests for Spirit and weapon-set points, and keep the totem link on Weapon Set 1. Do not switch to Archmage yet: the mana pool is too small until the level-68 gear and the level-96 tree.",
           "reason": "The loadout is authored from the cited 0.5.5 sources and mapped to pinned 0.5.0 gem names; no pinned PoB2 checkpoint exists for this step, so it is not a feasibility proof.",
-          "band": "maps",
+          "band": "leveling",
           "goals": [
             "Finish the Blasphemy and Mana Tempest links.",
             "Push Spirit on the sceptre, body armour and amulet.",
@@ -1385,7 +1358,11 @@
           "trigger": {
             "from": 52
           }
-        },
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
         {
           "id": "maps-entry",
           "level": 68,
@@ -2009,8 +1986,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXVtz2ziWfvevQOllkhra5v3SiTMVO5d2TdLJxEn31rxMwSQkYUIBHAC0433aH7G_cH_J1gFIipQpW4ocdxLjxWUT4MHB4bnjI_30b18WJbogQlLOjibegTtBhOW8oGx2NPn08dV-Ovnbs72n77Gav5se17SEEf_ZHkJP9V_ogpLLt7wgR5OPH16-nKC8xFL-hhfkaPJC1LSYoHyOBc4VEW_IBSmf14qb-VNcSjJBCosZUb-3LLj_8iZogSk74_lnol4LXldHE3-CsMwJK06W5N8JnJdkgkogezSJ08mh5utUkYVEOFf0gsDvZ0QdTZLJs72nzV-IFkcTb4IUVSU5mry5QB76v__5X3TCmcIzyhnCrEC_8zLHjE9QLckZyTkr_iC44kyTM7wfrtD0-zRjTfOYM4JO8IygvCRYbEMtGHAYduSk4mKBzrmUqMALPCPbEA37RANXE33JFGazkqCqxExtz2jUpxn5muZZRcoSfeSKLJAgsiL5NhTjgSANl6dMEVHWBUELzDCSRNXVNjSTAc1U03yLK6kftiZZ1XK-DcW0TzE1XJ4IqtCMYKHJzsgCyUu8FZ9Zn2oWN3wyjF4eH77lb1HJL_dLOiVfIVbPHaiUa1jWZqn_WlC2v8BfbiGJ0NNDbWP617PPtCxbc9N_LO2t_XM7g3tm7kMlPge71uxRNmv1EnzD8-VqJ7jMpaa-MqCvEYbPS1IcTZSoyeTZ09dkgXJeM6VHL7CgmKnT4mjSsTJBDC_IWUXywcXGyXgT9J8al1RdHU3cCZKw0OD29yW-IqJd-HXJz3HpNcuDOsDkt0ThAitspHj4Gn5oll-TRW_JIe-Hz56aSX-KeD6xkmCwjqVwuku3iKaZt6tguuU2E8sxl_JbCaOLDEthdJduEUYzb1dhdMtdE8aNCi54WZLiBZFK1LminJ3VVcWFWtV5Mw_1Jt66sYbS6Cp3YRPrWd9MHz5gNiMFmuKyPMf552-lGi-lJCwnLwSmA0_SXEfNwC3C7FPZVXhDjjbXl7NLOlXPp9OSrtMUPQMtp6DTTbVkhfauW1zH6uab_SdhVM1H9mgGNt-Zmb_rhlbY2UzDXwkuFTrmi_Nvpdx6BbPAUkL9ZW-RUXf_rvLpMbJWNodt8rGah2yQpK9I9uRbRlZY-0Qn8UuZdvwsi5s1Im3v3lWiSy628BCQ4p9gmeOCjLkHXQE04xt7hh7Nnd3CGH82YP4YCdQ6hbcJ1J-kD99PeFmnGvcaXr7_5HKdmGxyaZPLTZLLtQnU5n3J7y-P8kKbSNlE6qdJpDqzW9X65uImWq-n3oXaN2turhgfcEWLEywVZbMRfdDDqBnf3Ev2qe66rVEON9_gcS1mZFTXm5HNd9XcsPNzWuFoMxU-XVS4hAOHBb_A5bdS5o_zmhVEXNPn4fXbVLo_e1dpDVfe_Lm_oReUzd7Q2Vyxcd02M1A3ZVM1WKG86wbXMbr5Vt_iGaNTSornguCRjXbjCCZsru8Durtuc5zJzXT_eS3wt9L4D_iCMF7Ls0s8VPl2ADUjtyn9gNDuTm_A1TaBXggur52hdRc3DeTNDbsH727lH63EXfugv48W6sYggvssAFoGBpVxd60RrO-uq4qbmTtXxN2Km9vNyy9VySW9IK8FvxytFJ_nOSmJwIoUyEza1JpWaO-8vTWsbpETCczyOWWzV1TKWhA5lh21c1A7aYtEaZX-zinTWoZtCfTjlEBrDd-WQLYE2nAvz4uCFF2y_EL3uEZz-2YGeq5UzciCMLXpHseW2HXDN7K9mQG_1zG9IIozbDzSd1ACrjVpWwLaEvBnLQHXKr0tAbcsAdfvocSCqqux9MyMbK7CzQ07b2OFo83U1iB4sbgyJdm389kCS8iPf6eMyKHXbkZQM3S74-6T2t11DxnbKl3PCVO63lrj1PpTtF_bIkkf0L6D_HycV1t__tQZ961Nmg3fylh1Gr0Zjwz6HwFF7_G38h8gCr2qXvT6wWdz-TbfcVYvFpwBMX3DkuLOmcMKf5ur2icxI0zp29qmwce5IIMOlZljNinR6enGGtcnbrbY0P5qgP1abrfwJNMpzSlheRurPl4OUF7LcbT5Tpc3Nfu85Ds4kFEOd0t2Vza5mu_ukvDutNe1vG6YP9y7K3gt6OI9LUssBnkEXEbd9dscQY_IrqY_4GczoXVt8L7E_G8msR-36f0g-8A_U6n88weBUQPXr2J-JIuKSHVPRg5LNisOlWXJye223iOyu4L0-NmmfXqBWQ5JLTTTxqqMdgI6G2I9buuZ9unu3i0d5fIBqv8Nvc2mWfgWS0XEWKdk2QNv5mze3RzS3r29uYbXDcN5qdv3uER_EPyZESnvK7C3C7frDlToGlcbxPpVgjsH_escWiPp9ZBqIUkBn69gxVj_SA8jM75x76hHc-e-0Rh_2-Jk7skYNoXNrFX-e4HNrGX_PVeEQSeMQ944ogxmAmpnbKoOQ7q7bm0Nlw_QpsePQGvd-pc5qZS4r_LOLPpu-oqKQYnXMMOnyIzcpv99OjvryYCnLWqfK6loTuViXDu64W0aJu09d9EsGWNv8939TpXmc3xz7egWe2tvuYOtjfH2tcdhKxvrTsS-7khsp22NMLZ9l3zjLw396c0x2ye3ffLvLlTaPrntk9s-ue2T30Of_Mf3HluCBVc2vIoX3GLLo5DBnTZ9A8cPMAragwJ7UPCA-yX2oOBoclxiWc3J4uqeTL1bb5AHLC_e-tpLO3XncL9c056DD5GGVAGr0FbSzfYxtOFyCtJzNsYbrtDeGXO4jtfvU_shqHCBy5M5pmyIOW5GUDt0K-Z4QGpnzPEKY_ZAxR6ofPWBygnnZcEv2QeS84tlSFptwTazUDttm2bsygp30ZW9gekHmBvZsyR7lvSgTlx-3hOyW8-SNvwPE396-9ieJNmTpO8uUD6wXrA9SbInSd_JSdKKMY0dJu16mrSTUd3I90P3I_ZM6SeNh-NfohD5HD7fck--rl1ucPbSXbvN17Uzdz5o6Va0Jw_fQe_1xz550N3tl9MpydWITvxK4FkQRort2vE9qneCy19h0J45fAd6_5OdOdy3-D6Qqi5XvwzUu3ibzLSKvJt2d-ysfculN469YDLPxYLX4v4CsKK5WXIlCC952SgSd2TuIBr3WPrapuYP8VWltXv5O-P5Z_hPLyO76cY23U13w677uc7VVzdnxzuzX9eYvbOu7Db7eSUI-e-x6GcGNt2Jmb37GeeAGXsmbM-E7ZnwAy7tH1iLaj069gNZMMzUfb1TD2u2S17Dxy4HNgHItrPvAiG7XHmL-FYSAt-Ha-8dV5Z21lLQm-vL6gp3oDI3Mb1FiWvu1p50aWirp3zLd_i2OOHrbrqT472bGLU4kXvBifzwmIMHhhE5U4Kz2a8EC0XGvpphxlEzYeP_hdenuvM_wxtlcbsE7leCi9H9wSAyo9uka3N9x-5fkr3G2fYYmLSPgUnN-9Qngio0I1hoIMyMLJC8xPaNaouDsTiYB18c3OAny2L94R2Mbntu16O4u6u8zpyF-FiIj4X4WIjP_bnIt1wIOsNMnjIJ59ZjL9I1U_4iUTNp4_2uEN9hp-vYtGCmh5LUWDCTBTN9l6gEC2ayYCYLZrJgJgtmsmAmC2ayYCYLZrJgJgtmsmAmC2ay5xUWzGTBTBbMdGdgJvs9TPs9zAceEh9QI9dCF9sk2UIXLXTRQhd_AOhi1ocuZnHz-S6G0cvjw7f8LSr55X5Jp8T-53SLX7xz_OLvXGCG5Rkls7F-jxn-i0R6wsYuv0d0B28_xtoWJQ7-TLHC8lXJL8dO8MzwXySCCRsf3_WI7nx4MsbgFmnrF5LXiqxT02Z4GwVtbrkT3RzlzkIVLVTRQhUtVNFCFS1U0UIVbTfDdjNsN8N2M37IboZFVFtE9XcFjbSIaouotohqi6i2iGqLqLaIaouotojqW5FkFlFtEdUWUW0R1Q_zzMAiqi2i2iKqLaLaIqrvHFF9XHJevMUzmo9sUQ8iPbrxeXpHb_fm3DXObKR_KP3ptQhMz-1DMD3XfD7yDWxL_7WgbH-Bv1jkpUVeWuSlRV5a5KVFXlrkpUVe2i6KRV5a5OUPXw1Z5KVFXlrkpUVeWuSlRV7-oJ0ti7y0yEuLvLTIS4u8tMhLi7y0yEuLvLTIS4u8tMhLi7z8ITqQD-zMwCIvLfLSIi8t8tIiLy3y0kb6h9Cf7iEvEWr-kvr3j4IQhI1z0rtMJoDOrEjeR2Saf-fNmcIzypn-d96_8zLHjE-QEoT8TgR0bo4m7r-iCcpLLCVswvPaP8CPM1y2F7HMCStOunngI_VWTJ9VHk0miPGCyKOJn4Zh7ESum4aTw-usmc91HnNG0Amcw-QlweKbM-V5YeDEaZY6nh8GruP5SZI4XpBGkeMlkZfAzzR0vCSGK1maBI7ZiJ9mkesEfpQlZlNO5MZ-7ESpl7hO7Llx4sShn2Vjm_XCbrcSHBQ651KiApvDmHvZs-umTpyEYbN714viTgZh7A8lEXmpe4M8XNcfSMXP4sh3At_LwkZCQehmsRNmQZQ4YZYFaSezKEpbyQVBBvJzsxUpeiGwCbJ04jBI3DGJBgZq3GHIqhIzdU9KlHiOlqkXBoETuKHnRFHiXRex62etoD0_TB3PC4LI8bwk9BzP99Js9AH4QdA-htDPQngYXtg-kihJ_dEH44cu_AQK5iG5buA7vhfFqeP7WZg5fuRmvuPHXhavPMI0yIYP0s2SbPg4_TTKmocahIEXOEEYepEThGnoOkGaRrETZF7g6p-eE4ZJEMDPFH6mie-EcRClThjHfuqEaZAmTphGgTuqIqEfjClKGIeuE0Wh7ztRHIWJE8WJG8DP2B-oUZQlWTRUJj9I4ttUKvK1SvWxnM2Hg-_FQrU2-V4SGpUKPditm6ZOFGRpX8OCKOqpWZxlmZOA6qShGztpHLtD1XOjIBxVwDW2H3qe26lbpH_Gie94cZTFY6qXpmG8VMAwG6pho4BhGjq-D4_U92Mvdnxfj15XzDgBZUzca0p6o3oGvps5QQCKEwSJ7w9VNfISzwmi0I-dIPZgfhL7mROknh86QRoFUau2XuxFTqjVLQzSLBhT5Mh34Wfouk4YZX7ghLHvRq2CJxnQSQO4ksbwe-ZFAfzM_E7Zo-AGr-i5ke9EXuq7TuQHXtaqf-S54GiyIABl9-IVlXezoFH8KMtATTw3DoZG4IWgQ16WJE4caH_bGoSXGrNw4sjL_NFwbfztshhcQB0jiaqr-zQPP2zMI_C9tG8jIw7YWEYWu2OW4bqdffhZtJl9-BnoeGMlcbR0yto-ksgdzSGG9tG3DND9xj76lqFtIghS3_GDLHBb-4iixO2sJPLS1koS0JqhrSRJOGYxnh-kK3azpcUYK3FTN-hsxQ3izmJi0PTGbqLYvdV60jTqbMj1w86GvBh--nHQ2RPw01pVFPlL27rRqjx3xbZc2EVjYX3bCsFKojDyvdvsLPW1hY1ZW2dnQ9u60arS5qP1ldS5uTaqqpbz-7YpP0qib2pYfuZ_I_MKgf46I3OzFIzMg_BzrwbngSi_ndn5WRr-7MYXJ1Hy7U0wNYHtRFCFZgQLbYczskDyEn_70BYkqWNN0Zri92uKXhDdr0Fu8I9c_gyrBM33wdoC1-_sMwIdiRMndKPMWGoIsghTP3UiH2QfeGFjuGCOxnCTMDXW2zPcyM2cNIozJwVDaOwYdK21YC_KWjt2wT6GGau2y7V1XdNS8JeNBbCV1rL9JFo2FsYtO9H0B_bthmFn5b2Gg5vFkNv6YdTat5ddq_16Vh65YMGtlUdJa-Uj9u370Hvy42TF1vvtC9fNHF9zNWL3Xpz5TqDrn2FzIwmjFU8Asm0bHbrF0fcHUQp-Ig6AchL4y3oyCXwnyNwgafxEkIFyBFmaxk7o-knshPAIx3LnxkP0fQNoQxgl-vfGQ0A8aP1EAH4C4kKo_VPbYImisG2zxKmXdV7ES5LOl0RR5IRJAjo7qFcbjwKrjPiVmz1K6sVDj-IHSdj6lSCGrunAu7hh2nkXL4PGTqSr3DhOW38TZatNnjiD-YmXpE6URF7gREniuat-KMjgZ-x1PimAe01TyPVDr_NMXpI5sRcEUCeHrv7pZU7se77vxH58vU6-yW-t__qBdVfWXVl3Zd3Vn-qu4PgQzgz1byecTemsOT40f5wRfbQKw92E7jMvzWWEnp6yqlaI1YtzIo4mcWrOWY8mhJHFlXZ9ZrHeZKkEZbOjyW-ckcH0U3nMpWznPz3sFjXcmj_1779xReSz_scNBm36dwLnJdHed8rFOS0KwvYFVUSiC_fADw68vb3bbqYSYfRC1LRor6g5BuaxUBJhGK3mV5LmuERS355rf-w0SalEig_oDhakDD3PFQodXV6qOWFowS8IDCiOsG787EuF889wTJ1DMUpYMcMLcoBeloWgKp-jY6wgACBVCyYRYUTMrpCcU1IWhg5QcdBbygr07oII9FbfAOyyQpr96A7TOZlyQRCk1Iah9xgYVKpmZAHQTkEusdC3kGXyLRVW5AB9nJOWN6SwmIGOSCTIPq7VnAtSoKngC31rVZ-XNEfHuOTiLRzyugfRQdSe3j_RcwSpuKSKiysgU1EGrwwprqe6hjl-7LfP0UGS69tmNS3MQ2tXhamMK7QgGBChxcHentZHymZ7r3hZ8kuU40WF6Yzt66eKHnmPneW1c87Ifq5fCYxXr5tD20de-Fgv042R7hMWgfv4oHfQnmMhKDECnFIhlUEcSKd34n1J1bzRmBMsc2z2A3foY0yDRjDCjJ3e2XFV1hJ9nNesIMJc0ZSuvSjfENNHzTlfnHNDy2uUsDs61XePfDxC4c9EIoCZNgw1ShwcoI_4M9GK8IlJQhh6j9UcYdXb7kdBcanXgWlviJREoF-xWLTTJMk5K4w6qd5hmzFESSossAKlIxXcEvnonOS4lgRRhRghhUTPWU6kgteFjjkrHHRWUTAcWBSj4XvojlaNf9fSLN630xlZHOztQQu2VRPNzn7DzqPIf-yAeZlzD4kexe5jBy1wJeHxiyv0KE4fN93bSu6D7Xb3pqAV72s1WBCmDpwDZ6j_zRg9gWisca2ofmHAqMJwnv8EXc6JmhNhGAZfMicggAGxCktJwdNczql2agRxfZM0hmtiAPz26be___buj9-0iU1xWSJ4AwJMsaqVxj7CvS1HFaeAglxlnU7h4V3iCuVcKtk8WQN0MM_atLhLzEAnQb9YSRkB3VIA6AMvMyPyF9S9oAvSGGJcsUJx6hhLGbTtTnhZtBgfwwVWKHU7p4umdVnqbLxVNqxQFhvGUhflc5J_1jtDBSnpOQEVLK_QZ0IqY0xxam5vdVGLsyzgZkGmNSvQJZZa1zAqyQyXzULG12Vxf4nGPgXBDU_5HLNWTGpORdEUARjgWRg8ciMzbceYISwI3o_dvy79MVhdb7u8Fmo-nJ5Ef0Uv_k0ZQ8dYXGH0CCahacm5MGcQ_8SCf54_RlwgjBQEUs4X8J2RXNBzUqBPpaILrOrGEcE62thNefIEfWIQ4gvzwvslAOeajTbcmI3ASiWGsKSfvJaNEdUBesGNBItChyhT5vxyPQ5qzVgNdhAcNUGjaPByuo6NcKkgU8JygjSMy8hZ8lrkBJ3XtCyQqJlEoZu1nkR7xjBANRNEEnFBCvTIhLDmtimd1a1zwU10a-IPxNHHT7TqIMJ4PZv3yUy5GJhTSdln2RoISETbjaRf9mEETbVjMmI0Szs9e87hhT4tjd6rLpoiAh1dfRW3sagB-p0yqQguDtArXJZg9_IXhJHAgjR5xr7JMw4byZzz4kpv4i0XlAt0yi5ormrptHed4aqaU0HQB_AcMPOFIHiBXgk8A9FIcKEzmoPSi4XUMz5QReBbHe-xlK3lv-ICfVK8onip1jqU7qfuUj41U7REV7xG8KrG8Atw-rbhp9MO9vYg8-xlBo0BmUTnURYbh95eJXI_p-iR54I7_9hX1iZIrqrm9STMuZZjwQJ_zKmsCISAKXrB-cIxNnXdhLqUqjWipWPQNv_EWArVCSVhinKGy_IKkrflwWKbENTTaav-0KZYJnFavYwfIU1eUBEB7Qb9UKWD_k0uSWn8xLTEEnR2KNoGYjh8AMLoKflSEQbBCL2hjMATBh_9BAkCuXBPeZsEpdSCwiWEmM-MSAnhBR6yyQLABAjTF8h_alqtcOIsEwZ2QYSOYIzMsA53gkgqFYYEAuWY6VA3pYIcDCMzzv9TU0lBnOCnjIEvQ-UTiFZXEAR1truEoBlgRKOWVKFC8EqCR1UC0jxQdqoO0Jk2ZUiecQFUfNeP9z1_301-QRUn2inJg7yfQQ_YawqVR3OlKvnL4eHl5eVB_77DihP_UP95-C9P_QOfz57__Z9NttJL0N_z4yWRip-fH1B2-I94v_yvLyefAuw-fzxwllQaSUBQo3KZit-WvA9rB61RWjcEMerecEUFErwszRjUCqQw4VNrJe17QYTLkudYPx8l6GJhll86CdDvJgNC53UxI6A1oNcwpWdEOsQgyKZJ0SWf5ZXhuFeizHV0h_qXCF0KvucvfXRBBPhS8QSxagFRxFy5-gXkb0J-w7USda50yNimjjmDJJiLgoi9fXQzrFePvKuIUcm2UDH16wxcOc0H5etmRUtLfCXG6HfQdIEBvkHbrJQ6wr4Q4O26DKekgG9GAvKbQieXOrfU9oubCgUz2PW5dnGzuQJ7W5CSkAOz51G88Mq1c2Lyo9UaCjc7QfEBOlWgp7p8XsBmges5VRLNdVoCBsxlw6qDzuu22BgWaoo3m68gVmoiUART-fkK4Rl8PUA1cjFld1UzKudmQ4Z2s62bkMErIzlfVCVRzf4IFuWVyVv0pnBVlbCf00WFy_ZxDKpEadDmpEDnV9erReOENe2FdlAYtBW-XNQp0bKSPOgJXRDIWK4JvdnfDThdPaALSkj15HIOltf9aVMA5WSsUj3VBnSBaQlqdrBSHGMFEbajaJ5WQRRnGIT5PM9JqTN9KMv4pZq3udVS9P09aimc10px1uxxLXC022G4NAV9XRcATRk9rGI712wywMs5IaUDFdhWJaR5-jqqjhWSig8KSRAYleCz4ISibXmpQbGm1e0X48SaT7u17mL4kbVlmqaacu5KthHS7AlMBhTHRMelr15WAI3Fr4cc6gFwzafLuhzKhWE2PHjpq1m1SbJNvk_B5WsH0bCmLxurH5YQQK5JfU3vSHfbdMGx4Dq9wUynYC3v64BdvctF0RW5Dhp-E-NazdvnmvHLtqWnyWKJwH_pukEQExiX-SBn5RX4WJ309XLotqunny4EbwFRD5wDuDyu0BVROrtttfxGoEzv5Ct1W2UfzNKVOkw11VKnIG3Rt-wD9fSmZqYmLq4V3F0NsFJ266L7ybLY1xJadpb0hpbxAGr_58WwceD02lOjbTFKxLChYDQOCpFGVLdDGDoFXlH9dU2Bkeo35zqtXW0E39oGvt4BXtf9hXR-2SNerVWM0-7JSovhAL1ZV4g8WS3LZb8ob-PhulPUFYndQeHysZdStrHVNIQMpyXuMiCdinbqrGkhuqgEvyBNMQu6x8hlLyGVB3t7kFhDygjBcqZfF9P1Ls7heWjSje_NeUEQh_IIfOVNDuQAnV1qPdABrUltYRtO49yhr6frCzBNoj2Vri8wa_p-ilRPmrDQ9AD1IXZh5KZdCS8IXGg41G-yaRHwBVVqYI1d_q-l089jm6cD78K1DZI2pW2YY7iSc64Onh6a8529p4fQSH43PQY_R9nMf_b_drjL-g==",
-    "codeHash": "61d4a3dc43eafaf16cc21045a39f90dd8fb808a4ee93abae145ad039fa87975b",
+    "code": "eJztXd1y1Dq2vs9TqPpmoMZJ_P8DhCkSYO_UwIYhsPepuZlSbHW3BrfkkeSEnKvzEOcJz5OcWpLttjvupJsO2UB0k0oseWktef3rs_Psb18WJbogQlLOjibegTtBhOW8oGx2NPn08fV-Ovnb871n77Gav5se17SEEf_5HkLP9F_ogpLLt7wgR5OPH169mqC8xFL-hhfkaPJS1LSYoHyOBc4VEW_IBSlf1Iqb-VNcSjJBCosZUb-3LLj_8iZogSk74_lnon4RvK6OJv4EYZkTVpwsyb8TOC_JBJVA9mgSp5NDzdepIguJcK7oBYHfz4g6miST53vPmr8QLY4m3gQpqkpyNHlzgTz0f__zv-iEM4VnlDOEWYF-52WOGZ-gWpIzknNW_EFwxZkmZ3g_XKHp92nGmuYxZwSd4BlBeUmw2IZaMOAw7MhJxcUCnXMpUYEXeEa2IRr2iQauJvqKKcxmJUFViZnantGoTzPyNc2zipQl-sgVWSBBZEXybSjGg400XJ4yRURZFwQtMMNIElVX29BMBjRTTfMtrqR-2JpkVcv5NhTTPsXUcHkiqEIzgoUmOyMLJC_xVnxmfapZ3PDJMHp1fPiWv0Ulv9wv6ZR8xbZ67kClXMOyNkv914Ky_QX-cgtJhJ4dahvTv559pmXZmpv-Y2lv7Z_bGdxzcx8q8TnYtWaPslmrl-AbXixXO8FlLjX1lQF9jTB8XpLiaKJETSbPn_1CFijnNVN69AILipk6LY4mHSsTxPCCnFUkH1xsnIw3Qf-pcUnV1dHEnSAJCw1uf1_iKyLahX8p-TkuvWZ5UAeY_JYoXGCFzS4e_gI_NMu_kEVvySHvh8-fmUl_yvZ8YiXBYB3Lzeku3bI1zbxdN6ZbbrNtOeZSfqvN6CLDcjO6S7dsRjNv183olru2GTcquOBlSYqXRCpR54pydlZXFRdqVefNPNSbeKtgDaXRVe7CJtazvpk-fMBsRgo0xWV5jvPP30o1XklJWE5eCkwHnqS5jpqBWzazT2XXzRtytLm-nF3SqXoxnZZ0naboGWg5BZ1uqiUrtHcVcR2rmwv7T8Komo_IaAY2l8zM31WgFXY20_DXgkuFjvni_Fspt17BLLDcof6yt-xRd_-u-9NjZO3eHLbJx2oeskGSvrKzJ98yssLaJzqJX-5px8-yuFmzpe3du-7okostPASk-CdY5rggY-5BVwDN-MaeoUdzZ7cwxp8NmD9GArVO4W0C9Sfpw_cTXtapxr2Gl-8_uVy3TTa5tMnlJsnl2gRq877k95dHeaFNpGwi9dMkUp3ZrWp9c3ETrddT70LtmzU3V4wPuKLFCZaKstmIPuhh1Ixv7iX7VHcVa5TDzQU8rsWMjOp6M7K5VM0NOz-nFY42U-HTRYVLOHBY8Atcfitl_jivWUHENX0eXr9Npfuzd92t4cqbP_c39IKy2Rs6mys2rttmBuqmbKoGK5R3FXAdo5uL-hbPGJ1SUrwQBI8I2o0jmLC5vg_o7irmOJOb6f6LWuBvpfEf8AVhvJZnl3io8u0AakZuU_oBod2d3oCrbQK9EFxeO0PrLm4ayJsbdg_e3co_Wom79kF_Hy3UjUEE91kAtAwMKuPuWrOxvruuKm5m7lwRdytubjevvlQll_SC_CL45Wil-CLPSUkEVqRAZtKm1rRCe2fx1rC6RU4kMMvnlM1eUylrQeRYdtTOQe2kLRKlVfo7p0xrGbYl0I9TAq01fFsC2RJoQ1leFAUpumT5pe5xjeb2zQz0QqmakQVhalMZx5bYVeAb2d7MgN_rmF4QxRk2Huk7KAHXmrQtAW0J-LOWgGuV3paAW5aA62UosaDqaiw9MyObq3Bzw85irHC0mdoaBC8WV6Yk-3Y-W2AJ-fHvlBE59NrNCGqGbnfcfVK7u-4hY1ul6zlhStdba5xaf4r2a1sk6QPad5Cfj_Nq68-fOuO-tUmz4VsZq06jN-ORQf8joOg9_lb-A7ZCr6oXvX7w2Vy-zXec1YsFZ0BM37CkuHPmsMLf5qr2ScwIU_q2tmnwcS7IoENl5hghJTo93Vjj-sSNiA3trwbYr-V2C08yndKcEpa3serj5QDltRxHm0u6vKmR85Lv4EBGOdwt2V0RcjXf3SXh3UnWtbxumD_cuyv4RdDFe1qWWAzyCLiMuuu3OYIekV1Nf8DPZpvWtcH7O-Z_sx37cZveD7IP_DOVyj9_EBg1cP0q5keyqIhU92TksGSz4lBZlpzcbus9IrsrSI-fbdqnF5jlkNRCM22symgnoLMh1uO2nmmf7u7d0lEuH6D639DbbJqFb7FURIx1SpY98GbO5t3NIe3d25treN0wnJe6fY9L9AfBnxmR8r4Ce7twu-5Aha5xtUGsXyW4c9C_zqE1kl4PqRaSFPD5ClaM9Y_0MDLjG_eOejR37huN8bctTuaejGFT2Mxa5b8X2Mxa9t9zRRh0wjjkjSPKYCagdsam6jCku6toa7h8gDY9fgRa69a_zEmlxH2Vd2bRd9PXVAxKvIYZPkVm5Db979PZWU8GPG1R-1xJRXMqF-Pa0Q1v0zBp77mLZskYe5tL9ztVms9x4drRLWRrb7kD0cZ4-9rjsBXBuhOxrzsS20msEca275Jv_KWhP705Zvvktk_-3YVK2ye3fXLbJ7d98nvok__43mNLsOCKwKt4wS1EHoUM7iT0DRw_wChoDwrsQcED7pfYg4KjyXGJZTUni6t7MvVuvUEesLx462sv7dSdw_1yTXsOPkQaUgWsQltJN9vH0IbLKUjP2RhvuEJ7Z8zhOl6_T-2HoMIFLk_mmLIh5rgZQe3QrZjjAamdMccrjNkDFXug8tUHKieclwW_ZB9Izi-WIWm1BdvMQu20bZqxKyvcRVf2BqYfYG5kz5LsWdKDOnH5eU_Ibj1L2vA_TPzp7WN7kmRPkr67QPnAesH2JMmeJH0nJ0krxjR2mLTradJORnUj3w_dj9gzpZ80Ho5_iULkc_h8yz35una5wdlLd-02X9fO3PmgpVvRnjx8B73XH_vkQXe3X02nJFcjOvErgWdBGCm2a8f3qN4JLn-FQXvm8B3o_U925nDf2_eBVHW5-mWg3sXb9kyryLtpd8fO2rdceuPYCybzQix4Le4vACuamyVXgvCSl40icUfmDqJxj6WvbWr-EF9VWivL3xnPP8N_ehmRphvbVJruhl3luc7VVzdnxzuzX9eYvbOu7DbyvBaE_PdY9DMDm0piZu9-xjlgxp4J2zNheyb8gEv7B9aiWo-O_UAWDDN1X-_Uw5rtktfwscuBTQCy7ey7QMguV94ivpWEwPfh2nvHlaWdtdzozfVldYU7UJmbmN6ixDV3a0-6NLTVU77lO3xbnPB1N93J8d5NjFqcyL3gRH54zMEDw4icKcHZ7FeChSJjX80w46iZsPH_wutT3fmf4Y2yuF0C9yvBxah8MIjM6Dbp2lzfsfuXZK9xtj0GJu1jYFLzPvWJoArNCBYaCDMjCyQvsX2j2uJgLA7mwRcHN_jJslh_eAej257b9Sju7iqvM2chPhbiYyE-FuJzfy7yLReCzjCTp0zCufXYi3TNlL9I1EzaWN4V4jtIuo5NC2Z6KEmNBTNZMNN3iUqwYCYLZrJgJgtmsmAmC2ayYCYLZrJgJgtmsmAmC2ayYCZ7XmHBTBbMZMFMdwZmst_DtN_DfOAh8QE1ci10sU2SLXTRQhctdPEHgC5mfehiFjef72IYvTo-fMvfopJf7pd0Sux_Trf4xTvHL_7OBWZYnlEyG-v3mOG_SKQnbOzye0R38PZjrG1R4uDPFCssX5f8cuwEzwz_RSKYsPHxXY_ozocnYwxukbZ-IXmtyDo1bYa3UdDmljvRzVHuLFTRQhUtVNFCFS1U0UIVLVTRdjNsN8N2M2w344fsZlhEtUVUf1fQSIuotohqi6i2iGqLqLaIaouotohqi6i-FUlmEdUWUW0R1RZR_TDPDCyi2iKqLaLaIqotovrOEdXHJefFWzyj-YiIehDp0Y3P0zt6uzfnrnFmI_1D6U-vRWB6bh-C6bnm85FvQCz914Ky_QX-YpGXFnlpkZcWeWmRlxZ5aZGXFnlpuygWeWmRlz98NWSRlxZ5aZGXFnlpkZcWefmDdrYs8tIiLy3y0iIvLfLSIi8t8tIiLy3y0iIvLfLSIi8t8vKH6EA-sDMDi7y0yEuLvLTIS4u8tMhLG-kfQn-6h7xEqPlL6t8_CkIQNs5JS5lMAJ1ZkbyPyDT_zpszhWeUM_3vvH_nZY4ZnyAlCPmdCOjcHE3cf0UTlJdYShDC89o_wI8zXLYXscwJK066eeAjtSimzyqPJhPEeEHgl8Pr_JhvdB5zRtAJHL7kJcHim3PieWHgxGmWOp4fBq7jJVEaOn4ahrETuW4aOlHqJa4Te26cjLHthR3fEvwLOudSogKbs5R74d51UydOwrCRw_WiuJXGD2Pf8fwkSRwvSKMI5POSRkovieFKliaB46eu6zdy-2kWuY6fxZHvBL6XhU7gR1niBKGbxU6YBVHihFkWpO0OuVEEv8d-7ERBkMVOlLr6Z7dzThz6WebEYZC4Y7sYGHRwB_uqSszUfaqAFwaBE7ih50RR4l3fU9fP2p31_DB1PC8IIsfzktAb3Ws_CNodj7zUdbwoSf3R3fdDF37CXeZJeFGcOr6fhZnjx14Wr382bpZkI08oCEMvcoIwDV0nyLzA_PScMEyCAH6m8DNNfCeMgyh1wjj2UydMgzRxwjQK3K2fcZQlWdQ-aS-Ebbv5eUe-ft59bGTzId77e9q-l4TmkYde6DqRm6ZOFGRpXwOCKOqpQZxlmZPAA05DN3bSOHaHquFGQbihgmjVCD3P7RQk0j_jxHe8OMriMWVJ0zBeqkyYjSpOCA7Mh8fl-7EXO76vR41CRW7mt2oVJ0Hm-Im7nYoFvps5QRD6gRMEie93Shd4gRNEXuI5QRT6sRPEHsxPYj9zgtTzQydIoyBqldGLvcgJtSqFQZoFY-oZ-S78DF3XCaPMD5ww9t2oVdskAzppAFfSGH7PvCiAn5nfqXAU3KDInhv5TuSlvutEfuBlrWpHnguOIAsCUHNvVdndLGhUPsoyUBPPjYOh-nsh6JCXJYkTB9oNtgbhpcYsnDjyMn80EhpnuCyuFlAXSKLq6j7Nww-vm8eIbzRGkcXumFG4bmcafhZtZRpxFHamoY0iidzR-DU0imvm0DcEbQJBkPqOH2SB25pDFCVuaxTGHBJQj6FRJEk4ZhqeH6QrBrKlaQzMwQ3iFaOIYvdW00jTqDMQ1w87A_Fi-OnHwYqxRJG_NJkbjcVzR02mbywhqH0URr53m-GkvjaZMfPpDGdoLDeaSdp81b2SOnnVVlLVcn7fRuJHSWQsJfC99BuYi5_5txmNn4H6b206IdBfZ0BulmaO73kQT7wITOfrTCqOvHQrw_JgK-_WvNzUDVoj87M0XDG1GOLGNzE44OoOzM4FWbYwvjiJkm9vgqmJVCeCKjQjWGg7nJEFkpf428eqIAHjsKZoTfF7NUUviO7XIDf4Tyd_hlWC5vtgbYHrd_YZgY7EiRO6UWYsNYS9CFM_dSIf9j7wwsZwwRyN4SZhaqy3Z7iRmzlpFGdOCobQ2DHoWmvBXpS1duyCfQzzUG2Xt1XyflfPh2ArrWX7SbSs7cctO9H0B_bthmFn5ca-3cAHK48hb_XDqLVvL7tWzPWsPHLBglsrj5Ibcljfhx6PHycrtp5CCdhYvOtmjq-5GrF7L858J9AFzcAH-EkYrXgC2NvGE5geRN8fRCn4iTgAykngLwvEJPCdIHODpPETQQbKEWRpGjuh6yexE8IjHMuUGw_R9w2gDWGU6N8bDwHxoPUTAfgJiAuh9k9tHySKwrYbEqde1nkRL0k6XxJFkRMmCejsWE4Nq4z4lZs9SuqtZNZ-kIStXwniLFnxLm6Ydt7Fy1wniiJdtsZx2vqbKAsT8Dqu9j2x70RxBvMTL0mdKIm8wImSxHNX_VCQwc_Y63xSAPea_o7rh17nmbwkc2IvCKDwDV3908uc2Pd834n9-Hrhe5PfWv95AOuurLuy7sq6qz_VXcH5Ghyq6d9OOJvSWXO-Zv44I_rsEYa7Cd13UJrLCD07ZVWtEKsX50QcTeLUHEQeTQgjiyvt-sxivclSCcpmR5PfOCOD6afymEvZzn922C1quDV_6t9_44rI5_23_wd993cC5yXR3nfKxTktCsL2BVVEogv3wA8OvL29226mEmH0UtS0aK-oOQbmsVASYRit5leS5rhEUt-ea3_sNEmpRIoP6A4WpAy9yBUKHV1eqjlhaMEvCAwojrBu_OxLhfPPcI6bQzFKWDHDC3KAXpWFoCqfo2OsIAAgVQsmEWFEzK6QnFNSFoYOUHHQW8oK9O6CCPRW3wDsskIaeXSH6ZxMuSAIUmrD0HsMDCpVM7IA7KMgl1joW8gy-ZYKK3KAPs5JyxtSWMxARyQSZB_Xas4FKdBU8IW-tarPS5qjY1xy8RYORN2D6CBqj7ef6jmCVFxSxcUVgnNloGVmab74sd8-QgdJru-Y1bQwz6tdEKYyrtCCYEBLFgd7e1oVKZvtveZlyS9RjhcVpjO2rx8oeuQ9dpbXzjkj-7l-XS5evW5ORB954WO9TDdGus87BO7jg94hdI6FoMTs3ZQKqcxpvHR6B8OXVM0bZTnBMsdGHrhDnxeak3qzj7HTO5itylqij_OaFUSYK5rStZfIG2L6HDfni3NuaHmN_nVnlPrukQ8rKPyZSAQQzIahRn-DA_QRfyZaBz4xSQhD77GaI6x64n4UFJfokZYaBa7ZN7jjDZGSCPQrFov2DklyDqP6FsrQAjqhza2R_9hom-odrhk7laTCAivQSVIBrchH5yTHtSSIKsQIKSR6wXIiFbxuc8xZ4aCzioJdATcYDd_jdrT6_LuWhqu-Gc_I4mBvDzq0rSppdvYbdh5F_mMHrM-cc0j0KHYfO1oOUBFxhR7F6eOmuVvJfTDt7t4UNOd9rQYLwtSB7-AM9b-5oicQjdWtFdWAe6Muw3n-U3Q5J2pOhGEYXM2cwAYMiFVYSgqO6HJOtc8jiOubpLFrEyLgt0-__f23d3_8ps1wissSwRsE4PSqWmnsINzbclRxCijCVdbpFB7eJa5QzqWSzZM1SAPzrE0HvMQM9BZ0kJWUEVANBYA4cEIzIp-g7gVX2I0hRhQrFKeOsaZBV--El0WLkTFcYIVSt_PJaFqXpU7WW2XDCmWxYSx1UT4n-WctGSpISc8JqGB5hT4TUhmDi1Nze6uLejvLAm4WZFqzAl1iqXUNo5LMcNksZFxhFveXaGxYENzwlM8xa7dJzakomhoBA7wJg8Nu9kzbOmYIC4L3Y_evS3cNZtYTl9dCzYfTk-iv6OW_KWPoGIsrjB7BJDQtORfmiOKfWPDP88eIC4SRgjjL-QK-05ELek4K9KlUdIFV3TgrWEdbt6lenqJPDDKAwrwwfgnAs0bQhhsjCKxUYoha-snrvTFbdYBecrODRaEjmKmCnlwPk1ozVmMhxE5N0CgavNytQydcKsiUsJwgDYMy-yx5LXKCzmtaFkjUTKLQzVpPor1nGKCaCSKJuCAFemRiV3PblM7q1rngJqw1MQrC7OOnWnUQYbyezftkplwMzKmk7LNsDQR2RNuNpF_2YQRNtWMy22iWdnr2nMMLcXo3eq-KaIoIdHT1VdbGogboccqkIrg4QK9xWYLdyycII4EFadKQfZOGHDY7c86LKy3EWy4oF-iUXdBc1dJp7zrDVTWngqAP4Dlg5ktB8AK9FngGWyPBhc5oDkovFlLP-EAVgW9dvMdStpb_mgv0SfGK4qVa6-ixn7rL_amZoiW64jWCVx2GX1DTtw0_PXawtweJaS97aAzI5EGPstg49PYqkfs5RY88120CVqesTSBdVc3rOZpzLQWDBf6YU1kRCAFT9JLzhWNs6roJdRlXa0RLx6Bt_qmxFKrzTcIU5QyX5RXkdstzxzZpqKfTVv2hi7HM8bR6GT9CmtyhIgK6EfqhSgf9m1yS0viJaYkl6OxwaxuI3vABCKOn5EtFGAQj9IYyAk8YfPRTJAikyj3lbZKYUm8ULiHEfGZESggv8JBNFgAmQJi-QP5T02qFE2eZMLALInQEY2SGdbgTRFKpMCQQKMdMh7opFeRgGJlx_p-aSgrbCX7KGPgyVD6FaHUFQVAnw0s8mAFCNGpJFSoEryR4VCUgFQRlp-oAnWlThtwaF0DFd_143_P33eQJqjjRTkke5P0Ee8BeU8c8mitVySeHh5eXlwf9-w4rTvxD_efhvzz1D3w-e_H3fzbZSi9_f8-Pl0Qqfn5-QNnhP-L98r--nHwKsPvi8cBZthk8BDUqm3S9llqQYa4_nugPSwytWVpHBDFq33BHBRK8LM0YlBSkMGFUayfte0OEy5LnWD8nJegCqDQ-3zgL0PMmE0LndTEjoD2g3zClZ0w61CDIvEnRJaHlleG4J91cR3kok4nQFeN7_spHF0SATxVPEasWEE3Mlasn8BxM6G-4VqLOlQ4d29Q8Z5AMc1EQsbePbobH6pF3FTGq2RY1psydgUun-aDK3azAaYmvxBr9LpcuRsBHaNuVUkfalwK8XpfplBRwwkhAnlPoJFPnmNqOcVPNYAZSn2tXN5srXTSQkpADI_MoBHfl2jkxedJqvYUbSVB8gE4VqqipshcgLHA9p0qiuU5PwJC5bFh10HndFh3Dok7xRvgKYqYmArUylZ-vEJ7BW_iq2RdTnVc1o3JuBDK0G7FuguiujOR8UZVENfIRLMork79ooXBVlSDP6aLCZfs4BhWlNKhtUqDzq-uVpXHGmvZCOyoM2gpfAOqUaFl1HvQ2XRDIXK5teiPfDeBZPaCLT0j55HIOltf9alMI5WSsqj3VBnSBaQlqdrBSSGMFkbajaJ5WQRRnGDbzRZ6TUmf8UJ7xSzVvc6zl1vdl1LtwXivFWSPjWsBoJ2G4NAV9XRcCTck9rGY7F20ywcs5IaUDldhWpaR5-jq6jhWUig8KStgwKsFnwUFG2xlTg6JNq9sT48SaT6S17mL4sbJluqaasu5KtpHSyAQmA4pjouTSV_cqgY-rHQRTPFDTwGBoTgR5cq31oHMorBEf2je_NFZ0zFktkVxAadvEgtanrAcz6gFY4HTZAYDCZJh3D17PauRq0nlTWVAIKtoFNcLry8avDIsVINck2aaTpdt-urRZcJ1IYaaTvZb3dQiz3uWi6MppBw2_XnGtuu5zzfhl21vUZLFE4CF1hSKICb3LzJOz8gq8uE4ve9l6217U-kMlqgTEVXA_4FS5QldEmefZiHQjYqd3BJe6rTkNZumeAEw1dVmngn2lMg-hp5k1M9V3ca2076qNlQJfl_dPl20FvUPLHpZR0C7iQJfhRTFsUTj9DtlYk44SMWxdGI2DkqfZqtuxFJ0CrxjXuvbDSJ2dc51Ar3akb-1HX29Fr2tDQ-GwbFavVkUmLPT2Sm_DAXqzruR5utoAkP3yv424645zV3bsDkqkj72ktY3epvVkOC1xl2PpZLdTZ00L0UUl-AVpymbQPUYueymvPNjbgxQeklIIxzP9YpeurHEOz0OTbrx7zguCOBRi4I1vciAH6OxS64EOmU3yDGI4TfiADqKuZMA0ifZUupLBrOkwKlI9bQJP023Up-mF2TftSnhB4ELDoX7nTG8BX1ClBtbYVRp6d_qZcvN0oOJoWzFt0twwx3Al51wdPDs0B017zw6hrf1uegx-jrKZ__z_AVOVztU=",
+    "codeHash": "3c1eaead15247619d51a6624a2a811fccc6c1487270d3ec9c9c410deeec0f10b",
     "steps": [
       "campaign-start",
       "campaign-bone-cage",
@@ -2026,11 +2003,11 @@
   },
   "guide": {
     "summary": {
-      "text": "Grim Pillars Spell Totem Oracle is a Druid Oracle that starts as a physical spell caster, respecs to Spell Totem Grim Pillars in Act 4, and then moves into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; the repository is pinned to 0.5.0 and PoB2 v0.23.1, so the guide is authored and not measured.",
+      "text": "Grim Pillars Spell Totem Oracle is a Druid Oracle that starts as a physical spell caster, respecs to Spell Totem Grim Pillars in Act 4, and then moves into a mana-stacking crit endgame. Eldritch Battery turns energy shield into mana, Mind Over Matter spends that mana before life, and Pain Attunement rewards the low-life state. The endgame target is re-authored from the public BalorMage 0.5.5 variant; the repository data is 0.5.5 and PoB2 v0.23.1, so the guide is authored and not measured.",
       "facts": []
     },
     "leveling": {
-      "text": "Follow campaign-start (1), campaign-bone-cage (6), campaign-bonestorm (14) and campaign-entangle (30). Contagion carries the first levels, Bone Cage with Spell Cascade is the clear skill from 6, Bonestorm plus Thunderstorm with Living Lightning is the boss combo from 14, and Entangle with Branching Fissures takes over clear in Act 3. Take The Unseen Path at the first Trial and The Lesser Harm at the second. The totem respec is a separate step at 52 because it needs Ancestral Bond, Spirit and a Purity sceptre, not just the Spell Totem gem.",
+      "text": "Follow campaign-start (1), campaign-bone-cage (6), campaign-bonestorm (14) and campaign-entangle (30). Contagion carries the first levels, Bone Cage with Spell Cascade is the clear skill from 6, Bonestorm plus Thunderstorm with Living Lightning is the boss combo from 14, and Entangle with Branching Fissures takes over clear in Act 3. Take The Unseen Path at the first Trial (level 30) and The Lesser Harm at the second Trial in maps (level 52). The totem respec is a separate step at 52 because it needs Ancestral Bond, Spirit and a Purity sceptre, not just the Spell Totem gem.",
       "facts": []
     },
     "maps": {
@@ -2038,7 +2015,7 @@
       "facts": []
     },
     "bossing": {
-      "text": "Follow endgame-life (96) and endgame-es-ci (100). The 96 respec takes Eldritch Battery, Mind Over Matter, Pain Attunement and Whispers of Doom, plus Unnamed Heartwood from the fourth ascendancy trial; life is intentionally low and mana is the buffer. The 100 target is the same tree with perfect rares, jewels and flasks. Rakiata's Flow and Vorana's Siege are the expensive Lineage swap; remove Frost Bomb, and Elemental Weakness if you use it, when you equip Rakiata's Flow, because inverting negative resistances can backfire. Grim Pillars acquisition in 0.5.5 is UNKNOWN; stay on the plant clear setup until it drops or trade for it. Sources read on 2026-12-07: poebuilds.cc BalorMage Grim Pillars Oracle (https://www.poebuilds.cc/poe2/build/_1tQabgAKZ8) and the public PoB (https://pobb.in/Q6-lXxCU3a0A). The source is 0.5.5; this guide is pinned to 0.5.0 and PoB2 v0.23.1. The endgame rares are renamed and their rolls are varied; the tree is the source allocation trimmed to the level-100 passive budget, with the ascendancy nodes stored separately. The repository has no numerical PoE2 verifier; npm run verify:poe2 checks the structure, so the guide is authored and not measured.",
+      "text": "Follow endgame-life (96) and endgame-es-ci (100). The 96 respec takes Eldritch Battery, Mind Over Matter, Pain Attunement and Whispers of Doom, plus Unnamed Heartwood from the fourth ascendancy trial; life is intentionally low and mana is the buffer. The 100 target is the same tree with perfect rares, jewels and flasks. Rakiata's Flow and Vorana's Siege are the expensive Lineage swap; remove Frost Bomb, and Elemental Weakness if you use it, when you equip Rakiata's Flow, because inverting negative resistances can backfire. Grim Pillars acquisition in 0.5.5 is UNKNOWN; stay on the plant clear setup until it drops or trade for it. Sources read on 2026-12-07: poebuilds.cc BalorMage Grim Pillars Oracle (https://www.poebuilds.cc/poe2/build/_1tQabgAKZ8) and the public PoB (https://pobb.in/Q6-lXxCU3a0A). The source is 0.5.5; this guide uses repository data 0.5.5 and PoB2 v0.23.1. The endgame rares are renamed and their rolls are varied; the tree is the source allocation trimmed to the level-100 passive budget, with the ascendancy nodes stored separately. The repository has no numerical PoE2 verifier; npm run verify:poe2 checks the structure, so the guide is authored and not measured.",
       "facts": []
     }
   },
@@ -2048,7 +2025,7 @@
       "date": "2026-12-06",
       "notes": [
         "Initial guide authored from four public 0.5.5 Grim Pillars Spell Totem Oracle guides.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored.",
         "Converted to the standard three-root guide structure with a four-section guide."
       ]
     },

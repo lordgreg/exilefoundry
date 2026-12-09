@@ -6,11 +6,18 @@ performance requirement or publication verdict.
 
 ## Technical correctness
 
-The compiler validates authored steps, legal connected trees, point budgets, gem
-availability at the step's level, capped-trigger links, item bases and pinned
-game data. Demonstrably impossible configurations fail. Unknown acquisition
-information is identified as uncertain and accompanied by practical
-alternatives rather than being presented as automatic unlocks.
+The compiler and the PoE 2 verifier validate authored steps, legal connected
+trees, point budgets and ascendancy awards, gem availability at the step's
+level, capped-trigger links, item bases and pinned game data. A step may not
+spend more passive points than its level and quests pay for, and its ascendancy
+list must hold both nodes each lab awards. PoE 1 points come from the Book of
+Skill rewards in `src/presets/poe1/quest-rewards.yaml`; PoE 2 points come from
+`src/presets/poe2/quest-rewards.yaml`, where each weapon-set award is a Book of
+Specialisation: its two normal points count in the normal budget and its two
+weapon-set points are spent only on weapon-set nodes. Demonstrably impossible
+configurations fail. Unknown acquisition information is identified as uncertain
+and accompanied by practical alternatives rather than being presented as
+automatic unlocks.
 
 It does not simulate the game: support-to-skill compatibility beyond a capped
 trigger, reservation and mana arithmetic, and any damage, life or resistance
@@ -48,15 +55,16 @@ summary is pinned by golden tests.
 All checks run offline:
 
 ```bash
-npm test                 # compile presets + builds and run unit + audit tests
+npm test                 # compile presets + builds, PoE 2 verifier, unit + audit tests
 npm run builds:build     # validate YAML seeds -> src/generated/poe1/builds/
-npm run verify:poe2      # structural PoE 2 guide checks (advisory)
+npm run verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
 ```
 
-`verify:poe2` checks node existence, connected checkpoints, legal
-checkpoint-to-checkpoint respecs, ascendancy allocation, gear slots and gem-link
-sizes against the pinned 0.5.5 tree geometry. It is not a Path of Building
-measurement and does not prove damage, life or Spirit.
+`npm test` runs `verify:poe2`. It checks node existence, connected checkpoints,
+legal checkpoint-to-checkpoint respecs, the passive point budget, ascendancy
+allocations of two points per trial, the trial level gates, gear slots and
+gem-link sizes against the pinned 0.5.5 tree geometry. It is not a Path of
+Building measurement and does not prove damage, life or Spirit.
 
 ### Optional PoB 2 numerical check
 

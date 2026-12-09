@@ -14,15 +14,28 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse as parseYaml } from 'yaml';
 import { treeAllocationDelta } from '../../src/core/builds/tree-route.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const GEOMETRY = resolve(ROOT, 'src/generated/poe2/tree-geometry.json');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
-// PoE 2 adds 24 weapon-set points and roughly 24 quest points on top of the
-// level budget. This is a generous structural allowance, not a point planner.
-const POINT_ALLOWANCE = 50;
+const QUEST_REWARDS = resolve(ROOT, 'src/presets/poe2/quest-rewards.yaml');
+/** Act -> the level PoB 2 uses for that act's quest rewards (Interlude = 5). */
+const QUEST_ACT_LEVELS = { 1: 12, 2: 28, 3: 44, 4: 51, 5: 64 };
+/** In PoE 2 0.5.5 every weapon-set award also carries two normal points. */
+const WEAPON_SET_POINTS = 'Weapon Set Passive Skill Points';
+/** Ascendancy labs unlock two points at each trial, gated by character level. */
+const ASCENDANCY_TRIAL_GATES = [
+  { count: 2, level: 22 },
+  { count: 4, level: 40 },
+  { count: 6, level: 60 },
+  { count: 8, level: 75 },
+];
+const ASCENDANCY_AWARD_SIZES = new Set([0, 2, 4, 6, 8]);
+/** Last Act 4 area level; the Interlude is optional, so a legal maps step starts at 52. */
+const CAMPAIGN_END_LEVEL = 52;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
@@ -72,6 +85,287 @@ function flattenSteps(steps) {
     for (const step of subs) out.push({ root, ...step });
   }
   return out;
+}
+
+/**
+ * Cumulative quest points by level from per-act award totals. Each band runs
+ * from its act's level to the level before the next act.
+ */
+export function buildQuestPointLevels(pointsByAct, actLevels = QUEST_ACT_LEVELS) {
+  const acts = Object.keys(actLevels).map(Number).sort((a, b) => a - b);
+  const table = [];
+  let cumulative = 0;
+  let previousLevel = 0;
+  for (const act of acts) {
+    const level = actLevels[act];
+    if (level > previousLevel + 1) table.push({ maxLevel: level - 1, points: cumulative });
+    cumulative += pointsByAct[act] ?? 0;
+    previousLevel = level;
+  }
+  table.push({ maxLevel: 100, points: cumulative });
+  return table;
+}
+
+let questPointLevels;
+/**
+ * The committed quest-reward data, read once. Every weapon-set award carries
+ * two normal passive points in PoE 2 0.5.5.
+ */
+export function loadQuestPointLevels(file = QUEST_REWARDS) {
+  if (file === QUEST_REWARDS && questPointLevels) return questPointLevels;
+  const data = parseYaml(readFileSync(file, 'utf8'));
+  const pointsByAct = {};
+  for (const reward of data.campaignRewards ?? []) {
+    if (!String(reward.reward ?? '').includes(WEAPON_SET_POINTS)) continue;
+    pointsByAct[reward.act] = (pointsByAct[reward.act] ?? 0) + 2;
+  }
+  const table = buildQuestPointLevels(pointsByAct, QUEST_ACT_LEVELS);
+  if (file === QUEST_REWARDS) questPointLevels = table;
+  return table;
+}
+
+/** Quest passive points alone; add level - 1 for the total passive budget. */
+export function pointBudget(level, table = loadQuestPointLevels()) {
+  for (const band of table) {
+    if (level <= band.maxLevel) return band.points;
+  }
+  return table.at(-1).points;
+}
+
+/** One point per level from 2 to 100 plus the quest points earned by then. */
+export function passivePointBudget(level, table = loadQuestPointLevels()) {
+  return level - 1 + pointBudget(level, table);
+}
+
+/** A checkpoint may never hold more nodes than the level has paid for. */
+export function verifyPointBudget(guide, label = 'guide', table = loadQuestPointLevels()) {
+  const errors = [];
+  const stepById = new Map(flattenSteps(guide.steps).map((step) => [step.id, step]));
+  for (const [stepId, nodeIds] of Object.entries(guide.tree?.checkpoints ?? {})) {
+    if (!Array.isArray(nodeIds)) continue;
+    const level = stepById.get(stepId)?.level;
+    if (!Number.isInteger(level)) continue;
+    const budget = passivePointBudget(level, table);
+    if (nodeIds.length > budget) {
+      errors.push(
+        `${label}: step "${stepId}" at level ${level} has ${nodeIds.length} passive nodes; budget is ${budget}`,
+      );
+    }
+  }
+  return errors;
+}
+
+/** A maps step cannot start until the campaign has ended. */
+export function phaseError(root, level) {
+  if (root === 'maps' && level < CAMPAIGN_END_LEVEL) {
+    return `is under maps at level ${level}; maps starts at level ${CAMPAIGN_END_LEVEL} after the campaign`;
+  }
+  return null;
+}
+
+/**
+ * A level-1 character has no passive points, so an empty checkpoint is honest
+ * there; every later step must allocate at least one node.
+ */
+export function emptyCheckpointError(label, stepId, level) {
+  if (level === 1) return null;
+  return `${label}: checkpoint "${stepId}" is empty`;
+}
+
+/**
+ * The authored award ids use lowercase hyphenated node names. Same rule as
+ * `src/ui/poe2/poe2TreeGeometry.ts`, duplicated here so the Node verifier does
+ * not import the browser bundle.
+ */
+export function ascendancySlug(name) {
+  return String(name)
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** The ascendancy graph uses topology edges; the display edges are not enough. */
+export function topologyAdjacency(geometry) {
+  const adjacency = new Map();
+  const addEdge = (a, b) => {
+    if (!adjacency.has(a)) adjacency.set(a, new Set());
+    if (!adjacency.has(b)) adjacency.set(b, new Set());
+    adjacency.get(a).add(b);
+    adjacency.get(b).add(a);
+  };
+  for (const [a, b] of geometry.topologyEdges ?? []) addEdge(Number(a), Number(b));
+  return adjacency;
+}
+
+/** The ascendancy's own start node: its name and ascendancy name both match. */
+function ascendancyStart(geometry, ascendancy) {
+  for (const node of geometry.nodes ?? []) {
+    if (node.name === ascendancy && node.ascendancyName === ascendancy) return Number(node.id);
+  }
+  return null;
+}
+
+/** True when every id is reachable from the start through the allowed ids. */
+function reachableFrom(adjacency, start, ids) {
+  const allowed = new Set(ids);
+  const seen = new Set([start]);
+  const queue = [start];
+  for (let head = 0; head < queue.length; head += 1) {
+    for (const next of adjacency.get(queue[head]) ?? []) {
+      if (!allowed.has(next) || seen.has(next)) continue;
+      seen.add(next);
+      queue.push(next);
+    }
+  }
+  return ids.filter((id) => !seen.has(id));
+}
+
+/**
+ * Ascendancy points are awarded two at a time by the trials, up to eight at any
+ * one step, and each award must include a notable. A respec may replace points
+ * between steps; only the per-step cap applies, never a cap on the nodes used
+ * across the whole guide. The order list is the chosen notables, not a second
+ * copy of the allocation, so it is not required to hold eight slugs.
+ */
+export function verifyAscendancy(guide, geometry, label = 'guide') {
+  const errors = [];
+  const nodesById = new Map((geometry.nodes ?? []).map((node) => [Number(node.id), node]));
+  const stepById = new Map(flattenSteps(guide.steps).map((step) => [step.id, step]));
+  const start = ascendancyStart(geometry, guide.ascendancy);
+  const adjacency = topologyAdjacency(geometry);
+  const allocated = guide.tree?.ascendancyAllocations ?? {};
+  const entries = [];
+  // Every node the guide allocates at any step, including points it later
+  // respecs out. An authored order notable only has to appear here once.
+  const allocatedIds = new Set();
+  for (const nodeIds of Object.values(allocated)) {
+    if (!Array.isArray(nodeIds)) continue;
+    for (const id of nodeIds) allocatedIds.add(Number(id));
+  }
+
+  for (const [stepId, nodeIds] of Object.entries(allocated)) {
+    const step = stepById.get(stepId);
+    if (!step) {
+      errors.push(`${label}: ascendancy allocation "${stepId}" has no matching step`);
+      continue;
+    }
+    if (!Array.isArray(nodeIds)) {
+      errors.push(`${label}: ascendancy allocation "${stepId}" is not an array`);
+      continue;
+    }
+    entries.push({ stepId, level: step.level, nodeIds: nodeIds.map(Number) });
+  }
+
+  if (entries.length === 0) {
+    errors.push(`${label}: no ascendancy allocations`);
+    return errors;
+  }
+
+  entries.sort((a, b) => a.level - b.level);
+  let previous = new Set();
+  for (const entry of entries) {
+    const ids = entry.nodeIds;
+    if (ids.some((id) => !Number.isInteger(id))) {
+      errors.push(`${label}: ascendancy allocation "${entry.stepId}" has a non-numeric node id`);
+      continue;
+    }
+    if (new Set(ids).size !== ids.length) {
+      errors.push(`${label}: ascendancy allocation "${entry.stepId}" repeats a node`);
+    }
+    for (const id of ids) {
+      const node = nodesById.get(id);
+      if (!node) {
+        errors.push(`${label}: ascendancy allocation "${entry.stepId}" has unknown node ${id}`);
+      } else if (node.ascendancyName !== guide.ascendancy) {
+        errors.push(
+          `${label}: ascendancy allocation "${entry.stepId}" contains non-${guide.ascendancy} node ${id}`,
+        );
+      }
+    }
+
+    const current = new Set(ids);
+    const count = current.size;
+    if (!ASCENDANCY_AWARD_SIZES.has(count)) {
+      errors.push(
+        `${label}: ascendancy allocation "${entry.stepId}" awards ${count} points; awards are 0, 2, 4, 6 or 8`,
+      );
+    }
+
+    // A respec between checkpoints is allowed without a note: the award is what
+    // this step adds, and its notables are the newly present nodes.
+    const added = [...current].filter((id) => !previous.has(id));
+    if (added.length % 2 !== 0) {
+      errors.push(
+        `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} node(s); awards are two points`,
+      );
+    }
+    if (added.length > 0) {
+      const notables = added.filter((id) => nodesById.get(id)?.notable).length;
+      const required = Math.ceil(added.length / 2);
+      if (notables < required) {
+        errors.push(
+          `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} points with ${notables} notable(s); needs at least ${required}`,
+        );
+      }
+    }
+
+    if (start === null) {
+      errors.push(`${label}: unknown ascendancy "${guide.ascendancy ?? ''}" start in the pinned tree`);
+    } else {
+      const unreachable = reachableFrom(adjacency, start, [...current]);
+      if (unreachable.length > 0) {
+        errors.push(
+          `${label}: ascendancy allocation "${entry.stepId}" has node(s) ${unreachable.join(', ')} not connected to the ${guide.ascendancy} start`,
+        );
+      }
+    }
+
+    previous = current;
+  }
+
+  // Each gate applies to the first step that reaches its count; a later respec
+  // and re-add does not re-trigger it.
+  for (const gate of ASCENDANCY_TRIAL_GATES) {
+    const first = entries.find((entry) => new Set(entry.nodeIds).size >= gate.count);
+    if (first && first.level < gate.level) {
+      errors.push(
+        `${label}: ascendancy allocation "${first.stepId}" first reaches ${gate.count} points at level ${first.level}; ${gate.count} points need level ${gate.level}`,
+      );
+    }
+  }
+
+  const final = entries.at(-1);
+  if (final && new Set(final.nodeIds).size !== 8) {
+    errors.push(
+      `${label}: the final ascendancy allocation "${final.stepId}" has ${new Set(final.nodeIds).size} points; it must be 8`,
+    );
+  }
+
+  const ascendancyNodes = new Map();
+  for (const node of geometry.nodes ?? []) {
+    if (node.ascendancyName === guide.ascendancy) ascendancyNodes.set(ascendancySlug(node.name), node);
+  }
+  for (const raw of guide.ascendancyOrder ?? []) {
+    const slug = typeof raw === 'string' ? raw : raw?.node;
+    if (!slug) {
+      errors.push(`${label}: ascendancy order entry has no node slug`);
+      continue;
+    }
+    const node = ascendancyNodes.get(slug);
+    if (!node) {
+      errors.push(`${label}: ascendancy order node "${slug}" is not a ${guide.ascendancy} node`);
+    } else {
+      if (!node.notable) {
+        errors.push(`${label}: ascendancy order node "${slug}" is a small passive, not a notable`);
+      }
+      if (!allocatedIds.has(Number(node.id))) {
+        errors.push(`${label}: ascendancy order node "${slug}" is never allocated`);
+      }
+    }
+  }
+
+  return errors;
 }
 
 function loadGeometry() {
@@ -181,6 +475,8 @@ function verifyGuide(guidePath) {
       warnings.push(`${idLabel}: step "${step.id}" goes backwards from level ${previousLevel} to ${step.level}`);
     }
     previousLevel = step.level;
+    const phase = phaseError(step.root, step.level);
+    if (phase) errors.push(`${idLabel}: step "${step.id}" ${phase}`);
     if (!step.label) warnings.push(`${idLabel}: step "${step.id}" has no label`);
     if (!Array.isArray(step.gems) || step.gems.length === 0) {
       errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
@@ -208,8 +504,17 @@ function verifyGuide(guidePath) {
   const checkpoints = guide.tree?.checkpoints ?? {};
   for (const [stepId, nodeIds] of Object.entries(checkpoints)) {
     if (!stepIds.has(stepId)) errors.push(`${idLabel}: checkpoint "${stepId}" has no matching step`);
-    if (!Array.isArray(nodeIds) || nodeIds.length === 0) {
-      errors.push(`${idLabel}: checkpoint "${stepId}" is empty`);
+    if (!Array.isArray(nodeIds)) {
+      errors.push(`${idLabel}: checkpoint "${stepId}" is not an array`);
+      continue;
+    }
+    if (nodeIds.length === 0) {
+      const error = emptyCheckpointError(
+        idLabel,
+        stepId,
+        stepLevel(checkpoints, steps, stepId),
+      );
+      if (error) errors.push(error);
       continue;
     }
     const numeric = nodeIds.map(Number);
@@ -237,11 +542,6 @@ function verifyGuide(guidePath) {
         errors.push(`${idLabel}: checkpoint "${stepId}" does not touch the ${guide.className} start`);
       }
     }
-    if (numeric.length > stepLevel(checkpoints, steps, stepId) + POINT_ALLOWANCE) {
-      warnings.push(
-        `${idLabel}: checkpoint "${stepId}" has ${numeric.length} nodes; check the point budget for level ${stepLevel(checkpoints, steps, stepId)}`,
-      );
-    }
   }
 
   if (start !== null && Object.keys(checkpoints).length > 0) {
@@ -260,19 +560,8 @@ function verifyGuide(guidePath) {
     }
   }
 
-  const ascendancyAllocations = guide.tree?.ascendancyAllocations ?? {};
-  for (const [stepId, nodeIds] of Object.entries(ascendancyAllocations)) {
-    if (!stepIds.has(stepId)) errors.push(`${idLabel}: ascendancy allocation "${stepId}" has no matching step`);
-    for (const id of nodeIds) {
-      const node = nodeById.get(Number(id));
-      if (!node) errors.push(`${idLabel}: ascendancy allocation "${stepId}" has unknown node ${id}`);
-      else if (node.ascendancyName !== guide.ascendancy) {
-        errors.push(
-          `${idLabel}: ascendancy allocation "${stepId}" contains non-${guide.ascendancy} node ${id}`,
-        );
-      }
-    }
-  }
+  errors.push(...verifyPointBudget(guide, idLabel));
+  errors.push(...verifyAscendancy(guide, helpers.geometry, idLabel));
 
   for (const [checkpoint, items] of Object.entries(guide.gear ?? {})) {
     if (!checkpoints[checkpoint]) warnings.push(`${idLabel}: gear checkpoint "${checkpoint}" has no tree checkpoint`);
@@ -364,9 +653,12 @@ function stepLevel(checkpoints, steps, stepId) {
   return steps.find((step) => step.id === stepId)?.level ?? 1;
 }
 
-try {
-  main();
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  try {
+    main();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

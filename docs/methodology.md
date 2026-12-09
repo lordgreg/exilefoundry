@@ -9,9 +9,12 @@ the same compiled build object.
 1. **Curated seed** — authors define skills, passive allocations, gear, notes,
    and playable progression steps in YAML under [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1).
 2. **Gear and skill validation** — the pipeline checks item parsing, gem/support
-   compatibility, requirements, reservation, tree legality, and available
-   points. Unknown acquisition details are explained with alternatives rather
-   than treated as automatic level unlocks.
+   compatibility, requirements, reservation, tree legality, and the available
+   points: `level - 1` plus the quest points earned by then, read from the
+   committed quest-reward preset (`src/presets/poe1/quest-rewards.yaml` for
+   PoE 1, `src/presets/poe2/quest-rewards.yaml` for PoE 2). Unknown acquisition
+   details are explained with alternatives rather than treated as automatic
+   level unlocks.
 3. **Guide compilation** — prose placeholders resolve against declared facts.
    If a declared fact changes, its signed section becomes stale until reviewed.
 4. **Publication safeguards** — draft isolation, technical validity, patch

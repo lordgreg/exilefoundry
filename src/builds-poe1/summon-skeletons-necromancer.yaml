@@ -626,13 +626,21 @@ steps:
 ascendancyOrder:
   - node: mindless-aggression
     lab: 1
+  - node: minion-damage-and-life
+    lab: 1
   - node: commander-of-darkness
     lab: 2
+  - node: minion-damage-aura-effect
+    lab: 2
   - node: mistress-of-sacrifice
+    lab: 3
+  - node: minion-damage-skill-duration
     lab: 3
   # Not Unnatural Strength: PoB resolves a minion with Unholy Might to an empty
   # skill list and reports 0 DPS, so a gate would measure a bug, not the build.
   - node: bone-barrier
+    lab: 4
+  - node: minion-damage-and-life-c
     lab: 4
 
 bandit: kill-all

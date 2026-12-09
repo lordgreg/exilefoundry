@@ -72,20 +72,13 @@
       "increased critical hit chance"
     ],
     "checkpoints": {
-      "campaign-twister": [
-        56651,
-        35234,
-        35660
-      ],
+      "campaign-twister": [],
       "campaign-links": [
         56651,
         35234,
         35660,
         18548,
-        28992,
-        6789,
-        22795,
-        42781
+        6789
       ],
       "campaign-barrage": [
         56651,
@@ -93,9 +86,6 @@
         35660,
         18548,
         28992,
-        6789,
-        22795,
-        42781,
         43923,
         19104,
         29582,
@@ -115,9 +105,6 @@
         35660,
         18548,
         28992,
-        6789,
-        22795,
-        42781,
         43923,
         19104,
         29582,
@@ -129,7 +116,6 @@
         11826,
         4844,
         58013,
-        50795,
         16489,
         48568,
         26786,
@@ -146,7 +132,6 @@
         35660,
         18548,
         28992,
-        6789,
         22795,
         42781,
         43923,
@@ -169,8 +154,6 @@
         18923,
         17118,
         32185,
-        3665,
-        52568,
         22368,
         29930,
         47088,
@@ -246,7 +229,6 @@
         35660,
         18548,
         28992,
-        6789,
         22795,
         42781,
         43923,
@@ -279,9 +261,6 @@
         39298,
         21274,
         64665,
-        51847,
-        21871,
-        37872,
         61976,
         7526,
         43044,
@@ -294,8 +273,6 @@
         30657,
         24786,
         12893,
-        65167,
-        712,
         16460,
         24825,
         29479,
@@ -560,48 +537,46 @@
     },
     "ascendancyAllocations": {
       "campaign-beast": [
-        62743,
-        37769
+        37769,
+        62743
       ],
       "maps-entry": [
-        62743,
-        39887,
         37769,
-        45228
+        62743
       ],
       "maps-atlas": [
-        62743,
-        39887,
         37769,
-        45228
+        39887,
+        45228,
+        62743
       ],
       "maps-effigy": [
-        62743,
-        39887,
         765,
         21519,
         37769,
-        45228
+        39887,
+        45228,
+        62743
       ],
       "endgame-gigantic": [
-        62743,
-        39887,
         765,
-        56489,
         5733,
         21519,
         37769,
-        45228
+        39887,
+        45228,
+        56489,
+        62743
       ],
       "endgame-minmax": [
-        62743,
-        39887,
         765,
-        56489,
         5733,
         21519,
         37769,
-        45228
+        39887,
+        45228,
+        56489,
+        62743
       ]
     }
   },
@@ -911,16 +886,12 @@
             "from": 14,
             "skill": "Tame Beast"
           }
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
+        },
         {
           "id": "maps-entry",
           "level": 31,
           "label": "The Natural Order and unique beasts",
-          "summary": "The Act 3 trial's award is The Natural Order: Tame Beast can now capture Unique Beasts, you may keep one Unique Tamed Beast, and that beast is possessed by a rotating Azmeri spirit every twenty seconds. A unique beast is the first companion that justifies the sceptre swap, the Spirit investment and the tree points you have been paying since Act 2.",
+          "summary": "The Act 3 trial is next, at level 45: its award, The Natural Order, is what unlocks Unique Beasts. A unique beast is the first companion that justifies the sceptre swap, the Spirit investment and the tree points you have been paying since Act 2.",
           "main": "Twister",
           "gems": [
             {
@@ -980,7 +951,7 @@
           "watch": "Deliberation is the honest Twister support: it slows you while casting and pays 20% more damage for it. Keep it only if you are comfortable standing still for the cast, otherwise run Projectile Acceleration instead and lose nothing but projectile speed.",
           "reason": "Ascendancy behaviour is taken from the pinned ascendancy data; the taming routine and the support priorities are authored from the three 0.5.5 references and are not measured at 0.5.0.",
           "goals": [
-            "Tame a Unique Beast as soon as the trial is done; the Jungle Ruins beasts are the usual first target.",
+            "Tame a Unique Beast as soon as the level-45 trial unlocks The Natural Order; the Jungle Ruins beasts are the usual first target.",
             "Cap fire, cold and lightning resistance before buying any damage.",
             "Take Presence Present: 35% increased attack damage while an ally is in your presence is always on for this build."
           ],
@@ -1009,7 +980,7 @@
               ]
             }
           ],
-          "band": "maps",
+          "band": "leveling",
           "trigger": {
             "from": 22,
             "skill": "The Natural Order"
@@ -1019,7 +990,7 @@
           "id": "maps-atlas",
           "level": 45,
           "label": "The Taming and a second companion",
-          "summary": "The Taming is the single largest Twister item in the build. It makes Wind skills that can be boosted by elemental ground count as being boosted by ignited, shocked and chilled ground at once, so every twister gains fire, cold and lightning damage without you casting a single ground effect. A second companion, ideally a beast with a haste or damage aura, fills the presence with bodies.",
+          "summary": "The Taming is the single largest Twister item in the build. It makes Wind skills that can be boosted by elemental ground count as being boosted by ignited, shocked and chilled ground at once, so every twister gains fire, cold and lightning damage without you casting a single ground effect. A second companion, ideally a beast with a haste or damage aura, fills the presence with bodies. The second ascendancy award, The Natural Order, is taken here: Tame Beast can now capture Unique Beasts, you may keep one Unique Tamed Beast, and that beast is possessed by a rotating Azmeri spirit every twenty seconds.",
           "main": "Twister",
           "gems": [
             {
@@ -1110,12 +1081,16 @@
               ]
             }
           ],
-          "band": "maps",
+          "band": "leveling",
           "trigger": {
             "from": 31,
             "slot": "ring"
           }
-        },
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
         {
           "id": "maps-effigy",
           "level": 62,
@@ -1459,8 +1434,8 @@
   "pob": {
     "ref": "v0.23.1",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty2ziavvdToFSVzW4NLfMsKol7KudOTedQcbpTtTdTEAlJGJMAGwCtaK72IfYJ90m2fgCkSJmypcieyYE3iUWCwH8-fAClJ3_9UuToighJOTsfeWN3hAhLeUbZ4nz0-6dXp8nor7-cPPmA1fL9_FlFc7jj_3KC0BP9CV1RsnrLM3I--vTx5csRSnMs5TtckPPRrxVTgkg5QukSC5wqIn4jVyR_WiluHpnjXJIRUlgsiPqjpsL9uzdCBabsgqeXRL0WvCrPR94IYZkSlj3frHBRUkEV-ozzSyJGKIfZz0eBNzrTFL5RpJAIp4peEfj7gqjzUTT65eSJ_YRopidWVOXkfPTbFfLQ__3P_6LPSypyyhboIsdyiShTHH1aUalglUqSC5Jyln0muORMT2oYOdua2W_PHJuZsUDPMGNEIMwypJYEzamQCsmqLLlQ8pD5gw7loV7gGRYCL4ie_YLRkoiHEr3F4vKQicP2xL5vKAdtfxBckVTxbeoVLsghC0TtBQIj9E9Lgt5hVQmco_cisxKqGP2zImhGsDxMOHF7iTBqlviEC9AszI2R1HOhlBclZpSzQxaYdLRrhHSxzq8weyjRy_mcLtZ6FVj0OVZL_FCiZzjHLD1IVEl7mcTw8ZouMFM0Ra94nvNVzQ_NeH6QjKYdA3JdPbn2Uf1JlgSLZmZUUHZa4C-3LIDQkzPtePrPi0ua57UP6g8bJ6w_fo0X_mKeRjmegct_piwzMePpZqXnOE-lnnnrhr5GGJ7lJDsfKVGR0S9PXpMCpbxiSt-9woJipt5k56PG8RkuyEVJ0tYlG3G8EfqzwjlV6_ORO0ISFmk9-iHHaxhtlnyd8xnOPbswWpAChr4lCmdYYSO7s9fwjyb2NSma5bo0n91A9EeiBMHqwkSVNu32DnpzK_X2YfvAsUxsU3SNFzNyW7FgA6t71G5tZNrG2nLqWt-twurMc6ystog6QO14Qfp0Dhlhf4XjBTla221C9lP1K5znM5xe3pemDUsvyBxXubqA0PZpKfiqLSd9FdnLtwmrmeFYWe0kbKfczurQuR1Fv6ri-LZiaTzE0uNj6U5eXuakIEzh_KkoMPzVw1UzBtWD9mfw2vzHsrqb4EOiYkmzp0rh9FL2RseSZsjePyRMbmY9Plz2UPidZshdDjxkyAMy5M9py6afvzdDxsIkwo4RN-nxdgOun_9IJBFXWFHOjrbjDU3728AHwXPOFiR7UQlNRY8hNGNQPWgPa9g18dEVzk6Cv-vScJehfJOl4WFg0bdVE3rhUBQOReHdFoU_XRD9g-c5Wd-XF9tQ0pZec-k2L7YDjxVQs96B1dRzLBWUkruqKXv_wGrKPnUn1dQ2hfsz-JzzPOMr9pGk_IqIdQ-T9RBUj9mf0e3Zj2V2J7X7WbjZ5rgf-zbpUZolWmVBd4vlNktvzXKsrDoEfaet4k45Db3i0Ct-F73ibgsemsV_XZ2zs-n5uo3sb6v58d2h-Rman6H5-b6bn51ePDQ_Q_NzF83PM4LFvVVDNM-ajNmpiDq59HZj70x0dDnUpWp_u_iNr3Gu-szB3tnXBOzwYxnZpmd_Tt5WkLp7GDE39uXDjD6WjS1i9jPbT_rk4D0VV7ggz-DgYKe8wgVB9uqtFVY9wdE11oaSn9FMXxEC54ZfCcL-2cePvY_MgP1DcGfeY9nrJ_I7Q552mvK_HHna2ZN97dnfoSs7qCv7tOK9jdnXdWZ6trtpzlpTHdOfbfHX16Id26MdxfSNdB_fqW2x39esHdutHcX-jXTvz_4LktMZ2dmjtm_vq-z2M8d6aS95Q0d6hx3pdhjrNqVHdKXHRbQdhB7dm26x29OeHtmfHsX2TUQfENKIKImqcP58CS9-dcJYfQvV9_bjdWvKo9GmbQqHFnxowX-EFvyQrcLeyNvsFh6xXXh85O0hdEAbBrThBrRhy5i3AYdjEIejzHknrQcEIApvrr4lOSEXJRxx6GfZDENmyAEcX5v-Dri-keQBcTkQcdldY5piSPB5JXd2jmYQakYdUmF257-LAnM3xQcgBooIhnOQVt9errm7dWDrFnxgM-PRu7c9xH2np7d2l5jf2umta6UMHOD6ihNcR1YuXXqG4uwGkPjrvr1hgIgPg4iXgpB-kPgrUWIz4R3hxO3JBqR4QIoHpHhAigekeECKB6R4QIq_R1xqQIq_7WbkGlKM_tOcQPmvATL-wV1zgIx_AsjYuDSuBB4c-kd36CHXfke5dtjLGfZyfvi9nJ1Q9zHfIzwA3j8z4P1B8H-QVNGcPE1TknfRxWu8bkaj9vBDeO9f8E5EsQ8vAxY-YOEDFj5g4QMWPmDhAxY-9Of_9v78J4MNfxI44jPP5_cVkJ7-syDwwayxEVx9HZkbt-IRVVFw1p7sWB_oEjaEpCEkfUshaaefog_3-LXQ2q_0_K3CYbPorTWDffzocqEhY3DL79Utf84dtwHYH4D9HxbY3-3rWFy-n1_QcsnZTkgGBiE-R82wQ7y9u8Bd-Ppukg_f0Dj4FwuHXYxhF2PYxRhg_AHGH2D8Acb_9mH8ncz9SuhiqQgjmXm271vnN2Msm3JfPq_Nfiynu8kddi6GnYsfGo_4MWHCYedi2LkYQtIQkr6hkNTf_hApSX5vyKj-ZZx6jfZPWMJ1VN-41VNb0xyNjXZI-hl99Cey7gH1H1D_AfX_2VD_aef3hV1Xw_6_AWf6k9S_n1xj_qig7LTAXwbof4D-B-j_R4X-d5d1dE5-IyRd7lI1DEB6xCHabaa9E4XuIHLY4Bg2OIYNjmGDY9jgGDY42sGNF1Rg-ZH8WVGF8x67MCMeSlSP2Tu6dac--kcVd1A64I0_AiLzE22BDIdth82fYfNnCMZDMP4GgvHwhs7whs4Qgb6fCPRz1kjD1uSwNTlsTf5gW5M7-X7DUkGwJL_Rgu74MYj3V0TgWcUy-Dq1AzjuTH0H_O4kdZ-NWITsJ6n__iQIQdiEMc1kNILN2pKk7R1avT_b_WUfRJniqNmkVIKQP4gAlzofuX-PRijNsZRvzCte5m9mDNNewzIlLHtej_IhosJc65fzOUmVPB-NEOMZkeejIPKD0AmiOHadKI4jb3R2ncjYEIkFeoYZs78KrpYEzamQCkkjJ3nPpIaBFzjxJJk6XhKFieP7k2nk-Ml06jttNkJ_kni7mfFCzY3dONGsbOWGe-XC80LX0ayESRhaftypO3U8L_FjxwsSP3G8KHInjjeZwBXNrTf13LDDsz-NEt8JAjcKOvwH0TSZWCmEwdTXK7meE7nwrJaLEyWuF_RJxzdffNgFf7f0rfSvN347UorDJNT_TnslFsSNrcSTJO5Iz59OA3enDIOJH8dOMJnEUyf0_cjtSnXiJomVbZhEcXJdwk7sT8JeOQde81tK77CqBM7Re5FZ1zJfd45m8L3B9-1VWtJBHEdfJ27PS7pCT0A0RvTe1PcDx_f8Sej43iSKHN9LJl5XJZHvBY1ioqhXPb6XRHspKZgkE98JksQLnWDqTxMnmCbaGa4pL_L9pEeFYRIHkRNO42hSq9NLwokT-VrBYehNOgqOpkniGTU7cRD5sROHcRz1qXzvn8-6X4VPPN_ZqfQJcLDRfFTr30-mwZ1YgZ-4ju-FoPldFhH6ycTxQ20R4dT3t2zEjdzdluKC3gIvDIKu1YSuFzlB6LvetgXpK7vsKIyDG6wpjpLapvzJNHTCwA3Drn3FSeJ_rZWF0yTsszV3EkRO7AWe78TedBJ3rQ8Yc-IgSRJjiU4cefGkN6sf9h2392-Vkzi6ZplhFBvzjCau70STyaRlqEkUb-JUPPF7bTb0vNpyQzcINvYbu3dixZE3vdWW43Bj0UDhfnYdTqa7rdubRm6vjbtR4gShF8S1vYfR9bi5sfrYT-Je2_fCoOsBSRLFTjB1g8lB3jAJ4y2fCKItz5h4k0mvfwTRpPGS0A9u9RU3bNLvZOK5td8kgT91okRfnwaTeMuTvGl8F_60z1cs3K8T-f7U6TiSMRWgOkhAAb0uFQS9fpXEXuwkU7B915v6jufG4BMdb4sn_Xlih89FSRId5HmuGx_kfxPwmK_0wtB1b_BFDxqOXR7pTifTr_VLMPt78s4w9mofdSe6MdrbU0Owiq6_BhCT48SbHuS7kefv6cFhFGz5MdiG9eZ4GkRONPHdcE_P9gO38W839Le8PPSmx_n63gervy2H96YeSH1Su74b7OP_Uy_0vjoITGD8rlAQTSc3BgTX_wbDghf630VwCILk8BDhuf70oEARJ-FWuHCDcM-g4U37y-IjQoe2rn9DAPFh9VvDCCCEAAvqv55zNqcLixCaDxdEg6dwuxlQv9hRX0boyRtWVgqxqpgRcT4KPIOkno8II8VahySzWGuwVIKyxfnoHWekM_yNfMalrMc_OWsWNdSaj_rvd1wR-YuFJZF9i_Ezzi-J0LFwzsWMZhlhp4IqItGVO_aDsXdy0v8IlQijXyumBJESqSVWaA7HJCVaUbVEasVRhguA6AhbUEYkwgpxlpKxbk9MvF3ifA4zAThVL5NzXj7ahlRnFc0zWFHB8fFTqWDi5qfcnebhlDNZFUQiqoAhRL4ogZEydzUJXuI-QAUXpCavJALp-ZwGVBSkJFgZslIs1XWUEZV4LdHc7GCm5lSoXhAeYeSLsnMYZjUS1DDbBeceSrgtkDTSLfNKaoQus_iRoxefC17oudWSigwpQXHe1-YhVQkmUew-gE2INa-E3o1DS5hkRXDJWc23Rqkb1AJhfTrB3nTQaknTJVC7Wq71wvZhSZRR9pKDQuCOTEmpBEE4lxylWAgKykblci1pinOjahAElfB3qk2nUksuiGXsv-k_sdBN7POGnq61Afm_krxAzwTBl0YNZk_1qSjWW4MXFc2IRJyht_iL4HlupPr7jIh_4IV-uLaXvyBzmOqaeWORLukVgUlKToz5jdP0McJ5bowQYUGQO47GEXpVuw76CK6jpZcTLRxBSi6p4mINbJeUwYFmxdECfs0MnnY1bx_4M7_2OAdJjog-yC4VKdGSCNKRGTzAuFqCe1CJCoJlJUg2PjnRwYOyxQnspej1Gw9d8wpUTphe_pKQ8jEMMFMzbkoZbSd8PtdrjhspwYJbDgnMz7haInyFaQ6bK-BcuamnnAZxXi15Dj5UlJguGBLLtVoWsCJnBBWwB42k7rEUNz5un7KOreeBodoLKZM0I4iCV-FL0t7RaPzDQNy_s7RStUZfk8JBOMt27xnouBAaqjMOskXwPMw3s_MDit7yloopmpv4sPGgFE7D52vEK3Vq_EgaYhu6TG2IWbq-HghaPochshATF7Sz0QXjgsitBXPY5XqMNj-MB9aKrVhNzEm5DoZFQTKKFcnXCM8VERsFPU0VCmw8qVjO4ZjUdVRbcoTR7wbWNiulmKEZMZFqjJ6BJdTOZt0voxIvgA3O9Eq8JLAH-aj2dmMsNl28_FLmXILDvRaE4YwYVlLBpZzxlZW3JtbpBAJUSbJxZ6Ol-iHO8jWqSrAt1aOCdkia62a_FSO0gMBLmskdNCMprqTxa6UjgBXiAhSlvaHEa20rVI1PTt7iUsI_pQYRMh0u4THtuRJRhjhId9wj8AJfEllvJICQJSq5lHSWE8fizh112BxqWNxYyIoLtURUSesL4zZ8bdaAd0XNvqw0278ISzTjXCpIQWswPapI5iC55OmljT7pkuY5ydBC8Aoep0WVK8wIr2S-bhmyttclwSWRCpGcFIQpnKMSp5fgiLXaVnC2BCIeWhA1vgZpqiVhkNmviFDdlCNzrkwiazunKTgeIWzjke-izglbB72gMqVlThlxIPZxRk75_JTgdHmq1iVEbSi4Uv1epJF2rg9q2IgCZu4Yw-3LwVi1UjVeYUjYa5D4hkSbgxU3OdqmyL8RUm4Gydpzbsq5oAwwgFqUTSA0BZYk6rEhZsXhg0TkC5WqMWXcanxxM2uKGcTAmTF1CfHFpH8HmesbPzBBe4UZaIbDbOATtIC4bizf2Jx2EQEulsP6Gwph5UadEN5na_O_9t72UiVmJEdLbJMHpuxUlzV1juDzubmQkjx_jATB2jsLMGic6x5daWHKMfq8JJD8etUHDxopm9oeHnkoW3UUlej3d3979_7zu1rVNq-XWKXLx2iO83wGxRS9XgeB13csuDv3-OQE6nlI4ReULaCIAMNTNivQLwSkJWipxuiDIKda95s86NhsupWsbdihEEYUBwbTZctEN-nW1sF6VpstHeN-javqykYq8FipMNMn-SxPq009rp_p5lhrzCk4EAziK7NXUdcYC0zZGL0w6Tfj2YKc6nTCKwW1bLcumJE5lPB1gf5IuySQAqNTnue4lKYLqGN00wPk3NqTaSJmnFVyjJ5ZQ6vJKSkRKdSxUO5pFUg9laApT5fwCcokRYTAlDmorKDKpIzhNIc5pdSi1r6_whBbtaVecZrpRAj1E8PS-EbL4zOdqqhA8D6jDRJZJXQCAVmAHKjsKc9t8cT1G9O2UoDfQAMDq8rHiM4RtjVBRqFEhaRQdwISLcCBTJKF-Eau6BUMkhzZA62NHNvlx5wYJEtXgyUWjaJAAKjMsQ0YGOXVl0qsx61K31TOulaoOwepJPoAnvB-PieaZyhDH5vYp1OUqVVBw2xOBTRJXQfcFNSQfOCdehjSuOsYXfAK1PoILZUq5aOzs8IULePF4qzkxD_Tcjw1JcxZw-up6c5OV7o5OG0NQs5-UxW6WznFoljvNVm76WhNd1a9er38UP2d_PH6dzQ-ObmABkFXESenaJ_zSM0edtMYgDnaKkyXMEucX0H3NLc2xEuEc4iJa1QHqe0FLimUjVW5qz9_3M1RJoZAQwJ2cz2WXPfaTV8PF1t9vyxzqpR5TvHtdl8bTkZwfkPXP0YfW6HjWqCpK6qeiKIjR-08YyP_PY9aNVr4Wyt8vqXgACBgieDN4Zv7GWjJNsvYWmtGdG7V4QJdKHH2gnyxeccECCjbM260TdUjYMdklhwkZUQzq-YaOkCZ4GUdabEu2kyBDd49Rp8oEacQNhqmcpOJb2ob6-ynSwqdBKzgbjvW1blruYWjfq3lpOIlgCmGe6jptNXpwKE5JUXJV2AXuuZqoTS6fS0334thKxODiOiECaOQhBIV5yaROp3spYV4-2TjLaZ0mtRQEu6CSZ1sqc24hWzV4X9OiC1UNC9WOlag-54Ea0wRmivfdoKzar3dnj4y-aMBqjRRBa5y6UD5Utj0yLHQNQZlihY0w4rUvSYYGCd1_NaNBqR8qYw6ttracbut7TYAYHMroM2kM1v-22M4M56t26Ab2DFUp0ZDpjXGjBY4N06Aa6vngEZKRRD8sr3OfLRBNLV4bRc5M0WcVFBe8vkmcM3IEgLGmldWA_ufEevowHbjD6VtHWhPQ_6oLR3wacZXKMWlqgTpNIbS0RIo8Fo3s1p29v4nDTLqUS0Vzep2stQ1jDRNIEaCK6zjrOmkaiswMJVaEabWVgVyjJ522NvVnOr1_lFJReeUbPV1K1zqIrKOeZRdEamgfdykBqhpS06h8wAel_gKFjQOBZRKCtW8NmurkX2PcG2PsgxIU5HrVrCVzqgiRR3YdJQdozeqp7s2bmxwk1aDvWmLbTe96cJ1KDuwF7coewtErHOo9jbQAlT4PDdP52Dh-py69QPwCsiEINLUfoUIrlm3axC9kwl63pacgyjkW8CZrPKtlxnf4qJexnjZ3AoGAiaRBPRlCxEoUuucetBBp96xBhXfHzmgCi2E7ml3YQh6-TaMoMvmgl9ZS74JUjDuRlULLDfwAi606vkcUXuQPesANxZRAARLvy2iA4TTJwXbgS2gjLdm0AIqs0xXzi3AHxE4pg8xbo-tg3vYHTCa3uMIzq4Bxt0Mp6bWRot6VN0P2KDxULZkUeI1n88bjRgqOcRkP3qABMmqlGSgPCKuzPdkkfmcppQAhsvn9VrGxeu0AYvhS-jyAGzdapuMe0M6slW15PkVgKgaJuYVIHZWsW8ynmMl1s5WBtTKgS-eKHVE3NrJqT2M7aL7EfIf7GIJnvLcB9eng4IZ6HFqjw4ftEKXIJJCJkxhINMNo95-0_pgnJ3CowhXCxg_hg2TBVeKMKhhYd9Eo6MYdb5btW2xLENh1KaqwF9oURWmCbXFEuR-7dh1TbnnKY8m3M8po3JJMl2E4XRTVOpWUm9TbHAroDfFtvKk6SUUSB8rRsxpD5KhT2uBGVs_lOi1oGVj-zra1dZf44DgM33BrFF5r47rjSaMLi7XMqdXpqlZyyYd4UWzK9lE-lONrDVNlFncRMgmpcFqJRQTGxWbJcfopdapJdzW_triqTZ1jfhDlwBhsTXE6UQDKuv3giCyaouauA_-Yg1gsz0xI7kt3czMoJgC_Upwtqzg2M345OQDf9aAggv9xlBLfTp4W6A_5Rmx3S5nhxVoY3SxosqCZiWWeqcCYoljcQkIfNyWAjoIcoM_Ytin01qB_Ta7qUesvBSkbduKSVTwjMAFS7J-u0k3yLygShcADRYKPafGCzSq2t4atGghvB9VQy_19qAljuFSLsFFTvSeI_mi9cfgcMDJfiH4EXSg6D_-rLh6_EFwQJlIhl5Um-8RNPe0VhhHNKvN0aI0emHTJ9nQbFkcnxzgtfdIxpMzc1ji5MnZB6yW7-fPoKyjbOH_8v-6i3KB",
-    "codeHash": "a2c616fcb4c5821bde74293b2c321da579de1c97584402ce9e4a375a2bc4b034",
+    "code": "eJztXdty2ziavvdToFSVzW4NLfMsKol7Ks6pU9M5VJzuVO3NFERCEsYkwAZAK5qrfYh9wn2SrR8AKVKmbCmKZ3LgTWKRIPCfDx9A6clfPxc5uiZCUs7OR97YHSHCUp5Rtjgf_f7x5Wky-usvJ0_eY7V8N7-oaA53_F9OEHqiP6FrSlZveEbORx8_vHgxQmmOpXyLC3I--rViShApRyhdYoFTRcRv5JrkTyvFzSNznEsyQgqLBVF_1FS4f_dGqMCUXfL0iqhXglfl-cgbISxTwrJnmxUuSyqoQp9wfkXECOUw-_ko8EZnmsLXihQS4VTRawJ_XxJ1PopGv5w8sZ8QzfTEiqqcnI9-u0Ye-r__-V_0aUlFTtkCXeZYLhFliqOPKyoVrFJJcklSzrJPBJec6UkNI2dbM_vtmWMzMxboAjNGBMIsQ2pJ0JwKqZCsypILJQ-ZP-hQHuoFLrAQeEH07JeMlkQ8lOgNFleHTBy2J_Z9Qzlo-73giqSKb1OvcEEOWSBqLxAYoX9cEvQWq0rgHL0TmZVQxeifFUEzguVhwonbS4RRs8RHXIBmYW6MpJ4LpbwoMaOcHbLApKNdI6TLdX6N2UOJXszndLHWq8Ciz7Ba4ocSXeAcs_QgUSXtZRLDxyu6wEzRFL3kec5XNT804_lBMpp2DMh19eTaR_UnWRIsmplRQdlpgT_fsQBCT8604-k_L69ontc-qD9snLD--CVe-It5GuV4Bi7_ibLMxIynm5We4TyVeuatG_oaYXiWk-x8pERFRr88eUUKlPKKKX33GguKmXqdnY8ax2e4IJclSVuXbMTxRujPCudUrc9H7ghJWKT16Pscr2G0WfJVzmc49-zCaEEKGPqGKJxhhY3szl7BP5rYV6RoluvSfHYL0R-IEgSrSxNV2rTbO-j1ndTbh-0DxzKxTdENXszIbcWCDazuUbu1kWkba8upa313Cqszz7Gy2iLqALXjBenTOWSE_RWOF-RobbcJ2U_VL3Gez3B6dV-aNiw9J3Nc5eoSQtvHpeCrtpz0VWQv3yWsZoZjZbWTsJ1yO6tD53YU_aKK49uKpfEQS4-PpTt5eZGTgjCF86eiwPBXD1fNGFQP2p_BG_Mfy-pugg-JiiXNniqF0yvZGx1LmiF7_5AwuZn1-HDZQ-F3miF3OfCQIQ_IkD-nLZt-_t4MGQuTCDtG3KTHuw24fv4DkURcY0U5O9qONzTtbwPvBc85W5DseSU0FT2G0IxB9aA9rGHXxEdXODsJ_q5Lw12G8k2WhoeBRd9WTeiFQ1E4FIVftyj86YLoHzzPyfq-vNiGkrb0mkt3ebEdeKyAmvUOrKaeYamglNxVTdn7B1ZT9qmvUk1tU7g_g884zzO-Yh9Iyq-JWPcwWQ9B9Zj9Gd2e_Vhmd1K7n4WbbY77sW-THqVZolUWdLdY7rL01izHyqpD0HfaKu6U09ArDr3id9Er7rbgoVn819U5O5ueL9vI_raaH98dmp-h-Rman--7-dnpxUPzMzQ_X6P5uSBY3Fs1RPOsyZidiqiTS-829s5ER5dDXar2t4vf-Brnqs8c7J19TcAOP5aRbXr25-RNBam7hxFzY18-zOhj2dgiZj-z_ahPDt5TcYULcgEHBzvlFS4IslfvrLDqCY6usTaU_Ixm-pIQODf8UhD2zz5-7H1kBuwfgjvzHsteP5HfGfK005T_5cjTzp7sS8_-Dl3ZQV3ZxxXvbcy-rDPTs32d5qw11TH92RZ_fS3asT3aUUzfSvfxndoW-33N2rHd2lHs30r3_uw_JzmdkZ09avv2vspuP3Osl_aSN3SkX7Ej3Q5j3ab0iK70uIi2g9Cje9Mtdnva0yP706PYvo3oA0IaESVRFc6fLeHFr04Yq2-h-t5-vG5NeTTatE3h0IIPLfiP0IIfslXYG3mb3cIjtguPj7w9hA5ow4A23II2bBnzNuBwDOJwlDnvpPWAAEThzdU3JCfksoQjDv0sm2HIDDmA4xvTfwWubyV5QFwORFx215imGBJ8XsmdnaMZhJpRh1SY3fm_RoG5m-IDEANFBMM5SKtvL9fc3TqwdQc-sJnx6N3bHuK-09Nbu0vMb-301o1SBg5wfcEJriMrly49Q3F2C0j8Zd_eMEDEh0HES0FIP0j8hSixmfAr4cTtyQakeECKB6R4QIoHpHhAigekeECKv0dcakCKv-1m5AZSjP7TnED5rwEy_sFdc4CMfwLI2Lg0rgQeHPpHd-gh135HuXbYyxn2cn74vZydUPcx3yM8AN4_M-D9XvB_kFTRnDxNU5J30cUbvG5Go_bwQ3jvX_CriGIfXgYsfMDCByx8wMIHLHzAwgcsfOjP_-39-U8GG_4kcMQnns_vKyA9_WdB4INZYyO4-joyN-7EI6qi4Kw92bE-0CVsCElDSPqWQtJOP0Xv7_FrobVf6flbhcNm0TtrBvv40eVCQ8bglt-rW_6cO24DsD8A-z8ssL_b17G4eje_pOWSs52QDAxCfI6aYYd4e3eBr-Hru0k-fEPj4F8sHHYxhl2MYRdjgPEHGH-A8QcY_9uH8Xcy9yuhi6UijGTm2b5vnd-MsWzKffm8MfuxnO4md9i5GHYufmg84seECYedi2HnYghJQ0j6hkJSf_tDpCT5vSGj-pdx6jXaP2EJ11F9405PbU1zNDbaIeln9NGfyLoH1H9A_QfU_2dD_aed3xd2XQ37_wac6U9S_35yjfmjgrLTAn8eoP8B-h-g_x8V-t9d1tE5-Y2QdLlL1TAA6RGHaLeZ9qsodAeRwwbHsMExbHAMGxzDBsewwdEObrygAssP5M-KKpz32IUZ8VCiesze0a079dE_qriD0gFv_BEQmZ9oC2Q4bDts_gybP0MwHoLxNxCMhzd0hjd0hgj0_USgn7NGGrYmh63JYWvyB9ua3Mn3a5YKgiX5jRZ0x49BvLsmAs8qlsHXqR3AcWfqr8DvTlL32YhFyH6S-u-PghCETRjTTEYj2KwtSdreodX7s91f9kGUKY6aTUolCPmDCHCp85H792iE0hxL-dq84mX-ZsYw7TUsU8KyZ_UoHyIqzLV-MZ-TVMnz0QgxnhH44-wmTbGhCQt0gRmzPwKulgTNqZAKSSMWec-UxZNk6nhJFCZOEPlB6ARRHLtOFMeR10e1F2qy7YaIpnkr5t8ruZ4Xuk4YeIETJmHoGOrdqTt1PC_xY8cLEj9xvChyJ443mcAVzZs39dzQ8ZPp1Hf8aZT4ThC4UdDhOYimycQJg6mvZ3c9J3In08jIwokS1wv6JOKbLzHsArlbylT6lxi_HcnEYRLqf6d9UvKDOHH8eJLEHYn502ng7pRbMPHj2Akmk3jqhL4fubUkJ26SWHmGSRQnbXk6sT8Je6UaeM2vIL3FqhI4R-9EZr3EfFE5msE3_t63g3y5XD0v6Uo3AXkYGXtT3w8c3_MnoeN7kyhyfC-ZeLXsfbA7P_K9oNFDFPVqw_eSaC-dBJNk4jtBknihE0z9aVJryZ8k3k5dhUkcRE44jaNJ7Q1eEk6cKAy9SUeT0TRJPKNPJw4iP3biMI6jPt3u_QtX96vZiec7WrtBHEfbKp4ABxs9R7W2_WQafBWd-4nr-F4Iet6l_9BPJo4fav2HU9_fsgg3cnfbhQsaC7wwCLo2Erpe5ASh73rb9qKv7LKaMA46thNME4iV1oLiKKntyJ9MQycM3DCsbSry_cQJ4yTxD7EvX0cKY2XhNAn7bM2dBJETe4HnO7E3ncRd6wPGnDhIksRYohNHXjzpzcSHfQ3tPVtlHN2wyjCKjWlGE9d3oslk0jLSJIo3ESme-L32GnpebbWhGwQb243dAyy4z3Yjb9prtXG4sV2gx1pwx3aN1YaT6W7b9aaR22vBbpQ4QegFcW3NYXQzBm5sOvaTuGvZiRcGXctOkih2gqkbTA6y8kkYb9l6EG1Z_MSbTLp2Pw20xYd-UNu9tXhj627Y1B2TiefWdp8E_tSJEn19GoDFWx_wpnG_J3R9oM_69_nOgvs1ed-fOhCMG9M3qgf7DxIQa68TBEGvJySxFzvJFOKt6019x3NjsOKOf8ST_qi-w0uiJIkO8hXXje-M-dpvbOSfgAfsjP87PMnmgtB1b8kIXpjs9jB3Opl-qZ-BMR_ibTaP7ONzYezVnudOYvcQ_wvBKrpeGEAUjRNvepdH2kwEfhlOI89vslLLR3tyUxgFW14LtmF9N54GkRNNfDe8w4_rjOYHbuPTbuhveXboTY_LdHufVP62HN6beiD1Se36brCP_0-90PviIDCB8btCQTSd3BoQXP8bDAte6H8XwSEIksNDhOf604MCRZyEW-HCDcI9g4Y37S9ijwgd2rr-DQHEh9XvDCMAuQHOpv96xtmcLizkZj5cEo1Gwu1mQP2mRH0ZoSevWVkpxKpiRsT5KPAMNHk-IowUax2SzGKtwVIJyhbno7eckc7w1_KCS1mPf3LWLGqoNR_132-5IvIXi_Mh-1rgJ5xfEaFj4ZyLGc0ywk4FVUSia3fsB2Pv5KT_ESoRRr9WTAkiJVJLrNAczh1KtKJqidSKowwXgI0RtqCMSIQV4iwlY91MmHi7xPkcZgKEqF4m57x8tI1RziqaZ7CigvPYp1LBxM1vozvNwylnsiqIRFQBQ4h8VgIjZe5qErzEfYAKLkhNXkkE0vM5DZonSEmwMmSlWKqb8B4q8VqiudkSTM0xS70gPMLIZ2XnMMxqgKZhtouQPZRwWyBppFvmldQwWWZhHUcvPhe80HOrJRUZUoLivK8pQ6oSTKLYfQCo_ppXQm9voSVMsiK45KzmW8O-DcaAsN7utzcdtFrSdAnUrpZrvbB9WBJllL3koBC4I1NSKkEQziVHKRaCgrJRuVxLmuLcqBoEQSX8nWrTqdSSC2IZ-2_6Tyx0y_msoadrbUD-ryQv0IUg-MqowWxSPhXFemvwoqIZkYgz9AZ_FjzPjVR_nxHxD7zQD9f28hdkTifdMG8s0iW9JjBJyYkxv3GaPkY4z40RIiwIcsfROEIva9dBH8B1tPRyooUjSMklVVysEewCAO_mGeDoPb_waz9zkOSI6PPgUpESLYkgHUnBA4yrJTgFlaggWFaCZOOTEx0yKFucwJaEXrXxyzWvQNEEUFiOrggpH8MAMzXjpoDR1sHnc73muJENLLjlhsDyjKslwteY5rBHAS6VmyrKacDe1ZLn4DlFiemCIbFcq2UBK3JGUAFbuUjqzkpx49n2KevOeh4Yqn2PMkkzgij4Er4i7Z2CxisMuvw7SytV6_EVKRyEs2w3RK-jQWiozjjIFsHzMN_Mzg8AdstHKqZobqLCxm9SOFSerxGv1KnxHmmIbegyFSFm6fqm-7c8DUM8ISYaaBejC8YFkVsL5rBZ9Bhtfl8ObBRbsZpIk3IdAouCZBQrkq8RnisiNgp6mioU2ChSsZzDaaObELPkCKPfDcZsVkoxQzNi4tMYXYAl1C5mnS6jEi-ADc70SrwksJX3qPZxYyw2Sbz4XOZcgpu9EoThjBhWUsGlnPGVlbcm1um4P6ok2Tix0VL9EGf5GlUl2JbqUUE7EM11i9-KDFpA4CXN5A6akRRX0niz0n5vhbgARWlvKPFa2wpV45OTN7iU8E-poYNMB0l4THuuRJQhDtId9wi8wFdE1qg-CFmikktJZzlxLDbcUYfNnIbFjYWsuFBLRJW0vjBuQ8xmDXjl0mxvSrOLirBEM86lgsSzBtOjimQOkkueXtnoky5pnpMMLQSv4HFaVLnCjPBK5uuWIWt7XRJcEqkQqX_nHpU4vQJHrNW2giMaEPHQgqjxDdhRLQmDfH5NhOomGplzZdJX2zlNmfEIYRuPfBd1Dqo66DmVKS1zyogDsY8zcsrnpwSny1O1LiFWQ5mV6tcLjbRzfd7BRhQwc8cYbl_mxaqVoPEKQ5peg8Q3JNrMq7jJzDYx_o2QcjNI1p5zW6YFZYAB1KJsAqEpqyRRjw0xKw4fJCKfqVSNKeNWu4ubWVPMIAbOjKlLiC8m6TvIXN_4gQnaK8xAMxxmA5-gBcR1Y_nG5rSLCHCxHNbfUAgrN-qE8D5bm_-197aXKjEjOVpimzwwZae6mKlzBJ_PzYWU5PljJAjW3lmAQeNcd-ZKC1OO0aclgeTXqz540EjZVPTwyEPZqp6oRL-__dvbd5_e1qouKYP3fUqs0uVjNMd5PoMSit6sfsDrOxbcnXt8cgJVPKTwS8oWUDqA4SmbFehnAtIStFRj9F6QU637TR50bDbdStY27FAII4oDg-myZaKbdGurXz2rzZaOcb_GVXU9IxV4rFSY6QNxlqfVpgrXz3RzrDXmFBwIBvGV2U-oa4wFpmyMnpv0m_FsQU51OuGVggq2WxfMyBwK97osf6RdEkiB0SnPc1xKU_vXMbqp_HNu7cm0DjPOKjlGF9bQanJKSkQK1SsUeVoFUk8laMrTJXyCMkkRITBlDiorqC0pYzjNYU4ptai1768wxFZtqdecZjoRQv3EsDS-0fL4TKcqKhC8FmiDRFYJnUBAFiAHKnuKcls8cf3isa0U4KfEwMCq8jGic4RtTZBRKEwhKdT1v0QLcCCTZCG-kWt6DYMkR_ZcaCPHdvkxJwa_0tVgiUWjKBAAKnNsAwZGefW5Eutxq743ta-uFep-QSqJ3oMnvJvPieYZytDHJvbpFGVqVdAwm1MBrVHXAWFSF1kf1a-mw5DGXcfokleg1kdoqVQpH52dFaZoGS8WZyUn_pmW46kpYc4aXk9NT3a60i3BaWsQcvabqtA9yikWxXqvydqtRmu6s-rlq-X76u_kj1e_o_HJySU0CLqKODlF-xzrafaZm8YAzNFWYbqEWeL8GnqmubUhXiKcQ0xcozpIbS9wRaFsrMpdXfnjbo4yMQQaErCbm7Hkptduunm42Or2ZZlTpcxzim83-dpwMoLzW3r9MfrQCh03Ak1dUfVEFB05aucZG_nveYSp0cLfWuHzDQUHAAFLBC_g3t7PQEu2WcbWWjOic6sOF-hSibPn5LPNOyZAQNmecaNtqh4BOyaz5CApI5pZNdeAAcoEL-tIi3XRZgps8O4x-kiJOIWw0TCVm0x8W9tYZz9dUugkYAV31ymqzl3LLZyYay0nFS8BQjHcQ02nrU4HDs0pKUq-ArvQNVcLm9Hta7n5eglbmRgcRCdMGIUklKg4N4nU6WQvLcS7JxtvMaXTpAaQcBdC6mRLbcYtPKsO_3NCbKGiebHSsQLd9xBWY4rQXPm2E5xV6-329JHJHw08pYkqcJVLB8qXwqZHjoWuMShTtKAZVqTuNcHAOKnjt240IOVLZdSx1daO221ttwEAm1sBbSad2fLfHpWZ8WzdhtrAjqE6NRoyrTFmtMC5cQJcWz0HDFIqguAH4nXmow2OqcVru8iZKeKkgvKSzzeBa0aWEDDWvLIa2P_AVkcHdTdOzbrOBlcJo0c6beuWwrk5sWMKAqyaTr7dI8oxetpZdlfTqFX1j0oqOqdkq99a4VIXd3UsouyaSAVt3SZkQ61ZcgodAUh_ia9hQWPoIChJocrW5mYlte_xp-1RlgFpKmXdorXSDFWkqAOOjn5j9Fr1dL3GvQye0Wp8N-2q7XI33bEOMQf2yBbzboF7dW7TXgBagMqb5-bpHCxPH8O29gnWChkKRJrab8jANet2DaL3FUHP25JzEIU8CPiPVb61fmPzXNTLGOufW8FAICOSgL5sgQDFo8XtzRItSOtWu1T4ijBd0D1quzbInfEVSnGpKkG6Futobgu81kiMdnx7_6PGxfWoVnxpzLrUBbg02sFIcIW1wAwMUIewWg2EqbVlR9Z5_KADUL1jDf6-P1pBFVoI3Ufvwi308m3oQpfqBb-2XnobjGGkRFULljeQBi60WfM5ovYMetYBiyyKAVrWL3q0lLwlBdv1LaB1sLJtgaNZpqv11tYCInDCHuLqHpsU97APYTS9x2GfXQNMKDGcmvoeLepRdQ9iA-JD2ZJFidd8Pm80YqjkkAf86AESJKtSkoHyiLg2X3FF5nOaUgJOxuf1WiZ81amqcTEN8G61aiZ0QQq0lbzk-TUAtxqa5hWghFaxrzOeYyXWzlbW1cqB74wodbTf2jOqowfbRfcj5D_YxRI85bkPbk4HRTrQ49TRKnzQCsuCSArZN4WBTDepeqNP64NxdgqPIlwtYPwYtmYWXCnCoG6GHRqNyGLU-VrUtsWyDIVRm6oCf6ZFVZjG1xZoUG9ox67r2D3PkzSpbE4ZlUuS6cIPp5tCVrevemtkg5UBvSm21S5Nr6Ao-1AxYs6VkAx9XAvM2PqhRK8ELRvb15G8tv4aewSf6Qtmjcp7dVxvaWF0ebWWOb02jdRaNqkWL5r9zyaLnWo0r2nczOImQjbpGlYrIQdsVGyWHKMXWqeWcNtvaIun2tT1LgN0JhAWW0OcTjSgsn6lByKrtqiJ--Av1gA2WyIzktty0cwMiinQrwRnywoO-IxPTt7ziwaIXOiXfVrq08Hbbi6kPCO2w-bssKJwjC5XVFmgrsRS745ALHEsFgKBj9syRwdBbjBPDHuDWiuwx2c3EomVl4KSxLZ_EhU8I3DBkqxfTNJNOS-o0sVNg79Cn6sxCo3ktrcjLUIJm5o13FNvSVriGC7lElzkRO9zks9afwyOIZzsF4IfQdeL_uPPiqvH7wUHZItk6Hm1-QpAc09rhXFEs9ocLTKkFza9mQ3NlsXxyQFee49kPDkzxzJOnpy9x2r5bn4BJStlC_-X_wdOq3Qh",
+    "codeHash": "21a4627998afc3a2854665a52203acbb93188550892b9ed7c48d71ab34256dd7",
     "steps": [
       "campaign-twister",
       "campaign-links",
@@ -1475,9 +1450,9 @@
   },
   "guide": {
     "summary": {
-      "text": "Twister Spirit Walker is a Huntress that fights with two damage engines at once. The spear half is the Twister loop: Whirling Slash builds a three-stage Whirlwind, Twister consumes it for extra twisters at 180% more damage per stage, Barrage repeats the cast and Sniper's Mark pays frenzy charges for the next repeat. The beast half is Wild Protector's bear spirit plus tamed beasts, and from the third trial The Catha's Balance turns 60% of your main hand weapon damage into companion attack damage, which is why the weapon set that holds the sceptre also carries a physical spear. This spec is authored from Zizaran's Companion Spirit Walker and Helm Breaker's Minion Army Spirit Walker guides on Maxroll plus Uberjager's Twister + Summoner Spirit Walker archive on poebuilds.cc; all three are 0.5.5 Forbidden Rites, while the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step here is authored and nothing is measured.",
+      "text": "Twister Spirit Walker is a Huntress that fights with two damage engines at once. The spear half is the Twister loop: Whirling Slash builds a three-stage Whirlwind, Twister consumes it for extra twisters at 180% more damage per stage, Barrage repeats the cast and Sniper's Mark pays frenzy charges for the next repeat. The beast half is Wild Protector's bear spirit plus tamed beasts, and from the third trial The Catha's Balance turns 60% of your main hand weapon damage into companion attack damage, which is why the weapon set that holds the sceptre also carries a physical spear. This spec is authored from Zizaran's Companion Spirit Walker and Helm Breaker's Minion Army Spirit Walker guides on Maxroll plus Uberjager's Twister + Summoner Spirit Walker archive on poebuilds.cc; all three are 0.5.5 Forbidden Rites, while the repository data is 0.5.5 and PoB2 v0.23.1, so every step here is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Twister consumes a Whirlwind for 180% more damage per stage.",
         "No unique is required to finish the campaign."
       ]
@@ -1514,7 +1489,7 @@
       "date": "2026-12-07",
       "notes": [
         "Initial spec authored from Zizaran and Helm Breaker (Maxroll) plus Uberjager's Twister + Summoner Spirit Walker (poebuilds.cc).",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets; companion weapon-set despawn and Spirit costs left as UNKNOWN with fallbacks."
       ]
     }

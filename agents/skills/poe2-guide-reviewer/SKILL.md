@@ -33,12 +33,36 @@ Check the major-notable order and the legal level-100 target. Use the
 provenance: the guide must name dated creator archives (`poebuilds.cc`,
 `pobarchives.com`) or explain a manual, non-automated ladder check. Flag
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
-authenticated data, and popularity or "top 10" claims. Check that 0.5.5 source
-data is not presented as 0.5.0 proof. Flag gear, gem and tree sets that are a
+authenticated data, and popularity or "top 10" claims. Check that a source from
+another patch is not presented as proof for the pinned 0.5.5 data. Flag gear,
+gem and tree sets that are a
 verbatim copy of one external guide, especially reused rare item names, and a
 starter step that assumes a level-100 re-created tree or luxury gear. Record
 unavailable verification checks. Schema validation and feasibility fixtures do
 not verify the guide.
+
+### Point and ascendancy ledger
+
+- Recompute the normal passive budget independently from
+  `src/presets/poe2/quest-rewards.yaml`: `level - 1` plus two points per
+  `+2 Weapon Set Passive Skill Points` row earned by then. For each row the two
+  normal points count; the two weapon-set points do not, and are spent only on
+  weapon-set nodes.
+- Check that level 1 has an empty tree and that every step holds no more nodes
+  than its level and quests pay for.
+- Check each step's `ascendancyAllocations` count: two points per award, never
+  more than eight at one step. A step may show more than one award if two trials
+  fall between steps; each pair needs a notable.
+- Check the trial gates: the first step reaching 2, 4, 6 or 8 points must meet
+  level 22, 40, 60 or 75.
+- Check that every allocated node exists in the pinned tree, belongs to the
+  stated ascendancy and connects to the ascendancy start. Accept respecs between
+  steps without a note.
+- Check that every `ascendancyOrder` notable appears in at least one step's
+  `ascendancyAllocations`. A later respec is allowed, so the final allocation is
+  not required to contain it.
+- Quote the step id with each finding. If a fact cannot be checked against the
+  pinned data, mark it `UNVERIFIED`, not pass.
 
 Check the delivery assets: `public/builds/<id>.webp` exists at 1400 × 788; the
 guide has a `pob` block whose `checkpoint` is a real step, whose `steps` lists
