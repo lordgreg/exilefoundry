@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import gemFacts from '../generated/poe2/gems.json';
-import { POE2_GUIDES, poe2OrderedSteps } from './poe2Guides.ts';
+import { POE2_GUIDES, poe2OrderedSteps, poe2StepSnapshot } from './poe2Guides.ts';
 import { buildPoe2BuildPlannerFile } from './poe2BuildPlanner.ts';
 
 function expectValidInterval(interval: [number, number]) {
@@ -121,6 +121,42 @@ describe('PoE 2 Build Planner export', () => {
     expect(supports.map((support) => support.id)).toContain(
       'Metadata/Items/Gems/SupportGemLightningMastery',
     );
+  });
+
+  it('recommends the opening passive route from level 1', () => {
+    for (const guide of POE2_GUIDES) {
+      const exported = buildPoe2BuildPlannerFile(guide);
+      const starts = exported.document.passives.map(
+        (entry) => entry.level_interval[0],
+      );
+      expect(Math.min(...starts)).toBe(1);
+    }
+
+    const guide = POE2_GUIDES.find(
+      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
+    )!;
+    const exported = buildPoe2BuildPlannerFile(guide);
+    const opening = exported.document.passives.filter(
+      (entry) => entry.level_interval[0] === 1,
+    );
+    expect(opening).toHaveLength(5);
+    // Ascendancy nodes keep their trial gate instead of previewing early.
+    const ascendancy = exported.document.passives.find(
+      (entry) => entry.id === 'AscendancyDruid1Notable2',
+    );
+    expect(ascendancy?.level_interval[0]).toBe(30);
+  });
+
+  it('previews the opening checkpoint on the level-1 step', () => {
+    for (const guide of POE2_GUIDES) {
+      const ordered = poe2OrderedSteps(guide);
+      const snapshot = poe2StepSnapshot(guide, ordered[0].id);
+      const next = ordered
+        .slice(1)
+        .find((step) => (guide.tree.checkpoints?.[step.id] ?? []).length > 0)!;
+      expect(snapshot.tree).toEqual(guide.tree.checkpoints?.[next.id]);
+      expect(snapshot.previousTree).toEqual([]);
+    }
   });
 
   it('keeps unique item names and markup in gear hints', () => {
