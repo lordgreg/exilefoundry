@@ -170,7 +170,7 @@ describe('PoE 2 simulator samples', () => {
     );
   });
 
-  it('binds derived blocks to pinned 0.5.0 repository data', () => {
+  it('binds derived blocks to pinned 0.5.5 repository data', () => {
     const reviewedBases = new Map(
       registryReview.bases.map((entry) => [entry.name, entry]),
     );
@@ -278,10 +278,9 @@ describe('PoE 2 simulator samples', () => {
       ['Waystone (Tier 13)', 'Class'],
       ['Waystone (Tier 15)', 'Class'],
       ['Crossbows', 'Class'],
-      // The crossbow campaign preset has no rule for these offhand/weapon
-      // classes, so they reach the authored fallback.
-      ['Spears', 'fallback'],
-      ['Bucklers', 'fallback'],
+      // Off-focus weapon and offhand classes are hidden by the junk pass.
+      ['Spears', 'Class'],
+      ['Bucklers', 'Class'],
     ]);
 
     for (const { text } of POE2_SIMULATOR_SAMPLE_FIXTURES) {

@@ -10,6 +10,8 @@ export const PIN = Object.freeze({
   exportedVersionSha256: 'c8f922560a533da099d93a29278d504f3506c95d3542272b9f2e4995b325bc52',
   baseItemsSha256: 'da8c113624dde7c494e853a8d538a09aab4daa343434829b39f907e14f0d83a8',
   itemClassesSha256: 'c235f54b1801a84bc03c121072d2003615b8efd40be423cf498c9b6965d35d60',
+  skillGemsSha256: '48b1c8fc2650d44ff73e58c85beb932fec72b71666fc63e1e90797257b740ca2',
+  uniquesSha256: '5c303e991763d4f89c7e41306561c1eb02bb55d79ebe0c26f43520906f9c059b',
 });
 
 const ROOT = 'https://raw.githubusercontent.com/repoe-fork/poe2';
@@ -166,7 +168,7 @@ async function fetchPinned(path, expectedHash) {
   return bytes.toString('utf8');
 }
 
-async function fetchPinnedJson(path, expectedHash) {
+export async function fetchPinnedJson(path, expectedHash) {
   const text = await fetchPinned(path, expectedHash);
   try { return JSON.parse(text); }
   catch { fail(`Invalid JSON source: ${path}`); }

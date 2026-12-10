@@ -72,11 +72,7 @@
       "increased evasion rating"
     ],
     "checkpoints": {
-      "campaign-spear": [
-        56651,
-        35234,
-        35660
-      ],
+      "campaign-spear": [],
       "campaign-lightning": [
         56651,
         35234,
@@ -116,16 +112,13 @@
         63888,
         9275,
         5704,
-        62166,
-        19337,
         16489,
         48568,
         26786,
         42250,
         44014,
         11855,
-        30829,
-        56999
+        30829
       ],
       "campaign-ascend": [
         56651,
@@ -523,13 +516,7 @@
         42805,
         56838,
         34324,
-        46034,
-        41029,
-        25557,
-        29763,
-        39423,
-        53207,
-        47635
+        46034
       ],
       "endgame-minmax": [
         56651,
@@ -659,40 +646,60 @@
     },
     "ascendancyAllocations": {
       "campaign-boss": [
+        35033,
         55796
       ],
       "campaign-ascend": [
-        55796,
-        35187
+        35033,
+        35187,
+        43095,
+        55796
       ],
       "maps-entry": [
-        55796,
+        528,
         9294,
-        41008
+        35033,
+        41008,
+        46071,
+        55796
       ],
       "maps-hybrid": [
-        55796,
-        35187,
+        528,
         9294,
-        41008
+        35033,
+        41008,
+        46071,
+        55796
       ],
       "maps-crit": [
-        55796,
-        35187,
+        528,
         9294,
-        41008
+        35033,
+        35187,
+        41008,
+        43095,
+        46071,
+        55796
       ],
       "endgame-accuracy": [
-        55796,
-        35187,
+        528,
         9294,
-        41008
+        35033,
+        35187,
+        41008,
+        43095,
+        46071,
+        55796
       ],
       "endgame-minmax": [
-        55796,
-        35187,
+        528,
         9294,
-        41008
+        35033,
+        35187,
+        41008,
+        43095,
+        46071,
+        55796
       ]
     }
   },
@@ -731,7 +738,7 @@
               ]
             }
           ],
-          "watch": "Frost Bomb applies exposure but costs Intelligence. If the gem stops equipping, take one attribute node or leave Frost Bomb at its current level instead of dropping exposure from the build.",
+          "watch": "Frost Bomb applies exposure but costs Intelligence. If the gem stops equipping, take one attribute node or leave Frost Bomb at its current level instead of dropping exposure from the build. The tree is trimmed to the legal budget here; the next step adds the Projectile Damage and Attack Speed passives from the Huntress start.",
           "reason": "No previous step. Both 0.5.5 references describe Explosive Spear with Frost Bomb and Contagion for the first levels and Lightning Spear from about level 5; this opening is authored, not a measured PoB 2 state.",
           "goals": [
             "Buy the fastest spear the Act 1 vendor offers; attack speed beats flat damage while Explosive Spear is the only attack.",
@@ -902,7 +909,7 @@
           "reason": "Authored from the 0.5.5 boss rotation (Storm Lance then Explosive Spear detonations) and the ascendancy order; no pinned PoB 2 checkpoint exists here.",
           "goals": [
             "Finish the Trial of the Sekhemas and take Predatory Instinct.",
-            "Take the Valley of the Titans reward: charm effect duration and the extra charm slot.",
+            "Take the Valley of the Titans reward: +1 Charm Slot and one of 30% increased Charm Charges gained or 15% increased Mana Recovery from Flasks.",
             "Keep Frost Bomb at a low level so its Intelligence requirement does not eat gear budget."
           ],
           "lookFor": [
@@ -1036,7 +1043,7 @@
       "sub": [
         {
           "id": "maps-entry",
-          "level": 52,
+          "level": 60,
           "label": "Seaglass Spear, Sniper's Mark and Penetrate",
           "summary": "First maps step: buy or craft a Seaglass Spear at 51, add Sniper's Mark with Mark of Siphoning, and take the third trial. The third award refunds In for the Kill into Critical Strike and Penetrate, and that is the point where weapon accuracy becomes damage: Penetrate adds physical damage equal to 25% of the accuracy rating on the weapon.",
           "main": "Lightning Spear",
@@ -1094,7 +1101,7 @@
             }
           ],
           "watch": "Penetrate reads accuracy on the weapon, not global accuracy from rings or the tree. A spear with a high accuracy roll beats a higher flat-damage spear with no accuracy, which is the opposite of the campaign priority.",
-          "reason": "Authored from the 0.5.5 maps setup and the stated ascendancy refund; the level 52 checkpoint is not a measured PoB 2 state.",
+          "reason": "Authored from the 0.5.5 maps setup and the stated ascendancy refund; the level 60 checkpoint is not a measured PoB 2 state.",
           "goals": [
             "Refund In for the Kill and take Critical Strike plus Penetrate at the third trial.",
             "Cap fire, cold and lightning resistance before buying any damage.",
@@ -1136,7 +1143,7 @@
           "id": "maps-hybrid",
           "level": 66,
           "label": "Tangletongue, Ghost Dance and the hybrid shell",
-          "summary": "Tangletongue is the cheap maps weapon: Bifurcates Critical Hits rolls each critical hit twice and keeps the better result. Ghost Dance turns evasion into energy shield recovery, and Mindful Awareness with Shimmering starts the evasion-plus-energy-shield hybrid the reference calls the endgame defensive shell.",
+          "summary": "Tangletongue is the cheap maps weapon: Bifurcates Critical Hits rolls each critical hit twice and keeps the better result. Ghost Dance turns evasion into energy shield recovery, and Blurred Motion, Death from Afar and the Critical Exploit cluster extend the evasion-plus-energy-shield hybrid the reference calls the endgame defensive shell; Shimmering is already allocated from the campaign step.",
           "main": "Lightning Spear",
           "gems": [
             {
@@ -1198,7 +1205,7 @@
           "goals": [
             "Buy Tangletongue instead of a rare spear; it is the cheap maps weapon both references point to.",
             "Wear an energy shield helmet and keep body armour evasion high for Ghost Dance.",
-            "Take Mindful Awareness and Shimmering before more projectile damage."
+            "Take Blurred Motion, Death from Afar and Critical Exploit before more projectile damage; Shimmering is already allocated at the campaign-ascend step."
           ],
           "lookFor": [
             {
@@ -1227,7 +1234,7 @@
           ],
           "band": "maps",
           "trigger": {
-            "from": 52,
+            "from": 60,
             "skill": "Ghost Dance"
           }
         },
@@ -1292,7 +1299,8 @@
           "watch": "Mirage Archer is a Spirit reservation, not a free extra. When Spirit is short, decide between the archer and a Herald for the map you are running instead of dropping Ghost Dance.",
           "reason": "Authored from the 0.5.5 endgame gem setup and critical-cluster notes; the pinned 0.5.0 client is not measured.",
           "goals": [
-            "Move the next points into Death from Afar, Headshot and Sharp Sight.",
+            "Take the fourth trial award back into In for the Kill once area-75 maps are open.",
+            "Move the next points into Headshot and Sharp Sight; Death from Afar is already allocated.",
             "Reserve Mirage Archer only after Ghost Dance and Wind Dancer are stable.",
             "Roll critical hit chance on the spear before buying critical damage."
           ],
@@ -1335,8 +1343,8 @@
         {
           "id": "endgame-accuracy",
           "level": 85,
-          "label": "Spectral Ward and Penetrate scaling",
-          "summary": "Spectral Ward turns body-armour evasion into flat energy shield, and Overload adds lightning penetration. Accuracy stacking is now the whole damage plan: Penetrate and Critical Strike both convert accuracy into damage and critical chance, so a rare Akoyan Spear replaces Tangletongue on the clear set while Tangletongue keeps the boss set.",
+          "label": "Spectral Ward and accuracy scaling",
+          "summary": "Spectral Ward turns body-armour evasion into flat energy shield, and the evasion-and-energy-shield cluster finishes the defensive shell. Accuracy stacking is now the whole damage plan: Penetrate and Critical Strike both convert accuracy into damage and critical chance, so a rare Akoyan Spear replaces Tangletongue on the clear set while Tangletongue keeps the boss set. The Overload lightning-penetration cluster is the last pickup at level 100, not part of this step.",
           "main": "Lightning Spear",
           "gems": [
             {
@@ -1438,7 +1446,7 @@
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 accuracy and critical min-max",
-          "summary": "The level-100 target is the same shell with perfect accuracy and critical rolls: a rare Akoyan Spear on Weapon Set 1, Tangletongue on Weapon Set 2 for the boss burst, Branching Bolts and Echoing Thunder on the tree, and quality on every damage gem. This is an authored target, not a measured level-100 character.",
+          "summary": "The level-100 target is the same shell with perfect accuracy and critical rolls: a rare Akoyan Spear on Weapon Set 1, Tangletongue on Weapon Set 2 for the boss burst, the Overload lightning-penetration cluster, Branching Bolts and Echoing Thunder on the tree, and quality on every damage gem. This is an authored target, not a measured level-100 character.",
           "main": "Lightning Spear",
           "gems": [
             {
@@ -1559,11 +1567,28 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJztXd1y2ziWvvdToFS11d1TlExSJCUlcaYcp5NOTdJJtTPTl1MQeSRhTAIaALStvtqH2CfcJ9k6AH8lqi1bdjaT8MaWRBA4OD8fzvkASi_-epul5BqkYoKfDbyROyDAY5Ewvjwb_P3zm-F08NeXJy8-Ub36uHiVsxSv-C9PCHlh3pFrBjcfRAJng8-__fzzgMQpVepXmsHZ4JecawlKDUi8opLGGuR7uIb0PNfC3rKgqYIB0VQuQf-jlML9pzcgGWX8UsRXoN9Kka_PBt6AUBUDTy7qEc4z-ofgA5Jit2eDyB2cGtHeacgUobFm14CvL0GfDcLBy5MXxTvCEtOjZjqFs8H7a-KR__3v_yE_365Todg1kMs1UEkoT8gbKZQmr0Q2H5BcwSXEgie_A10Lbvq1kzjd6txvdR6Y3t-z5Upzxpe2d4f8RtcsIeda0_hKmcH0CsiN6Zso0Oo-I46bI_qhGfFSC5mR95TH4HRO7pOEhGohN-QdV5rxWN9nyKA5ZOCaIT-vgChzO9GS0dQM8zvjCXmNYsj79B82-49s_5dAl-gBpQ4vOVuD_EGRD1Re2TkBBy2phvsMFbWGiuxUKF-moAVf5uCQtyv0AzOJylSrzVyyhKgVpOl9Rps0R5tMzWgXkmkW05TEaa40SOsQH5ikSyDnMl7dT3fT5hDTwh3WEGtJU_I7lYnpnsZxLmm8ISqmKePL-4wwa7m4a81jIty8q7rGceJychnjw4ze3jEOIS9OTRCbl5dXLE3LeDZv6oAu3z4wol_aDkhK54gglwwtXgCSBaHzetQLmsbKjLJ1wXwGnM5TSM4GWuYwePniLWQkFjnX5uo1lYxy_S45G1QiGYkGhNMMX8aNK6S4VACbNyD_zmnK9OZs4A6IwjF3e_qU0g36iBXkbSrmNPUKccgSMrzjA2iaUE2tdk_f4h8zhbeQbcvVntDpyxe25ZbKfqN8CQlZsDTFwZ9GZXZqr2FB81Qb8T6vpLhp6s6at_j4Dr3VPRyrs72CHaa8n2_XQuUSnkpvxtPt0lVrqrmg3aGo6v5j9dQQ5DDNfKLxFUloRpdPppwLwTVdMkwgauU0PrxDN1XLY3XTGHKvbk5LnNuGvEfKM7a0f5FiMP1ooZngWN5PT2WGStodONyaR22RYI9J2l0da5dtwXaMs3dK50kCSXX7a-PFl_l6LaTunt-51jmHDLi-G7tsP11DHDvhPxX78NkbbyucrWPWbWd8d-iEm70eO9FOCQ-f4M-pMRVNz2VG8VXHLKs2pGx0-FR3-j96Zd8r8GFg_Eoo1UID_8nQwFQspmBpLe51HXM3CtRdHKu3pjC9e-x1j9dYI5l666tJmPf5xhfOmPdO6R2PJVAF71nGuvzj4zVIOs95YsrNg12j1e2xs-uW8T8ssd3nCF8ks90r_ge65GzBIDmXQDvMX10n2OBw-7f6PXZm3UIeZv83EvgfmycrB6mUm6a-ig_uUJJpdXTFZ4f6GtTwmingS1Mh1apofHhXDFRNj9VJY8z7VzCPxVv-R5UwvtuXMH0J05cw33cJsxcF-hLm6dxjf1YhRSqQzH6dS6qZ4B2TrtqQstEBk97X8dGpyF6B71e3faG4uH8Ztzc--jLu0cu4_XC2ElK_we263fmZawQvHj65qr-joW1HsMPc_nLNJHuy3b1fQNI0-bj4vMp5Ai03t5eIWJDq4l2OvtXbsSrbEe4_q5rfq6a-mu-r-e-kmt8bA19HNf-gI0F96d6X7n3pfmRt9vlG3FWeHVufmSEeu0RrdNoX8Y9ZxH_IU83USnQVJtW1e2Qj5S1HZyI7cvXERE9M9MRET0z0xERPTNyLmHhajWGJUj60UCur9SzDXWqquzhWQ01hDlMOPhDxZOmReepC2SEaYdd8GOOADKnu5eiYawp0H-pGXn1cXLL1Sphaq4u8kVcYGVWbw9mbVtfH8zfdkn4N1EXP4HxDDM6xD131ZM5jkjlvhLzqQCX8-FAgwrZH8-JNMXqu4sDpv4aUzWFvzda8fOhsm_ccDRNd4vVMTM_E9CzzQymZLWDrYmWOpWWOArY_lbsnZ3pypidnenKmJ2d6cqYnZ74cOdMfr_rujlftZV8e4XtoegKmJ2B6AubbIWD2uyaVFyKb064a4r3gy_uxClVvR7vqjlg9p_T0nNJWRDdopYfySkcFcKd4Pbv0HcFWTx715FFPHvXkUU8ePTp59LTKMQXm6-3kqFF23q2cuotjldMUpmfWematZ9Z6Zu1hzNpDv3O5p9N6Oq2n076duvRgOm3LqDWj9lBK7SgTdkp3-OSqiC0PanabsMaVRrtDp9s1xqMhTZfcPa_Y84o9r9jj93cPcT2t2tOqPa3a06o9rdrTqj2t2tOqT0yrWoLsqbzB9l7-4llDd-2fQrvLHXD6za6OVllLrPvzjw_8Qbaefuzpx55-_A7K155-_DZr855-7OnHnn789vH7O4a4nn7s6cdvm348eFJb61VzXg-d2FELVqd890hKmYQ_xzNs0YSyezxw0u776Jpqj6hfA_fXU8k9ldxTyT2VfCyVvF0NbbPJ96mKugjl42qj_SIfPu-LFZVLSLCvjsWmuNq24h0TbfR49C-1dwjXM-ZPxpjPWr9t79qvInyPkzDvKqocefO4PMmbMT7M6G3Pm_e8ec-bfw-8S8-bf5ukUs-b97x5z5t_-_j9fUDcd56b9NsG_bZBv23Qbxv02wbf0bbB3WveGxHnXb_SWK92psW91zlz16P9dFtbyq_BMfrdkX53pN8d6XdH-t2R72l3hJDinTKvP0sAQq1WzITCAe6grCFubpuYTZOtAsfsmDS_pkZLgH-AVEzws4H7z3BAYvy5p3f2sQX7mmuQnKbFZ1TFwJOLspWxEX6DyubnxQJirc4GA8JFAvjitEOswG7mtPdDHNL-eeby641vbHmoQKsnltXzAtcJxt7YCaZB4EST6czx3Jk7c7zx1J86Xhi6E8ebhsHU8WaeGzj-dDbzHX8WTn1nPHbDsTMO_XHgjMMocp1xOJtOnGA8802PrueE7mQWOmEUhZ4TTl1v3KUev3g8pGYgnU4bfpKQUC3khrzjSjMe6y-rn3DiFkqa-ZOw1JQ3DcO2vqIA9djUmudPXcePJtPI8adu6Lb16E79WaVNd9ypU98P3VKzgesFhX6DaRhNSy2Hk1nU1LUTeWPPd6LxdDrt0vuhP1j_pZXsl5qe-F3q9sNK6YHnbas-cjsM4M3G40lpBm8SRI4fRMHE8QPsrcswwWSG5vEmbSN5AZrHn7heabDAG0eV2bzpZNt42NKYcDz1gnFpSH8yC5xg7M5CJxhHM88JxihVy8CBP55tmTmIZqWxx7PAc8LQn7iV4d2gCrVoNpuVTuC6U_wbuqETuZNxWLqF70WRE_nTwLMu4kSh6866HOUBv4v3tD4TosUP8Rt_4sz8wLUeNPNngeO5fnSnM42ns3C_S01nnttyLG82iYx7oTO1nMyfTipXM072CA7neuGW2_n-DmbUbhdFk9L5xtNxNHMCz3WnW474py4YuRPvLkcMZtPgi7njg34o4Mt7pBvMOt1yEvlTZxpGM2c6c4M_9dII_e0QXw3GgfsYHutN0A_3-m3gbq9j4wn-DcPoME_2ZqH72P7sTiK39GqcvBPgNO7v4RNzV8PPg2k0cZ1g5o89J5hF4aTT8wNvsuX_0fRPomDiu0ERC-HUczEuxv7MCWfTqdcZHR5Gh-fNos5ICf3orni5x9f_PXGQeJHzZQPF98Px_nAJohAzB2_ql6ETRnjvcQEUhmUY-VPPc_wxynBXSIWz6RcIrCI_OSK8XG_yJ0F2QD4Tup5fB1w4qcLO98Lt4BuHd4agF7pVIHr-pArHqTf9OoIyCCJ_f2ge_mT8NxGZEcbP48bnxJ1Ov0CUuuPgS8VqMPaDLxWxOIH7xe04eLzo9SYYt48Qw9PxtB3Jk6nvHRfP3nQcPDSq73t69_8_tsd3BbgXeI8U5ZNg-nXHehiGk0eIeH82icaPHvfTWdQV_ZOpG7UwYDwLMII7kMD1Z0-DB1GBBzUqTCwGHI8NvjvBv1HkhOMwOhgtsFT9WjED6W3ktM2rC8EXbFnQ2_bNJRhqHy9XDcpHBcqPCXnxjq9zTXiezUGeDSLXUv5nA-CQbQz-2MEajZWWjC_PBr8KDq3m7xSeQi3bvzitBrXS2rfm9a9Cg3q5xWeT84z-IbhBvoWQc5YkwIeSaVDk2h3545F3crLnHqYIJb_kXEtQiqyl-BfEmqVA5jlLk2fb1DmZ51JpRfDObE1jbXCVaVUQmVRuyFykWpHYPAmxRoLdITcr7LLBM-O465RyDTbrSoozWgm5YXq1Q0IvhCSKIetANO7-6JEhTy0WUx5vsD-UWBMqRd5M4yTVK5BErygnsdk6UqMOQptIuAaaKtwEuOKgFJhJSirBlms5Z__OQTl1NXepJbsCEgt-DVIrArcx6jBemQlqQVZME8a1qNcd_MRed2rKjtAkUWS92ijTJjHnN8mcKkhQBORTmrNBWwhONiKXxY6FYwR8x42asPnfcNOrkkusgQ_LaZF8rVkGVq5MXJuzB-Z-swNF1BogGZEP9FaKNP1BEXcUjkKyzFkCZL4hF1Lk8Yrx5T8_55ySH_N1YswWkdcQAwYD8V0_cogEmpBJ-9Of0Ewo4FqyDF1FwgIk8Biek9_ELZUsVz8owngCa-AJSnaDbjzM1zjl5Jrx5YiDrof1puRjrMVdw9KlBGtQHN3QUmbOxQfuaDxyjWGWgJ6C3oC6sWRWaRDBc0UWUmSoJJ6gHSh5I4H_sSF2U3JEzgt9SYhXEF_hAIKnmwWVmRotl7bwl-9TmtHLC6PdMVkLGF7TPNVkjePcgASSo_GpIrGQUsxFcXgJu3LIHGKKR7ZQtoWQGUgiQWmK4V7bbQkZ0bjZV5FyKdUapIl4TkSagCQp0GUONpgkrIViJihwLxHb2bkYflm88ksscYgSBK5BbojSsDYd5nolJCQO4UKTDCj-GkYyOjkxQMj48uRSU6kPDG61tXFob7sQXNMlqgFvKIBFr4ATdcN0vCoQR4sdzKKKKCE4_seIVIReU5ZWukFo3t0Q7DgJi6CnR-RcKbbk2zuGhGrrOmvBuN4FztL3oNAC5QSytd4QsVgMV5QnTgsfjQhbiiq6EAbQFILguQU74wlMKm33kdo9zSEWGdi4m-PDDogHIDtHKGHYtk5Fgvv8Ci_hJ7gRjOChRuQzvYIuFDVKAPLZbGeJhXlzCVcryKjqRKntGy5WVKjnO83MMhXTbE1R9amg3CqbKcQQPBmWlF3pFZPFhtqI_A1g3fQkqgklqbix2_DoyLh2YYqfpmyJSEQk_Dtn0uJiIkAZl46luEmIyDVJ2cJaR4JiShsVL4HKEXkjUuwZZSglHf6FGBwwPoHARoRMQD7HRkya6kMRKqEKIELTVMQm2hUxB94sXjLOISFLEBlouRmdnHyga2X-mNtvVgga2x6ZmYAf7bii0nSjDnFInOadm8PULJIErilWUUStGKQJUUzXI5gtTlWu2krkMgaSgIolmxe-Vt6WCk2Mq9RrHoY6XYJD5rluasOiE9OQEbjFcyCIukImyuBko9cflK3kjLhckPebWCiWUCCZSPA3XyTRcKsNruFdcIuJjV3wCZiyDh3t77_-7dePv__6DMG5nHUhtlVgs9SsvUORHym5kIC5iiafEeHKZXBB03RO46ufzC3XINkC796UYzNOljSDajkmBcob18-VXYEKEXaUXTtvwpQBO7tHY2R9DVSvnqMDVrAFcoh3zWFFrxkmF7RcACDBZQEDNOeapZh6EA1Kk9rGDZO4JE4ZcF2uKsUKjzAS22lvy0GuYKO04FDkiQbkCidEVVm3tFrFWFd2YIOSdUOVxyuU-W3OzNr8iaZZCUEfmO3pRki9IpkwwUILjdV5D8YlUzbZ-UGRBbvFFABhT2SIE8xmSlcAa9WWsogcTppP_hLGlQaaWMdCxGTa5G0K0oV1UrYw2jQxzFJcKXEBs9PE1ik1Efwq3xC6tQ2MWBZ6xRKI2Qre2dyaQ2UYMFoBXZMMsaJAhzKDeMUWuYyNS1VZ7S84UXQ2VaetZUp7w-IiWWiAbGWUbczGN9vJcmuv2qlSk4XI0TD0BllYCcN5vtntz1pcAh1OQju0BT_BU8bhuU2U64pgTTkUR79UI9k2blePObRjGtypEyu7sqAmFozTlJjMiGGmzVvt2opYSoooT1vTGeHykzVSA-t0aMEfVCOxF3aVw4sZLlfXNM1tirJYsNsyzhDtRuQ1LIAjDBcwZ2o14wNFgrrOG4isRfVyneaK4Oq_3LSgq7GH63Rx4nzrphWkGcJ5seShbw2Ba7lx7Oti_xfvNe_Rk8gcFhh4NDHhaYIw3t4ZG52cYClsMsZmSoiqaa1ExuttSrIniTFLaA0oRRaDDmPzmhH5yAsYxwDNUBrAdMZmSFYxb3K5qUAET_1RxtsJuM3_bWVJMnoFLUExLUOcx8kVQktYQ5Gq3JXwpUKsn5c5KydijZNCd2TxVb62zrjGvLqQsEDhVNBE5Hp34d9adjBt4HVeaP0Hc5yiu1b-N9o6dVKhaUxVUZPGsAMZJj_DjLTUGW0XwyV20C1F6pUU-XJFdg7XjsgnKuXGqvI1U8CXWDTpXHLsZZ6K-AoSOyF1g3KZSnerfwtiNmyS8rlCjKY64VtRBaU0S_R-W4IhIplCw4B6IkxjCeuUxkDwewNIAVnrxkMnKeNXyjpU0aOyJ1fViJzzjV4Z3EeEqMY3y7CB8DJPwqjD8GnlQGuKlU-dnDw3xiXGutpmM-sUffYQVyuWWJNKoW0azAlVKs-slFBkBXWioHJ5za4xoi5NaqeekZXWa_Xs9DSzictouTxdC_BPjcqHZoFVp2npnkPjYkNqKSmnursq-E-LO9ZUr4ZiMYRblsLQ39eRNWzdz83NzaiqskexyKwwq4L2OrUDF_-G3b2NzE49ThOpIoZwaqeJ_cN8RO3VkZBLfH-KxIPnuaHrupOxf3qMQn78nW6MRT9QpF6wvFjrHGELBxl63tANC-bDfuAP3elPo5OTSyzPTcVxMiQHntKtTiZWpCCiodpfutOWA2POmyiiNCsoFtrs26w_dSG_pkzW1XwnXmEs5DZ93YBuBh3Sh43K1xR0qqT_sE43tZ_lKZAMoUUb4hWrQkY5LSERQYqk-OjgqFDVQ08Od91mkj9FxDXIkqUwy7ypMbcoiWf1atVNttZZfoNsNV2baKfx1WhLSpPbIvNXZCxS3BQq6CA5DBkJ1eeW_NopBbvdAeeRoh9u6lWFcnWDKeynXHdxIq18uUyurSu1k-vCLg8_slwfuTWJxbBILAzwdWYX291qUfEjHfRIlWlsTI5hA6CguJ8XmUozMykcL1c5rpaYWoxI-zlao_L6CU3MLYpsD_2dZRkkjOpiLbNB0M27pCYki8iwi0i3hsr8wPTVTKUxby0McODZ5T2Nkt06wewOxKtyCTepZrapOImPmIv9XrLXbdraOPYued0U41-CcUV2HmMsa6NCOvukGBbtIK-pzfT3kIDv3pXLve1BI33wzizxZZJuQxy_hgJtw4ytrT9UDJZxayrTjeGeZJonZiNBQ6Xn-x_9Ne3fGNuZYg_J2Wdknm8wJYklXei9NSRNkq2ejfp3sq-iYis9sUW11WVhWcZ1l4XGhAfVhbTySFs4WZarwNqqcir5TYtUz-7aVwF86gZj2Q__q4yUju2VGtVLezzk7OvOLeWEdmryZ3cV40CR4m7mzqYc3yIk5mA4fgkKM52WfDa-ykrQWKFd1CF7hqulVf-rNJdISH4QNhwsU2Oqy_NFAbI4YiWrgUvc37KlHIFbDUWbYtAhLv9DO-iwrCSttnSLKoopztjcyRNkwEhSVrxWr8_J5QoBUJoEv151CvYUEitok4o14VDY8vBzme12xRQd8gvQxHzNjcVoKtfkEtc2gq5YEBIVxNhMCXmEdENiKiWDHW5ltDWshS1TUlXYRONViTkrCWol0qTM2IFqtbO6YtQtJEC1_doKcOszNkjxnlZ9ZHKOprOpQnMHH5vraGYdcC6SzZDKDAuHljMuUqrbHlnzQ6UDUZ5s-U_pbQvGmSr1s-UtI3JeSYcZUeE0vCDrb1YirXb5cMVuYQhPdsBqLrCQs9ur9cTNJIpeWoeNyg1fJUrW-PxKbCgvzFStJi2caC8lyNEbG7baNMLelLslwY5pBHIApK4nmtVoqbICilKqdMEoNHJk192mF5hqhtA9T1pV6YDpfojta2LHRAlGucVMs_SsQRrevbtXA4nPOtW5lVM6O2ptfglMtTIZBZrEyiR_B6rQIa8k5WY7nLwyibhJGuKVwE_KVKMwpTahiA2K5z7xgi1PCq9ZIrdXJgxYdJebQlZV1iC02l5t6BKjlsZIFZ-cfBKvyIpiBANZmsdF68v2lmKQWCRQFHeCPyzlGJFLu_dqSw9lYs5OtMjIQGP2YTZp8LUhtylCRrGLqWH9vNxMLrwBT_MVvCQuf5lIIC1nOyLmEVfL-2ZMI9TXdFzJ3ZsNuea-dOlsuLG9o0YrHKdrk7G9OLVnbE5enH6ievVx8QordMaX_sv_Aza3vHw=",
+    "codeHash": "5c488848aea61c0733dc7bcf134a2f53fa64ef4a4587c5f9990a7c22c314f4ff",
+    "steps": [
+      "campaign-spear",
+      "campaign-lightning",
+      "campaign-boss",
+      "campaign-ascend",
+      "maps-entry",
+      "maps-hybrid",
+      "maps-crit",
+      "endgame-accuracy",
+      "endgame-minmax"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy rather than charges. Predatory Instinct reveals weaknesses on rares and uniques, Critical Strike converts excess chance to hit into critical hit chance, Penetrate adds physical damage based on the accuracy rating on your weapon, and In for the Kill converts open-weakness uptime into movement and skill speed. Maxroll's 0.5.5 guide by Crouching_Tuna (updated 6 December 2026, read 7 December 2026) is the primary reference; Roxarius's independent write-up on dving.net (updated 18 October 2026, read 7 December 2026) agrees on the shell and on the 0.3.0 change that removed the damage bonus from spending a Frenzy Charge. A 0.5.5 recheck on onlyfarms.gg and MrLlamaSC's 0.3 poe-vault page were used as corroboration only, because the former restates Maxroll's gem table and the latter is an older league. The repository pin is game 0.5.0 and PoB2 v0.23.1, so every step is authored, not measured.",
+      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy rather than charges. Predatory Instinct reveals weaknesses on rares and uniques, Critical Strike converts excess chance to hit into critical hit chance, Penetrate adds physical damage based on the accuracy rating on your weapon, and In for the Kill converts open-weakness uptime into movement and skill speed. Maxroll's 0.5.5 guide by Crouching_Tuna (updated 6 December 2026, read 7 December 2026) is the primary reference; Roxarius's independent write-up on dving.net (updated 18 October 2026, read 7 December 2026) agrees on the shell and on the 0.3.0 change that removed the damage bonus from spending a Frenzy Charge. A 0.5.5 recheck on onlyfarms.gg and MrLlamaSC's 0.3 poe-vault page were used as corroboration only, because the former restates Maxroll's gem table and the latter is an older league. The repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored, not measured.",
       "facts": [
-        "Editorial references are 0.5.5 (Maxroll, onlyfarms) and 0.3 (poe-vault); the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5 (Maxroll, onlyfarms) and 0.3 (poe-vault); the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Accuracy on the weapon is a damage stat because of Penetrate, not only a hit-chance stat.",
         "Lightning Spear clears; Storm Lance plus Explosive Spear is the boss rotation."
       ]
@@ -1573,23 +1598,25 @@
       "facts": [
         "Lightning Spear is the clear skill from about level 5; Explosive Spear is the early single-target skill.",
         "Storm Lance then Explosive Spear, three detonations, is the boss loop.",
-        "In for the Kill is a loan: taken at the second trial, refunded at the third for Critical Strike and Penetrate, and re-taken with the fourth award."
+        "In for the Kill is a loan: taken at the second trial, refunded at the third for Critical Strike and Penetrate, and re-taken with the fourth award once area-75 trials are open."
       ]
     },
     "maps": {
-      "text": "Maps are where the weapon sets matter. Lightning Spear stays on the set with an empty off-hand, and Storm Lance, Explosive Spear and a shield such as Lycosidae sit on the second set. Lycosidae doubles accuracy, which feeds Critical Strike, and Maxroll states that using a shield on the second set does not disable Dance with Death; treat that per-set behaviour as 0.5.5 editorial until you test it on the pinned 0.5.0 client. The reference specs the Dance with Death keystone while the off-hand is empty and refunds it once an off-hand such as Guiding Palm of the Mind is worth more than the skill speed; this guide's fixed tree omits it and keeps the off-hand empty on Weapon Set 1 instead, so take it yourself only if you are willing to refund it later. Buy a Seaglass Spear at 51, then move to Tangletongue as the cheap maps weapon because Bifurcates Critical Hits rolls critical chance twice. The third trial refunds In for the Kill into Critical Strike and Penetrate, and the fourth award buys In for the Kill back; from that point the spear's accuracy roll is the most valuable affix on the item. Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance, Spectral Ward and an energy shield helmet. Follow maps-entry, maps-hybrid and maps-crit before adding more critical clusters.",
+      "text": "Maps are where the weapon sets matter. Lightning Spear stays on the set with an empty off-hand, and Storm Lance, Explosive Spear and a rare evasion shield sit on the second set. The source describes the shield slot as an accuracy package, but the pinned 0.5.5 item export records only the shield's class and no Lycosidae modifier text, so the exact unique effect is UNKNOWN: use a rare shield with accuracy and resistances (a Crescent Targe is the fallback) and verify any unique in game. Maxroll states that using a shield on the second set does not disable Dance with Death; treat that per-set behaviour as 0.5.5 editorial until you test it on the pinned 0.5.0 client. The reference specs the Dance with Death keystone while the off-hand is empty and refunds it once an off-hand such as Guiding Palm of the Mind is worth more than the skill speed; this guide's fixed tree omits it and keeps the off-hand empty on Weapon Set 1 instead, so take it yourself only if you are willing to refund it later. Buy a Seaglass Spear at 51, then move to Tangletongue as the cheap maps weapon because Bifurcates Critical Hits rolls critical chance twice. The third trial refunds In for the Kill for Critical Strike and Penetrate, and the fourth award re-buys In for the Kill once area-75 trials are online; the ascendancy panel labels Penetrate with the fourth-award slot because that is its final position, not because the third trial grants a fourth award. From that point the spear's accuracy roll is the most valuable affix on the item. Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance, Spectral Ward and an energy shield helmet. Follow maps-entry, maps-hybrid and maps-crit before adding more critical clusters.",
       "facts": [
         "Empty off-hand on the Lightning Spear set is a requirement, not a preference.",
         "Penetrate reads accuracy on the weapon, not global accuracy.",
-        "Ghost Dance and Spectral Ward need actual energy shield to be worth their cost."
+        "Ghost Dance and Spectral Ward need actual energy shield to be worth their cost.",
+        "The fourth trial award needs area-75 content, so In for the Kill returns at the level-78 step."
       ]
     },
     "bossing": {
-      "text": "Single target is Storm Lance, then three Explosive Spear detonations while the spears are lodged. On a rare, some creators open with Fury of the Mountain because the frenzy charge makes Storm Lance fire faster, then repeat the Storm Lance and Explosive Spear loop; it is an optional pickup, not part of the pinned loadout. Lightning Spear is the fallback when the boss moves out of the lodged spears. Sniper's Mark is worth casting once critical chance is real, because a critical hit refunds a frenzy charge through Mark of Siphoning. Parry then Disengage turns a blocked boss swing into a frenzy charge. The build deliberately does not chase charge generation for clear, so do not replace Fork or the penetration links with charge supports. Anything that does not behave as described here at the pinned patch is UNKNOWN; fall back to the plain Storm Lance and Explosive Spear loop and report it rather than assuming the 0.5.5 behaviour survived. Sources: https://maxroll.gg/poe2/build-guides/lightning-spear-amazon , https://dving.net/guides/path-of-exile-2-guides/lightning-spear-build , https://www.poe-vault.com/poe2/huntress/amazon/amazon-lightning-spear-build .",
+      "text": "Single target is Storm Lance, then three Explosive Spear detonations while the spears are lodged. On a rare, some creators open with Fury of the Mountain because the frenzy charge makes Storm Lance fire faster, then repeat the Storm Lance and Explosive Spear loop; it is an optional pickup, not part of the pinned loadout. Lightning Spear is the fallback when the boss moves out of the lodged spears. Sniper's Mark is worth casting once critical chance is real, because a critical hit refunds a frenzy charge through Mark of Siphoning. Parry then Disengage turns a blocked boss swing into a frenzy charge. The build deliberately does not chase charge generation for clear, so do not replace Fork or the penetration links with charge supports. Anything that does not behave as described here at the pinned patch is UNKNOWN; fall back to the plain Storm Lance and Explosive Spear loop and report it rather than assuming the 0.5.5 behaviour survived. Sources: https://maxroll.gg/poe2/build-guides/lightning-spear-amazon , https://dving.net/guides/path-of-exile-2-guides/lightning-spear-build , https://www.poe-vault.com/poe2/huntress/amazon/amazon-lightning-spear-build . Archived revision: http://web.archive.org/web/20261105000732/https://maxroll.gg/poe2/build-guides/lightning-spear-amazon (Wayback Machine capture, 2026-11-05, read 2026-12-08).",
       "facts": [
         "Boss order: Storm Lance, Explosive Spear x3, repeat.",
         "Frenzy charges speed up Storm Lance; since 0.3.0 they no longer add damage to Lightning Spear.",
-        "Mark of Siphoning turns critical hits into frenzy charges."
+        "Mark of Siphoning turns critical hits into frenzy charges.",
+        "Maxroll provenance is the 2026-11-05 Wayback capture in addition to the live page."
       ]
     }
   },
@@ -1599,12 +1626,22 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Crouching_Tuna's Maxroll Lightning Spear Amazon guide and Roxarius's dving.net write-up, with onlyfarms.gg and poe-vault as corroboration.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear, charms and ascendancy allocations."
+      ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Trimmed the level-85 tree to the point budget and moved the Overload cluster to the level-100 target.",
+        "Reworded the Mindful Awareness goal to the nodes actually allocated, corrected the Valley of the Titans reward, and documented the fourth-award timing.",
+        "Replaced the Lycosidae claim with a rare-shield fallback and an UNKNOWN unique effect, and added a dated Wayback provenance capture.",
+        "Aligned charm counts with the belt slots."
       ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-spear": [
       {
@@ -1668,6 +1705,17 @@
         "budget": "authored",
         "mods": [
           "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+12 to maximum Life",
+          "Has 1 Charm Slot"
         ]
       }
     ],
@@ -1768,7 +1816,7 @@
         "budget": "authored",
         "mods": [
           "+20 to maximum Life",
-          "Has 1 Charm Slot"
+          "Has 2 Charm Slots"
         ]
       }
     ],
@@ -1883,7 +1931,7 @@
         "budget": "authored",
         "mods": [
           "+35 to maximum Life",
-          "Has 1 Charm Slot",
+          "Has 2 Charm Slots",
           "+15% to Cold Resistance"
         ]
       }
@@ -2118,7 +2166,7 @@
         "budget": "authored",
         "mods": [
           "+60 to maximum Life",
-          "Has 2 Charm Slots",
+          "Has 3 Charm Slots",
           "+25% to Cold Resistance"
         ]
       }

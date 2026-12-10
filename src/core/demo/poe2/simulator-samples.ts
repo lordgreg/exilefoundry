@@ -5,7 +5,7 @@
  * build 26744644, client 0.5.5h) and remain parser/matcher fixtures rather than
  * proof of in-game visibility. The remaining blocks compose the same evidenced
  * clipboard layouts with names and levels already pinned in this repository for
- * PoE 2 0.5.0: client-load-accepted currency bases, economy currency names,
+ * PoE 2 0.5.5: client-load-accepted currency bases, economy currency names,
  * uncut gem levels, pinned build bases, load-accepted class headers and the
  * owner-captured Waystone tiers. They are not captured client blocks and add no
  * claim beyond the offline parser and local candidate matcher.

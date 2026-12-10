@@ -91,6 +91,15 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Grim Pillars · generated key art');
   });
 
+  it('shows the ratings ledger in the introduction instead of the header', () => {
+    const guide = renderGuide();
+    expect(guide).toContain('Build ratings out of 10');
+    expect(guide).toContain('>Tank</dt>');
+    expect(guide).toContain('>Single target</dt>');
+    expect(guide).toContain('>Leveling</dt>');
+    expect(guide).not.toContain('tankiness 7/10');
+  });
+
   it('awards ascendancy points through trials instead of labs', () => {
     // At the full eight-point step every authored notable is allocated, so the
     // trial wording is visible alongside all four awards.
@@ -108,10 +117,16 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Unnamed Heartwood');
   });
 
-  it('shows the authored PoB2 status when no export is published', () => {
+  it('offers the shared Path of Building block and a separate Build Planner section', () => {
     const guide = renderGuide();
-    expect(guide).toContain('No PoB2 export is published for this guide yet.');
-    expect(guide).not.toContain('Copy full PoB2 code');
+    expect(guide).toContain('id="pob"');
+    expect(guide).toContain('Path of Building');
+    expect(guide).toContain('Copy full PoB2 code');
+    expect(guide).toContain('href="#build-planner"');
+    expect(guide).toContain('id="build-planner"');
+    expect(guide).toContain('Build Planner');
+    expect(guide).toContain('Download .build');
+    expect(guide).not.toContain('No PoB2 share code is published');
   });
 
   it('links the generated filter into the PoE 2 builder', () => {

@@ -2,6 +2,46 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 0.96.0 — 2026-12-10
+
+Points and ascendancy are a checked ledger
+
+- **Points and ascendancy become a checked ledger.** `npm test` now runs
+  `npm run verify:poe2`, which enforces the passive budget, the two-point
+  ascendancy awards, the trial gates, node existence and connectivity from the
+  ascendancy start. The PoE 1 compiler applies the same budget and lab checks to
+  every seed, so a guide that overspends or lists one node per lab fails the
+  build instead of shipping. It still proves nothing about damage, life or
+  Spirit.
+- **The PoE 2 campaign fits the legal budget.** Step checkpoints are now capped
+  at `level - 1` plus the normal quest points, with weapon-set points in their
+  own pool. The Djinn minion guide's level-24 campaign step sits inside its
+  27-point budget (23 from levels, 4 from Act 1), and every other authored step
+  passes the same check.
+- **PoE 1 guides show two ascendancy points per lab.** `ascendancyOrder` lists
+  the notable and its partner for each of the four labs, eight points at level
+  100, with the level 33/55/68/75 gates. Two PoE 1 follow-ups stay open: the
+  `flicker-strike-slayer` PoB code no longer matches its authored steps, and
+  `righteous-fire-chieftain` still needs its bossing section re-signed.
+- **The quest-point sources are committed data.** PoE 1 reads Book of Skill
+  rewards from `src/presets/poe1/quest-rewards.yaml` — most one point,
+  `An End to Hunger` two, `Web of Secrets` none, the `kill-all` bandit the 24th.
+  PoE 2 reads `src/presets/poe2/quest-rewards.yaml`, where each
+  `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: two
+  normal points in the normal budget and two weapon-set points for weapon-set
+  nodes, 24 of each across the campaign.
+- **The entry page names the newest release.** A card under the two game gates
+  reads the same compiled changelog data and shows the newest release's version,
+  date and title, with an `All releases` link. It stacks below 620px with the
+  title clamped to two lines, and keeps the gates as the only entries into the
+  catalogues.
+- **PoE 2 builds still wait on 1.0 tooling.** The guides keep their pinned 0.5.5
+  data until Path of Building and GGG's `poe2-skilltree-export`
+  (`https://github.com/grindinggear/poe2-skilltree-export`, pinned in
+  `src/core/assets/official-tree/sources.ts`) are updated for 1.0. Moving the
+  builds to 1.0 needs both refreshed first, so no PoE 2 numbers move in this
+  release.
+
 ## 0.95.0 — 2026-12-08
 
 Thirteen PoE 2 guides, socket-grid gems and the Forge Gate
@@ -842,7 +882,7 @@ Goals, gear targets and crafting, step by step.
 The Wickerman, and quality earns its place at red maps.
 
 - Every build guide now has a **Wickerman** section for the Covens league mechanic. It shows the four Viscera slots — head, torso, upper limb and lower limb — and follows the selected guide step, so leveling, mapping and bossing each have their own set.
-- A reviewed [`viscera.yaml`](./src/presets/poe1/3_30-viscera.yaml) carries 36 best-in-slot Viscera with tier effects, source and area. Eleven archetype profiles cover all sixteen builds; the compiler rejects an item that does not exist, does not fit the slot, or does not have the named tier.
+- A reviewed [`viscera.yaml`](./src/presets/poe1/viscera.yaml) carries 36 best-in-slot Viscera with tier effects, source and area. Eleven archetype profiles cover all sixteen builds; the compiler rejects an item that does not exist, does not fit the slot, or does not have the named tier.
 - The picks are tailored: Spectre Necromancer takes **Nightmarish Wings of Catarina** for +1 maximum Spectres, Flicker Slayer takes **Eater of Worlds' Head** for frenzy charges on crit, and Righteous Fire takes **Goatman's Horn** with **Searing Exarch's Descry**.
 - **Gem quality and Vaal levels are now endgame investments.** They are measured and shown only at `maps-red` and `pinnacle`; `until-68` and `maps-early` use 0% quality and uncorrupted gems. A guide built around a Vaal gem can opt in earlier with `gemQualityFrom: leveling`.
 - The checkpoint config is part of the calibration hash, so moving quality, gem caps, levels or budgets invalidates the report. Calibration is green at 96 must-pass observations, ten must-fail mutations and one ablation probe; the Dad maps-early damage floor moves to 4,500 because the minion builds without quality gems honestly measure 4,770 and 4,793.

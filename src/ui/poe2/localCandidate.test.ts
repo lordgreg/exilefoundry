@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  POE2_LOCAL_BUILD_FOCUS,
   POE2_LOCAL_BUILDS,
   compileLocalPoe2Filter,
 } from './localCandidate.ts';
@@ -8,9 +7,27 @@ import { themeColors } from '../../core/filter/themes.ts';
 import { parsePoe2FilterMetadata } from './filterMetadata.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './localCatalogue.ts';
 import { encodePoe2CandidateHash } from './candidateState.ts';
+import { POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
 import oracleGuide from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
+const oracleBuild = POE2_LOCAL_BUILDS.find(({ id }) => id === oracleGuide.id)!;
+
+function classValues(
+  rules: readonly {
+    action: string;
+    conditions: readonly { condition: string; value: string | number }[];
+  }[],
+  action?: 'Show' | 'Hide',
+) {
+  return rules
+    .filter((rule) => action === undefined || rule.action === action)
+    .flatMap((rule) =>
+      rule.conditions
+        .filter(({ condition }) => condition === 'Class')
+        .map(({ value }) => String(value)),
+    );
+}
 
 const CAMPAIGN_STAGES =
   '# Campaign stages: quest items and uncut gems always shown - gear gates rise with strictness';
@@ -21,21 +38,98 @@ function headerLines(text: string): string[] {
 }
 
 describe('local PoE 2 filter candidate', () => {
-  it('keeps the build profile tied to the authored Oracle guide', () => {
-    expect(POE2_LOCAL_BUILDS).toHaveLength(1);
-    expect(POE2_LOCAL_BUILDS[0].id).toBe(oracleGuide.id);
-    expect(POE2_LOCAL_BUILDS[0].name).toBe(oracleGuide.name);
-    expect(POE2_LOCAL_BUILD_FOCUS.id).toBe(oracleGuide.id);
-    expect(POE2_LOCAL_BUILD_FOCUS.classesByPhase.campaign).toEqual(
-      expect.arrayContaining(['Wands', 'Sceptres', 'Foci']),
+  it('exposes every authored guide as a filter build profile', () => {
+    expect(POE2_LOCAL_BUILDS.map(({ id }) => id).sort()).toEqual(
+      POE2_GUIDES.map(({ id }) => id).sort(),
     );
+  });
+
+  it('keeps the authored Oracle focus and derives the others from their family', () => {
+    expect(oracleBuild.name).toBe(oracleGuide.name);
+
+    const oracle = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: oracleGuide.id,
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(oracle.ok, oracle.ok ? '' : JSON.stringify(oracle.diagnostics)).toBe(true);
+    if (!oracle.ok) return;
+    const oracleClasses = classValues(oracle.rules ?? [], 'Show');
+    expect(oracleClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
+    // The authored focus is narrower than the caster family it belongs to.
+    expect(oracleClasses).not.toContain('Staves');
+    // Off-focus equipment is hidden instead of falling through to the fallback.
+    expect(classValues(oracle.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Bows', 'Crossbows', 'Two Hand Maces', 'Staves']),
+    );
+
+    const arc = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'arc-stormweaver',
+        phase: 'maps',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(arc.ok, arc.ok ? '' : JSON.stringify(arc.diagnostics)).toBe(true);
+    if (!arc.ok) return;
+    const classes = classValues(arc.rules ?? [], 'Show');
+    expect(classes).toEqual(expect.arrayContaining(['Wands', 'Foci']));
+    expect(classes).not.toContain('Bows');
+  });
+
+  it('hides off-focus weapons in the authored build filter', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: oracleBuild.id,
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+    expect(
+      compiled.evaluate({ className: 'Crossbows', rarity: 'Magic', itemLevel: 77 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Bows', rarity: 'Rare', itemLevel: 86 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Two Hand Maces', rarity: 'Rare', itemLevel: 86 }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(
+      compiled.evaluate({ className: 'Wands', rarity: 'Magic', itemLevel: 90 }),
+    ).toMatchObject({ status: 'matched', action: 'Show' });
+  });
+
+  it('compiles every authored build selection', () => {
+    for (const build of POE2_LOCAL_BUILDS) {
+      const compiled = compileLocalPoe2Filter({
+        state: {
+          mode: 'build',
+          buildId: build.id,
+          phase: 'maps',
+          strictness: 'strict',
+        },
+        rules: [],
+      });
+      expect(compiled.ok, `${build.id}: ${compiled.ok ? '' : JSON.stringify(compiled.diagnostics)}`)
+        .toBe(true);
+    }
   });
 
   it('compiles the authored build selection', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: POE2_LOCAL_BUILDS[0].id,
+        buildId: oracleBuild.id,
         phase: 'campaign',
         strictness: 'soft',
       },
@@ -50,7 +144,7 @@ describe('local PoE 2 filter candidate', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: POE2_LOCAL_BUILDS[0].id,
+        buildId: oracleBuild.id,
         phase: 'campaign',
         strictness: 'soft',
       },

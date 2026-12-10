@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -8,6 +8,7 @@ import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
+import { loadGameGoodState } from '../goodState.ts';
 import {
   compileLocalPoe2Filter,
   POE2_LOCAL_BUILDS,
@@ -39,6 +40,10 @@ function render(extra: Record<string, unknown> = {}): string {
 }
 
 describe('PoE 2 filter adapter UI', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
   afterEach(() => {
     for (const { host, root } of mounted.splice(0)) {
       act(() => root.unmount());
@@ -56,6 +61,38 @@ describe('PoE 2 filter adapter UI', () => {
     expect(html).not.toContain('Editing filename');
     expect(html).not.toContain('Generate candidate filter');
     expect(html).toContain('How to install');
+  });
+
+  it('restores the last committed selection on a bare page', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue: testCatalogue,
+        economy,
+        now,
+        compile: { compile: () => ({ ok: false, diagnostics: [] }) },
+        initialState: {
+          mode: 'family',
+          familyId: 'crossbow',
+          phase: 'maps',
+          strictness: 'strict',
+        },
+      }));
+    });
+
+    expect(loadGameGoodState('poe2')?.state).toMatchObject({
+      mode: 'family',
+      familyId: 'crossbow',
+    });
+
+    const html = render();
+    expect(html).not.toContain('Nothing is selected yet');
+    expect(html).toContain('Family preset');
+    expect(html).toContain('Crossbow');
   });
 
   it('shows verification details only in expandable technical information', () => {
@@ -122,7 +159,7 @@ describe('PoE 2 filter adapter UI', () => {
       buildProfiles: POE2_LOCAL_BUILDS,
       initialState: {
         mode: 'build',
-        buildId: POE2_LOCAL_BUILDS[0].id,
+        buildId: 'grim-pillars-spell-totem-oracle',
         phase: 'campaign',
         strictness: 'soft',
       },
@@ -133,6 +170,24 @@ describe('PoE 2 filter adapter UI', () => {
     expect(buildHtml).toContain('builds/grim-pillars-spell-totem-oracle.webp');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('item matching is not verified against the live client');
+  });
+
+  it('lists every authored build in Our builds', () => {
+    if (!POE2_LOCAL_CATALOGUE) throw new Error('Expected the local PoE 2 catalogue');
+    const html = renderToStaticMarkup(createElement(Poe2FilterAdapter, {
+      catalogue: POE2_LOCAL_CATALOGUE,
+      buildProfiles: POE2_LOCAL_BUILDS,
+      initialState: {
+        mode: 'build',
+        buildId: 'arc-stormweaver',
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      compile: { compile: compileLocalPoe2Filter },
+    }));
+    expect(html).toContain('Arc Stormweaver');
+    expect(html).toContain('Boneshatter Titan');
+    expect(html).toContain('Grim Pillars Spell Totem Oracle');
   });
 
   it('keeps the customized generated preview byte-identical to the validated download', async () => {

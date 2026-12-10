@@ -51,6 +51,9 @@ const ascendanciesFull = parse(
 const league = parse(
   readFileSync(resolve(presetsDir, 'league.yaml'), 'utf8'),
 );
+const questRewards = parse(
+  readFileSync(resolve(presetsDir, 'quest-rewards.yaml'), 'utf8'),
+);
 /**
  * The passive tree geometry, for the step routes. Committed data, so this never
  * reaches the network; absent or stale geometry simply means no route rather
@@ -70,6 +73,161 @@ const patchFactsPath = resolve(root, 'src/generated/poe1/patch-facts.json');
 const patchFacts = existsSync(patchFactsPath)
   ? JSON.parse(readFileSync(patchFactsPath, 'utf8'))
   : undefined;
+
+/**
+ * Quest point books grouped by the act they are actually earned in, derived
+ * from `src/presets/poe1/quest-rewards.yaml`. An End to Hunger grants two
+ * points, Web of Secrets grants none, and The Way Forward is earned after
+ * reaching Act 2 even though the export labels it Act 1.
+ */
+const QUEST_BOOK_EXCEPTIONS = {
+  'An End to Hunger': { points: 2 },
+  'Web of Secrets': { points: 0 },
+  'The Way Forward': { act: 2 },
+};
+/** Act -> the level PoB 1 uses for that act (`src/Modules/Build.lua`). */
+const QUEST_ACT_LEVELS = {
+  1: 12,
+  2: 22,
+  3: 32,
+  4: 40,
+  5: 44,
+  6: 50,
+  7: 54,
+  8: 60,
+  9: 64,
+  10: 67,
+};
+const BANDIT_POINT_LEVEL = 22;
+/** Last Act 10 area level; a maps step cannot start before it. */
+const ACT_10_LEVEL = 68;
+/** A step that has cleared this many labs must have reached the lab's level. */
+const LAB_LEVEL_GATES = { 1: 33, 2: 55, 3: 68, 4: 75 };
+
+/** Cumulative quest points by level from per-act award totals. */
+function questPointLevels(pointsByAct, actLevels) {
+  const acts = Object.keys(actLevels).map(Number).sort((a, b) => a - b);
+  const table = [];
+  let cumulative = 0;
+  let previousLevel = 0;
+  for (const act of acts) {
+    const level = actLevels[act];
+    if (level > previousLevel + 1) table.push({ maxLevel: level - 1, points: cumulative });
+    cumulative += pointsByAct[act] ?? 0;
+    previousLevel = level;
+  }
+  table.push({ maxLevel: 100, points: cumulative });
+  return table;
+}
+
+const QUEST_POINT_LEVELS = (() => {
+  const pointsByAct = {};
+  for (const quest of questRewards.quests ?? []) {
+    const book = (quest.rewards ?? []).find((reward) =>
+      String(reward.item ?? '').startsWith('Book of Skill'),
+    );
+    if (!book) continue;
+    const exception = QUEST_BOOK_EXCEPTIONS[quest.name] ?? {};
+    if (exception.points === 0) continue;
+    const act = exception.act ?? quest.act;
+    pointsByAct[act] = (pointsByAct[act] ?? 0) + (exception.points ?? 1);
+  }
+  return questPointLevels(pointsByAct, QUEST_ACT_LEVELS);
+})();
+
+function questPoints(level) {
+  for (const band of QUEST_POINT_LEVELS) {
+    if (level <= band.maxLevel) return band.points;
+  }
+  return QUEST_POINT_LEVELS.at(-1).points;
+}
+
+/** Compiled steps are grouped by root (`{ id, sub: [...] }`), not flat. */
+function compiledSteps(build) {
+  const groups = Array.isArray(build.steps)
+    ? build.steps.map((group) => ({ name: group?.id, sub: group?.sub }))
+    : ['leveling', 'maps', 'endgame'].map((name) => ({
+        name,
+        sub: build.steps?.[name]?.sub,
+      }));
+  const steps = [];
+  for (const group of groups) {
+    if (!Array.isArray(group.sub)) continue;
+    for (const step of group.sub) steps.push({ root: group.name, ...step });
+  }
+  return steps;
+}
+
+/**
+ * A compiled guide may not spend more passive points than its level and quests
+ * pay for, and its labs may not run ahead of the level that unlocks them.
+ */
+function pointAndLabErrors(build, ascendancies) {
+  const errors = [];
+  const steps = compiledSteps(build);
+  const hasBanditPoint = build.bandit === 'kill-all';
+
+  for (const step of steps) {
+    if (typeof step.points === 'number') {
+      const banditBonus = hasBanditPoint && step.level >= BANDIT_POINT_LEVEL ? 1 : 0;
+      const budget = step.level - 1 + questPoints(step.level) + banditBonus;
+      if (step.points > budget) {
+        errors.push(
+          `step "${step.id}" at level ${step.level} spends ${step.points} points; budget is ${budget}`,
+        );
+      }
+    }
+    if (step.root === 'maps' && step.level < ACT_10_LEVEL) {
+      errors.push(
+        `step "${step.id}" is under maps at level ${step.level}; maps starts after Act 10 at level ${ACT_10_LEVEL}`,
+      );
+    }
+    if (step.labs !== undefined) {
+      if (!Number.isInteger(step.labs) || step.labs < 0 || step.labs > 4) {
+        errors.push(`step "${step.id}" has invalid labs ${step.labs}; expected 0-4`);
+      } else {
+        const gate = LAB_LEVEL_GATES[step.labs];
+        if (gate && step.level < gate) {
+          errors.push(
+            `step "${step.id}" at level ${step.level} has completed lab ${step.labs}; that lab needs level ${gate}`,
+          );
+        }
+      }
+    }
+  }
+
+  const order = build.ascendancyOrder ?? [];
+  const ascendancy = ascendancies[build.ascendancyId];
+  const nodeIds = new Set((ascendancy?.nodes ?? []).map((node) => node.id));
+  const perLab = new Map();
+  if (!ascendancy) {
+    errors.push(`unknown ascendancy "${build.ascendancyId}"`);
+  }
+  for (const point of order) {
+    if (!Number.isInteger(point.lab) || point.lab < 1 || point.lab > 4) {
+      errors.push(`ascendancyOrder entry "${point.node}" has invalid lab ${point.lab}`);
+    } else {
+      perLab.set(point.lab, (perLab.get(point.lab) ?? 0) + 1);
+    }
+    if (ascendancy && !nodeIds.has(point.node)) {
+      errors.push(
+        `ascendancyOrder node "${point.node}" is not a ${build.ascendancyId} ascendancy node`,
+      );
+    }
+  }
+  for (let lab = 1; lab <= 4; lab += 1) {
+    const count = perLab.get(lab) ?? 0;
+    if (count !== 2) {
+      errors.push(`ascendancyOrder lists ${count} node(s) for lab ${lab}; each lab awards 2 points`);
+    }
+  }
+  const maxLevel = Math.max(0, ...steps.map((step) => step.level ?? 0));
+  if (maxLevel >= 100 && order.length !== 8) {
+    errors.push(`a level-100 guide needs 8 ascendancy points; ascendancyOrder lists ${order.length}`);
+  }
+
+  return errors;
+}
 
 // Seed-derived fields are built in seed-fields.mjs.
 
@@ -191,6 +349,18 @@ for (const build of builds) {
     build.status = 'draft';
   }
 }
+
+// Point and lab budgets are data invariants: a guide that spends points it has
+// not earned is rejected before anything is written.
+let budgetFailed = false;
+for (const build of builds) {
+  const errors = pointAndLabErrors(build, ascendanciesFull.ascendancies ?? {});
+  if (errors.length > 0) {
+    budgetFailed = true;
+    console.error(`build seed invalid: ${build.id}\n  ${errors.join('\n  ')}`);
+  }
+}
+if (budgetFailed) process.exit(1);
 
 // Publication is a property of the guide + signed claims, not a
 // status copied from an older compile. A draft high-score claim becomes verified

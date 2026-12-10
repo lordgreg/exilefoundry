@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { SITE_ORIGIN } from './src/core/site.ts';
 import { siteGraph } from './src/core/seo.ts';
-import { RELEASES } from './src/changelog.ts';
+import { RELEASES } from './src/content/changelog.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
 
@@ -185,6 +185,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

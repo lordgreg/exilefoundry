@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
-import { BUILDS, getBuildEntry } from '../../compiled-data/builds.ts';
+import { BUILDS, getBuildEntry, isBuildId } from '../../compiled-data/builds.ts';
 import { levelingPlan } from '../../core/builds/leveling.ts';
 import {
   currentStep,
@@ -25,8 +25,9 @@ import StepPlanPanel from '../StepPlanPanel.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
+import BuildUpdated from '../build/BuildUpdated.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancySelection.ts';
-import PobCode from '../build/PobCode.tsx';
+import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import StepPicker from '../build/StepPicker.tsx';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
@@ -37,18 +38,23 @@ import { JsonLd } from '../seo/JsonLd.tsx';
 import { truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
 import { SITE_ORIGIN } from '../../core/site.ts';
+import PageLoading from '../PageLoading.tsx';
+import { reloadOnStaleChunk } from '../reloadOnStaleChunk.ts';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
 }
 
+/**
+ * Lazy glob: the map keys are known up front, but a guide body is fetched only
+ * for the build being opened instead of bundling all 25 compiled guides.
+ */
 const builds = import.meta.glob<{ default: Build }>(
   '../../generated/poe1/builds/*.json',
-  { eager: true },
 );
 
-function buildById(id: string): Build | undefined {
-  return builds[`../../generated/poe1/builds/${id}.json`]?.default;
+function buildModule(id: string) {
+  return builds[`../../generated/poe1/builds/${id}.json`];
 }
 
 function hashParam(name: string): string | null {
@@ -57,7 +63,7 @@ function hashParam(name: string): string | null {
 
 function currentId(): string {
   const wanted = hashParam('build');
-  return wanted && buildById(wanted) ? wanted : (BUILDS[0]?.id ?? '');
+  return wanted && isBuildId(wanted) ? wanted : (BUILDS[0]?.id ?? '');
 }
 
 /** Keeps the step in the hash so a refresh lands on the same step, shareably. */
@@ -96,10 +102,77 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'changelog', label: 'Changelog' },
 ];
 
+/**
+ * Guide route: resolve the build id from the hash, then load only that build's
+ * compiled JSON. The body mounts once the data arrives, so its hooks never run
+ * against a half-resolved guide.
+ */
 export default function BuildPagePoe1() {
+  const [id, setId] = useState(currentId);
+  const [build, setBuild] = useState<Build | null>(null);
+  const [failed, setFailed] = useState<'missing' | 'stale' | null>(null);
+
+  useEffect(() => {
+    const onHash = () => setId(currentId());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    const load = buildModule(id);
+    setBuild(null);
+    setFailed(null);
+    if (!load) {
+      setFailed('missing');
+      return;
+    }
+    let cancelled = false;
+    load()
+      .then((module) => {
+        if (!cancelled) setBuild(module.default);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        // A deploy replaces the hashed chunk; reload once to pick up the new
+        // HTML, then fall through to the authored message if it is still gone.
+        return reloadOnStaleChunk(error);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed('stale');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (failed === 'missing') {
+    return (
+      <main className="mx-auto max-w-3xl px-5 py-12">
+        <p className="text-zinc-400">
+          No build has been compiled yet. Run <code>npm run builds:build</code>.
+        </p>
+      </main>
+    );
+  }
+
+  if (failed === 'stale') {
+    return (
+      <main className="mx-auto max-w-3xl px-5 py-12">
+        <p className="text-zinc-400">
+          This build guide could not be loaded. Reload the page to try again.
+        </p>
+      </main>
+    );
+  }
+
+  if (!build) return <PageLoading label="Loading build guide…" />;
+
+  return <BuildGuideBody key={build.id} build={build} />;
+}
+
+function BuildGuideBody({ build }: { build: Build }) {
   const treeArt = useOfficialTreeArtwork('poe1-passive');
   const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
-  const [id, setId] = useState(currentId);
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
   );
@@ -115,39 +188,22 @@ export default function BuildPagePoe1() {
   } | null>(null);
 
   useEffect(() => {
-    const onHash = () => {
-      setId(currentId());
-      setStepOverride(hashParam('step'));
-    };
+    const onHash = () => setStepOverride(hashParam('step'));
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const build = useMemo(() => buildById(id), [id]);
-
   usePageMeta({
-    title: buildGuideTitle(build?.name),
-    description: build
-      ? truncateDescription(build.summary)
-      : 'An ExileFoundry Path of Exile 1 build guide with leveling, ascendancy order, gear and a matching loot filter.',
+    title: buildGuideTitle(build.name),
+    description: truncateDescription(build.summary),
     canonicalPath: '/build.html',
-    sharePath: build ? `/build.html#build=${build.id}` : '/build.html',
+    sharePath: `/build.html#build=${build.id}`,
     ogType: 'article',
-    ogImage: build ? `${SITE_ORIGIN}/builds/${build.id}.webp` : undefined,
-    ogImageAlt: build ? `${build.name} key art` : undefined,
-    ogImageWidth: build ? 1400 : 1200,
-    ogImageHeight: build ? 788 : 630,
+    ogImage: `${SITE_ORIGIN}/builds/${build.id}.webp`,
+    ogImageAlt: `${build.name} key art`,
+    ogImageWidth: 1400,
+    ogImageHeight: 788,
   });
-
-  if (!build) {
-    return (
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        <p className="text-zinc-400">
-          No build has been compiled yet. Run <code>npm run builds:build</code>.
-        </p>
-      </main>
-    );
-  }
 
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
@@ -240,6 +296,10 @@ export default function BuildPagePoe1() {
             <PageHeading
               eyebrow={buildHeaderEyebrow(build)}
               title={build.name}
+            />
+            <BuildUpdated
+              changelog={build.changelog}
+              verifiedAt={catalogueEntry?.verifiedAt}
             />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
           </header>
@@ -566,7 +626,7 @@ export default function BuildPagePoe1() {
             </section>
           )}
 
-          {build.pob && <PobCode buildId={build.id} pob={build.pob} />}
+          {build.pob && <PathOfBuildingPanel buildId={build.id} pob={build.pob} />}
 
           <section aria-labelledby="filter">
             <h3

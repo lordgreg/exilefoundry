@@ -64,19 +64,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # `npm test` compiles the data, typechecks and runs every test once.
       - run: npm test
-      # tsc -b in `npm run build` covers src and vite.config.ts only.
-      - run: npm run build
+      # The site build reuses those generated files; it does not fetch assets.
+      - run: npm run build:site
       # The DEV artifact is what the owner accepts on dev.exilefoundry.app.
       # Validate it on promotion PRs without duplicating it on every develop PR.
       - name: Build the development artifact
         if: needs.changes.outputs.promotion == 'true'
-        run: DEPLOY_ENV=development npx vite build --outDir dist-dev --emptyOutDir
+        run: |
+          npm run build:assets
+          DEPLOY_ENV=development npm run build:site -- --outDir dist-dev --emptyOutDir
       # Fails on changed and on new untracked generated files alike.
       - name: Committed generated data matches the sources
-        run: |
-          git status --porcelain -- src/generated
-          test -z "$(git status --porcelain -- src/generated)"
+        run: node scripts/ci/verify-generated.mjs
       - name: Upload the behaviour audit report
         if: needs.changes.outputs.meta == 'true'
         uses: actions/upload-artifact@v7

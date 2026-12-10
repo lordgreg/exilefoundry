@@ -171,6 +171,60 @@ describe('PoE 2 preset rule composition', () => {
     )).toBe(true);
   });
 
+  it('shows early-campaign used-slot gear and hides off-focus gear', () => {
+    const focus = {
+      id: 'oracle',
+      familyId: 'caster',
+      classesByPhase: {
+        campaign: ['Wands', 'Sceptres', 'Foci'],
+        maps: ['Wands', 'Sceptres', 'Foci'],
+        endgame: ['Wands', 'Sceptres', 'Foci'],
+      },
+    } as const;
+    const evaluate = (
+      filter: ReturnType<typeof buildPoe2Preset>,
+      item: Record<string, unknown>,
+    ) => matchPoe2StarterCandidate(filter, item).match?.action;
+
+    const soft = buildPoe2Preset(
+      { mode: 'build', buildId: focus.id, phase: 'campaign', strictness: 'soft' },
+      focus,
+    );
+    const intHelmet = {
+      className: 'Helmets', rarity: 'Magic', itemLevel: 3, areaLevel: 3,
+      baseArmour: 0, baseEvasion: 0, baseEnergyShield: 20,
+    };
+    const strHelmet = {
+      className: 'Helmets', rarity: 'Magic', itemLevel: 3, areaLevel: 3,
+      baseArmour: 29, baseEvasion: 0, baseEnergyShield: 0,
+    };
+    expect(evaluate(soft, intHelmet)).toBe('Show');
+    expect(evaluate(soft, strHelmet)).toBe('Hide');
+    expect(evaluate(soft, {
+      className: 'Bows', rarity: 'Magic', itemLevel: 3, areaLevel: 3,
+    })).toBe('Hide');
+    expect(evaluate(soft, {
+      className: 'Rings', rarity: 'Magic', itemLevel: 3, areaLevel: 3,
+    })).toBe('Show');
+
+    const strict = buildPoe2Preset(
+      { mode: 'build', buildId: focus.id, phase: 'campaign', strictness: 'strict' },
+      focus,
+    );
+    expect(evaluate(strict, {
+      ...intHelmet, rarity: 'Normal', itemLevel: 5, areaLevel: 5,
+    })).toBe('Show');
+    expect(evaluate(strict, {
+      ...intHelmet, rarity: 'Normal', itemLevel: 15, areaLevel: 15,
+    })).toBe('Hide');
+    expect(evaluate(strict, {
+      ...intHelmet, itemLevel: 15, areaLevel: 15,
+    })).toBe('Show');
+    expect(evaluate(strict, {
+      ...intHelmet, itemLevel: 25, areaLevel: 25,
+    })).toBe('Hide');
+  });
+
   it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {
     const settings = {
       mode: 'family' as const,

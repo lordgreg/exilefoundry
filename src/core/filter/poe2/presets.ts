@@ -21,6 +21,8 @@ export type Poe2PresetSelection = Poe2PresetProfile & {
 
 export interface Poe2BuildFilterFocus {
   id: string;
+  /** The family the build belongs to; supplies its defence tags. */
+  familyId?: string;
   classesByPhase: Readonly<Record<PresetPhase, readonly string[]>>;
 }
 
@@ -46,7 +48,15 @@ function familyFocus(
     if (!buildFocus || buildFocus.id !== selection.buildId) {
       throw new Error(`Unknown PoE 2 build filter profile: ${selection.buildId}`);
     }
-    return { ...empty, weaponClasses: [...buildFocus.classesByPhase[selection.phase]] };
+    const family = buildFocus.familyId
+      ? catalogue.families.find(({ id }) => id === buildFocus.familyId)
+      : undefined;
+    return {
+      ...empty,
+      weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
+      armourTags: family?.armourTags ?? [],
+      shieldTags: family?.shieldTags ?? [],
+    };
   }
   let familyId = selection.familyId;
   if (selection.mode === 'ascendancy') {
@@ -274,6 +284,39 @@ const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
 const JEWELLERY_CLASSES = ['Amulets', 'Belts', 'Rings'] as const;
 const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms', 'Talismans'] as const;
 const SHIELD_CLASSES = ['Shields', 'Bucklers', 'Foci'] as const;
+const WEAPON_CLASSES = [
+  'Bows',
+  'Claws',
+  'Crossbows',
+  'Daggers',
+  'Flails',
+  'One Hand Axes',
+  'One Hand Maces',
+  'One Hand Swords',
+  'Quarterstaves',
+  'Sceptres',
+  'Spears',
+  'Staves',
+  'Two Hand Axes',
+  'Two Hand Maces',
+  'Two Hand Swords',
+  'Wands',
+] as const;
+const QUIVER_CLASSES = ['Quivers'] as const;
+
+/**
+ * Every equipment class the junk pass may hide. Mirrors the PoE 1 equipment
+ * list so a build filter hides the weapons, armour and flasks it does not use
+ * instead of letting them reach the final Show fallback.
+ */
+const EQUIPMENT_CLASSES: readonly string[] = [
+  ...WEAPON_CLASSES,
+  ...SHIELD_CLASSES,
+  ...QUIVER_CLASSES,
+  ...ARMOUR_CLASSES,
+  ...JEWELLERY_CLASSES,
+  ...FLASK_CLASSES,
+];
 
 const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {
   str_armour: [
@@ -458,6 +501,48 @@ function gearMatrixRules(
   return rules;
 }
 
+/**
+ * PoE 1 leveling stages: early areas show the build's own Normal and Magic
+ * drops so a fresh character can replace starting gear. AreaLevel is the
+ * drop's area, not the item level used by the later gates.
+ */
+function campaignGearBandRules(
+  selection: Poe2PresetSelection,
+  equipment: readonly string[],
+  { tags = [] }: { tags?: readonly string[] } = {},
+): Poe2Rule[] {
+  if (selection.phase !== 'campaign' || selection.mode === 'from-scratch') return [];
+  const bands = [
+    { min: 0, max: 9, rarities: ['Normal', 'Magic'] as const },
+    { min: 10, max: 19, rarities: ['Magic'] as const },
+  ];
+  const tagSets = tags.length > 0 ? tags.map(tagConditions) : [[]];
+  const rules: Poe2Rule[] = [];
+  for (const defence of tagSets) {
+    for (const className of equipment) {
+      for (const band of bands) {
+        for (const rarity of band.rarities) {
+          rules.push({
+            action: 'Show',
+            conditions: [
+              ...defence,
+              { condition: 'AreaLevel', operator: '>=', value: band.min },
+              { condition: 'AreaLevel', operator: '<=', value: band.max },
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'Rarity', operator: '==', value: rarity },
+            ],
+            styles: stylesFor(
+              gearStylePriority(className, rarity === 'Magic' ? 'magic' : 'normal'),
+              selection,
+            ),
+          });
+        }
+      }
+    }
+  }
+  return rules;
+}
+
 function gearJunkRules(
   selection: Poe2PresetSelection,
   groups: readonly { classes: readonly string[]; tags?: readonly string[] }[],
@@ -544,6 +629,12 @@ export function buildPoe2Preset(
   rules.push(...waystoneTierRules(selection));
   pushPriority('waystones');
   pushPriority('quest-items');
+  rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
+  rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
+  rules.push(...campaignGearBandRules(selection, otherOffhand));
+  rules.push(...campaignGearBandRules(selection, ARMOUR_CLASSES, { tags: focus.armourTags }));
+  rules.push(...campaignGearBandRules(selection, JEWELLERY_CLASSES));
+  rules.push(...campaignGearBandRules(selection, FLASK_CLASSES));
   rules.push(...gearMatrixRules(selection, focus.weaponClasses));
   rules.push(...gearMatrixRules(selection, shieldClasses, { tags: focus.shieldTags }));
   rules.push(...gearMatrixRules(selection, otherOffhand));
@@ -558,6 +649,32 @@ export function buildPoe2Preset(
     { classes: JEWELLERY_CLASSES },
     { classes: FLASK_CLASSES },
   ]));
+  // PoE 1 parity: classes the build does not use are noise. Hide their Magic,
+  // Normal and Rare drops after the gear matrix has had its chance to show the
+  // build's own items. Uniques stay visible through the shared unique rule.
+  if (selection.mode !== 'from-scratch') {
+    const usedClasses = new Set<string>([
+      ...focus.weaponClasses,
+      ...shieldClasses,
+      ...otherOffhand,
+      ...ARMOUR_CLASSES,
+      ...JEWELLERY_CLASSES,
+      ...FLASK_CLASSES,
+    ]);
+    for (const className of EQUIPMENT_CLASSES) {
+      if (usedClasses.has(className)) continue;
+      for (const rarity of ['Magic', 'Normal', 'Rare'] as const) {
+        rules.push({
+          action: 'Hide',
+          conditions: [
+            { condition: 'Class', operator: '==', value: className },
+            { condition: 'Rarity', operator: '==', value: rarity },
+          ],
+          styles: [],
+        });
+      }
+    }
+  }
   pushPriority('gear-focus');
   rules.push({
     action: 'Show',

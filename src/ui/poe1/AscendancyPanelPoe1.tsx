@@ -75,7 +75,7 @@ function OfficialAscendancyGraph({
     const node = officialId === undefined
       ? undefined
       : topology.nodes.find((candidate) =>
-        candidate.id === officialId && candidate.notable && candidate.name === authored?.name);
+        candidate.id === officialId && candidate.name === authored?.name);
     if (node) {
       selectedIds.add(node.id);
       labBySkill.set(node.id, point.lab);
@@ -614,11 +614,19 @@ export default function AscendancyPanelPoe1({
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {LAB_MILESTONES.map((milestone) => {
-          const point = selected.find((entry) => entry.lab === milestone.lab);
-          const pointIndex = point ? selected.indexOf(point) + 1 : null;
-          const node = point
-            ? ascendancy.nodes.find((entry) => entry.id === point.node)
-            : undefined;
+          const points = selected.filter((entry) => entry.lab === milestone.lab);
+          const nodes = points
+            .map((entry) => ascendancy.nodes.find((node) => node.id === entry.node))
+            .filter((node): node is FullAscendancyNode => Boolean(node));
+          const notable = nodes.find((node) => node.notable) ?? nodes[0];
+          const partners = nodes.filter((node) => node !== notable);
+          const firstIndex = points.length > 0 ? selected.indexOf(points[0]) + 1 : null;
+          const lastIndex = points.length > 0 ? selected.indexOf(points.at(-1)!) + 1 : null;
+          const pointLabel = firstIndex === null
+            ? milestone.name
+            : lastIndex !== null && lastIndex > firstIndex
+              ? `point ${firstIndex}–${lastIndex}`
+              : `point ${firstIndex}`;
           return (
             <div
               key={milestone.lab}
@@ -626,18 +634,23 @@ export default function AscendancyPanelPoe1({
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[10px] uppercase tracking-[0.14em] text-gold-300">
-                  {pointIndex ? `point ${pointIndex}` : milestone.name}
+                  {pointLabel}
                 </span>
                 <span className="text-[10px] text-zinc-400">
                   {milestone.name} · level ~{milestone.level}
                 </span>
               </div>
               <span className="mt-0.5 text-[11px] font-medium text-zinc-300">
-                {node ? node.name : 'No notable taken yet'}
+                {notable ? notable.name : 'No notable taken yet'}
               </span>
-              {node && (
+              {partners.length > 0 && (
+                <span className="text-[10px] leading-snug text-zinc-400">
+                  with {partners.map((node) => node.name).join(', ')}
+                </span>
+              )}
+              {notable && (
                 <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-zinc-400">
-                  {node.effect.map((line) => (
+                  {notable.effect.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
                 </ul>

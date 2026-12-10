@@ -1,12 +1,24 @@
 import type { WriteSnapshot } from './snapshot.ts';
+import type { BuildPlannerWriteSnapshot } from './buildPlannerSync.ts';
 import type { GameId } from '../core/games/types.ts';
 
 const DB_NAME = 'filterpath';
 const STORE = 'handles';
 const DIRECTORY_KEY = 'filters-directory';
 const SNAPSHOTS_KEY = 'filters-writes';
+const BUILD_PLANNER_DIRECTORY_KEY = 'buildplanner-directory';
+const BUILD_PLANNER_SNAPSHOTS_KEY = 'buildplanner-writes';
 
-function keys(game: GameId) {
+/** Separate folder memories: filters and the PoE 2 Build Planner. */
+export type HandleKind = 'filters' | 'build-planner';
+
+function keys(game: GameId, kind: HandleKind = 'filters') {
+  if (kind === 'build-planner') {
+    return {
+      directory: `${BUILD_PLANNER_DIRECTORY_KEY}:${game}`,
+      snapshots: `${BUILD_PLANNER_SNAPSHOTS_KEY}:${game}`,
+    };
+  }
   return game === 'poe1'
     ? { directory: DIRECTORY_KEY, snapshots: SNAPSHOTS_KEY }
     : { directory: `${DIRECTORY_KEY}:${game}`, snapshots: `${SNAPSHOTS_KEY}:${game}` };
@@ -77,17 +89,21 @@ function transaction<T>(
 export async function saveDirectoryHandle(
   handle: FileSystemDirectoryHandle,
   game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
 ): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
-  await transaction('readwrite', (store) => store.put(handle, keys(game).directory));
+  await transaction('readwrite', (store) => store.put(handle, keys(game, kind).directory));
 }
 
-export async function loadDirectoryHandle(game: GameId = 'poe1'): Promise<FileSystemDirectoryHandle | null> {
+export async function loadDirectoryHandle(
+  game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
+): Promise<FileSystemDirectoryHandle | null> {
   if (typeof indexedDB === 'undefined') return null;
   try {
     const value = await transaction<FileSystemDirectoryHandle | undefined>(
       'readonly',
-      (store) => store.get(keys(game).directory),
+      (store) => store.get(keys(game, kind).directory),
     );
     return value ?? null;
   } catch {
@@ -95,21 +111,27 @@ export async function loadDirectoryHandle(game: GameId = 'poe1'): Promise<FileSy
   }
 }
 
-export async function clearDirectoryHandle(game: GameId = 'poe1'): Promise<void> {
+export async function clearDirectoryHandle(
+  game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
+): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
-  const gameKeys = keys(game);
+  const gameKeys = keys(game, kind);
   await transaction('readwrite', (store) => {
     store.delete(gameKeys.snapshots);
     return store.delete(gameKeys.directory);
   });
 }
 
-async function readSnapshots(game: GameId): Promise<Record<string, WriteSnapshot>> {
+async function readSnapshots(
+  game: GameId,
+  kind: HandleKind = 'filters',
+): Promise<Record<string, WriteSnapshot>> {
   if (typeof indexedDB === 'undefined') return {};
   try {
     const value = await transaction<Record<string, WriteSnapshot> | undefined>(
       'readonly',
-      (store) => store.get(keys(game).snapshots),
+      (store) => store.get(keys(game, kind).snapshots),
     );
     return value && typeof value === 'object' ? value : {};
   } catch {
@@ -121,15 +143,20 @@ async function readSnapshots(game: GameId): Promise<Record<string, WriteSnapshot
 export async function loadWriteSnapshot(
   fileName: string,
   game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
 ): Promise<WriteSnapshot | null> {
-  const snapshots = await readSnapshots(game);
+  const snapshots = await readSnapshots(game, kind);
   return snapshots[fileName.toLowerCase()] ?? null;
 }
 
-export async function saveWriteSnapshot(snapshot: WriteSnapshot, game: GameId = 'poe1'): Promise<void> {
+export async function saveWriteSnapshot(
+  snapshot: WriteSnapshot,
+  game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
+): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
   try {
-    const snapshotKey = keys(game).snapshots;
+    const snapshotKey = keys(game, kind).snapshots;
     await transaction('readwrite', (store) => {
       const request = store.get(snapshotKey);
       request.onsuccess = () => {
@@ -146,10 +173,47 @@ export async function saveWriteSnapshot(snapshot: WriteSnapshot, game: GameId = 
   }
 }
 
-export async function clearWriteSnapshot(fileName: string, game: GameId = 'poe1'): Promise<void> {
+/** What ExileFoundry last wrote to one Build Planner file, if remembered. */
+export async function loadBuildPlannerWriteSnapshot(
+  fileName: string,
+  game: GameId = 'poe2',
+): Promise<BuildPlannerWriteSnapshot | null> {
+  const snapshots = await readSnapshots(game, 'build-planner') as unknown as
+    Record<string, BuildPlannerWriteSnapshot>;
+  return snapshots[fileName.toLowerCase()] ?? null;
+}
+
+export async function saveBuildPlannerWriteSnapshot(
+  snapshot: BuildPlannerWriteSnapshot,
+  game: GameId = 'poe2',
+): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
   try {
-    const snapshotKey = keys(game).snapshots;
+    const snapshotKey = keys(game, 'build-planner').snapshots;
+    await transaction('readwrite', (store) => {
+      const request = store.get(snapshotKey);
+      request.onsuccess = () => {
+        const snapshots = request.result && typeof request.result === 'object'
+          ? { ...request.result as Record<string, BuildPlannerWriteSnapshot> }
+          : {};
+        snapshots[snapshot.fileName.toLowerCase()] = snapshot;
+        store.put(snapshots, snapshotKey);
+      };
+      return request;
+    });
+  } catch {
+    // Losing a snapshot only disables an automatic rewrite later.
+  }
+}
+
+export async function clearWriteSnapshot(
+  fileName: string,
+  game: GameId = 'poe1',
+  kind: HandleKind = 'filters',
+): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+  try {
+    const snapshotKey = keys(game, kind).snapshots;
     await transaction('readwrite', (store) => {
       const request = store.get(snapshotKey);
       request.onsuccess = () => {

@@ -13,6 +13,7 @@ import {
 import { autoBuildName } from '../core/filter/name.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
+  FILTER_PREFIX,
   SITE_NAME,
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
@@ -36,6 +37,7 @@ import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
+import SyncToast, { type SyncNotice } from './save/SyncToast.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
 import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
 import {
@@ -146,6 +148,7 @@ function FilterPageBody({
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
   const isStart = state.mode === 'start';
@@ -155,6 +158,7 @@ function FilterPageBody({
   const filenameNoticeRef = useRef<string | null>(null);
   /** The build arrived from a share code in this session. */
   const importedRef = useRef<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
   const [notice, setNotice] = useState<string | null>(() => {
     const clones = discardLegacyClones();
     const builds = discardLegacyBuilds();
@@ -208,6 +212,8 @@ function FilterPageBody({
           }),
     [state, customRules, isStart],
   );
+
+  const resolvedFileName = fileNameOverride ?? filter?.fileName ?? '';
 
   useEffect(() => {
     if (!dirty) return;
@@ -275,6 +281,7 @@ function FilterPageBody({
     setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
     setActiveBuildId(null);
+    setFileNameOverride(null);
     setNotice('Started a new filter.');
   };
 
@@ -290,13 +297,14 @@ function FilterPageBody({
     reset();
     setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
+    setFileNameOverride(null);
     setNotice('Reverted to the last saved state.');
   };
 
-  const download = async () => {
+  const download = async (fileName = resolvedFileName) => {
     if (!filter) return;
     if (folder.handle) {
-      const result = await folder.write(filter.fileName, filter.text, {
+      const result = await folder.write(fileName, filter.text, {
         confirmOverwrite: true,
         source: { selection: asSelected(state), rules: customRules },
       });
@@ -312,7 +320,7 @@ function FilterPageBody({
       }
       setNotice(`${result.message} Downloading instead.`);
     }
-    downloadFilter(filter.fileName, filter.text);
+    downloadFilter(fileName, filter.text);
     // Writing the .filter counts as saving, so the "unsaved changes" badge clears.
     importedRef.current = null;
     commit(state, customRules);
@@ -322,24 +330,38 @@ function FilterPageBody({
   // builder still holds the build that wrote it and the file is untouched.
   // Otherwise the user checks the build and saves it explicitly.
   useEffect(() => {
+    const clearSyncError = () => {
+      setSyncNotice((current) => (current?.kind === 'error' ? null : current));
+    };
     if (!filter) return;
-    if (!folder.handle) return;
+    if (!folder.handle) {
+      clearSyncError();
+      return;
+    }
     const existing = folder.files.find((file) =>
-      sameFileName(file.name, filter.fileName),
+      sameFileName(file.name, resolvedFileName),
     );
-    if (!existing) return;
+    if (!existing) {
+      clearSyncError();
+      return;
+    }
 
     const updateKind = filterUpdateKind(existing, APP_VERSION, PRESET_VERSION);
-    if (!updateKind) return;
+    if (!updateKind) {
+      clearSyncError();
+      return;
+    }
 
-    const key = `${filter.fileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}`;
+    // Permission and the write probe re-arm the attempt: granting access, or
+    // fixing folder permissions and testing again, must retry the rewrite.
+    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
     if (outdatedNoticeRef.current === key) return;
     outdatedNoticeRef.current = key;
 
     const selection = asSelected(state);
     void folder
       .autoWrite({
-        fileName: filter.fileName,
+        fileName: resolvedFileName,
         text: filter.text,
         selection,
         rules: customRules,
@@ -348,29 +370,39 @@ function FilterPageBody({
       })
       .then((result) => {
         if (result.ok) {
-          setNotice(
-            updateKind === 'presets'
-              ? 'Your filter was updated with the latest presets.'
-              : 'Your filter was updated to the latest version.',
-          );
+          setSyncNotice({
+            kind: 'success',
+            title: 'Filter synced',
+            detail: `${resolvedFileName} in ${folder.handle?.name} was updated with ${
+              updateKind === 'presets' ? 'the latest presets' : 'the latest version'
+            }.`,
+          });
           return;
         }
-        setNotice(
-          `${filter.fileName} in ${folder.handle?.name} was made with ${
-            updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
-          }. Check the build, then Save to update it; the old file is kept as .bak.`,
-        );
+        setSyncNotice({
+          kind: 'error',
+          title: 'Filter sync failed',
+          detail: result.reason === 'write-failed'
+            ? `Could not write ${resolvedFileName} in ${folder.handle?.name}. Check the folder's write access, then try again; the old file is kept.`
+            : `${resolvedFileName} in ${folder.handle?.name} was made with ${
+                updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
+              }. Check the build, then Save to update it; the old file is kept as .bak.`,
+        });
       })
       .catch(() => {
-        setNotice(
-          `Could not update ${filter.fileName}. Check the build, then Save to update it.`,
-        );
+        setSyncNotice({
+          kind: 'error',
+          title: 'Filter sync failed',
+          detail: `Could not update ${resolvedFileName}. Check the build, then Save to update it.`,
+        });
       });
   }, [
-    filter?.fileName,
     filter?.text,
+    resolvedFileName,
     folder.files,
     folder.handle,
+    folder.permission,
+    folder.probe,
     folder.autoWrite,
     state,
     customRules,
@@ -380,9 +412,9 @@ function FilterPageBody({
   useEffect(() => {
     if (!filter) return;
     if (!folder.handle || folder.files.length === 0) return;
-    if (folder.files.some((file) => file.name === filter.fileName)) return;
+    if (folder.files.some((file) => file.name === resolvedFileName)) return;
 
-    const base = filter.fileName.replace(/\.filter$/, '');
+    const base = resolvedFileName.replace(/\.filter$/, '');
     const old = folder.files.find(
       (file) =>
         file.name.startsWith(`${base}-`) &&
@@ -390,13 +422,13 @@ function FilterPageBody({
     );
     if (!old) return;
 
-    const key = `${filter.fileName}:${old.name}`;
+    const key = `${resolvedFileName}:${old.name}`;
     if (filenameNoticeRef.current === key) return;
     filenameNoticeRef.current = key;
     setNotice(
-      `Filename changed. Download once to create ${filter.fileName}, then select it in-game.`,
+      `Filename changed. Download once to create ${resolvedFileName}, then select it in-game.`,
     );
-  }, [filter?.fileName, folder.files, folder.handle]);
+  }, [resolvedFileName, folder.files, folder.handle]);
 
   const loadBuild = (build: SavedBuild) => {
     if (isRetiredPresetState(build.state)) {
@@ -421,6 +453,7 @@ function FilterPageBody({
     ]);
     importedRef.current = null;
     setActiveBuildId(build.id);
+    setFileNameOverride(null);
   };
 
   /** Loads an ExileFoundry file from the connected folder back into the builder. */
@@ -457,6 +490,7 @@ function FilterPageBody({
     load(loaded, rules, [`Loaded ${file.name}.`, ...notices]);
     importedRef.current = null;
     setActiveBuildId(null);
+    setFileNameOverride(file.name);
   };
 
   const importSequence = useRef(0);
@@ -518,6 +552,7 @@ function FilterPageBody({
       load(importedState, rules, messages);
       importedRef.current = key;
       setActiveBuildId(null);
+      setFileNameOverride(null);
       return null;
     } catch (error) {
       return error instanceof Error ? error.message : 'Could not read that code';
@@ -625,7 +660,7 @@ function FilterPageBody({
             <p className="mt-2 max-w-xl text-[11px] text-zinc-400">
               Editing{' '}
               <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
-                {filter.fileName}
+                {resolvedFileName}
               </code>
             </p>
           )}
@@ -655,7 +690,7 @@ function FilterPageBody({
             showScratchStart
             themeId="poe1-filter-theme"
             classOrder={CLASS_ORDER}
-            scratchNote="Add rules under Advanced rules. Templates such as uniques, 6-links and T15 maps are one click away."
+            scratchNote="Add rules under Advanced rules. Start from a template such as uniques, 6-links or T15 maps."
             guideHref={(id) => `./build.html#build=${id}`}
           />
 
@@ -708,7 +743,9 @@ function FilterPageBody({
             <SaveBuildPanel
               state={state}
               customRules={customRules}
-              fileName={filter.fileName}
+              fileName={resolvedFileName}
+              autoFileName={filter.fileName}
+              fileNamePrefix={FILTER_PREFIX}
               text={filter.text}
               appVersion={APP_VERSION}
               dirty={dirty}
@@ -717,6 +754,7 @@ function FilterPageBody({
               activeBuildId={activeBuildId}
               folder={folder}
               onNameChange={(name) => update({ name })}
+              onFileNameChange={setFileNameOverride}
               onLoad={loadBuild}
               onLoadFile={loadFile}
               onSaved={(build) => {
@@ -751,7 +789,7 @@ function FilterPageBody({
 
             <FilterPreview
               text={filter.text}
-              fileName={filter.fileName}
+              fileName={resolvedFileName}
               ruleCount={filter.ruleCount}
               baseTypeCount={filter.baseTypeCount}
               warnings={filter.warnings}
@@ -762,7 +800,7 @@ function FilterPageBody({
         <InstallInstructions
           game="poe1"
           platform={folder.platform}
-          fileName={filter?.fileName}
+          fileName={resolvedFileName || undefined}
         />
       </main>
 
@@ -776,6 +814,8 @@ function FilterPageBody({
           onDownload={() => void download()}
         />
       )}
+
+      <SyncToast notice={syncNotice} onDismiss={() => setSyncNotice(null)} />
     </FilterPageShell>
   );
 }
@@ -818,6 +858,7 @@ export default function Wizard({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
           compile={{ compile: compileLocalPoe2Filter }}
           initialState={route.state as Poe2CandidateState | undefined}
           initialRules={imported}
+          preserveStoredGood={route.payload !== undefined}
         />
       </Suspense>
     );

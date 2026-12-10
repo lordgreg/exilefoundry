@@ -11,6 +11,8 @@ ascendancies:
     class: Witch
     nodes:
       - { id: minion-damage-and-life, name: "Minion Damage and Life", notable: false, effect: ["Minions have 10% increased maximum Life", "Minions deal 10% increased Damage"] }
+      - { id: minion-damage-and-life-b, name: "Minion Damage and Life", notable: false, effect: ["Minions have 10% increased maximum Life", "Minions deal 10% increased Damage"] }
+      - { id: minion-damage-and-life-c, name: "Minion Damage and Life", notable: false, effect: ["Minions have 10% increased maximum Life", "Minions deal 10% increased Damage"] }
       - { id: minion-damage-skill-duration, name: "Minion Damage, Skill Duration", notable: false, effect: ["10% increased Skill Effect Duration", "Minions deal 10% increased Damage"] }
       - { id: minion-damage-cast-speed, name: "Minion Damage, Cast Speed", notable: false, effect: ["4% increased Cast Speed", "Minions deal 10% increased Damage"] }
       - { id: minion-damage-mana, name: "Minion Damage, Mana", notable: false, effect: ["8% increased maximum Mana", "Minions deal 10% increased Damage"] }
@@ -32,6 +34,7 @@ ascendancies:
       - { id: projectile-damage-attack-speed, name: "Projectile Damage, Attack Speed", notable: false, effect: ["5% increased Attack Speed", "10% increased Projectile Damage"] }
       - { id: projectile-damage-accuracy, name: "Projectile Damage, Accuracy", notable: false, effect: ["10% increased Projectile Damage", "10% increased Accuracy Rating"] }
       - { id: projectile-damage-projectile-speed, name: "Projectile Damage, Projectile Speed", notable: false, effect: ["10% increased Projectile Speed", "10% increased Projectile Damage"] }
+      - { id: projectile-damage-projectile-speed-b, name: "Projectile Damage, Projectile Speed", notable: false, effect: ["10% increased Projectile Speed", "10% increased Projectile Damage"] }
       - { id: projectile-damage-mirage-archer-duration, name: "Projectile Damage, Mirage Archer Duration", notable: false, effect: ["10% increased Projectile Damage", "15% increased Mirage Archer Duration"] }
       - { id: focal-point, name: "Focal Point", notable: true, effect: ["75% increased Effect of your Marks", "25% less Damage taken from other Enemies near your Marked Enemy", "Your Mark Transfers to another Enemy within 3 metres when the Marked Enemy dies"] }
       - { id: ricochet, name: "Ricochet", notable: true, effect: ["Skills Chain +1 times", "Projectiles have 30% chance to be able to Chain when colliding with terrain"] }
@@ -56,6 +59,7 @@ ascendancies:
       - { id: harmony-of-purpose, name: "Harmony of Purpose", notable: true, effect: ["Gain a random Shrine buff every 10 seconds", "Random Shrine buffs have a base duration of 20 seconds"] }
       - { id: unwavering-faith, name: "Unwavering Faith", notable: true, effect: ["50% increased Reservation Efficiency of Skills"] }
       - { id: armour-and-energy-shield-minion-damage, name: "Armour and Energy Shield, Minion Damage", notable: false, effect: ["14% increased Armour", "5% increased maximum Energy Shield", "Minions deal 10% increased Damage"] }
+      - { id: armour-and-energy-shield-minion-damage-b, name: "Armour and Energy Shield, Minion Damage", notable: false, effect: ["14% increased Armour", "5% increased maximum Energy Shield", "Minions deal 10% increased Damage"] }
       - { id: radiant-crusade, name: "Radiant Crusade", notable: true, effect: ["20% of Damage from Hits is taken from your Sentinel of Radiance's Life before you", "Grants Level 20 Summon Sentinel of Radiance"] }
       - { id: unwavering-crusade, name: "Unwavering Crusade", notable: true, effect: ["Grants Level 20 Summon Elemental Relic", "25% chance to Trigger Level 20 Summon Elemental Relic when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy"] }
       - { id: hallowing-flame-effect, name: "Hallowing Flame Effect", notable: false, effect: ["20% increased magnitude of Hallowing Flame you inflict"] }
@@ -66,6 +70,7 @@ ascendancies:
     class: Marauder
     nodes:
       - { id: armour-endurance-charge-duration, name: "Armour, Endurance Charge Duration", notable: false, effect: ["15% increased Armour", "15% increased Endurance Charge Duration"] }
+      - { id: armour-endurance-charge-duration-b, name: "Armour, Endurance Charge Duration", notable: false, effect: ["15% increased Armour", "15% increased Endurance Charge Duration"] }
       - { id: armour-attack-speed, name: "Armour, Attack Speed", notable: false, effect: ["5% increased Attack Speed", "15% increased Armour"] }
       - { id: armour-movement-speed, name: "Armour, Movement Speed", notable: false, effect: ["15% increased Armour", "4% increased Movement Speed"] }
       - { id: armour-stun-duration, name: "Armour, Stun Duration", notable: false, effect: ["15% increased Armour", "20% increased Stun Duration on Enemies"] }
@@ -91,6 +96,12 @@ ascendancies:
       - (Arcane Surge grants 20% increased Cast Speed and 30% increased Mana Regeneration
         rate, for 4 seconds)
     - id: mana-regeneration-totem-placement-speed
+      name: Mana Regeneration, Totem Placement Speed
+      notable: false
+      effect:
+      - 20% increased Mana Regeneration Rate
+      - 20% increased Totem Placement speed
+    - id: mana-regeneration-totem-placement-speed-b
       name: Mana Regeneration, Totem Placement Speed
       notable: false
       effect:
@@ -178,7 +189,19 @@ ascendancies:
       effect:
       - 10% increased Elemental Damage
       - 4% increased Attack and Cast Speed
+    - id: elemental-damage-attack-and-cast-speed-b
+      name: Elemental Damage, Attack and Cast Speed
+      notable: false
+      effect:
+      - 10% increased Elemental Damage
+      - 4% increased Attack and Cast Speed
     - id: elemental-damage-and-resistances
+      name: Elemental Damage and Resistances
+      notable: false
+      effect:
+      - +6% to all Elemental Resistances
+      - 10% increased Elemental Damage
+    - id: elemental-damage-and-resistances-b
       name: Elemental Damage and Resistances
       notable: false
       effect:
@@ -392,6 +415,18 @@ ascendancies:
       effect:
       - 10% increased Fire Damage
       - Regenerate 0.5% of Life per second
+    - id: life-regeneration-fire-damage-b
+      name: Life Regeneration, Fire Damage
+      notable: false
+      effect:
+      - 10% increased Fire Damage
+      - Regenerate 0.5% of Life per second
+    - id: life-regeneration-fire-damage-c
+      name: Life Regeneration, Fire Damage
+      notable: false
+      effect:
+      - 10% increased Fire Damage
+      - Regenerate 0.5% of Life per second
     - id: life-regeneration-warcry-duration
       name: Life Regeneration, Warcry Duration
       notable: false
@@ -467,7 +502,21 @@ ascendancies:
       effect:
       - 10% increased Attack Damage
       - 5% increased Attack Speed
+    - id: attack-damage-attack-speed-b
+      name: Attack Damage, Attack Speed
+      notable: false
+      effect:
+      - 10% increased Attack Damage
+      - 5% increased Attack Speed
     - id: attack-damage-life-leech
+      name: Attack Damage, Life Leech
+      notable: false
+      effect:
+      - 10% increased Attack Damage
+      - 0.4% of Attack Damage Leeched as Life
+      - (Leeched Life is recovered over time. Multiple Leeches can occur simultaneously,
+        up to a maximum rate)
+    - id: attack-damage-life-leech-b
       name: Attack Damage, Life Leech
       notable: false
       effect:
@@ -554,6 +603,7 @@ ascendancies:
     class: Templar
     nodes:
       - { id: elemental-damage-critical-strike-multiplier, name: "Elemental Damage, Critical Strike Multiplier", notable: false, effect: ["10% increased Elemental Damage", "+10% to Critical Strike Multiplier"] }
+      - { id: elemental-damage-critical-strike-multiplier-b, name: "Elemental Damage, Critical Strike Multiplier", notable: false, effect: ["10% increased Elemental Damage", "+10% to Critical Strike Multiplier"] }
       - { id: elemental-damage-life-regeneration, name: "Elemental Damage, Life Regeneration", notable: false, effect: ["10% increased Elemental Damage", "Regenerate 0.5% of Life per second"] }
       - { id: elemental-damage-attack-and-cast-speed, name: "Elemental Damage, Attack and Cast Speed", notable: false, effect: ["10% increased Elemental Damage", "4% increased Attack and Cast Speed"] }
       - { id: elemental-damage-and-resistances, name: "Elemental Damage and Resistances", notable: false, effect: ["10% increased Elemental Damage", "+6% to all Elemental Resistances"] }

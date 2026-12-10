@@ -9,8 +9,10 @@ import {
   buildPoe1TreeArtMap,
   buildPoe2AscendancyBackground,
   buildPoe2AscendancyTopology,
+  buildPoe2CenterArt,
+  buildPoe2CenterRings,
   buildPoe2TreeArtMap,
-  buildPoe2TreeBackgrounds,
+  poe2ClassStartRotation,
 } from './officialTreeArtwork.ts';
 
 const rect = { x: 2, y: 3, w: 12, h: 13 };
@@ -27,13 +29,13 @@ function poe2Sheet(image: string, keys: readonly string[]) {
 }
 
 describe('official tree-art metadata adapters', () => {
-  it('covers every authored PoE 1 ascendancy notable with a reviewed pinned skill ID', () => {
+  it('covers every authored PoE 1 ascendancy node with a reviewed pinned skill ID', () => {
     const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
     for (const [ascendancyId, ascendancy] of Object.entries(ascendancies.ascendancies)) {
-      const notableIds = ascendancy.nodes.filter((node) => node.notable).map((node) => node.id);
-      expect(Object.keys(mapping[ascendancyId] ?? {}).sort()).toEqual(notableIds.sort());
+      const nodeIds = ascendancy.nodes.map((node) => node.id);
+      expect(Object.keys(mapping[ascendancyId] ?? {}).sort()).toEqual(nodeIds.sort());
       expect(new Set(Object.values(mapping[ascendancyId] ?? {})).size)
-        .toBe(notableIds.length);
+        .toBe(nodeIds.length);
     }
     expect(poe1AscendancyNodeIds.source)
       .toContain('550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3');
@@ -255,15 +257,17 @@ describe('official tree-art metadata adapters', () => {
     expect(frames.has('22')).toBe(false);
   });
 
-  it('places the PoE 2 start-node group background at every class start', () => {
+  it('draws one root ring set, rotated to the selected class start', () => {
     const data = {
-      classes: [],
+      classes: [
+        { name: 'Witch', ascendancies: [] },
+        { name: 'Warrior', ascendancies: [] },
+      ],
       nodes: {
-        a: { skill: 1, name: 'WITCH', x: 10, y: 20, classStartIndex: [0, 1] },
-        b: { skill: 2, name: 'RANGER', x: -10, y: -20, classStartIndex: [2, 3] },
-        c: { skill: 3, name: 'Passive', x: 5, y: 5 },
+        a: { skill: 1, name: 'WITCH', x: 0, y: -1000, classStartIndex: [0] },
+        b: { skill: 2, name: 'WARRIOR', x: -866, y: 500, classStartIndex: [1] },
       },
-    } as unknown as Parameters<typeof buildPoe2TreeBackgrounds>[0];
+    } as unknown as Parameters<typeof buildPoe2CenterRings>[0];
     const atlas = {
       frames: {
         'startNode:MainCircle': { frame: { x: 2000, y: 0, w: 2000, h: 2000 } },
@@ -274,37 +278,52 @@ describe('official tree-art metadata adapters', () => {
         scale: '0.5',
         size: { w: 4000, h: 2000 },
       },
-    } as unknown as Parameters<typeof buildPoe2TreeBackgrounds>[1];
+    } as unknown as Parameters<typeof buildPoe2CenterRings>[1];
 
-    expect(buildPoe2TreeBackgrounds(data, atlas)).toEqual([
-      {
-        x: -10,
-        y: -20,
+    expect(buildPoe2CenterRings(data, atlas, 'Witch')).toMatchObject({
+      ring: {
         width: 4000,
         height: 4000,
-        frame: {
-          href: '/__official-assets/poe2-passive/assets/group-background.webp',
-          sheetWidth: 4000,
-          sheetHeight: 2000,
-          x: 2000,
-          y: 0,
-          width: 2000,
-          height: 2000,
-        },
+        frame: { href: '/__official-assets/poe2-passive/assets/group-background.webp' },
       },
-      {
-        x: 10,
-        y: 20,
-        width: 4000,
-        height: 4000,
-        frame: expect.objectContaining({
-          href: '/__official-assets/poe2-passive/assets/group-background.webp',
-        }),
-      },
-    ]);
+      highlight: { width: 4000, height: 4000, rotation: 0 },
+    });
+    // 150° from the origin plus 90° for the ring's top marker.
+    expect(buildPoe2CenterRings(data, atlas, 'Warrior').highlight?.rotation).toBeCloseTo(240, 1);
+    expect(buildPoe2CenterRings(data, atlas).highlight).toBeUndefined();
+    expect(poe2ClassStartRotation(data, 'Unknown')).toBeUndefined();
   });
 
-  it('selects the PoE 2 class art frame by the ascendancy position', () => {
+  it('resolves the base class art frame for the tree centre', () => {
+    const atlas = {
+      frames: {
+        'classWarrior:Class0': { frame: { x: 0, y: 0, w: 1500, h: 1500 } },
+        'classWarrior:Class1': { frame: { x: 1500, y: 0, w: 1500, h: 1500 } },
+      },
+      meta: {
+        image: 'https://web.poecdn.com/image/background-warrior.webp?digest=ignored',
+        scale: '0.5',
+        size: { w: 3000, h: 3000 },
+      },
+    } as unknown as Parameters<typeof buildPoe2CenterArt>[0];
+
+    expect(buildPoe2CenterArt(atlas, 'Warrior')).toEqual({
+      width: 3000,
+      height: 3000,
+      frame: {
+        href: '/__official-assets/poe2-passive/assets/background-warrior.webp',
+        sheetWidth: 3000,
+        sheetHeight: 3000,
+        x: 0,
+        y: 0,
+        width: 1500,
+        height: 1500,
+      },
+    });
+    expect(buildPoe2CenterArt(atlas, 'Witch')).toBeUndefined();
+  });
+
+  it('selects the PoE 2 ascendancy art, not the base class frame', () => {
     const data = {
       classes: [
         {
@@ -336,9 +355,18 @@ describe('official tree-art metadata adapters', () => {
       },
     }) as unknown as Parameters<typeof buildPoe2AscendancyBackground>[1];
 
+    // Class0 is the base class illustration; the first ascendancy starts at
+    // Class1.
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1']),
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
+      'Infernalist',
+    )).toMatchObject({
+      frame: { x: 1500, y: 0 },
+    });
+    expect(buildPoe2AscendancyBackground(
+      data,
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
       'Blood Mage',
     )).toMatchObject({
       width: 3000,
@@ -347,23 +375,25 @@ describe('official tree-art metadata adapters', () => {
       offsetY: 1332,
       frame: {
         href: '/__official-assets/poe2-passive/assets/background-witch.webp',
-        x: 1500,
-        y: 0,
+        x: 0,
+        y: 1500,
       },
     });
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-sorceress', ['classSorceress:Class0', 'classSorceress:Class1']),
+      atlas('background-sorceress', ['classSorceress:Class0', 'classSorceress:Class1', 'classSorceress:Class2']),
       'Chronomancer',
     )).toMatchObject({
       offsetX: -2.5,
       frame: expect.objectContaining({
         href: '/__official-assets/poe2-passive/assets/background-sorceress.webp',
+        x: 0,
+        y: 1500,
       }),
     });
     expect(buildPoe2AscendancyBackground(
       data,
-      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1']),
+      atlas('background-witch', ['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class2']),
       'Unknown Ascendancy',
     )).toBeUndefined();
   });

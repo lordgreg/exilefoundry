@@ -9,8 +9,10 @@ import StepPlanPanel from '../StepPlanPanel.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
+import BuildUpdated from '../build/BuildUpdated.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
-import PobCode from '../build/PobCode.tsx';
+import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
+import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
@@ -26,6 +28,8 @@ import {
 import {
   getPoe2Guide,
   POE2_GUIDES,
+  poe2OrderedSteps,
+  poe2StepSnapshot,
   type Poe2Guide,
   type Poe2GuideStep,
 } from '../../compiled-data/poe2Guides.ts';
@@ -48,6 +52,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pob', label: 'Path of Building' },
+  { id: 'build-planner', label: 'Build Planner' },
   { id: 'filter', label: 'Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
@@ -97,11 +102,11 @@ export function guideAnchorHash(buildId: string, stepId?: string): string {
   return `#build=${encodeURIComponent(buildId)}${stepId ? `&step=${encodeURIComponent(stepId)}` : ''}`;
 }
 
-function allSteps(guide: Poe2Guide): Poe2GuideStep[] {
-  return ROOT_IDS.flatMap((rootId) => guide.steps[rootId]?.sub ?? []);
-}
-
-/**
+/*
+ * The guide page uses the authored roots for navigation. The tree, gear and
+ * charm view comes from `poe2StepSnapshot`, shared with the Build Planner
+ * export.
+ *//**
  * Project the authored roots into the same step view the PoE 1 page uses.
  * The published PoE 1 compiler computes `from`; PoE 2 authors JSON directly,
  * so the page derives the same inclusive window here.
@@ -180,54 +185,24 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
   const roots = toStepRoots(guide);
   const step = resolveStepId(roots, stepId);
-  const orderedSteps = allSteps(guide);
+  const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
-  const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
   const plan = planFor(stepData);
   const chips = guideChips(guide);
-  const selectedTree = guide.tree.checkpoints?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.tree.checkpoints?.[entry.id])
-      .find(Boolean) ??
-    [];
-  const checkpointStep = guide.tree.checkpoints?.[step]
-    ? step
-    : orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .find((entry) => guide.tree.checkpoints?.[entry.id])?.id;
-  const previousCheckpoint = checkpointStep
-    ? orderedSteps
-      .slice(0, orderedSteps.findIndex((entry) => entry.id === checkpointStep))
-      .reverse()
-      .map((entry) => guide.tree.checkpoints?.[entry.id])
-      .find(Boolean)
-    : undefined;
+  const snapshot = poe2StepSnapshot(guide, step);
+  const selectedTree = snapshot.tree;
+  const previousCheckpoint = snapshot.previousTree;
   const currentStepView = currentStep(roots, step);
   const treeLabel = currentStepView ? stepRangeLabel(currentStepView) : guide.name;
-  const selectedAscendancy = guide.tree.ascendancyAllocations?.[step] ?? [];
+  const selectedAscendancy = snapshot.ascendancy;
   const ascendancySlugIds = usePoe2AscendancyIds(guide.ascendancy);
   const visibleAscendancyOrder = allocatedAscendancyAwards(
     guide.ascendancyOrder,
     ascendancySlugIds,
     selectedAscendancy,
   );
-  const selectedGear = guide.gear?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.gear?.[entry.id])
-      .find(Boolean) ??
-    [];
-  const selectedCharms = guide.charms?.[step] ??
-    orderedSteps
-      .slice(0, Math.max(stepIndex + 1, 0))
-      .reverse()
-      .map((entry) => guide.charms?.[entry.id])
-      .find(Boolean) ??
-    [];
+  const selectedGear = snapshot.gear;
+  const selectedCharms = snapshot.charms;
 
   const selectStep = (next: string) => {
     window.location.hash = guideAnchorHash(guide.id, next);
@@ -238,6 +213,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     pros: guide.pros ?? [],
     cons: guide.cons ?? [],
     guide: guide.guide as unknown as BuildGuide,
+    ratings: guide.ratings,
   };
 
   return (
@@ -253,14 +229,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             eyebrow={`${guide.className} / ${guide.ascendancy}`}
             title={guide.name}
           />
+          <BuildUpdated changelog={guide.changelog} />
           {chips.length > 0 && <BuildChips chips={chips} />}
-          {guide.ratings && (
-            <p className="mt-2 text-[11px] text-zinc-400">
-              tankiness {guide.ratings.tankiness}/10 · single target{' '}
-              {guide.ratings.singleTarget ?? '—'}/10 · clear {guide.ratings.clear ?? '—'}/10
-              · cost {guide.ratings.cost}/10
-            </p>
-          )}
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>
@@ -361,15 +331,17 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Passive Tree
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Pinned 0.5.0 tree geometry with this step&apos;s normal allocations
-          highlighted. The tree follows the selected step; the full node and
-          respec notes are in the Maps play notes below.
+          Pinned 0.5.5 tree geometry with this step&apos;s normal allocations
+          highlighted. The level-1 step previews the opening route until the
+          first checkpoint; the full node and respec notes are in the Maps play
+          notes below.
         </p>
         <div className="mt-3">
           <PassiveTreePoe2
             allocated={selectedTree}
             previousAllocated={previousCheckpoint}
             label={treeLabel}
+            className={guide.className}
           />
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -401,7 +373,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               gear={selectedGear}
               note="authored gear"
               showFlasks={false}
-              slotLabels={{ 'Weapon 2': 'Offhand' }}
               game="poe2"
             />
           ) : (
@@ -489,21 +460,13 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         )}
       </section>
 
-      {guide.pob ? (
-        <PobCode buildId={guide.id} pob={guide.pob} game="poe2" />
-      ) : (
-        <section aria-labelledby="pob">
-          <h3
-            id="pob"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
-          >
-            Path of Building
-          </h3>
-          <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-            No PoB2 export is published for this guide yet.
-          </p>
-        </section>
-      )}
+      <PathOfBuildingPanel
+        buildId={guide.id}
+        pob={guide.pob}
+        game="poe2"
+      />
+
+      <BuildPlannerExport guide={guide} />
 
       <section id="filter" aria-labelledby="filter-title">
         <h2
@@ -538,7 +501,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       )}
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-        Pinned game 0.5.0 / PoB2 v0.23.1. Schema validation is not proof of
+        Pinned game 0.5.5; PoB2 export v0.23.1. Schema validation is not proof of
         correctness.
       </p>
     </GuidePageLayout>

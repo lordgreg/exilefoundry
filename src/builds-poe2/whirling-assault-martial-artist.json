@@ -73,18 +73,13 @@
       "combo"
     ],
     "checkpoints": {
-      "campaign-clearfell": [
-        10364,
-        42857
-      ],
+      "campaign-clearfell": [],
       "campaign-frozen-locus": [
         10364,
         42857,
         7576,
         33866,
-        49220,
-        14725,
-        34233
+        49220
       ],
       "campaign-herald-ice": [
         10364,
@@ -101,12 +96,9 @@
         17088,
         42750,
         37691,
-        56453,
         36778,
         36479,
-        24647,
-        53149,
-        32683
+        24647
       ],
       "campaign-storm-wave": [
         10364,
@@ -123,29 +115,17 @@
         17088,
         42750,
         37691,
-        56453,
         36778,
         36479,
         24647,
-        53149,
-        32683,
         7054,
         21142,
-        55829,
-        1420,
-        40068,
-        48198,
         38676,
         27910,
-        53938,
-        36931,
         50635,
-        25971,
         43691,
         21746,
-        46782,
-        53698,
-        20916
+        46782
       ],
       "maps-whirling-swap": [
         10364,
@@ -200,13 +180,10 @@
         37389,
         28061,
         35878,
-        50884,
         15975,
-        62984,
         16123,
         34168,
-        62841,
-        53941
+        62841
       ],
       "maps-hollow-focus": [
         10364,
@@ -271,8 +248,6 @@
         61834,
         16705,
         34621,
-        535,
-        20677,
         58329,
         31950,
         8569,
@@ -612,31 +587,51 @@
       ]
     },
     "ascendancyAllocations": {
+      "campaign-storm-wave": [
+        19370,
+        34081
+      ],
       "maps-whirling-swap": [
         19370,
-        39595
+        34081,
+        39595,
+        52295
       ],
       "maps-hollow-focus": [
         19370,
+        20437,
+        34081,
+        39552,
         39595,
-        39552
+        52295
       ],
       "maps-crit": [
         19370,
+        20437,
+        34081,
+        39552,
         39595,
-        39552
+        52295
       ],
       "endgame-mantra": [
         19370,
-        39595,
+        20437,
+        34081,
+        37604,
         39552,
-        51546
+        39595,
+        51546,
+        52295
       ],
       "endgame-hollow": [
         19370,
-        39595,
+        20437,
+        34081,
+        37604,
         39552,
-        51546
+        39595,
+        51546,
+        52295
       ]
     }
   },
@@ -663,7 +658,7 @@
               ]
             }
           ],
-          "watch": "No previous step. Spend the first two uncut gems on Glacial Cascade and Frost Bomb, and take the first two small passives next to the Monk start: both skill speed nodes.",
+          "watch": "No previous step. Spend the first two uncut gems on Glacial Cascade and Frost Bomb, and take the first two small passives next to the Monk start: both skill speed nodes. The tree is trimmed to the legal budget here; the next step adds the two Skill Speed passives beside the Monk start.",
           "reason": "Authored from the cited 0.5.5 leveling routes and mapped to pinned gem names; there is no pinned PoB 2 checkpoint below level 20.",
           "goals": [
             "Buy a quarterstaff with flat physical damage as soon as the Act 1 vendor offers one.",
@@ -707,7 +702,7 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Font of Rage"
+                "Rage I"
               ]
             },
             {
@@ -728,7 +723,7 @@
           "reason": "Authored from the cited 0.5.5 campaign plans; the locus detonation pattern is stated by Maxroll's leveling notes and is consistent with the PoE Vault variant, but it is not measured at 0.5.0.",
           "goals": [
             "Place Frozen Locus behind the pack and detonate it with the last Glacial Cascade spike.",
-            "Add Concentrated Effect and Rage to Glacial Cascade as the first two supports.",
+            "Add Concentrated Area and Rage I to Glacial Cascade as the first two supports.",
             "Start collecting cold resistance for the Act 2 boss."
           ],
           "lookFor": [
@@ -772,7 +767,7 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Font of Rage",
+                "Rage I",
                 "Elemental Armament I"
               ]
             },
@@ -847,7 +842,7 @@
               "slot": "Main",
               "gems": [
                 "Storm Wave",
-                "Font of Rage",
+                "Rage I",
                 "Elemental Armament I",
                 "Innervate"
               ]
@@ -894,7 +889,7 @@
           "reason": "Authored from the cited 0.5.5 references, which all put the Storm Wave swap at level 21-22; the exact 0.5.0 fissure overlap is UNKNOWN and unmeasured.",
           "goals": [
             "Take the Act 2 skill points and both resistance rewards.",
-            "Run the first Trial of the Sekhemas as soon as it is offered; the first ascendancy pair is Hollow Focus Technique.",
+            "Run the first Trial of the Sekhemas as soon as it is offered; the first award is Hollow Focus Technique plus the Area of Effect small passive.",
             "Keep a freeze source on the bar for the Act 3 bosses."
           ],
           "lookFor": [
@@ -927,16 +922,12 @@
             "from": 14,
             "skill": "Storm Wave"
           }
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
+        },
         {
           "id": "maps-whirling-swap",
           "level": 45,
-          "label": "Whirling Assault in early maps",
-          "summary": "Whirling Assault is a very late skill and only feels correct with a quarterstaff that already carries roughly 400 physical DPS. Once it does, the spin replaces Storm Wave: Herald of Ash covers the packs the spin misses, Hollow Focus adds bells around you, and Charged Staff converts power charges into lightning waves.",
+          "label": "Whirling Assault in the late campaign",
+          "summary": "Whirling Assault is a very late skill and only feels correct with a quarterstaff that already carries roughly 400 physical DPS. Once it does, the spin replaces Storm Wave: Herald of Ash covers the packs the spin misses, Hollow Focus adds bells around you, and Charged Staff converts power charges into lightning waves. This is the last campaign stretch, not early maps; the level-62 step is the maps entry point.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1041,12 +1032,16 @@
               ]
             }
           ],
-          "band": "maps",
+          "band": "leveling",
           "trigger": {
             "from": 22,
             "slot": "weapon"
           }
-        },
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
         {
           "id": "maps-hollow-focus",
           "level": 62,
@@ -1228,15 +1223,18 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Oil Barrage",
                 "Magnified Area II"
               ]
             }
           ],
-          "watch": "Spirit Vessel needs the Forgotten Warden body armour; without it the companion group is dead weight and a rare evasion/energy shield chest is better. Charged Staff can silently lose its buff after a weapon swap in 0.5.5, so re-cast it rather than trusting the icon.",
+          "watch": "Spirit Vessel is granted by the Forgotten Warden body armour, not socketed from a gem: without that chest the companion group is dead weight and a rare evasion/energy shield chest is better. Charged Staff can silently lose its buff after a weapon swap in 0.5.5, so re-cast it rather than trusting the icon.",
           "reason": "Authored from the cited 0.5.5 references. The Charged Staff weapon-swap bug and the Spirit Vessel behaviour are UNKNOWN at 0.5.0 and must be re-tested in game.",
           "goals": [
             "Buy Forgotten Warden before adding the companion supports.",
@@ -1374,9 +1372,12 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Magnified Area II",
                 "Romira's Requital",
                 "Amanamu's Tithe"
@@ -1384,7 +1385,7 @@
             }
           ],
           "watch": "Ailith's Chimes is a 0.5.5 lineage support. If it is not obtainable at the pinned 0.5.0 patch, replace it with Prolonged Duration II and keep the rest of the Mantra group unchanged. Mana is the real limit on this step, not damage.",
-          "reason": "Authored from the cited 0.5.5 references. Lineage support availability at 0.5.0 is UNKNOWN; the guide never presents 0.5.5 numbers as 0.5.0 proof.",
+          "reason": "Authored from the cited 0.5.5 references. Lineage support availability at 0.5.0 is UNKNOWN; the guide never presents 0.5.5 numbers as a repository measurement.",
           "goals": [
             "Take the fourth ascendancy pair, Way of the Mountain.",
             "Push energy shield on the helmet, amulet and body armour before critical damage.",
@@ -1523,9 +1524,12 @@
               ]
             },
             {
-              "slot": "Companion",
+              "slot": "Companion (granted)",
               "gems": [
-                "Spirit Vessel",
+                {
+                  "name": "Spirit Vessel",
+                  "note": "Granted by Forgotten Warden; not a socketed gem."
+                },
                 "Magnified Area II",
                 "Romira's Requital",
                 "Amanamu's Tithe"
@@ -1593,11 +1597,28 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-whirling-swap",
+    "code": "eJztPdty27iS7_4KlKp255wqWuZdUiaeU04yyaQ2maTinJPHUzDZkrAmAQ4AWtE87UfsF-6XbDVASqRExZJlJxOHLy6ZBJvdjb53Q3r6j895Rm5AKib4-cAbugMCPBEp47PzwT8_vjwdD_7xy8nT91TP302flSzDO_4vJ4Q8Nf-RGwaLtyKF88HHD7_-OiBJRpX6neZwPngr-PWAJHMqaaJBvoEbyC5KLezyKc0UDIimcgb6XzUG7r-9Ackp45ciuQb9SoqyOB94A0JVAjx93oBOpWY0IxdSM6UHJEPw54MwGpwZ9F5ryBWhiWY3gJ8vQZ8PosEvJ0-r_whLDWTNdAbngzc3xCP_9z__S15lNEHAz6lKaApEFMAV0XMgCc0LymZ8QEoFl5AInn4CWghuYFuCzjZe4DdfEJsXvJTiT-DkjUhKRShPyesEyDOm4RC4QQvx0AD-DSTNUiKmBiJC_jWDHLg2bMopfjzkHWHzHb5v3nGphczJJ3pjX_Ab_hFT8nxOl2VGD4EeNaGHkYH-ac5kxviMXChFy0wTxg3nM6rvxv64xX5Lwm8iy8SCvDT8v4Iss7tgdlgyTXQpD3rHqPmO0diyqWAI6l-gFGQGfCEWII02zICUhWb5Qfs9br5kbLn1lnItKbL_BSgty0QzwVe0AAc5WxI1Z5Dh60V2yPsmLflyXfNCo8Lmv7ao5Yyf5vTzLfAJeXpmtNJ8vLxmhvNGQc0_aw2t_z1CRX-xQEhGr9AsPM-ASmtZLtZvfE6zRJk3bNww14DTqwzS84GWJQx-efoKcpKIkmtz94ZKRrl-nZ4PKnQqbAaE0xwuC0hWd8jqVmWlvAH5o6QZ08vzgTsgCt-5Del9Rpcga0ReZeKKZl6FDplBjk-8BU1Tqqnl7Nkr_GNIeAX5Jl5tgs5-eWpXbrDq18-FUKWEh-LWSymUfibyqyajzEVir97Co9Xzx7KngchOzpzVorgplQfZ9b-2MMZ_DWHcSdFzwRNAS6chvZBAL8uiEFI3SWsuIbjmVimqgGzCPpbKnbjuT-4HOoMOEvEyeb0vXbj6WFpaiOxnO56VEmOxBzMcfwI36rVhOlZqd6tMN2Dcg_lYo7P_9r5OAG1Cxw7X5mL_Xa5gHUvJJkrfl5_4wlb_BfzEneP0v7bP8MLeafRO42CnsRP_lQLU8t9BzLaS7E_aFvxj6dyN8HfmKXdqcu8q7-IqewmvJdyWQB5KxK0PfTd9nbT8Vcu13i7jDSjHsquF0P5i8ZbOOJuynU5qdd94qP3FoQX3WNq6kfy-wsQv2bmHjxN3on8hc1HKZxLodcXYjwvRJMUuIGYFeb33_jfgWroM2LuStgPLw8PhO5SUN-TpLWX8oWTJYIKINDdgjd6K9767i_k1gGNlqYFJHwQ-Bhe5O8jhHOQN7Q5z6nt7Rzn1A0fHOVtYfWdh7U4V7cPaPqx9JGHtThnvw9oHD2vfUnn9YEJAefpuumqpN8Rgs9t-qyA0IR0tCm20vj2fXkqAPxmf2Xc0HYK9TuyN2z3CGszxLqGJ0rdn0crafQJ6zUGpbru8vnsbs7YA3ps9XuOwH9sMqx8srcTY-93UpHRNlpksRUxJdeM2bjWgHMunFkL7G-I3VGnGZ-a5Djv8AqAgNSf3M8FNiMcS1Ynd91VX-FKg2dcVvlZd4e7DZF-xvFAjVOHTsisbuO5hWtrAjjYvm7gdF-ttCNtmuHdMvHeUwO3E9QByIQN4P18qltDsBc27iy6_Ab1ZkssF47O9ad0GfHSE-wVc96f4N5h2-Q68vC9tuPb4VGR6qJNojXr-bSYp15D-_cHidvO2l5v1iSYSe4TsayBHM6yJzwGtczOj-l6KaYlD2d0abReR1aoDdHoD_j1o9RcwPqQQl0igCt6wnOluot_dgKRXJU8pT-AAilug74HenajuWaSDLHsoHfgIeQFK21esOVddJvb6bTrQAHKsDrTwOSB84gmOVOPoSZbtCKDqJQTXHBJCNWHfRxC1C9cfXPZ_PA_eqe3WOKqHUngLPr3UdDrddhApqW7cpvJNMEfPU7VQ2l8u3kuRCT6D9EUpqd7p-lbLSL1uH3XYBfweVOKLeN-1L7FB9Lo1cbfexHE6v43ZAR2K_IppDbKrMVHd2rsZUa0_uua1idK3LxT2Nee-5tzXnP8azb8LNe9u_pkb-zb_LtT8vpp_5r19QWjX1NCCTfXFdJqxZHfQYBaR9aoDSN6Afw9EfwHjg2JKMpUiJ3jjwcLLT8sbkPwF3IhSthsX9sqtZdLG80fXSFu49AWVPWvzdz6D3Zfm-9J8n9jfafxqY5O7JrCOHcE6arO_iPcBGTvjhWBcP5dMIx9baXp1j6xv7kfvJtBjd3obyQNcRyYUPBf5Fd2xs2YBsSsOcRlruPfhLrqx7Hs0fY-m79HcvU79g9cjn2WMp90km1sHbK5Zfw-UbaHUN9z6hltvyPq4_PGMzPTtwt499-3Cvl34KNuFXyiUyet300tWzAVnfLarVCavkbbVsoOqZa0X3Eu9bCfK314--jZp3ybt26R9cf6HaZPutoRMwluqNMhlR0iBd0l1e19CGxCPtokdyPUd4L4DfM8d4Lt_Q3bfAu5bwIelbz92Q_THq7T1LeC-Bdy3gB9dTNF3Tvoac98C7lvAfQv4cRiyHy8w_S5awD9y1Nl3uvsoZM8ohGLjqE7eOpS6WnFwnrkB-dj93YXoIU7pO_022t1th7lIrp8LnpbNIn6r54AryHrJ3g2HNuSjv_J5B6J97aufdehnHfafdbjNISOsDitQu-XWYMJeJZL0PqYTupD79qL_SMY4-nmEvlPUzyPUPxJRsPRCa5pcq26azQpSLTmA4Cbke6B2F6J7JnciLyjHHXvwfoK1LraR3ZKdZod7j98OaYA5OpZsofSjm4BvLSDvWPaMSklnre_0f8cysrp8m3CsQRwrGk1kDp_kuJefIe-HOvqhjn6oo6-d90Mdj7m83g919EMdfS-0b6f0Qx39UEc_1PEoDdmPF5j2Qx1_8ajTFiMeyihb6O-mjUJHO-fuqITcbqU7oB7_04YdiB4Uhgq1-9SauX3osbUmzHvolm3j1wdg-_pkljE9f8M4dBtse_8nRZ7PWQ5qb3fcBHvsDnfj2CdS_TxbP8_Wz7P182z9PNtjKfv382z9PFs_z9bPs_XzbP08Wz_P9gN-v87uPD2RLBe8i6761t65ebX-6LR8E6X9DNYLmAJPHuy32j8xnr7AcnrrC4LwKqkv3zrbswJx9FhPA5neWPWdg0fX9fwAibgx9vRhtPnVXChtNKjJJHOVVJdv0-Y1iGM3v4lMX328tb9EJdOdHQN7hxzQUjIPHJ2GbGD0l5sN7ofHv1cX9kHkTFL1Af4ome6sotoVPylSr9n7JEUb9LEbugvTAyLRnHKal-oj0_POjpG9_5MiZsXeUWkT7NGhaSeOh4-4T5oj7p7rmhn3N0iP-W-dBuN3nOeMn-b0cz_SfvRI-4WmWcmeZUKkGWi9roq15Mws-kmR5rq9pW3rDUeL3G6c9yf8FZXl9Zxy9QGUyG661KteYkyJWbQvzZvAjw6HdiF7yAG0a0Y1VS8zsegymvb2T4rggv3Pnq2BHm0uuxDs3eCj_72EfmC9H1jv5zz7eYnHUbr5wfxTP5_fz-f3dvuHr7L38_n9fH4_n9_P53_X8WY_n_-95439fH4_n9__supjqBQ-vpMF_bx5P2_-g86b7yZN8AQwItetUlOLvsYSUxbbm8gN2EdTugvXQ1pwq5jt41wCtPtvM_QtB3zrYx1MVqDu3nbbROrbm67-vMAB5wVetwf2WoMS-58XeH38zF4LoR-9ML47y5S5KOWvn4tMqO6DhHYFWS3ZO9FsQz461dyB6AE7W2aaqbnYUVVb3T5kQ-tn7mMzu9A7ZDjrqlTzzqksvLH_MBauPn4Kq4VMfzygPx7QNy4ecUj2uJrm_XmH_rxDf96hP-_Q--T-vMPjPe9ASPWfMp8_SgBCrUIb6qIBnokoIGkehDDHIF5lNGFmEEglNAUiCuDKfM1_QvOCshkfEC0B_gUSrer5wP13NCBJRpVCcjy3_odrkJxm9UWqEuDp89U6NDKmefzrdAqJVueDAeEiBfxwto1cbJB7KcWfwMkbM7-LpeW6VfLgOI2iUex4bhCHThCM49gJ_XE0csKJ77td-HqhQbh9lAQx3v4qmwfHPRq5vmMIGE9GUUWF58Vu6HhB6HmOF478yPFG7njseCM_HDt-GIcjJ_CjMKroDUI_CJwgDkcTJ4hHo7ETjOKJ54T-KHJrboRBGFieOJE_GbtOFExi14kifxQ7URSEvhPFbhg5sedN4i6--b7h26UWMief6I1l2lYb4atwzI3CA9nmTYKR6_ieF_qO743CuGKkP5p47gY73bG3k6nBOB7FbdYGhtmWwfFo7NdsduMguiuzQ_vrHptnigjjRuEzqr-i1nth6Hih7zqhF40cswPxaPTlbfAmwdjx_Bg3o7klkVkZh7Hb3p7xZOTWm-ROvLhrq8KxHzl-NHJdx48mI8_xYzceO34cTcbVRvpjNzJ_Y8_xJ2bzfC-K6g3243HgBP7I9TY22wvwsxeP642Pxrjl0QRXNoUgngSeE4yC8aQlEMEkmkROMJnEoRO6iFXouZNbBWXsTcYrcQnjyUpo_MladLxw4kRBPBmjGAXjLmGKxv6kEqkoDqPAid3IrcTLiT0_jJ3YH4eeEwfj8diJQ98LOm251fHWYYwryDK1-kWZBANFXcqvLXWh7wZOOI7QfNVCGI3coCmJoRtV4hjFEyuTEy_0bhPMYIQC2BLPIB7VQhqP3A1LMhpH4YbAhsFoQ2yDIK6F1w-iieMHozg8TpDdCAXZm0TuXYU6jH3PCaLIPUzAg2C8FvPI7xZ2f3KryLtBuCH4bhh3ib87Hoe3K0HodapC5I46FCIaB_6kVgs3nvht5fDGQejEuD21oviTcXibuozG1iU20yejKYVYgCSJzbnLQrP84eMg1JcoiKzO-JMgfhjF8aNgrT7uaEOJ_Nh3vDCO7keh4tHtauWG7tdSLn8UBw-qYuEkWClaEE--pG7e6K5KNx6Ngu9f9e7682dfXwuD4NGrojcJo7so5MjfTy3d2EPlHMUPq6J-8EVFdcMNdUWhr5U2CkYPqbqjyAsPUWAvCmMn8kaoqPsrc4j87FJp5FiHYo_GeP1Y9XbiyHfDzlR9zy-A-BpKHfixUew4cJ2R71cK7nnBYVoejyfeLao-CTHyrfQdtWM_rQ-9yW7dDyf4OUK58qLRaF9rEDVsQuA9kGUwuN3NPviTSbRpJcJwcpCtCL8_i-GNR6PddiOMvPgA6xFOgij-JjbEj7ssSTSOJpjA-gFalSD278e2YN0Vi63m03PBp2xW1V3tP5dgCtF4e7Wg_laa-jIhT1_zotSEl_kVyPNBGNnC9PkAOORLY6fsyxqLlZaMz84HvwsOreWv1TOhVL3-6dnqpRZb-6_5_LvQoH7Zqga9pVIzU6_UTGljKqdCXrE0BX4qmQZFbtyhHwy9k5PbHmaKUKyfSw1S4ZkB8lbwa7KY46G3JAMqyVWpteB25YKlQFTBuBmvRRKvbUHQPqAYn2VANCZAFWyFPyaNltsUFBySU3mttrIlNSSt77olpv1ry9wzWigCVGZLp12iQCDNs78kFeaBK6EUWQh57ZglrcMYRBXAUwu4hQDRc6rJC7gRpXQIHkidZgLHHMh7s6wJyQwaF1KkZQJD8hFfWbIsJRwgVYQLUnL2RwlECyKBJnOS00L9TF4KORNaAyefqExhHbC6w2gYkcwe7CHK9hUUoRJj2XRGcyBZ-bmUDPl0kWVE42QAgZRpIXEzJUxB4jiPfcjAc8hiznAz5kwRCYVQuHpJSgWKYIOjei0i8V4882uZcYgSBLD5TpSGwuxiqedCQkqmUuRIuLKbjv6XzEDkoOWSSKrnIJGPnORAVSkhHZ6cGO1gfGY_ENotcBU4qreLn-YJ5OCp4NmSFHQpptPhVl-kyErV7kcY8VXkItGKeKf-E1JkNAFbScUFDklBC45FVabJgul5VWXF9H3KOM1Q1K_BilEGeiMOSea0KsyqOcUjDWpI3tLPUmTZT8q2p5AOKUoNZCZAkZJTmUNq31XJ8nua5eQjJHMjMz_b_TKcLTLKSQoZuwKcPM6WJEUgXGhCs0wkFnGHXEFCS2UJUygsJn4hcyzWa0ESKuXS3GyxvZIsS5zRU9SOBS3IQpRZispt5ZNJDcCJ-d1VNSSvp0bCFfa8qqdSKQrltAgyup_BjGmWI54a8kJIKpeG56hiV6W2FBotmZY8xV2g2mz1kFwiJlq0Gg-a-J5DaLrVfzA0mDViijKgTMn8ItHEt_Rpem35M2VSafLRaI2YmkuXcD2HnCo0om0Ds9qVIfmIAKxWSFBMaXNSHUGbhqPlDpGwoDK1rzTCiu3QYlPgF3PghGlFtBCZZgVJzQQT-qWSZtmSXAHVlYmScMNEqYjgMCTvoZyB9klOr0Gtt9u-OxcSyFVWcp0tn6D4MjVvtQmJqLoItWAq0GVhaaiYvaV7hgiDL0VTlpEF0EJwAp-Z0mp4cvKWFuoELeBOEEYSZuhIkjkk146VX4uFvfQERVUksReToqwIT0Q-FVIbIUNrp-YiS1ECpChn82xJQtclRTUBRl68v6ypa3J6SP7JNUNzCdxBWV3iqrVEDck7XhkEuzPGUtLM2XBGxrR0VMeNOhps0dIg0VsuyT66Ia2r59BToU1_ud4tBYlAhaxUD60io5kVzk9IQCW0WnCYogfHlR9KzhLyFiRLGeXKIQkt0EZUjmItsQpZOIr-oyGi2uxumpoav-FmkpXKWrMtj2VGVSzu7fKn1QLGbY_K-jtmNt9utxLJNeAxjhnkxsMwS0cyBxuFaCEIfMbeNrsBh1wDoN5I4wNvqKrrO-3ajn260sKiFpxqrmYmRVkQ4JpJyJbDkxMMu9ARvSuAVyZ4Y2OMqcR9bB022GgTfwJ6zUEpB80WSmY7wnCMOWxLQSWbuN24N0p3V7AcuxkYX23rkaqCG4RXBw4m0kEWXQk9J4wrDM_wBpXJsEtiVUEXnFAp0NwuRWl5imPeKVg9X-L4uVhwMkcLlVkxQZh22wxuWqCZWy81OFVS0woD6IIubdDA9LAKpOp4C9FGVCUoUUqjhlSTGdWVbizmAh0M_FFiYPOkFhiDgNIUAyTcQ1HqGqSzEeoh7hWfVzxKgaZVRKvWBpVxpfGGLDlaqxXjZF5PqKBoL-YssUo6xTuppMwsb5X9bdDFNEkluwG1tY8_WzoZliWorVsyRf75-3_9_u7T76idxuwzziElBdXJ3LE7zxSZlWZ7pfEOXWFSZch4SjPBu-N01CvVIhAZWBkVnDLDMPRaDcm_QLLpshGetnlr_cCpsfpX5awLcXIFU_RJqH2IBWrw6jnQ1mPkLD2dstlcD8mlEQP1hMy1LtSTs7PcxlLD2eysEOCfmSD71HBBnS0q-k-ppf80t4nNKTWJzWljMflb7V8cE6y_rJMl8sEkS1W4LFECfNePTz3_1B393VkjgnNCS80SVeFyWiGjzuaGk6cFzfJTXYcLp4zfiGuQpxnQWQmnRlxBnhaVuP2tkjvn9lcvFoshvvAGaRwmIresyAW_PmtTfDY3PusUf9oB3203vc2HD0v-J-x865BcyGTObiC1e4Cvh6shtReHQs7w_zN8wvNdrIK4weTs_nfrE11eYdL4liZzxjGAKXQpwVnjGm8iP_778OTkEtMVIVOQJ6fkgPmpzmVMNeJFE_qoAs0cGs2EcnJVLo1C2WjzmcivyMwovOlAfC4E5j9W1224xjSaVDJHRyqrrJEqlrRjQ2VSzikOijXeP4UFKWhyjRlEFdBUd0qelBqdqjWomN3qoSX_lgmt7bsmUjM5UkrE1X9Doi3-lX9QGw6CapPaGz-BaQgC3-DiT6qZR9U8RTYYwBIyRq-y5SoPU8ZPrDDEgQNVOwk8sIOsQc8MaD8FSTAmtMGzU1ln1t5ag8BqB3OEUWQMZMWiA4bCOha2REQlEoCfmgKJrZtgdG_THFYF0lMmQVk7WGWMTu3WK7LmaMWRsLyCO-xCxTq21phrUaq59XA1h1fdsPoQl92hSy1ZQS7QMVtfsJJV27BG9DDqUhWL9pr_2lyC-COhWNKwaZt5SoKRLrWlbJXvMv7HRpJ1TovCNWUKEVQEa0IZLSoONmtNw-2MsMCNVntFcjZEkZTPqnS4nUrCZ21qRrTepWrPOHzWTaoxWKq2d2r1qkLOcvKQ4a4dKxEHk4OaxZZTq0B-CpApkggpUXNNfLuReBqloxmazqWJdZFBuxKqKjnCSEZgbLUKvla7uCb9ye7qnTVbq4dzhhnPZiEvTVcDR6vQtKt4lwh-Axj5tUt3xhhkGEWYcGdBbzCp-ogxU6WjGcbcK-YqLcFEVpibmMpilbGs0uPT2F9Vv6xkoqZwLHOZbLs2sfsPTpmF61Kh0qLAtSZpNKw5pTw9nYuiXjEHCZ0xfCtcn6PlbeUaWD40km94bpTktCrIKvx5SMMdy9z3jNvaQf1rnzZd3SoVbWWGxqWtN3UhpJ4TVSpNGe7AkHR8TYy1NnUKs-aQsnnkVTmdKlJiEmckkpjnJTHBYYWvPcS0WRpmvM4Qq105ZD7HesGtwmyadiW5q9yy4W0wXIYUjfY7lpFnVEos5WC2bs3FxhZUpZ4rIarEVUt6g3pr9BWDi5r-SuyG7apzS65W22EEbLUdRh2qeo3JEG2-8_OOqvZaPyxjbPUQrcMNrIyTqdaMI6MUFZvvOIvxpYeQ7Yn5IrWKT1qsyUKQU1Nh31G87yr0O1_CxMQm2RIrBQtV1X2BW-4Lokp5gyygaLSwgDgkjfOrDmmcFlu9JIVpBpaY1eas66-pPXO7Ksyjj7FXcoGh47REbGxoU6ucSij6gDpg2a81vjI2Zl-NIcNsS22YaVPwbD1vpHDzDLqhzh4ydtaqsdWuWMW6245rFfiqKk605cm6elbTincqIVzXoF7r2gibYqeamwKIWoukwblqWGQCQ71TTEQgrZ3J2nzNcbOcDVEw-FjHbir6WNZ8L56ZWAzT6Jk5JmIQowlWOMybK_-SiFVKIfihXh6r3ExXNYWCKix9mdK_U_l2TJOFJExDbj7bhhKiLEyRBXf255p223EzYxRVhwGDp1ykgBcqpM2hFpMqiBy_hiltdA9WJQZTrW32fVbGS9O6flt3eCrkOC3wNL1lnW-CSqlxKaiTu9uKJwSPC_3nH6XQP_-aG5VH_S5MD_H1a3vDbBQXhKU1k6sqhMHElpDxFUzVNA9P9lelh0Lh6Znt7p48PXtP9fzd9Bl6fcZn_i__D72iZ0s=",
+    "codeHash": "7533746ed578441a34df86bd1c500764cfbb4378eeda293af4e507de653e44ff",
+    "steps": [
+      "campaign-clearfell",
+      "campaign-frozen-locus",
+      "campaign-herald-ice",
+      "campaign-storm-wave",
+      "maps-whirling-swap",
+      "maps-hollow-focus",
+      "maps-crit",
+      "endgame-mantra",
+      "endgame-hollow"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Whirling Assault Martial Artist is a quarterstaff Monk whose clear button is a wide spinning strike and whose single target is a stack of bells, marks and power charges. Herald of Ash covers the gaps early, Hollow Focus and Tempest Bell do the boss work, and Charged Staff spends the power charges that Devour, Overflowing Power and Charged Mark produce. The build needs no unique to reach maps; Forgotten Warden and the 0.5.5 lineage supports are endgame luxuries. All three editorial references are 0.5.5, while this repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored from prose and tree geometry rather than measured.",
+      "text": "Whirling Assault Martial Artist is a quarterstaff Monk whose clear button is a wide spinning strike and whose single target is a stack of bells, marks and power charges. Herald of Ash covers the gaps early, Hollow Focus and Tempest Bell do the boss work, and Charged Staff spends the power charges that Devour, Overflowing Power and Charged Mark produce. The build needs no unique to reach maps; Forgotten Warden and the 0.5.5 lineage supports are endgame luxuries. All three editorial references are 0.5.5, while this repository uses data 0.5.5 and PoB2 v0.23.1, so every step is authored from prose and tree geometry rather than measured.",
       "facts": [
-        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Whirling Assault is a late skill; the campaign is played on Glacial Cascade and Storm Wave.",
         "No required unique before maps.",
         "Support names that exist only in the 0.5.5 sources were replaced with the closest support present in the pinned 0.5.0 gem data; exact 0.5.0 tiers are UNKNOWN."
@@ -1612,19 +1633,20 @@
       ]
     },
     "maps": {
-      "text": "The swap to Whirling Assault is a gear check, not a level check: havoc616 puts the comfortable threshold at roughly 400 physical DPS on the quarterstaff. Until then, stay on Storm Wave. Once the staff is real, Herald of Ash plus Hollow Focus bells does the clearing and Tempest Bell plus Hand of Chayula does the bosses. Finish the second and third trials for Way of the Stonefist and Runic Meridians, cap all three resistances at 75%, and only then add critical clusters. Forgotten Warden adds the Spirit Vessel companion in late maps; if it is too expensive, keep a rare evasion and energy shield chest and skip the companion group entirely.",
+      "text": "The swap to Whirling Assault is a gear check, not a level check: havoc616 puts the comfortable threshold at roughly 400 physical DPS on the quarterstaff. Until then, stay on Storm Wave. Once the staff is real, Herald of Ash plus Hollow Focus bells does the clearing and Tempest Bell plus Hand of Chayula does the bosses. Finish the second and third trials for Way of the Stonefist and Runic Meridians, cap all three resistances at 75%, and only then add critical clusters. Forgotten Warden grants the Spirit Vessel skill in late maps; it is not a socketed gem, so if the chest is too expensive, keep a rare evasion and energy shield chest and skip the companion group entirely.",
       "facts": [
         "400+ physical DPS is the editorial swap threshold, not a 0.5.0 measurement.",
         "Way of the Stonefist transformed glove modifiers are UNKNOWN at 0.5.0; re-check them in game and fall back to a plain rare glove if a roll turns out worse.",
-        "Spirit Vessel requires Forgotten Warden."
+        "Spirit Vessel is granted by Forgotten Warden, not socketed from a gem."
       ]
     },
     "bossing": {
-      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff, drop Tempest Bell on the boss, cast Mantra of Destruction, then spin Whirling Assault so the bell and the boss are both inside the arc. Hollow Focus bells spawn around you and explode when your own hits land on them, so spin toward your own bell cluster rather than away from it. Power charges are the resource that gates the whole sequence: if the spin starts without charges, Charged Staff and Mantra are both dead buttons. Peuget2 instead runs a Hollow Form variant in which the form drains a power charge while it drives Whirling Assault; that interaction is UNKNOWN at the pinned patch, so this guide treats Whirling Assault as the standalone spinning strike and keeps Hollow Form out of the main links. Verify the 0.5.5 Charged Staff weapon-swap bug at the pinned patch before relying on a weapon-set swap mid-fight. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07), https://www.poe-vault.com/poe2/monk/martial-artist/herald-flicker-strike-build-guide (Rynze, 0.5.5, read 2026-12-07).",
+      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff, drop Tempest Bell on the boss, cast Mantra of Destruction, then spin Whirling Assault so the bell and the boss are both inside the arc. Hollow Focus bells spawn around you and explode when your own hits land on them, so spin toward your own bell cluster rather than away from it. Power charges are the resource that gates the whole sequence: if the spin starts without charges, Charged Staff and Mantra are both dead buttons. Peuget2 instead runs a Hollow Form variant in which the form drains a power charge while it drives Whirling Assault; that interaction is UNKNOWN at the pinned patch, so this guide treats Whirling Assault as the standalone spinning strike and keeps Hollow Form out of the main links. Verify the 0.5.5 Charged Staff weapon-swap bug at the pinned patch before relying on a weapon-set swap mid-fight. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07), https://www.poe-vault.com/poe2/monk/martial-artist/herald-flicker-strike-build-guide (Rynze, 0.5.5, read 2026-12-07). Archived: http://web.archive.org/web/20261206231039/https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (Wayback Machine capture, 2026-12-06, read 2026-12-08).",
       "facts": [
         "Boss order: mark, Charged Staff, Tempest Bell, Mantra, Whirling Assault.",
         "Hollow Focus bells explode on your own hits.",
-        "Power charges gate Charged Staff and Mantra of Destruction."
+        "Power charges gate Charged Staff and Mantra of Destruction.",
+        "Maxroll provenance is the 2026-12-06 Wayback capture in addition to the live page."
       ]
     }
   },
@@ -1634,12 +1656,23 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from havoc616 (Maxroll), Peuget2 (Mobalytics) and Rynze (PoE Vault) Whirling Assault Martial Artist references.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Added the level-22 ascendancy allocation for Hollow Focus Technique and carried it forward.",
+        "Replaced the PoE 1 support names in the campaign goals with the pinned Concentrated Area and Rage I links.",
+        "Replaced the generic talisman with a real base and marked its implicit UNKNOWN, and clarified that Spirit Vessel is granted by Forgotten Warden rather than socketed.",
+        "Relabelled the level-45 step as the late-campaign swap and added a dated Wayback provenance capture.",
+        "Aligned the early charm counts with the belt slots."
       ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-clearfell": [
       {
@@ -1695,6 +1728,17 @@
         "mods": [
           "Adds 1 to 2 Physical Damage to Attacks",
           "+8% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "Has 1 Charm Slot"
         ]
       }
     ],
@@ -1795,6 +1839,7 @@
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
+          "Has 2 Charm Slots",
           "+12% to Lightning Resistance"
         ]
       }
@@ -1899,6 +1944,7 @@
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
+          "Has 2 Charm Slots",
           "+18% to Cold Resistance"
         ]
       }
@@ -2374,7 +2420,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Talisman",
+        "base": "Rare Maji Talisman",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2383,7 +2429,7 @@
           "20% increased Skill Effect Duration",
           "10% increased Attack Speed"
         ],
-        "note": "Weapon set 2 only; it carries buffs, not damage."
+        "note": "Weapon set 2 only; it carries buffs, not damage. The talisman implicit at 0.5.0 is UNKNOWN, so re-check it before buying."
       },
       {
         "slot": "Helmet",
@@ -2508,7 +2554,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Talisman",
+        "base": "Rare Maji Talisman",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2517,7 +2563,7 @@
           "25% increased Skill Effect Duration",
           "12% increased Attack Speed"
         ],
-        "note": "Weapon set 2 only; keep the damage gem group on set 1."
+        "note": "Weapon set 2 only; keep the damage gem group on set 1. The talisman implicit at 0.5.0 is UNKNOWN, so re-check it before buying."
       },
       {
         "slot": "Helmet",

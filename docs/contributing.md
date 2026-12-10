@@ -39,7 +39,7 @@ Before requesting review, verify that:
 
 - **Build guide changes** — follow the evidence and audit protocol in Build review. Re-sign affected guide sections with `npm run builds:sign` after review.
 - **Editorial ratings** — follow Build ratings. Never tune gate thresholds to move a rating, and provide a `ratingEvidence` record (with a named human sign-off for scores of 9 or 10).
-- **Changelog discipline** — user-facing releases update both `src/changelog.ts` and `CHANGELOG.md`, enforced by tests.
+- **Changelog discipline** — user-facing releases are authored in `CHANGELOG.md`; `npm run changelog:build` compiles `src/generated/changelog.json`, and `npm test` fails when the compiled data is stale.
 
 ## Review expectations
 

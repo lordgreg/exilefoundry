@@ -73,21 +73,13 @@
       "Chaos Inoculation"
     ],
     "checkpoints": {
-      "campaign-spark": [
-        4739,
-        18845,
-        1755
-      ],
+      "campaign-spark": [],
       "campaign-orb": [
         4739,
         18845,
         1755,
         41965,
-        51184,
-        29502,
-        36302,
-        47307,
-        2254
+        51184
       ],
       "campaign-arc": [
         4739,
@@ -101,18 +93,12 @@
         2254,
         14666,
         9642,
-        517,
-        61027,
-        13769,
-        59636,
         60685,
         42736,
         4203,
         30555,
         53960,
-        49220,
-        36778,
-        36479
+        49220
       ],
       "campaign-tempest": [
         4739,
@@ -127,17 +113,11 @@
         14666,
         9642,
         517,
-        61027,
-        13769,
-        59636,
         60685,
         42736,
         4203,
         30555,
         53960,
-        49220,
-        36778,
-        36479,
         39037,
         57710,
         8616,
@@ -145,10 +125,7 @@
         61419,
         5314,
         29391,
-        29800,
-        21560,
-        44405,
-        60878
+        29800
       ],
       "campaign-trial": [
         4739,
@@ -163,9 +140,7 @@
         14666,
         9642,
         517,
-        61027,
         13769,
-        59636,
         60685,
         42736,
         4203,
@@ -181,26 +156,16 @@
         61419,
         5314,
         29391,
-        29800,
         21560,
         44405,
-        60878,
         4456,
         4776,
-        14363,
-        61338,
         49046,
         8569,
         46034,
-        41029,
-        13748,
-        9141,
-        5703,
         31950,
         7405,
-        4850,
-        35503,
-        23764
+        4850
       ],
       "maps-entry": [
         4739,
@@ -594,28 +559,42 @@
     },
     "ascendancyAllocations": {
       "campaign-trial": [
-        8867
+        8867,
+        64789
       ],
       "maps-entry": [
+        2857,
         8867,
-        2857
+        49759,
+        64789
       ],
       "maps-atlas": [
-        8867,
         2857,
-        38578
+        7246,
+        8867,
+        39204,
+        49759,
+        64789
       ],
       "endgame-archon": [
-        8867,
         2857,
-        38578,
-        39204
+        7246,
+        8867,
+        12488,
+        39204,
+        49189,
+        49759,
+        64789
       ],
       "endgame-minmax": [
-        8867,
         2857,
-        38578,
-        39204
+        7246,
+        8867,
+        12488,
+        39204,
+        49189,
+        49759,
+        64789
       ]
     }
   },
@@ -650,10 +629,10 @@
               ]
             }
           ],
-          "watch": "No previous step. Buy the highest spell damage caster weapon the Act 1 vendor offers, staff or wand, and do not socket a support you cannot pay for: mana, not damage, is the Act 1 limit.",
+          "watch": "No previous step. Buy the highest spell damage caster weapon the Act 1 vendor offers, staff or wand, and do not socket a support you cannot pay for: mana, not damage, is the Act 1 limit. The tree is trimmed to the legal budget here; the next step adds the three Spell Damage passives from the Sorceress start.",
           "reason": "Authored from the 0.5.5 Maxroll progression (Spark until level 14) and the Mobalytics leveling reference; no pinned PoB2 checkpoint exists at level 1.",
           "goals": [
-            "Take the three spell damage small passives leaving the Sorceress start; energy shield arrives with Pure Energy at level 6.",
+            "Take the three spell damage small passives leaving the Sorceress start; energy shield arrives with Pure Energy at level 14.",
             "Bank the Act 1 Spirit reward from the King in the Mists instead of reserving it immediately.",
             "Keep every resistance ring the Act 1 quest rewards offer; the campaign is where a resistance hole kills."
           ],
@@ -718,7 +697,7 @@
               ]
             }
           ],
-          "watch": "Overabundance I raises the orb limit so two orbs overlap on a boss. Casting from outside the orb wastes the cast; the extra zaps only happen inside it.",
+          "watch": "Overabundance I raises the orb limit so two orbs overlap on a boss. Casting from outside the orb wastes the cast; the extra zaps only happen inside it. The tree is trimmed to the legal budget here; the next step adds Pure Energy.",
           "reason": "Authored; the level-6 Orb of Storms gate is stated by the Maxroll reference and the Mobalytics Act 1 setup uses the same orb-plus-Spark loop.",
           "goals": [
             "Buy a second staff for the debuff links and keep it on the other weapon set.",
@@ -944,7 +923,7 @@
               ]
             }
           ],
-          "watch": "The Maxroll reference states Sigil of Power requires a Chiming Staff in Weapon Set 2; whether the skill comes from the base or from a socket is UNKNOWN, so keep the staff equipped and fall back to Elemental Weakness plus Frost Bomb if the sigil will not cast. Long Fuse II slows Frost Bomb's pulse but the exposure lands harder, which is the intended trade.",
+          "watch": "The Maxroll reference says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN, so keep the staff equipped and fall back to Elemental Weakness plus Frost Bomb if the sigil will not cast. Long Fuse II slows Frost Bomb's pulse but the exposure lands harder, which is the intended trade.",
           "reason": "Authored from the Maxroll ascendancy order (Constant Gale first) and its level-25 Chiming Staff requirement; no measured checkpoint exists for level 31.",
           "goals": [
             "Take Constant Gale as the first ascendancy award, then plan the Trial of Chaos for level 40.",
@@ -982,7 +961,7 @@
           "id": "maps-entry",
           "level": 55,
           "label": "Archmage and the mana pool",
-          "summary": "After the campaign Archmage goes in and the character stops being a lightning caster with mana and becomes a mana pool that casts lightning. Archmage reserves Spirit, so body armour and amulet together need about +60 Spirit, or about +51 with a 20% quality Archmage. Strike Twice is the second ascendancy award: two shocks on one target at 25% less magnitude each, which is why shock magnitude has to be bought back on the tree and on jewels.",
+          "summary": "After the campaign Archmage goes in and the character stops being a lightning caster with mana and becomes a mana pool that casts lightning. Archmage reserves Spirit, so body armour and amulet together need about +60 Spirit, or about +51 with a 20% quality Archmage. Strike Twice is the second ascendancy award from the Act 3 Trial of Chaos and is already allocated here: two shocks on one target at 25% less magnitude each, which is why shock magnitude has to be bought back on the tree and on jewels.",
           "main": "Arc",
           "gems": [
             {
@@ -1128,11 +1107,11 @@
               ]
             }
           ],
-          "watch": "Siphon Elements is the automation layer: it can spawn an Elemental Infusion remnant when you freeze, shock or ignite, which reduces how often you have to wait for an orb to expire. Its exact trigger behaviour at the pinned patch is UNKNOWN; fall back to Orb of Storms expiry if no remnants appear.",
+          "watch": "Siphon Elements is the automation layer: it can spawn an Elemental Infusion remnant when you freeze, shock or ignite, which reduces how often you have to wait for an orb to expire. Its exact trigger behaviour at the pinned patch is UNKNOWN; fall back to Orb of Storms expiry if no remnants appear. The third ascendancy award needs an endgame trial: a Djinn Barya at area level 60+ with three floors, or a ten-room Inscribed Ultimatum at area level 75+. Take Force of Will there when your mana pool can carry the split.",
           "reason": "Authored from the Maxroll Atlas transition to Chaos Inoculation; the shield threshold is authored guidance and explicitly unmeasured.",
           "goals": [
             "Reach Chaos Inoculation only with a shield pool you trust.",
-            "Take Multiplying Squalls so more elemental skills can be active at once.",
+            "Take Force of Will at the third trial (area 60+) for the mana-before-life split and the Arcane Surge scaling.",
             "Keep one non-Chaos-Inoculation chest for content that out-damages the shield."
           ],
           "lookFor": [
@@ -1240,7 +1219,7 @@
           "watch": "Neither Sione's Temper nor Arbiter's Ignition is an item: both are lineage supports in the pinned data, so there is no unique to buy for this step. Their exact 0.5.0 text is UNKNOWN here, and the rares are the fallback. Two Arcane Surge on Critical Hit smalls sit on the path to Touch the Arcane; they are pathing passives, not a crit plan.",
           "reason": "Authored from the Maxroll endgame outline; the two recommended uniques are named but never modelled and their modifier text is marked UNKNOWN.",
           "goals": [
-            "Take Force of Will as the fourth ascendancy award for the Arcane Surge scaling and the mana damage split.",
+            "Take Storm's Recollection at the fourth trial (area 75+) so Mana Remnants reappear and can be collected from further away.",
             "Take Archon of the Storm and keep Elemental Weakness on Cursed Ground for the proc.",
             "Buy Sione's Temper first if clear speed is the problem, Arbiter's Ignition first if bosses are."
           ],
@@ -1396,19 +1375,36 @@
       "award": 2
     },
     {
-      "node": "multiplying-squalls",
+      "node": "force-of-will",
       "award": 3
     },
     {
-      "node": "force-of-will",
+      "node": "storms-recollection",
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJztXdty47aWffdXoFSVysw5tMw7Rafdp_qSZLqmbxV3kpp5OQWRkIRjEmAA0G6_zUfMF86XTO0NUKJkyZZa7qST5otKEklgY--1b4ug9OQfH-uKXDOluRQXo2DsjwgThSy5mF-Mfv7ww-lk9I-nJ0_eU7N4N3ve8gqOhE9PCHmCn8g1ZzdvZMkuRh9--v77ESkqqvVbWrOL0aVUBVNM6xEpFlTRwjD1ml2z6llrpL1mRivNRsRQNWfml04M_5_BiNSUi0tZXDHzo5JtczEKRoTqgonyRW8KI1V9w-g1UyNSwdgXoyQZnaGArwyrNaGF4dcM3l8yczFKR09PnrhPhJc4rOGmYhej19ckIP_3P_9LLhuqrjzyg5LakOeynhIqSvJDRWtGfqVVNSKtZpeskKL8ldFGChzZruVsY_iwP3yKw79TUyJnBGXXZMpmUjE75yEDR2tyxzjyM1UQxZqKFkwfPmLcHzEMccQ3VFDygdUN0wa18H3FaiYMrcivjF4JtO7-UyT9KSKr7RdSaEOFIT_SiuEcl3zOK1DRe3kDht1__LQ_fpJ0SlnUdG6HNgtGalhTI-VBdsz6I2e-lXxBpSavhCzaihouxXIKJpia3xK94KwqD55r0p9rYlex0jusx031TE25YepbTV7NBQcJDpkmX0OQb9eEDoqfai5Oa_rxnPzW0oqbW5yRkoapGSsM0YbOZg9MR8iTM_RCfHt5xauqc0j8sPLI7uMnu-RTOwSp6BSCwIuKUWWDyLPVfC9oVWgcf-MAfscEnVasvBgZ1bLR0yc_spoUshUGj15Txakwr8qLkfMsQWt22bBi-YULQMGoU9nFyB8RDRMsL3tf0VvAtJ3sx0pOaRW4Kcmc1XDiG2ZoSQ21ujv7EV5QzB9Z7aZal_XsHmF_og0vX1BtuJhftk0jlemLjoeJO05ePbwIO0R_1GOXtFXCOwu0p2-Y-bnUmsgG3O1zGRshB4jra22FwwcVtrz-WDX1BNnf-m_oXPAZZ-UzxegW8y-PEzhhf_uvjXvsyrYL-eUgAKKMzfs9BPSqgYcQ0F1_NAJWguxUzlkXSTeD6mGFyBcUTtMhnP5e4XQNEJ_L3O_U9N2sm2KluY25HzB-b5Bj9bUmz_5AeCUKxahmr3nNzRYkvLtmik5bUVJRsP2RsDbssUvbLuOXE1j3TK27QDCk1sdKrffkPsYgkPzEakGF0VvW-R9U1VLwgnTn7L_UzdGPT5A7pP1yIL9nLbET8l9ELbEn97Ch3jeUi8-l12eq6GsUP3YYjHfo8pkqjtUiznNU8fDhRt5TPxxRQODAj1hD9MbbZ6kvpDBKVhUrXzJtVFsAO7EleqzOI70T91321lmONer9oh-kAs1Lptg99eLqnM7oByx9ffRHWPYOcf-sxeNOzx-qx0esHgf8W_y_ZNMWGNE_mIbahfk_tlh-Lw0T5vuPjdStYluAYE8g3Rn7omB93GOXtkPKr7MneLAK_NT7RV9GWRj6Q1k4lIVDWfiIaXHnkl1AaGWr4a3cRpxyDdB2Z-672s2Bj13sTkH_rCXwzig3lMBDCfzoJXA_-38u-MMcyyn6lVV_6ofQ3xvk-GqqJ8_-yPh-NuMFZ6K43QKJ1cH9cb-65tgVbRFt_3W5zSBclNsrGXucwAkH1DGrUR-hitku4n4If9Eq2LD2eaC9rJVXW6t6mNiy8eohmN8Z8Gho3JXwgGAIuvt-BruHtt1GYHy-MExAGLRK3jMIrkY9OvxtEfDA5ZWwWXEJrLUwj4eJPX7Q4tyYj7K6Tfn-TNTGTpgP1MbjURsPdv2ftIVzaPmHln9o-f-CbcDQ8g8t_3Et_0bY2-j6j2n7j4p7O0UdvH5o_ofm_6ts_m1R-2_2SRcCBXH4759tUzTM9W7mnoDqqXDj2aiHwN4f5-jN0msyDYTJQJgMhMlAmHzlhMnOZb6WYv4DPB65NRXCUQKHD0iE3YiPkAa3CXc4F3Tg47YDCzSwQAML9BfsBwcWaGCBBhboa_P6gQV6ZBZowwn6RNAnM0FHwX-7hAMfNPBBAx808EEDH7R3VnwPP22mgVD4jA0vtt0bXa_7bo_WF898hP7Xzfil6AVyc_c4-J1iYXVgn2rhsZ5SXxfpcNbl6J8iG3iYgYcZeJi_YEc28DADDzPwMF-b1w88zMDDDDzMwMMMPMzAwww8zMDDDDzMo_Iwv7OiLnmzkMLFJ72eYuAIWR16OMf0hzo-y6wLdjhxdczv2g-c1cBZDZzVX7B7HTirgbMaOKuvzesHzmrgrAbOauCsdnFWux8eUbKSYs7Kl62ivWJqAx3L00h33j4g2TX4I2DlXrkHym6g7AbK7rCf1d1w-M1f1j3mp3WPcvSdsn4pBNPAUA4M5VfOUK4pzPGORvH5_PP98ctrfs3FvP_Mbe9ZUDy257O7dwf6VHXtGukQSvcx_kN0oHYHanegdv-CJM9A7Q7U7kDtfm1eP1C7A7U7ULsDtTtQuwO1O1C7A7U7ULsDtTtQuwO1O1C7Xzq1S4j7pPH9B8UYoVYruJh0BPRvw4o-54uML_7ft0dWv0GJRG__f82NYuwXwK8UFyP_n8mIFBXV-pV9nt2-F4YpQSv3HdUFE-WL7iy0kjZM3dpUqi9GIyJkyeDN2V3BUhRsjQUhUzaTirl_J_-8IgVZknhxFuVeMJnEiRcHeZp4SRBM4m3S7v4T9d9BzDBMYi8O_cgKnMeTxMvTOPSCOE1Tt4AwT_zQC_M0T7zIj-LUi_wkSbwojfzQLS8Osyj14ghf40kWwIB-5sV5GPp28V4S5anvJWkYpF7qp5NkmzoO-DfRz6ufJMg81FEwCdNNRSVREHuTNEi3qCz2s05xYRzkXphHebCmxDCf-P4WVUa5H2VelE8m6W61ppMg75SbwbV3lZukeZR4SZYFvlW0lwZxkG9T975_4_IH6TpOUqvwOMtSL54kvlV9FvuJN0nS3BphMkmzviWiLM232SNIUn-nVdbsEeSJ70Wxn0w626RxlntRmmWTB-0EwnXW8qN4i83i3I_Tnc6xw35eGmeTrVZ8-AdYf3f7hZMk8yI_DrwojMMd5gwnPZsmmR95aRbvsG4QB30T-0GSgqHjydLcURp1Rk_z2F8zfZD7cewFeRj7XujHeb4OhihLYy9MkiTzwomPkMAz93FdC5UgzzIvCn2ARxjkcQeeOAozL0oSP9oGpMkkSTfg5If5nqCKkskD0IrzKIEYnCW5l_hxGC3BluZZB7kkTSdbgJfkUZZ6SZ5G8JrlSQdFf5JNvDTww8xLgyiaPATOT_mdmj8arlGYBF7sJ_mBwA3j1KE3ivP9IOxHk3A3kG0dsT-cg3wSPwqo0zjeDe0ozMNPAHjox1th7mfZEuwRqPsoyIdRsg34fpxPHoQ_WC1JkzRed4UsDyeHOQQg4n63OPApuM9cDMLqwSviKFpzjTh-NP8IkmOdJEgzeJ1kkReE8WTy-d0mi6PYC7MUdOFcyPfzQxzJz8EZgjCaPJ5TZSG83-VafhREXuzn6GDWzQIwVBBl4VaX83uOl0ab7pfBN_s44cSPfLB6Ei4dMpjk97hlAAC53zljP83ucdFJvMNR0_BT3TVMs2y3037iPqfBebc6bxIk2104ibc5cuaHCbwm2eFOHSbJxAtDkNQ5eJRHfufmaQiO_AjOnqbhX8vlk2gSeXES55kXJ5NJ8jsEAT8JHwoFSR5FhwSESZgnjxkWgC4DjgzfvZBixueOLrMfLhlShXB4eUK3b7L7mpAnr0TTGiLaesrUxShJLH14MWKC1bcYYuxkvZO1UVzML0ZvpWBrp7_Sz6XW3flPzpaTWmntR3z_VhqmnwLfhNzYDaPXTGFUm0k15WXJxKnihmly7Y_DaBycnGyezDWhpILbawI4zgIjEzELakhRMao0ueFmgZwWhMOG3moYnHBDZGuAVaCr3nS8QdVx7bqCORfsHK6ZccU04UYTeSNIsaAcp53Kymhys2CC3MoWpSCU6IZVFeG4aQWvUbTkrUZBKhAfZH-9lP2VmLUQlu043BD2sYHpvGV74o-TcUIUmzHFBLBzJdOF4lOGRzlcjzeoCkI1CX3_G1ID1VhSbMVREZp_JOyjUdQKr8fkkot5xYihag64AJlm_CMrSSHrqQRtmBtJpJrqNW6VuT-l8bbwYd4GZ0NmStaEkhcLXsNKLyEV4ar65Jq3NJWlDgoprpnCzaU1_cjrtraW4sJIt4aV4e0ax-Qlm4FqcB1iSz9nocFEqQk1dzvBMfmw4JrMWzSZJoqd0tYsJGx_wkUs6LUs0iD9VpM39CNsvSSbkMSLPfILF7zkuCHzvz7A6cCf3xpeaLwCeXiQ3M5lc3VJDSvJG3bVIiLZtOVVqcdFQZgw6vY7tLNijdTcSHUL51MQ0wIDxngvn4edt3hES8Kumbol2rAGddItBs4V0ixAAq5JzSgYsxyfnLx2gp24yoIYSYIITnIEu5AGVnBuPzs3u4d3J7JhgkhBFF2ied3P_iW5QHugUkgK8KWkocUVXssUUdQsrF8LVBMCBO9ZjC3eleLoTwZY7M5fUH0AdDFnmugFbdg5IBncGPBmwNGeqcLKJAWZSq2ZXgK-4-pxLKnhcyFrnMbQ4gpuZozJMwNMMZxSwF3o5eSmo4xRNG8HdQyzrt0-JwUVZMpIo9gpxBFAJCMfFKfoTzDyJbtasJpqMsc1rzOmENwapmoq4O-rnqmCCkYuWzVnqziy7odT2c4XxsIbjj4rDIm6SHrNRCmdA1vrhAkxrRJ608elIFyQ_oajMbq3BUzFZ8zrAqpiWraqYBgswafn7JxcMdbgUTQr3GBCc1I3rY2rAiI4rhHXQq_Yil1UbA5YsYyOkAbMs2ZCwT6aDjtF1cL6xgRvMElV2lyCZqR1Q_lcnP6NFAtWXDWSC6PR924JVWDhnh9VlSzslHCTb8FIwwVs9ACX9MmcyZoZdWuVQEkhm1tQGeOIZ6uGbzVpKLri-OTkDW00vDRgIG2oMi6FoeUbrrgh07acM3PudOmyAZkpCthcUa-aCMZKGIdOIdn9PfWXkdSNRAuFuJYlLK2WrVUsrduKQUBe8GIBerlZ3BKzkJqhb-hKGk0KqtQt-Xs3kijdWcxdTmilJbmBm8u9QG2tizbV45WwFlL7xvleZLOmhzgMjAWBmoRIReaVvLZZoLM4nOOtkk5339uujhrEn757t2cD5XQ2k6q0ng-O-cxUVBOjqNDIjsBwd7LK-XJh4AakVLLRGFY9CE5SdyLCfNPK2Uwb2ZCaGsNgTd49HCVagjPtNLLgLmiYhWJ6IasSHUbfcFN08R7Q2MV8smDKzs01-fntf7599-vb78BHoeF0RRI3hM_ATbigdgptwUnAnDDorWzH5NIofsXIhxtuUzC6s91IabtICjtG6Q1VpV3QlBUU_n-OG9BhyTQJk2-IXsjiitSw08W0pY1ptBsID3o2xILvTttbbbP66oIppA4utGG0BPGn7S1Wh4obXtAKU0LBxicnUKlCrttSBGn2Wwt-1bmubmh9jvBfT154o7S8kyp4P0u4VNNLkbCk-0qoLprMMSlsFlTeRuFkmbqiqzXhQshfY_ITmwEGlt_0Mp9LV515HLo0zmMWXJXfdR6_wHvwipEbqczC1pQ2E4tboq3mrJ-CDDZprfmRQwLOTWzNYSS6ga11rQ-3QpMSQmUPFMUCLKIx-oPKlsEevtANA9B29bUFPRPlHCqPa8txYAgEvJNW8N9adk4uuRQQclE4tYPkxOVWXDCsM-wuK1e69HZTOKB0-QoF4GBXWhiXAAzknJVfQUbrJYmGmmKBwQwzDbqZICg_TDWD6gmxbOQ2jDRKFgUI4wjbrj4AYI7JS4nItUUQTlqBzWyV0VCt-TU7RRfa8ItzKP3rVgCHBMUmpKBO-cHYt1ITTW9XFy6srVzlrVgtr7uKGWe2s6HD9rLKUilzaEXMfelTSwBOV5nrgkJur7G8sNGCYumkDaCClUvnxzrXZVtYP0BBOVAs1z4ml5iI9TlZGNPo87Oz2hb34_n8rJEsPEMtnuLs-oyq4lSvKv7T3kHirYZYFvxulFM3zN0Bumbg9HrVNPRG6ncCPXHO3jfv_vtNu0hf1wUZn5xcQpGPpczJKdl7W4y9X1sYElg426qeFqCVTynwbVzHQtpbbzOENSH2IlTr1lUrHk6KRYRimqlrV04pLLSWacO6t-10utZrVfy4SgnrV9i_Io27s9c1FUFsQaSYc0EbjcBTsdso-QzHcg4ztip8aAPPlsOtqGRx1W9nxuQlhDoo3PqXSkFKJjTDRseqDer4XkRbhUIXv4kU1a0jIdbZhjssw5j8uk4jwFvHOsBoW3gHTKJwDOU-DWJUJZrLlmdYkblO20Fs15Yh-zV2Y3Cwa5ww7wCeuuYNnuTZUOBGc3a-jfpYMh8ai2oBYCq3rWkLEeIhCULLEiO9jXrYf2ILro2CffSKXNo6wyZGukxiNwtZQdVNtcvQYBb2kWujx-RnYXgFsOXd_FyTtvFscgZZbxi9shM6De6_y2jv82zHSYycM4x7FDpUVxJ2V5blqurUPcUhCpsK6zugr7BOtcndFkfOqTdys6XQoKOx5cRDuRp9kbtKa9qCJ95wUcqbLmLYGxeui6WtolZ-W7Os2kgOHlPA96arAa-g6bN9fMk7nO65uQhP-oEL7kqm7W03LG5tpC6l2Rai33OTtlmto7Kday9LgQR3ele70vUefaOzXgaZzbIQ8EuLK-TMpGKnaMNTZ2j4O3CrJQwjRcXrKcQRXrGejVzvtRlOrB4f3N5jD88sCbvqpVdXzCWEotWWC0ARLeB8aHgguiIM73K62ATjPK5xsExMb2rL-lLd7zd7LaZNLhigINkgBLc3vivXEWilZffcXQm5yX6ZBFYwSkL_m-Wdt27OgzqiTQZmCT7bT7oGjVaKURDaEg-ufbONCVZC2DpIsWxmwPuTb0gFkWHVITEKhedaf7_ZdS0oOv-UdQwRVqIu6mHt5Fizf7EbaOYtQj5hj82OC5y2NjvsjWa6A8Jj9dJu1Zbc6DXUrzBY2Q7IUPQw9CK6xLobhWson2dSAQF1SyqwgmMuMbeC0OBtQN6RtrGcrm0ZpopRSzft06MjgHttOp_dcSisicpb13Ctte_OXIft_Vg6_0azsYaKuUJe5e6QqKlVoAkgL8sZfKPWmJ8Ol3Q92zVV26NmFSAYAkBVQ1nK65qVnBpWuULxbokI3RJWQeiwW_Kmq862LBv87pryqtfL2zhjK6lVQ9jrBZ9LR9rZxvNbTWpZwpM7yjaFSwyi6Z2OQEbsPR_qF1d17I6-ENI6lrm0qsBxu4Ltk7YN4CUfVpWh7_eoEsQ-9AJ6Afe7ULv9YCjF8vZbFxchUUGz4EZ3gduSWNupQrx8FxlY0KZhZa8eWNInnWdzVrjOxAYrdzNsPeKNyVvXqqC3dfcNsNRw_cR3eOMQ_N72uK6ilXWjZM21-8yoqjg6INQDtChYY_Deynv5HAMMhOc5PlDRc1dcqLsBVciSYVuFK9kn8Y7JJRJ8W_ptq0fNDMEbn6zG9waCB3bI0nLRhjXfdbeLnGVht0lpdQWlQC1LBl84SfGZD0SrrLkxrOy1K8tWfQ7Ffv_OkwMO3LrqqLVllLPCCdrohTTjJ2f2BvHJk7P31CzezZ5DZ8bFPHz6_9JuOjs=",
+    "codeHash": "317a74a366bbd4a9a4004c4f345ee5b5a800a2143fb5a01d885e13c651145842",
+    "steps": [
+      "campaign-spark",
+      "campaign-orb",
+      "campaign-arc",
+      "campaign-tempest",
+      "campaign-trial",
+      "maps-entry",
+      "maps-atlas",
+      "endgame-archon",
+      "endgame-minmax"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Arc Stormweaver is a lightning caster that clears with Arc and pays for it out of a mana pool. Orb of Storms is the engine: it fires its own chaining bolts when you cast a spell inside its radius and leaves a Lightning Infusion when it expires, and the 0.5.5 references describe the infused Arc as 200% more damage with six extra chains. Single target is a fixed combo of two orbs, Frost Bomb exposure, Elemental Weakness, Sigil of Power from a Chiming Staff and Mana Tempest, with Archmage converting maximum mana into extra lightning damage. Defence is an energy shield pool that ends at Chaos Inoculation. This guide is re-authored from havoc616's Maxroll Arc Stormweaver guide, VinidictionYT's Mobalytics Arc leveling guide and a dated Mekuna poebuilds.cc entry; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Arc Stormweaver is a lightning caster that clears with Arc and pays for it out of a mana pool. Orb of Storms is the engine: it fires its own chaining bolts when you cast a spell inside its radius and leaves a Lightning Infusion when it expires, and the 0.5.5 references describe the infused Arc as 200% more damage with six extra chains. Single target is a fixed combo of two orbs, Frost Bomb exposure, Elemental Weakness, Sigil of Power from a Chiming Staff and Mana Tempest, with Archmage converting maximum mana into extra lightning damage. Defence is an energy shield pool that ends at Chaos Inoculation. This guide is re-authored from havoc616's Maxroll Arc Stormweaver guide, VinidictionYT's Mobalytics Arc leveling guide and a dated Mekuna poebuilds.cc entry; the repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.5 (Maxroll) and a 0.3/0.4-era Mobalytics leveling guide updated 2025-12-11; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5 (Maxroll) and a 0.3/0.4-era Mobalytics leveling guide updated 2025-12-11; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Orb of Storms leaves the Lightning Infusion that makes Arc a real skill; Arc without one is a weak chain.",
         "Archmage reserves Spirit: about +60 Spirit on body and amulet, or about +51 with a 20% quality Archmage.",
         "No unique is required. Sione's Temper and Arbiter's Ignition are recommended, and their modifier text is UNKNOWN here."
@@ -1417,7 +1413,7 @@
     "leveling": {
       "text": "Level 1 to 13 is Spark, not Arc: Spark clears, Frost Bomb and Flame Wall open on rares, and Orb of Storms joins at level 6 as a pack opener rather than a damage skill. Arc arrives at 14 and the build changes shape: orb first, then Arc, and on bosses two orbs before the boss becomes attackable. At 22 the curse and the tempest arrive, and Elemental Weakness on Cursed Ground can be pre-cast. The Trial of the Sekhemas gives Constant Gale for permanent Arcane Surge, and the Chiming Staff bought from the Act 3 caster vendor from level 25 turns Sigil of Power on in Weapon Set 2. Mana, not life, is the resource you manage: keep the skill gems at a level you can pay for and take the mana regeneration notables before the next damage cluster. Tree order is the campaign-* checkpoints; they are an authored allocation on the pinned 0.5.0 geometry, not a copy of either source's pathing.",
       "facts": [
-        "Weapon 1 and Weapon 2 are the two weapon sets, not a main hand and an off-hand: the main hand is a two-handed staff, so this build carries no off-hand item.",
+        "Weapon 1 and Weapon 2 are the two weapon sets, not a main hand and an off-hand: the snapshot models one caster weapon (wand or staff) per set and no off-hand item.",
         "Arc does not exist before level 14; the first act is a Spark act.",
         "Two orbs before a boss, and stand inside them, or the extra zaps never happen.",
         "Constant Gale first, then save the Trial of Chaos for around level 40."
@@ -1428,7 +1424,8 @@
       "facts": [
         "Archmage needs the Spirit on body and amulet before it can be equipped.",
         "Chaos Inoculation is a shield-pool decision, not a level decision.",
-        "Strike Twice makes shock magnitude a damage stat."
+        "Strike Twice makes shock magnitude a damage stat.",
+        "All eight ascendancy points go to Constant Gale, Strike Twice, Force of Will and Storm's Recollection; the crit spoke that holds Multiplying Squalls costs four points through two Spell Critical Chance smalls and Tempest Caller, so a build with no critical plan does not buy it."
       ]
     },
     "bossing": {
@@ -1446,13 +1443,22 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from havoc616 (Maxroll, 0.5.5), VinidictionYT (Mobalytics) and a dated Mekuna poebuilds.cc pointer.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored and nothing is measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored and nothing is measured.",
         "Nine steps across leveling, maps and endgame with per-step gear, charms and ascendancy allocations.",
         "The damage plan avoids passive-tree critical chance; the reported 1.0 crit removal is recorded as UNKNOWN rather than relied on."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Rebuilt the ascendancy path to exactly eight points: Constant Gale, Strike Twice, Force of Will and Storm's Recollection, one notable per two-point award and no crit nodes. Multiplying Squalls sits four points down the crit spoke, which this build does not buy.",
+        "Corrected the award timing to the area-60+ third trial and the area-75+ fourth trial, and moved the wand-or-staff gear fact off the two-handed-only wording.",
+        "Marked the Chiming Staff Sigil of Power grant as a Maxroll report with the pinned base text UNKNOWN, and gave the Act 1 belts a charm slot so every equipped charm has a home."
+      ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-spark": [
       {
@@ -1508,7 +1514,8 @@
         "slot": "Belt",
         "base": "Rawhide Belt",
         "mods": [
-          "+10 to maximum Life"
+          "+10 to maximum Life",
+          "Has 1 Charm Slot"
         ],
         "rarity": "NORMAL",
         "ilvl": 3,
@@ -1595,7 +1602,8 @@
         "base": "Linen Belt",
         "mods": [
           "+20 to maximum Life",
-          "+10% to Fire Resistance"
+          "+10% to Fire Resistance",
+          "Has 1 Charm Slot"
         ],
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -1874,13 +1882,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "30% increased Spell Damage"
         ],
         "rarity": "MAGIC",
         "ilvl": 34,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -1989,13 +1997,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "45% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2107,13 +2115,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "55% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 72,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2225,13 +2233,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "65% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 88,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",
@@ -2346,13 +2354,13 @@
         "slot": "Weapon 2",
         "base": "Chiming Staff",
         "mods": [
-          "Grants Skill: Sigil of Power",
+          "Grants Skill: Sigil of Power (Maxroll report; pinned 0.5.5 base text UNKNOWN)",
           "80% increased Spell Damage"
         ],
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
-        "note": "Weapon Set 2 staff. Maxroll states Sigil of Power requires a Chiming Staff; the grant wording is UNKNOWN at the pinned patch."
+        "note": "Weapon Set 2 staff. Maxroll says the Chiming Staff base grants Sigil of Power; the pinned 0.5.5 base wording is UNKNOWN."
       },
       {
         "slot": "Helmet",

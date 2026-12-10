@@ -20,6 +20,12 @@ export function poe2ClipboardItemToPreviewItem(
     baseType: item.baseType ?? '',
     rarity: item.rarity as PreviewItem['rarity'],
     ...(item.itemLevel !== undefined ? { itemLevel: item.itemLevel } : {}),
+    // The clipboard has no area level. Use item level as the preview's area
+    // proxy so the campaign leveling bands evaluate in the simulator the same
+    // way they do in game; the filter itself still uses the real AreaLevel.
+    ...(item.areaLevel !== undefined || item.itemLevel !== undefined
+      ? { areaLevel: item.areaLevel ?? item.itemLevel }
+      : {}),
     ...(item.stackSize !== undefined ? { stackSize: item.stackSize } : {}),
     ...(item.waystoneTier !== undefined ? { mapTier: item.waystoneTier } : {}),
     ...(item.baseArmour !== undefined ? { baseArmour: item.baseArmour } : {}),

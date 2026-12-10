@@ -61,7 +61,7 @@ function schemaFor(path) {
     'src/presets/poe1/ascendancies.yaml': 'build-poe1-ascendancies',
     'src/presets/poe1/league.yaml': 'build-poe1-league',
     'src/presets/poe1/pantheon.yaml': 'build-poe1-pantheon',
-    'src/presets/poe1/3_30-viscera.yaml': 'build-poe1-viscera',
+    'src/presets/poe1/viscera.yaml': 'build-poe1-viscera',
     'src/presets/poe1/quest-rewards.yaml': 'quest-rewards',
     'src/presets/poe2/quest-rewards.yaml': 'quest-rewards',
     'src/presets/poe1/gear/affixes.yaml': 'gear-affixes',

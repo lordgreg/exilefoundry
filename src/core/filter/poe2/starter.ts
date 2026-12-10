@@ -1,5 +1,5 @@
 import catalogue from '../../../generated/poe2/presets.json';
-import { SITE_NAME, SITE_URL } from '../../site.ts';
+import { SITE_NAME, SITE_ORIGIN } from '../../site.ts';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate } from './candidate.ts';
 import {
   buildPoe2Preset,
@@ -86,7 +86,7 @@ export function poe2CandidateHeader(
     ...(details.phase === 'campaign' ? [`# ${CAMPAIGN_STAGES}`] : []),
     ...(details.selection ? [`# Selection: ${details.selection}`] : []),
     `# Presets: ${presetVersion}`,
-    `# Generated at ${SITE_URL}/`,
+    `# Generated at ${SITE_ORIGIN}/`,
     '# Not affiliated with or endorsed by Grinding Gear Games.',
     ...(details.metadata ? [details.metadata] : []),
   ];

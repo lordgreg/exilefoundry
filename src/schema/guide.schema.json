@@ -378,9 +378,15 @@
         },
         "checkpoints": {
           "type": "object",
-          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id.",
+          "description": "PoE 2 per-step normal passive allocations, keyed by stable step id. A level-1 step is empty because level 1 grants no passive point.",
           "additionalProperties": {
-            "$ref": "#/$defs/passiveNodeIds"
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
         "ascendancyAllocations": {
@@ -499,13 +505,14 @@
     },
     "pob": {
       "type": "object",
-      "description": "An exported Path of Building code for the published guide. PoE 2 seeds may omit it.",
+      "description": "An exported Path of Building code for the published guide. Required for PoE 2 seeds.",
       "additionalProperties": false,
       "required": [
         "ref",
         "checkpoint",
         "code",
-        "codeHash"
+        "codeHash",
+        "steps"
       ],
       "properties": {
         "ref": {
@@ -1203,6 +1210,7 @@
           "steps",
           "tree",
           "ascendancyOrder",
+          "pob",
           "guide",
           "updatedAt"
         ],

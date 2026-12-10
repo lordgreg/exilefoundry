@@ -28,8 +28,8 @@ export default function GuidePageLayout({
       tabIndex={-1}
       className="mx-auto max-w-6xl px-5 py-10 pb-28 sm:px-8 lg:pb-10"
     >
-      <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
-        <div className="flex flex-col gap-10">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-8">
+        <div className="flex min-w-0 flex-col gap-10">
           <header>{header}</header>
           {children}
         </div>

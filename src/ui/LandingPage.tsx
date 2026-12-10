@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { RELEASES } from '../content/changelog.ts';
 import { SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
 import SkipLink from './SkipLink.tsx';
 import { buildsPageHref } from './siteHeaderNavigation.ts';
@@ -58,6 +59,59 @@ function ArrowIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+const RELEASE_DATE = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
+
+/**
+ * A release older than a month is no longer "new". The header still links to
+ * the changelog, so the card can disappear without losing that entry point.
+ */
+const RELEASE_CARD_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Whether the newest release still deserves the "What's new" label. */
+export function showReleaseCard(
+  date: string | undefined,
+  now = Date.now(),
+): boolean {
+  if (!date) return false;
+  const released = Date.parse(`${date}T00:00:00Z`);
+  return Number.isFinite(released) && now - released <= RELEASE_CARD_MAX_AGE_MS;
+}
+
+/**
+ * The newest release, as one card under the two game gates. It reads the same
+ * compiled data as `changelog.html`, so a release needs no second write-up.
+ */
+function ReleaseCard() {
+  const latest = RELEASES[0];
+  if (!latest || !showReleaseCard(latest.date)) return null;
+  return (
+    <section className="news-card" aria-labelledby="news-card-title">
+      <div className="news-card-body">
+        <p className="news-card-eyebrow">
+          <span className="news-dot" aria-hidden="true" />
+          <span className="news-card-label">What&apos;s new</span>
+          <span aria-hidden="true">·</span>
+          <span className="news-card-version">v{latest.version}</span>
+          <time dateTime={latest.date}>
+            {RELEASE_DATE.format(new Date(`${latest.date}T00:00:00Z`))}
+          </time>
+        </p>
+        <h2 id="news-card-title" className="news-card-title">
+          {latest.title}
+        </h2>
+      </div>
+      <a className="news-card-all" href="./changelog.html">
+        All releases
+        <ArrowIcon />
+      </a>
+    </section>
   );
 }
 
@@ -205,6 +259,8 @@ export default function LandingPage() {
             </a>
           ))}
         </div>
+
+        <ReleaseCard />
 
         <ul className="proof">
           <li>

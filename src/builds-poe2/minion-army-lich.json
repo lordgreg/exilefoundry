@@ -20,7 +20,7 @@
       "weight": 3
     },
     {
-      "text": "Soulless Form solves the Necromantic Conduit mana drain",
+      "text": "Soulless Form regenerates Mana from life, which pays the Necromantic Conduit drain",
       "weight": 2
     },
     {
@@ -50,6 +50,10 @@
       "weight": 2
     },
     {
+      "text": "Soulless Form lets 10% of damage taken bypass Energy Shield, and whether Eternal Life then freezes that loss is UNKNOWN",
+      "weight": 3
+    },
+    {
       "text": "Level 1 damage is slow until Raging Spirits arrives",
       "weight": 2
     }
@@ -71,19 +75,14 @@
       "increased spirit"
     ],
     "checkpoints": {
-      "campaign-sniper": [
-        44871,
-        30346,
-        34006
-      ],
+      "campaign-sniper": [],
       "campaign-spirits": [
         44871,
         30346,
         34006,
         15408,
         2254,
-        13769,
-        59636
+        13769
       ],
       "campaign-curse": [
         44871,
@@ -105,10 +104,7 @@
         59376,
         46358,
         30979,
-        44733,
-        10742,
-        8357,
-        38972
+        44733
       ],
       "campaign-spectre": [
         44871,
@@ -135,19 +131,14 @@
         8357,
         38972,
         34552,
-        14945,
-        61026,
         1433,
         15782,
         53675,
-        59498,
-        54814,
         40783,
         15358,
         10320,
         14548,
         3443,
-        55180,
         31238,
         48552,
         7960,
@@ -155,9 +146,7 @@
         37594,
         8983,
         22331,
-        40200,
-        61842,
-        33240
+        40200
       ],
       "maps-entry": [
         44871,
@@ -617,33 +606,50 @@
     },
     "ascendancyAllocations": {
       "campaign-spectre": [
+        33141,
         33570
       ],
       "maps-entry": [
+        26085,
+        33141,
         33570,
-        26085
+        51142
       ],
       "maps-es": [
-        33570,
         26085,
-        28431
+        28431,
+        33141,
+        33570,
+        36696,
+        51142
       ],
       "maps-atlas": [
-        33570,
         26085,
-        28431
+        28431,
+        33141,
+        33570,
+        36696,
+        51142
       ],
       "endgame-es": [
-        33570,
+        23352,
         26085,
         28431,
-        23352
+        33141,
+        33570,
+        36696,
+        51142,
+        62797
       ],
       "endgame-minmax": [
-        33570,
+        23352,
         26085,
         28431,
-        23352
+        33141,
+        33570,
+        36696,
+        51142,
+        62797
       ]
     }
   },
@@ -690,7 +696,7 @@
               ]
             }
           ],
-          "watch": "Do not spend Spirit on extra Skeletal Warriors from the starting sceptre. Every point of Spirit goes to the Sniper count until Raging Spirits exists.",
+          "watch": "Do not spend Spirit on extra Skeletal Warriors from the starting sceptre. Every point of Spirit goes to the Sniper count until Raging Spirits exists. The tree is trimmed to the legal budget here; the next step adds the Energy Shield passives beside the Witch start.",
           "reason": "Authored from the cited 0.5.5 leveling notes; the repository has no pinned PoB2 checkpoint for level 1.",
           "goals": [
             "Buy a Rattling Sceptre from the Act 1 vendor as soon as one sells.",
@@ -760,7 +766,7 @@
               ]
             }
           ],
-          "watch": "Right-click the Raging Spirits icon in the Skills panel so the buff is active; without it Volcano spawns nothing.",
+          "watch": "Right-click the Raging Spirits icon in the Skills panel so the buff is active; without it Volcano spawns nothing. Last Gasp's availability at level 7 is UNKNOWN at the pin, so if the vendor does not offer it, socket Multishot I or Elemental Armament I in that slot and move Last Gasp onto the Sniper when it drops. The tree is trimmed to the legal budget here; the next step adds Open Mind.",
           "reason": "Authored from the cited 0.5.5 references; the Spirit gem handoff and the buff toggle are stated by the Maxroll guide.",
           "goals": [
             "Hold ten Raging Spirits on every boss attempt.",
@@ -876,7 +882,7 @@
           "id": "campaign-spectre",
           "level": 33,
           "label": "Vaal Guard spectres and the first award",
-          "summary": "At Utzaal the damage moves to spectres: bind the Vaal Guard that throws bombs with Bind Spectre, keep the Sniper as a second Command, and add Wolf Pack in front. The first two ascendancy points buy Soulless Form, which is what makes a mana-hungry curse rotation and the later Conduit drain survivable.",
+          "summary": "At Utzaal the damage moves to spectres: bind the Vaal Guard that throws bombs with Bind Spectre, keep the Sniper as a second Command, and add Wolf Pack in front. The first two ascendancy points buy Soulless Form, which is what makes a mana-hungry curse rotation and the later Conduit drain survivable; its cost is that 10% of damage taken bypasses Energy Shield, so the pool is not the whole bar.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -926,7 +932,7 @@
               ]
             }
           ],
-          "watch": "Three different monsters are named Vaal Guard: one melee at 50 Spirit, one ranged at 60, and the bomber at 50. Bind only the bomber. Which of the three the pinned 0.5.0 tree exposes is UNKNOWN; if you cannot confirm it in game, stay on Skeletal Sniper and revisit the swap in maps.",
+          "watch": "Three different monsters are named Vaal Guard, and the Spirit cost does not separate them: the source table puts the melee and bomber versions at 50 and the projectile version at 60, which is 0.5.5 data and UNKNOWN at the pin. Watch one attack before binding: the bomber plants and lobs a bomb, the melee guard swings a weapon and the third fires a projectile. Bind only the bomber. Which of the three the pinned 0.5.0 tree exposes is UNKNOWN; if you cannot confirm it in game, stay on Skeletal Sniper and revisit the swap in maps.",
           "reason": "Authored from the cited 0.5.5 references; both bind Vaal Guards, but the exact spectre variant and Spirit cost are unverified at the pinned patch.",
           "goals": [
             "Bind the bomber Vaal Guard and confirm the Command animation.",
@@ -1350,7 +1356,7 @@
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Plague Harvester swap and level 25 spectres",
+          "label": "Plague Harvester swap and minion skill levels",
           "summary": "Around level 92 the bomber Vaal Guards become Plague Harvesters, which clear without the burning ground and the frame drops. Supports move to Feeding Frenzy II, Muster, Minion Splash II, Heft and Minion Mastery, and every remaining point goes into Energy Shield or minion life. This is the authored min-max target, not a measured level-100 character.",
           "main": "Bind Spectre",
           "gems": [
@@ -1409,7 +1415,7 @@
               ]
             }
           ],
-          "watch": "Plague Harvester is a spectre choice, not a gem: rebind the same Bind Spectre gem and confirm the corpse you bind. If the pinned patch does not expose it, four bomber Vaal Guards remain the fallback.",
+          "watch": "Plague Harvester is a spectre choice, not a gem: rebind the same Bind Spectre gem and confirm the corpse you bind. The spectre's level is deliberately not quoted as a number here: gear minion levels plus a level-20 Bind Spectre is an assumption, not a measurement. If the pinned patch does not expose the Harvester, four bomber Vaal Guards remain the fallback.",
           "reason": "Authored from the cited 0.5.5 references; the Harvester swap and its supports follow MinionCasualMaster's setup, but the exact Harvester stats at the pinned patch are UNKNOWN.",
           "goals": [
             "Reach 6,000 or more Energy Shield before chasing the last minion node.",
@@ -1471,13 +1477,31 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJztXdty27iWffdXoFR1qs9U0TLvlyTuqSSdpFOdpFPtvjyegkhIxIQCeADQivppPmK-cL5kagMkRUqULVlxJo754pJIENjY2Je1FyD62X9-XhbomghJObucOFN7gghLeUbZ4nLyx--vz-PJf_549uwjVvmv8xcVLeCO--MZQs_0N3RNyeo9z8jl5PffXr2aoLTAUn7AS3I5-YuqNJ-gNMcCp4qId-SaFM8rxU37OS4kmSCFxYKoPxsR7H85E7TElF3x9BNRbwSvysuJM0FYpoRlLzfdv6PQewGdXk4Cd3KhpXqryFIinCp6TeDzFVGXk2Dy49mz-huime5PUVVAL9fIQf_73_-Drj6RgihcoCtGSyIQZhn6kxcpZnyCKkmuSMpZ9hfBJWe6UyP_xVbPbrfnSPf8G15QtkBXJRVUSTQXfHmXnr2ezKbrVwVZEgZS_0XwJ0ak1HJ_xJShX-dzIihbHDOG3x3D8_QYf2JcoDcVFhmSJUmVIGYQlRM0p0IqhFdYZMcME3SHCVw9zAeSCr7ETNEUveQsq6jSw2AkCKyK1h4qOS-OGSnsjhTGRmmKCIYL9I7OyWYmPK3kMT1H3Z5je1tVWCzXuvOXBRE0RVWp6JIcM0DcHSAxA7xic65dEP2EV6wjfCVUfvw6JD2Tss0YHwu8qAj6GYtrIhURSK5wqYdaUkY5Q_ITLQrjeLdpDKFnF9oj9ccreLBxTv1l453N17u454_maVTgGcSC52K5NjHk-Wakl7hIpe5564a-RhieFSS7nChRkcmPz96QJUp5xZS-e40FxUy9zS4njRhGiglieEmuSpJu7jQCvtfKagOUM0H_rnBB1fpyYk-MDnWH1XLJWb9b-bHAa-jdiPWm4DNcOLVwaEGW8OB7onCGFTb6vXgDf_SE3pDltpT96V3cML_3VaGozLm6qsqSC9WdYXsPvT1gWvrx9pFTZ7Qr186cTNstW3i7YFSR-7KGNopvlNReukVBdbtT9dIOd_gSG5UMrK-5cfjimvanzmBLnMOW9QVnBKWcSSWqVMn7Wt8_GMFC5V0ltZdu0VHd7lTttMMdppdXn0suK3FvBv9acKle8OWsqxJ9EZmrt2ilff5UvXQEOUwzr2lRwID3o5eXnCm80PF-o5fOxVvU0rY8VS2dIfeq5aJJtdtZ90jo-hCybjRm3XvOunvn9A5L9QbLcmBKcAvBvUMn1PR16nx2ZDosdtTmf1_WbZysHWSjp7733WrUvX5OVdWWUIev-_MsI9lrKshPeIkXQzgDbqLnSlVMF6-HGsFWx6dOcJ-cDwRX7jOCEVeegiu_Ffy0b3W_Kn7aCxTuzEQ9BMjgjJhhxAxHYYb9S6Qt6z0GFm09tEyGT6sbHLxS3V5PXq1BER8kLNrruCMu-nq46GUl5L1lzzbHNCmmq73dBHS7Zex0eKryBiQ83EKuSgKqkinOhsxD30b1_UONo9vnyblqSL7DzGKzF3U_lgEwYzPGRmdbG2G32UO3m1O11RfpcCv4KHjB2YJkP1UCK8rZgCm0bVDT6IBEv6_jkye6V-ADQ4beILtvHNiMMoAD6x26u-FA8_AXw4GNmEeADILVVU5JkQ0hDIIVMnePgIJtjyeji13ZHlYdttcIvo1C7JTt-h0wZ9remx8arzGjdLX-grIMtddrvbv2zc5nmp_sdH2ZDve514TAJvxrQdjfDWr-fdXja-omyLRBbw_2vl7fZoa66zsb2D5ZH2Mdczu0fC6WGD4Nr-oGZDbtjljZnTG-wOreKPdhsfabZGFuCwAjCzOyMA-Pothr1SNF8cgpir2WMVIUj5Ki2GsPI0VxvxTFDZkesOVgmocbh2d4aH16eu8Jc-ARKMGZQgVl9xb9_uLF_CNOP3XVA9eQuXibbTePn6qdjRgn0ChbyL_HpNyZSjkJ6w-LeDxrcOLp-5E4GImDkTgYiYOROPiSxMF2utlwB3clD07LNUPiPUoKYSwXH3u5uP_UP5jGq_mcpEP038-ELnJFGMlQbUOHTbDT68k_BxgQcKyGv3A1_KAKw6Nr-q28NFTWn1rXn5SobpT7QR9AOBDJfHsHEB5s5fwI6piRGDqWGHrH17hQQ6te3zkYx5rmJ8PYLXmO53-OfCfCyPeMfM-ji5Mj3zPyPSPf853zPbfFMVIQclUWWOb7Y5m5f8QJn-2uv1BAG5B15LdGfmvkt0Z-a-S3Rn5r5LdGfusx1G0jv_Xd81sHleZD8-nV5AdPq9frF0ObPRGPp_Du9vLRkckbmbxHlxEeOZM3chwjczkyl4-HuXxIxfrIR4585MhHjnzkyEeOfOTIR4585GOqPh8m7hzp1ZFe_X7o1Z4VfyuvHNtrxV_llWP78QpXhKlGSQPLbxqgjRoPW_9-vydjymEpjyfY7_rPt0aKfaTYR5AzUuzfM8X-fVTm40bBuFHw_RdsjyD7jLsI4y7CuIsw7iKMuwjjLsK4izDuInyHEOc7A6XjLsK4i_D97CLs5ZCT3r9JtA2J_LHAi4qgn7G4JuD1SK5wqbnkpQlH0jgFTHvn3QvtUyOhPBLK3ymk3UdEbuOTPm96KnF6GlC5SeTDZ_4zmQ9XpPODX7QPbU9duZ4YjxFtjczwyAx__yD8sTryyAyPzPDIDI_M8N6p_ISZJO9ximeD55z0bVTfP9QGun2eOq9B-Y7wYZwKOqcpxUWjnSFX3rQa-P-5t3h0_exmgJP9-gaZR7J8JMtHsnwky79XnD6S5SNZ_l2S5QjV36T-_LsgBGFjrnpywQQI9ZKkXRZdc-jbrAiw53_yIsWMT5AShPxJhKScXU7sfwUTlBZYSpiH03xm5m3H9TUsU8Kyl00rDzxHxxiDtOXlZIIYzwh8uNiVKdIy9f_jJ5oLvvxKMrlu4FuOF4WJ5QS-HVtuEiaB5dmeH1qeb9uh5XuRF1q-H0fO0AwcM4Xd-lRrdgvC3-tcnCgILCd2Q0vPyrN9x_Jc37V8PwgtP_ISK_HjoJmub3tePWkn9u3IcuLYDywncX3bcl3fSfrKsJMoqVXi-XYQW54fBJ7lhW4cWl5ie5HlJXEcWr6ThEGrtsjzjPIsP_SC2PKjIAiswHFi3wq8MImsIHSd0ArCxAusIIoc2woSLwqtIAm90ArtMA6GFH_kv2y_Z937oMx9C-D5vtdZhSgJbSv2gsiKk9irF8X2XNty7Mh3-wvkB35sOQGorl6sIIrdwSXzPGf_wjmuF1ue54BMXhDZ-5cyChLf8uIkcvvLaru2bfl2FHsHLbEfB4FrBbZj-5vljoLTFv34_7h3v-ueBJbjOrF1yPrboTNsBJHXtYQkBBO42Rz8MAwtx09g8Y81jdCOA8uN_MSx3MT33FuNBXrYazJBENrHGI4dJ77lO4HjNEbkJImz35TC0N1jUL47ZFZ-7PhWEDixfYOJ-UncNTQrdGw3tEIn9t0ho7v9Nf__70bmBDuW5vh2x9yCKIqsMPL9Ww3PCcK--TlhBH8j37mDKbpwfdcgHSf0-2bpebHbGGfoJGFjorFtu5Yb-17HXB1ny2gDrYmO6boOmKLrR_6QGXuR695mzGGYbEw6DsItw3Y850ubd5R4juXHtmfXpu4nsEp-knhxY_a273p3Nf44DBwrSOzEG3CEIImSYNcdrND1vXDIKQ5-cd4D8A0P1DbkIKETfg0vibzE3-8rtuMEd_YY205u8hvXu3_viaIovsGHwDZP8qQgAI8J4jjoe1UYO4nlR0447GFOuPEzO473e5sduXbf55zYdbY8L4Arx_hf6G55YeA7N_girHjHI63Qc31vyC-P-L3tg_JMMLcv5Z6BF309Jw3ch-aqUQK9xY4dfHG3dZPkVueFOZ7mwj603OfIdgyO-Q25s-vZjVO7IZi6GyXRfge_22HIb9bX3aititzgVq_3kzu4PixLEwDCKDkwDIAke4OBNlgnct3kqwUGx4-PDw9O6Pt3CBJ-4jWhwo-hZS9gBHb0tcKGa0fR_QePGPTZhBDXC7YCSeBAgAkS74sEldBzB0NLEPpNgAmTIPxaYcaN406wAV4ZyGT96SVnc7qoeWXz5Yponh1utw2aI9vNZYSevWVlpRCrljMiLieBa3j3ywlhZLl-BxHJDNZpLBVQpJeTD5yRXvO38gWXsmn_7KId1EhrvurPH7gi8sd6sw0odfSOprkOlnMuZjTLCDsXVBGJru2p602ds7Od1lRqoPSKEbFYN_uSf1GV5k_QFa-KAqjd11wskSALwojA0N97zLDhrQs6J1afK5gLQv4mEq15JfR9pDgwxaucFtsj5bzIpKXD-BDJtaDXRCJyTcQa4aJYI8pMtx8FkYSlBP3Bcl6s0Xs4bzNFv-fE1GUmDSA49dvfAJDWNv0OY2_tPUsLlMLQksPwig-yrnr6f6i_4ZbGm3wnR0nECBZGGJS4Rr5ZRYsMMUIyiRhHFaP_rkBFaE4ZlblejhQvS0wXzEKVBIIXyZSUSpCa9dMsDKJMKoIzxOfQQOvTaJJKhCuVc0EyI-XPpFiiF4LgT0T8AKv3WfCiQIuKZgRhhXKlSvnk4mJpbkwXi4uSE_dCi3qum8kLk2bPQb3nBU3z885dPayxrZdYVrgwO68_SFRyotvJaZoiwhQs5GbA7t3OkBdVnP3yvHr990rEFppxlSN7GkwDMERj1-g3bddCz58h13bDc8c9t6Np32p_kCiF1yZR3bZ4ghz7H6CwDC_xgiCFPxGGZusSS9BzzzYtJLleDOBVoQMGdqivrHJeEDTDwqyoICWXVHGxRrD1BW2NuHpLhL9wG__TXTKucrC_nAgCTZcEwwuIMt2a8fpRI6C15S5cNGSvCTbafQXBCh6Xmg9uRan7hW2a6dmZjkKULc6ep0oiB-zNQxgsCqkVP59VSnGmfedJsxeF6IKBlrUz7GykveTLJUicEcWZDgrQyjxizPAPMH6VI8VLiaoSzTgjKOVMKlGlzb5XykUpiZyi53NVa_cX0A5l-vN7KpVEEDC1DGbuC7JElCk-5MkCAsF5WtD0k35kVs3noPVmTrLEKyZhzu1jMJsUS_UUfSKkRIowkJYzNONSizaw2bWiKke9M4yg-gKnRLZDYaOSOmpyAXN6nirkWrt7ZagsKghXBJZYC7cVkRAWgl4TMzCtQ53Z8FECTl7NqrXs2_4UPVd1gLLQjNYl8Yxrw-lENN1l9zc7JspkGWo38UH0OZwjeKr7IJ9xqpqe6j1oMMU_Pvzy4de_PoCHa8ehTFu8USusnzEdSVRVIjqHUI5SzBhXYBdzKpZ6au3cnwvJmbYAY6lN4OKlPmrFWbE20vfL_6f6Iq8Uoqo7bmOyVKIZUYqI6dnZe1xK-FNqoxtKhiln16aQMEqXJOWgy43WBzKXBdkuzVEmMGUSBf9AS_yZLqulSZ1GC9CPVtCvJWEQPrM6vi91ei2w_IRmJOVLAlcyrN1ap6teYk45yKclF0R_WRtJVU5FT9BBSj_NscCprqi0p6ZYGySegQJ1-gadS8toWvswviZYbeMDqUz9BeHFBFmTt3Oq6gi7HV9BglVOVE5EX7QUsxpFIJVjhQouZce-NkaFjYBGVdBdmmMOoV5SqTDgAz1LIrUpQIBDcomLwghF5lybVUkZw2lBpuiVlliAtcmCq1r7O4LXcYiLpvY0cMPqb5M05lRgsQAJJGWLwqSTwZgiFV5ryKLdFAtAcfpzg4Za0NMM05mnzAXJ6jXavClQd0HqV9zVMcNQYh2r-K0qVSWI8RReFaDdFE4PZ0gfuYAOCp6RKXoDaIaLzCSeGc_Wlpmq1QCUGjj9F1mRoiBi_RRlOuPBSE3SrfXeplaNAadnZ4B7IUNpbzBuvaukRj1gEXV-1rKa6L8zFVjJgl4TC2WCl_s0U0ut4_dWXNZGVccN6LWBf1P0y1ZUa6JLs2omFaIVZRlfmdxE5oLIfDttzYhaERg-xzrdXCk9aMElQYTxapEbL2jnDbc1CtZQV-a4nnFjH097qNjk2SF0DeAD9MHnZmraPs8VmKtqFkvHS4VUJZhEfD5HvFISEJ-2P5zRSk7Rr6z1ITSHMcEggJ5RNYKCNelHVeMhGkDAwnQyjREGCwJxsgJITAAkFYTU3gZggUEpoAgELqpNAiuUcSKNrZEcXxPIvytBFeTzwdwEp_NLrNLc0k_hGnktKiwwU4Q8gaxXYqFoWhVYWGgFjfXTEOD60a-OcLV5msQMQQZSHKBMPdU5hJ4ZzFLxfuzS6X8neNE56F4QnObdekpjXJES-eQLIPd_dosDq9YBBIotrG0ZsL1B2v-hp3QEkkf_3K0QrGFgvzvY9OzsSpHSRJ-zc3TIAS99v4OTVhygowETNzxmQdjHlSQd7_5Btv69wBqM8VUH-kJmYWuD65vBcyzrGJBNweUUXoCpUl3O5VyocwhMmYaEDppTiJdajE6QqjNIE6eQgelPESNUZ01ZiWtdIm-MboORp0ZNt545a9W0C7w7gHsB3jWAuiEDVCxDFctq_H7FRUoEeIbCs2k7CuOrm9B3m9S2wqmBFcNVRp0AJF4S3adRj0QyxVCfQd2oGkag6X5WCalq1RxxmG1fQ2mOMZIMzdYHFgStUpu6QEdBXs0KyGJyMLO3WcWUnjCj6Xam0gWCbBZQKwVgeo14NxaizwzVwGUJP2csC0qEQfb1XjaAK9nRHVhqrbPjzqHptm0Zou_WiaXlVprHn2xqlE7ndeYTfCV1wSF3yxVrp8DQpXCN02s7sm4oaqZbQcLsBGCWrlHJKYMUXa378b7B91SiFUi4xJ80TwPI_Tyv2EKsDS5Bgivzw5BGOwVW2rxNDtYFQu3HcA72KQKnaDgLPftTKAuutggLs4hHnytrY8RB1c8Tnfagp5uouwXMvIdUDEOonxVECw_Ymq900WQ1qTutMcv-omq6VVH1U3WJ10axM1oUNajVwWkFtKcxSihzykqUXBKrHWWLi2H17HSloBN4rxqABi0qzkmxJLVyl1VBmgh061mr3du1L5vizjjZph7AsgHImmXcV9FxhhYEiye1xjFbb01OkKUuXDccblOn55gtTOgtOZW1Xc-K-t0YdauaylzzaoreE12ZW-h1QWSeCjxXDbDGKKeLfBAZllVNhYL1Pe1Bb2M45LMSePtRyGpa5GYlAC0ZTR96gKe2dNqWb_OqKHrhDtiLJ7qO0hUg1DKGCgGmbMU3HPJupBnIK60ZQdU5Nd6kKBRfWl_6iZ8ADEFR_JPOCG242wRnqEkLjYj1G0ogA9eYXeWEClTmawm_sgNMWqdxLJYwhRkgv7p0vSLFHLU_oANWCirSJvWA34prHcxqnR5--GKoXVseS4UyMidMAsFVUpKSJ03smev0yA3Yqdkp7WqYNRPQYcaYgSHB68J0K1oAn8mAc2XAXLGqxkCwCVwUdAERqVcgG7HpbnnchH4T8utCGbZuKJG6YDZYoF2funrWLjMAIBqKIS0gDsmSkKzL7GuOC9d4wGCBBrzcZWPc5GOhEVuzLTFMCzaS7W5qNAowEjdUW42tGCzvwgzQGoIALAJ1HlS3BjBJDQAg1O68VsdC5oUwFtp-cYuF4IUjnc2G5jdmVifZmNClrReSdwe47nDp3SjR8_l2-2RJ2fkSf0amKG4KxZay1yo8h5VoWbTp2dlH_kKjf0giC_0rmQ7Jph-pR0t5RhAvCdPJ4i55eYqudNYyoRJL7UJw9sGql10SzVNRRZb6s-KmtGqdSpHyaZPIiAEdcPYia5hmWKiMFM1kp0j_sEcnaL6E6jrrlEtU1ptKkF16-1Atq6DwjhaNcAyX8F6N6bMLs7F59uziI1b5r_MXkMooW7g__h9vdZud",
+    "codeHash": "a7ca9ccfcf5d84ea7271546c87bf192154bf6355912a5753542da5897e093d19",
+    "steps": [
+      "campaign-sniper",
+      "campaign-spirits",
+      "campaign-curse",
+      "campaign-spectre",
+      "maps-entry",
+      "maps-es",
+      "maps-atlas",
+      "endgame-es",
+      "endgame-minmax"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Minion Army Lich is the Energy Shield Witch: Soulless Form keeps the mana engine alive, Eternal Life freezes your life total while Energy Shield holds, and Necromantic Conduit gives every ally in your Presence Unholy Might. The army levels on Skeletal Snipers, Raging Spirits and Skeletal Clerics, then moves to Vaal Guard spectres from Utzaal and to Plague Harvesters near level 92. The build needs no unique to finish the campaign, uses a sceptre and a focus instead of a shield, and is authored from Helm Breaker's Maxroll guide at and MinionCasualMaster's poebuilds.cc entry at Both references are 0.5.5 Forbidden Rites; the repository pin is game 0.5.0 and PoB2 v0.23.1, so nothing here is measured and no 0.5.5 damage, Energy Shield or Spirit number is treated as 0.5.0 proof.",
+      "text": "Minion Army Lich is the Energy Shield Witch: Soulless Form regenerates Mana from life, Eternal Life freezes your life total while Energy Shield holds, and Necromantic Conduit gives every ally in your Presence Unholy Might. The army levels on Skeletal Snipers, Raging Spirits and Skeletal Clerics, then moves to Vaal Guard spectres from Utzaal and to Plague Harvesters near level 92. The build needs no unique to finish the campaign, uses a sceptre and a focus instead of a shield, and is authored from Helm Breaker's Maxroll guide at https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide and MinionCasualMaster's poebuilds.cc entry at https://poebuilds.cc/poe2/build/u8dKAuFzwr8, both 0.5.5 Forbidden Rites read on 2026-12-07. Soulless Form's cost is real: 10% of damage taken bypasses Energy Shield, so the pool is never the whole bar. The repository data is 0.5.5 and PoB2 v0.23.1, so nothing here is measured and no 0.5.5 damage, Energy Shield or Spirit number is treated as a repository measurement.",
       "facts": [
-        "Editorial references are 0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Both references were read on 2026-12-07 and both are 0.5.5 Forbidden Rites.",
         "Sceptre plus focus; no shield and no block scaling.",
+        "Soulless Form: 10% of damage taken bypasses Energy Shield and there is no inherent Mana Regeneration. Whether that bypass survives Eternal Life is UNKNOWN; the fallback is a life flask plus chaos resistance, tested on a small hit first.",
         "No required campaign unique."
       ]
     },
@@ -1490,15 +1514,15 @@
       ]
     },
     "maps": {
-      "text": "Mapping is the Energy Shield conversion. The second trial buys Necromantic Conduit, which drains 5% maximum Mana per second, so Open Mind and a mana flask become mandatory and Soulless Form covers the recovery. The third trial buys Eternal Life and the character stops caring about life rolls: every rare slot becomes Energy Shield, Spirit or minion levels, and the focus is the largest single pool. Elemental Weakness stays on the bar for the Conduit Presence and the resistance shred, with Frost Bomb for exposure. The fourth trial buys Rupture the Soul so cursed kills explode. Gear order is body, focus, sceptre, then jewellery; do not buy damage before the pool holds.",
+      "text": "Mapping is the Energy Shield conversion. The second trial buys Necromantic Conduit, which drains 5% maximum Mana per second, so Open Mind and a mana flask become mandatory and Soulless Form covers the recovery. The third trial buys Eternal Life and the character stops caring about life rolls, with one caveat: Soulless Form still lets 10% of every hit bypass Energy Shield, and whether Eternal Life can freeze that loss is UNKNOWN, so keep a life flask and chaos resistance and test it on a small hit before a pinnacle. Every rare slot becomes Energy Shield, Spirit or minion levels, and the focus is the largest single pool. Elemental Weakness stays on the bar for the Conduit Presence and the resistance shred, with Frost Bomb for exposure. The fourth trial buys Rupture the Soul so cursed kills explode. Gear order is body, focus, sceptre, then jewellery; do not buy damage before the pool holds.",
       "facts": [
         "Necromantic Conduit drains 5% maximum Mana per second.",
-        "Energy Shield recovery is the only healing once Eternal Life is up.",
+        "Energy Shield recovery is the only healing once Eternal Life is up; Soulless Form's 10% bypass is the exception to watch.",
         "Stay inside the Presence or the army loses Unholy Might."
       ]
     },
     "bossing": {
-      "text": "Open with Elemental Weakness on the boss so the curses and Rupture the Soul are live, drop Frost Bomb for exposure, then place Pain Offering and command the spectres. Keep the Sniper Command for the ignite window and refresh Raging Spirits between phases. Stand close enough that the boss and your army share the Presence; Unholy Might from Necromantic Conduit is most of the single-target damage and it turns off outside the radius. On pinnacle fights, swap to the pure Energy Shield focus and drop Wolf Pack if the arena punishes melee minions. Any interaction that does not behave as written is UNKNOWN at the pinned patch, not a 0.5.5 guarantee. Sources: https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide , https://poebuilds.cc/poe2/build/u8dKAuFzwr8. .",
+      "text": "Open with Elemental Weakness on the boss so the curses and Rupture the Soul are live, drop Frost Bomb for exposure, then place Pain Offering and command the spectres. Keep the Sniper Command for the ignite window and refresh Raging Spirits between phases. Stand close enough that the boss and your army share the Presence; Unholy Might from Necromantic Conduit is most of the single-target damage and it turns off outside the radius. On pinnacle fights, swap to the pure Energy Shield focus and drop Wolf Pack if the arena punishes melee minions. Any interaction that does not behave as written is UNKNOWN at the pinned patch, not a 0.5.5 guarantee: in particular, watch the 10% Soulless Form bypass on the first hit you take and fall back to a life flask plus chaos resistance if it reaches your life. Sources: https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://poebuilds.cc/poe2/build/u8dKAuFzwr8 (MinionCasualMaster, 0.5.5 Forbidden Rites, read 2026-12-07).",
       "facts": [
         "Curse first, exposure second, Offering third, Command last.",
         "Presence radius is the damage radius.",
@@ -1512,12 +1536,23 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Helm Breaker (Maxroll) and MinionCasualMaster (poebuilds.cc) 0.5.5 Lich minion references.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Restored the Maxroll and poebuilds.cc reference URLs with author and read date.",
+        "Disclosed Soulless Form's 10% Energy Shield bypass in the summary, the cons, the maps prose and the bossing fallback, and marked the Eternal Life interaction UNKNOWN.",
+        "Dropped the unsupported 'level 25 spectres' label in favour of minion skill levels plus a stated gem-level assumption.",
+        "Added a level-7 fallback if Last Gasp is not available and identified the Vaal Guard bomber by animation.",
+        "Cleaned the dangling punctuation in the bossing section."
       ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-sniper": [
       {

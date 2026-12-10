@@ -40,7 +40,7 @@ test('docs generator builds all manifest pages with valid links and metadata', a
 
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
   try {
-    const result = await buildDocs({ rootDir: ROOT, outDir });
+    const result = await buildDocs({ rootDir: ROOT, outDir, deployEnv: 'production' });
     assert.equal(result.count, allPages.length + 1);
 
     const expectedFiles = ['index.html', ...allPages.map((p) => `${p.slug}.html`)];
@@ -168,7 +168,7 @@ test('development builds are noindex and omit the production canonical', async (
   const allPages = manifest.sections.flatMap((s) => s.pages);
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-dev-'));
   try {
-    await withDeployEnv('development', () => buildDocs({ rootDir: ROOT, outDir }));
+    await buildDocs({ rootDir: ROOT, outDir, deployEnv: 'development' });
 
     const expectedFiles = ['index.html', ...allPages.map((p) => `${p.slug}.html`)];
     for (const file of expectedFiles) {

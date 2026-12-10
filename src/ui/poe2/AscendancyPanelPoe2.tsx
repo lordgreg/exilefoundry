@@ -135,7 +135,7 @@ export default function AscendancyPanelPoe2({
         role="img"
         aria-label={`${ascendancyName} ascendancy topology`}
         viewBox={`${view.bounds.x} ${view.bounds.y} ${view.bounds.width} ${view.bounds.height}`}
-        className="block h-auto w-full"
+        className="block h-auto max-h-[22rem] w-full sm:max-h-[26rem] lg:max-h-[34rem]"
         preserveAspectRatio="xMidYMid meet"
       >
         {background && view.backgroundAnchor && (

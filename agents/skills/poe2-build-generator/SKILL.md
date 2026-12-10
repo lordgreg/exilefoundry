@@ -9,8 +9,10 @@ description: Author Path of Exile 2 guides with pinned PoE 2 facts and explicit 
 
 Read `AGENTS.md`, the guide schema selected by `scripts/yaml-validator.mjs`,
 and the repository's PoE 2 data and quest rewards. Use
-`src/builds-poe2/grim-pillars-spell-totem-oracle.json` for shape only. Stay on game 0.5.0 and PoB2 v0.23.1
-(`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`). The
+`src/builds-poe2/grim-pillars-spell-totem-oracle.json` for shape only. The
+repository's pinned data is game 0.5.5 with PoB2 v0.23.1
+(`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`); a guide's 0.5.0 prose label is a
+stale label, not a second pin. The
 [scoped oracle approval](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634)
 does not authorize publication. Follow the [catalogue backlog](references/catalogue.md):
 Spark Chronomancer first, with owner acceptance on desktop and mobile before
@@ -23,8 +25,8 @@ Use the [shared evidence sources](../references/sources.md): `poebuilds.cc`,
 `poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat
 their builds as dated editorial references, not as ladder truth. Record the URL,
 author, league, date read and the exact variant used. Keep the repository pin:
-game 0.5.0 and PoB2 v0.23.1. If a source is 0.5.5, say so and do not present its
-numbers as 0.5.0 proof.
+repository data 0.5.5 and PoB2 v0.23.1. If a source is from another patch, say
+so and do not present its numbers as 0.5.5 proof.
 
 Do not scrape poe.ninja, the ladders, GGG APIs or any character ladder. Do not
 use undocumented internal endpoints or authenticated data. Do not add popularity
@@ -56,22 +58,76 @@ step IDs or PoB2 exports.
 Do not replace the existing guide or add a second catalogue entry without
 owner authorization.
 
+### Point and ascendancy ledger
+
+- Passive points are a budget, not a target: `level - 1 + normal quest points`,
+  with the quest points read from `src/presets/poe2/quest-rewards.yaml`.
+- Each `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: it
+  grants two normal points, counted in the normal budget, and two weapon-set
+  points, spent only on weapon-set nodes. The campaign totals 24 normal and 24
+  weapon-set points.
+- There are no free class-start passives: level 1 has an empty tree, and the
+  first point is spent at level 2.
+- Each trial awards two ascendancy points: four trials, eight points in total,
+  and no step holds more than eight.
+- `ascendancyAllocations` is the per-step prefix of the allocation. Each added
+  pair needs a notable, and the allocation must be a connected path from the
+  ascendancy start.
+- Trial gates are level 22, 40, 60 and 75; the first step that reaches 2, 4, 6 or
+  8 points must have reached that trial's level.
+- Respecs are allowed between steps with no note. Only the per-step count is
+  capped; the allocation may move as long as each award is two points with a
+  notable.
+- Never exceed the budget. `npm run verify:poe2` fails a step that overspends,
+  awards an odd or oversized pair without a notable, or runs ahead of a trial
+  gate.
+
+### Delivery assets
+
+A guide is not ready for review without all three assets:
+
+- **Cover art** at `public/builds/<id>.webp`, 1400 × 788, generated for this
+  guide's class, ascendancy and main skill. The guide header and OG metadata
+  load it, so a missing file is a broken guide. Use only permitted artwork and
+  check it on desktop and mobile.
+- **PoB2 export** in the guide's `pob` block. Generate it with the pinned PoB 2
+  runtime, never by hand:
+  `npm run pob2:export:poe2 -- --guide src/builds-poe2/<id>.json`.
+  The block carries `ref`, `checkpoint`, `code`, `codeHash` and `steps`. One
+  code carries every authored step as its own passive-tree spec, skill set and
+  item set; it opens on `maps-entry` (or the first `maps-*` step). PoB has one
+  global character level, so each set title carries its modeled level. It is
+  not an item snapshot.
+- **Build Planner export** for every step. It is generated in the browser from
+  the guide through `src/compiled-data/poe2BuildPlanner.ts`; keep the pinned id
+  map current with `npm run build-planner:refresh:poe2` after changing passives
+  or gems, and check it with `npm run build-planner:check:poe2`. `npm test`
+  builds a `.build` file for every authored step.
+
 ## Checks
 
 Run `npm run yaml:validate` and confirm your guide is in scope for the check.
-Report missing guide validation rather than assuming it passed. Check pinned availability, ordinary and
-weapon-set points, connected allocations, skills/supports, gear, attributes,
-life/mana, Spirit and reservation. Reach one major notable per two-point
-ascendancy award where legal; cite any pinned topology exception. Label unknown
-acquisition `UNKNOWN` and give a fallback. Run `npm run verify:poe2` (or
-`-- --guide src/builds-poe2/<id>.json`): it proves node existence, connectivity,
-legal respecs, ascendancy membership and gear/gem shape, and nothing at all about
-damage, life or Spirit. Feasibility fixtures are not evidence for this build.
-Compare only useful alternatives at matched levels and budgets.
+Report missing guide validation rather than assuming it passed. Check pinned
+availability, ordinary and weapon-set points, connected normal and ascendancy
+allocations, skills/supports, gear, attributes, life/mana, Spirit and
+reservation. Every awarded ascendancy slug must resolve to a node in the pinned
+tree, and the allocation must be a connected path from the ascendancy start.
+Reach one major notable per two-point ascendancy award where legal; cite any
+pinned topology exception. Label unknown acquisition `UNKNOWN` and give a
+fallback. Run `npm run verify:poe2` (or `-- --guide src/builds-poe2/<id>.json`),
+which `npm test` runs: it enforces the passive budget, two-point ascendancy
+awards with a notable per pair, the trial gates, node existence, connectivity,
+legal respecs, ascendancy membership and gear/gem shape, and nothing at all
+about damage, life or Spirit. Run
+`npm run pob2:check:poe2` with the pinned PoB 2 checkout: it re-imports every
+committed code and fails if any intended node was dropped. Feasibility fixtures
+are not evidence for this build. Compare only useful alternatives at matched
+levels and budgets.
 
 ## Handoff
 
-Report the guide path, checks completed and evidence still needed. Use
-`poe2-guide-reviewer` once and fix material findings. Never verify or publish
-without owner authorization, valid pinned evidence and permitted asset
-provenance.
+Report the guide path, the cover art path, the PoB2 checkpoint and `codeHash`,
+the Build Planner/`build-planner:check:poe2` result, checks completed and
+evidence still needed. Use `poe2-guide-reviewer` once and fix material findings.
+Never verify or publish without owner authorization, valid pinned evidence and
+permitted asset provenance.

@@ -163,8 +163,10 @@ or runtime network calls. Production is a static GitHub Pages site at
 ```bash
 npm install
 npm run dev        # http://localhost:5173/ (builds docs first)
-npm test           # yaml:validate + presets + builds + vitest + node tests
-npm run build      # validate + presets + builds + docs + tsc -b + vite build
+npm run compile    # regenerate committed preset/build data only
+npm test           # compile + PoE 2 verifier + typecheck + vitest + node tests
+npm run build      # full package: test + official assets + docs + vite build
+npm run build:site # docs + vite build, reusing already-generated data
 npm run typecheck  # tsc -b
 npm run browser:shared-site   # shared-site browser check
 ```
@@ -183,8 +185,15 @@ npm run extract:repoe:poe2
 npm run economy:refresh        # poe.ninja tiers
 npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
 npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
+npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json (filter build list)
 npm run builds:sign -- --build <id> --section summary --by "name"
+npm run changelog:build        # CHANGELOG.md -> src/generated/changelog.json; --check to compare
 ```
+
+- Changelog entries are authored in `CHANGELOG.md`. `npm run changelog:build`
+  compiles `src/generated/changelog.json`, `npm test` fails when the compiled
+  data is stale, and `release.yml` copies the matching section into the GitHub
+  Release.
 
 - The build compiler is offline and Node-only. `npm test` compiles every seed;
   there is no PoB oracle or measurement step.
@@ -288,7 +297,7 @@ agents/skills/    guide generator/reviewer instructions
 | Filter output | `src/core/filter/` (`generate.ts`, `emit.ts`) |
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
-| Behaviour audit page / report | `src/core/audit/`, `src/ui/TestsPage.tsx` |
+| Behaviour audit page / report | `src/core/audit/`, `src/ui/audit/FilterAuditPage.tsx` |
 | Visitor feedback | `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |

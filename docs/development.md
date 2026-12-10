@@ -7,9 +7,11 @@ This page covers local setup, common scripts, build-pipeline prerequisites, and 
 ```bash
 npm install
 npm run dev        # http://localhost:5173/
-npm test           # compile presets + builds and run unit + audit tests
+npm run compile    # regenerate the committed preset and build data only
+npm test           # compile + typecheck + unit and script tests
 npm run typecheck  # tsc -b
-npm run build      # presets (both games) + builds + official assets + docs + tsc + vite build
+npm run build      # full package: test + official assets + docs + vite build
+npm run build:site # docs + vite build, reusing already-generated data
 ```
 
 All tests and site builds run offline against committed generated data.
@@ -24,7 +26,7 @@ npm run dev                    # serves /__official-assets/ and shows the offici
 npm run build                  # bundles the imported files into dist/
 ```
 
-`npm run build` runs `assets:official:sync --ensure`, so it imports the pinned exports only when the cache is missing or incomplete. Deployment imports the assets once in `.github/workflows/import-official-assets.yml`, and the build reuses that artifact. A development server without an import still runs with neutral artwork. `npm run assets:official:import -- --help` documents importing an already-cloned export.
+`npm run build` runs the full gate once: `npm test`, then `assets:official:sync --ensure` and `icons:poe1:import`, then the docs and Vite build. Deployment imports the official assets once in `.github/workflows/import-official-assets.yml`, and the build reuses that artifact. A development server without an import still runs with neutral artwork. `npm run assets:official:import -- --help` documents importing an already-cloned export.
 
 ## Data and preset scripts
 
@@ -44,7 +46,7 @@ npm run icons:poe1:check     # offline coverage check of the committed icon mani
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned Path of Building PoE 2 `Gems.lua` table. It carries names, tags, support family, attribute weights, tier and maximum level, plus the 0.5.0 aliases the guide still uses; it does not carry descriptions or artwork. Pass `--source <path>` when the pinned PoB checkout is somewhere other than `.cache/poe2-spike/upstream`.
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned PoB2 v0.24.0 0.5.5 tree. Pass `--source` when a cached export is somewhere other than the documented `.cache` path.
 
 ## Build compilation
 
@@ -80,10 +82,10 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 
 1. Optionally add the `dev-preview` label to an open PR to check it on `https://preview.exilefoundry.app/`; remove the label to return the preview domain to `develop`. Then merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
 2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
-3. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
+3. Bump `package.json`, move the `## Unreleased` notes under `## <version> — <date>` in `CHANGELOG.md`, and run `npm run changelog:build`. `npm test` fails when `src/generated/changelog.json` is stale, and `release.yml` copies the matching section into the GitHub Release.
 4. Re-sign guide sections only after their declared facts have been reviewed.
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
-6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm test` and `npm run build` with `DEPLOY_ENV=production` and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
+6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 
 ## Repository status badges
 

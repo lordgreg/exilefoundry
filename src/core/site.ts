@@ -7,7 +7,6 @@
 
 export const SITE_NAME = 'ExileFoundry';
 export const SITE_TAGLINE = 'Forged by AI. Validated by data.';
-export const SITE_URL = 'https://exilefoundry.app';
 export const SITE_ORIGIN = 'https://exilefoundry.app';
 
 export const REPO_SLUG = 'lordgreg/exilefoundry';
@@ -54,7 +53,7 @@ export const HEADER_BRAND_PATTERN = new RegExp(
 );
 
 /**
- * Generated-at URL patterns. New writes use SITE_URL; reads accept legacy URLs.
+ * Generated-at URL patterns. New writes use SITE_ORIGIN; reads accept legacy URLs.
  */
 export const GENERATED_AT_URLS = [
   'https://exilefoundry.app/',

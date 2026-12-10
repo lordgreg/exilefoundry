@@ -37,15 +37,16 @@ jobs:
         with:
           name: official-assets
           path: .cache/official-assets
-      - run: npm test
+      # `npm run build` runs the full gate once: compile, typecheck, tests,
+      # official assets, item icons and the site build.
       - run: npm run build
         env:
           DEPLOY_ENV: production
       # Fails on changed and on new untracked generated files alike.
       - name: Committed generated data matches the sources
-        run: |
-          git status --porcelain -- src/generated
-          test -z "$(git status --porcelain -- src/generated)"
+        run: node scripts/ci/verify-generated.mjs
+      - name: Verify the release package is complete
+        run: node scripts/ci/verify-dist.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

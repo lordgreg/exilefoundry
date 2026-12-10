@@ -71,21 +71,13 @@
       "increased Critical Hit Chance"
     ],
     "checkpoints": {
-      "campaign-launch": [
-        56651,
-        35234,
-        35660
-      ],
+      "campaign-launch": [],
       "campaign-bow": [
         56651,
         35234,
         35660,
         18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987
+        28992
       ],
       "campaign-poison": [
         56651,
@@ -95,8 +87,6 @@
         28992,
         43923,
         19104,
-        29582,
-        35987,
         16460,
         6772,
         60505,
@@ -133,23 +123,7 @@
         35901,
         6951,
         23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
-        6078,
-        61119,
-        63431,
-        33366,
-        10944,
-        55193
+        29517
       ],
       "maps-entry": [
         56651,
@@ -189,7 +163,6 @@
         45304,
         6078,
         61119,
-        63431,
         33366,
         10944,
         55193,
@@ -647,39 +620,54 @@
         59881,
         44605,
         38779,
-        44836,
-        17283,
-        19156
+        44836
       ]
     },
     "ascendancyAllocations": {
       "campaign-trial": [
+        14508,
         29074
       ],
       "maps-entry": [
-        29074,
-        16433
+        12183,
+        14508,
+        16433,
+        29074
       ],
       "maps-hybrid": [
-        29074,
-        16433,
-        24868
-      ],
-      "maps-ailment": [
-        29074,
-        16433,
-        24868
-      ],
-      "endgame-crit": [
-        29074,
+        9798,
+        12183,
+        14508,
         16433,
         24868,
+        29074
+      ],
+      "maps-ailment": [
+        9798,
+        12183,
+        14508,
+        16433,
+        24868,
+        29074
+      ],
+      "endgame-crit": [
+        9798,
+        12183,
+        14508,
+        16433,
+        24868,
+        29074,
+        33736,
         61991
       ],
       "endgame-minmax": [
-        29074,
+        9798,
+        12183,
+        14508,
         16433,
         24868,
+        29074,
+        33736,
         61991
       ]
     }
@@ -715,7 +703,7 @@
               ]
             }
           ],
-          "watch": "No previous step. Keep both bow skills at the lowest gem level you can buy: early mana is the limit, not damage. Pick up every quiver you see, because the quiver is a second damage slot and it is easy to forget.",
+          "watch": "No previous step. Keep both bow skills at the lowest gem level you can buy: early mana is the limit, not damage. Pick up every quiver you see, because the quiver is a second damage slot and it is easy to forget. The tree is trimmed to the legal budget here; the next step adds the Projectile Damage and Attack Speed passives from the Ranger start.",
           "reason": "Authored from the cited 0.5.5 leveling notes and mapped to pinned gem names; there is no pinned PoB2 checkpoint for level 1.",
           "goals": [
             "Buy a second bow skill gem as soon as the vendor offers one.",
@@ -783,10 +771,10 @@
               ]
             }
           ],
-          "watch": "Herald of Thunder only pays out when you shock and kill, so keep Lightning Arrow as the clear skill here. Do not spend Spirit on a second herald yet; you need the reservation for Ghost Dance later.",
+          "watch": "Herald of Thunder only pays out when you shock and kill, so keep Lightning Arrow as the clear skill here. Do not spend Spirit on a second herald yet; you need the reservation for Ghost Dance later. The tree is trimmed to the legal budget here; later steps add Blur.",
           "reason": "Authored from the cited 0.5.5 leveling notes; not a measured checkpoint.",
           "goals": [
-            "Take both Act 1 Spirit rewards before Act 2.",
+            "Take the Act 1 +30 Spirit reward from the King in the Mists before Act 2; the pinned quest table records only that one Act 1 Spirit reward.",
             "Keep one resistance ring from each act reward.",
             "Do not respec the lightning nodes yet."
           ],
@@ -1126,10 +1114,10 @@
               ]
             }
           ],
-          "watch": "Subterfuge Mask only converts the helmet's energy shield, so a pure evasion helmet wastes the notable and a pure energy shield helmet is fragile until the node is taken. Take the node and the helmet at the same time.",
+          "watch": "Subterfuge Mask only converts the helmet's energy shield, so a pure energy shield helmet is now the right base and a pure evasion helmet would waste the notable. The node is already allocated; equip the energy shield helmet in this step.",
           "reason": "Authored from the cited 0.5.5 references; the hybrid evasion and energy shield transition is described by both.",
           "goals": [
-            "Take Subterfuge Mask, then equip the energy shield helmet.",
+            "Equip the energy shield helmet now that Subterfuge Mask is allocated.",
             "Keep Ghost Dance and Wind Dancer both active.",
             "Add a life flask suffix that removes bleed or freeze."
           ],
@@ -1391,7 +1379,7 @@
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 poison and defence min-max",
-          "summary": "The level-100 target keeps the same shell and pushes the last points into Shimmering, Feel no Pain and Immaterial so the hybrid pool survives pinnacle hits. Gear becomes a perfect physical bow, a critical quiver and quality on every poison gem; the tree is complete before the last gear upgrades.",
+          "summary": "The level-100 target keeps the same shell and pushes the last points into Shimmering and Feel no Pain so the hybrid pool survives pinnacle hits. Gear becomes a perfect physical bow, a critical quiver and quality on every poison gem; the tree is complete before the last gear upgrades.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
@@ -1460,10 +1448,10 @@
               ]
             }
           ],
-          "watch": "At this budget the choice is defence or a fourth damage cluster, not both. Do not buy a Voltaxic Rift unless you have tested it: the references disagree on whether it beats a high physical rare bow, and its shock interaction is UNKNOWN at the pinned patch.",
+          "watch": "At this budget the choice is defence or a fourth damage cluster, not both. Do not buy a Voltaxic Rift unless you have tested it: the references disagree on whether it beats a high physical rare bow, and its shock interaction is UNKNOWN at the pinned patch. The tree is trimmed to the legal budget here; Immaterial and one Evasion and Energy Shield Mastery are dropped from the level-100 tree.",
           "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character; the Voltaxic Rift comparison is UNKNOWN.",
           "goals": [
-            "Finish Shimmering, Feel no Pain and Immaterial.",
+            "Finish Shimmering and Feel no Pain.",
             "Quality Poisonburst Arrow and Toxic Growth to 20%.",
             "Keep one rare belt and one Headhunter for swapping."
           ],
@@ -1509,7 +1497,7 @@
       "award": 1
     },
     {
-      "node": "passive-points",
+      "node": "path-seeker",
       "award": 2
     },
     {
@@ -1521,13 +1509,30 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJztXd1y2ziyvvdToHRxdreKlvkvKomzlf9J7WQmFXszVedmCyIhEWsQ4ACgZd2dhzhPeJ7kVAOgRP3FUmRnMxPeuGQSBBqN7sbXX4PSs7_fVQzdEqmo4JeDYOgPEOG5KCifXQ7-ef32PBv8_fnZs49Yl79OXzaUwZ3w-RlCz8x_6JaS-QdRkMvB9ac3bwYoZ1ipX3BFLgefMJ8ROUB5iSXONZE_k1vCXjRa2AemmCkyQBrLGdGfWxn8fwUDVGHKr0R-Q_Q7KZr6chAMEFY54cWrVf8g1JTyAsZg0PXlIAkHF0a495pUCuFc01sCn6-Ivhwkg-dnz9x_iBamV001I5eDn29RgP7vf_4XvRRzpDSWGmFeoJ_prNSc8hl6IaWYD1CjyBXJBS9-I7gW3HRr53Gx0XfY7Ts1ff8kOCnQe6405blWZoSfiMSsQGKKrsvGzuXwMaI1-WMzyJUWssoxY0Raoc0wuiSoFlQJjmp6K_Qxo8TdUcLQjPLrLZHzkrAKdHMt7mhO9cKM9A6r45WVdIdI7BAfjbiTRirtJjIhuaiIMpPJGcESqRvK2DEDpWurktllWUwkLRC5xWCBZhKEEzlbIFVSwopj-h91-8980_8rSTXNMUNv7momqLWsKcPqBqlGaUz5MSNk3RHGdoSfCC7KhmsiTd95O6DKMaN8dkz34zWT8m3_xnHNf86GYJSCTAnPCaooP6_w3T2DIPTswjil-XgF69b6p_ln5aDtv1_noc_t84jhCQSEV2AmNp68WA32CrNcmc43bphrhOMJI8XlQMuGDJ4_e0cqlIuGa3P3FkuKuX5fXA6WYzt757giVzXJO3daV3DxKRig3xvMqF5cDvyBNd_tnj4yvIBAYAV5x8QEs8CJg2akgic-EI0LrLFV6sU7-GOm8I5Um3KtT-jiCzP6hGtavNAa5zfqqqlrIXV3WuY2cvfR-3un5bro9nrq3HZKePgE3wp5s2NicPnQ2UDbU2exJsaW9LbZhiVfUT5jxO2Wj27Rn0Sx257NjUOt-ZMoHsyWzcCHqerNXS1UI8ljaemtFEq_FNVkzYTgIrJX79HP8vmTzWglyF7NXLTxdDO0fjVA-b5DbNqH2D7E3hti90r_hpGKcI3ZC1lh-LRjKss2qG10-EJt9X_qPPcL_IfdV-514cffV_bO5JXgOeFaYk2KF5LgHebRbYKgzaG2sdn3qXPcK-uBllFTSR_NJOy-8ut0mfauFLgjJ77HMjY6O1VxW7L9sXDHPi19H7jjBNLiWyKPjkhb2GNL3JWHx_tcfKO7U5dgW7yTIMj1XHwBhZwAQ0zHD4hEOv31YKQHI98gyd3n0T0aeSw00vvDdwzB9vrDN8dg-72CYUn1Ypcz2DuHW4R74GTb35Doj4Un9y759wEov7Y-taFtW2-yhaXH0vg7rLbAZKdg5vQd-nv03T5-qrpXYhzuVM52X0I9jvLZR4ZnMNpqHu0d1N46zMPWOzwZFu-W8vBpvia4YAtrC7uxsW3hypNHYONuzw-AjfcJevhUP-AZp1O6thtvzHXZxCCHIya71vcDzHavrIdF0l9rTQXH7HG92y6Gsb0tL9-qZt_v7Zvdneob2-L1bvFHTRn_g2hxO_KvwOJG6N9r2ut9PRRUPD7avyqxUB-w0kTuhItwG7n7B0PGTp8n48Zd8h1mDK8aqR4NOb4mqsZUrvu_u3Tf2ruGp6pmOd5h6vhEcnFrVvGRkF0plH6Neb7mGeYqcpfvRXfLLk7Gdx1hfoi0aW9ucNrBsm_JN_-JwUOfOvQY6Xui1T-ICWW7I1176-A8x7U_dSZbIn1HfLmhT95JMddlV1XmMmqv3xePOp2cqqs1eXqufC9cn-6ix-HyobOCtqdj8-kXSO8fqES5039fEy041qInHH8Uemo__oMXYJQm3LzywovdM161QrbZEZPeHOEB5v0lofs09SvS1J7C6SmcnrP4sTmLr3pHracqeqqipyp6quJ7oCr2z6ZhmqpS6D1wvr19DJJvn3kIFL9LvJ6I6YmYnoj5ExEx-88FCz57Cy-x75wm3EVw-4gptj0-wPR2CXf41F5IfIMxo-rnRu0yxvb-XxSCFofOb63bUw10t4w9j9bzaD2P1vNoPY_W82hfy6O9tt9U09NoB9JoG7FyyaR9HZV2UmDcIdh3sea_UV4YLa8FRbiK2sv3rfmqi1PXvCvM8XTjV35lVU849oRjTzj2hGNPOPaEY0849oRjTzj2hGNPOPaEY084ul5KSch9lOOpnKMd46FZx26vPe_Y844979jzjj3v-F2s-R-Pd1zTTvs9DI-lng9U4hl5IfNyXUH2Ompv3KcimHS3q5MZjDWxfuRc6F42-mt-3qCnonsquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsqek07v1Ft2NjHUg70DvyUJIps-MXyJlrdvV9VGx2errEtCY8AGlIwwWekeN1IDJT-nrds2maobXeIB-3r_CHes_mS3IfZzT-1Y54ex3A-U0620DZcPBRuLzs41UA6kvzogPveqsXX_2pyX7voaxd97aKvXfS1i7520dcu-trFY9YuNmnAzerFKeWL0-i__dL2JYy-hNGXMP50GVVfwuhLGH0Joy9h9CWMvoTRlzD6EsajlTB6Dr9HnPs4fITcf8p8vpaEIGwX3cwyGQDPX5O8S-4bav-lmCOlsbRfjLP64Xinay0J-QxwUPDLgf-vZIByhpWCyYTtZ3idgWPmrmGVE1686rSq7Cb5ZjoluVaXgwHioiDw4WJbqtS-JyE4KdB7DuRyrpWRbccPeT-qdHEURF46ysZekCVx5oXZeBx6URJGsRclaep7SZomwa5JBLGZxZUWssoxY0S6n2eDecBPs7kySk1vhX7kaQRB7Huxn0Wem9AodLOKRlnkBVEWZl6QJP7IC9I49d1sg3Hgx27O4TjJQi_y03HiRVEWJCstxK0uomScjbwoC2IYKB2NvDgaxakXR-Mw8uIs9gOrLy_1Ez_x0sT3x7t0d8TPXv-HFJeOk2Bde3Hif0GHQZj5XhilPtiQn_hLrfqjGHQbjA7VsB8cr-cgCkIvjbIs26_zo39O8HE1H4FOQfshaKWzBP4o21oHf-yP4W8ce0GQhQn8TRIvCANYnzBMoo21CtPQ_B216xanSWf1oqhdwzRe-n6QZVm4XM8gCNdXNQathzGMHqbJOPPCdJSlXjga-clyzbMIPo9H6cb6x0kGf0fjDVvw41FrEX4Wjr3IzCgKR2AF4SiNvCiK0tSLoth8NlYT-wfaTpSlYebFgR-MvDgME9-LIz_LdtlU7AexFyeRH3txFgSps7I4S9LMi7PRKPLi8Xiceokfp2MviZJx4iXxOIu9JAnGkbPHJM3ikZek4_G4tU1_FJm_aeylQRCMl9Y6Ssb32eyhPyfxLU3VrMTKXmO4m4z8cKflZkk69sajcbZhw6n_JUuOg83Yc6Q9p2CTwQjWemnbwRcsPIiCuLXzaBSBtQdpsrT5NB61lh9nKdwdgz0nSTJ6TF8Ixol_jEfEQZR6UZyE_vHeEfjh2IuDbLT0lDAaje_1Fz9LW69J_ehA3_HHQbjLg5I0zbwk9eNkhzclme-HXpJF4Zc8KxinrX8FWRR7aRRHwWG-dvh3Kfbe1vG2eJfPjUDCHZ6Xge3s9b9gBD4RRXF0nC-G4XfukSG0PNYv_VHqP4h3hnG87qMprEU8CuCpx_PXUejHa16bZBH432P47oFvnv8ZHDf0v5X7jrIk_mGdeASO-x92ZdNm3aGD8DC3HmXj5BjnDlI_9ZIoSPx7HT3eCXYfwN2D8TjwUjCOXa4fx2m4PwAcdYizDwN_gjCQJOkfMhiAV48fLiTEqZ94cZxF6bcND9E4Dh4sSCTjLAu-NlSEWRzcHzCAPAbG2Hx6JfiUzhx5bP-5IoZYh9vLBu1x8fYyQs_e87rRiDfVhMjLQRJalv1yQDipFib42ME6jZWGmsfl4BfByVrz9-qlUKpt_-xiOaiV1v5rPv8iNFHPt5mrj1iXUwo0sQl-UyEntCgIP5dUE4Vu_WEYDYOzsy8-SRXCbbSciDn6hPmMyOEOomxKJYHG9pousXbPKUTgh0-RmRaiGpkfQlVP0WZlHqlaElxYrk1pCS93qLYXpIXljXF-Y-L2xiFwpBvJVZdaLgjWpUKUa4Fq28bIpjykhOPyWnZPcLipteBD9GKGKVcaSWwmxAs0EUo5CrAQeVMRDkciFckFLywdCHrqHgF9gqhWqG6UbhhRSGkhSVe2hWgQrmu2cFuQOTJFYI1MK0kAl5rjrOf2OCsqcIVnxENzqssVAWwedwcxEFZIEd3Uwz3UcSGaCSNrOmK0onqITGlW0VvCFpboLLHEubbrv5dYcrKsquqmSafi6i3Z_o5F2WzZVIusdTE6Je5qzRq4UmGO3RWJoSwI5sQRblVudYFwI_EQXZcEzRpaEOhNknPc6FJIUqCpFBV6JUWTl5TP_nXdcPwXhfxhMkzQB3wnBWPuwb82dWFOuYZ-mJ7743M_-5vTLNblPyifLR-sBZk0lBVqmOcIDqUu0F9roeBhPBGNRnouUCU4WN6ETNtlB7tGMMbfPDQRurQXBLcjBuG5P3rqGtZCUS3kAppjmJMdGMT5KF6Grd8aI7aOpTSpjSrbmUNbLjRMG65XBKtGkmJ4dmaCEOUz-wEsBvTfVrxWDu7B8_a2s5TW8TfqY9YGMGJifm6qhp0Gn4QV5a0EC3kpqglIY50bym1OEVMiAYApVBCVSzoh1mwgUGApKVHoBRTAAnM1NAOCojGqy4UyGdxEzIfoGt-QnVWzl6yREJ2UBpXB8NgcTkWqJk5ZrYmrRt7SW-epUJny4CMH2qeuWetM3Pb7mTKCfoPTYQo6BpcuhNFbiaEPgSRRAEQxmpeCETQvCYGytQY9blfGjPFvlfhalb3INQpt1BqiF9qWaFEYemhKOVWlaWRneS0pZtAFXLoiNyWpsPKQBgXtLypVwk0cyuUuqmmxCjVP0aSx0aGks9IE5lb_zh_BfEALOeYgVOFBeMVwTNfZUAUFXt0UBNmoazzU6LrtqXSUGuaIMAKB1i4vKgTEYlaBJbWmDdGSatRwTZkZWMwhSNj9YEqtHc9LmoNyqHLObnqCVZLk94ZKsmsvgwAvrd4nWCKsoSaH7QXhvvbQ7kR2GzGbRKdQ1FEh1lBbghPstjsxRyVWNsJvKNDZsHVqSeAAoomqksyxtIZ6Q0iNMASZc8WERhPCdBtnKlyrIXorGBNzlOOqxnTGzxlueF56qwsTMe_810mElte0sR_KkZAFkTYuQVJkYgzvhBnGRG7fBLWmat2GgwvOiKiIlovh2dkHXCv4U7twZHfxhZhOd6neggPwbpzfeNsYIRc1JbshgreFCQiwtEVbvROyVkTZ6ALmYpQ5x-yG8tlwbftuxbSQwDSuJVGAExDmC2t-BuK4iKGeGPyDqPaWeAWm2QKAjV1byO2ZW7kYAexEqiUmGC63d6pAiPMcK40MGjOgxMXfGw7Gr2o85zZ2qxpXFSnA_pmxjdrOEjBMu9sjLTFX1Kwg1saAzktbTXIKoBUcwsAcRiRP0FUz0UROmxmBc4c3xiAYbGWL1hhIYTYmG0wEKu-pTaEJVg5kgTeCbdeNJBuNIF4RPVyDGhbuYRMxDMRbf0QSY0gLr4tH0AyWClXgLa1INZGwHc0seKkbiKXOYKBrs8i54Kpxvl2tQM0mcOnAFuz2fVcUsHDnKXrDi8YctHrD6B2VqlWzJRAwzxdIzXGN6NTY3Fw0MBULgcymUhNZYQ4Hpe04xBIMFh99arjdmJXCDdND9AEEckM0qsEMTTFljSRPEEBKIy-AXVIYNViADlGLFGCiGF3hui7Brv9N5oRZWzNPteoFQzRhzsUgg2uLAqAavdNluzMoe5hn2OVgqUV6Niyw5q6BxTKoo43MEP6HZ2eQBwFkWXu9yz4-pXcGiP_eAIIYorcg6-pwVheBgbssY7QVCw4VQSgEm3I-pgXKGw34V6hOCHYwoGY4J-uBwhjN1zm8QyOLjqt_IjXBensESaaSqLIV82l3jhZzb57gMxYI25Am3M4AVGtG35ceMKKtqTgNl4IVSM8pdGaMe7FM6CaAv5gyylLLfKv9WgDKuzsBwFivRV52-nPKCzGHJVSlkLrF99DAgt0lKIQAxChRT2EDwtqmYO04t5g1xIFUrPMSFXTqnmstyRqIzcht8FvuTxXS5E4jhRdq1zYEw3XyWdiA7DQFh8DgGR1YcCH4OYQKZ-QKmIMGM8jtTIZHFfrnL9dvrq7fvH5i9xx4D3VnDusghsJTs13ZmGQiAlz-vSHKYI8JI6vRAAVhOLgnJKql-DfJNe3ct7NWuCJGHLN3CvRZMI3ByD7RqV6BJNKF4_C-3VKlGqbjEmNsEOAKvUCibDH4lWhkDpthqXWtnlxcVDbPGs5mF7Ug4YXJnc4NEFMX9Urr5xi0fl6v0kRv2Uc35er0cvGPq9fn-efmv3-b3qDh2dkVZEEGsZydo8MO99ljVjXh1l1bfGaCmCRmt-DbGY9LUvdlPC7eToEBhpTDDu7yJ8B-3mZShItCAVQRkKUtOQCL5e0uP0SvbWYB-SbQGS1qc1BkQfSTL4LsDaRpRYCUIoAZq7XEhXDRzMqh1eIRhxH3tjQJWLsj2mlBlsyFBktWT9bMFnIyby1D81BB7jSRbaKyBBOMIaVh86mwNlW9qW5BqFUFeM5wh6AWO6hS5DekMPuXo4nInZbYYXoLnFpbsAMZxsQttlPQUQcd9zTtpg6SMGocvHPYzKYPO1PDprZruZWhGitdS1GNIS6xPIhkJWsT6kIKuxkvRCM7rIDbwxeAwK4hj3IWzrAxb8DQJZGk8wTdzIKcrg4_2GjavT05sfXWA-iezHbYGdeJTrCEUKld63kpVlksVWgupC7bwnFLVyiUM9EAlKrrNnuc2dfZVrYEi2p3urVNXtPKwPPtjejfgjpakwlcGOKjTaGW6acxD7NqbXq5mVla_R97yHFPa9C3QoD_Vg9YwtO2WqN9HQulkQYiDtKvo2hfb-c-WRkJtrlel-9tJ3McxIbu1zhVm9493UOnKkCZGgGf2jV7xySt7N7iGspM6K8B6RcGlBS3RGqqgHezofSw43o2RmwkWitye72tTU6ly5BcELM9LzHXDNYTEjJ1ZEZmciDbcWsgO9MzeGL4JR7YiG9TqXZcI-kyizD8E9V0ZoCdXfP31YROCJCecyIdB6IMfgJDaBOtpnbaPfiA1v5mn8jUbAU5A2-HLWqGawWZMTjYkxYf_EWtzo7kpZmvia1GvW4rgk3cmWZTa1qRnVmjdAMCVnDbLvQxsTa1StMtWb6RKNZSVNRgg7UfxHAkzZKlslvaRBQLuwDSpBjbrr4KUYUolhHjsKMzm21mwpRUrMKAoQJ1uFRvpQizDVnysg09bb_dbT5njTJsHLaxtOP1AJGhXgOSXzV5TpQ1_KsSyxpdwX7kobeSkEJUEG8-iFuTVJr-36gc1wR9JkyY_Qdiykbxw2A4O-USS4MchGEFrLI6koBZKqRpftNBBkecOjANAagbRHkOjV2Mcj23GF6VhDFHVSz1ZnbiWlCuHY65KmlV2YTQYE3gnblAH83-Z6OCiwO1EGxJYpnkCOfMUB9qiN51S2QYOAJgG9Z4dw_h1bL93tBbpy_33hBYgeUz3dxnpFonFHNR1Yxo0s3VzXxM2GrqmcQFUUMoU740WxuU6mbm3aLOShm1uTidiwJYWsKNDX7FtjdEV3OqXUJUY-WoMkI85yuwMxjumVTmswllGBhaYaga2ByetsUZy1WYwyiuYgY7ZSUKAhec4OZtKAM0RUU1VJNa6rzDXBuNdOs8y9IgZNg24W1rPU44jmv4Lh2rvtAkGdIQ6ESdHWmiTxC8ZPZfvzdCP935XYDv7T2zSFwgIBHXiAAjgYH8FjCpdq7DZxe2hn327AIKhb9OX8J2SvksfP7_wTicmA==",
+    "codeHash": "e531214771946a7e2d6474733d0014c9bcdea5bc5674fef5f5f77229caaf2a92",
+    "steps": [
+      "campaign-launch",
+      "campaign-bow",
+      "campaign-poison",
+      "campaign-trial",
+      "maps-entry",
+      "maps-hybrid",
+      "maps-ailment",
+      "endgame-crit",
+      "endgame-minmax"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Poisonburst Arrow Pathfinder is a poison bow Ranger. Poisonburst Arrow fires a burst that poisons every enemy it covers; Herald of Plague spreads the strongest poison to the pack and Bursting Plague turns the poison deaths into plague bursts, so clear becomes one button. Against rares and bosses the documented second skill is Toxic Growth: its pustules store the poison you apply and detonate for the real single-target damage, with Gas Arrow and Despair as setup. Overwhelming Toxicity doubles the poison limit. Defensively the character is evasion and energy shield with Ghost Dance and Wind Dancer, and the Pathfinder flask layer is a life flask plus a mana flask rather than a second damage aura. The guide is re-authored from Crouching_Tuna's 0.5.5 Maxroll guide (updated 2026-09-08) and DeathKing's 0.5.5 poebuilds.cc entry (posted about two months before the read date), both read on 2026-12-07; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Poisonburst Arrow Pathfinder is a poison bow Ranger. Poisonburst Arrow fires a burst that poisons every enemy it covers; Herald of Plague spreads the strongest poison to the pack and Bursting Plague turns the poison deaths into plague bursts, so clear becomes one button. Against rares and bosses the documented second skill is Toxic Growth: its pustules store the poison you apply and detonate for the real single-target damage, with Gas Arrow and Despair as setup. Overwhelming Toxicity doubles the poison limit. Defensively the character is evasion and energy shield with Ghost Dance and Wind Dancer, and the Pathfinder flask layer is a life flask plus a mana flask rather than a second damage aura. The guide is re-authored from Crouching_Tuna's 0.5.5 Maxroll guide (updated 2026-09-08) and DeathKing's 0.5.5 poebuilds.cc entry (posted about two months before the read date), both read on 2026-12-07; the repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.5 Forbidden Rites; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references are 0.5.5 Forbidden Rites; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Poisonburst Arrow clears; Toxic Growth is the documented single-target skill.",
-        "The second ascendancy award is the Path Seeker notable together with its passive-point minor; the pinned ascendancy table records that pair only as Passive Points, so the award is listed under that slug.",
+        "The second ascendancy award is the Path Seeker notable; the pinned table also has a Passive Points node on the same branch, but this guide allocates Path Seeker.",
         "No required unique for the campaign; Headhunter is optional for mapping."
       ]
     },
@@ -1541,9 +1546,9 @@
       ]
     },
     "maps": {
-      "text": "Mapping is the payoff. Poisonburst Arrow covers a pack, Herald of Plague copies the strongest poison, Bursting Plague explodes the corpses, and you keep walking. Toxic Growth is the button you press on anything that survives: fire it, poison the pustules with Gas Arrow or Poisonburst Arrow, and let them detonate. Despair is pre-cast on bosses with a known spawn, not spammed while mapping. The defensive transition at maps-hybrid is the important one: Subterfuge Mask converts helmet energy shield into evasion, so move to hybrid evasion and energy shield bases and a pure energy shield helmet in the same step. Ghost Dance turns a hit into energy shield recovery, Wind Dancer gives more evasion per stage and punishes the hit that consumes them, and the life flask plus mana flask are the sustain layer; Enduring Elixirs is the ascendancy swap if you would rather have permanent flask effects than Running Assault. Mana is the usual failure: get mana gained per enemy killed or a Sapphire jewel with mana recovery on kill before you add a sixth damage support. Headhunter is a mapping luxury, not a requirement.",
+      "text": "Mapping is the payoff. Poisonburst Arrow covers a pack, Herald of Plague copies the strongest poison, Bursting Plague explodes the corpses, and you keep walking. Toxic Growth is the button you press on anything that survives: fire it, poison the pustules with Gas Arrow or Poisonburst Arrow, and let them detonate. Despair is pre-cast on bosses with a known spawn, not spammed while mapping. The defensive transition at maps-hybrid is the important one: Subterfuge Mask is already allocated, so move to hybrid evasion and energy shield bases and equip a pure energy shield helmet. Ghost Dance turns a hit into energy shield recovery, Wind Dancer gives more evasion per stage and punishes the hit that consumes them, and the life flask plus mana flask are the sustain layer; Enduring Elixirs is the ascendancy swap if you would rather have permanent flask effects than Running Assault. Mana is the usual failure: get mana gained per enemy killed or a Sapphire jewel with mana recovery on kill before you add a sixth damage support. Headhunter is a mapping luxury, not a requirement.",
       "facts": [
-        "Subterfuge Mask only converts the helmet's energy shield, so take it with the helmet.",
+        "Subterfuge Mask only converts the helmet's energy shield, so equip the energy shield helmet once the node is allocated.",
         "Despair is a boss pre-cast, not a mapping button.",
         "No interaction in this guide is measured; mana and flask uptime are the first things to test."
       ]
@@ -1563,7 +1568,7 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Crouching_Tuna (Maxroll) and DeathKing (poebuilds.cc) Poisonburst Arrow Pathfinder references.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
     }
@@ -1574,6 +1579,14 @@
       {
         "slot": "Weapon 1",
         "base": "Crude Bow",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Broadhead Quiver",
         "rarity": "NORMAL",
         "ilvl": 3,
         "budget": "authored",
@@ -2604,7 +2617,7 @@
     "campaign-launch": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -2616,7 +2629,7 @@
     "campaign-bow": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 10,
         "budget": "authored",
@@ -2628,7 +2641,7 @@
     "campaign-poison": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 19,
         "budget": "authored",
@@ -2650,7 +2663,7 @@
     "campaign-trial": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 27,
         "budget": "authored",
@@ -2672,7 +2685,7 @@
     "maps-entry": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 57,
         "budget": "authored",
@@ -2704,7 +2717,7 @@
     "maps-hybrid": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 73,
         "budget": "authored",
@@ -2736,7 +2749,7 @@
     "maps-ailment": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 85,
         "budget": "authored",
@@ -2768,7 +2781,7 @@
     "endgame-crit": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 95,
         "budget": "authored",
@@ -2800,7 +2813,7 @@
     "endgame-minmax": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",

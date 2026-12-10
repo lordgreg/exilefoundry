@@ -71,10 +71,7 @@
       "increased critical hit chance"
     ],
     "checkpoints": {
-      "campaign-twister": [
-        59915,
-        97
-      ],
+      "campaign-twister": [],
       "campaign-banner": [
         59915,
         97,
@@ -99,9 +96,7 @@
         42250,
         65176,
         14045,
-        33848,
-        47677,
-        9472
+        33848
       ],
       "campaign-act2": [
         59915,
@@ -121,8 +116,6 @@
         65176,
         14045,
         33848,
-        47677,
-        9472,
         18882,
         30047,
         21280,
@@ -130,18 +123,7 @@
         60505,
         65009,
         29517,
-        32701,
-        26598,
-        52501,
-        60700,
-        44974,
-        21746,
-        43691,
-        24647,
-        53149,
-        32683,
-        16484,
-        18923
+        32701
       ],
       "campaign-dance": [
         59915,
@@ -161,8 +143,6 @@
         65176,
         14045,
         33848,
-        47677,
-        9472,
         18882,
         30047,
         21280,
@@ -172,14 +152,8 @@
         29517,
         32701,
         26598,
-        52501,
-        60700,
-        44974,
         21746,
         43691,
-        24647,
-        53149,
-        32683,
         16484,
         18923,
         24922,
@@ -263,9 +237,6 @@
         42250,
         65176,
         14045,
-        33848,
-        47677,
-        9472,
         18882,
         30047,
         21280,
@@ -292,7 +263,6 @@
         30657,
         24786,
         24287,
-        14226,
         52442,
         10909,
         48401,
@@ -310,15 +280,9 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
-        28370,
-        7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -333,11 +297,7 @@
         17417,
         3652,
         56714,
-        63888,
-        9275,
-        5704,
-        62166,
-        19337
+        63888
       ],
       "endgame-berserk": [
         59915,
@@ -403,15 +363,11 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
         28370,
         7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -429,8 +385,6 @@
         63888,
         9275,
         5704,
-        62166,
-        19337,
         14262,
         32763,
         48773,
@@ -515,15 +469,11 @@
         6772,
         16460,
         28992,
-        38779,
-        44836,
         54417,
         49657,
         63526,
         28370,
         7628,
-        36170,
-        53853,
         43578,
         41210,
         17702,
@@ -541,8 +491,6 @@
         63888,
         9275,
         5704,
-        62166,
-        19337,
         14262,
         32763,
         48773,
@@ -582,32 +530,42 @@
     "ascendancyAllocations": {
       "campaign-act2": [
         11641,
-        63259
+        34882
       ],
       "campaign-dance": [
         11641,
-        63259
+        34882
       ],
       "maps-entry": [
         11641,
         14429,
-        30996
+        34882,
+        45248
       ],
       "maps-atlas": [
+        3084,
         11641,
         14429,
-        30996
+        30996,
+        34882,
+        45248
       ],
       "endgame-berserk": [
+        3084,
         11641,
         14429,
         30996,
-        57819
+        34882,
+        45248
       ],
       "endgame-crit": [
+        3084,
         11641,
         14429,
+        18146,
         30996,
+        34882,
+        45248,
         57819
       ]
     }
@@ -644,7 +602,7 @@
               ]
             }
           ],
-          "watch": "No previous step. A Mercenary cannot buy Twister or Whirling Slash at the start, so level a Huntress to the Bloated Miller, stash the spear plus both gems, then start the Mercenary that you keep. Do not level Whirling Slash past 1.",
+          "watch": "No previous step. A Mercenary cannot buy Twister or Whirling Slash at the start, so level a Huntress to the Bloated Miller, stash the spear plus both gems, then start the Mercenary that you keep. Do not level Whirling Slash past 1. The tree is trimmed to the legal budget here; the next step adds the Attack Speed and Projectile Damage passives.",
           "reason": "The loadout and the gem handoff are authored from the cited 0.5.5 references and mapped to pinned gem names; there is no pinned PoB2 checkpoint for this level.",
           "goals": [
             "Finish the Huntress handoff before committing to the Mercenary.",
@@ -741,7 +699,7 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 4,
+            "from": 1,
             "skill": "Fangs of Frost"
           }
         },
@@ -785,7 +743,7 @@
               ]
             }
           ],
-          "watch": "Assign Whirling Slash and Barrage to Weapon Set 1 (fast spear, empty off-hand). Twister and Ice-Tipped Arrows belong to Weapon Set 2 (damage spear). The build breaks if these are swapped.",
+          "watch": "Assign Whirling Slash and Barrage to Weapon Set 1 (fast spear, empty off-hand). Twister and Ice-Tipped Arrows belong to Weapon Set 2 (damage spear). The build breaks if these are swapped. The tree is trimmed to the legal budget here; later steps add Catapult.",
           "reason": "Authored from the cited 0.5.5 references; the weapon-set split is stated by both sources.",
           "goals": [
             "Set both weapon sets before the Act 2 boss.",
@@ -810,15 +768,15 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 14,
+            "from": 6,
             "skill": "Barrage"
           }
         },
         {
           "id": "campaign-act2",
           "level": 22,
-          "label": "Freezing Mark and a trail beast",
-          "summary": "Freezing Mark adds a large damage buff once the marked target freezes, and a tamed trail beast supplies elemental ground so Twister keeps its damage gained as Cold without a cast.",
+          "label": "Freezing Mark and the cold conversion",
+          "summary": "Freezing Mark adds a large damage buff once the marked target freezes, and Herald of Ice turns the resulting cold hits into area damage. Ice-Tipped Arrows keeps supplying damage gained as Cold without a second cast, so this step is the first one where the whole rotation is online. The trail beast is not part of it yet: the Infested Barrens is Act 3 content and is tamed in the next step. The first ascendancy award is also taken here: Essence of Virtue plus a Skill Gem Quality small.",
           "main": "Twister",
           "gems": [
             {
@@ -845,12 +803,6 @@
               ]
             },
             {
-              "slot": "Companion",
-              "gems": [
-                "Tame Beast"
-              ]
-            },
-            {
               "slot": "Spirit",
               "gems": [
                 "Herald of Ice",
@@ -858,12 +810,12 @@
               ]
             }
           ],
-          "watch": "Refresh the Act 3 Infested Barrens waypoint until a beast carries a trail modifier, then tame it. Do not kill the beasts you are inspecting. Keep the companion on Weapon Set 2 only.",
-          "reason": "Authored from the cited 0.5.5 references. Companion behaviour after taming is UNKNOWN at the pinned patch and must be re-checked in game.",
+          "watch": "Freezing Mark only pays once the marked target actually freezes, so mark the rare and keep the Barrage volley on it rather than spreading damage. The Companion slot stays empty here: the Act 3 Infested Barrens is where the trail beast is tamed. The tree is trimmed to the legal budget here; later steps add Hail and Essence of the Mountain.",
+          "reason": "Authored from the cited 0.5.5 references. The trail beast is Act 3 content and moves to the level 31 step; companion behaviour after taming is UNKNOWN at the pinned patch and must be re-checked in game.",
           "goals": [
             "Take the Charm Charges gain option and the extra Charm slot in Valley of the Titans.",
             "Hold the Interludes until both weapon sets are correct.",
-            "Add Hail and Pressure Points on the tree."
+            "Add Hail and Essence of the Mountain on the tree; both add damage as extra Cold."
           ],
           "lookFor": [
             {
@@ -885,7 +837,7 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 22,
+            "from": 14,
             "skill": "Freezing Mark"
           }
         },
@@ -893,7 +845,7 @@
           "id": "campaign-dance",
           "level": 31,
           "label": "Dance with Death and Salvo",
-          "summary": "Salvo goes on Twister as the first tier-three support, and the Dance with Death keystone lands: with an empty off-hand and a one-handed martial weapon in the main hand, Whirling Slash gains 25% more skill speed. Thunderous Leap is an optional movement skill on Weapon Set 1.",
+          "summary": "Salvo goes on Twister as the first tier-three support, the Dance with Death keystone lands, and the trail beast can finally be tamed: the Infested Barrens is Act 3, which is where this level sits. With an empty off-hand and a one-handed martial weapon in the main hand, Whirling Slash gains 25% more skill speed. The second ascendancy award, Advanced Thaumaturgy plus a Skill Gem Quality, follows at level 45: run the Chimeral Inscribed Ultimatum in Act 3 for it. Thunderous Leap is an optional movement skill on Weapon Set 1.",
           "main": "Twister",
           "gems": [
             {
@@ -942,7 +894,7 @@
               ]
             }
           ],
-          "watch": "Dance with Death does nothing while an off-hand item is equipped on Weapon Set 1. Confirm the set is empty before spending the point.",
+          "watch": "Dance with Death does nothing while an off-hand item is equipped on Weapon Set 1. Confirm the set is empty before spending the point. Once Act 3 opens the Infested Barrens, refresh that waypoint until a beast carries a trail modifier and tame it without killing it; the companion then stays on Weapon Set 2 only.",
           "reason": "Authored from the cited 0.5.5 references; the keystone condition and the Salvo timing are stated by both sources.",
           "goals": [
             "Confirm Weapon Set 1 has an empty off-hand.",
@@ -969,19 +921,15 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 31,
+            "from": 22,
             "skill": "Salvo"
           }
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
+        },
         {
           "id": "maps-entry",
           "level": 45,
-          "label": "Dance with Death and budget maps",
-          "summary": "Take the Dance with Death keystone and keep the Weapon Set 1 off-hand empty: 25% more skill speed is what makes Whirling Slash the movement skill. Respec Motoric Implants into Advanced Thaumaturgy as soon as the core gems carry quality.",
+          "label": "Dance with Death and the campaign shell",
+          "summary": "The late campaign keeps the campaign shell. Dance with Death is already allocated and the Weapon Set 1 off-hand stays empty, because 25% more skill speed is what makes Whirling Slash the movement skill. The ascendancy changes at this step: the second award is Advanced Thaumaturgy plus a Skill Gem Quality small, taking the campaign points to four (Essence of Virtue, Advanced Thaumaturgy and their two smalls), and the third award needs an area-60 endgame trial. Buy The Taming as the first real unique and cap the three elemental resistances before any damage roll.",
           "main": "Twister",
           "gems": [
             {
@@ -1055,17 +1003,21 @@
               ]
             }
           ],
-          "band": "maps",
+          "band": "leveling",
           "trigger": {
-            "from": 45,
+            "from": 31,
             "skill": "Salvo"
           }
-        },
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
         {
           "id": "maps-atlas",
           "level": 62,
-          "label": "Loreweave explosions",
-          "summary": "Loreweave with the Polcirkeln modifier plus Herald of Ice and Armour Explosion turns every frozen kill into a chain explosion. Defensively the build moves to evasion and deflection rather than life.",
+          "label": "Explosion chain and the Loreweave chest",
+          "summary": "Herald of Ice plus Armour Explosion turns frozen kills into a chain explosion, and it only works when part of your damage is physical, which Material Solidification supplies on the tree. The third ascendancy award is reachable from here because it needs an endgame trial (a Djinn Barya at area level 60+ with three floors, or a ten-room Inscribed Ultimatum): Gem Studded plus a Reduced Attribute Requirements small. Defensively the build leans on evasion, then deflection from the level 100 tree, rather than life. Loreweave is only the resist-cap chest in this plan: the frozen-enemy explosion the earlier draft attributed to it belongs to the Polcirkeln ring, which this gear set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin.",
           "main": "Twister",
           "gems": [
             {
@@ -1118,8 +1070,8 @@
           "watch": "Herald of Ice plus Armour Explosion only chains when some of your damage is physical, which comes from the Material Solidification tree node. Without it the explosions do nothing.",
           "reason": "Authored from the cited 0.5.5 references. The Armour Explosion interaction is UNKNOWN at the pinned patch and is not measured.",
           "goals": [
-            "Reach 75% elemental resistance with Loreweave equipped.",
-            "Add Enhanced Reflexes and The Wild Cat for evasion and deflection.",
+            "Reach 75% fire, cold and lightning resistance; do not assume Loreweave does it while its modifier text is UNKNOWN.",
+            "Add Material Solidification, Ricochet and Swift Flight: the physical conversion and the projectile stats carry the explosion chain.",
             "Keep a plain evasion chest for boss invitations."
           ],
           "lookFor": [
@@ -1127,8 +1079,10 @@
               "slot": "body armour",
               "mods": [
                 "Loreweave",
-                "Polcirkeln"
-              ]
+                "evasion",
+                "fire, cold and lightning resistance"
+              ],
+              "note": "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; a rare evasion chest with capped elemental resistances is the fallback. Polcirkeln is a separate ring unique and is not equipped in this set."
             },
             {
               "slot": "boots",
@@ -1141,7 +1095,7 @@
           ],
           "band": "maps",
           "trigger": {
-            "from": 62,
+            "from": 45,
             "slot": "body"
           }
         }
@@ -1185,25 +1139,24 @@
             {
               "slot": "Berserk",
               "gems": [
-                "Berserk"
+                "Berserk",
+                "Vitality II"
               ]
             },
             {
               "slot": "Frenzy",
               "gems": [
-                "Combat Frenzy",
-                "Sniper's Mark"
+                "Combat Frenzy"
               ]
             },
             {
-              "slot": "Recovery",
+              "slot": "Mark",
               "gems": [
-                "Vitality I",
-                "Vitality II"
+                "Sniper's Mark"
               ]
             }
           ],
-          "watch": "Berserk degen is real. If you cannot hold it up, run Berserk in Weapon Set 2 only, which trades damage for a degen you can survive.",
+          "watch": "Berserk degen is real, and Vitality II is linked to it because that is where the recovery has to land. If you cannot hold it up, run Berserk in Weapon Set 2 only, which trades damage for a degen you can survive.",
           "reason": "Authored from the cited 0.5.5 references; degen management is stated by both sources.",
           "goals": [
             "Take Fervour for the extra frenzy charges.",
@@ -1229,7 +1182,7 @@
           ],
           "band": "endgame",
           "trigger": {
-            "from": 85,
+            "from": 62,
             "skill": "Berserk"
           }
         },
@@ -1237,7 +1190,7 @@
           "id": "endgame-crit",
           "level": 100,
           "label": "Level 100 critical min-max",
-          "summary": "The level-100 target is the same shell with critical clusters, a perfect spear and quality on every relevant gem. The tree is complete at 96; the last levels are gear and jewel upgrades.",
+          "summary": "The level-100 target is the same shell with critical clusters, a perfect spear and quality on every relevant gem, and the fourth ascendancy award finishes the ascendancy at eight points: Integrated Efficiency plus a Reduced Attribute Requirements small. The tree is complete at 96; the last levels are gear and jewel upgrades.",
           "main": "Twister",
           "gems": [
             {
@@ -1269,20 +1222,20 @@
             {
               "slot": "Berserk",
               "gems": [
-                "Berserk"
+                "Berserk",
+                "Vitality II"
               ]
             },
             {
               "slot": "Frenzy",
               "gems": [
-                "Combat Frenzy",
-                "Sniper's Mark"
+                "Combat Frenzy"
               ]
             },
             {
-              "slot": "Recovery",
+              "slot": "Mark",
               "gems": [
-                "Vitality II"
+                "Sniper's Mark"
               ]
             }
           ],
@@ -1313,7 +1266,7 @@
           ],
           "band": "endgame",
           "trigger": {
-            "from": 96,
+            "from": 85,
             "slot": "weapon"
           }
         }
@@ -1338,33 +1291,50 @@
       "award": 4
     }
   ],
+  "pob": {
+    "ref": "v0.23.1",
+    "checkpoint": "maps-entry",
+    "code": "eJztXd1227aWvvdTYGmtmaYztExSpEg5cc6K0zTHc5o0U6ft5SyI3JJQkwALgHbUq3mIecJ5klkbACVKliypsj3tKW8ciQSBjf37fZtU-OpvX8qC3IJUTPCLXtD3ewR4JnLGpxe9Hz9_e5r2_vb65NUnqmffTy5rVuCZ8PUJIa_MN3LL4O6DyOGi9_mHd-96JCuoUh9pCRe9DyAz4FTOeySbUUkzDfI7uIXiTa2FvWZCCwU9oqmcgv6pEcP_r6BHSsr4tchuQL-Xoq4uekGPUJUBz98ul3gPZcH4lHwHUyY4p0xCjxS4xkUvintnRtArDaUiNNPsFvDzNeiL3rD3-uSV-0ZYbqbXTBdw0fvulgTkf__7f8jPMybN9NcFVTNCeU4-3zGlQfZIreAaMsHzn4FWgps57W7O1iYO2xMPzcTfUj5VREzIt1IobSb-mUpySTk_bO7BitCRmfySSkmnYGa9yuD0M6sqyMkbKcWdOmTyqD15GFrJJcBvqJIPVN6YJfQMSCaKnGSCO0c6ZJG4vcjA6v0byjMgd0zPyDdAtdX8NS1uxSEzD9szR_H2mc0OaFlRNuVEzaAoDlkmWTGv1dK7L1UhUBPo-IwvVvlOSLgDegskm4HShyyTtpdJ7W4uQSpwZphI4L_NSV1pVsIhE49WXMj3zcwmTM23TDLNMlqQkvHTkn7ZMTUhr85MvJmP1zesKJrQM1-Wsdd8_R3B99peTAo6xkD_IG6hBG7jKCuASps93iyXfUuLTJll1k6YY8DpuID8oqdlDb3Xr95DSTJRc23O3lLJKNdX-UWvkcmI1COclnBdQbY8QdwZl4KCHvm1pgXT84ue3yMKV7w3z6eCzjHqrRTvCzGmReBkIVMo8YIPoGlONbW6PXuPf4z876FcE2p1M2cP7OYHOoXruqqE1O294GFytXMP7kocfewOVgQ5RP6K5W-0ptmN2riPiuXEnT9kQ8tZj9_YBgnvbdAOX3PqS6HUU7nxoogtlbU4tENJbtyxilksd4C1QUugepOh7ZkDTGwvONq6axLtZ1hb8i9FOX4q85oV7AJLJbWX3aGlxfXHKqglyFbdnDV1YL0kHAybNgTQ01eEPUJp2IXS8aG0dS_vClP7afFGlhQ_bdjVYgxpBu2_wXvzH7vV7QLvlz_ezlhRQE6mUtQ8f7IcgqH2_cQE2koaWQnBnT7enubobLIi0n7Kuq6YZPrJ4CCVDWVrQcEWkduhncX1P4ACeUs1E_xoNLiUaf8g-iRFIfgU8m9qaaTYEESLMaQZtEcQbZv42F1uF3g_v2gowx-FKGz1kI4odERhf8x0eDtoPS4o4_-frCPqsFKHlR4PKz2lO19lYEOpaawudbih67rLwddmO1Zx94TbT18_iaKA-VNpzGWitqYWh3bpxw08Vi-L9Q4sHm-p0lg5txUPd_7A4uGuepTisS5hB_7-NOBvq9N36K9Df38KgrvdgzuG-3xJbist-P03cv9Y9CD0_3D0wHTjGJ9eZZtypO1Tf4Qvtdo3r7QmPHY7m2TryMKfhyxsdfeOLDysn44sdGTh0cgClTdPd6PW1mC7RrtstGrzbndvT3P8Ldu2SH8EDPp3kLTIv59cZSvJwB7GO1HmxC4dtWY5VkUrAv0RNLQvSt-qnOdG6TsB64EPBW4o5OSFfTqN4JTh1x1o_WuAVuMPG_bkHh7dbzdm8LH7WJWkg90Pwu5nitZ_XhS-osDgyRTYgfI_FSj_fCd24fJjgblZ4rGxeWvSfXv5zxQAh7b2t0OurrX_NK39NZ9f6-4f0d4_ytO3Cbqfk39fYXDgbzCe19s_z2qegxS1-g5otQJyF2eIPbUT7K5MdTTmXRNszycnRVlRjmnvmcgBLeES6OoDlHiQuKM7ldZMcLS-lpL8EQhrR-n_epT-mF_jdfy-4_cPs-O1qr-JIB_LkI-q_w_K_U_Y3uiYfsf0O6bfMf2O6XdMv2P6Bzg5Poz1PCWyu_ncMdW_MlPtWkN7t4a2kvpj_u-bjtR3pP5Pxmq7tsRWVvILZJoV8CbLoIAd1MSNJe3BByhi82qPQ1J2bKMj6k9H1DfC-QVXP4KsHw_nNwjaUfaOsj8fZb8XG8jafwdtPzIUVuXpyHtHRTsq-uhUtGsB7dEC2spID_tvUjsO2nHQf3oOOpMAO1no0TTUrvLoRLQ9bUdFOyraUdGOinZUtKOij0lF1wvkOhk9ho0eVxa3S7uf1zvk-2QJv5m-lfCbQzsTvh14dMJv1tvfBX5i2siz2aGbswc4dXPJIzj2Jtn2M_W3htg8laXfinJMdbPGUlv2OGlO7DJ6e5qj8f6KSPtz66dS0TVnFUi1zqXt4a_Unly6NcvRRKIt0OFM-tD3gnRcuuPSHZf-63DpdVVsZ9OPQ6ePU8o-e-kodUepO07ZccqOU3acsuOUHafsOOXxnBLfB2m-2RdCfpYAzesgzVbsqyAryA56-aqWAK23xcbutbNXlrbaz1yD5LRwx1pvjr2yL8ooKc41fzeZQKbVRa9HuMgBP5zdF2mv17Y-qVSjxAsGfhp4QRTGkRdFQz_24lGSjLx4NAriTVLv90LYpxY7SaJgIbsfxW4HwTBKR14wiqLQC-Mg8b1wmKRDL0zjeOgN_DT0vcEgjVIvCsPY96Iw9n237yiNh-li92kaWB14wzhIhps0cdjba59HI_7IH3lBMHxIO2maho2OgjD11zTlx77TVziKg8Qb-H6UNLoLEz9wGhxEOM8mPUZ-sF2bfuzH3jAYBKE3jH1_tF2_e7y49_mVGqRhvK7acNhS8Jqa01E4WFV2kERDL4zCNPHCyKg8GoVLd41H6U5TDOPNBvGD2BtEIR4xxhnEI_ycRsPBqqEGw1HQmGtozNg2WjRKo-2m85PBwoCDNE13mfHQtyQ_i01HURJuMmyQojG3mTeKwtGqkZMEz-5l6mH0OAYfpoOF2f14sMv48ShNdrlANEoiL4pDzIvWHZJhkqw6RYj7isPYD7x4EESj3W7i-4c7y6Hvun5qZwlTm_sibzCMQ2-YJKGXhKPIelHqj0IvjUYDL_DRFIEfRsl2twpDHHM_LVu3ioZxim419NdcLAoSdDQ_3OpuwShCV2o7XZDE8SGul8TBYOGAg8S4YbBwxnQ0Cre7pD8aDTc55sMumfjh0DnmYDTwEy8K_AD_hoG_cNVBy2HjJG3cdpBGg-3O23LbKB0OYi8aobSxPwhTLw78CN05COONTu2P8G8QJl4chWnoxRHq3zl7nPqhFw-TIPLiNMW_Iz98oMzdD4IgGqTecBCHwyYgoigJdoXF7nezP3kgxEHghXEarodEnPhROy6GYboeHKMwiZuMez9MzPGHg2UwiDbn43AY_o7wieJgaxAFIzRxMErTZUDFg-SQsIoHSbQpuJLEjx8vxMIEA2f_CnA_3Pww8VeDDtXnRUGaDH5vAMaj4WithgTBcFNIpkNcPU1wrfvhGYQYhtuCdBCne4ZqPBrFTcAO0yjw4mSU-EcGbxjHayE8GI32C-Q97nk-eSgPBsHzh3OQxvFaUIfJ6NFDO4geJcDDQThaD_PB8NmCPQ1HTcgHI3-wKfDDdLQbAIbD2BvEw3CwKRUkwyA8KCEE_r5pwQ-ijckh9f8UKWI4wquSNBg9RroIUPKDkgb2t7CpZT69FXzCpq6_Zb9cg2nq4enFgOYJi-YwIa-ueFVrwutyDPKiF8W223fRAw7l3CQgu1hrsNKS8elF76PgsDL8Sl0KpZrxr84Wi1pp7Vfz-aPQoF67rhp5D6Xpt30HUyY4p0yCyX8TIccsz4GfSqZBkVu_Hw76wcnJQxcyRShRFVBJPoDMgFM5J3pGNTEvL1X32nuKMK2W_8GpaV62m37NiJyW2Msy5_uL1lZZF5pVBQNluEdzzVzUJKNKe_f7XmZuyudEiVpmgF29bOXN6oTmebPalDIOOYrwVhS5Z65tdu1arkThHRU8ALfAdU2LYk6m7BbubRV3oSrA-Xi-2AEezWaGeGtBbgCqBjZmMyqnoPrk8wzIuGZFTjhArggXpObs19pcMWGcqdkKS_fI3YxlM7TF3WxOmMZPOEBCJsoSeA45mTCpdLMZXIMpMq1Zbkwo4ZTWeiYkDpSiJO-FpHpGTev5ixRFsVBDo3JzLWqIlVBJxjNQ6iu1OD2rx0Rw8gEbz3PNMmuHay7E5Zt3afyVIpUAs0nVzzICXMv5Syf0BCSgfhRooirKFfH7cT88xb-xtWdREI03s8gdSLyE5rha6IfD0yA89ROrRAmVUEwLOSfY6MadLuf4JC7Dxsc9ogTaU6J5oTJe3egDx3KhZ7h5pkgJVNUS8v7JiYlXxqcn15pKjV5Dyd9rriUoRQQv5gSfZibART2doe3G9XzNSbyl2-O2bCR56GPWxqWHf7lt_Rv1LKMMnZ5xDcjDrSf1110wK4BKq3qMOLVcbkZ5XoAiY6EUHschUygVLj0nVLsVA3I3Qw2XlNPGqwpWMt0nn-kNmO9vMk0CYn_yRyTcUZkbqclbKe7GUBQuyCvBuLbCWFVLUExpEwr2sperzSfjz7g6bQ-diQLIGD0bUOE5Nq765I0mQeSZWH6wDW71rBTOj4vd2Tv6CrQi8IVmupifb7ol0Uwq7GUTqrRLe6Z9RjmBstJzIiaTU9TtqmHxEmrXdxM06Q2nMNKHoZX-fut65Zef1rG1pKwgY_zvXFBLaIEBdrY1cH1OhEkuMyBXfAJKg5UeuMKxogKO9h0EHoaaBJdM7ujcGAjLAKFubrs3t1wpcjZhzY7w_7BBN_hWFIW4Wxjt9N-wDZTdOGMzToTMQVrLmpzxlTJo2sQYb4VZUYjMPklk_s9nc0HFOObjKYgStJz3T04-0Erhn8qFo3WQe43Mis4VEbU-32IeF26Cg_kKOSmp1IwWziG8dR_AyqBIGP8LKYV0Zclmd5M7lvXMJHzByVgIzP9aVIqUVGuQLu-CowaUZ_NlgpegKsjOyTulTO4TE_ITk7q2bvwmv8Ud5uTzjNYl1bWczklV1IroO0HsbUq8ufifTY0qaVEoQqX1g4mo5TKsrGlsiOoZkzmhGHzkBc5wres8h_xrJxlaSAI9HfoEeD5Fo2uJakKpMB_QG-tOJa3UKdUFdbkE2dBUUnS-d5MJyxjgdl0GQXnQKmbZZa7xfasfW6ok0IJUtcxmVBlvwVOfacn4tCl4Jb3Bsst4bg2i7N1VzMRjIYznj-cEFs_uuYIPloEZORUrqwLd2lVMoY0P9lejzur6jSxRkctGqNuOybKn1vIZsMJIOK41VmKrxmo2V4ZQurB3ScDEwYsPFJ2DFuRaFAxDzIbB15jVTau13-qxMldZbKXEpHia0cq2Xk3oGuxVFZSfW1VL8RvwUwMYCSwktyogY8AKpXAlHPxJFBmTN1BwIltq1ogVsBjnAtBZNYFfa1ZZQy9E-0oRccddgV3kCg1fTIr68eM_Pn7_80e0tgtsEzeUSHRSuKWuswxN1smoydrLxK8W3kOLYkyzm0XuMb5nEIStdAtXJGOYYLRqUWemfi-IfVbUmJxV_-QEQbQp4oxPCyAaQZi2uHbCvkBOFPxaY0yeO8ixXmOp0spWd4RsJpeiR2aFqHOvKRyujq_c0SdCrqZ7N8hVjj75Rhht5yKfwqlBYaLW6JLW60SdE2ETZSMj6gvBCKJIV38ky0Q2w_omJhOiQUrqlF_VWJUZ5zTDkmqQANHCROWdTSCYJW8Fy13ZkMBpk3ONGZfPghboA8pVOuC0v-iMNrDBoFvdhADjmQSMbFwjE6jDgk2A5DAF_pKwiQP1HDWgaqXxngPTHpE1_osh1H7o3ERFn_wA-OiLwfsIjSRSNBNstOW9Y5hhKFFFclCZZGPIicUZSz9F-GuKEGZApWpMO2Yb1r_NFAyzgarlLWt27upVRXU265NrwzjUOZlpXanzs7PSYun-dHpWCQjPjMecmqqozqYWYJ8WS3Z1qq0NT1sDyQuHzT0rimfR7xL6fu0t11ugb7fkqVtTna3g9sU6SxnotIZT40ogyYuV0V4bjt9f3hi0kaAN8lt7Pnv7Hz9WQxjDT79dkRcLVrB1S_2Tk2vE5QZLnJySPR4e2XTaeMAiY-PxBpyV4pbx6cvFxc5nMSYwk2uDSjQrFjgQvjCFUfYPJHDrUmiE0gsErQT6K-JqZH5AqxYjUBUt-3ZDezx6smkERpFutrVKbI3XNzsyZJxxi9a9xcZtrXXgHaWeoo4Y16K9LhYWowsbvE7ifR47WRlhFnNJ7t7I8zZKhrISdw4Eciwh1D1RaWsDPsjh8kgbnOtacqyPy8aA2QglKpMA_PQO4-fWPNftGHBTwR02-kqRMZuaNGXXVxW7abZ7yLMlm0bmiKdsGmyEH9eTyRKul1TeQN5UoAle3VCzVTRi9-kgAHZEsLShADOmnfEQtTXW2mAVZIuKqLqqijlevbH_YZSNFYcSBZnAPG16LEo4SOCo8tKPUPXL6nBnqFoDqRx0YXwzh8HEXCGNFhMMlzno860cZoXvLKFoCTl6-MJnUL42omzhbgs9scgXuBuDYlHuTQDcYD-6DWU759j5YIw5bT-ZEBO83fFaqlAzkKcWaCj7IKdF6vdmvoG50qjwgvJcLSO6rdeMcmwYmR7VGKyKdqh1pZlkLcmUy2WKYcr7-XcxqsYy-JwksQx5b4pljeh8cN2K3gPsaIPVPDIxqFEtiUcUnxtUYXoWM1ZirJEr3kCDHwvNcNaySZ8Dkw9ND2T19UiO04p7r3Gye1mFLIHznMOexTFjPxs4pVvnbDzfH96_P69xeiyw84ZzuyYXXt2Wb2laW7uMvT1svdBawUZDWa8xdPDmfkPUFdqWSu7xYeyMTkFZmuBSzLlDuNb6TeAeZHQbqh4GeoPj1uiwaa0inntxLwFscTCnMiYNB7eM--tWGLaY9cNcuk8u63mL3a7mA0ODXfvXQGVaufkxRSy5bZsoOdqDKNgldgM7Hc446HEeM3YfLmxrkqWbxJJxV3zt_AvuaVVkEHwxJ3dC3phMwxfZf44TNyxhyZ2bxLSFLttixkC1ybWrNNYUG7K_BJrN8OFm2_U2-a7x7wV5x1S30vt4Qck3vzDOMXfOKfqqqbY2mQz9f7fRZg00KYSQyiOmqabx3ooQ5abk8vU5afVfGk_-AfIaHe-N1pKNaw3kB-Te0lhduQpEvoEJcMVuwTUGLBMtgBo01LBrB7xymBRgaZHZtOFmi1vfqDVvhf0gK9u7A2GSPBptVwMCTwGVBfYIckknBuHZLZp2NjuoOTHFRuyjdyhcwOx60Gfl7BrZVbapsMZ5PVJRlpsqYlxlSXwtZl_8jsQhAEfEG5iuMqi0BGJYLDaJxC12C1Z-T-Fut7S7DeZeUwOVJVRAETg2WH7nQxDLyoNDTo2zLHolJkNjhNgiZVH6erPFI5RUIE3nyfbOUcjmvppxVHtboIBbyg0daREV1zNcj2J7P6zpPLTOagJsOtMuv59v6UgeFGefm54dw05jWRWgARcaDV86qyuHKWzvddrs8Re4g4LU1VTSHLDp9Elckhm1XGVqfp1hbv_RDPGgmcERlEzkYJovJpIPhgt9cn3HdGZrb4X3PW7Bxbgr26CJATNQms9aWPJN8ZYXEiAN1cvm1pizNT45Y8mBu5ebAx5wYptfk5jti5Jp04N1GVUv7zkazbTvsjlXwtt0nglgurjT5oTjtFIzoa3yQkwl2OnheGv75OCyZpMt8uSK_OuvtdAvlxfan7tIe9hYyfbnRXFrSoW97d-6c40Z0W61f7JXKNnV7QIb_xOmq9XF2YLXuAaT0YC20qwK8OrM3uw_eXX2ierZ95NLrAWMT8PX_wdmxTrD",
+    "codeHash": "901e12415af14c6b63e7b30c18bc44e59f2842d556491a8c3d68b8d4fe7fcc84",
+    "steps": [
+      "campaign-twister",
+      "campaign-banner",
+      "campaign-barrage",
+      "campaign-act2",
+      "campaign-dance",
+      "maps-entry",
+      "maps-atlas",
+      "endgame-berserk",
+      "endgame-crit"
+    ]
+  },
   "guide": {
     "summary": {
-      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's 0.5.5 Twister hub on Mobalytics and a SnooBAE85 poebuilds.cc entry; the repository is pinned to game 0.5.0 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's Twister hub on Mobalytics and SnooBAE85's poebuilds.cc entry; the reference set spans 0.5.2-0.5.5 and all three were read on 2026-12-07. The repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.2-0.5.5; the tree and PoB2 pin is 0.5.0 / v0.23.1.",
+        "Editorial references span 0.5.2-0.5.5 and were all read on 2026-12-07; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
         "Two weapon sets are mandatory: speed on set 1, damage on set 2.",
         "No required campaign unique."
       ]
     },
     "leveling": {
-      "text": "Start as a Huntress only long enough to buy Whirling Slash, Twister and a spear, stash them, then level the Mercenary you intend to keep. Whirling Slash clears and moves, Twister handles bosses, and gems stay at level 1 where mana is the limit. Take the Act 1 Spirit reward, the Crowbell skill points and every resistance reward; the campaign is where a resistance hole becomes a death. At 14, add Barrage and Ice-Tipped Arrows and assign the weapon sets exactly: Whirling Slash and Barrage on the fast spear with an empty off-hand, Twister and the arrows on the damage spear. At 22, add Freezing Mark and tame a trail beast in the Infested Barrens. Follow campaign-* checkpoints in order; the guide's tree is an authored allocation under the pinned geometry.",
+      "text": "Start as a Huntress only long enough to buy Whirling Slash, Twister and a spear, stash them, then level the Mercenary you intend to keep. Whirling Slash clears and moves, Twister handles bosses, and gems stay at level 1 where mana is the limit. Take the Act 1 Spirit reward, the Crowbell skill points and every resistance reward; the campaign is where a resistance hole becomes a death. At 14, add Barrage and Ice-Tipped Arrows and assign the weapon sets exactly: Whirling Slash and Barrage on the fast spear with an empty off-hand, Twister and the arrows on the damage spear. At 22, add Freezing Mark and Herald of Ice. The trail beast is Act 3 content: once the Infested Barrens is open at 31, refresh the waypoint for a beast with a trail modifier and tame it. Follow campaign-* checkpoints in order; the guide's tree is an authored allocation under the pinned geometry.",
       "facts": [
         "Keep Whirling Slash at gem level 1.",
         "Barrage before Ice-Tipped Arrows at 14.",
-        "Tame a trail beast rather than killing it."
+        "Tame the trail beast in the Act 3 Infested Barrens at 31, not at 22, and do not kill it."
       ]
     },
     "maps": {
-      "text": "Mapping is where Dance with Death pays out: with an empty off-hand and a one-handed martial weapon, Whirling Slash gains 25% more skill speed, so movement speed on boots stops mattering. Respec the temporary Motoric Implants ascendancy node into Advanced Thaumaturgy once Twister and Whirling Slash carry quality. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Loreweave with the Polcirkeln modifier plus Herald of Ice and Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Follow maps-entry and maps-atlas before touching critical clusters. The ascendancy order shown is the final four nodes; Motoric Implants is the campaign pickup you refund into Advanced Thaumaturgy at maps-entry.",
+      "text": "Mapping is where Dance with Death pays out: with an empty off-hand and a one-handed martial weapon, Whirling Slash gains 25% more skill speed, so movement speed on boots stops mattering. The ascendancy needs no respec: Essence of Virtue and Advanced Thaumaturgy plus two Skill Gem Quality smalls are the four campaign points, the third award (Gem Studded) needs an area-60 endgame trial and is taken at maps-atlas, and Integrated Efficiency is the fourth award at level 100. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Herald of Ice plus Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Loreweave is only the resist-cap chest for that plan: the frozen-enemy explosion effect belongs to the Polcirkeln ring, which this set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin, so a rare evasion chest with capped resistances is the fallback. Follow maps-entry and maps-atlas before touching critical clusters.",
       "facts": [
         "Empty off-hand on Weapon Set 1 is a requirement, not a preference.",
-        "Loreweave pins all elemental resistances at 75%.",
+        "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; treat it as a resist-cap chest with a rare evasion chest as the fallback.",
         "Test the Armour Explosion chain in game before relying on it."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence: three Whirling Slash casts to build the wind cloud, Barrage, then Sniper's Mark or Freezing Mark, then Twister. Do not dodge-roll out of the cloud or the sequence restarts. Twister ricochets off terrain, so pull pinnacle bosses toward walls and avoid open arenas where the projectile leaves the arena. Berserk is the largest damage increase and costs life degen; if you cannot sustain it, run it on Weapon Set 2 only. Report any interaction that does not behave as described here as UNKNOWN rather than assuming the 0.5.5 behaviour survives the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide , https://mobalytics.gg/poe-2/builds/animeprincess-twister-gemling-league-starter , https://poebuilds.cc/poe2/build/CJUp6ebeVzI .",
+      "text": "Single target is a fixed sequence: three Whirling Slash casts to build the wind cloud, Barrage, then Sniper's Mark or Freezing Mark, then Twister. Do not dodge-roll out of the cloud or the sequence restarts. Twister ricochets off terrain, so pull pinnacle bosses toward walls and avoid open arenas where the projectile leaves the arena. Berserk is the largest damage increase and costs life degen; if you cannot sustain it, run it on Weapon Set 2 only. Report any interaction that does not behave as described here as UNKNOWN rather than assuming the 0.5.5 behaviour survives the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/gemling-legionnaire-twister-build-guide (Goratha, 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/animeprincess-twister-gemling-league-starter (animeprincess, 0.5.2-0.5.5, read 2026-12-07) and https://poebuilds.cc/poe2/build/CJUp6ebeVzI (SnooBAE85, 0.5.5, read 2026-12-07).",
       "facts": [
         "Boss order: Whirling Slash x3, Barrage, Mark, Twister.",
         "Walls are damage.",
@@ -1378,12 +1348,24 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Goratha (Maxroll), animeprincess (Mobalytics) and SnooBAE85 (poebuilds.cc) Twister Gemling references.",
-        "Pinned to game 0.5.0 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+      ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-08",
+      "notes": [
+        "Re-authored the ascendancy to the real award timing: two points at 22, two held at 31, four at maps-entry (45), six at maps-atlas once an area-60 trial is available, and eight at level 100. The old Motoric Implants refund is gone because Advanced Thaumaturgy is now the second award.",
+        "Fixed all eight trigger.from values to the previous step's level.",
+        "Allocated the goal nodes that exist: Hail and Essence of the Mountain at 22, Material Solidification, Ricochet and Swift Flight at maps-atlas. Pressure Points, Enhanced Reflexes and The Wild Cat were never allocated and are no longer promised.",
+        "Trimmed the Lv62, Lv85 and Lv100 trees to 85, 104 and 119 points.",
+        "Replaced the invented Loreweave modifiers with an UNKNOWN note and the rare evasion chest fallback, and separated the Polcirkeln ring effect from the chest.",
+        "Moved the Infested Barrens taming instruction from 22 to 31, split the Frenzy and Recovery link groups, aligned the patch labels and added the read date."
       ]
     }
   ],
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "gear": {
     "campaign-twister": [
       {
@@ -1945,9 +1927,10 @@
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",
@@ -2062,9 +2045,10 @@
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",
@@ -2181,9 +2165,10 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "All Elemental Resistances are 75%",
-          "Polcirkeln modifier: enemies you freeze explode"
-        ]
+          "UNKNOWN: the 0.5.5 Loreweave modifier text is not pinned in this repository",
+          "Fallback: a rare evasion chest with 75% fire, cold and lightning resistance"
+        ],
+        "note": "The 'enemies you freeze explode' effect belongs to the Polcirkeln ring unique, not to Loreweave, so it is not a chest modifier here."
       },
       {
         "slot": "Gloves",

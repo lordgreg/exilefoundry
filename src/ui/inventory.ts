@@ -5,13 +5,14 @@ import type { GearItem } from '../core/builds/types.ts';
  * the sides, helmet and amulet at the top, body in the middle, rings beside it,
  * gloves/belt/boots below. The `slot` values are PoB's names; in particular a
  * shield or quiver is `Weapon 2`, never `Shield` (PoB drops a slot it does not
- * know, which is how the summoner's shield once vanished from the page).
+ * know, which is how the summoner's shield once vanished from the page). PoE 2
+ * also uses `Weapon 2` for the second weapon set, so the label stays neutral.
  */
 export const INVENTORY_SLOTS = [
   { area: 'weapon', slot: 'Weapon 1', label: 'Weapon', tall: true },
   { area: 'helmet', slot: 'Helmet', label: 'Helmet' },
   { area: 'amulet', slot: 'Amulet', label: 'Amulet' },
-  { area: 'offhand', slot: 'Weapon 2', label: 'Shield / Quiver', tall: true },
+  { area: 'offhand', slot: 'Weapon 2', label: 'Weapon 2', tall: true },
   { area: 'ring1', slot: 'Ring 1', label: 'Ring' },
   { area: 'body', slot: 'Body Armour', label: 'Body Armour', tall: true },
   { area: 'ring2', slot: 'Ring 2', label: 'Ring' },

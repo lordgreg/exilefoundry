@@ -14,11 +14,18 @@ skills.
 | PoE 2 | [Generator](poe2-build-generator/SKILL.md) → `src/builds-poe2/<id>.json` (authored JSON guide) | [Reviewer](poe2-guide-reviewer/SKILL.md) |
 
 Use the matching generator for a new build and the matching reviewer for one
-independent, read-only review. Measurements inform improvements, not readiness
-scores or pass/fail floors. Historical calibration and gate reports are evidence
-of past work, not instructions. Technical validity, honest measurements,
-draft isolation, permitted asset provenance and explicit owner authorization
-still apply.
+independent, read-only review. Every guide ships its delivery assets with the
+steps: cover art at `public/builds/<id>.webp`, a published PoB export (PoE 1) or
+PoB2 export plus the in-game Build Planner (PoE 2). Measurements inform
+improvements, not readiness scores or pass/fail floors. Historical calibration
+and gate reports are evidence of past work, not instructions. Technical
+validity, honest measurements, draft isolation, permitted asset provenance and
+explicit owner authorization still apply.
 
 If existing tooling still enforces a legacy performance threshold, report
 the mismatch rather than bypassing it or fabricating a passing result.
+
+The compiler and `npm run verify:poe2` enforce the passive point budget and the
+two-point ascendancy awards; the skills below explain the rules, and the
+quest-reward presets (`src/presets/poe1/quest-rewards.yaml`,
+`src/presets/poe2/quest-rewards.yaml`) hold the patch data those checks read.
