@@ -23,6 +23,7 @@ const ROOT_SITE_PAGES = new Set([
 const ALLOWED_EXTERNAL_PREFIXES = [
   'https://github.com/lordgreg/exilefoundry',
   'https://exilefoundry.app',
+  'https://discord.gg/',
 ];
 
 function stripHash(href) {
@@ -36,7 +37,7 @@ test('docs generator builds all manifest pages with valid links and metadata', a
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
   const authoredSlugs = new Set(allPages.map((page) => page.slug));
-  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs pages');
+  assert.equal(authoredSlugs.size, 11, 'expected 11 authored docs pages');
 
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
   try {
