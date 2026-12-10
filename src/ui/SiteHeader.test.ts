@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { SITE_NAME } from '../core/site.ts';
+import { DISCORD_URL, REPO_URL, SITE_NAME } from '../core/site.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import {
@@ -92,6 +92,9 @@ describe('site header game selection', () => {
       expect(markup.indexOf(`${SITE_NAME} on GitHub`)).toBeLessThan(
         markup.indexOf('href="./changelog.html"'),
       );
+      expect(markup).toContain(`href="${REPO_URL}"`);
+      expect(markup).toContain(`href="${DISCORD_URL}"`);
+      expect(markup).toContain('rel="noreferrer noopener"');
     }
   });
 });

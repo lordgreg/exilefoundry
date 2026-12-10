@@ -13,6 +13,16 @@ export const REPO_SLUG = 'lordgreg/exilefoundry';
 export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 
 /**
+ * The community Discord invite.
+ *
+ * It is duplicated in exactly one other place, the authored
+ * `docs/community.md` page, because that page has to print it for a reader who
+ * is not using the site's header. Rotating the invite means editing both, and
+ * nothing else: no component hardcodes it.
+ */
+export const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
+
+/**
  * Legacy brand names that must still be recognised when reading filters,
  * storage keys, or headers written by older versions.
  */

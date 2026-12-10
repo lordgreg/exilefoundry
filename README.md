@@ -23,6 +23,7 @@ calls.
 - [Loot simulator](https://exilefoundry.app/filter-simulator.html)
 - [Behaviour audit](https://exilefoundry.app/filter-audit.html)
 - [Changelog](https://exilefoundry.app/changelog.html)
+- [Community Discord](https://exilefoundry.app/docs/community.html)
 
 ## Project
 

@@ -123,6 +123,29 @@
   color: var(--landing-gold-300);
 }
 
+/* External services keep the icon-only treatment the shared header uses, so a
+   visitor learns one convention instead of two. Discord takes its own colour
+   only on hover: at rest it would be the loudest thing in the header. */
+.landing-page .topnav .icon-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--landing-muted);
+}
+
+.landing-page .topnav .icon-link svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.landing-page .topnav .icon-link.github:hover {
+  color: var(--landing-gold-300);
+}
+
+.landing-page .topnav .icon-link.discord:hover {
+  color: #5865f2;
+}
+
 .landing-page .brand:focus-visible,
 .landing-page .topnav a:focus-visible {
   border-radius: 4px;
