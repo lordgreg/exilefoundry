@@ -2,7 +2,7 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 0.96.0 — 2026-12-10
 
 Points and ascendancy are a checked ledger
 
