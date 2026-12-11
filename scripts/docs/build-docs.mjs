@@ -7,6 +7,7 @@ import { readDeployEnv } from '../deploy-env.mjs';
 
 const SITE_ORIGIN = 'https://exilefoundry.app';
 const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
+const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
 const REPO_BLOB_BASE = `${REPO_URL}/blob/master`;
 
 function escapeHtml(value) {
@@ -816,6 +817,7 @@ ${STYLES}
           <a href="/filter.html">Filter</a>
           <a href="/docs/" aria-current="page">Docs</a>
           <a href="${REPO_URL}" target="_blank" rel="noreferrer noopener">GitHub</a>
+          <a href="${DISCORD_URL}" target="_blank" rel="noreferrer noopener">Discord</a>
         </nav>
       </div>
     </header>
