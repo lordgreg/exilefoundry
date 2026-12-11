@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import gemFacts from '../generated/poe2/gems.json';
+import { POE2_BUILD_PLANNER_DATA } from '../core/data/poe2-build-planner.ts';
 import { POE2_GUIDES, poe2OrderedSteps, poe2StepSnapshot } from './poe2Guides.ts';
 import { buildPoe2BuildPlannerFile } from './poe2BuildPlanner.ts';
 
@@ -66,9 +67,7 @@ describe('PoE 2 Build Planner export', () => {
   });
 
   it('uses official PassiveSkills ids, not the guide numeric ids', () => {
-    const guide = POE2_GUIDES.find(
-      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
-    )!;
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'entangle-oracle')!;
     const exported = buildPoe2BuildPlannerFile(guide);
     expect(exported.document.ascendancy).toBe('Druid1');
     // Every passive is a table id such as `spells18`, never `4739`.
@@ -77,18 +76,22 @@ describe('PoE 2 Build Planner export', () => {
         /^[A-Za-z][A-Za-z0-9_]*$/.test(entry.id),
       ),
     ).toBe(true);
-    expect(exported.document.passives.map((entry) => entry.id)).not.toContain(
-      '4739',
-    );
+    const ids = exported.document.passives.map((entry) => entry.id);
+    // A checkpoint numeric id must not leak; its official table id must.
+    expect(ids).not.toContain('64370');
+    expect(ids).toContain('intelligence31');
   });
 
   it('maps gem links to BaseItemTypes ids, including support-first links', () => {
-    const guide = POE2_GUIDES.find(
-      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
-    )!;
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'entangle-oracle')!;
     const exported = buildPoe2BuildPlannerFile(guide);
     const ids = exported.document.skills.map((skill) => skill.id);
-    expect(ids).toContain('Metadata/Items/Gems/SkillGemGrimPillars');
+    // Entangle and Blink use the singular `Gem` path, the rest `Gems`.
+    expect(ids).toContain('Metadata/Items/Gem/SkillGemEntangle');
+    expect(ids).toContain('Metadata/Items/Gems/SkillGemThunderstorm');
+    // The Blasphemy link is authored aura-first, curse-second; both entries
+    // stay active skills instead of one being dropped as a support.
+    expect(ids).toContain('Metadata/Items/Gems/SkillGemBlasphemy');
     expect(ids).toContain('Metadata/Items/Gems/SkillGemTemporalChains');
     // A respec may reintroduce the same skill id, but never the same interval.
     const keys = exported.document.skills.map(
@@ -98,28 +101,46 @@ describe('PoE 2 Build Planner export', () => {
   });
 
   it('uses the game BaseItemTypes gem ids, not PoB internal variant keys', () => {
-    const knownIds = new Set(
-      Object.values(gemFacts.gems).flatMap((gems) =>
+    // The pinned 0.5.5.10 gem facts still know 210 of the 1.0 names; where both
+    // extracts know a gem they must agree on the BaseItemTypes id.
+    const pinnedIds = new Map(
+      Object.entries(gemFacts.gems).map(([name, gems]) => [
+        name,
         gems.map((gem) => gem.id),
-      ),
+      ]),
     );
+    const nameById = new Map<string, string>();
+    for (const [name, variants] of Object.entries(
+      POE2_BUILD_PLANNER_DATA.gems,
+    )) {
+      for (const id of Object.values(variants)) {
+        if (id) nameById.set(id, name);
+      }
+    }
+
     for (const guide of POE2_GUIDES) {
       const exported = buildPoe2BuildPlannerFile(guide);
       const ids = exported.document.skills.flatMap((skill) => [
         skill.id,
         ...(skill.support_skills ?? []).map((support) => support.id),
       ]);
-      for (const id of ids) expect(knownIds.has(id)).toBe(true);
+      for (const id of ids) {
+        const name = nameById.get(id);
+        expect(name, `${guide.id} emits an unknown gem id ${id}`).toBeTruthy();
+        const pinned = pinnedIds.get(name!);
+        if (pinned) expect(pinned).toContain(id);
+      }
     }
 
-    const guide = POE2_GUIDES.find(
-      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
-    )!;
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'entangle-oracle')!;
     const supports = buildPoe2BuildPlannerFile(guide).document.skills.flatMap(
       (skill) => skill.support_skills ?? [],
     );
-    expect(supports.map((support) => support.id)).toContain(
-      'Metadata/Items/Gems/SupportGemLightningMastery',
+    expect(supports.map((support) => support.id)).toEqual(
+      expect.arrayContaining([
+        'Metadata/Items/Gems/SupportGemPersistence',
+        'Metadata/Items/Gems/SupportGemExplosiveGrowth',
+      ]),
     );
   });
 
@@ -132,19 +153,34 @@ describe('PoE 2 Build Planner export', () => {
       expect(Math.min(...starts)).toBe(1);
     }
 
-    const guide = POE2_GUIDES.find(
-      (entry) => entry.id === 'grim-pillars-spell-totem-oracle',
-    )!;
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'entangle-oracle')!;
+    // Level 1 has no passive point, so the level-1 step authors an empty
+    // checkpoint and the first allocations arrive with the next authored step
+    // (the Druid attribute corridor at level 7).
+    const opening = guide.steps.leveling!.sub;
+    expect(opening[0]).toMatchObject({ id: 'campaign-start', level: 1 });
+    expect(guide.tree.checkpoints?.['campaign-start']).toEqual([]);
+    expect(opening[1]).toMatchObject({ id: 'campaign-attributes', level: 7 });
+
     const exported = buildPoe2BuildPlannerFile(guide);
-    const opening = exported.document.passives.filter(
-      (entry) => entry.level_interval[0] === 1,
-    );
-    expect(opening).toHaveLength(5);
+    const levelOne = exported.document.passives
+      .filter((entry) => entry.level_interval[0] === 1)
+      .map((entry) => entry.id);
+    // The planner previews that opening route from level 1, exactly as the
+    // guide page does, instead of showing an empty tree.
+    expect(levelOne).toEqual([
+      'attributes2',
+      'intelligence29',
+      'intelligence30',
+      'intelligence31',
+      'placeholder1',
+      'strength95',
+    ]);
     // Ascendancy nodes keep their trial gate instead of previewing early.
     const ascendancy = exported.document.passives.find(
       (entry) => entry.id === 'AscendancyDruid1Notable2',
     );
-    expect(ascendancy?.level_interval[0]).toBe(30);
+    expect(ascendancy?.level_interval[0]).toBe(28);
   });
 
   it('previews the opening checkpoint on the level-1 step', () => {

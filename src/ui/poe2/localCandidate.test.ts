@@ -8,10 +8,10 @@ import { parsePoe2FilterMetadata } from './filterMetadata.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './localCatalogue.ts';
 import { encodePoe2CandidateHash } from './candidateState.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
-import oracleGuide from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
+import pathfinderGuide from '../../builds-poe2/poisonburst-arrow-pathfinder.json';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
-const oracleBuild = POE2_LOCAL_BUILDS.find(({ id }) => id === oracleGuide.id)!;
+const pathfinderBuild = POE2_LOCAL_BUILDS.find(({ id }) => id === pathfinderGuide.id)!;
 
 function classValues(
   rules: readonly {
@@ -44,50 +44,55 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
-  it('keeps the authored Oracle focus and derives the others from their family', () => {
-    expect(oracleBuild.name).toBe(oracleGuide.name);
+  it('derives the gear focus of each build from its family', () => {
+    expect(pathfinderBuild.name).toBe(pathfinderGuide.name);
 
-    const oracle = compileLocalPoe2Filter({
+    const bow = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: oracleGuide.id,
+        buildId: pathfinderGuide.id,
         phase: 'campaign',
         strictness: 'soft',
       },
       rules: [],
     });
-    expect(oracle.ok, oracle.ok ? '' : JSON.stringify(oracle.diagnostics)).toBe(true);
-    if (!oracle.ok) return;
-    const oracleClasses = classValues(oracle.rules ?? [], 'Show');
-    expect(oracleClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
-    // The authored focus is narrower than the caster family it belongs to.
-    expect(oracleClasses).not.toContain('Staves');
+    expect(bow.ok, bow.ok ? '' : JSON.stringify(bow.diagnostics)).toBe(true);
+    if (!bow.ok) return;
+    const bowClasses = classValues(bow.rules ?? [], 'Show');
+    expect(bowClasses).toEqual(
+      expect.arrayContaining(['Bows', 'Crossbows', 'Quivers']),
+    );
+    // The bow family never shows a caster weapon.
+    expect(bowClasses).not.toContain('Wands');
     // Off-focus equipment is hidden instead of falling through to the fallback.
-    expect(classValues(oracle.rules ?? [], 'Hide')).toEqual(
-      expect.arrayContaining(['Bows', 'Crossbows', 'Two Hand Maces', 'Staves']),
+    expect(classValues(bow.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Wands', 'Staves', 'Sceptres', 'Foci']),
     );
 
-    const arc = compileLocalPoe2Filter({
+    const minion = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: 'arc-stormweaver',
+        buildId: 'minion-army-infernalist',
         phase: 'maps',
         strictness: 'strict',
       },
       rules: [],
     });
-    expect(arc.ok, arc.ok ? '' : JSON.stringify(arc.diagnostics)).toBe(true);
-    if (!arc.ok) return;
-    const classes = classValues(arc.rules ?? [], 'Show');
-    expect(classes).toEqual(expect.arrayContaining(['Wands', 'Foci']));
-    expect(classes).not.toContain('Bows');
+    expect(minion.ok, minion.ok ? '' : JSON.stringify(minion.diagnostics)).toBe(true);
+    if (!minion.ok) return;
+    const minionClasses = classValues(minion.rules ?? [], 'Show');
+    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
+    expect(minionClasses).not.toContain('Bows');
+    expect(classValues(minion.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Bows', 'Crossbows']),
+    );
   });
 
-  it('hides off-focus weapons in the authored build filter', () => {
+  it('hides off-focus weapons in the bow build filter', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: oracleBuild.id,
+        buildId: pathfinderBuild.id,
         phase: 'endgame',
         strictness: 'strict',
       },
@@ -96,16 +101,16 @@ describe('local PoE 2 filter candidate', () => {
     expect(compiled.ok).toBe(true);
     if (!compiled.ok) return;
     expect(
-      compiled.evaluate({ className: 'Crossbows', rarity: 'Magic', itemLevel: 77 }),
+      compiled.evaluate({ className: 'Wands', rarity: 'Magic', itemLevel: 77 }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
-      compiled.evaluate({ className: 'Bows', rarity: 'Rare', itemLevel: 86 }),
+      compiled.evaluate({ className: 'Staves', rarity: 'Rare', itemLevel: 86 }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
       compiled.evaluate({ className: 'Two Hand Maces', rarity: 'Rare', itemLevel: 86 }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
-      compiled.evaluate({ className: 'Wands', rarity: 'Magic', itemLevel: 90 }),
+      compiled.evaluate({ className: 'Bows', rarity: 'Magic', itemLevel: 90 }),
     ).toMatchObject({ status: 'matched', action: 'Show' });
   });
 
@@ -129,7 +134,7 @@ describe('local PoE 2 filter candidate', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: oracleBuild.id,
+        buildId: pathfinderBuild.id,
         phase: 'campaign',
         strictness: 'soft',
       },
@@ -137,14 +142,14 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
     if (!compiled.ok) return;
-    expect(compiled.artifact.fileName).toContain('grim-pillars-spell-totem-oracle');
+    expect(compiled.artifact.fileName).toContain('poisonburst-arrow-pathfinder');
   });
 
   it('exports the build, phase and campaign note lines for a build selection', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
-        buildId: oracleBuild.id,
+        buildId: pathfinderBuild.id,
         phase: 'campaign',
         strictness: 'soft',
       },
@@ -155,7 +160,7 @@ describe('local PoE 2 filter candidate', () => {
     const header = headerLines(compiled.artifact.text);
     expect(header).toEqual(expect.arrayContaining([
       '# Build-specific loot filter - local candidate',
-      '# Build: Grim Pillars Spell Totem Oracle - Druid / Oracle',
+      '# Build: Poisonburst Arrow Pathfinder - Ranger / Pathfinder',
       '# Phase: Campaign - Soft',
       CAMPAIGN_STAGES,
       '# Generated at https://exilefoundry.app/',

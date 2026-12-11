@@ -30,6 +30,7 @@ const PLACEHOLDER_BASES = new Set([
   'Two Handed Mace',
   'One Handed Mace',
   'Quarterstaff',
+  'Crossbow',
   'Tower Shield',
   'Energy Shield Helmet',
   'Energy Shield Body Armour',
