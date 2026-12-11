@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0. Path of Exile 2 1.0 also removed the Ranger crit-chance wheel this plan bought, so the crit scaling needs a re-author.",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree and ascendancy follow the official 1.0.0 export. Gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists, and Plague Bearer is a 1.0 skill marked UNKNOWN with a fallback. The PoB2 code, Build Planner map and cover art are regenerated centrally after the 1.0 re-authoring.",
   "id": "poisonburst-arrow-pathfinder",
   "name": "Poisonburst Arrow Pathfinder",
   "className": "Ranger",
@@ -10,48 +10,48 @@
   "ascendancyId": "pathfinder",
   "family": "bow",
   "mainSkill": "Poisonburst Arrow",
-  "summary": "A bow Ranger that puts one poison skill on the ground and lets it spread. Poisonburst Arrow poisons every enemy in its burst, Herald of Plague copies the strongest poison to the pack, and Bursting Plague turns each poison death into a plague burst. Toxic Growth is the documented second skill and carries single target: its pustules store the poison you put on them and detonate.",
+  "summary": "A poison bow Ranger whose poison chance comes from the skills, not the tree: Poisonburst Arrow bursts poison onto the pack, Herald of Plague spreads every poison you apply, Plague Bearer banks 6% of the damage and applies Necrotic, and Toxic Growth pustules carry the boss.",
   "pros": [
     {
-      "text": "Poison proliferation clears packs without aiming",
+      "text": "Poison from the first pack: Poisonburst Arrow carries its own poison chance",
       "weight": 3
     },
     {
-      "text": "Toxic Growth gives the build a real single-target button",
+      "text": "Herald of Plague spreads every poison, so clear is one button",
       "weight": 3
     },
     {
-      "text": "Cheap to start: no unique is required to reach maps",
+      "text": "Plague Bearer turns a long fight into a burst once it has stored damage",
+      "weight": 3
+    },
+    {
+      "text": "No unique is required to reach maps",
       "weight": 2
     },
     {
-      "text": "Overwhelming Toxicity doubles the poison limit",
-      "weight": 2
-    },
-    {
-      "text": "Running Assault and Relentless Pursuit keep you moving",
+      "text": "Evasion, Ghost Dance and Spectral Ward give a bow character real mitigation",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Boss damage is a multi-button Toxic Growth setup",
+      "text": "Overwhelming Toxicity halves poison duration, so poison uptime is attack speed",
       "weight": 3
     },
     {
-      "text": "Poison ignores your hit damage after the poison is applied",
+      "text": "Mana is the binding constraint until mana gained per enemy killed",
       "weight": 3
     },
     {
-      "text": "Mana is tight until you add mana recovery on gear",
+      "text": "An elemental bow does almost nothing; poison wants a physical bow",
       "weight": 2
     },
     {
-      "text": "Low life pool; evasion and energy shield do the work",
+      "text": "The energy shield pool is thin and only exists behind Ghost Dance",
       "weight": 2
     },
     {
-      "text": "The campaign starts on lightning, not poison",
+      "text": "Plague Bearer timing and cost are 1.0 unknowns against the pinned gem data",
       "weight": 2
     }
   ],
@@ -59,560 +59,576 @@
     "tankiness": 5,
     "singleTarget": 8,
     "clear": 9,
-    "cost": 6,
-    "leveling": 6
+    "cost": 7,
+    "leveling": 8
   },
   "tree": {
     "targets": [
       "increased Magnitude of Poison you inflict",
       "increased Poison Duration",
       "increased Projectile Damage",
+      "increased Attack Speed",
       "increased Evasion Rating",
-      "increased maximum Energy Shield",
-      "increased Critical Hit Chance"
+      "increased maximum Energy Shield"
     ],
     "checkpoints": {
       "campaign-launch": [],
       "campaign-bow": [
-        56651,
+        18548,
+        28992,
         35234,
         35660,
-        18548,
-        28992
+        56651
       ],
       "campaign-poison": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
         4083,
+        6772,
+        6951,
+        16460,
+        18548,
+        28050,
+        28992,
+        33815,
+        35234,
+        35644,
+        35660,
+        35901,
         43677,
-        13783,
-        30695
+        56651,
+        60505,
+        63888,
+        65009
       ],
       "campaign-trial": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
+        6772,
         6951,
+        14658,
+        16460,
+        18548,
+        22517,
         23608,
-        29517
+        26598,
+        28050,
+        28992,
+        29517,
+        32701,
+        32896,
+        33815,
+        35234,
+        35644,
+        35660,
+        35901,
+        42959,
+        43677,
+        56651,
+        60505,
+        61741,
+        63888,
+        65009
       ],
       "maps-entry": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
-        6951,
-        23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
+        4844,
         6078,
-        61119,
-        33366,
-        10944,
-        55193,
-        41017,
+        6772,
+        6951,
+        10909,
+        11826,
+        12253,
+        12498,
         14262,
-        15671,
-        48773,
-        27705,
-        2582,
-        56847,
-        28835,
-        43088,
         14267,
-        28976,
-        29458,
-        53595,
-        38628,
-        48116,
-        21112,
-        328,
-        60764,
+        14658,
+        15671,
+        16460,
+        16489,
+        17726,
+        18548,
+        18818,
         21280,
-        30047,
-        18882,
-        26786,
-        42250,
-        44014,
-        11855,
-        30829,
-        56999
+        21314,
+        22517,
+        22795,
+        23608,
+        26598,
+        28050,
+        28556,
+        28976,
+        28992,
+        29458,
+        29517,
+        30341,
+        32183,
+        32701,
+        32896,
+        33053,
+        33463,
+        33815,
+        35234,
+        35644,
+        35660,
+        35901,
+        35987,
+        38628,
+        41017,
+        42781,
+        42959,
+        43677,
+        43877,
+        45304,
+        47895,
+        48401,
+        49996,
+        50795,
+        50912,
+        53595,
+        56493,
+        56651,
+        58013,
+        59881,
+        60505,
+        61119,
+        61312,
+        61356,
+        61741,
+        63431,
+        63888,
+        65009
       ],
       "maps-hybrid": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
-        6951,
-        23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
+        4844,
         6078,
-        61119,
-        63431,
-        33366,
-        10944,
-        55193,
-        41017,
+        6772,
+        6951,
+        10909,
+        11826,
+        12120,
+        12253,
+        12498,
+        13411,
         14262,
-        15671,
-        48773,
-        27705,
-        2582,
-        56847,
-        28835,
-        43088,
         14267,
-        28976,
-        29458,
-        53595,
-        38628,
-        48116,
-        21112,
-        328,
-        60764,
-        21280,
-        30047,
-        18882,
-        26786,
-        42250,
-        44014,
-        11855,
-        30829,
-        56999,
-        41877,
-        24958,
+        14658,
+        15671,
+        15975,
         16387,
-        16705,
-        42379,
-        3463,
-        4328,
-        24165,
-        25557,
-        55668,
-        58002,
-        45086,
-        34520,
-        23738,
+        16460,
+        16489,
+        17726,
+        17854,
+        18548,
         18818,
+        20831,
+        21280,
         21314,
-        50912
+        22517,
+        22795,
+        23608,
+        24825,
+        24958,
+        26598,
+        28050,
+        28556,
+        28976,
+        28992,
+        29458,
+        29479,
+        29517,
+        29843,
+        30341,
+        32183,
+        32701,
+        32896,
+        33053,
+        33463,
+        33815,
+        34136,
+        35234,
+        35644,
+        35660,
+        35901,
+        35987,
+        38628,
+        38779,
+        41017,
+        41877,
+        42781,
+        42959,
+        43677,
+        43877,
+        44605,
+        44836,
+        45304,
+        47895,
+        48198,
+        48401,
+        49996,
+        50795,
+        50912,
+        51606,
+        51741,
+        53595,
+        56493,
+        56651,
+        58013,
+        59881,
+        60505,
+        61119,
+        61312,
+        61356,
+        61741,
+        62464,
+        62984,
+        63431,
+        63888,
+        65009
       ],
       "maps-ailment": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
+        2254,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
-        6951,
-        23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
+        4203,
+        4748,
+        4844,
         6078,
-        61119,
-        63431,
-        33366,
-        10944,
-        55193,
-        41017,
+        6772,
+        6951,
+        10909,
+        11826,
+        12120,
+        12253,
+        12498,
+        13411,
         14262,
-        15671,
-        48773,
-        27705,
-        2582,
-        56847,
-        28835,
-        43088,
         14267,
-        28976,
-        29458,
-        53595,
-        38628,
-        48116,
-        21112,
-        328,
-        60764,
-        21280,
-        30047,
-        18882,
-        26786,
-        42250,
-        44014,
-        11855,
-        30829,
-        56999,
-        41877,
-        24958,
+        14658,
+        15671,
+        15975,
         16387,
-        16705,
-        42379,
-        3463,
-        4328,
-        24165,
-        25557,
-        55668,
-        58002,
-        45086,
-        34520,
-        23738,
+        16460,
+        16489,
+        17726,
+        17854,
+        17973,
+        18548,
         18818,
+        20831,
+        21280,
         21314,
+        21336,
+        22517,
+        22795,
+        23608,
+        24825,
+        24958,
+        26034,
+        26598,
+        28050,
+        28556,
+        28976,
+        28992,
+        29458,
+        29479,
+        29517,
+        29843,
+        30341,
+        30555,
+        32183,
+        32701,
+        32896,
+        33053,
+        33463,
+        33815,
+        34136,
+        34324,
+        35234,
+        35644,
+        35660,
+        35901,
+        35987,
+        38628,
+        38779,
+        41017,
+        41877,
+        42736,
+        42781,
+        42805,
+        42959,
+        43677,
+        43877,
+        44605,
+        44836,
+        45304,
+        45631,
+        47895,
+        48198,
+        48401,
+        49220,
+        49996,
+        50795,
         50912,
-        41029,
-        46034,
-        8569,
-        47177,
-        16484,
-        18923,
-        24922,
-        34201,
-        20952,
-        17702,
-        58388,
-        23343,
-        45244
+        51606,
+        51741,
+        53595,
+        53960,
+        56493,
+        56651,
+        56838,
+        57821,
+        58013,
+        59881,
+        60505,
+        60685,
+        61119,
+        61312,
+        61356,
+        61741,
+        62464,
+        62984,
+        63431,
+        63888,
+        65009
       ],
       "endgame-crit": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
+        116,
+        1826,
+        2254,
+        3630,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
-        6951,
-        23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
+        4203,
+        4748,
+        4844,
         6078,
-        61119,
-        63431,
-        33366,
-        10944,
-        55193,
-        41017,
-        14262,
-        15671,
-        48773,
-        27705,
-        2582,
-        56847,
-        28835,
-        43088,
-        14267,
-        28976,
-        29458,
-        53595,
-        38628,
-        48116,
-        21112,
-        328,
-        60764,
-        21280,
-        30047,
-        18882,
-        26786,
-        42250,
-        44014,
-        11855,
-        30829,
-        56999,
-        41877,
-        24958,
-        16387,
-        16705,
-        42379,
-        3463,
-        4328,
-        24165,
-        25557,
-        55668,
-        58002,
-        45086,
-        34520,
-        23738,
-        18818,
-        21314,
-        50912,
-        41029,
-        46034,
-        8569,
-        47177,
-        16484,
-        18923,
-        24922,
-        34201,
-        20952,
-        17702,
-        58388,
-        23343,
-        45244,
-        43877,
-        47895,
-        56493,
-        45012,
-        64462,
-        53150,
+        6715,
+        6772,
+        6951,
+        10909,
+        11672,
+        11826,
         12120,
+        12253,
+        12498,
+        13411,
+        13457,
+        14262,
+        14267,
+        14658,
+        15671,
+        15975,
+        16387,
+        16460,
+        16489,
+        17726,
+        17854,
+        17973,
+        18548,
+        18818,
+        20831,
+        21280,
+        21314,
+        21336,
+        22517,
+        22795,
+        23608,
+        24825,
+        24958,
+        26034,
+        26598,
+        28050,
+        28556,
+        28976,
+        28992,
+        29458,
+        29479,
+        29517,
+        29843,
+        30341,
+        30555,
+        32183,
+        32701,
+        32896,
+        33053,
+        33463,
+        33815,
+        34136,
+        34324,
+        35234,
+        35644,
+        35660,
+        35901,
+        35987,
+        38628,
+        38779,
+        39037,
+        41017,
+        41372,
+        41877,
+        42736,
+        42781,
+        42805,
+        42959,
+        43677,
+        43877,
+        44605,
+        44836,
+        45304,
+        45631,
+        47895,
+        48030,
+        48198,
+        48401,
+        49220,
+        49996,
+        50795,
+        50912,
         51606,
+        51741,
+        53595,
+        53960,
+        56493,
+        56651,
+        56838,
+        57821,
+        58013,
+        59881,
+        60505,
+        60685,
+        61119,
+        61312,
+        61356,
+        61741,
         62464,
-        17854
+        62984,
+        63431,
+        63888,
+        65009,
+        65437
       ],
       "endgame-minmax": [
-        56651,
-        35234,
-        35660,
-        18548,
-        28992,
-        43923,
-        19104,
-        29582,
-        35987,
-        16460,
-        6772,
-        60505,
-        65009,
-        35644,
-        33815,
+        94,
+        116,
+        1826,
+        2254,
+        3630,
         4083,
-        43677,
-        13783,
-        30695,
-        28050,
-        63888,
-        35901,
-        6951,
-        23608,
-        24401,
-        63759,
-        29517,
-        32701,
-        26598,
-        14658,
-        12253,
-        32183,
-        49996,
-        33463,
-        45304,
+        4203,
+        4748,
+        4844,
         6078,
-        61119,
-        63431,
-        33366,
-        10944,
-        55193,
-        41017,
-        14262,
-        15671,
-        48773,
-        27705,
-        2582,
-        56847,
-        28835,
-        43088,
-        14267,
-        28976,
-        29458,
-        53595,
-        38628,
-        48116,
-        21112,
-        328,
-        60764,
-        21280,
-        30047,
-        18882,
-        26786,
-        42250,
-        44014,
-        11855,
-        30829,
-        56999,
-        41877,
-        24958,
-        16387,
-        16705,
-        42379,
-        3463,
-        4328,
-        24165,
-        25557,
-        55668,
-        58002,
-        45086,
-        34520,
-        23738,
-        18818,
-        21314,
-        50912,
-        41029,
-        46034,
-        8569,
-        47177,
-        16484,
-        18923,
-        24922,
-        34201,
-        20952,
-        17702,
-        58388,
-        23343,
-        45244,
-        43877,
-        47895,
-        56493,
-        45012,
-        64462,
-        53150,
+        6715,
+        6772,
+        6951,
+        10909,
+        11672,
+        11826,
         12120,
-        51606,
-        62464,
-        17854,
-        17088,
-        11604,
-        56045,
-        62841,
-        53941,
-        48568,
+        12253,
+        12498,
+        13411,
+        13457,
+        14262,
+        14267,
+        14658,
+        15671,
+        15975,
+        16387,
+        16460,
         16489,
+        17726,
+        17854,
+        17973,
+        18548,
+        18818,
+        20831,
+        21280,
+        21314,
+        21336,
+        22517,
+        22795,
+        23608,
+        24825,
+        24958,
+        26034,
+        26598,
+        28050,
         28556,
-        59881,
-        44605,
+        28976,
+        28992,
+        29458,
+        29479,
+        29517,
+        29843,
+        30341,
+        30555,
+        32183,
+        32319,
+        32701,
+        32896,
+        33053,
+        33463,
+        33542,
+        33815,
+        34136,
+        34324,
+        35234,
+        35644,
+        35660,
+        35901,
+        35987,
+        38628,
         38779,
-        44836
+        39037,
+        41017,
+        41372,
+        41877,
+        42736,
+        42781,
+        42805,
+        42959,
+        43677,
+        43877,
+        44605,
+        44836,
+        45304,
+        45631,
+        47895,
+        48030,
+        48198,
+        48401,
+        48773,
+        49220,
+        49996,
+        50795,
+        50912,
+        51606,
+        51741,
+        52241,
+        52800,
+        53595,
+        53960,
+        55227,
+        56493,
+        56651,
+        56838,
+        57615,
+        57821,
+        58013,
+        58115,
+        59881,
+        60505,
+        60685,
+        61119,
+        61312,
+        61356,
+        61741,
+        62464,
+        62984,
+        63064,
+        63431,
+        63888,
+        65009,
+        65437
       ]
     },
     "ascendancyAllocations": {
@@ -621,44 +637,46 @@
         29074
       ],
       "maps-entry": [
-        12183,
         14508,
-        16433,
-        29074
+        29074,
+        39292,
+        40
       ],
       "maps-hybrid": [
-        9798,
-        12183,
         14508,
-        16433,
-        24868,
-        29074
+        29074,
+        39292,
+        40,
+        9798,
+        24868
       ],
       "maps-ailment": [
-        9798,
-        12183,
         14508,
-        16433,
+        29074,
+        39292,
+        40,
+        9798,
         24868,
-        29074
+        33736,
+        61991
       ],
       "endgame-crit": [
-        9798,
-        12183,
         14508,
-        16433,
-        24868,
         29074,
+        39292,
+        40,
+        9798,
+        24868,
         33736,
         61991
       ],
       "endgame-minmax": [
-        9798,
-        12183,
         14508,
-        16433,
-        24868,
         29074,
+        39292,
+        40,
+        9798,
+        24868,
         33736,
         61991
       ]
@@ -670,50 +688,49 @@
         {
           "id": "campaign-launch",
           "level": 1,
-          "label": "Bow start and Lightning Arrow",
-          "summary": "Open with the bow you are given. Lightning Arrow plus a low-level Lightning Rod is the fastest start a Ranger has, and Frost Bomb adds exposure for the first bosses. Do not try to poison anything yet: poison magnitude comes from physical damage, and Act 1 bows do not have enough.",
-          "main": "Lightning Arrow",
+          "label": "Lv 1 — Poisonburst Arrow from the first pack",
+          "summary": "Start as a poison bow Ranger, not as a lightning one. Poisonburst Arrow carries its own chance to poison, so the first pack dies to poison with an empty tree; Gas Arrow adds a poison cloud for the rare that survives the burst, Despair cuts chaos resistance, and Fork doubles the number of poisoned targets per shot. There is no passive point to spend at level 1: the tree opens at level 2.",
+          "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
-                "Lightning Arrow",
-                "Rapid Attacks I",
+                "Poisonburst Arrow",
                 "Fork"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Lightning Rod"
+                "Gas Arrow"
               ]
             },
             {
-              "slot": "Exposure",
+              "slot": "Curse",
               "gems": [
-                "Frost Bomb"
+                "Despair"
               ]
             }
           ],
-          "watch": "No previous step. Keep both bow skills at the lowest gem level you can buy: early mana is the limit, not damage. Pick up every quiver you see, because the quiver is a second damage slot and it is easy to forget. The tree is trimmed to the legal budget here; the next step adds the Projectile Damage and Attack Speed passives from the Ranger start.",
-          "reason": "Authored from the cited 0.5.5 leveling notes and mapped to pinned gem names; there is no pinned PoB2 checkpoint for level 1.",
+          "watch": "Poison chance comes from the skill, not the tree: in 1.0 there is no poison-chance wheel to buy, so do not go looking for one and do not swap to a lightning skill to \"level faster\". Fire the burst at the ground in front of a pack rather than at the first body, so the burst covers the whole group. The tree is empty here because level 1 has no passive point.",
+          "reason": "Authored from the two cited 0.5.5 references (poison bow, Herald of Plague, Plague Bearer) and the 1.0 poison rules: poison chance is innate to the skill and poison lasts 4 s. Nothing here is measured; gem facts are RePoE 0.5.5.10 and Plague Bearer is flagged UNKNOWN below.",
           "goals": [
-            "Buy a second bow skill gem as soon as the vendor offers one.",
-            "Take projectile damage and attack speed on the tree before attributes.",
-            "Equip any quiver with added damage."
+            "Buy Poisonburst Arrow, Gas Arrow and Despair before the first pack.",
+            "Keep the burst aimed at the ground so it covers more than one enemy.",
+            "Do not spend the level-1 skill point on a second bow skill; the tree starts at 2."
           ],
           "lookFor": [
             {
               "slot": "bow",
               "mods": [
-                "added lightning damage",
+                "added physical damage",
                 "increased attack speed"
               ]
             },
             {
               "slot": "quiver",
               "mods": [
-                "added lightning damage to attacks",
+                "added physical damage to attacks",
                 "accuracy"
               ]
             },
@@ -730,53 +747,53 @@
         {
           "id": "campaign-bow",
           "level": 6,
-          "label": "Honed Instincts and Herald of Thunder",
-          "summary": "Honed Instincts and Blur are the first two notables: projectile speed, attack speed, dexterity and evasion all still matter after the poison swap. Herald of Thunder turns shocked kills into extra clear while you are still on lightning.",
-          "main": "Lightning Arrow",
+          "label": "Lv 6 — Honed Instincts and the first attack speed",
+          "summary": "Honed Instincts is five points away and gives exactly what a poison bow needs before any poison node: projectile speed, attack speed and dexterity. Attack speed matters twice here, because every extra shot is another poison application inside a four-second poison and another chance to keep Plague Bearer filling.",
+          "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
-                "Lightning Arrow",
-                "Rapid Attacks I",
+                "Poisonburst Arrow",
                 "Fork",
-                "Elemental Armament I"
+                "Rapid Attacks I"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Lightning Rod",
+                "Gas Arrow",
                 "Concentrated Area"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Curse",
               "gems": [
-                "Herald of Thunder"
-              ]
-            },
-            {
-              "slot": "Exposure",
-              "gems": [
-                "Frost Bomb"
+                "Despair"
               ]
             }
           ],
-          "watch": "Herald of Thunder only pays out when you shock and kill, so keep Lightning Arrow as the clear skill here. Do not spend Spirit on a second herald yet; you need the reservation for Ghost Dance later. The tree is trimmed to the legal budget here; later steps add Blur.",
-          "reason": "Authored from the cited 0.5.5 leveling notes; not a measured checkpoint.",
+          "watch": "Take the two projectile-damage smalls and both attack-speed smalls on the way; the notable is the payoff, not the reason to skip the travel nodes. Do not take the accuracy wheel yet, and do not path toward an elemental bow plan: poison magnitude is set by the physical hit, so an elemental bow is a dead end from here on.",
+          "reason": "Authored from the leveling sections of the Maxroll and poebuilds.cc references, mapped onto the pinned 1.0.0 tree. The five-node path is the shortest route to Honed Instincts from the Ranger start and fits the level-6 budget exactly.",
           "goals": [
-            "Take the Act 1 +30 Spirit reward from the King in the Mists before Act 2; the pinned quest table records only that one Act 1 Spirit reward.",
-            "Keep one resistance ring from each act reward.",
-            "Do not respec the lightning nodes yet."
+            "Take the four smalls and Honed Instincts in that order.",
+            "Keep a physical bow in the weapon slot; sell elemental bows.",
+            "Buy a second quiver every act and keep the one with added physical damage."
           ],
           "lookFor": [
             {
               "slot": "bow",
               "mods": [
-                "added lightning damage",
+                "added physical damage",
                 "increased attack speed",
-                "levels to projectile skills"
+                "increased physical damage"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added physical damage to attacks",
+                "accuracy"
               ]
             },
             {
@@ -790,66 +807,66 @@
           "band": "leveling",
           "trigger": {
             "from": 1,
-            "skill": "Fork"
+            "skill": "Poisonburst Arrow"
           }
         },
         {
           "id": "campaign-poison",
           "level": 14,
-          "label": "Stormcaller Arrow and the poison pivot",
-          "summary": "Stormcaller Arrow becomes the reliable clear skill once Herald of Thunder is up, and Crippling Toxins plus Vile Wounds start the tree on poison without dropping your lightning damage yet. This is the last step where lightning is the main skill.",
-          "main": "Stormcaller Arrow",
+          "label": "Lv 14 — Crippling Toxins and the poison wheel",
+          "summary": "The poison wheel opens up: Crippling Toxins is the first real magnitude notable and the smalls around it are Poison Damage and Poison Duration. This is the step that makes the leveling plan honest, because it stops being a generic bow tree and starts being a poison tree.",
+          "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
-                "Stormcaller Arrow",
-                "Rapid Attacks II",
+                "Poisonburst Arrow",
                 "Fork",
-                "Elemental Armament I"
+                "Rapid Attacks I",
+                "Deadly Poison II"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Lightning Rod",
+                "Gas Arrow",
                 "Concentrated Area",
-                "Elemental Armament I"
+                "Magnified Area I"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Thunder",
-                "Clarity I"
+                "Herald of Plague"
               ]
             },
             {
-              "slot": "Exposure",
+              "slot": "Curse",
               "gems": [
-                "Frost Bomb"
+                "Despair"
               ]
             }
           ],
-          "watch": "Stormcaller Arrow wants shocked enemies, so open with Lightning Rod or a shocked hit before you commit. The poison notables here are for the next step; they do nothing for lightning damage, but they cost only a few points and save a full respec later.",
-          "reason": "Authored from the cited 0.5.5 leveling notes. The tree already takes poison nodes in preparation for the level-22 swap, which both references describe.",
+          "watch": "Spend the Act 1 Spirit reward (+30 from the King in the Mists) on Herald of Plague, not on a second herald: in 1.0 Herald of Plague spreads every poison you apply, so it is the clear skill as much as the burst is. The two attribute nodes on the way are not wasted; Poisonburst Arrow and Gas Arrow are dexterity gems and their requirements rise with every gem level.",
+          "reason": "Authored from the poison-wheel advice shared by both references and re-checked against the 1.0.0 geometry, where Crippling Toxins still carries 25% increased Magnitude of Poison. The Spirit reward is 0.5.5 quest data from src/presets/poe2/quest-rewards.yaml.",
           "goals": [
-            "Finish the Act 1 and Act 2 resistance rewards.",
-            "Buy a physical bow and keep it in the stash for level 22.",
-            "Bank the first Trial of the Sekhemas attempt."
+            "Reach Crippling Toxins, then take the two Poison Damage smalls behind it.",
+            "Put the first 30 Spirit into Herald of Plague.",
+            "Start every rare with Despair before the burst."
           ],
           "lookFor": [
             {
               "slot": "bow",
               "mods": [
-                "added lightning damage",
-                "increased attack speed"
+                "increased physical damage",
+                "added physical damage",
+                "attack speed"
               ]
             },
             {
               "slot": "gloves",
               "mods": [
-                "added damage to attacks",
+                "added physical damage to attacks",
                 "life"
               ]
             },
@@ -864,38 +881,44 @@
           "band": "leveling",
           "trigger": {
             "from": 6,
-            "skill": "Stormcaller Arrow"
+            "slot": "gloves"
           }
         },
         {
           "id": "campaign-trial",
-          "level": 22,
-          "label": "Overwhelming Toxicity and Gas Arrow",
-          "summary": "Finish the first Trial of the Sekhemas, take Overwhelming Toxicity, and swap the main skill to Gas Arrow. Gas Arrow is the earliest skill whose poison is worth scaling, and its cloud peppers the ground while you learn the Toxic Growth timing. Poisonburst Arrow joins the loadout as the pack clear once your bow has physical damage.",
-          "main": "Gas Arrow",
+          "level": 23,
+          "label": "Lv 23 — Lasting Toxins, Low Tolerance and the first trial",
+          "summary": "Finish the poison core (Lasting Toxins plus the two Poison Damage smalls behind it) and take Low Tolerance, which is 60% increased poison magnitude against targets that are not poisoned yet, the exact case of the first burst on a fresh pack. Then run the first Trial of the Sekhemas and spend the two points on Poison Effect and Overwhelming Toxicity.",
+          "main": "Poisonburst Arrow",
           "gems": [
             {
-              "slot": "Poison clear",
+              "slot": "Clear",
+              "gems": [
+                "Poisonburst Arrow",
+                "Fork",
+                "Rapid Attacks II",
+                "Deadly Poison II",
+                "Bursting Plague"
+              ]
+            },
+            {
+              "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Bursting Plague",
-                "Deadly Poison II",
+                "Concentrated Area",
                 "Magnified Area II"
               ]
             },
             {
-              "slot": "Optional clear",
+              "slot": "Setup",
               "gems": [
-                "Poisonburst Arrow",
-                "Deadly Poison II",
-                "Fork"
+                "Toxic Growth"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
+                "Herald of Plague"
               ]
             },
             {
@@ -903,21 +926,14 @@
               "gems": [
                 "Despair"
               ]
-            },
-            {
-              "slot": "Recovery",
-              "gems": [
-                "Ghost Dance",
-                "Clarity I"
-              ]
             }
           ],
-          "watch": "Do not swap before the trial: Overwhelming Toxicity is the reason Gas Arrow works, and the pinned ascendancy data also cuts poison duration, so the doubled limit is a trade you have to plan around rather than a free multiplier. If your trial is late, keep Stormcaller Arrow one more level.",
-          "reason": "Authored from the cited 0.5.5 notes; the trial timing and the poison swap are stated by the Maxroll reference, and the pinned ascendancy data is used instead of the 0.5.5 values.",
+          "watch": "Overwhelming Toxicity doubles the poisons a target can hold and halves poison duration, so the four-second poison becomes two seconds. That is still the strongest first award for this build, but it changes the play: keep shooting instead of waiting, because a two-second poison that is not refreshed is a poison you lost. Low Tolerance only pays on the first application, so open with the burst, not with Gas Arrow.",
+          "reason": "Authored from the ascendancy sections of both references and corrected against the 1.0.0 node data: Overwhelming Toxicity is double poison count with 50% less duration, which the pinned export states directly. The trial is the 1.0 gate at level 22, not a recommendation.",
           "goals": [
-            "Complete the Trial of the Sekhemas and take Overwhelming Toxicity.",
-            "Buy the highest physical damage bow you can find.",
-            "Add Despair to the bar and cast it before Gas Arrow on rares."
+            "Take Lasting Toxins, then Low Tolerance, in that order.",
+            "Run the first trial and take Poison Effect plus Overwhelming Toxicity.",
+            "Add Toxic Growth to the bar and learn the pustule timing before maps."
           ],
           "lookFor": [
             {
@@ -946,7 +962,7 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Gas Arrow"
+            "skill": "Bursting Plague"
           }
         }
       ]
@@ -956,35 +972,46 @@
         {
           "id": "maps-entry",
           "level": 52,
-          "label": "Poisonburst Arrow becomes the clear skill",
-          "summary": "Poisonburst Arrow takes over the clear: its burst poisons everything it touches, Herald of Plague spreads the strongest poison, and Bursting Plague makes the poison deaths explode. Toxic Growth is now the single-target button; Gas Arrow and Despair set it up. This is the first step where the build is played as advertised.",
+          "label": "Lv 52 — Leeching Toxins, Heavy Ammunition and Escalating Toxins",
+          "summary": "Maps are where the tree turns into a bow tree on top of a poison tree: Leeching Toxins adds life recovery on poisoned kills, Heavy Ammunition is the biggest single projectile-damage notable available, Escalating Toxins rewards keeping poison rolling, and Master Fletching, Clean Shot and Careful Aim are the quiver, pierce and accuracy notables behind it. Imbibed Power and Agile Succession turn flask use and recent hits into attack speed, and Blur is the first evasion notable on the way to the defensive half of the tree.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Bursting Plague",
                 "Deadly Poison II",
+                "Bursting Plague",
                 "Fork",
-                "Mobility"
+                "Multishot II"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Toxic Growth",
+                "Gas Arrow",
                 "Concentrated Area",
-                "Heft",
-                "Rapid Attacks II"
+                "Magnified Area II"
               ]
             },
             {
-              "slot": "Detonator",
+              "slot": "Setup",
               "gems": [
-                "Gas Arrow",
-                "Magnified Area II",
-                "Persistent Ground II"
+                "Toxic Growth",
+                "Long Fuse II"
+              ]
+            },
+            {
+              "slot": "Plague",
+              "gems": [
+                "Plague Bearer"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Plague",
+                "Ghost Dance"
               ]
             },
             {
@@ -992,28 +1019,14 @@
               "gems": [
                 "Despair"
               ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
-              ]
-            },
-            {
-              "slot": "Recovery",
-              "gems": [
-                "Ghost Dance",
-                "Clarity I"
-              ]
             }
           ],
-          "watch": "The pinned gem text says Poisonburst Arrow creates a burst of Poison on hit, but which on-hit supports actually apply to that burst is UNTESTED; keep Fork and Bursting Plague, and if Deadly Poison II does nothing, replace it with Multishot II or Magnified Area II rather than guessing.",
-          "reason": "Authored from the cited 0.5.5 references. The support interaction with a non-hitting poison skill is UNKNOWN at the pinned patch and is called out in the watch text.",
+          "watch": "Plague Bearer is a 1.0 skill: it stores 6% of the poison damage you deal and applies Necrotic, but the pinned RePoE 0.5.5.10 gem data does not describe it, so its Spirit cost, storage cap and detonation rules are UNKNOWN here. Fallback: drop it and keep Herald of Plague plus Ghost Dance, which is the whole clear engine anyway. Plague Bearer wants the longest poison you can keep up, which is why Lasting Toxins and Escalating Toxins come before it.",
+          "reason": "Authored from the maps and gear sections of both references and re-pathed on the 1.0.0 export. Plague Bearer, its 6% storage and the Necrotic application are 1.0 facts recorded as UNKNOWN against the pinned 0.5.5 gem data, with a fallback that keeps the build playable.",
           "goals": [
-            "Cap fire, cold and lightning resistance before adding damage.",
-            "Add Toxic Growth and learn the Gas Arrow detonation timing.",
-            "Get at least one source of mana recovery on kill."
+            "Cap fire, cold and lightning resistance before buying another damage roll.",
+            "Add Plague Bearer and watch whether its stored damage survives a pack transition.",
+            "Keep Ghost Dance up; the mana and Spirit budget only fits two reservations here."
           ],
           "lookFor": [
             {
@@ -1028,8 +1041,8 @@
               "slot": "quiver",
               "mods": [
                 "added physical damage to attacks",
-                "critical hit chance for attacks",
-                "levels to projectile skills"
+                "attack speed",
+                "chaos resistance"
               ]
             },
             {
@@ -1043,45 +1056,57 @@
           ],
           "band": "maps",
           "trigger": {
-            "from": 22,
-            "skill": "Poisonburst Arrow"
+            "from": 23,
+            "slot": "belt"
           }
         },
         {
           "id": "maps-hybrid",
-          "level": 68,
-          "label": "Hybrid evasion and energy shield",
-          "summary": "Subterfuge Mask turns the energy shield on your helmet into evasion, so the gear moves to hybrid evasion and energy shield bases and the helmet becomes a pure energy shield base. Ghost Dance and Wind Dancer turn that evasion into recovery and mitigation, and Imbibed Power rewards keeping a flask up.",
+          "level": 64,
+          "label": "Lv 64 — Evasion notables, Mindful Awareness and the third trial",
+          "summary": "The defensive half of the tree: Feel no Pain, Freedom of Movement, Escape Velocity, Catlike Agility and finally Mindful Awareness, which turns evasion into a small energy shield pool at the same time. The third trial adds Skill Speed and Relentless Pursuit, so slows stop costing you the poison window.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Bursting Plague",
                 "Deadly Poison II",
+                "Bursting Plague",
                 "Fork",
-                "Mobility",
-                "Multishot II"
+                "Multishot II",
+                "Mobility"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Toxic Growth",
+                "Gas Arrow",
                 "Concentrated Area",
-                "Heft",
-                "Rapid Attacks II",
-                "Long Fuse II",
-                "Arakaali's Lust"
+                "Magnified Area II",
+                "Prolonged Duration II"
               ]
             },
             {
-              "slot": "Detonator",
+              "slot": "Setup",
               "gems": [
-                "Gas Arrow",
-                "Magnified Area II",
-                "Persistent Ground II"
+                "Toxic Growth",
+                "Long Fuse II"
+              ]
+            },
+            {
+              "slot": "Plague",
+              "gems": [
+                "Plague Bearer"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Plague",
+                "Ghost Dance",
+                "Wind Dancer",
+                "Clarity II"
               ]
             },
             {
@@ -1089,98 +1114,101 @@
               "gems": [
                 "Despair"
               ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Ghost Dance",
-                "Clarity II",
-                "Wind Dancer"
-              ]
             }
           ],
-          "watch": "Subterfuge Mask only converts the helmet's energy shield, so a pure energy shield helmet is now the right base and a pure evasion helmet would waste the notable. The node is already allocated; equip the energy shield helmet in this step.",
-          "reason": "Authored from the cited 0.5.5 references; the hybrid evasion and energy shield transition is described by both.",
+          "watch": "Mindful Awareness is evasion and energy shield together, not an energy shield build: the pool is small and it exists to give Ghost Dance something to restore. Do not buy energy shield gear yet; the body armour stays evasion because Spectral Ward in the next step converts body-armour evasion into energy shield. Runs on three reservations now (Herald of Plague, Ghost Dance, Wind Dancer), so Spirit on the amulet is a real upgrade.",
+          "reason": "Authored from the defensive sections of both references and the 1.0.0 evasion and energy-shield notables. Relentless Pursuit and Running Assault are the 1.0 Pathfinder answer to the movement penalty of a bow attack, which neither 0.5.5 source could describe.",
           "goals": [
-            "Equip the energy shield helmet now that Subterfuge Mask is allocated.",
-            "Keep Ghost Dance and Wind Dancer both active.",
-            "Add a life flask suffix that removes bleed or freeze."
+            "Take Feel no Pain, Freedom of Movement, Escape Velocity and Catlike Agility before Mindful Awareness.",
+            "Run the third trial for Skill Speed and Relentless Pursuit.",
+            "Check that Ghost Dance and Wind Dancer both fit the Spirit pool before adding anything else."
           ],
           "lookFor": [
-            {
-              "slot": "helmet",
-              "mods": [
-                "energy shield",
-                "increased energy shield",
-                "life",
-                "resistance"
-              ]
-            },
             {
               "slot": "body armour",
               "mods": [
                 "evasion",
                 "life",
-                "deflection rating"
+                "resistances"
               ]
             },
             {
               "slot": "boots",
               "mods": [
                 "movement speed",
-                "evasion and energy shield",
+                "evasion",
                 "resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "spirit",
+                "levels to projectile skills",
+                "attributes"
               ]
             }
           ],
           "band": "maps",
           "trigger": {
             "from": 52,
-            "slot": "helmet"
+            "slot": "amulet"
           }
         },
         {
           "id": "maps-ailment",
           "level": 80,
-          "label": "Critical Exploit and flask sustain",
-          "summary": "Critical Exploit and Refills close two gaps at once: the bow's critical chance starts to matter for poison uptime, and the life flask refills fast enough to be the defensive layer the ascendancy promises. Mirage Archer is an optional extra body that repeats the clear skill while you dodge.",
+          "label": "Lv 80 — Spectral Ward, energy shield recharge and the fourth trial",
+          "summary": "Spectral Ward gives one maximum energy shield per twelve item evasion on the body armour, which is why the evasion chest you have been wearing is now a damage-mitigation item as well. Flow Like Water, Pure Energy and Rapid Recharge layer recharge on top of it. The fourth trial adds the second Skill Speed node and Running Assault, so attacking costs you far less movement speed inside your own poison window.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Bursting Plague",
                 "Deadly Poison II",
+                "Bursting Plague",
                 "Fork",
-                "Mobility",
-                "Multishot II"
+                "Multishot II",
+                "Mobility"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Toxic Growth",
+                "Gas Arrow",
                 "Concentrated Area",
-                "Heft",
-                "Rapid Attacks II",
-                "Long Fuse II",
-                "Arakaali's Lust"
+                "Magnified Area II",
+                "Prolonged Duration II"
               ]
             },
             {
-              "slot": "Detonator",
+              "slot": "Setup",
               "gems": [
-                "Gas Arrow",
-                "Magnified Area II",
-                "Persistent Ground III"
+                "Toxic Growth",
+                "Long Fuse II"
+              ]
+            },
+            {
+              "slot": "Plague",
+              "gems": [
+                "Plague Bearer",
+                "Chaos Mastery"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Plague",
+                "Ghost Dance",
+                "Wind Dancer",
+                "Clarity II"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
               ]
             },
             {
@@ -1190,65 +1218,50 @@
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Utility",
               "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Ghost Dance",
-                "Clarity II",
-                "Wind Dancer"
-              ]
-            },
-            {
-              "slot": "Optional",
-              "gems": [
-                "Mirage Archer",
-                "Rapid Attacks II"
+                "Vine Arrow",
+                "Magnified Area I"
               ]
             }
           ],
-          "watch": "Mirage Archer is a convenience, not a damage multiplier: it repeats the skill you socket into it and dies to ground effects. If the extra button or the Spirit cost annoys you, drop it before you drop Ghost Dance.",
-          "reason": "Authored from the cited 0.5.5 references. Mirage Archer behaviour and the exact lineage support availability are UNKNOWN at the pinned patch; both are optional here.",
+          "watch": "Spectral Ward reads item evasion on the body armour, so a hybrid chest with energy shield instead of evasion is a downgrade even if its tooltip armour numbers look better. Energy shield recharge only starts after a delay, so this pool is a buffer between fights and a Ghost Dance target, not a replacement for evasion. Running Assault removes the heavy stun while sprinting; do not read it as immunity to stuns.",
+          "reason": "Authored from the gear and FAQ sections of both references and corrected for 1.0: Spectral Ward and the recharge notables are the 1.0.0 versions, and Running Assault is 40% less movement-speed penalty rather than the 30% in the older ascendancy text.",
           "goals": [
-            "Get chaos resistance onto one ring or the amulet.",
-            "Keep the life flask above half charges at all times.",
-            "Do not add critical damage before critical chance."
+            "Equip an evasion body armour with the highest item evasion you can buy.",
+            "Take Spectral Ward, Flow Like Water, Pure Energy and Rapid Recharge in that order.",
+            "Run the fourth trial for the second Skill Speed node and Running Assault."
           ],
           "lookFor": [
             {
-              "slot": "bow",
+              "slot": "body armour",
               "mods": [
-                "critical hit chance",
-                "increased physical damage",
-                "attack speed"
-              ]
-            },
-            {
-              "slot": "belt",
-              "mods": [
-                "charm slots",
+                "item evasion",
                 "life",
-                "flask charges gained"
+                "resistances"
               ]
             },
             {
-              "slot": "jewel socket",
+              "slot": "helmet",
               "mods": [
-                "magnitude of poison",
-                "increased damage with bows",
-                "mana gained on kill"
+                "energy shield",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "chaos resistance",
+                "life",
+                "mana gained per enemy killed"
               ]
             }
           ],
           "band": "maps",
           "trigger": {
-            "from": 68,
-            "slot": "weapon"
+            "from": 64,
+            "slot": "body"
           }
         }
       ]
@@ -1258,38 +1271,57 @@
         {
           "id": "endgame-crit",
           "level": 90,
-          "label": "Headhunter and critical scaling",
-          "summary": "Headhunter goes on the belt for mapping, and the tree finishes the critical and evasion clusters around the poison core. Agile Succession, Sharp Sight, Freedom of Movement and Escape Velocity make the character faster and harder to hit while the poison keeps ticking.",
+          "label": "Lv 90 — Shadow Dancing, Insightfulness and the recharge wheel",
+          "summary": "The energy shield half of the defence is finished: Shadow Dancing rewards taking a hit with evasion and recharge, Insightfulness and the energy-shield smalls raise the pool, and the energy-shield delay smalls shorten the wait before recharge starts. This is also the level where a fifth support and a quality pass on Poisonburst Arrow are worth more than another damage small.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Bursting Plague",
                 "Deadly Poison II",
+                "Bursting Plague",
                 "Fork",
-                "Mobility",
-                "Multishot II"
+                "Multishot II",
+                "Mobility"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
-                "Toxic Growth",
+                "Gas Arrow",
                 "Concentrated Area",
-                "Heft",
-                "Rapid Attacks II",
-                "Long Fuse II",
-                "Arakaali's Lust"
+                "Magnified Area II",
+                "Prolonged Duration II"
               ]
             },
             {
-              "slot": "Detonator",
+              "slot": "Setup",
               "gems": [
-                "Gas Arrow",
-                "Magnified Area II",
-                "Persistent Ground III"
+                "Toxic Growth",
+                "Long Fuse II"
+              ]
+            },
+            {
+              "slot": "Plague",
+              "gems": [
+                "Plague Bearer",
+                "Chaos Mastery"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Plague",
+                "Ghost Dance",
+                "Wind Dancer",
+                "Clarity II"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
               ]
             },
             {
@@ -1299,170 +1331,35 @@
               ]
             },
             {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Ghost Dance",
-                "Clarity II",
-                "Wind Dancer"
-              ]
-            },
-            {
-              "slot": "Wither",
-              "gems": [
-                "Withering Presence",
-                "Prolonged Duration II"
-              ]
-            },
-            {
               "slot": "Utility",
               "gems": [
                 "Vine Arrow",
-                "Magnified Area II"
+                "Magnified Area I"
               ]
             }
           ],
-          "watch": "Headhunter is a mapping belt. For a pinnacle boss, swap back to a rare belt with life and resistances, because the rare-modifier steal does nothing against a single unique target.",
-          "reason": "Authored from the cited 0.5.5 references; the Headhunter recommendation is the Maxroll endgame note and the belt is the one DeathKing actually wears.",
+          "watch": "The energy shield pool is deliberately small: about a sixth of your effective health, so it absorbs one hit and recharges behind Ghost Dance. Do not chase it with a pure energy shield chest, because that removes the evasion Spectral Ward converts and the Ghost Dance recovery it feeds. This step does not take a critical-hit cluster: poison damage over time does not crit, so critical chance only helps the hit that applies the poison.",
+          "reason": "Authored from the endgame sections of both references, with the 1.0 correction that this build takes no critical scaling: the 1.0 tree removes the crit wheel the old plan bought and poison duration and magnitude are the real multipliers.",
           "goals": [
-            "Cap chaos resistance with the extra ring suffix.",
-            "Add Withering Presence and stop casting Wither manually.",
-            "Keep a rare belt for boss invitations."
+            "Finish Shadow Dancing, Insightfulness and the energy-shield delay smalls.",
+            "Quality Poisonburst Arrow and Herald of Plague to 20% before buying another damage roll.",
+            "Keep one evasion chest for mapping and never equip a pure energy shield chest."
           ],
           "lookFor": [
             {
-              "slot": "belt",
+              "slot": "helmet",
               "mods": [
-                "Headhunter",
-                "charm slots",
+                "energy shield",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added physical damage to attacks",
+                "magnitude of poison",
                 "life"
-              ]
-            },
-            {
-              "slot": "ring",
-              "mods": [
-                "chaos resistance",
-                "critical hit chance",
-                "life"
-              ]
-            },
-            {
-              "slot": "amulet",
-              "mods": [
-                "levels to projectile skills",
-                "spirit",
-                "attributes"
-              ]
-            }
-          ],
-          "band": "endgame",
-          "trigger": {
-            "from": 80,
-            "slot": "belt"
-          }
-        },
-        {
-          "id": "endgame-minmax",
-          "level": 100,
-          "label": "Level 100 poison and defence min-max",
-          "summary": "The level-100 target keeps the same shell and pushes the last points into Shimmering and Feel no Pain so the hybrid pool survives pinnacle hits. Gear becomes a perfect physical bow, a critical quiver and quality on every poison gem; the tree is complete before the last gear upgrades.",
-          "main": "Poisonburst Arrow",
-          "gems": [
-            {
-              "slot": "Clear",
-              "gems": [
-                "Poisonburst Arrow",
-                "Bursting Plague",
-                "Deadly Poison II",
-                "Fork",
-                "Mobility",
-                "Multishot II"
-              ]
-            },
-            {
-              "slot": "Single target",
-              "gems": [
-                "Toxic Growth",
-                "Concentrated Area",
-                "Heft",
-                "Rapid Attacks III",
-                "Long Fuse II",
-                "Arakaali's Lust"
-              ]
-            },
-            {
-              "slot": "Detonator",
-              "gems": [
-                "Gas Arrow",
-                "Magnified Area II",
-                "Persistent Ground III"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
-              ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Plague",
-                "Chaos Mastery"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Ghost Dance",
-                "Clarity II",
-                "Wind Dancer"
-              ]
-            },
-            {
-              "slot": "Wither",
-              "gems": [
-                "Withering Presence",
-                "Prolonged Duration II"
-              ]
-            },
-            {
-              "slot": "Utility",
-              "gems": [
-                "Vine Arrow",
-                "Magnified Area II"
-              ]
-            }
-          ],
-          "watch": "At this budget the choice is defence or a fourth damage cluster, not both. Do not buy a Voltaxic Rift unless you have tested it: the references disagree on whether it beats a high physical rare bow, and its shock interaction is UNKNOWN at the pinned patch. The tree is trimmed to the legal budget here; Immaterial and one Evasion and Energy Shield Mastery are dropped from the level-100 tree.",
-          "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character; the Voltaxic Rift comparison is UNKNOWN.",
-          "goals": [
-            "Finish Shimmering and Feel no Pain.",
-            "Quality Poisonburst Arrow and Toxic Growth to 20%.",
-            "Keep one rare belt and one Headhunter for swapping."
-          ],
-          "lookFor": [
-            {
-              "slot": "bow",
-              "mods": [
-                "high physical damage",
-                "critical hit chance",
-                "levels to attack skills",
-                "quality"
-              ]
-            },
-            {
-              "slot": "quiver",
-              "mods": [
-                "critical hit chance for attacks",
-                "critical damage bonus",
-                "levels to projectile skills"
               ]
             },
             {
@@ -1471,6 +1368,116 @@
                 "magnitude of poison",
                 "poison duration",
                 "increased damage with bows"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 80,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Lv 100 — Mana on kill, Quick Fingers and Mystic Stance",
+          "summary": "The level-100 target fixes the two things that actually stop the character: mana and clear speed. Efficient Killing and Siphon put mana back on every kill, Quick Fingers gives bow attacks a Surpassing chance of an extra projectile, and Mystic Stance finishes the recharge delay. Gear becomes a high physical damage bow with levels to attack skills, a Toxic Quiver and 20% quality on the poison gems.",
+          "main": "Poisonburst Arrow",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Poisonburst Arrow",
+                "Deadly Poison II",
+                "Bursting Plague",
+                "Fork",
+                "Multishot II",
+                "Mobility"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Gas Arrow",
+                "Concentrated Area",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Setup",
+              "gems": [
+                "Toxic Growth",
+                "Long Fuse II"
+              ]
+            },
+            {
+              "slot": "Plague",
+              "gems": [
+                "Plague Bearer",
+                "Chaos Mastery"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Plague",
+                "Ghost Dance",
+                "Wind Dancer",
+                "Clarity II"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "gems": [
+                "Vine Arrow",
+                "Magnified Area I"
+              ]
+            }
+          ],
+          "watch": "At this budget the choice is mana sustainability or a fourth damage small, not both: a six-link Poisonburst Arrow drains mana faster than Clarity restores it, so Efficient Killing and the mana-on-kill ring are the upgrade, not a luxury. Quick Fingers is a Surpassing chance, so it is clear speed and Plague Bearer fill, not a guaranteed second arrow. Do not buy a Voltaxic Rift or a Plaguefinger blind: the references disagree on whether either beats a high physical rare bow, and their 1.0 values are UNKNOWN at the pin.",
+          "reason": "Authored level-100 target from both references and the 1.0.0 tree. It is a different character from the starter loadout, not a bigger version of it: poison chance still comes from the skill, and nothing here is measured.",
+          "goals": [
+            "Take Efficient Killing and Siphon, then Quick Fingers and Mystic Stance.",
+            "Buy mana gained per enemy killed on one ring before any other suffix.",
+            "Quality Poisonburst Arrow, Gas Arrow and Toxic Growth to 20%."
+          ],
+          "lookFor": [
+            {
+              "slot": "bow",
+              "mods": [
+                "high physical damage",
+                "levels to attack skills",
+                "attack speed",
+                "quality"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added physical damage to attacks",
+                "attack speed",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "magnitude of poison",
+                "poison duration",
+                "mana gained on kill"
               ]
             }
           ],
@@ -1489,7 +1496,7 @@
       "award": 1
     },
     {
-      "node": "path-seeker",
+      "node": "sustainable-practices",
       "award": 2
     },
     {
@@ -1504,8 +1511,8 @@
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziyvvdToHSzu1W0zH9RSZyt_G9qJzMp25upOjdbEAmJWIMABwAt624f4jzheZJTDYAS9RdLUZzJTHjjkkgQaDS6G19_DVrP_n5fMXRHpKKCXw6CoT9AhOeioHx2OfjXzdvzbPD352fPPmJd_jJ92VAGd8LnZwg9M9_QHSXzD6Igl4ObqzdvBihnWKmfcUUuB1eYz4gcoLzEEueayJ_IHWEvGi3sA1PMFBkgjeWM6E-tDP6_gwGqMOXXIr8l-p0UTX05CAYIq5zw4tWqfxBqSnkBYzDo-nKQhIMLI9x7TSqFcK7pHYHP10RfDpLB87Nn7huihelVU83I5eCnOxSg__vv_6KXYo6UxlIjzAv0E52VmlM-Qy-kFPMBahS5Jrngxa8E14Kbbu08Ljb6Drt9p6bvfwhOCvSeK015rpUZ4R9EYlYgMUU3ZWPncvgY0Zr8sRnkWgtZ5ZgxIq3QZhhdElQLqgRHNb0T-phR4u4oYWhG-eWOyHlJWAW6uRH3NKd6YUZ6h9Xxykq6QyR2iI9G3EkjlXYTmZBcVESZyeSMYInULWXsmIHStVXJ7LIsJpIWiNxhsEAzCcKJnC2QKilhxTH9j7r9Z77p_5WkmuaYoTf3NRPUWtaUYXWLVKM0pvyYEbLuCGM7wj8ILsqGayJN33k7oMoxo3x2TPfjNZPybf_Gcc03Z0MwSkGmhOcEVZSfV_j-gUEQenZhnNJ8vIZ1a_3TfFk5aPv1yzz0uX0eMTyBgPAKzMTGkxerwV5hlivT-cYNc41wPGGkuBxo2ZDB82fvSIVy0XBt7t5hSTHX74vLwXJsZ-8cV-S6JnnnTusKLj4FA_RbgxnVi8uBP7Dmu93TR4YXEAisIO-YmGAWOHHQjFTwxAeicYE1tkq9eAd_zBTekWpTrvUJXXxmRle4psULrXF-q66buhZSd6dlbiN3H71_cFqui26vp85tp4SHT_CtkLc7JgaXD50NtD11FmtibElvm21Y8jXlM0bcbvnoFn0lit32bG4cas1XovhqtmwGPkxVb-5roRpJHktLb6VQ-qWoJmsmBBeRvfqAfpbPn2xGK0H2auaijaebofWLAcr3HWLTPsT2IfbBELtX-jeMVIRrzF7ICsOnHVNZtkFto8MXaqv_U-e5X-A_7L7yoAs__r6ydyavBM8J1xJrUryQBO8wj24TBG0OtY3Nvk-d415ZD7SMmkr6aCZh95Vfpsu0d6XAHTnxA5ax0dmpituS7Y-FO_Zp6fvAHSeQFt8SeXRE2sIeW-KuPDze5-Ib3Z26BNvinQRBbubiMyjkBBhiOv6KSKTTXw9GejDyDZLcfR7do5HHQiO9P3zHEGyvP3xzDLbfKxiWVC92OYO9c7hFuAdOtv0Nif5YeHLvkn8fgPJL61Mb2rb1JltYeiyNv8NqC0x2CmZO36G_R9_t46eqeyXG4U7lbPcl1OMon31keAajrebR3kHtrcM8bL3Dk2HxbikPn-Zrggu2sLawGxvbFq48eQQ27vb8FbDxPkEPn-oHPON0Std24425LpsY5HDEZNf6_gqz3SvrYZH0l1pTwTF7XO-2i2Fsb8vLt6rZD3v7Znen-sa2eL1b_FFTxt8RLW5H_hVY3Aj9e017va-vBRWPj_avSizUB6w0kTvhItxG7v7BkLHT58m4cZd8hxnDq0aqR0OOr4mqMZXr_u8uPbT2ruGpqlmOd5g6rkgu7swqPhKyK4XSrzHP1zzDXEXu8oPobtnFyfiuI8wPkTbtzQ1OO1j2LfnmPzF46FOHHiN9T7T6BzGhbHeka28dnOe49qfOZEuk74gvN_TJOynmuuyqylxG7fWH4lGnk1N1tSZPz5XvhevTXfQ4XD50VtD2dGw-_Qzp_QOVKHf672uiBcda9ITjj0JP7cd_8AKM0oSbV154sXvGq1bINjti0psjfIV5f07oPk39gjS1p3B6CqfnLH5szuKL3lHrqYqequipip6q-B6oiv2zaZimqhR6D5xvbx-D5NtnvgaK3yVeT8T0RExPxPyJiJj954IFn72Fl9h3ThPuIrh9xBTbHr_C9HYJd_jUXkh8izGj6qdG7TLG9v5fFIIWh85vrdtTDXS3jD2P1vNoPY_W82g9j9bzaF_Ko722_6mmp9EOpNE2YuWSSfsyKu2kwLhDsO9izX-lvDBaXguKcBW1lx9a81UXp655V5jj6cYv_JdVPeHYE4494dgTjj3h2BOOPeHYE4494dgTjj3h2BOOPeHoeiklIQ9RjqdyjnaMr806dnvteceed-x5x5537HnH72LN_3i845p22v_D8Fjq-UAlnpEXMi_XFWSvo_bGQyqCSXe7OpnBWBPrR86FHmSjv-TnDXoquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsquqeieyq6p6J7Krqnonsquqei17TzK9WGjX0s5UDvwE9JosiGXyxvotXdh1W10eHpGtuS8AigIQUTfEaK143EQOnvecumbYbadod40L7Ov8Z7Np-T-zC7-Zd2zNPjGM4nyskW2oaLh8LtZQenGkhHkh8dcD9YtfjyX03uaxd97aKvXfS1i7520dcu-tpFX7t4zNrFJg24Wb04pXxxGv23X9q-hNGXMPoSxp8uo-pLGH0Joy9h9CWMvoTRlzD6EkZfwuhLGH0Joy9hfNsSBkLumzKfbyQhCNtFN7NMBlDmqEnerW2YysZLMUdKY2n_L9Dyx-vb9dWSkE-AhgW_HAT_9gcoZ1gpmEzYfoa3OThm7hpWOeHFq06rymKEN9MpybW6HAwQFwWBDxfbUqX2NRHBSYHec-DWc62MbDt-x_xRpYujIPLSUTb2giyJMy_MxuPQi5Iwir0oSVPfS9I0CXZNIojNLK61kFWOGSPS_TodzAN-mc5VkWp6J_QjTyMIYt-L_Szy3IRGoZtVNMoiL4iyMPOCJPFHXpDGqe9mG4wDP3ZzDsdJFnqRn44TL4qyIFlpIW51ESXjbORFWRDDQOlo5MXRKE69OBqHkRdnsR9YfXmpn_iJlya-P96luyN-9ft3Ulw6ToJ17cWJ_xkdBmHme2GU-mBDfuIvteqPYtBtMDpUw35wvJ6DKAi9NMqybL_Oj_41xcfVfAQ6Be2HoJXOEvijbGsd_LE_hr9x7AVBFibwN0m8IAxgfcIwiTbWKkxD83fUrlucJsvVS9JRAGsYRe1KpvEyAgRZloXLVQ2CcH1tY9B9GIMMYZqMMy9MR1nqhaPE971wNPKT5fpnEXwej9INW4iTDP6Oxht24cej1jr8LBx7kZldFI7AIqIoTb0oitOotZ3YP9CCoiwNMy8O_GDkxWGY-F4c-Vm2y7JiP4i9OIn82IuzIEidrcVZkmZenI1GkRePx-PUS_w4HXtJlIwTL4nHWewlSTCOnFUmaRaPvCQdj8ethfqjNPbSIAjGS2sdJeOHbPbQX9P4lqZq1mBlrzHcTUZ-uNNysyQde-PRONuw4dT_nCXHwWbsOcSeo2y0y6pTsMlgBCu-tPDgM3YeREHcWns0isDmgzRZWn4aj1r7j7MU7o7BnpMkGT2-RwTjxD_ML-IgSr0oTkL_eB8J_HDsxUE2WvpLGI3GD3qNn6Wt76R-dKAH-eMg3OVHSZpmXpL6cbLDp5LM90MvyaJwt38F43TpZXEUHOZrh_8ryd7b9nhbvMvnRiDtDs_LwHac__njJNzphVEcHeeLYfide2QIbX4HvwzjeN07RwG0_yY-mmQReN7X8tQDX7P_M7hp6P8ezjrKkviHddkRuOnv5rimzbr7BuFDTjzKxskxrhykfuolUZD4D7p1vBPUHu3cwXgceCks_y5Hj-M03O_uR51P7Z3-T-n0SZL-wVwfPHn8NQJAnPqJF8dZlH6rYBCN4-ArhIRknGXBMYEhzOLg4fAANDBwv-bTK8GndOZoYPvlmhiKHG4vG7Tn3tvLCD17z-tGI95UEyIvB0lo-fLLAeGkWphQYwfrNFYaijeXg58FJ2vN36uXQqm2_bOL5aBWWvvVfP5ZaKKeb3NQH7EupxQIXxPqpkJOaFEQfi6pJgrd-cMwGfpnZ599kiqE29g4EXN0hfmMyOEOymtKJYHG9pousXbPKUTgF1yRmRaiGplfdFVP0eYRA6RqSXBhWTOlJZR4VNsL0sIywDi_NVF64zQ70o3kqksSFwTrUiHKtUC1bWNkUx5SwrFyLU8nONzUWvAhejHDlCuNJDYT4gWaCKUcmVeIvKkIh7OdiuSCF5bYAz11z7I-QVQrVDdKN4wopLSQpCvbQjQI1zVbuA3HnP0isEamlSSAOc253HN7LhcVuMIz4qE51eWKyjWPuxMlCCukiG7q4R4SuBDNhJE1HTFaUT1Epsas6B1hC0tZlljiXNv130sROVlWxwNMk07p2Fvy9h2LsnmvqftY62J0StzVmjVwpcIcuysSQ30TzIkj3Krc6gLhRuIhuikJmjW0INCbJOe40aWQpEBTKSr0SoomLymf_fum4fgvCvnDZJigD_heCsbcg39t6sIc1w39MD33x-d-9jenWazLf1I-Wz5YCzJpKCvUMM8RnK5doL_WQsHDeCIajfRcoEpwsLwJmbbLDnaNYIy_eWgidGkvCG5HDMJzf_TUmbeCdTCQAyYE18R0SnOKGQqG_tBH5B5KXB7UxoyQVJMKTbEp90iCrshH8cZKOwx8uwQfxcsQWX9HqqlrRp0ZqBIeyQGJGK-wnqo0qc3atKqEPrjQoEe4XhGsGkmK4dmZiWqUz-wHMEFY0LYYtooYHjxvbzvTayPJRunMGhVGTMzPTUGx0-BKWFHeSjC5l6KatCqylTin2SmRgN8UKojKJZ0Qz-kJ5VhKmPoLUFZgroZmQFg5jOpyoUy6NxHzIbrBt2RnQe0laySEO6VBZTA8Nsd2kaqJU1brM6qRd2Y5YWmhaOXBRw6MEKyC805u-_1EGUG_wrk5BR1DjCiE0VuJoQ-BJFGAYzGal4IRNC8JgYq2Bj1uF82MN21V_1qVvcg1Cm0YHKIX2lZvURh6aEo5VaVpZGd5I8H6xNRcuia3Jamw8pAGBe2vN1XCTRwq6S5MarGKXU_RpLHhpqSz0kT6Vv_OwcF8QAs55iBU4UG8xnCA2dlQBbVf3RRgwhDGjcsbXbc9lY5twxwRRiBy2-VFhYDgziqwpNa0IfxSjRquKTMDizlEHbvBTKm143lJc1AOVS56mJ5glST5raGS7NocYceQVu8TLBHWUK7Dzr3dP4S0W5vdl8yu06khdVSINZSd4Gy_7U7MUYmV3TI2FOhs2Dq1JHA004RpSeZYWkO9JaRGGKLWuWJCowlhug1cFa7VEL0VjIk5ynFVYzrj5ww3PC-91YWJmHe-dfKo5TVt7IdyJGRBpA10bYCDuL4MM4yJ3B4wsaZq3YaDC86IqIiWi-HZ2QdcK_hTu3Bk4-ZCTKe7VG_RBng3zm-9bdCRi3oZDTcwh7cFMggQuEVb2BOyVhA4YbJgLkaZc8xuKZ8N1_BAK6bFGKZxLYkC4IEwX1jzM5jJRQz1xAAqRLW3BEAwzRZRbMAAIbdnbuViBMAYqZYgY7jEC1SBEOc5VhoZeGdQjou_txyMX9V4zm3sVjWuKlKA_TNjG7WdJYCiFj4gLTFX1Kwg1saAzktbaHIKoBVsXpjDiOQJum4mmshpMyNwIvPWGASDvXHRGgMpzMZkg4lA5QNlKzTByqE28Eaw7bqRZKMRxCuih2vYxeJHbCKGwYzrj0hiDGnhdQEOmsFSoQq8pRWpJhK2o5lFQ3UDsdQZDHRtFjkXXDXOt6sVStpEQh0chB2QcPUCi5-eoje8aMwRtDeM3lOpWjVb_gHzfIHUHNeITo3NzUUDU7GYymwqNZEV5nCE3I5DLD9hAddVw-3GrBRumB6iDyCQG6JRDWZoiilrJHmCAKMaeQE9k8KowSJ-iFqkABPF6BrXdQl2_R8yJ8zamnmqVS8YoglzLgYZoFwUgP3ovS7bnUHZcz7DLmFLLXS0YYE19w0slkEdbWSG8D88O4PECiDL2otv9vEpvTfI_rcGEMQQvQVZV-e2upAO3GUZo61YcN4IQiHYlPMxLVDeaADUQnVCsIMBNcM5WQ8Uxmi-zOEdGll0XP2K1ATr7REkmUqiylbMp905WhC_ebbRWCBsQ5pwOwNQrRl9X77BiLam4jRcClYgPafQmTHuxTJDnAD-YsooSy0TuPa0IeXdnQAOgnkt8rLTn1NeiDksoSqF1G3CAA0sbF-CQghAgH6fwgaEtc3p2nHuMGuIA6lY5yUq6NQ911qSNRCb4tvgt9yfKqTJvUYKL9SubQiG6yTIsAHZaQoOgcEzOrDgQvBzCBXOyBVQEQ1mkCyalJEq9K-fb95c37x5_cTuOfCG7s6k2EEMhadmu7IxyUQEuPxbQ5TBHhNGVqMBCsJwpk9IVEvxH5Jr2rlvZ61wRYw4Zu8U6JNgGoORXdGpXoEk0oXj8CbiUqUapuMybWwQ4Aq9QOZtMfi1aGQOm2Gpda2eXFxUNnEbzmYXtSDhhUnGzg0QUxf1SuvnGLR-Xq_yTm_ZRzeH6_Ry8c_r1-f5p-Z_fp3eouHZ2TVkQQaxnJ2jw8792RNYNeHWXVt8ZoKYJGa34NsZj8t692U8Lt5OgUCGlMMO7vInwH7eZlKEi0KZNBGytCWpYLG83eWH6LXNLCCBBX6kRW0OiiyIfvJZkL2BNK0IkFIEMGO1lrgQLppZObRaPOKc4t6WJgFrd0Q7LUi7udBgyerJmtlCTuatZWgeKsi9JrJNVJZggjGkNGw-FdamBDjVLQi1qgDPGe4Q1GIHVYr8lhRm_3K8E7nXEjtMb4FTawt2IEPBuMV2CjrqDOSept3UQRJGjYN3zqHZ9GFnatjUdi23MlRjpWspqjHEJZYHkaxkbUJdSGE344VoZIcVcHv4AhDYDeRRzsIZNuYNGLokknSeoJtZkNPV4WceTbu3Jye23noA3ZPZDjvjOtEJlhAqtWs9L8Uqi6UKzYXUZVtlbukKhXImGoBSdd1mjzP7ot_KlmBR7U63tslrWhl4vr0R_UdQx5MygQtDfLQp1DL9NOZhVq1NLzczS6v_Y88_7mkN-lYI8N_qAcug2lZrPLJjoTTSwOxB-nUUj-zt3CcrI8E2eezyve1kjoPY0P0aSWvTu6d7-FkFKFMjIGi7Zu-YpJXdW1xDmQn9NSD9woCS4o5ITRXwbjaUHnaSz8aIjURrxZavt7XJqXQZkgtitucl5prBekJCpo7MyEwOZDtuDWRnegZPDD9HLBvxbSrVjmskXWYRhn-ims4MsLNr_r6a0AkBMnROpONAlMFPYAhtotXUTrsHn93a3-yKTM1WkDPwdtiiZrhWkBmDgz1p8cFf1OqgSV6a-ZrYatTrtiLYxJ1pNrWmFdmZNUo3IGAFt-1CHxNrU6s03bLvG4liLUVFDTZY-6kQR9IsWSq7pU1EsbALIE2Kse3qqxBViGIZMQ47Z7PZZiZMjcYqDBgqUIdL9VaKMNuQJS_b0NP2293mc9Yow8ZhG0s7Xg8QGQpAIPl1k-dEWcO_LrGs0TXsRx56KwkpRAXx5oO4M0ml6f-NynFN0CfChNl_IKZsVFMMhrNTLrE0yEEYVsAqqyMJmKVCmua3HWRwxKEF0xCAukGU59DYxSjXc4vhVUkYc1TFUm9mJ64F5drhmOuSVpVNCA3WBN6ZC_TR7H82Krg4UAvBliSWSY5wzgz1oYboXbfmhoEjALZhjXf3EF4t228NvXP6cq8UgRVYPtPNfUaqdUIxF1XNiCbdXN3Mx4Stpp5JXBA1hLrnS7O1Qe1vZl476qyUUZuL01AeQaIm3NjgF2x7Q3Q9p9olRN0Kj-d8BXYGwz2Tynw2oQwDQysMVQObw9O2OGO5CnOWxZXgYKesREHgghPcvChlgKaoqIbyVEudd5hro5FunWdZa4QM2ya8ba3HCcdxDf9laPjswpadz55dQG3vl-lL2LAon4XP_x_f1dKr",
-    "codeHash": "6bdf10cdf1941463b288b6b903005d9c0054185f40f04cedc4a5fada7c0dede8",
+    "code": "eJztXdlyG7mSfddXIBhx53ZHlKjaWZStviHLSzvadvta7nbEvHSAVSALoyJQDaBE820-Yr5wvmQiAdTGRYtFte2eelFQtQCZiVxOHoDS0399XhbomghJOTsbeWN3hAhLeUbZ4mz028eXx8noXz8dPX2PVf7r_FlFC7jj_3SE0FP9G7qmZPWWZ-Rs9PHDixcjlBZYynd4Sc5GHzBbEDFCaY4FThURb8g1Kc4rxc0Lc1xIMkIKiwVRv9cyuH94I7TElF3y9IqoV4JX5dnIGyEsU8Kyi3Z8EGpOWQZzFDD02SjyRydauNeKLCXCqaLXBD5fEnU2ikY_HT21vyGa6VEVVQU5G725Rh763__-H9R8eM-p5GxWCanQuRB8heaCL5HKCZpTuFji9GqEKkkuScpZ9ongkjM9j1HsZGMyvztZXE9mPvzMGcnQayYVZamSCLOsMxNWCqdXSJaEZPeZMeipFzb6mU8XgpZlQdkCfeSfKWsnLbXmaJUTUtxnurA7nR_U09WfMChXT-agN3yFPvKCCMxSsqGwEhTfa-qoO3Xk11PXnwhJ8-7cPxN8vUbny2XFqKKc6elfyBQXuCPjfQSIe4vbmNp-enGNwbkR4wrPCiId9JaybF4V6HyFBWFEttZXORXZ_S0w6QqQuLUA9tNlSVIlcIE-YZE5iDAiFmskc0qKDAkCEbroLAKvhMrvL0PSlWHayGA_XeY44yv0HLOUsoUD3k4XuZpXRU__Rpp7-9-05-5uM3_98S1mGHGGrmhROOjfFU2v0EsKOcrM_nYtFU3RpQKPvGVihJ6e6ByjP17CkHW60b-0-ab-9UAJ5yczICrwDBLeRUGwMPnyvJ39Ahep1LNt3NDXCAMnzM5GSlRk9NPTV2SJUl4xpe9eY0ExU6-zs5GR6BlIpAUaIYaXBHypvteRtsnB3gj9WeGCqvXZyB0hCfPuGu19gdeQuo04rwo-w4VnhUILsoR33hKFM6ywsfXJK_ihFXlFltvS9RU7uUGzl1xcXVZlyYXqKgWXb9XDvgfPPlSFnhhb0pvHNhb8krJFQWzRfKyFf4Xl1oK_wvKOC12__VDrtFLczTQXlQA88TgmeU5kianoWqS5dIs97HMPNUcz3V5rnNS5ZjPtHAh6fPu5Jx5yz2Fyz17pP-CSZufaK-QOLfRtZO-j13dVqDvqQxXbKeF3l1z3efJfkFz3Sn7BWUqYEliR7FwQvGP9u48geOauHrA59kP12yvr91FL9i3_168lh2gqv_1C4oVDJRkqyZ0qyQ1hjrNibRbYvv5xxftRD0_Yzg-9vrOS3ZGNknrgL88GuwX97orm3qgdquahq-Zedd_iBaNzulfX5r5W9O6B3Rv3oXruFvKO_l5SQR_N0X8mAhfZr_P3BV6AMq3hzB3E56i-d5vX98d6qM02Jfs-gNRe43x9JHVovvzbR1W-O6Cqvx5VbYCODWD1AGT1INCxT9D_z_hqr6r2Le3QlC22i0N9Z6s23Kxof8CHuuweKb87GLk3TQ0w8qvCyI3o3kSSD4GSD4rvvbLe0fOJqsrH8niAD-krwVcq79pOX0b19dv8vjPIQ12jJ893Crj32mkA3DcY5-sD7sc5JTLA7oPA7gHNfado7m_aSL2tCkVlztUe8FHfvg_uqN85BObYJd6AtAekPSDtAWnfAWnvVeMNZ4uXcPZxpyfAXQS37-EE9YgHWP9dwt1t6evy9Ui4TI_-jGBBeuDYXEf1jVvxWGeYB2OxnkhDp3X4TutxrfUq51I9N0eROyUUriJ7-dYi2gzx4DLaEWZoQx_Yhj7OdwWGNnRoQ4c2dGhDv8U2dL92fEZBzl3nROytO2tln3_w0ZBNkYamemiqh6b6ZnXfC15wtiDZ80pg4Mp3q9w8hurn7qL2vsEPoPqNcg-cwsApDJzCwCk8Eqewv1QWWLQAZCNY7M17hIp94wCRskOwb8EHvnOm5HGN84myTIvTyyFwFdWXbzNOO8RDjdMVZqCRHkgjPdpffBiYpIFJGpikgUkamKSBSRqYpIFJGpikgUkamKSBSfoLmaT9yT_HXL7FUhGxq9Tr28jev3PS74z54IS_S75vgQcYiLKBKBuIsr8vUfaJqpw8Gk1jRoemWRBJNhyouYnau7ebamPAh1tsS8KBYbwbw9gzx2_K9sqPY5DfKSNbjSdcvGvn2QzwULt0JHlYM_a9_3GTvQTzY_w534FbHrjlgVseuOWBWx645YFbHrjlgVseuOWBWx645YFbHrjlgVseuOWBWx645YFbHrjlgVv-e3PLh_1fbQOrPLDKA6s8sMoDqzywygOrPLDKA6s8sMoDqzywygOrPLDKA6s8sMoDqzywygOrPLDKA6v8d2OVEbK_Sf35oyAEYbPUWr1oBMxzSdIu3dyQzfrDFmmL5oIvO_9dr8Tp1QgpQcjvRMDfZj0beX-4I5QWWEpQza8_M0UEw4W9hmVKWHbReWppYNaL-ZykSp6NRojxjMCHk20x4-YPw-oPP3NGMjhlrShLldz4D4BY_yM1JEtCskeWNQy8wIknydTxkihMHD-ZTn0niPwgdIIojl0niuPI26XSF_676MfVx_NC1wndJHCsZhPfqBdPI8_xgsRPHC-K3InjxWHs1lp7fuI6fuJGbm2BIPGi1g5hbY0gmrqeEyReCDPEk4kTBpMwdsIkdD1jKyd2IzdyYi_wfCcOkiRx4sh1p7tseIB_FPkN2DOMXPgZRzfY1o-8ieMHsZs4fpj4kePH0TTp2dyfupPQ8afhZOr4U3g-8CdgbT-ZxndbEX8aTXetixvG012r401C77Y1Otj_FnrkSHadjcUKkzB0YneSbC2bO3Wnjuclfux4vh8FjueH06RZTj_29c_JrqWN4olXL3AcQuKYTGAcvdheknjNknuBF9YL70-m0Q3LH0UxOMEk3nSFKOk7hBuE4BBeEmw4hxsFThCEcXCbo0TTZGLdJUhiP3GCqT_1ndBzvYkT-pPE2-VGQQKfo8ANnXCSTCPrWOF0Oo1r93JBx8ider4TBRF8jsNpYN0uSlwvcKJpkrQu6HnTxhGDKG7cMQxudcqD_aXxr-KU0cT1d3rmdAJuaN0zdsPGST3f3XDV0PPu47DRdBI5Xhwkkw3ndZOkduFJEoV9R3aTwLvVneNwUjt1mMRwZQpu-0UO7k8TcMy7u3noBfF9nD2ZTKZ9l_e0a9_s-GHsRk4YJkG8EQTeNLktFLzYjZ1Iu3YdFm74xcEB5nZiMNPdAuWQf0vtr4kV349CGzC-W0fNJExuCZ0kiqdOAl6-I4jiif81QmkynQS3BZQXBHETVvHUu2NwuUF4iBBzoyhyAm8aubeG2ySI-0EXBn74BaHnBpPdAQjBZcMwgXC7ezBGceA54cSDuzsC0_fd-4RnMNWwfytI4yRInGiS-E3AJoE_7YetGydt8HrTeFcIe9PpFwTygb6z-hfEcGziWIebDuYgDty7RbQXHTysw2gyBPdXDO5g4j9SiLvgVd93oDtxFAaTnezCQ48RPnqgT8Mh1r_pWA-86Q0RH4X-3yXuk8kkuE_0-77-mbhuPxNEvj-5IR_EXrSRFTy4crDc4MY3Zghgh4ES1p8uOJvThWWHzS-XRPPlcLt5oD6hXF9G6OlrVlYKsWo5I-JsFPmGPz8bEUaW6zdAl5vJOg9LBTs7Z6N3nJHe46_lMy5l_fzTk2ZSI635VX9-xxWRP22z0--xyueUZUToFJdy9mdFBBfymM-PVwITyFMKXbtjPxq7R0c3jkBll26d8RX6gCE9wub6RTMy_PapHnm8izGngkiEkbnG53ZA4Ln6W_VIloLgTCJyTcS6nnfNK4TLslgjxY08OL1ydIbunfhAUnGYKP4HjNgRPMNLvCB6nIzgQr8JA1Ii0TuSCq5o6iDJEdZDoxROiKMSryWac6FHYuSzQlKfZDw2JxnRirKMr8aoOWaox-0eQEIpFmKt359xKU_1p7TgVYauCCllLZ_ghWa5G3q7kqoqiDQKoVWOlRYeXIczeGSpn82I4gwrMkYfc4K8sYvSHNYHKXhjiZWCSraE7XC9kljVM8JzKYGrjNdjohJLSa-JrnPaHIwrTUvmRMBdlUtYAWwHObaDaBhsdTNXUr4k0uyTbDmDc5O9QDNJimtgm-CmdQMrF5VoCVtBqsqIgzJ7Ls1BpeD_RVJFC2JX2ulteCAuUEbmsIc6Rs-wbNwC3FXqhhxJknKWySfo12siVjkpljXNmsKZi4xXQIEZT9CB3noxOLb1iBQzlPMi07LnGPQwVm9llcaDZxUtMlQW4GIYRphDUApyrN0yNQcAC85LJDDsA8MwDGHrgWhGFyinaoyeG73ANMTydSuqctQ5A6GF6Wz7OzDMEhfFBlNRcl6YNdvN823QHLWvdrIFZnIFoloV-Qot-TVZEqZQSRgu1No4qt5CrP2dKrIEQzDQAQxQqZwLkhlRLgSvNDX-x8eK4X_CUajPEC1oUdHMqPacYJX_QtninxBPRFtWjtMUwTnVtYNmXOXIHUfjCL3kYkazjDD0gSoC0-EMnN93_fjY84_dyZOtQDDJQuM4zNI1woLoZ_h8TlOKCwi7sYvIZ9iVdGA7s1VrjvVWnCDoA3nPXxgpxp7bdW7rThRCkEqrF5WotoOjI3RJsKwEycZHR2-s9cwH8B7rzjv2Jc3LWKICGllW29xexAyRQq8PLmC5dqXu2sc5Q1RJxFd17mhcWRsJPF-WpA1ZTpnOK7fFJohj5W9i-0knRaT8GnKY7ruN6bFCshLX9NrGo5bWQfZYAEorJUFEDssrqVRGWJgHvmewJ5RnPKO6RNkA098bAKWMbGP0vlJd24J6ElFWF6RGy2Nba7TXaEWPjaI65BoSgW1u2DpoRlIMJz175qHN6lalokuCKhNpOmsdm6zVyAixdZ4q5CFzsggJssIiQzMCJ3l17t4suA5a5TTNwf2gfNxcfsdbG7LOxvaiVm9jh9HGi8rBT-yQ9Z4CCHIOMeLpN_0nGy9zVqxNHYYSpZOszagwLLixGZBkaE2UdkleEpsDG-cYo2fVGpX5WtLUeLoRtLnyZ0W1l8F0p1vuCIsgiUIzU8mbt3KqjF9txhFaQZNnXGyV84Lo_DZGHyq2udmKsEK-r1GG_daU6Qz1uDtrkWPcB_ADeClXmqpqnAepFe_7hbGXrfSCzAWRufGsDiwquFTjo6O3uJTwo4QZKRgETKiU3YHEaIWLq11pohOmJu9sIbuUl5T04CSH6MFsbTBGs1poSaWEvLfxHSukKsHMABnRWESHn35H7gCDM8yuuljQatsDdJBSxuh8gSmDUxKtLJ0k42j42klJihvrYwvlMkiK2p8KnJIeoDndBec6JmiRbR_O1ckM6gAqBTlOAR4AUsQaSbNMA0oQTudytLRrZhbLpAKNeUwdqwRDOS5LAiEKyLA01fG0zeBzyqjMidzcjG5B6VaOa3cGtUvOqrVZnhqJ5LiYox9eElIgxtF7TJmDXgpCMr6ERXlrwYGjd7ZLgn4nBTcufoFVQa8IOl_ow1s7th5_RDMyr63ZBzJm2g248rLgK_QGxvyEFYCg95Ug6IV-0UEfcEkz9MESuz8a-9koMnFKa8-rbYohtZ6iy0oqTPVRJPReQPeYEoCpV9CHuNr51gAwa5sIs4GPC8nRQmCmOqnDmlWQrEoNWrTJ2dY_gqVF6nrFtL3rca01-pZoGevmzee8ghKHLnIslkgqyK3U3JqRQo37MA-ZcqDBTD2THWjGMwBDS1BOz6OjkyoTlT05GqiQ5kQqO6kd7kkPqgpiWzgTga0WHfzayQO1SHrKJVV0oYHz2BB7rdkKNMe0gAVPsSSnOq0tMcPHnB3rs4KiRkbtIetu76bBesUULSA905QCpP2F6qZtvJF2qDSNGGcKnjJYUNYVOeXSXEtxaZDhb-9-effrp3cQljrKKINqBjASjsNp09E52DXjxOTwOdSdTPASrsJYOhvByybpjo-OgEQAiNj76p3JJnP6GdAI-bMyDdEFZBabbxybwtpcVy-cTnQSFDEApG5pbejrDLldFRp8ZN5XHNY-vWqPbwEs7DWAO1JlpyMao1-6Ze_U1PndLVsny2q9O3WR6BLbeKUNO6oDod-CmfRKmfaY1LAbm6vdFi5bKbluyBTKsVUjs1VIJ4IeJeE0_lHTEF1169HBn0q85vN53dhfaawKqA7NAdnDbcQrNd6uu7Xb6JROPiuhGe8G6BrX6GSaVd4SFmiGtYqNPzi91WpB93b17batxgOAUikouxqjjyuudarYFeMrJnVGMMBNowwB0SmuoDuQSFZpftof_J_GrrBoKS6drdiydVSn26qouYRVTqxIxqLSHCS1uUa3gv_xZ8XVE7NC5jOakRxfG0eUeElAok6Y1g0dUuSzemKfmgPYEdqhel-I30Y0dVNSw0gLP0ghiXVaAi53ySuREnmKcqVKeXpysjRN8HixOCk58U90gjrWraM8KdswPMawaMdl26L_0G-oHdsYQ7nbaI4dY5K2Nf7RsBpWhG6n3RHi5JfL58fp79V_fppfoR-a1vxe8zzRy9NtuVssq9ez7XQ3mnDbtx_r8mg68k2h_Ww2VquTSp5008YfTdr4oSeN5_04Pjq6VKREXGREHB2jLzwhbDaYFRam896mVJtWHXeadc7ITrSNhQAw3e_IIb_WxKpNbZ35dX_bPGEyJzQuyxKSpSC9rhtnWUdIk71r4PyYbXjTzdW9Xgmsbs6VRmTCEpYNP2NYBigrmnrAylBLyOvgWl6DXnPLH5s1_OLj0zsfpxLNG4EkYEPjtQttHvIZp6pYGx63t_SMkEzW2A2zddsfZ-S0y53oqXdQJxn5rAggljE6796ruV-1oinR_G3bI5rm3pQCzXNAqoEKQZrq1CtCTGqqbQflYNOWebV1Qo1H-uVgbsGSDaAvOuitn_y4edGsb1Webg9iy6dZQw0D257e9i7NRDU9I3ilK7KuQrYlf95SOvUVy-eCW9JmIqk0DmsqtOpynZrizDkjECX1UlBAw7wEF9AIFC0AONNUO0fDPkpIG-0zdVsvCLH2fPihb_3WS90Cdu2u69gPGxxPWVRGN7XiGyayVpyRnGormpqh8BXpi9DBG9AkUZZCi0K2qUCEbW9-B_JHdwQQahrl122_UdLuPAHw0QSIzok6qUBN6dIyH7U57MuX5ConS2z80SSZWnEb6pzdlbixa3Wow9_2AIPtIlY6OzZJzzZjmmBpfQmchpegW8-JTrdbfkj_BZ3rs05cpwvOWmvrL9TskLMGw3Sx0H2eQZh7eQOErzEt4JOzQz3DXUqdTHT89LbKTCUx30tGLwuitPwOgr_txNAlZDXdzmFBNG1Alw0Racg-B5WUCBsMOE0rgdN1y0s2HjxGr5czOiMQ-itikC6wEgRdVmlKpO4_Nb8yL7C8QpqEY_rcJ7R_Oa1p4m7qNtI_KyrRz1Gkf-S6brWhmthGquUfNMth3bSTCg51jLtJtvtnPEUHoHb03HPKcFGstyWr84Tx5167f8Mmlm2lNV4H0tzQOV3ltIObrwleNrX0AykIUwUY5H0lZEVNiygL4IshTesOA3wRaLtudTIbwWYBDng8ePt1CygMf_GZLqvlpv7Q4KxgB_U20mZHy1c_bGgaUFL3PjMCjDrBwpLCDACibWCPW9bFTIglWpGiGN9IuBlz9zg3pL8j2NqjzVXUgL--ZfQCqpak664lgCczQ8U0ij6XEleFWU0ThnAVFlNqLefQmcKyN9uVdvPFIB_dtgPM3rXchzlE2kTbDiazpq_bnV5L1QL72JusyZkKXxmokFNlkH69tDY16an3ymaEOLZC2JouMJU1d80LZ8_DGSnwun5F5lwoUucwqmqg2-hugE0LojQr2qAmW9SAspqrvO7X7UaE_fKpbgXaItxtknRZ5OAyS0MlwQa6xapZB67UmPSBxwObJdSyH8MYlnYDxq0FTLrFr3FMqiqd-HR2sQcogEQm4lQTlIYq1NSJdsnxNv9o9uZpmUOFrpR5bQalhjML9XfJbxIJQAMTEdDuXVZCd1YQHAbMA1RgtlVo67izQ_tm-6Dn3NodxugVKDAj5lgIeOUib7fR7FrofTNwVW0_c9DElkyLN7Aln_6tC7jZMHT_0XhCfYjFBOmCLOUYTjc90zwcZMyF_uJxa2Izk_W-FJKG6SU4OyROG6PLFVVpvuuEjU5asLXIhcme8Flxw4jUvgpdxRO7ktKwuPpQa2bMBQBjyTMCF6xC-ivU2v_5kir4k2F1v9E5YrAghttrzltYbzWss91VsqcOrHAMl7oXf3piDp8dPT2B0x-_zp8B9UPZwv_p_wCT2wSZ",
+    "codeHash": "ee5ae1648eb1592b87485697a0497c5e4d60f8a67476c602e20d71b59f7b3fc1",
     "steps": [
       "campaign-launch",
       "campaign-bow",
@@ -1520,37 +1527,39 @@
   },
   "guide": {
     "summary": {
-      "text": "Poisonburst Arrow Pathfinder is a poison bow Ranger. Poisonburst Arrow fires a burst that poisons every enemy it covers; Herald of Plague spreads the strongest poison to the pack and Bursting Plague turns the poison deaths into plague bursts, so clear becomes one button. Against rares and bosses the documented second skill is Toxic Growth: its pustules store the poison you apply and detonate for the real single-target damage, with Gas Arrow and Despair as setup. Overwhelming Toxicity doubles the poison limit. Defensively the character is evasion and energy shield with Ghost Dance and Wind Dancer, and the Pathfinder flask layer is a life flask plus a mana flask rather than a second damage aura. The guide is re-authored from Crouching_Tuna's 0.5.5 Maxroll guide (updated 2026-09-08) and DeathKing's 0.5.5 poebuilds.cc entry (posted about two months before the read date), both read on 2026-12-07; the passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so every step is authored and nothing is measured.",
+      "text": "Poisonburst Arrow Pathfinder is the poison bow Ranger of Conquerors of Wraeclast. Poisonburst Arrow fires a burst of poison, Herald of Plague spreads every poison you apply to the pack, and Plague Bearer stores 6% of the poison damage you deal and applies Necrotic, so a pack clear pays for the next single-target window. Gas Arrow and Toxic Growth carry the boss: the cloud keeps poison rolling and the pustules store what you put on them and detonate. The 1.0 change that matters most is that poison chance is not on the passive tree, so nothing here paths to a poison-chance wheel: the chance comes from Poisonburst Arrow, Gas Arrow and Toxic Growth themselves, and every passive is magnitude, duration, projectile damage, attack speed or defence. Base poison lasts four seconds; Overwhelming Toxicity doubles the number of poisons a target can hold and halves that duration, so the build plays as a fast re-application loop rather than a single big hit. Defence is evasion with Ghost Dance and Wind Dancer, a small energy shield pool from Mindful Awareness and Spectral Ward, and the Pathfinder answer to the bow movement penalty. The leveling and item plan is re-authored from Crouching_Tuna's Maxroll guide and DeathKing's poebuilds.cc entry, both 0.5.5 Forbidden Rites read on 2026-12-07; the passive tree and ascendancy are the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and every number in this guide is authored, not measured.",
       "facts": [
-        "Editorial references are 0.5.5 Forbidden Rites; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
-        "Poisonburst Arrow clears; Toxic Growth is the documented single-target skill.",
-        "The second ascendancy award is the Path Seeker notable; the pinned table also has a Passive Points node on the same branch, but this guide allocates Path Seeker.",
-        "No required unique for the campaign; Headhunter is optional for mapping."
+        "Poison chance is not on the 1.0 passive tree; Poisonburst Arrow, Gas Arrow and Toxic Growth carry their own chance to poison.",
+        "Base poison duration is four seconds. Overwhelming Toxicity doubles the poison limit and halves the duration to two seconds.",
+        "Herald of Plague spreads all poisons in 1.0; Plague Bearer stores 6% of poison damage and applies Necrotic.",
+        "Two independent 0.5.5 references agree on the skill package; the tree, ascendancy and 1.0 mechanics come from the official 1.0.0 export."
       ]
     },
     "leveling": {
-      "text": "Level as a lightning bow Ranger, not as a poison Ranger. Lightning Arrow with a low-level Lightning Rod and Frost Bomb is the start both references describe, and it carries Acts 1 and 2 without a physical bow. Take Honed Instincts and Blur first so the attack speed and evasion survive the pivot, then Crippling Toxins and Vile Wounds so you do not have to respec a whole wheel later. Stormcaller Arrow plus Herald of Thunder is the Act 2 clear. At level 22, finish the first Trial of the Sekhemas, take Overwhelming Toxicity and move the main skill to Gas Arrow; buy the highest physical damage bow you can find, because poison magnitude comes from the physical hit and an elemental bow does almost nothing for it until you own a Plaguefinger, which this guide does not require. Poisonburst Arrow enters the bar at 22 as the optional pack clear and becomes the main skill at 52 once the bow has real physical damage. Take every resistance reward and keep a two-slot belt before maps. Follow campaign-launch, campaign-bow, campaign-poison and campaign-trial in order; the tree is an authored allocation under the pinned geometry.",
+      "text": "Level as poison from the first pack, not as lightning and not as an elemental bow. Poisonburst Arrow poisons on its own chance, so the tree can spend every point on projectile damage, attack speed and poison magnitude; Gas Arrow covers the rare that survives the burst, Despair cuts chaos resistance, and Fork doubles the number of bodies a single shot can poison. Put the first points into the projectile-damage and attack-speed smalls and then Honed Instincts, because attack speed is poison uptime under a four-second poison. The Act 1 Spirit reward belongs to Herald of Plague, which in 1.0 spreads every poison you apply. Crippling Toxins, Lasting Toxins and Low Tolerance are the three poison notables of Acts 1 and 2; Low Tolerance only pays on targets that are not poisoned yet, so open with the burst. Buy physical bows and physical quivers only: poison magnitude is set by the physical hit, and an elemental bow wastes the whole plan. Run the first trial at 22 for Poison Effect and Overwhelming Toxicity, then keep shooting, because a two-second poison that is not refreshed is damage you lost.",
       "facts": [
-        "The campaign is lightning; the poison swap happens at 22 with Gas Arrow.",
-        "Poison magnitude is set by the physical hit, so buy physical bows from 22 onward.",
-        "There is no separate off-hand slot in the guide: the quiver is the second weapon-slot item and is listed as Weapon 2 at every checkpoint.",
-        "Overwhelming Toxicity is the first ascendancy award."
+        "The campaign is poison from level 1; poison chance comes from the skill, not the tree.",
+        "Poison magnitude is set by the physical hit, so physical bows and quivers are the only upgrades that matter.",
+        "Herald of Plague takes the first 30 Spirit and spreads every poison you apply.",
+        "The first trial buys Overwhelming Toxicity, which halves the four-second poison to two seconds and doubles the stack limit."
       ]
     },
     "maps": {
-      "text": "Mapping is the payoff. Poisonburst Arrow covers a pack, Herald of Plague copies the strongest poison, Bursting Plague explodes the corpses, and you keep walking. Toxic Growth is the button you press on anything that survives: fire it, poison the pustules with Gas Arrow or Poisonburst Arrow, and let them detonate. Despair is pre-cast on bosses with a known spawn, not spammed while mapping. The defensive transition at maps-hybrid is the important one: Subterfuge Mask is already allocated, so move to hybrid evasion and energy shield bases and equip a pure energy shield helmet. Ghost Dance turns a hit into energy shield recovery, Wind Dancer gives more evasion per stage and punishes the hit that consumes them, and the life flask plus mana flask are the sustain layer; Enduring Elixirs is the ascendancy swap if you would rather have permanent flask effects than Running Assault. Mana is the usual failure: get mana gained per enemy killed or a Sapphire jewel with mana recovery on kill before you add a sixth damage support. Headhunter is a mapping luxury, not a requirement.",
+      "text": "Mapping is one button and a walk. Poisonburst Arrow covers the pack, Herald of Plague copies the poison onto anything the burst missed, Bursting Plague turns the deaths into bursts and Plague Bearer banks 6% of the damage for the next rare. Against anything that survives, fire Gas Arrow to keep a cloud down and place Toxic Growth: the pustules store the poison you apply and detonate. Despair is a pre-cast on rares and bosses, not a mapping button. The defensive turn happens at map entry: the tree finishes Leeching Toxins and the projectile-damage notables, then buys the evasion half (Feel no Pain, Freedom of Movement, Escape Velocity, Catlike Agility, Mindful Awareness) before the energy shield half (Spectral Ward, Flow Like Water, Pure Energy, Rapid Recharge). The second trial is the defensive award: Sustainable Practices makes 60% of your evasion rating also grant elemental damage reduction, which is the reason the tree buys evasion before energy shield and the reason the Dousing Charm stays in the belt. Spectral Ward reads item evasion on the body armour and turns it into energy shield, so the chest stays evasion; Ghost Dance restores that shield and Wind Dancer turns the evasion into mitigation. Mana is the real failure case: one mana-on-kill ring and Clarity II carry the build until Efficient Killing. Plague Bearer is 1.0 content and its Spirit cost and caps are UNKNOWN at the pinned gem data, so if it does not fit, drop it and keep the Herald.",
       "facts": [
-        "Subterfuge Mask only converts the helmet's energy shield, so equip the energy shield helmet once the node is allocated.",
-        "Despair is a boss pre-cast, not a mapping button.",
-        "No interaction in this guide is measured; mana and flask uptime are the first things to test."
+        "Herald of Plague plus Bursting Plague is the clear engine; Plague Bearer is the single-target bank.",
+        "Spectral Ward converts body-armour evasion into energy shield, so never replace the evasion chest with a pure energy shield one.",
+        "Sustainable Practices turns 60% of evasion rating into elemental damage reduction, so evasion is both the avoidance layer and the elemental mitigation layer.",
+        "The third trial adds Skill Speed and Relentless Pursuit, the fourth adds Running Assault, and both exist to keep you attacking while moving.",
+        "Mana on kill is the first gear fix; a six-link Poisonburst Arrow outruns Clarity on its own."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence. Fire Vine Arrow before the boss becomes damageable, cast Despair to cut chaos resistance, then place Toxic Growth and poison the pustules with Gas Arrow or Poisonburst Arrow so they detonate. Repeat Toxic Growth and refresh Despair; Vine Arrow and Withering Presence are maintenance, not burst. Overwhelming Toxicity lets the target hold twice as many poisons but also cuts poison duration in the pinned data, so the burst window is shorter than the 0.5.5 reference implies; treat the duration value as a patch difference, not a fixed number. The pinned gem text says Poisonburst Arrow creates a burst of Poison on hit, but which on-hit supports actually apply is UNTESTED: keep Fork and Bursting Plague as the safe core and swap the questionable supports for area or projectile supports. The same applies to Voltaxic Rift, which the references rate differently against a high physical rare bow. Sources: https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder , https://poebuilds.cc/poe2/build/KSD-cVuZWfk .",
+      "text": "Single target is a fixed sequence. Cast Despair, place Gas Arrow so the cloud sits under the boss, then fire Poisonburst Arrow into the cloud to stack poison while Toxic Growth pustules store the application. Keep shooting: with Overwhelming Toxicity the poison is a two-second effect, so the damage is in re-application, not in one cast. Plague Bearer is the burst button once it has stored 6% of your poison damage, and its Necrotic application is the 1.0 payoff that makes a long fight pay out. Herald of Plague does nothing extra on a single target, which is why the boss bar is Gas Arrow, Toxic Growth, Despair and Plague Bearer rather than the clear link. Two 1.0 unknowns stay open and are marked as such: Plague Bearer's storage cap, Spirit cost and detonation rules, and whether the 1.0 supports that read \"poison\" behave the same as the pinned 0.5.5.10 text; the safe core is Deadly Poison, Bursting Plague and Fork, and anything else is a test. Sources: https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder (Crouching_Tuna, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://poebuilds.cc/poe2/build/KSD-cVuZWfk (DeathKing, 0.5.5 The Forbidden Rites, read 2026-12-07); 1.0 ascendancy and poison rules from the official 1.0.0 passive-tree export and https://poe2db.tw/us/Overwhelming_Toxicity (read 2026-12-11).",
       "facts": [
-        "Boss order: Despair, Toxic Growth, poison the pustules, detonate, repeat.",
-        "The pinned Overwhelming Toxicity duration penalty differs from the 0.5.5 editorial value.",
-        "On-hit support behaviour with Poisonburst Arrow is UNKNOWN; Fork and Bursting Plague are the safe supports."
+        "Boss order: Despair, Gas Arrow cloud, Poisonburst Arrow, Toxic Growth, Plague Bearer burst.",
+        "Poison is a two-second effect under Overwhelming Toxicity, so re-application is the damage.",
+        "Plague Bearer storage, Spirit cost and detonation, and any 1.0-only support behaviour, are UNKNOWN at the pinned 0.5.5.10 gem data."
       ]
     }
   },
@@ -1572,6 +1581,18 @@
         "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
         "Dropped the critical-chance nodes the 1.0 tree removes (21779, 40760, 57204) and replaced Prolonged Duration III with Prolonged Duration II, the highest duration support in the 1.0 gem table."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0: poison from level 1 on Poisonburst Arrow, with poison chance taken from the skills because the 1.0 tree has no poison-chance passive.",
+        "Rebuilt all nine passive checkpoints on the official 1.0.0 tree: the poison magnitude and duration wheel, the projectile-damage and attack-speed notables, then evasion, Spectral Ward and the energy shield recharge cluster, with every step inside its level budget.",
+        "Replaced the critical-hit endgame plan with mana sustain and Quick Fingers: poison damage over time does not crit, and the 1.0 tree removes the crit wheel the old plan bought.",
+        "Ascendancy is Overwhelming Toxicity, Sustainable Practices, Relentless Pursuit and Running Assault, each a two-point award with its notable on a connected path from the Pathfinder start.",
+        "Added Plague Bearer as a 1.0 skill with a fallback, and recorded the 1.0 rules used here: four-second poison, doubled poison limit with half duration, and Herald of Plague spreading every poison.",
+        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+      ]
     }
   ],
   "updatedAt": "2026-12-11",
@@ -1581,7 +1602,7 @@
         "slot": "Weapon 1",
         "base": "Crude Bow",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       },
@@ -1589,31 +1610,31 @@
         "slot": "Weapon 2",
         "base": "Broadhead Quiver",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       },
       {
         "slot": "Helmet",
-        "base": "Evasion Helmet",
+        "base": "Lace Hood",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       },
       {
         "slot": "Body Armour",
-        "base": "Evasion Body Armour",
+        "base": "Leather Vest",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       },
       {
         "slot": "Boots",
-        "base": "Evasion Boots",
+        "base": "Rawhide Boots",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       },
@@ -1621,7 +1642,7 @@
         "slot": "Ring 1",
         "base": "Iron Ring",
         "rarity": "NORMAL",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": []
       }
@@ -1631,65 +1652,65 @@
         "slot": "Weapon 1",
         "base": "Recurve Bow",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 10 Lightning Damage",
+          "Adds 2 to 5 Physical Damage",
           "10% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Quiver",
+        "base": "Broadhead Quiver",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 6 Lightning Damage to Attacks",
-          "+30 to Accuracy Rating"
+          "Adds 1 to 3 Physical Damage to Attacks",
+          "+50 to Accuracy Rating"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Evasion Helmet",
+        "base": "Lace Hood",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+25 to maximum Life",
-          "+15% to Cold Resistance"
+          "+12% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Evasion Body Armour",
+        "base": "Waxed Jacket",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
-          "+15% to Lightning Resistance"
+          "20% increased Evasion Rating"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Evasion Gloves",
+        "base": "Suede Bracers",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 4 Lightning Damage to Attacks",
-          "+15 to maximum Life"
+          "+15 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Evasion Boots",
+        "base": "Laced Boots",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "15% increased Movement Speed",
+          "10% increased Movement Speed",
           "+15 to maximum Life"
         ]
       },
@@ -1697,18 +1718,18 @@
         "slot": "Ring 1",
         "base": "Iron Ring",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 4 Lightning Damage to Attacks",
-          "+12% to Fire Resistance"
+          "Adds 1 to 3 Physical Damage to Attacks",
+          "+10% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Azure Amulet",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+8 to Dexterity",
@@ -1717,13 +1738,13 @@
       },
       {
         "slot": "Belt",
-        "base": "Belt",
+        "base": "Long Belt",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+20 to maximum Life",
-          "+12% to Cold Resistance"
+          "+10% to Cold Resistance"
         ]
       }
     ],
@@ -1732,114 +1753,114 @@
         "slot": "Weapon 1",
         "base": "Recurve Bow",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Adds 3 to 25 Lightning Damage",
-          "18% increased Attack Speed",
-          "+1 to Level of all Projectile Skills"
+          "Adds 4 to 9 Physical Damage",
+          "45% increased Physical Damage",
+          "10% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Quiver",
+        "base": "Broadhead Quiver",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 12 Lightning Damage to Attacks",
+          "Adds 2 to 5 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
           "+15% to Cold Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
           "+45 to maximum Life",
-          "+25% to Fire Resistance",
-          "+25% to Cold Resistance"
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Evasion Body Armour",
+        "base": "Hunting Coat",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
           "+60 to maximum Life",
-          "+25% to Lightning Resistance",
-          "150 to Evasion Rating"
+          "120 to Evasion Rating",
+          "+20% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Evasion Gloves",
+        "base": "Firm Bracers",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 16 Lightning Damage to Attacks",
-          "+30 to maximum Life"
+          "Adds 2 to 6 Physical Damage to Attacks",
+          "+25 to maximum Life"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Evasion Boots",
+        "base": "Laced Boots",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "20% increased Movement Speed",
-          "+30 to maximum Life",
-          "+20% to Cold Resistance"
+          "15% increased Movement Speed",
+          "+25 to maximum Life",
+          "+15% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
         "base": "Iron Ring",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 8 Lightning Damage to Attacks",
-          "+20% to Fire Resistance"
+          "Adds 2 to 5 Physical Damage to Attacks",
+          "+15% to Fire Resistance"
         ]
       },
       {
         "slot": "Ring 2",
         "base": "Iron Ring",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "+35 to maximum Life",
-          "+20% to Lightning Resistance"
+          "+20 to maximum Life",
+          "+15% to Lightning Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Lapis Amulet",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Projectile Skills",
-          "+20 to Dexterity"
+          "+15 to Dexterity"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "+45 to maximum Life",
+          "+35 to maximum Life",
           "Has 2 Charm Slots"
         ]
       }
@@ -1847,81 +1868,81 @@
     "campaign-trial": [
       {
         "slot": "Weapon 1",
-        "base": "Recurve Bow",
+        "base": "Composite Bow",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
           "Adds 8 to 16 Physical Damage",
-          "60% increased Physical Damage",
+          "70% increased Physical Damage",
           "12% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Quiver",
+        "base": "Two-Point Quiver",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 12 Physical Damage to Attacks",
+          "Adds 5 to 10 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
-          "15% increased Attack Speed"
+          "12% increased Attack Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "+60 to maximum Life",
-          "+30% to Fire Resistance",
-          "+25% to Cold Resistance"
+          "+55 to maximum Life",
+          "+25% to Fire Resistance",
+          "+20% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Evasion Body Armour",
+        "base": "Hunting Coat",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "+80 to maximum Life",
-          "+30% to Lightning Resistance",
-          "250 to Evasion Rating"
+          "+75 to maximum Life",
+          "200 to Evasion Rating",
+          "+25% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Evasion Gloves",
+        "base": "Firm Bracers",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "Adds 5 to 10 Physical Damage to Attacks",
-          "+40 to maximum Life",
-          "15% increased Magnitude of Poison you inflict"
+          "Adds 4 to 9 Physical Damage to Attacks",
+          "+35 to maximum Life",
+          "12% increased Magnitude of Poison you inflict"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Evasion Boots",
+        "base": "Steeltoe Boots",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
-          "+40 to maximum Life",
-          "+25% to Cold Resistance"
+          "20% increased Movement Speed",
+          "+35 to maximum Life",
+          "+20% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
         "base": "Iron Ring",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
           "Adds 4 to 8 Physical Damage to Attacks",
@@ -1932,36 +1953,35 @@
         "slot": "Ring 2",
         "base": "Iron Ring",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "+45 to maximum Life",
-          "+25% to Lightning Resistance",
-          "+15 to Dexterity"
+          "+40 to maximum Life",
+          "+25% to Lightning Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Lapis Amulet",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Projectile Skills",
-          "+30 to Spirit",
-          "+15 to Intelligence"
+          "+25 to Spirit",
+          "+10 to Intelligence"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Belt",
+        "base": "Heavy Belt",
         "rarity": "RARE",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "+55 to maximum Life",
+          "+50 to maximum Life",
           "Has 2 Charm Slots",
-          "+25% to Cold Resistance"
+          "+20% to Cold Resistance"
         ]
       }
     ],
@@ -1970,59 +1990,59 @@
         "slot": "Weapon 1",
         "base": "Warmonger Bow",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 40 Physical Damage",
-          "120% increased Physical Damage",
+          "Adds 18 to 36 Physical Damage",
+          "110% increased Physical Damage",
           "+2 to Level of all Attack Skills",
-          "15% increased Attack Speed"
+          "13% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Visceral Quiver",
+        "base": "Toxic Quiver",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 20 Physical Damage to Attacks",
+          "Adds 8 to 16 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
-          "30% increased Critical Hit Chance for Attacks",
-          "20% increased Attack Speed"
+          "18% increased Attack Speed",
+          "+20% to Chaos Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Evasion Helmet",
+        "base": "Deerstalker Hood",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "+80 to maximum Life",
-          "+35% to Fire Resistance",
-          "+35% to Cold Resistance",
-          "+30 to Intelligence"
+          "+75 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+25 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Slipstrike Vest",
+        "base": "Riding Coat",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "+100 to maximum Life",
-          "+35% to Lightning Resistance",
-          "500 to Evasion Rating",
-          "Gain Deflection Rating equal to 15% of Evasion Rating"
+          "150 to Evasion Rating",
+          "60% increased Evasion Rating",
+          "+90 to maximum Life",
+          "+30% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Evasion Gloves",
+        "base": "Hunting Bracers",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "Adds 8 to 16 Physical Damage to Attacks",
@@ -2032,58 +2052,58 @@
       },
       {
         "slot": "Boots",
-        "base": "Evasion Boots",
+        "base": "Wayfarer Shoes",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "25% increased Movement Speed",
           "+50 to maximum Life",
-          "250 to Evasion Rating",
-          "+30% to Cold Resistance"
+          "150 to Evasion Rating",
+          "+25% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "Adds 8 to 16 Physical Damage to Attacks",
-          "+25% to Chaos Resistance"
+          "Adds 6 to 12 Physical Damage to Attacks",
+          "+20% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "+45 to maximum Life",
+          "+50 to maximum Life",
           "+20 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Veridical Chain",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Projectile Skills",
           "+40 to Spirit",
-          "+25 to Intelligence"
+          "+20 to Intelligence"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Belt",
+        "base": "Heavy Belt",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
@@ -2097,90 +2117,89 @@
         "slot": "Weapon 1",
         "base": "Warmonger Bow",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Adds 28 to 55 Physical Damage",
-          "150% increased Physical Damage",
+          "Adds 24 to 46 Physical Damage",
+          "140% increased Physical Damage",
           "+2 to Level of all Attack Skills",
-          "18% increased Attack Speed"
+          "15% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Visceral Quiver",
+        "base": "Toxic Quiver",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 26 Physical Damage to Attacks",
+          "Adds 10 to 20 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
-          "35% increased Critical Hit Chance for Attacks",
-          "25% increased Attack Speed"
+          "20% increased Attack Speed",
+          "+25% to Chaos Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Magus Tiara",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+70 to maximum Energy Shield",
-          "35% increased Energy Shield",
-          "+45 to maximum Life",
-          "+35% to Fire Resistance",
-          "+30% to Lightning Resistance"
+          "30% increased Energy Shield",
+          "+60 to maximum Life",
+          "+30% to Fire Resistance"
         ]
       },
       {
         "slot": "Body Armour",
         "base": "Slipstrike Vest",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "+230 to Evasion Rating",
-          "80% increased Evasion Rating",
-          "+45% to Fire Resistance",
-          "+35% to Lightning Resistance",
-          "Gain Deflection Rating equal to 15% of Evasion Rating"
+          "200 to Evasion Rating",
+          "70% increased Evasion Rating",
+          "+95 to maximum Life",
+          "+32% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Runeforged Polished Bracers",
+        "base": "Hunting Bracers",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Adds 10 to 20 Physical Damage to Attacks",
           "+60 to maximum Life",
-          "25% increased Magnitude of Poison you inflict"
+          "24% increased Magnitude of Poison you inflict",
+          "+20% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
         "base": "Wanderer Shoes",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+60 to maximum Life",
-          "100 to maximum Energy Shield",
-          "+30% to Cold Resistance"
+          "180 to Evasion Rating",
+          "+28% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "Adds 10 to 20 Physical Damage to Attacks",
+          "Adds 8 to 16 Physical Damage to Attacks",
           "+25% to Chaos Resistance"
         ]
       },
@@ -2188,7 +2207,7 @@
         "slot": "Ring 2",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
@@ -2198,21 +2217,21 @@
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Veridical Chain",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Projectile Skills",
           "+50 to Spirit",
-          "+30 to Intelligence"
+          "+25 to Intelligence"
         ]
       },
       {
         "slot": "Belt",
         "base": "Heavy Belt",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
@@ -2226,92 +2245,89 @@
         "slot": "Weapon 1",
         "base": "Warmonger Bow",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Adds 32 to 62 Physical Damage",
-          "160% increased Physical Damage",
-          "+3 to Level of all Attack Skills",
-          "20% increased Attack Speed",
-          "+4% to Critical Hit Chance"
+          "Adds 28 to 54 Physical Damage",
+          "155% increased Physical Damage",
+          "+2 to Level of all Attack Skills",
+          "17% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Visceral Quiver",
+        "base": "Toxic Quiver",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Adds 16 to 30 Physical Damage to Attacks",
+          "Adds 12 to 24 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
-          "40% increased Critical Hit Chance for Attacks",
-          "25% increased Attack Speed",
-          "+25% to Critical Damage Bonus"
+          "22% increased Attack Speed",
+          "+28% to Chaos Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Magus Tiara",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+90 to maximum Energy Shield",
-          "45% increased Energy Shield",
-          "+55 to maximum Life",
-          "+40% to Fire Resistance",
-          "+35% to Lightning Resistance"
+          "+85 to maximum Energy Shield",
+          "35% increased Energy Shield",
+          "+70 to maximum Life",
+          "+32% to Fire Resistance"
         ]
       },
       {
         "slot": "Body Armour",
         "base": "Slipstrike Vest",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+280 to Evasion Rating",
-          "95% increased Evasion Rating",
-          "+50% to Fire Resistance",
-          "+40% to Lightning Resistance",
-          "Gain Deflection Rating equal to 18% of Evasion Rating"
+          "240 to Evasion Rating",
+          "80% increased Evasion Rating",
+          "+105 to maximum Life",
+          "+35% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Runeforged Polished Bracers",
+        "base": "Barbed Bracers",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 26 Physical Damage to Attacks",
-          "+70 to maximum Life",
-          "30% increased Magnitude of Poison you inflict"
+          "Adds 12 to 24 Physical Damage to Attacks",
+          "+65 to maximum Life",
+          "28% increased Magnitude of Poison you inflict",
+          "+22% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
         "base": "Wanderer Shoes",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
-          "+70 to maximum Life",
-          "130 to maximum Energy Shield",
-          "+35% to Cold Resistance"
+          "+65 to maximum Life",
+          "220 to Evasion Rating",
+          "+30% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "Adds 12 to 24 Physical Damage to Attacks",
+          "Adds 10 to 20 Physical Damage to Attacks",
           "+30% to Chaos Resistance"
         ]
       },
@@ -2319,19 +2335,147 @@
         "slot": "Ring 2",
         "base": "Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "+65 to maximum Life",
+          "+60 to maximum Life",
           "+30 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Veridical Chain",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "+55 to Spirit",
+          "+30 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 3 Charm Slots",
+          "+38% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-crit": [
+      {
+        "slot": "Weapon 1",
+        "base": "Warmonger Bow",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Adds 32 to 62 Physical Damage",
+          "170% increased Physical Damage",
+          "+3 to Level of all Attack Skills",
+          "19% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Toxic Quiver",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 28 Physical Damage to Attacks",
+          "+1 to Level of all Projectile Skills",
+          "24% increased Attack Speed",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Cryptic Crown",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Energy Shield",
+          "40% increased Energy Shield",
+          "+80 to maximum Life",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Slipstrike Vest",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "270 to Evasion Rating",
+          "90% increased Evasion Rating",
+          "+115 to maximum Life",
+          "+38% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Barbed Bracers",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 28 Physical Damage to Attacks",
+          "+75 to maximum Life",
+          "32% increased Magnitude of Poison you inflict",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Wanderer Shoes",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+75 to maximum Life",
+          "250 to Evasion Rating",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+7% to all Elemental Resistances",
+          "Adds 12 to 24 Physical Damage to Attacks",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 92,
+        "budget": "authored",
+        "mods": [
+          "+7% to all Elemental Resistances",
+          "+65 to maximum Life",
+          "+35 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Veridical Chain",
+        "rarity": "RARE",
+        "ilvl": 92,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Projectile Skills",
@@ -2343,142 +2487,12 @@
         "slot": "Belt",
         "base": "Heavy Belt",
         "rarity": "RARE",
-        "ilvl": 85,
+        "ilvl": 92,
         "budget": "authored",
         "mods": [
-          "+90 to maximum Life",
+          "+100 to maximum Life",
           "Has 3 Charm Slots",
           "+40% to Cold Resistance"
-        ]
-      }
-    ],
-    "endgame-crit": [
-      {
-        "slot": "Weapon 1",
-        "base": "Warmonger Bow",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "Adds 36 to 70 Physical Damage",
-          "170% increased Physical Damage",
-          "+3 to Level of all Attack Skills",
-          "22% increased Attack Speed",
-          "+5% to Critical Hit Chance"
-        ]
-      },
-      {
-        "slot": "Weapon 2",
-        "base": "Visceral Quiver",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "Adds 18 to 34 Physical Damage to Attacks",
-          "+1 to Level of all Projectile Skills",
-          "45% increased Critical Hit Chance for Attacks",
-          "30% increased Attack Speed",
-          "+30% to Critical Damage Bonus"
-        ]
-      },
-      {
-        "slot": "Helmet",
-        "base": "Sorcerous Tiara",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "+100 to maximum Energy Shield",
-          "50% increased Energy Shield",
-          "+60 to maximum Life",
-          "+42% to Fire Resistance",
-          "+40% to Lightning Resistance"
-        ]
-      },
-      {
-        "slot": "Body Armour",
-        "base": "Slipstrike Vest",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "+300 to Evasion Rating",
-          "105% increased Evasion Rating",
-          "+55% to Fire Resistance",
-          "+45% to Lightning Resistance",
-          "Gain Deflection Rating equal to 20% of Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Runeforged Polished Bracers",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "Adds 16 to 30 Physical Damage to Attacks",
-          "+80 to maximum Life",
-          "35% increased Magnitude of Poison you inflict"
-        ]
-      },
-      {
-        "slot": "Boots",
-        "base": "Wanderer Shoes",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "30% increased Movement Speed",
-          "+80 to maximum Life",
-          "150 to maximum Energy Shield",
-          "+38% to Cold Resistance"
-        ]
-      },
-      {
-        "slot": "Ring 1",
-        "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "+7% to all Elemental Resistances",
-          "Adds 14 to 28 Physical Damage to Attacks",
-          "+35% to Chaos Resistance"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "+7% to all Elemental Resistances",
-          "+70 to maximum Life",
-          "+35 to Dexterity"
-        ]
-      },
-      {
-        "slot": "Amulet",
-        "base": "Amulet",
-        "rarity": "RARE",
-        "ilvl": 95,
-        "budget": "authored",
-        "mods": [
-          "+3 to Level of all Projectile Skills",
-          "+70 to Spirit",
-          "+40 to Intelligence"
-        ]
-      },
-      {
-        "slot": "Belt",
-        "base": "Headhunter",
-        "rarity": "UNIQUE",
-        "ilvl": 90,
-        "budget": "authored",
-        "mods": [
-          "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
-          "Has 3 Charm Slots"
         ]
       }
     ],
@@ -2490,40 +2504,37 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Adds 40 to 78 Physical Damage",
-          "180% increased Physical Damage",
+          "Adds 36 to 70 Physical Damage",
+          "185% increased Physical Damage",
           "+3 to Level of all Attack Skills",
-          "25% increased Attack Speed",
-          "+6% to Critical Hit Chance",
+          "22% increased Attack Speed",
           "Quality 20%"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Visceral Quiver",
+        "base": "Toxic Quiver",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 38 Physical Damage to Attacks",
+          "Adds 16 to 32 Physical Damage to Attacks",
           "+1 to Level of all Projectile Skills",
-          "50% increased Critical Hit Chance for Attacks",
-          "32% increased Attack Speed",
-          "+35% to Critical Damage Bonus"
+          "26% increased Attack Speed",
+          "+32% to Chaos Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Cryptic Crown",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "+110 to maximum Energy Shield",
-          "55% increased Energy Shield",
-          "+65 to maximum Life",
-          "+45% to Fire Resistance",
-          "+42% to Lightning Resistance"
+          "45% increased Energy Shield",
+          "+90 to maximum Life",
+          "+38% to Fire Resistance"
         ]
       },
       {
@@ -2533,23 +2544,23 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "+320 to Evasion Rating",
-          "110% increased Evasion Rating",
-          "+60% to Fire Resistance",
-          "+48% to Lightning Resistance",
-          "Gain Deflection Rating equal to 20% of Evasion Rating"
+          "300 to Evasion Rating",
+          "100% increased Evasion Rating",
+          "+125 to maximum Life",
+          "+40% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Runeforged Polished Bracers",
+        "base": "Barbed Bracers",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Adds 18 to 34 Physical Damage to Attacks",
-          "+90 to maximum Life",
-          "38% increased Magnitude of Poison you inflict"
+          "Adds 16 to 32 Physical Damage to Attacks",
+          "+85 to maximum Life",
+          "35% increased Magnitude of Poison you inflict",
+          "+28% to Chaos Resistance"
         ]
       },
       {
@@ -2559,10 +2570,10 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
-          "+90 to maximum Life",
-          "170 to maximum Energy Shield",
-          "+40% to Cold Resistance"
+          "35% increased Movement Speed",
+          "+85 to maximum Life",
+          "280 to Evasion Rating",
+          "+35% to Cold Resistance"
         ]
       },
       {
@@ -2573,8 +2584,9 @@
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "Adds 16 to 32 Physical Damage to Attacks",
-          "+38% to Chaos Resistance"
+          "Adds 14 to 28 Physical Damage to Attacks",
+          "+35% to Chaos Resistance",
+          "Recover 2% of maximum Mana on Kill"
         ]
       },
       {
@@ -2585,31 +2597,32 @@
         "budget": "authored",
         "mods": [
           "+7% to all Elemental Resistances",
-          "+75 to maximum Life",
+          "+70 to maximum Life",
           "+40 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Amulet",
+        "base": "Veridical Chain",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Projectile Skills",
-          "+80 to Spirit",
-          "+45 to Intelligence"
+          "+65 to Spirit",
+          "+40 to Intelligence"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Headhunter",
-        "rarity": "UNIQUE",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
-          "Has 3 Charm Slots"
+          "+110 to maximum Life",
+          "Has 3 Charm Slots",
+          "+42% to Cold Resistance"
         ]
       }
     ]
@@ -2618,43 +2631,43 @@
     "campaign-launch": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       }
     ],
     "campaign-bow": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 10,
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       }
     ],
     "campaign-poison": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 19,
+        "ilvl": 18,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2664,19 +2677,19 @@
     "campaign-trial": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 27,
+        "ilvl": 28,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2686,19 +2699,19 @@
     "maps-entry": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2706,31 +2719,31 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Dousing Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 58,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when Stunned"
         ]
       }
     ],
     "maps-hybrid": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2738,31 +2751,31 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Dousing Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when Stunned"
         ]
       }
     ],
     "maps-ailment": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2770,31 +2783,31 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Dousing Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 85,
+        "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when Stunned"
         ]
       }
     ],
     "endgame-crit": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
-        "ilvl": 95,
+        "ilvl": 92,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
         "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
-        "ilvl": 95,
+        "ilvl": 92,
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
@@ -2802,24 +2815,24 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Dousing Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 95,
+        "ilvl": 92,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when Stunned"
         ]
       }
     ],
     "endgame-minmax": [
       {
         "slot": "Charm 1",
-        "base": "Stone Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Ignited"
         ]
       },
       {
@@ -2834,12 +2847,12 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Dousing Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when Stunned"
         ]
       }
     ]

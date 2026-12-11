@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0.",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree, ascendancy allocation and node names follow the official 1.0.0 export. Gem and item facts remain RePoE 0.5.5.10 until a 1.0 gem export exists. In 1.0 Ice Shot bursts into a fixed seven shards that nothing modifies, so the guide no longer scales shard count, and bow and quiver damage were reduced, so the weapon rows are authored conservatively. The PoB2 code is the 0.5.5 block left untouched for central regeneration; the Build Planner map and cover art are regenerated centrally after the 1.0 re-authoring.",
   "id": "ice-shot-deadeye-poe2",
   "name": "Ice Shot Deadeye",
   "className": "Ranger",
@@ -10,14 +10,14 @@
   "ascendancyId": "deadeye",
   "family": "bow",
   "mainSkill": "Ice Shot",
-  "summary": "A bow Deadeye that freezes the screen with Ice Shot and finishes frozen bosses with a charged Snipe. Ice Shot's first impact bursts into shards, Tornado Shot multiplies those shards, Ice-Tipped Arrows and Barrage are pressed on cooldown, and Freezing Mark keeps the freeze rolling.",
+  "summary": "A bow Deadeye that freezes the screen with Ice Shot and finishes frozen bosses with a charged Snipe. In 1.0 Ice Shot's impact bursts into a fixed seven shards in a cone, and nothing raises that number, so the build scales cold damage, freeze buildup, attack speed and one extra arrow from Endless Munitions instead of shard count. Freezing Salvo applies the freeze, Snipe collects it, Ice-Tipped Arrows and Herald of Ice add the shatter damage, and Freezing Mark on the second weapon set keeps the mark rolling.",
   "pros": [
     {
       "text": "Freeze is the defence: frozen packs cannot reach you",
       "weight": 3
     },
     {
-      "text": "Ice Shot clears with one button once geared",
+      "text": "Ice Shot clears with one button once the links are in place",
       "weight": 3
     },
     {
@@ -25,7 +25,7 @@
       "weight": 3
     },
     {
-      "text": "Shard count scales with projectile count and Tornado Shot",
+      "text": "Endless Munitions adds a second arrow, so each shot bursts into a second set of seven shards",
       "weight": 2
     },
     {
@@ -43,24 +43,24 @@
       "weight": 3
     },
     {
-      "text": "Attribute requirements are tight on a crit swap",
+      "text": "The seven shards are fixed in 1.0, so there is no shard or projectile count to scale",
+      "weight": 3
+    },
+    {
+      "text": "1.0 reduced bow and quiver damage, so weapon upgrades matter more than tree filler",
       "weight": 2
     },
     {
-      "text": "Ice Shot only unlocks mid-campaign",
-      "weight": 2
-    },
-    {
-      "text": "The Glacial Lance variant needs a second weapon shell",
+      "text": "Ice Shot unlocks mid-campaign and the opener is a placeholder arrow",
       "weight": 2
     }
   ],
   "ratings": {
     "tankiness": 4,
-    "singleTarget": 8,
-    "clear": 9,
+    "singleTarget": 7,
+    "clear": 8,
     "cost": 7,
-    "leveling": 8
+    "leveling": 7
   },
   "tree": {
     "targets": [
@@ -68,8 +68,8 @@
       "increased projectile damage",
       "increased attack speed",
       "increased critical hit chance",
-      "increased evasion",
-      "increased freeze buildup"
+      "increased freeze buildup",
+      "increased evasion and deflection"
     ],
     "checkpoints": {
       "campaign-start": [],
@@ -606,7 +606,8 @@
         20909,
         55835,
         9089,
-        58329
+        58329,
+        61356
       ]
     },
     "ascendancyAllocations": {
@@ -617,44 +618,46 @@
       "maps-entry": [
         30,
         3987,
-        49165,
-        59913
+        39723,
+        5817
       ],
       "maps-mirage": [
         30,
         3987,
-        24226,
-        29871,
-        49165,
-        59913
+        39723,
+        5817,
+        61461,
+        42416
       ],
       "maps-crit": [
         30,
         3987,
-        24226,
-        29871,
-        49165,
-        59913
+        39723,
+        5817,
+        61461,
+        42416,
+        46854,
+        12033
       ],
       "endgame-mirage": [
         30,
         3987,
-        5817,
-        24226,
-        29871,
         39723,
-        49165,
-        59913
+        5817,
+        61461,
+        42416,
+        46854,
+        12033
       ],
       "endgame-minmax": [
         30,
         3987,
-        5817,
-        24226,
-        29871,
         39723,
-        49165,
-        59913
+        5817,
+        61461,
+        42416,
+        46854,
+        12033
       ]
     }
   },
@@ -665,7 +668,7 @@
           "id": "campaign-start",
           "level": 1,
           "label": "Bow Shot and Escape Shot",
-          "summary": "Bow Shot costs no mana and carries the first levels. Escape Shot is both your freeze and your dodge: aim it behind you to vault forward, or into a pack to leave a freezing trail. Nothing on this page needs a support gem yet.",
+          "summary": "Level 1 has no passive points and two usable buttons: Bow Shot, which costs no mana, and Escape Shot, which freezes and vaults. Ice Shot is a mid-campaign skill, so the first act is about staying alive, banking the resistance rewards and keeping a bow that is worth upgrading, not about shards.",
           "main": "Bow Shot",
           "gems": [
             {
@@ -681,8 +684,8 @@
               ]
             }
           ],
-          "watch": "No previous step. Take the two small projectile damage nodes next to the Ranger start before anything else; the first notable is six points away and not worth the detour yet. The tree is trimmed to the legal budget here; the next step adds the three Projectile Damage passives beside the Ranger start.",
-          "reason": "The opening loadout is authored from the two cited Deadeye references and mapped to pinned gem names; there is no PoB 2 checkpoint at level 1.",
+          "watch": "The tree is empty here because level 1 has no points. Keep the first five points for the Projectile Damage cluster beside the Ranger start; no cold or freeze notable is within ten points, so a detour would cost the whole first act.",
+          "reason": "Authored opening from the cited 0.5.5 cold-bow references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint and nothing is measured.",
           "goals": [
             "Buy a plain bow from the Act 1 vendor and keep the free quiver.",
             "Keep Escape Shot on a comfortable key; it is the only defensive button you have.",
@@ -710,15 +713,14 @@
           "id": "campaign-act1",
           "level": 6,
           "label": "Stormcaller Arrow and Frost Bomb",
-          "summary": "Stormcaller Arrow takes over single target and Frost Bomb adds exposure on rares. Escape Shot still freezes, and the first two supports go on the arrow you actually spam rather than on a skill you are about to replace.",
+          "summary": "Stormcaller Arrow takes over single target and Frost Bomb adds exposure on rares. Escape Shot still freezes. The first support goes on the arrow you actually spam, not on a skill that is gone at level 14.",
           "main": "Stormcaller Arrow",
           "gems": [
             {
               "slot": "Single target",
               "gems": [
                 "Stormcaller Arrow",
-                "Rapid Attacks I",
-                "Elemental Armament I"
+                "Rapid Attacks I"
               ]
             },
             {
@@ -734,7 +736,7 @@
               ]
             }
           ],
-          "watch": "Stormcaller Arrow is a placeholder. Do not put a Tier 3 support on it, because it is gone at level 14.",
+          "watch": "Stormcaller Arrow is a placeholder that is dropped at 14, so it gets one cheap support and nothing more. The five points here are the Projectile Damage wheel plus Honed Instincts because that is the whole budget, not a damage plan.",
           "reason": "Authored from the cited 0.5.5 leveling notes: both cold-bow references use a lightning arrow for single target until Snipe exists.",
           "goals": [
             "Take the Act 1 resistance rewards instead of damage.",
@@ -768,7 +770,7 @@
           "id": "campaign-salvo",
           "level": 14,
           "label": "Freezing Salvo and Snipe",
-          "summary": "Freezing Salvo is the campaign's freeze button and Snipe is the payoff: fire Salvo into a rare, wait for the freeze, then hold Snipe. Barrage goes on the bar here too so the habit exists before it matters.",
+          "summary": "Freezing Salvo is the campaign freeze button and Snipe is the payoff: fire Salvo into a rare, wait for the freeze, then hold Snipe. Cold Penetration on the Salvo link is what makes the freeze land on a resistant rare.",
           "main": "Freezing Salvo",
           "gems": [
             {
@@ -794,13 +796,13 @@
               ]
             },
             {
-              "slot": "Repeat",
+              "slot": "Exposure",
               "gems": [
-                "Barrage"
+                "Frost Bomb"
               ]
             }
           ],
-          "watch": "Snipe only pays out against a frozen enemy. If the freeze does not land, Salvo first instead of forcing the Snipe.",
+          "watch": "Snipe only pays out against a frozen enemy, so the loop is freeze first and Snipe second. If the freeze does not land on a rare, cast Salvo again instead of forcing the Snipe.",
           "reason": "Authored from the cited 0.5.5 references; the level 14 Salvo timing is stated by both cold-bow sources.",
           "goals": [
             "Learn the Snipe timing out of combat before using it on a boss.",
@@ -834,7 +836,7 @@
           "id": "campaign-iceshot",
           "level": 31,
           "label": "Ice Shot arrives",
-          "summary": "Ice Shot is a mid-campaign unlock, not a level 1 skill: Maxroll adds it at 31, and the Mobalytics leveling notes tie it to a high-tier skill gem. Its first hit bursts into shards, which turns every pack into a freeze, and Ice-Tipped Arrows plus Herald of Ice add the exploding ice fragments the rest of the campaign runs on. The first trial gives Gathering Winds.",
+          "summary": "Ice Shot is a mid-campaign unlock, not a level 1 skill: Maxroll adds it at 31 and the Mobalytics notes tie it to a high-tier skill gem. Its impact bursts into seven shards in a cone, and in 1.0 that number is fixed and nothing modifies it, so the campaign plan is cold damage, freeze buildup and weapon damage rather than shard multiplication. The first trial gives Gathering Winds.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -873,11 +875,11 @@
               ]
             }
           ],
-          "watch": "Ice Shot is a bow attack, so the whole loadout lives on the bow weapon set. Do not put a spear on that set to try the Glacial Lance shell; the two skills cannot share a weapon.",
-          "reason": "Authored from the cited references: Ice Shot unlocks on a level 9 skill gem and is taken as soon as it is available. Not a measured checkpoint.",
+          "watch": "Ice Shot is a bow attack, so the whole damage loadout lives on the bow weapon set. The seven shards are fixed in 1.0: additional projectiles and Tornado Shot change how many arrows you fire, not how many shards each impact bursts into, so do not build around shard multiplication.",
+          "reason": "Authored from the cited references: Ice Shot unlocks on a high-tier skill gem and is taken as soon as it is available. Not a measured checkpoint.",
           "goals": [
             "Take Gathering Winds at the first trial.",
-            "Add 20% quality to Ice Shot as soon as a Gemcutter's Prism appears.",
+            "Add 20% quality to Ice Shot as soon as a Gemcutter’s Prism appears.",
             "Take Hail and Essence of the Mountain for the cold damage they add to empowered attacks."
           ],
           "lookFor": [
@@ -907,8 +909,8 @@
         {
           "id": "maps-entry",
           "level": 45,
-          "label": "Tornado Shot and Freezing Mark",
-          "summary": "Tornado Shot is the single-target multiplier: shoot the tornado and Ice Shot's shards split onto it, then onto whatever is behind it. Freezing Mark is socketed on the second weapon set with Called Shots so it casts itself. Snowpiercer and Locked On are the two tree pickups that make the freeze stick and the crit start to matter.",
+          "label": "Snipe links and Freezing Mark",
+          "summary": "Mapping adds three things: a five-link Ice Shot, the second weapon set for Freezing Mark, and Charged Shots on Snipe. Freezing Mark is socketed on the second weapon set and cast by hand, because this guide spends its ascendancy points on Endless Munitions instead of Called Shots, and a self-cast mark never overwrites itself. Mirage Deadeye is the second trial award and repeats your Ice Shot for free.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -922,10 +924,11 @@
               ]
             },
             {
-              "slot": "Multiplier (bow set)",
+              "slot": "Boss (bow set)",
               "gems": [
-                "Tornado Shot",
-                "Prolonged Duration II"
+                "Snipe",
+                "Longshot II",
+                "Charged Shots I"
               ]
             },
             {
@@ -933,14 +936,6 @@
               "gems": [
                 "Ice-Tipped Arrows",
                 "Blind II"
-              ]
-            },
-            {
-              "slot": "Boss (bow set)",
-              "gems": [
-                "Snipe",
-                "Longshot II",
-                "Charged Shots I"
               ]
             },
             {
@@ -960,12 +955,12 @@
               ]
             }
           ],
-          "watch": "Two weapon sets are now doing different jobs. Put every damage skill on the bow set and Freezing Mark on the second set, or the mark overwrites itself and Called Shots has nothing to cast. Weapon 2 in the gear row is the quiver, not the mark set.",
+          "watch": "Every damage skill stays on the bow set and Freezing Mark lives on the second set, or the mark overwrites itself. Weapon 2 in the gear row is the quiver, not the mark set. Concentrated Area is a single-target trade: take it off for open layouts.",
           "reason": "Authored from the cited references; the weapon-set split for marks is stated by two of them.",
           "goals": [
             "Cap all three elemental resistances at 75% before buying damage.",
-            "Take Called Shots at the second trial.",
-            "Add Snowpiercer and Locked On: 15% cold penetration and a generic 15% attack critical chance plus 15% accuracy, not a mark-only bonus."
+            "Take Mirage Deadeye at the second trial.",
+            "Add Piercing Ice and Locked On: 15% cold penetration plus a generic accuracy and rare-damage bonus."
           ],
           "lookFor": [
             {
@@ -988,7 +983,7 @@
           "band": "leveling",
           "trigger": {
             "from": 31,
-            "skill": "Tornado Shot"
+            "skill": "Freezing Mark"
           }
         }
       ]
@@ -999,7 +994,7 @@
           "id": "maps-mirage",
           "level": 62,
           "label": "Mirage Archer and Beastial Skin",
-          "summary": "A Tier 7 Spirit gem unlocks Mirage Archer, which repeats your Ice Shot for free, and Beastial Skin doubles the evasion on your chest. Bullseye is the third ascendancy award: marks feed it Critical Weakness, and the freeze feeds the crit.",
+          "summary": "A Tier 7 Spirit gem unlocks Mirage Archer, which repeats your Ice Shot for free, and Beastial Skin doubles the evasion on your chest. The third trial is the connector pair on the way to Endless Munitions: Projectile Speed and the Projectile Proximity Specialisation notable.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -1013,10 +1008,12 @@
               ]
             },
             {
-              "slot": "Multiplier (bow set)",
+              "slot": "Boss (bow set)",
               "gems": [
-                "Tornado Shot",
-                "Prolonged Duration II"
+                "Snipe",
+                "Longshot II",
+                "Charged Shots I",
+                "Cold Penetration"
               ]
             },
             {
@@ -1024,14 +1021,6 @@
               "gems": [
                 "Ice-Tipped Arrows",
                 "Blind II"
-              ]
-            },
-            {
-              "slot": "Boss (bow set)",
-              "gems": [
-                "Snipe",
-                "Longshot II",
-                "Charged Shots I"
               ]
             },
             {
@@ -1052,11 +1041,11 @@
               ]
             }
           ],
-          "watch": "Mirage Archer needs a Tier 7 Spirit gem and enough Spirit. If Spirit is short, drop Wind Dancer first; never drop Herald of Ice, because the freeze explosions are the clear speed. Beastial Skin only pays out on a chest that already carries real evasion.",
-          "reason": "Authored from the cited references. Mirage Archer's Spirit cost and repeat rate are UNKNOWN at the pinned patch and are not measured.",
+          "watch": "Mirage Archer needs a Tier 7 Spirit gem and enough Spirit. If Spirit is short, drop Wind Dancer first; never drop Herald of Ice, because the shatter explosions are the clear speed. The pinned 1.0.0 export records no stats for Projectile Proximity Specialisation, so treat that point as the toll on the way to Endless Munitions.",
+          "reason": "Authored from the cited references. Mirage Archer’s Spirit cost and repeat rate are UNKNOWN at the pinned patch and are not measured.",
           "goals": [
             "Buy or find a Tier 7 Spirit gem before anything else.",
-            "Take Bullseye at the third trial.",
+            "Take Projectile Speed and Projectile Proximity Specialisation at the third trial.",
             "Take Beastial Skin, Enhanced Reflexes and The Wild Cat so Deflect scales off the same evasion."
           ],
           "lookFor": [
@@ -1087,7 +1076,7 @@
           "id": "maps-crit",
           "level": 78,
           "label": "Critical strike swap",
-          "summary": "The bow now has critical chance and the tree has Death from Afar, Preemptive Strike and Moment of Truth to spend it on, so the crit swap happens here rather than earlier. Freeze duration is the real defensive stat at this point: a longer freeze is a longer window to Snipe.",
+          "summary": "The fourth trial is Endless Munitions: one extra arrow, which is a second full burst of seven shards and the only multiplier left on Ice Shot now that the shard count is fixed. The crit swap happens in the same window, because the bow finally carries critical chance and the tree has Death from Afar, Preemptive Strike and Moment of Truth to spend it on.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -1102,10 +1091,12 @@
               ]
             },
             {
-              "slot": "Multiplier (bow set)",
+              "slot": "Boss (bow set)",
               "gems": [
-                "Tornado Shot",
-                "Prolonged Duration II"
+                "Snipe",
+                "Longshot II",
+                "Charged Shots II",
+                "Cold Penetration"
               ]
             },
             {
@@ -1113,15 +1104,6 @@
               "gems": [
                 "Ice-Tipped Arrows",
                 "Blind II"
-              ]
-            },
-            {
-              "slot": "Boss (bow set)",
-              "gems": [
-                "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Cold Penetration"
               ]
             },
             {
@@ -1147,7 +1129,7 @@
               ]
             }
           ],
-          "watch": "Do not swap to crit before the bow carries critical chance. A crit tree on a white-damage bow is a damage loss, not a gain. Fubgun caps Elemental Armament at II; check the tier's downside before upgrading it to III.",
+          "watch": "Do not swap to crit before the bow carries critical chance; a crit tree on a plain bow is a damage loss. Freeze duration is a defensive stat here, so re-apply the freeze instead of standing in the open. Keep Elemental Armament at II until you have read the tier’s downside.",
           "reason": "Authored from the cited references; the around-75 critical swap is stated by the Maxroll cold-bow guide and the crit variant by the Mobalytics one.",
           "goals": [
             "Reach 75% critical chance on Ice Shot before adding critical damage.",
@@ -1185,8 +1167,8 @@
         {
           "id": "endgame-mirage",
           "level": 85,
-          "label": "Mirage Deadeye and the spear set",
-          "summary": "The fourth award is Mirage Deadeye: your attacks now summon an ally that casts with you, and a dodge roll leaves a Mirage Archer behind. Biting Frost, Coming Calamity and Deep Freeze finish the cold scaling while the ally doubles the number of hits. That ally is also the reason the Glacial Lance shell becomes possible at all, so this step builds the second weapon set as a spear set without touching the bow.",
+          "label": "Herald damage and freeze scaling",
+          "summary": "Biting Frost, Coming Calamity and Deep Freeze finish the cold scaling, and the evasion wheel plus Deflection keeps the shell alive. With Endless Munitions online every Ice Shot is two bursts of seven shards, so freeze duration and cold penetration are worth more than another projectile-speed point.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -1201,10 +1183,12 @@
               ]
             },
             {
-              "slot": "Multiplier (bow set)",
+              "slot": "Boss (bow set)",
               "gems": [
-                "Tornado Shot",
-                "Prolonged Duration II"
+                "Snipe",
+                "Longshot II",
+                "Charged Shots II",
+                "Cold Penetration"
               ]
             },
             {
@@ -1212,15 +1196,6 @@
               "gems": [
                 "Ice-Tipped Arrows",
                 "Blind II"
-              ]
-            },
-            {
-              "slot": "Boss (bow set)",
-              "gems": [
-                "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Cold Penetration"
               ]
             },
             {
@@ -1246,42 +1221,42 @@
               ]
             }
           ],
-          "watch": "The spear on the second weapon set is a test bench, not a replacement. Ice Shot stays the main skill until the spear out-damages the bow; see the level 100 step for the exact Glacial Lance condition.",
-          "reason": "Authored from the cited references. Mirage Deadeye is award four in both cold-bow trees, and the spear set follows the Glacial Lance guide's gear section.",
+          "watch": "Coming Calamity only pays while Herald of Ice is on, so do not reserve it away for a second Spirit skill. Deflection is a percentage of evasion: upgrading the chest before the bow is usually the cheaper defensive point here.",
+          "reason": "Authored from the cited references; the cold and freeze notables are read from the official 1.0.0 export, and nothing here is measured.",
           "goals": [
-            "Take Mirage Deadeye at the fourth trial.",
-            "Buy a spear with cold or physical damage for the second set and test it against the bow.",
-            "Take Biting Frost, Coming Calamity and Deep Freeze; freeze scaling is damage and defence at once."
+            "Take Biting Frost, Coming Calamity and Deep Freeze; freeze scaling is damage and defence at once.",
+            "Finish the evasion and Deflection wheel so The Wild Cat and Staunch Deflection both pay.",
+            "Roll a chest with high evasion before buying another damage mod."
           ],
           "lookFor": [
             {
-              "slot": "spear",
+              "slot": "body armour",
               "mods": [
-                "added cold damage",
-                "attack speed",
-                "levels to melee skills"
+                "high evasion rating",
+                "life",
+                "resistances"
               ]
             },
             {
-              "slot": "sceptre",
+              "slot": "helmet",
               "mods": [
-                "Shrine Sceptre base",
-                "critical hit chance",
-                "spirit"
+                "evasion",
+                "life",
+                "cold resistance"
               ]
             }
           ],
           "band": "endgame",
           "trigger": {
             "from": 78,
-            "skill": "Mirage Deadeye"
+            "skill": "Inexorable Critical II"
           }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Level 100 min-max and the Glacial Lance switch",
-          "summary": "The endgame target is Ice Shot with a perfect cold bow, six-link Snipe and enough evasion for Deflect to matter. Shattering and Exposed to the Cosmos are the last two notables: freeze buildup, chill duration and cold penetration against exposed enemies. Glacial Lance is the documented second shell on the same character: it is a spear skill, so it only runs from the spear set, and only once the spear beats the bow and a Frenzy Charge source keeps its icy chunks exploding.",
+          "label": "Level 100 min-max",
+          "summary": "The endgame target is Ice Shot on a perfect cold bow, a six-link Snipe and enough evasion for Deflection to matter. Shattering and Exposed to the Cosmos are the last two notables: freeze buildup, chill duration and cold penetration against exposed enemies. The very last point buys Quiver Effect, which still scales the quiver’s remaining bonuses after the 1.0 damage cut. Nothing here chases a shard count, because the seven shards cannot be raised.",
           "main": "Ice Shot",
           "gems": [
             {
@@ -1296,10 +1271,12 @@
               ]
             },
             {
-              "slot": "Multiplier (bow set)",
+              "slot": "Boss (bow set)",
               "gems": [
-                "Tornado Shot",
-                "Prolonged Duration II"
+                "Snipe",
+                "Longshot II",
+                "Charged Shots II",
+                "Cold Penetration"
               ]
             },
             {
@@ -1310,30 +1287,11 @@
               ]
             },
             {
-              "slot": "Boss (bow set)",
-              "gems": [
-                "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Cold Penetration"
-              ]
-            },
-            {
               "slot": "Mark (second set)",
               "gems": [
                 "Freezing Mark",
                 "Mark of Siphoning II",
                 "Charged Mark"
-              ]
-            },
-            {
-              "slot": "Glacial Lance (spear set)",
-              "gems": [
-                "Glacial Lance",
-                "Elemental Armament II",
-                "Cold Penetration",
-                "Frost Nexus",
-                "Ice Bite II"
               ]
             },
             {
@@ -1351,12 +1309,13 @@
               ]
             }
           ],
-          "watch": "Glacial Lance is a spear skill, so it cannot fire from the bow set and it loses its exploding ice chunks without a Frenzy Charge. Swap only when the spear set out-damages the bow, you have Combat Frenzy plus Avidity-level charge generation, and you accept a separate mark and movement discipline. Otherwise stay on Ice Shot; the two shells share one character, not one weapon set.",
-          "reason": "Authored target, not a measured level-100 character. The spear requirement and Frenzy Charge condition come from the Glacial Lance reference; the bow target comes from the Ice Shot references.",
+          "watch": "This is a legal level-100 allocation, not a measured character. The last points buy freeze, cold penetration and Quiver Effect, not more arrows: Endless Munitions is already the only projectile multiplier the build takes, and the shard count stays at seven.",
+          "reason": "Authored target, not a measured level-100 character. The 0.5.5 Glacial Lance spear shell is not carried over because its 1.0 gem facts are UNKNOWN and it was never a bow-set skill.",
           "goals": [
             "Finish the tree with Shattering and Exposed to the Cosmos.",
-            "Instil the last two jewel sockets with critical chance and projectile damage.",
-            "Decide the Glacial Lance switch explicitly; do not drift into it mid-map."
+            "Spend the last point on Quiver Effect: the quiver’s remaining bonuses still scale after 1.0 reduced quiver damage.",
+            "Instill the last two jewel sockets with critical chance and projectile damage.",
+            "Settle the bow, quiver and chest before spending on jewels; 1.0 reduced weapon damage, so a bad bow costs more than a bad jewel."
           ],
           "lookFor": [
             {
@@ -1371,7 +1330,7 @@
             {
               "slot": "body armour",
               "mods": [
-                "Hyrri's Ire",
+                "Hyrri’s Ire",
                 "evasion",
                 "resistance"
               ]
@@ -1380,7 +1339,7 @@
           "band": "endgame",
           "trigger": {
             "from": 85,
-            "skill": "Glacial Lance"
+            "slot": "jewel"
           }
         }
       ]
@@ -1392,23 +1351,23 @@
       "award": 1
     },
     {
-      "node": "called-shots",
+      "node": "mirage-deadeye",
       "award": 2
     },
     {
-      "node": "bullseye",
+      "node": "projectile-proximity-specialisation",
       "award": 3
     },
     {
-      "node": "mirage-deadeye",
+      "node": "endless-munitions",
       "award": 4
     }
   ],
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty4ziSffdXIPTSvRu0TFKkRLrLNVGu21ZM1yXKNdOPExAJSQiTABcArVI_7UfsF-6XbGSCpEhdylLJdndP8cUhiVAykdeTB7T97G9f84zcMaW5FFcDb-gOCBOJTLmYXw3-8eXNeTT42_OzZ5-oWXycXZc8gyv-8zNCnuE7csfZ8r1M2dXgy-fXrwckyajWH2jOrgafqZgzNSDJgiqaGKZ-ZXcse1Eaab8wo5lmA2KomjPzz1oH91_egOSUixuZ3DLzVsmyuBp4A0J1wkT6ci3_FaMpW7EByUDu1SAIBxeo2TvDck1oYvgdg9c3zFwNwsHzs2fVO8JTFGm4ydjV4Nc74pH_-5__JddySW4W0hAqUvJaJ7Rg-H5ASs1uWCJF-hujhRQo0ep_sSHWb4sdo9gbI1We0CxjirxQSi5R_hsltSHXMp8eI37U0TpA-W8UY79zMSc3NLuTKPxG8IIdIzdoyx1Zc7xLWGUOpfgd08fIC9vyghDlfZFK0FSuTdwo_p6q22OkjztG9lH6e67onJEXKlkwheKvGdWG04zc3HJxjPhJW_wkQvEvFTc8oRnRRvFbRvSSFsfIjNoyo7CtchXIqLNZMKILRhXR7Ki4izuB4bp4A8w4fJdzcZ7Tr8093mY0AdP8SkUCm-EmWdxzO0KeXWBq4cubW55ldZbhm3Wa1W-PzrPn9qsko1PI6JcZo8pWgxfr-7ykWaJR7sYF_IwJOs1YejUwqmSD58_espwkshQGr95Rxakw79KrwaeMrph6xWa0zMy1XA6IoDm7KVhyNagVbGqLNyD_XdKMm9XVwB0QDbcDIe9Zxti1XFph9d3fZnJKM6_SgcxZbtcamlJDrREv3sIP1Psty7eV6e7j4vkzu3bDQphBNnJyecdyJsxj2cv6yVplbalOlbzHWGsJp5qrrcteQ13UYbgZkd9TojfsfsPFPGNV73osi7eUQp3adt9SuLH-eI_1N6Wd6oNt7bY8sXdnn2nB0xfG0ORW35RFIVUnqPAyqa6Td_cGViWiLfXU3e3U8PANvs4wF2n2QuUUXu3YZbOG1IsO3-qW_JMzaq_ChxUiLNWYNDMsSX98FdqXB09chTpWev21kLpUj2YdLFgWUq6N0waa99im-f6ppmkpcnx9Pgrj7myIj2dfqwUq0bVxW711Fgd7Dd0SdLqxO1odXqVeyiz9xAQzihouxY4aBStIa8mh9WlD8qk73KdoX5D3lpprqTUp6ErOZo-GT-yQ2QIl9oP7gh-XnQw_7L0Oj4A3VL2U-ZTu8vyvUsw1DCQH-7uRdnLybql1RMP947vsXic_UZv9t4eYO53_mRWMPtrccU0V8BKdgbj-6D63VwtPtU1zv-PRw0FM1oY931MgiB7Hmu-SrUSq1WnM6bt7zFl9-VRzNjqc3jC_LOV9PfPUpom3eOi-2RLaQ6PuVhc8y7iYQ5Bsb9NODx_Y11IfvMO1wJN3t0O3g0etTMKRgn7ExP7Ci4KlSH_ojQQ_t9dIffGATG9Le4CM7yp3eDxcZ1yku7MdLx2R4Lj-AZJ6S6XDYuCm4Io_Wpv8L6Zoln6cvUs6rdJ-TOSM4IX7_N6ScqrPOwodPiX8QePBXov048EDjAd_Lh5kr6-flAe5Fzp-x6HlDiBJfp7KJRzf_UcPKXtI-WNCSikSJuD7AEAY3bnX9RICaw7fbFf26bvdo-uPjqDfl5nhRcaZevyKVlXZzarWLr73V7aWkFOt1tHn8ED4pGQmxZylr8pO7mxUuGYZqdcdUuH2CX-ACvdNvY-dt56k__WT15968sLTh0ePg7_2hLHh4fWQ8b1TxkmO3qndMS0QHoVJoWDuotury1jIj6Db21JPb4Q7NDywE1J1S37W-GTcowZ0PVvY5yF3jFX2wqFTFax-qKHK3vnwgID1H2c3vFhIATPZzphHw8oZaZYdEfwbN3iAFPiGykcnAsj6Rh50_HhYEjyEM3cp11NpD0OlPa6FfuMifQXP6qq2geBTUn98n3nWIk61TluZP4NxbON6o5j4fdWdMeFzUl-4z0BtMadPlW2VjqeivucJ956L6rmonov6wbmodwm75obtDmfITLh6RBBX8h4gdHdo1hNRPRHVE1E9EdUTUT0R1RNRPRHVE1E9EdUTUT0R1RNRT01EPaGRLI1lWaxODW7TW_cbCTbdFnWqobpqHc_YHfxHI3qarqfpepqup-n-wjTd_m0JdscNrK5L364h7J1gX6WCVesKefhOt29xcmH6htY9RdlTlD1F2VOUPUXZU5SPR1Fu7G-DpTyBpjxpn_sU_ZEBbM_L9rxsz8tup8AGRdrTs9-KAfiLn9nKfnnXgGSvE7vg0DDoCD11Y7s1_DPQhz3H-uNyrN_1R3R7vrXnW39YuNrzrT8o37q5xV2U6-mc62k7_7byPfPaM68989ozrz3z2jOvPfPaQ9meee2Z15557ZnXnnntmdeeeX1i5vUh_r1YT8T2ROwPi157IrYnYnsitidieyK2J2J7IrYnYnsitidi_6JQtidieyK2J2K3U6BLevzcPIH2aKlQ3RDv17ZgR5H7U6Et5lTrdVXq-Y4ftkn8-_6zhH9TaqM_W-rPlvqzpf5s6SnOlgip3ml8_UUxRqi1Cm4oHMD5U8GS9qETHjldy-X6X3F1_iGxUYz9kynglK4G3r_cAUkyqjUo79evhWFK0Kz6jOqEifRlvQq9ow1Tq9ezGUuMvhoMiJApgxcX2wqNUaEbI1We0CxjylJI1T8JgzZ2LfPpIysWjLyRM55EseNHcew7o9AfBU44HofeLp29AJXu_ps21LjiJx5VWc8LXAc1DqIgsGp7buzGjjeK_MjxwtCdON44gM9jzw0cPwrDcbU1Pw4j3xmN3HBUbXMUxtHECUaxjxJdz27cCSPXGzlhHEU7jbDvnwI_7uZHroP7H1mdO0aI3NivLeH74cjxRoHn1VYJxmHLNmO3a6Eg8kPHH4dxtGGtYBLXNvPH0cgZ-RPXq-0XeKNxx4qjyAtGTuC648gJPN8DR02CcW3dYOyGThDEk8AJIi-Oanu7wTh2QncSh07oh1secP3I-sEZuxPX3eWNw_7P3uP7Jgju8U8c-F7tJC8Kw-Nd5fmR6_g-GKvjtvEkAre5-HOPC93Ij49w5CiaTOKuO30_hJ-TyNtwresFjYOj0XiHm4MoBDmxNw53uTwIw0nt-HEcx044caNoRxCEcQzlCkLBGXsjz99ZVw_7a_dPFxH-CIzru_FmbIQTtxMg_iTciBI_PCxWwjGs_HbE-JHnOf4I5PiBO3EdP_D9MfyMJrviaRK6LkRV6N4TW34cTbxvRJjrhRtxNo7hdQxrnj7mvIk76UZeEEfB_viLRvGkicKJ7-6LRWc8iqLIGYduvLNtfOtvuj1JMI7rFrIRkKM4DrpR6W-GZhS7gRO7UdwJ0nEQ3RuqgRd3AzaIvxW2kxBkYvB68Wg0qUPYG-0O5FHshTvDeRysgzqAQH7s0A5iN9of4JM49PaHuRf68RMHuxuEJ4a8F4_rwPe98fi-8D_0123_gFTwLciBfAjBQbuSYhS7rcwII2_STo8gHO_JEX88ecBM8QL_vnxxJ9GjZs1k4oaQNUGwM4OiUXhfHqEFHi6bRiATc2oUT_zRw2SWN37A_IqCyVNl2Xc-Wvm0SedF4_jPmnn-2MefkyYLo9jdlYvheOI5XjiZHJWXqInvuZidj5GjLsh5iEyF_GvnqxeH7hNkretNvjt3o9i7L4Mj8GkQTSajY7I5BFsdmNN-_DCZDRwXEFv46qUUMz6vOC775oYhvweXmwX109b1x4Q8eyeK0hBR5lOmrgZBaHm_qwETLF9hlbA3ay0GYCrmV4MPUrDO8ncaHrSp1z-7aG5qtbVv8fUHaZh-3jAkdbeHyjSTasrTlIlzxQ3T5M4d-uHQPTvbWs01oSSBcyt4suczFXOmhg3t8pMmM660IQtuiF5QY5jShAsj4Z1KNTELakhCBaFZhqsQaNCcEQNHtMYhWuJn05JnKZkBYcA0oVkO5BsVK7MA_oALIgUjdzLL2Kouo4Ig_Ui4IcsFzxi8SKgQ0pBc3rFhl4-YAz9kb29Vo6R60mEq0xUBlYuMGzJTMnfI1kNldnqlCpETVYwUimnNUiIFSaTMUrkUDumcdxBTKqFB4O9MkJRRs6iMw5on55w1cQe2RkvAg1QzLriGoRme1sWPrWlIRkWqh-QVmzGh-R3LVtWeWJaBBHZHQTApstKKe8VmGUsMQYLY-kMnNGOoWE64sSpQkoFDmu8nC6YNSWUJRDCZrrqT-3CjhXFNUpmUcHjKUrJgihFqLVxQeNK4xpao5ZKbBeFGE7kUVfMj4AgOp5EOAf_hlxUrMprg2SxEbBN1Q_JlwTWZlzzFOyt2TkuzkIqldk-UKfcnTdxhOAzJVkjDbrva11cKOmcaHPqeflUyyxzyppzOS_GT3pYCq4BkXxme2OB4Q9WC5u21GaPzkhFtqDJM_YLuKKgGt2Gzrz0uZzOO6nhDd-hCdEhlHKDtUTA3LCczmhiNgfeZfZKv7eaGnmu990le-8QmMdFlAY_wrmOdkQQwAKYau2NqRbRhBaZ2bTaQIWSVa5rkjOpSsXR4dobliYv52Q3swvquIfCnLKGltokntdFESJJTQa1St4wVbX4fbEbJLVuRlSyxKCya1M3lHRfzX0BSbRSRreqgr3ETfpbKdM5QxILeMVIKwzN7XkK8YLiDzK8Eai7mGTu3dYdgaC1kljLlVFbGKGYZnzIIWbiTklgBqAHSHUJwg3THJMPkvaxp-JbtrfJOld0J1C7wITfD1tkCukGQF4khHnoeDE-MlFnHKblUUNDoLatcqJjm2mD4KrakKnXIlIpbvLEVZs-xWq7I-AzjFpZQlctSoRWXkJmKmoUtD5D6FGxFUppDsUOvQfXHxXBQViUmVOUZxDIaX6_bAiQ3y2Y1KQ_2G3lWjvVTbA-yIMKdyrm0cbxiSMxAtMnZujdcNuIdsvMREodsPl_ROsbBpxHqzcMBHsm4uN1V522EV8_eblZ0KSqzDskbmWVySRKaF5TPxfl_QslMbgvJBThZEKnSOunrZIc-2KRclsnEqlmKFG3PSMGFYCmZM5kzo1bDs7P3tNDwowCP0BRbKkjDsFjf53KDfLemrDyYN4_1O11KvjZI1QiXjBZSAAMApeIl5FD98GZCNYYuZsFKltZtXX4XWxUlX-DXByaVnbCIQR7pYbeDVK3F6lk3HSlAtrLNx4HSkCzQbpmWZAkxktNbtquvLaUyCygIXMyx0E1L2xhtH5uymVSsaq9LaCCMJKAeMH9kSaEb2UJSLSEJBC_TuAqpwmQByfYLwKH6I3QrhnWRQUhNbbGhtd0zqbXTFK-qlnFtdwIpqTGnaAZJRMVqSVdDcl1mmcY-ZcGSWXCVEqPAcDPGUr1mL39j9FYwraGBVIGtbqs7duO2QQNcJIpRzWqoRdL61xFSi8OSjFGAnsOzMwCaUPm_1KBEFkwwBTuY8a8svbRFtBt5HUtrjfZAxOxgDG0nnGOhHJTidQFZ-6ILezq30oauAHcA8Ko70fpAkOe2cqMNq68hwtOIPSoQKAGONcpSTZYsy4bkI4SyBW5Og_pQTyzmv6yRoM1IqFoFo0a34FwixR1TRnecD7ejZFoqbYbkM36nfb1dhqG6pxX4xeZXMDH8Zv5C4tqwqoOBlAVUHJlTjJhsVYO99gOaiBikMuvN6IVMbivsLnOma8g23Mj4etOYtGvTrytDg7nSNuBOkKRYQ38wvcHEZl-NonaakKVKmP6lZVyCSJJr8o8Pf__w8bcPtXerollQkyysUAWrOZbBRqKu-ymhDb5pVcYh-Tv0SItDCBfaMIrpM6MJM1TcQk6QG6vVJVkYU-jLi4vcIsXhfH5RSOZfYKs6R2iqL3jCzuH5_vPUmuG8dZU4h8mYW6R6nkH1qQW1v9yA0Or755WA7dsf-S2LXs-xE5_PENyS4dnZDWBH7Dln5-TeZzq6FzsgEZfWZRZzAEfJGky0hXBNptIsbJy1MCG-Rzx4CQkPLp-yBbdXYKS7o2WGPcsiJKnqDCwoBLgEiA611woFzxtFeTYkHyrchQnGNY4GRGD5pU2-QG9bMTO0hjjsWZI9i2z4yzumKpxazceb38ZEamCiFERRxTaspQ1gq2qUbvUfNK9Zylp_TeZyjQdVhfBoYkqoFEQXNO8UJOx0FrjhQhjyprI0YMcKElamuOcRlV0XK_BXwylgFqyfp6UxFZTrjMkFXcnZ7BK2xWoZ1rdgEgebOqKVNhRftxqUNWzq-FyyBh5OqbIjrJGyrlELOuWGsK8cArjqcRzgCFIe1bb3PJTS_RABQs7T83qrpBSZTG6rwbeeZKyhL-tR1DoeShpg6bVTWzNoVk1qIAcyiqOGaJEFny_ODeCyBncPyTvTZm-wJXW4mxp_WRbDTh2YNpWZa5uCKtswGhFHF4TQ1OqM7IftbNhl6RwQfN1GdQP7GwOpUoBzLGyrwhjxkOV03mKMgjz4X3K1Mw56JmV7yc5hcd0mLqE3yi6qqAxQM2IVsrBsEuILmMIw8vAdoD-wJlY1W63sSNjWi2uiZXLLjGWYdoN07ModmK6lJcEsWIchbEhuhFwWnKmkegTjV5Cbko8CMxg3spQWyxY8uS2LirUDqN3GJtrw5LYJPIuecUozssqDuhAe9PAHrnmxY1qw6aC736-DcTfigDQHLZ0dt7l3zmhB7sr5FnLbwxUqkhWh0D4uLbxGEA5W3oLhW1DfwvXaWpV1vvEIgo3GagARckkWdGsAae6BDoMFr4BYtMTXixlVDvmkGMsLwNzkxgpHRCZxTpYz8kWVZmEJT2aJD6DdqkK3nooWtCiY0LYUtvsAo8oipjcbI0R7gE9rghKCxFioBn0UxuNLKHPwy8eqNRQ1Hy25SKEjyqpGW7MdeHTdmHAmS5gI0XMgvvvFS-t_agyFUANb6zLPsc8Q7H4VcQ2JhGnWzLy0IqCwKiN8AN27wW7Tegi_LAAZjf0b6Ikc3r2kGc25sTT2KwCdlR0t52u9AC0KaFr4gmXIsEtnyH-tA9qeKYBTAeFCgQRbw6p6aq4coqsisnHyiHzslFmQX8C8B3_UwMqoQgIqEUA-Cw_3VCJL9jZOAItZYFAmCKPqwbuCB991QNq4lol0vj5BgJ02hQBdRUnBFJx_NgcXDtH86zkwPhWGgPswIcv5oqkJUENqTmFd0ciNPdVA9gWgLUAvlpJqanwpdS51U0gzWiEsIfFPMejLNYrhWVoWDkng11PWKYMYGLQs2rTVnMIAYnEeA01ZzgHlbZHuSPKsifd6DkS31m0DTJUsqKKJgf7FKwhSeQvwgFP1DaRXsdliNekklg1-XNEcSdiLUyzINW9iU8Q-cV9NmdUsV42mOIAnK5IsSnGr12BgeHb2SV5jRYOjnjk-wr5W3MKbivoHPhvnYcRshzb7IbmxgbTJwzsVLILQhREB-HZ4jbiWAjsusfpBHvxSU-g28vDUP10faeQyZfBBpS0-aY_hIXNuwEU1UWHWRxhzsGKbja8CG57VdzYnVqucoAXMaMNnF_aU7-zZxSdqFh9n1xBnXMz95_8Pwyzgew==",
-    "codeHash": "87b1fbd78f0647835cf9e3b0837d1454a8606dcb59fd24302dc00f9fb5666dce",
+    "code": "eJztXd1y2ziWvvdToHQ1W0XLJEVKVCbOVH57XDNJZ9uZ7cspiDySsKYANgBa8VzNQ-zNvt48ydY5ICVSP7YU2ensmDcuSQQOD87vhw9M-PJPXxc5uwVthJKXvaDv9xjIVGVCzi57f_vy4Tzp_enV2cvP3M5_nr4pRY5XwldnjL2kb-xWwPKjyuCy9-WX9-97LM25MZ_4Ai57v3A5A91j6ZxrnlrQf4VbyF-XVrkJU54b6DHL9Qzsf9U6-H8PemzBhbxW6Q3Yn7Qqi8te0GPcpCCzt2v574BncAc9lqPcy14U9y5IsysLC8N4asUt4OdrsJe9uPfq7GX1jYmMRFphc7js_fWWBexf__wf9kYt2fVcWcZlxt6blBdA33usNHANqZLZr8ALJUmi0_9iQ2zYFDsksddW6UXK8xw0e621WpL8D1oZy96oxeQY8YOW1hHJ_6AB_iHkjF3z_FaR8GspCjhGbtSUO3DmuEqhMofW4hbMMfLiprwodnZApVgu5I2pLFDp_ZHrm2OED1s2Dkn4R6H5DNhrnc5Bk_g3wI0VPGfXN0IeI37UFD9KSPxbLaxIec6M1eIGmFny4hiZSVNm4uzxZ9A8z1jGF6g5qjxFiwAzKc-FnB0jf9yKC9-nG1DC0beFkOcL_vUBiYy9vKDkoY_XNyLP6zyiL-tEqr8enUmv3FSW8wnm7NscuHb5_np9n7c8Tw3J3bhAv4Hkkxyyy57VJfRevfwJFixVpbR09ZZrwaW9yi57n3N-B_odTHmZ2zdq2WOSL-C6gPSyVyu4qh5Bj_1W8lzYu8ue32MGb4dCPkIO8EYtnbD67j_lasLzoNKBzWDhxlqeccudES9-wj-k90-w2FamvY6LVy_d2A0LfXAhgXZcqFtYgLRPZS_nJ2eVtaVadfABY60lnGqupi57DXVRh-FmRH5LEd6w-7WQsxyq7vRUFm8oRTo17b6l8Mr6wz3W35R2qg-2tdvyxN6V_cILkb22lqc35rosCqVbQUWXWXWdXT0YWJWIptRTV7dTw8NykqpWo2D__gm5LyS-c0K2rPT-a6FMqZ_MOpS7Dj-tjdNEVQ_YZjX_VNM0FDm-VB0F6Hb2hqezr9OClGjbuKneOnejvYZuCDrd2C2tDq9Ib1WefQYJVnMrlNxRlHAEaww5tCptSD51hfsUPXyp73PCCTx_rRccP-1Y7GoMqwcdXoa35J9cXPYqfFipeaOMYQW_U9Ppk7Vqt6Nq9Gf3w0PBT8NO7sTuXodHwAeu36rFhO_y_F-VnBnE5gf7eyXt5OTdUuuIhvv7d9m9Tv5ObfZ5oq0fBUfc099-BCBxEIOzYdqPHJmRpzHrVbqVU7U6K5OG_h6TVpNPNehKh9N755eleqh9nto_6RaP3UIbQjuU1F7qXORIs2GQbC_TFYBP8LU0B69wLfDk1e3Q7eBqmSuk0s0TJvYXURSQESlgNhL83F1j9cUDMr0p7REyvq3c4fHwJhcy253tdOmIBKfxj5DUWyodFgPXhdDiyUgrR1v_PL1KW3i4YrPVlNGFh_zekHKqz1sKHb5h-J12Cnst0u0UHmGn8GNRInt9_V0pkQeh4_GHdTtwJPvDRC2ZAfsfHaLsEOXzRJRKpiBxPuIP4DvXuh7CcMzhi23LPn21e3R97gCauMQnr2X_v0HCRula44RvBQonFaqd2h0TxnjGm2FZ30WeVZepzRxBnjWlnh7MOzQ8djv4XfpztzH8oTeGiN3YHww9APSkoVCjRfdk1w6c7C4cCpNx9GOhZHfnw72P43-eXotiriSC7J1xQIZVU7YadkRMbNzgEaLjHpWPLoso656q2PLjYSXxMZy5S7mOG3kcbuRpLfSrkNk7LlNc1NpA-Curf37IPGsRp1qnqcyPYBwHYz5okP-4a-8a8HdWX3jIQE0xp-8Tmiodzy18y7O6HbvQsQsdu_DM2YWrFN4IC7vDGTMTrx4RxJW8RwjdHZp11EJHLfwbUwvPqPx2LErHonQsSseidCxKx6J0LErHonxXFuU7GslxMI6CadXgJjfzsJFw0U1RpxqqrdbxdNPB_3a745g6junZbnI6junfgWPavywJt8Li6Lr07WIfriR8VRpHrSvk4SvdvsXJhekerTt-rePXDuPXNta3QbGdwLGdtM59ij7nJtQxbR3T1jFtHdPWMW33pcAG6dURbvfFAP6XgPmdm7wL8rrr1X-8dmgYtISeurDdGv4IhFDHmj1f1uyb_nfCjkHrGLRnu3npGLRnyqBtLnEXiXY6i3bayu9XvuPSOi6t49L-vdpRx6V1XFrHpXVcWseldVxax6X97jRRx6U9Xy7twDdxdOxZx5492-1Kx5517FnHnnXsWceedezZD9COOvasY8869qxjzzr2rGPPOvbsdyeGOvbsObFn-NJZ-ubeOvtFA9TvnKUFuffNFpAe8bpmqwFWb5QO_u5X76W-cq8GdZ-lBS15Xv3WeLv0VVZ5x1jQd--nU0ituez1mFQZ4IeLbYUOfdHzkyoWDYKBNxwlYy9MxuPQG8ThIPLi4TAOdun84Nujn1TZIIh8jzSOkihyagf-2B97wSAJEy-IY3_kBcMIfx8HfuSFSRwPq6WF4zgJvcHAjwfVMgfxOBl50WAckkQ_cAv34sQPBl48TpKdRtj7qusnXfzA92j9A6dzywiJPw5rS4RhPPCCQRQEtVWiYdywzdBvWyhKwtgLh_E42bBWNBrXNguHycAbhCM_qO0XBYNhy4qDJIgGXuT7w8SLgjBAR42iYW3daOjHXhSNR5EXJcE4qe3tR8OxF_ujcezFYbzlAT9MnB-8oT_y_V3eOOxF4U_umija6Z44CUYNH42jMKgdFSRxfLy7gjDxvTBEg7VcNxwl6Dqf_u5xo5-E4yOcOUhGo7E3GI_CDceGYYx_R0mw4WQ_iFauTgbDHQ6PkniY7HJ7FMej2vnD8XjsxSM_SfYFgjcMBkG4s6oe-Gr37xYQ4QDNGvrjrdAY-dvxEY7ijSAJ48NCJR7iyPsDJkyCwAsHKCeM_JHvhVGYjHYF0ij2fQyn2P_moPKDeCO0hmP8PMYxR4RZFAwfL9iCkT9qh1w0TqL9gZcMxqNV-I1CfzsIvWEQDQNvOEiSxBvG_nhnz7jvv5X4LrE4rPvHRjwOxuOoHZThzshMxn7kjf1k3IrRYZTsjFR_MNiI1ygYt6M2Gt8Xu6MYJVMEB-PBYFTHcTDYHc2DcRBvxPQwWkd2hNH8dPEdjf1kf5SPxnHwUKwHcTj-1ogfJvG3x70fxd8c_cF42M6BMBgOH8qEQ_-pyO-QFaEDO5gaMTprV34Mxv49SRLFwz2ZEg5Hj54vQRQ-lDX-KHmi3BmN_BhzJ4p25lEyiPdnE6398XJqgDKfMrNw1iPkVxKNvleW7X-I5PvmVZAMxz92coXDkP6OVomWjP1d6RYPR4EXxKPRUalH-oSBTwn4uGnoo4TTkhFTrJmSwTj2v0Ni-sHoxPRMxsFBSRol6NMoGY0GhyVsjLY6MG3D8VHJO4iH96UwklrIZNGnt0pOxawitdyXayBCDy-vBtQPkNU_M_byShalZbJcTEBf9qLYEX2XPZCwuKNy4G7WGIxgVM4ue5-UhNbwK0MvvazGv7xY3dRp677S50_Kgnm1okSQKIY7oBKUKvlbCVppc66m50vNAWuMZbd-P4z7_tnZ1ixhGGcpHgjjIeovXM5A91d8y7_--b-GiUXBU8smpTbWMCGtYpxNxVfAk7ZbkMzMuc7wComS4BHGEJIFfZ9JZefIDWguDBhm57y2mMeMYnYObFKKvMYkhi2FnbNblZcLwAMFTqeaJJHUrFCM5hZ3m3bOpZtBStSIpr9FmxVFLuj2UN3Iq2iMVMlb0LgwW6-NVuqxraNdUqJ11MF4lpFMM-fWgq6083bsiatfartrKIBbdqdKzfCxCuOM9l5mORjDPpZSWDrc5lmGLqqONskaHlvORTp3vqsuTMs8d4qjak2_9Nk7mII04hbyu0pZyHOcDbccWxMr8tKZ5h1Mc0jxxoyIZucuNCoYNtVqwYR1inKW40HVSkQ6B2NZpkoklNnkrs0B9NmXuTBsVoqMQk7DOS_tXGnI2FRpChQSz0H7FHRbgVqg9ZRkH_lXrfLcEU_lZFZKGk9fuZ7zRXs6TjM0D6nyOytStHSes4weUPP7cT9mkAmrNCqrYQoaZArmj2SQghs0HDVyt27qz1ymd2ymeTFnXAONVNOpSFFE0Pf7PoOveGDjISfvssHCgk15ag3N-AU-q_fu7v3Adyb9rN6EzCUqM2UjYOGrMBZjGR2KEZsB5Q7cgr5jxkJBoVAbFGXVWScMWwA3pYasf3ZGJUnI2dm15dq6vFmx9BNIeWkA8yBVmOlSsQWX3Cl3A1A0SXw0KWc3cIchzFIu2VxYjMsc2ELdCjl7QRnlVqBkfldvOlDa6rdMZTMgEXN-C6yUVuQsiPo7uPpKlBFylsO5xeizrMh5CnOVZ1WWCcMyyMUE8LE_lK8VJTC3yKdjqG0UBgp9qgT9xkkA2VOy16llAbkSLcisUnnLuguloc--8BuofKHBCGPx_1plGpZcZx6bcHlDijth7tSJNGlVkoaVczGlSMdJXC-wQqCBlsB1q-ylc47GqCsiOQSLOA3Ggy4NZB6sxFMMYjpsMuvqzoQ1kE9rUh2NNAheuESkxC-UkJb0wLMwYnzRMvV8j-18pNdjmw8YNc5Z6IWTngu93QW2fvKEbNSord5G6VWyNubqTISmTLX6B0g2UcaAwcID7TYl0VWupq06UMoXBRczyUwBMkOjKo0hJUyz6Xh1CFPDKgsP50p0TKFkNaZ_dvaRFwb_FCinKt9o_3Oy39p4q9pdCTBg2xFKz17g4trPpuHCXcBu9JQ6Q5xUSwWNYxSSENdxjGs5tRauytm5wEE0tBKSKikhtUqzggvNrFqS8bb6kxMwVaW287WE7TbmQs3b6GSkmFHrX_d0sFYzqbpMVRur_qOkWxj1oUaDXGIcL_gN7GlwS4WKzzlWLAqHSemapGtoE5iqqsBP1NJFU4oxh2wiW3JhTVW0qiEsxWwCQ6OIfkznWA9eIDbCidRJKFeLHJNq4kobr9M4V6bCAmussloI1gfyIOM5ZjSXd0t-19_IDKpprScYWKYqA6Q5cE1r3Tq5qWvO-imq6n6uANBzQFP6Uqk64Rothg2DSzYBauvUtzI2AbsEkOtasxQyU0vTPztDnItN6AtZzBimCpAu2QhVvmApYtaWblWqYaVfi1wbvjJTzmVmqqGrnKlre6vsV1E-4elNWdTTl_OGwgQjXDiS8aSyJN_5ri70qIT4rYQ--xmLvqs9W9Cy6ckGxPxjjQIb15sFHm9AxUg4x6Cd-jtyawFcGmaXqgmW8WsF2TfSyWvi0QqhUshslBPEtpWC6BCzxuvoNEs5hXI1z6n5G1XqFXCqJmIbRmP_7dNfPv386ydWLbYQUkLGCm7TuROrcTTWcsPgq9UcJZq62TK-QjFsUeZWYIzpPvsLtkuHNpiQxgKnHJjyFCyXN7QRuHZavWBzawvz4uJi4QBkfza7KBSEF1TMzwmamguRwjnC8fPMGeG8cZV5axkrMFmJOa_kbEs4clYOfFbCuUGAdj4lQMv6Z2fXCPKoJ52dswefsGjSUWzOCcrVSJZ6-jpESkOP909Ka5U0L1Yi6xK6Awo2blSPqvduePmWl7ltoQysbguRna-7LD5PsgqnqcAkwy0mjpwo2iXzO-qeWOUchsKvLrA2IJZZISeaQQWV0AsWTaruZTHTPKOiR8HkbuFaizPnYc-H7BnkMkERqiBwyipwujGboMAKTCrJNNeIUJqOMxaBW2VO126ceYx7AozNlNvOOHCoK7jHU1vyPL9jpuALt0oqU2TolTVmSgJmYO4iI6oW_8CDJrsu1iChdugKF2EUNaZW4wp-p6bTF7gUqCW4Oogm8KiPruBevT1fF_yqhG-hysoMTmANTjcafqMzbFZuvHdlgj2PmbR_3I7jUuYqvamiqjarM_qL9UYV3Y6VDdH1qrGvt6M4G5UVtPUiq8zFbH5uBQYUOXAGiz67sjupmAMomAbnsmqyG_uYTEwRtODufhMSFzmXDwBhEtaCwe0-RtRMXbhTcl4zth1SnZHFf6J5qBS-tqLOz0MePHHPIjRht50j1qIlmhd7QHgD8NwHw717cXhbD2GYUekNIL_QhlSNOxCfhTBncsfmXOJGsdp_2zVTQrsRws5N3qGq4ErugtnrLvgWa1Sla83ZIAY_p9sSnnNbIaxcSy0s1Cj9MTYW1VYM6gw77FkRGvOafcHQH9XbO6RQXKaZ9vy6-9yvgLfjNg_uIFx4un2RW-_ufVHl3yW_w8zd8scL9lmr_8YNRw7suoAq73BK48Jnrb6KhbB3OAQ5JGFcgZOK_qFbZcJ7nmugC1_WG7GVyjs0wibgINY3kIlt9maNxVgOU-o5K_PLug1XW3iduQdlVxVoczM150UBFMJuCl9AtWlo5obbZE2FpHa3Z7O10pI2WwiA3gG3c8dsvJ5y7bHPGmBRIOPPrp0dCRQr4jDUlH3RJdpRuRzEyqxk5YcDT9UdQhNE3BEKQF5kgd_e8pyTu3HSO8SwH9zMqZDCzKs4y1ds9no7WMfqcg6Q1_u81Y52vVtzDC-hpz77FbmW7VKhZC5kTVw1m9x9Owej6lVmZYPbIW2LJuGjoQJfC7d_5jhQUU8oVpF_biglqKDVYGTfYeoqxEFmM4yNCmQ1-KhqWw0aT0pXhxrEOYivrvC7DoIqg1TlbL6yKFaLhiktAl5knfrs2tFP1FUQ_SKAgwxHoKXfKrNQZsUC02kLGrBKXfNiizNK59jSHzDfjGMld2gRUFlYiBoQksPoRo6fm5R3hv1nKbCWu1PiOqcdmqzoe1TvNxpFW1sNyOnhqiZKlng0w6cWHARD0FDFdVraPvtU4YQ5IP085zS6mdTtDG0VjJRLSeyyOwFCGvqzekNJiZVoRo-wo1DNU0uF5Bby6rwAmW7a9VK3OxAH9Nn1Uth0vsXfexWawvartGPk8bNVTGPPrOMTCfU_1uS6izA67M8ca4ndeKEywB8qZelBe4oBtRDWEv2x1cxnyN82efoqgPFRfW9zl-uUk7zATWH_5YU78zt7efGZ2_nP0zcYTELOwlf_By0AS10=",
+    "codeHash": "a7ef06c0ee274dfe21f1ae07a11c16287dc6da5dd959c903dbf06e9c50b33b69",
     "steps": [
       "campaign-start",
       "campaign-act1",
@@ -1423,41 +1382,47 @@
   },
   "guide": {
     "summary": {
-      "text": "Ice Shot Deadeye is a cold bow Ranger. Ice Shot's first hit shatters into shards that can all hit the same target, so the build freezes almost anything in one volley and then kills it while it cannot move. Tornado Shot gives the shards a second body to split from, Ice-Tipped Arrows and Barrage are pressed on cooldown, Herald of Ice turns frozen deaths into explosions, and Snipe is the boss finisher once the freeze lands. Defensively the shell is evasion plus the Deflect layer that scales from it, and a large evasion chest doubled by Beastial Skin. Glacial Lance is documented here as a separate spear shell with its own switch condition, not as a replacement for Ice Shot. This guide is re-authored from aer0's 0.5.5 Ice Shot Deadeye and Glacial Lance Deadeye pages on Maxroll, Fubgun's Ice Shot Deadeye on Mobalytics and Farham's Ice Shot league starter; the passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so every step is authored and nothing is measured.",
+      "text": "Ice Shot Deadeye is a cold bow Ranger. Ice Shot’s impact bursts into a fixed seven shards in a cone, and in 1.0 nothing raises that number, so the build freezes with volume of arrows and cold damage rather than with shard scaling. Freezing Salvo applies the freeze, Snipe converts it into a burst, Ice-Tipped Arrows and Herald of Ice add the shatter damage, Mirage Archer and Mirage Deadeye repeat your shots, and Endless Munitions adds a second arrow, which is a second full burst of seven shards. Defensively the shell is evasion plus the Deflection layer that scales from it, and a large evasion chest doubled by Beastial Skin. This guide is re-authored for 1.0 from aer0’s Ice Shot Deadeye page on Maxroll and Fubgun’s and Farham’s Ice Shot pages on Mobalytics, all dated 0.5.5 editorial references; the passive tree and ascendancy graph are the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the existing share code, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references are 0.5.5 and 1.0; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
+        "Editorial references are 0.5.5; the tree and ascendancy use the official 1.0.0 export and the PoB2 pin is 0.25.0.",
+        "The tree is a single connected 1.0.0 allocation: 24 campaign quest points plus level, spent to the budget at every campaign step and to all 123 points at level 100.",
+        "In 1.0 Ice Shot bursts into seven shards and the count is unmodifiable. No projectile, Tornado Shot or Barrage interaction raises it, so this guide takes no shard-count scaling.",
+        "1.0 reduced bow and quiver damage; the authored weapon rows are deliberately below the 0.5.5 numbers and still need upgrades at every mapping step.",
         "Ice Shot is a mid-campaign unlock (Maxroll adds it at 31), not a level 1 skill.",
-        "Glacial Lance is a spear skill, so it cannot run from the bow weapon set.",
-        "Ascendancy choices differ between sources; this guide keeps Gathering Winds, Called Shots, Bullseye and Mirage Deadeye. Point Blank is a Deadeye ascendancy minor (node 41875) in the pinned tree, not a tree keystone, and is not allocated here.",
-        "UNKNOWN at the pinned patch: Mirage Archer's Spirit cost and repeat rate. Fallback is Wind Dancer in the same Spirit slot.",
-        "No unique is required to finish the campaign; Hyrri's Ire is the upgrade chest, but its acquisition is UNKNOWN at the pinned patch. Fallback: the rare Slipstrike Vest from maps-crit with life, resistance and evasion.",
-        "UNKNOWN at the pinned patch: Snipe's burst size and Mirage Archer's repeat rate. Neither is measured here.",
-        "Dated archive checked 2026-12-08: DeathKing's 0.5 Ice Shot Deadeye on poebuilds.cc (https://www.poebuilds.cc/poe2/build/mGth8YbKK4o, posted 2026-08-07) confirms the Hyrri's Ire chest, a Visceral Quiver off-hand and the Ice Shot shell. It is a 0.5 archive, not a 0.5.5 measurement."
+        "Ascendancy order is Gathering Winds, Mirage Deadeye, the Projectile Proximity Specialisation connector, then Endless Munitions. The extra arrow is the last damage multiplier left once the shard count is fixed.",
+        "The pinned 1.0.0 export records no stats for Projectile Proximity Specialisation. Its value is UNKNOWN; the fallback pair is Mark Effect and Called Shots on the same budget.",
+        "UNKNOWN at the pinned patch: Mirage Archer’s Spirit cost and repeat rate. Fallback is Wind Dancer in the same Spirit slot.",
+        "No unique is required to finish the campaign; Hyrri’s Ire is the upgrade chest, but its acquisition is UNKNOWN at the pinned patch. Fallback: the rare Slipstrike Vest from maps-crit.",
+        "The 0.5.5 Glacial Lance spear shell is not carried over; its 1.0 gem facts are UNKNOWN and it was never a bow-set skill.",
+        "Dated archive checked 2026-12-08: DeathKing’s 0.5 Ice Shot Deadeye on poebuilds.cc (https://www.poebuilds.cc/poe2/build/mGth8YbKK4o, posted 2026-08-07) confirms the Hyrri’s Ire chest, a Visceral Quiver off-hand and the Ice Shot shell. It is a 0.5 archive, not a 1.0 measurement."
       ]
     },
     "leveling": {
-      "text": "Start with Bow Shot because it costs no mana, and keep Escape Shot on a key you can hit while moving; it is the only freeze and the only dodge you have until level 14. Stormcaller Arrow is the single-target placeholder, and it is deliberately dropped at 14 for Freezing Salvo plus Snipe: Salvo applies the freeze, Snipe collects it. Frost Bomb is an Act 1 exposure tool and nothing more. Take every resistance reward, bank the Act 1 Spirit, and keep life on the armour you wear rather than chasing damage on a bow you will replace in five levels. Ice Shot itself arrives at 31 on a level 9 skill gem, and that is the real start of the build: Ice Shot, Elemental Armament II, Cold Penetration and Frost Nexus on the main link, Ice-Tipped Arrows with Blind II, Herald of Ice on Spirit. Follow campaign-* checkpoints in order; the tree is an authored allocation under the pinned geometry.",
+      "text": "Start with Bow Shot because it costs no mana, and keep Escape Shot on a key you can hit while moving: it is the only freeze and the only dodge you have until 14. Stormcaller Arrow is the single-target placeholder and is deliberately dropped at 14 for Freezing Salvo plus Snipe. Frost Bomb is an Act 1 exposure tool and nothing more. Take every resistance reward, bank the Act 1 Spirit for Herald of Ice, and keep life on the armour you wear rather than chasing damage on a bow you will replace in five levels. Ice Shot itself arrives at 31: from that point the main link is Ice Shot, Elemental Armament II, Cold Penetration and Frost Nexus, with Ice-Tipped Arrows and Blind II for the shatter, Herald of Ice on Spirit and Snipe for frozen bosses. The seven shards never scale, so the campaign spending order is cold damage, freeze buildup, then weapon damage.",
       "facts": [
         "Escape Shot is the freeze and the movement skill before level 14.",
         "Stormcaller Arrow is replaced, so it gets no Tier 3 support.",
-        "Ice Shot is not available before a level 9 skill gem."
+        "Ice Shot is not available before a high-tier skill gem and the 1.0 shard count does not scale.",
+        "Level 1 has an empty tree; the first points go into the Projectile Damage cluster beside the Ranger start."
       ]
     },
     "maps": {
-      "text": "Mapping adds three things in order: Tornado Shot as the damage multiplier, Freezing Mark on the second weapon set so Called Shots casts it for you, and Mirage Archer once a Tier 7 Spirit gem drops. Beastial Skin doubles the evasion on your chest, which is also what makes the Deflect layer worth having, so buy the chest before the bow. The crit swap waits until the bow carries critical chance; a critical tree on a plain bow is a damage loss, and the freeze is what keeps you alive anyway. Bullseye at the third trial feeds Critical Weakness off the marks, and Herald of Ice plus the increased freeze duration do the clearing.",
+      "text": "Mapping adds a five-link Ice Shot, a second weapon set for Freezing Mark and Charged Shots on Snipe. Mirage Deadeye is the second trial award and repeats your Ice Shot; the third award is the connector pair towards Endless Munitions; the fourth award is Endless Munitions itself, a second arrow and so a second burst of seven shards. Beastial Skin doubles the evasion on your chest, which is what makes the Deflection layer worth having, so buy the chest before the bow. The crit swap waits until the bow carries critical chance: a crit tree on a plain bow is a damage loss, and the freeze is what keeps you alive anyway. Herald of Ice plus Deadly Herald does the clearing, and Freezing Mark on the second set keeps the mark off the damage bar so it can be re-applied between Ice Shot windows.",
       "facts": [
         "Damage skills live on the bow set; Freezing Mark lives on the second set.",
-        "The gear panel has one off-hand cell: the quiver is modelled as Weapon 2. The Freezing Mark and Glacial Lance weapon sets are described in prose and are not separate gear rows.",
+        "The gear panel has one off-hand cell: the quiver is modelled as Weapon 2. The Freezing Mark weapon set is described in prose and is not a separate gear row.",
         "Beastial Skin doubles body armour evasion, so upgrade the chest first.",
-        "Critical strike is not worth it before the bow has critical chance."
+        "Critical strike is not worth it before the bow has critical chance.",
+        "The fourth trial award, Endless Munitions, is the only projectile multiplier in the build because the shard count is fixed."
       ]
     },
     "bossing": {
-      "text": "The boss opener is fixed: place Tornado Shot before the boss is active, cast Ice-Tipped Arrows, then hold Ice Shot until the freeze lands. Tornado Shot stays down, because Ice Shot aimed at the tornado splits its shards onto the boss as well. Once frozen, Barrage then Snipe; Barrage adds the repeats and Snipe converts the freeze into a burst. Repeat the freeze rather than standing in the open. Freezing Mark on the second set keeps the mark up automatically, and a Charged Mark support adds the shock that comes with it. Mirage Archer repeats your Ice Shot and Mirage Deadeye adds a second caster, so the boss takes extra hit sources; the repeat rate is UNKNOWN at the pinned patch, so treat it as extra hits and not a measured multiplier. Keep moving instead of facetanking. Sources: https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide , https://maxroll.gg/poe2/build-guides/glacial-lance-deadeye , https://mobalytics.gg/poe-2/builds/ice-shot-deadeye , https://mobalytics.gg/poe-2/builds/ice-shot-league-start-farham .",
+      "text": "The boss opener is fixed: cast Freezing Mark, then hold Ice Shot until the freeze lands, then Charged Snipe. Freezing Salvo is the backup freeze when Ice Shot’s burst does not land on a resistant unique. Once frozen, Snipe converts the freeze into a burst; repeat the freeze rather than standing in the open. Endless Munitions means two arrows and two bursts of seven shards, and Mirage Archer plus Mirage Deadeye add repeat casts, so the boss takes several hit sources; the repeat rate is UNKNOWN at the pinned patch, so treat it as extra hits and not a measured multiplier. Keep moving instead of facetanking. Sources: https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide , https://mobalytics.gg/poe-2/builds/ice-shot-deadeye , https://mobalytics.gg/poe-2/builds/ice-shot-league-start-farham .",
       "facts": [
-        "Boss order: Tornado Shot, Ice-Tipped Arrows, Ice Shot until frozen, Barrage, Snipe.",
+        "Boss order: Freezing Mark, Ice Shot until frozen, then Snipe; Freezing Salvo is the backup freeze.",
         "Freeze is the defensive layer, so re-apply it instead of tanking.",
-        "Snipe is only worth casting on a frozen target."
+        "Snipe is only worth casting on a frozen target.",
+        "Shard count is fixed at seven, so boss damage comes from arrows, cold penetration and freeze uptime, not shard scaling."
       ]
     }
   },
@@ -1479,6 +1444,19 @@
         "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
         "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
         "Dropped one duplicated Deflection small from the level-78 and later checkpoints so the 1.0 Deflection wheel fits the level-85 budget; Staunch Deflection stays."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for 1.0 Conquerors of Wraeclast: Ice Shot’s shards are fixed at seven, so every shard-count and Tornado Shot multiplier claim is removed and the guide scales arrows, cold damage and freeze instead.",
+        "Rebuilt the ascendancy order on the 1.0.0 graph: Gathering Winds, Mirage Deadeye, the Projectile Proximity Specialisation connector, then Endless Munitions; each award is two points with a notable and respects the 22/40/60/75 trial gates.",
+        "Lowered the authored bow and quiver damage rows to match the 1.0 weapon reduction and rewrote the leveling, maps and bossing plans around the new damage floor.",
+        "Dropped the 0.5.5 Glacial Lance spear shell because its 1.0 gem facts are UNKNOWN; the guide is a single bow shell again.",
+        "Tree checkpoints were re-checked against the official 1.0.0 export: every checkpoint is connected, inside its level budget and spent to the budget at each campaign step.",
+        "PoB2 block left untouched for central regeneration.",
+        "Filled the level-100 budget with Quiver Effect, the one remaining point adjacent to the finished allocation."
       ]
     }
   ],
@@ -1545,7 +1523,7 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 5 Cold Damage to Attacks",
+          "Adds 2 to 4 Cold Damage to Attacks",
           "8% increased Attack Speed"
         ]
       },
@@ -1556,7 +1534,7 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 5 Cold Damage to Attacks",
+          "Adds 2 to 4 Cold Damage to Attacks",
           "8% increased Attack Speed"
         ]
       },
@@ -1652,7 +1630,7 @@
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 12 Cold Damage to Attacks",
+          "Adds 5 to 10 Cold Damage to Attacks",
           "+12% to Critical Hit Chance",
           "10% increased Attack Speed"
         ]
@@ -1664,7 +1642,7 @@
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 12 Cold Damage to Attacks",
+          "Adds 5 to 10 Cold Damage to Attacks",
           "+12% to Critical Hit Chance",
           "10% increased Attack Speed"
         ]
@@ -1767,7 +1745,7 @@
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 20 Cold Damage to Attacks",
+          "Adds 8 to 16 Cold Damage to Attacks",
           "+1 to Level of all Projectile Skills",
           "12% increased Attack Speed"
         ]
@@ -1779,7 +1757,7 @@
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 20 Cold Damage to Attacks",
+          "Adds 8 to 16 Cold Damage to Attacks",
           "+1 to Level of all Projectile Skills",
           "12% increased Attack Speed"
         ]
@@ -1883,7 +1861,7 @@
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 26 Cold Damage to Attacks",
+          "Adds 11 to 21 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "15% increased Attack Speed"
         ]
@@ -1895,7 +1873,7 @@
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 26 Cold Damage to Attacks",
+          "Adds 11 to 21 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "15% increased Attack Speed"
         ]
@@ -2001,7 +1979,7 @@
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 38 Cold Damage to Attacks",
+          "Adds 16 to 30 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "18% increased Attack Speed"
         ]
@@ -2013,7 +1991,7 @@
         "ilvl": 66,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 38 Cold Damage to Attacks",
+          "Adds 16 to 30 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "18% increased Attack Speed"
         ]
@@ -2119,7 +2097,7 @@
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "Adds 28 to 52 Cold Damage to Attacks",
+          "Adds 22 to 42 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "+8% to Critical Hit Chance",
           "18% increased Attack Speed"
@@ -2132,7 +2110,7 @@
         "ilvl": 80,
         "budget": "authored",
         "mods": [
-          "Adds 28 to 52 Cold Damage to Attacks",
+          "Adds 22 to 42 Cold Damage to Attacks",
           "+2 to Level of all Projectile Skills",
           "+8% to Critical Hit Chance",
           "18% increased Attack Speed"
@@ -2242,7 +2220,7 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 34 to 62 Cold Damage to Attacks",
+          "Adds 27 to 50 Cold Damage to Attacks",
           "+3 to Level of all Projectile Skills",
           "+9% to Critical Hit Chance",
           "20% increased Attack Speed"
@@ -2255,7 +2233,7 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 34 to 62 Cold Damage to Attacks",
+          "Adds 27 to 50 Cold Damage to Attacks",
           "+3 to Level of all Projectile Skills",
           "+9% to Critical Hit Chance",
           "20% increased Attack Speed"
@@ -2367,7 +2345,7 @@
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "Adds 42 to 78 Cold Damage to Attacks",
+          "Adds 34 to 62 Cold Damage to Attacks",
           "+3 to Level of all Projectile Skills",
           "+10% to Critical Hit Chance",
           "22% increased Attack Speed",
@@ -2381,7 +2359,7 @@
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "Adds 42 to 78 Cold Damage to Attacks",
+          "Adds 34 to 62 Cold Damage to Attacks",
           "+3 to Level of all Projectile Skills",
           "+10% to Critical Hit Chance",
           "22% increased Attack Speed",
