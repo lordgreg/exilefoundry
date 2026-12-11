@@ -103,6 +103,19 @@ describe('BuildIntroduction', () => {
     );
   });
 
+  it('shows a temporary update notice in the introduction when one is authored', () => {
+    const notice = 'Being re-authored for Path of Exile 2 1.0.';
+    const html = renderToStaticMarkup(createElement(BuildIntroduction, { build, notice }));
+    expect(html).toContain('role="note"');
+    expect(html).toContain(notice);
+    expect(html.indexOf(notice)).toBeLessThan(html.indexOf('>Overview</h3>'));
+  });
+
+  it('omits the update notice when none is authored', () => {
+    const html = renderToStaticMarkup(createElement(BuildIntroduction, { build }));
+    expect(html).not.toContain('role="note"');
+  });
+
   it('scrolls to progression without changing the selected build and step route', () => {
     const route = {
       hash: '#build=righteous-fire-chieftain&step=maps',
