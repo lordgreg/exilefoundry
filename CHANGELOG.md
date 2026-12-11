@@ -14,9 +14,9 @@ The PoE 2 tree moves to the official 1.0.0 export
 - **All thirteen guides use the 1.0.0 tree.** Checkpoints, ascendancy awards and
   routes are re-authored against the 1.0 topology; gem and item facts stay on
   RePoE `0.5.5.10` until RePoE publishes 1.0 data.
-- **PoB2 0.25.0 share codes.** The committed `.build` codes are regenerated on
-  the `1_0` tree with PoB2 `0.25.0` (`9a094f80`), and the pinned `Gems.lua`
-  moves to the same commit.
+- **PoB2 v0.25.0 share codes.** The committed `.build` codes are regenerated on
+  the `1_0` tree with the tagged PoB2 release `v0.25.0` (`9a094f80`), and the
+  pinned `Gems.lua` moves to the same tag.
 
 ## 0.96.0 — 2026-12-10
 

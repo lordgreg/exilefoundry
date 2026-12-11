@@ -7,7 +7,7 @@
  * use the GGG class id (`Sorceress1`) and gems use their BaseItemTypes id
  * (`Metadata/Items/Gems/SkillGemSpark`). The passives come from the pinned
  * official passive-tree export, the gems from the committed RePoE game facts
- * with the pinned PoB2 0.25.0 gem table as fallback, so a missing id is
+ * with the pinned PoB2 v0.25.0 gem table as fallback, so a missing id is
  * reported and skipped instead of shipping a guessed hint.
  *
  * Scope is deliberately the ids referenced by `src/builds-poe2/*.json`; the

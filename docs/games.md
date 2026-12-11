@@ -11,7 +11,7 @@ ExileFoundry serves Path of Exile 1 and Path of Exile 2 in production. Each game
 
 No dates are promised for the remaining `1.0` gem and item data or for numerically verified PoE 2 guides.
 
-Path of Exile 2 guides use the pinned `1.0.0` passive-tree geometry from GGG's `poe2-skilltree-export`; the pin lives in `src/core/assets/official-tree/sources.ts`. Gem and item facts stay on the pinned RePoE `0.5.5.10` export until RePoE publishes 1.0 data, and the share codes are exported with PoB2 `0.25.0` on the `1_0` tree.
+Path of Exile 2 guides use the pinned `1.0.0` passive-tree geometry from GGG's `poe2-skilltree-export`; the pin lives in `src/core/assets/official-tree/sources.ts`. Gem and item facts stay on the pinned RePoE `0.5.5.10` export until RePoE publishes 1.0 data, and the share codes are exported with PoB2 `v0.25.0` on the `1_0` tree.
 
 ## Shared core, per-game adapters
 

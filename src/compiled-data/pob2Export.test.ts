@@ -23,7 +23,7 @@ describe('published PoB 2 exports', () => {
       const stepIds = steps.map((step) => step.id);
       expect(pob.steps).toEqual(stepIds);
       expect(pob.steps).toContain(pob.checkpoint);
-      expect(pob.ref).toBe('0.25.0');
+      expect(pob.ref).toBe('v0.25.0');
       expect(pob.codeHash).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash('sha256').update(pob.code).digest('hex')).toBe(pob.codeHash);
 

@@ -14,7 +14,7 @@
  *
  * This step needs the pinned PoB 2 checkout and a LuaJIT with lua-utf8. It is
  * not part of `npm test` or the browser build. Use `pob2:check:poe2` to verify
- * the committed codes without the PoB 2 runtime. PoB 2 0.25.0 sources use
+ * the committed codes without the PoB 2 runtime. PoB 2 v0.25.0 sources use
  * compound assignment (`+=`), optional chaining (`?.`) and `continue`, so the
  * LuaJIT must parse them; LuaJIT 2.1.1784580905 (the upstream test image) does,
  * older 2.1 builds do not.
@@ -36,10 +36,9 @@ import { deflateSync, inflateSync } from 'node:zlib';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
 const HELPER = resolve(ROOT, 'scripts/builds-poe2/pob2-export.lua');
-// PoB2 0.25.0 (2026-12-11) is the first pin that ships the PoE 2 1.0 tree. No
-// `v0.25.0` tag exists yet, so the pin is the release commit `9a094f80` and the
-// version string PoB2 itself prints.
-const POB2_REF = '0.25.0';
+// PoB2 release v0.25.0 (2026-12-11) is the first release that ships the PoE 2
+// 1.0 tree. The tag points at commit `9a094f80`.
+const POB2_REF = 'v0.25.0';
 
 const GEM_ALIASES = {
   'Bind Spectre': 'Spectre: {0}',
@@ -343,7 +342,7 @@ function main() {
     } catch {
       throw new Error(
         `PoB 2 source not found at ${source} (missing ${file}). ` +
-          'Check out the pinned 0.25.0 tree (commit 9a094f80) at .cache/poe2-spike/upstream or pass --source.',
+          'Check out the pinned v0.25.0 tree at .cache/poe2-spike/upstream or pass --source.',
       );
     }
   }

@@ -12,7 +12,7 @@ and the repository's PoE 2 data and quest rewards. Use
 `src/builds-poe2/grim-pillars-spell-totem-oracle.json` for shape only. The
 repository pins the official PoE 2 1.0.0 passive-tree export
 (`src/generated/poe2/tree-geometry.json`, from GGG's
-`poe2-skilltree-export`) and PoB2 0.25.0 for share codes; gem and item facts
+`poe2-skilltree-export`) and PoB2 v0.25.0 for share codes; gem and item facts
 stay on RePoE 0.5.5.10 until a 1.0 export exists. State that split wherever a
 guide cites pinned data. The
 [scoped oracle approval](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634)
@@ -27,7 +27,7 @@ Use the [shared evidence sources](../references/sources.md): `poebuilds.cc`,
 `poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat
 their builds as dated editorial references, not as ladder truth. Record the URL,
 author, league, date read and the exact variant used. Keep the repository pins:
-the 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, and PoB2 0.25.0.
+the 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, and PoB2 v0.25.0.
 If a source is from another patch, say
 so and do not present its numbers as 1.0 tree proof.
 
