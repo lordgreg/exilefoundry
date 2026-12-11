@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0.",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree and ascendancy follow the official 1.0.0 export. Gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists, and 1.0-only skills are marked UNKNOWN with a fallback. The PoB2 code, Build Planner map and cover art are regenerated centrally after the 1.0 re-authoring.",
   "id": "minion-army-infernalist",
   "name": "Minion Army Infernalist",
   "className": "Witch",
@@ -10,7 +10,7 @@
   "ascendancyId": "infernalist",
   "family": "minion",
   "mainSkill": "Skeletal Arsonist",
-  "summary": "A Witch that never fights alone: a Skeletal Sniper's Command detonates Volcano ignites in Act 1, Skeletal Arsonists replace it from Act 2, and Vaal Guard spectres take over the damage once Utzaal is open.",
+  "summary": "A Witch that never fights alone: Volcano ignites, a Skeletal Sniper Command detonates in Act 1, Skeletal Arsonists take over from Act 2, Vaal Guard spectres from Act 3, and in 1.0 the Infernalist adds a Demon Magus that casts the spells you socket into it.",
   "pros": [
     {
       "text": "Minions tank and deal the damage, so gear is mostly defence",
@@ -23,6 +23,10 @@
     {
       "text": "Sceptre minion levels scale the whole army at once",
       "weight": 3
+    },
+    {
+      "text": "Vassal of K'Tash adds a second caster from spare spell gems",
+      "weight": 2
     },
     {
       "text": "Energy Shield, Armour and block give a real defensive layer",
@@ -47,11 +51,11 @@
       "weight": 2
     },
     {
-      "text": "Altered Flesh converts part of the damage you take, so chaos resistance is mandatory",
+      "text": "Beidat's Will reserves a third of your life for Spirit",
       "weight": 2
     },
     {
-      "text": "Beidat's Will reserves a quarter of your life for Spirit",
+      "text": "Altered Flesh turns physical, cold and lightning into fire",
       "weight": 2
     }
   ],
@@ -66,6 +70,7 @@
     "targets": [
       "increased minion damage",
       "increased minion maximum life",
+      "increased minion revive speed",
       "increased reservation efficiency of minion skills",
       "increased maximum energy shield",
       "increased block chance",
@@ -540,42 +545,42 @@
     },
     "ascendancyAllocations": {
       "maps-spectre": [
-        17754,
-        39470
+        23880,
+        13174
       ],
       "maps-entry": [
-        7793,
-        17754,
-        18348,
-        39470
+        23880,
+        13174,
+        39470,
+        17754
       ],
       "maps-atlas": [
+        23880,
+        13174,
         7793,
-        8854,
-        17754,
         18348,
-        39470,
+        8854,
         46644
       ],
       "endgame-es": [
+        23880,
+        13174,
         7793,
-        8854,
-        17754,
         18348,
-        24039,
+        8854,
+        46644,
         39470,
-        46016,
-        46644
+        17754
       ],
       "endgame-minmax": [
+        23880,
+        13174,
         7793,
-        8854,
-        17754,
         18348,
-        24039,
+        8854,
+        46644,
         39470,
-        46016,
-        46644
+        17754
       ]
     }
   },
@@ -585,8 +590,8 @@
         {
           "id": "campaign-command",
           "level": 1,
-          "label": "Skeletal Sniper and Volcano",
-          "summary": "A Witch starts with no army, so the opener is two buttons: Volcano to ignite, then the Skeletal Sniper's Command to fire a gas arrow that detonates on an ignited target. Unearth turns the corpses into bone constructs and Contagion covers the packs the arrow misses.",
+          "label": "Lv 1 — Volcano and a Skeletal Sniper",
+          "summary": "A Witch starts with no army, so the opener is two buttons: Volcano to ignite, then the Skeletal Sniper's Command to fire a gas arrow that detonates on the ignited target. Unearth turns the corpses into bone constructs and Frost Bomb adds exposure while the Sniper reloads. Nothing in this opening changed for 1.0; the army and the ascendancy arrive later.",
           "main": "Skeletal Sniper",
           "gems": [
             {
@@ -622,8 +627,8 @@
               ]
             }
           ],
-          "watch": "The Sniper's Command is the damage, not its auto-attack; hold the gas arrow until Volcano has ignited something. The Rattling Sceptre you buy in Act 1 already summons Skeletal Warriors, so do not spend Spirit on more of them. The tree is trimmed to the legal budget here; the next step adds the Energy Shield passives beside the Witch start.",
-          "reason": "Authored from the two cited 0.5.5 references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint for level 1 and nothing is measured.",
+          "watch": "The Sniper's Command is the damage, not its auto-attack: hold the gas arrow until Volcano has ignited something. The Rattling Sceptre you buy in Act 1 already summons Skeletal Warriors, so do not spend Spirit on more of them. The tree is trimmed to the legal budget here; the next step adds the Energy Shield passives beside the Witch start, because no minion notable is closer than ten points.",
+          "reason": "Authored from the two cited 0.5.5 references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint for level 1 and nothing is measured. Gem behaviour is 0.5.5 data, because no 1.0 gem export exists.",
           "goals": [
             "Buy Skeletal Sniper and Volcano before the first pack, then a sceptre from the Act 1 vendor.",
             "Put the first points into Energy Shield beside the Witch start; no minion notable is closer than ten points.",
@@ -658,7 +663,7 @@
         {
           "id": "campaign-spirits",
           "level": 6,
-          "label": "Raging Spirits from Volcano",
+          "label": "Lv 6 — Raging Spirits off Volcano",
           "summary": "The Act 1 Spirit reward from the King in the Mists in Freythorn buys Raging Spirits, which live on the Sorceress tab. Every Volcano cast now spawns two of them, and ten Burning Spirits on a boss is more damage than anything else available in Act 1. If Freythorn is still ahead of you, the step starts when the Spirit gem drops, not at the level.",
           "main": "Raging Spirits",
           "gems": [
@@ -697,8 +702,8 @@
               ]
             }
           ],
-          "watch": "Right-click the Raging Spirits icon once in the skills panel. Without the buff enabled Volcano summons nothing and the whole single-target plan silently fails. The tree is trimmed to the legal budget here; the next step adds Dampening Shield.",
-          "reason": "Re-authored from the Act 1 notes of both references; the Spirit reward and the buff toggle are stated by the Maxroll source. Not a measured checkpoint.",
+          "watch": "Right-click the Raging Spirits icon once in the skills panel. Without the buff enabled Volcano summons nothing and the whole single-target plan silently fails. The Spirit reward is 0.5.5 quest data and the 1.0 campaign reward table is UNKNOWN at the pin: if the reward has moved, take the first Spirit grant that unlocks Raging Spirits and keep the plan.",
+          "reason": "Re-authored from the Act 1 notes of both references; the Spirit reward and the buff toggle are stated by the Maxroll source and recorded as 0.5.5 quest data, not as a measured checkpoint.",
           "goals": [
             "Bank the Act 1 Spirit reward for Raging Spirits, not for a second Skeletal Warrior.",
             "Take Pure Energy and Dampening Shield so the Energy Shield pool is real before Act 2.",
@@ -738,8 +743,8 @@
         {
           "id": "campaign-arsonist",
           "level": 14,
-          "label": "Skeletal Arsonists and splash",
-          "summary": "Act 2's uncut supports buy Minion Splash I and Infernal Legion I, which is the point where the Arsonists become an army instead of a novelty. Swap the Snipers out once four Arsonists fit; Enfolding Dawn brings that moment forward, but it is aspirational here: no checkpoint equips it, so treat the body slot as a rare Energy Shield chest until one drops.",
+          "label": "Lv 14 — Skeletal Arsonists and splash",
+          "summary": "Act 2's uncut supports buy Minion Splash I and Infernal Legion I, which is the point where the Arsonists become an army instead of a novelty. Swap the Snipers out once four Arsonists fit; Enfolding Dawn brings that moment forward, but it stays optional: its 1.0 availability is UNKNOWN at the pin, so treat the body slot as a rare Energy Shield chest until one drops.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
@@ -779,7 +784,7 @@
               ]
             }
           ],
-          "watch": "Do not swap on the first Arsonist gem. Under four Arsonists the Sniper Command still kills rares faster, which is exactly why both references delay the swap without Enfolding Dawn. The tree is trimmed to the legal budget here; later steps add Necrotised Flesh.",
+          "watch": "Do not swap on the first Arsonist gem. Under four Arsonists the Sniper Command still kills rares faster, which is exactly why both references delay the swap. Enfolding Dawn is an optional unique and not a requirement: a rare Energy Shield chest with Spirit is the fallback. The tree is trimmed to the legal budget here; later steps add Necrotised Flesh.",
           "reason": "Authored from the Act 2 sections of both references; the Arsonist count gate is stated by the Maxroll source and the level is an authored boundary.",
           "goals": [
             "Spend the first Lesser Jeweller's Orb on the Arsonist and the second on Raging Spirits.",
@@ -821,8 +826,8 @@
         {
           "id": "campaign-offering",
           "level": 22,
-          "label": "Curses, Clerics and Pain Offering",
-          "summary": "Acts 3 and 4 add the support layer: Elemental Weakness under Blasphemy, a Skeletal Cleric that heals the army, and Pain Offering for rares and bosses. The Trial of the Sekhemas is next, at level 31.",
+          "label": "Lv 22 — Clerics, curses and Pain Offering",
+          "summary": "Acts 3 and 4 add the support layer: Elemental Weakness under Blasphemy, a Skeletal Cleric that heals the army, and Pain Offering for rares and bosses. The first trial opens at level 22, but this plan spends the first two ascendancy points one step later, at the Utzaal spectre swap: the Infernalist tree gives the army nothing until Vassal of K'Tash and Loyal Hellhound.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
@@ -870,11 +875,11 @@
             }
           ],
           "watch": "Blasphemy is what makes the curse free to keep up. Without it you are recasting Elemental Weakness by hand on every pack and losing the Offering window on bosses. The tree is trimmed to the legal budget here; later steps add Growing Swarm, Relentless Fallen and Restless Dead.",
-          "reason": "Authored from the Act 4-6 rotation of the Maxroll reference and the curse and Cleric setup of the LugoHQ reference; not measured.",
+          "reason": "Authored from the Act 4-6 rotation of the Maxroll reference and the curse and Cleric setup of the LugoHQ reference; not measured. The trial level is the 1.0 gate, not a recommendation.",
           "goals": [
-            "Open the Trial of the Sekhemas at level 31; the first two-point award is Loyal Hellhound.",
             "Take Crystalline Flesh, Growing Swarm, Relentless Fallen and Restless Dead in that order.",
-            "Cap fire, cold and lightning resistance before buying any damage gear."
+            "Cap fire, cold and lightning resistance before buying any damage gear.",
+            "Run the first trial once the spectre swap is ready, not at level 22 for its own sake."
           ],
           "lookFor": [
             {
@@ -910,8 +915,8 @@
         {
           "id": "maps-spectre",
           "level": 31,
-          "label": "Vaal Guard spectres and the Hellhound",
-          "summary": "At the end of Act 3 in Utzaal you can replace the Arsonists with Vaal Guard spectres, which is the largest damage jump the build gets. The first ascension is Loyal Hellhound, so the hound and its Loyalty support are online from here on.",
+          "label": "Lv 31 — Demon Magus, spectres and the Hound",
+          "summary": "At the end of Act 3 in Utzaal you can replace the Arsonists with Vaal Guard spectres, which was the largest damage jump in 0.5.5 and is UNKNOWN at 1.0. The first trial buys Vassal of K'Tash, the new 1.0 notable whose Demon Magus is a reviving minion that casts the spells you socket into it, deals 15% more damage per different socketed skill and pays half of your spell cost. The second trial at level 40 buys Loyal Hellhound: in 1.0 the Hound is no longer a Companion and gains a Command that charges a target and explodes for fire damage, so it is a fire minion with a cooldown, not a tank.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -921,6 +926,14 @@
                 "Multishot II",
                 "Fire Attunement",
                 "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Firestorm",
+                "Firebolt"
               ]
             },
             {
@@ -961,12 +974,12 @@
               ]
             }
           ],
-          "watch": "Three different monsters are called Vaal Guard, and the Spirit cost does not separate them: the melee and bomber versions both sit at 50 in the source table, which is a 0.5.5 figure and UNKNOWN at the pin. Bind by animation: watch one attack, then take the bomber that plants and lobs a bomb, not the guard that swings in melee or the one that fires a projectile. If the burning ground tanks your frame rate, keep Arsonists with the same supports and lose nothing but damage. The tower shield is modelled in Weapon 2 because the snapshot has one main-hand slot: in game it is the second weapon set, the same sceptre plus the shield, and its block only counts while that set is active.",
-          "reason": "Authored from the Utzaal spectre section of the Maxroll reference; the three-Vaal-Guard warning is quoted from that source. Spectre stat values at the pinned patch are UNKNOWN and unmeasured, and whether a weapon-set swap that changes Spirit drops bound minions is UNKNOWN: test it before binding anything to the shield set.",
+          "watch": "Three different monsters are called Vaal Guard, and the Spirit cost does not separate them: the melee and bomber versions both sit at 50 in the 0.5.5 source table, which is UNKNOWN at 1.0. Bind by animation: watch one attack, then take the bomber that plants and lobs a bomb. If the spectre does not fit the Spirit pool, keep the Arsonists with the same supports and lose nothing but damage. The tower shield is modelled in Weapon 2 because the snapshot has one main-hand slot: in game it is the second weapon set, the same sceptre plus the shield, and its block only counts while that set is active. The granted Demon Magus shows a level 52 requirement in the 1.0 skill data, so if it cannot be summoned yet the points still buy a permanent minion that arrives at level 52, and the Arsonists carry the damage until then; its Spirit cost and socket rules are UNKNOWN at the pin.",
+          "reason": "Authored from the Utzaal spectre section of the Maxroll reference and the 1.0.0 Infernalist node data for Vassal of K'Tash and Loyal Hellhound. Spectre stats are UNKNOWN at 1.0, and whether a weapon-set swap that changes Spirit drops bound minions is UNKNOWN: test it before binding anything to the shield set.",
           "goals": [
             "Bind the bomb Vaal Guard, then confirm the Spirit reservation before adding anything else.",
-            "Take Profane Commander for the larger presence, then Deadly Swarm; At your Command arrives with the level 45 tree.",
-            "Wear the Dousing Charm from the moment Altered Flesh is taken."
+            "Run the first trial for Vassal of K'Tash and socket a fire spell into the Demon Magus.",
+            "Wear the Dousing Charm from this level on: in 1.0 any elemental damage can ignite you."
           ],
           "lookFor": [
             {
@@ -991,7 +1004,17 @@
                 "Bones of Ullr",
                 "movement speed",
                 "energy shield"
-              ]
+              ],
+              "note": "Optional unique. Its 1.0 availability and values are UNKNOWN at the pin; rare Energy Shield boots are the fallback."
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Soul Mantle",
+                "energy shield",
+                "Spirit"
+              ],
+              "note": "Optional unique from level 36. 1.0 availability and stats are UNKNOWN at the pin, so do not buy it blind; a rare Energy Shield chest with Spirit is the fallback."
             }
           ],
           "band": "leveling",
@@ -1003,10 +1026,18 @@
         {
           "id": "maps-entry",
           "level": 45,
-          "label": "Altered Flesh and a real Spirit pool",
-          "summary": "The second ascension is Altered Flesh: a fifth of physical, cold and lightning damage is taken as chaos or fire, which is why Maxroll pairs it with 60%+ chaos resistance. Spirit on the amulet and body armour decides how many spectres and Clerics you field.",
+          "label": "Lv 45 — Loyal Hellhound and a real Spirit pool",
+          "summary": "The second trial at level 40 buys Loyal Hellhound, and Spirit on the amulet and body armour decides how many spectres and Clerics you field. The 1.0 Hound charges and explodes on command, so use it as a fire cooldown on rares and let the Arsonists hold the screen. Buy Spirit before damage on every sceptre upgrade.",
           "main": "Bind Spectre",
           "gems": [
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Firestorm",
+                "Firebolt"
+              ]
+            },
             {
               "slot": "Spectres",
               "gems": [
@@ -1058,10 +1089,10 @@
               ]
             }
           ],
-          "watch": "Altered Flesh converts damage, it does not remove it: without chaos resistance the physical portion simply arrives as chaos. Cap chaos at 60% before adding spectres beyond four.",
-          "reason": "Authored from the Altered Flesh and FAQ sections of the Maxroll reference and the gear targets of the LugoHQ reference; the resistance thresholds are the source's advice, not a measurement.",
+          "watch": "Altered Flesh is deliberately not taken yet: the third trial refunds the Hound to pay for it, so do not buy chaos resistance for a chaos conversion the 1.0 node no longer has. If Loyalty turns out not to apply to the 1.0 Hound, which is no longer a Companion, swap that socket for Minion Mastery and keep the rest of the link.",
+          "reason": "Authored from the Altered Flesh and FAQ sections of the Maxroll reference and the gear targets of the LugoHQ reference, then re-checked against the 1.0.0 tree, which moves Altered Flesh's conversion to fire. The resistance thresholds are the source's advice, not a measurement.",
           "goals": [
-            "Reach 75% elemental and 60% chaos resistance with Altered Flesh allocated.",
+            "Reach 75% fire, cold and lightning resistance before buying any damage roll.",
             "Put Gemcutter's Prisms into the spectre and Arsonist gems, in that order.",
             "Move Splintering Force, Comradery and Mentorship onto the tree; every Command the army has gains from them."
           ],
@@ -1104,10 +1135,18 @@
         {
           "id": "maps-atlas",
           "level": 62,
-          "label": "Beidat's Will and the shock package",
-          "summary": "Beidat's Will turns a quarter of your life into Spirit, which pays for the second Cleric and the extra spectres. A Skeletal Storm Mage squad adds shock and Lightning Exposure, and the sceptre granted Malice keeps Critical Weakness on everything in the presence.",
+          "label": "Lv 62 — Altered Flesh, Beidat's Will and the third trial",
+          "summary": "The third trial is a rebuild, not an addition: refund Loyal Hellhound and spend the six points on Altered Flesh and Beidat's Will. Altered Flesh in 1.0 turns 15% of physical, 20% of cold and 20% of lightning damage taken into fire, so fire resistance and a Dousing Charm now carry your defence. Beidat's Will reserves a third of your life for +1 Spirit per 25 maximum Life, and that reservation decides how many spectres you field. A Skeletal Storm Mage squad adds shock and Lightning Exposure, and the sceptre granted Malice keeps Critical Weakness on everything in the presence.",
           "main": "Bind Spectre",
           "gems": [
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Firestorm",
+                "Firebolt"
+              ]
+            },
             {
               "slot": "Spectres",
               "gems": [
@@ -1163,12 +1202,12 @@
               ]
             }
           ],
-          "watch": "Muster only pays when the army is varied: Arsonists, a Cleric, Storm Mages and the spectres are four different reviving types. Beidat's Will is a 25% life reservation, so the Chaos Resistance you bought in Act 4 is now covering a smaller life pool; do not take the third award before the resistance cap holds.",
-          "reason": "Authored from the summary, ascendancy and gear sections of both references. The Storm Mage shock package and Malice are stated by the LugoHQ reference; neither is measured here.",
+          "watch": "Beidat's Will reserves 33% of life in 1.0, not the 25% the 0.5.5 references describe: do not take it with a small life pool and uncapped fire resistance. Altered Flesh no longer sends any damage to chaos, so chaos resistance is general safety here rather than the requirement the old plan made it. Muster only pays when the army is varied: Arsonists, a Cleric, Storm Mages and the spectres are four different reviving types.",
+          "reason": "Authored from the summary, ascendancy and gear sections of both references, then corrected against the 1.0.0 Infernalist nodes: Altered Flesh converts to fire at 15/20/20% and Beidat's Will reserves 33% of life. The Storm Mage shock package and Malice are stated by the LugoHQ reference; none of it is measured.",
           "goals": [
-            "Run the third trial as soon as the resistance cap survives the life reservation.",
-            "Add Lord of Horrors first for the reservation, then Fleshcrafting; Self Sacrificing arrives with the level 85 shield step.",
-            "Buy a Spirit sceptre before a damage sceptre; one more spectre beats a better roll."
+            "Run the third trial and refund the Hellhound before spending the two new points.",
+            "Take Altered Flesh, then Beidat's Will, and only then add the Storm Mage shock package.",
+            "Reach 75% fire resistance with the Dousing Charm equipped before adding a second Cleric."
           ],
           "lookFor": [
             {
@@ -1209,10 +1248,18 @@
         {
           "id": "endgame-es",
           "level": 85,
-          "label": "Block, ES recovery and the fourth award",
-          "summary": "The defensive shell arrives: a tower shield in the second weapon set with Raise Shield, block notables and Energy Shield recovery behind them. The fourth award is Beidat's Hand, which turns another quarter of life into Energy Shield.",
+          "label": "Lv 85 — Block, ES recovery and the fourth award",
+          "summary": "The defensive shell arrives: a tower shield in the second weapon set with Raise Shield, block notables and Energy Shield recovery behind them. The fourth trial re-takes Loyal Hellhound, so the finished eight points are Vassal of K'Tash, Altered Flesh, Beidat's Will and the Hound. Loyal Pack is the 1.0 alternative if you would rather run three hounds; this plan spends the last pair on the single Hound it refunded.",
           "main": "Bind Spectre",
           "gems": [
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Firestorm",
+                "Firebolt"
+              ]
+            },
             {
               "slot": "Spectres",
               "gems": [
@@ -1268,11 +1315,11 @@
               ]
             }
           ],
-          "watch": "Raise Shield is only worth a slot while the tower shield is in the active weapon set, and the second set carries the shield instead of a second sceptre. Swap sets deliberately, not by accident.",
-          "reason": "Authored defence plan from both references plus an authored fourth award. The block and Energy Shield numbers are not measured, and the tower-shield set split is not described by either source.",
+          "watch": "Raise Shield is only worth a slot while the tower shield is in the active weapon set, and the second set carries the shield instead of a second sceptre. Swap sets deliberately, not by accident. Re-taking the Hound costs two points and loses nothing: the fourth trial repeats a notable the third trial refunded.",
+          "reason": "Authored defence plan from both references plus the 1.0.0 ascendancy order. The block and Energy Shield numbers are not measured, and the tower-shield set split is not described by either source.",
           "goals": [
             "Take Melding, Heavy Buffer and the block cluster before any further minion damage.",
-            "Hold 60%+ chaos resistance with two life reservations active.",
+            "Hold 75% fire resistance with two life reservations active.",
             "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping."
           ],
           "lookFor": [
@@ -1310,10 +1357,18 @@
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Level 100 min-max",
-          "summary": "The level-100 target is the same shell at the top of its range: a +3 minion sceptre with Spirit, a 20% quality spectre gem, six quality supports and Genesis-crafted minion modifiers on the ring and belt. It is a different character from the starter loadout, not a bigger version of it.",
+          "label": "Lv 100 — Level 100 min-max",
+          "summary": "The level-100 target is the same shell at the top of its range: a +3 minion sceptre with Spirit, a 20% quality spectre gem, quality supports and the last minion-life, revive-speed and block clusters. The eight ascendancy points are fixed, so the gain is gem quality and gear, not another notable. It is a different character from the starter loadout, not a bigger version of it.",
           "main": "Bind Spectre",
           "gems": [
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Firestorm",
+                "Firebolt"
+              ]
+            },
             {
               "slot": "Spectres",
               "gems": [
@@ -1371,7 +1426,7 @@
             }
           ],
           "watch": "Minion Mastery on Bind Spectre is an authored guess that the spectre skill has a gem level; if the link stays at the same spectre level, put Elemental Army in that socket instead. At this budget the choice is spectre count or Energy Shield, not both: every extra spectre is Spirit that cannot go into the chest's Energy Shield. Genesis ring and belt minion modifiers are 1.0 content but their exact tiers are UNKNOWN here, so craft one slot at a time and test it.",
-          "reason": "Authored level-100 target from both references. The Genesis Tree minion modifiers are announced in the 1.0 patch notes but their values are UNKNOWN and not measured in PoB 2.",
+          "reason": "Authored level-100 target from both references and the 1.0.0 tree. The Genesis Tree minion modifiers are announced in the 1.0 patch notes but their values are UNKNOWN and not measured in PoB 2.",
           "goals": [
             "Finish the block and minion-life cluster with Defender's Resolve and Holy Protector.",
             "Push Bind Spectre and the spectre supports to 20% quality before buying another damage roll.",
@@ -1391,7 +1446,7 @@
               "mods": [
                 "Genesis minion modifier",
                 "Spirit",
-                "chaos resistance"
+                "fire resistance"
               ]
             },
             {
@@ -1414,27 +1469,31 @@
   },
   "ascendancyOrder": [
     {
-      "node": "loyal-hellhound",
+      "node": "vassal-of-ktash",
       "award": 1
     },
     {
-      "node": "altered-flesh",
+      "node": "loyal-hellhound",
       "award": 2
+    },
+    {
+      "node": "altered-flesh",
+      "award": 3
     },
     {
       "node": "beidats-will",
       "award": 3
     },
     {
-      "node": "beidats-hand",
+      "node": "loyal-hellhound",
       "award": 4
     }
   ],
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty2ziavvdToFQ11bM1tMzzIR1nKnYn6VQn6Ww73bmcgkhIwpoC2ABoR3O1D7FPuE-y9QMgJcqULVl21unwJpEEEPjxHz98gOTn__yyKNEVEZJydjryxu4IEZbzgrLZ6ej3T6-P09E_Xxw9_4jV_NfpWU1LaPFfHCH0XL9DV5Rcv-cFOR19-u3VqxHKSyzlB7wgp6PPVOXzEcrnWOBcEfGOXJHyZa246T_FpSQjpLCYEfVHI4L7L2-EFpiyC55fEvVG8Lo6HXkjhGVOWHG-Gv4tmxLBcEmlGqESxj4dhdHoRAv3VpGFRDhX9IrA6wuiTkfx6MXRc_sO0UIPq6gqyeno3RXy0P_-9_-gi0tSEoVLdMFoRQTCrEB_8DLHjI9QLckFyTkrPhNccaYHNcs42RjZXx851iP_hmeUzdBFRQVVEk0FX9xn5KAjc9gV-qWQnFGppJZbViWW830GD9cH9309-HktJJEOOi-JoLkZ-SOmDP06nRJB2WyfCaL1CQKj8j8wLtGbGguQmORKEDOJmhP0MynLOa9Zsc8k8fokYaQneVkqIkiBXpdEzvXwGAkCdtb2QBXn5T5zJB0DG02dEVpg9YNEn2lZtkuQc55fogrnl3hG9pkiXZ8iNcs4K3l-6aBXF0iQnF8RsWznmfJaqDnC11jspa2s41Cuq-fRsarfLSg7XuAvd4yI0PMTHXP65cUlLcsm_PSbVfw1b-8TgC_M06jEE4j2l2KxNMni5Wqmc1zmUo-80aA_IwxPSlKcjpSoyejF8zdkgXJeM6Vbr7CgmKm3xemoEcNIMUIML8hFRfJVSyPge8ooZ20K8kbozxqXVC1PR-4ISZhaD1gvFpx1h5UfS7yE0Y1Yb0o-waVnhUMzsoAH3xOFC6yw0e_JG_hHL-gNWWxK2V3eyS3re1-Xiso5Vxd1VXGh1lfYtqG3OyxLP94-cuiKbsp1Y02m74YvvJ0xqshjeUObp1dKaj-6Q0G236F6aafb3cRGJT32NQ27G9f0P3QFG-LsZtZzLipJ5GPZ9XdGsFDzdeW0H92hG9vvUK200-2mj5_IpJ5OH0sdrwWX6owvJusK0R8i8-kdOmmfP1Qra4LsppfXtCxhwsfRyzlnCs90ll_pZe3DO9TS9jxULWtTblXLSVNgN2vtnpB0Q8G2z2Np2EjSTrLSclfEVtXxFlV3xjlU3RtC7Z55XxYFKV5TQX7CCzzrS8HQiF4qVTOyIEztmok3Bj50gdvk3C3mniT82uYYA_x6KPi1dU3vsFRvsKx6lgRNCNp2XVAz1qHruSHTN4Imt7nxgCa_bTS5za7fM5rcppOviia3wqb9-bb_hzLZyNFbKJvGG0xFuFOtbNf4UNVyJewe9VKL_p6UhFxoLffVTd0HmfY9aufm0AfX0K2y7pFtLbn9jgDc78u6tgMyPfZIv52RD07D_XLuln6e2J5iazwMm4pH2VTcFexYKiKW2wPddtgzzs1DDxTjGyJ-I-Byq6MP6PIQdPk00NRW434VOLVV_I9cEaZefam4rEWfoU0H1PTY1d7dcQ9d2hYpv5XdxVbbf7XtxVYYfb-T5W8FSvvuAKUHKP11oPT3CptMlnjs8G9m6Ql-03TP0Lc57qECvxFzD-8gWF3MKSkLq_dP1x2QCO3IdEBvd4_4dlSzMj3ovb2jV8QdvQNqyWM5x6tSb6hw-ZngS0ZkZzfZNqJV612-cWPAQ_2iR8InoLezEstqTqBor_S19uFdamq7HqqetTl3U8vqbtvjaAZgzmqONRTcvVh3l4LWhzkY-3ZE-iYZnK16Ghicr3cs_DS2wVtdYdgGP_w2eOuu7_7XfW8kGtPz0eCfAWtmlk61oqxA7ec7Yj7T_WCs15Xp_pcLNpHe6n7BfS8YHAbz-sT7jrPo3bDzpVhgeNVvzxUAbfrtYdgbczyAgW-V--ncLRqYnoHpGZieJ8j0_Gy-8PM40f9Sf48Ms3xpIrYxhp10LRXoZtT6jO2wWx7ojHpwJbld5D1u6PElLlWfx9iWna_nme4H387bkGf3lUBdvQVFawSwL4ZeH_PgzUGffE-AkRmYrO-NyRpo84E2H3jO_XnOrZzGvb9dPFAa96c0XhMCvzzwWhD272V_JNouyPTZIxg7Yz9APG6VdWBwBgZnYHAGBmdgcAYGZ2BwBgZnYHC-eQZnp8rfZ65Oyd_Zap1RH4xp6Yj4BMiWvwZJdcutlooW51gquEXSiwd1D2S77AEF10d-ABS4TdAn4CIDHzfwcd84H_e9YsOBctybcrzvjw0OjOPAOA6M48A4DozjwDgOjOPAOP41UOUtNQye7Fubbti9bkHvw39JrSPMjt-nAfj26L-pp7hYvNc_Rt33s3rQiqD5nmmsHf7hfl5vJfDuzqBV2eMLVsW7uYLufPAyOpLswfXS2Vwxyma30KRtn7250hujH0wFbxV3oMYGDmjggL5TDuh7-LnQ4bhzOO4cjjuH487v-bhzOAO89QxwK7d_yF_5Gfj9gd8f-P2B3x_4_YHfH_j9gd__izMGA78_8PsDvz_w-wO_P_D7A7__1Kv1wO8P_P7A7w_8_rfA7-ufo3y0eq3rhOZ0u0iHSmLL2N0KW41xOFxdE-cJqOc9Lmne2as0n9yV2Uy_g-ucnW1_6j7r_Gk419Xc_TsQWr9bUHa8wF8Gln5g6QeWfmDp_3os_XewuxkOIoaDiOEgYjiIGA4ihoOI4SBiOIgYDiKGg4jhIOLbqtbDQcRwEDEcRAwHEcNBxHAQ8Vc5iEDIvpP69SdBCMJm4VryeASHFRXJ108o9PnEav_FaEWE_mLBH7zMMeMjpAQhfxAhKWenI-9f7gjlJZYSJPea10zpFGs_wzoDn6_1WphC_Wo6JbmSp6MRYrwg8OLkpkyxlqn75xzRVPDFV5LJ96PQ8bM4i5zADcLYCYMkiJ0wTBOvT14v7CqxpdK0HqUmhx5Z5MhLHC_1Y0fLHoZR7IRJkDlZmEZOFoe-44VuEDheGMex40VBlDpeGrqJ4_uhl3VWG4RulDpBGEWBE8R-GjtB5gaJE2RpGjuhm6TBukacMImiyIli34udKM6CyImSxHOd2I3TqE9fO_-l96-ps8ANvX7Fuckt6vMyP3T7lOhmSbabKr0s81qFJkHQqDWGWaxygzhLelQcZUESG0U7sef6cZ-69_oTi4-r8ixytNZD0OU21UdJkjhxEoZOmgRJxxJeFG-3R5SkvuMlSRTub5soit3GQmkarewUJu6GtSLP28lmYRZEiRO5oR-A_ZLWimHqhX22TOPIsxaNsjBLnShLsugu6-7zxya-inGT2Os1cBCGQa-VkyQLtpk68N0Ng0dhumH2KHVb4wdZ2LpAEG4GqRcEjTv4UZQ6fuq6vuOnURL0OYjvZeF-bhJthvZNZ_HBNdZdJooCd8Nx3DR1wsyLAutEYZYFaeNKnhv5jStFXuo6UZQFwZ0OFYXeTYdyYi9MPCf2siTprcS7_6zg1_Mt30vv62BpGoVOmqXB7a7mJaHX53BhFkZ3up0PfW46n-fFYeuCQeDd5oiet-GOITiiG-mVatf0_CBtHNQPk9AJAphlq7MmEfTsuKwXeL2O67tu475umoW3OHGY3eLKcezrf8OwceskCzwnTKPIv8XFPTd8VEdPQ3-7u-_5Tduv5_Je4oLfh7c4v-9FNgLcuL-amjAAZd8WC667ERGRm7ZxESdbogM8__AYcT0vaiLFi9Nb4sWPvdjxgwAAbOgGmeMnYeZtxFEY-PtEk5dF0f4xlSRJ6gRp4iZNfKVZ4vdGGfjqXbEWpPeJONeLe-POj4ON6HOhf-rF7i2RmATh9njUPhB5qe91UU2QpPA6hZ4G4dwRsz44eA_mWcVvlIEv3RrFTuyHQezEgR8GThxFbta7Qdt6De8ph7AXuk0c-9HTCuYYJGpCOozTBw9sN0mb8A6C1G-DPIDAfrxQDxLfbwM-zIK-sI9jP7tH8IMjfDspIMqCvRIB2CUCxd2VFMIs3i81uFnwcAkiDPxklSaALwOSTL8652xKZ5YvM28uiKYDobnt0FzzbT5G6PlbVtUKsXoxIeJ0FEaGLDwdEUYWS51yzGRrnaUCfuN09IEz0un-Vp5xKZv-z0_aSY205q1-_YErIl_YkzggldujF7gDBtluysWEFgVhx4IqItGVO_ajsXt09GlOJaISYfSZqnwOyRAGwTAI_M86Q8k5Kcsxepkr5MFTloNDVVnDEJvU4TlfLDArftQP-EiQqsQ5kRo9mS4SXVM176PLOMsNxEJ8Cg8s0JSqH_WjhBXwIQwaIHmNKzOilnnKRS-7MQFGw0y2fs15jHrPqgzDqM9YVnwILNhz_4ZKIiUq9M1PpPAlYUjNBa9nc2QPZdD1nJYEUYVKegWsFiDGpV7KNUMFmRJYG5XoFSNitrTMutN928WbE4ChaELmVO_mFb8mAkndcYw-XXNU1ZOS5sgdR-MICTIlAiaRCM-A-eUgI7b2ewZLWqAzQfAlET9I9B5_Ebws0aymBUFYoblSlXx2crIwDePZ7KTixD-Z1LQsjnU3eWI85Ri0fkxXPnK81kmL_q6e8Z__8wfZcaSS4FlNkFRYKOCY1-YEVnypaC7ttMf-SSX4lJbkpKxnfP7n8VIdX2aXTAZGIHmSZG5aTDNy7BMcHIdJkhxPwrw4nrihO5lOkyCaEgdNuJpbBb1uwgH9psNBEFyAknzXj489_9hNxujTnKAKS0mviEYGYDBwMz6d0pziEnljd-wi8gWObxzg7_VyqQJXxTkwvoKg38hH_srMOvZc4wof-ZmPTAAiWVdVSW1MyDk8kgNgcJDkeswJmeMrCs4DjxLtESa_oAkp-bWeBddqzgUpHMS4QguC4fCs-BFdzwm0IslrkYMblEtEvuj4gkAxyqAKlqYPUEpSICyRrPP5-OhI5yvKZuYFNGCkrvnxpFaKMyR15BAxbtPAlApIElwvRmExI3poOmNUgXBqroOFbEsUzaMzmEoIfo0KojjDYCLOEMT_74xg2HVxM1DORSXBzYsCYpzBJ0wqUed2iVNByBh9wpdE9_8FjhGoefa91oPlxASBbZx-ZOOwQatdn7jopyb1dNqMoM93JKowI6WDIPNYRVwDNwKmMDpCmC3VnLKZSZ3-DxLVLIfcbw7_JJpxRJniaONCq578xr3PNqHo5IcU78uf16Drzfxp_MPqzlhrRhZj9FttPvokwLHNA-iCXM7JAkyhzAEXsMegoI28OEa_q39jXDrQcTM_O-AAxg2hyabNBb8Cl-c2Lfck7GdoAqlOe6xWO9cuDwu_JKTSn60tFvK6tghekJVWsQmrKS7LCc4vx-g3IqlUWGdGvXynKXh6gRJJknNWOKikUxCYisKUnCYBYNbGGsJlyXOs4GlI1LpfRRkjBaQG_cj46Og9ruSRUVBXFbpcScUriZj9hsqS12NTnpol96gG2gTZpomNJSM6tV4r9N28mdAKL4hUgi-lqUpTAVoTWBGz2G49oBJyXElzqkwRUS1kqIiYcrEAfaKC5BR2TsbFMKp0ieKMjDf4aJtGjaYNe_IM-e7fwGWq-VLSHJfd8johOV8QifI55iYebfecl4V-X7aXD01fMC7RKdQ8I1q7W41PCHTmFVgPl-MNVtOKqO3fShjpKbVjNAKZFOFAvc_naFIvO0uzV9tAvgUXpHXtMTqrl03emZAptNn1cmYzvMxJBbauq5nABfgRYEHIxZ-0Z0iJBFfG-ai0acZBORyjOVCiiHBQbrLqWF9SbHNTzRQtkYLat5Ho9HwOwlVVLtFrwaVCZ-CDsIKbPzPooELwqntKZ1N8SUwi6JwtrUUrF5cWI0ESE2QqwDEaARt-7bwR_5fGzQ0Mw4CqnrVgaysqM9UYFZxI8EnIv3qUBddfpFkNWFAwSgOf3zbm10cmJV1QnTFB-WVT1bRrTcHpoBQQlpdckgIJzhc3QjzHTFeCCkDGGL20pQDhCa-VLcFNaLfF3kFvCAOnbfLTghd0SolAV7isoRyafPMZy0o2DEZzV8GEKdWrRteCKjC2FopK9PuHXz78-vlDk6ttwqqwyudjdKFxgnz2cAjw7-tY07HLBR_egGCOwWArAPYf2n6PjQrR3w083Uuy8dHRhSIV4qIg4ugY7XJ1whzM2U2Whr22aoHDi8XSabAPrwgjQvvgNUcGasln7TCKWzi1HU39IFs8pTQmAwS4glTaOTq4CrMGoln3HrcwS9WCyQ7S0jBlE2nBXOecKawBit63mKfgRKjZncHkCyolkWOjtDvvduh2MInZcG5ANejYj-kogy97LqFOM5OWu5M0GRsSSYOGLrjIiYAkovBkjF7pNNzIkUMCZfwayQpfM2MaC6sMGIMIO7M1tlkJaNakagjjtSyv5ngFCREpJUH4CtNSY0zKzGrH6O10bRWQ5JU-cZvrvcoUUqdjsiz4YuNSrU8YXcEOAtK0tGXZBL0GO9YIu1xYMc7bj1wn9XJX1GqUbrNrxSlTa7lyNa8t4diyEJRJZZeMEeNXpFTLMbrQyHeNR4BkuuIMVqNp1uAVm_JSQ6yf8DVDE6hV0kSCrQZTLsCrHIg4uyPCsqICG4Sg0-czCNZ8TvJLIzz5s6aVRNSUAyWIVe-EF0skS9A3oCQBhbW7t8_nRCpbiSGUtImsQXa9EdMYRaJAN4awCTIOYWyD9HWzZz2lG9WsIAK1P0vrrHM3FrZo5cwJLlfkitMjBOwHYIFGQPB2qKWftu4loCqRL8pZ31TYhe9zN8Us_uZ2A8LHgm2AFjlmDevUt2PomWrDS0vIh1I1kftf9aKyeJqWBZoRZRdr9lL6OEBaTLaxS2oTvAUxGpzIFsU0NgNf4aykjJgEp-ODM6uiPS54tLmzAdrrsnUGeIYwmtIpbKpXCNzpA9dWC6Abg7AaTA4bbY24W-Vdz5ftPqLCVECYGKXH7t_-cQOWjxvRbTbGixpApPGpYgnuB2ENm4yCSDSHUoLZsushTaiA5aeaGrN1ZuebCz39TAXEcK9TU1Um8wqzEdDFsLsLqPDSMA_9OwHtsF-UwGvbgZeo7ztv8s8aF4bYMDJqMu3Gt6yc1UrsnmEmMINabq6L6k2iROeCKr2zanNAs9cwVcjWz0oQCcSh1dx-h-Cty2mKUxNnmnCE2g9E6LMN5rKlUYyWrgmuAGgT6yjr144dy4AyrqBKGntv4UstSwrF2QbnuoxUrgz8M4a4NHazdoaNAhHr1l4ZujNfUz63HSe2ytBZ7hhaVozYiqow-jGJTPEKJoS0IDCbEdDXP4JmB9CY1xDm1uew3grbO8ftNmIGsETSL6uGlhFhRbOzOM4FnoKfbOwwZBODOr_rCCSlGqO3piiigk41u6wgiAXOQU0tFmsI3ZLjgteqIQMmdDaDvYs5XDWLHB8dfeRnaI6lLoEzfR16bUwDUpA-oABKVCNjLdx-iRCwgkbdaoPQdQx_px2OC0PcwmvFDeJvfAHw1Y_NvtzaD46T7XECmGvBCwIfWJn13W2Tyhew-wIV5riWxHAnZmc0I1jD_JZPsu4Bt78bvTVMrhWO4Qp-XGP8_MSc-Bw9P_mI1fzX6RmUI8pm_ov_A_Dyk_c=",
-    "codeHash": "e747f1b78b6d4d7e5724fe57988a6b09b8fb576e685f35253f94f88276358234",
+    "code": "eJztXd1y2ziWvvdToFS1m5kaSuY_qSTuKSedZFLdSWfb6U7tVRdEQhLWFMAGQCuaq32IfcJ9kq0DgBQlUbZk2dlkwhsXRYLAwfk_34Hk53__vCjQDRGScnYx8EbuABGW8Zyy2cXgt4-vh-ng7z-cPf-A1fyX6YuKFvDE_-EMoef6E7qhZPmO5-Ri8PHXV68GKCuwlO_xglwMPlGVzQcom2OBM0XEz-SGFJeV4mb8FBeSDJDCYkbU7zUJ7h_eAC0wZVc8uybqjeBVeTEIBgjLjLD85Xr6t2xKBMMFlWqACpj7YhBGg3NN3FtFFhLhTNEbAtdXRF0M4sEPZ8_tJ0Tzi4E3QIqqglwMfr5BHvrf__4f1Fz8zosMM44wyxFGV9ekIAoX6IrRkogBqiS5Ihln-SeCS870_GZH51uL-O1F4noRc_ErnlE2Q1clFVRJxKfTet1jVgg2thE2-zBXDemXQnJGpZJ6T7IssJwfs0zYXsb362Xs1cuCCJpJB2WVkMSs8QFThn6ZTomgbHbMUlF7qaCRjL36kSw4Q-_wrJIOkiXJlLALqjlB_-AVy49ZLG4vFkb1YvUVX-EC_YMUxRwmtvogCOiCFhsqOS-OWS_ZUIiGj_bqslBEkBy9LoicO-gFoTlWTyT6RIui2aOaU5EjJSg-auW0vXLa7NRevSh4du2gV1dIkIzfELFq1pvySqg5wkssjmLteEMzXbdRzfoSzFZ_WlA2XODPd0yO0PNzbdr68uqaFkVt5frD2szrjyfa-Q9mIlTgCfiXS7FYGfd0uV70JS4yqRfZeqDvEYYnBckvBkpUZPDD8zdkgTJeMaWf3mBBMVNv84tBvXTtYRhekKuSZOsnlij0jjLKWeP0vAH6s8IFVauLgTtAEpbWE1aLBWeb08oPBV7B7IasNwWf4MKzxKEZWcCL74jCOVbYsPr8DfzRG3pDFttUbm7v_Jb9vasKReWcq6uqLLlQ7R02z9DbA7alX29eOXVHu3Tt7MmM3dKFtzNGFXksbWjCwJpJza07GGTHncqXZrnDRWxY0iFf8-Bw4Zrxp-5gi5zDxPqSi1IS-Vhy_Y0RLNS8zZzm1h28seNO5Uqz3GH8-JFMqun0sdjxWnCpXvDFpM0QfROZu3fwpHn_VK60CDmML69pUcCCj8OXl5wpPNNefs2X1s072NKMPJUtrSX3suW8jrXbYfeeme8Wo-2Qx-K0IaRZZM3tTQoblsd7WL4xz6ls3yLqcA98meckf00F-REv8KzLFcNDdKlUxciCMHWoR96a-NQN7qPzMNv7KtOwfYrRp2EPlYbt3dPPWKo3WJYdW4JHCJ4duqF6rlP3s0PTN5JV7lPjPqv8trPKfXL9nrPKfTz5olnl3vTpFFjv_yFg1nR0hsz64Q52ER4UNZs9PlTcXBN7ROTUpL8jBSFXmstdEVSPQeb5EVF0e-qTo-leWo_wuxZg_5lAAdDlf-0AZEYc4Yg3Zj7ZIXfTeZgj-sqqi7320JcXj1Je3GXsWCoiVvsN3Q440s7NSw9k41skfiNp5l5F7_PMU_LMryOv2ivcL5JY7SX_A1eEqVefSy4r0SVoMwDVIw6V9-a8p25tD5XfSp2xV_ZfrNDYm1Cf2sD-VpJq3-2T6j6p_jJJ9feaQBlv8djmX6_SYfzm0T1N3_q6hzL8mswjtINgdTWnpMgt3z8uN9JFeI7MAPT2cItvZjU705PeWzs6STxQOyCEPJZyvCp0aYWLTwRfMyI36srmIVo_vUs3diY8VS86KPwK-PaiwLKcEwjaa361bt7FpmboqexprXkYW9ZH6B6HM5DmrNdo5cOb5_fuYlB7mpOz4A2SvkksZy-feizny7WKv46CeK8q9AXxwxfEe-u_008V7zgcM-rR0kCTtJlVNqIWZTlq7h-Y-5nhJ-d8mzTd_-DBdsa3Pntw38MHp6V7XeR9x9707vTzUiwwXHXLc52I1uOOEOzOGg8g4FvpPiyYaOfwaLGECiIVF4ttpbE37wwl9dCTQ8l6za-ELRNe7JiSuXcIU2DkQ_DErPj1nFDrscEeG-yxwa8QG7TfQHsc67_U34PELFsZi62FYRdtuQL9GDU6Ywcc5gc2Zj0557id5CPOecJ38VSXxtgnBx_yNMNPPuO5Rc_hO4F4ckvdpXPFY6uu9pwPEe_u24Lssc8e-3w47LNvtPSNlh4ZPx4Z34uCPcjX3fvCuC-M71UY95DpMVkiIfB7K68FYf9cdftvOwSZMUe48I25H8CL76W1R4h7hPi7QYh73K_H_Xrcr8f9etyvx_3-dXG_gyJ_l7g2Qv7BUtuY9cHwuQ0SvwKI7l8D2rzl9FxJ85dYKjit1pkP6hHIDjkiFWzP_ABZ4D5CvwIV6VHcHsX9xlHc7zU37IHqo4HqB_6d1B6y7iHrHrLuIesesu4h6x6y7iHrHrLuIevvqSy5JYbBm1170w8Oj1sw-vSfAd0g5sAMbc6z60f_QVhIo9_hGel0YvopfHuM3NONNdM_3G_Drgk-XBk0Kzt0wbL4MFXQg0_exgYlRzQL6GyuGGWzW3D2ZszRYPvO7Cf3EvaS22OrPYjYg4jfKYj4PfzWdd8v7_vlfb-875d_z_3yvol8axN5b3PoYf6VXd8T6ntCfU-o7wn1PaG-J9T3hPqeUN8T6ntCPcrU94T6nlDfE-p7Qn1PqO8J9T2hbyBa9z2hvifU94T6ntC30BN6UwHw_ljxWscJjf5vZjpUEhvG7mbYeo7T09UWOV8Be97hgmYbtUp95y7PZsadHOfsase3e8Yb_wvXdZt_hltfAv3604Ky4QJ_7ls7fWunb-30rZ2-tdO3dr7X1s53UBL33au-e9V3r_ruVd-96rtXffeq71713au-e9V3r76taN13r_ruVd-96rtXffeq7179q3SvELKfpL7-KAhB2GxcUx4PoMNVkqzd1mqaWvrid15kmHH7H1jWZRmjJexCCUJ-J0JSzi4G3h_uAGUFlhI24dXXTGlva-9h7YxftkYtTMx-NZ2STMmLwQAxnhO4ON8lL25-gE9fbP7Tc8Sn05riR6bN96PQ8cfxOHICNwhjJwySIHbCME28Lrq9sOGrudqB6cx_eZYaOXpk4iMvcbzUjx29izCMYidMgrEzDtPIGceh73ihGwSOF8Zx7HhREKWOl4Zu4vh-6I039h2EbpQ6QRhFgRPEfho7wdgNEicYp2nshG6SBm3eOGESRZETxb4XO1E8DiInShLPdWI3TqMuzvnNby7aK5vwOyiDLygatm39wOQX5F7ghl43C93kFkZ6Yz90u9jpjpPxYUz1xmOvYW0SBDWDY1jFsjmIx0kHs6NxkMSG5U7suX7cxfh7_W_yx2X9OHI090Pg6T4RREmSOHEShk6aBMmGRLworuUSeEnYJZ0oSf0uGQVp6t4lqSiK3VpeaRp1Sy3yvINkF46DKHEiN_QDkGPSSDNMvbBLpmkceVay0Tgcp040TsbRXVK-7__e-iKCTmKvU9hBGAbHSDzw3U65R2G6Jf0odWsdSIJx6HhJEoVb-uAFQa0VfhSltW6krus7fholQZee-N44PFBbwsQFnYnu1hwf9KStP1EUuFta5KapE469KLAaFY7HQVrrledGfq1XkZe6ThSNg-BO7YpCb1e7nNgLE8-JvXGSdIbuk38898vpnO-lxylekowDo31pGoVOOk6D2_XQS0JvvzaG4zDar5OpD0_TINyKJp4Xh41-BoF3t5Z63pauhqClbqT3q_XW84O01l4_TEInCGCtvZqcRDByQ5-9wNvSZ991a61203F4i26H41s0PI59_TcMa21PxoHnhGkU-bdovueGj6r_aejvt4J7_0rAl1N-L3HBAsJbzMD3ImsLbtwde41BANtvswrX3bKNyE0bC4mTW-0E_PIh1mI9-B6bcT0vqi3Hi9Nb7MePvdjxgwDSYGNLSTj2tiwqDPxj7MobR9Hx1pUkSeoEaeImtaWl48TfsjcTRUB377K9IH0YC_TjYMsOXRiZerF7i00mQbjfMrUORF7qe5s5UJCkcJ3CSJMP3WG9Pih4R4a0tuRoDFp0qz07sR8GsRMHfhg4cRS5485S75CDoV-zNXuhW5u0H32Ndh0DXbV1h3H64DbuJmlj6UHqN_YegI0_ntUHie83th-Ogy4PEMf--B5-ANThW_AG0Tg4yieARCJg2V3-IRzHx3kJdxw8nK8IAz9ZewzA5QCM01cvOZvSmcXlzIcromFHeNwMqM-g17cRev6WlZVCrFpMiLgYhJEBJS8GhJHFSrscs1hrsFQAkFwM3nNGNoa_lS-4lPX45-fNooZa81Ffv-eKyB9sxw_A66bFA2fNwNtlnP1ZEcGFHPLpcCkwAXem0I078qORe3b2cU4lohJh9ImqbA5OESbDMBlnOvXxRm573hG6zBTy4KUakSyLSu5CkuglXywwy5_pF3wkSFngjEg9qRki0ZKqeRcAx1lmki7Ep_DCAk2peqZfJSyHmzBpgOQSl2ZGTfKUC_Q7xgXSwPMaGZno-lkv1j5VPUIf4c2mKYWyOWYzkut5Xja8g-U-1bx7avJBKqQytRBS-JpI9DuWEhcw9KcnHzFUUTCOkSViXAFAjNQcKzQTmClD8QaIA3X9Db0BCNXKQA_PMHBD8uyaKKI3VBTS8EGSjEN2qlffggoctJxzaZEgEBXjqOBsRgTCIJcSGzGzHDG-RHMM8svmWMzIELN8SD6XBc_JWoTr-k-QacVyuQaakOKoxIb3G3Wknn6jlHzWzqUFGRram5lG6D-1xJcM5WRKQAWoRK8YEbOV7Xc4mx83E_UJ5O9oQuZUAyWKL4lA0r6nhY_Rj7ySwOSXcywWaEIyXEmj4wXRwO8KkaYllevzxIjOGFUErXg1Qh-XHJXVpKAZckfRKAJ-EAG0SoRnAOtbs9H6WJcPdjtPQUIL9EIQfE3EE4ne4c-CFwWaVTQnCCs0V6qUT8_PF-bBaDY7LznxzycVLfKhHibPjYIMYYUhXVvmsDVIr_xzNeP_-I8ncsMtFATPKoKkwkKBOrTWhAbIStFM2mWH_nkp-JQW5LyoZnz-53ClhtfjayYDQ5A8T8Zumk_HZOgTHAzDJEmGkzDLhxM3dCfTaRJEU-KgCVdzy67XXExonhOGfqWKSECzcmCZ7_rx0POHbmKMEiTSMswpzpREGV8QNBV8oZnKp1OagQF6I3fkohJLSW_IENI5RD5DF09zAboRkIwh6OO09wuMzScjtTyv5Lkx3z_49I-fjPVqwmqqPM9Qpeem0qzoQJPILgEOSpOIBUG_kg_8ldnvyHMdPYRoLTURAk1IwZfa7VZqzgXJHXASaEEwdFnz0dmZjhmUzcwF0vaplnw4qZTiDEndPSdi1Phg45AkN5YKhqxgAaO6uXZGRi_3eOn61RksJQRfopwozjDIiDMEzvc3RjAYrlXwjItSg_55Dg6WwR0mlaiADeAMpoKAh8XXRI__CcyOmnffaSdvQUxBoKrWr2w1kTTjmHWeBE2q6bSeQffyJCoxI4WDwO1bRiwBsgJuGh6BRas5ZTMTt_wnElUsg_hrGr0SzTiiTHG0dXhZL75zxtcIc8UrHXnA9XUEryXwejt4GRFb3hlpzchiZOPYNSE2jpmeioOaX0Pc7aog3bgcoUu1GxC1tzFua8FvwLtyG_064uIzNAFXyVmxMgzmWj1hQSBI32ttCzyo5j1ekDX_sKF7iotigrPrEfq1YjsxcmnUDyvDN2oMvw7Y25Gzdps2xGFlOroodPULW8FuhH4lkkqFtRPWqzp1ENXvSTuRgwo6tXHMhjRrz5g1pohwUfAMK3gbQoseV1LGSK6dErwyOjt7h0t59pv6JzCVapELsvb7UvFSIma_6aQDh847aiZ3CAOeCbKP91tMRnRqLULoM54zoUWcE6kEX0lYEewP5CSwImazm8GGSnCSBc2oMoJRTSpYEjHlYgH8RDnJKFTGRn0xKnVQ5YwYKWnPrkVld1F73IxLpZ2hcfva9-plqES_vf_p_S-f3oNcwZEaz7oGl2EITCmIDjJPbcqxm-NA-nBXyjHaGgDpTsbZDQHVLecrSTNcOCjjhemvFM25WWtFSvtWgiiTSseqKSRKHPpu9olotM9BC_yZLqrF9oNGozfTD2x1RqcHELzQpFohLnIinN2twHxEgE1jyy4-NZLWag2WUXtUDMoE_DaW-Gdlgj1cG3lIXgmwlpzITNCJzYRtZmak0JWfvahW9RoTMuWi8TWc2QgnM1KCHlTlTODcaokSBKvtnNcENWvimcZPbNZq0l0kqsI2Ne2SjU7VClQxRQuEtV1CLLZRn3wGmxmdnUEhBUH0ozY7KZHgylg2lTY-2N61A9kEcD0z4XCkTxI3QcUspCBr2YpQeqvO2mTbG7TOHlZ2EC7LYoVeC9jDC3ABsLHdnyV2UC54uenvbfQuiGqbmmFNyz1zcY2Wc1roTBWMRoDCt4-N6PhSb_CKtNvFEFe1g4ddAT_rvADUSkcZKAnAE2xoV0GwrlnAiXDwoXyIlcIAo-vg_RlotU9zSp7C5d5yxKboa2soKLse1YH58u3aMeACFXRBdTwFCRd1zmOtcjZXsCHCsoJLkiPB-WLHSWeY6TyhhFA0Qpc2UUB4wivtmRqnNiFzfEN5JZxtGT-Rm8qpE6m19jroDWHgBep4tOA5nVIi0A0uKkitDHM_YVnKGpGszzg1_hKoXAqqQP_0FjZ9aCtAlVhl8xG6Mtb99OHKib-0CxfHOhEwq618fitvdpO_ap48domB_mJqnaMoe7ZdZFhXRWwqv6_QaNUWh5QS6C9bpcRfR2dnV4qUxtGfDdGRZ71Mx9YCNrqOs7kZvCAWK6fO5XlJGBHaapYcmdJBPm0mV9yWB_urgyey8QN1HMStEkEr6EadAHPYmsNa5KipG1QlmNwoHXTevV06wGJtNwnlBbEHUK1_WyNISJCC41yO0HturFfXB1TqzcPnNqTjjdxnu8V5WwOE0H4HKyJGRjIHH3PTj0HxDD62VdzUurRbBVEGX4VfQfbJIP7LrTUAy6HZHBVAmWXxFRcZEURKpPBkhF7p0FvTAbFU5zmyxEtmhG8LERuOCUMvbObYbIQhbGIkOKtWZNduvi6iECkkQfgG00JXZZSZ3Y7Q22lrFxBdlT46MLcp04pXxndKUPxaaRutM7yCEA7RT9pk07g2ncJbYRx3ds8YSnfVB4nWgRWfYb-NPSWnTLUiyXrdCdHwBLboaStfxIjxG1Ko1Qhd6aqxBYBCqFmDnevZNNz5ik15oUuIH_GSoQkkA9JY3YLrr59PuQD9csC6IbZKhVeg-5Dk4OJpE82tyCiche0OH8ZrNInahOcrJAsQA6RpAhKdTegtmxOpbGYEJqwlZ-V0_EnBWlYSBfphCIZvNMaIzBS9TztSJlSxnIh1wey0Xab9QpPm2ZzgYg0WOx1EgJOArUpb3EhJpE2NW8UsuBa5rkp937Bfu52ywAzyhhoite8tedvNaCWSmmvaHrS_cWph2KqyTj6gYDagcxvG03FqRm9IC_1m1gUamWyX1QYS3Cqdjbjuc77QCKwDgaCs3gGkoRlmNfLfBSd0gBK1wS1tzVtAGJGq9kf_VS1KWMMEemzg7a6Ksi0x7Vb3I_RgITVKb0qQdhqva-Jb0HmbkwMcpYEhk__p2AawT661zov-bcOtQuzK6VRjx6oF8F_XJ65KMOQ5LqZNlafX0Hmm2WDdANA7bGMkerdbkn4KPNP4xfygtsAMU9DxdfjX-9UdAl1_GoTR5vjQK7CYH222qB2KSfexuW9ZZ9P8jPMi58sGWVCYXVt9vOdJyCYCH8UZp11i1uD9oirs9rQjxGIBEgAwBHY650u0gFbBhmlYH6eVYAouco1kG4Y37GtzjbO65tQMg24EtU5XM61mE9KVV71WXQuuzWkOCIZWxUwQwu5Rq9cJz6mHAxsxbGE6uEZ0rMQZuHgKkWofxGNjeV2oSvp57TqPBX5q9ddJKFgjn7bwH9_VNxoYyH7eRYPwNWHGtkE6XSCQVc5NpEfDTliIlTFl2w8aHQ3w_K1JLMGB-FEDOP1MpzXYApZqZjJYx36tbWnqJer6or_8s8K5ScElfFndxJCdr5a3EFurUrrNSXJkviNj4e2Xgipg9zpy16rYSt0JKoF44I7Rx_se02vUcI0nyDl4UJPky6dbLcKms2Ccx5LgEtAFoozDan_ryrGtRhszjEnuaUzadiRk37eBbDtOydZwU8qonJMcEQ1qWPWHbGw3nB1kqBbJM-t90FiybPr8uNDnnOD8A0DMoB9LXsF2DOYjNLQPqYemUneiO5IefcagxFTU_tRiNDbuKGvupM4_Djmn1YhTO_MhPFm3udZdCSNh4xwVL4E9kAMLKAJB4n8L6jBUq6o5gqCNCjJHsHz7pbEmBZtB5dTcbBoflqN6txZEKbQZ6mSBDGVJSN7qTGeF_ukPm1Eage5mhSDbKf1M1joAsRh2CfVRTYWO0QSL2pdyLR-rkCP01sbddYoBwQdnALI2tWjdA4YKmleqDsQTOoOM4MYciTMcHJ2dfeAv9EEByFpn-styrTlNkYb0cZIMmq0mR-bshHAO1ZLGOLRTMN1dnfc6Nk0C2-TCdF_hWnGD8dTcgNz6WR3rrKLA2cB8jXQueE7ghqVff8tPS4AvAG_LmxMCWs8NFgZsbzdvaz2EHkfNw7qVa4ljuISfYTNc9GsEicH5nbN75t9PEXwx8t__rLh61hpubmhBMY5o49UsQKiXN4muTZ3tRkdn9xfUY5BychbyGETdNxQ9Bi2H-MyHXvf5uTlydvb8_ANW81-mLyCdo2zm__B_MF4P6g==",
+    "codeHash": "03650408fb1fe1fc7263884696737c25eb565a621307676536e3cafe62f3f35b",
     "steps": [
       "campaign-command",
       "campaign-spirits",
@@ -1449,35 +1508,36 @@
   },
   "guide": {
     "summary": {
-      "text": "This is a Witch minion army on an Infernalist shell. Act 1 is Volcano plus a Skeletal Sniper Command; Act 2 replaces the Snipers with Skeletal Arsonists once four of them fit; the end of Act 3 swaps the army for Vaal Guard spectres bound with Bind Spectre. Summon Infernal Hound from Loyal Hellhound is 10% less damage taken through Loyalty while it lives, and your own defence is Energy Shield, Energy Shield recovery and block behind a tower shield. Two public 0.5.5 references agree on that shell: Helm Breaker's Maxroll guide at https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide and LugoHQ's Infernalist league starter at https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe, both 0.5.5 Forbidden Rites read on 2026-12-07. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so gem behaviour and every number below are authored, not measured; where a source only exists for 0.5.5 it is labelled as such.",
+      "text": "This is a Witch minion army on the 1.0 Infernalist. Act 1 is Volcano plus a Skeletal Sniper Command; Act 2 replaces the Snipers with Skeletal Arsonists once four of them fit; the end of Act 3 swaps the army for Vaal Guard spectres bound with Bind Spectre. The ascendancy changed for Conquerors of Wraeclast: the first trial takes Vassal of K'Tash, the new notable that grants the Demon Magus, a reviving minion that casts socketed spells; the second takes Loyal Hellhound, whose Hound is no longer a Companion and now has a charge-and-explode Command; the third refunds the Hound to pay for Altered Flesh and Beidat's Will; the fourth re-takes the Hound. Your own defence is Energy Shield, Energy Shield recovery and block behind a tower shield, with a Dousing Charm because 1.0 lets any elemental damage ignite you. Two public 0.5.5 references agree on the army and the defence: Helm Breaker's Maxroll guide at https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide and LugoHQ's Infernalist league starter at https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe, both 0.5.5 Forbidden Rites read on 2026-12-07. The 1.0 ascendancy facts come from the official 1.0.0 passive-tree export and its node data at https://poe2db.tw/us/Vassal_of_KTash, read 2026-12-11. The tree is 1.0.0, gem and item facts are RePoE 0.5.5.10, and every number below is authored, not measured.",
       "facts": [
-        "Two independent 0.5.5 references agree on the minion army, the Hound plus Loyalty and an Energy Shield and block defence.",
-        "The guide is pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0, with gem and item facts from RePoE 0.5.5.10; no step is a PoB measurement.",
-        "Skeletal Arsonists are the stable main minion from Act 2; spectres are the optional endgame swap."
+        "Two independent 0.5.5 references agree on the minion army, the Hound and an Energy Shield and block defence.",
+        "The 1.0.0 Infernalist adds Vassal of K'Tash (Demon Magus) and Loyal Pack, removes Bringer of Flame, Grinning Immolation and Seething Body, turns Altered Flesh into fire conversion and raises the Beidat reservations to 33% of life.",
+        "Skeletal Arsonists are the stable main minion from Act 2; spectres are the optional swap and their 1.0 behaviour is UNKNOWN at the pinned gem data."
       ]
     },
     "leveling": {
-      "text": "Level as a two-button summoner. Volcano first so the target is ignited, then the Skeletal Sniper Command so the gas arrow detonates on it; Unearth on the corpses adds bone constructs for free. Take the King in the Mists Spirit reward for Raging Spirits and enable the buff in the skills panel, or Volcano will not summon anything. Act 2's uncut supports go into Minion Splash I and Infernal Legion I, and you swap to Skeletal Arsonists when four of them fit, not on the first gem. Run the Trial of the Sekhemas at level 31 for Loyal Hellhound. Utzaal, at the end of Act 3, is where the damage moves to bound Vaal Guard spectres: bind only the bomber and keep the Arsonists with the same supports as the fallback. Resistances first, minion levels second, life third; the tree is an authored allocation over the pinned 1.0 tree.",
+      "text": "Level as a two-button summoner. Volcano first so the target is ignited, then the Skeletal Sniper Command so the gas arrow detonates on it; Unearth on the corpses adds bone constructs for free. Take the King in the Mists Spirit reward for Raging Spirits and enable the buff in the skills panel, or Volcano will not summon anything. Act 2's uncut supports go into Minion Splash I and Infernal Legion I, and you swap to Skeletal Arsonists when four of them fit, not on the first gem. Act 3 keeps the Cleric, Blasphemy and Pain Offering layer. At the end of Act 3 the damage moves to bound Vaal Guard spectres; bind only the bomber and keep the Arsonists with the same supports as the fallback. Run the first trial when that swap is ready for Vassal of K'Tash, and the second at level 40 for Loyal Hellhound. Resistances first, minion levels second, life third; the tree is an authored allocation over the pinned 1.0 tree.",
       "facts": [
         "Volcano ignites, the Sniper Command detonates, Unearth adds constructs.",
-        "Raging Spirits must be enabled in the skills panel.",
-        "Swap to Arsonists at four minions, not on the first gem drop."
+        "Raging Spirits must be enabled in the skills panel, and the Spirit reward is 0.5.5 quest data.",
+        "Swap to Arsonists at four minions, not on the first gem drop; run the first trial at the spectre swap rather than at level 22."
       ]
     },
     "maps": {
-      "text": "Utzaal is where the army stops needing you. Bind the bomb Vaal Guard spectre there and keep the Arsonists as the fallback if the burning ground destroys your frame rate; the Maxroll guide is explicit that this is a performance decision, not a power one. Altered Flesh is the second award: 20% of physical damage taken becomes chaos and 20% of cold and lightning become fire, so chaos resistance stops being optional. Beidat's Will is the third award: 25% of life becomes Spirit, which buys the second Cleric and more spectres. Buy Spirit before damage on every sceptre upgrade.",
+      "text": "Utzaal is where the army stops needing you. Bind the bomb Vaal Guard spectre there and keep the Arsonists as the fallback if the burning ground destroys your frame rate; the Maxroll guide is explicit that this is a performance decision, not a power one, and both the spectre and its cost are 0.5.5 data that is UNKNOWN at 1.0. The third trial is the rebuild: refund Loyal Hellhound, take Altered Flesh and Beidat's Will. Altered Flesh now converts physical, cold and lightning damage to fire instead of chaos, so fire resistance, maximum fire resistance and the Dousing Charm are the defensive buy order, and Beidat's Will reserves a third of your life for Spirit rather than the quarter the 0.5.5 sources describe. The fourth trial re-takes the Hound. Buy Spirit before damage on every sceptre upgrade, and treat the Demon Magus as a second caster whose socket rules and Spirit cost are UNKNOWN until a 1.0 gem export exists.",
       "facts": [
         "Bind the Vaal Guard bomber by its throw animation; the Spirit cost is 0.5.5 source data and does not separate it from the melee version.",
-        "Altered Flesh converts 20% of physical taken to chaos and 20% of cold and lightning taken to fire; chaos resistance is the requirement.",
-        "Beidat's Will reserves 25% of life for Spirit."
+        "Altered Flesh converts 15% of physical taken and 20% of cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
+        "Beidat's Will reserves 33% of life for Spirit, up from the 25% in the 0.5.5 references.",
+        "The third trial refunds Loyal Hellhound; the fourth re-takes it, so the final eight points hold one Hound."
       ]
     },
     "bossing": {
-      "text": "The boss rotation is summon, curse, offer, command. Cast Volcano until ten Raging Spirits are up, apply Frost Bomb and Elemental Weakness, drop Pain Offering, then let the spectres and Arsonists work while you refresh Volcano and the Command. Keep the hound alive: Loyalty is 10% less damage taken and it does nothing the moment the hound dies. Minion AI is the real limit on single target, so fight in enclosed rooms where the army cannot spread. Anything about 0.5.5 spectre behaviour, Genesis minion modifier values or the Wasps min-max variant that is not written here is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe (LugoHQ, 0.5.5 The Forbidden Rites, read 2026-12-07).",
+      "text": "The boss rotation is summon, curse, offer, command. Cast Volcano until ten Raging Spirits are up, keep the Demon Magus on the boss, apply Frost Bomb and Elemental Weakness, drop Pain Offering, then let the spectres and Arsonists work while you refresh Volcano and the Command. Send the Hound in with its 1.0 Command for the explosion rather than leaving it to auto-attack, and expect it to die: it is no longer a Companion with a defensive link. Minion AI is the real limit on single target, so fight in enclosed rooms where the army cannot spread. Anything about 1.0 spectre behaviour, the Demon Magus's Spirit cost and socket rules, Genesis minion modifier values or the Wasps min-max variant that is not written here is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe (LugoHQ, 0.5.5 The Forbidden Rites, read 2026-12-07); 1.0 ascendancy and tree facts from the official 1.0.0 export and https://poe2db.tw/us/Vassal_of_KTash (read 2026-12-11).",
       "facts": [
         "Volcano to ten spirits, then curse, Offering and Command.",
-        "Loyalty only applies while the Infernal Hound lives.",
-        "0.5.5-only spectre and Genesis details are UNKNOWN at 1.0."
+        "The 1.0 Hound is a fire cooldown with a Command, not a Companion tank.",
+        "0.5.5-only spectre, Demon Magus and Genesis details are UNKNOWN at 1.0."
       ]
     }
   },
@@ -1508,6 +1568,16 @@
       "notes": [
         "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
         "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0. The Infernalist order is now Vassal of K'Tash (Demon Magus) → Loyal Hellhound → Altered Flesh and Beidat's Will at the third trial, refunding the Hound → Loyal Hellhound again at the fourth.",
+        "Corrected the ascendancy advice against the 1.0.0 tree and node data: Altered Flesh converts physical, cold and lightning damage to fire (15/20/20%) instead of chaos, and the Beidat notables reserve 33% of life rather than 25%.",
+        "Recorded the 1.0 Hound rework, added the Demon Magus to the loadout from the first trial, and marked the Demon Magus socket rules, Spirit cost, Vaal Guard spectre behaviour and 1.0 unique availability as UNKNOWN with fallbacks.",
+        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
       ]
     }
   ],
