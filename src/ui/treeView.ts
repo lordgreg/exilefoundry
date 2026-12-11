@@ -59,32 +59,6 @@ export function clampView(next: View, full: View): View {
   return x === next.x && y === next.y ? next : { ...next, x, y };
 }
 
-/**
- * Applies a two-finger gesture. `start` is the view when the second finger
- * landed, `startFocal` the fraction of the tree under the fingers then and
- * `focal` the fraction under them now, so spreading the fingers zooms around
- * the pinch centre and moving both fingers pans.
- */
-export function pinchView(
-  start: View,
-  startFocal: { fx: number; fy: number },
-  focal: { fx: number; fy: number },
-  scale: number,
-  full: View,
-): View {
-  const width = Math.min(Math.max(start.w * scale, full.w * MIN_FRACTION), full.w);
-  const height = start.h * (width / start.w);
-  return clampView(
-    {
-      x: start.x + startFocal.fx * start.w - focal.fx * width,
-      y: start.y + startFocal.fy * start.h - focal.fy * height,
-      w: width,
-      h: height,
-    },
-    full,
-  );
-}
-
 /** Zooms to `width` tree units, keeping the point under (fx, fy) fixed. */
 export function zoomView(current: View, width: number, fx: number, fy: number, full: View): View {
   const clamped = Math.min(Math.max(width, full.w * MIN_FRACTION), full.w);

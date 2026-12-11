@@ -8,7 +8,6 @@ import {
   focalPoint,
   focusPoint,
   panView,
-  pinchView,
   zoomView,
 } from './treeView.ts';
 import type { View } from './treeView.ts';
@@ -143,41 +142,6 @@ describe('zoomView', () => {
 
   it('stays inside the tree when zooming out from a corner', () => {
     const after = zoomView({ x: -100, y: -100, w: 20, h: 20 }, 200, 0.5, 0.5, full);
-    expect(inside(after, full)).toBe(true);
-  });
-});
-
-describe('pinchView', () => {
-  const centre = { fx: 0.5, fy: 0.5 };
-
-  it('zooms in around the pinch centre when the fingers spread', () => {
-    const after = pinchView(full, centre, centre, 0.5, full);
-    expect(after.w).toBeCloseTo(full.w / 2);
-    expect(after.h).toBeCloseTo(full.h / 2);
-    expect(after.x + after.w / 2).toBeCloseTo(full.x + full.w / 2);
-    expect(after.y + after.h / 2).toBeCloseTo(full.y + full.h / 2);
-  });
-
-  it('zooms out when the fingers come together, never past the whole tree', () => {
-    const zoomed: View = { x: -50, y: -50, w: 50, h: 50 };
-    expect(pinchView(zoomed, centre, centre, 8, full)).toEqual(full);
-  });
-
-  it('keeps the world point under the fingers when the pinch centre moves', () => {
-    const zoomed: View = { x: -50, y: -50, w: 100, h: 100 };
-    const after = pinchView(zoomed, { fx: 0.25, fy: 0.25 }, { fx: 0.75, fy: 0.75 }, 1, full);
-    // The same tree point sits under the new finger midpoint.
-    expect(after.x + after.w * 0.75).toBeCloseTo(zoomed.x + zoomed.w * 0.25);
-    expect(after.y + after.h * 0.75).toBeCloseTo(zoomed.y + zoomed.h * 0.25);
-  });
-
-  it('never zooms below the floor', () => {
-    const after = pinchView(full, centre, centre, 0.00001, full);
-    expect(after.w).toBeCloseTo(full.w * MIN_FRACTION);
-  });
-
-  it('stays inside the tree when pinching near a corner', () => {
-    const after = pinchView({ x: -100, y: -100, w: 40, h: 40 }, { fx: 0, fy: 0 }, { fx: 1, fy: 1 }, 1.5, full);
     expect(inside(after, full)).toBe(true);
   });
 });
