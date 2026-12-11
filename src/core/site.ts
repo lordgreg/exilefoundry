@@ -6,7 +6,7 @@
  */
 
 export const SITE_NAME = 'ExileFoundry';
-export const SITE_TAGLINE = 'Forged by AI. Validated by data.';
+export const SITE_TAGLINE = 'Verified guides. Data-driven filters.';
 export const SITE_ORIGIN = 'https://exilefoundry.app';
 
 export const REPO_SLUG = 'lordgreg/exilefoundry';

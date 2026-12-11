@@ -89,6 +89,14 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 7. An `announce` job then posts the release, plus every PoE 1 guide the tag introduced, to the community Discord. It needs the `DISCORD_ANNOUNCEMENTS_WEBHOOK` secret, skips cleanly without it, and never fails the release. Preview the payload with `node scripts/announce-release.mjs --version <version> --dry-run`.
 
+## AI-assisted development
+
+Parts of this repository — code, tests, documentation and data scripts — were
+written with AI assistance under the maintainer's direction. Nothing is
+published unreviewed: every change runs the same validation gate as a
+hand-written one, and the owner reviews and merges each pull request before it
+reaches `develop` or production.
+
 ## Repository status badges
 
 The README shows two GitHub Actions badges at the top:

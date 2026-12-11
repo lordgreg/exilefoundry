@@ -2,7 +2,7 @@
 
 <h1 align="center">ExileFoundry</h1>
 
-<p align="center">Forged by AI. Validated by data.</p>
+<p align="center">Verified guides. Data-driven filters.</p>
 
 <p align="center">
   <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/ci.yml/badge.svg?branch=develop" alt="CI status"></a>

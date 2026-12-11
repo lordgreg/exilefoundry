@@ -1,6 +1,6 @@
 # Overview
 
-ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. **Forged by AI. Validated by data.** Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
+ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
 
 The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics.
 
