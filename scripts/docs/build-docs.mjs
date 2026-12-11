@@ -1,5 +1,6 @@
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, posix, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
 import { readDeployEnv } from '../deploy-env.mjs';
@@ -504,6 +505,26 @@ a:hover {
   border-bottom: 0;
 }
 
+.docs-article figure {
+  margin: 1.5rem 0;
+}
+
+.docs-article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-700);
+  border-radius: 0.5rem;
+  background: var(--ink-950);
+}
+
+.docs-article figcaption {
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .docs-article hr {
   border: 0;
   border-top: 1px solid var(--ink-700);
@@ -867,6 +888,13 @@ export async function buildDocs({
       .filter((name) => name.endsWith('.html'))
       .map((name) => rm(resolve(targetDir, name))),
   );
+
+  const assetsSource = resolve(rootDir, 'docs/assets');
+  const assetsTarget = resolve(targetDir, 'assets');
+  await rm(assetsTarget, { recursive: true, force: true });
+  if (existsSync(assetsSource)) {
+    await cp(assetsSource, assetsTarget, { recursive: true });
+  }
 
   const written = [];
 

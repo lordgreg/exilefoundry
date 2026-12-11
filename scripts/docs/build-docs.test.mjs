@@ -37,7 +37,7 @@ test('docs generator builds all manifest pages with valid links and metadata', a
   );
   const allPages = manifest.sections.flatMap((s) => s.pages);
   const authoredSlugs = new Set(allPages.map((page) => page.slug));
-  assert.equal(authoredSlugs.size, 11, 'expected 11 authored docs pages');
+  assert.equal(authoredSlugs.size, 13, 'expected 13 authored docs pages');
 
   const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
   try {
@@ -143,6 +143,28 @@ test('docs generator builds all manifest pages with valid links and metadata', a
           ROOT_SITE_PAGES.has(pathOnly),
           `${file}: unresolved internal href ${rawHref}`,
         );
+      }
+
+      const imageSources = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(
+        (match) => match[1],
+      );
+      for (const rawSrc of imageSources) {
+        if (/^https?:\/\//i.test(rawSrc) || /^data:/i.test(rawSrc)) continue;
+        if (rawSrc.startsWith('./')) {
+          assert.ok(
+            existsSync(join(outDir, rawSrc.slice(2))),
+            `${file}: broken relative image ${rawSrc}`,
+          );
+          continue;
+        }
+        if (rawSrc.startsWith('/brand/')) {
+          assert.ok(
+            existsSync(resolve(ROOT, 'public', rawSrc.slice(1))),
+            `${file}: missing brand image ${rawSrc}`,
+          );
+          continue;
+        }
+        assert.fail(`${file}: unresolved image source ${rawSrc}`);
       }
     }
   } finally {
