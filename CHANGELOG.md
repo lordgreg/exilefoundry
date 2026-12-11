@@ -2,6 +2,16 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## Unreleased
+
+New tagline
+
+- **The site carries a new tagline.** `SITE_TAGLINE` (header, footer, landing
+  page), the documentation header, the README and the package description read
+  "Verified guides. Data-driven filters."
+- **No behaviour change.** Filter output, guide data, ratings and gates are
+  untouched.
+
 ## 1.0.0 — 2026-12-11
 
 The PoE 2 tree moves to the official 1.0.0 export
@@ -140,9 +150,9 @@ Thirteen PoE 2 guides, socket-grid gems and the Forge Gate
 The site is ExileFoundry at exilefoundry.app.
 
 - **The project is ExileFoundry.** The site, package, documentation and every
-  newly generated filter carry the new name and the tagline "Forged by AI.
-  Validated by data.", with a new icon, favicon set and Open Graph image in
-  `public/brand/`. No build, rating or gate changed.
+  newly generated filter carry the new name and the project tagline, with a new
+  icon, favicon set and Open Graph image in `public/brand/`. No build, rating or
+  gate changed.
 - **Production serves the root of its own domain.** The site is built at base
   `/` for `https://exilefoundry.app`, so pages request `/assets/...` instead of
   the `/buildpath/assets/...` paths that 404ed on the custom domain. Requests
