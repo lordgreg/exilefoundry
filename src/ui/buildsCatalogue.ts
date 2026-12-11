@@ -29,7 +29,7 @@ export interface CatalogueState {
 
 export const DEFAULT_CATALOGUE_STATE: CatalogueState = {
   view: 'cards',
-  sort: 'tier',
+  sort: 'newest',
   direction: 'desc',
   classes: [],
   tags: [],
