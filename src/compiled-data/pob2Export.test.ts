@@ -23,13 +23,13 @@ describe('published PoB 2 exports', () => {
       const stepIds = steps.map((step) => step.id);
       expect(pob.steps).toEqual(stepIds);
       expect(pob.steps).toContain(pob.checkpoint);
-      expect(pob.ref).toBe('v0.23.1');
+      expect(pob.ref).toBe('0.25.0');
       expect(pob.codeHash).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash('sha256').update(pob.code).digest('hex')).toBe(pob.codeHash);
 
       const xml = inflateSync(Buffer.from(pob.code, 'base64url')).toString('utf8');
       expect(xml).toContain('<PathOfBuilding2>');
-      expect(xml).toContain('treeVersion="0_5"');
+      expect(xml).toContain('treeVersion="1_0"');
       expect(xml.match(/<Spec /g)?.length).toBe(steps.length);
       expect(xml.match(/<SkillSet /g)?.length).toBe(steps.length);
       expect(xml.match(/<ItemSet /g)?.length).toBe(steps.length);
