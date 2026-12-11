@@ -15,10 +15,9 @@ export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 /**
  * The community Discord invite.
  *
- * It is duplicated in exactly one other place, the authored
- * `docs/community.md` page, because that page has to print it for a reader who
- * is not using the site's header. Rotating the invite means editing both, and
- * nothing else: no component hardcodes it.
+ * It is duplicated in the authored `docs/community.md` page and in the static
+ * docs header rendered by `scripts/docs/build-docs.mjs`, because those files
+ * cannot import this module. Rotating the invite means editing all three.
  */
 export const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
 
