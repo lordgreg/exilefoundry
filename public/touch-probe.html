@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch probe (diagnostic only)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07090d; color: #e5e7eb; }
+  body { font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  header { padding: 10px 12px; font: 13px/1.45 system-ui, sans-serif; background: #10141c; }
+  header b { color: #f3e6bd; }
+  #pad { position: relative; height: 46vh; background: #0b0d12; touch-action: none; overflow: hidden;
+    border-top: 1px solid #2b3444; border-bottom: 1px solid #2b3444; }
+  #paint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #log { position: absolute; left: 0; right: 0; bottom: 0; max-height: 46vh; margin: 0; overflow: auto;
+    padding: 8px 10px; white-space: pre-wrap; font-size: 10px; color: #cbd5e1; background: #0b0d12; }
+  #meta { display: block; margin: 6px 0; color: #94a3b8; font-size: 11px; }
+  button { margin-top: 6px; padding: 4px 12px; border: 1px solid #3a4a60; border-radius: 6px;
+    background: #141a24; color: #e5e7eb; font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <b>Touch probe</b> — diagnostic only, no site code is involved.
+  <span id="meta"></span>
+  1. Pinch with both fingers <b>on the two red dots</b>.<br>
+  2. Clear, then pinch on <b>empty black</b>.<br>
+  3. Optional: press and hold one finger on a dot for 1 second.
+  <br><button id="clear" type="button">clear log</button>
+</header>
+<div id="pad"><canvas id="paint"></canvas></div>
+<pre id="log"></pre>
+<script>
+(() => {
+  const pad = document.getElementById('pad');
+  const paint = document.getElementById('paint');
+  const logEl = document.getElementById('log');
+  const meta = document.getElementById('meta');
+  const lines = [];
+
+  const tag = (node) => (node && node.tagName) ? node.tagName.toLowerCase() : '?';
+  const write = () => { logEl.textContent = lines.join('\n'); logEl.scrollTop = logEl.scrollHeight; };
+  const add = (text) => {
+    lines.push(`${performance.now().toFixed(0).padStart(6)}ms  ${text}`);
+    if (lines.length > 120) lines.shift();
+    write();
+  };
+  const scale = () => (window.visualViewport ? window.visualViewport.scale.toFixed(2) : 'n/a');
+
+  const draw = () => {
+    const dpr = window.devicePixelRatio || 1;
+    const { width, height } = pad.getBoundingClientRect();
+    paint.width = Math.round(width * dpr);
+    paint.height = Math.round(height * dpr);
+    const context = paint.getContext('2d');
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.fillStyle = '#0b0d12';
+    context.fillRect(0, 0, width, height);
+    // Painted "nodes" like the tree: they are only pixels, not DOM targets.
+    for (const [x, y, label] of [
+      [width * 0.3, height * 0.45, 'A'],
+      [width * 0.7, height * 0.45, 'B'],
+    ]) {
+      context.beginPath();
+      context.arc(x, y, 34, 0, Math.PI * 2);
+      context.fillStyle = '#3a1518';
+      context.fill();
+      context.lineWidth = 2;
+      context.strokeStyle = '#ff5d5d';
+      context.stroke();
+      context.fillStyle = '#ffd9d9';
+      context.font = 'bold 14px system-ui';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText(label, x, y);
+    }
+  };
+
+  meta.textContent = `view=${window.innerWidth}x${window.innerHeight} dpr=${window.devicePixelRatio || 1} scale=${scale()} touch-action=${getComputedStyle(pad).touchAction}`;
+  window.addEventListener('resize', () => { draw(); meta.textContent = meta.textContent; });
+
+  const described = (event) => {
+    if (event instanceof TouchEvent) {
+      return `touches=${event.touches.length} changed=${event.changedTouches.length} target=${tag(event.target)}`;
+    }
+    return `id=${event.pointerId} type=${event.pointerType} primary=${event.isPrimary} target=${tag(event.target)}`;
+  };
+
+  for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+    pad.addEventListener(type, (event) => {
+      if (type === 'touchstart' || type === 'touchmove') event.preventDefault();
+      add(`${type} ${described(event)} prevented=${event.defaultPrevented} scale=${scale()}`);
+    }, { passive: false });
+  }
+
+  for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
+    pad.addEventListener(type, (event) => {
+      add(`${type} ${described(event)}`);
+    });
+  }
+
+  for (const type of ['contextmenu', 'selectstart', 'click']) {
+    pad.addEventListener(type, (event) => {
+      add(`${type} target=${tag(event.target)}`);
+    });
+  }
+
+  window.visualViewport?.addEventListener('resize', () => add(`viewport scale=${scale()}`));
+
+  document.getElementById('clear').addEventListener('click', (event) => {
+    event.stopPropagation();
+    lines.length = 0;
+    write();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
