@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   compilePoe2TreeGeometryFromOfficial,
+  normalizeOfficialMarkup,
   normalizeOfficialStats,
   type OfficialTreeData,
   type OfficialTreeGeometrySource,
@@ -43,8 +44,11 @@ const data = {
     },
     2: {
       skill: 2,
-      name: 'Spell Damage',
-      stats: ['10% increased [Spell] Damage\n+5 to [Intelligence]'],
+      name: '[Spell] Damage',
+      stats: [
+        '10% increased [Spell] Damage\n+5 to [Intelligence]',
+        'Grants Skill: <underline>{Void Illusion}',
+      ],
       isNotable: true,
       group: 1,
       orbit: 1,
@@ -128,6 +132,18 @@ const data = {
       orbitIndex: 0,
       out: [],
     },
+    11: {
+      skill: 11,
+      name: '',
+      ascendancyId: 'Witch2',
+      isAscendancyStart: true,
+      group: 1,
+      orbit: 0,
+      orbitIndex: 0,
+      x: 80,
+      y: 0,
+      out: [],
+    },
   },
 } satisfies OfficialTreeData;
 
@@ -136,12 +152,17 @@ describe('official PoE 2 tree compiler', () => {
     expect(normalizeOfficialStats([
       '10% increased [Spell] Damage\n+5 to [Intelligence]',
       'You are [Unaffected] by [Chill]',
+      'Grants Skill: <underline>{Void Illusion}',
       '',
     ])).toEqual([
       '10% increased Spell Damage',
       '+5 to Intelligence',
       'You are Unaffected by Chill',
+      'Grants Skill: Void Illusion',
     ]);
+    expect(normalizeOfficialMarkup('[Jewel] Socket')).toBe('Jewel Socket');
+    expect(normalizeOfficialMarkup('[SinisterJewelSockets|Sinister] [Jewel] Socket'))
+      .toBe('Sinister Jewel Socket');
   });
 
   it('maps classes, ascendancies, mastery flags, class starts and connections', () => {
@@ -165,6 +186,8 @@ describe('official PoE 2 tree compiler', () => {
     expect(geometry.nodes.map((node) => node.id)).toEqual([
       '1', '2', '3', '5', '6', '7', '8', '9', '10',
     ]);
+    // Witch2 is an unnamed ascendancy slot, so its nodes are placeholder-only.
+    expect(geometry.nodes.some((node) => node.id === '11')).toBe(false);
 
     const start = geometry.nodes.find((node) => node.id === '1')!;
     expect(start.classesStart).toEqual(['Witch']);
@@ -172,9 +195,11 @@ describe('official PoE 2 tree compiler', () => {
     expect(start.connections).toEqual(['2', '6']);
 
     const notable = geometry.nodes.find((node) => node.id === '2')!;
+    expect(notable.name).toBe('Spell Damage');
     expect(notable.stats).toEqual([
       '10% increased Spell Damage',
       '+5 to Intelligence',
+      'Grants Skill: Void Illusion',
     ]);
     expect(notable.notable).toBe(true);
 

@@ -104,6 +104,17 @@ export interface OfficialTreeData {
 
 /** `[Tag|Text]` and `[Text]` are display annotations, not stat text. */
 const STAT_MARKUP = /\[(?:[^\]|]*\|)?([^\]]*)\]/g;
+/** `<underline>{Text}` and other display tags are annotations too. */
+const TAG_WITH_TEXT = /<[^>]+>\{([^}]*)\}/g;
+const DISPLAY_TAG = /<[^>]+>/g;
+
+/** Strip the export's display markup from a name or a stat line. */
+export function normalizeOfficialMarkup(value: string): string {
+  return value
+    .replace(TAG_WITH_TEXT, '$1')
+    .replace(DISPLAY_TAG, '')
+    .replace(STAT_MARKUP, '$1');
+}
 
 /** Strip the export's markup and split stats that share one string. */
 export function normalizeOfficialStats(stats: unknown): string[] {
@@ -112,7 +123,7 @@ export function normalizeOfficialStats(stats: unknown): string[] {
     if (typeof stat !== 'string') return [];
     return stat
       .split('\n')
-      .map((line) => line.replace(STAT_MARKUP, '$1').trim())
+      .map((line) => normalizeOfficialMarkup(line).trim())
       .filter((line) => line.length > 0);
   });
 }
@@ -201,6 +212,12 @@ export function compilePoe2TreeGeometryFromOfficial(
   const rawById = new Map<string, RawNode>();
   for (const rawNode of rawNodes) {
     if (!Number.isInteger(rawNode.skill)) continue;
+    const ascendancyId = stringOrNull(rawNode.ascendancyId);
+    // Unnamed ascendancy slots are placeholders for classes that are not
+    // playable yet (e.g. Templar1 in the 1.0 preview). PoB2 prunes them; keep
+    // the same curated node set so the renderer never receives anonymous nodes.
+    if (ascendancyId && !stringOrNull(rawNode.ascendancyName)
+      && !ascendancyNames.has(ascendancyId)) continue;
     const id = String(rawNode.skill);
     if (rawById.has(id)) throw new Error(`Official tree export has duplicate node id ${id}`);
     rawById.set(id, rawNode);
@@ -209,8 +226,7 @@ export function compilePoe2TreeGeometryFromOfficial(
   const ids = new Set(rawById.keys());
 
   const nodes: Poe2TreeGeometryNode[] = [];
-  for (const rawNode of rawNodes) {
-    if (!Number.isInteger(rawNode.skill)) continue;
+  for (const rawNode of rawById.values()) {
     const id = String(rawNode.skill);
     const classStartNames = stringArray(rawNode.classesStart);
     const classStartIndices = Array.isArray(rawNode.classStartIndex)
@@ -231,7 +247,7 @@ export function compilePoe2TreeGeometryFromOfficial(
       id,
       x: finiteNumber(rawNode.x),
       y: finiteNumber(rawNode.y),
-      name: stringOrNull(rawNode.name) ?? '',
+      name: normalizeOfficialMarkup(stringOrNull(rawNode.name) ?? ''),
       stats: normalizeOfficialStats(rawNode.stats),
       classesStart: [...new Set([...classStartNames, ...classStartIndices])],
       ascendancyName,
