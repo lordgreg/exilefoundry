@@ -65,7 +65,7 @@ beforeEach(() => {
 });
 
 describe('catalogue settings', () => {
-  it('starts with cards, tier order and no filters', () => {
+  it('starts with cards, newest order and no filters', () => {
     expect(readCatalogueState()).toEqual(DEFAULT_CATALOGUE_STATE);
   });
 

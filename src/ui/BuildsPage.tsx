@@ -33,7 +33,7 @@ const SORT_LABEL: Record<CatalogueSort, string> = {
 
 const SORT_TITLE: Record<CatalogueSort, string> = {
   tier: 'Order by the editorial medal, S+ at the top.',
-  newest: 'Order by the last Path of Building verification, most recent first.',
+  newest: 'Order by the most recent update, newest first.',
 };
 
 /** One catalogue entry, normalized from either game's data source. */
@@ -108,6 +108,9 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
+    // PoE 2 guides have no PoB checkpoints; the authored update date is the
+    // catalogue's "newest" key so both games share one ordering control.
+    verifiedAt: guide.updatedAt,
     image: `./builds/${guide.id}.webp`,
     thumbnail: `./builds/thumbs/${guide.id}.webp`,
   };
