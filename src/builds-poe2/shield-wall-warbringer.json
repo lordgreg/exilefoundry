@@ -1,0 +1,3081 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree and ascendancy follow the official 1.0.0 export. Gem and item facts are authored against the pinned RePoE 0.5.5.10 extract, which already contains Shield Wall, Fortifying Cry, Ahn's Citadel and Kaom's Madness, so no name here is invented; where a 1.0 tuning change matters it is stated as a 1.0 fact and not as a measured value. Nothing in this guide is measured by PoB 2. The PoB2 code, Build Planner map and cover art are regenerated centrally after the 1.0 authoring.",
+  "id": "shield-wall-warbringer",
+  "name": "Shield Wall Warbringer",
+  "className": "Warrior",
+  "ascendancy": "Warbringer",
+  "ascendancyId": "warbringer",
+  "family": "melee",
+  "mainSkill": "Shield Wall",
+  "summary": "A Warrior that fights behind its own wall: Shield Wall plants a line of earthen segments, and your own Slams, Warcries and Shield Charge shatter them for the explosion, which deals 100% more damage when your own skills destroy it. Ahn's Citadel re-lays that wall along a fissure, Kaom's Madness turns Sunder into a wide nest of fissures, and Fortifying Cry triggers Shield Wave off the same shield armour that scales Shield Wall. Warbringer then breaks armour with Anvil's Weight and doubles down with Imploding Impacts, while Jade Heritage and the armour-applies-to-elemental cluster carry the defence. Everything is authored against the pinned 1.0.0 passive tree; gem and item facts are RePoE 0.5.5.10 and no number here is measured.",
+  "pros": [
+    {
+      "text": "Shield armour is both the defence and the damage: Shield Wall and Shield Wave both add physical damage per 15 armour on the shield",
+      "weight": 3
+    },
+    {
+      "text": "One tower shield, life and resistances is the whole gear requirement; no unique is mandatory",
+      "weight": 3
+    },
+    {
+      "text": "Warcry detonation clears a screen without another damage link, so the wall is cheap to keep updated",
+      "weight": 2
+    },
+    {
+      "text": "Armour break plus Imploding Impacts gives the build a real single-target payoff at the top end",
+      "weight": 2
+    },
+    {
+      "text": "Answered Call summons Ancestral Spirits off a totem during the campaign, when the wall alone is thin",
+      "weight": 2
+    },
+    {
+      "text": "Cheap to start: a rare one-hand mace and the highest armour tower shield you can find",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Very-late scaling is weak: the wall explosion is flat off-hand physical damage, so it needs armour and gem levels to keep up",
+      "weight": 3
+    },
+    {
+      "text": "Both warcries, the wall and the fissure slam make the rotation busy in a pack",
+      "weight": 2
+    },
+    {
+      "text": "Shield Wall and Fortifying Cry both require an Armoured Shield, so there is no two-hand swap",
+      "weight": 3
+    },
+    {
+      "text": "Kaom's Madness costs 20% damage, 20% skill speed and 30% area on the linked Sunder",
+      "weight": 2
+    },
+    {
+      "text": "Answered Call is refunded at the fourth trial, so the totem layer is temporary by design",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 6,
+    "clear": 7,
+    "cost": 8,
+    "leveling": 6
+  },
+  "tree": {
+    "targets": [
+      "increased armour",
+      "increased block chance",
+      "increased physical damage",
+      "increased attack area damage",
+      "increased warcry area of effect",
+      "increased maximum life",
+      "armour also applies to elemental damage"
+    ],
+    "checkpoints": {
+      "campaign-wall": [],
+      "campaign-cry": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710
+      ],
+      "campaign-break": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629
+      ],
+      "campaign-shieldwall": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393
+      ],
+      "campaign-sunder": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921
+      ],
+      "campaign-guard": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921,
+        53294,
+        13474,
+        41657,
+        46023,
+        1865,
+        20350,
+        22616,
+        28510,
+        48305,
+        54811,
+        56061,
+        6544,
+        6898,
+        56910,
+        16084,
+        26324,
+        45992,
+        36163
+      ],
+      "maps-entry": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921,
+        53294,
+        13474,
+        41657,
+        46023,
+        1865,
+        20350,
+        22616,
+        28510,
+        48305,
+        54811,
+        56061,
+        6544,
+        6898,
+        56910,
+        16084,
+        26324,
+        45992,
+        36163,
+        14654,
+        15494,
+        47006,
+        51052,
+        57703,
+        17029,
+        27950,
+        43584,
+        57552,
+        30390,
+        38130,
+        16845,
+        17517,
+        22558,
+        43174,
+        58295,
+        13233,
+        28542,
+        33978,
+        46696,
+        53194
+      ],
+      "maps-armour": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921,
+        53294,
+        13474,
+        41657,
+        46023,
+        1865,
+        20350,
+        22616,
+        28510,
+        48305,
+        54811,
+        56061,
+        6544,
+        6898,
+        56910,
+        16084,
+        26324,
+        45992,
+        36163,
+        14654,
+        15494,
+        47006,
+        51052,
+        57703,
+        17029,
+        27950,
+        43584,
+        57552,
+        30390,
+        38130,
+        16845,
+        17517,
+        22558,
+        43174,
+        58295,
+        13233,
+        28542,
+        33978,
+        46696,
+        53194,
+        20547,
+        22975,
+        47263,
+        38345,
+        52298,
+        62216,
+        63114,
+        26070,
+        35876,
+        49023,
+        33340,
+        4527,
+        18448,
+        19873,
+        21387,
+        27439,
+        38707,
+        52126,
+        28950,
+        42111,
+        64870,
+        51267,
+        6872,
+        12817
+      ],
+      "endgame-imploding": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921,
+        53294,
+        13474,
+        41657,
+        46023,
+        1865,
+        20350,
+        22616,
+        28510,
+        48305,
+        54811,
+        56061,
+        6544,
+        6898,
+        56910,
+        16084,
+        26324,
+        45992,
+        36163,
+        14654,
+        15494,
+        47006,
+        51052,
+        57703,
+        17029,
+        27950,
+        43584,
+        57552,
+        30390,
+        38130,
+        16845,
+        17517,
+        22558,
+        43174,
+        58295,
+        13233,
+        28542,
+        33978,
+        46696,
+        53194,
+        20547,
+        22975,
+        47263,
+        38345,
+        52298,
+        62216,
+        63114,
+        26070,
+        35876,
+        49023,
+        33340,
+        4527,
+        18448,
+        19873,
+        21387,
+        27439,
+        38707,
+        52126,
+        28950,
+        42111,
+        64870,
+        51267,
+        6872,
+        12817,
+        21885,
+        49734,
+        59945,
+        1352,
+        11886,
+        22967,
+        26437,
+        34090,
+        21684,
+        20115,
+        33939,
+        51129
+      ],
+      "endgame-minmax": [
+        3936,
+        13397,
+        1207,
+        38323,
+        5710,
+        6015,
+        22928,
+        53443,
+        58528,
+        27373,
+        35426,
+        51248,
+        45363,
+        59767,
+        8406,
+        16725,
+        36629,
+        44659,
+        54232,
+        41031,
+        23570,
+        38646,
+        1913,
+        36709,
+        63393,
+        7721,
+        16168,
+        27726,
+        18629,
+        25374,
+        32416,
+        64327,
+        26532,
+        39594,
+        45969,
+        48631,
+        51369,
+        51921,
+        53294,
+        13474,
+        41657,
+        46023,
+        1865,
+        20350,
+        22616,
+        28510,
+        48305,
+        54811,
+        56061,
+        6544,
+        6898,
+        56910,
+        16084,
+        26324,
+        45992,
+        36163,
+        14654,
+        15494,
+        47006,
+        51052,
+        57703,
+        17029,
+        27950,
+        43584,
+        57552,
+        30390,
+        38130,
+        16845,
+        17517,
+        22558,
+        43174,
+        58295,
+        13233,
+        28542,
+        33978,
+        46696,
+        53194,
+        20547,
+        22975,
+        47263,
+        38345,
+        52298,
+        62216,
+        63114,
+        26070,
+        35876,
+        49023,
+        33340,
+        4527,
+        18448,
+        19873,
+        21387,
+        27439,
+        38707,
+        52126,
+        28950,
+        42111,
+        64870,
+        51267,
+        6872,
+        12817,
+        21885,
+        49734,
+        59945,
+        1352,
+        11886,
+        22967,
+        26437,
+        34090,
+        21684,
+        20115,
+        33939,
+        51129,
+        62034,
+        14655,
+        10508,
+        51821,
+        372,
+        53823,
+        65509,
+        41384,
+        51672,
+        31955
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-shieldwall": [
+        39365,
+        39411
+      ],
+      "campaign-sunder": [
+        39365,
+        39411
+      ],
+      "campaign-guard": [
+        39365,
+        39411,
+        1994,
+        47097
+      ],
+      "maps-entry": [
+        39365,
+        39411,
+        1994,
+        47097,
+        38769,
+        58704
+      ],
+      "maps-armour": [
+        39365,
+        39411,
+        1994,
+        47097,
+        38769,
+        58704
+      ],
+      "endgame-imploding": [
+        1994,
+        47097,
+        38769,
+        58704,
+        49380,
+        36659,
+        18585,
+        6127
+      ],
+      "endgame-minmax": [
+        1994,
+        47097,
+        38769,
+        58704,
+        49380,
+        36659,
+        18585,
+        6127
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-wall",
+          "level": 1,
+          "label": "Lv 1 — Rolling Slam behind a tower shield",
+          "summary": "The opener is a normal mace Warrior: Rolling Slam for packs, Mace Strike while it is on cooldown, and Infernal Cry to empower the next melee attacks with extra fire damage. Nothing here is the build yet. The one decision that matters is the off hand: Shield Wall and Fortifying Cry both require an Armoured Shield, so pick up a tower shield from the first drop and keep it equipped instead of chasing a second weapon.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Opener",
+              "gems": [
+                "Rolling Slam",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry"
+              ]
+            }
+          ],
+          "watch": "Level 1 grants no passive point, so the checkpoint is empty on purpose and the first point goes in at level 2. Keep the tower shield even while it is a white item: the wall skills will not socket without an Armoured Shield, and the off-hand armour is a direct damage stat for Shield Wall later on. Do not level Infernal Cry past the socket you can support; its empowered attacks are a bonus this early, not the clear.",
+          "reason": "Authored leveling opener from the Warrior archetype both references describe and the pinned RePoE 0.5.5.10 gem requirements; there is no PoB2 checkpoint at level 1 and nothing is measured.",
+          "goals": [
+            "Equip any tower shield before the first pack; the shield is the build, not the mace.",
+            "Spend the level-2 point on Melee Damage, then walk the attribute chain toward Brutal.",
+            "Buy Shield Charge as soon as the first uncut support gem is sold."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "tower shield base",
+                "armour"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "physical damage",
+                "added physical damage"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-cry",
+          "level": 6,
+          "label": "Lv 6 — Shield Charge and the warcry habit",
+          "summary": "Shield Charge turns the shield into the movement skill and teaches the pattern the build keeps: a shield attack that also breaks the wall. Infernal Cry now empowers several attacks because it grants one per 10 enemy Power in range, and Raging Cry extends what the warcry does. Herald of Ash is the first Spirit reservation and turns overkill damage into a burn that helps the clear while the mace is still weak.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Opener",
+              "gems": [
+                "Rolling Slam",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            }
+          ],
+          "watch": "Shield Charge is a travel skill, not a damage skill: use it to enter a pack, then warcry so the empowered swings carry the fight. If the mana bar empties, drop the Raging Cry socket before the Herald of Ash reservation, because the Spirit reservation is what keeps the clear honest in Act 1. The five points here are the shortest legal run to Brutal: one Melee Damage node, three attribute nodes and the notable itself.",
+          "reason": "Authored transition: the warcry-plus-shield-charge pattern is the archetype both references open with, mapped onto the pinned 1.0.0 Warrior start. Normal points at level 6 are five, so the checkpoint holds five nodes and ends on the nearest damage notable.",
+          "goals": [
+            "Run Shield Charge into every pack before the first warcry, not after it.",
+            "Take Melee Damage, then the attribute chain that ends on Brutal.",
+            "Reserve Herald of Ash and keep the Act 1 Spirit reward unspent until the wall exists."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "fire resistance",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Shield Charge"
+          }
+        },
+        {
+          "id": "campaign-break",
+          "level": 14,
+          "label": "Lv 14 — Smash, Reverberating Impact and the first armour break",
+          "summary": "Two notables arrive at 14. Smash raises melee damage and gives 40% more of it against heavy-stunned enemies, while Reverberating Impact breaks 25% more armour and adds attack area, which is the first real payoff for hitting things with a shield in the off hand. Armour Demolisher I goes onto the slam so the first hit already breaks armour, because Sunder and Anvil's Weight both pay out on targets whose armour is gone. The tower shield is upgraded to a Braced base at this level and starts carrying life as well as armour.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Opener",
+              "gems": [
+                "Rolling Slam",
+                "Brutality I",
+                "Armour Demolisher I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            }
+          ],
+          "watch": "Armour Demolisher I is there for the break, not for the damage number: it is what lets the level-22 wall and the level-31 Sunder find a target that is already broken. Smash only pays on heavy-stunned enemies, so keep the stun buildup from Brutal and do not skip the attribute nodes that carry Strength. Keep the belt at two charm slots from here on.",
+          "reason": "Authored: Smash and Reverberating Impact are the nearest damage and armour-break notables on the pinned 1.0.0 tree, and the armour-break support choice follows the Sunder and Anvil's Weight interactions. Not measured.",
+          "goals": [
+            "Take Smash, then Reverberating Impact.",
+            "Put Armour Demolisher I on the slam that hits first in every pack.",
+            "Cap fire and cold resistance before buying any damage roll."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 6,
+            "support": "Armour Demolisher I"
+          }
+        },
+        {
+          "id": "campaign-shieldwall",
+          "level": 22,
+          "label": "Lv 22 — Shield Wall and Answered Call",
+          "summary": "Shield Wall unlocks at level 22 and becomes the main skill: ram the shield into the ground, then shatter the segments with your own warcry, slam or Shield Charge so they explode for 100% more damage. The first trial award goes into Answered Call, which raises the totem limit and triggers Ancestral Spirits when you summon a totem, so a single totem adds pressure while the wall is being rebuilt. The wall and Shield Wave both add physical damage per 15 armour on the equipped shield, so a higher-armour Barricade base is a damage upgrade as well as a defensive one.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Brutality II",
+                "Fortress I",
+                "Skittering Stone I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Shield Charge",
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Only your own skills get the doubled explosion, so never let enemies chew through the wall: place it, then break it yourself within a second. The limit is two active walls with a six-second duration, so a wall that is not shattered is wasted mana. Fortifying Cry is still four levels away; until then Shield Charge and Infernal Cry are the detonators. Run the first trial as soon as it opens and take Answered Call first, because the campaign is where the Ancestral Spirits totem actually earns its slot.",
+          "reason": "Shield Wall requirements and its shatter rules are pinned RePoE 0.5.5.10 gem data cross-checked against the 1.0 skill page; the 1.0 change to a one-second base attack time is stated as a 1.0 fact. The Answered Call text is the 1.0.0 ascendancy node. Nothing is measured.",
+          "goals": [
+            "Finish the first trial and take Answered Call before buying any wall support.",
+            "Keep one totem down so Ancestral Spirits keeps triggering while the wall is rebuilt.",
+            "Upgrade to the highest-armour tower shield you can wear; armour on the shield is wall damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "added physical damage",
+                "melee skill levels"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 14,
+            "skill": "Shield Wall"
+          }
+        },
+        {
+          "id": "campaign-sunder",
+          "level": 31,
+          "label": "Lv 31 — Sunder, Fortifying Cry and Shield Wave",
+          "summary": "Level 31 is the real fork in the build. Sunder becomes the slam that leaves a fissure and, in 1.0, applies Sundered Armour to anything whose armour is fully broken. Fortifying Cry grants Guard and triggers Shield Wave whenever your shield attacks deal damage, and Shield Wave scales off the same shield armour as the wall, so the two skills share one gear stat. The tree picks up Relentless for armour, life regeneration and Strength, Sturdy Metal for 80% increased armour from the body armour, and Defender's Resolve for the first 12% of block.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Brutality II",
+                "Fortress I",
+                "Skittering Stone I"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Armour Break II",
+                "Heavy Swing"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Cooldown Recovery I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            }
+          ],
+          "watch": "Sunder cannot break armour itself, so the order is wall or mace hit until the armour bar is empty, then Sunder, then the Shield Wave from Fortifying Cry. Fortifying Cry has an eight-second cooldown that can be paid with an Endurance Charge; this guide does not build charge generation, so treat the bypass as a bonus and plan around the cooldown. Both the wall and Shield Wave are off-hand physical damage, so a stronger mace does less for them than a higher-armour shield does.",
+          "reason": "Sunder and Fortifying Cry requirements, the Sundered Armour interaction and the Shield Wave armour scaling are pinned gem facts checked against the 1.0 skill pages; the level-31 Sunder requirement is the 1.0 value. Not measured.",
+          "goals": [
+            "Bind Fortifying Cry and Infernal Cry to the weapon set that holds the shield.",
+            "Take Sturdy Metal and Reverberating Impact before any fire notable.",
+            "Keep a second, higher-armour tower shield in the stash for the level-45 swap."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "physical damage",
+                "added physical damage",
+                "melee skill levels"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "melee skill levels",
+                "strength",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 22,
+            "skill": "Sunder"
+          }
+        },
+        {
+          "id": "campaign-guard",
+          "level": 45,
+          "label": "Lv 45 — Warcaller's Bellow and the second award",
+          "summary": "The second trial buys Warcaller's Bellow: warcries now explode corpses for a quarter of their life as physical damage and, more importantly, warcries no longer expend their cooldown. That turns every pack into a wall-plus-warcry loop and makes the corpse explosion a real clear tool in the Interlude. Burn Away, Burning Strikes and Battle-hardened land on the tree in the same stretch: Burning Strikes converts 12% of physical damage to extra fire, which is what keeps Infernal Cry's empowered swings relevant, and Battle-hardened blunts critical hits while adding armour. Fortress II and Skittering Stone II come online on the wall, Scavenged Plating adds armour from Spirit, and the shield starts carrying armour-applies-to-elemental alongside life.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Brutality II",
+                "Fortress II",
+                "Skittering Stone II"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Armour Break III",
+                "Heavy Swing"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Prolonged Duration II",
+                "Cooldown Recovery I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash",
+                "Scavenged Plating"
+              ]
+            }
+          ],
+          "watch": "Warcaller's Bellow removes the cooldown cost but not the animation, so do not stand in the wall while warcrying; the wall is what you break, not what you hide behind. The corpse explosion is physical, which means the armour break from Sunder also raises it. If survivability is the problem in Act 4 and the Interlude, buy armour and life on the body armour before the third award.",
+          "reason": "The Warcaller's Bellow text is the 1.0.0 ascendancy node; the wall and warcry behaviour is pinned 0.5.5.10 gem data. The step is authored around the level-40 trial gate and is not measured.",
+          "goals": [
+            "Run the second trial and take Warcaller's Bellow.",
+            "Keep both warcries on the shield set so the corpse explosion and the wall share one empowerment.",
+            "Cap all three elemental resistances at 75% before the third trial."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life",
+                "armour also applies to elemental damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "armour",
+                "life",
+                "fire resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 31,
+            "slot": "body"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 62,
+          "label": "Lv 62 — Anvil's Weight and the third award",
+          "summary": "The third trial buys Anvil's Weight, which breaks armour equal to 10% of the hit damage dealt, and that is the moment the build stops relying on Armour Demolisher alone. Maps also bring the first real shield: a Goldworked or Blacksteel base with life, block and the elemental armour modifier. Ahn's Citadel and Kaom's Madness both require level 65, so the lineage supports are bought here and socketed one step later; until then the wall and the fissure run on their normal supports.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Brutality II",
+                "Fortress II",
+                "Skittering Stone II",
+                "Vanguard II"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Armour Break III",
+                "Heavy Swing",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Prolonged Duration II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash",
+                "Scavenged Plating"
+              ]
+            }
+          ],
+          "watch": "Anvil's Weight breaks armour from every hit, but only hits that land count, so accuracy and attack speed matter more than a bigger tooltip. The break also feeds Sunder's Sundered Armour, which is the single-target plan until Imploding Impacts. Do not socket Ahn's Citadel at level 62: the gem is level 65, and a red socket is wasted until then.",
+          "reason": "Anvil's Weight is the 1.0.0 ascendancy node; the 10%-of-hit-damage break and the lineage support levels are pinned gem facts. Everything is authored against the 1.0.0 tree and nothing is measured.",
+          "goals": [
+            "Run the third trial at level 60 or later and take Anvil's Weight.",
+            "Buy Ahn's Citadel and Kaom's Madness now, socket them at 65.",
+            "Hold 75% in all three elemental resistances with two Spirit reservations running."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life",
+                "armour also applies to elemental damage"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "physical damage",
+                "added physical damage",
+                "melee skill levels",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "life",
+                "resistance",
+                "added physical damage to attacks"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "slot": "body"
+          }
+        },
+        {
+          "id": "maps-armour",
+          "level": 78,
+          "label": "Lv 78 — Ahn's Citadel and Kaom's Madness",
+          "summary": "Both lineage supports go in at level 65 and are socketed from this step on. Ahn's Citadel re-lays Shield Wall along a fissure and adds 65% wall length, so one cast covers a whole corridor. Kaom's Madness gives Sunder three additional fissures at the cost of 20% damage, 20% skill speed and 30% area, which is a clear-speed trade rather than a damage gain. The tree finishes the warcry cluster with Bolstering Yell and Admonisher and picks up Devoted Protector for armour-applies-to-elemental.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Ahn's Citadel",
+                "Brutality III",
+                "Fortress II",
+                "Skittering Stone II"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Kaom's Madness",
+                "Armour Break III",
+                "Heavy Swing"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Prolonged Duration II",
+                "Cooldown Recovery II",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Vanguard II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash",
+                "Scavenged Plating"
+              ]
+            }
+          ],
+          "watch": "Ahn's Citadel changes the wall into a fissure line, so aim it down a lane instead of across one. Kaom's Madness is a clear tool: if a boss is the problem, swap it for a damage support and keep the fissure. Both lineage supports are drop-only and account-bound to the league they dropped in, so a fresh character should price them before planning around them; the fallback is the same loadout without either support.",
+          "reason": "Lineage effects and their drop sources are the 1.0 gem pages, cross-checked against the pinned extract, which contains both names. The 20%/20%/30% penalties are stated 1.0 values, not measured output.",
+          "goals": [
+            "Socket Ahn's Citadel on Shield Wall and Kaom's Madness on Sunder at level 65.",
+            "Take Bolstering Yell, Admonisher and Devoted Protector in that order.",
+            "Keep a damage support in the stash for boss invitations if Kaom's Madness feels slow."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "life",
+                "armour also applies to elemental damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour",
+                "life",
+                "block chance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "life",
+                "charm slots",
+                "warcry cooldown recovery"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 62,
+            "skill": "Kaom's Madness"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-imploding",
+          "level": 90,
+          "label": "Lv 90 — Imploding Impacts, Jade Heritage and the refund",
+          "summary": "The fourth trial is a rebuild. Answered Call and its Totem Life connector are refunded, and the four points buy Imploding Impacts and Jade Heritage plus the two nodes that reach them. Imploding Impacts makes fully broken armour increase all damage taken from hits and lets the break go below zero, which is exactly what Anvil's Weight and Sunder have been building towards; Jade Heritage adds a Jade stack every second and the Encase in Jade skill, which is the defensive half the build lacked. The tree also starts the armour-applies-to-elemental and shield block cluster.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Ahn's Citadel",
+                "Brutality III",
+                "Fortress II",
+                "Skittering Stone II",
+                "Vanguard II"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Kaom's Madness",
+                "Armour Break III",
+                "Heavy Swing",
+                "Armour Demolisher I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Prolonged Duration II",
+                "Cooldown Recovery II",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Magnified Area II",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash",
+                "Scavenged Plating"
+              ]
+            }
+          ],
+          "watch": "Refund the totem pair before spending the new points, or the trial will not fit eight. Imploding Impacts only pays on a target that is fully broken, so the rotation is Sunder until the bar is empty, then the wall and the warcries; on trash the corpse explosion from Warcaller's Bellow is faster. Jade Heritage is a slow stack, so do not judge it from one pack. The ascendancy is final from here.",
+          "reason": "Imploding Impacts and Jade Heritage texts are the 1.0.0 ascendancy nodes, and the refund is authored against the pinned Warbringer topology, which cannot hold all five notables in eight points. Not measured.",
+          "goals": [
+            "Refund Answered Call and Totem Life, then take Imploding Impacts and Jade Heritage.",
+            "Take Pile On, Vigilance and the shield block nodes before more warcry points.",
+            "Break the armour before you place the wall on any rare; the explosion inherits the break."
+          ],
+          "lookFor": [
+            {
+              "slot": "offhand",
+              "mods": [
+                "armour",
+                "block chance",
+                "maximum block chance",
+                "life"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "physical damage",
+                "melee skill levels",
+                "attack speed",
+                "strength"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "melee skill levels",
+                "strength",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 78,
+            "slot": "helmet"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Lv 100 — Voll's Protection and the armour wall",
+          "summary": "The level-100 target finishes the armour-applies-to-elemental line with Prism Guard and Voll's Protection, adds Towering Shield and Heatproof, and swaps the weapon for the best one-hand mace the budget allows. Voll's Protection turns 15% of armour into elemental mitigation and pays life and energy shield on block, which is the layer that makes the wall safe to stand next to. Thrillsteel is the only unique worth naming and stays optional: a rare armour helmet with life, block chance and chaos resistance is the fallback.",
+          "main": "Shield Wall",
+          "gems": [
+            {
+              "slot": "Wall",
+              "gems": [
+                "Shield Wall",
+                "Ahn's Citadel",
+                "Brutality III",
+                "Fortress II",
+                "Skittering Stone II",
+                "Vanguard II"
+              ]
+            },
+            {
+              "slot": "Fissure",
+              "gems": [
+                "Sunder",
+                "Kaom's Madness",
+                "Armour Break III",
+                "Heavy Swing",
+                "Armour Demolisher I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Fortifying Cry",
+                "Prolonged Duration II",
+                "Cooldown Recovery II",
+                "Raging Cry"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Magnified Area II",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Second Wind I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash",
+                "Scavenged Plating",
+                "Purity of Fire"
+              ]
+            }
+          ],
+          "watch": "This is a different character from the starter loadout, not a bigger version of it: the wall is the same skill, but the damage now comes from a fully broken target and a max-armour shield rather than from raw mace damage. Thrillsteel's current rolls and its 1.0 availability are UNKNOWN at the pin, so do not buy it blind. The last two points are passive, not ascendancy; the eight ascendancy points are fixed from level 90.",
+          "reason": "Authored level-100 target: the armour-applies-to-elemental and block notables are the pinned 1.0.0 nodes, and Thrillsteel is a pinned 0.5.5.10 unique whose 1.0 values are UNKNOWN. Nothing is measured and no damage number is claimed.",
+          "goals": [
+            "Finish Prism Guard, Towering Shield, Heatproof and Voll's Protection.",
+            "Quality Shield Wall and Ahn's Citadel before buying another damage roll; quality raises the shatter damage.",
+            "Keep chaos resistance above 0% and all three elemental resistances at 75% with Purity of Fire running."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "Thrillsteel",
+                "armour",
+                "life",
+                "block chance"
+              ],
+              "note": "Optional unique. Its 1.0 rolls and availability are UNKNOWN at the pin; a rare armour helmet with life, block chance and chaos resistance is the fallback."
+            },
+            {
+              "slot": "offhand",
+              "mods": [
+                "maximum armour",
+                "block chance",
+                "maximum block chance",
+                "armour also applies to elemental damage"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "armour",
+                "block chance",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 90,
+            "slot": "helmet"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "answered-call",
+      "award": 1
+    },
+    {
+      "node": "warcallers-bellow",
+      "award": 2
+    },
+    {
+      "node": "anvils-weight",
+      "award": 3
+    },
+    {
+      "node": "imploding-impacts",
+      "award": 4
+    },
+    {
+      "node": "jade-heritage",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXdty2ziTvvdToFQ1NbtVtCxSpA5JPFtJ5pT9JzOpOP-k9uoviGxJKFOABoCsaK_2IfYJ90m2ugFSpETZsmUnmRneuCgSxKHRh6-_huQX__FpkbMb0EYoedkJu70OA5mqTMjZZeefH348H3X-47uzF--4nf82fbUSOT6Jvjtj7AV9YjcC1m9VBpedD-9_-KHD0pwb8ytfwGXnI9daKN1h6ZxrnlrQv8AN5C9XVrk3pjw30GGW6xnY34tJ9P4VdtiCC3ml0muwP2m1Wl52wg7jJgWZva4NMNFCzkB3WI5dX3YGUeeCZvfGwsIwnlpxA3h9BfayM-x8d_bCf2Iio16tsDlcdn65YSH7v__5X1ZevFd5LuSMXeV8wSYwFzJjnFm1Bs3MXECeddjKwBWkSmYfgS-VpEHcqi52RoqqIw2KkdzFFfXGXs9REIzLjNk5sDXXqd6wOZ8Ie5-R-rU1xeWi3NXVgpt5wN7DDegJaG5xiW8WS57acuSp0MYyrhdqpdlEA7--z_hxdfwoKsb3V36tH3me03gvpVmDhoy95nl-n2GS6jD9cu_81dVKZqAD9qPSVkw3uMjXekMjljO4gfuMN6iOFyfFeP7qI9cpz3PQ3xr2CvJcrUtpGuqf8TXX99KYYU1jSjn6q5fyRuTfGvYRxGy-3To7F_oBY42qYw1HxVj-6uVcfmvYa2F5Bm7X_sHV4lvD3vJMgjH3GWlcHWncK0byV28Wy5ycj1dJE7D_5Bmwn0ELyyvGoWG6kvdaYtir2UWvHLq4_F3lKNB3WllIrVCyHMxbwvpuDWXsxQV5Hrq8uhZ5Xjgh-rD1QsXHx3BD37neWM4n6AN_W4JEl4g-9OV27Nc8Tw2NtfOA7oHkkxyyy47VK-h89-InWLBUraSlpzdcCy7tm-yy4-eD0-kwyRdwtYS0vM3cfe-Nww77Y8VzYTeXnV6HGRxtp493Od_gZN34P-VqwvPQz4LNYIHN34LlGbfcifbiJ_xDM_8JFrXp1BdxccsqXumVpYldrZZLpW11KeUz9ubOlfjXy1dOXc7-vPbW5Nru7Pn3MOWr3DJuLU-vn2rv3er8WOHPb3kKVcHhZ3ZltbiGOwX3FnIA18WpMmuc1XFi-0gx9qnE9UZOQUue569xjK2civuM7t8hqKLxa32yctXnc1BCF4Vv2nVTJ2KYr1f2gy8u-8Puls-EnL3WTY7KPTtKi_zbZW8nu929aR1ncG_VRODsnmrbnRo6LayKqqaed-57tZdTJVWf0XFS-noi-CEJtRH8bxPBD6nA1xHBr5ZCY378NOL6GTTPs9-mL828KiZ3m6kpowd3CKrSyamCqs3n_gH8SaiBr9Z3hXHrvB7feR1c00tSiu9hoXJh5qAbluaasG2b45e42_upKz042z9f4nBIzVv0-tdGrwc3_kvD168WyhyUWItldrDMQUl9PWDmlDrDnjdHZvcpbdqNsGfR7raXedS71Z6x7eNYsxv14Wjlw1odACwPRSzU42OBlkpnx6wOpYFlIk2VjO2yinvHY5RqT6fuVH1Wx6_m6lpYC1gVvbJKQkPc3bZg1OT49e30fbIyHpjqnw6BHTTcFoH9tRHYHR77yyGwpxbTL8CXuzk43qsn4AfFU7x-qmi20_jTAayDsvnsAOvPAd0PyuuLQfeDwPRRTqa0CLVFqC1C_VMj1B-FMSsNT2a25EhqcvN37rRWaneycPxo92WIX2HVoNlOPT9MLe5hqpV-H8FYD8zy-GVSRHo33xiR8vx7vuCzJiX_GfjNhl2thZwdu86Gjk_dxNvmepyW_7Sis4ZPo-PbILmTh9Wj590qX-voVKHtzOp4zXitVJ6ptXwPqbqBxpysaMKKNsc7v93eT13mwdm2CXqboLeZ56HM83Bc4DMppgKylxp4cwAsmzBsc48QWOv7EYLgwbm2ifbjVzIe56sFbcbYZoxNGePOyrZJ4wlZ40lr25vcqbnjzgr308fT8seTFnvLjNss8rGyyLkGuCWPPCGRdD0_YipZ7bBNJttk8uHJ5DutciVnkH2_wrOaSjZ7w7IZK9od4w8Pdf4IHvHWebe5dJtLt7l0m0u3uXSbSx9dtH5aCV2l_AYwXr3L6SsRNaxcPGPlwzth8053JwPovendn4A4-acGWu6h5R5a7uHPzD0cXPbvXM4wK2teb_H0HussXnmEBTbNrWVVWlbl78uqtIC5JZFaEulUEmln9Q080olE0klrv23SLZ3U0kktndR-KaDlV74mfuXEn1ds2ZV7ZTJzabwwm36CoirsozOYbZcn_-5Ew-xOYI52c7Qqd_Rg8ui09OzAHFsC6a9NILU0yzE6gJ7deL_e4J12f1f3uI2vdnrqkhon2NJIfzMaqeVVWl6l5VUetPS_GGnQUkUtvd7SSH_rWmlLkLUE2RMTZI_7X0Favqzly1q-rOXLvmq-7G8GIlomsGUCWybwz8cEtj_33lKfLfXZUp8t9dlSn38n6vPgcn-YTkUqQKZNWr59eHyo275z6g42TK2ldNuTgS3x-fUSn4_0X4lbxrNlPFvGs2U8W8azZTxbxrNlPFvGs2U8W8azZTxbxrNlPFvGs2U8W8azZTyPTkLpR8U_Cpk1bLd7yPDpPf4rT9njyUnH_ty-BqKypXL_PlTuZxTau5UWdvPb9Eeha1mku4965Z7cJa1qPyf_j7zanI4hvBnznwxdf9AAjDuR0GqGHSTFl5BWifCSBqeL9yrPie_K-YJNYI7ehzOr1qCZIQq4w6wG-B20EUpedsJ_9Toszbkxb9z_V3DX0lK89_e4SUFmr4tWEe6WsaA3P0ynkFpz2ekwqTLAi4v9OQ7Kn0ms_sNp9386S5J-TYiKzfkE1eRJ5xhGvWHQH_cHQTIMe0HY74-HQX_Uj_pNsw_jUsTu6mrBzTxg7-EG9AQ0mYE_b12uZiq0sUXhYYLswedd06AXJsEo7g386sLBMEqCKBpHoyDqJ8NeEA37w37QT-JoEPQHg2jsJBD0R4N4EMRhrx8GcTxIxkGc9Af9IAmjeBQk_TjuB0kc9aMgGSXRKEjGw8GwSW73_Efjn0E84TjsnyqjwbBXlxT2lwT9cRyG95VaMOj3x40699D_hflZhRgPBklFkoMkGgfDYRTWZRoORl6y4QglWJNv0h_GQTRI-pGXdTQcoqyjOBzcQ-79cTKOG6QfJ-PBOIhHg35Y7ETYH4yDJBxH4eFdCZN-7PYmGMT9qFG7H_zPZz7HFo0GiduncDyOD2_WIInjYDAaj_a3rR8P4yAc9EZx0xb2-kkviKJBOGjczn7UtKnRKAl7O1sbDvr33-BwkAybtjkZj6MgHvSifhAPe-NhEI_6veSW7Y_GcV0J4lEYBsmgN8C_47B3f7V4yE8Cf0mNiMcolWPUIur368oRD5I4CJN43Kgog1GcBOGwF42DcJiEwx3VSZLR_RVoOMZ3SY2iURJHQb_XH5cq1R8PR7coVtjv1dVrNByM71KyfjiMg7ifjOK7FG4wGA9Q7XqDRuXrJVGjCoakgkco4jDBHobDXj9IRtE4KVRzNOzFdQWNhqPkLjW9_y8rfSklTaLhnZo6jPbUNRqhyj2C0sbxyKtuOB6hKjoF7iXxMIjC_mjYpMzReJjsqHQPrxsUO-6PD6p3NMI7dSXvx726qiej4d0K34-TrdojUDxG-aMQIc0pJjCMsGXFEOIxtqybQzQY1o0iCqNBkETRePREBhKFg9JMwrDm04NBPBr2mkzm5O9afg4L6ifRPc0oxDXfbkvhaPT4FpWMkh27CsOkybqwiyAKR6Ok2dIGwzvtLe4PH8fq-uPC9uIePj1ogWgn97HDz2d78bg_6gXxeNiPSzsMo_EXsMZkPI6T02zywacAn9YW-8MocPYYhfETGWUv6Y2OM814kCR_XQMNx0nyRcy0j0b5FRnrYIhPR2iyxxhufxQ9pvn2jjPiYJAkvTGaMnKdSHDS1Wslp2LmuU734QqI5MXHZYPyKLC_zdiLN3K5skyuFhPQl51B5Mjfyw5IWGx-QbbXDVZpbCwewrvs_Kok1Jq_Ma-UMUX7FxfloG627iNd_6osmO-qfNZHrifYLWjyQqmSf6xAK23O1fR8rTmgS7HspteNkm7v7OzAu8Iwjp-1UJrZObdsimmjYVyrFVG56L6YsI5TNExYA_m0W-PWljmX1jADswXgBfUDnxCtAFvPQbINOkI8YYA0sQmIu9ACDFN6h501c46nFtGBLgJypfQuEeaGzcCi4_2GLZQGltFxIaZWFgn37ajoZPEjumJGkmZrtcqz50xIFnZ7jiOhYgG3lqe4LMnwvKYnToQ0FjiVh8JulARsPRfpHIW1xkEW_BoMdbLMeQrnXGbnJB6WK7XEmxvk3rs7SU7ON8Yzzzgynu9gnE3dWUS2FnbOBolfWg5yZudBQ2LEZuLGj-44urIHi-fEGHyymrOJ5jKdg2FT2ldgSy1SwAVFvW-84AK6dnIwS4CMRuv3vmFcA-_uUn_CVIiEHGbPUCtmmraejiS5wKfFbAbaVFlCpqZTXwwoBO5WNlF2vsfSVl_kWcaW_nBYsd1L0CxMiuhKOw0M_liJ5RIyP0zAjGKcLfinc9-uWpHApRixWOWWS1Ark2-ojwymINMtjPbjGcttt2ozZrVc5qLQAL5R0-mzXdrFW4sfHLD2w6xiYe8bp6rA5sIG-5De69Z0lecbNtHqGmTRiebCAEMp-YlZfg3SCbKeByzzlakgkHPu5ntu1TnkgDbKc5bmK0QT7BpgiTaG65Q0lfVc5LBV1Ez5pa6Vvu6yD3Ngs5XIgHzHys4VMupTrRbMrhUTMoMlyAykJVPTMAWNYvVugc9QSf2ucZ3OwW6W8Iw-vuWftMpzdsBXuVG5ZXNrl-bZxcXCte_OZhdLBdHFZCXy7JyamQu31ee4hPN12cl5pQ37N41GHvWiwXkYnYfhv5dbX3hEak1r-lQdeL1ed5cK6Knppqkbfu1eCpwpAx2kctblwgXTcE4jkrCKvvDVbNK164uVuXAr_1dpC42N6Czsvwp3sLcIt0VLboy4AcKdhekqOpLBc9yYbg99pdL2OZYWDY0mLF1pYO_hnfqB9bpJN-mGvedMKjtH1RC4b8JUFIAtgKP3Qa3qnp1RBBRy5i4YpxY83UqUZMN3zFEW02NzLrOATSDlKwN7rmHHI61Jtsoyo9JrsNQ3BgMumTtiCYU36dbrlClOBgx7iRYXUtdRsBOIvMwW6obWtlNoI7UiI8ciCT6rHpVisFjiAg1b4PHWMso4xSAHPRVlAKsHU5waOnhusYxl1QwsHlalV7fjWy14_pxcQL2shW3kVoL4xku0Pqt5zlxN3DCrLCxKrZD5pogaKnOuMOWLJRcz6YPNRq267KXF2pDjF3jOtLLuoCRfLoFr88z5vDLrKeZrcr4IylDlo5H7SEewqLXzonvVJmy-DS2VwNAgcqtK7IBBGs3PYxfDjKUY5x2cM5BqjQSFHfew5X5RpQj-GlAVigBOpeO0ODeZKuMUhGeZa5EqvTSwhSNd9h6MwBmgJ6Q9DApR4Yu5mBZTCtga-FLJ0s1jwH1WAQ47MXLCNeQbtAOM8JxNgISAVhcUWrv_uDC9xQIywS3km-7Z2Vu-NPSHqSXI7R66mE865wup1WBXgUdbBdWQCwRBtZI0PXc-Va2lBwHeI5BSuVk9Y5z9pPIMAw5kiBFf5Wg_FiCvew40ZNIWlF_AJrlKr1k659Uwvg15fioLleGxO91lrxB_5EICxXl3bMk5wIlaUfXEYlkFe3IuBkhVBknNwIRGF-qOeqAQBsm2EEdvuS7XmL1nbAJTRWANUUUdINqVlhWEKKRFEJNzCecODxZQryJxztIcuGar5UzzDJ7vokXXpzc_3-ManXeBGiUYu9_fuQOEVqm8vkFCznI4t-giLek9QS0CEbxETE6ShV83lps52bKQN8J5DeOMkKKTQbyAyGeJliGFoVBTtTMHVQLybex7uFEoSM-4KN14BqIZ9BBfUoPzoGFHSxbCiplzbWrKOFuilAotJt3lqV1xBGjGcm1N9-wM8ziMerimiTJm6x2Fcaof0J4GhY_qst9KC_Obs5JW5FXiaMIpP4PF0m4Cl2rUIsUEDG4kGajbD8LUZGjCRcNdh7qbbnmRalgCtx74EShfFwkaam4ubuB5U715AVzWPKLLDpkk72sw1ChZuknSlCbn6ELQggRDb6Ab7TaAY-9hNHDjEaRfrXep6Dhq0Jn2whKkrmaMBMAcQCMYvu_TSKNNZQirKL1YLXfzom-L7KcaTimVIPw1WVmLauCmey2cvaDnwJza-QJOQZKthczOV0umOUV8l8BOSVlQr-YKTZXlYiG8R0GLrASGrTxRHjnHrHh6johqN4eiOSyFlDzNncJiKr6yJuU5TqyIGyXSS3MuFoZJVUjQI1oyavRjcuMAIp8gAEPgj24VuQjj8iGY8xuBWo2vlFlv4decbZAdfsJTTZTPGARNLOVLVNsPc40MAIaAb43LLBQyAsKwf_76j19_-_grembKyISUkDE8JddlV2qlUzDPni5nCI7LCm578fFTgLOzKwsotwz02Tl7yLE9aoZ6h1CgYIqk0gt0kRVE_6zeF27v0mX4b8lhWS2uwbsWYbGbmktownEePdNuSvhkj0TRv_okhXy6t0bnsDdgnQ0hx5NBKgqGyJZeZ5siUQ7y7K7cg7ykRtoBDXgv4fAWll6z1XJXsC5XLuNVptWSRqAgKuyWy6jQUOmcG7KvArc6jNh1m3vv844Nzbbgo8zKrKqnQJ4yw_6AE7vkGBCUoKyIm3wn-uIa5-Pz_9yogh0pPFe3rgFSrbcJlEE3zbdEXYG7ttwT7ilxQj3P9b0jYQvJNJczj4G33_hBzSG8QVReRTDIc3RZ7WB4HdK67IlpMKBv-LbUQ4LDbyqReLyD9FBrstJe0eaQ-4DiANuWZSFrKrOUNfBrv62PdBDUWfJaYQ6AkNz4HBMdZhh3Xa-OXioSVr8I7NNlgHHBuaopip7POConm-N3SM-NXZHLRfELj69yaJ6m3_qoIDorORAlT15XkIE8kFfw3KeL5GvmwloHF4WcmQKrNhMLXdbwJVA2Q35LFcpOkdjjFDfiHNebo4vd1Gm9Ck_hEFwDjCA3seQbR1JLD9RQ-ZQpF49hVknwkHiHqPTAHrE44-yV5ikmEdyAi3fC-MSDkhTCo_WsCDmYNeSOi6HxvHbd77jsXouVxGSLeAo3gcglShNI1cK7Bjxi77zGM6b5otG7zKjQ4IFohf3flhNoT8sKgrPWwG3UfvlAuXS3qD6giuwWDJycKzyKJwFIEWhetZWXBIAzEILbxJ8QEquT3vtUS1H-YGa1WKDHcC97gtqlU74_0v8l_jYF1QPqLCzmEYB7qglg-HjWTAigzp3InM_FbA66IM9focNIEZOR4hEU8H169axpWQX-olo7dXvgCWP3EilYP6wkADlu7XVh4RR3uoUdVlWQ1IQccA6ceLUy8yWq0VWEAubTxT1mCq2uALe7RltNNfbKJcdVRlA9KFlyVa5ajYRlUEHsu3IhrG7It9E6-aK0rcKnbiNsmXohRe9raWaOOQRGzxnGI1fmKJNyxC7ofNh7yEHaHHEmQXfv-si1aJghNtzGwiurfeHqyq50tmH4fRXaKjbqfcOETDF3g3KKJRQi5rHoG3v6HlUoo2TzPRiV30BJHjrLDSMqpRDl41XsoUekS6jrbzqnMFltmvjAZ9vcmICKdzQup_Uywu_6aPRjrtYjdOmJd02SdJB8k1ggZ8KlzTdBdQhG3wPXOBC4uQtd4mfcMAwDBEFcQovguyR6MJHBatC5xzhUn0QRbEuYe8m4Z3ocSiECyBsZnU_JVxl02SuENS_XfBPQpfvBGwT6rpDwilubw_mc6wwQGOR40_sbV5CQFaW1Gmw6f7bXU6rkDWA881u9KzvMFMosYLdG6_L3Kq781hSoEp3dmuCChhxuuPQJ7-60J_kKTTjVwtK4c-fQ0S_zjIgJH1BZ5aeNnB3s_xAQQ5-E7ICQZf3Lmebel-w8EqqYiIsmwVZ7naHvxvvbqC-qNxNhhLpYJA73Pz1eGkuVFCZbaWaFj6qEFluKHq9cJrfbIgzlH9sMw1i1pN2jZSvZAOxwvdBlxGb7pKOgFStI8gjCmUIeYZAqyXwEu3zXEed6DulAFFLL3lXfxktTilujpen0Aub8Obegn2_ZxK2mVVIEFwD1SnpNFLpI7YvRvILc-9w2NWrm1WdYHd7iRU-T46rKVfh4QMkQ8hdyV4pIGeExihpW3TlJUeYSeJqCFl6cpjCK5JTiyRj6bQmEA-u5yskNapEp3W0-buGRhTtigcaPIQ8jmxvTFOQTVYLuccriMPNOqKpGBRZGgrlXJVI7ynynMuWL-6S2rxTyZqT9_wUFts8WSnpDQX6wiPb75Po26Df6Fa8npx5WLr3KVK00Vp3IrZBUHODF5K2Wj7iCtWEfCDv_gvE1VVL6ioAuOoZs6zWnVGpUAp36ZLVpIJhvOUthKYHOinMMGhkQOqXURFQfPsVRQKC9gxz-VIDws8jBVunnmWITQPzy36BVRWmILs03LuY1OG-vt3PKCwAZcZQlOUKF3tw8390WCj1VAtYfZPB4yYvyB5lSJiB9S1TvnXx9mwTMeT6tOG90rZBVNJjcs49ldx1bIafnjN9X-5yqF5TJAw_olvpHvukc3_U1lZp53TYzCuxkcO-0MIsK8t-bQeDE_AHBCGEEj9tlxn4GbpdaqalTW7PmnjXyReECBE-wFqAkOH6fKCQn4YwKQYhUTbdh7Q4qhglF31InEUo1FcDIN6C_dfhVEsejZ5tiC5R0u7Cz9fRF9oJfvYZKTdPwKQE3qsU7cteqbpXdr9VRVlL8saKTR3aOJycJ5DiiY4NFaueFMXxrviWT5pAv_HGQQ4XhdM4VAoiiJl-STDzPJxwzirN36hWbc8cvzujL-PiW5ik6VlITnLdAnJo5lpyo7Yehqi7-EJt1HqV2dicoQgdYRsUWWNC1VYxYf45Hc5AwsrB8XtqqQ054bN3X19GtLFQGeMPP_U152kctEK1mlZp2Wfih1LB60MtbBVZXAjp7U54AyvzkJF-aubLdFxfu1OrZi4t33M5_m77yrif67v8BRUxSXw==",
+    "codeHash": "37254fa0f341ee862cdea0aeaaef5123b6fc76eb926956723363549223656425",
+    "steps": [
+      "campaign-wall",
+      "campaign-cry",
+      "campaign-break",
+      "campaign-shieldwall",
+      "campaign-sunder",
+      "campaign-guard",
+      "maps-entry",
+      "maps-armour",
+      "endgame-imploding",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "Shield Wall Warbringer is a Warrior that fights around a wall it breaks itself. Shield Wall plants segments that explode when your own Slams, Warcries or Shield Charge shatter them, and your skills get 100% more damage out of that explosion than an enemy would; in 1.0 the skill attacks in one second instead of 1.25, which is what makes the place-and-break loop playable. Ahn's Citadel lays the wall along a fissure with 65% more length, and Kaom's Madness gives the Sunder fissure three extra branches for the price of 20% damage, 20% skill speed and 30% area. Fortifying Cry is the third leg: it grants Guard and triggers Shield Wave off shield attacks, and both Shield Wall and Shield Wave add physical damage per 15 armour on the equipped shield, so a max-armour tower shield is simultaneously the defence and the damage stat. Warbringer supplies the payoff: Anvil's Weight breaks armour equal to 10% of the hit, Imploding Impacts makes fully broken armour raise all damage taken, and Jade Heritage plus the armour-applies-to-elemental cluster keep you standing while the wall does the work. The guide is authored from two independent 1.0 references that agree on the archetype: the Maxroll Shield Wall Warbringer guide at https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide (read 2026-12-11) and the Warrior build index at https://www.poebuilds.cc/poe2/warrior, with every skill number re-read from https://poe2db.tw/us/Shield_Wall and https://poe2db.tw/us/Kaoms_Madness (read 2026-12-11). The passive tree is the official 1.0.0 export; gems and items are RePoE 0.5.5.10; nothing in this guide is a measurement.",
+      "facts": [
+        "Pinned data: official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items. The 1.0 tuning of Shield Wall and Sunder is quoted from the 1.0 skill pages, not from the pin.",
+        "Shield Wall requires level 22 and an Armoured Shield, and deals 100% more damage when your own skills destroy the segments; quality adds more of the same shatter damage.",
+        "Both Shield Wall and Shield Wave add physical damage per 15 armour on the equipped shield, so shield armour is the damage stat.",
+        "Ahn's Citadel and Kaom's Madness are level-65 lineage supports; Ahn's re-lays walls along a fissure, Kaom's adds three fissures to Sunder with 20% less damage, 20% less skill speed and 30% less area.",
+        "The Warbringer tree cannot hold all five authored notables in eight points, so Answered Call and its connector are refunded at the fourth trial.",
+        "No unique is required; Thrillsteel is optional and its 1.0 values are UNKNOWN at the pin."
+      ]
+    },
+    "leveling": {
+      "text": "Level as a mace Warrior with a tower shield in the off hand, because Shield Wall and Fortifying Cry will not socket without an Armoured Shield. Rolling Slam carries Acts 1 and 2, Shield Charge is the movement and the first wall-breaker, and Infernal Cry empowers melee attacks with extra fire damage. Shield Wall arrives at 22 together with the first trial; take Answered Call then, because the Ancestral Spirits totem is the only extra body the campaign gives you. At 31 the real rotation appears: break armour with the slam, Sunder for the Sundered Armour payoff, Fortifying Cry for Guard and Shield Wave, and Infernal Cry to shatter whatever wall is still standing. The second award at 40 is Warcaller's Bellow, which removes the warcry cooldown cost and adds the corpse explosion. Resistances first, armour and life second, weapon damage third: the wall and Shield Wave barely notice a better mace, and they notice a better shield immediately.",
+      "facts": [
+        "Level 1 has no passive point, so the first checkpoint is empty and the first allocation happens at level 2.",
+        "Shield Wall unlocks at 22 and needs the Armoured Shield tag; keep a tower shield equipped from level 1.",
+        "Armour first, then life, then resistances; mace damage is the last upgrade because the wall scales from the shield.",
+        "The first two trials are level 22 and 40; this plan takes Answered Call and then Warcaller's Bellow."
+      ]
+    },
+    "maps": {
+      "text": "Maps open with the third trial and Anvil's Weight, which is the first reliable armour break the build owns, and with a real shield: a Goldworked or Blacksteel tower shield carrying life, block chance and the elemental armour modifier. Both lineage supports are bought at 62 and socketed at 65, because their gem level is 65 and the sockets are wasted before that. Ahn's Citadel turns the wall into a lane-length fissure, which is a clear upgrade; Kaom's Madness turns Sunder into a wide fissure nest, which is a clear-speed tool with a real single-target cost, so keep a damage support in the stash for invitations. The tree spends maps finishing the warcry cluster, then Devoted Protector and the first armour-applies-to-elemental nodes, which is where the elemental mitigation of a pure armour build actually starts.",
+      "facts": [
+        "Anvil's Weight breaks armour equal to 10% of the hit damage, so attack speed and accuracy outrank tooltip damage.",
+        "Ahn's Citadel and Kaom's Madness are level 65 and drop-only; the fallback is the same loadout without either support.",
+        "Kaom's Madness costs 20% damage, 20% skill speed and 30% area on the linked skill.",
+        "Armour-applies-to-elemental nodes are the elemental defence; resistances are capped first, then converted."
+      ]
+    },
+    "bossing": {
+      "text": "The boss rotation is break, wall, shatter. Open with Sunder until the armour bar is empty, place Shield Wall beside the target and break it with Fortifying Cry or Shield Charge, then repeat while both warcries are live; Warcaller's Bellow means the warcry itself never sits on cooldown, so the corpse explosion only matters on adds. Imploding Impacts is the reason the break is first: a fully broken boss takes more damage from every hit, and Anvil's Weight keeps the break topped up. Fortifying Cry's Guard is the only defensive button in the kit, so use it before a slam wind-up rather than after. The honest limits are real: the wall explosion is flat off-hand physical damage, so pinnacle bosses outscale it, and this guide claims no damage number for it. Anything about 1.0 line-of-sight behaviour for a fissure-length wall, the exact Jade stack cap or Thrillsteel's 1.0 rolls is UNKNOWN at the pinned data. Sources: https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide (read 2026-12-11), https://www.poebuilds.cc/poe2/warrior (read 2026-12-11), https://poe2db.tw/us/Shield_Wall and https://poe2db.tw/us/Kaoms_Madness (read 2026-12-11).",
+      "facts": [
+        "Break the armour first, then place the wall; Imploding Impacts pays on fully broken targets.",
+        "Fortifying Cry is the only Guard source and Shield Wave is triggered by shield attacks that deal damage.",
+        "The wall explosion scales from off-hand physical damage and shield armour, so the build has weak very-late scaling.",
+        "Jade stack cap and Thrillsteel's 1.0 rolls are UNKNOWN at the pin."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Maxroll Shield Wall Warbringer guide and the poebuilds.cc Warrior index, with skill numbers re-read from the 1.0 poe2db pages for Shield Wall, Sunder, Fortifying Cry, Ahn's Citadel and Kaom's Madness.",
+        "Authored the Warbringer order Answered Call, Warcaller's Bellow, Anvil's Weight, then Imploding Impacts and Jade Heritage at the fourth trial; the Answered Call pair is refunded because the pinned 1.0.0 topology cannot hold five notables in eight points.",
+        "Built ten steps over three roots on the official 1.0.0 passive tree, ending on a level-100 armour-applies-to-elemental and block target distinct from the starter gear.",
+        "Marked Thrillsteel, the Jade stack cap and fissure-length wall behaviour UNKNOWN with fallbacks. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-wall": [
+      {
+        "slot": "Weapon 1",
+        "base": "Wooden Club",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "increased Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Splintered Tower Shield",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "increased Armour"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "increased Armour"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Chain Mail",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "increased Armour"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rough Greaves",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      }
+    ],
+    "campaign-cry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Slim Mace",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "increased Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Painted Tower Shield",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+12 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+18 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+9% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+12% to Lightning Resistance",
+          "+12 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-break": [
+      {
+        "slot": "Weapon 1",
+        "base": "Spiked Club",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 11 Physical Damage",
+          "increased Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Braced Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "increased Armour",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+12% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+8 to Strength",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+15% to Fire Resistance",
+          "Adds 2 to 4 Physical Damage to Attacks"
+        ]
+      }
+    ],
+    "campaign-shieldwall": [
+      {
+        "slot": "Weapon 1",
+        "base": "Warpick",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Physical Damage",
+          "increased Physical Damage",
+          "+1 to Level of all Melee Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Barricade Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "increased Armour",
+          "+16% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+60 to maximum Life",
+          "+16% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+16% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+10 to Strength",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+18% to Lightning Resistance",
+          "+22 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+18% to Fire Resistance",
+          "Adds 3 to 6 Physical Damage to Attacks"
+        ]
+      }
+    ],
+    "campaign-sunder": [
+      {
+        "slot": "Weapon 1",
+        "base": "Brigand Mace",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Adds 11 to 19 Physical Damage",
+          "increased Physical Damage",
+          "+1 to Level of all Melee Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rampart Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "increased Armour",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+80 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+18% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+12 to Strength",
+          "+1 to Level of all Melee Skills"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+28 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+22% to Fire Resistance",
+          "+28 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-guard": [
+      {
+        "slot": "Weapon 1",
+        "base": "Morning Star",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Adds 15 to 26 Physical Damage",
+          "increased Physical Damage",
+          "+2 to Level of all Melee Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Aged Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+60 to maximum Life",
+          "+8% of Armour also applies to Elemental Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "increased Armour",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+100 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+55 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "Has 2 Charm Slots",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+15 to Strength",
+          "+2 to Level of all Melee Skills"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+32 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+32 to maximum Life"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Bandit Mace",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Adds 22 to 38 Physical Damage",
+          "increased Physical Damage",
+          "+2 to Level of all Melee Skills",
+          "+18 to Strength"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Goldworked Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+80 to maximum Life",
+          "+12% of Armour also applies to Elemental Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "increased Armour",
+          "increased Block chance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+115 to maximum Life",
+          "+38% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+65 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "Has 3 Charm Slots",
+          "+26% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+18 to Strength",
+          "+2 to Level of all Melee Skills",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+38 to maximum Life",
+          "Adds 5 to 9 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+38 to maximum Life",
+          "+18% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-armour": [
+      {
+        "slot": "Weapon 1",
+        "base": "Crown Mace",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Adds 28 to 46 Physical Damage",
+          "increased Physical Damage",
+          "+3 to Level of all Melee Skills",
+          "+22 to Strength"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Fortress Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+95 to maximum Life",
+          "+16% of Armour also applies to Elemental Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "increased Armour",
+          "increased Block chance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+130 to maximum Life",
+          "+42% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+33% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+75 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+20 to Strength",
+          "+2 to Level of all Melee Skills",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+33% to Lightning Resistance",
+          "+42 to maximum Life",
+          "Adds 7 to 12 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+33% to Fire Resistance",
+          "+42 to maximum Life",
+          "+22% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-imploding": [
+      {
+        "slot": "Weapon 1",
+        "base": "Strife Pick",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 34 to 55 Physical Damage",
+          "increased Physical Damage",
+          "+3 to Level of all Melee Skills",
+          "+24 to Strength",
+          "increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Vaal Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+105 to maximum Life",
+          "+20% of Armour also applies to Elemental Damage",
+          "+3% to maximum Block chance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+105 to maximum Life",
+          "increased Armour",
+          "increased Block chance",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+145 to maximum Life",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "+36% to Fire Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+85 to maximum Life",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+22 to Strength",
+          "+3 to Level of all Melee Skills",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+35% to Lightning Resistance",
+          "+45 to maximum Life",
+          "Adds 9 to 15 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+35% to Fire Resistance",
+          "+45 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Fortified Hammer",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 42 to 68 Physical Damage",
+          "increased Physical Damage",
+          "+4 to Level of all Melee Skills",
+          "+28 to Strength",
+          "increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tawhoan Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "increased Block chance",
+          "+115 to maximum Life",
+          "+22% of Armour also applies to Elemental Damage",
+          "+4% to maximum Block chance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Armour Helmet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+115 to maximum Life",
+          "increased Armour",
+          "increased Block chance",
+          "+34% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Armour Body Armour",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "increased Armour",
+          "+160 to maximum Life",
+          "+48% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Armour Gloves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+38% to Fire Resistance",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Armour Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+95 to maximum Life",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+105 to maximum Life",
+          "Has 3 Charm Slots",
+          "+32% to Cold Resistance",
+          "increased Warcry Cooldown Recovery Rate"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+24 to Strength",
+          "+3 to Level of all Melee Skills",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+38% to Lightning Resistance",
+          "+48 to maximum Life",
+          "Adds 11 to 18 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Rare Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+38% to Fire Resistance",
+          "+48 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-wall": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-cry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-break": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-shieldwall": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Antidote Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Poisoned"
+        ]
+      }
+    ],
+    "campaign-sunder": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Antidote Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Poisoned"
+        ]
+      }
+    ],
+    "campaign-guard": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "maps-armour": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "endgame-imploding": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ]
+  }
+}
