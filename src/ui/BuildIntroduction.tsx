@@ -99,8 +99,10 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
 
 export default function BuildIntroduction({
   build,
+  notice,
 }: {
   build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings'>;
+  notice?: string;
 }) {
   const overview = overviewPreview(build.summary);
   const summarySentences = new Set(
@@ -132,6 +134,15 @@ export default function BuildIntroduction({
           Jump to progression guide <span aria-hidden="true" className="ml-1">↓</span>
         </a>
       </div>
+
+      {notice && (
+        <p
+          role="note"
+          className="rounded-lg border border-amber-500/30 bg-amber-500/[0.06] p-3 text-xs leading-relaxed text-amber-200"
+        >
+          {notice}
+        </p>
+      )}
 
       <div className="grid gap-3 md:grid-cols-2">
         <section

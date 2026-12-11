@@ -57,6 +57,7 @@ You can download the `.filter` file, copy its text, or write it directly to your
 - **Stable filenames and headers** — filenames are optional and derived from your selection when blank, accompanied by a version and preset hash in the file header.
 - **Safe rewrites and backups** — connected filters are rewritten automatically only when a stored snapshot confirms the file belongs to the same build and has not been edited externally; otherwise the panel prompts you to check and save, creating `.bak` backups.
 - **OS-aware hints and read/write check** — the panel displays OS-aware path hints and verifies read/write access.
+- **Autosave details** — the popups, the verified rewrite checks, and the cleanup of outdated files are explained in [Filter autosave and folder sync](./filter-folder-sync.html). The PoE 2 equivalent is [PoE 2 Build Planner autosave](./poe2-build-planner-sync.html).
 
 ### Browser support for folder writing
 

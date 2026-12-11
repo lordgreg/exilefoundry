@@ -1,11 +1,13 @@
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, posix, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
 import { readDeployEnv } from '../deploy-env.mjs';
 
 const SITE_ORIGIN = 'https://exilefoundry.app';
 const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
+const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
 const REPO_BLOB_BASE = `${REPO_URL}/blob/master`;
 
 function escapeHtml(value) {
@@ -504,6 +506,26 @@ a:hover {
   border-bottom: 0;
 }
 
+.docs-article figure {
+  margin: 1.5rem 0;
+}
+
+.docs-article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-700);
+  border-radius: 0.5rem;
+  background: var(--ink-950);
+}
+
+.docs-article figcaption {
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .docs-article hr {
   border: 0;
   border-top: 1px solid var(--ink-700);
@@ -795,6 +817,7 @@ ${STYLES}
           <a href="/filter.html">Filter</a>
           <a href="/docs/" aria-current="page">Docs</a>
           <a href="${REPO_URL}" target="_blank" rel="noreferrer noopener">GitHub</a>
+          <a href="${DISCORD_URL}" target="_blank" rel="noreferrer noopener">Discord</a>
         </nav>
       </div>
     </header>
@@ -867,6 +890,13 @@ export async function buildDocs({
       .filter((name) => name.endsWith('.html'))
       .map((name) => rm(resolve(targetDir, name))),
   );
+
+  const assetsSource = resolve(rootDir, 'docs/assets');
+  const assetsTarget = resolve(targetDir, 'assets');
+  await rm(assetsTarget, { recursive: true, force: true });
+  if (existsSync(assetsSource)) {
+    await cp(assetsSource, assetsTarget, { recursive: true });
+  }
 
   const written = [];
 

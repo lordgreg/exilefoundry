@@ -462,6 +462,7 @@ export function compileSeedFields(seed, file = seed.id) {
       gemInfo,
       output: {
         ...outputBase,
+        ...(seed.notice ? { notice: seed.notice } : {}),
         ...(stepped ? { steps: stepped } : {}),
         ratings,
         filter,

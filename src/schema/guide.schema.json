@@ -73,6 +73,11 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "description": "League id this guide was created for or last updated for. Must match a season in src/presets/poe1/league.yaml and the newest changelog entry."
     },
+    "notice": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Temporary update notice shown in the guide Introduction while its data is being re-authored."
+    },
     "changelog": {
       "type": "array",
       "minItems": 1,
