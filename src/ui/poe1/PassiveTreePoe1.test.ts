@@ -38,6 +38,11 @@ describe('PassiveTreePoe1 pointer cancellation', () => {
   });
 });
 
+  it('cancels the native touch gesture so iOS keeps the pointer stream', () => {
+    expect(source).toMatch(/addEventListener\('touchstart', blockNativeGesture, \{ passive: false \}\)/);
+    expect(source).toMatch(/addEventListener\('touchmove', blockNativeGesture, \{ passive: false \}\)/);
+  });
+
 describe('PassiveTreePoe1 keyboard access', () => {
   it('makes the SVG a single focus stop with documented arrow-key instructions', () => {
     expect(source).toMatch(/role="group"\s+tabIndex=\{0\}/);

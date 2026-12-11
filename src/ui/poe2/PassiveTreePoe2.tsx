@@ -837,6 +837,9 @@ export default function PassiveTreePoe2({
   }, [startPinch]);
 
   const onPointerDown = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    // Secondary guard for iOS: cancelling pointerdown is not enough on its own,
+    // but it keeps Safari from starting its gesture after the touch listeners.
+    if (event.pointerType === 'touch') event.preventDefault();
     suppressClick.current = false;
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -849,12 +852,24 @@ export default function PassiveTreePoe2({
   }, [startPinch]);
 
   const onPointerUp = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    const start = down.current;
+    const wasPinch = pinch.current !== null;
     pointers.current.delete(event.pointerId);
     if (pointers.current.size >= 2) startPinch();
     else pinch.current = null;
     const remaining = pointers.current.values().next().value ?? null;
     drag.current = remaining;
-  }, [startPinch]);
+    // The touch guards suppress the synthetic click, so a short touch pins its
+    // node here instead. A drag or a pinch never counts as a tap.
+    if (!wasPinch && event.pointerType === 'touch' && start &&
+        Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 4) {
+      const hit = pick(event);
+      pinned.current = Boolean(hit);
+      if (hit) setKeyboardNode(Number(hit.node.id));
+      setTooltip(hit);
+      suppressClick.current = true;
+    }
+  }, [pick, startPinch]);
 
   const onPointerCancel = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
     pointers.current.delete(event.pointerId);
@@ -902,6 +917,22 @@ export default function PassiveTreePoe2({
     svg.addEventListener('wheel', handler, { passive: false });
     return () => svg.removeEventListener('wheel', handler);
   }, [svg, tree, hideTooltip]);
+
+  // iOS Safari starts its own scroll/pinch gesture and fires `pointercancel`
+  // even when `touch-action: none` is set, which killed the two-finger pinch.
+  // Cancelling the native touch defaults keeps the pointer stream alive; a
+  // short touch is handled as a tap on pointerup because the synthetic click is
+  // suppressed.
+  useEffect(() => {
+    if (!svg) return;
+    const blockNativeGesture = (event: TouchEvent) => event.preventDefault();
+    svg.addEventListener('touchstart', blockNativeGesture, { passive: false });
+    svg.addEventListener('touchmove', blockNativeGesture, { passive: false });
+    return () => {
+      svg.removeEventListener('touchstart', blockNativeGesture);
+      svg.removeEventListener('touchmove', blockNativeGesture);
+    };
+  }, [svg]);
 
   if (failed) {
     return (
