@@ -2,7 +2,7 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 1.0.0 — 2026-12-11
 
 The PoE 2 tree moves to the official 1.0.0 export
 
