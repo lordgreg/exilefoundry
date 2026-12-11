@@ -36,7 +36,7 @@ npm run presets:build:poe2   # compile PoE 2 YAML presets
 npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
 REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
-npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned PoB2 Gems.lua
+npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned RePoE export
 npm run tree:poe2:extract    # refresh PoE 2 tree geometry from the pinned official export
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
