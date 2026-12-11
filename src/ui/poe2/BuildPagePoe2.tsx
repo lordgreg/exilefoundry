@@ -501,8 +501,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       )}
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-        Pinned game 0.5.5; PoB2 export v0.23.1. Schema validation is not proof of
-        correctness.
+        Pinned game data 0.5.5; PoB2 0.25.0 share codes on the PoE 2 1.0 tree.
+        Schema validation is not proof of correctness.
       </p>
     </GuidePageLayout>
   );
