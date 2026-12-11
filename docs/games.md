@@ -1,24 +1,26 @@
 # Supported games
 
-ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work is an explicitly gated local beta candidate that is not enabled on the public site; each game's data, capabilities, and verification stay strictly isolated.
+ExileFoundry serves Path of Exile 1 and Path of Exile 2 in production. Each game keeps its own data, capabilities, and verification, and never falls back to the other. The Path of Exile 2 filter builder runs on the beta capability channel and states every assumption it relies on.
 
 ## Current status
 
 | Game | Loot filters | Build guides |
 |---|---|---|
 | **Path of Exile 1** | Live | Live (authored guide snapshots and technical validation) |
-| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Authored; not yet verified |
+| **Path of Exile 2** | Public beta on the beta capability channel (each assumption stated in the rule's notice) | Live, authored against pinned `0.5.5` data with a visible `1.0` re-authoring notice |
 
-No dates or unimplemented features are promised for Path of Exile 2 verified guides.
+No dates are promised for the `1.0` re-authoring or for numerically verified PoE 2 guides.
 
-Path of Exile 2 guides stay on the pinned `0.5.5` data. Moving them to `1.0` needs Path of Building and GGG's `poe2-skilltree-export` (`https://github.com/grindinggear/poe2-skilltree-export`) refreshed first; the pinned export lives in `src/core/assets/official-tree/sources.ts`.
+Path of Exile 2 guides stay on the pinned `0.5.5` data and show a `1.0` update
+notice until they are re-authored. Moving them to `1.0` needs Path of Building
+and GGG's `poe2-skilltree-export` (`https://github.com/grindinggear/poe2-skilltree-export`) refreshed first; the pinned export lives in `src/core/assets/official-tree/sources.ts`.
 
 ## Shared core, per-game adapters
 
 ExileFoundry shares its framework-free domain core (`src/core/`) across games without sharing game assumptions:
 
 - **Explicit capability contracts** — [`src/core/games/capabilities.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/games/capabilities.ts) is the single machine-readable source of evidence and enablement states (`unverified`, `documented`, `parser-accepted`, `matching-verified`, `target-verified`, layered with `beta-enabled` or `production-enabled`).
-- **Nothing enabled by default** — missing observations stay `unverified`. `beta-enabled` requires an explicit assumption string and is typed to reject `target-verified` evidence; `production-enabled` requires `target-verified` evidence with no assumption.
+- **Nothing enabled by default** — missing observations stay `unverified`. `beta-enabled` requires an explicit assumption string and is typed to reject `target-verified` evidence; `production-enabled` requires `target-verified` evidence with no assumption. The public PoE 2 filter builder runs on the `beta` channel; nothing in the PoE 2 contract is production-enabled.
 - **Fail-closed rule emission** — an unsupported rule is rejected or omitted whole with a notice. ExileFoundry never drops a condition to force a rule to emit, and never widens a rule or falls back to Path of Exile 1 behaviour when handling Path of Exile 2.
 - **No GGG API automation** — the site stays account-free with no client runtime network calls, and no GGG API is called at build time or in CI.
 - **Game-scoped registry accessors** — base types, item classes, economy tiers, and presets are fetched through game-scoped accessors (`getGameBaseTypes`, `getGameClassRegistry`, `getGameEconomy`, `getGamePresets`) that throw if a dataset is missing rather than returning Path of Exile 1 data.
@@ -45,8 +47,10 @@ This pairing is a validation reference for beta work rather than proven release 
 
 ## Path of Exile 2 guide validation
 
-PoE 2 guides are authored and schema-validated. Path of Exile 1 data or
-snapshots are never substituted for Path of Exile 2.
+PoE 2 guides are authored and schema-validated, and `npm run verify:poe2`
+checks their point and ascendancy ledger. Path of Exile 1 data or snapshots are
+never substituted for Path of Exile 2, and damage, life and Spirit stay
+unmeasured.
 
 ## Further reading
 

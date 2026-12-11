@@ -61,7 +61,8 @@ can.
 
 ## Path of Exile 2
 
-Path of Exile 2 filter work is a gated beta and is not enabled on the public
-site. The server has no Path of Exile 2 channel and offers no Path of Exile 2
-support until that changes, so the status tracked on
-[Supported games](./games.html) is the only place to check.
+Path of Exile 2 guides and the PoE 2 beta filter builder are public on the
+site. The server has no dedicated Path of Exile 2 channel, so PoE 2 questions
+belong in `#help` and PoE 2 bugs and feedback in `#feedback`, with the same
+details as above. [Supported games](./games.html) is the only place to check
+what is live.
