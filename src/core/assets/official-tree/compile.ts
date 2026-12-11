@@ -2,11 +2,10 @@
  * Compile the browser/verifier PoE 2 passive-tree geometry from GGG's official
  * `poe2-skilltree-export` data.
  *
- * The 1.0 export dropped the top-level `edges` array and moved connection
- * orbits onto each node's `connections`. This compiler derives the same
- * geometry shape the PoB2 extractor produced, normalises the export's stat
- * markup, and maps the export's class and mastery flags onto the renderer's
- * existing fields.
+ * The export has no top-level `edges` array; each node's `connections` carry
+ * the connection orbits. This compiler derives the browser geometry from the
+ * nodes, normalises the export's stat markup, and maps the export's class and
+ * mastery flags onto the renderer's existing fields.
  */
 
 export interface OfficialTreeGeometrySource {
@@ -26,6 +25,7 @@ export interface Poe2TreeGeometryNode {
   readonly stats: readonly string[];
   readonly classesStart: readonly string[];
   readonly ascendancyName: string | null;
+  readonly ascendancyStart: boolean;
   readonly notable: boolean;
   readonly keystone: boolean;
   readonly group: number | null;
@@ -76,6 +76,7 @@ interface RawNode {
   readonly isKeystone?: unknown;
   readonly isMastery?: unknown;
   readonly isOnlyImage?: unknown;
+  readonly isAscendancyStart?: unknown;
   readonly group?: unknown;
   readonly orbit?: unknown;
   readonly orbitIndex?: unknown;
@@ -214,8 +215,8 @@ export function compilePoe2TreeGeometryFromOfficial(
     if (!Number.isInteger(rawNode.skill)) continue;
     const ascendancyId = stringOrNull(rawNode.ascendancyId);
     // Unnamed ascendancy slots are placeholders for classes that are not
-    // playable yet (e.g. Templar1 in the 1.0 preview). PoB2 prunes them; keep
-    // the same curated node set so the renderer never receives anonymous nodes.
+    // playable yet (e.g. Templar1). Drop them so the renderer never receives
+    // anonymous nodes.
     if (ascendancyId && !stringOrNull(rawNode.ascendancyName)
       && !ascendancyNames.has(ascendancyId)) continue;
     const id = String(rawNode.skill);
@@ -251,6 +252,7 @@ export function compilePoe2TreeGeometryFromOfficial(
       stats: normalizeOfficialStats(rawNode.stats),
       classesStart: [...new Set([...classStartNames, ...classStartIndices])],
       ascendancyName,
+      ascendancyStart: rawNode.isAscendancyStart === true,
       notable: rawNode.isNotable === true,
       keystone: rawNode.isKeystone === true,
       group: integerOrNull(rawNode.group),

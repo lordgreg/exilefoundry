@@ -44,7 +44,9 @@ describe('PoE 2 ascendancy awards', () => {
         (node) => node.ascendancyName === guide.ascendancy,
       );
       const byId = new Map(nodes.map((node) => [node.id, node]));
-      const start = nodes.find((node) => node.name === guide.ascendancy);
+      const start = nodes.find(
+        (node) => node.ascendancyStart === true || node.name === guide.ascendancy,
+      );
       expect(start, `${guide.id} ascendancy start`).toBeDefined();
 
       // The page maps a slug to the last matching node name, so mirror that.

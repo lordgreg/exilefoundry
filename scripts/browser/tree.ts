@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import treeFixture from './tree-fixture.json';
 import poe1GeometryJson from '../../src/generated/poe1/tree-geometry.json';
+import poe2GeometryJson from '../../src/generated/poe2/tree-geometry.json';
 import PassiveTreePoe1 from '../../src/ui/poe1/PassiveTreePoe1.tsx';
 import type { TreePoint, TreeView } from '../../src/core/builds/types.ts';
 import PassiveTreePoe2 from '../../src/ui/poe2/PassiveTreePoe2.tsx';
@@ -68,8 +69,15 @@ async function run() {
   const previousNodes = treeFixture.previousNodeIds;
   const unionIds = new Set([...currentNodes, ...previousNodes]);
   assert(treeFixture.gameVersion === '0.5.5', 'Fixture no longer targets the pinned PoE 2 game version');
-  assert(treeFixture.sourceBlobSha1 === '2fcfcadf078bb5b589f0757f5f27de716ae8cd74',
-    'Fixture no longer identifies the pinned passive-tree source');
+  const poe2Source = (poe2GeometryJson as {
+    source?: { tag?: string; commit?: string; sha256?: string };
+  }).source;
+  assert(
+    poe2Source?.tag === '1.0.0' &&
+      poe2Source.commit === '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18' &&
+      poe2Source.sha256 === '765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966',
+    'Committed PoE 2 tree no longer matches the pinned poe2-skilltree-export 1.0.0 data',
+  );
   assert(currentNodes[0] === treeFixture.keyboardFirstNodeId, 'Fixture must begin with a measured allocation after a long unallocated prefix');
   assert(unionIds.size === 72, 'Fixture comparison allocation union changed; update the browser expectations');
   assert(!currentNodes.includes(treeFixture.refundedNodeId), 'Refunded fixture node must not be in the selected checkpoint');

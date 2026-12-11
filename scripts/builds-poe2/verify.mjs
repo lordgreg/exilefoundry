@@ -198,10 +198,14 @@ export function topologyAdjacency(geometry) {
   return adjacency;
 }
 
-/** The ascendancy's own start node: its name and ascendancy name both match. */
+/**
+ * The ascendancy's own start node. The official export flags it and gives it
+ * its own name, so the name match is only a fallback for older geometry.
+ */
 function ascendancyStart(geometry, ascendancy) {
   for (const node of geometry.nodes ?? []) {
-    if (node.name === ascendancy && node.ascendancyName === ascendancy) return Number(node.id);
+    if (node.ascendancyName !== ascendancy) continue;
+    if (node.ascendancyStart === true || node.name === ascendancy) return Number(node.id);
   }
   return null;
 }

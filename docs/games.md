@@ -11,7 +11,7 @@ ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work i
 
 No dates or unimplemented features are promised for Path of Exile 2 verified guides.
 
-Path of Exile 2 guides stay on the pinned `0.5.5` data. Moving them to `1.0` needs Path of Building and GGG's `poe2-skilltree-export` (`https://github.com/grindinggear/poe2-skilltree-export`) refreshed first; the pinned export lives in `src/core/assets/official-tree/sources.ts`.
+Path of Exile 2 guides stay on the pinned `0.5.5` item and gem data, while the passive-tree geometry is compiled from GGG's pinned `1.0.0` [`poe2-skilltree-export`](https://github.com/grindinggear/poe2-skilltree-export); the pin lives in `src/core/assets/official-tree/sources.ts`. Moving the guides to `1.0` needs Path of Building and the guide snapshots refreshed first.
 
 ## Shared core, per-game adapters
 

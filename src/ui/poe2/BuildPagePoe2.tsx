@@ -331,7 +331,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Passive Tree
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Pinned 0.5.5 tree geometry with this step&apos;s normal allocations
+          Pinned 1.0.0 tree geometry with this step&apos;s normal allocations
           highlighted. The level-1 step previews the opening route until the
           first checkpoint; the full node and respec notes are in the Maps play
           notes below.
