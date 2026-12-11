@@ -9,11 +9,11 @@
   <a href="https://github.com/lordgreg/exilefoundry/actions/workflows/release.yml"><img src="https://github.com/lordgreg/exilefoundry/actions/workflows/release.yml/badge.svg" alt="Release status"></a>
 </p>
 
-ExileFoundry publishes authored Path of Exile 1 build guides and build-specific
-loot filters. Path of Exile 2 filter work
-exists as an explicitly gated local beta candidate and is not enabled on the
-public site. The site is static and account-free, with no runtime network
-calls.
+ExileFoundry publishes authored build guides and build-specific loot filters
+for Path of Exile 1 and Path of Exile 2. Each game keeps its own patch facts and
+data. The Path of Exile 2 filter builder is a public beta that states the
+assumption behind every rule it cannot verify. The site is static and
+account-free, with no runtime network calls.
 
 ## Explore
 
@@ -29,9 +29,9 @@ calls.
 
 - **Path of Exile 1:** live — build guides and build-specific
   filters.
-- **Path of Exile 2:** filter work is an explicitly gated local beta candidate
-  (`VITE_POE2_BETA_CANDIDATE` in a dev build) and is not enabled on the public
-  site; PoE 2 guides are authored and schema-validated.
+- **Path of Exile 2:** live — 13 build guides and a beta filter builder. The
+  passive tree is the official `1.0.0` export; gems and items stay on the
+  pinned RePoE `0.5.5.10` data until a 1.0 export exists.
 - **Guide data:** each guide links the Path of Building code for its selected
   step; methods, limits and ratings are in the documentation.
 - **Licence:** [MIT](https://exilefoundry.app/docs/licence.html).
