@@ -30,7 +30,11 @@ Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `EST
 ## Supported games
 
 - **Path of Exile 1** is live for both build guides and build-specific loot filters.
-- **Path of Exile 2** filter work exists as an explicitly gated local beta candidate using marked assumed capabilities; it is not enabled on the public site. The authored PoE 2 guide appears in the shared catalogue and is not yet verified.
+- **Path of Exile 2** is live for build guides and a beta filter builder. The
+  guides are authored against the pinned `0.5.5` data, so each shows a notice
+  until its `1.0` re-authoring is complete. The filter builder compiles on the
+  beta capability channel, where every rule whose client behaviour is not
+  verified carries a visible assumption instead of silent confidence.
 
 See [Supported games](./games.html) for how game data, capabilities, and compatibility are isolated.
 
