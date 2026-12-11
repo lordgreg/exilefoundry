@@ -128,7 +128,7 @@ describe('PassiveTreePoe2', () => {
     }
     expect(host.querySelectorAll('button')).toHaveLength(4);
     expect(svg!.querySelector('circle[fill="#e0c070"]')).not.toBeNull();
-    expect(svg!.querySelector('circle[data-node="2"]')).not.toBeNull();
+    expect(svg!.querySelector('[data-tree-surface]')).not.toBeNull();
   });
 
   it('draws the class art and its rings at the tree root', async () => {
