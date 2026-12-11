@@ -48,6 +48,16 @@ describe('seed-derived fields', () => {
     }
   });
 
+  it('carries an authored update notice outside the mechanics view', () => {
+    const seed = parse(
+      readFileSync(resolve(seedsDir, 'absolution-guardian.yaml'), 'utf8'),
+    );
+    seed.notice = 'Being re-authored for the next patch.';
+    const fields = compileSeedFields(seed, 'absolution-guardian.yaml');
+    expect(fields.output.notice).toBe(seed.notice);
+    expect(fields.mechanics).not.toHaveProperty('notice');
+  });
+
   it('does not include the measured tree in the refreshable seed view', () => {
     const seed = parse(
       readFileSync(resolve(seedsDir, 'absolution-guardian.yaml'), 'utf8'),

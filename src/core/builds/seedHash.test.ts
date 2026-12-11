@@ -11,6 +11,7 @@ function seed(ratings: Record<string, unknown> = { tankiness: 7, singleTarget: 8
     ratings,
     guide: { summary: { text: 'prose' } },
     season: 'covens',
+    notice: 'Being re-authored for the next patch.',
     changelog: [{ season: 'covens', date: '2026-11-01', notes: ['first'] }],
     leveling: { swaps: [{ gem: 'Frostblink', fromLevel: 4 }], brackets: [{ until: 100, skills: ['Arc'] }] },
     gearProfile: 'caster',
@@ -20,7 +21,7 @@ function seed(ratings: Record<string, unknown> = { tankiness: 7, singleTarget: 8
 describe('mechanics hash input', () => {
   it('leaves every editorial field out', () => {
     const mechanics = mechanicsOf(seed());
-    for (const key of ['guide', 'season', 'changelog', 'ratings']) {
+    for (const key of ['guide', 'season', 'changelog', 'ratings', 'notice']) {
       expect(mechanics, key).not.toHaveProperty(key);
     }
     expect(mechanics.leveling).not.toHaveProperty('swaps');
