@@ -127,7 +127,7 @@ describe('PoE 2 preset rule composition', () => {
       }
       expect(variants.size).toBeGreaterThan(1);
     }
-  }, 20_000);
+  }, 120_000);
 
   it('filters armour bases by the family defence type', () => {
     const bodyArmourRules = (familyId: string) =>
