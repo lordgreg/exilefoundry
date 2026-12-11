@@ -61,6 +61,8 @@ export function usePoe2TreeGeometry(): {
 /** The authored award ids use lowercase hyphenated node names. */
 export function ascendancySlug(name: string): string {
   return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
