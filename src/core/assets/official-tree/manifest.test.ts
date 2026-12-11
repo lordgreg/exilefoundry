@@ -151,6 +151,28 @@ describe('official tree data pairing', () => {
       sprites: {},
     })).toThrow(/edges/);
   });
+
+  it('accepts the 1.0 per-node connection shape without a top-level edges array', () => {
+    const poe2 = syntheticSource({
+      game: 'poe2',
+      assetMode: 'spritesheet-pairs',
+      categories: { present: ['passive-tree-data'], absent: [] },
+    });
+    const data = {
+      tree: 'Default',
+      classes: [{ name: 'Witch' }],
+      nodes: {
+        1: { skill: 1, out: ['2'] },
+        2: { skill: 2, connections: [{ to: '1', orbit: 0 }] },
+      },
+      groups: { 0: {} },
+    };
+    expect(validateTreeData(poe2, data)).toEqual({ nodes: 2, groups: 1, classes: 1 });
+    expect(() => validateTreeData(poe2, {
+      ...data,
+      nodes: { 1: { skill: 1 }, 2: { skill: 2 } },
+    })).toThrow(/connections/);
+  });
 });
 
 describe('official tree asset references', () => {
