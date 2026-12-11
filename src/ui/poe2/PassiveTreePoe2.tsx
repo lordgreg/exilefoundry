@@ -13,7 +13,7 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from 'react';
 import type { View } from '../treeView.ts';
-import { boundsOf, fitView, focalPoint, panView, zoomView } from '../treeView.ts';
+import { boundsOf, fitView, focalPoint, panView, pinchView, zoomView } from '../treeView.ts';
 import { directionForKey, nextNodeInDirection } from '../treeKeyboard.ts';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
 import { usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
@@ -46,6 +46,28 @@ const spriteImages = new Map<string, Promise<HTMLImageElement | null>>();
 /** A zoom-out at the whole-tree view computes the same view; skip the redraw. */
 function sameView(a: View, b: View): boolean {
   return a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
+}
+
+/**
+ * Midpoint and distance of the first two active pointers. Extra contacts are
+ * ignored so a palm rest cannot jump the pinch.
+ */
+function twoPointerGesture(
+  pointers: ReadonlyMap<number, { x: number; y: number }>,
+): { midX: number; midY: number; distance: number } | null {
+  let first: { x: number; y: number } | null = null;
+  let second: { x: number; y: number } | null = null;
+  for (const point of pointers.values()) {
+    if (!first) first = point;
+    else if (!second) {
+      second = point;
+      break;
+    }
+  }
+  if (!first || !second) return null;
+  const distance = Math.hypot(first.x - second.x, first.y - second.y);
+  if (!(distance > 0)) return null;
+  return { midX: (first.x + second.x) / 2, midY: (first.y + second.y) / 2, distance };
 }
 
 function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
@@ -140,6 +162,17 @@ export default function PassiveTreePoe2({
   const drag = useRef<{ x: number; y: number } | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);
   const pinned = useRef(false);
+  /** Every active contact, so a second finger turns the drag into a pinch. */
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  /** The view and finger span when the current pinch started. */
+  const pinch = useRef<{
+    start: View;
+    distance: number;
+    fx: number;
+    fy: number;
+  } | null>(null);
+  /** A pinch is a gesture, not a tap; the click it may synthesize is ignored. */
+  const suppressClick = useRef(false);
 
   const hideTooltip = useCallback(() => {
     pinned.current = false;
@@ -731,8 +764,46 @@ export default function PassiveTreePoe2({
     return nearest ? { node: nearest, x: event.clientX, y: event.clientY } : null;
   }, [hitRadius, svg, tree, view]);
 
+  const startPinch = useCallback(() => {
+    const points = twoPointerGesture(pointers.current);
+    if (!points || !view || !svg) return;
+    const focal = focalPoint(view, svg.getBoundingClientRect(), points.midX, points.midY);
+    pinch.current = { start: view, distance: points.distance, fx: focal.fx, fy: focal.fy };
+    drag.current = null;
+    down.current = null;
+    suppressClick.current = true;
+    hideTooltip();
+  }, [view, svg, hideTooltip]);
+
   const onPointerMove = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>) => {
+      if (pointers.current.has(event.pointerId)) {
+        pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      const gesture = pinch.current;
+      if (gesture && pointers.current.size >= 2 && svg && tree) {
+        const points = twoPointerGesture(pointers.current);
+        if (points) {
+          const focal = focalPoint(
+            gesture.start,
+            svg.getBoundingClientRect(),
+            points.midX,
+            points.midY,
+          );
+          setView((current) => {
+            if (!current) return current;
+            const next = pinchView(
+              gesture.start,
+              { fx: gesture.fx, fy: gesture.fy },
+              focal,
+              gesture.distance / points.distance,
+              tree.bounds,
+            );
+            return sameView(current, next) ? current : next;
+          });
+        }
+        return;
+      }
       const last = drag.current;
       if (last) {
         const dx = event.clientX - last.x;
@@ -754,31 +825,51 @@ export default function PassiveTreePoe2({
         setTooltip(null);
       }
     },
-    [pick, scale, tree, hideTooltip],
+    [pick, scale, tree, hideTooltip, svg],
   );
 
-  const onPointerLeave = useCallback(() => {
+  const onPointerLeave = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(event.pointerId);
+    if (pointers.current.size >= 2) startPinch();
+    else pinch.current = null;
     drag.current = null;
     if (!pinned.current) setTooltip(null);
-  }, []);
+  }, [startPinch]);
 
   const onPointerDown = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    suppressClick.current = false;
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    event.currentTarget.setPointerCapture(event.pointerId);
+    if (pointers.current.size >= 2) {
+      startPinch();
+      return;
+    }
     down.current = { x: event.clientX, y: event.clientY };
     drag.current = down.current;
-    event.currentTarget.setPointerCapture(event.pointerId);
-  }, []);
+  }, [startPinch]);
 
-  const onPointerUp = useCallback(() => {
-    drag.current = null;
-  }, []);
+  const onPointerUp = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(event.pointerId);
+    if (pointers.current.size >= 2) startPinch();
+    else pinch.current = null;
+    const remaining = pointers.current.values().next().value ?? null;
+    drag.current = remaining;
+  }, [startPinch]);
 
-  const onPointerCancel = useCallback(() => {
+  const onPointerCancel = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(event.pointerId);
+    if (pointers.current.size >= 2) startPinch();
+    else pinch.current = null;
     drag.current = null;
     down.current = null;
-  }, []);
+  }, [startPinch]);
 
   const onClick = useCallback(
     (event: ReactMouseEvent<SVGSVGElement>) => {
+      if (suppressClick.current) {
+        suppressClick.current = false;
+        return;
+      }
       const start = down.current;
       down.current = null;
       // A drag that moved more than a few pixels is a pan, not a click.

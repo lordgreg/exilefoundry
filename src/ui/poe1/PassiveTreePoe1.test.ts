@@ -33,7 +33,7 @@ describe('PassiveTreePoe1 pointer cancellation', () => {
   // guard for reset behavior and handler wiring, not a behavioral event test;
   // the missing browser-level assertion is a non-blocking test limitation.
   it('clears drag and click tracking when the browser cancels a pointer', () => {
-    expect(source).toMatch(/const onPointerCancel = useCallback\(\(\) => \{\s*drag\.current = null;\s*down\.current = null;/);
+    expect(source).toMatch(/const onPointerCancel = useCallback\(\(event[^)]*\) => \{[\s\S]*?drag\.current = null;\s*down\.current = null;/);
     expect(source).toMatch(/onPointerCancel=\{onPointerCancel\}/);
   });
 });

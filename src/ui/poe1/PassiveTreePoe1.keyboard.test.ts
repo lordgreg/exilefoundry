@@ -145,12 +145,45 @@ describe('PassiveTreePoe1 keyboard dismissal', () => {
   });
 
   it('still dismisses a pointer-pinned tooltip through the global Escape', async () => {
+    // The component measures the SVG to turn tree units into CSS pixels.
+    // happy-dom has no layout, so give SVG elements a box for this test.
+    const measured = (value: number) => ({
+      configurable: true,
+      get(this: Element) {
+        return this.tagName.toLowerCase() === 'svg' ? value : 0;
+      },
+    });
+    Object.defineProperty(Element.prototype, 'clientWidth', measured(300));
+    Object.defineProperty(Element.prototype, 'clientHeight', measured(300));
     const host = await mountTree();
     const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
-    const hit = host.querySelector<SVGCircleElement>('[data-node="22"]')!;
+    // Picking maps client pixels to tree units, so give the element a box;
+    // happy-dom has no layout and reports zeroes otherwise.
+    const rect = { left: 0, top: 0, width: 300, height: 300 };
+    svg.getBoundingClientRect = () => ({
+      ...rect,
+      x: 0,
+      y: 0,
+      right: 300,
+      bottom: 300,
+      toJSON: () => rect,
+    }) as DOMRect;
+    const [vx, vy, vw, vh] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+    const pixelsPerUnit = Math.min(rect.width / vw, rect.height / vh);
+    const offsetX = (rect.width - vw * pixelsPerUnit) / 2;
+    const offsetY = (rect.height - vh * pixelsPerUnit) / 2;
+    const point = {
+      x: offsetX + (100 - vx) * pixelsPerUnit,
+      y: offsetY + (0 - vy) * pixelsPerUnit,
+    };
 
+    const event = new MouseEvent('click', { bubbles: true });
+    // happy-dom drops clientX/clientY from the constructor, and the pick reads
+    // them to find the node under the pointer.
+    Object.defineProperty(event, 'clientX', { value: point.x });
+    Object.defineProperty(event, 'clientY', { value: point.y });
     act(() => {
-      hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 12, clientY: 12 }));
+      svg.dispatchEvent(event);
     });
     expect(tooltip(host)?.textContent).toContain('Middle Node');
 
@@ -159,5 +192,7 @@ describe('PassiveTreePoe1 keyboard dismissal', () => {
     expect(tooltip(host)).toBeNull();
     expect(status(host).textContent).toBe('');
     expect(svg).not.toBeNull();
+    delete (Element.prototype as { clientWidth?: number }).clientWidth;
+    delete (Element.prototype as { clientHeight?: number }).clientHeight;
   });
 });
