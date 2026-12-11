@@ -60,7 +60,7 @@ describe('published PoB 2 exports', () => {
     expect(slugs.get('minion-army-infernalist')).toEqual(
       expect.arrayContaining(['beidats-will', 'beidats-hand']),
     );
-    expect(slugs.get('twister-spirit-walker-huntress')).toContain('the-cathas-balance');
+    expect(slugs.get('twister-spirit-walker-huntress')).toContain('the-morrigans-balance');
     expect(slugs.get('poisonburst-arrow-pathfinder')).toContain('path-seeker');
   });
 });
