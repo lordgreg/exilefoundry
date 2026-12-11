@@ -485,8 +485,11 @@ export function validateTreeData(source: OfficialTreeSource, data: unknown): Off
       throw new Error('PoE 1 Atlas export must not contain passive classes');
     }
   } else {
-    if (!Array.isArray(data.edges)) {
-      throw new Error('PoE 2 export must contain an edges array');
+    const hasEdgeSource = Array.isArray(data.edges)
+      || (isPlainObject(data.nodes) && Object.values(data.nodes).some((node) =>
+        isPlainObject(node) && (Array.isArray(node.out) || Array.isArray(node.connections))));
+    if (!hasEdgeSource) {
+      throw new Error('PoE 2 export must contain an edges array or per-node connections');
     }
     if (classes === 0) throw new Error('PoE 2 export must contain classes');
     if ('sprites' in data) {

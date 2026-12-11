@@ -10,9 +10,11 @@ description: Author Path of Exile 2 guides with pinned PoE 2 facts and explicit 
 Read `AGENTS.md`, the guide schema selected by `scripts/yaml-validator.mjs`,
 and the repository's PoE 2 data and quest rewards. Use
 `src/builds-poe2/grim-pillars-spell-totem-oracle.json` for shape only. The
-repository's pinned data is game 0.5.5 with PoB2 v0.23.1
-(`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`); a guide's 0.5.0 prose label is a
-stale label, not a second pin. The
+repository pins the official PoE 2 1.0.0 passive-tree export
+(`src/generated/poe2/tree-geometry.json`, from GGG's
+`poe2-skilltree-export`) and PoB2 v0.25.0 for share codes; gem and item facts
+stay on RePoE 0.5.5.10 until a 1.0 export exists. State that split wherever a
+guide cites pinned data. The
 [scoped oracle approval](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634)
 does not authorize publication. Follow the [catalogue backlog](references/catalogue.md):
 Spark Chronomancer first, with owner acceptance on desktop and mobile before
@@ -24,9 +26,10 @@ Use the [shared evidence sources](../references/sources.md): `poebuilds.cc`,
 `pobarchives.com`, the official ladder at `https://pathofexile2.com/ladders`,
 `poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat
 their builds as dated editorial references, not as ladder truth. Record the URL,
-author, league, date read and the exact variant used. Keep the repository pin:
-repository data 0.5.5 and PoB2 v0.23.1. If a source is from another patch, say
-so and do not present its numbers as 0.5.5 proof.
+author, league, date read and the exact variant used. Keep the repository pins:
+the 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, and PoB2 v0.25.0.
+If a source is from another patch, say
+so and do not present its numbers as 1.0 tree proof.
 
 Do not scrape poe.ninja, the ladders, GGG APIs or any character ladder. Do not
 use undocumented internal endpoints or authenticated data. Do not add popularity

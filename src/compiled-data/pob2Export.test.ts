@@ -23,13 +23,13 @@ describe('published PoB 2 exports', () => {
       const stepIds = steps.map((step) => step.id);
       expect(pob.steps).toEqual(stepIds);
       expect(pob.steps).toContain(pob.checkpoint);
-      expect(pob.ref).toBe('v0.23.1');
+      expect(pob.ref).toBe('v0.25.0');
       expect(pob.codeHash).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash('sha256').update(pob.code).digest('hex')).toBe(pob.codeHash);
 
       const xml = inflateSync(Buffer.from(pob.code, 'base64url')).toString('utf8');
       expect(xml).toContain('<PathOfBuilding2>');
-      expect(xml).toContain('treeVersion="0_5"');
+      expect(xml).toContain('treeVersion="1_0"');
       expect(xml.match(/<Spec /g)?.length).toBe(steps.length);
       expect(xml.match(/<SkillSet /g)?.length).toBe(steps.length);
       expect(xml.match(/<ItemSet /g)?.length).toBe(steps.length);
@@ -60,7 +60,7 @@ describe('published PoB 2 exports', () => {
     expect(slugs.get('minion-army-infernalist')).toEqual(
       expect.arrayContaining(['beidats-will', 'beidats-hand']),
     );
-    expect(slugs.get('twister-spirit-walker-huntress')).toContain('the-cathas-balance');
+    expect(slugs.get('twister-spirit-walker-huntress')).toContain('the-morrigans-balance');
     expect(slugs.get('poisonburst-arrow-pathfinder')).toContain('path-seeker');
   });
 });

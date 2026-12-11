@@ -8,9 +8,17 @@ import {
 import TreeSprite from '../assets/TreeSprite.tsx';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
 
+/**
+ * The ascendancy start node is flagged by the export. Older geometry named it
+ * after the ascendancy, so the name fallback stays for that shape.
+ */
+function isAscendancyStart(node: Poe2TreeGeometryNode, ascendancyName: string): boolean {
+  return node.ascendancyStart === true || node.name === ascendancyName;
+}
+
 /** Node art is sized in tree units, like the PoE 1 ascendancy graph. */
 function nodeDiameter(node: Poe2TreeGeometryNode, ascendancyName: string): number {
-  if (node.name === ascendancyName) return 60;
+  if (isAscendancyStart(node, ascendancyName)) return 60;
   if (node.keystone) return 60;
   if (node.notable) return 54;
   return 40;
@@ -26,7 +34,7 @@ function nodeHitRadius(node: Poe2TreeGeometryNode, ascendancyName: string): numb
 }
 
 function nodeKind(node: Poe2TreeGeometryNode, ascendancyName: string): string {
-  if (node.name === ascendancyName) return 'Ascendancy start';
+  if (isAscendancyStart(node, ascendancyName)) return 'Ascendancy start';
   if (node.keystone) return 'Keystone';
   if (node.notable) return 'Notable';
   return 'Passive';
@@ -74,7 +82,7 @@ export default function AscendancyPanelPoe2({
     if (nodes.length === 0) return null;
     const byId = new Map(nodes.map((node) => [node.id, node]));
     const selected = new Set(selectedNodeIds.map(String));
-    const start = nodes.find((node) => node.name === ascendancyName);
+    const start = nodes.find((node) => isAscendancyStart(node, ascendancyName));
     if (start) selected.add(start.id);
     const edges: [string, string][] = [];
     const seenEdges = new Set<string>();

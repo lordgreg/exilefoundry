@@ -85,7 +85,7 @@ function GemTooltip({
       </strong>
       {fact?.sourceName && (
         <span className="mt-0.5 block text-[10px] text-zinc-500">
-          Pinned 0.5.5 source record: {fact.sourceName}
+          RePoE 0.5.5.10 source record: {fact.sourceName}
         </span>
       )}
       {fact && fact.tags.length > 0 && (
@@ -122,7 +122,7 @@ function GemTooltip({
         <span className="mt-1 block text-zinc-400">{gem.note}</span>
       )}
       <span className="mt-1 block text-[10px] text-zinc-500">
-        Pinned 0.5.5 metadata; no measured quality or links.
+        RePoE 0.5.5.10 metadata; no measured quality or links.
       </span>
     </>
   );
@@ -401,7 +401,8 @@ export default function GemsPoe2({
           </h3>
           <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
             One main gem and up to five linked sockets. Hover or tap a gem for its
-            pinned 0.5.0 metadata. The guide does not claim measured quality or links.
+            pinned RePoE 0.5.5.10 metadata. The guide does not claim measured
+            quality or links.
           </p>
           <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[9px] uppercase tracking-[0.12em] text-zinc-600">
             <span>{visibleGroups.length} links</span>

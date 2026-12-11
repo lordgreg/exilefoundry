@@ -63,7 +63,7 @@ npm run verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by
 `npm test` runs `verify:poe2`. It checks node existence, connected checkpoints,
 legal checkpoint-to-checkpoint respecs, the passive point budget, ascendancy
 allocations of two points per trial, the trial level gates, gear slots and
-gem-link sizes against the pinned 0.5.5 tree geometry. It is not a Path of
+gem-link sizes against the pinned 1.0.0 tree geometry. It is not a Path of
 Building measurement and does not prove damage, life or Spirit.
 
 ### Optional PoB 2 numerical check

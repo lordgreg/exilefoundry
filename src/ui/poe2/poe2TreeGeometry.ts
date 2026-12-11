@@ -8,6 +8,8 @@ export interface Poe2TreeGeometryNode {
   stats?: string[];
   classesStart?: string[];
   ascendancyName?: string | null;
+  /** The ascendancy's start node; the export gives it its own name. */
+  ascendancyStart?: boolean;
   notable?: boolean;
   keystone?: boolean;
   connections?: string[];
@@ -59,6 +61,8 @@ export function usePoe2TreeGeometry(): {
 /** The authored award ids use lowercase hyphenated node names. */
 export function ascendancySlug(name: string): string {
   return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')

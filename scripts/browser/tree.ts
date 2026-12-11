@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import treeFixture from './tree-fixture.json';
 import poe1GeometryJson from '../../src/generated/poe1/tree-geometry.json';
+import poe2GeometryJson from '../../src/generated/poe2/tree-geometry.json';
 import PassiveTreePoe1 from '../../src/ui/poe1/PassiveTreePoe1.tsx';
 import type { TreePoint, TreeView } from '../../src/core/builds/types.ts';
 import PassiveTreePoe2 from '../../src/ui/poe2/PassiveTreePoe2.tsx';
@@ -67,11 +68,18 @@ async function run() {
   const currentNodes = treeFixture.currentNodeIds;
   const previousNodes = treeFixture.previousNodeIds;
   const unionIds = new Set([...currentNodes, ...previousNodes]);
-  assert(treeFixture.gameVersion === '0.5.5', 'Fixture no longer targets the pinned PoE 2 game version');
-  assert(treeFixture.sourceBlobSha1 === '2fcfcadf078bb5b589f0757f5f27de716ae8cd74',
-    'Fixture no longer identifies the pinned passive-tree source');
+  assert(treeFixture.gameVersion === '1.0.0', 'Fixture no longer targets the pinned PoE 2 game version');
+  const poe2Source = (poe2GeometryJson as {
+    source?: { tag?: string; commit?: string; sha256?: string };
+  }).source;
+  assert(
+    poe2Source?.tag === '1.0.0' &&
+      poe2Source.commit === '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18' &&
+      poe2Source.sha256 === '765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966',
+    'Committed PoE 2 tree no longer matches the pinned poe2-skilltree-export 1.0.0 data',
+  );
   assert(currentNodes[0] === treeFixture.keyboardFirstNodeId, 'Fixture must begin with a measured allocation after a long unallocated prefix');
-  assert(unionIds.size === 72, 'Fixture comparison allocation union changed; update the browser expectations');
+  assert(unionIds.size === 90, 'Fixture comparison allocation union changed; update the browser expectations');
   assert(!currentNodes.includes(treeFixture.refundedNodeId), 'Refunded fixture node must not be in the selected checkpoint');
   assert(previousNodes.includes(treeFixture.refundedNodeId), 'Refunded fixture node must exist in the prior checkpoint');
   assert(currentNodes.includes(treeFixture.retainedNodeId) && previousNodes.includes(treeFixture.retainedNodeId),
@@ -107,12 +115,12 @@ async function run() {
   const markers = svg.querySelectorAll('circle, rect');
   const circles = svg.querySelectorAll('circle');
   const rectangles = svg.querySelectorAll('rect');
-  assert(svg.querySelectorAll('g[data-node-id]').length === 4914,
+  assert(svg.querySelectorAll('g[data-node-id]').length === 5422,
     'Rendered SVG group count differs from the pinned positioned tree geometry');
-  assert(markers.length === 4914, 'Circle and rectangle markers do not cover every positioned node');
-  assert(svg.querySelectorAll('title').length === 4914,
+  assert(markers.length === 5422, 'Circle and rectangle markers do not cover every positioned node');
+  assert(svg.querySelectorAll('title').length === 5422,
     'Rendered marker title count differs from positioned tree nodes');
-  assert(svg.querySelectorAll('line').length === 5149, 'Rendered connector edge count differs from pinned geometry');
+  assert(svg.querySelectorAll('line').length === 5657, 'Rendered connector edge count differs from pinned geometry');
 
   const allocationDetails = [...host.querySelectorAll('details')]
     .find((details) => details.querySelector('summary')?.textContent?.startsWith('Allocation node IDs'));
@@ -148,7 +156,7 @@ async function run() {
   assert(marker(treeFixture.ascendancyNodeId)?.tagName.toLowerCase() === 'rect',
     'Allocated ascendancy node is missing its diamond marker');
   assert(marker(treeFixture.ascendancyNodeId)?.querySelector('title')?.textContent
-    ?.includes('Sacred Flow — +40 to Spirit for each of your empty Charm slots (new allocation) (ascendancy node: Shaman)'),
+    ?.includes('Shared Companion Damage — Companions deal 10% increased Damage 10% increased Damage while your Companion is in your Presence (new allocation) (ascendancy node: Spirit Walker)'),
   'Ascendancy marker title differs from its generated metadata and checkpoint state');
 
   svg.focus();
@@ -157,21 +165,21 @@ async function run() {
   assert(tooltipText().includes('Focus the tree'), 'Shared tooltip does not explain keyboard navigation');
 
   await pressArrow(svg);
-  assert(tooltipText().includes('Critical Mastery'), 'First keyboard step did not reach the checkpoint allocation');
+  assert(tooltipText().includes('Attack Damage and Companion Damage as Cold'), 'First keyboard step did not reach the checkpoint allocation');
   assert(tooltipText().includes('New allocation'), 'Keyboard tooltip omitted the selected checkpoint state');
   assert(tooltipText().includes('Weapon set: 1'), 'Keyboard tooltip omitted the recorded weapon-set assignment');
 
   await pressArrow(svg);
-  assert(tooltipText().includes('Sacred Flow'), 'Keyboard navigation skipped the allocated ascendancy node');
-  assert(tooltipText().includes('Ascendancy: Shaman'), 'Shared tooltip omitted generated ascendancy metadata');
+  assert(tooltipText().includes('Shared Companion Damage'), 'Keyboard navigation skipped the allocated ascendancy node');
+  assert(tooltipText().includes('Ascendancy: Spirit Walker'), 'Shared tooltip omitted generated ascendancy metadata');
   assert(tooltipText().includes('Weapon set: 2'), 'Ascendancy tooltip omitted its weapon-set assignment');
 
-  await navigateUntil(svg, () => tooltipText().includes('Hazard Damage'), unionIds.size,
+  await navigateUntil(svg, () => tooltipText().includes('Projectile Damage'), unionIds.size,
     'Keyboard navigation did not reach the retained checkpoint allocation');
   assert(tooltipText().includes('Allocated at both stages'), 'Comparison tooltip omitted retained-node status');
   assert(tooltipText().includes('Weapon set: 1 and 2'), 'Comparison tooltip omitted exact shared weapon sets');
 
-  await navigateUntil(svg, () => tooltipText().includes('Bleed Chance'), unionIds.size,
+  await navigateUntil(svg, () => tooltipText().includes('Attack Damage and Accuracy'), unionIds.size,
     'Keyboard navigation did not reach the prior-only checkpoint allocation');
   assert(tooltipText().includes('Refunded'), 'Comparison tooltip omitted refunded-node status');
 
