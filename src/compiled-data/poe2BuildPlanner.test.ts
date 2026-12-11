@@ -181,8 +181,22 @@ describe('PoE 2 Build Planner export', () => {
 
   it('reports official ids the guide data cannot represent instead of guessing', () => {
     const guide = POE2_GUIDES.find((entry) => entry.id === 'arc-stormweaver')!;
-    const exported = buildPoe2BuildPlannerFile(guide);
+    const step = poe2OrderedSteps(guide)[1].id;
+    const broken = {
+      ...guide,
+      tree: {
+        ...guide.tree,
+        checkpoints: {
+          ...guide.tree.checkpoints,
+          [step]: [...(guide.tree.checkpoints?.[step] ?? []), '99999999'],
+        },
+      },
+    } as typeof guide;
+    const exported = buildPoe2BuildPlannerFile(broken);
     expect(exported.warnings.length).toBeGreaterThan(0);
+    expect(exported.warnings).toContain(
+      'Passive 99999999 has no official PassiveSkills id.',
+    );
     expect(new Set(exported.warnings).size).toBe(exported.warnings.length);
     expect(
       exported.warnings.every((warning) =>
