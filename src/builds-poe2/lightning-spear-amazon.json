@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "game": "poe2",
   "season": "forbidden-rites",
+  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0. Path of Exile 2 1.0 also removed the Ranger crit-chance wheel this plan bought, so the crit scaling needs a re-author.",
   "id": "lightning-spear-amazon",
   "name": "Lightning Spear Amazon",
   "className": "Huntress",
@@ -153,7 +154,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -201,7 +202,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -224,7 +225,8 @@
         36677,
         36071,
         13895,
-        10265
+        10265,
+        9227
       ],
       "maps-hybrid": [
         56651,
@@ -259,7 +261,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -298,15 +300,18 @@
         26400,
         8904,
         61196,
-        58329,
         31950,
         8569,
         47177,
-        40760,
-        21779,
-        57204,
         61112,
-        9227
+        9227,
+        58329,
+        30657,
+        38463,
+        20952,
+        17702,
+        51048,
+        11153
       ],
       "maps-crit": [
         56651,
@@ -341,7 +346,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -380,20 +385,14 @@
         26400,
         8904,
         61196,
-        58329,
         31950,
         8569,
         47177,
-        40760,
-        21779,
-        57204,
         61112,
         9227,
         48635,
         21755,
-        54127,
-        15182,
-        54818,
+        56608,
         47157,
         516,
         48215,
@@ -406,7 +405,16 @@
         53150,
         15625,
         23253,
-        22811
+        22811,
+        58329,
+        30657,
+        38463,
+        20952,
+        17702,
+        51048,
+        11153,
+        34201,
+        7201
       ],
       "endgame-accuracy": [
         56651,
@@ -441,7 +449,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -480,20 +488,12 @@
         26400,
         8904,
         61196,
-        58329,
         31950,
-        8569,
-        47177,
-        40760,
-        21779,
-        57204,
         61112,
         9227,
         48635,
         21755,
-        54127,
-        15182,
-        54818,
+        56608,
         47157,
         516,
         48215,
@@ -509,14 +509,22 @@
         22811,
         11604,
         17088,
-        61834,
+        16387,
         51741,
         57821,
         26034,
         42805,
         56838,
         34324,
-        46034
+        58329,
+        30657,
+        38463,
+        20952,
+        17702,
+        51048,
+        11153,
+        34201,
+        7201
       ],
       "endgame-minmax": [
         56651,
@@ -551,7 +559,7 @@
         30829,
         56999,
         35901,
-        60735,
+        27500,
         11825,
         42794,
         31433,
@@ -581,8 +589,6 @@
         63526,
         28370,
         7628,
-        41646,
-        48670,
         49231,
         5049,
         42177,
@@ -590,20 +596,13 @@
         26400,
         8904,
         61196,
-        58329,
         31950,
         8569,
-        47177,
-        40760,
-        21779,
-        57204,
         61112,
         9227,
         48635,
         21755,
-        54127,
-        15182,
-        54818,
+        56608,
         47157,
         516,
         48215,
@@ -619,7 +618,7 @@
         22811,
         11604,
         17088,
-        61834,
+        16387,
         51741,
         57821,
         26034,
@@ -641,7 +640,16 @@
         37806,
         13748,
         9141,
-        5703
+        5703,
+        58329,
+        30657,
+        38463,
+        20952,
+        17702,
+        51048,
+        11153,
+        34201,
+        7201
       ]
     },
     "ascendancyAllocations": {
@@ -816,7 +824,7 @@
               ]
             }
           ],
-          "watch": "Assign the weapon sets now. Lightning Spear belongs to the set with an empty off-hand and Storm Lance plus Explosive Spear to the other set; swapping them later breaks the Dance with Death plan and the boss rotation.",
+          "watch": "Assign the weapon sets now. Lightning Spear belongs to the set with an empty off-hand and Storm Lance plus Explosive Spear to the other set; swapping them later breaks the boss rotation and the weapon-set plan.",
           "reason": "Authored from the 0.5.5 Maxroll rotation and its embedded gem setup, checked against the dving.net write-up; the level 14 checkpoint is not a measured state.",
           "goals": [
             "Take Honed Instincts and Blur on the tree for projectile speed, attack speed and evasion.",
@@ -1297,7 +1305,7 @@
             }
           ],
           "watch": "Mirage Archer is a Spirit reservation, not a free extra. When Spirit is short, decide between the archer and a Herald for the map you are running instead of dropping Ghost Dance.",
-          "reason": "Authored from the 0.5.5 endgame gem setup and critical-cluster notes; the pinned 0.5.0 client is not measured.",
+          "reason": "Authored from the 0.5.5 endgame gem setup and critical-cluster notes; the 1.0 client is not measured.",
           "goals": [
             "Take the fourth trial award back into In for the Kill once area-75 maps are open.",
             "Move the next points into Headshot and Sharp Sight; Death from Afar is already allocated.",
@@ -1505,7 +1513,7 @@
               ]
             }
           ],
-          "watch": "If a 0.5.0 client does not offer the 0.5.5 bases or support names, keep the affix priorities and take the closest available spear base and support role. Base and support availability at the pin is UNKNOWN.",
+          "watch": "If the 1.0 client does not offer the 0.5.5 bases or support names, keep the affix priorities and take the closest available spear base and support role. Base and support availability at the pin is UNKNOWN.",
           "reason": "Authored min-max target from the 0.5.5 references; no pinned level-100 PoB 2 measurement exists and nothing is claimed as one.",
           "goals": [
             "Finish the accuracy and critical clusters, then Branching Bolts for the extra chain.",
@@ -1568,10 +1576,10 @@
     }
   ],
   "pob": {
-    "ref": "v0.23.1",
+    "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvvdToFS11d1TlExSJCUlcaYcp5NOTdJJtTPTl1MQeSRhTAIaALStvtqH2CfcJ9k6AH8lqi1bdjaT8MaWRBA4OD8fzvkASi_-epul5BqkYoKfDbyROyDAY5Ewvjwb_P3zm-F08NeXJy8-Ub36uHiVsxSv-C9PCHlh3pFrBjcfRAJng8-__fzzgMQpVepXmsHZ4JecawlKDUi8opLGGuR7uIb0PNfC3rKgqYIB0VQuQf-jlML9pzcgGWX8UsRXoN9Kka_PBt6AUBUDTy7qEc4z-ofgA5Jit2eDyB2cGtHeacgUobFm14CvL0GfDcLBy5MXxTvCEtOjZjqFs8H7a-KR__3v_yE_365Todg1kMs1UEkoT8gbKZQmr0Q2H5BcwSXEgie_A10Lbvq1kzjd6txvdR6Y3t-z5Upzxpe2d4f8RtcsIeda0_hKmcH0CsiN6Zso0Oo-I46bI_qhGfFSC5mR95TH4HRO7pOEhGohN-QdV5rxWN9nyKA5ZOCaIT-vgChzO9GS0dQM8zvjCXmNYsj79B82-49s_5dAl-gBpQ4vOVuD_EGRD1Re2TkBBy2phvsMFbWGiuxUKF-moAVf5uCQtyv0AzOJylSrzVyyhKgVpOl9Rps0R5tMzWgXkmkW05TEaa40SOsQH5ikSyDnMl7dT3fT5hDTwh3WEGtJU_I7lYnpnsZxLmm8ISqmKePL-4wwa7m4a81jIty8q7rGceJychnjw4ze3jEOIS9OTRCbl5dXLE3LeDZv6oAu3z4wol_aDkhK54gglwwtXgCSBaHzetQLmsbKjLJ1wXwGnM5TSM4GWuYwePniLWQkFjnX5uo1lYxy_S45G1QiGYkGhNMMX8aNK6S4VACbNyD_zmnK9OZs4A6IwjF3e_qU0g36iBXkbSrmNPUKccgSMrzjA2iaUE2tdk_f4h8zhbeQbcvVntDpyxe25ZbKfqN8CQlZsDTFwZ9GZXZqr2FB81Qb8T6vpLhp6s6at_j4Dr3VPRyrs72CHaa8n2_XQuUSnkpvxtPt0lVrqrmg3aGo6v5j9dQQ5DDNfKLxFUloRpdPppwLwTVdMkwgauU0PrxDN1XLY3XTGHKvbk5LnNuGvEfKM7a0f5FiMP1ooZngWN5PT2WGStodONyaR22RYI9J2l0da5dtwXaMs3dK50kCSXX7a-PFl_l6LaTunt-51jmHDLi-G7tsP11DHDvhPxX78NkbbyucrWPWbWd8d-iEm70eO9FOCQ-f4M-pMRVNz2VG8VXHLKs2pGx0-FR3-j96Zd8r8GFg_Eoo1UID_8nQwFQspmBpLe51HXM3CtRdHKu3pjC9e-x1j9dYI5l666tJmPf5xhfOmPdO6R2PJVAF71nGuvzj4zVIOs95YsrNg12j1e2xs-uW8T8ssd3nCF8ks90r_ge65GzBIDmXQDvMX10n2OBw-7f6PXZm3UIeZv83EvgfmycrB6mUm6a-ig_uUJJpdXTFZ4f6GtTwmingS1Mh1apofHhXDFRNj9VJY8z7VzCPxVv-R5UwvtuXMH0J05cw33cJsxcF-hLm6dxjf1YhRSqQzH6dS6qZ4B2TrtqQstEBk97X8dGpyF6B71e3faG4uH8Ztzc--jLu0cu4_XC2ElK_we263fmZawQvHj65qr-joW1HsMPc_nLNJHuy3b1fQNI0-bj4vMp5Ai03t5eIWJDq4l2OvtXbsSrbEe4_q5rfq6a-mu-r-e-kmt8bA19HNf-gI0F96d6X7n3pfmRt9vlG3FWeHVufmSEeu0RrdNoX8Y9ZxH_IU83USnQVJtW1e2Qj5S1HZyI7cvXERE9M9MRET0z0xERPTNyLmHhajWGJUj60UCur9SzDXWqquzhWQ01hDlMOPhDxZOmReepC2SEaYdd8GOOADKnu5eiYawp0H-pGXn1cXLL1Sphaq4u8kVcYGVWbw9mbVtfH8zfdkn4N1EXP4HxDDM6xD131ZM5jkjlvhLzqQCX8-FAgwrZH8-JNMXqu4sDpv4aUzWFvzda8fOhsm_ccDRNd4vVMTM_E9CzzQymZLWDrYmWOpWWOArY_lbsnZ3pypidnenKmJ2d6cqYnZ74cOdMfr_rujlftZV8e4XtoegKmJ2B6AubbIWD2uyaVFyKb064a4r3gy_uxClVvR7vqjlg9p_T0nNJWRDdopYfySkcFcKd4Pbv0HcFWTx715FFPHvXkUU8ePTp59LTKMQXm6-3kqFF23q2cuotjldMUpmfWematZ9Z6Zu1hzNpDv3O5p9N6Oq2n076duvRgOm3LqDWj9lBK7SgTdkp3-OSqiC0PanabsMaVRrtDp9s1xqMhTZfcPa_Y84o9r9jj93cPcT2t2tOqPa3a06o9rdrTqj2t2tOqT0yrWoLsqbzB9l7-4llDd-2fQrvLHXD6za6OVllLrPvzjw_8Qbaefuzpx55-_A7K155-_DZr855-7OnHnn789vH7O4a4nn7s6cdvm348eFJb61VzXg-d2FELVqd890hKmYQ_xzNs0YSyezxw0u776Jpqj6hfA_fXU8k9ldxTyT2VfCyVvF0NbbPJ96mKugjl42qj_SIfPu-LFZVLSLCvjsWmuNq24h0TbfR49C-1dwjXM-ZPxpjPWr9t79qvInyPkzDvKqocefO4PMmbMT7M6G3Pm_e8ec-bfw-8S8-bf5ukUs-b97x5z5t_-_j9fUDcd56b9NsG_bZBv23Qbxv02wbf0bbB3WveGxHnXb_SWK92psW91zlz16P9dFtbyq_BMfrdkX53pN8d6XdH-t2R72l3hJDinTKvP0sAQq1WzITCAe6grCFubpuYTZOtAsfsmDS_pkZLgH-AVEzws4H7z3BAYvy5p3f2sQX7mmuQnKbFZ1TFwJOLspWxEX6DyubnxQJirc4GA8JFAvjitEOswG7mtPdDHNL-eeby641vbHmoQKsnltXzAtcJxt7YCaZB4EST6czx3Jk7c7zx1J86Xhi6E8ebhsHU8WaeGzj-dDbzHX8WTn1nPHbDsTMO_XHgjMMocp1xOJtOnGA8802PrueE7mQWOmEUhZ4TTl1v3KUev3g8pGYgnU4bfpKQUC3khrzjSjMe6y-rn3DiFkqa-ZOw1JQ3DcO2vqIA9djUmudPXcePJtPI8adu6Lb16E79WaVNd9ypU98P3VKzgesFhX6DaRhNSy2Hk1nU1LUTeWPPd6LxdDrt0vuhP1j_pZXsl5qe-F3q9sNK6YHnbas-cjsM4M3G40lpBm8SRI4fRMHE8QPsrcswwWSG5vEmbSN5AZrHn7heabDAG0eV2bzpZNt42NKYcDz1gnFpSH8yC5xg7M5CJxhHM88JxihVy8CBP55tmTmIZqWxx7PAc8LQn7iV4d2gCrVoNpuVTuC6U_wbuqETuZNxWLqF70WRE_nTwLMu4kSh6866HOUBv4v3tD4TosUP8Rt_4sz8wLUeNPNngeO5fnSnM42ns3C_S01nnttyLG82iYx7oTO1nMyfTipXM072CA7neuGW2_n-DmbUbhdFk9L5xtNxNHMCz3WnW474py4YuRPvLkcMZtPgi7njg34o4Mt7pBvMOt1yEvlTZxpGM2c6c4M_9dII_e0QXw3GgfsYHutN0A_3-m3gbq9j4wn-DcPoME_2ZqH72P7sTiK39GqcvBPgNO7v4RNzV8PPg2k0cZ1g5o89J5hF4aTT8wNvsuX_0fRPomDiu0ERC-HUczEuxv7MCWfTqdcZHR5Gh-fNos5ICf3orni5x9f_PXGQeJHzZQPF98Px_nAJohAzB2_ql6ETRnjvcQEUhmUY-VPPc_wxynBXSIWz6RcIrCI_OSK8XG_yJ0F2QD4Tup5fB1w4qcLO98Lt4BuHd4agF7pVIHr-pArHqTf9OoIyCCJ_f2ge_mT8NxGZEcbP48bnxJ1Ov0CUuuPgS8VqMPaDLxWxOIH7xe04eLzo9SYYt48Qw9PxtB3Jk6nvHRfP3nQcPDSq73t69_8_tsd3BbgXeI8U5ZNg-nXHehiGk0eIeH82icaPHvfTWdQV_ZOpG7UwYDwLMII7kMD1Z0-DB1GBBzUqTCwGHI8NvjvBv1HkhOMwOhgtsFT9WjED6W3ktM2rC8EXbFnQ2_bNJRhqHy9XDcpHBcqPCXnxjq9zTXiezUGeDSLXUv5nA-CQbQz-2MEajZWWjC_PBr8KDq3m7xSeQi3bvzitBrXS2rfm9a9Cg3q5xWeT84z-IbhBvoWQc5YkwIeSaVDk2h3545F3crLnHqYIJb_kXEtQiqyl-BfEmqVA5jlLk2fb1DmZ51JpRfDObE1jbXCVaVUQmVRuyFykWpHYPAmxRoLdITcr7LLBM-O465RyDTbrSoozWgm5YXq1Q0IvhCSKIetANO7-6JEhTy0WUx5vsD-UWBMqRd5M4yTVK5BErygnsdk6UqMOQptIuAaaKtwEuOKgFJhJSirBlms5Z__OQTl1NXepJbsCEgt-DVIrArcx6jBemQlqQVZME8a1qNcd_MRed2rKjtAkUWS92ijTJjHnN8mcKkhQBORTmrNBWwhONiKXxY6FYwR8x42asPnfcNOrkkusgQ_LaZF8rVkGVq5MXJuzB-Z-swNF1BogGZEP9FaKNP1BEXcUjkKyzFkCZL4hF1Lk8Yrx5T8_55ySH_N1YswWkdcQAwYD8V0_cogEmpBJ-9Of0Ewo4FqyDF1FwgIk8Biek9_ELZUsVz8owngCa-AJSnaDbjzM1zjl5Jrx5YiDrof1puRjrMVdw9KlBGtQHN3QUmbOxQfuaDxyjWGWgJ6C3oC6sWRWaRDBc0UWUmSoJJ6gHSh5I4H_sSF2U3JEzgt9SYhXEF_hAIKnmwWVmRotl7bwl-9TmtHLC6PdMVkLGF7TPNVkjePcgASSo_GpIrGQUsxFcXgJu3LIHGKKR7ZQtoWQGUgiQWmK4V7bbQkZ0bjZV5FyKdUapIl4TkSagCQp0GUONpgkrIViJihwLxHb2bkYflm88ksscYgSBK5BbojSsDYd5nolJCQO4UKTDCj-GkYyOjkxQMj48uRSU6kPDG61tXFob7sQXNMlqgFvKIBFr4ATdcN0vCoQR4sdzKKKKCE4_seIVIReU5ZWukFo3t0Q7DgJi6CnR-RcKbbk2zuGhGrrOmvBuN4FztL3oNAC5QSytd4QsVgMV5QnTgsfjQhbiiq6EAbQFILguQU74wlMKm33kdo9zSEWGdi4m-PDDogHIDtHKGHYtk5Fgvv8Ci_hJ7gRjOChRuQzvYIuFDVKAPLZbGeJhXlzCVcryKjqRKntGy5WVKjnO83MMhXTbE1R9amg3CqbKcQQPBmWlF3pFZPFhtqI_A1g3fQkqgklqbix2_DoyLh2YYqfpmyJSEQk_Dtn0uJiIkAZl46luEmIyDVJ2cJaR4JiShsVL4HKEXkjUuwZZSglHf6FGBwwPoHARoRMQD7HRkya6kMRKqEKIELTVMQm2hUxB94sXjLOISFLEBlouRmdnHyga2X-mNtvVgga2x6ZmYAf7bii0nSjDnFInOadm8PULJIErilWUUStGKQJUUzXI5gtTlWu2krkMgaSgIolmxe-Vt6WCk2Mq9RrHoY6XYJD5rluasOiE9OQEbjFcyCIukImyuBko9cflK3kjLhckPebWCiWUCCZSPA3XyTRcKsNruFdcIuJjV3wCZiyDh3t77_-7dePv__6DMG5nHUhtlVgs9SsvUORHym5kIC5iiafEeHKZXBB03RO46ufzC3XINkC796UYzNOljSDajkmBcob18-VXYEKEXaUXTtvwpQBO7tHY2R9DVSvnqMDVrAFcoh3zWFFrxkmF7RcACDBZQEDNOeapZh6EA1Kk9rGDZO4JE4ZcF2uKsUKjzAS22lvy0GuYKO04FDkiQbkCidEVVm3tFrFWFd2YIOSdUOVxyuU-W3OzNr8iaZZCUEfmO3pRki9IpkwwUILjdV5D8YlUzbZ-UGRBbvFFABhT2SIE8xmSlcAa9WWsogcTppP_hLGlQaaWMdCxGTa5G0K0oV1UrYw2jQxzFJcKXEBs9PE1ik1Efwq3xC6tQ2MWBZ6xRKI2Qre2dyaQ2UYMFoBXZMMsaJAhzKDeMUWuYyNS1VZ7S84UXQ2VaetZUp7w-IiWWiAbGWUbczGN9vJcmuv2qlSk4XI0TD0BllYCcN5vtntz1pcAh1OQju0BT_BU8bhuU2U64pgTTkUR79UI9k2blePObRjGtypEyu7sqAmFozTlJjMiGGmzVvt2opYSoooT1vTGeHykzVSA-t0aMEfVCOxF3aVw4sZLlfXNM1tirJYsNsyzhDtRuQ1LIAjDBcwZ2o14wNFgrrOG4isRfVyneaK4Oq_3LSgq7GH63Rx4nzrphWkGcJ5seShbw2Ba7lx7Oti_xfvNe_Rk8gcFhh4NDHhaYIw3t4ZG52cYClsMsZmSoiqaa1ExuttSrIniTFLaA0oRRaDDmPzmhH5yAsYxwDNUBrAdMZmSFYxb3K5qUAET_1RxtsJuM3_bWVJMnoFLUExLUOcx8kVQktYQ5Gq3JXwpUKsn5c5KydijZNCd2TxVb62zrjGvLqQsEDhVNBE5Hp34d9adjBt4HVeaP0Hc5yiu1b-N9o6dVKhaUxVUZPGsAMZJj_DjLTUGW0XwyV20C1F6pUU-XJFdg7XjsgnKuXGqvI1U8CXWDTpXHLsZZ6K-AoSOyF1g3KZSnerfwtiNmyS8rlCjKY64VtRBaU0S_R-W4IhIplCw4B6IkxjCeuUxkDwewNIAVnrxkMnKeNXyjpU0aOyJ1fViJzzjV4Z3EeEqMY3y7CB8DJPwqjD8GnlQGuKlU-dnDw3xiXGutpmM-sUffYQVyuWWJNKoW0azAlVKs-slFBkBXWioHJ5za4xoi5NaqeekZXWa_Xs9DSzictouTxdC_BPjcqHZoFVp2npnkPjYkNqKSmnursq-E-LO9ZUr4ZiMYRblsLQ39eRNWzdz83NzaiqskexyKwwq4L2OrUDF_-G3b2NzE49ThOpIoZwaqeJ_cN8RO3VkZBLfH-KxIPnuaHrupOxf3qMQn78nW6MRT9QpF6wvFjrHGELBxl63tANC-bDfuAP3elPo5OTSyzPTcVxMiQHntKtTiZWpCCiodpfutOWA2POmyiiNCsoFtrs26w_dSG_pkzW1XwnXmEs5DZ93YBuBh3Sh43K1xR0qqT_sE43tZ_lKZAMoUUb4hWrQkY5LSERQYqk-OjgqFDVQ08Od91mkj9FxDXIkqUwy7ypMbcoiWf1atVNttZZfoNsNV2baKfx1WhLSpPbIvNXZCxS3BQq6CA5DBkJ1eeW_NopBbvdAeeRoh9u6lWFcnWDKeynXHdxIq18uUyurSu1k-vCLg8_slwfuTWJxbBILAzwdWYX291qUfEjHfRIlWlsTI5hA6CguJ8XmUozMykcL1c5rpaYWoxI-zlao_L6CU3MLYpsD_2dZRkkjOpiLbNB0M27pCYki8iwi0i3hsr8wPTVTKUxby0McODZ5T2Nkt06wewOxKtyCTepZrapOImPmIv9XrLXbdraOPYued0U41-CcUV2HmMsa6NCOvukGBbtIK-pzfT3kIDv3pXLve1BI33wzizxZZJuQxy_hgJtw4ytrT9UDJZxayrTjeGeZJonZiNBQ6Xn-x_9Ne3fGNuZYg_J2Wdknm8wJYklXei9NSRNkq2ejfp3sq-iYis9sUW11WVhWcZ1l4XGhAfVhbTySFs4WZarwNqqcir5TYtUz-7aVwF86gZj2Q__q4yUju2VGtVLezzk7OvOLeWEdmryZ3cV40CR4m7mzqYc3yIk5mA4fgkKM52WfDa-ykrQWKFd1CF7hqulVf-rNJdISH4QNhwsU2Oqy_NFAbI4YiWrgUvc37KlHIFbDUWbYtAhLv9DO-iwrCSttnSLKoopztjcyRNkwEhSVrxWr8_J5QoBUJoEv151CvYUEitok4o14VDY8vBzme12xRQd8gvQxHzNjcVoKtfkEtc2gq5YEBIVxNhMCXmEdENiKiWDHW5ltDWshS1TUlXYRONViTkrCWol0qTM2IFqtbO6YtQtJEC1_doKcOszNkjxnlZ9ZHKOprOpQnMHH5vraGYdcC6SzZDKDAuHljMuUqrbHlnzQ6UDUZ5s-U_pbQvGmSr1s-UtI3JeSYcZUeE0vCDrb1YirXb5cMVuYQhPdsBqLrCQs9ur9cTNJIpeWoeNyg1fJUrW-PxKbCgvzFStJi2caC8lyNEbG7baNMLelLslwY5pBHIApK4nmtVoqbICilKqdMEoNHJk192mF5hqhtA9T1pV6YDpfojta2LHRAlGucVMs_SsQRrevbtXA4nPOtW5lVM6O2ptfglMtTIZBZrEyiR_B6rQIa8k5WY7nLwyibhJGuKVwE_KVKMwpTahiA2K5z7xgi1PCq9ZIrdXJgxYdJebQlZV1iC02l5t6BKjlsZIFZ-cfBKvyIpiBANZmsdF68v2lmKQWCRQFHeCPyzlGJFLu_dqSw9lYs5OtMjIQGP2YTZp8LUhtylCRrGLqWH9vNxMLrwBT_MVvCQuf5lIIC1nOyLmEVfL-2ZMI9TXdFzJ3ZsNuea-dOlsuLG9o0YrHKdrk7G9OLVnbE5enH6ievVx8QordMaX_sv_Aza3vHw=",
-    "codeHash": "5c488848aea61c0733dc7bcf134a2f53fa64ef4a4587c5f9990a7c22c314f4ff",
+    "code": "eJztXd1y2ziWvvdToFS11d1blExSJEUlcaYcJ-l2TdJJtTPTl1MQeSRxTAIcALStvtqH2CfcJ9k6AEmREhVLlp1OJ7yxJREEDs7Ph3M-gNKLv91lKbkBIRPOzgbOyB4QYBGPE7Y4G_zj09thOPjby5MXH6lafpi_KpIUr7gvTwh5od-RmwRu3_MYzgaffnvzZkCilEr5K83gbPBLwZQAKQckWlJBIwXiHdxAel4obm6Z01TCgCgqFqD-WUlh_8sZkIwm7IpH16B-FrzIzwbOgFAZAYsv1iOcZ_QPzgYkxW7PBoE9ONWiXSrIJKGRSm4AX1-BOhv4g5cnL8p3JIl1jypRKZwN3t0Qh_zf__wveXOXp1wmN0CucqCCUBaTt4JLRV7xbDYghYQriDiLfweac6b7NZM43ejcbXXu6d7fJYulYglbmN4t8hvNk5icK0Wja6kHU0sgt7pvIkHJQ0YcN0d0fT3ileIiI-8oi8DqnNxHATFVXKzIJZMqYZE6ZEivOaRn6yE_LYFIfTtRIqGpHub3hMXkNYohDunfb_YfmP6vgC7QAyodXrEkB_GDJO-puDZzAgZKUAWHDBW0hgrMVChbpKA4WxRgkZ-X6Ad6ErWplquZSGIil5Cmh4w2aY42CfVoFyJRSURTEqWFVCCMQ7xPBF0AORfR8jDdhc0hwtIdcoiUoCn5nYpYd0-jqBA0WhEZ0TRhi0NGmLZc3Dbm0RGu39Vd4zhRNbksYcOM3t0zDiEvTnUQ65dX10maVvGs36wDunr7wIh-aTogKZ0hglwlaPESkAwIna9HvaBpJPUoGxf0Z8DoLIX4bKBEAYOXL36GjES8YEpfvaEioUxdxmeDWiQt0YAwmuHLqHGFlJdKYHMG5D8FTRO1OhvYAyJxzO2ePqZ0hT5iBPk55TOaOqU4ZAEZ3vEeFI2poka7pz_jHz2FnyHblKs9odOXL0zLDZX9RtkCYjJP0hQHfxqVmam9hjktUqXF-7QU_LapO2Pe8uN79Lbu4Vid7RRsP-W9ucu5LAQ8ld60p5ula62p5oJ2j6Lq-4_VU0OQ_TTzkUbXJKYZXTyZci44U3SRYAKxVk7jw3t0U7c8VjeNIXfq5rTCuU3Ie6Q8Y0P7FykG048GmgmO5fz0VGaopd2Cw415rC3i7TBJu6tj7bIp2JZxdk7pPI4hrm9_rb34qshzLlT3_M6VKhhkwNT92GX66Rri2Al_Vuz9Z6-9rXS2jlm3nfFy3wk3ez12op0S7j_BN6k2FU3PRUbxVccs6zakarT_VLf6P3pl3ynwfmD8ikvZQgP3ydBAVyy6YGkt7us65n4UWHdxrN6awvTusdM9XmONpOutryZh3uUbXzhj3jmlSxYJoBLeJVnS5R8fbkDQWcFiXW7u7Rqtbo-dXbeMf7HEdpcjfJHMdqf47-mCJfME4nMBtMP89XWCDfa3f6vfY2fWLeR-9n8rgP2xerJykAqxauqr_OAeJelWR1d8ZqivQQ2vEwlsoSuktSoaH94XA3XTY3XSGPPwCuaxeMu_VAnj2n0J05cwfQnzfZcwO1GgL2Gezj12ZxWCpxzJ7NeFoCrhrGPSdRtSNdpj0rs6PjoV2SnwYXXbF4qLw8u4nfHRl3GPXsbthrMlF-otbtdtz09fI3hx_8nV_R0NbVuC7ef2V3kikifb3fsFBE3jD_NPy4LF0HJzc4nwOakv3ufoG70dq7It4f5a1fxONfXVfF_NfyfV_M4Y-Dqq-QcdCepL975070v3I2uzT7f8vvLs2PpMD_HYJVqj076If8wi_n2RqkQueVdhUl87IBupbjk6E9mSqycmemKiJyZ6YqInJnpi4iBi4mk1hiVK9dDCWlmtZxnuU9O6i2M11BRmP-XgAxFPlh7ppy6kGaIRds2HMfbIkNa9HB1zTYEOoW7E9Yf5VZIvua61usgbcY2RUbfZn71pdX08f9Mt6ddAXfQMzjfE4Bz70FVP5jwmmfOWi-sOVMKP9wUibHs0L94Uo-cq9pz-a0iTGeys2ZqX951t856jYaJLvJ6J6ZmYnmV-KCWzAWxdrMyxtMxRwPZZuXtypidnenKmJ2d6cqYnZ3py5suRM_3xqu_ueNVO9uURvoemJ2B6AqYnYL4dAma3a1JxwbMZ7aoh3nG2OIxVqHs72lW3xOo5pafnlDYiukErPZRXOiqAO8Xr2aXvCLZ68qgnj3ryqCePevLo0cmjp1WOLjBfbyZHjbLzfuWsuzhWOU1hematZ9Z6Zq1n1h7GrD30O5d7Oq2n03o67dupS_em0zaMumbUHkqpHWXCTun2n1wdsdVBzW4TrnGl0W7f6XaN8WhI0yV3zyv2vGLPK_b4_d1DXE-r9rRqT6v2tGpPq_a0ak-r9rTqE9OqhiB7Km8wvVe_eNbQXfun0O5zB5x-s6ujVdYS63D-8YE_yNbTjz392NOP30H52tOP32Zt3tOPPf3Y04_fPn5_xxDX0489_fht0497T2pjvWrO66ETO2rB6pTvgKQ0EfB5PMMWTSg74IGTdt9H11Q7RP0auL-eSu6p5J5K7qnkY6nkzWpok00-pCrqIpSPq412i7z_vC-WVCwgxr46FpvyatuK90y00ePRv9TeIVzPmD8ZYz5t_ba9bb6K8B1OQr-rqXLkzaPqJG-WsGFG73revOfNe978e-Bdet782ySVet6858173vzbx-_vA-K-89yk3zbotw36bYN-26DfNviOtg3uX_Pe8qjo-pXG9WqnWxy8zum7Hu2n29pSfg2O0e-O9Lsj_e5IvzvS7458T7sjhJTvpH79SQAQarSiJ-QPcAclh6i5baI3TTYKHL1j0vyaGiUA_glCJpydDZx_2QMS4c89XZrHFsxrpkAwmpafURkBiy-qVtpG-A0qqzfzOURKng0GhPEY8MVph1ie2cxp74dYpP3zzNXXG9-a8lCCkk8sq-N4tuWNnbHlhZ5nBZNwajn21J5azjh0Q8vxfXtiOaHvhZYzdWzPcsPp1LXcqR-61nhs-2Nr7Ltjzxr7QWBbY38aTixvPHV1j7Zj-fZk6lt-EPiO5Ye2M-5Sj1s-HrJmIK1OG34UEFPFxYpcMqkSFqkvqx9_YpdKmroTv9KUE_p-W1-Bh3psas1xQ9tyg0kYWG5o-3Zbj3boTmtt2uNOnbqub1ea9WzHK_XrhX4QVlr2J9OgqWsrcMaOawXjMAy79L7vD9Z_aSW7laYnbpe6Xb9Wuuc4m6oP7A4DONPxeFKZwZl4geV6gTexXA97Kw0z8W17wzzeZIpGciZtUzkeGsmd2E5lNs8ZB7XxnHCyaUJsqQ05Dh1vXJnTnUw9yxvbU9_yxsHUsbwxytYys-eOpxvG9oJpZfLx1HMs33cndm1-26sDLphOp5Ur2HaIf33br9zCdYLACtzQc4yLWIFv29MuR3nA7-I9rc_4aPF9_MadWFPXs40HTd2pZzm2G9zrTONw6u92qXDq2C3HcqaTQLsXOlPLydxwUruadrJHczjb8TfcznW3kGPtdkEwqZxvHI6DqeU5th1uOOJnXTCwJ859juhNQ-8LuOODfijgy3uk7U073XISuKEV-sHUCqe291kvDdDfSl91_PF9HuuNPXvLb73KeycoS8uHQ7RyhyfbU989xJ-9qetabuDZdqdvjyf41_eDz_h54E_a3u5MfXu3z3uu9u2HeP449IJx5f-oJstzncnk8FiY6LsaEeGFwcS2vKk7dixvijNqxYhje2EdKZ4z2YiXILwvavzQsfH12J1a_jQMnY04cjCOHGcadMaU7wb3RdYBXxT4xOHkBNZBIYXu8Fhx5br4ya7o8gK_Tjf8AO96ikhzJr5vuW7oOJY7Rnn2iz1_Gv4pEVimPEfEoe1MPhONe6RIvu2468j0J3V8uo6_GaVjf89YdXz7sIi1w8eIW2fsTXZHr-cFLv79XCTv_8j9VxvIh8dwgNF1VCSPw-6V0w7DPyWq7bH358W2N3a9LxXhOJmHxvkxEe5MMLaPivNwHFbRPgld58-L-UMPDf_5kT_eax13POdRgWDihX9NOPB9f_JooOBOJ8H4SaEhnAZdADEJ7aADJsZTz90EC9udPg5YjL0KMoIyNdB_DUzsgI8DgMO1J_g3CCx_7AefhRIsnL9WQEHKHXl2_eqCs3myKCl38-YK9HYDXq4bVI8vVB8T8uKS5YUirMhmIM4GgW22Ic4GwCBbaXAygzUaSyUStjgb_MoZtJpfSjwZW7V_cVoPaqQ1b_XrX7kC-XKDYyfnGf2DMw2Lcy5mSRwDG4pEgSQ39sj1R_bJyY57Ekko-aVgSoCUJBf83xCpJAUyK5I0frZJ55NZIaSSBO_MchopDbqJkiW5SsWKzHiqJIn00xk5kv4WuV1ilw3uG8fNU8oUmIQtLs-NxeQ2UcstYnzOBZEJMiFE4Y6UGmlC1wA1ZdEK-0OJFaGCF80MUFC1BEHUkjIS6e0sOeog2YmAG6CpxI2JawZSgp6koAJMYViw5D8FSGtdN14pkVwDiTi7AaEkgbsIdRgt9QQVJ8tEkYQpvl6U8BNz3VrTiITGsST5ciV1m1ifKSUzKiFGEZDjac4GbcEZWfFClLsolhbwkmk1YfO_40ZcLRfPgQ2raZEiV0kGRq6M3-jzEPp-vStGZA4Qj8h7eid4mv4giT3yRz5ZFEkMZLYiF4IX0TJhi399KhglPxZ5rM0WkNcQAQYDcW03sIgAGpNJ-9Of0EwoYC6SDF1FwBwEsAiek9_4HRVJIX-QJGEx5MBilOwW3XhY5Djl-CZhixEDtR7WCcmHSPH7hqULAcagOLqmyvScyw_s0Xhka8MsAD0FvQF1Ywi2yiCcFZLMBc9QSSxGO1DyVgD7Y0XMRumInJf6EhAtIbrGAThLV3MqMjlaLAzFIN6lNKNXF1q7Y5JzGN7QIlUkx3FuQQAp0PhUkogLwWe8PFCFXVlkBhHFY2Qo25yLDAQRIBXFcF_bbQEZUbgBWROFKVUKhI54RngagyAp0EUBJphyKnXEYb5U2YnP50mEuyXOyB7ZBO5wC9jSfZu4h4zMaaQkoQLIb_CRvzEKGDm28cqP_JVLDAYRWeR5moAsjYC3RJhGWURyAjcgVkQqyLWEhVpyAbFFGFckA4o_-RGPTk40siZscXKlqFB7ooXc2B01t11wpugC9Yo3lEillsCIvE1UtCwhTPEtEKSSSM4Z_scQl4Te0CStlY1Yv73r2XHcF1FUjci5lMmCbW6LEqqML-Y8YWobiStnhlILlBHIcrVCow2XlMVWC3C1CBuKKrvgGiElouq5QU_tWomQymyWtXuaQcSz0oozfKIDAQZE5wgVrpvWKY_xMIPES_gJehqikRyRT_QaumBZKwHIJ71nx-f6zRVcLyGjshP2Nm-4WFIun2810-teRLOcoupTTplRdiIRlPD4W1x1pZaJKHcNR-TvAHnTk6gilKT81pw1QEfGxRALijRNFghtRMB_ikQYoI05SO3SkeC3MeGFImkyN9YRIBOptIoXQMWIvOUp9owyVJIO_5toYNE-gUhJuIhBPMdGidCxa2KxCiBC05RHGj4k0af6DAAnjEFMFsAzUGI1Ojl5T3Op_-jbb5eIQpsemWkEGW25olR0JfdxSJzmvTvgVK-6BG4o1mxELhNIYyITtR5B7-PKKg2QvBARkBhkJJJZjS_mtpQrol1lvYhiqNMFWGRWqKY2DHRrUDNIhzDORSw18DZ6_UGaulGLyzh5t4q4TGIKJOMx_rCNIArulMY1vAvuMFMyGQQBXUSio_3j17__-uH3X58h2lezLsU2CmwWtmvvkORHSi4EYPKjyCdEuAqv5zRNZzS6_knfcgMimePdq2rshJEFzaBe3wlNJTepnqwyJ-zH7DBpIV4DVUtyDSupOAPtaLgamGWCcZJytgBBllSaAKpariff8gG0YfOJXSN5mb2hYvkt5mk8Qe_AQKHV-os2T9CPR-RVsSJ0Y6cWI9F3SgDHxRuBu7l7RqjRUbQEmpMMPb307WpBfZXMCxFptKqTvF8wnFFVcp3FVRnebRKVa2cDIkr4kFuIg282c8fWdrJVr9RzXgi0_y3ymQKGs2K13R_XqC6ADie-GdqELmdpUhmqkSDnlEF5Oks2ck9t4_WYQzOmjpp1nmFwETUxTxhNSc6ltoSxUDMfaSpiIShiFG1NZ4TgmTUWNhNWaMEfZCPP5Qaj8WKGYHtD08IssPN5clchAcbqiLyGOTAEkTJItStpHyjztbxo4Ini9cs8LSTBtWuxagVeY5vV6mKX2cZNS0gzBKMSsNG3hsCUWFnmdblFi_fq9-hJZAZzLnTyj0Ca4etoc0tqdHKClaHOd5oJDaqmhaPa682CumMJ1guAqcNqjRuHMavyiHxgJQhh6GYoDeBibNZ3o5i3hVhVq_B7PJhHE9bOR006bAotktFraAmKSQWiFE6uFFpADuVCe1-6knKeP68yLkZ4jpNCd0yi6yI3zphjVlhKWMJ6ymnMC7W9bG2AJi56bJ3VGP_BFbrsrpW9jDYOhiSS3HL08ojKskSLYAsydHaB-VSlM9quDSvsoBuKVEvBi8WSbJ1_HZGPVIiVUeXrRAJbIFaqQjDsZZby6BpiMyF5i3Lpwm-jfwNiJmzi6tE_jKZ1urKkEippFuj9piJBRNJpsob7mOvGAvKURkDw0X5SQlbeeC4kTdi1NA5V9ijN4VI5IudspbC8NAhRjz-DJb3REF6t8hh1GD6tFTynmLevl9bn2rhEW1eZ5ShP0Wf3cbVy2dWJANqmQSRQKYvMSAll2qAlTLAol4W4SW4woq50YiKfkaVSuXx2epqZZXe0WJzmHNxTrfKhLq7laVq551C72JAahsaq767r39Pyjpyq5ZDPh3CXpDB0d3VkDLvu5_b2dlQXnaOIZ0aYZckCnZqBy3_D7t5Geoscp4nMSYJwaqaJ_cNsRM3VERcLfH-Kdbjj2L5t25Oxe3qMQn78na60Rd9TZCIwOc5VgbCFgwwdZ2j7JRFgPnCHdvjT6OTkCotLnS-fDMmeB2nrw4M1R4ZoKHcXnrTlwJixxZJIlZSMA232rdefdRma00Ssa9FOvMJYKKReCFegmkGHbFqjbtPlSJ3TYZWpKxdTZev6vWxDnHJVyCijFSQiSJEUn-4blap66OHertuI0usCvwFR1dh6mdcV0kZB_Wy9WnVzj-uCoME96q51tNPoerQhpaa4kAgrMxbBb0sVdJTompuD-nOTi24VMt3ugPNI0Q9X61WFMnmLJdTHQnVV9K3UGAe5RqtpV6ozaJ1Ql3Z5-Kni9alYnVgMy8RCA19ndrHZreJ1dd9R3NeZxkrnGCYASsb3eZmpNDOT0vEKWeBqianFiLQfddUqXz9EiblFme2hvydZBnFCVbmWmSDoZg1SHZJlZJhFpFtDVX6g-2qm0pi3lgbY83jxjkbxdp2gyfJoWS3hOtXMVnVF_QFzsd8rMrfN4mrH3uZym2L8mydMkq0nDavaqJTOPMyFJSeIG2oy_R0U1uVltdybHhQWv5d6ia-SdBPi-E0RaJtE29r4Q82_aLemIl1p5kSkRazrPQW1ng8_navbv9W208UeUovPyKxYYUoSCTpXO2tIGscbPWv1b2VfZcVWeWKLKFqXhVUZ110WahPuVRfS2iNN4WQ4mhJr68qpYucMUj27b5sB8MEYjGXX_68qUjp2G9aoXtnjIcdTt26pJrRVkz-7rxgHigRtM3fW5XiNmSU9CZryFiAx02nJZ-KrqgS1FdpFHXI_uFoa9b9KC4F02ntuwsHQIrq6PJ-XIIsj1rJquMTtHlPKEbhTULYpBx3i8j80gw6rStJoy6zB5d4IiSjOWN_JYuRvSFxVvEavz8nVEgFQ6AR_veqU3B_ERtAmkajDobTl_gci2-3KKVrkF6Cx_iYag9FU5OQK1zaCrlgSEjXEmEwJeYR0RSIqBO4IbBRKo41hDWzpkqrGJhotK8xZCpBLnsZVxg5Uya3VFaNuLgDq3chWgBufMUGK97TqI51zNJ1Nlprb-wBaRzPjgDMer4ZUZFg4tJxxnlLV9sg1P1Q5EGXxhv9U3jZPWCIr_Wx4y4ic19JhRlQ6DSup5tslT-tNL1yxWxjC4i2wmnEs5Mxu43riehJlL62DOdX-p-QV53l-zVeUlWaqV5MWTrSXEmSYtQ1bbRphr8vdih7GNAI5ALKuJ5rVaKWyEopSKlXJKDRyZNvepBcS2QyhA08l1emA7n6I7dfEjo4SjHKDmXrpyUFo1ri7Vw2JzzrVuZFTWltqbX5PS70yaQXqxEonf3uq0CKvBGV6d5i80om4ThqQzWWLOtUoTal0KGKD8tFMvGDKk9JrFsjtVQkDFt3VloZRVUUPV5uDDV1i1NIItypOTj7yV5qc5gzIQj_Rub5sbikHwa3Isrjj7GEpx4hcmZ1DtbGfalUZGSjMPvQWA75W3NSplJV7cAry59VWaOkNePKt5CVx-ct4DGk12xHRT6Ea3jdLFEL9mo5LZLlvv6iqkbYGCT7HuqVGIxyjuc7YXpyaIycnL04_UrX8MH-FFXrCFu7L_wduP4Gz",
+    "codeHash": "25bfbd6b41b3e6d3373ceb0513000a155d743e2b859080eaa683f8d81258a9d4",
     "steps": [
       "campaign-spear",
       "campaign-lightning",
@@ -1586,9 +1594,9 @@
   },
   "guide": {
     "summary": {
-      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy rather than charges. Predatory Instinct reveals weaknesses on rares and uniques, Critical Strike converts excess chance to hit into critical hit chance, Penetrate adds physical damage based on the accuracy rating on your weapon, and In for the Kill converts open-weakness uptime into movement and skill speed. Maxroll's 0.5.5 guide by Crouching_Tuna (updated 6 December 2026, read 7 December 2026) is the primary reference; Roxarius's independent write-up on dving.net (updated 18 October 2026, read 7 December 2026) agrees on the shell and on the 0.3.0 change that removed the damage bonus from spending a Frenzy Charge. A 0.5.5 recheck on onlyfarms.gg and MrLlamaSC's 0.3 poe-vault page were used as corroboration only, because the former restates Maxroll's gem table and the latter is an older league. The repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored, not measured.",
+      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy rather than charges. Predatory Instinct reveals weaknesses on rares and uniques, Critical Strike converts excess chance to hit into critical hit chance, Penetrate adds physical damage based on the accuracy rating on your weapon, and In for the Kill converts open-weakness uptime into movement and skill speed. Maxroll's 0.5.5 guide by Crouching_Tuna (updated 6 December 2026, read 7 December 2026) is the primary reference; Roxarius's independent write-up on dving.net (updated 18 October 2026, read 7 December 2026) agrees on the shell and on the 0.3.0 change that removed the damage bonus from spending a Frenzy Charge. A 0.5.5 recheck on onlyfarms.gg and MrLlamaSC's 0.3 poe-vault page were used as corroboration only, because the former restates Maxroll's gem table and the latter is an older league. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so every step is authored, not measured.",
       "facts": [
-        "Editorial references are 0.5.5 (Maxroll, onlyfarms) and 0.3 (poe-vault); the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
+        "Editorial references are 0.5.5 (Maxroll, onlyfarms) and 0.3 (poe-vault); the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
         "Accuracy on the weapon is a damage stat because of Penetrate, not only a hit-chance stat.",
         "Lightning Spear clears; Storm Lance plus Explosive Spear is the boss rotation."
       ]
@@ -1602,7 +1610,7 @@
       ]
     },
     "maps": {
-      "text": "Maps are where the weapon sets matter. Lightning Spear stays on the set with an empty off-hand, and Storm Lance, Explosive Spear and a rare evasion shield sit on the second set. The source describes the shield slot as an accuracy package, but the pinned 0.5.5 item export records only the shield's class and no Lycosidae modifier text, so the exact unique effect is UNKNOWN: use a rare shield with accuracy and resistances (a Crescent Targe is the fallback) and verify any unique in game. Maxroll states that using a shield on the second set does not disable Dance with Death; treat that per-set behaviour as 0.5.5 editorial until you test it on the pinned 0.5.0 client. The reference specs the Dance with Death keystone while the off-hand is empty and refunds it once an off-hand such as Guiding Palm of the Mind is worth more than the skill speed; this guide's fixed tree omits it and keeps the off-hand empty on Weapon Set 1 instead, so take it yourself only if you are willing to refund it later. Buy a Seaglass Spear at 51, then move to Tangletongue as the cheap maps weapon because Bifurcates Critical Hits rolls critical chance twice. The third trial refunds In for the Kill for Critical Strike and Penetrate, and the fourth award re-buys In for the Kill once area-75 trials are online; the ascendancy panel labels Penetrate with the fourth-award slot because that is its final position, not because the third trial grants a fourth award. From that point the spear's accuracy roll is the most valuable affix on the item. Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance, Spectral Ward and an energy shield helmet. Follow maps-entry, maps-hybrid and maps-crit before adding more critical clusters.",
+      "text": "Maps are where the weapon sets matter. Lightning Spear stays on the set with an empty off-hand, and Storm Lance, Explosive Spear and a rare evasion shield sit on the second set. The source describes the shield slot as an accuracy package, but the pinned 0.5.5 item export records only the shield's class and no Lycosidae modifier text, so the exact unique effect is UNKNOWN: use a rare shield with accuracy and resistances (a Crescent Targe is the fallback) and verify any unique in game. Maxroll also builds around the Dance with Death keystone; the 1.0 tree no longer has that keystone, so the empty off-hand on Weapon Set 1 is this build's own choice, not a damage condition. Buy a Seaglass Spear at 51, then move to Tangletongue as the cheap maps weapon because Bifurcates Critical Hits rolls critical chance twice. The third trial refunds In for the Kill for Critical Strike and Penetrate, and the fourth award re-buys In for the Kill once area-75 trials are online; the ascendancy panel labels Penetrate with the fourth-award slot because that is its final position, not because the third trial grants a fourth award. From that point the spear's accuracy roll is the most valuable affix on the item. Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance, Spectral Ward and an energy shield helmet. Follow maps-entry, maps-hybrid and maps-crit before adding more critical clusters.",
       "facts": [
         "Empty off-hand on the Lightning Spear set is a requirement, not a preference.",
         "Penetrate reads accuracy on the weapon, not global accuracy.",
@@ -1626,7 +1634,7 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Crouching_Tuna's Maxroll Lightning Spear Amazon guide and Roxarius's dving.net write-up, with onlyfarms.gg and poe-vault as corroboration.",
-        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear, charms and ascendancy allocations."
       ]
     },
@@ -1639,9 +1647,18 @@
         "Replaced the Lycosidae claim with a rare-shield fallback and an UNKNOWN unique effect, and added a dated Wayback provenance capture.",
         "Aligned charm counts with the belt slots."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-11",
+      "notes": [
+        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
+        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
+        "Dropped the three critical-chance nodes the 1.0 tree removes (21779, 40760, 57204); the Ranger crit wheel is now a decay and energy-shield wheel, so the crit scaling claim in this guide still needs a human re-author pass."
+      ]
     }
   ],
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-11",
   "gear": {
     "campaign-spear": [
       {

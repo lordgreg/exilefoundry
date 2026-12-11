@@ -39,9 +39,9 @@ describe('pinned official tree sources', () => {
       {
         game: 'poe2',
         kind: 'passive',
-        patch: '0.5.0',
-        tag: '0.5.0',
-        commit: '8d9b16743be1a43faa3cb150673a2335e66335a2',
+        patch: '1.0.0',
+        tag: '1.0.0',
+        commit: '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
       },
     ]);
   });

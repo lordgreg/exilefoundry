@@ -238,7 +238,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       }
     >
 
-      <BuildIntroduction build={introduction} />
+      <BuildIntroduction build={introduction} notice={guide.notice} />
       <FeedbackPanel buildId={guide.id} />
 
       <section
@@ -331,7 +331,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Passive Tree
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Pinned 0.5.5 tree geometry with this step&apos;s normal allocations
+          Pinned 1.0.0 tree geometry with this step&apos;s normal allocations
           highlighted. The level-1 step previews the opening route until the
           first checkpoint; the full node and respec notes are in the Maps play
           notes below.
@@ -501,8 +501,9 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       )}
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-        Pinned game 0.5.5; PoB2 export v0.23.1. Schema validation is not proof of
-        correctness.
+        Passive tree: the official PoE 2 1.0.0 export. Gems and items: RePoE
+        0.5.5.10 until a 1.0 export exists. Share codes: PoB2 v0.25.0. Schema
+        validation is not proof of correctness.
       </p>
     </GuidePageLayout>
   );

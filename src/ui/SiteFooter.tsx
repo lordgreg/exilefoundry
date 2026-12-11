@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/docs/', label: 'Docs' },
   { href: '/changelog.html', label: 'Changelog' },
   { href: '/docs/validation.html', label: 'Validation' },
+  { href: '/docs/community.html', label: 'Community' },
 ] as const;
 
 const LINK_CLASS =

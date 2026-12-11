@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { RELEASES } from '../content/changelog.ts';
-import { SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
+import { DISCORD_URL, REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
+import { DiscordIcon, GitHubIcon } from './BrandIcons.tsx';
 import SkipLink from './SkipLink.tsx';
 import { buildsPageHref } from './siteHeaderNavigation.ts';
 
@@ -197,6 +198,26 @@ export default function LandingPage() {
         <nav className="topnav" aria-label="Primary">
           <a href="/docs/">Docs</a>
           <a href="/changelog.html">Changelog</a>
+          <a
+            className="icon-link github"
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`${SITE_NAME} on GitHub (opens in a new tab)`}
+            title="GitHub"
+          >
+            <GitHubIcon />
+          </a>
+          <a
+            className="icon-link discord"
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`${SITE_NAME} community on Discord (opens in a new tab)`}
+            title="Community Discord"
+          >
+            <DiscordIcon />
+          </a>
         </nav>
       </header>
 

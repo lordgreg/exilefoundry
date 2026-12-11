@@ -129,7 +129,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `dev-preview.yml` | `dev-preview` label, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus at most one labelled PR, validates the merge, and force-pushes it for the `preview.exilefoundry.app` branch alias. Removing the label rebuilds without the PR. |
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
-| `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog. |
+| `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog and announces it in the community Discord when `DISCORD_ANNOUNCEMENTS_WEBHOOK` is set. |
 | `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
 | `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |

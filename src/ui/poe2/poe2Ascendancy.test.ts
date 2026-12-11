@@ -36,6 +36,7 @@ describe('PoE 2 ascendancy awards', () => {
     expect(ascendancySlug('The Unseen Path')).toBe('the-unseen-path');
     expect(ascendancySlug('The Lesser Harm')).toBe('the-lesser-harm');
     expect(ascendancySlug('Unnamed Heartwood')).toBe('unnamed-heartwood');
+    expect(ascendancySlug("The Mórrigan's Balance")).toBe('the-morrigans-balance');
   });
 
   it('keeps every guide award resolvable and every step connected', () => {
@@ -44,7 +45,9 @@ describe('PoE 2 ascendancy awards', () => {
         (node) => node.ascendancyName === guide.ascendancy,
       );
       const byId = new Map(nodes.map((node) => [node.id, node]));
-      const start = nodes.find((node) => node.name === guide.ascendancy);
+      const start = nodes.find(
+        (node) => node.ascendancyStart === true || node.name === guide.ascendancy,
+      );
       expect(start, `${guide.id} ascendancy start`).toBeDefined();
 
       // The page maps a slug to the last matching node name, so mirror that.

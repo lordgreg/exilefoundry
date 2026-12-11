@@ -14,7 +14,10 @@
  *
  * This step needs the pinned PoB 2 checkout and a LuaJIT with lua-utf8. It is
  * not part of `npm test` or the browser build. Use `pob2:check:poe2` to verify
- * the committed codes without the PoB 2 runtime.
+ * the committed codes without the PoB 2 runtime. PoB 2 v0.25.0 sources use
+ * compound assignment (`+=`), optional chaining (`?.`) and `continue`, so the
+ * LuaJIT must parse them; LuaJIT 2.1.1784580905 (the upstream test image) does,
+ * older 2.1 builds do not.
  *
  * Usage:
  *   POB2_LUAJIT=/path/to/luajit POB2_LUA_CPATH=/path/to/lua/5.1 \
@@ -33,7 +36,9 @@ import { deflateSync, inflateSync } from 'node:zlib';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
 const HELPER = resolve(ROOT, 'scripts/builds-poe2/pob2-export.lua');
-const POB2_REF = 'v0.23.1';
+// PoB2 release v0.25.0 (2026-12-11) is the first release that ships the PoE 2
+// 1.0 tree. The tag points at commit `9a094f80`.
+const POB2_REF = 'v0.25.0';
 
 const GEM_ALIASES = {
   'Bind Spectre': 'Spectre: {0}',
@@ -278,7 +283,7 @@ function buildXml(guide, tree, gemsByName) {
   const built = steps.map((step) => buildStep(guide, step, tree, gemsByName));
   const active = built[activeIndex];
   const specAttributes = (entry) =>
-    `treeVersion="0_5" classId="${entry.characterClass.classId}" classInternalId="${entry.characterClass.integerId}" ascendClassId="${entry.ascendancy.ascendClassId}" masteryEffects=""`;
+    `treeVersion="1_0" classId="${entry.characterClass.classId}" classInternalId="${entry.characterClass.integerId}" ascendClassId="${entry.ascendancy.ascendClassId}" masteryEffects=""`;
   const specs = built
     .map(
       (entry) =>
@@ -298,6 +303,10 @@ function buildXml(guide, tree, gemsByName) {
     )
     .join('\n');
   const notes = xmlEscape(guideNotes(guide, built, activeIndex));
+  // `<Build targetVersion>` is the build's game data version, not the tree id:
+  // PoB2 `GameVersions.lua` keeps `liveTargetVersion = "0_1"` for 1.0, and
+  // `Build:Init` discards any other value into a conversion popup. The tree id
+  // lives on each `<Spec treeVersion>` above.
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
   <Build viewMode="TREE" className="${xmlEscape(guide.className)}" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="${active.mainSocketGroup}" ascendClassName="${xmlEscape(guide.ascendancy)}" level="${active.step.level}"/>
@@ -333,7 +342,7 @@ function main() {
     } catch {
       throw new Error(
         `PoB 2 source not found at ${source} (missing ${file}). ` +
-          'Check out the pinned v0.23.1 tree at .cache/poe2-spike/upstream or pass --source.',
+          'Check out the pinned v0.25.0 tree at .cache/poe2-spike/upstream or pass --source.',
       );
     }
   }

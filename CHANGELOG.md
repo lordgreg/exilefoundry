@@ -2,6 +2,22 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.0.0 — 2026-12-11
+
+The PoE 2 tree moves to the official 1.0.0 export
+
+- **The PoE 2 passive tree is compiled from GGG's official export.**
+  `tree:poe2:extract` reads the pinned `poe2-skilltree-export` `1.0.0`
+  `data.json`, verifies its SHA-256 and emits the same geometry contract as
+  before. The PoB2 tree pin is gone; PoB2 remains for the share codes and the
+  gem-id fallback only.
+- **All thirteen guides use the 1.0.0 tree.** Checkpoints, ascendancy awards and
+  routes are re-authored against the 1.0 topology; gem and item facts stay on
+  RePoE `0.5.5.10` until RePoE publishes 1.0 data.
+- **PoB2 v0.25.0 share codes.** The committed `.build` codes are regenerated on
+  the `1_0` tree with the tagged PoB2 release `v0.25.0` (`9a094f80`), and the
+  pinned `Gems.lua` moves to the same tag.
+
 ## 0.96.0 — 2026-12-10
 
 Points and ascendancy are a checked ledger

@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RELEASES } from '../content/changelog.ts';
+import { DISCORD_URL, REPO_URL } from '../core/site.ts';
 import LandingPage, { showReleaseCard } from './LandingPage.tsx';
 
 afterEach(() => {
@@ -26,6 +27,10 @@ describe('landing game chooser', () => {
     expect(html).toContain('Matching filters');
     expect(html).toContain('href="/docs/"');
     expect(html).toContain('href="/changelog.html"');
+    expect(html).toContain(`href="${REPO_URL}"`);
+    expect(html).toContain(`href="${DISCORD_URL}"`);
+    expect(html).toContain('rel="noreferrer noopener"');
+    expect(html).not.toContain('BuildPath');
     expect(html).toContain('poe.ninja');
     expect(html).not.toContain('Start building');
     expect(html).not.toContain('Filter builder');

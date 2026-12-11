@@ -305,7 +305,7 @@ function BuildGuideBody({ build }: { build: Build }) {
           </header>
         }
       >
-        <BuildIntroduction build={build} />
+        <BuildIntroduction build={build} notice={build.notice} />
         <FeedbackPanel buildId={build.id} />
 
         {build.stale ? (

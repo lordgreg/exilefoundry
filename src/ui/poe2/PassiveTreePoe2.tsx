@@ -43,6 +43,11 @@ const TAKEN_SCALE = 1.35;
 
 const spriteImages = new Map<string, Promise<HTMLImageElement | null>>();
 
+/** A zoom-out at the whole-tree view computes the same view; skip the redraw. */
+function sameView(a: View, b: View): boolean {
+  return a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
+}
+
 function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
   let image = spriteImages.get(url);
   if (!image) {
@@ -267,234 +272,252 @@ export default function PassiveTreePoe2({
     ...centerFrames.map((frame) => frame.href),
   ])], [artworkNodes, centerFrames]);
 
+  // Decode each sprite once. Redraws then paint from memory instead of resolving
+  // a promise chain on every wheel event.
+  const spriteCache = useRef(new Map<string, HTMLImageElement>());
+  const [spritesVersion, setSpritesVersion] = useState(0);
+  useEffect(() => {
+    const missing = artworkUrls.filter((url) => !spriteCache.current.has(url));
+    if (missing.length === 0) return;
+    let cancelled = false;
+    void Promise.all(missing.map(async (url) => [url, await loadSpriteImage(url)] as const))
+      .then((loaded) => {
+        if (cancelled) return;
+        for (const [url, image] of loaded) {
+          if (image) spriteCache.current.set(url, image);
+        }
+        setSpritesVersion((version) => version + 1);
+      });
+    return () => { cancelled = true; };
+  }, [artworkUrls]);
+
+  // Resizing the backing store clears the canvas, so only do it when the
+  // measured element changes; a zoom changes the view, not the bitmap size.
+  const canvasScale = useRef(1);
+  useLayoutEffect(() => {
+    const canvas = artworkCanvas.current;
+    if (!canvas || !artwork.available || size.w <= 0 || size.h <= 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    const width = Math.round(size.w * dpr);
+    const height = Math.round(size.h * dpr);
+    canvasScale.current = dpr;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+  }, [artwork.available, size.h, size.w]);
+
   useEffect(() => {
     const canvas = artworkCanvas.current;
     if (!canvas || !artwork.available || !tree || !view || size.w <= 0 || size.h <= 0) return;
-    let cancelled = false;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(size.w * dpr);
-    canvas.height = Math.round(size.h * dpr);
     const context = canvas.getContext('2d');
     if (!context) return;
 
-    void Promise.all(artworkUrls.map(async (url) => [url, await loadSpriteImage(url)] as const))
-      .then((loaded) => {
-        if (cancelled) return;
-        const images = new Map(loaded);
-        context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        context.clearRect(0, 0, size.w, size.h);
-        context.fillStyle = '#0b0d12';
-        context.fillRect(0, 0, size.w, size.h);
-        const pixelsPerUnit = Math.min(size.w / view.w, size.h / view.h);
-        const offsetX = (size.w - view.w * pixelsPerUnit) / 2;
-        const offsetY = (size.h - view.h * pixelsPerUnit) / 2;
-        const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
-        const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
-        const segmentVisible = (ax: number, ay: number, bx: number, by: number) =>
-          Math.max(ax, bx) >= 0 && Math.min(ax, bx) <= size.w &&
-          Math.max(ay, by) >= 0 && Math.min(ay, by) <= size.h;
-        const nodeVisible = (cx: number, cy: number, r: number) =>
-          cx + r >= 0 && cx - r <= size.w && cy + r >= 0 && cy - r <= size.h;
+    const images = spriteCache.current;
+    const dpr = canvasScale.current;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, size.w, size.h);
+    context.fillStyle = '#0b0d12';
+    context.fillRect(0, 0, size.w, size.h);
+    const pixelsPerUnit = Math.min(size.w / view.w, size.h / view.h);
+    const offsetX = (size.w - view.w * pixelsPerUnit) / 2;
+    const offsetY = (size.h - view.h * pixelsPerUnit) / 2;
+    const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
+    const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
+    const segmentVisible = (ax: number, ay: number, bx: number, by: number) =>
+      Math.max(ax, bx) >= 0 && Math.min(ax, bx) <= size.w &&
+      Math.max(ay, by) >= 0 && Math.min(ay, by) <= size.h;
+    const nodeVisible = (cx: number, cy: number, r: number) =>
+      cx + r >= 0 && cx - r <= size.w && cy + r >= 0 && cy - r <= size.h;
 
-        // The class art and its rings sit at the tree root, behind the nodes.
-        const drawCenter = (
-          entry: { width: number; height: number; frame: TreeSpriteFrame } | undefined,
-          rotation = 0,
-        ) => {
-          if (!entry) return;
-          const image = images.get(entry.frame.href);
-          if (!image) return;
-          const width = entry.width * pixelsPerUnit;
-          const height = entry.height * pixelsPerUnit;
-          const centerX = x(0);
-          const centerY = y(0);
-          if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) return;
-          context.save();
-          if (rotation) {
-            context.translate(centerX, centerY);
-            context.rotate((rotation * Math.PI) / 180);
-            context.translate(-centerX, -centerY);
-          }
-          context.drawImage(
-            image,
-            entry.frame.x,
-            entry.frame.y,
-            entry.frame.width,
-            entry.frame.height,
-            centerX - width / 2,
-            centerY - height / 2,
-            width,
-            height,
-          );
-          context.restore();
-        };
-        drawCenter(center.art);
-        drawCenter(center.highlight, center.highlight?.rotation ?? 0);
-        drawCenter(center.ring);
+    // The class art and its rings sit at the tree root, behind the nodes.
+    const drawCenter = (
+      entry: { width: number; height: number; frame: TreeSpriteFrame } | undefined,
+      rotation = 0,
+    ) => {
+      if (!entry) return;
+      const image = images.get(entry.frame.href);
+      if (!image) return;
+      const width = entry.width * pixelsPerUnit;
+      const height = entry.height * pixelsPerUnit;
+      const centerX = x(0);
+      const centerY = y(0);
+      if (!nodeVisible(centerX, centerY, Math.max(width, height) / 2)) return;
+      context.save();
+      if (rotation) {
+        context.translate(centerX, centerY);
+        context.rotate((rotation * Math.PI) / 180);
+        context.translate(-centerX, -centerY);
+      }
+      context.drawImage(
+        image,
+        entry.frame.x,
+        entry.frame.y,
+        entry.frame.width,
+        entry.frame.height,
+        centerX - width / 2,
+        centerY - height / 2,
+        width,
+        height,
+      );
+      context.restore();
+    };
+    drawCenter(center.art);
+    drawCenter(center.highlight, center.highlight?.rotation ?? 0);
+    drawCenter(center.ring);
 
-        const nodeRadii = new Map<string, number>();
-        for (const { node, taken, frame } of artworkNodes) {
-          const base = baseRadius(node);
-          const iconDiameter = frame
-            ? Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4) * pixelsPerUnit
-            : base * (taken ? TAKEN_SCALE : 1) * 2 * pixelsPerUnit;
-          const frameDiameter = frame?.overlay
-            ? iconDiameter * (frame.overlay.width / frame.width)
-            : iconDiameter;
-          nodeRadii.set(node.id, Math.max(iconDiameter, frameDiameter) / 2);
-        }
+    const nodeRadii = new Map<string, number>();
+    for (const { node, taken, frame } of artworkNodes) {
+      const base = baseRadius(node);
+      const iconDiameter = frame
+        ? Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4) * pixelsPerUnit
+        : base * (taken ? TAKEN_SCALE : 1) * 2 * pixelsPerUnit;
+      const frameDiameter = frame?.overlay
+        ? iconDiameter * (frame.overlay.width / frame.width)
+        : iconDiameter;
+      nodeRadii.set(node.id, Math.max(iconDiameter, frameDiameter) / 2);
+    }
 
-        context.beginPath();
-        context.strokeStyle = TREE_CONNECTION.inactive.color;
-        context.globalAlpha = TREE_CONNECTION.inactive.opacity;
-        context.lineWidth = TREE_CONNECTION.inactive.width;
-        for (const [from, to] of tree.edges) {
-          const a = points.get(from);
-          const b = points.get(to);
-          if (!a || !b) continue;
-          const ax = x(a.x);
-          const ay = y(a.y);
-          const bx = x(b.x);
-          const by = y(b.y);
-          if (!segmentVisible(ax, ay, bx, by)) continue;
-          const line = trimConnectionToNodes(
-            { x: ax, y: ay },
-            { x: bx, y: by },
-            nodeRadii.get(from) ?? 0,
-            nodeRadii.get(to) ?? 0,
-          );
-          if (!line) continue;
-          context.moveTo(line.from.x, line.from.y);
-          context.lineTo(line.to.x, line.to.y);
-        }
-        context.stroke();
-        context.globalAlpha = 1;
+    context.beginPath();
+    context.strokeStyle = TREE_CONNECTION.inactive.color;
+    context.globalAlpha = TREE_CONNECTION.inactive.opacity;
+    context.lineWidth = TREE_CONNECTION.inactive.width;
+    for (const [from, to] of tree.edges) {
+      const a = points.get(from);
+      const b = points.get(to);
+      if (!a || !b) continue;
+      const ax = x(a.x);
+      const ay = y(a.y);
+      const bx = x(b.x);
+      const by = y(b.y);
+      if (!segmentVisible(ax, ay, bx, by)) continue;
+      const line = trimConnectionToNodes(
+        { x: ax, y: ay },
+        { x: bx, y: by },
+        nodeRadii.get(from) ?? 0,
+        nodeRadii.get(to) ?? 0,
+      );
+      if (!line) continue;
+      context.moveTo(line.from.x, line.from.y);
+      context.lineTo(line.to.x, line.to.y);
+    }
+    context.stroke();
+    context.globalAlpha = 1;
 
-        const activeEdges = tree.edges.flatMap(([from, to]) => {
-          if (!tree.allocatedSet.has(from) || !tree.allocatedSet.has(to)) return [];
-          const a = points.get(from);
-          const b = points.get(to);
-          if (!a || !b) return [];
-          const ax = x(a.x);
-          const ay = y(a.y);
-          const bx = x(b.x);
-          const by = y(b.y);
-          if (!segmentVisible(ax, ay, bx, by)) return [];
-          const line = trimConnectionToNodes(
-            { x: ax, y: ay },
-            { x: bx, y: by },
-            nodeRadii.get(from) ?? 0,
-            nodeRadii.get(to) ?? 0,
-          );
-          return line ? [{
-            ...line,
-            isNew: tree.previousSet !== null &&
-              (!tree.previousSet.has(from) || !tree.previousSet.has(to)),
-          }] : [];
-        });
-        context.lineCap = 'round';
-        context.lineJoin = 'round';
-        context.beginPath();
-        for (const edge of activeEdges) {
-          context.moveTo(edge.from.x, edge.from.y);
-          context.lineTo(edge.to.x, edge.to.y);
-        }
-        context.strokeStyle = TREE_CONNECTION.active.casingColor;
-        context.lineWidth = TREE_CONNECTION.active.casingWidth;
-        context.stroke();
-        for (const isNew of [false, true]) {
-          context.beginPath();
-          for (const edge of activeEdges) {
-            if (edge.isNew !== isNew) continue;
-            context.moveTo(edge.from.x, edge.from.y);
-            context.lineTo(edge.to.x, edge.to.y);
-          }
-          context.strokeStyle = isNew
-            ? TREE_CONNECTION.colors.poe2New
-            : TREE_CONNECTION.colors.poe2Allocated;
-          context.globalAlpha = TREE_CONNECTION.active.opacity;
-          context.lineWidth = TREE_CONNECTION.active.coreWidth;
-          context.stroke();
-        }
-        context.globalAlpha = 1;
+    const activeEdges = tree.edges.flatMap(([from, to]) => {
+      if (!tree.allocatedSet.has(from) || !tree.allocatedSet.has(to)) return [];
+      const a = points.get(from);
+      const b = points.get(to);
+      if (!a || !b) return [];
+      const ax = x(a.x);
+      const ay = y(a.y);
+      const bx = x(b.x);
+      const by = y(b.y);
+      if (!segmentVisible(ax, ay, bx, by)) return [];
+      const line = trimConnectionToNodes(
+        { x: ax, y: ay },
+        { x: bx, y: by },
+        nodeRadii.get(from) ?? 0,
+        nodeRadii.get(to) ?? 0,
+      );
+      return line ? [{
+        ...line,
+        isNew: tree.previousSet !== null &&
+          (!tree.previousSet.has(from) || !tree.previousSet.has(to)),
+      }] : [];
+    });
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.beginPath();
+    for (const edge of activeEdges) {
+      context.moveTo(edge.from.x, edge.from.y);
+      context.lineTo(edge.to.x, edge.to.y);
+    }
+    context.strokeStyle = TREE_CONNECTION.active.casingColor;
+    context.lineWidth = TREE_CONNECTION.active.casingWidth;
+    context.stroke();
+    for (const isNew of [false, true]) {
+      context.beginPath();
+      for (const edge of activeEdges) {
+        if (edge.isNew !== isNew) continue;
+        context.moveTo(edge.from.x, edge.from.y);
+        context.lineTo(edge.to.x, edge.to.y);
+      }
+      context.strokeStyle = isNew
+        ? TREE_CONNECTION.colors.poe2New
+        : TREE_CONNECTION.colors.poe2Allocated;
+      context.globalAlpha = TREE_CONNECTION.active.opacity;
+      context.lineWidth = TREE_CONNECTION.active.coreWidth;
+      context.stroke();
+    }
+    context.globalAlpha = 1;
 
-        const paintFrame = (
-          frame: TreeSpriteFrame,
-          centerX: number,
-          centerY: number,
-          diameter: number,
-          rounded = false,
-        ) => {
-          const image = images.get(frame.href);
-          if (!image) return;
-          const aspect = frame.width / frame.height;
-          const width = aspect >= 1 ? diameter : diameter * aspect;
-          const height = aspect >= 1 ? diameter / aspect : diameter;
-          if (rounded) {
-            context.save();
-            context.beginPath();
-            context.arc(centerX, centerY, diameter / 2, 0, Math.PI * 2);
-            context.clip();
-          }
-          context.drawImage(
-            image,
-            frame.x,
-            frame.y,
-            frame.width,
-            frame.height,
-            centerX - width / 2,
-            centerY - height / 2,
-            width,
-            height,
-          );
-          if (rounded) context.restore();
-        };
-        for (const { node, taken, frame } of artworkNodes) {
-          if (!frame) continue;
-          const base = baseRadius(node);
-          const diameter = Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4)
-            * pixelsPerUnit;
-          const centerX = x(node.x);
-          const centerY = y(node.y);
-          if (!nodeVisible(centerX, centerY, diameter / 2)) continue;
-          context.globalAlpha = taken ? 1 : 0.62;
-          paintFrame(frame, centerX, centerY, diameter, true);
-          if (frame.overlay) {
-            paintFrame(
-              frame.overlay,
-              centerX,
-              centerY,
-              diameter * (frame.overlay.width / frame.width),
-            );
-          }
-          context.globalAlpha = 1;
-        }
+    const paintFrame = (
+      frame: TreeSpriteFrame,
+      centerX: number,
+      centerY: number,
+      diameter: number,
+    ) => {
+      const image = images.get(frame.href);
+      if (!image) return;
+      const aspect = frame.width / frame.height;
+      const width = aspect >= 1 ? diameter : diameter * aspect;
+      const height = aspect >= 1 ? diameter / aspect : diameter;
+      // Node sprites are already round with transparent corners, so they do
+      // not need a per-node clip (which was the costliest call per frame).
+      context.drawImage(
+        image,
+        frame.x,
+        frame.y,
+        frame.width,
+        frame.height,
+        centerX - width / 2,
+        centerY - height / 2,
+        width,
+        height,
+      );
+    };
+    for (const { node, taken, frame } of artworkNodes) {
+      if (!frame) continue;
+      const base = baseRadius(node);
+      const diameter = Math.max(frame.width, base * (taken ? TAKEN_SCALE : 1) * 2.4)
+        * pixelsPerUnit;
+      const centerX = x(node.x);
+      const centerY = y(node.y);
+      if (!nodeVisible(centerX, centerY, diameter / 2)) continue;
+      context.globalAlpha = taken ? 1 : 0.62;
+      paintFrame(frame, centerX, centerY, diameter);
+      if (frame.overlay) {
+        paintFrame(
+          frame.overlay,
+          centerX,
+          centerY,
+          diameter * (frame.overlay.width / frame.width),
+        );
+      }
+      context.globalAlpha = 1;
+    }
 
-        for (const { node, taken, change, frame } of artworkNodes) {
-          const nodeRadius = baseRadius(node) * (taken ? TAKEN_SCALE : 1) * pixelsPerUnit;
-          const centerX = x(node.x);
-          const centerY = y(node.y);
-          if (!nodeVisible(centerX, centerY, nodeRadius)) continue;
-          context.beginPath();
-          context.arc(centerX, centerY, nodeRadius, 0, Math.PI * 2);
-          context.fillStyle = nodeFill(node, taken, change);
-          if (!frame || !images.get(frame.href)) context.fill();
-          context.strokeStyle = nodeStroke(node, taken, change);
-          context.lineWidth = strokeWidth;
-          context.stroke();
-        }
-      });
-
-    return () => { cancelled = true; };
+    for (const { node, taken, change, frame } of artworkNodes) {
+      const nodeRadius = baseRadius(node) * (taken ? TAKEN_SCALE : 1) * pixelsPerUnit;
+      const centerX = x(node.x);
+      const centerY = y(node.y);
+      if (!nodeVisible(centerX, centerY, nodeRadius)) continue;
+      context.beginPath();
+      context.arc(centerX, centerY, nodeRadius, 0, Math.PI * 2);
+      context.fillStyle = nodeFill(node, taken, change);
+      if (!frame || !images.get(frame.href)) context.fill();
+      context.strokeStyle = nodeStroke(node, taken, change);
+      context.lineWidth = strokeWidth;
+      context.stroke();
+    }
   }, [
     artwork.available,
     artworkNodes,
-    artworkUrls,
     baseRadius,
     center,
     points,
     size.h,
     size.w,
+    spritesVersion,
     strokeWidth,
     tree,
     view,
@@ -666,33 +689,47 @@ export default function PassiveTreePoe2({
     );
   }, [artwork.available, baseRadius, strokeWidth, tree]);
 
+  // One transparent surface covers the tree, so pointer picking happens in tree
+  // units. A circle per node used to rewrite thousands of SVG attributes on
+  // every wheel step, which cost more than painting the canvas.
   const hitLayer = useMemo(() => {
     if (!tree) return null;
     return (
-      <g>
-        {tree.nodes.map((node) => (
-          <circle
-            key={`h${node.id}`}
-            cx={node.x}
-            cy={node.y}
-            r={hitRadius}
-            fill="transparent"
-            pointerEvents="all"
-            data-node={node.id}
-          />
-        ))}
-      </g>
+      <rect
+        x={view?.x ?? 0}
+        y={view?.y ?? 0}
+        width={view?.w ?? 0}
+        height={view?.h ?? 0}
+        fill="transparent"
+        pointerEvents="all"
+        data-tree-surface=""
+      />
     );
-  }, [hitRadius, tree]);
+  }, [tree, view]);
 
   const pick = useCallback((event: ReactMouseEvent | ReactPointerEvent) => {
-    const target = event.target as SVGElement;
-    const id = target.dataset?.node;
-    if (!id) return null;
-    const node = tree?.byId.get(id);
-    if (!node) return null;
-    return { node, x: event.clientX, y: event.clientY };
-  }, [tree]);
+    if (!tree || !view || !svg) return null;
+    const rect = svg.getBoundingClientRect();
+    const pixelsPerUnit = Math.min(rect.width / view.w, rect.height / view.h);
+    if (!(pixelsPerUnit > 0)) return null;
+    const offsetX = (rect.width - view.w * pixelsPerUnit) / 2;
+    const offsetY = (rect.height - view.h * pixelsPerUnit) / 2;
+    const worldX = view.x + (event.clientX - rect.left - offsetX) / pixelsPerUnit;
+    const worldY = view.y + (event.clientY - rect.top - offsetY) / pixelsPerUnit;
+    // `hitRadius` is already in tree units, matching the old screen-pixel target.
+    let nearest: Poe2TreeGeometryNode | null = null;
+    let closest = hitRadius * hitRadius;
+    for (const node of tree.nodes) {
+      const dx = node.x - worldX;
+      const dy = node.y - worldY;
+      const distance = dx * dx + dy * dy;
+      if (distance <= closest) {
+        closest = distance;
+        nearest = node;
+      }
+    }
+    return nearest ? { node: nearest, x: event.clientX, y: event.clientY } : null;
+  }, [hitRadius, svg, tree, view]);
 
   const onPointerMove = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>) => {
@@ -702,9 +739,11 @@ export default function PassiveTreePoe2({
         const dy = event.clientY - last.y;
         drag.current = { x: event.clientX, y: event.clientY };
         hideTooltip();
-        setView((current) =>
-          current && tree ? panView(current, dx, dy, scale, tree.bounds) : current,
-        );
+        setView((current) => {
+          if (!current || !tree) return current;
+          const next = panView(current, dx, dy, scale, tree.bounds);
+          return sameView(current, next) ? current : next;
+        });
         return;
       }
       const hit = pick(event);
@@ -765,7 +804,8 @@ export default function PassiveTreePoe2({
       setView((current) => {
         if (!current) return current;
         const { fx, fy } = focalPoint(current, rect, event.clientX, event.clientY);
-        return zoomView(current, current.w * factor, fx, fy, tree.bounds);
+        const next = zoomView(current, current.w * factor, fx, fy, tree.bounds);
+        return sameView(current, next) ? current : next;
       });
     };
     svg.addEventListener('wheel', handler, { passive: false });
@@ -902,9 +942,11 @@ export default function PassiveTreePoe2({
           type="button"
           onClick={() => {
             hideTooltip();
-            setView((current) =>
-              current ? zoomView(current, current.w * 1.35, 0.5, 0.5, tree.bounds) : current,
-            );
+            setView((current) => {
+              if (!current) return current;
+              const next = zoomView(current, current.w * 1.35, 0.5, 0.5, tree.bounds);
+              return sameView(current, next) ? current : next;
+            });
           }}
           className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
           aria-label="Zoom out"
@@ -915,9 +957,11 @@ export default function PassiveTreePoe2({
           type="button"
           onClick={() => {
             hideTooltip();
-            setView((current) =>
-              current ? zoomView(current, current.w / 1.35, 0.5, 0.5, tree.bounds) : current,
-            );
+            setView((current) => {
+              if (!current) return current;
+              const next = zoomView(current, current.w / 1.35, 0.5, 0.5, tree.bounds);
+              return sameView(current, next) ? current : next;
+            });
           }}
           className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
           aria-label="Zoom in"

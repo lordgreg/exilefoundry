@@ -74,6 +74,8 @@ export interface Poe2Guide {
   schemaVersion: 1;
   game: 'poe2';
   season?: string;
+  /** Temporary in-page notice while the guide is re-authored for a new patch. */
+  notice?: string;
   id: string;
   name: string;
   className: string;

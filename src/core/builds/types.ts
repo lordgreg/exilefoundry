@@ -394,6 +394,8 @@ export interface Build extends BuildIndexEntry {
   config?: { name: string; value: string }[];
   /** Resolved, checked prose. The seed YAML is the authoring home. */
   guide?: BuildGuide;
+  /** Temporary in-page notice while the guide is re-authored for a new patch. */
+  notice?: string;
   /** Covens league Wickerman recommendations, resolved from the seed profile. */
   wickerman?: BuildWickerman;
   /** Per-checkpoint goals, gear targets and crafting, resolved from the seed profile. */

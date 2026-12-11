@@ -134,13 +134,13 @@ export const officialTreeSources: readonly OfficialTreeSource[] = Object.freeze(
     kind: 'passive',
     title: 'Path of Exile 2 passive skill tree',
     repository: 'https://github.com/grindinggear/poe2-skilltree-export',
-    tag: '0.5.0',
-    commit: '8d9b16743be1a43faa3cb150673a2335e66335a2',
-    patch: '0.5.0',
+    tag: '1.0.0',
+    commit: '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
+    patch: '1.0.0',
     dataFile: 'data.json',
     assetMode: 'spritesheet-pairs',
     sourceFiles: [
-      { path: 'data.json', sha256: '2b2ea598d492bdb02af7afcf4e897988440da6f55692199f42d5615b22c6386e' },
+      { path: 'data.json', sha256: '765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966' },
     ],
     categories: {
       present: [

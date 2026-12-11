@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "game": "poe2",
   "season": "forbidden-rites",
+  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0.",
   "id": "twister-gemling-legionnaire",
   "name": "Twister Gemling Legionnaire",
   "className": "Mercenary",
@@ -158,12 +159,11 @@
         18923,
         24922,
         34201,
-        46882,
+        20952,
         38463,
         30657,
         24786,
-        24287,
-        14226
+        24287
       ],
       "maps-entry": [
         59915,
@@ -206,19 +206,20 @@
         18923,
         24922,
         34201,
-        46882,
+        20952,
         38463,
         30657,
         24786,
         24287,
-        14226,
         52442,
         10909,
         48401,
         35987,
         33053,
         17726,
-        11826
+        11826,
+        14658,
+        12253
       ],
       "maps-atlas": [
         59915,
@@ -258,7 +259,7 @@
         18923,
         24922,
         34201,
-        46882,
+        20952,
         38463,
         30657,
         24786,
@@ -340,12 +341,11 @@
         18923,
         24922,
         34201,
-        46882,
+        20952,
         38463,
         30657,
         24786,
         24287,
-        14226,
         52442,
         10909,
         48401,
@@ -386,7 +386,7 @@
         9275,
         5704,
         14262,
-        32763,
+        15671,
         48773,
         41873,
         55995,
@@ -401,9 +401,10 @@
         41646,
         48670,
         51299,
+        32562,
+        2511,
         19802,
-        64399,
-        2511
+        28722
       ],
       "endgame-crit": [
         59915,
@@ -446,12 +447,11 @@
         18923,
         24922,
         34201,
-        46882,
+        20952,
         38463,
         30657,
         24786,
         24287,
-        14226,
         52442,
         10909,
         48401,
@@ -492,7 +492,7 @@
         9275,
         5704,
         14262,
-        32763,
+        15671,
         48773,
         41873,
         55995,
@@ -507,8 +507,7 @@
         41646,
         48670,
         51299,
-        19802,
-        64399,
+        32562,
         2511,
         44014,
         11855,
@@ -517,14 +516,17 @@
         35265,
         31903,
         37612,
-        13279,
+        2864,
         61657,
         45808,
         35623,
         24736,
         32891,
         331,
-        42103
+        42103,
+        13279,
+        19802,
+        28722
       ]
     },
     "ascendancyAllocations": {
@@ -844,8 +846,8 @@
         {
           "id": "campaign-dance",
           "level": 31,
-          "label": "Dance with Death and Salvo",
-          "summary": "Salvo goes on Twister as the first tier-three support, the Dance with Death keystone lands, and the trail beast can finally be tamed: the Infested Barrens is Act 3, which is where this level sits. With an empty off-hand and a one-handed martial weapon in the main hand, Whirling Slash gains 25% more skill speed. The second ascendancy award, Advanced Thaumaturgy plus a Skill Gem Quality, follows at level 45: run the Chimeral Inscribed Ultimatum in Act 3 for it. Thunderous Leap is an optional movement skill on Weapon Set 1.",
+          "label": "Salvo and the trail beast",
+          "summary": "Salvo goes on Twister as the first tier-three support, and the trail beast can finally be tamed: the Infested Barrens is Act 3, which is where this level sits. The second ascendancy award, Advanced Thaumaturgy plus a Skill Gem Quality, follows at level 45: run the Chimeral Inscribed Ultimatum in Act 3 for it. Thunderous Leap is an optional movement skill on Weapon Set 1.",
           "main": "Twister",
           "gems": [
             {
@@ -894,10 +896,10 @@
               ]
             }
           ],
-          "watch": "Dance with Death does nothing while an off-hand item is equipped on Weapon Set 1. Confirm the set is empty before spending the point. Once Act 3 opens the Infested Barrens, refresh that waypoint until a beast carries a trail modifier and tame it without killing it; the companion then stays on Weapon Set 2 only.",
-          "reason": "Authored from the cited 0.5.5 references; the keystone condition and the Salvo timing are stated by both sources.",
+          "watch": "The 1.0 tree no longer has the Dance with Death keystone, so Whirling Slash moves at its own speed and the empty off-hand on Weapon Set 1 is only a gear choice, not a damage condition. Once Act 3 opens the Infested Barrens, refresh that waypoint until a beast carries a trail modifier and tame it without killing it; the companion then stays on Weapon Set 2 only.",
+          "reason": "Authored from the cited 0.5.5 references for the Salvo timing; the keystone those sources name is not in the 1.0 tree.",
           "goals": [
-            "Confirm Weapon Set 1 has an empty off-hand.",
+            "Keep Weapon Set 1 on the empty off-hand for Whirling Slash speed.",
             "Add Salvo before any critical node.",
             "Start carrying a plain evasion chest for boss invitations."
           ],
@@ -928,8 +930,8 @@
         {
           "id": "maps-entry",
           "level": 45,
-          "label": "Dance with Death and the campaign shell",
-          "summary": "The late campaign keeps the campaign shell. Dance with Death is already allocated and the Weapon Set 1 off-hand stays empty, because 25% more skill speed is what makes Whirling Slash the movement skill. The ascendancy changes at this step: the second award is Advanced Thaumaturgy plus a Skill Gem Quality small, taking the campaign points to four (Essence of Virtue, Advanced Thaumaturgy and their two smalls), and the third award needs an area-60 endgame trial. Buy The Taming as the first real unique and cap the three elemental resistances before any damage roll.",
+          "label": "The campaign shell and The Taming",
+          "summary": "The late campaign keeps the campaign shell. The 1.0 tree has no Dance with Death keystone, so the Weapon Set 1 off-hand stays empty only because the spear set does not need a shield there. The ascendancy changes at this step: the second award is Advanced Thaumaturgy plus a Skill Gem Quality small, taking the campaign points to four (Essence of Virtue, Advanced Thaumaturgy and their two smalls), and the third award needs an area-60 endgame trial. Buy The Taming as the first real unique and cap the three elemental resistances before any damage roll.",
           "main": "Twister",
           "gems": [
             {
@@ -978,8 +980,8 @@
               ]
             }
           ],
-          "watch": "Dance with Death only pays out with an empty off-hand on Weapon Set 1. If you equip a sceptre there, the keystone does nothing and Whirling Slash becomes ordinary.",
-          "reason": "Authored from the cited 0.5.5 references; the keystone and weapon-set condition are stated by both sources.",
+          "watch": "Nothing on the 1.0 tree rewards the empty off-hand, so equip a shield or a sceptre on Weapon Set 1 only if it helps; keep Whirling Slash on the set that has the better weapon mods.",
+          "reason": "Authored from the cited 0.5.5 references; the keystone those sources name is not in the 1.0 tree, so the gear condition is described as a choice.",
           "goals": [
             "Cap fire, cold and lightning resistance before adding damage.",
             "Buy The Taming as the first real unique.",
@@ -1082,7 +1084,7 @@
                 "evasion",
                 "fire, cold and lightning resistance"
               ],
-              "note": "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; a rare evasion chest with capped elemental resistances is the fallback. Polcirkeln is a separate ring unique and is not equipped in this set."
+              "note": "Loreweave's modifier text is UNKNOWN in the RePoE 0.5.5.10 item data; a rare evasion chest with capped elemental resistances is the fallback. Polcirkeln is a separate ring unique and is not equipped in this set."
             },
             {
               "slot": "boots",
@@ -1208,7 +1210,7 @@
               "gems": [
                 "Barrage",
                 "Rapid Casting II",
-                "Prolonged Duration III"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1292,10 +1294,10 @@
     }
   ],
   "pob": {
-    "ref": "v0.23.1",
+    "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1227aWvvdTYGmtmaYztExSpEg5cc6K0zTHc5o0U6ft5SyI3JJQkwALgHbUq3mIecJ5klkbACVKliypsj3tKW8ciQSBjf37fZtU-OpvX8qC3IJUTPCLXtD3ewR4JnLGpxe9Hz9_e5r2_vb65NUnqmffTy5rVuCZ8PUJIa_MN3LL4O6DyOGi9_mHd-96JCuoUh9pCRe9DyAz4FTOeySbUUkzDfI7uIXiTa2FvWZCCwU9oqmcgv6pEcP_r6BHSsr4tchuQL-Xoq4uekGPUJUBz98ul3gPZcH4lHwHUyY4p0xCjxS4xkUvintnRtArDaUiNNPsFvDzNeiL3rD3-uSV-0ZYbqbXTBdw0fvulgTkf__7f8jPMybN9NcFVTNCeU4-3zGlQfZIreAaMsHzn4FWgps57W7O1iYO2xMPzcTfUj5VREzIt1IobSb-mUpySTk_bO7BitCRmfySSkmnYGa9yuD0M6sqyMkbKcWdOmTyqD15GFrJJcBvqJIPVN6YJfQMSCaKnGSCO0c6ZJG4vcjA6v0byjMgd0zPyDdAtdX8NS1uxSEzD9szR_H2mc0OaFlRNuVEzaAoDlkmWTGv1dK7L1UhUBPo-IwvVvlOSLgDegskm4HShyyTtpdJ7W4uQSpwZphI4L_NSV1pVsIhE49WXMj3zcwmTM23TDLNMlqQkvHTkn7ZMTUhr85MvJmP1zesKJrQM1-Wsdd8_R3B99peTAo6xkD_IG6hBG7jKCuASps93iyXfUuLTJll1k6YY8DpuID8oqdlDb3Xr95DSTJRc23O3lLJKNdX-UWvkcmI1COclnBdQbY8QdwZl4KCHvm1pgXT84ue3yMKV7w3z6eCzjHqrRTvCzGmReBkIVMo8YIPoGlONbW6PXuPf4z876FcE2p1M2cP7OYHOoXruqqE1O294GFytXMP7kocfewOVgQ5RP6K5W-0ptmN2riPiuXEnT9kQ8tZj9_YBgnvbdAOX3PqS6HUU7nxoogtlbU4tENJbtyxilksd4C1QUugepOh7ZkDTGwvONq6axLtZ1hb8i9FOX4q85oV7AJLJbWX3aGlxfXHKqglyFbdnDV1YL0kHAybNgTQ01eEPUJp2IXS8aG0dS_vClP7afFGlhQ_bdjVYgxpBu2_wXvzH7vV7QLvlz_ezlhRQE6mUtQ8f7IcgqH2_cQE2koaWQnBnT7enubobLIi0n7Kuq6YZPrJ4CCVDWVrQcEWkduhncX1P4ACeUs1E_xoNLiUaf8g-iRFIfgU8m9qaaTYEESLMaQZtEcQbZv42F1uF3g_v2gowx-FKGz1kI4odERhf8x0eDtoPS4o4_-frCPqsFKHlR4PKz2lO19lYEOpaawudbih67rLwddmO1Zx94TbT18_iaKA-VNpzGWitqYWh3bpxw08Vi-L9Q4sHm-p0lg5txUPd_7A4uGuepTisS5hB_7-NOBvq9N36K9Df38KgrvdgzuG-3xJbist-P03cv9Y9CD0_3D0wHTjGJ9eZZtypO1Tf4Qvtdo3r7QmPHY7m2TryMKfhyxsdfeOLDysn44sdGTh0cgClTdPd6PW1mC7RrtstGrzbndvT3P8Ldu2SH8EDPp3kLTIv59cZSvJwB7GO1HmxC4dtWY5VkUrAv0RNLQvSt-qnOdG6TsB64EPBW4o5OSFfTqN4JTh1x1o_WuAVuMPG_bkHh7dbzdm8LH7WJWkg90Pwu5nitZ_XhS-osDgyRTYgfI_FSj_fCd24fJjgblZ4rGxeWvSfXv5zxQAh7b2t0OurrX_NK39NZ9f6-4f0d4_ytO3Cbqfk39fYXDgbzCe19s_z2qegxS1-g5otQJyF2eIPbUT7K5MdTTmXRNszycnRVlRjmnvmcgBLeES6OoDlHiQuKM7ldZMcLS-lpL8EQhrR-n_epT-mF_jdfy-4_cPs-O1qr-JIB_LkI-q_w_K_U_Y3uiYfsf0O6bfMf2O6XdMv2P6Bzg5Poz1PCWyu_ncMdW_MlPtWkN7t4a2kvpj_u-bjtR3pP5Pxmq7tsRWVvILZJoV8CbLoIAd1MSNJe3BByhi82qPQ1J2bKMj6k9H1DfC-QVXP4KsHw_nNwjaUfaOsj8fZb8XG8jafwdtPzIUVuXpyHtHRTsq-uhUtGsB7dEC2spID_tvUjsO2nHQf3oOOpMAO1no0TTUrvLoRLQ9bUdFOyraUdGOinZUtKOij0lF1wvkOhk9ho0eVxa3S7uf1zvk-2QJv5m-lfCbQzsTvh14dMJv1tvfBX5i2siz2aGbswc4dXPJIzj2Jtn2M_W3htg8laXfinJMdbPGUlv2OGlO7DJ6e5qj8f6KSPtz66dS0TVnFUi1zqXt4a_Unly6NcvRRKIt0OFM-tD3gnRcuuPSHZf-63DpdVVsZ9OPQ6ePU8o-e-kodUepO07ZccqOU3acsuOUHafsOOXxnBLfB2m-2RdCfpYAzesgzVbsqyAryA56-aqWAK23xcbutbNXlrbaz1yD5LRwx1pvjr2yL8ooKc41fzeZQKbVRa9HuMgBP5zdF2mv17Y-qVSjxAsGfhp4QRTGkRdFQz_24lGSjLx4NAriTVLv90LYpxY7SaJgIbsfxW4HwTBKR14wiqLQC-Mg8b1wmKRDL0zjeOgN_DT0vcEgjVIvCsPY96Iw9n237yiNh-li92kaWB14wzhIhps0cdjba59HI_7IH3lBMHxIO2maho2OgjD11zTlx77TVziKg8Qb-H6UNLoLEz9wGhxEOM8mPUZ-sF2bfuzH3jAYBKE3jH1_tF2_e7y49_mVGqRhvK7acNhS8Jqa01E4WFV2kERDL4zCNPHCyKg8GoVLd41H6U5TDOPNBvGD2BtEIR4xxhnEI_ycRsPBqqEGw1HQmGtozNg2WjRKo-2m85PBwoCDNE13mfHQtyQ_i01HURJuMmyQojG3mTeKwtGqkZMEz-5l6mH0OAYfpoOF2f14sMv48ShNdrlANEoiL4pDzIvWHZJhkqw6RYj7isPYD7x4EESj3W7i-4c7y6Hvun5qZwlTm_sibzCMQ2-YJKGXhKPIelHqj0IvjUYDL_DRFIEfRsl2twpDHHM_LVu3ioZxim419NdcLAoSdDQ_3OpuwShCV2o7XZDE8SGul8TBYOGAg8S4YbBwxnQ0Cre7pD8aDTc55sMumfjh0DnmYDTwEy8K_AD_hoG_cNVBy2HjJG3cdpBGg-3O23LbKB0OYi8aobSxPwhTLw78CN05COONTu2P8G8QJl4chWnoxRHq3zl7nPqhFw-TIPLiNMW_Iz98oMzdD4IgGqTecBCHwyYgoigJdoXF7nezP3kgxEHghXEarodEnPhROy6GYboeHKMwiZuMez9MzPGHg2UwiDbn43AY_o7wieJgaxAFIzRxMErTZUDFg-SQsIoHSbQpuJLEjx8vxMIEA2f_CnA_3Pww8VeDDtXnRUGaDH5vAMaj4WithgTBcFNIpkNcPU1wrfvhGYQYhtuCdBCne4ZqPBrFTcAO0yjw4mSU-EcGbxjHayE8GI32C-Q97nk-eSgPBsHzh3OQxvFaUIfJ6NFDO4geJcDDQThaD_PB8NmCPQ1HTcgHI3-wKfDDdLQbAIbD2BvEw3CwKRUkwyA8KCEE_r5pwQ-ijckh9f8UKWI4wquSNBg9RroIUPKDkgb2t7CpZT69FXzCpq6_Zb9cg2nq4enFgOYJi-YwIa-ueFVrwutyDPKiF8W223fRAw7l3CQgu1hrsNKS8elF76PgsDL8Sl0KpZrxr84Wi1pp7Vfz-aPQoF67rhp5D6Xpt30HUyY4p0yCyX8TIccsz4GfSqZBkVu_Hw76wcnJQxcyRShRFVBJPoDMgFM5J3pGNTEvL1X32nuKMK2W_8GpaV62m37NiJyW2Msy5_uL1lZZF5pVBQNluEdzzVzUJKNKe_f7XmZuyudEiVpmgF29bOXN6oTmebPalDIOOYrwVhS5Z65tdu1arkThHRU8ALfAdU2LYk6m7BbubRV3oSrA-Xi-2AEezWaGeGtBbgCqBjZmMyqnoPrk8wzIuGZFTjhArggXpObs19pcMWGcqdkKS_fI3YxlM7TF3WxOmMZPOEBCJsoSeA45mTCpdLMZXIMpMq1Zbkwo4ZTWeiYkDpSiJO-FpHpGTev5ixRFsVBDo3JzLWqIlVBJxjNQ6iu1OD2rx0Rw8gEbz3PNMmuHay7E5Zt3afyVIpUAs0nVzzICXMv5Syf0BCSgfhRooirKFfH7cT88xb-xtWdREI03s8gdSLyE5rha6IfD0yA89ROrRAmVUEwLOSfY6MadLuf4JC7Dxsc9ogTaU6J5oTJe3egDx3KhZ7h5pkgJVNUS8v7JiYlXxqcn15pKjV5Dyd9rriUoRQQv5gSfZibART2doe3G9XzNSbyl2-O2bCR56GPWxqWHf7lt_Rv1LKMMnZ5xDcjDrSf1110wK4BKq3qMOLVcbkZ5XoAiY6EUHschUygVLj0nVLsVA3I3Qw2XlNPGqwpWMt0nn-kNmO9vMk0CYn_yRyTcUZkbqclbKe7GUBQuyCvBuLbCWFVLUExpEwr2sperzSfjz7g6bQ-diQLIGD0bUOE5Nq765I0mQeSZWH6wDW71rBTOj4vd2Tv6CrQi8IVmupifb7ol0Uwq7GUTqrRLe6Z9RjmBstJzIiaTU9TtqmHxEmrXdxM06Q2nMNKHoZX-fut65Zef1rG1pKwgY_zvXFBLaIEBdrY1cH1OhEkuMyBXfAJKg5UeuMKxogKO9h0EHoaaBJdM7ujcGAjLAKFubrs3t1wpcjZhzY7w_7BBN_hWFIW4Wxjt9N-wDZTdOGMzToTMQVrLmpzxlTJo2sQYb4VZUYjMPklk_s9nc0HFOObjKYgStJz3T04-0Erhn8qFo3WQe43Mis4VEbU-32IeF26Cg_kKOSmp1IwWziG8dR_AyqBIGP8LKYV0Zclmd5M7lvXMJHzByVgIzP9aVIqUVGuQLu-CowaUZ_NlgpegKsjOyTulTO4TE_ITk7q2bvwmv8Ud5uTzjNYl1bWczklV1IroO0HsbUq8ufifTY0qaVEoQqX1g4mo5TKsrGlsiOoZkzmhGHzkBc5wres8h_xrJxlaSAI9HfoEeD5Fo2uJakKpMB_QG-tOJa3UKdUFdbkE2dBUUnS-d5MJyxjgdl0GQXnQKmbZZa7xfasfW6ok0IJUtcxmVBlvwVOfacn4tCl4Jb3Bsst4bg2i7N1VzMRjIYznj-cEFs_uuYIPloEZORUrqwLd2lVMoY0P9lejzur6jSxRkctGqNuOybKn1vIZsMJIOK41VmKrxmo2V4ZQurB3ScDEwYsPFJ2DFuRaFAxDzIbB15jVTau13-qxMldZbKXEpHia0cq2Xk3oGuxVFZSfW1VL8RvwUwMYCSwktyogY8AKpXAlHPxJFBmTN1BwIltq1ogVsBjnAtBZNYFfa1ZZQy9E-0oRccddgV3kCg1fTIr68eM_Pn7_80e0tgtsEzeUSHRSuKWuswxN1smoydrLxK8W3kOLYkyzm0XuMb5nEIStdAtXJGOYYLRqUWemfi-IfVbUmJxV_-QEQbQp4oxPCyAaQZi2uHbCvkBOFPxaY0yeO8ixXmOp0spWd4RsJpeiR2aFqHOvKRyujq_c0SdCrqZ7N8hVjj75Rhht5yKfwqlBYaLW6JLW60SdE2ETZSMj6gvBCKJIV38ky0Q2w_omJhOiQUrqlF_VWJUZ5zTDkmqQANHCROWdTSCYJW8Fy13ZkMBpk3ONGZfPghboA8pVOuC0v-iMNrDBoFvdhADjmQSMbFwjE6jDgk2A5DAF_pKwiQP1HDWgaqXxngPTHpE1_osh1H7o3ERFn_wA-OiLwfsIjSRSNBNstOW9Y5hhKFFFclCZZGPIicUZSz9F-GuKEGZApWpMO2Yb1r_NFAyzgarlLWt27upVRXU265NrwzjUOZlpXanzs7PSYun-dHpWCQjPjMecmqqozqYWYJ8WS3Z1qq0NT1sDyQuHzT0rimfR7xL6fu0t11ugb7fkqVtTna3g9sU6SxnotIZT40ogyYuV0V4bjt9f3hi0kaAN8lt7Pnv7Hz9WQxjDT79dkRcLVrB1S_2Tk2vE5QZLnJySPR4e2XTaeMAiY-PxBpyV4pbx6cvFxc5nMSYwk2uDSjQrFjgQvjCFUfYPJHDrUmiE0gsErQT6K-JqZH5AqxYjUBUt-3ZDezx6smkERpFutrVKbI3XNzsyZJxxi9a9xcZtrXXgHaWeoo4Y16K9LhYWowsbvE7ifR47WRlhFnNJ7t7I8zZKhrISdw4Eciwh1D1RaWsDPsjh8kgbnOtacqyPy8aA2QglKpMA_PQO4-fWPNftGHBTwR02-kqRMZuaNGXXVxW7abZ7yLMlm0bmiKdsGmyEH9eTyRKul1TeQN5UoAle3VCzVTRi9-kgAHZEsLShADOmnfEQtTXW2mAVZIuKqLqqijlevbH_YZSNFYcSBZnAPG16LEo4SOCo8tKPUPXL6nBnqFoDqRx0YXwzh8HEXCGNFhMMlzno860cZoXvLKFoCTl6-MJnUL42omzhbgs9scgXuBuDYlHuTQDcYD-6DWU759j5YIw5bT-ZEBO83fFaqlAzkKcWaCj7IKdF6vdmvoG50qjwgvJcLSO6rdeMcmwYmR7VGKyKdqh1pZlkLcmUy2WKYcr7-XcxqsYy-JwksQx5b4pljeh8cN2K3gPsaIPVPDIxqFEtiUcUnxtUYXoWM1ZirJEr3kCDHwvNcNaySZ8Dkw9ND2T19UiO04p7r3Gye1mFLIHznMOexTFjPxs4pVvnbDzfH96_P69xeiyw84ZzuyYXXt2Wb2laW7uMvT1svdBawUZDWa8xdPDmfkPUFdqWSu7xYeyMTkFZmuBSzLlDuNb6TeAeZHQbqh4GeoPj1uiwaa0inntxLwFscTCnMiYNB7eM--tWGLaY9cNcuk8u63mL3a7mA0ODXfvXQGVaufkxRSy5bZsoOdqDKNgldgM7Hc446HEeM3YfLmxrkqWbxJJxV3zt_AvuaVVkEHwxJ3dC3phMwxfZf44TNyxhyZ2bxLSFLttixkC1ybWrNNYUG7K_BJrN8OFm2_U2-a7x7wV5x1S30vt4Qck3vzDOMXfOKfqqqbY2mQz9f7fRZg00KYSQyiOmqabx3ooQ5abk8vU5afVfGk_-AfIaHe-N1pKNaw3kB-Te0lhduQpEvoEJcMVuwTUGLBMtgBo01LBrB7xymBRgaZHZtOFmi1vfqDVvhf0gK9u7A2GSPBptVwMCTwGVBfYIckknBuHZLZp2NjuoOTHFRuyjdyhcwOx60Gfl7BrZVbapsMZ5PVJRlpsqYlxlSXwtZl_8jsQhAEfEG5iuMqi0BGJYLDaJxC12C1Z-T-Fut7S7DeZeUwOVJVRAETg2WH7nQxDLyoNDTo2zLHolJkNjhNgiZVH6erPFI5RUIE3nyfbOUcjmvppxVHtboIBbyg0daREV1zNcj2J7P6zpPLTOagJsOtMuv59v6UgeFGefm54dw05jWRWgARcaDV86qyuHKWzvddrs8Re4g4LU1VTSHLDp9Elckhm1XGVqfp1hbv_RDPGgmcERlEzkYJovJpIPhgt9cn3HdGZrb4X3PW7Bxbgr26CJATNQms9aWPJN8ZYXEiAN1cvm1pizNT45Y8mBu5ebAx5wYptfk5jti5Jp04N1GVUv7zkazbTvsjlXwtt0nglgurjT5oTjtFIzoa3yQkwl2OnheGv75OCyZpMt8uSK_OuvtdAvlxfan7tIe9hYyfbnRXFrSoW97d-6c40Z0W61f7JXKNnV7QIb_xOmq9XF2YLXuAaT0YC20qwK8OrM3uw_eXX2ierZ95NLrAWMT8PX_wdmxTrD",
-    "codeHash": "901e12415af14c6b63e7b30c18bc44e59f2842d556491a8c3d68b8d4fe7fcc84",
+    "code": "eJztXd2W2zaSvu-nwNHFxpllq0mKFCnbnTm243h6J3a8aSe5nAORJQnTJMAAYLeVq32IfcJ9kj0FgBSlllqS5fYkE960Jf4Ahar6quorUObzv34sC3ILUjHBLwfB0B8Q4JnIGZ9fDn768N15OvjrN2fP31O9-GH2smYFngm_OSPkuflGbhncvRU5XA4-_Pj69YBkBVXqHS3hcvAWZAacyuWAZAsqaaZBfg-3ULyotbD3zGihYEA0lXPQPzdi-P8IBqSkjF-L7Ab0Gynq6nIQDAhVGfD81WqKN1AWjM_J9zBngnPKJAxIgXNcDqJ4cGEEvdJQKkIzzW4BP1-DvhyMB9-cPXffCMvN8JrpAi4H39-SgPzf__wv-WXBpBn-uqBqQSjPyYc7pjTIAakVXEMmeP4L0EpwM6ZdzcXGwGF34LEZ-DvK54qIGflOCqXNwL9QSV5Szo8be7QmdGQGf0mlpHMwo15lcP6BVRXk5IWU4k4dM3jUHTwMreQS4DdUyVsqb8wUegEkE0VOMsGdIx0zSdydZGT1fk2LW9EOriVlBZkCVfqYgcfdgaPYDPwBZaVlRdmcE7WAorBGXQD5QEvG58dMkKzZ1arn9ceqEKgC9HjG2zV8LyTcAb0Fki3guHWk3WlSu46XIBU4_c8k8N-WpK40K-GYgSdrvuP7ZmSDT_Mtk0yzjBakZPy8pB_3DE3I8wsDNPPx-oYVRYM582UFuubrJ6DuG3szKegUEf5W3EIJ3AIoK4BKGzZerKZ9RYtMmWk2TphjwOm0gPxyoGUNg2-ev4GSZKLm2py9pZJRrq_yy0EjkxFpQDgt4bqCbHWCuDMu9gQD8mtNC6aXlwN_QBTOeG-c9wVdItytFG8KMaVF4GQhcyjxhregaU41tbq9eIN_jPxvoNwQan0xFw-s5kc6h-u6qoTU3bXgYXK1dw3uTrz61BWsCXKM_BXLX2hNsxu1dR0Vy4k7f8yCVqOevrAtEt5boL18w6lfCqUey43b7LVSVntoj5Lcdacqpp3uCGuDlkD1NkPbM0eY2N5wsnU3JDrMsDbXvxTl9LHMa2awE6yU1J12j5ba-09VUEeQnbq5aPLAZko4ul7aAqDHzwgHQGncQ-l0KO1cy-vC5H5avJAlxU9bVtVeQ5qLDl_gvfFPXepugQ-LH68WrCggJ3Mpap4_WgxBqP0wM0BbCyNrENzr491hTo4mayIdpqzrikmmH60cpLLhap1SsMPg9minvf9HUCBvqWaCn1wNrmQ6HETvpSgEn0P-bS2NFFtA1F5DmosOANGugU9d5W6BD_OLhjL8XojCTg_piUJPFA6vmY7vA23igjL-r2QdUV8r9bXS56uVHtOdrzKwUGo6qisdbmm37nPwjdFOVdw94Q7T18-iKGD5WBpzkairqfbQPv24C0_VSzvfkcnjFVUaM-eu5OHOH5k83F2fJXlsStgXf3-Y4m-n0_fVX1_9_SEI7m4P7hnulwtyO2nBp-_g_r7oQej_7uiB6cYxPr_KtsVI26d-Bx9rdWhc6Qx46nK2ydaThT8OWdjp7j1ZeFg_PVnoycJnIwtU3jzeRq3NwXaObtro5Ob97t4d5vQt265Iv4ca9G8gaZH_MLvK1oKBPYw7UebEPh11RjlVRWsC_R40dGiVvlM5X7pK31uwHvc04JY8Tp7Yh9MIjhh-3desf46a1fjIljWZ44euxlx86jrWJemr7ger7i-E1n_fInxNgcGjKbCvyf9QNfmHO7GvLD-1LjdTfO7SvDPooa38LwSAYzv7uyuuvrP_OJ39DZ_faO6f0N0_ydN3CXqYk_9QITjwJxhf1ts_LGqegxS1-h5otVbktmeIPbW32F0b6uSad0OwAx-cFGVFOYa9L0QOaAkv7c-VOpqjJRB3dK_SmgFO1tdKkt8DX-0Z_Z-P0X_az_B6Zt8z-4d58Ua-30aNT-XGJ2X-B-X-N2xs9By_5_g9x-85fs_xe47fc_wjnByfwvoyKbLfde456p-Zo_ZNoYObQjvp_Cn_6U1P6ntS_wdjtX1bYicr-SdkmhXwIsuggD3UxF1LuhcfoYjts30ekrJnGT1RfzyivrWcb7n6CWT99HJ-i6A9Ze8p-5ej7Pewgaz9E2j7iVBYl6cn7z0V7anoZ6eifQvogBbQTkZ63P-P2nPQnoP-23PQhQTYy0JPpqF2ls9ORLvD9lS0p6I9Fe2paE9Feyr6OanoZoLcJKOnsNHT0uJuaQ_zelf5PlrAb4bvBPzm0N6Aby88OeA38x3uAj8zbeTZ7tDN2SOcurnlMzj2NtkOM_V3htg8lqVfiXJKdTPHSlv2OGlO7DN6d5iT6_01kQ7n1o-lomvOKpBqk0vbw1-pA7l0Z5STiURXoOOZ9LEvBOm5dM-ley795-HSm6rYzaY_D50-TSmHrKWn1D2l7il1T6l7St1T6p5S95S6p9Q9pT6RUuN7MM03-yLMDxKgeQ2mWYp9BWYF2VFvm9USoH09bvAP371n98qydvuZa5CcFu5Y51W5V_YFISXFsZavZzPItLocDAgXOeCHi_siHfSe2keVapJ4wchPAy-Iwjjyomjsx148SZKJF08mQbxN6sPegPvYYidJFLSy-1HsVhCMo3TiBZMoCr0wDhLfC8dJOvbCNI7H3shPQ98bjdIo9aIwjH0vCmPfd-uO0nictqtP08DqwBvHQTLeponjXtf7ZTTiT_yJFwTjh7STpmnY6CgIU39DU37sO32FkzhIvJHvR0mjuzDxA6fBUYTjbNNj5Ae7tenHfuyNg1EQeuPY9ye79bv_TcVfXqdBGsY7NLuh33QSjhot-5O41XWQRGMvjMI08cLIaDyahCtvjSdpY4kEdbrbHuN4u1X8IPZGUYhHjIVG8QQ_p9F4tG6t0XgSbLNZNEmjfZYbpWm6z36HvxD6i9hxEiXhNmMGaTj2gjCMR9sMG0XhxAuicZyuGzlJ8K4jTD2OPqfBx-moNbsfj_YZP56kyT4XiCZJ5EVxiMExGSfJulOEuLo4jP3Ai0dBNNnnJn7i-8c4y7Ev935slwlTG_QibzSOQ2-cJKGXhJPI-lLqT0IvjSYjL_BR_YEfRsmpzjX2N1wsChJ0ND_c6W7BJEInuu90QRLHx7teEgej1gFHiXHDoHXGdDIJd7ukP5mMtznmwy6Z-OHYOeZoMvITLwr8AP-Ggd-66qjjsHGSNm47SqPRNuftuG2UjkexF01QztgfhakXB36E7hyE8Van9if4N0xDL45Q_87N49QPvXg89lMvHidB5MVpin8nfvhAluuCIIhGqTcexeG4AUQUJcE-WOx_Gf2jAyEOAi-M03ATEnHiR11cjMN0ExyTMImbuHsfJub4w2AZjaJNyITjcB04aI8D4RPFwU4QBRM0cTBJ001AxaPkGFjFoyTaDa4k8eMHIJbgOAcBLR6Hn5oH7oPODxN_HXqoUC8K0mT0qTCMJ-NJm0mCYLwNmOkY500TnOU-SIMQwbgLqqM43QvYeDKJ12E7TqPAi5NJ4n8yhMM4Ph7IB-z1PjqUR6NgE85hOo4-J6bDONmN7CCN4w18h8nkQJQHiNojsB5EnxHx4SicbOJ-hLhPxuN_SQxIw0kTCYJ4jH8n_mhbVAjTyf7YEI5jbxSPw9G2OJGMg_CoaBH4h8YMP4i2Ro7U_1fGjzRID4si4wnem6TB5LSIEqDkB8YV7H1hw8t8eiX4jM1d78t-uQbT8MPT7QXNwyfNYUKeX_Gq1oTX5RTk5SCKbSfwcgAcyqWJUXayzsVKS8bnl4N3gsPa5VfqpVCquf75RTupldZ-NZ_fCQ3qG9dxI2-gNL2472HOBOeUSTAhcibklOU58HPJNChy6w_DeOifnT10I1OEElUBleQtyAw4lUuiF1QT80JXda_1pwjTavW_vprGZrch2FyR0xL7XOb8sG17lXWhWVUwUIaeNPcsRU0yqrR3vydmxqZ8SZSoZQbY8cvW3jZPaJ43s80p45CjCK9EkXvm3mbVrh1LFO624AG4Ba5rWhRLMme3cG-puApVAY7H83YFeDRbUJ4B0YLcAFRNZZktqJyDGhqKPq1ZkRMOkCvCBak5-7U2d8wYZ2phe12O3XvkbsGyBdribrEkTOMnvEBCJsoSeA45mTGpdLMYnIMpMq9Zbkwo4ZzWeiEkXihFSd4ISfWCmrb0RymKolVDo3JzL2qIlVBJxjNQ6ivVnl7UUyI4eYtN6aVmmbXDNRfi5YvXafyVIpUAs0g1zDICXMvlMyf0DCSgfhRooirKFfGH8TA8x7-xtWdREI0bXeQOJN5Cc5wt9MPxeRCe-4lVYkWVYrdgEnyjEzGbsYzRggRDf-gT-Ij7KB72y83ITENJZjTTilAJ5Ed4L16b6eNh4FuHeC9ehsRig6i6WnmjWuAtGeZ9jyiBDiLRX6AyMGkUjGNwoReoTaZICVTVEvLh2ZkJAIzPz641lRrdkJK_1VxLUIoIXiwJbnMT4KKeL9AZpvVyw-u8FY5QTxaaHjqtdZrSw7_c7jMYqVewRRQxrgG5v3XN4aZPZwVQaW2JEFar6RaU5wUoMhVK4XG8ZA6lwqmXhGo3Y0DuFmiyknLamKRgJdND8oHegPn-ItMkIPbnlUTCHZW5kZq8kuJuio0sGzUqwbi2wlhVS1BMaYMte9uzNZxYgODstHvpQhRApggVQIXnQPViSF5oEkSeCQ4P9tytnpXC8XGyO_v4gAKtCHykmS6WT7ftfzSDCnvbjCrt4ugd03gJgbLSS_TXc9TtumHxFmrndwM08RKHMNKHoZX-fp987Ve2Fimd9i5qCS0wwja6Bq6fEmGi1QLIFZ-B0mClB67wWlEBR_uOAg-xK8FFpzu6NAbCvEKoG9uuzU1XipzNWLMi_P-C0A2-E0Uh7lqjnf8FW0_ZjTM240TIHKS1rAlCX6kW4JR3YFYUIrNPp5j_WdvcUDGOAX4OogQtl8Ozs7e0UvincnC0DoLXtjmqKqgxqC5A3bNlRqVsAoBBh4H-Kr-ZBCA4mQqBeY9qDVKRAhGtF5TjKeqivUmbd7S4UWQK-g6Akwp39q2JLOegPFuu0oIEVUH2lLxWykRMMSM_M6lr66sv8lt0cOz50rqkupbzJamKWhF9J4jd-MTtyv9uMltJi8LGPeOSopYr7Fj9WxzqBZM5oYgw8gRHuNZ1nkP-tZMMzSCBno99Ajyfo2W1xJhrIqwimt5Ynylppc6pLqgLGEiz5pKih702cRpwuS5MoDzoPWbaVUDxfasfm-Ak0IJUtcwWVBmXWPW7mzRZ0htM1oznNo4ou1-L4XYqhHHv6ZJA-zCkKxPAUjsjp2JlVaDvujwrtHG04Tq0rK5fyBIVueqwso6znFv_yIAVRsJprTF_WzVWi6UyTNVh2yHdOPuTt1SD0em1KBjiyPr61xi6TQ932GneMpc-bH7FyHee0cr2dA0-jeuhnz-1qpbiN-DnpszEFOkktyogU8A0pHAmvPi9KDImb6DgRHbUrLHCwBSeC0Bn1QR-rVllDd2K9pUi4o7bDLsKCBo-mjj007u_v_vhl3dobYdegy5KJDop3FLXsoYmtGTUhOZVdFet99CimNLspg0wxvdM3WHTWeuKZAozgRgQdWaSdNsxyIoaI7Aanp1h6W0yNePzAojG0k3banjGPkJOFPxaIyafukLlXthQWtkUbqEP5A49MitEnXtNdnDJeu0ZASLkekx3F7n0MCTfCqPtXORzODe1m6g1uqT1OlHnRNho2MiI-sKKAyONSzKSZSJbYBITsxnRICV1yq9qTL2Mc5ph3jTpnmhhUHlnAwhmxFvBcpcbJHDaDazV6uHaAn1AuXQGnA7blmtTG5iaWDcQYDyTgMjGOTKBOizYDEgOc-DPCJs5KsBRA6pWGjczmPaIrPFfhFD3KX6DiiH5EbAINCwB6x-JxM6AjXa8dwoLhBJVJAeVSTaFnNhiYuWnWDSbTIMRUKkaw45ZhvVvMwTDaKBqecualbukVFGdLYbk2vAU9ZQstK7U04uL0lbgw_n8ohIQXhiPOTepT13MbVl-Xqw42bm2NjzvXEieuIres6J4tmZeFcxfe6v52prdTXnu5lQXa9V-O89KBjqv4dy4EkjyZO1qr1vE35_eGLSRoEsNOmu-ePVfP1VjmMLPv12RJy2X2Lmk4dnZNRbfpmA4OycHPI6y7bTxgDZi4_GmAivFLePzZ-3NzmcRExjJtSk9NCvaYg8-MoUo-zvSvk0ptCEhTZmsBPorFs_IF4FWnbJfVbQc2gUd8DDLtisQRbpZ1jodNl7frMhQeMZtSe61C7e51lXoKPUcdcS4Ft15MbEYXVjwOokPeZBl7QozmQty96582i2FoazEnav0OKYQ6p7RtLkBHw1xcaRbgetacsyPq3aCWQglKpMA_PwO8XNrHpR3vLnJ4K42-kqRKZubMGXnVxW7aZZ7zNMq267MsZ6yYbARflrPZquavKTyBvImA83w7oZ_rVcjdp2uBMA-CqY2FGDBtDMeVm2NtbZYBSmhspx3iXdv7ZoYZWPGoURBJjBOm86MEq4kcHx45Ueo-lV2uDN8rCmpXOnC-HaigoG5Qq4sZgiXJeinO4nKGqlZlaIl5Ojhrc-gfN2KslN329ITk3yBqzFVLMq9rQA3tR_dVWU759j3qE3nrEGY4N022UqDmoE8t3WGsk-GeluHyyjHBpLpWU3BLn6PwtaaS9ZGTLkopZh25MRZelNX3gMcZItuPDIztZlalfdR_NTkbkP_F6xEjyZXvEnAPxWa4ahlE6RGJuqYdsL6-5wcPRT33jtlewnrhUHg7HPoozTtVQXVnUstXvS9u63OgqFva_kFNWTuW9ONMKHqW-xBkBtYKi04OOzAmoRtY8DlCNct4MayGa2VRZNtKayV4dy0JIlaMLCVp4R7DBM7lHNQtvB2oH3qakZr6QYKRxnYOr-H0Gkqow2CaVqcWCE9uQepHc7k_JxJw2oth_264_4drvowOx2Sl_Wya9Q1iBli6dqwpviklRsfTbhii13q4YgE1pUuVJpCzmXuo568Mdcewi5tlLcEjlh669KZHb9lc57rd1qfuRPyxiCct_F0iQM3dfeKjTYBYQcBXbVEO3TVxW5rii3xVALNFvgAsu0-mzjTeHFLh7ElttZNeELJt_9knGPMWlL0VZO_bOAY-_9psWQNNCuEkMojphelcY9DiHJbIPn6Kel0NBpP_hHyGh3vhdaSTWuNneFfayaN1ZWL6eRbmAHHjrOj2pbbFUBNfdHwVVfK5DArwBINs2jDdtpdatSat8YnkOcczOlNQkOj7aP0eAqoLJB155LOTM1kl2i6wOwouj-_F2w-B-d3gNn3TM7a2Q36qCxN32CRHqkoy03GMK6yopK2Cm5_6-GSqqO2TeGrMqi0xPh9a7ZmMnGL_HvtNw9u26PL382eT1N8SqiAYinWVMd7n1dY5Rq85Nw4S9t9MBEaEWKzlK17N9sXHqGkAml6OTY_oJDN_pZxVNtNL-CWclPgd0p_14XbRLHdl2q4fOesJsDmC-3i-9MdPb6jcPZhsdrTyURZFaABJ5qMnzmrK1c_2G7mvFnjP-EOClJXc0lzwDbOe_HSpF8sQefmFxRmG45mWGKZEVzJj7s6pp1hkHxEaTAk13dMZ7Yn3t2Q8lzlgXAxJQuU5rMWlshS3CNCMqGhetbsJTkr4-MtttB2u6k54AEnsPmth1m4KJk2_cy2Imh3_YxOuttSzonw1yKegS5tt6accJxWaiG0VVvots7wUlBnRyc0G2aRc1bkP36thX62utH-GEXaw015JEGJ4tYkCbvx3tk7xlholzp8fmF3u8-eX7ynevHD7CUGYcbn4Tf_D-NdPR0=",
+    "codeHash": "61b26a531bba32fbdc4714f32c7344fd797102fa65974834516dc8424a9abf3b",
     "steps": [
       "campaign-twister",
       "campaign-banner",
@@ -1310,9 +1312,9 @@
   },
   "guide": {
     "summary": {
-      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's Twister hub on Mobalytics and SnooBAE85's poebuilds.cc entry; the reference set spans 0.5.2-0.5.5 and all three were read on 2026-12-07. The repository data is 0.5.5 and PoB2 v0.23.1, so every step is authored and nothing is measured.",
+      "text": "Twister Gemling Legionnaire is a spear Mercenary that treats Whirling Slash as its movement skill and Twister as its damage skill. Barrage multiplies the Twister you cast, Ice-Tipped Arrows and any source of chilled ground add damage gained as Cold, and Gemling quality stacking eventually gives Whirling Slash its speed and Barrage its chance to keep frenzy charges. The build needs no unique to finish the campaign, which is why it is the recommended first Gemling. This guide is re-authored from Goratha's Maxroll Gemling Twister guide, animeprincess's Twister hub on Mobalytics and SnooBAE85's poebuilds.cc entry; the reference set spans 0.5.2-0.5.5 and all three were read on 2026-12-07. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so every step is authored and nothing is measured.",
       "facts": [
-        "Editorial references span 0.5.2-0.5.5 and were all read on 2026-12-07; the tree uses repository data 0.5.5 and the PoB2 pin is v0.23.1.",
+        "Editorial references span 0.5.2-0.5.5 and were all read on 2026-12-07; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
         "Two weapon sets are mandatory: speed on set 1, damage on set 2.",
         "No required campaign unique."
       ]
@@ -1326,10 +1328,10 @@
       ]
     },
     "maps": {
-      "text": "Mapping is where Dance with Death pays out: with an empty off-hand and a one-handed martial weapon, Whirling Slash gains 25% more skill speed, so movement speed on boots stops mattering. The ascendancy needs no respec: Essence of Virtue and Advanced Thaumaturgy plus two Skill Gem Quality smalls are the four campaign points, the third award (Gem Studded) needs an area-60 endgame trial and is taken at maps-atlas, and Integrated Efficiency is the fourth award at level 100. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Herald of Ice plus Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Loreweave is only the resist-cap chest for that plan: the frozen-enemy explosion effect belongs to the Polcirkeln ring, which this set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin, so a rare evasion chest with capped resistances is the fallback. Follow maps-entry and maps-atlas before touching critical clusters.",
+      "text": "Mapping is where the movement plan settles: Whirling Slash carries the clear, so movement speed on boots matters less than on a build that walks between packs. The ascendancy needs no respec: Essence of Virtue and Advanced Thaumaturgy plus two Skill Gem Quality smalls are the four campaign points, the third award (Gem Studded) needs an area-60 endgame trial and is taken at maps-atlas, and Integrated Efficiency is the fourth award at level 100. The first real purchase is The Taming, which makes Wind skills count as boosted by elemental ground effects and simplifies the rotation. Herald of Ice plus Armour Explosion is the clear-speed ceiling, but it needs physical damage on the tree (Material Solidification) to chain. Loreweave is only the resist-cap chest for that plan: the frozen-enemy explosion effect belongs to the Polcirkeln ring, which this set does not equip, and Loreweave's own 0.5.5 modifier text is UNKNOWN at the pin, so a rare evasion chest with capped resistances is the fallback. Follow maps-entry and maps-atlas before touching critical clusters.",
       "facts": [
         "Empty off-hand on Weapon Set 1 is a requirement, not a preference.",
-        "Loreweave's 0.5.5 modifier text is UNKNOWN at the pin; treat it as a resist-cap chest with a rare evasion chest as the fallback.",
+        "Loreweave's modifier text is UNKNOWN in the RePoE 0.5.5.10 item data; treat it as a resist-cap chest with a rare evasion chest as the fallback.",
         "Test the Armour Explosion chain in game before relying on it."
       ]
     },
@@ -1348,7 +1350,7 @@
       "date": "2026-12-07",
       "notes": [
         "Initial guide authored from Goratha (Maxroll), animeprincess (Mobalytics) and SnooBAE85 (poebuilds.cc) Twister Gemling references.",
-        "Pinned to repository data 0.5.5 and PoB2 v0.23.1; every step is authored, not measured.",
+        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
         "Nine steps across leveling, maps and endgame with authored gear and charm sets."
       ]
     },
@@ -1363,9 +1365,19 @@
         "Replaced the invented Loreweave modifiers with an UNKNOWN note and the rare evasion chest fallback, and separated the Polcirkeln ring effect from the chest.",
         "Moved the Infested Barrens taming instruction from 22 to 31, split the Frenzy and Recovery link groups, aligned the patch labels and added the read date."
       ]
+    },
+    {
+      "season": "forbidden-rites",
+      "date": "2026-12-11",
+      "notes": [
+        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
+        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
+        "Removed the Dance with Death keystone, which 1.0 no longer has, and renamed the level-31 step to match; Salvo, Tame Beast and the trail-beast plan are unchanged.",
+        "Replaced Prolonged Duration III with Prolonged Duration II, the highest duration support in the 1.0 gem table."
+      ]
     }
   ],
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-11",
   "gear": {
     "campaign-twister": [
       {

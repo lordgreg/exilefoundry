@@ -36,6 +36,7 @@ describe('site footer', () => {
       ['/docs/', 'Docs'],
       ['/changelog.html', 'Changelog'],
       ['/docs/validation.html', 'Validation'],
+      ['/docs/community.html', 'Community'],
     ] as const) {
       expect(html).toContain(`href="${href}"`);
       expect(html).toContain(`>${label}</a>`);

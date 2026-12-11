@@ -109,3 +109,38 @@ jobs:
             --title "$tag - $summary" \
             --notes-file "$notes" \
             --verify-tag
+
+  announce:
+    name: Announce release
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The announcement is a courtesy on top of a shipped release, so a missing
+      # webhook, a Discord outage or a rejected payload must never fail it.
+      - name: Post release to the community Discord
+        continue-on-error: true
+        env:
+          DISCORD_ANNOUNCEMENTS_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DISCORD_ANNOUNCEMENTS_WEBHOOK:-}" ]; then
+            echo "DISCORD_ANNOUNCEMENTS_WEBHOOK is not set; skipping the announcement."
+            exit 0
+          fi
+
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          previous="$(git describe --tags --abbrev=0 "${tag}^" 2>/dev/null || true)"
+
+          builds=""
+          if [ -n "$previous" ]; then
+            builds="$(git diff --name-only --diff-filter=A "$previous" "$tag" -- src/generated/poe1/builds | paste -sd, -)"
+          fi
+
+          node scripts/announce-release.mjs --version "$version" --tag "$tag" --builds "$builds"

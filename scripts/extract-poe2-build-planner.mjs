@@ -7,8 +7,8 @@
  * use the GGG class id (`Sorceress1`) and gems use their BaseItemTypes id
  * (`Metadata/Items/Gems/SkillGemSpark`). The passives come from the pinned
  * official passive-tree export, the gems from the committed RePoE game facts
- * with the pinned PoB2 gem table as fallback, so a missing id is reported and
- * skipped instead of shipping a guessed hint.
+ * with the pinned PoB2 v0.25.0 gem table as fallback, so a missing id is
+ * reported and skipped instead of shipping a guessed hint.
  *
  * Scope is deliberately the ids referenced by `src/builds-poe2/*.json`; the
  * guide never needs the other 4,000 nodes. The generated JSON is committed so
@@ -18,6 +18,7 @@
  *   node scripts/extract-poe2-build-planner.mjs
  *   node scripts/extract-poe2-build-planner.mjs --check
  *   node scripts/extract-poe2-build-planner.mjs --source /path/to/data.json
+ *   node scripts/extract-poe2-build-planner.mjs --gems /path/to/Gems.lua
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -38,7 +39,7 @@ const DEFAULT_MANIFEST = resolve(
 );
 const DEFAULT_GEMS = resolve(
   ROOT,
-  '.cache/poe2-spike/upstream-0.24.0/src/Data/Gems.lua',
+  '.cache/poe2-spike/upstream-0.25.0/src/Data/Gems.lua',
 );
 const GEM_FACTS = resolve(ROOT, 'src/generated/poe2/gems.json');
 
@@ -217,10 +218,14 @@ async function readManifest() {
 async function main() {
   const args = process.argv.slice(2);
   let source = DEFAULT_SOURCE;
+  let gemsPath = DEFAULT_GEMS;
   let check = false;
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === '--source') {
       source = resolve(args[index + 1] ?? '');
+      index += 1;
+    } else if (args[index] === '--gems') {
+      gemsPath = resolve(args[index + 1] ?? '');
       index += 1;
     } else if (args[index] === '--check') {
       check = true;
@@ -231,7 +236,7 @@ async function main() {
 
   const bytes = await readFile(source);
   const data = JSON.parse(bytes.toString('utf8'));
-  const gemBytes = await readFile(DEFAULT_GEMS);
+  const gemBytes = await readFile(gemsPath);
   const gemDigest = createHash('sha256').update(gemBytes).digest('hex');
   if (gemDigest !== GEM_SOURCE.sha256) {
     fail(`Gems.lua SHA-256 mismatch: expected ${GEM_SOURCE.sha256}, got ${gemDigest}`);
@@ -253,19 +258,14 @@ async function main() {
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: '0.5.5',
+    gameVersion: '1.0.0',
     source: {
       tree: {
         repository: sourceInfo.repository ?? 'grindinggear/poe2-skilltree-export',
-        tag: sourceInfo.tag ?? '0.5.0',
-        commit: sourceInfo.commit ?? null,
+        tag: sourceInfo.tag ?? '1.0.0',
+        commit: sourceInfo.commit ?? '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
         path: 'data.json',
         sha256: createHash('sha256').update(bytes).digest('hex'),
-        verifiedAgainst: '0.5.5',
-        verificationSource: {
-          repository: 'PathOfBuildingCommunity/PathOfBuilding-PoE2',
-          commit: 'f97c134958d8d9b8288f8a2ccfe1087d5846e967',
-        },
       },
       gems: {
         repository: GEM_SOURCE.repository,

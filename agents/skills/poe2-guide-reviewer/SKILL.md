@@ -34,7 +34,8 @@ provenance: the guide must name dated creator archives (`poebuilds.cc`,
 `pobarchives.com`) or explain a manual, non-automated ladder check. Flag
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
 authenticated data, and popularity or "top 10" claims. Check that a source from
-another patch is not presented as proof for the pinned 0.5.5 data. Flag gear,
+another patch is not presented as proof for the pinned 1.0 tree or the RePoE
+0.5.5.10 gem and item facts. Flag gear,
 gem and tree sets that are a
 verbatim copy of one external guide, especially reused rare item names, and a
 starter step that assumes a level-100 re-created tree or luxury gear. Record

@@ -118,12 +118,12 @@ test('state serialization is stable regardless of input order', () => {
     id: 'poe2-passive',
     game: 'poe2',
     repository: 'https://github.com/grindinggear/poe2-skilltree-export',
-    tag: '0.5.0',
+    tag: '1.0.0',
     commit: TAG_COMMIT,
   });
   const probes = probesById({
     'poe1-passive': probe(PINNED_COMMIT, [{ name: '3.30.0', commit: PINNED_COMMIT }]),
-    'poe2-passive': probe(TAG_COMMIT, [{ name: '0.5.0', commit: TAG_COMMIT }]),
+    'poe2-passive': probe(TAG_COMMIT, [{ name: '1.0.0', commit: TAG_COMMIT }]),
   });
   const forward = buildUpstreamState([first, second], probes);
   const reverse = buildUpstreamState([second, first], probes);

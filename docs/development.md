@@ -36,7 +36,8 @@ npm run presets:build:poe2   # compile PoE 2 YAML presets
 npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
 REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
-npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned PoB2 Gems.lua
+npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned RePoE export
+npm run tree:poe2:extract    # refresh PoE 2 tree geometry from the pinned official export
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 npm run icons:poe1:refresh   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
@@ -46,7 +47,7 @@ npm run icons:poe1:check     # offline coverage check of the committed icon mani
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned PoB2 v0.24.0 0.5.5 tree. Pass `--source` when a cached export is somewhere other than the documented `.cache` path.
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
 
 ## Build compilation
 
@@ -86,6 +87,7 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 4. Re-sign guide sections only after their declared facts have been reviewed.
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
 6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
+7. An `announce` job then posts the release, plus every PoE 1 guide the tag introduced, to the community Discord. It needs the `DISCORD_ANNOUNCEMENTS_WEBHOOK` secret, skips cleanly without it, and never fails the release. Preview the payload with `node scripts/announce-release.mjs --version <version> --dry-run`.
 
 ## Repository status badges
 
