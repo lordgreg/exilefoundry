@@ -1,0 +1,3246 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree, ascendancy graph and node names follow the official 1.0.0 export. Gem and item facts remain RePoE 0.5.5.10, Druid gem acquisition and support requirements at 1.0 are UNKNOWN, and the PoB2 block is a placeholder for central regeneration.",
+  "id": "entangle-oracle",
+  "name": "Entangle Oracle",
+  "className": "Druid",
+  "ascendancy": "Oracle",
+  "ascendancyId": "oracle",
+  "family": "caster",
+  "mainSkill": "Entangle",
+  "summary": "A Druid Oracle that plants a vine field with Entangle and sets it off by casting Thunderstorm over the vines: the storm makes them Overgrown, Accelerated Growth turns that into nature explosions, and Thrashing Vines slams whatever survives. Wildsurge Incantation multiplies every Storm and Plant spell and Entwined Realities is what pays for the tree that reaches it.",
+  "pros": [
+    {
+      "text": "Entangle covers a screen on its own and Thunderstorm is one extra button for both clear and bosses",
+      "weight": 3
+    },
+    {
+      "text": "No unique item is required at any step, including the level-100 target",
+      "weight": 3
+    },
+    {
+      "text": "Wildsurge Incantation doubles the value of the same spell damage, cast speed and gem levels",
+      "weight": 3
+    },
+    {
+      "text": "Staff and amulet gem levels are the whole damage scaling, so upgrades are easy to read",
+      "weight": 2
+    },
+    {
+      "text": "Energy Shield behind a hybrid armour base is a real defensive layer without blocking or dodge timing",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Wildsurge Incantation takes 75% of the duration of the vines and the storm, so the field has to be re-cast constantly",
+      "weight": 3
+    },
+    {
+      "text": "Mana is the binding constraint: two duration spells, a curse and a storm all cost mana at once",
+      "weight": 3
+    },
+    {
+      "text": "Everything is ground-targeted, so a lazy cast wastes the fissure and the storm",
+      "weight": 2
+    },
+    {
+      "text": "The Druid tree is an attribute corridor, so many points buy requirements before they buy damage",
+      "weight": 2
+    },
+    {
+      "text": "The Entwined Realities shortcut has no radius data in the pinned export and must be checked in game",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 9,
+    "cost": 7,
+    "leveling": 8
+  },
+  "tree": {
+    "targets": [
+      "increased spell damage",
+      "increased skill effect duration",
+      "increased area of effect",
+      "increased lightning damage",
+      "increased maximum energy shield",
+      "increased cast speed"
+    ],
+    "keystones": [
+      "Wildsurge Incantation"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-attributes": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041
+      ],
+      "campaign-wildsurge": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363
+      ],
+      "campaign-area": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029
+      ],
+      "campaign-duration": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233
+      ],
+      "campaign-repulsion": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269
+      ],
+      "maps-entry": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269,
+        8406,
+        35426,
+        48631,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291
+      ],
+      "maps-lightning": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269,
+        8406,
+        35426,
+        48631,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        59376,
+        34058,
+        4456,
+        4776,
+        14363,
+        61338
+      ],
+      "endgame-es": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269,
+        8406,
+        35426,
+        48631,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        59376,
+        34058,
+        4456,
+        4776,
+        14363,
+        61338,
+        39037,
+        517,
+        9642,
+        22691,
+        17973,
+        29502,
+        36302,
+        47307,
+        2254,
+        29432,
+        4061,
+        27491,
+        50626,
+        32597,
+        12777,
+        28950,
+        6588,
+        8483,
+        20718,
+        13294,
+        39990,
+        15969,
+        15838,
+        33242,
+        48581
+      ],
+      "endgame-tides": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269,
+        8406,
+        35426,
+        48631,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        59376,
+        34058,
+        4456,
+        4776,
+        14363,
+        61338,
+        39037,
+        517,
+        9642,
+        22691,
+        17973,
+        29502,
+        36302,
+        47307,
+        2254,
+        29432,
+        4061,
+        27491,
+        50626,
+        32597,
+        12777,
+        28950,
+        6588,
+        8483,
+        20718,
+        13294,
+        39990,
+        15969,
+        15838,
+        33242,
+        48581,
+        17468,
+        53405,
+        31419,
+        35787,
+        42813
+      ],
+      "endgame-minmax": [
+        13855,
+        64370,
+        53396,
+        10156,
+        59795,
+        3041,
+        53697,
+        47555,
+        51184,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        15782,
+        46628,
+        49363,
+        50084,
+        45923,
+        52319,
+        48305,
+        37629,
+        55933,
+        32194,
+        28002,
+        49938,
+        30494,
+        21568,
+        11248,
+        44872,
+        22949,
+        44783,
+        19277,
+        10029,
+        29652,
+        6008,
+        58096,
+        1143,
+        58170,
+        61067,
+        6898,
+        17517,
+        13233,
+        39886,
+        56935,
+        57710,
+        40783,
+        17711,
+        46989,
+        33180,
+        60269,
+        8406,
+        35426,
+        48631,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        59376,
+        34058,
+        4456,
+        4776,
+        14363,
+        61338,
+        39037,
+        517,
+        9642,
+        22691,
+        17973,
+        29502,
+        36302,
+        47307,
+        2254,
+        29432,
+        4061,
+        27491,
+        50626,
+        32597,
+        12777,
+        28950,
+        6588,
+        8483,
+        20718,
+        13294,
+        39990,
+        15969,
+        15838,
+        33242,
+        48581,
+        17468,
+        53405,
+        31419,
+        35787,
+        42813,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        11736,
+        18651,
+        63863,
+        8821,
+        26905,
+        28975,
+        27785,
+        36293,
+        55708,
+        46554,
+        10131,
+        3251,
+        33292,
+        57928,
+        43303,
+        50498
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-area": [
+        11335,
+        5571
+      ],
+      "campaign-repulsion": [
+        11335,
+        5571,
+        47190,
+        32905
+      ],
+      "maps-lightning": [
+        11335,
+        5571,
+        47190,
+        32905,
+        39659,
+        37782
+      ],
+      "endgame-es": [
+        11335,
+        5571,
+        47190,
+        32905,
+        39659,
+        37782,
+        25092,
+        34313
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "label": "Entangle from the first zone",
+          "summary": "A Druid opens on Entangle: a physical plant spell that sends a fissure crawling away from you and leaves vines that slow and keep damaging everything they crossed. Aim through the middle of a pack instead of at the nearest monster, because the vines are what finish the stragglers. Nothing is allocated yet, because level 1 has no passive point.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Entangle and Thunderstorm are both in the pinned 0.5.5.10 gem data, which lists 50 Strength and 50 Intelligence for each of them. The any-attribute passives beside the Druid start are how a hybrid pays for that pair, so take them before the first damage wheel. Grim Pillars is not on the list: no step in this guide uses a totem.",
+          "reason": "Level 1 has no passive point and no PoB2 checkpoint, so this step exists to start the reader on the skill the guide is built around, not to record a measured tree.",
+          "goals": [
+            "Take Entangle first and Thunderstorm second from the early uncut skill gems.",
+            "Pick up the attribute passives before anything else; both spells want 50 Strength and 50 Intelligence.",
+            "Ignore the totem line entirely; the 1.0 Grim Pillars nerfs removed it from this build."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "increased Spell Damage",
+                "increased Cast Speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "life",
+                "mana"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-attributes",
+          "level": 7,
+          "label": "The attribute corridor",
+          "summary": "The first six points are a corridor, not a damage wheel: the hybrid armour and Energy Shield node beside the start, then any-attribute passives. That is what the Druid side of the tree looks like, and it is also the cheapest way to satisfy two 50/50 requirements at once. Mana Remnants goes on the bar here because two duration spells drain the pool faster than a flask refills it.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            },
+            {
+              "slot": "Mana",
+              "gems": [
+                "Mana Remnants"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Every point here is a requirement payment. The pinned support gems ask for 100 of a single attribute, so the any-attribute nodes are the support budget as much as the requirement budget; spend them where the next support asks. Do not detour for a damage notable yet, the corridor has to reach Wildsurge Incantation before it pays for itself.",
+          "reason": "Authored early route over the 1.0.0 export; no PoB2 checkpoint exists at level 7 and support requirements at 1.0 are UNKNOWN beyond the pinned 0.5.5.10 data.",
+          "goals": [
+            "Take the attribute passives in a straight line; the corridor continues to the keystone.",
+            "Put Mana Remnants on the bar and keep it there for the whole campaign.",
+            "Buy a staff with spell damage and cast speed at the first vendor refresh."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "increased Spell Damage",
+                "increased Cast Speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Intelligence",
+                "maximum Mana"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Lightning Resistance",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Mana Remnants"
+          }
+        },
+        {
+          "id": "campaign-wildsurge",
+          "level": 14,
+          "label": "Wildsurge Incantation",
+          "summary": "The corridor ends on Wildsurge Incantation: Storm and Plant spells deal 50% more damage, cost 50% less and last 75% less. One keystone covers Entangle, Thrashing Vines and Thunderstorm at once, and the cost reduction is what makes the campaign mana pool work at all. The price is duration, so the very next support is duration and every later step either adds duration or casts faster.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            },
+            {
+              "slot": "Mana",
+              "gems": [
+                "Mana Remnants"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Wildsurge cuts duration so hard that the vine field usually expires before it reaches its limit, which is the trade the keystone is named for: fewer vines alive, each one much stronger. Prolonged Duration I goes on before Accelerated Growth because the plant support does nothing until a storm has made the vines Overgrown. The 0.5.5 references describe the same interaction; the 1.0 numbers are not in the pinned data.",
+          "reason": "Keystone text is read from the official 1.0.0 tree export; the cast feel and the vine-limit interaction come from the cited 0.5.5 references and are authored, not measured.",
+          "goals": [
+            "Allocate Wildsurge Incantation before any other keystone on the Druid side.",
+            "Add Prolonged Duration I to the vines immediately after the keystone.",
+            "Buy a staff with +1 to Level of all Spell Skills; the keystone multiplies gem levels."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+1 to Level of all Spell Skills",
+                "increased Spell Damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "life",
+                "Intelligence",
+                "Cold Resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "cast speed",
+                "life",
+                "Strength"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 7,
+            "skill": "Wildsurge Incantation"
+          }
+        },
+        {
+          "id": "campaign-area",
+          "level": 28,
+          "label": "Repulsion and the first trial",
+          "summary": "The tree crosses the attribute web into the area cluster: Spell Area of Effect, two Area Damage passives and Repulsion for 20% increased spell area damage and a knock-back. The first trial opens at level 22 and buys the first two ascendancy points; this step is read at 28. The Unseen Path is the award: it opens the Oracle-only nodes in the Druid part of the tree, and every later step assumes it was taken first rather than Forced Outcome.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration I",
+                "Accelerated Growth"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Magnified Area I",
+                "Lightning Attunement"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines"
+              ]
+            },
+            {
+              "slot": "Mana",
+              "gems": [
+                "Mana Remnants"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Accelerated Growth is only worth the socket once a storm has made the vines Overgrown; casting it on a fresh field does nothing. Thrashing Vines joins the bar here: it is the plant skill that slams a boss while you keep casting, and it inherits the Wildsurge multiplier, but it spreads too slowly to replace Entangle on clear. The first award must carry a notable, so The Unseen Path is paired with its own passive point.",
+          "reason": "Authored area plan over the 1.0.0 export plus the Oracle node text from the cited ascendancy reference; the trial gate is a repository rule, not a measured checkpoint.",
+          "goals": [
+            "Run the first trial at level 22 and take The Unseen Path.",
+            "Add Thrashing Vines for rares and bosses before the second trial.",
+            "Cap fire, cold and lightning resistance before buying more damage on the staff."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+1 to Level of all Spell Skills",
+                "increased Spell Damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "life",
+                "Fire Resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "Chaos Resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 14,
+            "skill": "Thrashing Vines"
+          }
+        },
+        {
+          "id": "campaign-duration",
+          "level": 36,
+          "label": "Lasting Incantations and Radial Force",
+          "summary": "The east half of the web adds the spell spine: Lasting Incantations for 20% spell damage and 15% skill effect duration, then the spell-damage passives and Radial Force for area and immobilisation buildup. Duration is the stat that argues with Wildsurge Incantation, so it is bought immediately after the keystone rather than at the end of the campaign.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration I",
+                "Accelerated Growth",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Magnified Area I",
+                "Lightning Attunement",
+                "Lightning Penetration"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Mana",
+              "gems": [
+                "Mana Remnants"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Blasphemy plus Temporal Chains keeps the curse free, which matters because Wildsurge Incantation already cut your mana costs and you want the pool for the storm. Nothing is refunded to reach this branch: the two halves of the tree are joined through the attribute web, and the checkpoints keep that join in place.",
+          "reason": "Authored from the plant and curse sections of the cited leveling reference and mapped onto the pinned 1.0.0 export and pinned gem names; not measured.",
+          "goals": [
+            "Take Lasting Incantations before the next lightning node.",
+            "Put Temporal Chains under Blasphemy so the boss is slowed before the first vine lands.",
+            "Keep 100 of each support attribute before adding another damage cluster."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "life",
+                "Intelligence",
+                "Cold Resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "life",
+                "Lightning Resistance",
+                "increased Energy Shield"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Spell Skills",
+                "Intelligence",
+                "mana"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 28,
+            "skill": "Lasting Incantations"
+          }
+        },
+        {
+          "id": "campaign-repulsion",
+          "level": 45,
+          "label": "Roil and Entwined Realities",
+          "summary": "Roil trades 10% spell area damage for 25% more area on every spell, which is the right trade once the vines and the storm both have to cover ground. The second trial at level 40 or later buys Entwined Realities; this step is read at 45. Non-keystone passives in medium radius of an allocated keystone can be allocated without a connection, and Wildsurge Incantation is the keystone that makes it worth planning around.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration II",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Mana",
+              "gems": [
+                "Mana Remnants"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Entwined Realities is the reason the area cluster is named rather than assumed: any non-keystone passive inside the medium radius of Wildsurge Incantation can be taken without its connector. The pinned export carries no radius data, so which nodes qualify at 1.0 is UNKNOWN; check it in game and take those first. The checkpoint keeps the connector points because a saved tree has to be one connected allocation, so in game you may drop the two Area Damage passives and spend them on the next lightning node instead.",
+          "reason": "Authored over the 1.0.0 export with the Entwined Realities text; the radius set is not encoded in the export and is not measured.",
+          "goals": [
+            "Run the second trial at level 40 and take Entwined Realities.",
+            "Check in game which notables sit in medium radius of Wildsurge Incantation before spending the connector points.",
+            "Six-link the storm before the vines; Overgrown is what makes the plant supports fire."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "increased Spell Damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "life",
+                "Lightning Resistance",
+                "increased Energy Shield"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "3 charm slots",
+                "life",
+                "Chaos Resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 36,
+            "skill": "Roil"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Electrifying Nature and the storm limb",
+          "summary": "The first maps allocation turns to the storm: two Elemental Damage and Lightning Damage passives into Electrifying Nature for 25% lightning damage and longer shock, then Breath of Lightning on the next step. Once Wildsurge is up, every point that reaches the storm is worth more than a point on the vine side, because the storm is what makes the vines Overgrown in the first place.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration II",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "This is the first step at the campaign-end level, so the tree is a full maps allocation rather than an Act 4 one. Nothing here is refunded later: the storm limb is permanent. If Interlude areas are still open, the points arrive as those levels do and the order does not change.",
+          "reason": "Authored maps route over the 1.0.0 export; the guide records no measured damage, life or Spirit figures.",
+          "goals": [
+            "Take Electrifying Nature before Breath of Lightning; the shock duration is what keeps the storm relevant.",
+            "Finish six links on the storm before adding a second six-link on Entangle.",
+            "Buy a Paralysing Staff with +2 spell levels before chasing cast speed rolls."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "Lightning Damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "life",
+                "Cold Resistance",
+                "Chaos Resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Lightning Resistance",
+                "life",
+                "Strength"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "skill": "Electrifying Nature"
+          }
+        },
+        {
+          "id": "maps-lightning",
+          "level": 62,
+          "label": "Breath of Lightning and the third trial",
+          "summary": "Breath of Lightning adds 15% lightning penetration and the third trial at level 60 buys the third pair: Fateful Vision, which grants Align Fate. The same step starts the Energy Shield shell with Dampening Shield, Rapid Recharge and Practiced Signs, because campaign rares no longer survive map hits once the duration spells force you to stand still.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration II",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration II",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "The third award is two points and a notable, so Fateful Vision is paired with its Spell Damage passive. Align Fate is a skill the ascendancy grants, not a passive, so put it on the bar and read the vision before assuming a damage gain. The Energy Shield passives only pay off with an Energy Shield body armour; a life chest leaves them nearly dead.",
+          "reason": "Authored from the Oracle ascendancy text and the defensive half of the cited references; no numeric checkpoint exists.",
+          "goals": [
+            "Run the third trial at level 60 and take Fateful Vision.",
+            "Swap to an Energy Shield body armour before allocating Heavy Buffer.",
+            "Keep 60% chaos resistance once the maps gear replaces the campaign rares."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "increased Energy Shield",
+                "life",
+                "Lightning Resistance"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "increased Energy Shield",
+                "life",
+                "Cold Resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "Energy Shield",
+                "Chaos Resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "skill": "Fateful Vision"
+          }
+        },
+        {
+          "id": "endgame-es",
+          "level": 75,
+          "label": "Energy Shield and the fourth trial",
+          "summary": "The defensive shell arrives with Pure Energy, Heavy Buffer, Devoted Protector and the Energy Shield smalls behind them; Ruin turns the area investment into spell area damage, and Chronomancy plus Exploit the Elements finish the duration and ailment side. The fourth trial at level 75 buys The Lesser Harm, the cheapest defence the ascendancy offers a caster who has to stand still.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration III",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration III",
+                "Controlled Destruction",
+                "Accelerated Growth"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "The fourth trial can be an area-75 Djinn Barya or a ten-room Ultimatum; both award the same two points. The Lesser Harm makes enemy hits Unlucky and their critical chance Unlucky, which does not replace armour or Energy Shield, it stops the one-shot that ends a stationary caster. Ruin has a 10% reduced area of effect cost, so it is taken after Magnified Area, never before it.",
+          "reason": "Authored defensive plan over the 1.0.0 export; the trial recommendation and the ascendancy values are read from the pinned tree and repository rules, not measured.",
+          "goals": [
+            "Run the fourth trial at level 75 and take The Lesser Harm.",
+            "Reach 75% elemental and 60% chaos resistance with the Energy Shield chest equipped.",
+            "Only then add Ruin and the second six-link on Entangle."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "high Energy Shield",
+                "life",
+                "Lightning Resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "Energy Shield",
+                "cast speed",
+                "Strength"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "Intelligence",
+                "mana"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 62,
+            "skill": "The Lesser Harm"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-tides",
+          "level": 85,
+          "label": "Tides of Change and the lightning corridor",
+          "summary": "Tides of Change adds 25% increased skill effect duration, which is the direct answer to Wildsurge Incantation, and the lightning corridor behind it adds three small Lightning Damage passives and their attributes. No point is refunded: the tree has been one connected allocation since level 2, and every checkpoint in this guide is a prefix of the same tree.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration III",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration III",
+                "Controlled Destruction",
+                "Accelerated Growth"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Herald of Thunder",
+                "Deadly Herald"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Prolonged Duration III wants 100 Strength, which the attribute corridor already supplies; if it does not fit yet, keep Prolonged Duration II and spend the Strength elsewhere. Deadly Herald on Herald of Thunder is a small lightning gain, not a second damage engine, so it is the last gem quality target.",
+          "reason": "Authored endgame route over the 1.0.0 export; the duration arithmetic is authored from the tree text and no step is a PoB measurement.",
+          "goals": [
+            "Take Tides of Change as the first endgame notable.",
+            "Push Entangle and Thunderstorm to 20% quality before buying another damage roll.",
+            "Keep one Energy Shield chest for boss invitations and one life chest for mapping if survival is the problem."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+3 to Level of all Spell Skills",
+                "Lightning Damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Lightning Resistance",
+                "Chaos Resistance",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "3 charm slots",
+                "life",
+                "Cold Resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 75,
+            "skill": "Tides of Change"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 min-max",
+          "summary": "The last twenty points finish the storm: Pure Power adds 10% more maximum lightning damage, Electric Amplification adds extra lightning and 18% penetration, and Brain Storm closes the corridor. The level-100 character is not the campaign shell with better rolls: it carries Wildsurge Incantation, four oracle awards, two six-links and an Energy Shield set with capped resistances, and it still requires no unique item.",
+          "main": "Entangle",
+          "gems": [
+            {
+              "slot": "Vines",
+              "gems": [
+                "Entangle",
+                "Prolonged Duration III",
+                "Accelerated Growth",
+                "Magnified Area II",
+                "Controlled Destruction",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Lightning Penetration",
+                "Lightning Attunement",
+                "Magnified Area II",
+                "Considered Casting",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Thrashing Vines",
+                "Concentrated Area",
+                "Prolonged Duration III",
+                "Controlled Destruction",
+                "Accelerated Growth"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Herald of Thunder",
+                "Deadly Herald",
+                "Clarity I"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Brain Storm is the last notable because it is the smallest of the three: Pure Power and Electric Amplification come first. Everything the 0.5.5 references say about uniques is UNKNOWN at 1.0 and none of it is required here; a sceptre and focus pair is legal for these spells if the focus beats the staff on Energy Shield and cast speed, but the tree and the gem levels assume a staff.",
+          "reason": "Authored level-100 target over the 1.0.0 export. No PoB2 code has been generated for this guide yet and no number in the step is measured.",
+          "goals": [
+            "Finish Pure Power, Electric Amplification and Brain Storm in that order.",
+            "Finish 20% quality on both six-links before buying the last staff roll.",
+            "Re-check the medium-radius set around Wildsurge Incantation once the tree is complete."
+          ],
+          "lookFor": [
+            {
+              "slot": "staff",
+              "mods": [
+                "+4 to Level of all Spell Skills",
+                "Lightning Damage",
+                "cast speed",
+                "extra Lightning Damage"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+3 to Level of all Spell Skills",
+                "Chaos Resistance",
+                "Intelligence"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "spell damage",
+                "lightning damage",
+                "Energy Shield"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "skill": "Brain Storm"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "the-unseen-path",
+      "award": 1
+    },
+    {
+      "node": "entwined-realities",
+      "award": 2
+    },
+    {
+      "node": "fateful-vision",
+      "award": 3
+    },
+    {
+      "node": "the-lesser-harm",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXdty27iWffdXoFTVc85U0TKvouTEOZVbd6emO0nZ6e7HUzAJSRiTgBoAreg8zUfMF86XTO0NkKJkKpYiuzt9zBeXRIK47Mvaey-A1vN_fC4LcsuU5lJcDIKhPyBMZDLnYnYx-OXT96fjwT9enDz_SM38w_RVxQu4E744IeQ5fiO3nC1_ljm7GHy6fPt2QLKCav2eluxi8EZVPB-QbE4VzQxTP7FbVrysjLTtp7TQbEAMVTNmfq2n4P8zGJCScnElsxtmflCyWlwMggGhOmMif73u_oOiWcEGpIBuLwZJODjDeb0zrNSEZobfMvh8xczFIB28OHnuvhGeY4-Gm4JdDH66JQH5v__5X_JWGCpmBSNTJUti5oxMudKG_EsKNiCVZlcskyL_jdGFFNirXcLZVtdhu-sUu_40Z4Qao_h1ZRjJpFI8l-qQTqON-cbY62-8yHWlZoy8ExkVhhouxSGdxu1OwzF2eskWVQG6IFTkLSkYxWlxSOdJu_NohJ3_RLXhYtaer8ZxLmnOaUG-lyo7SNaj9iBxYlcgeYGdvhVmyQXLySWjBTec6UO6TttdJ6E1kYJlRvHpChbxnppKsUZM2khVkoKX14eMMm6PMrKjvFKMmjmRU_ITn82NgMHqUcycq_xwZUw2bDJx9s7UbEWu5pwV-VrbslJmfvgIgd8eYmyH-MRzpmEhr-dUzNayKpp1fY0vBJvO6_vWtgAH8FvJxWlJP9_TJSHPzxAr8OPVDS-KGjbwyxo36q9fBRwv7OOkoNcAU79yAWYICPdyPdZrWmQa-966gdeYoNcFyy8GRlXQ4Q-sJJmshMG7t1RxKsy7_GJQT2RABC3Z1YJl7WsOKIMB-b0Cf1hdDPwB0TBM--GPBV0xVY_6QyGvaRG4scmMldD2Z2ZoTg21Ajz7Af7gfH9g5XrAzXmfvXhu22xJ5Ar85rEk8mleiZwpbcdYS2Xz-j2SaTc-VjqbA-8noZ_lLSuZMI8lpFcFFzeXTDN160LIWlB4714JbfdwrJTuzminpM5q79x21P3D8DfnomnvojtcdJdk_nQXpYI-loCg70tWCiqMbgsIrpP1jXsk1O7lWAltzuivBmK7JPQtgtj-af83B2JB_Oeh2M6Zf1SykGLG8jeVQrldVYuFVKa9kqYNqRuRd_dGwF0dH7vI3RP-q0H3TnvosfteEfXgfa-IvkX0Ppxf-eZQPPR7FP9DUXy3uj4vCqn5LftByaWZdyz5ZZaxgilqWE5so3sX7HrZ6vtone6Y6l8tZO00_j8wZH0htMwEn3KWv1SMdlhDc59Agz2M3_Wx0e_xwaZrkvsv8mWes7xhQd_Qks5Yx1rXPOlLYyrhYtV-6-0a4thlf3Hae3oBR0rRbo88njcoqudczFygafuDu0Pcrftdot3V8U6xObG_Wia3U0x9JneviL7FTO7rN7P6jK7P6J5QRrdzsa-lMEoWBcvfMG1Ule3Q8rodaTXcd9mdoxy7-C9PvU9q-6S2T2r3X33Tw0cmmNmJ9uvVt9rtu_yuMY5d_hfn3ef0D5DTfyl2ZEwYjIM7gKHdBLHhgIix0fcDBIvuue5nIq8rBafiHsk0WLmQihav55SLTdNwd0h9617T2OjqaNPYmtg3IKtXBdWLOStXmxVMc_H-KsY1Pb58acbsq-C-Cv4zq-BDT1v2te8xte-npbyv_D22_sUhHroEbnXaV8F71Ddbet4ucY6pcY7S78659kV_X_Q_ZNH_NCrCng7oERGRTvOcKZa_ttsH3Wjo2hDX6AAk3Oz9AVBwx3R7xqNnPA5lPJ54CtwTPj3h0xM-PeHz1yF8jngHtud--sDXcz9Pu9J5ItxPX-z1dFdPd_V0Vx8EnjwC9nRXT3f1WX9Pd_V01-PRXS8r9Wh0149M0SL_MHW5XVs29hb8M6vm5n0y2urtWEndmVzPfT0i93XMf2brya8-DPbk19Oue3ry62mVfj351ZNfPfnVB4GngIBfrMCZNpWsNNa8HSu-5BoM27Xcd7XbHT9ERd450Z7o64m-nuh7mArn6WTBPde5P9e521xAXm-nU5aZDiP5kUH-weANMyfYPc1j3evRRtExwW_AFHoqt6dyeyr3C1TuV_76Rc_i9jTmk69gn0gC9wSL-J7G7GnMnsbsg8DTRcCexuxpzJ7G7NPAJ1rl9KRlT1r2pGVPWvak5bdIWh77g7o9e_lU43pfuPZp67997d6zlz172bOXfRB4ugjYs5c9e9mzl30a-ESrnJ697NnLnr3s2cuHYy93rusNo3mxsh3oDj-x94ltsK-TbHR67OK6Z9jzs4_JzwZtfjbwffujoLAS_FZycVrSzz0P-2QzlL4E7xPwf3sWoudhex6252H7IPB0EbDnYXsetudh-zTwiVY5PQ_b87A9D9vzsD0Puz8PuxsHCqq4WXVFRXuH7F0DuAeOdvytGfWc8oNyyoS4bxo_f1KMEWqlgotJB8A7L1jW5prdPzCwLCuZKlnaf17AlTbkX1KwATGKsV-Z0lyKi0HwT39AsoJq_c4R1_aLMEwJWtQXqc6YyF837UBH2jC1srivLwYDImTO4MPZ3Wml9oTynBFqjOLXlWHr08iPPaHIjwMv8INk5AXROEm8JIomIy-ZpJPEG8VR6ndNOYhxzr_xIteVmjHyTmRUGKe_R55yEEeRd2feQZKOQy-YhLHvRf4knXhxnEaRF4-iZOzFo1E49uI0SRIvnkSjyEuCYBzXq41Gk_S-NYdj-7vtbFEVsLT1_75A87H_-uKPW3uSpIE3SuPYC3w_nNSyCMJ47AVBFCUdcgkmYZp6YZCMxl4YTuKJF459P4QOJ7GTWhQG8DkdhY0E43QMf8dp6MXJJOyU6TjyUbJJ6uQbTybR2Et8H6RsZR1GwWRT4skkiu6TezSyG0SWTmhbmkYVXNKc04J8L1X2-P4bBHHkrZUw8v2xVcJoPBl3aSJM09QLojCKNvWRJkG6oZVgMk6jDt2E40nie-FklHTqKUwm6UNryx-Fo_t0NvbhyjhI_Vp_gT9Kd2sxtu9hXEpeoNbeCrPkkJhfMogxHBiAP1Z31oHuVaB1pS-rMU2D4OGUGU78xIuiYOw7xUaT8Xjkxb5V7B5KHk3GEy9Og4n_cAofTaLES9I08LuU74ejyX0mcNjvIP65njyO_dF-7hyPkvggaxgFo9omoknke-EonARfsI_RKOyyEmsfSRyO9rSSCD7vtJWWlYxHUfA4tjIOJ8khFnPgrwf8wSYTx8nIi9N01AkluyxoF57EIOk_zZramBP7yXjTslKYTzQZJcda2R1EenRbi9JRl8UFUTTebXf7_6uzxzY5NIHG7MIwia3tRWEcelEcR17sj_YyxXE8jrzJKA43jdKPQv8LphlOYi-I0tFky0wTaO-MFdTsTDYZR_B5Au3b5ptO0qjLiP00GG-Z8gjMt23QiT8Ja7NO45ZxJ3HcmHgchV44SeD6oebuRIlGH0dBVJv-KILMeMMB_CjdcINoMgGDPsoZIj_dcolkHBzpGLCuQ9xjFH2Fkxz-Zu035yxf6ScP5iHxaPxwfnK8hwRx0JlktD3E-kaSjtNND3G-cccrwnHwNb7xsF4R-8kf6xu7TzX-uT4QJkF31IiCeLc3jMHixuMw2PKLKOiMImk02ttHjvSU8SjpTI7295cRRALnNWk6Trp8ZzxJEy-c-P7kIfwoCifd3hROokN8Kor8fT0rSeLGv8bB5Egviyfjg3wt9cddHpdOwnG3343C_bwvHKWpN4rGo2jticALAxmMn15LMeUzxwvbL1cMOXG43TRoTia7y4Q8fycWlSGiKq-ZuhgkoeXJLwZMsHKFXm0HazXWRnExuxi8Rx651fydfiW1rts_P2sGtbO1X_Hze2mYftEQ1B8UzQqGQJJJ8XvFlFT6VE5Pl4oyAApDbv1hmAz9k5NPc64J14SSN6rief3sdcULQ6QgZiktha_P1wz4oqDCwDO3XACPCWmumVNDdCGXll27YWyhyZwbIN88vNQ-tUcymIW8Zco-aPso6Q3TmAVAx5p8uGVqpuRSeGQ559kcJrqE5nd37YmplNCECyOJsOQAszvqUugh2TqzAh0hb4AnaU7tSRq7LI9sbWoTnDVpNhzrRZJrqTW5ZlOpWIvPRZEUVOTaa3Ka5VwWjNxwQ1QlNIiVEm3odEqW3MyJXjDYyQHrsMJD4egFY_mwmysnM37LNGG3TK0IHv7E5z7CAlx3if8dKWFqOR6Y8_BCwbQmmdQGm6eJu5K7Xx141smWeuT1XEkhSyqyldXkVu52Xa1wnXU_5JpmN8MOrq6RO8ukyAldUrUukBSjGiwONjTg-F1WVBCsiGBU4dUbttJGCoZmIKGYErTkYjYkn5aS-MNkmJwyRYliU6aYyJgmdAYbPK5XPWdFcU5-ZcVK0L9p8jP9DIdMyLbjzCqew6YKmRuz0OdnZ6VtOJzNzhaShWfgHfkpNtNnzD19KvHp09ZNXNqbty_fXL589Sr49DdN3n7mcM7mJQZmdCJUO4j8zqgM29Km6TCTpR2_fqaeQg6uW49vndMj19LMQaY5LD_0w9FpEJ4GgUcWRWW18DNsua0Mz3S98nqwbIW-ecvZckMOzQNOFKfhmZuCHZxMpVUVZBXEsM8GXI-tQKEkR3dlOTcSauC2mnBLjVFVcKbIgppszrRHhDQkGPpkoaScYkdkQTWckcFsCKXbmvFM0cUcR4IZyOmUZzBMMPSHPoCBVOYZbCzic9ywkkxpBjCmGLlkH-Vba0LDwLeea73LYjnhYEJcOy0BYFZmLuHkpKJmbmFMkJJRXSmWD09OfnI6Ommsy9m-hQnEVBxGG7qyd2CH1t7wiJZwSeFTQpKS56cZLReUzwTRS7ogRpKCUSWsXEB2KysVmJvo2BIk1yyjlbbSWXABjgnSgP1VUnBtNEl8cmUUEzMzx6klPoGUsij4DPSE2kWzata0jetrzNN2AxsQcs7ttZJQfYOdQGYrpwR8uZnoM-v5YnW6nrtTtyYLurIjX0MosmtuFoagqo2iUDqCYLoxkxrrbCSI7TQbuNrUjJ04oVPDFACU3pBcA0KKlfIWwxVI_feKKsMUoiI3Q5fBU4gTZilPrytjpEBgZ6oVSc1cyWo2tzqh2Y23GSUBuOQC-myC4t1Y9t8SohTWzjDoaTgm2rAFClpRxWxMgWgFTrW18whSCUNAcI1C_UVoxgT5SM3c24BqQ2LfNrsL62utI3CjVWMQ0gubIBQFOFDLEobkvSRGghPiXHWlbkHR5-QHxUvykRcFVZoUEKrqAIZR0fCSkSUTqGcABzs_t7AFPmePMJApzMAiS20YU37L3GRhbHCtJdoWN624mElZ5HIp9PDk5Ge60Cef0DkX2jqYzTSMXO88nHdtTnhf5J91SSHmN9drS_c2jM1aQZ317EyPrD-0KG1Q18ip63tq2LQqyK8cciGvzUVSA5Rlo_ufmNZMkR9p2483yUwMoYQqhV55zcwSrAV9G1OZN7RcMFyQfcAjl3TBwVSyOSRZHvkIqZnt1CM_Mnq7Iq-q6ZQpGyzZrYQo8VFJwzIj1ZD8TAWtPVQxWkBOi84uzDmmp40bo82BMZIMzsARWilrjNQJEkSeK7qsE4KFlBZqcYxLVgoMyRaRXZtramfWnAeq54J5tB0CXlDYle5kc5bdsJwgmLdjhVGQ3uTnbTy2UYrMKYK-ojmvNAI0ztLmwEKK0waEGoDU3ICLlSznVVk_Kac7oJBr8sv7_3r_4bf3pBKGF2QlK1JIeQMmgdsjGEkEmdGSDU9OoBCBWAZWgmmvkuueUNhenT27MKALWg7xrYI7-XQrZca-sMyiBmwf6iFQKWYRMIUGKMH59QZcUsUEdXHSOUTmCgpGZkpWGOXJEsBnSYsb4ozfovAWztbP2X5spyv09LWXoRl0VB45M1LA_B2ybePzVBZYMdS50QJYHG0Aw0BKDt9AuwVDRSg2VUzPHVSjF-HQBQR_cGeLapuODZqoNMs3xFsBzi-5yOVyw_byCmpODFRXhq5A67YeUZDPn7dE6GojljvRlAySi6IErLQJEuqwBP8WPCMZBZwnuczh59UAE2QFcZfewoBYJOByh-S3ubM1zLra2WDOdKb4NSP0Gh5u6jgAf6wma03Bji-3mF0J_nvFTjGtc-fWdNvMKaaSVpBCGlRPnV9RonlZFajTNx-vyJTPKsWG5EpWKoOYdHQd8Hdbc3h1yeGtqxXP5ujrBP0_cY4PUgSQv6-LD-9u7eFmQS4ZGrrLMl6KjDO8uz2x4cnJFQRrqXKmTk7JXkfjsMFLxy7IBbP1b_3EOaFkMV9pntHCIojLHCydwEQO6plyDWk1yRRdYq1El3RlBwN_AXmBhTHtjLThIhoqwlodPIpGa_WPPp4pSIzyIXnJyw18KXmeF1BHwBRpdkO40AbLqWmNklCZMm1ICRGJqc3YbacCxcXSMhyCO5-G6DWbFUxpSIPsXMAMi0JmaIQrZtZ9uZy1Dgp1BbSQXJih1cKXTgI2t1x2yz_bR-3UaNPOllt0jUaMFRYI5qtrxXNCVSkr5Q7htHMCrPWuGby-5ZZHlXFQ253OA0ZS0-Q18JC1D-zD2SGGIIhJmhT8xqVt3FhJOdjP5ozCm1QE7MFIoqnherrCGJL4Z4lPFPu94grPxmpQG7xWM9yK9zPJNsI94kKjyrsZBuQQfJ1BkClm9RZZKZkWUOUoBlmvBoh1nvKFo4-NjhqloeFL0d38vJvyAeCkHcQP5rUN-4POAgGwZn-G5INolTUYQ3XjoN6dcHaHynNSXaeMOKBiuX1tpyN9bSrZEvSAMlxKhckHLQpX6SueITrXwveaWI9lOfu8LtVarVqVOwC6suUF4xj7aJ63WkrlsgqrP6enfY5rNvpCG7UIYle2tvUlu7Zs5DafdU6uEOHwFVM5JXYvxkNDw2v2Ddd1aoeHFZvpQBYR-t8RLjIgzFhdauEQznltznsjZHZzaqm4T1sLsEDcVMRhaGvEatWuhGFGLX7FwsYzy4OgWLm2MQJqyPFwu36sE2Vk-c7Bde2ocM3yTadSFCu7A0WcQ1kcWFBl2jjgdauVal2V8CwAgCaG3jDh5t7OdvCIZ04-VCaTkM6ing85Htrom4HjzGkxrScHWkarQuBb17zn3R3XyrMtW9oKku8cJcTQHFpWjzjadH-ad1lHe64wRlOG87KU17zg2vGykJNUi-H6d29rQtYgDoMDqlnFtK3mOtEH_dDi8DUESwODsJxTw4qVZU22iJKWKhzaM5HXEqyxwKnl_vOe6_tGUbCcoBFo2wdQ1ImDQrwhhbMgbNzaUsDK0lIE0COiWTuEbxwyRBZqToGDlK7gsJmytX9HlzRVuPWv2Ae0sZa7g0PZ4VdxAjlCV8XXVe1hbl5nEWtItzn5-k6dlkP0F4JlVq2wzp3l4oZGzRrOwfWQiofkzTIcVhpWnQed3dxKVZBxcZPG7L-DdwGIeltgeKdFjZzQ85px2YZTBOWuCdUWsyZlWg6KP8-siJ5LIOnQJ7voHZdF2Ohk2AKCa8ZaYoUqbeE5Q0REtdJUjALpvcX6oGRLW85hcmGfcKNgCQQp01eRRjXiWmEvCprV0HjY8cndbQEXgw2BLtb_v6Kzq8ZhavJq3WBBuTq_Q2ZZH54pzOPWBbLzRVoyRy9CSqp38ll7UVc23VLAVkA0ueIz0WLrmpTGMq5CNhZjmU2wZtgO1Wt02c4qpwjfUNBAJmvs3gAvijrJ3_dwYeNGOZsygcXCJm2Hy93Jw3l3SbhdZCBwmBsE_zNyWfHGU-vEh4tbpg34qHW-O2Btsae9y4h7VPhKNLcRwzm5btdRGzkf5QWOAP7g8p22TBrL2kl4btQTKDqnp_amGAgIKlJL5MPGLtZlnQo7-KBbd3PwIoClVsLXnShsxLOcK7hLhV5C7N2xJ-J9aTZOr0Cw2AwHkl3LW-9GV9cfV-tUGKtch1wY2aZQPDjiEzNoEOE1pI22AMGQxPI29msO2nDJajsbRHrV9X1ni44soAz7XKcaiAcwYF2S7Tpt1XgQFkoGthvq9HezjscYhJ70US7rAiOoC7CSfuZlVd4JKF4dfjLyslwUfMrdKvFx9tko2noG08Pxd23stAJ4hVWoLQWzQtYlSK0_6wR2SwjWBihGM7Ba3FI0m5VYCwivmYFWwFNpTNszAA6md5kQ-Blx-7-Y62tbzGj--RTe0bRGQcU2ejBjx8voYgH7qAxYUQoMYFProzvVNTyiquX5cPt2eHLyUb5C4wG7meEbpK1l4tJBCsBRA0fRsE-HJiZDcrXkJqu36dZb0J7zRViLVHZTGT4b6RI4oBpdtfKszj4ZugEe-rOpGO4-lTJncMHNGl94RYpGltwY5HXrEN_Y-AxORrT3ot1BFrtjYPmcekvaTU7QhZ5LY2UX1hsOAg4QnRwSZM4JvCv8H79X0jz7qCQGu3xdVrx7987eq2krntf5htvqwOENvLBrla3rhQ6_pXkcjOFPbD47IfTfcNznZ_ac3cnzM6A3PkxfQTXNxSx88f9UYJ0L",
+    "codeHash": "22d0c3828c0829538fe40ab9c1aedc743b991b6d2a2f8d0e900af86196a9296f",
+    "steps": [
+      "campaign-start",
+      "campaign-attributes",
+      "campaign-wildsurge",
+      "campaign-area",
+      "campaign-duration",
+      "campaign-repulsion",
+      "maps-entry",
+      "maps-lightning",
+      "endgame-es",
+      "endgame-tides",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "This is a Druid Oracle built on two skills: Entangle plants a vine field that slows and keeps hitting, and Thunderstorm cast over that field makes the vines Overgrown, which is what Accelerated Growth turns into nature explosions. Thrashing Vines is the single-target plant, Temporal Chains under Blasphemy slows a boss before the first vine lands, and the whole kit runs on a staff with spell levels and cast speed. Wildsurge Incantation gives every Storm and Plant spell 50% more damage, 50% less cost and 75% less duration; Lasting Incantations, Chronomancy and Tides of Change buy the duration back. Entwined Realities is the second award and the reason the area cluster near the keystone is worth naming. Two 0.5.5-era references agree on the shell: Velyna's Maxroll Entangle Oracle guide at https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide and DEADRABB1T's Exiled Ascendants leveling guide at https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants, both read on 2026-12-11, plus the Mobalytics Oracle ascendancy overview at https://mobalytics.gg/poe-2/guides/oracle for the node text. They are dated editorial references from earlier patches, not 1.0 proof. The passive tree and ascendancy graph are the official 1.0.0 export; gem and item facts are RePoE 0.5.5.10, and every number in this guide is authored rather than measured.",
+      "facts": [
+        "Two 0.5.5-era references agree on Entangle plus Thunderstorm with Accelerated Growth, Thrashing Vines for single target and a staff for gem levels.",
+        "The tree and ascendancy graph are the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
+        "Wildsurge Incantation is the only keystone allocated, and Entwined Realities is the second oracle award.",
+        "No step uses a totem: Grim Pillars was nerfed on damage and cast time, from eight pillars to five, and totems now pay its cost and cooldowns."
+      ]
+    },
+    "leveling": {
+      "text": "Entangle is the first skill and stays the main skill, so there is no mid-campaign swap to learn. The early tree is an attribute corridor because the pinned gem data lists 50 Strength and 50 Intelligence for both Entangle and Thunderstorm, and the supports behind them ask for 100 of one attribute; the any-attribute passives pay both bills. The corridor runs straight to Wildsurge Incantation at level 14, and duration is the first support afterwards because the keystone removes three quarters of it. Level as a two-button caster: Entangle through the pack, Thunderstorm on top of the vines. Thrashing Vines joins the level-28 step for rares and bosses, the first trial at 22 buys The Unseen Path, the second at 40 buys Entwined Realities, and the area and spell spine fill in behind them. No totem step survives: Grim Pillars lost damage, cast time went to 1.0 seconds, the pillar count fell from eight to five, and totems now pay its cost and cooldowns.",
+      "facts": [
+        "Entangle and Thunderstorm are both pinned gems with 50 Strength and 50 Intelligence requirements.",
+        "Wildsurge Incantation is allocated at level 14 and costs 75% of the duration of both spells.",
+        "The Unseen Path is the level-22 award; Entwined Realities is the level-40 award."
+      ]
+    },
+    "maps": {
+      "text": "The maps tree turns to the storm: Electrifying Nature, Breath of Lightning and the small lightning passives, because the storm is what makes the vines Overgrown. The third trial at 60 buys Fateful Vision, the fourth at 75 buys The Lesser Harm, and the Energy Shield shell arrives between them with Dampening Shield, Rapid Recharge, Pure Energy, Heavy Buffer and Devoted Protector. Mana is the real constraint: two duration spells, a curse aura and a storm all draw on the pool, so Mana Remnants stays on the bar and Clarity I is the last aura added. Entwined Realities is checked here rather than trusted: the pinned export has no radius data, so which non-keystone passives sit in medium radius of Wildsurge Incantation is UNKNOWN until you look at the tree in game.",
+      "facts": [
+        "The storm limb is taken before the Energy Shield shell because the storm drives Overgrown.",
+        "The third and fourth awards are Fateful Vision and The Lesser Harm at levels 60 and 75.",
+        "Entwined Realities radius membership is not encoded in the pinned export and is UNKNOWN."
+      ]
+    },
+    "bossing": {
+      "text": "The boss rotation is curse, plant, storm, slam. Cast Temporal Chains before the boss activates, put two or three Entangle casts through the arena so the vines cover the ground it will walk on, then cast Thunderstorm over the vines so they turn Overgrown and Accelerated Growth detonates them. Thrashing Vines follows for the persistent slam damage while you refresh the field, and Align Fate from Fateful Vision is used before the burst window rather than during it. Stay at staff range: the ground-targeted vines mean almost every boss mechanic can be dodged without leaving the damage. What the 0.5.5 references describe about explosion timing, the vine limit and unique-item variants is UNKNOWN at 1.0, and nothing here is a simulated DPS figure. Sources: https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide (Velyna, Maxroll, 0.5.5-era, read 2026-12-11) and https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants (DEADRABB1T, Exiled Ascendants, 0.5.5 Return of the Ancients, read 2026-12-11).",
+      "facts": [
+        "Curse, then Entangle, then Thunderstorm over the vines, then Thrashing Vines.",
+        "Align Fate is used before the burst window, not during it.",
+        "0.5.5 timing, vine limits and unique variants are UNKNOWN at 1.0."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Initial 1.0 guide replacing grim-pillars-spell-totem-oracle: Entangle and Thunderstorm with Thrashing Vines, no totem steps.",
+        "Authored from Velyna (Maxroll), DEADRABB1T (Exiled Ascendants) and the Mobalytics Oracle overview; all 0.5.5-era and labelled as such.",
+        "Tree, keystone and ascendancy nodes read from the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
+        "Eleven steps across leveling, maps and endgame with full loadouts, charm sets and one connected allocation.",
+        "PoB2 block is a placeholder for central regeneration; no code has been generated for this guide."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Voltaic Staff",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "30% increased Spell Damage",
+          "10% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "10% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance"
+        ]
+      }
+    ],
+    "campaign-attributes": [
+      {
+        "slot": "Weapon 1",
+        "base": "Voltaic Staff",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "40% increased Spell Damage",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+15 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+12 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+12 to Intelligence",
+          "+20 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+18% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "+15% to Fire Resistance",
+          "+15 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-wildsurge": [
+      {
+        "slot": "Weapon 1",
+        "base": "Spriggan Staff",
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "45% increased Spell Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+20% to Cold Resistance",
+          "+15 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+20% to Lightning Resistance",
+          "20% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 2 Charm Slots",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+15 to Intelligence",
+          "+15 to Strength",
+          "+25 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "+22% to Fire Resistance",
+          "+20 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-area": [
+      {
+        "slot": "Weapon 1",
+        "base": "Spriggan Staff",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "50% increased Spell Damage",
+          "10% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+22% to Cold Resistance",
+          "+18 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+22% to Lightning Resistance",
+          "25% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+18 to Strength"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+18 to Intelligence",
+          "+18 to Strength",
+          "+35 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+25 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-duration": [
+      {
+        "slot": "Weapon 1",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "60% increased Spell Damage",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+28% to Cold Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+28% to Lightning Resistance",
+          "30% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+20 to Strength",
+          "10% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+40 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+20 to Intelligence",
+          "+40 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+28% to Fire Resistance",
+          "+30 to maximum Life",
+          "+30 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-repulsion": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rending Staff",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "65% increased Spell Damage",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "+25 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+30% to Lightning Resistance",
+          "35% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+22 to Strength",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+45 to maximum Life",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "Has 3 Charm Slots",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+25 to Intelligence",
+          "+45 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+35 to maximum Life",
+          "+18 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+35 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Paralysing Staff",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "70% increased Spell Damage",
+          "15% increased Cast Speed",
+          "25% increased Lightning Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+32% to Cold Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+32% to Lightning Resistance",
+          "40% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "+25 to Strength",
+          "12% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+55 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "Has 3 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+30 to Intelligence",
+          "+50 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+32% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+32% to Fire Resistance",
+          "+40 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      }
+    ],
+    "maps-lightning": [
+      {
+        "slot": "Weapon 1",
+        "base": "Paralysing Staff",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "75% increased Spell Damage",
+          "18% increased Cast Speed",
+          "30% increased Lightning Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+35% to Cold Resistance",
+          "+25% to Chaos Resistance",
+          "30% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+35% to Lightning Resistance",
+          "45% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+28 to Strength",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+65 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+30 to Intelligence",
+          "+60 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+35% to Lightning Resistance",
+          "+45 to maximum Life",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+35% to Fire Resistance",
+          "+45 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Dark Staff",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "80% increased Spell Damage",
+          "20% increased Cast Speed",
+          "35% increased Lightning Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+38% to Cold Resistance",
+          "+28% to Chaos Resistance",
+          "35% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Life",
+          "+38% to Lightning Resistance",
+          "50% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+30 to Strength",
+          "15% increased Cast Speed",
+          "30% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+75 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+30 to Intelligence",
+          "+70 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+38% to Lightning Resistance",
+          "+50 to maximum Life",
+          "+22 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+38% to Fire Resistance",
+          "+50 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      }
+    ],
+    "endgame-tides": [
+      {
+        "slot": "Weapon 1",
+        "base": "Reflecting Staff",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "85% increased Spell Damage",
+          "22% increased Cast Speed",
+          "40% increased Lightning Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+40% to Cold Resistance",
+          "+30% to Chaos Resistance",
+          "40% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Life",
+          "+40% to Lightning Resistance",
+          "55% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "+32 to Strength",
+          "18% increased Cast Speed",
+          "35% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+85 to maximum Life",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+105 to maximum Life",
+          "Has 3 Charm Slots",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "+32 to Intelligence",
+          "+80 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+40% to Lightning Resistance",
+          "+55 to maximum Life",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+40% to Fire Resistance",
+          "+55 to maximum Life",
+          "+32% to Chaos Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Reflecting Staff",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+4 to Level of all Spell Skills",
+          "90% increased Spell Damage",
+          "25% increased Cast Speed",
+          "45% increased Lightning Damage",
+          "Gain 10% of Damage as Extra Lightning Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rare Energy Shield Helmet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+42% to Cold Resistance",
+          "+32% to Chaos Resistance",
+          "45% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rare Energy Shield Body Armour",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+150 to maximum Life",
+          "+42% to Lightning Resistance",
+          "60% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rare Energy Shield Gloves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+35 to Strength",
+          "20% increased Cast Speed",
+          "40% increased Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rare Energy Shield Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+95 to maximum Life",
+          "+35% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+115 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35% to Cold Resistance",
+          "20% increased Charm Charges gained"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "+35 to Intelligence",
+          "+90 to maximum Mana",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+42% to Lightning Resistance",
+          "+60 to maximum Life",
+          "+28 to Strength",
+          "15% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+42% to Fire Resistance",
+          "+60 to maximum Life",
+          "+35% to Chaos Resistance",
+          "+80 to maximum Mana"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-start": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-attributes": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-wildsurge": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 14,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-area": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-duration": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "campaign-repulsion": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "maps-lightning": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-tides": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ]
+  }
+}

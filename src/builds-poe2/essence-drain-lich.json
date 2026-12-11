@@ -1,0 +1,3067 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. The PoB2 export is generated centrally and is not committed in this file yet.",
+  "id": "essence-drain-lich",
+  "name": "Essence Drain Lich",
+  "className": "Witch",
+  "ascendancy": "Lich",
+  "ascendancyId": "lich",
+  "family": "caster",
+  "mainSkill": "Essence Drain",
+  "summary": "A Witch Lich that clears with one Contagion and one Essence Drain: the projectile leaves a chaos damage over time debuff and Contagion copies it to everything nearby. Dark Effigy is the single-target totem and only fires at enemies that already carry a chaos DoT, Despair strips chaos resistance, and a Withering Presence keeps wither stacks rolling. The ascendancy is Eldritch Empowerment (spend Energy Shield for more spell damage), Soulless Form (mana from life, and damage partially bypasses Energy Shield), Eternal Life (life cannot change while Energy Shield remains) and Crystalline Phylactery (one jewel counts twice). Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge rather than a life pool, and the build is deliberately crit-free. There is no minion army, because 1.0 cut spectre and tamed-beast damage by 25-55% and none of it is needed here.",
+  "pros": [
+    {
+      "text": "Two-button clear: Contagion spreads a chaos DoT that Essence Drain keeps refreshing",
+      "weight": 3
+    },
+    {
+      "text": "No required unique to reach maps; a wand, a focus and Energy Shield rares are enough",
+      "weight": 3
+    },
+    {
+      "text": "Energy Shield with Faster Start of Energy Shield Recharge is the whole defensive plan",
+      "weight": 3
+    },
+    {
+      "text": "Damage over time ignores evasion and block, so the build does not need accuracy or crit",
+      "weight": 2
+    },
+    {
+      "text": "Dark Effigy turns the single-target problem into one more button",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Damage is a debuff: kill speed depends on uptime, not on a burst window",
+      "weight": 3
+    },
+    {
+      "text": "Eldritch Empowerment spends Energy Shield, so a broken pool is also a damage loss",
+      "weight": 3
+    },
+    {
+      "text": "Soulless Form removes inherent mana regeneration and makes mana a life-based resource",
+      "weight": 2
+    },
+    {
+      "text": "Dark Effigy only fires at enemies that already carry a chaos DoT",
+      "weight": 2
+    },
+    {
+      "text": "Spirit is tight once Temporal Chains, Convalescence and Ravenous Swarm are all wanted",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 6,
+    "singleTarget": 6,
+    "clear": 9,
+    "cost": 8,
+    "leveling": 8
+  },
+  "tree": {
+    "targets": [
+      "increased Chaos Damage",
+      "increased maximum Energy Shield",
+      "faster start of Energy Shield Recharge",
+      "increased Skill Effect Duration",
+      "increased Spell Damage",
+      "increased Curse Magnitudes"
+    ],
+    "checkpoints": {
+      "campaign-contagion": [],
+      "campaign-drain": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254
+      ],
+      "campaign-es": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184
+      ],
+      "campaign-trial": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138
+      ],
+      "campaign-curse": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934
+      ],
+      "campaign-soulless": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934,
+        56090,
+        59136,
+        17729,
+        56466,
+        22691,
+        39037,
+        57710,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759
+      ],
+      "maps-entry": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934,
+        56090,
+        59136,
+        17729,
+        56466,
+        22691,
+        39037,
+        57710,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        36639,
+        32009,
+        36814,
+        16499,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492
+      ],
+      "maps-es": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934,
+        56090,
+        59136,
+        17729,
+        56466,
+        22691,
+        39037,
+        57710,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        36639,
+        32009,
+        36814,
+        16499,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        59376,
+        34058,
+        31644,
+        14739,
+        49235,
+        42077,
+        36746,
+        40691,
+        25893,
+        51169,
+        48030,
+        62436,
+        3215,
+        46554,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        5186,
+        6800,
+        32438,
+        55149
+      ],
+      "endgame-es": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934,
+        56090,
+        59136,
+        17729,
+        56466,
+        22691,
+        39037,
+        57710,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        36639,
+        32009,
+        36814,
+        16499,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        59376,
+        34058,
+        31644,
+        14739,
+        49235,
+        42077,
+        36746,
+        40691,
+        25893,
+        51169,
+        48030,
+        62436,
+        3215,
+        46554,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        5186,
+        6800,
+        32438,
+        55149,
+        53756,
+        59795,
+        10156,
+        28950,
+        41372,
+        6715,
+        116,
+        11679,
+        29148,
+        34840,
+        27674,
+        44082,
+        4931,
+        7424,
+        36994,
+        27491
+      ],
+      "endgame-minmax": [
+        44871,
+        30346,
+        29695,
+        43736,
+        2254,
+        4748,
+        17973,
+        47307,
+        36302,
+        13769,
+        59636,
+        14666,
+        9642,
+        29502,
+        51184,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        19240,
+        46358,
+        50423,
+        38856,
+        21081,
+        25745,
+        31890,
+        38827,
+        1546,
+        4847,
+        6294,
+        52429,
+        58930,
+        14934,
+        56090,
+        59136,
+        17729,
+        56466,
+        22691,
+        39037,
+        57710,
+        8616,
+        46819,
+        14543,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        36639,
+        32009,
+        36814,
+        16499,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        59376,
+        34058,
+        31644,
+        14739,
+        49235,
+        42077,
+        36746,
+        40691,
+        25893,
+        51169,
+        48030,
+        62436,
+        3215,
+        46554,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        5186,
+        6800,
+        32438,
+        55149,
+        53756,
+        59795,
+        10156,
+        28950,
+        41372,
+        6715,
+        116,
+        11679,
+        29148,
+        34840,
+        27674,
+        44082,
+        4931,
+        7424,
+        36994,
+        27491,
+        44669,
+        39280,
+        32951,
+        1823,
+        17602,
+        59798,
+        5335
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-trial": [
+        39241,
+        58932
+      ],
+      "campaign-soulless": [
+        39241,
+        58932,
+        33141,
+        33570
+      ],
+      "maps-es": [
+        39241,
+        58932,
+        33141,
+        33570,
+        36696,
+        28431
+      ],
+      "endgame-es": [
+        39241,
+        58932,
+        33141,
+        33570,
+        36696,
+        28431,
+        58751,
+        17788
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-contagion",
+          "level": 1,
+          "label": "Contagion before Essence Drain",
+          "summary": "A Witch starts with Contagion as the only real damage spell: cast it into a pack and it spreads its own chaos damage over time debuff to the neighbours. Unearth adds bone constructs from corpses and Withering Presence starts stacking the chaos damage taken debuff. Essence Drain is six levels away, so the opener is deliberately one damage button plus utility.",
+          "main": "Contagion",
+          "gems": [
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Corpses",
+              "gems": [
+                "Unearth"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
+              ]
+            }
+          ],
+          "watch": "Contagion is the damage and the spread; do not chase a single rare with it. Withering Presence and Unearth are utility only. The tree is empty at level 1 and the first point at level 2 goes into the Energy Shield cluster beside the Witch start, because every Lich damage node later is paid for with Energy Shield.",
+          "reason": "Authored from the Maxroll leveling section, which levels with Unearth until Essence Drain, and mapped to pinned RePoE 0.5.5.10 availability: Contagion and Unearth drop from area level 1 and Essence Drain from 7. Nothing here is measured.",
+          "goals": [
+            "Buy Contagion and Unearth before the first pack; Contagion is the only damage gem a level 1 Witch needs.",
+            "Spend the first point at level 2 on the Energy Shield cluster next to the Witch start.",
+            "Pick up any focus with maximum Energy Shield; the off-hand is not modelled in the gear list."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "increased Spell Damage",
+                "+ to maximum Mana"
+              ]
+            },
+            {
+              "slot": "focus",
+              "mods": [
+                "maximum Energy Shield",
+                "+ to Level of all Chaos Spell Skills"
+              ],
+              "note": "No off-hand slot is modelled; keep the focus in the same weapon set as the wand."
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-drain",
+          "level": 7,
+          "label": "Essence Drain arrives",
+          "summary": "Essence Drain drops from area level 7 and becomes both the single-target and the clear anchor: Contagion first so the pack already carries a chaos DoT, then Essence Drain into the same pack so Contagion's spread carries the Essence Drain debuff as well. Chaos Mastery and Considered Casting are the first two supports, and both are blue, so the Witch can wear them without strength or dexterity.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Corpses",
+              "gems": [
+                "Unearth"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
+              ]
+            }
+          ],
+          "watch": "The order matters: Contagion spreads chaos DoTs that already exist, so it goes first on a fresh pack and Essence Drain follows into the same target. The tree has just finished the Energy Shield Delay path; the next two points reach Rapid Recharge, the first real Faster Start of Energy Shield Recharge notable.",
+          "reason": "Authored from the Maxroll level-6 swap and the 1.0 Lich ED Contagion starter indexed on poebuilds.cc; gem availability is pinned RePoE 0.5.5.10. No PoB2 measurement exists for this step.",
+          "goals": [
+            "Level Essence Drain and Contagion together; Essence Drain is the skill that kills rares.",
+            "Take Rapid Recharge before any chaos damage node.",
+            "Cap fire and cold resistance before buying a damage wand."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+1 to Level of all Chaos Spell Skills",
+                "increased Spell Damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "maximum Energy Shield",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Essence Drain"
+          }
+        },
+        {
+          "id": "campaign-es",
+          "level": 15,
+          "label": "Energy Shield shell and the first damage",
+          "summary": "Level 15 is where the defensive shell exists: Pure Energy, Dampening Shield and Rapid Recharge with the recharge smalls between them, plus Raw Power on the spell damage side. Withering Presence and Convalescence both come online from area level 10, and Convalescence is what makes Eldritch Empowerment safe to take at the first trial.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting I",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            }
+          ],
+          "watch": "Convalescence is the enabler, not a luxury: it restarts Energy Shield Recharge, and Eldritch Empowerment only grants its more damage when the Energy Shield sacrifice was fully paid. Keep the pool comfortably above the per-cast cost or the buff silently stops working.",
+          "reason": "Authored from the Maxroll passive and skill progression for the campaign and the 1.0 starter variant; ascendancy effects are from the pinned 1.0 data. Not measured.",
+          "goals": [
+            "Hold both energy shield clusters and Rapid Recharge before taking chaos damage.",
+            "Wear a focus with maximum Energy Shield: it is the largest single Energy Shield slot you can buy at this level.",
+            "Take no critical nodes; the build never scales critical hits."
+          ],
+          "lookFor": [
+            {
+              "slot": "focus",
+              "mods": [
+                "maximum Energy Shield",
+                "+ to Level of all Chaos Spell Skills",
+                "cast speed"
+              ],
+              "note": "Kept in the same weapon set as the wand; no off-hand slot is modelled."
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum Energy Shield",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "chaos resistance",
+                "mana",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 7,
+            "skill": "Withering Presence"
+          }
+        },
+        {
+          "id": "campaign-trial",
+          "level": 22,
+          "label": "Eldritch Empowerment and the Spiral cluster",
+          "summary": "The first trial buys Eldritch Empowerment: each spell sacrifices a slice of maximum Energy Shield and that spell deals 30% more damage, and the sacrifice does not interrupt recharge. The tree spends this stretch walking the attribute bridges to the Spiral cluster, where chaos damage, cast speed and chaos resistance sit together.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting I",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            }
+          ],
+          "watch": "The trial is gated at level 22, so run it as soon as the level is reached. The tree ends this step on Spiral into Insanity; the Armour and Energy Shield smalls and Spiral into Depression are next, and they are the only armour the build takes.",
+          "reason": "Authored from the first-trial order shared by both references; node choices come from the pinned 1.0.0 tree export. Nothing is measured.",
+          "goals": [
+            "Run the first trial at level 22 and take Eldritch Empowerment.",
+            "Finish Spiral into Insanity, then take the Armour and Energy Shield smalls toward Spiral into Depression.",
+            "Keep intelligence high enough for Despair at 32; the attribute bridges already carry most of it."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+1 to Level of all Chaos Spell Skills",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "maximum Energy Shield",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 15,
+            "slot": "amulet"
+          }
+        },
+        {
+          "id": "campaign-curse",
+          "level": 32,
+          "label": "Despair, Dark Effigy and Temporal Chains",
+          "summary": "Despair and Dark Effigy are both area level 32 gems, and this is the step where the build stops being two spells. Despair lowers chaos resistance, Blasphemy Temporal Chains slows the pack and keeps debuffs on it longer, and Dark Effigy fires chaos projectiles at anything already carrying a chaos DoT.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            }
+          ],
+          "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Blasphemy reserves Spirit, so do not add Ravenous Swarm on the same budget.",
+          "reason": "Authored from the Maxroll Dark Effigy and Despair notes and the 1.0 starter variant; gem availability is pinned RePoE 0.5.5.10. Neither the effigy nor the curse is measured here.",
+          "goals": [
+            "Take Despair, Dark Effigy and Blasphemy Temporal Chains in that order.",
+            "Finish Spiral into Mania for the cast speed and chaos resistance.",
+            "Check Spirit before adding a second persistent buff."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+1 to Level of all Chaos Spell Skills",
+                "spell damage",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+ to Level of all Chaos Spell Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "maximum Energy Shield",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 22,
+            "skill": "Despair"
+          }
+        },
+        {
+          "id": "campaign-soulless",
+          "level": 45,
+          "label": "Soulless Form and Whispers of Doom",
+          "summary": "The second trial is Soulless Form: mana regeneration derived from life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. The tree reaches Whispers of Doom in the same stretch, which is what lets Despair stay self-cast while Blasphemy runs Temporal Chains, and Night's Bite sits on the same path and adds extra chaos damage to spell hits, which the damage over time does not use, so treat it as a free pickup rather than a damage engine.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area II",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            }
+          ],
+          "watch": "Soulless Form makes mana a life-based resource; keep a mana flask and do not reserve the last of your mana. Whispers of Doom is a keystone, so it costs one point and changes the whole curse plan rather than adding a number.",
+          "reason": "Authored from the second-trial order in both references and the Maxroll curse plan; the keystone and nodes come from the pinned 1.0.0 tree export. Not measured.",
+          "goals": [
+            "Run the second trial at level 40 and take Soulless Form.",
+            "Allocate Whispers of Doom, then keep Despair self-cast and Temporal Chains on Blasphemy.",
+            "Take Night's Bite before the campaign ends."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+2 to Level of all Chaos Spell Skills",
+                "spell damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum Energy Shield",
+                "life",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 32,
+            "link": 5
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 58,
+          "label": "Void, Lingering Horror and the first recharge cluster",
+          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area II",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            },
+            {
+              "slot": "Power",
+              "gems": [
+                "Sigil of Power"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2, so it is a swap, not a mapping skill. Void only pays on cursed enemies, which is why Despair is cast before anything else on a rare.",
+          "reason": "Authored from the Maxroll maps rotation and the 1.0 starter variant; the passive allocation is mapped to the pinned 1.0.0 tree geometry. No PoB2 code is committed for this step.",
+          "goals": [
+            "Take Void before any further spell damage.",
+            "Buy a Chiming Staff for weapon set 2 and put Sigil of Power on the bar.",
+            "Hold 75% elemental resistance and real chaos resistance before entering red maps."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+2 to Level of all Chaos Spell Skills",
+                "cast speed",
+                "mana"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum Energy Shield",
+                "life",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "chaos resistance",
+                "life",
+                "Spirit"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "maps-es",
+          "level": 70,
+          "label": "Melding, Pure Chaos and the Spirit budget",
+          "summary": "The Atlas step is the Energy Shield step: Essence Infusion, Soul Bloom, Melding and Pure Chaos, with Faster Start of Energy Shield Recharge on every small in between. Ravenous Swarm joins as a second persistent buff and competes with Convalescence for Spirit.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area II",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            },
+            {
+              "slot": "Power",
+              "gems": [
+                "Sigil of Power"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and do not reserve below it. If Spirit cannot carry both Convalescence and Ravenous Swarm, Convalescence is the survivability pick and Ravenous Swarm the damage pick.",
+          "reason": "Authored from the Maxroll endgame Energy Shield plan and the 1.0 starter variant, with the Spirit warning taken from the Maxroll FAQ. Element values are not measured.",
+          "goals": [
+            "Finish the recharge cluster and Melding before buying damage gear.",
+            "Add Ravenous Swarm only after the extra Spirit from amulet and body armour.",
+            "Run the third trial at level 60 for Eternal Life as soon as it is available."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum Energy Shield",
+                "Spirit",
+                "life"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+ to Level of all Chaos Spell Skills",
+                "Spirit",
+                "mana"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 58,
+            "slot": "body"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-es",
+          "level": 85,
+          "label": "Eternal Life and Crystalline Phylactery",
+          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree adds Heavy Buffer and the last Faster Start of Energy Shield Recharge smalls around it.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area II",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            },
+            {
+              "slot": "Power",
+              "gems": [
+                "Sigil of Power"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, the damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat rather than a formality. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield, which is another reason to keep the pool above zero.",
+          "reason": "Authored from the third and fourth trial order in both references; the ascendancy effects are pinned 1.0 data and the tree is the 1.0.0 export. Not measured.",
+          "goals": [
+            "Run the fourth trial at level 75 and take Crystalline Phylactery.",
+            "Socket a maximum Energy Shield jewel in the phylactery.",
+            "Take Heavy Buffer, then the recharge smalls toward Dependable Ward."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+3 to Level of all Chaos Spell Skills",
+                "cast speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "maximum Energy Shield",
+                "life",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "maximum Energy Shield"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 70,
+            "jewel": "maximum Energy Shield jewel"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 min-max",
+          "summary": "The level-100 target is the same shell at the top of its range: a +3 chaos wand with cast speed, a Chiming Staff with 100% increased Spell Damage in the second set, a doubled maximum Energy Shield jewel and 20% quality on Essence Drain, Contagion and Despair. Preservation and Illuminated Crown are the last two notables.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
+              "gems": [
+                "Essence Drain",
+                "Chaos Mastery",
+                "Considered Casting",
+                "Rapid Casting II",
+                "Arcane Surge"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Magnified Area II",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Heightened Curse",
+                "Ritualistic Curse"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Chaos Mastery",
+                "Concentrated Area",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Temporal Chains",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Aura",
+              "gems": [
+                "Withering Presence"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Convalescence"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            },
+            {
+              "slot": "Power",
+              "gems": [
+                "Sigil of Power"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "gems": [
+                "Blink"
+              ]
+            }
+          ],
+          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
+          "reason": "Authored level-100 target from both references. The exact 1.0 quality values and the affix ranges on the rares are UNKNOWN at the pinned data and are not measured.",
+          "goals": [
+            "Push Essence Drain, Contagion and Despair to 20% quality before buying another damage roll.",
+            "Finish Preservation, Illuminated Crown and the ailment threshold cluster.",
+            "Keep chaos resistance capped with Eternal Life allocated."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+3 to Level of all Chaos Spell Skills",
+                "+ to Level of all Spell Skills"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "maximum Energy Shield",
+                "Spirit",
+                "life"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "chaos resistance",
+                "Spirit",
+                "life"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 85,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "eldritch-empowerment",
+      "award": 1
+    },
+    {
+      "node": "soulless-form",
+      "award": 2
+    },
+    {
+      "node": "eternal-life",
+      "award": 3
+    },
+    {
+      "node": "crystalline-phylactery",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXVtzGzeWftevQLEqlZnaFtV3shUrW74l45rY8VpO8jgFdh-SiJtAD4CWzHnaH7G_cH_J1gHQzW6KlMjQ2tieflGJfQEOzvU7H0DpyX9-XJXkBqRigl-NgrE_IsBzUTC-uBr98v6H8-noP78_e_KW6uXP82c1K_FO-P0ZIU_MJ3LD4Pa1KOBq9P7dy5cjkpdUqTd0BVej35jOlyOSL6mkuQb5E9xA-bTWwj4_p6WCEdFULkD_2ojg_yMYkRVl_FrkH0D_KEVdXY2CEaEqB1483wz_E8PRSxz0apRMRxdGqlcaVorQXLMbwN-vQV-NJqPvz564T4QVZjzNdImj3JCA_O9__w95LrimCyY4mcFcSCAvlQKeA3khKeMjUiu4hlzw4jegleBmXLuEi63Bw-7gEzN4byxCpWQ3oI4ZM-oJnNhBOcjFmlwvGZQFUUsoS0J5QfQSyJxJpUlBV3QBx8wTd-cJQztPWUg0JXm5qsQtyBVw3U50XTFJS5KXtdIgj5kq6U4V2alegKookx55QeUH8nI-Z4u1meo9rCqBEz1fUsaPUl3anSe2qrsWdVmCUuQHIVdmgt-WTFUgFRFz8kKI1TEzTLozJFMzw6-CFR75ifEFSMYX5G9CSiG37CMBg2MBf0R9056X-WbS12Di0yNvawmoKqF6hmKazOpiAfqYibLuRFPnehokpyX5ic3BzPBcrpWmZck4kLfLdWkCfn3MNIHfc3HfrsjkDPNpxfj5in58YEhCnlyYFGB-vf7AyrLJBubDJh00H_9gPvjeDkBKOsP8c11JoIXNXE830z2nZa7M8Fs3zDXgdFZCcTXSsobR909-hBXJRc21uXtDJaNcvyquRq0sI8LpCq4ryHsXXRIMRuSfNS2ZXl-N_BFROFHv9bclXaOX2Yl_LMWMloGbnixghQ-_Bk0LqqlV48WP-MOI_COsOlP2Zb-4R_jXdMHZnEHxVAK9rqtKSN1dR3uf4APk1YPLcWP0xj11ZbuFPHyR72jFiudUacYXO9ZobhN3__Aldkc9dYU7JbyzQPv4lnM_F7JSWK8ex7t_4UClXnb11V56QE_uuVN10053mD5-Y3qJ0z1SsGPanomy50A2lz8zVx_QiU2LP0rKNRTtYCeH_kaqvUq6aHLqdno9GBFtKXoLgj2Ovt0kbo6Nyrcmd1qf7NF6d5RTdd2X6PAkZGz0miKSWO9IQtaH3P1DU1B3zE_iQ9vyHbE8wRUrQMI9iXbzTJNtD17o9uifoFjuEXcoK58PZtoXzwNm-lSY6TOFFPsM_-8MKfbp5DOEFCcRIp8_zAiSAWcMOGPAGUfijL0LfCpzyuG6lgvYsT57l5jbhy6uM-Kpa9sl3BcEofbmqgFDDbzTKQ3C5wGK9rr3n4eKelp6Wkv6WDqyFkAvkGCwQldX7U2yufugzrYHPFVdOyQ8TG0vYG4ff7TceUNLwE3Lvta2bhyQQzePf4I82p37eNR96vbg5w-8Q38A3gPwHoD3ALw_f-C9N1cNwHsA3l8-8N7r3gPw3gu89-tsAN47gfd9OfQzAt4nHZYbUPeAugfUfX_xfn8r7qnfJxRwM_AnrOGd8Qb8PeDvAX9_hfj7eS3VowEkBxu62movPeTY7sFTVdPOd0SVQpW8nM8h1zvM_Tdgi6UGjvXJ6u7A6rQZ9eRQ3SHgYda2yO3RzE3lh2aGjsU3kPEAq7dDnGz4jjADANtUmxy4llTvTdndR0zWPgJ-9cb-BAVpt6z_zuBrZ1Q_K6mqlrB6tMBuurzmG1Eb_d35stRDAd4f6lQf2RbsM9FXZ4KNqjoXH1JS--ip-unMORBNA9H0eRFNf_DbkgPFNFBMA8X0VaOcgWIaKKb7KKYt995mmU6hmU5y8L2yDmTTQDZ9zWTTfndmGsVUmuVmoF0uvXnkuEVuj32yY--TdeDWBm5t4Na-etQ5cGsDtzZwawO39jVwa5_u74QNdNtAtw1021cNfAa6baDbBrptoNsGum2g2wa6baDbvhTkOdBtXzLqHOi2gW4b6LaBbvuC6Laeot7iXyB5LDVdswUrf567OTZaMtfxKJy785CauuOcqqW-TIcp6bW4AfwrLY-Xnhj_8A4UyBuqt3puc--QDNUf4vREtS3S8fTtaf9xYaBsB8p2oGy_avA8ULYDZTtQtgNlO1C2A2U7ULYDZfulIM-Bsv2SUedA2Q6U7UDZDpTtl0rZXt9SuXosNb2jN8BFrdwk3SxvbxB35yE99QY6vRfpSTVQ2wO1_edS26f8j9-B2B6I7YHY_qpbjIHYHojtgdgeiO2B2B6I7YHYHojtLwV5DsT2l4w6B2J7ILYHYnsgtgdieyC2B2J7ILb_CLEd-F1mO_Dtqe2fcCXm04rx8xX9OJDYA4k9kNhfdzsxkNgDiT2Q2AOJPZDYA4k9kNgDif2lIM-BxP6SUedAYg8k9kBiDyT2QGIPJPZAYg8k9mEkNiHukzK_v5cAhFqtmMVMRkh0V5B3yW1Dbbd0CJnBXEggW2yylgC_glRM8KtR8A9_RPKSKoXLCJrfuT357a5RTBjF8-apCG1k4Kzt39TVaES4KAB_ubgr1sQeJu9KQaiU7AbUI0sThknshVmaJV7kR3HqxdEkSr04nk6CXZIG7tw7B7lYk-slg7IgagllufXnuAu6okgGPqr0wSRJPLOEKIxDL55EmRdP4qmXpXHoBdEkzbwgTtPUCybZJPKC6TROvDBL_LC36CiN_NCLgyxNugrAAf2JlwTBNPaSLI3SXSoJQ6uSspBM50vyclVhvGMM9_7MDS3bP03-uFqZJlPPaiaIpk49fhwcrKPYnzSaCuMg26uvKAvjYJfW0tSPne7iSZIkjQbDOIm9JEqziZdMoyn-zKJwv2Yjq1lH7nik03Qbzd7B6Y-v1iROD9FtPI0nXhpm8Q4tx1kU79B1kIWx74WBPw0avSeT3d4aTDO_scF0Gk7wZ5LutESUTHfZw4_DaGOVMNtjG3-_bQ7_t5f_n1YJpmF6iGmSKIitfaZpkHpZPE36lkriaMtekzA7zGphmgWt7Xx_Z_xYC0YBihclk13WjDI_mrgYi7Lp9EH7ptMg61k5nkyS7CFbp37me0kaBqmXpHGKP7Mo8ZLJJPD7nuBiNYhSL8mi1MWtl_rpNPHSMJ1MdvnJSf_C4bNwnSjOjvCfIJ2EXhBG6cQLjD_s9ahkOk28II2zbL93TbMg8oIsCMLTPC3Eu87HjM9EaRrhlWkQ7_Q69Lcoy6aTA70umEx2-F6cJUH4sAem0TF-eKwHHv1X6P58rwsS53phEjj_81GdoR_d8cRgmnbcMZ36vjeN4sybJml2xzv9IAq8wI-m93lqjML1_BWn_NRemySTxnfRsF44jaPgHj9O47jvzWEcTfs5NPaNZ9_18jRDzDIxyGWfx2_yrPN7H-WMAz_MmhgIffTy0ERCLx78KG6jIkniw2Jj6ke-F0_NOJmP0DsLo2Q7ZtJsf-QkQZzdEz9JGm9FkR-GD-b0aJL24yqI_chLwxiv7IuxI78O-8hdQZB6JsriKPrDoeanwc54i7MouBN0kyCxkTeJw_jh8AuStB-EQTrJPkkoTqbTYwIyiP34obCcxHh9kk7iJkSnWeK3gRrEUy_M4ijcFbR-Nsm8KAgxUA8P4Hga-4eFcZplfySYo0m4K6TDabgpdP409OJ4EkV_dpBHkyQ9MdQnSXBQwCfZJEuOCfv9ZwX_rAiPHifMkyhKPp9YT_3w-OJ7dKx_0igPM6P3--P7oMie-p8kstM0-2ri-y4s3o5p_Dm9L7KRTEUG1fz2XPA5Wzgy1X64BkMk4-32gfb8sLtMyJNXvKo14fVqBvJqlEwtuXw1Ag6rtckSdrLOw0pjQ3g1eiM49B5_pZ4JpZrnn1y0k1pp7Ufz-xuhQX3fp09_YvnS5KZc8H_WIIVU52J-fispYPLR5MYfh8nYPzvrv8cUoaSS4nfINSuB6CXVpAR6A3gjN22D5TaJuAFJNFsBKWBWz-eehTwtuZyLiuFbnMBHZvfi7fsvxHuiBYEbkGu9xOtUitr1Iho7YP0d0WIBuHGHF9ckL4FKQonKJQAnt0wvib4VJKdKq3GPGWPKjKMYX5RwbocjlKtbkJeEEi00rOyy5kyCcjJtlqwI1QQtYIQv8YDkmuRUyrWRdLMGjyhBmMYJBS_X5FZIvTQSmQfnGuQWpy1kRz1LqkhJeQHFuKH4SInMaSOSBMWUpvi6IZbubKaSDwCVMsoASZSm-QcUxSy_ovmHMXm_BOsJlqJmaidN6_VpLO9QHEsYt4oUskDlKppLNmc5bPHjFUpXoQBzIckKdxysC3lEwgI44HEQsqKckrkUK1LitLdLdL-KSo1MGi7JuZ2mH4CT2bqiSoHqT-Xhg5zMJcC_wLxkxtJC09KNSPl6SzwJuKGkrPvOGadluSaFqGclEMGBKJF_ADw48zvcQonGMvvCNlRKQ9hsrVeI0rroD6aCk2vtltF_7p3je7y2EZ_VrCzMChXhguSSaZbT0tZ981T3qrKHShSZrUkBii34mLzSRNbcvL1iHP2MytX6kgRjn1S1WkKBpsi1dONpuoKCzADjiITJeZJ8Qwpxy91kNjyNnZkiH5gmHKAwEbay7lUwiXGDEy0kgHVHsqQ3Ik-D9Fs8WPVRirIkO_LTomYFYLgtta7U5cXFyj47XiwuKgHhhdHHuXlMXYAd4LzAAc5Lli_PO_fJX1CaH4ScsaIATt4xDYr442SceKSuCnP0KfTD9NzPzv0YXY-6C0F4HgR_NSs2wr94-fTFu6fPngXvv1VGcS9fdOLWSF4CXdSAMSfRwIwX8BGK7lIqAUY6Nc7zzmIuXge_3P6Xjn5__lyRv-Dgz9sEjR7yW5Og7wj4HWFakde4ubjWLFekwmiQMK8xDGitxcqsEV8DqTrZqVZQmNBz26Adm2Hi-qs1JMYTuwGDXJskKuZzljNaohbGPoGP6G8e7mkabTFMpXOaa4WaWJN38Fa8tDofB77XOKzSUNloeSuekRVQVUuzxzs-OzNFkfHFmcPQ-Fyraw89sO84lza7bQoUylJIUSmbOygexDYbuGQyJn8HqMgvHChmZpPITGZ9JkpNqCK1Zri7S2qu2baDuv1Hl1Ewq3d8wPK16POYa9TSpFszwVY15VrYakRXNiejVcwFc_Le1BWsM3ip_6qtqUQLYc1jp3RGUrhO-1J_J3JFy1KRGeB3O8z930yyN35qndsejtuknhnktFawe__O1LWKrhURtXYJFIuNcZD-1Fps8v-Y_IC2MOUcgNvlGb-6peUH-5FqLdms1kBmkhUL1IEg7-itPafQZkS9xNfc_iEXGvfFlYei5EsU4tZI08UlnjWWqgADkhd3q2kuVmC8ZVN48bne9pqEritFIfqZKxHt-avtDbgWetTyht3QmXUucziA4LnHzpsYDTeUlbicMXlX8842gJYYcVTjzipG7b07qwpywU3iiX3zdK-Uf3dnO4qUoFW7bBO1Csr5udGZNfBGSosvtlY5Jk9b07m6JJuqjAIsDFLjhYlMCf-smQ12ZaOZYh6YM8yWFdXL8dnZa1qpM3Txp7qkilQl5RZTASkFX2z5WV0tJC1gfHdlVtp2aXtXtW01VYpb1UWjmC9m646T0VIJcotIp4e4Ghu0iFARzfIPOAQKDnJs9n0at-DwsTkX0HjyJcnxwHfR4s1SKLjjsDYBbO8OOYTJtNdmjld8XiuTN9ELyLMS1YJStuS_E0UCLUlhccwDKcCCEUpUicBOzMmKfmSrerUD4xltN0oxIAgxrhZYpPCEzwz0LaJ3zINqvIUybbp1yN4EPpPFJhZsHKb-5UMwjqxFLS3syylHj1uJG2iMqWvp0pFaotuKeQsr0by7UeUmjZt86F7YzDOj0rgPUQDKFR0p6sWyXJPEb3ZXVIUTzm0PsDlkZxTWP8v2HWHz5i2miFqaott_a2eqqZirQv3xuugZHxmfnWFriVX356rppjbFzXUQM6Ga6tevTEqQmcBOZ-P2uLK6ck-35xXMJ6zN3dRqCzjYNGv0adswql3rp6wpep1Xt-0ak_6RNlv3cdDnS7bC4LvWdD63oLVNkLdAK8GJAm2RCK7u3EyPXvsdZkIENO4dMwFeUBXwwrQmY_IObK2_c3yKaURGZhWuuptKb3PFptjb6iHhnFZVud5SqnMwiZq8Rb0h2HMYAAWeYQHWgsxpiUuf25xg-wXGbwDheweutz3CkmkLBduyzQWZ1VhnbhkvxK0p3KBJXV12_YS1s9cV9vhj8subv7_5-bc3xlC4RMRi3ZKJsU45sQfziD3Th6fwZlQBitQHh2SGRInA_GdQqy0WuZCFA67KhXxeSwxfFw5CugZ-Bkt6wzAEUakzwIrftEPGG_kNSPOVuO9saaVlOUOrIL7sfuGDVGWtyPZXBhroOq-lSfVWxSYhWrBoQ1OD0ti_P9X_YpJ9q8gLpgrKuEdeCCgkfIvVk-OGK473K1OGN5mTp2u6NGJy035RRUSFeJyW2MuhvE3XJGEO0qXp2mieSdOTqFJo28Ld0LJ2Vbi1Uad5M3Z3dbjbuLlmz3WDm2bw3DSDREJR2x4B4ZLaRBlOTmu9FIaLmEkGc1vZLf5u2hJamJnHWIpkDury0zR5TWPpkXvavZ2t3VGN2aYF9MgxTdpfx2dn19juGErk7JwceOjSPPK0i9bVdlqmalOCbP22kWqYlUtbfNErsVbRTUNiKg9KqUxQYWt_L4vXZCKO3wCciVqq8aaDKgpFZgjMcsGVljV2fsbsuZCVcpRCp8dyKzHUFHrLBi31yBw783i7eVJEsY82DShCb-m6SWREVMga2SRVspkhkMq1gYxu4FmtteA2uF2bN7bmuOew6Y47e1pLl3VsaJhquItzdPDQcpc8Xwp5eaeJ7FaMbs1jHcLVkI07KvHu9rKd4Vt1cJtJFbmFshxv5UZH6G790YK2-XT9yq1oc6-tcUYh-NCsrKE1mnXunHIsxobXXRkfF5YFB77QS0zwBXzUIDcGO_LMbXdHLtm0iKa2IeI1JId93fDS6tIeibHj4ynLVQXc4Ag7lQVU3a55g1JbUN523hbi4uK8prQ0Pa0DVpYKbaKXmV7mLrfrVN-BfBZ0Ye8quGFit72yoVzuIEXTuqwMkN-J8RU1JKmJxqa-d3pRZ4fjD_qa599vNbazer1bjEsCFLOfUU_LJRzQe9jJqW40C7RUJPK_6VPNbcfcstSFMDSryZkgZV1tjuDZEmkoCwMBlSVA0U1RaqQxmny2k8i4qwvvD1EViul2J8SZ4chTwd2Hd9IcTbDu5DrMqpteA-vaJpgs9lQa8-MMjDYwEaAJ1IM7Gt6D_fgmKfLCQWmbq8wWB9OuxfburOmeXR3Km_2me7Z1nJoPPuDbOrnrNKyXM9V_9dLub7T7HVgACsCqU2w2PRBHEcZRxVzffcGuNfC_6batnd0Qtk2WdLxYYmyBuit90_JgBXHu3aPXTO99OGVkNh-2LGrlfoN_UeBbRZ4xbfy63apyxcsxtAZjwEctt3YbtfMt19G4dn7TsHRwTBPWtXLFRwI12MhyT6gObIPrikjqthgpUrluJOALxsG5wSnnd-25S1opg1c2RaNJ_R-gBG2AAGe4M3Np6SKbqA8hhnZJhOrrKc60saYbA3OQhBR11530LmppBkvWIbMbXsm80KGWHLzDthTHZ3xMnh7ahSNiKHFl2928kKY5B9XgtSPPr7bxaOnEZvNhB1muobq8lzvzmlnNTJuJvWN299DNDbloMQJqxKGE8TZP87vA_Ge81CkMQ5UpjenA4jQsEmJVgYZNg9Ap9oYBNtpw2jvuZOJRz1q3tTXQnF2iPF9f9qi3fEn5Ag7beTUJfzO63YBVO3dg26xmvP1vQG_W5Fk9n3c4WXPG4UADOezmDiG0qtt7uqv1MFMwz_GOg_xNpTTJ1CJUi6a0qFAAzHoSVYInEf4jcoF62-48buCAR-hWJJkHAt__hjCeS6CYHa5NRnzhKJteqCnQOIZVY7EHORl9Gp2F_jfNlx3RYXtNgtftQrHa2lIwtmDVfWnR3HlVlvWKccPoPJdmG9mhBWMPBAjNHs747Ax3A5E1QhMvzLcmUSHSOIDVLZqaKZKLwvZ8pmacmJXH5PrWQE-9tenpuTSJ2UlIu7mJvxsCmyJAE-6gBVTfNSHtjI5HAp0N0cYrUQBecIsw3_k0qhArprXZcLeUu8FXltow-yZMOW4Fisan8Fujbuuk2Tt1O6-K00othR4_ubBHgM6eXLylevnz_BliM8YX4ff_B9V7WOY=",
+    "codeHash": "fb664abe1403206df5d56faee3467b3041e9b0e715e02386276d960c87279dfa",
+    "steps": [
+      "campaign-contagion",
+      "campaign-drain",
+      "campaign-es",
+      "campaign-trial",
+      "campaign-curse",
+      "campaign-soulless",
+      "maps-entry",
+      "maps-es",
+      "endgame-es",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "Essence Drain is a projectile that leaves a chaos damage over time debuff, and Contagion copies an existing chaos DoT to everything around the target; together they clear a screen with two casts. Dark Effigy is the single-target answer: a totem that fires chaos projectiles at enemies already carrying a chaos DoT, so it is only worth casting after Essence Drain or Contagion has landed. Despair lowers chaos resistance and Withering Presence keeps wither stacks on the pack. The Lich shell is Eldritch Empowerment, Soulless Form, Eternal Life and Crystalline Phylactery in that order: sacrifice Energy Shield per spell for more damage, regenerate mana from life while part of the damage taken bypasses Energy Shield, then freeze the life total while any Energy Shield remains, and finally double one socketed jewel. Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge, and the build takes no critical nodes and no critical supports by design. It runs no minion army: 1.0 pushed spectres and tamed beasts 25-55% down and nothing in this kit needs them. The direction agrees with havoc616's Maxroll Essence Drain Lich guide at https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (The Forbidden Rites 0.5.5, updated 2026-09-04, read 2026-12-11) and with DEADRABB1T's 1.0 ED Contagion Lich league starter indexed at https://poebuilds.cc/poe2/build/M1UwQt3jCCs (1.0 Conquerors of Wraeclast, read 2026-12-11; its Mobalytics page refuses automated readers, so it is used for variant direction only). The passive tree is the official 1.0.0 export, gem and item facts stay RePoE 0.5.5.10, and no step is a PoB measurement.",
+      "facts": [
+        "Two independent references agree on Essence Drain plus Contagion, Dark Effigy for single target, Despair, and the Eldritch Empowerment, Soulless Form, Eternal Life, Crystalline Phylactery order.",
+        "The guide is pinned to the official 1.0.0 passive-tree export; gem and item facts are RePoE 0.5.5.10 and no step is a PoB measurement.",
+        "No minion army: 1.0 reduced spectre and tamed-beast damage, and Energy Shield with Faster Start of Energy Shield Recharge is the defensive plan."
+      ]
+    },
+    "leveling": {
+      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem drops from area level 7. Keep Unearth and Withering Presence as utility until Essence Drain arrives, then cast Contagion first on a fresh pack and Essence Drain into the same pack so the spread carries the Essence Drain debuff too. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. From the teens the tree walks the attribute bridges to Raw Power and the three Spiral notables, which is where chaos damage, cast speed and chaos resistance come from. Despair and Dark Effigy are area level 32 gems, and Blasphemy Temporal Chains is the survivability layer once Blasphemy is available. Run the first trial at 22 for Eldritch Empowerment and the second at 40 for Soulless Form; Whispers of Doom lets Despair stay self-cast while Blasphemy keeps Temporal Chains. Attribute nodes are taken for gear and gem requirements, not as a fixed path.",
+      "facts": [
+        "Contagion first, Essence Drain second: the spread copies the chaos DoT that is already on the pack.",
+        "Energy Shield and Faster Start of Energy Shield Recharge come before the first chaos damage node.",
+        "Whispers of Doom is what allows a self-cast Despair plus a Blasphemy curse."
+      ]
+    },
+    "maps": {
+      "text": "The Atlas plan is one long Energy Shield upgrade. Whispers of Doom keeps Despair self-cast while Blasphemy Temporal Chains slows everything nearby, which is also what keeps wither and the chaos DoTs ticking longer. Void is the next damage notable: cursed enemies lose chaos resistance. The recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Eternal Life arrives with the third trial at level 60: while any Energy Shield remains your life cannot move, which turns the share of damage that bypasses Energy Shield into the only damage your life bar ever sees. Keep roughly 50 Spirit spare for Convalescence and Ravenous Swarm; if Spirit is short, Convalescence is the survivability pick and Ravenous Swarm the damage pick.",
+      "facts": [
+        "Void only pays on cursed enemies: Despair goes down first on every rare.",
+        "Eldritch Empowerment spends Energy Shield, so the recharge cluster is both defence and damage.",
+        "Eternal Life plus a bypass share is the pseudo damage reduction the shell is built around."
+      ]
+    },
+    "bossing": {
+      "text": "Open with Contagion on the boss, then Essence Drain so both chaos DoTs are up, then Despair, then drop Dark Effigy: the effigy only fires at targets that already carry a chaos DoT. Sigil of Power from the Chiming Staff in the second weapon set is a boss-only cast; stand in the sigil and spend mana. Refresh Contagion before it expires so the pack keeps the spread, and re-apply Essence Drain to the rare when its debuff is about to fall off. The build invests nothing in critical hits, so there is no burst window to set up: the damage is debuff uptime. UNKNOWN at the pin: Dark Effigy has an Active Skill Gem base in RePoE 0.5.5.10 but no curated gem record, so its level curve, Spirit or totem behaviour and best supports are unverified; the fallback is Chaos Mastery plus Rapid Casting II and no further investment until it is tested. Atziri's Disdain, Doedre's Tenure and Visage of Ayah are named as optional by the Maxroll reference, but their 1.0 slots and values are UNKNOWN and nothing here requires them. The 25-55% spectre and tamed-beast reduction comes from the 1.0 authoring brief, not from a page read here. Sources: https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-11) and https://poebuilds.cc/poe2/build/M1UwQt3jCCs (DEADRABB1T, 1.0 Conquerors of Wraeclast, read 2026-12-11).",
+      "facts": [
+        "Contagion, Essence Drain, Despair, then Dark Effigy: the effigy needs an existing chaos DoT.",
+        "Sigil of Power needs the Chiming Staff in weapon set 2.",
+        "Dark Effigy 1.0 details and the optional uniques are UNKNOWN at the pinned data."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "New guide for 1.0 Conquerors of Wraeclast: Essence Drain and Contagion on a Witch Lich, with Dark Effigy for single target and Despair for chaos resistance.",
+        "Ten steps across leveling, maps and endgame, with the 1.0.0 tree export, authored Energy Shield gear and the four-trial ascendancy order.",
+        "Gem and item facts stay on RePoE 0.5.5.10; the PoB2 export is generated centrally and is not committed here yet."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-contagion": [
+      {
+        "slot": "Weapon 1",
+        "base": "Withered Wand",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "15% increased Spell Damage",
+          "+8 to maximum Mana"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+8 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Tattered Robe",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+5 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Straw Sandals",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Lazuli Ring",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-drain": [
+      {
+        "slot": "Weapon 1",
+        "base": "Withered Wand",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "25% increased Spell Damage",
+          "+1 to Level of all Chaos Spell Skills"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Twig Circlet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "15% increased maximum Energy Shield",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Tattered Robe",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "20% increased maximum Energy Shield",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Gauze Wraps",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Frayed Shoes",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+10% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Lazuli Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Siphoning Wand",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills",
+          "25% increased Spell Damage"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "20% increased maximum Energy Shield",
+          "+30 to maximum Life",
+          "+18% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Hexer's Robe",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "35% increased maximum Energy Shield",
+          "+40 to maximum Life",
+          "+18% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Rope Cuffs",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "20% increased maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Laced Boots",
+        "rarity": "RARE",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Lazuli Ring",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Mana"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Siphoning Wand",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills",
+          "30% increased Spell Damage",
+          "18% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Beaded Circlet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "30% increased maximum Energy Shield",
+          "+40 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Silk Robe",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "45% increased maximum Energy Shield",
+          "+50 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Linen Wraps",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "25% increased maximum Energy Shield",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Threaded Shoes",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+30 to maximum Life",
+          "+15% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 2 Charm Slots"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Spell Skills",
+          "+30 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+15% to Chaos Resistance",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-curse": [
+      {
+        "slot": "Weapon 1",
+        "base": "Volatile Wand",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills",
+          "35% increased Spell Damage",
+          "20% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Chain Tiara",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "35% increased maximum Energy Shield",
+          "+45 to maximum Life",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Keth Raiment",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "50% increased maximum Energy Shield",
+          "+55 to maximum Life",
+          "+22% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Jewelled Gloves",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "30% increased maximum Energy Shield",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Silk Slippers",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+35 to maximum Life",
+          "+18% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills",
+          "+30 to Spirit",
+          "+25 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+18% to Chaos Resistance",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+25 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-soulless": [
+      {
+        "slot": "Weapon 1",
+        "base": "Acrid Wand",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "40% increased Spell Damage",
+          "20% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Sigil of Power",
+          "60% increased Spell Damage"
+        ],
+        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Spiritbone Crown",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "40% increased maximum Energy Shield",
+          "+55 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Votive Raiment",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "60% increased maximum Energy Shield",
+          "+70 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Spiral Wraps",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "35% increased maximum Energy Shield",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Feathered Sandals",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+45 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Mail Belt",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Corona Amulet",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Chaos Spell Skills",
+          "+35 to Spirit",
+          "+30 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+20% to Chaos Resistance",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+20% to all Elemental Resistances",
+          "+30 to maximum Life"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Torture Wand",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "45% increased Spell Damage",
+          "22% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Sigil of Power",
+          "70% increased Spell Damage"
+        ],
+        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Cabalist Helm",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "45% increased maximum Energy Shield",
+          "+65 to maximum Life",
+          "+28% to Cold Resistance",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Cursespeaker's Robe",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "70% increased maximum Energy Shield",
+          "+80 to maximum Life",
+          "+28% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Cambric Wraps",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "40% increased maximum Energy Shield",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Sleek Boots",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+55 to maximum Life",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Absent Amulet",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "+40 to Spirit",
+          "+35 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Oneiric Ring",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+22% to Chaos Resistance",
+          "+35 to maximum Life",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "+22% to all Elemental Resistances",
+          "+35 to maximum Life"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Twisted Wand",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "50% increased Spell Damage",
+          "25% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Sigil of Power",
+          "80% increased Spell Damage"
+        ],
+        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Tenebrous Crown",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "50% increased maximum Energy Shield",
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Occultist Mantle",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "80% increased maximum Energy Shield",
+          "+90 to maximum Life",
+          "+30 to Spirit",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Adorned Wraps",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "45% increased maximum Energy Shield",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Ancient Leggings",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+65 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "Has 3 Charm Slots",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Veridical Chain",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "+45 to Spirit",
+          "+40 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Oneiric Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+25% to Chaos Resistance",
+          "+40 to maximum Life",
+          "+18 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "+25% to all Elemental Resistances",
+          "+40 to maximum Life"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Twisted Wand",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Chaos Spell Skills",
+          "55% increased Spell Damage",
+          "25% increased Cast Speed",
+          "+30 to maximum Mana"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Sigil of Power",
+          "90% increased Spell Damage"
+        ],
+        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Tenebrous Crown",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "55% increased maximum Energy Shield",
+          "+80 to maximum Life",
+          "+32% to Cold Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Occultist Mantle",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "90% increased maximum Energy Shield",
+          "+100 to maximum Life",
+          "+35 to Spirit",
+          "+32% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Grand Manchettes",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "50% increased maximum Energy Shield",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Ancient Leggings",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+75 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Veridical Chain",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Chaos Spell Skills",
+          "+50 to Spirit",
+          "+45 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Oneiric Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+28% to Chaos Resistance",
+          "+45 to maximum Life",
+          "+20 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+28% to all Elemental Resistances",
+          "+45 to maximum Life"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Twisted Wand",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Chaos Spell Skills",
+          "+1 to Level of all Spell Skills",
+          "70% increased Spell Damage",
+          "30% increased Cast Speed"
+        ],
+        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chiming Staff",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Sigil of Power",
+          "100% increased Spell Damage"
+        ],
+        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Tenebrous Crown",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "60% increased maximum Energy Shield",
+          "+90 to maximum Life",
+          "+35% to Cold Resistance",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Occultist Mantle",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "100% increased maximum Energy Shield",
+          "+110 to maximum Life",
+          "+40 to Spirit",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Grand Manchettes",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "55% increased maximum Energy Shield",
+          "20% increased Cast Speed",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Ancient Leggings",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "40% increased Movement Speed",
+          "+85 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Fine Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "Has 3 Charm Slots",
+          "+32% to Cold Resistance",
+          "+30 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Veridical Chain",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Chaos Spell Skills",
+          "+55 to Spirit",
+          "+50 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Oneiric Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+30% to Chaos Resistance",
+          "+50 to maximum Life",
+          "+22 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+30% to all Elemental Resistances",
+          "+50 to maximum Life",
+          "+20 to maximum Mana"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-contagion": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-drain": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-curse": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 36,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-soulless": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 68,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "endgame-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ]
+  }
+}

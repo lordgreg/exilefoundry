@@ -1,0 +1,3223 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. The two 1.0 sources and the pinned ascendancy text agree on the companion plan, but no 1.0 measurement exists, so every step is authored. The PoB2 code is generated centrally and is not part of this revision.",
+  "id": "minion-army-spirit-walker",
+  "name": "Minion Army Spirit Walker",
+  "className": "Huntress",
+  "ascendancy": "Spirit Walker",
+  "ascendancyId": "spirit-walker",
+  "family": "minion",
+  "mainSkill": "Wild Protector",
+  "summary": "A Huntress that stops being the damage dealer at the Act 2 trial: the Trial of the Sekhemas buys Wild Protector, whose bear does not count against your companion limit, Tame Beast brings a beast out of the Act 1 and Act 3 hunting grounds, and The Natural Order lets that same skill drag the Mighty Silverfist out of the Jungle Ruins. Act 1 is a crossbow and Explosive Grenade; from level 22 the crossbow only exists for grenade utility while the companions do the killing. Idolatry is skipped on purpose: its -4% to all elemental resistances per non-idol augment is a real cost for a build that wants runes and soul cores.",
+  "pros": [
+    {
+      "text": "A free bear, a tamed beast and a second companion cover clear and single target",
+      "weight": 3
+    },
+    {
+      "text": "No required unique: every companion comes from the ascendancy and Tame Beast",
+      "weight": 3
+    },
+    {
+      "text": "Wild Protector does not count against the companion limit",
+      "weight": 3
+    },
+    {
+      "text": "Evasion, a large life pool and three charm slots keep the mapper comfortable",
+      "weight": 2
+    },
+    {
+      "text": "Skipping Idolatry leaves runes and soul cores free for resistance and life",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Acts 1 and early 2 are a crossbow character with no minions at all",
+      "weight": 3
+    },
+    {
+      "text": "The Mighty Silverfist is a specific Act 3 taming target and can be missed",
+      "weight": 3
+    },
+    {
+      "text": "Companion AI, not your gear, decides how much single target lands",
+      "weight": 2
+    },
+    {
+      "text": "The Mórrigan's Balance does nothing until Vivid Stampede is allocated",
+      "weight": 2
+    },
+    {
+      "text": "Companions revive on a 15 second timer in 1.0, so a death stalls boss damage",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 6,
+    "singleTarget": 8,
+    "clear": 6,
+    "cost": 9,
+    "leveling": 4
+  },
+  "tree": {
+    "targets": [
+      "companions deal increased damage",
+      "companions have increased maximum life",
+      "companions have increased attack speed",
+      "increased reservation efficiency of companion skills",
+      "increased evasion rating",
+      "increased maximum life",
+      "companions have increased area of effect"
+    ],
+    "checkpoints": {
+      "campaign-grenade": [],
+      "campaign-act1": [
+        50459,
+        56651,
+        35234,
+        35660,
+        18548
+      ],
+      "campaign-act2": [
+        50459,
+        56651,
+        35234,
+        35660,
+        18548,
+        28992,
+        22795,
+        42781,
+        13828,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825
+      ],
+      "campaign-ascend": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786
+      ],
+      "campaign-natural": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836
+      ],
+      "campaign-silverfist": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890
+      ],
+      "maps-entry": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890,
+        20766,
+        30456,
+        56910,
+        16938,
+        34201,
+        1448,
+        34015,
+        34702,
+        42118,
+        32185,
+        29930
+      ],
+      "maps-vivid": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890,
+        20766,
+        30456,
+        56910,
+        16938,
+        34201,
+        1448,
+        34015,
+        34702,
+        42118,
+        32185,
+        29930,
+        20952,
+        24287,
+        48116,
+        16568,
+        63246,
+        43102,
+        3665,
+        37266,
+        47088
+      ],
+      "endgame-morrigan": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890,
+        20766,
+        30456,
+        56910,
+        16938,
+        34201,
+        1448,
+        34015,
+        34702,
+        42118,
+        32185,
+        29930,
+        20952,
+        24287,
+        48116,
+        16568,
+        63246,
+        43102,
+        3665,
+        37266,
+        47088,
+        17702,
+        28142,
+        24786,
+        2582,
+        63192,
+        60992,
+        33585,
+        30197,
+        42998,
+        52568,
+        51048,
+        44684,
+        12893,
+        27705,
+        41861,
+        62096,
+        52415,
+        40333,
+        30910,
+        33255,
+        5191,
+        65167,
+        39495,
+        28414
+      ],
+      "endgame-gear": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890,
+        20766,
+        30456,
+        56910,
+        16938,
+        34201,
+        1448,
+        34015,
+        34702,
+        42118,
+        32185,
+        29930,
+        20952,
+        24287,
+        48116,
+        16568,
+        63246,
+        43102,
+        3665,
+        37266,
+        47088,
+        17702,
+        28142,
+        24786,
+        2582,
+        63192,
+        60992,
+        33585,
+        30197,
+        42998,
+        52568,
+        51048,
+        44684,
+        12893,
+        27705,
+        41861,
+        62096,
+        52415,
+        40333,
+        30910,
+        33255,
+        5191,
+        65167,
+        39495,
+        28414,
+        32655,
+        24178,
+        18519,
+        59647,
+        712,
+        27048,
+        46386,
+        47853,
+        17600,
+        8791,
+        47375,
+        39986
+      ],
+      "endgame-minmax": [
+        50459,
+        13828,
+        56651,
+        1140,
+        38143,
+        15507,
+        43746,
+        48401,
+        16460,
+        10909,
+        35987,
+        61312,
+        24825,
+        16489,
+        29843,
+        21280,
+        29479,
+        28556,
+        48568,
+        20831,
+        28050,
+        34136,
+        50469,
+        59881,
+        26786,
+        63888,
+        13411,
+        32701,
+        44605,
+        42250,
+        35901,
+        48198,
+        26598,
+        38779,
+        16484,
+        12120,
+        27500,
+        62464,
+        15975,
+        26931,
+        37695,
+        44836,
+        18923,
+        51606,
+        11825,
+        26432,
+        17854,
+        62984,
+        7344,
+        11813,
+        47150,
+        8789,
+        24922,
+        6530,
+        54984,
+        12890,
+        20766,
+        30456,
+        56910,
+        16938,
+        34201,
+        1448,
+        34015,
+        34702,
+        42118,
+        32185,
+        29930,
+        20952,
+        24287,
+        48116,
+        16568,
+        63246,
+        43102,
+        3665,
+        37266,
+        47088,
+        17702,
+        28142,
+        24786,
+        2582,
+        63192,
+        60992,
+        33585,
+        30197,
+        42998,
+        52568,
+        51048,
+        44684,
+        12893,
+        27705,
+        41861,
+        62096,
+        52415,
+        40333,
+        30910,
+        33255,
+        5191,
+        65167,
+        39495,
+        28414,
+        32655,
+        24178,
+        18519,
+        59647,
+        712,
+        27048,
+        46386,
+        47853,
+        17600,
+        8791,
+        47375,
+        39986,
+        43064,
+        10041,
+        23961,
+        63618,
+        57933,
+        34478,
+        32799,
+        31129,
+        16150,
+        28475,
+        10315
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-ascend": [
+        37769,
+        62743
+      ],
+      "campaign-silverfist": [
+        37769,
+        62743,
+        45228,
+        39887
+      ],
+      "maps-vivid": [
+        37769,
+        62743,
+        45228,
+        39887,
+        26294,
+        41401
+      ],
+      "endgame-morrigan": [
+        37769,
+        62743,
+        45228,
+        39887,
+        26294,
+        41401,
+        21519,
+        765
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-grenade",
+          "level": 1,
+          "label": "Crossbow and Explosive Grenade",
+          "summary": "Level 1 is one button: Explosive Grenade, thrown from a crossbow, with Wind Dancer as the only defensive buff a Dexterity character can keep up this early. Magnified Area I is the first support because a grenade that misses the pack is a wasted fuse. Nothing on this tree is a companion yet and the first points buy crossbow damage on purpose.",
+          "main": "Explosive Grenade",
+          "gems": [
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Explosive Grenade is in the pinned item table as an Active Skill Gem with drop level 1, but it has no record in the scoped 0.5.5.10 gem extract, so its tags, colour and attribute requirements are UNKNOWN. If it will not link a support, use another crossbow grenade with the same supports and keep the plan. The tree is trimmed to the legal budget here; the next step spends the Act 1 Books of Specialisation.",
+          "reason": "Opening authored from the 0.5.5 Maxroll leveling note (crossbow plus Explosive Grenade) and the 1.0 ConquestCapped leveling section (crossbow until the Act 2 trial). No PoB2 checkpoint exists for level 1 and nothing is measured.",
+          "goals": [
+            "Buy Explosive Grenade before the first pack and keep it at level 1 while mana is the limit.",
+            "Take the two projectile passives at the Huntress start before anything else.",
+            "Bank every uncut support gem except one area support for the grenade."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "added damage to attacks"
+              ]
+            }
+          ],
+          "band": "leveling"
+        },
+        {
+          "id": "campaign-act1",
+          "level": 6,
+          "label": "A faster crossbow and the first resistances",
+          "summary": "The Crowbell in the Hunting Grounds and Una's Lute in the Ogham Farmlands each pay a Book of Specialisation: two normal points and two weapon-set points. Spend the normal points on attack speed, put the weapon-set points into the same projectile cluster, and replace the crossbow with the fastest one the vendor offers. Resistance rings matter more than damage rolls from here to the trial.",
+          "main": "Explosive Grenade",
+          "gems": [
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Do not spend the Act 1 Spirit reward on a second companion yet: nothing can summon one until Wild Protector. Keep the Spirit for the bear and for the tamed beast later. The attribute ring toward the companion side starts here, so take the Dexterity and Intelligence nodes as they come instead of backtracking for them at 22.",
+          "reason": "Authored Act 1 boundaries from both 1.0 references; the quest rewards are read from src/presets/poe2/quest-rewards.yaml. Not a measured checkpoint.",
+          "goals": [
+            "Bank the Crowbell and Una's Lute Books of Specialisation for the crossbow cluster.",
+            "Cap fire and cold resistance before buying a damage roll.",
+            "Start walking the attribute ring: the minion supports need Intelligence."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "dexterity",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Rapid Attacks I"
+          }
+        },
+        {
+          "id": "campaign-act2",
+          "level": 16,
+          "label": "Clean Shot and the attribute ring",
+          "summary": "Act 2 turns the crossbow into a real weapon: Clean Shot adds pierce and projectile damage, and Longshot I rewards the distance a grenade already wants. The rest of the points walk the attribute ring toward the companion half of the tree, which is why the build looks like an attribute build for a few levels. This is the last step that is purely a crossbow character.",
+          "main": "Explosive Grenade",
+          "gems": [
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Rapid Attacks I",
+                "Longshot I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            }
+          ],
+          "watch": "Elemental Weakness costs Intelligence. If it stops equipping, drop it and re-add it after the next attribute node rather than losing the curse for the rest of the campaign. Keep about 5,000 gold in reserve: the level 22 respec is the largest single cost of the campaign.",
+          "reason": "Authored from the 1.0 ConquestCapped campaign tree (Honed Instincts, Clean Shot, Careful Aim, Heavy Ammunition and Blur) re-routed onto the pinned 1.0.0 geometry; the respec cost is that source's figure, not a measurement.",
+          "goals": [
+            "Take Clean Shot, then the projectile and attack speed nodes around it.",
+            "Keep Elemental Weakness only while Intelligence allows it.",
+            "Save gold: the Act 2 respec is the expensive part of this build."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed",
+                "accuracy"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 6,
+            "skill": "Elemental Weakness"
+          }
+        },
+        {
+          "id": "campaign-ascend",
+          "level": 22,
+          "label": "Wild Protector and the respec into companions",
+          "summary": "The Trial of the Sekhemas is open at level 22 and the first two points buy Wild Protector: a bear companion that does not count against your companion limit and is the cheapest damage the ascendancy offers. At the same time refund the six crossbow-only passives and spend them on the companion side of the ring. This is the step where the character stops being a crossbow build; the crossbow stays equipped for grenade utility only.",
+          "main": "Wild Protector",
+          "gems": [
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            }
+          ],
+          "watch": "Refund every crossbow node except the single Projectile Damage point that bridges the ring, and confirm the bear is summoned before you start the trial. The crossbow stays equipped: Explosive Grenade is the attack that fires Vivid Stampede later, and a sceptre with +minion levels would cost you that attack. Wild Protector's bear is not part of your companion limit, which is what makes the next two steps possible.",
+          "reason": "Both 1.0 references put Wild Protector first and respec into minions at the Act 2 trial (ConquestCapped gives the level 22 and 5,000 gold figures). Authored tree, not measured.",
+          "goals": [
+            "Clear the Trial of the Sekhemas and take Wild Protector.",
+            "Refund the six crossbow passives into Bond of the Cat and the companion ring.",
+            "Put +1 to Level of all Minion Skills on the helmet and amulet; the crossbow stays."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed",
+                "accuracy"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "evasion",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "Spirit"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 16,
+            "skill": "Wild Protector"
+          }
+        },
+        {
+          "id": "campaign-natural",
+          "level": 35,
+          "label": "Tame Beast and the first tamed companion",
+          "summary": "Tame Beast turns a beast you are fighting into a persistent companion, and Act 2 and Act 3 are full of them. Tame a melee beast with a useful aura and keep it: the tamed beast is the second companion slot before the Mighty Silverfist exists. The tree reaches Feel no Pain here, so the character stops dying to the Act 3 jump in damage.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            }
+          ],
+          "watch": "Tame Beast is a channel on a living beast: stop your damage, let the companions chip it and channel instead of killing it. Muster no longer buffs beasts in 1.0, so do not link it here. Companions revive on a 15 second timer, and a tamed beast that dies to a boss slam is 15 seconds of no second companion.",
+          "reason": "Tame Beast and the 1.0 changes (Muster no longer affects beasts, 15 second companion revive) come from the ConquestCapped 1.0 reference; the bear link follows the 0.5.5 Maxroll support advice. Authored, not measured.",
+          "goals": [
+            "Tame a melee beast with an aura in the Hunting Grounds or Act 2 and keep it alive.",
+            "Finish Feel no Pain and the evasion ring before Act 4.",
+            "Hold 75% fire, cold and lightning resistance for the Act 3 bosses."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 22,
+            "skill": "Tame Beast"
+          }
+        },
+        {
+          "id": "campaign-silverfist",
+          "level": 45,
+          "label": "The Natural Order and Mighty Silverfist",
+          "summary": "The second trial buys The Natural Order, which is what lets Tame Beast capture unique beasts. The target is the Mighty Silverfist in the Act 3 Jungle Ruins: a melee beast that keeps its damage in 1.0 and gains a large unique modifier once tamed. Kill the pack around it first, then tame it rather than killing it. The Jungle Ruins quest also pays two weapon-set points.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "The Jungle Ruins beast is easy to kill by accident: clear the surrounding apes, switch the grenade off and let the bear hold it while you channel Tame Beast. If you kill it, the instance has to be reset. Feeding Frenzy II is the 1.0 minion damage link (35% more damage, 30% more damage taken per the 1.0 reference); do not stack Loyalty on every companion, because 1.0 changed how that damage split works.",
+          "reason": "Both 1.0 references name the Mighty Silverfist in the Jungle Ruins as the Tame Beast target and The Natural Order as the enabling award; the support names are the 1.0 ConquestCapped recommendation. No PoB2 measurement.",
+          "goals": [
+            "Run the second trial and take The Natural Order before entering the Jungle Ruins.",
+            "Tame the Mighty Silverfist without killing it and confirm the unique modifier is on the beast.",
+            "Link Feeding Frenzy II and Loyalty to the beast, then re-check Spirit."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "evasion",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "Spirit",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 35,
+            "skill": "The Natural Order"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "label": "Two companions, one bear and a Spirit budget",
+          "summary": "Maps are where the Spirit budget becomes the build. Trusted Kinship allows two companions of different types, and the bear is free, so the bear plus the Mighty Silverfist plus a second tamed beast is the target. Buy Spirit before damage on the amulet and body armour: one more companion is worth more than any single damage roll.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            }
+          ],
+          "watch": "Ravenous Swarm is the armour-break button for the companions, not a damage skill of yours. Pain Offering is cast on a minion, so cast it on the bear and not on yourself. If Spirit is short, the second tamed beast is the first thing to drop; the bear and the Silverfist are the two that must stay summoned.",
+          "reason": "Authored maps entry from both 1.0 references: the support skills (Pain Offering, Ravenous Swarm, Despair, marks) and the reservation pressure are stated by the ConquestCapped 1.0 guide. Not measured.",
+          "goals": [
+            "Take Trusted Kinship and confirm both companion slots are filled.",
+            "Reach 75% elemental and positive chaos resistance before adding a second tamed beast.",
+            "Buy Spirit on the amulet and body armour before any damage roll."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Spirit",
+                "chaos resistance",
+                "maximum life"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "maps-vivid",
+          "level": 61,
+          "label": "Vivid Stampede and the third trial",
+          "summary": "The third trial buys Vivid Stampede: every ten metres you move banks a Vivid Wisp, and your next attack spends them to summon a stag per wisp. That is the ascendancy's second playstyle bolted onto the companion build, and it is also the prerequisite for The Mórrigan's Balance, which does nothing without it. The tree adds the last companion notables around Bond of the Wolf and Sic 'Em.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            }
+          ],
+          "watch": "Vivid Stampede needs an attack to fire, and Explosive Grenade is the attack you already have, so keep the crossbow equipped. Do not take The Mórrigan's Balance at this trial: on the pinned 1.0 tree its effect only triggers when Vivid Stampede ends, so the stag skill has to come first. One 1.0 reference still calls The Mórrigan's Balance the weapon-damage node; the pinned ascendancy text and the 1.0 Maxroll overview put that effect on The Catha's Guidance, so this guide follows the pinned data.",
+          "reason": "Award order and the Vivid Stampede / Mórrigan's Balance interaction are read from the 1.0 Maxroll ascendancy overview and confirmed against src/presets/poe2/ascendancies.yaml. Authored, not measured.",
+          "goals": [
+            "Run the third trial and take Vivid Stampede.",
+            "Take Sic 'Em and Bond of the Wolf before the next trial.",
+            "Keep moving between packs: the wisps are banked by distance, not by fighting."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "minion damage",
+                "minion attack speed",
+                "minion life"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "skill": "Vivid Stampede"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-morrigan",
+          "level": 77,
+          "label": "The Mórrigan's Balance and the fourth trial",
+          "summary": "The fourth trial completes the ascendancy with The Mórrigan's Balance: each Vivid Stampede now leaves a Vivid Wisp behind and the stags hit harder per leap. With Vivid Stampede already allocated this is a real damage node rather than a dead one. The tree reaches Hunting Companion and the rest of the companion attack nodes here.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Rapid Attacks II",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks III"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            }
+          ],
+          "watch": "The fourth trial is the last two points, so this step must not run before level 75. If the trial is still too hard, play the level 77 tree without the fourth award and take it when the resistances hold; the allocation is the only thing that changes. Rapid Attacks II on the beast and Rapid Attacks III on the grenade are different gems, so both can be linked.",
+          "reason": "Fourth award authored from the 1.0 ascendancy overview; the interaction is stated by that source and by the pinned ascendancy text, not measured.",
+          "goals": [
+            "Clear the fourth trial and take The Mórrigan's Balance.",
+            "Take Hunting Companion and the companion attack speed nodes.",
+            "Recap chaos resistance before adding the Genesis-crafted gear."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "increased attack speed",
+                "levels to projectile skills"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "evasion",
+                "maximum life",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "maximum life",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 61,
+            "skill": "The Mórrigan's Balance"
+          }
+        },
+        {
+          "id": "endgame-gear",
+          "level": 89,
+          "label": "Minion levels, chaos resistance and a bigger Spirit pool",
+          "summary": "From here the character is gear, not tree. +3 to Level of all Minion Skills on the helmet and amulet is the single largest companion upgrade, and the crossbow keeps the grenade link that fires Vivid Stampede. Chaos resistance matters more than armour on an evasion character, because a chaos hit that lands is the one that kills.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Rapid Attacks II",
+                "Rage III",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks III"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            }
+          ],
+          "watch": "Rage III is a Strength support: if you cannot meet its requirement, keep Rapid Attacks II and put Elemental Army back on the bear. Hulking Minions is recommended by the 0.5.5 source but has no record in the pinned 0.5.5.10 gem extract, so its 1.0 name and requirements are UNKNOWN; do not plan a link around it.",
+          "reason": "Gear targets authored from both references (+minion levels on helmet and amulet) and the 1.0 ConquestCapped resistance advice. Gem requirements are the pinned RePoE figures; the Hulking Minions gap is UNKNOWN.",
+          "goals": [
+            "Push +minion levels to +3 on the helmet and amulet, then on a second pair for bosses.",
+            "Hold 75% elemental and at least 30% chaos resistance on an evasion base.",
+            "Keep the crossbow in the main hand: Explosive Grenade is the armour break and the Vivid Stampede trigger."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "added physical damage",
+                "+2 to Level of all Projectile Skills",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "Spirit",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "chaos resistance",
+                "evasion"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 77,
+            "skill": "Rage III"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "label": "Level 100 min-max",
+          "summary": "The level-100 target is a different character from the campaign shell: +3 minion levels on the helmet and amulet, a Spirit-heavy body armour, a full six-link on the Mighty Silverfist and a second tamed companion behind Trusted Kinship. Sylvan's Effigy, a sceptre that adds an Azmerian Wolf and wolf companions, is the optional luxury swap; it costs you the crossbow, its 1.0 availability is UNKNOWN and the build works without it.",
+          "main": "Tame Beast",
+          "gems": [
+            {
+              "slot": "Beast",
+              "gems": [
+                "Tame Beast",
+                "Rapid Attacks II",
+                "Rage III",
+                "Feeding Frenzy II",
+                "Loyalty",
+                "Elemental Army"
+              ]
+            },
+            {
+              "slot": "Bear",
+              "gems": [
+                "Wild Protector",
+                "Feeding Frenzy I",
+                "Minion Mastery",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Grenade",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area II",
+                "Rapid Attacks III"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm"
+              ]
+            }
+          ],
+          "watch": "Two companions plus the bear is the ceiling unless you equip Sylvan's Effigy, and that sceptre costs you the crossbow and therefore the grenade link. Genesis minion modifiers are 1.0 content with UNKNOWN tiers in the pinned item data, so craft one slot at a time and re-test Spirit after every change. Nothing here is a measured PoB2 state.",
+          "reason": "Authored level-100 target from both references plus the pinned ascendancy and item tables. Sylvan's Effigy and the Genesis minion modifiers are 0.5.5 / announced 1.0 content whose 1.0 values are UNKNOWN and unmeasured.",
+          "goals": [
+            "Finish the level-100 tree with Easy Going.",
+            "Push Tame Beast, Feeding Frenzy II and Loyalty to 20% quality before buying damage rolls.",
+            "Craft Genesis minion modifiers one slot at a time and re-check Spirit each time."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+3 to Level of all Projectile Skills",
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Genesis minion damage modifier",
+                "Spirit",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "sceptre",
+              "mods": [
+                "Sylvan's Effigy"
+              ],
+              "note": "Sylvan's Effigy is a sceptre in the pinned 0.5.5 table and the optional luxury swap: it adds an Azmerian Wolf and wolf companions but replaces the crossbow, and with it Explosive Grenade. Its 1.0 availability is UNKNOWN."
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 89,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "wild-protector",
+      "award": 1
+    },
+    {
+      "node": "the-natural-order",
+      "award": 2
+    },
+    {
+      "node": "vivid-stampede",
+      "award": 3
+    },
+    {
+      "node": "the-morrigans-balance",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXdty28aWfddXdLFqykkdiAJAAAQVK6dkxXZ8Yjsuy4lrzkuqCWySfQSgke4GKeZpPmL-ZD5h_mS-ZGp340qRkihKPrngRQUCjb7s69qrm-Lzv1-nCVmCkIxnZwNnaA8IZBGPWTY_G_z06dVxOPj7t0fPP1C1-HH2omAJPnG_PSLkuf5ElgxW73gMZ4NPH1--HJAooVK-pymcDb4vMiVAygGJFlTQSIF4C0tIzgvFzSszmkgYEEXFHNTP1SzsX5wBSSnLLnl0Beq14EV-NnAGhMoIsviiGeEyZ4Ip8pkmVyAGJMHezwa-OzjRM3yjIJWERootAa8vQZ0NxoNvj56XnwiLdceKqQTOBm-XxCH_91__TS4El3LKV4RmMXl5nSdcsiWQ1wIyGsOAFBIuIeJZ_BlozjPdr1nLyUbnbrvzQHd-TmZUKhAkao-iFkBmTEhFBEgmFc0ikPuMNOoswwx1kQDNyOWCq3oMqpRg00IBESyb7zOA1x7AdfUAn9EEPgiuIFJc1IMIkDlEhGWKk4inOc0Yz_Zajd8ebOTrwT7RFMgLoFJtSEzRFOJmoH3GCdrjeOU4CyDvqSoETciPIgazrndsvlBrcsmSJYgZk2qfYcbtYXwju0-rtnAswjMgU6BmNEpK254W8Rz2GivsmJwx6J_ZksXkUtE0hxhq8akFEzFRgtFknxEm7RHG41po7_73f4Rgc5o9k-QFTdCEG03xQqjF_mM5dnuwcKIHe8dQZsbfpYXhhcuW35QSnLL5HEQlyJzz_QbuxgXb1iPrAKY_pSw7Tun1HV0S8vxEhyF9eXnFkqSKSPpDE5Kqjw-MSd-aDkhCpxgD61CFcfS8Ge-CJpHU_W880Pcgo9ME4rOBEgV2-RpSEvEiU_rpkgpGM_UmPhvU49fjZDSFyxyi1rMmXpaB2RmQXwuaMLU-G9gDInHcbb19SOga47mZzuuET2nilJMic0jxnXegaEwVNdI9eY1_9EJeQ3pzdt2Fndyysnd0nrEZg_hcAL0s8pwL1V5d_ZxgA_LmzsWVfXT6PXSB2yd5Y5Gm_aZlFFTET2UXn1kWf4cuKNoyw7ukun2HuJoeDhVSey47RXNSud2mBx6YuP8I7hj07vhF3XHnIj_SnMXnStHoSm5Zo35Myuf3X2K710NXuHWGf6h4s8vYfy_x5mHw_Y8QZpw-zvRx5lHjzM4FvqLigqdTqras7i3P5hJd6d4Lq3s7dFU3p_WHCp07HfgLx86ObC4KIZ8u0CWQQqZo8hnoVaYprFakqx6S5umdoW6zw4Nj3c0Z7p9zDmd0NpTyAqh4OntN4npeXZNtz7jWhWvvtNpWR4cbbmdWe4QqAKRSXwnIfltvCVflc2Ia7BG02v0eHLi2TnKPrKp5mne6atq2yJLHKRvcO6e2ez04p26d4j3j8-8Rbu20-x5u9XDrT1fW3RLle2zSwSa748LvEpsctAHUw5Ielvx1YYn2kKeyd_TBcoBGYI1j3m3ndQeHiqg1k_ur_i2V6jWV-TaCAOMKPruvwqu-Dl3IjTn16LNHnz367NFnjz7_XejzkGNBfTY-CG1-WvHbAOchiFN3_Zigs9XhvcAHX9NEbUOc5ZN7Iw_T_GDgsTGfvySM6ovDvjj8cxaHdyfxc5FuW2KTx7HBfZfY6fXRsnhnin1h9OULo418vFkbHVIcHZSPd871oBJpY7UbVdIBZdJBa9010fv5w4-zGZjD_k_jEB8oy5oxGuHhfdI8uMsR2t0c6gTdKfV10yPXTR25vaPi6qnEdpmxHIQ0QzQCM7efSWIe3CWrVi-HSqkzof3ryoO_B9IXl31x2ReXfXHZF5d9cdkXl31x2ReXfXHZF5d9cdkXl3-Z4rIjn8sVFelTCegjXULGC1kO0o5c5gEpn9wlo05Hhx8b6Mxq_yL8gf8goS-9-9K7L7370rsvvfvSuy-9-9K7L7370rsvvfvSuy-9-9K7L73vV3of_J8D-yL8L5wFe76h5xt6vqHnG3q-oecber6h5xt-z3zDQgDchrUOAVum78eEW-0ee9qhpx162qGnHf5EtMPj_ohAz0H0HMS2pc5hd_Kfw345fw6PlOs3J9WTKn96UuVPXpb1REtPtPzFiJY_EU3akyo9qdKTKj2p0pMqT0Sq7Fyelt3L2QyibT-P8T3gPzKDDGJSCvl-ntTq9dDVbZtgzxn1nNG_iTO65-8_9mxQzwb1bFDPBvVsUM8G9WxQzwb1bFDPBvVsUM8G9WxQzwb1bFDPBvVs0B-TDSKk_CT19ScBQKiRil7PeICMEf4oaoslMj_bLbiUU77SJ4i2wAwlAH4GIRnPzgbOL_aARAmV8o351yTmOlMgMpqU96iMIIsvqlYu6kijR-Mf8mwwIBmPAS9Obk7L_Jr4OZnpl0jUnl_zI2rN0Sf5xHN0Qt8LrZHvjjxr5AeBbflB4Dvbpn7vX0J_4hk7nm15I2dkBeNwYjn2xJ5Yzih0Q8vxfXtsOYEX2JZZmOuOJ77leqHrW244mbidpY78STi2RqHjjSzPHYeO5Y3GXmB5oWc7RhBW4Iwcd5s4HvQjvV9ANDsFEnjhxHLtcORYruOGdiWWYBwGlhvavm25oe8HljvxxhPLnYTeyBp5ziioBDUeB5NKXC1BeaEfhJZve8GkFJo_CcNSdFbgjr3RNgHu-0uCX052ruPaljPyHKcrR38y9lvS9G6RqT8JK8kGE3w69m17t5Tdse00ssbrUuLBxC8lPgrH44nlua5vV9L3Atu3PC8coSacSXhPfXiBZwWjMAy3aWXPX9j5AkoJ_JFtjUeeZ4Uth3dCZ4R_Xb_SlxtO9tGaMw59z3LCiTvapkFv4rqWG3gj97G12fIio9PRJAzHuzXru25oeWMHn-7SshPYgeV7k9DbrXH0QyvAKe7W_kP-D_aX8EvPC5_MDoLJKNywhnEQPLJNuJPJyLZGtucH1sh1Qr-2EtvxK1vxXH1nbLt3RgHHCXdbzL62Ekwce6vF3Gor9_93bV_KQkZB4D-dmaAI7zAWe-K7tcm44XjDcNyJ928xHzcI7go-jjaTjlk5tntLOLLDVlBybklAe5hbO0C5XrDb9B7y7wqe1gjHgW81huj6oWus0Xcmzp4m6YaT0YMNE5V_L_N0fGdSG6k2w31NdTy2_dpgHc-13NBzvFuM15mMKxO20QQ6hjxyfd8ajXy88whG7eF9Y9r2aDSqDNwJgw0zdydotluMPQi9B5u87YWV4bue41u-q5_ucgIbC5PKFexJsNUhHGzTuIUV-E4w3uYch36n5okdxXHv7SjheOI8qbcEtr3hM-gVdwV2Zxze4jm7fAZt4rE9J_AfxX-2eM4kDGrPeZDPBCPsoe0z49HYt7xx6I8e0X8Cb3ynF-3pP7vPF_3uPMP28O_I8Q_0EtTPk_jKaBI4T-ox3tjfx28cx51s8x53PJnc6UPeOHwiT7ID7_fhT-PJaPRgrwqccNO3kLlFulZfXfBsxuYlc2s-XIJmrfFx3aA-9VfeJuT5mywvFMmKdAribOC7hsw-G0AG6Vr7qRms1Vgq5CLPBu95Bp3mb-QLLmXV_vlJPaiZrfmor99zBfLbMo_ieZgqTX6myRUIHSQinv1agOBCHvPZ8UpQwCigyNIeuv7QPjr6tGCSMEko-b7IlAApN3pRC6pIntC1JBSbpWY8KtL1kJxHijjm9ehWKpusmFqQrF22E6oITZKhhsmfEAMTPtO4-BKuFpBS3ULjAyQzp8VabrCZFlktuCxL_5iDJBlXZq-B0DllGbJ0C2jGJAlLmbJqAC6R25MKciJgVmSxNM2rleRU4hqkoUm7PaH2hh1yMI5RDIYVnOpbLNMCcuvxbvBT2AQfYLMR-UeRzRMgHwuWScIRBN2kuVDWScIjqiAekjcxT6gSa7wtr1ieQ3xKmJLk2PsPojg2JVBvQLZoe5KDIBnPjlnME0KLOTYxihRAExJxqcgMCWMyLVDo2gxWNFOSiCIDqdckeYFNBUijxVJgOg9hZ7g0PpuxCJXrDO2hTeAa9-cs3InRXTAFKZnRSElCBZCP8IG_JPbQH_pDxzaa-sBfuJXBVr3mLMMdR7mgAo4jHgPOSrEUyFdGTzGgHCCZ4RtzyECgxEgEmRI0SdZfW0RyAksQa2MBuPZCLbiAmAiqFsb0M5IClYVAYet9ebQUEKBluAKBn2lMeEZc2w2OHffYcU7JP9lvVOiST6-EvKPXgicJuajNp-tj84LFQL5aKJXL05OT1DQfzucnOQf3RGvgWDeSJ7UJHkvdx_FK93HcavS1pWXkDO165O54JuvTLFoTvgSxZLDaPboAyQsRgTzpDth0clx18rXW13cpU4I_k3oCFzoASXVB0Tgr1H_r8qPylUi_Mox4elKuPadqgXEMrlkCx-6JiUXbBPH18OhIB16Wzc2FiV61b0cLKmikSuI45jp00JwnfM4kaNNnarglkOVJgXu33fMyJEqAClnGQ55pH-SrzKq92yEvOL-SGOIQzzGaMEkVymLOTXzJBf8XRIolQGKa0jkY62_tZ0VUCAZmFHdIfgDICZ3yQhHfsm2bzHkS65njoHXgNFs9Q3JuguH2SKvoFdyIriYomkjJrmvZHfMsWdfB0SKYztQCUrOMFzyLq-4vaLNp0g2dZm0pXwL5m4ORyuiIz3TIqqxE76kSXkXfBSQpmB5pWiSgyGqB4uoEbakwVa15IXDfj0ZX3SgthI7oOh1RknGR0mQjXH-zd6zOAGK5JVjPBE-N-CBCsWimRwceLW8dU-mKCkwYMy4Ap00AEbrZpMPOh-RjK2zrrSerSsKmeC57tyqv0tSmCchVIKZZE9zK9IHvo9-2w6kJ0fjS8OjoHc2l_qMD8warPiSfRCExov7AMrlgue52JYnqUPOo0JjNdMRURK1ztBccUKdsJslMAFi35UcT7o1DDMmLogY5pcTME3Q5vdNrzAL7m_J4jSiFF8IiU4hoIUFvFKT4WmONXDR3BUgQSyMbJsmKIz2nn-hUQLM1kUzrvRxWB0ryn2hsfJWRaaGURjYCiDQnUU5J9zQDmQqgV7KeWeccFZkjiCnXgiKyyM3jQ3p1nVMkGELKl3IaXVk7IJjxjKp3KupQYeZyrGdGeI7JckjeZDp-t3QpYIndIfgjjl_bNEur3bdCnxnIOEl4hqzNtJjNpHEuqa2etuQeA1WLFuIoJZrwcoUaOyR1rwnLroxg5zxD80SUjMEdzXyKLwmuas3lXDK8thB-gAk4KRVXFpGohCH5TvB8Q_YdsWNj85FLaRml6aBuZGXiR1ez2rDRJ9UOW65RpxFcI4oVF1dlKMMAcIVx_ab60NZwnhqVmVmYaVX9bux0SEXnsswSKV_iq1NQK4CM5AsqQZ6Wb3xmsnTyKc2uEL2uSVzRcErQJSQJxKUCpREyFWsj9RkuE-8KDKt6eYrOSU6FqrJAAxSG5PyGBSDSlI09mZBR5j_J0SWLNOVZ5e_YYQbXyqyBIMbXAGxGVpQpDcrPs7Va4HJNbuxYMTl_YwIQXNPIPFvSpAA97A2VPZMlnk95jOlekNJjXkOGQbmKw4qB0FXUT-9_eP_j5_dYuLTCKh41MmC3rFASyrDXBQgYkkuDrk7JY8E_8lWJP60K_lklDkVfecXFlMUxZOQjUxiOqYgWbIkK1lC2wbFfWzuntAcmJF_9E7Jf3lk6fMDKmNcnyK4YsNYEL-pCFTXxuS5UnaF9c2JamI8JF8lXBrRaG3jV2j7-8OjoEmsGjln-6Jjc8zxXm7ZDW9Db1jplnN5sjGYqMKloENEgV8vEns8MkTa6KMJ5Ey0RlsUwg0z3g9GXUPIdXCsQTK1bkDeimYkyRY5oQRKgIlkPb8LaMv2aAy9lRquTKSXzcl0ayKRMyjIEYBYyoX1FNUiYFRKG5D03fqkjLXZdoZOWf65h85xNzhlWndNi3YC8Juvnhci5hKHRwt7H1-p9ugvBV1NIkgrlIRuCc30tuCYGsIefMvpMkrd4kKxs9eN8QVPyioo0odgKaLQgOV0TquH-TbR_qgFSCTvLlenJrThZAc3RPKFa8xBfLmfefQVzsAa3ROaAZlpi8Jt9NNyFJjtaRUaU6Mxq0IKAPKHRBpTWhqbFhuKUShssfl5CFiNuwtTZAaga20uSUoXib5BTCy5JY9AY-0g5Mw2LSw3e9xSfUbRmV1Qhsg3mRi-6BBZGJKedLpGryRmIcp9pR-n1lmdzie3fEAEI00swWm9R1Q5AEwwRa0OQGOgttMBMBixVgRFn21IU1zVAt0pa0GRWva80Sl4tWKQR02qxNthEh65E15UJuwIN8-uuzVPD4cxgVRYLODnD-OkiEUOspj-0CyNyKgQk662VcqmhhxwsrN1se_WJsTCHrMP3bRy2W_F2IOgOfoosFRYUjfT0cnZQgro23OAEq_SsdbAAmqP2SqvtYpja6st6WruVZp7uVS4b3qxy67RCnc10JGbwUkAlydhSmNbVyjiPnmoV0qXiOWJtjXsa5Wkj-GZbhQy_Fpov1BZS2XGhGB6v1qmkVPeexyA3GxvnpGWJjfAWgaZGjTjV0lHxXDqTCovEuifjgw2Baupu_XaRVDaUltU9JSkkAOUwZXVfSJgVyG4KA790ymPq1PhUm6iV24G5TLhqA8-bmB6umaw8Xhl6kEYLkOQVQIKlkK4xUF-m7N-is3htYkCLXPhXkeaYYsqy1yhiv5OPdds29WBI9Bs9dEKL9kEl2zqMaK4KAaTI2K9FKeNqzVTMoRbgHpzJ6YbKtMOigqQus0rXY6YIxRVq5yWUJDhiNZUGl-taBVU6JD_gFxhqGEJ1AidMVdyJrtKwKd5rM73INmmbVGZtHYpHg0JCE8kxv8sdCdto6gGnFM2RiIpsaRy822gKEU9LjKU9-xAapnLjLhVTGqm-qanO7XrVj2htXDd9yRjGQxmb021Mzf0ZmRIM3vcAYO0r7XvaVbrvnpb7BQpwWwA3y3RA0ywmls4okaakNhLWyUYXrA1gKzeaUnT6srqlZdkMSC3IHA2Q1rJsks-ziuwzO3JqnSBDkaAB8Jt7VNpErHKbxewclerNBQhMAJIpw3XvOKpWRYYqk2r4jtEVC-vKT3Tc05CqhhTNHDKu8As0svLDNj38mSczw2axiDx7mZZ6e8DpufqFzk2cRQIKNqVo8sOO_k8NiN-wmowjgKI6gbd0TKawwEKspnaQcyELpsiC6tiMCk2A5kPyGcfctMUSNtY7eqYuukGKZXqDqxWqKJInqHPYknqq0qXZbWqBsxqTNioqDVMf8zCchNHDgQe19MuvGqzfSX16Uw6JNoRnmnAmfxvduQ-wYxegSt8mEOgE0bHBIp8LXVHXexEVFDIJB29VCAh5RpOMZgwdvKuxIbnYXL6pdWQ7KBlyTsudwJLicZxm6VarfjayXLAy_Zkasto3zcq6Wi--qo52nf2pHUCr6RifNKmZtoJ_o4J6cyKiaU7ZPCNyAUlyioro7i_sErxVZ7HjBdDlusu5U4PTJLs-1kIte9nOi26kklYMMw62keaG5HKdLLXbvpzN2HyNw8kIciWqbRW9HZ-R899SwG8cNsFmhRftvFwJPNfEZkKS4rrAXeEVzb_BwGkYSoz0bduxNE7R6GRJWUKnBjm3ScAqwepCDEle2Y6dR0cf-AuyoIYHmusvKrbUo2Vfgn-9nY0VktbFwxDGkFyumIoWJTJqNuot80VKgjBG73pCqq8VN7wXxbiv0Srk31Q75qXX4aG02IRTlEbKY8Ab5dz1tys1oOEpU0pDBGP6OswZsnJewo96f6q0WyRNTXig9R58ObmM5liWD5-fmCMwR89PPlC1-HH2AiXNsrn77f8DWWTg5Q==",
+    "codeHash": "59ea55b2623d845814fac5e1f21f8bab98909734337282082a3756b6cb3a2a85",
+    "steps": [
+      "campaign-grenade",
+      "campaign-act1",
+      "campaign-act2",
+      "campaign-ascend",
+      "campaign-natural",
+      "campaign-silverfist",
+      "maps-entry",
+      "maps-vivid",
+      "endgame-morrigan",
+      "endgame-gear",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "This is a Huntress Spirit Walker that plays as a minion army. Act 1 is a crossbow and Explosive Grenade with no companions at all. The Trial of the Sekhemas at level 22 buys Wild Protector, whose bear does not count against the companion limit, and the same step refunds the crossbow passives into the companion ring. Tame Beast adds a tamed beast in Act 2 and the Mighty Silverfist in the Act 3 Jungle Ruins once The Natural Order is allocated. Idolatry is skipped: its -4% to all elemental resistances per non-idol augment is a real cost for a build that wants runes and soul cores. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 v0.25.0 is the pinned share-code runtime (the code itself is generated centrally), so every step is authored rather than measured. Three references were read on 2026-12-11: Zizaran's 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), the 1.0 Maxroll Spirit Walker ascendancy overview (https://maxroll.gg/poe2/resources/spirit-walker-ascendancy-overview) and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build).",
+      "facts": [
+        "Both 1.0 references agree on the plan: crossbow and Explosive Grenade first, Wild Protector at the Act 2 trial, Mighty Silverfist tamed in the Act 3 Jungle Ruins with The Natural Order.",
+        "Wild Protector's bear does not count against the companion limit (1.0 Maxroll ascendancy overview).",
+        "Idolatry is skipped on purpose: -4% to all elemental resistances per non-idol augment.",
+        "Pinned data split: 1.0.0 passive tree, RePoE 0.5.5.10 gems and items, PoB2 v0.25.0 share codes."
+      ]
+    },
+    "leveling": {
+      "text": "Level as a crossbow character and do not apologise for it. Explosive Grenade plus Magnified Area I clears Act 1 on its own, the Act 1 Books of Specialisation go into projectile damage, and Clean Shot carries Act 2. Keep about 5,000 gold for the level 22 respec. At the Trial of the Sekhemas take Wild Protector, refund the six crossbow-only passives, put them into Bond of the Cat and the companion ring, and move +1 to Level of all Minion Skills onto the helmet and amulet while the crossbow stays your attack. Tame Beast arrives with a normal beast in Act 2; the Mighty Silverfist in the Act 3 Jungle Ruins needs The Natural Order from the second trial, so take that award before you enter the ruins. Resistances first, minion levels second, Spirit third. The tree is an authored allocation over the pinned 1.0.0 tree.",
+      "facts": [
+        "Act 1 and Act 2 are a crossbow character; the first companion arrives with the Act 2 trial.",
+        "Wild Protector is award one; The Natural Order is award two and gates unique taming.",
+        "The Jungle Ruins quest pays two weapon-set points (src/presets/poe2/quest-rewards.yaml)."
+      ]
+    },
+    "maps": {
+      "text": "Maps are a Spirit budget. Trusted Kinship allows two companions of different types, the bear is free, and the Mighty Silverfist is the damage. Buy Spirit before damage on the amulet and body armour, because one more companion or one more reservation is worth more than any single damage roll. Your own buttons are support: Ravenous Swarm breaks armour, Pain Offering goes on the bear, Elemental Weakness and Sniper's Mark go on the pack, and Explosive Grenade stays on the bar for the armour-break opener. In 1.0 companions revive on a 15 second timer and Muster no longer buffs beasts, so a companion death is a real damage loss and the old Muster links are gone.",
+      "facts": [
+        "Two companions of different types plus the free bear is the maps target.",
+        "Companions revive after 15 seconds and Muster no longer buffs beasts (1.0 ConquestCapped).",
+        "Pain Offering is cast on a minion; Ravenous Swarm is the armour-break support skill."
+      ]
+    },
+    "bossing": {
+      "text": "The boss rotation is position, offering, mark, swarm. Drop Pain Offering on the bear, mark the boss, break its armour with Ravenous Swarm, then let the Mighty Silverfist and the second companion work while you keep Explosive Grenade rolling for armour break and the Vivid Stampede stags. Keep moving between phases: Vivid Wisps are banked by distance travelled, so a stationary boss fight starves the stag part of the ascendancy. A companion death costs 15 seconds of damage, so resummon before the next phase instead of waiting. Anything about 1.0 companion AI, the exact 1.0 values of Mighty Silverfist's tamed modifier or the Genesis minion tiers is UNKNOWN at the pinned data and is not claimed here. Sources: https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide (Zizaran, Maxroll, 0.5.5 The Forbidden Rites, archived, read 2026-12-11), https://maxroll.gg/poe2/resources/spirit-walker-ascendancy-overview (Zen_M, reviewed by Tenkiei, Maxroll, Conquerors of Wraeclast 1.0, read 2026-12-11) and https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build (Dmitro, ConquestCapped, 1.0, read 2026-12-11).",
+      "facts": [
+        "Vivid Wisps are banked per 10 metres moved and spent by an attack, so keep moving in boss rooms.",
+        "A companion death is 15 seconds without that companion in 1.0.",
+        "0.5.5-only support advice and the 1.0 Genesis tiers are UNKNOWN and marked as such."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "New guide for 1.0: Huntress Spirit Walker companion army replacing twister-spirit-walker.",
+        "Levels with a crossbow and Explosive Grenade, ascends at the Act 2 trial and respecs into companions at level 22.",
+        "Ascendancy: Wild Protector, The Natural Order, Vivid Stampede, The Mórrigan's Balance; Idolatry is skipped for its elemental resistance penalty.",
+        "Tree checkpoints computed against the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
+        "PoB2 code is generated centrally; this revision carries no pob block."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-grenade": [
+      {
+        "slot": "Weapon 1",
+        "base": "Makeshift Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage",
+          "5% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "20% increased Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+10% to Fire Resistance",
+          "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-act1": [
+      {
+        "slot": "Weapon 1",
+        "base": "Tense Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to Dexterity",
+          "+12 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15% to Fire Resistance",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+20 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-act2": [
+      {
+        "slot": "Weapon 1",
+        "base": "Varnished Crossbow",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 16 Physical Damage",
+          "10% increased Attack Speed",
+          "+60 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "25% to Lightning Resistance",
+          "+120 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+12 to Dexterity",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+20% to Fire Resistance",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+30 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-ascend": [
+      {
+        "slot": "Weapon 1",
+        "base": "Alloy Crossbow",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 20 Physical Damage",
+          "10% increased Attack Speed",
+          "+80 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+45 to maximum Life",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+20 to Spirit",
+          "+12 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+22% to Fire Resistance",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+40 to maximum Life",
+          "+22% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-natural": [
+      {
+        "slot": "Weapon 1",
+        "base": "Construct Crossbow",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage",
+          "12% increased Attack Speed",
+          "+100 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+55 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "+20 to Spirit",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+45 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+25 to Spirit",
+          "+15 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+15% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Has 2 Charm Slots",
+          "+50 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-silverfist": [
+      {
+        "slot": "Weapon 1",
+        "base": "Taut Crossbow",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Adds 18 to 34 Physical Damage",
+          "14% increased Attack Speed",
+          "+120 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+65 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+25 to Spirit",
+          "+32% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "+28% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+55 to maximum Life",
+          "+22% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+30 to Spirit",
+          "+18 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+28% to Fire Resistance",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+35 to maximum Life",
+          "+18% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+60 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Twin Crossbow",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 44 Physical Damage",
+          "16% increased Attack Speed",
+          "+200 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+110 to maximum Life",
+          "+30% to Cold Resistance",
+          "+700 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Life",
+          "+30 to Spirit",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+60 to maximum Life",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+60 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+90 to maximum Life",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-vivid": [
+      {
+        "slot": "Weapon 1",
+        "base": "Bleak Crossbow",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Adds 30 to 54 Physical Damage",
+          "16% increased Attack Speed",
+          "+200 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+120 to maximum Life",
+          "+32% to Cold Resistance",
+          "+700 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Life",
+          "+30 to Spirit",
+          "+32% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+32% to Fire Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+80 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+32% to Fire Resistance",
+          "+70 to maximum Life",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "+32% to Lightning Resistance",
+          "+70 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+100 to maximum Life",
+          "+32% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-morrigan": [
+      {
+        "slot": "Weapon 1",
+        "base": "Desolate Crossbow",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Adds 38 to 68 Physical Damage",
+          "16% increased Attack Speed",
+          "+200 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+130 to maximum Life",
+          "+34% to Cold Resistance",
+          "+700 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+150 to maximum Life",
+          "+30 to Spirit",
+          "+34% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+34% to Fire Resistance",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+90 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+34% to Fire Resistance",
+          "+80 to maximum Life",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+34% to Lightning Resistance",
+          "+80 to maximum Life",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+110 to maximum Life",
+          "+34% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-gear": [
+      {
+        "slot": "Weapon 1",
+        "base": "Siege Crossbow",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 45 to 80 Physical Damage",
+          "+2 to Level of all Projectile Skills",
+          "18% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+140 to maximum Life",
+          "+38% to Cold Resistance",
+          "+900 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+150 to maximum Life",
+          "+35 to Spirit",
+          "+40% to Lightning Resistance",
+          "+1100 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+35% to Fire Resistance",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+100 to maximum Life",
+          "+30% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+45 to Spirit",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+36% to Fire Resistance",
+          "+60 to maximum Life",
+          "+18 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+36% to Lightning Resistance",
+          "+60 to maximum Life",
+          "+25% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+110 to maximum Life",
+          "+34% to Cold Resistance",
+          "Genesis minion damage modifier"
+        ],
+        "note": "The Genesis minion modifiers are 1.0 content; their tiers are UNKNOWN at the pinned item data, so treat the belt roll as aspirational."
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Siege Crossbow",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 55 to 95 Physical Damage",
+          "+3 to Level of all Projectile Skills",
+          "20% increased Attack Speed",
+          "+300 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+160 to maximum Life",
+          "+40% to Cold Resistance",
+          "+1000 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+170 to maximum Life",
+          "+40 to Spirit",
+          "+42% to Lightning Resistance",
+          "+1200 to Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+38% to Fire Resistance",
+          "+30% to Chaos Resistance",
+          "+15 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+120 to maximum Life",
+          "+32% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "+55 to Spirit",
+          "+35% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Genesis minion damage modifier",
+          "+38% to Fire Resistance",
+          "+70 to maximum Life",
+          "+20 to Spirit"
+        ],
+        "note": "Genesis minion tiers are UNKNOWN at the pinned item data; keep the resistance and life rolls first."
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+38% to Lightning Resistance",
+          "+70 to maximum Life",
+          "+28% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Has 3 Charm Slots",
+          "+130 to maximum Life",
+          "+36% to Cold Resistance",
+          "Genesis minion damage modifier"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-grenade": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-act1": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-act2": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-ascend": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-natural": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-silverfist": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "maps-vivid": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 62,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-morrigan": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-gear": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you are affected by a Slow"
+        ]
+      }
+    ]
+  }
+}
