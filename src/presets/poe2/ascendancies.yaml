@@ -5,12 +5,13 @@ source:
   tables:
     - ascendancy_classes
     - passive_skills
-  fetchedAt: 2026-12-06T10:57:30.423Z
+  fetchedAt: 2026-12-11T18:13:50.765Z
   parserVersion: 1
   rows:
     classes: 23
     passives: 577
-  sha256: 96b301e61f43bbca0006e424ea8966cd19ba5164f45a6533b3d4d2b96e37cbd8
+    filledFromTree: 0
+  sha256: 99edf24f53d45fce8a24e5e5df31c46d1e5536ce3cb8e68d61f59ccc2441fa77
 ascendancies:
   titan:
     name: Titan
@@ -364,7 +365,7 @@ ascendancies:
         name: Gathering Winds
         notable: true
         effect:
-          - Gain Tailwind on Skill use Lose all Tailwind when Hit
+          - Gain Tailwind on Skill use
       - id: mark-effect
         name: Mark Effect
         notable: false
@@ -709,8 +710,8 @@ ascendancies:
         notable: false
         effect:
           - +10 to Spirit
-      - id: the-catha-s-balance
-        name: The Catha's Balance
+      - id: the-catha-s-guidance
+        name: The Catha's Guidance
         notable: true
         effect:
           - Companions gain added Attack damage equal to 60% of your main hand
@@ -722,8 +723,8 @@ ascendancies:
           - Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100%
             more Empowerment effect per additional Feather expended Gain Owl
             Feathers 50% faster
-      - id: the-m-rrigan-s-guidance
-        name: The Mórrigan's Guidance
+      - id: the-m-rrigan-s-balance
+        name: The Mórrigan's Balance
         notable: true
         effect:
           - Gain a Vivid Wisp when Vivid Stampede ends Stags deal 20% more
@@ -1493,16 +1494,16 @@ ascendancies:
         notable: true
         effect:
           - "Grants Skill: Ruzhan's Fury"
+      - id: ruzhan-s-gambit
+        name: Ruzhan's Gambit
+        notable: true
+        effect:
+          - "Grants Skill: Ruzhan's Gambit"
       - id: ruzhan-s-reckoning
         name: Ruzhan's Reckoning
         notable: true
         effect:
           - "Grants Skill: Ruzhan's Reckoning"
-      - id: ruzhan-s-trap
-        name: Ruzhan's Trap
-        notable: true
-        effect:
-          - "Grants Skill: Ruzhan's Trap"
       - id: sacred-rituals
         name: Sacred Rituals
         notable: true
