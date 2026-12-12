@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ensurePermission,
   ForeignBackupError,
+  isOwnedFilterFile,
   listFilterFiles,
+  parseFilterHeader,
   pickFiltersDirectory,
   probeFilterDirectory,
+  readFilterText,
   removeFilterFile,
+  sameFileName,
   supportsDirectoryPicker,
   writeFilter,
   type FilterFileInfo,
@@ -15,8 +19,12 @@ import {
   clearDirectoryHandle,
   clearWriteSnapshot,
   loadDirectoryHandle,
+  loadWriteSnapshot,
   saveDirectoryHandle,
+  saveWriteSnapshot,
 } from '../../sync/handles.ts';
+import { hashText, type WriteSnapshot } from '../../sync/snapshot.ts';
+import type { BuildSelection } from '../../compiled-data/types.ts';
 import {
   foreignPoe2Target,
   poe2OwnedFiles,
@@ -34,6 +42,27 @@ export interface Poe2WriteResult {
   message: string;
 }
 
+export interface Poe2AutoWriteInput {
+  artifact: ValidatedPoe2Artifact;
+  /** The selection hash of the build the builder currently holds. */
+  selection: string;
+  dirty: boolean;
+}
+
+export type Poe2AutoWriteReason =
+  | 'missing-file'
+  | 'permission'
+  | 'mismatch'
+  | 'file-changed'
+  | 'dirty'
+  | 'no-snapshot'
+  | 'up-to-date'
+  | 'write-failed';
+
+export type Poe2AutoWriteResult =
+  | { ok: true; message: string }
+  | { ok: false; reason: Poe2AutoWriteReason; message?: string };
+
 export interface Poe2FiltersFolder {
   supported: boolean;
   platform: Platform;
@@ -50,6 +79,8 @@ export interface Poe2FiltersFolder {
   grant: () => Promise<void>;
   test: () => Promise<void>;
   write: (artifact: ValidatedPoe2Artifact, fileName?: string) => Promise<Poe2WriteResult>;
+  /** Rewrites an outdated filter only when the write is proven safe. */
+  autoWrite: (input: Poe2AutoWriteInput) => Promise<Poe2AutoWriteResult>;
   /** Removes only PoE 2 files ExileFoundry wrote; PoE 1 files are skipped. */
   remove: (names: string[]) => Promise<void>;
   forget: () => Promise<void>;
@@ -57,9 +88,10 @@ export interface Poe2FiltersFolder {
 
 /**
  * PoE 2's own folder state, restored from the PoE 2 storage key. Restore only
- * reads permission and lists files; it never performs a write probe. Every
- * write is an explicit user action on a validated artifact, and there is no
- * automatic filter rewrite.
+ * reads permission and lists files; it never performs a write probe. An
+ * explicit write is a user action on a validated artifact; `autoWrite` mirrors
+ * PoE 1 and may rewrite an outdated file only when the stored snapshot proves
+ * the file is untouched and the builder still holds that selection.
  */
 export function usePoe2FiltersFolder(): Poe2FiltersFolder {
   const [supported] = useState(supportsDirectoryPicker);
@@ -291,6 +323,23 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
           checked.artifact.text,
           { game: GAME },
         );
+        const header = parseFilterHeader(checked.artifact.text);
+        if (header.selection) {
+          const snapshot: WriteSnapshot = {
+            fileName: checked.artifact.fileName,
+            // PoE 2 stores a selection hash rather than a BuildSelection; the
+            // shared snapshot keeps that hash in the selection slot.
+            selection: {
+              selectionHash: header.selection,
+            } as unknown as BuildSelection,
+            rules: [],
+            textHash: hashText(checked.artifact.text),
+            appVersion: checked.artifact.appVersion,
+            presetVersion: checked.artifact.presetVersion,
+            formatVersion: checked.artifact.formatVersion,
+          };
+          await saveWriteSnapshot(snapshot, GAME);
+        }
         setProbe('ok');
         try {
           setFiles(await listFilterFiles(handle));
@@ -316,6 +365,51 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       }
     },
     [abandonRestore, handle, platform],
+  );
+
+  const autoWrite = useCallback(
+    async (input: Poe2AutoWriteInput): Promise<Poe2AutoWriteResult> => {
+      if (!handle) return { ok: false, reason: 'missing-file' };
+      if (input.dirty) return { ok: false, reason: 'dirty' };
+
+      // Only a granted permission can be used unattended; a prompt would need
+      // the click that the Update button already provides.
+      const current = await ensurePermission(handle, false);
+      setPermission(current);
+      if (current !== 'granted') return { ok: false, reason: 'permission' };
+
+      const snapshot = await loadWriteSnapshot(input.artifact.fileName, GAME);
+      if (!snapshot) return { ok: false, reason: 'no-snapshot' };
+
+      const listed = await listFilterFiles(handle);
+      const existing = listed.find((file) =>
+        sameFileName(file.name, input.artifact.fileName),
+      );
+      if (!existing) return { ok: false, reason: 'missing-file' };
+      if (!isOwnedFilterFile(existing, GAME)) {
+        return { ok: false, reason: 'write-failed' };
+      }
+      if (existing.selection !== input.selection) {
+        return { ok: false, reason: 'mismatch' };
+      }
+      if (
+        existing.presetVersion === input.artifact.presetVersion &&
+        existing.appVersion === input.artifact.appVersion
+      ) {
+        return { ok: false, reason: 'up-to-date' };
+      }
+
+      const text = await readFilterText(handle, existing.name);
+      if (!text || hashText(text) !== snapshot.textHash) {
+        return { ok: false, reason: 'file-changed' };
+      }
+
+      const result = await write(input.artifact, existing.name);
+      return result.ok
+        ? { ok: true, message: result.message }
+        : { ok: false, reason: 'write-failed', message: result.message };
+    },
+    [handle, write],
   );
 
   const remove = useCallback(
@@ -397,6 +491,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
     grant,
     test,
     write,
+    autoWrite,
     remove,
     forget,
   };

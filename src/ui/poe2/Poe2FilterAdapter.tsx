@@ -55,7 +55,7 @@ import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { Rule } from '../../core/filter/types.ts';
 import type { WizardState } from '../wizardState.ts';
-import { ensurePermission, parseFilterHeader, readFilterText } from '../../sync/fileSystem.ts';
+import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, sameFileName } from '../../sync/fileSystem.ts';
 import { parsePoe2FilterMetadata } from './filterMetadata.ts';
 import { poe2OwnedFiles, poe2PermissionHint } from '../../sync/poe2File.ts';
 import { POE2_FILTER_PREFIX } from '../../core/site.ts';
@@ -72,6 +72,7 @@ import {
 } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import FilterPreview from '../FilterPreview.tsx';
 import { APP_VERSION } from '../../version.ts';
+import SyncToast, { type SyncNotice } from '../save/SyncToast.tsx';
 import { detectPlatform } from '../../sync/platform.ts';
 import { InstallInstructions } from '../InstallInstructions.tsx';
 
@@ -169,6 +170,8 @@ export function Poe2FilterAdapter({
   const [buildSort, setBuildSort] = useState<string>('tier');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
+  const autoSyncRef = useRef<string | null>(null);
   const [pendingUpdate, setPendingUpdate] = useState<{
     name: string;
     selection: string;
@@ -437,7 +440,19 @@ export function Poe2FilterAdapter({
       }
       return folder.write(compiled.artifact, resolvedFileName);
     },
-    autoWrite: async () => ({ ok: false, reason: 'no-snapshot' }),
+    autoWrite: async (input) => {
+      if (!compiled?.ok || !compiled.artifact || !state) {
+        return { ok: false, reason: 'write-failed' as const };
+      }
+      const result = await folder.autoWrite({
+        artifact: compiled.artifact,
+        selection: encodePoe2CandidateHash(state).slice(1),
+        dirty: input.dirty,
+      });
+      return result.ok
+        ? { ok: true as const }
+        : { ok: false, reason: 'write-failed' as const };
+    },
   };
 
   const sharedSaveBuild = (name: string, _state: WizardState, nextRules?: Rule[]) => {
@@ -524,6 +539,50 @@ export function Poe2FilterAdapter({
       void restoreFolderFile(file);
     }
   };
+
+  useEffect(() => {
+    if (!folder.handle || !compiled?.ok || !compiled.artifact || !state) return;
+    const selection = encodePoe2CandidateHash(state).slice(1);
+    const existing = folder.files.find((file) =>
+      sameFileName(file.name, resolvedFileName),
+    );
+    if (!existing || existing.selection !== selection) return;
+    const updateKind = filterUpdateKind(
+      existing,
+      APP_VERSION,
+      compiled.artifact.presetVersion,
+    );
+    if (!updateKind) return;
+
+    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
+    if (autoSyncRef.current === key) return;
+    autoSyncRef.current = key;
+
+    void folder
+      .autoWrite({ artifact: compiled.artifact, selection, dirty })
+      .then((result) => {
+        if (result.ok) {
+          setSyncNotice({
+            kind: 'success',
+            title: 'Filter synced',
+            detail: `${resolvedFileName} in ${folder.handle?.name} was updated with ${
+              updateKind === 'presets' ? 'the latest presets' : 'the latest version'
+            }.`,
+          });
+          return;
+        }
+        if (result.reason !== 'file-changed' && result.reason !== 'write-failed') return;
+        setSyncNotice({
+          kind: 'error',
+          title: 'Filter sync failed',
+          detail:
+            result.message ??
+            `${resolvedFileName} in ${folder.handle?.name} was made with ${
+              updateKind === 'presets' ? 'older presets' : 'an older build'
+            }. Check the build, then Save to update it; the old file is kept as .bak.`,
+        });
+      });
+  }, [compiled, state, folder, dirty, resolvedFileName]);
 
   useEffect(() => {
     if (!pendingUpdate || !state) return;
@@ -846,6 +905,7 @@ export function Poe2FilterAdapter({
             fileName={resolvedFileName || undefined}
           />
 
+          <SyncToast notice={syncNotice} onDismiss={() => setSyncNotice(null)} />
           {notice && (
             <p role="status" className="text-[11px] text-amber-300">
               {notice}
