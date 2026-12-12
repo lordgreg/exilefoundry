@@ -8,7 +8,7 @@ import {
   writeHint,
   type Platform,
 } from '../../sync/platform.ts';
-import type { WriteProbe } from '../../sync/fileSystem.ts';
+import type { WriteProbe } from '../../sync/file-system.ts';
 import { copyText } from '../download.ts';
 
 /** `2026-12-12 14:05` in the reader's local calendar and timezone. */

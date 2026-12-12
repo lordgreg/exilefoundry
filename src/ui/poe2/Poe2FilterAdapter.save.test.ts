@@ -3,10 +3,10 @@ import { act } from 'react';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { parseFilterHeader, type FilterFileInfo } from '../../sync/fileSystem.ts';
+import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
 import type { Poe2AutoWriteInput, Poe2AutoWriteResult, Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
-import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './localCandidate.ts';
-import { encodePoe2CandidateHash } from './candidateState.ts';
+import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './local-candidate.ts';
+import { encodePoe2CandidateHash } from './candidate-state.ts';
 import { APP_VERSION } from '../../version.ts';
 import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 

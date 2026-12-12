@@ -9,11 +9,11 @@ import {
   useOfficialPoe1AscendancyArt,
   useOfficialPoe1AscendancyTopology,
   type OfficialPoe1AscendancyTopology,
-} from '../assets/officialTreeArtwork.ts';
+} from '../assets/official-tree-artwork.ts';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 import poe1AscendancyNodeIds from '../assets/poe1-ascendancy-node-ids.json';
-import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
-import { ascendancyPathIds } from './ascendancyPaths.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
+import { ascendancyPathIds } from './ascendancy-paths.ts';
 
 function shortLabel(node: FullAscendancyNode): string {
   if (node.notable) return node.name;

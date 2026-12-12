@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
-import { readMigratedItem, writeItem } from './legacyStorage.ts';
+import { readMigratedItem, writeItem } from './legacy-storage.ts';
 
 const PREFIX = `${STORAGE_PREFIX}ui.`;
 const LEGACY_PREFIX = `${LEGACY_STORAGE_PREFIX}ui.`;

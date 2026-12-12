@@ -4,7 +4,7 @@ import {
   type Poe2CatalogueIds,
   type Poe2Phase,
   type Poe2Strictness,
-} from './candidateState.ts';
+} from './candidate-state.ts';
 import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 
 export interface Poe2FamilyOption {

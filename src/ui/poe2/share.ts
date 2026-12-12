@@ -3,8 +3,8 @@ import {
   validatePoe2SharePayload,
   type Poe2CatalogueIds,
   type ValidatedPoe2SharePayload,
-} from './candidateState.ts';
-import { validatePoe2MyRules } from './poe2Registry.ts';
+} from './candidate-state.ts';
+import { validatePoe2MyRules } from './poe2-registry.ts';
 
 export type Poe2ShareFailureReason =
   | 'legacy'

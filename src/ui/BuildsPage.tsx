@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 import { BUILDS } from '../compiled-data/builds.ts';
-import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2Guides.ts';
-import { POE2_CURRENT_LEAGUE } from '../compiled-data/poe2League.ts';
+import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2-guides.ts';
+import { POE2_CURRENT_LEAGUE } from '../compiled-data/poe2-league.ts';
 import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
-import { guideChips, titleCase } from './poe2/guideChips.ts';
+import { guideChips, titleCase } from './poe2/guide-chips.ts';
 import MedalBadge from './MedalBadge.tsx';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
 import CataloguePage from './catalogue/CataloguePage.tsx';
 import { DirectionIcon, ViewIcon } from './build/CatalogueIcons.tsx';
-import { TOGGLE_OFF, TOGGLE_ON } from './build/catalogueStyles.ts';
-import { presentableMedal, RATING_METHODOLOGY_URL } from './ratingView.ts';
+import { TOGGLE_OFF, TOGGLE_ON } from './build/catalogue-styles.ts';
+import { presentableMedal, RATING_METHODOLOGY_URL } from './rating-view.ts';
 import {
   CATALOGUE_SORTS,
   DEFAULT_CATALOGUE_STATE,
@@ -28,7 +28,7 @@ import {
   type CatalogueLeague,
   type CatalogueSort,
   type CatalogueState,
-} from './buildsCatalogue.ts';
+} from './builds-catalogue.ts';
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',

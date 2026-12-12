@@ -1,5 +1,5 @@
-import type { ValidatedPoe2Artifact } from '../../sync/poe2File.ts';
-import type { Poe2CandidateState } from './candidateState.ts';
+import type { ValidatedPoe2Artifact } from '../../sync/poe2-file.ts';
+import type { Poe2CandidateState } from './candidate-state.ts';
 import type { Poe2Evaluator } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
 

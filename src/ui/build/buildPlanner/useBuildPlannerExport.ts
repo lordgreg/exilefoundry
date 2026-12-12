@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildPoe2BuildPlannerFile,
   type BuildPlannerExport,
-} from '../../../compiled-data/poe2BuildPlanner.ts';
-import type { Poe2Guide } from '../../../compiled-data/poe2Guides.ts';
+} from '../../../compiled-data/poe2-build-planner.ts';
+import type { Poe2Guide } from '../../../compiled-data/poe2-guides.ts';
 import { hashText } from '../../../sync/snapshot.ts';
-import type { BuildPlannerSyncReason } from '../../../sync/buildPlannerSync.ts';
+import type { BuildPlannerSyncReason } from '../../../sync/build-planner-sync.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
 import type { SyncNotice } from '../../save/SyncToast.tsx';
 import { copyText, downloadFilter } from '../../download.ts';

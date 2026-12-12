@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUILDS } from './builds.ts';
-import { POE2_GUIDES } from './poe2Guides.ts';
+import { POE2_GUIDES } from './poe2-guides.ts';
 import { feedbackFetchedAt, getFeedback, type FeedbackGame } from './feedback.ts';
 import type { FeedbackData } from '../core/feedback.ts';
 

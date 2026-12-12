@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule } from '../core/filter/types.ts';
 import { coerceSelection } from '../compiled-data/index.ts';
-import { buildHash } from './buildSnapshot.ts';
+import { buildHash } from './build-snapshot.ts';
 import {
   loadGoodState,
   saveGoodState,
   type GoodState,
-} from './goodState.ts';
+} from './good-state.ts';
 import {
   loadCustomRulesWithNotices,
   saveCustomRules,
@@ -20,8 +20,8 @@ import {
   ruleKey,
   wizardHash,
   type WizardState,
-} from './wizardState.ts';
-import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
+} from './wizard-state.ts';
+import { buildSessionChannel, liveHashStorageKey } from './session-keys.ts';
 
 export interface BuildSession {
   state: WizardState;

@@ -7,7 +7,7 @@ import {
   updatePoe2State,
   validatePoe2Catalogue,
 } from './catalogue.ts';
-import { testCatalogue } from './catalogueFixture.ts';
+import { testCatalogue } from './catalogue-fixture.ts';
 
 describe('PoE 2 catalogue', () => {
   it('accepts the normalised candidate catalogue and exposes its ids', () => {

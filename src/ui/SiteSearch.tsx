@@ -7,7 +7,7 @@ import {
   type SearchEntry,
   type SearchResult,
 } from './search.ts';
-import { loadSearchEntries } from './searchIndex.ts';
+import { loadSearchEntries } from './search-index.ts';
 
 /** Stable identity so the memoised results do not recompute before the first load. */
 const EMPTY_ENTRIES: SearchEntry[] = [];

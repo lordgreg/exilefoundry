@@ -12,14 +12,14 @@ import {
   encodePoe1Selection,
   readPoe1Selection,
   type Poe1Selection,
-} from './poe1Audit.tsx';
+} from './Poe1Audit.tsx';
 import type {
   Poe2AuditPreset,
   Poe2AuditRow,
   Poe2AuditSelection,
-} from './poe2Audit.tsx';
+} from './Poe2Audit.tsx';
 
-type Poe2AuditModule = typeof import('./poe2Audit.tsx');
+type Poe2AuditModule = typeof import('./Poe2Audit.tsx');
 
 type AuditGame = 'poe1' | 'poe2';
 
@@ -68,7 +68,7 @@ export default function FilterAuditPage() {
   useEffect(() => {
     if (game !== 'poe2') return;
     let active = true;
-    void import('./poe2Audit.tsx').then((module) => {
+    void import('./Poe2Audit.tsx').then((module) => {
       if (!active) return;
       setPoe2Module(module);
       setPoe2Presets(module.poe2AuditStateOptions());

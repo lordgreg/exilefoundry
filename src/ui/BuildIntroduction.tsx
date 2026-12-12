@@ -1,6 +1,6 @@
 import type { Build } from '../core/builds/types.ts';
 import type { GuideSectionId } from '../core/builds/guide.ts';
-import { RATING_METHODOLOGY_URL } from './ratingView.ts';
+import { RATING_METHODOLOGY_URL } from './rating-view.ts';
 import { tradeoffClass } from './build/tradeoff.ts';
 import RatingsLedger from './build/RatingsLedger.tsx';
 

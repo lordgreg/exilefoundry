@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { LOOT_LABEL_CLASS } from './lootLabel.ts';
+import { LOOT_LABEL_CLASS } from './loot-label.ts';
 
 export interface FilterLootPreviewItem {
   id: string;

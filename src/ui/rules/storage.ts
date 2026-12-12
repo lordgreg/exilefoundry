@@ -2,7 +2,7 @@ import type { Rule } from '../../core/filter/types.ts';
 import { shapeRules } from '../../core/rules/sanitize.ts';
 import type { GameId } from '../../core/games/types.ts';
 import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../../core/site.ts';
-import { readMigratedItem, writeItem } from '../legacyStorage.ts';
+import { readMigratedItem, writeItem } from '../legacy-storage.ts';
 
 const STORAGE_KEY = `${STORAGE_PREFIX}custom-rules.v2`;
 const LEGACY_KEY = `${LEGACY_STORAGE_PREFIX}custom-rules.v2`;

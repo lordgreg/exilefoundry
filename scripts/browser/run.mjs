@@ -134,7 +134,7 @@ try {
     const expected = await page.evaluate(async (hash) => {
       const [{ compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE }, { defaultPoe2State }] =
         await Promise.all([
-          import('/src/ui/poe2/localCandidate.ts'),
+          import('/src/ui/poe2/local-candidate.ts'),
           import('/src/ui/poe2/catalogue.ts'),
         ]);
       const params = new URLSearchParams(hash.slice(1));

@@ -12,16 +12,16 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
-import type { View } from '../treeView.ts';
-import { boundsOf, fitView, focalPoint, panView, zoomView } from '../treeView.ts';
-import { directionForKey, nextNodeInDirection } from '../treeKeyboard.ts';
-import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
-import { usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
-import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
+import type { View } from '../tree-view.ts';
+import { boundsOf, fitView, focalPoint, panView, zoomView } from '../tree-view.ts';
+import { directionForKey, nextNodeInDirection } from '../tree-keyboard.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
+import { usePoe2TreeGeometry } from './poe2-tree-geometry.ts';
+import type { Poe2TreeGeometryNode } from './poe2-tree-geometry.ts';
 import {
   useOfficialPoe2CenterBackground,
   useOfficialTreeArtwork,
-} from '../assets/officialTreeArtwork.ts';
+} from '../assets/official-tree-artwork.ts';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 
 type NodeChange = 'new' | 'retained' | 'refunded';

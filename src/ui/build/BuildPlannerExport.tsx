@@ -1,4 +1,4 @@
-import type { Poe2Guide } from '../../compiled-data/poe2Guides.ts';
+import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
 import { FILTER_PREFIX } from '../../core/site.ts';
 import { poe2BuildPlannerPermissionHint } from '../../sync/platform.ts';
 import FolderSyncPanel from '../save/FolderSyncPanel.tsx';

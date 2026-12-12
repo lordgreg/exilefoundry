@@ -45,7 +45,7 @@ This pairing is a validation reference for beta work rather than proven release 
 
 ## Path of Exile 2 guide validation
 
-PoE 2 guides are authored and schema-validated, and `npm run verify:poe2`
+PoE 2 guides are authored and schema-validated, and `npm run builds:verify:poe2`
 checks their point and ascendancy ledger. Path of Exile 1 data or snapshots are
 never substituted for Path of Exile 2, and damage, life and Spirit stay
 unmeasured.

@@ -1,4 +1,4 @@
-import type { CatalogueState } from '../buildsCatalogue.ts';
+import type { CatalogueState } from '../builds-catalogue.ts';
 
 /** Card/list glyphs shared by the PoE 1 and PoE 2 catalogue controls. */
 export function ViewIcon({ view }: { view: 'cards' | 'list' }) {

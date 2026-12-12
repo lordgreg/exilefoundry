@@ -1,6 +1,6 @@
 import type { ThemeId } from '../../core/filter/themes.ts';
 import type { GameId } from '../../core/games/types.ts';
-import type { FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { FilterFileInfo } from '../../sync/file-system.ts';
 import { LeagueSelector } from '../LeagueSelector.tsx';
 import { ThemeSelector } from '../ThemeSelector.tsx';
 import ResumePanel from '../save/ResumePanel.tsx';

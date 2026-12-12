@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
-import { stepRangeLabel } from '../../core/builds/stepView.ts';
-import type { StepViewStep } from '../../core/builds/stepView.ts';
+import { stepRangeLabel } from '../../core/builds/step-view.ts';
+import type { StepViewStep } from '../../core/builds/step-view.ts';
 
 type PickerStep = StepViewStep | { id: string; label: string };
 type PickerRoot = { id: string; label: string; steps: readonly PickerStep[] };

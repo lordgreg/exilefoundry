@@ -96,12 +96,12 @@ const state = vi.hoisted(() => {
   return state;
 });
 
-vi.mock('./poe2TreeGeometry.ts', async (importOriginal) => ({
-  ...await importOriginal<typeof import('./poe2TreeGeometry.ts')>(),
+vi.mock('./poe2-tree-geometry.ts', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./poe2-tree-geometry.ts')>(),
   usePoe2TreeGeometry: () => ({ geometry: state.geometry, failed: state.failed }),
 }));
 
-vi.mock('../assets/officialTreeArtwork.ts', () => ({
+vi.mock('../assets/official-tree-artwork.ts', () => ({
   useOfficialTreeArtwork: () => state.art,
   useOfficialPoe2AscendancyBackground: () => state.background,
 }));

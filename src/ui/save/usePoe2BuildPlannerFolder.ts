@@ -6,17 +6,17 @@ import {
   readTextFile,
   supportsDirectoryPicker,
   type WriteProbe,
-} from '../../sync/fileSystem.ts';
+} from '../../sync/file-system.ts';
 import {
   listBuildFiles,
   validateBuildArtifact,
   writeBuildFile,
   type BuildFileInfo,
-} from '../../sync/buildFiles.ts';
+} from '../../sync/build-files.ts';
 import {
   syncBuildPlannerFile,
   type BuildPlannerSyncResult,
-} from '../../sync/buildPlannerSync.ts';
+} from '../../sync/build-planner-sync.ts';
 import { hashText } from '../../sync/snapshot.ts';
 import {
   clearDirectoryHandle,

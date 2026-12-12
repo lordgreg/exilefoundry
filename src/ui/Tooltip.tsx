@@ -13,8 +13,8 @@ import {
   type Ref,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { positionTooltip, type TooltipPosition } from './tooltipPosition.ts';
-import { shouldDismissOnBlur } from './tooltipState.ts';
+import { positionTooltip, type TooltipPosition } from './tooltip-position.ts';
+import { shouldDismissOnBlur } from './tooltip-state.ts';
 
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect;

@@ -5,15 +5,15 @@ import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
-import { testCatalogue } from './catalogueFixture.ts';
+import { testCatalogue } from './catalogue-fixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
-import { loadGameGoodState } from '../goodState.ts';
+import { loadGameGoodState } from '../good-state.ts';
 import {
   compileLocalPoe2Filter,
   POE2_LOCAL_BUILDS,
   POE2_LOCAL_CATALOGUE,
-} from './localCandidate.ts';
+} from './local-candidate.ts';
 
 const economy: Poe2EconomySnapshot = {
   schemaVersion: 1,

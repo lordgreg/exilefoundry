@@ -102,7 +102,7 @@ A guide is not ready for review without all three assets:
   global character level, so each set title carries its modeled level. It is
   not an item snapshot.
 - **Build Planner export** for every step. It is generated in the browser from
-  the guide through `src/compiled-data/poe2BuildPlanner.ts`; keep the pinned id
+  the guide through `src/compiled-data/poe2-build-planner.ts`; keep the pinned id
   map current with `npm run build-planner:refresh:poe2` after changing passives
   or gems, and check it with `npm run build-planner:check:poe2`. `npm test`
   builds a `.build` file for every authored step.

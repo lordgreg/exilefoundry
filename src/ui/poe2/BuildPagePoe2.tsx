@@ -24,7 +24,7 @@ import {
   resolveStepId,
   stepRangeLabel,
   type StepViewRoot,
-} from '../../core/builds/stepView.ts';
+} from '../../core/builds/step-view.ts';
 import {
   getPoe2Guide,
   POE2_GUIDES,
@@ -32,12 +32,12 @@ import {
   poe2StepSnapshot,
   type Poe2Guide,
   type Poe2GuideStep,
-} from '../../compiled-data/poe2Guides.ts';
-import { guideChips, titleCase } from './guideChips.ts';
-import { allocatedAscendancyAwards } from './poe2Ascendancy.ts';
-import { usePoe2AscendancyIds } from './poe2TreeGeometry.ts';
-import { poe2TrialMilestone } from './poe2Trials.ts';
-import type { Poe2Phase, Poe2Strictness } from './candidateState.ts';
+} from '../../compiled-data/poe2-guides.ts';
+import { guideChips, titleCase } from './guide-chips.ts';
+import { allocatedAscendancyAwards } from './poe2-ascendancy.ts';
+import { usePoe2AscendancyIds } from './poe2-tree-geometry.ts';
+import { poe2TrialMilestone } from './poe2-trials.ts';
+import type { Poe2Phase, Poe2Strictness } from './candidate-state.ts';
 import { JsonLd } from '../seo/JsonLd.tsx';
 import { truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';

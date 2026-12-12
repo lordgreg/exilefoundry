@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { encodeShare } from '../../core/share/codec.ts';
 import { decodePoe2Share } from './share.ts';
-import { testCatalogue } from './catalogueFixture.ts';
+import { testCatalogue } from './catalogue-fixture.ts';
 import { poe2CatalogueIds } from './catalogue.ts';
 import { THEMES } from '../../core/filter/themes.ts';
 

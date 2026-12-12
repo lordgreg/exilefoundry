@@ -1,9 +1,9 @@
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 import type { GameId } from '../core/games/types.ts';
-import type { Poe2Guide } from '../compiled-data/poe2Guides.ts';
+import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
-import { guideChips, titleCase } from './poe2/guideChips.ts';
-import { buildsPageHref, filterToolHref } from './siteHeaderNavigation.ts';
+import { guideChips, titleCase } from './poe2/guide-chips.ts';
+import { buildsPageHref, filterToolHref } from './site-header-navigation.ts';
 
 export interface SearchPage {
   id: string;

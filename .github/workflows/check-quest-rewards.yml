@@ -31,8 +31,8 @@ jobs:
       - run: npm ci
       - name: Compare the wiki data with the committed baseline
         run: |
-          node scripts/refresh-quest-rewards-poe1.mjs --check > "$RUNNER_TEMP/quest-rewards.json"
-          node scripts/quest-rewards-report-poe1.mjs "$RUNNER_TEMP/quest-rewards.json" > "$RUNNER_TEMP/quest-rewards.md"
+          node scripts/quest-rewards/refresh.mjs --check > "$RUNNER_TEMP/quest-rewards.json"
+          node scripts/quest-rewards/report.mjs "$RUNNER_TEMP/quest-rewards.json" > "$RUNNER_TEMP/quest-rewards.md"
       - uses: actions/upload-artifact@v7
         with:
           name: quest-rewards-check
