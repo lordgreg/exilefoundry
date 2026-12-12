@@ -59,13 +59,14 @@ export interface DiscordChannelTag {
  * no marker has to be hidden in the body. Discord renders HTML comments
  * literally, and a visible `<!-- -->` line is noise in a public thread.
  */
-export function guideUrl(buildId: string): string {
-  return `${SITE_ORIGIN}/build.html#build=${buildId}`;
+export function guideUrl(buildId: string, game: GuideGame): string {
+  const query = game === 'poe2' ? '?game=poe2' : '';
+  return `${SITE_ORIGIN}/build.html${query}#build=${buildId}`;
 }
 
 /** The build a starter message belongs to, parsed from its guide link. */
 export function parseGuideBuildId(content: string): string | undefined {
-  const match = /https?:\/\/[^\s)]*\/build\.html#build=([a-z0-9-]+)/.exec(content);
+  const match = /https?:\/\/[^\s)]*\/build\.html(?:\?[^\s)#]*)?#build=([a-z0-9-]+)/.exec(content);
   return match?.[1];
 }
 
@@ -104,13 +105,14 @@ export function feedbackThreadTitle(
  */
 export function feedbackThreadBody(
   build: { id: string; name: string },
+  game: GuideGame,
 ): string {
   return [
     `This post is guide feedback: bugs, questions and ideas for the guide are welcome here.`,
     '',
     `Vote ${UP_REACTION} if the guide worked for you and ${DOWN_REACTION} if it did not. Reactions are feedback, not a ranking — the catalogue order and the editorial rating never move.`,
     '',
-    `Guide: ${guideUrl(build.id)}`,
+    `Guide: ${guideUrl(build.id, game)}`,
   ].join('\n');
 }
 
@@ -143,7 +145,7 @@ export function forumThreadPayload(
     name: feedbackThreadTitle(build, game),
     auto_archive_duration: THREAD_AUTO_ARCHIVE_MINUTES,
     message: {
-      content: feedbackThreadBody(build),
+      content: feedbackThreadBody(build, game),
       // A build name is authored text; a post must never ping for it.
       allowed_mentions: { parse: [] },
     },
