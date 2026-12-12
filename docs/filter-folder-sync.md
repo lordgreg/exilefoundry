@@ -114,7 +114,10 @@ and marks the current filter and any ExileFoundry files it found:
 
 - **current** — the file the builder is writing now.
 - **stale** — written by an older app version.
-- **old presets** — written with a different preset hash.
+- **old presets** — written with a different preset hash. Its row offers
+  **Update**, which loads that file's own saved selection and My rules,
+  regenerates the filter with the current presets and rewrites it in place; the
+  usual **Filter synced** popup confirms the result.
 
 **Remove N outdated** removes only ExileFoundry filters that are strictly older
 than the current release, together with their own `.bak` copies. It never

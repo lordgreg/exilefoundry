@@ -324,6 +324,16 @@ export default function SaveBuildPanel({
                       <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
                       <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
                       <td className="py-1">
+                        {updateKind !== null && file.selection && (
+                          <button
+                            type="button"
+                            title={`Load the saved selection in ${file.name} and rewrite it with the current presets`}
+                            onClick={() => onLoadFile(file)}
+                            className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
+                          >
+                            Update
+                          </button>
+                        )}
                         {file.selection && file.name !== fileName && (
                           <button
                             type="button"
