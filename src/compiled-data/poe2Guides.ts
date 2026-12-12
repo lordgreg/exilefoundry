@@ -11,7 +11,6 @@ import poisonburstPathfinder from '../builds-poe2/poisonburst-arrow-pathfinder.j
 import lightningSpearAmazon from '../builds-poe2/lightning-spear-amazon.json';
 import permafrostBoltWitchhunter from '../builds-poe2/permafrost-bolt-witchhunter.json';
 import stormblastBoltsTactician from '../builds-poe2/stormblast-bolts-tactician.json';
-import trapInfiltrator from '../builds-poe2/trap-infiltrator.json';
 import trinityCycloneMasterAtArms from '../builds-poe2/trinity-cyclone-master-at-arms.json';
 import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import type { StepRootId } from '../core/builds/steps.ts';
@@ -120,7 +119,6 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   lightningSpearAmazon as unknown as Poe2Guide,
   permafrostBoltWitchhunter as unknown as Poe2Guide,
   stormblastBoltsTactician as unknown as Poe2Guide,
-  trapInfiltrator as unknown as Poe2Guide,
   trinityCycloneMasterAtArms as unknown as Poe2Guide,
   shieldWallWarbringer as unknown as Poe2Guide,
 ];
