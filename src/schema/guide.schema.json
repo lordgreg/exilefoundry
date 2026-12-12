@@ -748,6 +748,11 @@
           "minLength": 8,
           "description": "Why this authored transition has no PoB measurement. Required when `measure` is not true."
         },
+        "switchWhen": {
+          "type": "string",
+          "minLength": 20,
+          "description": "The authored condition for switching the guide's main skill at this step. Also opts the guide into the quick-start panel."
+        },
         "trigger": {
           "$ref": "#/$defs/stepTrigger"
         },

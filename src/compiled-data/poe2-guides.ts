@@ -41,6 +41,8 @@ export interface Poe2GuideStep {
   gems?: SkillGroup[];
   watch?: string;
   reason?: string;
+  /** The authored condition for switching the guide's main skill at this step. */
+  switchWhen?: string;
   goals?: string[];
   lookFor?: { slot: string; mods: string[]; note?: string }[];
   crafting?: { slot: string; mods: string[]; note?: string }[];

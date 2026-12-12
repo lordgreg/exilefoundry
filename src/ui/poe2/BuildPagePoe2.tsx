@@ -15,6 +15,7 @@ import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
+import QuickStartPoe2 from './QuickStartPoe2.tsx';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
 import type { BuildGuide } from '../../core/builds/guide.ts';
 import type { StepPlan } from '../../core/builds/types.ts';
@@ -187,6 +188,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   const step = resolveStepId(roots, stepId);
   const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
+  const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
+  const previousMain = stepIndex > 0 ? orderedSteps[stepIndex - 1]?.main : undefined;
   const plan = planFor(stepData);
   const chips = guideChips(guide);
   const snapshot = poe2StepSnapshot(guide, step);
@@ -234,6 +237,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>
+          <QuickStartPoe2 guide={guide} onSelect={selectStep} />
         </header>
       }
     >
@@ -316,6 +320,28 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
             {stepData.reason}
           </p>
+        )}
+
+        {stepData?.switchWhen && (
+          <section
+            aria-labelledby="switch-when"
+            className="rounded-lg border border-gold-400/40 bg-gold-400/[0.06] px-3 py-2.5"
+          >
+            <h3
+              id="switch-when"
+              className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300"
+            >
+              Switch when…
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+              {stepData.switchWhen}
+            </p>
+            {previousMain && previousMain !== stepData.main && (
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Until then: {previousMain}.
+              </p>
+            )}
+          </section>
         )}
 
         {stepData?.gems && stepData.gems.length > 0 && (
