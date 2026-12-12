@@ -169,7 +169,7 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
         alt={`${guide.name} key art`}
         width={1400}
         height={788}
-        className="h-48 w-full object-cover object-center sm:h-64"
+        className="h-48 w-full object-cover object-top sm:h-72"
         loading="eager"
         fetchPriority="high"
         onError={() => setFailed(true)}
