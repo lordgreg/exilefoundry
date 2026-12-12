@@ -1,12 +1,18 @@
 import type { BuildChip } from '../../core/builds/types.ts';
 import type { Poe2Guide } from '../../compiled-data/poe2Guides.ts';
 
-/** `forbidden-rites` → `Forbidden Rites`. */
+const MINOR_WORDS = new Set(['a', 'an', 'and', 'of', 'on', 'the', 'to']);
+
+/** `forbidden-rites` → `Forbidden Rites`, `conquerors-of-wraeclast` → `Conquerors of Wraeclast`. */
 export function titleCase(slug: string): string {
   return slug
     .split('-')
     .filter(Boolean)
-    .map((part) => `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`)
+    .map((part, index) => {
+      const word = part.toLowerCase();
+      if (index > 0 && MINOR_WORDS.has(word)) return word;
+      return `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`;
+    })
     .join(' ');
 }
 

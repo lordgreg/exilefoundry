@@ -5,7 +5,9 @@ import {
   catalogueOptions,
   coerceCatalogueState,
   filterBuilds,
+  isOutdatedGuide,
   keepKnown,
+  latestCatalogueSeason,
   readCatalogueState,
   saveCatalogueState,
   clearCatalogueState,
@@ -36,6 +38,8 @@ function build(
     verifiedAt?: string;
     createdAt?: string;
     name?: string;
+    seasonId?: string;
+    seasonName?: string;
   } = {},
 ): BuildIndexEntry {
   return {
@@ -52,6 +56,8 @@ function build(
     chips: options.chips ?? [{ label: 'SSF', kind: 'ssf' }],
     verifiedAt: options.verifiedAt,
     createdAt: options.createdAt,
+    seasonId: options.seasonId,
+    seasonName: options.seasonName,
   } as BuildIndexEntry;
 }
 
@@ -142,6 +148,39 @@ describe('catalogue options', () => {
     ]);
     expect(options.classes).toEqual(['Templar', 'Witch']);
     expect(options.tags).toEqual(['Fast clear', 'Minion', 'SSF']);
+  });
+
+  it('does not offer a league as a tag', () => {
+    const options = catalogueOptions([
+      build('a', {
+        chips: [
+          { label: 'SSF', kind: 'ssf' },
+          { label: 'Covens', kind: 'season' },
+        ],
+      }),
+    ]);
+    expect(options.tags).toEqual(['SSF']);
+  });
+});
+
+describe('current league', () => {
+  it('uses the newest guide season and marks every other season outdated', () => {
+    const current = build('current', {
+      verifiedAt: '2026-12-11',
+      seasonId: 'conquerors-of-wraeclast',
+      seasonName: 'Conquerors of Wraeclast',
+    });
+    const older = build('older', {
+      verifiedAt: '2026-12-07',
+      seasonId: 'forbidden-rites',
+      seasonName: 'Forbidden Rites',
+    });
+    expect(latestCatalogueSeason([older, current])).toEqual({
+      id: 'conquerors-of-wraeclast',
+      name: 'Conquerors of Wraeclast',
+    });
+    expect(isOutdatedGuide(current, latestCatalogueSeason([older, current]))).toBe(false);
+    expect(isOutdatedGuide(older, latestCatalogueSeason([older, current]))).toBe(true);
   });
 });
 

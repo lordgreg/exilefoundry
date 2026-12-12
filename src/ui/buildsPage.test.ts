@@ -38,6 +38,20 @@ describe('build catalogue cards and rows', () => {
   it.each([
     ['card', BuildCard],
     ['list row', BuildRow],
+  ] as const)('does not show the league as a card tag in a %s', (_label, View) => {
+    const build = entry();
+    build.chips = [
+      { label: 'SSF', kind: 'ssf' },
+      { label: 'Covens', kind: 'season' },
+    ];
+    const html = renderToStaticMarkup(createElement(View, { build }));
+    expect(html).toContain('SSF');
+    expect(html).not.toContain('Covens');
+  });
+
+  it.each([
+    ['card', BuildCard],
+    ['list row', BuildRow],
   ] as const)('shows the derived medal in a %s', (_label, View) => {
     const html = renderToStaticMarkup(createElement(View, { build: entry() }));
     expect(html).toContain('endgame medal S');

@@ -101,7 +101,18 @@ export function useBuildPlannerExport(
     if (autoSyncKey.current === key) return;
     autoSyncKey.current = key;
 
-    void folder.autoWrite(fileName, value.text).then((result) => {
+    // An export written before snapshots existed is still ours when its link
+    // points at this guide. That lets the file update on open, like the filter.
+    const verifyText = (text: string): boolean => {
+      try {
+        const parsed = JSON.parse(text) as { link?: unknown };
+        return parsed.link === value.document.link;
+      } catch {
+        return false;
+      }
+    };
+
+    void folder.autoWrite(fileName, value.text, verifyText).then((result) => {
       if (result.ok) {
         if (!result.wrote) {
           // The recheck proved the file is current; the earlier failure is gone.

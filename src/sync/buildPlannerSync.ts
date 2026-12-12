@@ -36,15 +36,26 @@ export interface BuildPlannerSnapshotStore {
 export async function syncBuildPlannerFile(
   files: BuildPlannerSyncFiles,
   store: BuildPlannerSnapshotStore,
-  request: { fileName: string; text: string },
+  request: {
+    fileName: string;
+    text: string;
+    /**
+     * Proves a file written before snapshots existed still belongs to this
+     * guide, so a pre-snapshot export can also be updated unattended.
+     */
+    verifyText?: (text: string) => boolean;
+  },
 ): Promise<BuildPlannerSyncResult> {
   const snapshot = await store.load(request.fileName);
-  if (!snapshot) return { ok: false, reason: 'no-snapshot' };
 
   const current = await files.readText(request.fileName);
   if (current === null) return { ok: false, reason: 'missing-file' };
-  if (hashText(current) !== snapshot.textHash) {
-    return { ok: false, reason: 'file-changed' };
+  if (snapshot) {
+    if (hashText(current) !== snapshot.textHash) {
+      return { ok: false, reason: 'file-changed' };
+    }
+  } else if (!request.verifyText?.(current)) {
+    return { ok: false, reason: 'no-snapshot' };
   }
   if (current === request.text) return { ok: true, wrote: false };
 
