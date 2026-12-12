@@ -2,7 +2,7 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 1.1.0 — 2026-12-12
 
 Feedback moves to Discord, and a new tagline
 
