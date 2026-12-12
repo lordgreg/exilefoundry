@@ -14,7 +14,7 @@ import {
   writeFilter,
   type FilterFileInfo,
   type WriteProbe,
-} from '../../sync/fileSystem.ts';
+} from '../../sync/file-system.ts';
 import {
   clearDirectoryHandle,
   clearWriteSnapshot,
@@ -31,7 +31,7 @@ import {
   poe2PermissionHint,
   validatePoe2ArtifactOwnership,
   type ValidatedPoe2Artifact,
-} from '../../sync/poe2File.ts';
+} from '../../sync/poe2-file.ts';
 import { detectPlatform, type Platform } from '../../sync/platform.ts';
 import { SITE_NAME } from '../../core/site.ts';
 

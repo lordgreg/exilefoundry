@@ -1,4 +1,4 @@
-import './staleChunk.ts';
+import './stale-chunk.ts';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import FilterAuditPage from '../ui/audit/FilterAuditPage.tsx';

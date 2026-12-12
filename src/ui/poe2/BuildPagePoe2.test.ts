@@ -3,13 +3,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import minionArmy from '../../builds-poe2/minion-army-infernalist.json';
-import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
+import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import BuildPagePoe2, { guideAnchorHash, parsePoe2GuideHash } from './BuildPagePoe2.tsx';
 
 // The real numeric ids of the Infernalist notables the guide allocates; the
 // award list only renders slugs that resolve and are allocated at the step.
-vi.mock('./poe2TreeGeometry.ts', async (importOriginal) => ({
-  ...await importOriginal<typeof import('./poe2TreeGeometry.ts')>(),
+vi.mock('./poe2-tree-geometry.ts', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./poe2-tree-geometry.ts')>(),
   usePoe2AscendancyIds: () => ({
     'vassal-of-ktash': '13174',
     'loyal-hellhound': '17754',

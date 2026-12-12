@@ -7,8 +7,8 @@ import {
   isPoe2OpaqueRules,
   poe2SelectionKey,
   type Poe2CandidateState,
-} from './candidateState.ts';
-import { validatePoe2MyRules } from './poe2Registry.ts';
+} from './candidate-state.ts';
+import { validatePoe2MyRules } from './poe2-registry.ts';
 
 export const POE2_RULES_NOTICE =
   'My rules are stored only for Path of Exile 2 selections and never applied to PoE 1 filters.';

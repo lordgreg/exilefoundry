@@ -174,7 +174,7 @@ export function emptyCheckpointError(label, stepId, level) {
 
 /**
  * The authored award ids use lowercase hyphenated node names. Same rule as
- * `src/ui/poe2/poe2TreeGeometry.ts`, duplicated here so the Node verifier does
+ * `src/ui/poe2/poe2-tree-geometry.ts`, duplicated here so the Node verifier does
  * not import the browser bundle.
  */
 export function ascendancySlug(name) {

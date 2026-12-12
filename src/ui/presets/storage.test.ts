@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { DEFAULT_STATE } from '../wizardState.ts';
+import { DEFAULT_STATE } from '../wizard-state.ts';
 import {
   deleteBuild,
   deleteGameBuild,

@@ -1,12 +1,12 @@
 import { describePoe2Selection, defaultPoe2State } from './catalogue.ts';
-import type { Poe2CandidateState } from './candidateState.ts';
+import type { Poe2CandidateState } from './candidate-state.ts';
 import {
   POE2_LOCAL_BUILDS,
   POE2_LOCAL_CATALOGUE,
   compileLocalPoe2Filter,
-} from './localCandidate.ts';
+} from './local-candidate.ts';
 import Poe2ClipboardView from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
-import { encodePoe2CandidateHash } from './candidateState.ts';
+import { encodePoe2CandidateHash } from './candidate-state.ts';
 import { loadPoe2Rules } from './rules.ts';
 
 export default function Poe2FilterSimulator({

@@ -8,10 +8,10 @@ import {
   sharedNavHref,
   type FilterTool,
   type SitePage,
-} from './siteHeaderNavigation.ts';
+} from './site-header-navigation.ts';
 import SiteSearch from './SiteSearch.tsx';
 
-export type { SitePage } from './siteHeaderNavigation.ts';
+export type { SitePage } from './site-header-navigation.ts';
 
 // The loot simulator and the behaviour audit are tools for the filter, not
 // sibling destinations, so they live one level below it instead of in the top

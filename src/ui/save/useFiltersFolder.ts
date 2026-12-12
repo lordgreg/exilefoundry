@@ -14,7 +14,7 @@ import {
   writeFilter,
   type FilterFileInfo,
   type WriteProbe,
-} from '../../sync/fileSystem.ts';
+} from '../../sync/file-system.ts';
 import {
   clearDirectoryHandle,
   clearWriteSnapshot,

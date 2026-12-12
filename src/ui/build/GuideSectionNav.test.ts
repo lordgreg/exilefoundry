@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { StepViewRoot } from '../../core/builds/stepView.ts';
+import type { StepViewRoot } from '../../core/builds/step-view.ts';
 import GuideSectionNav from './GuideSectionNav.tsx';
 
 const roots: StepViewRoot[] = [

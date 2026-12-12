@@ -7,7 +7,7 @@ import {
   type Poe2Evaluator,
 } from './poe2/Poe2ClipboardView.tsx';
 import ThemePreview from './ThemePreview.tsx';
-import { BOARD_SPOTS } from './pickBoard.ts';
+import { BOARD_SPOTS } from './pick-board.ts';
 
 describe('PoE 2 candidate preview samples', () => {
   it('uses the simulator sample pool, evaluator, and shared item-label styles', () => {

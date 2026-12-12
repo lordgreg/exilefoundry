@@ -3,7 +3,7 @@ import { RELEASES } from '../content/changelog.ts';
 import { DISCORD_URL, REPO_URL, SITE_NAME, SITE_TAGLINE } from '../core/site.ts';
 import { DiscordIcon, GitHubIcon } from './BrandIcons.tsx';
 import SkipLink from './SkipLink.tsx';
-import { buildsPageHref } from './siteHeaderNavigation.ts';
+import { buildsPageHref } from './site-header-navigation.ts';
 
 const GAMES = [
   {

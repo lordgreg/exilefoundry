@@ -9,7 +9,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { canonicalRatings } from '../../src/core/builds/ratings.ts';
-import { mechanicsOf } from '../../src/core/builds/seedHash.ts';
+import { mechanicsOf } from '../../src/core/builds/seed-hash.ts';
 import { resolveSteps } from '../../src/core/builds/steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');

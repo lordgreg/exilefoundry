@@ -14,7 +14,7 @@ import { parse } from 'yaml';
 import { resolveGuide } from './guide.mjs';
 import { medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
-import { seedHashFor } from '../../src/core/builds/seedIdentity.ts';
+import { seedHashFor } from '../../src/core/builds/seed-identity.ts';
 import {
   applyBuildStaleness,
   leagueWindowOpen,

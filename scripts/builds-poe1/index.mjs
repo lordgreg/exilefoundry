@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import {
   catalogueVersionFor,
   editorialDigestFor,
-} from '../../src/core/builds/catalogueDigest.ts';
+} from '../../src/core/builds/catalogue-digest.ts';
 
 const NON_BUILD_FILES = new Set(['index.json', 'pob-links.json']);
 

@@ -5,7 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { copyText } from '../download.ts';
-import { loadGameGoodState, saveGameGoodState } from '../goodState.ts';
+import { loadGameGoodState, saveGameGoodState } from '../good-state.ts';
 import {
   defaultPoe2State,
   describePoe2Selection,
@@ -28,19 +28,19 @@ import EconomyTierNote from '../filter/EconomyTierNote.tsx';
 import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
 import AdvancedRules from '../rules/AdvancedRules.tsx';
-import { getPoe2Registry } from './poe2Registry.ts';
+import { getPoe2Registry } from './poe2-registry.ts';
 import {
   parsePoe2PreviewItem,
   poe2CustomRulesToRules,
   poe2PresetRulesToRules,
   rulesToPoe2CustomRules,
-} from './rulesAdapter.ts';
+} from './rules-adapter.ts';
 import {
   validatePoe2CandidateState,
   encodePoe2CandidateShare,
   encodePoe2CandidateHash,
   type Poe2CandidateState,
-} from './candidateState.ts';
+} from './candidate-state.ts';
 import { decodePoe2Share } from './share.ts';
 import { loadPoe2Rules, savePoe2Rules } from './rules.ts';
 import {
@@ -49,17 +49,17 @@ import {
   savePoe2Build,
   updatePoe2Build,
   type Poe2SavedBuild,
-} from './savedBuilds.ts';
+} from './saved-builds.ts';
 import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { Rule } from '../../core/filter/types.ts';
-import type { WizardState } from '../wizardState.ts';
-import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, sameFileName } from '../../sync/fileSystem.ts';
-import { parsePoe2FilterMetadata } from './filterMetadata.ts';
-import { poe2OwnedFiles, poe2PermissionHint } from '../../sync/poe2File.ts';
+import type { WizardState } from '../wizard-state.ts';
+import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, sameFileName } from '../../sync/file-system.ts';
+import { parsePoe2FilterMetadata } from './filter-metadata.ts';
+import { poe2OwnedFiles, poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { POE2_FILTER_PREFIX } from '../../core/site.ts';
-import type { FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { FilterFileInfo } from '../../sync/file-system.ts';
 import type { PreviewItem } from '../../core/preview/match.ts';
 import SaveBuildPanel from '../save/SaveBuildPanel.tsx';
 import { downloadValidatedPoe2Artifact } from './download.ts';
@@ -71,7 +71,7 @@ import {
   poe2PreviewMatchResult,
 } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import FilterPreview from '../FilterPreview.tsx';
-import { POE2_CURRENT_LEAGUE } from '../../compiled-data/poe2League.ts';
+import { POE2_CURRENT_LEAGUE } from '../../compiled-data/poe2-league.ts';
 import { APP_VERSION } from '../../version.ts';
 import SyncToast, { type SyncNotice } from '../save/SyncToast.tsx';
 import { detectPlatform } from '../../sync/platform.ts';

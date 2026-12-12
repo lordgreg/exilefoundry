@@ -9,7 +9,7 @@ import {
   pageGame,
   gameSelectionDestination,
   sharedNavHref,
-} from './siteHeaderNavigation.ts';
+} from './site-header-navigation.ts';
 
 describe('site header game selection', () => {
   it('switches between matching filter tools', () => {

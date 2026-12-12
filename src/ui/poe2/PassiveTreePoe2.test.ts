@@ -58,13 +58,13 @@ const state = vi.hoisted(() => {
   };
 });
 
-vi.mock('./poe2TreeGeometry.ts', () => ({
+vi.mock('./poe2-tree-geometry.ts', () => ({
   usePoe2TreeGeometry: () => (state.failed
     ? { geometry: null, failed: true }
     : { geometry: state.geometry, failed: false }),
 }));
 
-vi.mock('../assets/officialTreeArtwork.ts', () => ({
+vi.mock('../assets/official-tree-artwork.ts', () => ({
   useOfficialTreeArtwork: () => {
     state.lookup.available = state.artAvailable;
     return state.lookup;

@@ -9,7 +9,7 @@ import {
   filterUpdateKind,
   sameFileName,
   type FilterFileInfo,
-} from '../sync/fileSystem.ts';
+} from '../sync/file-system.ts';
 import { autoBuildName } from '../core/filter/name.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
@@ -18,7 +18,7 @@ import {
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
-import { sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
+import { sortBuilds, type CatalogueSort } from './builds-catalogue.ts';
 import { FAMILIES, getFamily } from '../compiled-data/families.ts';
 import { PRESET_VERSION } from '../compiled-data/index.ts';
 import type { BuildMode, FamilyId } from '../compiled-data/types.ts';
@@ -47,7 +47,7 @@ import {
 } from './rules/storage.ts';
 import { copyText, downloadFilter } from './download.ts';
 import { useBuildSession } from './useBuildSession.ts';
-import { chooseImportedRules } from './wizardShareImport.ts';
+import { chooseImportedRules } from './wizard-share-import.ts';
 import {
   asSelected,
   coerceWizardState,
@@ -58,24 +58,24 @@ import {
   ruleKey,
   wizardHash,
   type WizardState,
-} from './wizardState.ts';
+} from './wizard-state.ts';
 import {
   GameUnavailable,
   gameFromHash,
   isPoe1SelectionHash,
   useHashRoute,
   type HashRoute,
-} from './gameRoute.tsx';
+} from './GameRoute.tsx';
 import {
   POE2_LOCAL_BUILDS,
   POE2_LOCAL_CATALOGUE,
   POE2_LOCAL_CATALOGUE_IDS,
   POE2_PRESET_VERSION,
   compileLocalPoe2Filter,
-} from './poe2/localCandidate.ts';
-import type { Poe2CandidateState } from './poe2/candidateState.ts';
+} from './poe2/local-candidate.ts';
+import type { Poe2CandidateState } from './poe2/candidate-state.ts';
 import { poe2BuildIds } from './poe2/catalogue.ts';
-import { reloadOnStaleChunk } from './reloadOnStaleChunk.ts';
+import { reloadOnStaleChunk } from './reload-on-stale-chunk.ts';
 
 const Poe2FilterAdapter = lazy(() =>
   import('./poe2/Poe2FilterAdapter.tsx').catch(reloadOnStaleChunk),

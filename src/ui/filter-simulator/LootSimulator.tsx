@@ -10,15 +10,15 @@ import { SAMPLE_ITEMS } from '../../core/preview/samples.ts';
 import {
   playAlertFeedback,
   stopAlertVoice,
-} from './alertSound.ts';
-import { lootLabelStyle, LOOT_LABEL_CLASS, RARITY_COLOR } from './lootLabel.ts';
+} from './alert-sound.ts';
+import { lootLabelStyle, LOOT_LABEL_CLASS, RARITY_COLOR } from './loot-label.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
 import SkipLink from '../SkipLink.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import { LEGACY_STORAGE_PREFIX, SITE_NAME, STORAGE_PREFIX } from '../../core/site.ts';
-import { readMigratedItem, writeItem } from '../legacyStorage.ts';
+import { readMigratedItem, writeItem } from '../legacy-storage.ts';
 import type { ReactNode } from 'react';
 import type { GameId } from '../../core/games/types.ts';
 

@@ -11,7 +11,7 @@ import {
   isOwnedFilterFile as defaultIsOwnedFilterFile,
   staleFilterFiles as defaultStaleFilterFiles,
   type FilterFileInfo,
-} from '../../sync/fileSystem.ts';
+} from '../../sync/file-system.ts';
 import { downloadFilter } from '../download.ts';
 import {
   deleteBuild as defaultDeleteBuild,
@@ -20,8 +20,8 @@ import {
   updateBuild as defaultUpdateBuild,
   type SavedBuild,
 } from '../presets/storage.ts';
-import type { WizardState } from '../wizardState.ts';
-import { asSelected } from '../wizardState.ts';
+import type { WizardState } from '../wizard-state.ts';
+import { asSelected } from '../wizard-state.ts';
 import type { FiltersFolder, WriteResult } from './useFiltersFolder.ts';
 
 export default function SaveBuildPanel({

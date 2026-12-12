@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { StepViewRoot } from '../../core/builds/stepView.ts';
+import type { StepViewRoot } from '../../core/builds/step-view.ts';
 import GuideSectionNav, { type GuideSection } from '../build/GuideSectionNav.tsx';
 
 /**

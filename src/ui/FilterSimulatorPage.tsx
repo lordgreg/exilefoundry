@@ -8,19 +8,19 @@ import {
   parseWizardHash,
   wizardHash,
   type WizardState,
-} from './wizardState.ts';
+} from './wizard-state.ts';
 import LootSimulator from './filter-simulator/LootSimulator.tsx';
 import { PageHeading } from './PageHeading.tsx';
-import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
+import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/local-catalogue.ts';
 import {
   classifyHashRoute,
   GameUnavailable,
   gameFromHash,
   useHashRoute,
   type HashRoute,
-} from './gameRoute.tsx';
-import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
-import { reloadOnStaleChunk } from './reloadOnStaleChunk.ts';
+} from './GameRoute.tsx';
+import { buildSessionChannel, liveHashStorageKey } from './session-keys.ts';
+import { reloadOnStaleChunk } from './reload-on-stale-chunk.ts';
 
 function latestBuilderHash(): string | null {
   try {

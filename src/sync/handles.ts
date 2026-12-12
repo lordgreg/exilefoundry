@@ -1,5 +1,5 @@
 import type { WriteSnapshot } from './snapshot.ts';
-import type { BuildPlannerWriteSnapshot } from './buildPlannerSync.ts';
+import type { BuildPlannerWriteSnapshot } from './build-planner-sync.ts';
 import type { GameId } from '../core/games/types.ts';
 
 const DB_NAME = 'filterpath';

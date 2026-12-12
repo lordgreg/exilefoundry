@@ -1,6 +1,6 @@
 import type { Rule } from '../core/filter/types.ts';
 import type { BuildSelection } from '../compiled-data/types.ts';
-import type { FilterHeader } from './fileSystem.ts';
+import type { FilterHeader } from './file-system.ts';
 
 /**
  * What ExileFoundry wrote to one file, kept next to the directory handle. It

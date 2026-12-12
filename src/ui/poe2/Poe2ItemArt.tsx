@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import AssetPlaceholder from '../assets/AssetPlaceholder.tsx';
-import { poe2ItemArtKey, poe2ItemArtUrl } from './poe2ItemArt.ts';
+import { poe2ItemArtKey, poe2ItemArtUrl } from './poe2-item-art.ts';
 
 /**
  * The original AI-generated art archetype behind a PoE 2 inventory item.
