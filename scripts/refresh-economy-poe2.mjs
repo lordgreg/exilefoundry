@@ -13,10 +13,19 @@ import { createHash } from 'node:crypto';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'src/generated/poe2/economy.json');
+const REGISTRY = resolve(ROOT, 'src/core/data/poe2-registry.json');
 const BASE = 'https://poe.ninja/poe2/api/economy';
 const CACHE = resolve(ROOT, '.cache/poe2-economy');
 const LEAGUE_ID = process.env.POE2_LEAGUE;
 const TIMEOUT_MS = 15_000;
+
+async function loadRegistryNames(path = REGISTRY) {
+  const parsed = JSON.parse(await readFile(path, 'utf8'));
+  if (!Array.isArray(parsed.bases) || parsed.bases.some((name) => typeof name !== 'string')) {
+    throw new Error('PoE 2 filter registry is invalid');
+  }
+  return new Set(parsed.bases);
+}
 
 export function validateOverview(payload) {
   if (!payload || !Array.isArray(payload.items) || !Array.isArray(payload.lines) ||
@@ -72,9 +81,13 @@ export function validateLeagues(leagues) {
   return leagues;
 }
 
-export function buildSnapshot(league, payload, fetchedAt) {
+export function buildSnapshot(league, payload, fetchedAt, knownNames) {
   const { primary, values } = validateOverview(payload);
+  // The filter registry is the PoE 2 BaseType safety net: a valuation for a name
+  // it does not know can never be emitted, so it must not enter the snapshot.
+  const known = knownNames ? new Set(knownNames) : null;
   const tiers = Object.fromEntries([...values]
+    .filter(([name]) => !known || known.has(name))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, value]) => [name, value >= 1 ? 1 : value >= 0.1 ? 2 : 3]));
   return {
@@ -163,7 +176,7 @@ export async function refresh({ leagueId, outputPath, fetchJson = createCachedFe
   if (!league) throw new Error(`Configured PoE 2 league not returned: ${leagueId}`);
   const query = `?league=${encodeURIComponent(league.id)}&type=Currency`;
   const payload = await fetchJson(`/exchange/current/overview${query}`);
-  const snapshot = buildSnapshot(league, payload, fetchedAt);
+  const snapshot = buildSnapshot(league, payload, fetchedAt, await loadRegistryNames());
 
   // No response cache: no verified upstream ETag contract has been established.
   const previous = await readFile(outputPath, 'utf8').then(JSON.parse).catch(() => null);

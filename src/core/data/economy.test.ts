@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { ECONOMY, ECONOMY_TIERS } from './economy.ts';
 import raw from '../../generated/poe1/economy.json';
+import knownBaseTypesRegistry from '../data/known-base-types.json';
 
 const overrides = parse(
   readFileSync(
@@ -13,8 +14,10 @@ const overrides = parse(
 
 const CATEGORIES = ['currency', 'fragment', 'divination', 'uniqueBase'];
 
+const knownBaseTypes = new Set(knownBaseTypesRegistry.names);
+
 describe('economy overrides', () => {
-  it('only names entries that exist in their category', () => {
+  it('only names known base types in a known category', () => {
     const problems: string[] = [];
     for (const [category, values] of Object.entries(overrides.tiers ?? {})) {
       const tiers = (raw.tiers as Record<string, Record<string, number>>)[
@@ -25,7 +28,11 @@ describe('economy overrides', () => {
         continue;
       }
       for (const [name, tier] of Object.entries(values ?? {})) {
-        if (!(name in tiers)) problems.push(`${category}: "${name}" is missing`);
+        // An override is authored data: it may seed a tier for an item the
+        // snapshot stopped listing, but never a name the game does not know.
+        if (!knownBaseTypes.has(name)) {
+          problems.push(`${category}: "${name}" is not a known base type`);
+        }
         if (![1, 2, 3].includes(tier)) {
           problems.push(`${category}: ${name} has tier ${tier}`);
         }

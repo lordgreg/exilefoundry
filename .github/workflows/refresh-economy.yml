@@ -59,10 +59,15 @@ jobs:
             echo "No PoE 1 economy changes; last-known-good snapshot left untouched."
           fi
       # Golden filters and the behaviour summary embed economy-derived tiers, so
-      # a tier change rewrites them. Both diffs travel with this proposal.
+      # a tier change rewrites them. The compiled presets embed the same tiers,
+      # so they are regenerated first; `npm test` starts with `compile:check` and
+      # would otherwise fail on a stale preset. Both diffs travel with this
+      # proposal.
       - if: steps.detect.outputs.changed == 'true'
-        name: Regenerate golden filters and behaviour summary
-        run: GOLDEN_WRITE=1 AUDIT_WRITE=1 npm test
+        name: Regenerate compiled presets, golden filters and behaviour summary
+        run: |
+          npm run presets:build:poe1
+          GOLDEN_WRITE=1 AUDIT_WRITE=1 npm test
       - if: steps.detect.outputs.changed == 'true'
         run: npm test
       - if: steps.detect.outputs.changed == 'true'

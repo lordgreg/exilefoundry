@@ -47,7 +47,13 @@ if (errors.length > 0) {
 // The economy snapshot stays exactly what poe.ninja returned. Hand-written
 // overrides are merged here, so the browser reads one compiled file and a bad
 // override fails the build instead of shipping silently.
+//
+// An override is authored data, not a market lookup: poe.ninja drops a listing
+// when nobody trades the item, so a hand-written floor must keep working when
+// its fetched tier disappears. Validate the name against the base-type
+// registry instead, which is what the emitted filter actually needs.
 const economy = await readJson('src/generated/poe1/economy.json');
+const knownBaseTypes = new Set((await readJson('src/core/data/known-base-types.json')).names);
 
 const overrideErrors = [];
 for (const [category, values] of Object.entries(overridesDoc.tiers ?? {})) {
@@ -57,10 +63,8 @@ for (const [category, values] of Object.entries(overridesDoc.tiers ?? {})) {
     continue;
   }
   for (const [name, tier] of Object.entries(values ?? {})) {
-    if (!(name in tiers)) {
-      overrideErrors.push(
-        `global-presets.yaml: "${name}" is not in the ${category} tiers`,
-      );
+    if (!knownBaseTypes.has(name)) {
+      overrideErrors.push(`global-presets.yaml: "${name}" is not a known base type`);
       continue;
     }
     if (![1, 2, 3].includes(tier)) {
@@ -71,6 +75,14 @@ for (const [category, values] of Object.entries(overridesDoc.tiers ?? {})) {
     }
     tiers[name] = tier;
   }
+}
+
+// Overrides may add a name the snapshot dropped, so re-sort every category to
+// keep the compiled preset hash stable.
+for (const [category, tiers] of Object.entries(economy.tiers ?? {})) {
+  economy.tiers[category] = Object.fromEntries(
+    Object.entries(tiers).sort(([a], [b]) => a.localeCompare(b)),
+  );
 }
 if (overrideErrors.length > 0) {
   for (const error of overrideErrors) console.error(`error: ${error}`);
