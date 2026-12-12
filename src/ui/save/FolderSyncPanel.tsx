@@ -11,13 +11,14 @@ import {
 import type { FilterFileInfo, WriteProbe } from '../../sync/fileSystem.ts';
 import { copyText } from '../download.ts';
 
-/** `2026-12-12` in the reader's local calendar, not the UTC day. */
-export function savedDate(value: number | string): string {
-  if (typeof value === 'string') return value.slice(0, 10);
+/** `2026-12-12 14:05` in the reader's local calendar and timezone. */
+export function savedDateTime(value: number | string): string {
   const date = new Date(value);
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
+  if (Number.isNaN(date.getTime())) {
+    return typeof value === 'string' ? value.slice(0, 10) : '—';
+  }
+  const pad = (part: number) => `${part}`.padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 /** The folder state both filter pages and the Build Planner already expose. */
@@ -304,7 +305,7 @@ export default function FolderSyncPanel({
         <span className="text-[10px] text-zinc-500">{connectionLabel(folder)}</span>
         {currentFile && (
           <span className="text-[10px] text-zinc-400">
-            Last saved {savedDate(currentFile.modified)}
+            Last saved {savedDateTime(currentFile.modified)}
           </span>
         )}
       </div>

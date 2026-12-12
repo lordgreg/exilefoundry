@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
-import FolderSyncPanel, { savedDate } from './FolderSyncPanel.tsx';
+import FolderSyncPanel, { savedDateTime } from './FolderSyncPanel.tsx';
 import { FILTER_PREFIX, SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
@@ -222,7 +222,7 @@ export default function SaveBuildPanel({
                 )}
               </span>
               <span className="text-[10px] text-zinc-400">
-                {savedDate(build.updatedAt ?? build.createdAt)}
+                {savedDateTime(build.updatedAt ?? build.createdAt)}
               </span>
               <span className="text-[10px] text-zinc-400">
                 {build.customRules?.length
@@ -330,7 +330,7 @@ export default function SaveBuildPanel({
                     <tr key={file.name} className="border-t border-ink-800">
                       <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
                       <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
-                      <td className="py-1 pr-3 text-zinc-400">{savedDate(file.modified)}</td>
+                      <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
                       <td className="py-1">
                         {updateKind !== null && file.selection && (
                           <button
