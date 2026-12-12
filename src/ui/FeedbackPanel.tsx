@@ -1,4 +1,8 @@
-import { getFeedback, FEEDBACK_FETCHED_AT } from '../compiled-data/feedback.ts';
+import {
+  feedbackFetchedAt,
+  getFeedback,
+  type FeedbackGame,
+} from '../compiled-data/feedback.ts';
 
 function votesLabel(counts: { up: number; down: number }): string {
   const total = counts.up + counts.down;
@@ -11,8 +15,14 @@ function votesLabel(counts: { up: number; down: number }): string {
  * into the bundle by the daily feedback Action; the vote itself happens on the
  * community Discord, so the page makes no network call.
  */
-export default function FeedbackPanel({ buildId }: { buildId: string }) {
-  const feedback = getFeedback(buildId);
+export default function FeedbackPanel({
+  game,
+  buildId,
+}: {
+  game: FeedbackGame;
+  buildId: string;
+}) {
+  const feedback = getFeedback(game, buildId);
   if (!feedback) {
     return (
       <section
@@ -67,7 +77,7 @@ export default function FeedbackPanel({ buildId }: { buildId: string }) {
       <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
         Votes live in our Discord server, so they need a Discord account and
         membership of the server. Counts last updated{' '}
-        {FEEDBACK_FETCHED_AT.slice(0, 10)}. This is feedback, not a ranking: it
+        {feedbackFetchedAt(game).slice(0, 10)}. This is feedback, not a ranking: it
         never changes the catalogue order or the editorial rating.
       </p>
     </section>

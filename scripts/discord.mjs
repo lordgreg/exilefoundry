@@ -3,7 +3,7 @@
  *
  * - `scripts/announce-release.mjs` posts a release announcement through a
  *   webhook, which is unauthenticated and write-only.
- * - `scripts/feedback-poe1/refresh.mjs` reads guide feedback through a bot
+ * - `scripts/feedback/refresh.mjs` reads guide feedback through a bot
  *   token, because reading reactions is not possible through a webhook.
  *
  * Neither path is called from the browser: the site only ever reads the

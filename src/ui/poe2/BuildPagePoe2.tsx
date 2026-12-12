@@ -239,7 +239,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     >
 
       <BuildIntroduction build={introduction} notice={guide.notice} />
-      <FeedbackPanel buildId={guide.id} />
+      <FeedbackPanel game="poe2" buildId={guide.id} />
 
       <section
         id="guide"

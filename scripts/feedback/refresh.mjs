@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 /**
- * Refreshes the baked visitor feedback for every verified PoE 1 build.
+ * Refreshes the baked visitor feedback for every published build guide.
  *
  *   npm run feedback:refresh            # create missing posts, fetch counts
  *   npm run feedback:refresh -- --dry-run
  *
- * Each verified build gets one post in the `#build-feedback` forum channel, and
- * visitors vote with the 👍/👎 reactions on its starter message. This script
- * reads those reactions through the Discord bot API and writes
- * `src/generated/poe1/feedback.json`, so the static site never calls Discord at
- * runtime. It creates a post only when the build has none, and it leaves
+ * Each guide, in both games, gets one post in the `#build-feedback` forum
+ * channel, and visitors vote with the 👍/👎 reactions on its starter message.
+ * This script reads those reactions through the Discord bot API and writes
+ * `src/generated/<game>/feedback.json`, so the static site never calls Discord
+ * at runtime. It creates a post only when the guide has none, and it leaves
  * `fetchedAt` alone when no count moved, so a quiet day produces no PR.
+ *
+ * The two games share one forum because build ids are unique across them. PoE 1
+ * contributes its verified builds; every authored PoE 2 guide is published, so
+ * all of them are included.
  *
  * Requires a bot with `View Channels`, `Read Message History`, `Create Posts`
  * and `Add Reactions`, plus:
@@ -19,7 +23,7 @@
  *   DISCORD_GUILD_ID           server that owns the forum channel
  *   DISCORD_FORUM_CHANNEL_ID   the `#build-feedback` forum channel
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DiscordRequestError, discordRequest } from '../discord.mjs';
@@ -34,12 +38,45 @@ import {
 } from '../../src/core/discord.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const outPath = resolve(root, 'src/generated/poe1/feedback.json');
 const dryRun = process.argv.includes('--dry-run');
 
 const token = process.env.DISCORD_BOT_TOKEN;
 const guildId = process.env.DISCORD_GUILD_ID;
 const forumId = process.env.DISCORD_FORUM_CHANNEL_ID;
+
+/** PoE 1 ships a compiled index; only builds that passed the gates vote. */
+function readPoe1Builds() {
+  const index = JSON.parse(
+    readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
+  );
+  return index.builds
+    .filter((build) => build.status === 'verified')
+    .map((build) => ({ id: build.id, name: build.name }));
+}
+
+/** PoE 2 guides are authored as published JSON, so there is no gate to filter. */
+function readPoe2Builds() {
+  const directory = resolve(root, 'src/builds-poe2');
+  return readdirSync(directory)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) =>
+      JSON.parse(readFileSync(resolve(directory, name), 'utf8')),
+    )
+    .map((build) => ({ id: build.id, name: build.name }));
+}
+
+const games = [
+  {
+    game: 'poe1',
+    outPath: resolve(root, 'src/generated/poe1/feedback.json'),
+    builds: readPoe1Builds(),
+  },
+  {
+    game: 'poe2',
+    outPath: resolve(root, 'src/generated/poe2/feedback.json'),
+    builds: readPoe2Builds(),
+  },
+];
 
 /** The starter message is the oldest message in the thread. */
 async function readStarterMessage(threadId) {
@@ -79,6 +116,32 @@ async function listForumThreads() {
   return threads;
 }
 
+let forumIndex;
+
+/** Marker -> post, built once per run and shared by both games. */
+function forumPosts() {
+  forumIndex ??= (async () => {
+    const byBuild = new Map();
+    for (const threadId of await listForumThreads()) {
+      const starter = await readStarterMessage(threadId);
+      const buildId = starter ? parseFeedbackMarker(starter.content) : undefined;
+      if (!buildId) continue;
+      const found = {
+        thread: threadId,
+        message: starter.id,
+        ...reactionCounts(starter),
+      };
+      // Duplicate posts are a human mistake; the oldest one owns the votes.
+      const existing = byBuild.get(buildId);
+      if (!existing || BigInt(threadId) < BigInt(existing.thread)) {
+        byBuild.set(buildId, found);
+      }
+    }
+    return byBuild;
+  })();
+  return forumIndex;
+}
+
 /** Seed both reactions so members click instead of hunting the emoji picker. */
 async function seedReactions(threadId, messageId) {
   for (const emoji of [UP_REACTION, DOWN_REACTION]) {
@@ -89,29 +152,7 @@ async function seedReactions(threadId, messageId) {
   }
 }
 
-async function main() {
-  for (const [name, value] of Object.entries({
-    DISCORD_BOT_TOKEN: token,
-    DISCORD_GUILD_ID: guildId,
-    DISCORD_FORUM_CHANNEL_ID: forumId,
-  })) {
-    if (!value) throw new Error(`${name} is not set; cannot read guide feedback.`);
-  }
-
-  const channel = await discordRequest(`/channels/${forumId}`, { token });
-  if (channel.type !== 15) {
-    throw new Error(
-      `DISCORD_FORUM_CHANNEL_ID points at "${channel.name}" (type ${channel.type}), not a forum channel.`,
-    );
-  }
-
-  const index = JSON.parse(
-    readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-  );
-  const verified = index.builds
-    .filter((build) => build.status === 'verified')
-    .sort((a, b) => a.id.localeCompare(b.id));
-
+async function refreshGame({ game, outPath, builds }) {
   const previous = existsSync(outPath)
     ? JSON.parse(readFileSync(outPath, 'utf8'))
     : null;
@@ -120,7 +161,7 @@ async function main() {
   /** build id -> { thread, message, up, down } */
   const resolved = new Map();
 
-  for (const build of verified) {
+  for (const build of builds) {
     const cached = known[build.id];
     if (!cached?.thread || !cached?.message) continue;
     try {
@@ -141,41 +182,26 @@ async function main() {
   }
 
   /** A partial listing must abort before anything is created. */
-  const needPost = verified.filter((build) => !resolved.has(build.id));
+  const needPost = builds.filter((build) => !resolved.has(build.id));
   if (needPost.length > 0) {
-    const byBuild = new Map();
-    for (const threadId of await listForumThreads()) {
-      const starter = await readStarterMessage(threadId);
-      const buildId = starter ? parseFeedbackMarker(starter.content) : undefined;
-      if (!buildId) continue;
-      const found = {
-        thread: threadId,
-        message: starter.id,
-        ...reactionCounts(starter),
-      };
-      const existing = byBuild.get(buildId);
-      // Duplicate posts are a human mistake; the oldest one owns the votes.
-      if (!existing || BigInt(threadId) < BigInt(existing.thread)) {
-        byBuild.set(buildId, found);
-      }
-    }
+    const found = await forumPosts();
     for (const build of [...needPost]) {
-      const found = byBuild.get(build.id);
-      if (!found) continue;
-      resolved.set(build.id, found);
+      const post = found.get(build.id);
+      if (!post) continue;
+      resolved.set(build.id, post);
       needPost.splice(needPost.indexOf(build), 1);
     }
   }
 
   if (dryRun) {
     console.log(
-      `${verified.length} verified builds, ${resolved.size} posts found, ${needPost.length} would be created`,
+      `${game}: ${builds.length} builds, ${resolved.size} posts found, ${needPost.length} would be created`,
     );
     for (const build of needPost) {
       const payload = forumThreadPayload(build);
       console.log(`\n${payload.name}\n${payload.message.content}`);
     }
-    return;
+    return false;
   }
 
   for (const build of needPost) {
@@ -197,14 +223,15 @@ async function main() {
       up: 0,
       down: 0,
     });
-    console.log(`${build.id}: created post ${thread.id}`);
+    console.log(`${game} ${build.id}: created post ${thread.id}`);
   }
 
-  const builds = {};
-  for (const build of verified) {
+  const sorted = [...builds].sort((a, b) => a.id.localeCompare(b.id));
+  const entries = {};
+  for (const build of sorted) {
     const entry = resolved.get(build.id);
     if (!entry) continue;
-    builds[build.id] = {
+    entries[build.id] = {
       thread: entry.thread,
       message: entry.message,
       url: forumThreadUrl(guildId, entry.thread),
@@ -213,25 +240,47 @@ async function main() {
     };
   }
 
-  if (previous && JSON.stringify(previous.builds) === JSON.stringify(builds)) {
-    console.log('feedback unchanged; fetchedAt left alone');
-    return;
+  if (previous && JSON.stringify(previous.builds) === JSON.stringify(entries)) {
+    console.log(`${game}: feedback unchanged; fetchedAt left alone`);
+    return false;
   }
 
   writeFileSync(
     outPath,
     `${JSON.stringify(
-      { schemaVersion: 1, fetchedAt: new Date().toISOString(), builds },
+      { schemaVersion: 1, fetchedAt: new Date().toISOString(), builds: entries },
       null,
       2,
     )}\n`,
   );
   console.log(
-    `feedback: ${verified.length} builds, ${Object.values(builds).reduce(
-      (total, entry) => total + entry.up + entry.down,
-      0,
-    )} votes`,
+    `${game}: ${Object.values(entries).length} builds, ${Object.values(
+      entries,
+    ).reduce((total, entry) => total + entry.up + entry.down, 0)} votes`,
   );
+  return true;
+}
+
+async function main() {
+  for (const [name, value] of Object.entries({
+    DISCORD_BOT_TOKEN: token,
+    DISCORD_GUILD_ID: guildId,
+    DISCORD_FORUM_CHANNEL_ID: forumId,
+  })) {
+    if (!value) throw new Error(`${name} is not set; cannot read guide feedback.`);
+  }
+
+  const channel = await discordRequest(`/channels/${forumId}`, { token });
+  if (channel.type !== 15) {
+    throw new Error(
+      `DISCORD_FORUM_CHANNEL_ID points at "${channel.name}" (type ${channel.type}), not a forum channel.`,
+    );
+  }
+
+  for (const entry of games) {
+    await refreshGame(entry);
+  }
+  console.log(`feedback refreshed for ${games.length} games`);
 }
 
 main().catch((error) => {

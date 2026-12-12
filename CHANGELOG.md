@@ -6,13 +6,14 @@ All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
 Feedback moves to Discord, and a new tagline
 
-- **Guide feedback moves to the community Discord.** Each verified PoE 1 guide
-  has one post in the `#build-feedback` forum channel, and the 👍/👎 reactions on
-  that post are the counts the guide page shows. The daily `refresh-feedback`
-  Action creates a missing post, seeds both reactions so members can click
-  instead of hunting the emoji picker, and bakes the counts into
-  `src/generated/poe1/feedback.json`. Voting needs a Discord account; the site
-  still makes no network call, and no username or message text is published.
+- **Guide feedback moves to the community Discord.** Every verified PoE 1 guide
+  and every published PoE 2 guide has one post in the `#build-feedback` forum
+  channel, and the 👍/👎 reactions on that post are the counts the guide page
+  shows. The daily `refresh-feedback` Action creates a missing post, seeds both
+  reactions so members can click instead of hunting the emoji picker, and bakes
+  the counts into `src/generated/<game>/feedback.json`. Voting needs a Discord
+  account; the site still makes no network call, and no username or message text
+  is published.
 - **One bot token replaces the issue API.** The Action authenticates as a bot
   with `View Channels`, `Read Message History`, `Create Posts` and
   `Add Reactions`, reads one message per build, and subtracts its own seeded
@@ -24,8 +25,7 @@ Feedback moves to Discord, and a new tagline
 - **The community invite is new.** `DISCORD_URL`, the rendered docs header and
   the Community page carry `https://discord.gg/mDWsghJGBD`.
 - **Votes are still feedback, not a ranking.** Catalogue order and editorial
-  ratings are untouched, and PoE 2 guides show no counts because they have no
-  forum posts yet.
+  ratings are untouched, and each game reads only its own baked report.
 - **The site carries a new tagline.** `SITE_TAGLINE` (header, footer, landing
   page), the documentation header, the README and the package description read
   "Verified guides. Data-driven filters."

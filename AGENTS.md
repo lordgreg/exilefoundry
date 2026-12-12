@@ -298,7 +298,7 @@ agents/skills/    guide generator/reviewer instructions
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
 | Behaviour audit page / report | `src/core/audit/`, `src/ui/audit/FilterAuditPage.tsx` |
-| Visitor feedback | `src/core/discord.ts`, `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
+| Visitor feedback | `src/core/discord.ts`, `scripts/feedback/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |
 | Folder writing / download | `src/sync/` |

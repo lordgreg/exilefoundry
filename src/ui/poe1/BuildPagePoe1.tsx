@@ -306,7 +306,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         }
       >
         <BuildIntroduction build={build} notice={build.notice} />
-        <FeedbackPanel buildId={build.id} />
+        <FeedbackPanel game="poe1" buildId={build.id} />
 
         {build.stale ? (
           <p className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs leading-relaxed text-rose-200">
