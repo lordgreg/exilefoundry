@@ -133,7 +133,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
 | `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |
-| `refresh-feedback.yml` | 05:37 UTC daily, manual | Re-reads guide feedback reactions and bakes the counts into `automation/refresh-feedback`. |
+| `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
@@ -298,7 +298,7 @@ agents/skills/    guide generator/reviewer instructions
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
 | Behaviour audit page / report | `src/core/audit/`, `src/ui/audit/FilterAuditPage.tsx` |
-| Visitor feedback | `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
+| Visitor feedback | `src/core/discord.ts`, `scripts/feedback/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |
 | Folder writing / download | `src/sync/` |

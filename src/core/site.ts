@@ -19,7 +19,7 @@ export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
  * docs header rendered by `scripts/docs/build-docs.mjs`, because those files
  * cannot import this module. Rotating the invite means editing all three.
  */
-export const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
+export const DISCORD_URL = 'https://discord.gg/mDWsghJGBD';
 
 /**
  * Legacy brand names that must still be recognised when reading filters,

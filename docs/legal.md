@@ -43,11 +43,13 @@ Economy-based currency, divination card, and unique item tiers are compiled at b
 | **Runtime network calls** | None; all data is compiled and bundled at build time |
 | **Analytics and cookies** | None; no tracking scripts or telemetry |
 | **Local storage** | Saved builds, My rules, and folder handles stay in your browser |
-| **External links** | Optional `pobb.in` links, GitHub links and the community Discord invite leave the site |
+| **External links** | Optional `pobb.in` links, GitHub links and the community Discord leave the site |
 
 ## External links
 
 Build guides may include optional links to third-party community tools such as `pobb.in` for one-click Path of Building sharing, as well as links to GitHub for issues and source code and to the community [Discord server](./community.html) for support. Opening those links navigates away from ExileFoundry to an external service governed by its own terms and privacy policy.
+
+Guide feedback is collected as 👍/👎 reactions on per-build posts in the community Discord. The scheduled Action that reads them bakes only aggregate counts into the site: no Discord username, message or reaction is ever published, and the site itself makes no request to Discord.
 
 ## Game-client filter safety
 
