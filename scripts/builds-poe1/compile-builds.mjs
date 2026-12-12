@@ -404,26 +404,56 @@ for (const name of ['pob-links.json']) {
   const path = resolve(outDir, name);
   if (existsSync(path)) preserved.set(path, readFileSync(path, 'utf8'));
 }
-rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
-for (const [path, content] of preserved) {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, content);
-}
-writeFileSync(resolve(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
-writeFileSync(
+
+/** Every file this compile owns, keyed by its absolute path. */
+const outputs = new Map(preserved);
+outputs.set(resolve(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
+outputs.set(
   resolve(root, 'src/generated/poe1/pantheon.json'),
   `${JSON.stringify(pantheon, null, 2)}\n`,
 );
-writeFileSync(
+outputs.set(
   resolve(root, 'src/generated/poe1/ascendancies-full.json'),
   `${JSON.stringify(ascendanciesFull, null, 2)}\n`,
 );
 for (const build of builds) {
-  writeFileSync(
+  outputs.set(
     resolve(outDir, `${build.id}.json`),
     `${JSON.stringify(build, null, 2)}\n`,
   );
+}
+
+if (process.argv.includes('--check')) {
+  let stale = false;
+  for (const [path, content] of outputs) {
+    const current = existsSync(path) ? readFileSync(path, 'utf8') : undefined;
+    if (current !== content) {
+      console.log(`${path}: stale`);
+      stale = true;
+    }
+  }
+  const expected = new Set(outputs.keys());
+  if (existsSync(outDir)) {
+    for (const name of readdirSync(outDir)) {
+      const path = resolve(outDir, name);
+      if (!expected.has(path)) {
+        console.log(`${path}: unexpected`);
+        stale = true;
+      }
+    }
+  }
+  if (stale) {
+    process.exitCode = 1;
+  } else {
+    console.log(`builds: ${outputs.size} files up to date`);
+  }
+} else {
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  for (const [path, content] of outputs) {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
+  }
 }
 
 console.log(

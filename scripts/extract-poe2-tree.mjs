@@ -14,7 +14,8 @@
  * SHA-256 does not match it, and records the pin in the geometry's `source`.
  */
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compilePoe2TreeGeometryFromOfficial } from '../src/core/assets/official-tree/compile.ts';
@@ -56,6 +57,7 @@ function sha256(bytes) {
 }
 
 async function main() {
+  const check = process.argv.includes('--check');
   const args = parseArgs(process.argv.slice(2));
   const pinned = requireOfficialTreeSource('poe2-passive');
   const pinnedFile = pinned.sourceFiles.find((file) => file.path === pinned.dataFile)
@@ -82,7 +84,12 @@ async function main() {
   };
   const data = JSON.parse(bytes.toString('utf8'));
   const geometry = compilePoe2TreeGeometryFromOfficial(data, source);
-  await writeFile(args.output, `${JSON.stringify(geometry, null, 2)}\n`);
+  const status = await writeGenerated(
+    args.output,
+    `${JSON.stringify(geometry, null, 2)}\n`,
+    { check },
+  );
+  if (status === 'stale') process.exitCode = 1;
 
   const positioned = geometry.nodes.length - geometry.unpositionedNodes.length;
   console.log(

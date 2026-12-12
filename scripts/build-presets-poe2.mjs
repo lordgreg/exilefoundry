@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { PIN, validateReview } from './extract-repoe-poe2.mjs';
+import { writeGenerated } from './lib/write-generated.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = resolve(ROOT, 'src/presets/poe2/filter');
@@ -239,6 +239,7 @@ export function compilePoe2PresetData(documents, registry, review) {
 }
 
 async function main() {
+  const check = process.argv.includes('--check');
   const [families, ascendancies, builds, globals, registry, review] =
     await Promise.all([
       readYaml(resolve(SOURCE, 'group-families.yaml')),
@@ -259,8 +260,10 @@ async function main() {
     registry,
     review,
   );
-  await mkdir(dirname(OUTPUT), { recursive: true });
-  await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
+  const status = await writeGenerated(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, {
+    check,
+  });
+  if (status === 'stale') process.exitCode = 1;
   console.log(
     `Compiled ${output.families.length} families, ${output.ascendancies.length} ascendancies, ${output.phases.length} phases, and ${output.strictness.length} strictness levels to src/generated/poe2/presets.json`,
   );

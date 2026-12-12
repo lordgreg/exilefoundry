@@ -32,6 +32,13 @@ Feedback moves to Discord, and a new tagline
   the Community page carry `https://discord.gg/mDWsghJGBD`.
 - **Votes are still feedback, not a ranking.** Catalogue order and editorial
   ratings are untouched, and each game reads only its own baked report.
+- **One grammar for commands, filenames and generated data.** `npm run` names end
+  in their game (`presets:build:poe1`, `gems:extract:poe2`) and shared commands
+  stay neutral; every generator takes `--check`, and `npm test` runs
+  `compile:check` so a stale committed preset, build or filter-build list fails
+  CI instead of being quietly rewritten. Source modules are kebab-case,
+  components PascalCase, and two tests keep the command list and the filenames
+  honest.
 - **The site carries a new tagline.** `SITE_TAGLINE` (header, footer, landing
   page), the documentation header, the README and the package description read
   "Verified guides. Data-driven filters."

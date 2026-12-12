@@ -7,10 +7,11 @@
  * The gear focus stays in the compiled preset families; a build only records
  * the family it belongs to.
  */
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
+import { writeGenerated } from './lib/write-generated.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
@@ -90,8 +91,11 @@ async function main() {
       .map((name) => readFile(resolve(BUILDS, name), 'utf8').then(JSON.parse)),
   );
   const output = compileFilterBuilds(guides, presets.families ?? [], league);
-  await mkdir(dirname(OUTPUT), { recursive: true });
-  await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
+  const check = process.argv.includes('--check');
+  const status = await writeGenerated(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, {
+    check,
+  });
+  if (status === 'stale') process.exitCode = 1;
   console.log(`Compiled ${output.builds.length} PoE 2 filter build profiles to src/generated/poe2/filter-builds.json`);
 }
 

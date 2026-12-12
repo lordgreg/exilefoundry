@@ -18,9 +18,9 @@
  * Override the pin with REPOE_REF=<commit> for a one-off run.
  */
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { failWhenStale, maskTimestamps, writeGenerated } from './lib/write-generated.mjs';
 
 /** Export 3.30.0.4.3, published by repoe-fork/repoe-fork.github.io. */
 const REF = process.env.REPOE_REF ?? '1d825f53356023dee0fbb3ec23d94057da8fe0ac';
@@ -215,35 +215,44 @@ const output = {
   items,
 };
 
-await mkdir(dirname(OUT), { recursive: true });
-await writeFile(OUT, `${JSON.stringify(output, null, 0)}\n`);
-await writeFile(
-  KNOWN_OUT,
-  `${JSON.stringify(
-    {
-      meta: { ...output.meta, count: knownNames.length },
-      names: knownNames,
-    },
-    null,
-    0,
-  )}\n`,
-);
-await writeFile(
-  CLASSES_OUT,
-  `${JSON.stringify(
-    {
-      meta: {
-        source: SOURCE,
-        ref: REF,
-        generatedAt: new Date().toISOString(),
-        count: knownClassNames.length,
+const check = process.argv.includes('--check');
+const results = [
+  await writeGenerated(OUT, `${JSON.stringify(output, null, 0)}\n`, {
+    check,
+    normalize: maskTimestamps,
+  }),
+  await writeGenerated(
+    KNOWN_OUT,
+    `${JSON.stringify(
+      {
+        meta: { ...output.meta, count: knownNames.length },
+        names: knownNames,
       },
-      names: knownClassNames,
-    },
-    null,
-    0,
-  )}\n`,
-);
+      null,
+      0,
+    )}\n`,
+    { check, normalize: maskTimestamps },
+  ),
+  await writeGenerated(
+    CLASSES_OUT,
+    `${JSON.stringify(
+      {
+        meta: {
+          source: SOURCE,
+          ref: REF,
+          generatedAt: new Date().toISOString(),
+          count: knownClassNames.length,
+        },
+        names: knownClassNames,
+      },
+      null,
+      0,
+    )}\n`,
+    { check, normalize: maskTimestamps },
+  ),
+];
+failWhenStale(results);
+
 console.log(`Wrote ${items.length} base types to ${OUT}`);
 console.log(`Wrote ${knownNames.length} known BaseType names to ${KNOWN_OUT}`);
 console.log(`Wrote ${knownClassNames.length} known Class names to ${CLASSES_OUT}`);
