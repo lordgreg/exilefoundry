@@ -8,10 +8,31 @@ import {
 
 const OWNED_BUILD_NAME = /^exilefoundry-[a-z0-9]+(?:-[a-z0-9]+)*\.build$/;
 
+export interface BuildFileInfo {
+  name: string;
+  size: number;
+  modified: number;
+}
+
 export interface BuildFileHeader {
   name: string;
   author: string;
   link: string;
+}
+
+/** Every `.build` in a folder; only the timestamp is shown in the save panel. */
+export async function listBuildFiles(
+  handle: FileSystemDirectoryHandle,
+): Promise<BuildFileInfo[]> {
+  const files: BuildFileInfo[] = [];
+  for await (const entry of handle.values()) {
+    if (entry.kind !== 'file' || !entry.name.toLowerCase().endsWith('.build')) {
+      continue;
+    }
+    const file = await (entry as FileSystemFileHandle).getFile();
+    files.push({ name: entry.name, size: file.size, modified: file.lastModified });
+  }
+  return files.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** New writes only: portable lowercase slug with the current prefix. */

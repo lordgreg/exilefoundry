@@ -8,7 +8,7 @@ import {
   writeHint,
   type Platform,
 } from '../../sync/platform.ts';
-import type { FilterFileInfo, WriteProbe } from '../../sync/fileSystem.ts';
+import type { WriteProbe } from '../../sync/fileSystem.ts';
 import { copyText } from '../download.ts';
 
 /** `2026-12-12 14:05` in the reader's local calendar and timezone. */
@@ -21,6 +21,12 @@ export function savedDateTime(value: number | string): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+/** Enough file metadata for the last-saved timestamp. */
+export interface SavedFileInfo {
+  name: string;
+  modified: number;
+}
+
 /** The folder state both filter pages and the Build Planner already expose. */
 export interface FolderSyncState {
   supported: boolean;
@@ -30,8 +36,8 @@ export interface FolderSyncState {
   probe: WriteProbe | null;
   status: string | null;
   busy: boolean;
-  /** The listed files, when this folder exposes them (filters, not Build Planner). */
-  files?: readonly FilterFileInfo[];
+  /** The listed files, when this folder exposes them. */
+  files?: readonly SavedFileInfo[];
   choose: () => Promise<void>;
   grant: () => Promise<void>;
   test: () => Promise<void>;

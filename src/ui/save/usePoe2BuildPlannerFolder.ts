@@ -7,7 +7,12 @@ import {
   supportsDirectoryPicker,
   type WriteProbe,
 } from '../../sync/fileSystem.ts';
-import { validateBuildArtifact, writeBuildFile } from '../../sync/buildFiles.ts';
+import {
+  listBuildFiles,
+  validateBuildArtifact,
+  writeBuildFile,
+  type BuildFileInfo,
+} from '../../sync/buildFiles.ts';
 import {
   syncBuildPlannerFile,
   type BuildPlannerSyncResult,
@@ -43,6 +48,8 @@ export interface Poe2BuildPlannerFolder {
   status: string | null;
   probe: WriteProbe | null;
   busy: boolean;
+  /** The `.build` files in the folder, for the last-saved timestamp. */
+  files: readonly BuildFileInfo[];
   choose: () => Promise<void>;
   grant: () => Promise<void>;
   test: () => Promise<void>;
@@ -69,11 +76,23 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
   const [status, setStatus] = useState<string | null>(null);
   const [probe, setProbe] = useState<WriteProbe | null>(null);
   const [busy, setBusy] = useState(false);
+  const [files, setFiles] = useState<readonly BuildFileInfo[]>([]);
 
   const restoreEpoch = useRef(0);
   const abandonRestore = useCallback(() => {
     restoreEpoch.current += 1;
   }, []);
+
+  const refreshFiles = useCallback(
+    async (directory: FileSystemDirectoryHandle) => {
+      try {
+        setFiles(await listBuildFiles(directory));
+      } catch {
+        setFiles([]);
+      }
+    },
+    [],
+  );
 
   const runProbe = useCallback(
     async (directory: FileSystemDirectoryHandle) => {
@@ -81,6 +100,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
       try {
         const result = await probeDirectory(directory);
         setProbe(result.write);
+        await refreshFiles(directory);
         if (!result.read) {
           setStatus('The folder could not be read. Choose it again.');
         } else if (result.write === 'ok') {
@@ -101,7 +121,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         setBusy(false);
       }
     },
-    [platform],
+    [platform, refreshFiles],
   );
 
   useEffect(() => {
@@ -125,6 +145,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         setStatus(
           `Restored the BuildPlanner folder ${stored.name}. Choose Test access to prove writing.`,
         );
+        await refreshFiles(stored);
       } catch {
         if (restoreEpoch.current === epoch) {
           setStatus('The saved BuildPlanner folder could not be restored. Choose it again.');
@@ -134,7 +155,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     return () => {
       restoreEpoch.current += 1;
     };
-  }, []);
+  }, [refreshFiles]);
 
   const choose = useCallback(async () => {
     if (!supported) return;
@@ -154,6 +175,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         await runProbe(directory);
       } else {
         setProbe(null);
+        setFiles([]);
         setStatus('Folder selected, but write permission was not granted. Retry access below.');
       }
     } catch (error) {
@@ -234,6 +256,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
           textHash: hashText(checked.text),
         }, GAME);
         setProbe('ok');
+        await refreshFiles(handle);
         return {
           ok: true,
           message: backup
@@ -250,7 +273,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         setBusy(false);
       }
     },
-    [abandonRestore, handle, platform],
+    [abandonRestore, handle, platform, refreshFiles],
   );
 
   const autoWrite = useCallback(
@@ -280,13 +303,16 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
           },
           { fileName, text, ...(verifyText ? { verifyText } : {}) },
         );
-        if (result.ok) setProbe('ok');
+        if (result.ok) {
+          setProbe('ok');
+          await refreshFiles(handle);
+        }
         return result;
       } finally {
         setBusy(false);
       }
     },
-    [handle],
+    [handle, refreshFiles],
   );
 
   const forget = useCallback(async () => {
@@ -299,6 +325,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     setHandle(null);
     setPermission('unknown');
     setProbe(null);
+    setFiles([]);
     setStatus('BuildPlanner folder forgotten.');
   }, [abandonRestore]);
 
@@ -312,6 +339,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     status: status ?? (handle ? null : pathHint),
     probe,
     busy,
+    files,
     choose,
     grant,
     test,
