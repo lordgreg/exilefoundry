@@ -19,7 +19,8 @@ Feedback moves to Discord, and a new tagline
   `Add Reactions`, reads one message per build, and subtracts its own seeded
   reaction. A missing token fails the run instead of freezing the counts behind
   a green check, and a partial thread listing aborts it before any post is
-  created. The `guide-feedback` issues are superseded and can be closed.
+  created. The 26 old `guide-feedback` issues are deleted, not closed, so no
+  zero-vote issue can be mistaken for a live vote booth.
 - **The `#feedback` channel is now `#site-feedback`.** The rename separates site
   and filter reports from the per-guide posts in `#build-feedback`.
 - **The community invite is new.** `DISCORD_URL`, the rendered docs header and
