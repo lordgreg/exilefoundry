@@ -21,6 +21,11 @@ Feedback moves to Discord, and a new tagline
   a green check, and a partial thread listing aborts it before any post is
   created. The 26 old `guide-feedback` issues are deleted, not closed, so no
   zero-vote issue can be mistaken for a live vote booth.
+- **Posts carry their game and can be restyled.** Titles read `[PoE 1]` or
+  `[PoE 2]`, and a post takes the matching forum tag when the channel defines
+  one. The manual run accepts `restyle`, which rewrites an existing post's title
+  and body in place — reactions survive the edit — using `Manage Threads` and
+  `Send Messages in Threads` on top of the four reading permissions.
 - **The `#feedback` channel is now `#site-feedback`.** The rename separates site
   and filter reports from the per-guide posts in `#build-feedback`.
 - **The community invite is new.** `DISCORD_URL`, the rendered docs header and

@@ -2,8 +2,9 @@
 /**
  * Refreshes the baked visitor feedback for every published build guide.
  *
- *   npm run feedback:refresh            # create missing posts, fetch counts
- *   npm run feedback:refresh -- --dry-run
+ *   npm run feedback:refresh              # create missing posts, fetch counts
+ *   npm run feedback:refresh -- --restyle  # also rewrite titles and bodies
+ *   npm run feedback:refresh -- --dry-run  # print the plan, write nothing
  *
  * Each guide, in both games, gets one post in the `#build-feedback` forum
  * channel, and visitors vote with the 👍/👎 reactions on its starter message.
@@ -17,7 +18,8 @@
  * all of them are included.
  *
  * Requires a bot with `View Channels`, `Read Message History`, `Create Posts`
- * and `Add Reactions`, plus:
+ * and `Add Reactions`; `--restyle` also needs `Manage Threads` and
+ * `Send Messages in Threads`. Plus:
  *
  *   DISCORD_BOT_TOKEN          bot token
  *   DISCORD_GUILD_ID           server that owns the forum channel
@@ -40,6 +42,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const dryRun = process.argv.includes('--dry-run');
+const restyle = process.argv.includes('--restyle');
 
 const token = process.env.DISCORD_BOT_TOKEN;
 const guildId = process.env.DISCORD_GUILD_ID;
@@ -130,6 +133,7 @@ function forumPosts() {
       const found = {
         thread: threadId,
         message: starter.id,
+        content: starter.content ?? '',
         ...reactionCounts(starter),
       };
       // Duplicate posts are a human mistake; the oldest one owns the votes.
@@ -150,6 +154,47 @@ async function seedReactions(threadId, messageId) {
       `/channels/${threadId}/messages/${messageId}/reactions/${reactionPath(emoji)}/@me`,
       { token, method: 'PUT' },
     );
+  }
+}
+
+/**
+ * Rewrite the title, tag and starter message of posts created by an older
+ * revision of the copy. Editing a message keeps its reactions, so votes survive
+ * a restyle. Opt-in, because it writes to public posts and needs `Manage
+ * Threads` and `Send Messages in Threads`.
+ */
+async function restylePosts({ game, builds, resolved, tagId }) {
+  for (const build of builds) {
+    const entry = resolved.get(build.id);
+    if (!entry) continue;
+    const wanted = forumThreadPayload(build, game, tagId);
+    const thread = await discordRequest(`/channels/${entry.thread}`, { token });
+
+    const currentTags = thread.applied_tags ?? [];
+    const tags = tagId ? [...new Set([...currentTags, tagId])] : currentTags;
+    const patch = {};
+    if (thread.name !== wanted.name) patch.name = wanted.name;
+    if (JSON.stringify(tags) !== JSON.stringify(currentTags)) {
+      patch.applied_tags = tags;
+    }
+    if (Object.keys(patch).length > 0) {
+      await discordRequest(`/channels/${entry.thread}`, {
+        token,
+        method: 'PATCH',
+        body: patch,
+      });
+      console.log(
+        `${game} ${build.id}: restyled thread (${Object.keys(patch).join(', ')})`,
+      );
+    }
+
+    if (entry.content !== wanted.message.content) {
+      await discordRequest(
+        `/channels/${entry.thread}/messages/${entry.message}`,
+        { token, method: 'PATCH', body: wanted.message },
+      );
+      console.log(`${game} ${build.id}: rewrote the starter message`);
+    }
   }
 }
 
@@ -174,6 +219,7 @@ async function refreshGame({ game, outPath, builds, tags }) {
       resolved.set(build.id, {
         thread: cached.thread,
         message: cached.message,
+        content: message.content ?? '',
         ...reactionCounts(message),
       });
     } catch (error) {
@@ -207,10 +253,11 @@ async function refreshGame({ game, outPath, builds, tags }) {
   }
 
   for (const build of needPost) {
+    const payload = forumThreadPayload(build, game, tagId);
     const thread = await discordRequest(`/channels/${forumId}/threads`, {
       token,
       method: 'POST',
-      body: forumThreadPayload(build, game, tagId),
+      body: payload,
     });
     const starter = await readStarterMessage(thread.id);
     if (!starter) {
@@ -222,10 +269,15 @@ async function refreshGame({ game, outPath, builds, tags }) {
     resolved.set(build.id, {
       thread: thread.id,
       message: starter.id,
+      content: payload.message.content,
       up: 0,
       down: 0,
     });
     console.log(`${game} ${build.id}: created post ${thread.id}`);
+  }
+
+  if (restyle && !dryRun) {
+    await restylePosts({ game, builds, resolved, tagId });
   }
 
   const sorted = [...builds].sort((a, b) => a.id.localeCompare(b.id));
