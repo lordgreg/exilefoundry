@@ -58,9 +58,11 @@ describe('published PoB 2 exports', () => {
     );
     expect(slugs.get('djinn-minion-disciple-of-varashta')).toContain('kelaris-deception');
     expect(slugs.get('minion-army-infernalist')).toEqual(
-      expect.arrayContaining(['beidats-will', 'beidats-hand']),
+      expect.arrayContaining(['vassal-of-ktash', 'beidats-will']),
     );
-    expect(slugs.get('twister-spirit-walker-huntress')).toContain('the-morrigans-balance');
-    expect(slugs.get('poisonburst-arrow-pathfinder')).toContain('path-seeker');
+    expect(slugs.get('minion-army-spirit-walker')).toContain('the-morrigans-balance');
+    expect(slugs.get('poisonburst-arrow-pathfinder')).toContain(
+      'overwhelming-toxicity',
+    );
   });
 });

@@ -1,0 +1,3108 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "permafrost-bolt-witchhunter",
+  "name": "Permafrost Bolt Witchhunter",
+  "className": "Mercenary",
+  "ascendancy": "Witchhunter",
+  "ascendancyId": "witchhunter",
+  "family": "hybrid",
+  "mainSkill": "Permafrost Bolts",
+  "summary": "A crossbow Mercenary that freezes with Permafrost Bolts and cashes the freeze in with Fragmentation Rounds. One frozen monster is enough because the rounds pierce, Herald of Ice chains the shatters and Freezing Mark makes a boss freeze on the first volley; Explosive Grenade covers the window where a rare still has too much life to freeze. The ascendancy is the 1.0 Witchhunter path: Pitiless Killer adds Culling Strike, Judge, Jury, and Executioner adds Decimating Strike, Obsessive Rituals grants Sorcery Ward at the third trial and Ceremonial Ablution lets the ward take physical and chaos hits at the fourth.",
+  "pros": [
+    {
+      "text": "The same freeze-and-detonate rotation from level 1, so there is no campaign respec",
+      "weight": 3
+    },
+    {
+      "text": "Fragmentation Rounds pierces, and 1.0 lets a freeze be consumed up to three times on a unique",
+      "weight": 3
+    },
+    {
+      "text": "No required unique to start mapping",
+      "weight": 3
+    },
+    {
+      "text": "Armour and evasion gear is cheap because the ward only reads the combined rating",
+      "weight": 2
+    },
+    {
+      "text": "A weapon-set swap reloads the crossbow in 1.0",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "1.0 Sorcery Ward is 30% of Armour and Evasion up to 5,000, far smaller than the old barrier",
+      "weight": 3
+    },
+    {
+      "text": "Fragmentation Rounds does nothing until something is frozen",
+      "weight": 3
+    },
+    {
+      "text": "Every grenade spends a cooldown, so Explosive Grenade is a rhythm not a spam button",
+      "weight": 2
+    },
+    {
+      "text": "Reload timing feels bad until the attack-speed and reload nodes",
+      "weight": 2
+    },
+    {
+      "text": "Permafrost Bolts gem data is UNKNOWN at the pinned RePoE extract",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 4,
+    "singleTarget": 8,
+    "clear": 8,
+    "cost": 7,
+    "leveling": 9
+  },
+  "tree": {
+    "targets": [
+      "increased freeze buildup",
+      "increased damage with hits against frozen enemies",
+      "increased projectile damage",
+      "increased damage with crossbows",
+      "increased grenade damage",
+      "increased armour and evasion rating",
+      "increased attack speed",
+      "increased area of effect for attacks"
+    ],
+    "checkpoints": {
+      "campaign-bolts": [],
+      "campaign-freeze": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605
+      ],
+      "campaign-shatter": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602
+      ],
+      "campaign-ward": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795
+      ],
+      "campaign-grenade": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037
+      ],
+      "campaign-second-trial": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037,
+        14572,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        22928,
+        38323,
+        6015,
+        35426,
+        8406,
+        5692,
+        35708,
+        2863
+      ],
+      "maps-entry": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037,
+        14572,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        22928,
+        38323,
+        6015,
+        35426,
+        8406,
+        5692,
+        35708,
+        2863,
+        48631,
+        22616,
+        14654,
+        58295,
+        1170,
+        53785,
+        23307,
+        59945,
+        4527,
+        25591,
+        25315,
+        19820,
+        5686
+      ],
+      "maps-shatter": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037,
+        14572,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        22928,
+        38323,
+        6015,
+        35426,
+        8406,
+        5692,
+        35708,
+        2863,
+        48631,
+        22616,
+        14654,
+        58295,
+        1170,
+        53785,
+        23307,
+        59945,
+        4527,
+        25591,
+        25315,
+        19820,
+        5686,
+        10100,
+        47263,
+        51052,
+        22558,
+        55933,
+        32194,
+        49357,
+        38856,
+        50423,
+        46358,
+        59376,
+        34058,
+        4456,
+        57710,
+        39037,
+        11672,
+        47177,
+        8569,
+        31950,
+        21080,
+        14890,
+        27095,
+        48658
+      ],
+      "endgame-ward": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037,
+        14572,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        22928,
+        38323,
+        6015,
+        35426,
+        8406,
+        5692,
+        35708,
+        2863,
+        48631,
+        22616,
+        14654,
+        58295,
+        1170,
+        53785,
+        23307,
+        59945,
+        4527,
+        25591,
+        25315,
+        19820,
+        5686,
+        10100,
+        47263,
+        51052,
+        22558,
+        55933,
+        32194,
+        49357,
+        38856,
+        50423,
+        46358,
+        59376,
+        34058,
+        4456,
+        57710,
+        39037,
+        11672,
+        47177,
+        8569,
+        31950,
+        21080,
+        14890,
+        27095,
+        48658,
+        1869,
+        55507,
+        38338,
+        5257,
+        32427,
+        62844,
+        18086
+      ],
+      "endgame-minmax": [
+        59915,
+        2455,
+        48588,
+        13081,
+        44605,
+        38779,
+        44836,
+        47150,
+        56910,
+        28510,
+        10247,
+        28370,
+        63526,
+        60191,
+        14602,
+        49657,
+        54417,
+        59881,
+        28556,
+        16489,
+        10909,
+        33053,
+        4844,
+        58013,
+        50795,
+        7628,
+        36170,
+        53853,
+        48635,
+        21755,
+        52274,
+        3109,
+        29514,
+        17726,
+        11826,
+        57039,
+        11037,
+        14572,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        22928,
+        38323,
+        6015,
+        35426,
+        8406,
+        5692,
+        35708,
+        2863,
+        48631,
+        22616,
+        14654,
+        58295,
+        1170,
+        53785,
+        23307,
+        59945,
+        4527,
+        25591,
+        25315,
+        19820,
+        5686,
+        10100,
+        47263,
+        51052,
+        22558,
+        55933,
+        32194,
+        49357,
+        38856,
+        50423,
+        46358,
+        59376,
+        34058,
+        4456,
+        57710,
+        39037,
+        11672,
+        47177,
+        8569,
+        31950,
+        21080,
+        14890,
+        27095,
+        48658,
+        1869,
+        55507,
+        38338,
+        5257,
+        32427,
+        62844,
+        18086,
+        58329,
+        61196,
+        56045,
+        11604,
+        17088,
+        16387,
+        24958,
+        41877,
+        33463,
+        49996,
+        32183,
+        4806,
+        336,
+        51741,
+        57821,
+        31765,
+        59538,
+        47976,
+        14446,
+        50121,
+        22713,
+        19722,
+        4959,
+        24299,
+        58714,
+        29370,
+        64543
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-ward": [
+        43131,
+        61973
+      ],
+      "campaign-second-trial": [
+        43131,
+        61973,
+        40719,
+        17646
+      ],
+      "maps-shatter": [
+        43131,
+        61973,
+        40719,
+        17646,
+        61897,
+        38601
+      ],
+      "endgame-ward": [
+        43131,
+        61973,
+        40719,
+        17646,
+        61897,
+        38601,
+        34501,
+        6935
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-bolts",
+          "level": 1,
+          "band": "leveling",
+          "label": "Crossbow, Permafrost Bolts and a detonator",
+          "main": "Permafrost Bolts",
+          "summary": "A Mercenary starts with a crossbow, so the opener is already the finished rotation: Permafrost Bolts freezes the pack, Fragmentation Rounds pierces the frozen bodies and Explosive Grenade covers the first rare. Put the bolts on weapon set 1 and the rounds on weapon set 2 so a set swap reloads for you, which 1.0 allows in the background.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Permafrost Bolts is a 1.0 skill and the pinned RePoE 0.5.5.10 extract has no gem entry for it, so its mana cost, freeze buildup, reload and damage are UNKNOWN here. Fall back to Ice Shards, which the extract does contain, and keep the freeze-then-detonate order. Fragmentation Rounds exists in the extract but its 1.0 numbers are also unaudited, so treat both skills as behaviour you confirm in game.",
+          "reason": "Re-authored from the 1.0 rotation both references agree on and mapped to the pinned item and gem names; no PoB2 checkpoint exists for level 1 and nothing is measured.",
+          "goals": [
+            "Buy a crossbow with added physical damage before the first pack.",
+            "Bind Permafrost Bolts to weapon set 1 and Fragmentation Rounds to weapon set 2, then lock both sets.",
+            "Spend the first points into projectile damage beside the Mercenary start."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "Adds Physical Damage",
+                "increased Attack Speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campaign-freeze",
+          "level": 6,
+          "band": "leveling",
+          "label": "Herald of Ice and Freezing Mark",
+          "main": "Permafrost Bolts",
+          "summary": "Herald of Ice turns the first frozen kill into a shatter that chains through the pack, and Freezing Mark makes the rare freeze fast enough to detonate. Biting Frost I is the first freeze support the campaign hands you. Nothing about the two buttons changes; the clear speed does.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze",
+                "Biting Frost I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Herald of Ice only pays once something actually freezes, so do not drop Biting Frost for a damage support yet. Freezing Mark is a mark, not a curse: apply it before the first volley on a rare and refresh it after the shatter. Remorseless is the first notable because projectile damage is the only damage stat the tree offers this early.",
+          "reason": "Authored from the skill priority of the Conquest Capped 1.0 guide and the Herald of Ice and Freezing Mark rotation of the Pohx build; the freeze supports are pinned 0.5.5.10 names.",
+          "goals": [
+            "Take Remorseless, then the armour and evasion smalls toward Battle-hardened.",
+            "Keep one uncut support for Biting Frost I instead of spending it on the grenade.",
+            "Cap cold resistance first; the freeze is worthless if a cold hit kills you."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "armour and evasion",
+                "added cold damage to attacks"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "cold resistance",
+                "life",
+                "accuracy rating"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 1,
+            "skill": "Herald of Ice"
+          }
+        },
+        {
+          "id": "campaign-shatter",
+          "level": 14,
+          "band": "leveling",
+          "label": "Biting Frost, Deep Freeze and bigger shatters",
+          "main": "Permafrost Bolts",
+          "summary": "Act 2 uncut supports buy Deep Freeze for the detonator and Cold Penetration for the bolts, so a frozen rare dies to one Fragmentation Rounds volley instead of three. The tree reaches Specialised Shots for crossbow damage and bolt speed, and the armour and evasion smalls start carrying the defence.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze",
+                "Biting Frost I",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Pierce I is what lets Fragmentation Rounds hit the frozen monster behind the first one; without it the shatter stops at the front of the pack. Cold Penetration goes on the bolts, not the rounds, because the bolts are what have to push the freeze through resistance. Deep Freeze is the second freeze support and is UNKNOWN at the pin in its 1.0 values, so confirm the freeze buildup in game.",
+          "reason": "Authored from the campaign support order of both 1.0 references and the pinned support names; the tree prefix is an authored allocation over the 1.0.0 export, not a measurement.",
+          "goals": [
+            "Buy Deep Freeze and Cold Penetration with the first two uncut supports.",
+            "Finish Battle-hardened and take Specialised Shots before any attribute travel.",
+            "Replace the level-1 crossbow with one that has both physical damage and attack speed."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Projectile Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "attributes",
+                "life",
+                "cold resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 6,
+            "support": "Deep Freeze"
+          }
+        },
+        {
+          "id": "campaign-ward",
+          "level": 22,
+          "band": "leveling",
+          "label": "First trial and the Culling Strike",
+          "main": "Permafrost Bolts",
+          "summary": "The first trial opens at level 22 and buys Pitiless Killer, whose Culling Strike finishes the low-life rares the shatter leaves standing. Sorcery Ward does not exist yet: it arrives with Obsessive Rituals at the third trial, so until then the defence is life, armour, evasion and a Thawing Charm.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze",
+                "Biting Frost I",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I",
+                "Deep Freeze",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Culling Strike is not damage: it only matters on targets already below the threshold, so keep the freeze and the detonation ahead of it. Wind Dancer adds evasion and a knockback blast when you are hit, which is the only defensive layer before the ward. Do not buy chaos resistance for Ceremonial Ablution yet; that is the fourth trial.",
+          "reason": "Authored from the 1.0 Witchhunter trial order and the pinned 1.0.0 ascendancy node text; the trial level is the 1.0 gate, not a recommendation.",
+          "goals": [
+            "Run the first trial for Pitiless Killer and its Culling Strike.",
+            "Reach 75% cold and lightning resistance before adding a second damage support.",
+            "Take Careful Aim, then start the armour and evasion path to Backup Plan."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "life",
+                "resistance",
+                "charm slots"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 14,
+            "skill": "Wind Dancer"
+          }
+        },
+        {
+          "id": "campaign-grenade",
+          "level": 34,
+          "band": "leveling",
+          "label": "Cluster Bombs and a real grenade link",
+          "main": "Permafrost Bolts",
+          "summary": "Explosive Grenade becomes a real button at 34: Cluster Bombs adds a grenade projectile and Volatile Catalyst shortens the cooldown, so a rare dies in the window where it is too healthy to freeze. Magnified Area I and Ammo Conservation I keep the link usable while the crossbow reloads in the background.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze",
+                "Biting Frost I",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I",
+                "Deep Freeze",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "In 1.0 each grenade spends one cooldown, so the grenade is a rhythm, not a spam button: throw it before the freeze lands and let the detonation finish the rare. Cluster Bombs and Volatile Catalyst are the two grenade notables that pay; do not path into grenade damage smalls after them. The second trial is at level 40 and nothing here reaches it.",
+          "reason": "Authored from the grenade role in both 1.0 references and the 1.0 change that grenades spend a cooldown per throw; the tree prefix is authored, not measured.",
+          "goals": [
+            "Take Cluster Bombs and Volatile Catalyst in that order.",
+            "Spend the next uncut supports on the grenade, not on a third freeze support.",
+            "Keep the crossbow at +1 projectile skills; it scales both the bolts and the rounds."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "armour and evasion",
+                "added cold damage to attacks",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "cold resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 22,
+            "support": "Magnified Area I"
+          }
+        },
+        {
+          "id": "campaign-second-trial",
+          "level": 45,
+          "band": "leveling",
+          "label": "Second trial and Decimating Strike",
+          "main": "Permafrost Bolts",
+          "summary": "The second trial at level 40 buys Judge, Jury, and Executioner, whose Decimating Strike is the Witchhunter answer to a boss that will not freeze: it removes a slice of the target before the fight starts. Perpetual Freeze and the chill magnitude smalls carry the freeze into maps, and the armour and evasion smalls now have a real pool to scale.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Chance to Freeze",
+                "Biting Frost I",
+                "Elemental Penetration",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I",
+                "Deep Freeze",
+                "Ammo Conservation II"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Decimating Strike is a burst of damage on the first hit against a high-life enemy, so open the boss with the grenade, not with the bolts. Do not swap Fragmentation Rounds off weapon set 2: the set swap is the reload in 1.0, and moving both ammo skills to one set removes the free reload. The third trial is at level 60, so the ward is still two steps away.",
+          "reason": "Authored from the trial order of both 1.0 references and the pinned node text for Judge, Jury, and Executioner; the level-45 tree is authored to the 1.0.0 export and is not measured.",
+          "goals": [
+            "Run the second trial for Judge, Jury, and Executioner.",
+            "Finish Perpetual Freeze and the chill magnitude smalls.",
+            "Reach 75% fire resistance as well; the grenade and the ward both ignore your armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Spirit",
+                "life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "resistances"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 34,
+            "support": "Ammo Conservation II"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 55,
+          "band": "maps",
+          "label": "Chillproof, Herald of Ash and the map shell",
+          "main": "Permafrost Bolts",
+          "summary": "Maps start with the defensive half of the tree: Chillproof makes Armour apply to cold damage and raises the freeze threshold, and the armour and evasion smalls around it feed the ward that is coming. Herald of Ash and Wind Dancer fit the Spirit pool, and Longshot I and Fresh Clip I are the first supports that reward standing at range and reloading on a rhythm.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Biting Frost II",
+                "Elemental Penetration",
+                "Elemental Armament I",
+                "Longshot I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce I",
+                "Deep Freeze",
+                "Ammo Conservation II",
+                "Fresh Clip"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Chillproof is defence and freeze uptime in one node, not damage. Herald of Ash is the second reservation and only fits once the amulet and body armour carry Spirit; if the pool is short, keep Herald of Ice and add Ash after the next Spirit roll. The ward is still missing at this step, so do not pull points out of life to reach the cold cluster faster.",
+          "reason": "Authored from the maps defence of both 1.0 references and the pinned 1.0.0 Chillproof node; the ward numbers are stated by the Conquest Capped 1.0 guide and are not measured.",
+          "goals": [
+            "Take Chillproof and the three Armour-applies-to-cold smalls before it.",
+            "Hold 75% fire, cold and lightning resistance with two heralds reserved.",
+            "Keep one weapon set on the bolts and one on the rounds; the swap is the reload."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Spirit",
+                "+1 to Level of all Projectile Skills",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 45,
+            "slot": "amulet"
+          }
+        },
+        {
+          "id": "maps-shatter",
+          "level": 74,
+          "band": "maps",
+          "label": "Third trial, Obsessive Rituals and Shattering",
+          "main": "Permafrost Bolts",
+          "summary": "The third trial is the Sorcery Ward swap: Obsessive Rituals grants the ward and takes 50% less Armour and Evasion Rating in exchange, so the barrier is 30% of the combined rating, capped at 5,000. Shattering and the freeze smalls in front of it carry the freeze through red maps, and the ward finally gives the build a hit buffer that is not life.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Biting Frost II",
+                "Elemental Penetration",
+                "Elemental Armament II",
+                "Longshot I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce II",
+                "Deep Freeze",
+                "Ammo Conservation II",
+                "Fresh Clip"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Obsessive Rituals halves the Armour and Evasion Rating, so the ward is smaller than the gear suggests: the source reports 30% of the combined rating up to 5,000, which means about 16,667 combined rating is the practical ceiling on those numbers, and everything above it is wasted on the ward. Do not chase armour past that number; chase evasion, life and resistances instead. Pierce II replaces Pierce I and keeps the detonation hitting the frozen bodies behind the first.",
+          "reason": "Authored from the 1.0 Sorcery Ward description in the Conquest Capped guide and the pinned 1.0.0 ascension nodes; the 16,667 combined-rating ceiling is the source arithmetic, not a measurement.",
+          "goals": [
+            "Run the third trial for Obsessive Rituals and equip Sorcery Ward on the bar.",
+            "Take Shattering, then the freeze buildup smalls in front of it.",
+            "Stop buying armour once the combined Armour and Evasion rating passes about 16,667."
+          ],
+          "lookFor": [
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "resistances",
+                "increased Armour and Evasion Rating"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance",
+                "evasion rating"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "cold resistance",
+                "life",
+                "accuracy rating"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 55,
+            "support": "Pierce II"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-ward",
+          "level": 84,
+          "band": "endgame",
+          "label": "Fourth trial and a ward that takes physical hits",
+          "main": "Permafrost Bolts",
+          "summary": "Ceremonial Ablution is the fourth trial and the reason the ward works in endgame: Sorcery Ward takes physical and chaos hits as well as elemental ones, so the barrier is no longer only an elemental buffer. Breath of Ice adds cold penetration and Echoing Frost turns the chilled state into elemental damage; the next 23 points run the cold penetration and freeze smalls that end on Storm Swell, Thin Ice and Heavy Frost at level 100.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Biting Frost II",
+                "Elemental Penetration",
+                "Elemental Armament II",
+                "Longshot II",
+                "Chain I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce II",
+                "Deep Freeze",
+                "Ammo Conservation II",
+                "Fresh Clip"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer",
+                "Second Wind I"
+              ]
+            }
+          ],
+          "watch": "Ceremonial Ablution does not make chaos resistance optional: it moves chaos hits onto the ward, so the ward has to be up before the hit lands. Keep the barrier refreshed by not standing in ground effects, and remember that the 50% less Armour and Evasion from Obsessive Rituals still applies to the rating the ward scales from. Chain I on the bolts is for clear, not single target.",
+          "reason": "Authored from the 1.0 fourth-trial description of the Conquest Capped guide and the pinned 1.0.0 Ceremonial Ablution node; the ward interaction is not measured.",
+          "goals": [
+            "Run the fourth trial for Ceremonial Ablution.",
+            "Take Breath of Ice, then Echoing Frost, and stop the step there; Storm Swell, Thin Ice and Heavy Frost arrive at level 100.",
+            "Keep the combined Armour and Evasion rating near the ward ceiling instead of stacking armour."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "resistances",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Spirit",
+                "+1 to Level of all Projectile Skills",
+                "cold resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 74,
+            "support": "Chain I"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "band": "endgame",
+          "label": "Level 100 min-max",
+          "main": "Permafrost Bolts",
+          "summary": "The level-100 target opens with the cold penetration and freeze smalls that finish Storm Swell, Thin Ice and Heavy Frost, then spends the last two branches on Grenadier for a second grenade cooldown and Unbound Forces for chill magnitude. The gear moves to the top of its range: a +2 projectile crossbow, a quality bolt gem and a ward that sits at its cap. It is a different character from the level-1 loadout, not a bigger version of it.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Biting Frost II",
+                "Elemental Penetration",
+                "Elemental Armament II",
+                "Longshot II",
+                "Chain II"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds",
+                "Pierce II",
+                "Deep Freeze",
+                "Ammo Conservation II",
+                "Fresh Clip"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade",
+                "Magnified Area I",
+                "Ammo Conservation II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Ice",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Wind Dancer",
+                "Second Wind I"
+              ]
+            }
+          ],
+          "watch": "Grenadier gives the grenade a second cooldown use; it does not make the grenade free, so the 1.0 rule that each throw spends a cooldown still governs the rhythm. Unbound Forces is the last branch and only pays because the freeze is already reliable. The final tree spends exactly the 123 points a level-100 character owns, and any 1.0-only gem numbers here are still UNKNOWN at the pinned extract.",
+          "reason": "Authored level-100 target from both 1.0 references and the pinned 1.0.0 tree; the gear is authored, not measured, and the PoB2 export is regenerated centrally.",
+          "goals": [
+            "Finish Storm Swell, Thin Ice and Heavy Frost, then take Grenadier and Unbound Forces.",
+            "Push Permafrost Bolts and the freeze supports to 20% quality before another damage roll.",
+            "Keep the ward at its cap and stop adding armour once the combined rating passes about 16,667."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "resistances",
+                "Spirit",
+                "increased Armour and Evasion Rating"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "freeze buildup",
+                "projectile damage",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 84,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "pitiless-killer",
+      "award": 1
+    },
+    {
+      "node": "judge-jury-and-executioner",
+      "award": 2
+    },
+    {
+      "node": "obsessive-rituals",
+      "award": 3
+    },
+    {
+      "node": "ceremonial-ablution",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXd1y2ziWvvdToFQ1W7M1tMz_n3ScKcfdyWSmk07FmcnlFERCIjYUwAZAK5qreYh9wn2SrQOQFClRtizZGXc1b1ySSALn98P5DiDr5Z-_LQt0S4SknF1OnKk9QYSlPKNscTn5--c35_Hkz6_OXn7EKv9l_rqiBVxxX50h9FK_Q7eUrN7zjFxOPn_66acJSgss5Qe8JJeT90SkhGGxnqA0xwKnioifyS0prirFzTNzXEgyQQqLBVH_aMSw_-lM0BJTdsPTr0S9FbwqLyfOBGGZEpZdb6b4QlWa5xVTRExQAWNfToJgcqEFfKfIUiKcKnpL4PUNUZeTaPLq7GX9DtFMD6uoKsjl5Odb5KD_-_f_omvBpZzxlYU-ErHEc8GlQq95oSTCLEMYZURxhhUXE1RJckNSzrIvBJec6TmMVhdbE7ndiUI90V-IwEWG-By9S4ke-40g5F-ULdB7LL4-ZHSvp4avh39NFQz1BuS30I-ElGZ8M9WMLhZEIJljpYiQD5nM707munqyN1RIhZSguNDDq5yg66ooQIIbJehX8pAZgu4MnlHnuqikIgK95stZ4wlBcIEWgjCcEVRQ9iCbhd1J_EBPYh7t6PEjSekSq-PUiLozBGaG65wWRSk4n1udALiSeWu2JS6RzElRPGSquDtVZCz2Oaei1sVCv8wkkZLeEvSJqgoXxoQ3xv2ULR4yWdKdLDaTveGVUHnHchitMEyfY4UU_kokKvO1pCkuUE7VgwLOsXvhbdt6Rg0m-t2SsvMl_nbPkAi9vNCgoF_efKVF0eCDfrMBiObtIyDEKzMYKvAM0MkkoIG3q83U17hIpZ5q64L-jDA8K0h2OVGiIpNXL9-SJUp5xZS-eosFxUy9yy4nG2m0MBPE8JLclCTtXkL1tRovnQn6tcIFVevLiT1BEmYdGOtqueQfC7wGpDXyvC34DBdOLRVakCU89p4onGGFjaUv3sIfrclbstwRr6_YxauX5tYtm_1ojPlkVnsj8GJJmMKKcvaJVyzrWa53GTXX77HewJiPYcFBUXesuD8-KKzJN1VZcqF60aEvoHf36lU_a-4_OR764hwWDZ-wIPKpQuGnb2XBASTfmjWla6P2Gmov3mOs7dFOtdeudHtNdtFA2DaaHVGGPHsIC58ThO3VzJRjuhobyMBusXZ4HnbGPFWzIfF--_i8LzRGfH4qfDZo8lSxYEb_Zf4u7WFzD8LudX5nkFNN1JPnMAMZavdUqWKA28zRzZEer7w3OTajnJ4RXYl-s0v8PlM9xyX-9F7As1_xHX9c8sclfw8l2xcb45r_CGv-Xj1-xvKuYO9AzqEKdUc8Va1B6X5zBc3e0B4rmntzfyxptrsW-2z1HGuaI7ccnn0h49pjITMWMsOFzN7YGAuZsZC5O9b3LxUF0S4ursQSw6sBDdt7UHPT4b7bGf_kxWOvwL-56m1vPo_V272AN1ZvW9XbXlv9B6u3ns3eVlg8Wd59oSz7EbMUFNtYCz5Fzcf32WkzxKkW6grz8Mr2-KMuY3E7FrdjcTsWt2Nx-3stbse65M66ZK9q7_GC0Tkl2ZUgeCBI2usIbjg8QHrjnqrgsJCHKwmoec2ZJOJWg96AnnAL6t5zuKrbo5-q7V5pR5o30rzvRPNGynIYZTny4PzIV0a-MtZwI0kbSdrvmaTtKfQ-r_g9lemJpame4JGr086YI1UbqdpI1UaqNlK1kao9I6p26jeQR872VJxtq-Dp07bjedtJZc4eKUf2dqfSb7C45ssZHlL2Z84WMucPULEd7WRY3RFrJKQjIR0J6UhIR0I6EtKRkI6E9GBC-n0sdCXzYQvpC4da6Ermj2UhPe9I2UfK_l0p--n_yWsk7SNpfwTSvqXsEG8_lbifpPidco_0faTvj0rft7KhYfBHUfiTwn5XqpHIj0R-JPIjkR-J_Ejkn4OFRiI_EvmRyD_Of8keufzI5UcufyyX31J7Q-eP5fMnKTko3eHKXefwmxi7BZz-_PCiTd9-aib2ZRk7E2NnYuxMjJ2JsTMxdibGnHgGDHzsUYw9irFHMfYo9qpQ_0oWZdnA-lJ_l1srdDDabkY8VaMB2R7efDn0J8PG_srYXxn7K2N_Zau_sqVY3WI5psdykkY7Io2dlrHTMnZaRlY5dlrGTsuYE8-gjzB2WsZOy9hpGTstv6dOC_yQun5nfkn9syCk-R11rZX5DfWSpKf8cDpSgpB_ECEpZ5cT55_2BKUFlvKdOVljXjNFBMNF_RmWKWHZdXOXC8EH_0d9_dN8TlIlLycTxHhG4MXFroiH_Rry08qVRJbrB4HleHbsWI7vBr7l-6EdWH4cxLEVJFGUWEGSOMGQCkf92uN30sh2_ainl-OHtmu5sRfZlhsHjm15vh06lheDjr7rBXajux97oeVHDnxi7OD6vmsFYeLYXZtYoe0kjhU6vhdboRe44ZCVDv_9qO9jGj_2fSuKfKcxkp3YyYCpnNCPk57B3DgIQsvz7MAbMp4b2Lble47n7DWkn4RBZAV2lASNUX3fiRrTxrbjtQaOY2fIzE4SefuN_aCfNPg-9vYcO6mNHrrxgOUd24ssx4ndcK8XnChyQ8t1oiAY8IibBI7f90voRPaQd_b5JQ69YMs7buQ3PvLiwOt7KrK95DB_7fPU4f_J9fu4yY1Dr-OrIExcK4gcG7QJrDBwk8Z_rmOcGPt2eJ8nPdff-DOI3NarThg3vg0jN7CcKPTDvp_dxI0tN_Ai33IjL_Is11zd53_Xd7ayM_Dd0PKCyI6biAhDN7G82HO9JjrsyEks34HZ9-dxGCRN1ARJmAzFThxGdj-CnMR1tuIoiJM2mlzPPTam7saAI_7x1JOHmAPW346zwI2aYIvDp444P4RPduMujH2IPh8-1_HlJLFrtzEYOmETiZ5nRxCPTtBEZRAkzlPG5m5UHhiPzoFR6Sbt4u75dtBGaBQHQ3Hqx47Tj9Yosr0mZmMXxt-J3CBJ_AMx8ajvX3-f2HXiMNkJYD8Ij43iOAgTy7Ed2x4M6BAC9_Cw9uPEvje4NwDbhLgdw19X_438DfAGQTwU-n7oDyeAnQRbaWAH9t5kgL-R5TlJYFue6yRteriR7WySJIgPTJXQbgoxL46hQEvAhvcAuxcmd8B76AVxk1SRE0WWH7mhB262neE0C-I22bwgalPOd7028ezAfYz0CxLPs4LQ9oOhVIyiTSFpEjL2XEhILwrvS047sAMrdJwktELHc9x2uYmTqLvoWGFg28lQAh_7vYvnk8MuuG1fIoeJFzzDbI7t-PnmtO9G-zPbD-z789vz4t9hlgd29J_OdRcy4p6M33_W58lz2vMgavzDctsOTYL7SZDck-XHJLjt99PcdQNvMNl9SNuBlIfQ6ie-F0eD6W_Hcb9erdM_ct0NCETRgVAQOd4QIPhJEA_BQhgk8dHgEIXBBiJi7z6g8PzwwEIg8mx_Cy52gMJAhBNDmveA4iiIiJIobIHCd5MHwIWfJEloBbYDEDEAHRBz3xVAohjm2oWROHL8FkwCLz4WUrow4ge-twETaG1DP1u_uuZsThd1a9u8uSG6wQ-X2xvaI4f1xwi9fMfKSiFWLWdEXE6CwPT8LyeEkeVaA5OZrHOzVMAdLicfOCO929_J11zK5v6XF-2kRlrzVr_-wBWRr7Y66-gLVWmeV4BrGhdTzn6tiOBCnvP5-UpgAsCn0K09dYOpfXb2OacSUYkwcqY2bAnXtwNZ_9Le_h5OoDAs1ogzzd0780x32_tz3X-WaEVVjjCCU2KLiiFZCoIzCw0dGUKcFetmR4DAEPxfhCEwCiWGdJX6HIy09Jt-5z6Fo1NSS1Z3un9AO6cVUMpviTB3CSyIqQepRFLBFpfiHOUEFypfI8VrHabo84qjspoVNNUWEmROBGEpyLSAvZDaIHrfRra9DcGNdi9Mo1mbVSp0jcuSZF2DaUOivxiP3dy8QVJhAa-xQrlSpXxxcZHWj6f66WnKlxeLimZEXpRY5eBY8o0W5Ny9KNuBz1cw8Llx0fmsokV20Ur3keffukLAvN3I6cy9hG2mtaKpnC4WFyWHWfRo8qLk-bfz2tznChInpZhZaMZVDu3eDGzj2m547rjnjjNFn3OCMjInTHulLDBDc14UfGV8AuZNc8wW4BmybsZJucheoBsuUiLW6Isu5HUNT9pzlxle4gVBBDbSwHee_QeIjDWvBEr5ckaZPtSxhPdgg59uMZQFFqpKuD2wbNtGlEmlhZ5raXiRIc-FKxaSXH-k9Uazai1Rvp4JmiG8GZOYMdGCYPOBVLyE2MLpV-imNrcqPZTmIykujVGgVIFA1PPO52DHAswxtRH5Blt1Fmzw6VGpIks0xylsogmCPpGP_CdkT4NpMHVsq5YEDGXwCM1IwVc6wSuVc0EyCzGu0JJgWQmSTc_ONEJRtjAvEDZizCmjMieZUfrFbo5zhlYEl5whSRRy9mZ19y7XCLibmXMudErKKbrSd8oVLpEgBceZkSetNxMRZWAZ7ZM1rxADbes70WyNcsyy6TY68CWkqzJbrijc3ehrsniud4lAkh_QVaqQiyqWAl6bHVMJzu9tsYHgJt-1ujDwNUTOR8KIEsYUzT0zsFvH4StcfDXKlYL_D0kVLQhK660TxdEnsuRCkoJIaenbBqJNLjHAjuLoNVaqIOc5Fhlh4GaVE4agXKa4oJJA04rXW6_XWJB5VaArukQzMueiti-YQ5lYN_Bnyt0p-lR17VMT68aerqtV_EhBASnR32hRENGCjTRbDO3tvq1v_2uVLYiF_lqJdRMVJK3AYADevXTPOJE6ask3KlUjMYytuq06yZEgkkqFDTyzDBV0ThCub9bQkxJUMUULbR7jjJKIORdLeAopLBZEtS5L8bLEdMHMChkFf0ApeHczDeRw3WJoI1Svem2DwWCThbACJECyJCTTT_zJ6frdrB_Ts7P3uJT6j5Z7lZNaeo0YgpQFBuWMYrKGpfkcluHPfYPUKLnTwHyBqEILgZmSfTNrNcqygPU2sP-AtDN3URN90ttD1sbBvIKTsYKYFNEiYSEoxIBssFhbs4FiYTaYzHoGkRG0OKsTESuEBVX5kiiaIjzjlUJOaIVhtDMGbTJIrz-4QCmhelNXZ8k3JXCTNlSiFdC57Af9BPmGU6XXnFtcVMSYG4KMmlAvKYNp4DQFmNZUCiuoDXJiQJ7etQwIrHJI4xwzhFFZiTZ99YrwwqxuOS5uodiBmGicbAy72T5BS-3HDgDkuJhrT-lCRUekiTITA_Nu-8sEwTURZMkZfHA1K3SWNYuajitcwLt-ZwykSHPMpe6RTdHfAPa01BhOD9YFj0b2EgusSAfppYW-tijZBVmzNgHAGjV11SdLAj31kgqq4Kat7aK5xkMNoNm6a2u8rAqiUIqFWCOqpmdnrw2Inf1SEmbycHet6cDHjEtd_Jqsh7MwNWz25Tb5vbMC3vKiIOsp-gJPdDCzwCyTe9bDOlyNu17o8CsIoHLz8AzShMlqSbK6OlE5LBaKwhrGIZgqRn-tiM4WbeQ5FRq4-8uQIOftkGpFtD1YBrVWp9BZYXN4BPCOMwKnRcDb09pY1NSCRdtcwRmM3kD6oq2reZHx1Walk0oQKGs36KUtnWIGCTYjdXU_3d1thivLO9eGtk4qCYPnZpWAcy86Z3rnOcxQ26tSXdeYMTS3kQW9Bfi8YmuVa-TQeNNUpDtuN4XVPgcbMLE2q8EMS4LosixoSqFsEh300blHoeQG9Gqgj5rFbiWoUoQhbUMq0d8__O3DL18-NBVkjU8lVmk-RTcag-WLx-cMf9wiL9ZdRNEydf-m6P9v7ZijyQT6I1AVM2VVZgAyDHjv7jzTs7MbRUrERUbE2Tk64hSavv2qw3U1FWtZbNoOVCMnRKCJR1yAOOt-4byhgHv5sfYjTr_uiaWa8NbYovnwjGcNHb6T324K2Sn6WEfzbKhu7zDWoYIddMW7FTkk-ppXFlrlNM21e7AhcvXqOcPp14UecmqccdB5u4F7VCVYV6XaDvpQKmVKS2eixiRP2wkQvFrkHQvvTrZZV3U3oEbLOWACYeZp3nYkpqj_ncYGhhqp9LM1TeiXjsBIJFhrij7wbYRRK45mlVKcyZr7SlOepAWUGKZahPq3NuMxZ_5MXD-EzWxS4n5CY5kQqf2iLalDVHG9ogyDpF45-4xbENLhRoLgFFB6l7_A5C241sRfKw3tL22vTWW6nzDp1DaVQ7N21vSgNvTBxwbrIwN9bgTQIHsMSYsInYOtBQlSiMudQfvLFF-d64JfU-RulwsVBEMBCWQko2wxvZM4rYnSxT8U57dNe27ggIMa5FYb2tRjU9SQEas2ttVa2qDr5xyvQK_rHItlbduHnBLUdw4VcTWpN0-YFALJPf_F9sCmZmkG7XAumPIfvMD6zTVWuFhDPZBzoUgNOk1pU0f5JrxrnDM1VV3oUL127-kjbn-7SM8-8D0cU9Npt4P6lYSyFHC2IP1GSIPF-xD34BN-bQTL3q0dvq4D966irIni3bFrmOx1F5lcmQ4HNnWhBu4VIDrEqjGYDlQgLbfay7KgKWl4ZE3SO4X8nC5yVa_Xuh9dEojlLihq2wGpQkvwhKoy0oCBIRCdCl4vLEtcykOghPEVyvEtaWKx5Fw3IWWKiwZNHn4mTt-v2wAGqnSuql4DVdPAxiSCkBe7pLFh7wNc0ZAETGVbYGjVAYhlzouDUBTreANP9RhsW8amfKlBaVfXzrc60JwawKkJINjPTL75hnmzesscXRe0hA9azwPqtiuanlkQLUUDihDKQreVDS-CtIGPNZkS-VrlDTAdcwCszZ5u66WO-h4YQwH1YmC4uhWz4eKsaXDf34SB5CffTOGwaVPXzRd6V_PF2u6-TLs6Na5v6hrjbspgmWcKhqRqN22aokuQbCt7tGJzynBRrNFCLz6bhjoGyll3sXoMCNaV2jNHnuwxWTfQ_Giqt-3xdDVIsKz7wXrwFRdftfKEZQu8JIObEXvaJtABW0E64-5-BWdEDrmLcVRwBrWb7otg1nmm6fK9FgSrvC2hYXHTWV12CjQdKGnON_XqpozWGEh0dqga6bY3UkwFysg3hVwPlZxCfIq6BTw4WT9OtDeI7u6gG8XFEt2ADSxILNZW_n8h-HZdi9dtMjSV7r6THW3C6SfO4Uq9IJiqq0XKQyU1tdZhktb9Id2x6vQQdBkvMNM1K2ed9gmUq_sbJjD639lMo-gbrsmerm_765Spi3XP0ayHdY9e8dKkojT49gJh9Ce3t5vQclbcfMvMFMrNdlI3f6SOV6XH01tT75Tpe2d0rjc9NbuCVgXoBc0VtfECAlTllTLbS7jhILfmAI4Rc3p29pG_RjmWmhos9FfYOmPqoUBZvXRkpHYoZ8ctoVN0oxsaNQk0qAsLpWWal5rWcmG21OC14qatgBnXzVupSPlD3bKE6wAacPIoMzEGdlryjMAHtej6a3d6beJL6N5kUKjiSurVQSLdgWmbx82OXBO-0GpuzNfsz9XCMVzCQmgM6NabgqYVcnZEp-MFgm8w_tevFVc_XOdm44PXxZL5VDuJcUSzrX64nl-3Ss12pGw0nZ4dyvKfbPZjyPGzFWbzX4U61PskiQ6mtE9mk6MkeHxDPIR_PpktjhXi8c1xMFF8MlscJcHjG-LhS8xzlmdDl04S4hhO9LRmOVWiRzLMkZTkaW3zCEI9knn21u9Pa4CDpn0EFV9emAOYZy8vPmKV_zJ_DVyWsoX76v8BFazLsA==",
+    "codeHash": "660b8d2a9708a7abaf491310a935196b05e5eede29c25cfef01b402134a17151",
+    "steps": [
+      "campaign-bolts",
+      "campaign-freeze",
+      "campaign-shatter",
+      "campaign-ward",
+      "campaign-grenade",
+      "campaign-second-trial",
+      "maps-entry",
+      "maps-shatter",
+      "endgame-ward",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "This is a 1.0 Conquerors of Wraeclast Mercenary on the Witchhunter. Permafrost Bolts freezes with a shotgun spread, Fragmentation Rounds only detonates frozen enemies and pierces, and Herald of Ice chains the shatter; Explosive Grenade covers the rare that is still too healthy to freeze. Two public 1.0 references agree on the skills and the rotation: the Conquest Capped Permafrost Witch Hunter SSF starter at https://conquestcapped.com/guides/path-of-exile-2/permafrost-witch-hunter-build/ and the Pohx Permafrost SSF Witchhunter at https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician, both read on 2026-12-11. The defensive plan follows the 1.0 change they both record: Sorcery Ward takes elemental damage equal to 30% of your combined Armour and Evasion, up to 5,000 instead of the old 32,000, so the build buys hybrid armour and evasion gear and stops stacking armour at the ward cap. The tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and every number below is authored, not measured.",
+      "facts": [
+        "Two 1.0 references agree on Permafrost Bolts into Fragmentation Rounds, Herald of Ice and Explosive Grenade.",
+        "1.0 Sorcery Ward is reported at 30% of combined Armour and Evasion capped at 5,000, down from the old 32,000; Obsessive Rituals takes 50% less Armour and Evasion Rating to grant it. The 30% and 5,000 figures come from the Conquest Capped 1.0 write-up and are UNKNOWN in the pinned data.",
+        "Both 1.0 references report that a freeze can now be consumed more than once: once on normal and magic enemies, twice on rares and three times on uniques.",
+        "Permafrost Bolts has no gem entry in the pinned RePoE 0.5.5.10 extract, so its 1.0 behaviour is UNKNOWN with an Ice Shards fallback."
+      ]
+    },
+    "leveling": {
+      "text": "Level as the finished build: Permafrost Bolts on weapon set 1, Fragmentation Rounds on weapon set 2, and Explosive Grenade for rares. A set swap reloads the crossbow in 1.0, so you never reload by hand. Herald of Ice comes at level 6 and Freezing Mark on the first rare; Act 2 uncut supports buy Deep Freeze for the rounds and Cold Penetration for the bolts. The tree walks the projectile cluster to Remorseless, the armour and evasion smalls to Battle-hardened, then Specialised Shots and Careful Aim before crossing to the freeze nodes. Run the first trial at level 22 for Pitiless Killer and the second at level 40 for Judge, Jury, and Executioner; Sorcery Ward does not exist before the third trial, so resistances and life are the defence until then. The performance target for the campaign is a 75% cold resistance cap and a crossbow with physical damage, attack speed and +1 projectile skills.",
+      "facts": [
+        "Permafrost Bolts freezes, Fragmentation Rounds detonates the freeze and pierces, Herald of Ice chains the shatter.",
+        "Put the bolts and Herald of Ice on weapon set 1 and the rounds and Shard Scavenger on weapon set 2; the swap reloads in 1.0.",
+        "The first two trials are Pitiless Killer and Judge, Jury, and Executioner; the ward arrives at the third."
+      ]
+    },
+    "maps": {
+      "text": "Maps are where the ward replaces life as the buffer. The third trial takes Obsessive Rituals: it grants Sorcery Ward and applies 50% less Armour and Evasion Rating, and the source reports the barrier as 30% of the combined rating capped at 5,000, so on that arithmetic about 16,667 combined rating is the practical ceiling and extra armour is wasted; the exact 1.0 values are not in the pinned data. That is why the gear is hybrid armour and evasion rather than a pure armour stack: both halves feed the ward, and Chillproof makes the armour half apply to cold damage. The fourth trial takes Ceremonial Ablution so the ward also takes physical and chaos hits. Keep both ammo skills on separate weapon sets, keep Freezing Mark on every rare, and only spend Spirit on Herald of Ash after the body armour and amulet carry it.",
+      "facts": [
+        "Obsessive Rituals grants Sorcery Ward and halves Armour and Evasion Rating; the 30%-of-combined-rating and 5,000 cap are the source numbers, not pinned 1.0 game text.",
+        "On that source arithmetic, about 16,667 combined Armour and Evasion is the ward ceiling, so stop buying armour past it.",
+        "Ceremonial Ablution is the fourth trial and moves physical and chaos hits onto the ward."
+      ]
+    },
+    "bossing": {
+      "text": "Open with Explosive Grenade before the boss is targetable, then Freezing Mark and a Permafrost Bolts volley. When the freeze lands, Fragmentation Rounds is the damage: 1.0 lets a freeze be consumed up to three times on a unique, so keep firing the rounds and re-freeze between windows instead of waiting for one big hit. Grenadier at level 100 adds a second grenade cooldown for the stretch where the boss cannot be frozen. Decimating Strike from Judge, Jury, and Executioner is the opening burst, and Culling Strike from Pitiless Killer finishes the last sliver. Anything about the 1.0 Permafrost Bolts numbers, Fragmentation Rounds values, crossbow base implicits or the exact ward interaction that is not written here is UNKNOWN at the pinned patch. Sources: https://conquestcapped.com/guides/path-of-exile-2/permafrost-witch-hunter-build/ (Conquest Capped, 1.0 Conquerors of Wraeclast, read 2026-12-11) and https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician (Pohx, 1.0 update notes, read 2026-12-11).",
+      "facts": [
+        "Grenade first, then Freezing Mark and Permafrost Bolts, then Fragmentation Rounds up to three times per freeze on a unique.",
+        "Decimating Strike opens the fight and Culling Strike closes it.",
+        "1.0 Permafrost Bolts and Fragmentation Rounds values are UNKNOWN at the pinned RePoE extract."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Conquest Capped Permafrost Witch Hunter starter and the Pohx Permafrost SSF Witchhunter.",
+        "Pinned to the official 1.0.0 passive-tree export and RePoE 0.5.5.10 gems and items; every step is authored, not measured.",
+        "Ten steps across leveling, maps and endgame with a full armour and evasion loadout for Sorcery Ward."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-bolts": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Physical Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+8% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Cold Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+12 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+8 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+8% to Lightning Resistance",
+          "+10 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-freeze": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+12% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Cold Damage to Attacks",
+          "+10 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to all Attributes",
+          "+10 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance",
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance",
+          "+10 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-shatter": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 5 to 9 Physical Damage",
+          "11% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 9 Physical Damage",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+20% to Cold Resistance",
+          "15% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+20% to Lightning Resistance",
+          "20% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 7 Cold Damage to Attacks",
+          "+25 to maximum Life",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+30 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "Has 2 Charm Slots",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+12 to all Attributes",
+          "+20 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance",
+          "+20 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+20 to maximum Life",
+          "+8 to Strength"
+        ]
+      }
+    ],
+    "campaign-ward": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 8 to 14 Physical Damage",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Physical Damage",
+          "10% increased Attack Speed",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+25% to Cold Resistance",
+          "20% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+25% to Lightning Resistance",
+          "25% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 10 Cold Damage to Attacks",
+          "+30 to maximum Life",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+40 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+15 to all Attributes",
+          "+25 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+22% to Cold Resistance",
+          "+25 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+25 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-grenade": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 12 to 20 Physical Damage",
+          "13% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage",
+          "12% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+28% to Cold Resistance",
+          "25% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+28% to Lightning Resistance",
+          "30% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Cold Damage to Attacks",
+          "+35 to maximum Life",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+50 to maximum Life",
+          "+22% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "Has 2 Charm Slots",
+          "+22% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+18 to all Attributes",
+          "+30 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+30 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+12 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-second-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 16 to 26 Physical Damage",
+          "14% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 16 to 26 Physical Damage",
+          "13% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "30% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+30% to Lightning Resistance",
+          "35% increased Armour and Evasion Rating",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 16 Cold Damage to Attacks",
+          "+40 to maximum Life",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+55 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+20 to all Attributes",
+          "+35 to maximum Life",
+          "+18% to Cold Resistance",
+          "+12 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+28% to Cold Resistance",
+          "+35 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+35 to maximum Life",
+          "+15 to Dexterity"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 20 to 32 Physical Damage",
+          "15% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Adds 20 to 32 Physical Damage",
+          "14% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+32% to Cold Resistance",
+          "35% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+32% to Lightning Resistance",
+          "40% increased Armour and Evasion Rating",
+          "+20 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Cold Damage to Attacks",
+          "+45 to maximum Life",
+          "13% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+60 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "Has 2 Charm Slots",
+          "+28% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+22 to all Attributes",
+          "+40 to maximum Life",
+          "+20% to Cold Resistance",
+          "+15 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+40 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+18 to Dexterity"
+        ]
+      }
+    ],
+    "maps-shatter": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 26 to 42 Physical Damage",
+          "16% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 26 to 42 Physical Damage",
+          "15% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+35% to Cold Resistance",
+          "40% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "+35% to Lightning Resistance",
+          "45% increased Armour and Evasion Rating",
+          "+25 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 15 to 25 Cold Damage to Attacks",
+          "+50 to maximum Life",
+          "14% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+65 to maximum Life",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+24 to all Attributes",
+          "+45 to maximum Life",
+          "+22% to Cold Resistance",
+          "+18 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+32% to Cold Resistance",
+          "+45 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+32% to Lightning Resistance",
+          "+45 to maximum Life",
+          "+20 to Dexterity"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 30 to 48 Physical Damage",
+          "17% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 30 to 48 Physical Damage",
+          "16% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+38% to Cold Resistance",
+          "45% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+130 to maximum Life",
+          "+38% to Lightning Resistance",
+          "50% increased Armour and Evasion Rating",
+          "+30 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 18 to 30 Cold Damage to Attacks",
+          "+55 to maximum Life",
+          "15% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 3 Charm Slots",
+          "+32% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+26 to all Attributes",
+          "+50 to maximum Life",
+          "+25% to Cold Resistance",
+          "+20 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+34% to Cold Resistance",
+          "+50 to maximum Life",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+34% to Lightning Resistance",
+          "+50 to maximum Life",
+          "+22 to Dexterity"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 36 to 56 Physical Damage",
+          "18% increased Attack Speed",
+          "increased Reload Speed",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 36 to 56 Physical Damage",
+          "17% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+40% to Cold Resistance",
+          "50% increased Armour and Evasion Rating",
+          "increased Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Life",
+          "+40% to Lightning Resistance",
+          "55% increased Armour and Evasion Rating",
+          "+35 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 22 to 36 Cold Damage to Attacks",
+          "+60 to maximum Life",
+          "16% increased Attack Speed",
+          "accuracy rating"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "35% increased Movement Speed",
+          "+75 to maximum Life",
+          "+34% to Cold Resistance",
+          "increased Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "Has 3 Charm Slots",
+          "+34% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+28 to all Attributes",
+          "+55 to maximum Life",
+          "+28% to Cold Resistance",
+          "+25 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+36% to Cold Resistance",
+          "+55 to maximum Life",
+          "accuracy rating",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+36% to Lightning Resistance",
+          "+55 to maximum Life",
+          "+25 to Dexterity"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-bolts": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-freeze": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-shatter": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-ward": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-grenade": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ],
+    "campaign-second-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ],
+    "maps-shatter": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Grounding Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Shocked"
+        ]
+      }
+    ]
+  }
+}

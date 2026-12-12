@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0. Path of Exile 2 1.0 also reworked the quarterstaff crit wheel: two of the notables this plan bought no longer exist, so the crit plan needs a re-author.",
+  "season": "conquerors-of-wraeclast",
   "id": "whirling-assault-martial-artist",
   "name": "Whirling Assault Martial Artist",
   "className": "Monk",
@@ -10,10 +9,18 @@
   "ascendancyId": "martial-artist",
   "family": "melee",
   "mainSkill": "Whirling Assault",
-  "summary": "A quarterstaff Monk that spins Whirling Assault through a pack and lets Herald explosions finish what the spin misses. Hollow Focus bells, Tempest Bell, Charged Staff and Mantra of Destruction carry single target, while evasion, deflection and a growing energy shield pool keep the character alive.",
+  "summary": "A quarterstaff Monk that commits to one slow Whirling Assault, duplicates it with the 1.0 Hollow Form, and turns the bell cluster into guaranteed critical hits. The Fist of Stone supplies the only reliable critical hit chance left after 1.0 stripped the tree, while evasion, energy shield and deflection carry the defence.",
   "pros": [
     {
-      "text": "Whirling Assault covers most of the screen with one spinning strike",
+      "text": "Hollow Form repeats the socketed Whirling Assault, so one spin becomes several",
+      "weight": 3
+    },
+    {
+      "text": "Hits on Hollow Focus bells are always critical hits, which makes crit damage reliable",
+      "weight": 3
+    },
+    {
+      "text": "Fist of Stone turns the glove slot into a second damage and defence slot",
       "weight": 3
     },
     {
@@ -21,33 +28,33 @@
       "weight": 3
     },
     {
-      "text": "Herald of Ash and Hollow Focus bells clear without a second attack",
+      "text": "Daze and stun scaling turn the slow 1.0 spin into a control window",
       "weight": 2
     },
     {
-      "text": "Evasion, deflection and energy shield scale together",
-      "weight": 2
-    },
-    {
-      "text": "Clear path from staff leveling into a real endgame shell",
+      "text": "Evasion, energy shield and deflection scale together",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Whirling Assault needs a 400+ physical DPS quarterstaff to feel good",
+      "text": "Whirling Assault has 1.5 seconds of added attack time in 1.0 and cannot be cancelled early",
       "weight": 3
     },
     {
-      "text": "Power charge and mana management are constant chores",
+      "text": "The Fist of Stone was nerfed to +2% crit, 22% area and 33% Energy Shield recharge",
       "weight": 3
     },
     {
-      "text": "Bosses need a mark, a bell, Mantra and then the spin",
+      "text": "Critical hit chance has to come from gear because the tree no longer supplies it",
       "weight": 2
     },
     {
-      "text": "Way of the Stonefist rewrites glove modifiers, so upgrades are hard to price",
+      "text": "Whirling Assault costs up to 126 mana at gem level 20, so mana is a constant tax",
+      "weight": 2
+    },
+    {
+      "text": "Hollow Form blocks Power Charge gain, so the charge loop has to be sequenced",
       "weight": 2
     },
     {
@@ -58,20 +65,21 @@
   "ratings": {
     "tankiness": 6,
     "singleTarget": 8,
-    "clear": 10,
+    "clear": 9,
     "cost": 6,
     "leveling": 7
   },
   "tree": {
     "targets": [
       "increased attack damage",
-      "increased attack speed",
-      "increased critical hit chance",
-      "damage as extra cold",
+      "increased critical damage bonus",
+      "increased attack area of effect",
+      "increased magnitude of daze",
+      "increased damage against dazed enemies",
+      "increased stun buildup",
       "increased evasion",
-      "increased energy shield",
-      "increased area of effect",
-      "combo"
+      "increased maximum energy shield",
+      "increased power charge duration"
     ],
     "checkpoints": {
       "campaign-clearfell": [],
@@ -356,7 +364,17 @@
         45609,
         7353,
         535,
-        58329
+        58329,
+        9046,
+        21945,
+        24129,
+        26572,
+        47514,
+        51741,
+        54545,
+        38342,
+        57821,
+        31765
       ],
       "endgame-mantra": [
         10364,
@@ -537,7 +555,7 @@
         5257,
         16367,
         5703,
-        60692,
+        39128,
         62464,
         17854,
         7405,
@@ -582,7 +600,7 @@
         9444,
         29959,
         60362,
-        56265,
+        61718,
         13419,
         14958,
         17548,
@@ -593,50 +611,52 @@
     },
     "ascendancyAllocations": {
       "campaign-storm-wave": [
-        19370,
-        34081
+        36643,
+        1739
       ],
       "maps-whirling-swap": [
-        19370,
+        36643,
+        1739,
         34081,
-        39595,
-        52295
+        19370
       ],
       "maps-hollow-focus": [
-        19370,
-        20437,
+        36643,
+        1739,
         34081,
-        39552,
-        39595,
-        52295
+        19370,
+        57449,
+        17356
       ],
       "maps-crit": [
-        19370,
-        20437,
+        36643,
+        1739,
         34081,
-        39552,
-        39595,
-        52295
+        19370,
+        57449,
+        17356,
+        52295,
+        39595
       ],
       "endgame-mantra": [
-        19370,
-        20437,
+        36643,
+        1739,
         34081,
-        37604,
-        39552,
-        39595,
-        51546,
-        52295
+        19370,
+        57449,
+        17356,
+        52295,
+        39595
       ],
       "endgame-hollow": [
-        19370,
-        20437,
+        36643,
+        1739,
         34081,
-        37604,
-        39552,
-        39595,
-        51546,
-        52295
+        19370,
+        57449,
+        17356,
+        52295,
+        39595
       ]
     }
   },
@@ -646,8 +666,8 @@
         {
           "id": "campaign-clearfell",
           "level": 1,
-          "label": "Glacial Cascade opens the campaign",
-          "summary": "Glacial Cascade is the first real spell you can buy and Frost Bomb gives the exposure that makes it hit harder. The basic quarterstaff swing fills the first few packs until the first uncut gems are spent.",
+          "label": "Glacial Cascade opens the run",
+          "summary": "A Monk starts with no passives at all in 1.0, so the tree is empty at level 1 and the first point arrives at level 2. Glacial Cascade is the first quarterstaff skill that clears a pack on its own: sweep the staff, let the icy fissure burst, and crack Frozen Locus with the large final spike. Frost Bomb on the ground supplies the cold exposure both hits want.",
           "main": "Glacial Cascade",
           "gems": [
             {
@@ -657,18 +677,24 @@
               ]
             },
             {
+              "slot": "Crystal",
+              "gems": [
+                "Frozen Locus"
+              ]
+            },
+            {
               "slot": "Exposure",
               "gems": [
                 "Frost Bomb"
               ]
             }
           ],
-          "watch": "No previous step. Spend the first two uncut gems on Glacial Cascade and Frost Bomb, and take the first two small passives next to the Monk start: both skill speed nodes. The tree is trimmed to the legal budget here; the next step adds the two Skill Speed passives beside the Monk start.",
-          "reason": "Authored from the cited 0.5.5 leveling routes and mapped to pinned gem names; there is no pinned PoB 2 checkpoint below level 20.",
+          "watch": "Frozen Locus is an Ice Crystal and only the final spike of Glacial Cascade detonates it, so aim at the crystal rather than at the pack. Whirling Assault is a tier-11 skill with a level-41 requirement and is not part of the campaign opener; do not plan around it here.",
+          "reason": "Authored from the two cited 0.5.5 references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint at level 1 and nothing here is measured. Gem requirements for 1.0-only skills are UNKNOWN.",
           "goals": [
-            "Buy a quarterstaff with flat physical damage as soon as the Act 1 vendor offers one.",
-            "Take the two small nodes beside the Monk start before any notable.",
-            "Keep Frost Bomb on a comfortable key; it is the exposure button for every later boss."
+            "Buy a quarterstaff with flat physical damage before the first pack.",
+            "Spend the first two points on the Attack Damage smalls beside the Monk start; the tree is empty at level 1.",
+            "Keep Frost Bomb on a comfortable key: it is the exposure button for every later boss."
           ],
           "lookFor": [
             {
@@ -698,23 +724,28 @@
         {
           "id": "campaign-frozen-locus",
           "level": 6,
-          "label": "Frozen Locus and Ice Bite",
-          "summary": "Frozen Locus is a placed object that explodes when your own attack hits it, and Glacial Cascade's final spike is the hit that reliably detonates it. Ice Bite turns the resulting freeze into cold damage, which is the campaign's first real multiplier.",
+          "label": "Tempest Bell and the first combo",
+          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: strike with Glacial Cascade until the combo is full, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
           "main": "Glacial Cascade",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Glacial Cascade",
-                "Concentrated Area",
-                "Rage I"
+                "Concentrated Area"
               ]
             },
             {
-              "slot": "Burst",
+              "slot": "Crystal",
               "gems": [
                 "Frozen Locus",
                 "Ice Bite I"
+              ]
+            },
+            {
+              "slot": "Bell",
+              "gems": [
+                "Tempest Bell"
               ]
             },
             {
@@ -724,12 +755,12 @@
               ]
             }
           ],
-          "watch": "Frozen Locus only detonates when the large final spike of Glacial Cascade connects; aiming at the locus from range is what makes the pattern work. Ice Bite sits on Frozen Locus; do not add a second cold support until the freeze itself is reliable.",
-          "reason": "Authored from the cited 0.5.5 campaign plans; the locus detonation pattern is stated by Maxroll's leveling notes and is consistent with the PoE Vault variant, but it is not measured at 1.0.",
+          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with another skill first. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
+          "reason": "Authored from the cited 0.5.5 references. The bell and combo behaviour is described by the pinned 0.5.5 gem data and by Maxroll, but 1.0 behaviour is UNKNOWN and unmeasured.",
           "goals": [
-            "Place Frozen Locus behind the pack and detonate it with the last Glacial Cascade spike.",
-            "Add Concentrated Area and Rage I to Glacial Cascade as the first two supports.",
-            "Start collecting cold resistance for the Act 2 boss."
+            "Add Tempest Bell and Concentrated Area as the first two gem upgrades.",
+            "Take the four Attack Damage smalls, then Flow Like Water as the first notable on the path.",
+            "Start a second resistance ring for the Act 2 boss."
           ],
           "lookFor": [
             {
@@ -757,14 +788,14 @@
           "band": "leveling",
           "trigger": {
             "from": 1,
-            "skill": "Frozen Locus"
+            "skill": "Tempest Bell"
           }
         },
         {
           "id": "campaign-herald-ice",
           "level": 14,
-          "label": "Herald of Ice and Elemental Armament",
-          "summary": "Herald of Ice is the first screen-wide clear tool, but it only fires on a shatter, so the freeze has to come first. Elemental Armament and Magnified Area push both the hit and the explosion, and Strip Away keeps exposure uptime on rares.",
+          "label": "Herald of Ice and the shatter chain",
+          "summary": "Herald of Ice turns a shatter into a screen-wide cold explosion, and Glacial Cascade plus Frozen Locus is the campaign shatter engine. Elemental Armament and Magnified Area push both the fissure and the explosion, while Tempest Bell keeps the single-target damage honest against rares that will not freeze.",
           "main": "Glacial Cascade",
           "gems": [
             {
@@ -777,7 +808,7 @@
               ]
             },
             {
-              "slot": "Burst",
+              "slot": "Crystal",
               "gems": [
                 "Frozen Locus",
                 "Ice Bite I",
@@ -792,6 +823,12 @@
               ]
             },
             {
+              "slot": "Bell",
+              "gems": [
+                "Tempest Bell"
+              ]
+            },
+            {
               "slot": "Exposure",
               "gems": [
                 "Frost Bomb",
@@ -799,19 +836,20 @@
               ]
             }
           ],
-          "watch": "Herald of Ice does nothing against enemies that never freeze. Against cold-resistant rares, detonate Frozen Locus first and let the shatter start the chain. Two copies of Elemental Armament are intentional: one on the hit, one on the locus.",
-          "reason": "Authored from the cited 0.5.5 guides. The shatter requirement for Herald of Ice is stated by Maxroll, Peuget2 and PoE Vault, but no 1.0 measurement exists.",
+          "watch": "Herald of Ice only fires on a shatter, so it is dead weight against anything that cannot be frozen. Two copies of Elemental Armament are intentional: one rides the fissure, one rides the crystal that actually causes the freeze.",
+          "reason": "Authored from the cited 0.5.5 guides. The shatter requirement is stated by all three references, but no 1.0 measurement exists and the 1.0 herald values are UNKNOWN at the pinned gem data.",
           "goals": [
             "Bank the Act 1 Spirit reward so Herald of Ice can be reserved.",
-            "Keep both resistance rings from the Act 1 quest rewards.",
-            "Craft a second quarterstaff once a higher base drops; only swap if the tooltip damage rises."
+            "Keep the Act 1 cold resistance and Life rewards.",
+            "Only swap the staff when the tooltip damage actually rises."
           ],
           "lookFor": [
             {
               "slot": "weapon",
               "mods": [
                 "increased attack speed",
-                "added physical damage"
+                "added physical damage",
+                "critical hit chance"
               ]
             },
             {
@@ -839,40 +877,34 @@
         {
           "id": "campaign-storm-wave",
           "level": 22,
-          "label": "Storm Wave and Hand of Chayula",
-          "summary": "Storm Wave comes online at 21 and replaces Glacial Cascade as the main skill because its fissures overlap on a single target. Hand of Chayula applies Freezing Mark and Elemental Weakness from range, and Wave of Frost extends a freeze so the next Storm Wave lands on a frozen target.",
+          "label": "Storm Wave through Hollow Form",
+          "summary": "Storm Wave unlocks at 22, and the first trial at 22 gives Hollow Form Technique: in 1.0 that grants Hollow Form, a channelled skill that creates fleeting images of your astral self, each of which performs the socketed melee attack once before it vanishes. Socket Storm Wave and the images cast it for you. Hollow Form spends 80% of the socketed skill cost and consumes a Power Charge to create two extra images, and 1.0 adds a hard restriction: you cannot gain Power Charges while using it.",
           "main": "Storm Wave",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique. 1.0 skill, absent from the pinned RePoE 0.5.5.10 gem data: effect and requirements UNKNOWN."
+                },
                 "Storm Wave",
-                "Rage I",
                 "Elemental Armament I",
                 "Innervate"
               ]
             },
             {
-              "slot": "Burst",
+              "slot": "Clear",
+              "gems": [
+                "Glacial Cascade",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Cold",
               "gems": [
                 "Frozen Locus",
-                "Ice Bite I",
-                "Elemental Armament I"
-              ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Ice",
-                "Magnified Area I"
-              ]
-            },
-            {
-              "slot": "Mark",
-              "gems": [
-                "Hand of Chayula",
-                "Freezing Mark",
-                "Elemental Weakness"
+                "Ice Bite I"
               ]
             },
             {
@@ -883,27 +915,39 @@
               ]
             },
             {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Bell",
+              "gems": [
+                "Tempest Bell"
+              ]
+            },
+            {
               "slot": "Exposure",
               "gems": [
-                "Frost Bomb",
-                "Armour Break II"
+                "Frost Bomb"
               ]
             }
           ],
-          "watch": "Storm Wave's damage is in the overlapping fissures, so stand at the range where the fissures stack on the boss rather than at maximum distance. Hand of Chayula is a delivery skill: the mark is the point, not its hit.",
-          "reason": "Authored from the cited 0.5.5 references, which all put the Storm Wave swap at level 21-22; the exact 1.0 fissure overlap is UNKNOWN and unmeasured.",
+          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while it is active, treat it as a burst window and stop channelling before you need charges anywhere else. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
+          "reason": "Authored from the cited 0.5.5 references plus the 1.0 ascendancy and skill text read on poe2db on 2026-12-11. Hollow Form is a 1.0 skill and is UNKNOWN at the pinned gem data, so its numbers are never presented as measured.",
           "goals": [
-            "Take the Act 2 skill points and both resistance rewards.",
-            "Run the first Trial of the Sekhemas as soon as it is offered; the first award is Hollow Focus Technique plus the Area of Effect small passive.",
-            "Keep a freeze source on the bar for the Act 3 bosses."
+            "Run the first Trial of the Sekhemas for Hollow Form Technique plus the Additional Power Charge Chance small.",
+            "Take the Act 2 weapon-set points and the Lightning Resistance reward.",
+            "Keep Wave of Frost on the bar to extend a freeze before the fissure lands."
           ],
           "lookFor": [
             {
               "slot": "weapon",
               "mods": [
                 "added physical damage",
-                "increased attack speed",
-                "critical hit chance"
+                "critical hit chance",
+                "increased attack speed"
               ]
             },
             {
@@ -925,31 +969,39 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Storm Wave"
+            "skill": "Hollow Form"
           }
         },
         {
           "id": "maps-whirling-swap",
           "level": 45,
-          "label": "Whirling Assault in the late campaign",
-          "summary": "Whirling Assault is a very late skill and only feels correct with a quarterstaff that already carries roughly 400 physical DPS. Once it does, the spin replaces Storm Wave: Herald of Ash covers the packs the spin misses, Hollow Focus adds bells around you, and Charged Staff converts power charges into lightning waves. This is the last campaign stretch, not early maps; the level-62 step is the maps entry point.",
+          "label": "Whirling Assault and Hollow Focus",
+          "summary": "Whirling Assault has a level-41 requirement and 1.5 seconds of added attack time in 1.0, so it is a single committed hit rather than a fast blender: you cannot cancel it before the contact point, and the whole pack has to be worth the animation. Socket it into Hollow Form and the images repeat it without you holding the animation. The second trial at 40 adds Hollow Focus Technique: ethereal bells appear around you, your own hits destroy them, and hits against a bell are always critical hits, which is where the critical damage bonus goes in 1.0.",
           "main": "Whirling Assault",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique. Images perform the socketed Whirling Assault once. 1.0 skill, UNKNOWN at the pinned 0.5.5.10 gem data."
+                },
                 "Whirling Assault",
-                "Magnified Area II",
                 "Heavy Swing",
-                "Heft"
+                "Magnified Area I",
+                "Rage I"
               ]
             },
             {
-              "slot": "Hollow Focus (granted)",
+              "slot": "Bells (granted)",
               "gems": [
-                "Hollow Focus",
+                {
+                  "name": "Hollow Focus",
+                  "note": "Granted by Hollow Focus Technique. Bells appear within 3 m, last 21 s, cap at 3, and hits against a bell are always critical hits. 1.0 granted skill."
+                },
                 "Charge Profusion II",
-                "Overabundance II"
+                "Overabundance II",
+                "Prolonged Duration II"
               ]
             },
             {
@@ -957,17 +1009,8 @@
               "gems": [
                 "Tempest Bell",
                 "Ancestral Call II",
-                "Overabundance II",
-                "Heavy Swing"
-              ]
-            },
-            {
-              "slot": "Charges",
-              "gems": [
-                "Charged Staff",
-                "Prolonged Duration II",
-                "Ice Bite II",
-                "Embitter"
+                "Heavy Swing",
+                "Heft"
               ]
             },
             {
@@ -979,42 +1022,54 @@
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Charges",
               "gems": [
-                "Herald of Ash",
-                "Magnified Area II",
-                "Swift Affliction II"
+                "Charged Staff",
+                "Prolonged Duration II",
+                "Innervate",
+                "Embitter"
               ]
             },
             {
-              "slot": "Charges from kills",
+              "slot": "Spirit",
               "gems": [
-                "Devour",
+                "Herald of Ash",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Charge source",
+              "gems": [
+                {
+                  "name": "Killing Palm",
+                  "note": "1.0 quarterstaff cull that is absent from the pinned RePoE 0.5.5.10 export: effect and requirements UNKNOWN. Fallback: skip Charged Staff and keep the Spirit on Herald of Ash."
+                },
                 "Charge Profusion II"
               ]
             }
           ],
-          "watch": "Do not swap to Whirling Assault on the campaign weapon. If the spin costs more mana than it returns in clear speed, stay on Storm Wave until the staff improves. The 400 physical DPS threshold is havoc616's editorial number for 0.5.5, not a 1.0 measurement.",
-          "reason": "Authored from the cited 0.5.5 guides. The swap timing and the quarterstaff requirement are stated by Maxroll and Peuget2, but nothing here is measured in PoB 2 at 1.0.",
+          "watch": "Do not judge the spin on the campaign staff: 1.5 seconds of added attack time means the base hit is slow, and its quality now grants 30% more stun buildup instead of attack speed. It also no longer gains area of effect per level, so all of its area comes from the tree and Magnified Area. Spin so that the boss and your own bell cluster are inside the same arc, because the bells are the single-target damage and hitting them is a guaranteed critical hit.",
+          "reason": "Authored from the cited 0.5.5 references and the 1.0 skill and ascendancy text read on poe2db on 2026-12-11. The 1.5 s added attack time, the quality change and the loss of area per level are 1.0 facts; damage is not measured.",
           "goals": [
+            "Finish the second trial for Hollow Focus Technique.",
             "Cap fire, cold and lightning resistance at 75% before adding damage.",
-            "Buy a quarterstaff with flat physical damage, attack speed and melee gem levels.",
-            "Finish the second trial for the second ascendancy pair, Way of the Stonefist."
+            "Buy a quarterstaff with flat physical damage, critical hit chance and melee gem levels, then socket Whirling Assault into Hollow Form."
           ],
           "lookFor": [
             {
               "slot": "weapon",
               "mods": [
-                "400+ physical DPS",
-                "increased attack speed",
+                "high physical damage",
+                "critical hit chance",
                 "levels to melee skills"
               ]
             },
             {
               "slot": "gloves",
               "mods": [
-                "levels to melee skills",
-                "added cold damage to attacks"
+                "critical damage bonus",
+                "added physical damage to attacks",
+                "life"
               ]
             },
             {
@@ -1032,8 +1087,8 @@
               "slot": "weapon",
               "mods": [
                 "flat physical damage",
-                "attack speed",
-                "critical hit chance"
+                "critical hit chance",
+                "attack speed"
               ]
             }
           ],
@@ -1050,29 +1105,37 @@
         {
           "id": "maps-hollow-focus",
           "level": 62,
-          "label": "Hollow Focus bells and the crit turn",
-          "summary": "The build stops being a spin-and-hope build here. Hollow Focus bells explode when hit, Tempest Bell supplies the single-target shockwaves, and Pinpoint Critical plus the quarterstaff critical clusters make the spin worth sustaining. Prolonged Duration keeps the bells and the spirit buffs up through longer fights, and Blind covers the gaps in evasion.",
+          "label": "Hollow Resonance and the ES shell",
+          "summary": "The third trial adds Hollow Resonance Technique, which attaches an ethereal bell to your back: a critical hit with another skill rings it and damages everything nearby with 150% more stun buildup on a 0.5 s cooldown. Hits on your Hollow Focus bells are always critical, so striking your own bell cluster now rings the back bell as well, and the cluster stops being a single-target-only tool. The energy shield shell starts here: evasion and ES bases, deflection built from evasion, and the Act 4 reward option that gives 12% faster start of Energy Shield recharge.",
           "main": "Whirling Assault",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique; images repeat the socketed Whirling Assault. 1.0 skill, UNKNOWN at the pinned gem data."
+                },
                 "Whirling Assault",
-                "Magnified Area II",
                 "Heavy Swing",
-                "Elemental Armament II",
-                "Pinpoint Critical",
+                "Magnified Area II",
                 "Close Combat II"
               ]
             },
             {
-              "slot": "Hollow Focus (granted)",
+              "slot": "Bells (granted)",
               "gems": [
-                "Hollow Focus",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. 1.0 granted skill, UNKNOWN at the pinned 0.5.5.10 gem data."
+                },
+                {
+                  "name": "Hollow Focus",
+                  "note": "Granted by Hollow Focus Technique. Hits against a bell are always critical hits."
+                },
                 "Charge Profusion II",
-                "Overabundance II",
                 "Prolonged Duration II",
-                "Blind II"
+                "Blindside"
               ]
             },
             {
@@ -1081,7 +1144,6 @@
                 "Tempest Bell",
                 "Ancestral Call II",
                 "Overabundance II",
-                "Heavy Swing",
                 "Heft"
               ]
             },
@@ -1090,8 +1152,8 @@
               "gems": [
                 "Charged Staff",
                 "Prolonged Duration II",
-                "Ice Bite II",
-                "Embitter"
+                "Blazing Critical",
+                "Innervate"
               ]
             },
             {
@@ -1099,7 +1161,6 @@
               "gems": [
                 "Hand of Chayula",
                 "Freezing Mark",
-                "Elemental Weakness",
                 "Mark of Siphoning II"
               ]
             },
@@ -1108,40 +1169,39 @@
               "gems": [
                 "Herald of Ash",
                 "Magnified Area II",
-                "Swift Affliction II",
-                "Fire Mastery"
+                "Swift Affliction II"
               ]
             },
             {
-              "slot": "Charges from kills",
+              "slot": "Defence",
               "gems": [
-                "Devour",
-                "Charge Profusion II"
+                "Wind Dancer",
+                "Blindside"
               ]
             }
           ],
-          "watch": "Hollow Focus bells are hit objects: they need your own attacks to land on them, so do not spin away from your own bell cluster. Critical chance on the staff matters more than critical damage until the spin crits consistently.",
-          "reason": "Authored from the cited 0.5.5 references. The bell interaction is described by Maxroll and Peuget2 and is UNKNOWN at the pinned 1.0 patch.",
+          "watch": "Hollow Resonance is a trigger, not a main skill: it fires three times per cooldown window and does nothing if you never crit, which is why the bell cluster matters more than raw spin damage here. The daze wheel is the next step, not this one: at 62 you are still buying the energy shield shell that survives the spin. Keep one plain evasion chest for invitations that punish energy shield, and remember that 1.0 lets any elemental damage ignite you, which is what the Dousing Charm answers.",
+          "reason": "Authored from the cited 0.5.5 references and the 1.0 ascendancy text read on poe2db on 2026-12-11. The three Hollow skills are 1.0 granted skills; their exact values are UNKNOWN at the pinned gem data and unmeasured.",
           "goals": [
-            "Reach 75% elemental resistance with the new energy shield pieces.",
-            "Take the third ascendancy pair, Runic Meridians, and socket runes into the new sockets.",
-            "Keep one plain evasion chest for boss invitations that punish energy shield."
+            "Take the third trial at 60 for Hollow Resonance Technique.",
+            "Cap all three resistances on the new energy shield pieces.",
+            "Take the Act 4 Whakapanu reward for 12% faster start of Energy Shield recharge."
           ],
           "lookFor": [
-            {
-              "slot": "weapon",
-              "mods": [
-                "critical hit chance",
-                "critical damage bonus",
-                "levels to melee skills"
-              ]
-            },
             {
               "slot": "helmet",
               "mods": [
                 "energy shield",
                 "life",
                 "resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "energy shield",
+                "life"
               ]
             },
             {
@@ -1156,35 +1216,44 @@
           "band": "maps",
           "trigger": {
             "from": 45,
-            "support": "Pinpoint Critical"
+            "skill": "Hollow Resonance"
           }
         },
         {
           "id": "maps-crit",
           "level": 78,
-          "label": "Spirit Vessel and power charge uptime",
-          "summary": "Forgotten Warden adds the Spirit Vessel companion, which is linked to Oil Barrage for a free single-target damage boost and travels with you through the map. Charged Mark and the crit clusters turn the spin into a real boss button; Overflowing Power and the last charge nodes arrive in the level 85 step.",
+          "label": "Fist of Stone and the crit turn",
+          "summary": "The fourth trial at 75 takes Way of the Stonefist. In 1.0 it transforms your gloves into Fists of Stone and rewrites their explicit modifiers: up to +2% to Critical Hit Chance (down from +3%), up to 22% increased Area of Effect for Attacks (down from 32%) and up to 33% faster start of Energy Shield Recharge (down from 55%), with every modifier that used to be per player level now per 2 player levels. This is the critical-hit step because 1.0 removed almost every critical-hit-chance node from the passive tree: the Fist of Stone base and your gear are the remaining sources, and the tree supplies the critical damage bonus that fires the bells. The level-78 points also open the daze wheel — Dizzying Hits, Stupefy and two Daze Magnitude smalls — because the 1.5 s spin builds stun on every hit and a dazed enemy stays inside the arc.",
           "main": "Whirling Assault",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                },
                 "Whirling Assault",
-                "Magnified Area II",
-                "Elemental Armament II",
                 "Heavy Swing",
-                "Pinpoint Critical",
-                "Close Combat II"
+                "Magnified Area II",
+                "Close Combat II",
+                "Pinpoint Critical"
               ]
             },
             {
-              "slot": "Hollow Focus (granted)",
+              "slot": "Bells (granted)",
               "gems": [
-                "Hollow Focus",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                },
+                {
+                  "name": "Hollow Focus",
+                  "note": "Granted by Hollow Focus Technique."
+                },
                 "Charge Profusion II",
-                "Overabundance II",
                 "Prolonged Duration II",
-                "Blind II"
+                "Blindside"
               ]
             },
             {
@@ -1193,7 +1262,6 @@
                 "Tempest Bell",
                 "Ancestral Call II",
                 "Overabundance II",
-                "Heavy Swing",
                 "Heft",
                 "Close Combat II"
               ]
@@ -1204,9 +1272,7 @@
                 "Charged Staff",
                 "Prolonged Duration II",
                 "Blazing Critical",
-                "Innervate",
-                "Shock Conduction",
-                "Elemental Armament II"
+                "Shock Conduction I"
               ]
             },
             {
@@ -1223,48 +1289,46 @@
               "gems": [
                 "Herald of Ash",
                 "Magnified Area II",
-                "Swift Affliction II",
                 "Rapid Attacks II"
               ]
             },
             {
-              "slot": "Companion (granted)",
+              "slot": "Defence",
               "gems": [
-                {
-                  "name": "Spirit Vessel",
-                  "note": "Granted by Forgotten Warden; not a socketed gem."
-                },
-                "Oil Barrage",
-                "Magnified Area II"
+                "Wind Dancer",
+                "Blindside"
               ]
             }
           ],
-          "watch": "Spirit Vessel is granted by the Forgotten Warden body armour, not socketed from a gem: without that chest the companion group is dead weight and a rare evasion/energy shield chest is better. Charged Staff can silently lose its buff after a weapon swap in 0.5.5, so re-cast it rather than trusting the icon.",
-          "reason": "Authored from the cited 0.5.5 references. The Charged Staff weapon-swap bug and the Spirit Vessel behaviour are UNKNOWN at 1.0 and must be re-tested in game.",
+          "watch": "The transformed glove modifiers are the build: check them in game after every glove upgrade, because a glove that looks strong as a rare can transform into a weaker Fist of Stone. The transformation also ignores glove attribute requirements, so you can wear a higher-tier base than your attributes allow. Critical hit chance now has to come from the staff, amulet, helmet and gloves; do not spend tree points hunting it.",
+          "reason": "Authored from the cited 0.5.5 references plus the 1.0 patch notes and ascendancy text read on 2026-12-11. The Fist of Stone values, the per-2-player-level change and the removal of most tree critical-hit chance are 1.0 facts; the transformed rolls themselves remain UNKNOWN until checked in game.",
           "goals": [
-            "Buy Forgotten Warden before adding the companion supports.",
-            "Take Heartbreaking and Struck Through before spending more points on energy shield.",
-            "Start saving for the lineage supports used in the level 100 step."
+            "Finish the fourth trial at 75 for Way of the Stonefist.",
+            "Buy gloves whose explicit modifiers will transform well, then verify the transformed values in game.",
+            "Move critical hit chance onto the staff, amulet and helmet, and spend the level-78 points on Critical Mastery and the daze wheel."
           ],
           "lookFor": [
             {
-              "slot": "body armour",
+              "slot": "gloves",
               "mods": [
-                "Forgotten Warden"
+                "critical hit chance",
+                "attack area of effect",
+                "faster start of energy shield recharge"
               ]
             },
             {
               "slot": "weapon",
               "mods": [
+                "critical hit chance",
                 "critical damage bonus",
-                "attack speed"
+                "levels to melee skills"
               ]
             },
             {
-              "slot": "amulet",
+              "slot": "helmet",
               "mods": [
-                "levels to melee skills",
                 "energy shield",
+                "life",
                 "critical hit chance"
               ]
             }
@@ -1272,7 +1336,7 @@
           "band": "maps",
           "trigger": {
             "from": 62,
-            "skill": "Spirit Vessel"
+            "slot": "gloves"
           }
         }
       ]
@@ -1282,40 +1346,38 @@
         {
           "id": "endgame-mantra",
           "level": 85,
-          "label": "Mantra of Destruction and the energy shield pool",
-          "summary": "Mantra of Destruction adds chaos damage to the spin and feeds the power charges that Charged Staff spends, and the energy shield pool finally grows large enough to survive a mistake. Wind Dancer, Ghost Dance and the deflection clusters carry the defence while the offence moves fully into critical scaling.",
+          "label": "Mantra of Destruction and deflection",
+          "summary": "Mantra of Destruction needs 8 combo and empowers your next quarterstaff attack with roughly 60% of its damage as chaos; kills with the empowered hit leave purple flames. Wind Dancer and Ghost Dance carry the defence, deflection turns evasion into a flat mitigation layer, and the 33% faster start of Energy Shield recharge from the Fist of Stone is what makes one missed spin survivable. Mana is the real limit: Whirling Assault costs up to 126 mana at gem level 20.",
           "main": "Whirling Assault",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                },
                 "Whirling Assault",
+                "Heavy Swing",
                 "Magnified Area II",
-                "Elemental Armament II",
-                "Heavy Swing",
-                "Pinpoint Critical",
-                "Close Combat II"
+                "Close Combat II",
+                "Pinpoint Critical"
               ]
             },
             {
-              "slot": "Hollow Focus (granted)",
+              "slot": "Bells (granted)",
               "gems": [
-                "Hollow Focus",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                },
+                {
+                  "name": "Hollow Focus",
+                  "note": "Granted by Hollow Focus Technique."
+                },
                 "Charge Profusion II",
-                "Overabundance II",
                 "Prolonged Duration II",
-                "Blind II"
-              ]
-            },
-            {
-              "slot": "Bell",
-              "gems": [
-                "Tempest Bell",
-                "Ancestral Call II",
-                "Overabundance II",
-                "Heavy Swing",
-                "Heft",
-                "Close Combat II"
+                "Blindside"
               ]
             },
             {
@@ -1324,9 +1386,17 @@
                 "Mantra of Destruction",
                 "Chaos Mastery",
                 "Prolonged Duration II",
-                "Ailith's Chimes",
-                "Charge Profusion II",
-                "Empowered Sparks II"
+                "Charge Profusion II"
+              ]
+            },
+            {
+              "slot": "Bell",
+              "gems": [
+                "Tempest Bell",
+                "Ancestral Call II",
+                "Overabundance II",
+                "Heft",
+                "Close Combat II"
               ]
             },
             {
@@ -1335,9 +1405,7 @@
                 "Charged Staff",
                 "Prolonged Duration II",
                 "Blazing Critical",
-                "Innervate",
-                "Shock Conduction",
-                "Elemental Armament II"
+                "Shock Conduction I"
               ]
             },
             {
@@ -1355,56 +1423,33 @@
                 "Herald of Ash",
                 "Magnified Area II",
                 "Swift Affliction II",
-                "Fire Mastery",
-                "Acrimony"
+                "Fire Mastery"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
                 "Wind Dancer",
-                "Magnified Area II",
-                "Heavy Swing",
-                "Blind II"
+                "Blindside"
               ]
             },
             {
               "slot": "Recovery",
               "gems": [
                 "Ghost Dance",
-                "Charge Profusion II",
-                "Clarity I"
-              ]
-            },
-            {
-              "slot": "Companion (granted)",
-              "gems": [
-                {
-                  "name": "Spirit Vessel",
-                  "note": "Granted by Forgotten Warden; not a socketed gem."
-                },
-                "Magnified Area II",
-                "Romira's Requital",
-                "Amanamu's Tithe"
+                "Clarity I",
+                "Vitality I"
               ]
             }
           ],
-          "watch": "Ailith's Chimes is a 0.5.5 lineage support. If it is not obtainable at the pinned 1.0 patch, replace it with Prolonged Duration II and keep the rest of the Mantra group unchanged. Mana is the real limit on this step, not damage.",
-          "reason": "Authored from the cited 0.5.5 references. Lineage support availability at 1.0 is UNKNOWN; the guide never presents 0.5.5 numbers as a repository measurement.",
+          "watch": "Mantra wants combo, and Hollow Form channels away the time you would spend building it, so use the mantra before you channel rather than after. Charged Staff silently losing its buff after a weapon swap was a 0.5.5 report and is UNKNOWN at 1.0; do not run a weapon swap at all on this build. If mana still empties the bar, drop Fire Mastery from the Herald group and run Clarity II on Ghost Dance instead of adding attack speed.",
+          "reason": "Authored from the cited 0.5.5 references and the 1.0 skill text read on 2026-12-11. Mantra, Wind Dancer and Ghost Dance are pinned 0.5.5 gems; their 1.0 numbers are UNKNOWN and nothing here is measured in PoB 2.",
           "goals": [
-            "Take the fourth ascendancy pair, Way of the Mountain.",
             "Push energy shield on the helmet, amulet and body armour before critical damage.",
-            "Fix mana with a Lavianga's Spirits flask and a high mana pool."
+            "Fix mana with a high mana pool, Clarity and a mana flask before adding damage supports.",
+            "Keep a second chest with more life and less energy shield for boss invitations."
           ],
           "lookFor": [
-            {
-              "slot": "helmet",
-              "mods": [
-                "energy shield",
-                "life",
-                "critical hit chance"
-              ]
-            },
             {
               "slot": "amulet",
               "mods": [
@@ -1420,6 +1465,14 @@
                 "charm slots",
                 "resistance"
               ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "energy shield",
+                "life",
+                "critical hit chance"
+              ]
             }
           ],
           "band": "endgame",
@@ -1431,41 +1484,38 @@
         {
           "id": "endgame-hollow",
           "level": 100,
-          "label": "Level 100 Herald of Ice min-max",
-          "summary": "The last step swaps Herald of Ash for Herald of Ice with Armour Explosion and Ambush, adds the lineage supports that make Whirling Assault hit hardest, and finishes the critical and charge clusters. It is the same shell as level 85 with every slot re-rolled around critical chance, energy shield and freeze chains.",
+          "label": "Level 100 physical min-max",
+          "summary": "The last step is the physical min-max and one honest respec. Throatseeker gives 50% critical damage bonus but costs 20% reduced critical hit chance, which is a bad trade once the 1.0 tree has almost no critical-hit chance left; Echoing Flames wants an ignite this build never applies. Both points go into the daze wheel next to Stupefy, where Daze Magnitude and Damage against Dazed Enemies are live every time the spin lands. The staff and gloves are rerolled around flat physical damage, critical hit chance and critical damage bonus.",
           "main": "Whirling Assault",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Hollow Form (granted)",
               "gems": [
+                {
+                  "name": "Hollow Form",
+                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                },
                 "Whirling Assault",
-                "Atalui's Bloodletting",
-                "Garukhan's Resolve",
-                "Rakiata's Flow",
-                "Magnified Area II",
-                "Embitter"
-              ]
-            },
-            {
-              "slot": "Hollow Focus (granted)",
-              "gems": [
-                "Hollow Focus",
-                "Charge Profusion II",
-                "Overabundance II",
-                "Prolonged Duration II",
-                "Blind II",
-                "Magnified Area II"
-              ]
-            },
-            {
-              "slot": "Bell",
-              "gems": [
-                "Tempest Bell",
-                "Ancestral Call II",
-                "Overabundance II",
                 "Heavy Swing",
-                "Heft",
-                "Close Combat II"
+                "Magnified Area II",
+                "Close Combat II",
+                "Pinpoint Critical"
+              ]
+            },
+            {
+              "slot": "Bells (granted)",
+              "gems": [
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                },
+                {
+                  "name": "Hollow Focus",
+                  "note": "Granted by Hollow Focus Technique."
+                },
+                "Charge Profusion II",
+                "Prolonged Duration II",
+                "Blindside"
               ]
             },
             {
@@ -1474,9 +1524,17 @@
                 "Mantra of Destruction",
                 "Chaos Mastery",
                 "Prolonged Duration II",
-                "Ailith's Chimes",
-                "Charge Profusion II",
-                "Empowered Sparks II"
+                "Charge Profusion II"
+              ]
+            },
+            {
+              "slot": "Bell",
+              "gems": [
+                "Tempest Bell",
+                "Ancestral Call II",
+                "Overabundance II",
+                "Heft",
+                "Close Combat II"
               ]
             },
             {
@@ -1484,9 +1542,8 @@
               "gems": [
                 "Charged Staff",
                 "Prolonged Duration II",
-                "Ice Bite II",
-                "Embitter",
-                "Innervate"
+                "Blazing Critical",
+                "Shock Conduction I"
               ]
             },
             {
@@ -1495,90 +1552,82 @@
                 "Hand of Chayula",
                 "Freezing Mark",
                 "Mark of Siphoning II",
-                "Charged Mark",
-                "Concentrated Area",
-                "Rage III"
+                "Charged Mark"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ice",
+                "Herald of Ash",
                 "Magnified Area II",
-                "Armour Explosion",
-                "Multishot II",
-                "Ambush"
+                "Swift Affliction II",
+                "Fire Mastery"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
                 "Wind Dancer",
-                "Magnified Area II",
-                "Heavy Swing",
-                "Rage III",
-                "Blind II"
+                "Blindside"
               ]
             },
             {
               "slot": "Recovery",
               "gems": [
                 "Ghost Dance",
-                "Charge Profusion II",
-                "Clarity I"
-              ]
-            },
-            {
-              "slot": "Companion (granted)",
-              "gems": [
-                {
-                  "name": "Spirit Vessel",
-                  "note": "Granted by Forgotten Warden; not a socketed gem."
-                },
-                "Magnified Area II",
-                "Romira's Requital",
-                "Amanamu's Tithe"
+                "Clarity II",
+                "Vitality II"
               ]
             }
           ],
-          "watch": "Herald of Ice with Armour Explosion only chains when a meaningful share of the hit is physical and something freezes, which is why the physical damage rolls on the staff and gloves are not optional. At this budget the choice is another critical cluster or more energy shield, not both.",
-          "reason": "Authored from the cited 0.5.5 references and the Maxroll aspirational variant. Every lineage support here is 0.5.5 editorial and unverified at 1.0; this is an authored level-100 target, not a measured character.",
+          "watch": "Do not chase attack speed: 1.5 seconds of added attack time means per-hit damage, stun buildup and daze scaling beat hit frequency. Every lineage support named in the 0.5.5 references is UNKNOWN at 1.0, so if one is missing from your client replace it with the plain support already listed in the group beside it. Test Herald of Ash against Herald of Ice in a real map before selling either.",
+          "reason": "Authored from the cited 0.5.5 references and the Maxroll aspirational variant. The 1.0 patch notes and tree export drive the respec and the glove plan; this is an authored level-100 target, not a measured character, and the PoB2 code is regenerated after the 1.0 re-authoring.",
           "goals": [
-            "Re-roll the staff around critical chance, critical damage and physical damage.",
-            "Test Herald of Ice plus Armour Explosion in a real map before selling Herald of Ash.",
-            "Keep a second chest and amulet for boss invitations with less energy shield and more life."
+            "Reroll the staff around flat physical damage, critical hit chance and critical damage bonus.",
+            "Refund Throatseeker and Echoing Flames for Daze Magnitude and Damage against Dazed Enemies.",
+            "Keep a second chest and amulet for invitations that want life instead of energy shield."
           ],
           "lookFor": [
             {
               "slot": "weapon",
               "mods": [
-                "critical damage bonus",
+                "flat physical damage",
                 "critical hit chance",
-                "added physical damage",
+                "critical damage bonus",
                 "quality"
               ]
             },
             {
               "slot": "gloves",
               "mods": [
-                "levels to melee skills",
-                "critical damage bonus",
-                "added physical damage"
+                "critical hit chance",
+                "attack area of effect",
+                "energy shield"
               ]
             },
             {
               "slot": "jewels",
               "mods": [
                 "attack speed with quarterstaves",
-                "critical hit chance",
+                "critical damage bonus",
                 "energy shield"
+              ]
+            }
+          ],
+          "crafting": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "flat physical damage",
+                "critical hit chance",
+                "critical damage bonus"
               ]
             }
           ],
           "band": "endgame",
           "trigger": {
             "from": 85,
-            "slot": "amulet"
+            "slot": "weapon"
           }
         }
       ]
@@ -1586,27 +1635,27 @@
   },
   "ascendancyOrder": [
     {
-      "node": "hollow-focus-technique",
+      "node": "hollow-form-technique",
       "award": 1
     },
     {
-      "node": "way-of-the-stonefist",
+      "node": "hollow-focus-technique",
       "award": 2
     },
     {
-      "node": "runic-meridians",
+      "node": "hollow-resonance-technique",
       "award": 3
     },
     {
-      "node": "way-of-the-mountain",
+      "node": "way-of-the-stonefist",
       "award": 4
     }
   ],
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-whirling-swap",
-    "code": "eJztPdty27iS7_4KlKq2ck4VJfNOaSbOlpNMMqlNJqk4Z_J4CiIhEWsS4ACgFM3TfsR-4X7JVgOkREpULFl2LjZfXDIJNvveje6G9PQ_v-QZWhAhKWcXA2dkDxBhMU8om18M_vXp1XA8-M9nZ08_YJW-nz0vaQZ33GdnCD3V_6EFJct3PCEXg08ff_ttgOIMS_kHzsnF4B1n1wMUp1jgWBHxlixIdlkqbpbPcCbJACks5kT9WWNg_9sZoBxTdsXja6JeC14WFwNngLCMCUteNKBjoSjO0KVQVKoBygD8xcAPBucavTeK5BLhWNEFgc9XRF0MgsGzs6fVf4gmGrKiKiMXg7cL5KD_-5__Ra8zHAPgF1jGOCGIF4RJpFKCYpwXmM7ZAJWSXJGYs-QzwQVnGrYh6HzrBW7zBaF-wSvB_yYMveVxKRFmCXoTE_ScKnIMXK-FuK8B_04EzhLEZxoiQP4tIzlhSrMpx_DxmHf4zXe4rn7HleIiR5_xwrzgd_jDZ-hFildlho-BHjSh-4GG_jmlIqNsji6lxGWmEGWa8xlWt2N_2GK_IeF3nmV8iV5p_k9JlhkpaAkLqpAqxVHviJrviMaGTQUFUH8SKUmmwRd8SYS2hjlBZaFofpS8x82XjA233mGmBAb2vyRSiTJWlLM1LYQRMV8hmVKSwet5dsz7Ji39sm39Qm3C-r-2quWUDXP85Qb4CD0911apP15dU815baD6n42F1v-eYKLPDBCU4Sm4hRcZwcJ4lsvNG1_gLJb6DVs39DXC8DQjycVAiZIMnj19TXIU85IpfXeBBcVMvUkuBhU6FTYDxHBOrgoSr--g9a3KSzkD9FeJM6pWFwN7gCS8cxfShwyviKgReZ3xKc6cCh00Jzk88Y4onGCFDWfPX8MfTcJrkm_j1Sbo_NlTs3KLVb99KbgsBbkvbr0SXKrnPJ82GaUvInP1Bh6tnz-VPQ1E9nLmvFbFba08yq__2MoY_hjKuJeiF5zFBDydIsmlIPiqLAouVJO05hIEa27UogrINuxTqdyL6-HkfsRz0kEiXEZvDqULVp9KSwuRw3zH81JALnZvjuNvwrR5bbmOtdndqNMNGHfgPjboHC7eNzEBn9Ah4dpdHC7lCtaplGyj9HPFia-I-geIE7fO03_smOH4fdDog8bRQWMv_msDqPW_g5hdIzmctB34p9K5H-GfLFLuteQ-VN4mVPYaXmu4KYHcl4qbGPp-9iZuxatWaL1ZxxtQTmVXC6HD1eIdnjM6o3uD1Pq-jlCHq0ML7qm0dSP5c6WJX_Nz958n7kX_UuS8FM8FwdcVYz8teZMUswDpFejNwfJvwDV0abC3JW0Plsenw7coKW_p0ztM2X3pksYEEGkKYIPemveuvY_5NYBTdamBSZ8EPoQQuT_JYYyIBe5Oc-p7B2c59QMn5zk7WP1kae1eE-3T2j6tfSBp7V4d79Pae09r32FxfW9KgFnyfrZuqTfUYLvbfqMiNCGdrApttL4_n14JQv6mbG7e0QwI5joyN26OCBswp4eEJkrfn0Vrb_eZ4GtGpOz2y5u7NzFrB-Cd-eMNDoexTbP63raVkHu_n-ktXZNlepfCZ6i6cRO3GlBO5VMLocMd8VssFWVz_VyHH35JSIFqTh7mgpsQTyWqE7ufq67wtUSzryt8q7rC7YfJvmF5oUaowqflV7ZwPcC1tIGd7F62cTst19tStu1075R87ySF24vrEeSSjJAP6UrSGGcvcd5ddPmd4MUKXS0pmx9M6y7gkzPcr-B6OMW_k1lX7IDLh9IGa0_fisyODRKtUc9_zAVmiiT_vLe8Xb_t1XZ9oonEASn7BsjJDGvic0TrXM-ofhB8VsJQdrdFm0VoveoIm96CfwdW_RWMjynExYJgSd7SnKpuot8viMDTkiWYxeQIilug74DevageWKQjWXZfNvCJ5AWRyrxiw7nqMjLXb7KBBpBTbaCFzxHpE4thpBpGT7JsTwJVL0Gw5pgUqgn7LpKofbg-ct1_fBG809qNc5T3ZfAGfHKl8Gy2GyASVN24yeSbYE6ep2qhdLhefBA842xOkpelwGpv6FsvQ_W6Q8xhH_A7MImv4n3bvsQW0ZvWxO16E6fZ_C5mR3Qo8ilVioiuxkR16-BmRLX-5JrXNkrfv1DY15z7mnNfc_4xmn-XMu1u_ukbhzb_LmV6V80__d6-ILRvamhJZ-pyNstovD9p0IvQZtURJG_BvwOiv4LxUTklmgmeI7hxb-nl59WCCPaSLHgp2o0Lc-XGMmnj-ZNrpC1c-oLKgbX5W5_B7kvzfWm-39jfavxqS8hdE1injmCdJOyv4n3Ejp2yglOmXgiqgI-tbXp1D21uHkbvNtBTJb2L5BGhI-OSvOD5FO-RrF6AzIpjQsYG7l2Ei24s-x5N36PpezS3r1M_8nrk84yypJtkfesI4er1d0DZDkp9w61vuPWOrM_LH87ITN8u7MNz3y7s24UPsl34lUKZuH4_u6JFyhll832lMnENtK2XHVUta73gTuple1H-_vrRt0n7NmnfJu2L84-mTbrfE1JB3mGpiFh1pBRwF1W3DyW0AfFkn9iBXN8B7jvAd9wBvv03ZPct4L4FfNz27XE3RB9fpa1vAfct4L4F_OByir5z0teY-xZw3wLuW8APw5E9vsT0p2gBP-ass-9091nIgVkIhsZRvXnrMOpqxdH7zC3Ip8p3H6LHBKWf9Nto97cdUh5fv-AsKZtF_FbPAVagzZKDGw5tyCd_5fMeRPvaVz_r0M86HD7rcFNABlgdXqAOy63BhINKJMldTCd0Iff9Vf-BjHH08wh9p6ifR6h_JKKgyaVSOL6W3TTrFahacgTBTch3QO0-RA_c3PG8wAwkdu_9BONdTCO7pTvNDvcBvx3SAHNyLtlC6bG7gO-tIO9p9hwLgeet7_R_TzO0vnyTcmxAnKoaTWSOn-S4k58h74c6-qGOfqijr533Qx0PubzeD3X0Qx19L7Rvp_RDHf1QRz_U8SAd2eNLTPuhjh886zTFiPtyygb6-1mj0NHec3dUQm720h1QT_9pww5Ej0pDudx_ak3fPvbYWhPmHXTLdvHrE7BDYzLNqErfUka6Hba5_0SiFynNiTw4HDfBnirhbhz7jdSN316hT9GR5KrAYl-DZ70ImVXHVMna8E__Zou96PYzfP0MXz_D18_w9TN8D7DV0c_w9TN8_QxfP8PXz_D1M3z9DN8j_E6h_bWJWNCcsy666lsH1yOq9SeXIrZROsxhvSQzwuJ7-336z5QlL6GF0PpSJLiK6ss3zjOtQZw8ytRApndWfbfkwXV6P5KYL7Q_vR9rfp1yqbQFNZmkr6Lq8k3WvAFxqvCbyPQV1xt7alhQ1dklMXfQEW00_cDJ25AtjH64eeh-YP5nDWEfeU4Flh_JXyVVnVVUs-KJRPWag0-PtEGfKtB9mB6RieaY4byUn6hKO7tk5v4TifSKg7PSJtiTU9NOHI8f6580x_od29Zz_W-BHv3fZhsM3-ueUzbM8Zd-jP_kMf5LhbOSPs84TzKi1KYq1tIzveiJRM11B2vbzhtOVrn9OB9O-GssyusUM_mRSJ4tusyrXqJdiV50KM3bwE9Oh_Yhe8yhu2uKFZavMr7scprm9hOJYMHh5-02QE92l10I9mHwwf9GRD-k3w_p97Ot_bzEwyjdPLL41J9J6M8k9H770VfZ-zMJ_ZmE_kxCfybhp843-zMJD3bf2J9J6M8k9D6v_wXdH7o6-vBOU_Qz9v2M_SOdsd9PGmcxgV2IapXXWvQ1luhS4MFEbsE-mdJ9uB7TdlznqZ9SQUi75ziH2HLEt3vWCXQF6vatxm2kvr_r6s9IHHFG4k17SLE1HHL4GYk3p88pthB67M2A_TtrkfNS_PalyLjsPjxpVqD1koM3123IJ2-v9yB6hGTLTFGZ8j2VxPXtYwRaP3MXwuxC75iBtGkp085JNLhx-AAarD598qyFTH8koj8S0TdrHnBK9rAGBfozHv0Zj_6MR3_Go4_J_RmPh3vGA6HqP6k_fxKEIGwMWlMXDOAcSEHi5uEPffTjdYZjqoefZIwTgnhBmNQ_5xDjvMB0zgZICUL-JAK86sXA-bc9QHGGpQRynPU_TBHBcFZfxDImLHmxXgdORjfMf5vNSKzkxWCAGE8IfDjfRS7UyL0S_G_C0Fs9swyl5bpVcu84RUEUWo7thb7leeMwtHx3HESWP3Fduwtfx9cIt4_PAMa7X99z77gHke1amoDxJAoqKhwntH3L8XzHsRw_cgPLiezx2HIi1x9brh_6keW5gR9U9Hq-63mWF_rRxPLCKBpbXhROHMt3o8CuueF7vmd4YgXuZGxbgTcJbSsI3Ci0gsDzXSsIbT-wQseZhF18c13NtyvFRY4-44Vh2k4b4ZtwzA78I9nmTLzItlzH8V3LdSI_rBjpRhPH3mKnPXb2MtUbh1HYZq2nmW0YHEZjt2azHXrBbZntm19x2T5HhSjTBp9h9Q2t3vF9y_Fd2_KdILK0BMIo-roYnIk3thw3BGE0RRLolaEf2m3xjCeRXQvJnjhhl6j8sRtYbhDZtuUGk8ix3NAOx5YbBpNxJUh3bAf6b-hY7kQLz3WCoBawG449y3Mj29kStuPBZycc14IPxiDyYAIrm0oQTjzH8iJvPGkphDcJJoHlTSahb_k2YOU79uRGRRk7k_FaXfxwslYad7JRHcefWIEXTsagRt64S5mCsTupVCoI_cCzQjuwK_WyQsf1Qyt0x75jhd54PLZC33W8Tl9ubLx1AGVKskyufzkohkRRleJba53v2p7ljwNwX7USBpHtNTXRt4NKHYNwYnRy4vjOTYrpRaCALfX0wgj-jqNaVcPI3vIn0Tjwt9TW96It5fW8sFZh1wsmlutFoX-aOtsBqLMzCezbqrYfuo7lBYF9nJp73nij7IHbrfLu5EbFtz1_S_1tP-wyAns89m82Bd_pNIjAjjrMIhh77qQ2DjucuFsm4od-bSjuZOzfZC7R2ITE5vZJW4oeVkKx2XOXhaL5_edBYC-BFxib8fxgfLjheIF3nPW4gddpQ27oWo4fBht7CiPnTqwqjB6-bQW-s21h4aTbzpzoMGsLQnvSZXPjKPK-reWFEay5W_u77W_dfVtT9LSS3Ik9grx-FqN0Jn5wnGlG7mEGaocOmGkU3pexut5XTdb2twwXFP8bmW8UOP4xRuwEfmgFTgTGerhB-8DJI8w6GrvOKcZthYFr-5279QO_9-JbmLTnhtqsQ8-2Itc15u06jnecjYfjiXOwoU98SIMrawfbuMnmfWey3_L9CXwOQLdqLxBFx6W9QcMjeM6d-wWN4e28gzuZBLfxEX7o_TyewhlH0X5_4QdOeLTX8CdeEHb6Dm8S3qsHccP9fiQYBxPPCibhxLdC2_XAs3ihe6p_gfIr1Fz1pxeczei8Kr-af66IrkfD7fWC-gt56ssIPX3DilIhVuZTIi4GfmDq0xcDwki-0r7KvKyxWCpB2fxi8AdnpLX8jXzOpazXPz1fv9Rga_7Vn__gishnO0Whd1goqsuWikql3eWMiylNEsKGgioi0cIeucHIPju76WEqEYYyulBESDg6gN5xdo2WKZz3izOCBZqWSnFmVi5pQpAsKNNTtkDitakLmgckZfOMIAX7oAq2hN8OB--t6woWyvXBku1Nkxyh1tf8It0FNtXuOS4kIlhkK6tdqQAgzWPPKOH6gSmXEi25uLb0ktaZDCQLwhIDuIUAUilW6CVZ8FJYCM7izjIO0w7og17WhKTnjQvBkzImI_QJXlnSLEGMkEQixlHJ6F8lQYojQXCcohwX8lf0ios5V4ow9BmLhGxSVnsUjAKUmTNNSJr2gkRYQDabzHFOUFZ-KQUFPl1mGVIwIIBIQhUXIExBZkTAVI95SMOz0DKlIIyUSiRIwSWsXqGCVl0EPptR3WBwRvbIRgWWki7IUGnQXwAFC30kH_hvBt7IsaFTYthOoUVi2PuBP3eRUTckU3h9DCHUQpIjAq18JBUptDKUKuVwumgmeA78k0Z39BvnhOdEiRUSWKVEgDgYygmWpSDJ6OxMGxllc_MB4W69rcBhtVtK1U-AIIacZStU4BWfzUY7XZYiK2W7u6GtQKLLWEnkDN1fUJHhmJi6LCywUEIUZ1CipQotqUqrmi0UA2aU4Qws5poYdmVEbaU0cYqrMq9MMRyQkCP0Dn8RPMueSNPsAjoELxVBc04kKhkWOUnMuyqT-ICzHH0icapV71cjds3ZIsMMJSSjUwJzzNkKJQCEcYVwlvHYIG6hKYlxKQ1hEnROp0IohdK_4ijGQqz0zRbbKwU1xGlzByNb4gIteZkl4COMmlOhCGFI_1qvHKE3M20oEjpo1VOJ4IW0WgRpF5KROVU0BzwVyQsusFhpnoOlTktlKNTGNiu1ciKstKhH6AowUbzVxlDIdSyEk51uhqZBr-Ez0AGpC_CXsUKuoU_ha8OfGRVSoU_a-PhMX7oi1ynJsQRf3PZTa6mM0CcAYKxCEEml0mf9AbRuXxruIEGWWCTmlVpZoblabCv8MiUMUSWR4jxTtECJnoeC8FbiLFuhKcGq8nSCLCgvJeKMjNAHUs6JclGOr4nciNu8O-eCoGlWMpWtfgH1pTJtNR0Rr3oStWJKosrC0FAxe8f2NBEaXwweMUNLggvOEPlCpZKjs7N3uJBn4Ej3gtCaMId4FKckvraM_hoszKVfQFV5HDohKsqK8JjnMy6UVjJwmjLlWQIaIHg5T7MV8m0bFdU8GXr54aqmrsnpEfoXUxS8LmEW6OoKVm00aoTes8ohGMloh4szayumadfSUWvX5qixBU8DRO9ENvPolraun4OAB6Hh1UZaksQcDLIyPfCKFGdGOT8DAZXSKs7IDBIBWPmxZDRG74igCcVMWijGBfiIKt5sNFYCC6PgPxoqqrR0k0R3DDQ346yUxpvtBD49-GJwbxdTjRVQZjpeJmxSLXwjbsnjawKHQuYk1xGGGjrilJhkRnEOwYswiGUWuiYE7EboULrAsi4UtYtE5unKCotacaopnbngZYEIU1SQbDU6O4PsDQLR-4KwygVvCUa7SpBj6-jCVtP5M8HXjEhpgdsCzWwnKpZ2h20tqHQTxA2ykaq7FGYZYUCatmtHssqRAF6df-iECVg05SpFlEnI8uAGFvGoS2NlgZcMYcHB3a54aXgKQ-MJMXa-gmF2vmQoBQ-VGTUBmEZsGjfFwc1tlmqcKq1ppQF4iVcmaaBqVOVjddoGaAOqgkheCm2GWKE5VpVtLFMOAYb8VUJ-9EutMBoBqTDkWSBDXqoapLWVMQLuFZ_XPEoITqrEWG4cKmVSwQ1RMvBWa8aJvJ53AdVepjQ2RjqDO4nAVC9vNRFM7kYVSgRdELkjx18NnRQqHNgUQKlE__rjv_54__kPsE7t9iljJEEFVnFqGclTiealFq_Q0aErTaocGUtwxll3ug92JVsEAgMrpwIza5DNXssR-pMIOls1stw2b00cGGqvPy3nXYijKZlBTALrAyzAgtfPEWUiRk6T4YzOUzVCV1oN5C8oVaqQv5yf5yaXGs3n5wUn7rnO1YeaC_J8WdE_xIb-YW72R0Os90fDxmL0jzq-WDrnf1XvudBHveeqsm4BGuDabjh03KEd_dPaIAJTRytFY1nhMqyQkeep5uSwwFk-VHW6MKRswa-JGGYEz0sy1OpKxLCo1O0fld5ZN796uVyO4IULoHEU89ywIufs-rxN8XmqY9YQfhwD3m2E3ubDxxX7m-x96whdijilC5IYGcDryXSEzcURF3P4_xyecFwbSiq2Nzm_e2l9xqsp7D3f4TilDBKYQpWCWBtcw23kx_8cnZ1dwXaFi4SIsyE6YhqrcxmVjXxRpz6yADcHTjPGDE3LlTYok20-5_kUzbXB61bGl4LD_sfYuknXqAKXilIIpKLafGJJ43ZuKPXOdQZjZ433z8gSFTi-hh1EldBUd0oWl6ra3gmiN8lqZMi_Yd5r967O1PQeKUF8-t8kVgb_Kj7IrQCBla4Q6DgB2xAAvsXFJ7K5j6p5CmzQgAXJKJ5mq_U-TOo4scYQxhdkHSTg-A-wBiIzAf_JUQw5oUmerco707ZoNQJrCeYAo8goERWLjhgx61jYUhEZC0LYUNdZTPkFsnuzzaFVIj2jgkjjB6sdo1WH9YqsFLw4EJZXcEddqJjA1hqaLUqZmghXc3jdVquPhBkJXSlBC3QJgdnEgrWumvY3oAdZl6xYdNA02fYSwB8IhcqI2bbppwTR2iV3jK2KXTr-mEyy3tOCcs2oBAQlgtJShouKg82S1Wh3R1iAoOVBmZxJUQRm82o73N5Kki9Kl55wLaVKZox8UU2qIVmqxDszdlUhZzh5zKjYnpWAg96D6sWGU-tEfkZIJlHMhQDL1fnt1sZTGx3OwHWudK4LDNq3oao2R5DJcMit1snXWoob0n_ZXwQ0bmv9cE5hx7NdD0yS9fjSOjXtqgHGnC0IZH7tCqB2BhlkETrdWeIFbKo-Qc5U2WgGOfeauVIJojMr2JvoAmW1Y1lvj4ehu65-Gc0ES2FQ5tK77drFHj6GpRduKo5S8QLW6k2jZs0Qs2SY8qJekRJBOnP4Vrqegudt7TWgCqk1X_NcG8mwqutK-IFNzZ2qAkiZqR3Uv5dqtqs7paKdnaEOaRuhLrlQKZKlVJiCBEao40tnjLeptzAbDkmzj5yWs5lEJWzitEYi_bxAOjms8DVHorYrzJTVO8RKKsdM-5gouFPfTZKuTe56b9mINpAukwSc9nuaoedYCCjlwG7duIstEVSlninn1cZVCbwAu9X2CslFTX-ldqN28bqlV2txaAVbi0ObQ1Wv0TtEs9_5dU9xfGMfhjGmegjeYUHWzklXa8aBNoqKzbcc6vjaQ8D2WH8VXcUnxTdkAciZLtTv6QF09Qusr2Gic5NsBZWCpazqvoQZ7nMkS7EAFmBwWlBAHKHGaVgLNc6erV-SkFlGDDFr4Wzqr4k5wbuu7-tSvr6Sc0gdZyVgY1Kb2uRkjCEG1AnLYV32tbPRctWODHZbcstN64Jn63mthdsn2jV15siytTGNna7HOtfdDVzrxFdWeaIpT9bVs5pWuFMp4aYG9UbVTlgXO2WqCyByo5Ia56phkXFI9YawESFJHUw27isFYVlbqqDxMYFdV_ShrPmBP9e5GGyj5_rQiUYMx1Dh0G-u4gu0TKotBWfHRnmoclNV1RSqNo4u_VtVbIdtMhe6aaM_m74UoMx1kQUk-2tNu2nc6YmMqsMAyVPOEwIXKqT1ERm9VeA5fKlT0ugerEsMulrb7PusnZfCdf227vBUyDFcwNn80dNz0_s8e3r-Aav0_ew5BDPK5u6z_wfVfMnR",
-    "codeHash": "df17302826ac40b67e12c13923d711234748344a2eea081ab64ea7c8451ffe61",
+    "code": "eJztfVtz27iy7rt_BUpVc_as2pQsXiV5ktnlXGYmdSYrqTh75XEVTEISyhTAAUArnqf9I_YvPL_kVDdAitTFkix7kkz44pJIEGg0-vp103r2X58XObllSnMpnvf8wbBHmEhlxsXsee-_P_7SH_f-6-ezZ--pmb-bvih5DneCn88IeYbfyC1ny7cyY897Hz-8ft0jaU61_iddsOe9t1Lc9Eg6p4qmhqnf2S3LL0sj7fApzTXrEUPVjJl_VRQM_-33yIJycSXTG2Z-VbIsnveCHqE6ZSJ72ZidKsNpTi6V4dr0SA7TP-9Fce8cyXtj2EITmhp-y-DzFTPPe3Hv57Nn7hvh2fOe3yOGm5w97_1-S3zy__7nf8mvOU1h4pdUpzRjRBZMaGLmjKhS9Eip2RVLpcg-MVpIgdPavZyvzR00505w7o9sUTBtyAuW54SKDKedcqUNSeXiWh4zfdgiPcL5f2OK5hmRU_ImZfUCek6NYQqOgh-1g6i5RBDgEldGqgX5RG8ZMXMly9mc_CbzXC7JL1Itjpk9bs4exTj7pzlXORczcqk1LXODe6jnT0t9zAJJ6wAs-W6uD0xLQUWDSa-viJ6zPD9mgVFzgdEYF_iFawMHcGWkWM2eKm6IKdVR7B83px9bBr2lwigKC7xi2qgyNVwKXCZj05zh12PWmLSkaDjERVBV8Vsxv9M8pTlZcNFf0M97pibk2TkqHn68uuF5XukgflkpYfX1YVr4s32e5PQalP5lzqiyduNytdhLmqcaJ1-7gdeYoNc5y573jCpZ7-dnv7IFSWUpDN69pYpTYd5kz3uOEkdIjwi6YFcFS-s7pL7lbJDfI3-UNOfm7nlv2CMa1tyc6X1O75iqCPk1l9c09x05ZMYW8MRbZmhGDbVMPf8V_uAWfmWLdbraGzr_-Zkduc4qdacNzZ-KWb8o-ScTv1tNXXHKXibu-h42NeY4lUctcg5j0OvPhdSlYk_IIW1eyMX1Gn_AK-DV_dyxzz8CbypCdnLmvFLTdY19iG_7upU2-TqUdueOXkqRMrD9hmWXitGrsiikMs2tNYcQGLNXmNwk63OfusudtH5zNmqXVPxlNmrnLt6k7AU3bIsYQOgHt8ibQ8_fzXXqTtZJOuy0X2DQ9TRH7WySXWLFoaap2nvUjTlOZVCLnG_LHd2jCF-BO3poLvR1uyQ_6nzSF_BJO7f7gc622Vu4fLithdGn7qVFyOH0v87ZgglD80u1oPBpy2bqMaQadPjWNuY_dZ-7Cf7mAomdutxFEg-JJDoZr2T8quCKm6cScetE303fpC2P1fKt-2W8Mcup7GoRdLhYvKUzwad8p5uq76OPOlwcWvOeurftRH5bUfROGejC6H1u4Onj6J3kX6qFLNULxeiNk7uPS9ncih1AcAR5c7B6NOa1-8JpH7q1HVQeny48oK6xJk-NW-THmaLCsOwfT2aEcTFbXmnY4GbVxR1HMNxxHsDW1TQnG-EGQZ1rvj-4EoKpW7o9vKruHRxdVQ-cHF9tUHWYGf1LxR41EhSyybOVmu4X-nqCU9nVoOTAxOPrAhJ2cqgDEv56cFvm2deQkO6UiS4hfTRo-xfF2J9PFnOCQXo3xXivySMMYeSUuBv7jrsxy6lMahF0-HH_TrXhYobPbTnzV4wVpOLkYYfenPHUTW2l7ptLzXcef5eafzep-U4Z6FLzfQ7xKyhxPaxbrktbT05b37KcsfeuD-4VXWwvAv3G6O0duVpyMTvYQG1OfLKZuofW79Mif-vFvC-fhldGxtmYVqi5Zn8OiDbbk50cca7TdrhH1n-dAVxLx9rtzHsDtNUkj2X_jkzHXs6hR_-9ktMSmvS3A8R2EKlHHQESr83_CEDxPRQfg9ylilHNfucLbrZv-t0tU_S6FBl2kh--49bUj7DfnaQevtv3SuZSzFj2qlTU7Dzmehipxh2y7V2TP8LW76W7i8-Pi89314dECm8bALaX5zsqRNUQAmOOqRE1536MKtEuWruQ7z4wYboNe4HLh-4Nxp4OIUyPBVneUnXzZA6ciuzd9OWc3pU5bfEFEi05JfWtvV68OdPJXGqT9eX5hOgcFzO7RjPLtteJvbE_0V5Nc3qu3STpy7OoriV-YvRGMK23Vz1Xd_cxa2PCR6t2rmg4sKKB0ZZ-Ks7Z6bMrQ6fTzYgzI-7GPn41pzm5BNQiqQuy_u618N1avbjm0E6-rZPB3Tq4e8GNP1mN10n6mmoVl3q-vVaBNw6tVVzq-WPVKnDd05CxNeVdB8dOQcdOUtqdtB5j1YmWpUqfDJv_vzwH-OY9zVsYsbtM7PV9YtGY5FSxaNHTISQHliYe9p59V5roShOPUpr49g3wbsOSS81eysU13YFA4gBiRxxjUFbzPoYx2U5lV8v429UyanO-xWw27h1W06gfeBzj2Vi_89xdInrf9l_kXGSaZ9u8ZX3v0COuHzhVjDep-gotwLdSzewqPV2lpyvy_m2qPB3G3Ln2A107hbLPS8UNJJpbHTyOINWQw_18a-bTvf12Qr8DOL2r4x5Wx70HBVE376ZXvJhLwcVsFw6ibvAfUVbDjoJCWgs8Chiyk-QvLx9_k_p1V8PpIMTNt2iXfGoup9Ocp7ujARxEVqOO2PLa_I-w6XsoPkwPXrEpE09XtPrERfYKkgHVwg-5yEh1eS90WE9xMmrYIOY7AkB21qIe8i-Zu0pUV4nqKlHfUyVqd_bMRSG5MKvksJEyu3tHZ47rk54qwJtEdqW2rtTWldq6UtvXiMd945FmV2rrSm1dqa0rtf0dS23fSbTfVRS7imJXUezqb1397bD62z6jBnNtUYPKtLWKZQclbdljVMy2EfflRb8rLXalxb8rJvyBFjy7NIamN3r7bnEEcUOO2Gxz5kfY6y5Cu3JiV068v5z44J9g7WqKXU2xqyl-TyhDV1PsaopdTbGrKXY1xa6m2NUUn6KmaAPvp2KQnf3dtBHUtwOvLVH_AYH05qyn_-fjLYQeZTOlfku1YepuO4onNXH3j7CT9ZyPgONt0tfZxs4jdq0GXatB12rQtRp8zSBA12rQtRp0rQZdq0HXatC1GnStBl2rQddq0L3FvP8t5t0qzRXbDdXA3WORmsaMJyv3FuK6joquo2LzvD-wVN6ikD7RL2LPpTav1gtbeJW8OqymtZri5F_BbhBzTBpMFTdbAVl75_AfpXMPnBzkrFF0-F7-xQ1St2Uz1a3Dd1M9cep2Nog6vhlo0mwG8odD7Ab6HXaB3wrX_kEWXPQX9HPXA9T1AHU9QN8V_Nf1AHU9QF0PUNcD1PUAdT1AXQ9Q1wPU9QB1PUBdD1DXA9T1AHU9QF0P0HcCAnQ9QF0PUNcD1PUAdT1AXQ9Q1wPU9QB1PUBdD1DXA9T1AHU9QF0P0BE9QBspsGsDelgf0ImZ7wZhD-4GWtvWqiHogR1BJ21sG22H9AUR4r5p_PxRMUaolVzcVdyD3qGCpc2GIWwX-jWnKUeATac0Y0QWTGj8PRJVih4xirF_MQUg6POe_-9hj6Q51Rr24ddfhGFK0Ly6SHXKRPayHgeKhBb59XTKUqOf93pEyIzBh_NNuhKkq4lm1j-RMuVKG5LKxbV8ctJG8Sjx_GGYRF4YjpPEi4JxPPKiSRAMt5HtR0j3Kmh7k65-20XPqTFMkXRO-dNzNR4NAw_pH09GsduE7yfDyPPDyPc9PxoFseePhuOx54-CaOwFURKNvDCIo9htN4yCMPTCJBpNvDAZjcZeOEomvhcFo3hYMSMKo9CyxIuDyXjoxeEkGXpxHIwSL47DKPDiZBjFXuL7k2Qb24IA2XZloFnjE71lxMyVLGdz0uoNe2KO-aNw4lm2DePoWN75fhR4gT-KEsfHYDTxh_dwM4nCFk_DcTJK2pwNkdeWv8loHFRcHiZh_FBeR_b_ha23paCUtmuuT83uKPL8KBh6yPfIj0eW-clodP8J-JNw7PlBAufQPI0YRyZRMmydjD-ejIaePwlHQy8YTvxk21lF4yD2gng0HHpBPBn5XpAMk7EXJPFk7E4yGA9j_Jv4XjDBMwz8OK5OOEjGoRcGo6Ffn_Zw7Hth5Ifw2U_G1fnHYzjzeAIjN2UhmYS-F47C8aQlF-FkkkReNASqIn842SspY38yruUlSiZrUuNHEy8Ok8kYJCgcb5OjeBxMnDTFSRSHXjKMh06yvMQPosRLgnHke0k4Ho-9JAr8cKstt9q93s5T28XXV0TPsW7010tcFAxDLxrHYLoqAYxHw7AphdEwdqIYJxMrjxM_8vcJZTgC4WuJZpiM4O94VIlpMhq2zYg_CuPE80fjOLpHcMMwqcQ3COOJF4SjJDpNlIcxiLI_iYcPFesoCXwvjOPhQ0Q8DMfbBT2Y7BX3YRitCf0wSraJ_nA8ju5TgMjfqgbxcLRFGeJRBDOMw2BSKcYwmQRr6hElUaUkwWQc7VOVA38b7q9QlDiMG8oSRvH4cI0J43C72sDB7NSdIA63alCQBJ4fJfFKm5KR_yg6lYxGuzXLn0Txcfo1Cg7UslHy5XUNZDscx9HKwcAxhZN4Eq_roD86TBPjZDhp6-Mo9qNKK8ejUbhPN_0R6GAQTO51VCs9jYBvB2lrMoIxVmdH48B_bM095t-wfgH1DVGCOh1-NB0eJv7TanIQdvr8F-mzl8TBMNqaz-9_n-qvUOYwSFChk3DojYKgodiB74dPo92TCKJlp-KgEPsUPfInu9U9msDnGMSqUv3R6CGBcYyfrRkI_Uc0Bkjhw0xCMJnEDzEMURJ-QfPgB-NjjIQ_Ho12m4oo9pOjDUY0gTPdZjbCSfIFjEc8jiehF0-SSeQlwyAEcxImwW6j4o_88aGmBdBZgGTx00sppnzm0Fn75YohSA236wHVO57VZUKevRFFaYgoF9dMPe9FsYWtn_eYYIs7NFN2scZgbRQXs-e9f0rBWsPf6BdS62r8s_N6UUut_Yqf_ykN0z9vYEZvqTKAG18qAxkLWMpUij9KpqTSfTntLxVlYAANuR0OgngwPDvbNwm3wPMC3lskTBh1B9EUXHorxQ3ROTXsgkBepHO59MiSZ4zoggti5hRx4QU3mtzJkhiJz1HBF9j75GEgRsk1wMlpXoLFJcs5dPHN4RmqGKH5kt5pzLXAzA_IG0H8wdACuLDKnGriD2KiWSpFpoE4mmUsIxR_yoEYvmDkx0KxWy5Lnd8R3w0lRhqa_8MjsJQrJRB8uUKTcPgDWUjFiDalINclz7OyIFxowyjiyG5yXTCW2W1wQ4Qk2NylyIxygfRj6MnQiZCCKVu88Ii2nChyKoDBsIAhVMlSZDCsP-dm5dkyfEvUIxn90yafSJSiZs4UMFkAt8hUsT9KJtK7AfkITEaPRkV6V52gw3uM4jQjRV7aq63U9qKJ75KPLJ0L_kfJKq5QgMqFYHnOstZIe2YcyNRA_xQu3slSES3TG2ZYtoFvei1ws7FWA_dcQVOr27pUlk0gUEtu5ig92grbFoHJ75A7MCtoHaHV6aPQSVEPRJGzR_mJ1jKObJkCj4yiQsPGtN3ZLJe3TBMujEQm6hVAMJWKlAWI-38GP7QWQAamzCNB8APhrqO3FtU1eQFSwvAHMsVQhGhDFR7Va8HU7I5czTnLM6JYik1GA_KCpbTUDNVDsYW8hZnzBdQ2GRRVa0pAvPqWEoxqyFTJhRVIqjUHuF8x5m3KB5I0Y1Qhp2sMRMtSpUzXwAg8TaTI74guiyLnbHUcTpjJtRSlHpB_SlLac-WagABzxbIBgTKh1Sm2IFOaGg27v4Pj-sDey9dkOIgH8cAfeqv10JSshH7qpH3OiJxOOZbT_MFwMCTsM1Tx7ElbvmjDCiCAlmYuFctaurVgVJdA1dkZmnMuZvYDoagRMs_AeijDlIYuVmsWkRWKUbMF2IfH0A70I58U9E5Op4ONkh9M8IuSfzJBfkcNSXPg-yXwwse7wQXYj7Q6hzttaO6RjBkpqGFgj1A94G6Ob3FMuaA5GM0bZnefM7NWGsNSWLM4pgdrRT-lOIg9NXYLJLEHpddLgW5jdqFGIYkaqC61xiuKHbqyAJ9grZe9AaYqd08YesP0dvPkkeWcp3PCrWdwxqox9GJluZxTgpMB5bUWS06tSlP7WoNm-dQjjKbzypbB8SFTKmtmvaFTWylSNiBXeK-1VcdieNKtlILr5eYnOxtdVFO67W3KSsXmyB-0Nn-dS_ixpPdyyRRxb-mA0wFW5Hj4IM8YzqC3cRfIdQmMXXKRySUSKKQhFPa5oIIJCE6oYQPySuIdkKZSWSPnln9P8wbvL9DvMZZpci3NnMzRP-XSaMIWhbnzaqPARDaDDaPPK0qj162mFPYUYApdu0izlGhsFqUp0ZqzzxApgJGy5z0gH-kNc5qsmOba1NUMbAog9r15xZZUOV9tbdOSFuAOUGmXc2bl3kiZG15UdoqmblnFNdNwymjqLsjcmEJfnJ8v6Gcl83wwm50XkgXnGCv0ZyXPmD5fuvPsU3ue_YWNrfoUY6t-YzD5cU5vZZr4iYca8ItU1zzLmCAfOIgqWjyPKIg_gmGQ9P2gPxz9A7dT0wKdDXeGp9qR03f06PM5Hl6_oPmib6rD63NxK2-Y6ueMzkrWRw_DVL9g5YyZgPz43n7wdq0-ODt7Swt9BgQjO43clGHuRMMZPRfzoRdJ5yy9uUC-z9jCyVEl8Dhwb2S3YNS1RmA0uCi1IXjqXGBQauPPBRNmQN4JZy3tmUPkqBjNyTSnG-EWrr7VdTuN3dxnQ0lARz1U6l1hTu1yq2DU2rqGybBxTUoVeCguZjkjBvTcWBNp5lzVj2WZvidoqgwkBEDos8CKMxcCgeSD8hAqJHo9qzTt-En_ZCPySkflUrQ3ZondEn_VilzF95YIbsDKOmMvSwWOCrfiDOGWCOzC-XoXhrFs3YBUMQlqdxXJbIt5bLxCcjY1hE6BKPAbkJYVBVuFMCvbhfLiEboo4XBQ5Vi-YMbGN3e2Mwd8pLW-KM82PKS5lnA8GPA9TpjneiJBr9gt1ZhHMTtW27FteNtbxQGXqSER-TSnN7SgonQ2EeNVPzicgg-l4Cl5yxTPOGgf1-gs4OjEBaZTqhSsb60saotu5EY0TVlhyGWeleo_NPmdzWh6h09oZ9It46dwfFJlXFBl79eTwUnDiksJgkMFobiPOVNs0JSdt9BqBl7RxRuQQfXn-H-AaI4IoEFHgv6fFIpNmSJ8sZDXPOeakbJAGwMtiesR7I7YtZYZxSxbyJLRQgprHq9dhF6bq0rAUBP1vJLgZjw5ODsDVADCzncFE_Yw195RsVYCjFGrhR-nf50zsH40J58YvRFMa7DjU8X0nLRe_KrYMIfYxR619kimZNEOAaV1lNcSZsKAZkeRBTVrbMNBDNSF3fSG5UQLQU09LdKNdmaHjeECektXQRRV6YD85gzUynbC0FlJ8f8lsLY1XyUrG2YTz8JaKTkFOYLcFp5dBSW4DYin-ALd0cootqCMZhpBl_TOGn0OBnwpXZoGVgf5BTKk57Sw21LSIERysVovpQJk_prBp9Qm4ddsCigF7CeVwlBAGSDa8drtQ2pBtJGFRWEgTATuN2NHvSturMLm5lQgty6QtP4KBIabihhYQyC_7dQDt5L7SmaQnbQlr66o49V-KoUuMeheTxsRg_8JJHU1vDLnXJNS0FvKc2jNBCrxVNKcM2AICvLmsjeMFaT1UkcF8wyIbU1eSywN-2xsIISnWcVeEPxl1wOzPC_1ueXWv20UcP8IEOxmDLdt1Eo2pajDL9__aUuCDucFTAbRr0OMZgIMdtPmb7siWMGW-rygZg6AIfvMc9YP-n5_2J-Wed5XLAfMol9Qk877ONng7OwKMmipMqbO-uSwNlYccelARPA42po2ISvfjVRSG8qhV6hSAkj3uUswVimSv9aRasP-jYQ12My1W9loK5e3sZDNGSH_huipsDkfKp1ciguilyBDjTihTvoAh-Aa4AOrL56LKmGGVnK_O1MfwEAwvXJxXVm3mUXAanAFdQFwCIA27GqYiwGFSyrMwB7KYT28m4NKYZPN-3L-BqNsUKHtbBcYVt0wu8N1xpfC8NyRD0tzTUDInLNAja2s-YC8xgwPInGwMLnN41bes8rpKdFzmd4s6a0L4G6ETG-ugeUATQsHFdaDBgh8vOCG2TAaGdnIAabgUVmNATsM2-EtwPFc2hjMgRAuGWGmLDCwanYaY-4LGS0gTpoAdK7c4RzeqbxlHDQh2Z3bcZiKUKJTxZjoIyJfyUdFLUy9fhwICrfk0u0mpYuC8pmoF2BixgUbNIKLS7Wg8BEnXnuhrCj13IqkFRirETUw0GJhztrCB_bZsRRzoL7NgaoTmksBQykC7gAlKeYOeAkCCQ7THqBj80GdzetDGgoQBN6a0jRBqhmamq0g1UUFTyFxmxiV10bXm4bHCfY0Z8yAU9yLWsmpE0YHX-k94NUqjCC3VHA9t0jHNjxrE8tCIb-TZRuf0gWDlH08_KGKxevlXX4pXfhgnT0qbgvNMtLtHBWGfYYI067sOWRgaBWWkjkE_41Q6gIthIuXEBXbFuuUGplZWcdD-7C3j5q3UV2XDtQKsRfGaLi4CqpzOb8FMIBxYPpaISUmbOQ6ZyJjqrVpGyE2gjJrYzciRLi8nMucWa8GuzASQkybWbWqdbVI8E2sY102FCsA-3YYtCytzZ7LPKug1Ma0HzdQEEOiYQvUWENPLgjDFIvmVaRfFLYqUZWGvFVIjm4wA-mQmKkv7NZtEuDshqtBbsEvXFmoNu5LTO2q0sdGSYPMZJ3GVm73wHZr63gfhuygKM2xBNNmDRwncgIcIOLgTUgLnXIb96ngGQsiUHucCK6aOZydYFRd39kn_XhrmRRyP0AMCThTmWdyKVbZ2X1p3TboCMMHWHh7iiXk0pGMgQAIsT1JTZYMIok6tXAP2DzomrlaYNOnWMACAGArk21QxZ6Ri1SBwxcV_GLT7CtyTTVmzDXy4uq6GIfXUE1FkMViHAJjax_ON6ATOQKPsWJ2WKtyLWQt0I0aMorvgd7qqjs_qg6KRVe2VAhgmznjCp09T7khC5lBhKD0RaNUamT9_0pAYMBgg7j_CCJk2fif4Q__8NwT7RrqpUPVbMcWeqVLNLC6-XwY_GAxczvFftztg-Nyc5I4BiJQBWzZodqMPcASyLFmtLBB311V-Ud5hYtB6zJU2eZ8FW41MEtbnLx-3NLuxZbMEaR3Bby0iryKLRxm4Cq9KynGXKydiGw1i8iYKVduEOq81TLrM0dj65YcYgqZYo3Ygc1l1jy-4n_-iTjXb2iVr0xZsOmdpWYpySsYjcGnKaELZUHBtMCDTeQNnbHFVGx1xJovKRwvq34BiqtnBHtzsACtm8gTgE5W9Y7oNb5noK1-OLzMVqcXBcQtTtEEAA-t7NQFECiIGMTmdySxERf6PJfEaAgspf4J6yKNXNNN7yILC-MUpSpyBhWRBQSBjVfhbcawelPaVSbwkCwi3TJ9NiWpLKRLSLDQsuCGz-z_YkIVWAnT4Sj4SqzbQowOGtZAUwZXFlyDOuJp61Ld8ltAhwZwBrTSN_SWOfxftYvNyA4CVe3MhR8kZAEPgplmiwpRqDz9_u7U2vxiD1bVd4DquT7S5rd1hqOYLlgKKqMkNZqxG2gzQlcBXni71l2XFf3B8AeiWFambEdVqw5wKLmmEH0gYFMVzDBxAVXHONcaHiHbhspZHaiq_ERep3OJeDQKEqIQGJxw0E0McWzXU0Zc8clakAF5AWmiMwUzaQVnzRCgIhhZab_nYrI15acouVYDXJT3CtX5tWAL7iCyHCyi1XoMw2uwFeAFZ6B0jRVWNR0FIgOYGVhhG3JuKyF62zjdriu2umHOzt7LF8hhOPcZvqeOGCdNTeUpnKNIZQ2nSXFM9jKAH0Aw6XxLt4-N_zQzRCrbeQOfjbRgZx0lGlb8VPXNMNseCO3ZmbUrYHcWMmNwwRGMb9Qj06RLZFbGmGtiq9_ob5otOHWab6jnmhSqThxHnKCFnktj2Ra4th4Lb54dHA9dYK_R__mjlOanK4CEyEspMmeR39jreCRCEp4R1xxTcCFYRnBdg2izA8TcDgdnx3mFJ6Riv016osWfndsm1bNn5--pmb-bvgB152IW_Pz_AUf27q0=",
+    "codeHash": "bc696a2728be90763a0a9a8fb050cb66dee1748d2033e815f62b8884940574f8",
     "steps": [
       "campaign-clearfell",
       "campaign-frozen-locus",
@@ -1621,37 +1670,39 @@
   },
   "guide": {
     "summary": {
-      "text": "Whirling Assault Martial Artist is a quarterstaff Monk whose clear button is a wide spinning strike and whose single target is a stack of bells, marks and power charges. Herald of Ash covers the gaps early, Hollow Focus and Tempest Bell do the boss work, and Charged Staff spends the power charges that Devour, Overflowing Power and Charged Mark produce. The build needs no unique to reach maps; Forgotten Warden and the 0.5.5 lineage supports are endgame luxuries. All three editorial references are 0.5.5, while this repository pins the official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, and PoB2 0.25.0 share codes, so every step is authored from prose and tree geometry rather than measured.",
+      "text": "Whirling Assault Martial Artist is the melee entry of the Monk slate: one slow, wide spin that commits you to the animation, and a bell cluster whose hits are always critical. In 1.0 the spin has 1.5 seconds of added attack time (previously 1 second total), its quality grants 30% more stun buildup instead of attack speed, and it no longer gains area of effect per level, so the plan is built around per-hit physical damage, daze and stun rather than hit frequency. The ascendancy is the Hollow triad plus the Fist of Stone: Hollow Form Technique grants a channelled Hollow Form whose images perform your socketed Whirling Assault, Hollow Focus Technique and Hollow Resonance Technique surround you with bells that are always critically hit and ring a second bell on critical hits, and Way of the Stonefist transforms your gloves into Fists of Stone for up to +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge. Because 1.0 removed almost every critical-hit-chance node from the passive tree, the Fist of Stone and gear are the crit sources and the tree only supplies critical damage bonus. No unique is required. Gem and item facts stay on RePoE 0.5.5.10, the tree and ascendancy follow the official 1.0.0 export, and every step is authored rather than measured.",
       "facts": [
-        "Editorial references are 0.5.5; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
-        "Whirling Assault is a late skill; the campaign is played on Glacial Cascade and Storm Wave.",
-        "No required unique before maps.",
-        "Support names that exist only in the 0.5.5 sources were replaced with the closest support present in the pinned RePoE 0.5.5.10 gem data; exact RePoE 0.5.5.10 tiers are UNKNOWN."
+        "Whirling Assault in 1.0: 1.5 seconds added attack time, quality grants 30% more stun buildup, no area of effect per level (https://poe2db.tw/us/Whirling_Assault).",
+        "Way of the Stonefist in 1.0: Fists of Stone cap at +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge, with per-level modifiers now per 2 player levels (https://maxroll.gg/poe2/news/path-of-exile-2-1-0-full-release-patch-notes).",
+        "The ascendancy order is Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, Way of the Stonefist; each award is two points with one notable and the path is connected in the 1.0.0 tree.",
+        "Two 0.5.5 editorial references agree on the quarterstaff leveling and the bell plan; skills absent from the pinned gem data are marked UNKNOWN with a fallback."
       ]
     },
     "leveling": {
-      "text": "Level as a quarterstaff Monk and treat Whirling Assault as a maps-only payoff. Glacial Cascade plus Frozen Locus clears Acts 1-2: place the locus, detonate it with the large final spike, and let Herald of Ice chain the shatters. Maxroll's leveling route goes unarmed with Hollow Palm Technique; this tree plan deliberately does not allocate it, because the same nodes have to carry the quarterstaff endgame, and a staff swap would strand thirteen points. If no usable staff drops, Hollow Palm is a legitimate temporary detour, but plan to refund it at maps. Swap to Storm Wave at 21, add Hand of Chayula and Wave of Frost in Act 2, and take the first Trial of the Sekhemas for Hollow Focus Technique. Take every resistance and skill point reward, and only equip a quarterstaff when its tooltip damage actually beats the previous one. Peuget2 makes the same point more bluntly: finish the campaign on the leveling setup and swap to Whirling Assault only when a real weapon exists.",
+      "text": "Level as a cold quarterstaff Monk and treat Whirling Assault as a level-41 payoff. Glacial Cascade and Frozen Locus clear Acts 1 and 2: place the crystal, detonate it with the large final spike, and let Herald of Ice chain the shatters. Tempest Bell arrives at level 6 and is the first combo payoff, and Storm Wave at 22 is the first ranged option. The first trial at 22 takes Hollow Form Technique, which in 1.0 grants Hollow Form: a channel that creates images of your astral self, each performing the socketed melee attack once. Socket Storm Wave and let the images cast it; the same socket takes Whirling Assault at level 41. Hollow Form blocks Power Charge gain while it is active, so it is a burst window and not a permanent state. Do not detour into Hollow Palm Technique: it needs both hand slots empty, and the endgame plan puts Fists of Stone on your hands, so the two are mutually exclusive in 1.0. Take every resistance and skill point reward, and only swap a staff when the tooltip damage actually rises. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07) and https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07).",
       "facts": [
-        "Quarterstaff leveling; Hollow Palm Technique is an optional unarmed detour that must be refunded later.",
-        "Storm Wave at 21; Whirling Assault after the campaign.",
-        "Frozen Locus is detonated by Glacial Cascade's last spike."
+        "A 1.0 character has no free class passives: level 1 is an empty tree and the first point is spent at level 2.",
+        "Glacial Cascade detonates Frozen Locus with its final spike; Herald of Ice only fires on a shatter.",
+        "Storm Wave and Whirling Assault are socketed into Hollow Form, whose images repeat the socketed attack.",
+        "Hollow Palm Technique and Way of the Stonefist cannot be combined, because Fist of Stone occupies the glove slots."
       ]
     },
     "maps": {
-      "text": "The swap to Whirling Assault is a gear check, not a level check: havoc616 puts the comfortable threshold at roughly 400 physical DPS on the quarterstaff. Until then, stay on Storm Wave. Once the staff is real, Herald of Ash plus Hollow Focus bells does the clearing and Tempest Bell plus Hand of Chayula does the bosses. Finish the second and third trials for Way of the Stonefist and Runic Meridians, cap all three resistances at 75%, and only then add critical clusters. Forgotten Warden grants the Spirit Vessel skill in late maps; it is not a socketed gem, so if the chest is too expensive, keep a rare evasion and energy shield chest and skip the companion group entirely.",
+      "text": "The swap to Whirling Assault is both a level and a gear check: the gem needs level 41 and 1.5 seconds of added attack time means the spin must kill in one commitment. Once the staff has real flat physical damage and critical hit chance, socket Whirling Assault into Hollow Form, take Hollow Focus Technique from the second trial and let the bells carry single target. The third trial adds Hollow Resonance Technique, which rings a carried bell whenever another skill critically hits; hits on your own Hollow Focus bells are always critical, so the cluster rings itself. The fourth trial takes Way of the Stonefist: the transformed Fists of Stone are the only passive critical-hit-chance source left after 1.0 stripped the tree, and the staff, amulet and helmet supply the rest while the gloves also add 22% attack area of effect and 33% faster start of Energy Shield recharge. Defence is evasion, energy shield and deflection, with the Act 4 Whakapanu reward for 12% faster start of Energy Shield recharge. Runic Meridians is not taken: its rune-only sockets no longer accept Aldur's Legacy runes in 1.0, and five ordinary rune sockets are not worth an award here. Way of the Mountain is the daze-heavy alternative if you prefer immobilise uptime over critical damage. No unique is required, and there is no weapon swap because the spin and the bell share the quarterstaff.",
       "facts": [
-        "400+ physical DPS is the editorial swap threshold, not a 1.0 measurement.",
-        "Way of the Stonefist transformed glove modifiers are UNKNOWN at 1.0; re-check them in game and fall back to a plain rare glove if a roll turns out worse.",
-        "Spirit Vessel is granted by Forgotten Warden, not socketed from a gem."
+        "Whirling Assault requires character level 41; Hollow Focus and Hollow Resonance are granted by the 2nd and 3rd trials.",
+        "Hits against Hollow Focus bells are always critical hits, which is where the tree critical damage bonus is spent.",
+        "The 1.0 Fist of Stone values are +2% critical hit chance, 22% increased attack area of effect and 33% faster Energy Shield recharge.",
+        "Critical hit chance has to come from gear and the Fist of Stone, because 1.0 removed almost all of it from the passive tree."
       ]
     },
     "bossing": {
-      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff, drop Tempest Bell on the boss, cast Mantra of Destruction, then spin Whirling Assault so the bell and the boss are both inside the arc. Hollow Focus bells spawn around you and explode when your own hits land on them, so spin toward your own bell cluster rather than away from it. Power charges are the resource that gates the whole sequence: if the spin starts without charges, Charged Staff and Mantra are both dead buttons. Peuget2 instead runs a Hollow Form variant in which the form drains a power charge while it drives Whirling Assault; that interaction is UNKNOWN at the pinned patch, so this guide treats Whirling Assault as the standalone spinning strike and keeps Hollow Form out of the main links. Verify the 0.5.5 Charged Staff weapon-swap bug at the pinned patch before relying on a weapon-set swap mid-fight. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07), https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07), https://www.poe-vault.com/poe2/monk/martial-artist/herald-flicker-strike-build-guide (Rynze, 0.5.5, read 2026-12-07). Archived: http://web.archive.org/web/20261206231039/https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (Wayback Machine capture, 2026-12-06, read 2026-12-08).",
+      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff if you have charges, drop Tempest Bell on the boss, cast Mantra of Destruction after 8 combo, then spin Whirling Assault so that the boss and your Hollow Focus bells are inside the same arc. Hits on the bells are guaranteed critical hits and the Hollow Resonance bell rings off those crits, so the spin is aimed at your own bell cluster rather than away from it. Two 1.0 restrictions reshape the rotation: the spin cannot be cancelled before its contact point, and Hollow Form stops you gaining Power Charges while it is active, so channel Hollow Form in a burst and leave it before you need charges. Power charges gate Charged Staff and the charge-consuming critical damage nodes; if the charge source is unavailable in your client, drop Charged Staff and keep Herald of Ash instead. Skill and ascendancy text read from https://poe2db.tw/us/Hollow_Form, https://poe2db.tw/us/Hollow_Focus and https://poe2db.tw/us/Hollow_Resonance on 2026-12-11; the Fist of Stone changes are from the official 1.0 notes at https://maxroll.gg/poe2/news/path-of-exile-2-1-0-full-release-patch-notes.",
       "facts": [
-        "Boss order: mark, Charged Staff, Tempest Bell, Mantra, Whirling Assault.",
-        "Hollow Focus bells explode on your own hits.",
-        "Power charges gate Charged Staff and Mantra of Destruction.",
-        "Maxroll provenance is the 2026-12-06 Wayback capture in addition to the live page."
+        "Rotation: mark, Charged Staff, Tempest Bell, Mantra of Destruction, then Whirling Assault into the bell cluster.",
+        "Hollow Form images repeat the socketed Whirling Assault once each and cannot use channelled or conditional skills.",
+        "Hollow Resonance rings on a critical hit with another skill, so bell hits trigger it; it has a 0.5 s cooldown and 3 uses.",
+        "Whirling Assault cannot be cancelled before its contact point, so defensive timing matters more than attack speed."
       ]
     }
   },
@@ -1684,6 +1735,50 @@
         "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
         "Rebuilt the removed crit nodes on the 1.0 crit-damage wheel: Attack Critical Damage and Quarterstaff Critical Chance became the surviving Critical Damage and Quarterstaff Critical Damage smalls, and the three removed notables collapsed onto Cooked and the remaining crit-damage smalls."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
+        "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
+        "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
+        "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
+        "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
+        "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
+        "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
+        "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
+        "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+      ]
     }
   ],
   "updatedAt": "2026-12-11",
@@ -1691,7 +1786,7 @@
     "campaign-clearfell": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Quarterstaff",
+        "base": "Long Quarterstaff",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1702,7 +1797,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1713,7 +1808,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Leather Vest",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1723,8 +1818,19 @@
         ]
       },
       {
+        "slot": "Gloves",
+        "base": "Leather Bracers",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+8% to Fire Resistance"
+        ]
+      },
+      {
         "slot": "Boots",
-        "base": "Rare Evasion Boots",
+        "base": "Rawhide Boots",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1735,7 +1841,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1746,7 +1852,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1759,7 +1865,7 @@
     "campaign-frozen-locus": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Quarterstaff",
+        "base": "Long Quarterstaff",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1770,7 +1876,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1781,7 +1887,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Leather Vest",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1792,7 +1898,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Evasion Gloves",
+        "base": "Leather Bracers",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1803,7 +1909,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Evasion Boots",
+        "base": "Rawhide Boots",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1814,7 +1920,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1825,7 +1931,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1836,7 +1942,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1847,7 +1953,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1861,7 +1967,7 @@
     "campaign-herald-ice": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Quarterstaff",
+        "base": "Gothic Quarterstaff",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1873,7 +1979,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1885,18 +1991,19 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Corsair Coat",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "+20% to Lightning Resistance"
+          "+20% to Lightning Resistance",
+          "80 to Evasion Rating"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Evasion Gloves",
+        "base": "Leather Bracers",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1908,7 +2015,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Evasion Boots",
+        "base": "Leatherplate Boots",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1919,7 +2026,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1930,7 +2037,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1941,7 +2048,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1952,7 +2059,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1966,7 +2073,7 @@
     "campaign-storm-wave": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -1978,7 +2085,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -1990,7 +2097,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Corsair Coat",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2002,7 +2109,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Evasion Gloves",
+        "base": "Leather Bracers",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2014,7 +2121,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Evasion Boots",
+        "base": "Leatherplate Boots",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2026,7 +2133,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2038,7 +2145,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2049,7 +2156,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2060,7 +2167,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2074,20 +2181,20 @@
     "maps-whirling-swap": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sinister Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "Adds 40 to 75 Physical Damage",
-          "16% increased Attack Speed",
           "+1 to Level of all Melee Skills",
-          "22% increased Critical Hit Chance"
+          "22% increased Critical Hit Chance",
+          "14% increased Attack Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2099,313 +2206,312 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Exquisite Vest",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
           "+35% to Lightning Resistance",
-          "+15% to Fire Resistance",
-          "250 to Evasion Rating"
+          "250 to Evasion Rating",
+          "20% increased maximum Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Evasion Gloves",
+        "base": "War Wraps",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Melee Skills",
           "Adds 8 to 14 Cold Damage to Attacks",
-          "+50 to maximum Life"
+          "+50 to maximum Life",
+          "25% increased Critical Damage Bonus"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Evasion Boots",
+        "base": "Daggerfoot Shoes",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+60 to maximum Life",
-          "+30% to Cold Resistance",
-          "Gain Deflection Rating equal to 4% of Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Ring 1",
-        "base": "Rare Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
-        "mods": [
-          "Adds 8 to 15 Physical Damage to Attacks",
-          "Adds 1 to 20 Lightning Damage to Attacks",
-          "+30% to Fire Resistance"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Rare Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
-        "mods": [
-          "Adds 7 to 13 Cold Damage to Attacks",
-          "+60 to maximum Life",
           "+30% to Lightning Resistance"
         ]
       },
       {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Melee Skills",
-          "+25% increased maximum Energy Shield",
-          "20% increased Critical Hit Chance"
+          "20% increased maximum Energy Shield",
+          "25% increased Critical Hit Chance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
           "Has 2 Charm Slots",
-          "+30% to Cold Resistance"
+          "+35% to Lightning Resistance"
         ]
       }
     ],
     "maps-hollow-focus": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sinister Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Adds 55 to 95 Physical Damage",
-          "18% increased Attack Speed",
+          "Adds 60 to 110 Physical Damage",
           "+2 to Level of all Melee Skills",
-          "25% increased Critical Hit Chance"
+          "26% increased Critical Hit Chance",
+          "25% increased Critical Damage Bonus"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Sorcerous Tiara",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "+45% to maximum Energy Shield",
-          "+35% to Fire Resistance",
-          "+35% to Cold Resistance"
+          "45% increased maximum Energy Shield",
+          "+38% to Fire Resistance",
+          "+38% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Evasion Body Armour",
+        "base": "Exquisite Vest",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "+120 to maximum Life",
-          "+40% to maximum Energy Shield",
-          "+35% to Lightning Resistance",
-          "300 to Evasion Rating"
+          "+110 to maximum Life",
+          "+40% to Lightning Resistance",
+          "320 to Evasion Rating",
+          "25% increased maximum Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare War Wraps",
+        "base": "War Wraps",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Melee Skills",
-          "Adds 10 to 18 Cold Damage to Attacks",
-          "10% increased Attack Speed"
-        ],
-        "note": "Way of the Stonefist rewrites these modifiers, so test the transformed values in game."
+          "Adds 10 to 16 Cold Damage to Attacks",
+          "+60 to maximum Life",
+          "30% increased Critical Damage Bonus"
+        ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Daggerfoot Shoes",
+        "base": "Daggerfoot Shoes",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+70 to maximum Life",
-          "+35% to Cold Resistance",
-          "Gain Deflection Rating equal to 5% of Evasion Rating"
+          "Gain Deflection Rating equal to 5% of Evasion Rating",
+          "+38% to Lightning Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 18 Physical Damage to Attacks",
-          "Adds 1 to 25 Lightning Damage to Attacks",
-          "+35% to Fire Resistance"
+          "Adds 12 to 22 Physical Damage to Attacks",
+          "+38% to Fire Resistance",
+          "+25 to maximum Life"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Adds 9 to 16 Cold Damage to Attacks",
+          "Adds 1 to 30 Lightning Damage to Attacks",
           "+70 to maximum Life",
-          "+35% to Lightning Resistance"
+          "+38% to Cold Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Melee Skills",
-          "+30% increased maximum Energy Shield",
-          "25% increased Critical Hit Chance"
+          "30% increased maximum Energy Shield",
+          "30% increased Critical Hit Chance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
           "Has 3 Charm Slots",
-          "+35% to Cold Resistance"
+          "+38% to Cold Resistance"
         ]
       }
     ],
     "maps-crit": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sinister Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Adds 70 to 120 Physical Damage",
-          "19% increased Attack Speed",
-          "+2 to Level of all Melee Skills",
+          "Adds 70 to 125 Physical Damage",
+          "+3 to Level of all Melee Skills",
           "30% increased Critical Hit Chance",
-          "25% increased Critical Damage Bonus"
+          "30% increased Critical Damage Bonus"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Sorcerous Tiara",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "+50% to maximum Energy Shield",
+          "50% increased maximum Energy Shield",
           "+40% to Fire Resistance",
-          "+40% to Cold Resistance"
+          "+40% to Cold Resistance",
+          "25% increased Critical Hit Chance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Forgotten Warden",
-        "rarity": "UNIQUE",
-        "ilvl": 82,
-        "budget": "authored",
-        "mods": [
-          "Grants Skill: Spirit Vessel",
-          "Deflection Rating per missing Energy Shield",
-          "increased Evasion and Energy Shield"
-        ],
-        "note": "The Spirit Vessel companion group needs this body armour."
-      },
-      {
-        "slot": "Gloves",
-        "base": "Rare War Wraps",
+        "base": "Exquisite Vest",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+2 to Level of all Melee Skills",
-          "Adds 12 to 20 Cold Damage to Attacks",
-          "10% increased Attack Speed",
-          "+20% increased Critical Damage Bonus"
+          "+110 to maximum Life",
+          "+40% to Lightning Resistance",
+          "360 to Evasion Rating",
+          "30% increased maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "War Wraps",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "+1.5% to Critical Hit Chance",
+          "18% increased Area of Effect for Attacks",
+          "28% faster start of Energy Shield Recharge",
+          "+90 to maximum Energy Shield"
         ],
-        "note": "Way of the Stonefist transforms the base and the explicit modifiers."
+        "note": "Way of the Stonefist transforms this base into Fists of Stone and rewrites these explicit modifiers: in 1.0 they cap at +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge, and every former per-level modifier is now per 2 player levels. Verify the transformed rolls in game."
       },
       {
         "slot": "Boots",
-        "base": "Rare Daggerfoot Shoes",
+        "base": "Daggerfoot Shoes",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+80 to maximum Life",
-          "+40% to Cold Resistance",
-          "Gain Deflection Rating equal to 5% of Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Ring 1",
-        "base": "Rare Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored",
-        "mods": [
-          "Adds 12 to 22 Physical Damage to Attacks",
-          "Adds 1 to 30 Lightning Damage to Attacks",
-          "+40% to Fire Resistance"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Rare Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored",
-        "mods": [
-          "Adds 11 to 19 Cold Damage to Attacks",
-          "+80 to maximum Life",
+          "Gain Deflection Rating equal to 5% of Evasion Rating",
           "+40% to Lightning Resistance"
         ]
       },
       {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage to Attacks",
+          "+40% to Fire Resistance",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 22 Cold Damage to Attacks",
+          "+80 to maximum Life",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Melee Skills",
-          "+35% increased maximum Energy Shield",
-          "30% increased Critical Hit Chance"
+          "35% increased maximum Energy Shield",
+          "32% increased Critical Hit Chance",
+          "+20 to Spirit"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2419,89 +2525,74 @@
     "endgame-mantra": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sinister Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "Adds 80 to 140 Physical Damage",
-          "20% increased Attack Speed",
           "+3 to Level of all Melee Skills",
           "32% increased Critical Hit Chance",
           "30% increased Critical Damage Bonus",
-          "15% increased Light Radius"
+          "18% increased Attack Speed"
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Rare Maji Talisman",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "+15 to Intelligence",
-          "20% increased Skill Effect Duration",
-          "10% increased Attack Speed"
-        ],
-        "note": "Weapon set 2 only; it carries buffs, not damage. The talisman implicit at 1.0 is UNKNOWN, so re-check it before buying."
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Sorcerous Tiara",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
-          "+55% to maximum Energy Shield",
+          "55% increased maximum Energy Shield",
           "+42% to Fire Resistance",
           "+42% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Forgotten Warden",
-        "rarity": "UNIQUE",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "Grants Skill: Spirit Vessel",
-          "Deflection Rating per missing Energy Shield",
-          "increased Evasion and Energy Shield",
-          "+35 to Dexterity"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Rare War Wraps",
+        "base": "Exquisite Vest",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+3 to Level of all Melee Skills",
-          "Adds 14 to 24 Cold Damage to Attacks",
-          "12% increased Attack Speed",
-          "+25% increased Critical Damage Bonus",
-          "Adds 10 to 18 Physical Damage to Attacks"
+          "+110 to maximum Life",
+          "+42% to Lightning Resistance",
+          "400 to Evasion Rating",
+          "35% increased maximum Energy Shield"
         ]
       },
       {
+        "slot": "Gloves",
+        "base": "War Wraps",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+1.5% to Critical Hit Chance",
+          "20% increased Area of Effect for Attacks",
+          "30% faster start of Energy Shield Recharge",
+          "10 to 18 Added Physical Damage to Attacks"
+        ],
+        "note": "Fists of Stone plan: the transformation supplies up to +2% critical hit chance, 22% attack area of effect and 33% faster Energy Shield recharge in 1.0. Re-check the transformed modifiers after every upgrade."
+      },
+      {
         "slot": "Boots",
-        "base": "Rare Daggerfoot Shoes",
+        "base": "Daggerfoot Shoes",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+90 to maximum Life",
-          "+42% to Cold Resistance",
           "Gain Deflection Rating equal to 5% of Evasion Rating",
-          "+40% to Lightning Resistance"
+          "+42% to Lightning Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2514,31 +2605,32 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 13 to 22 Cold Damage to Attacks",
           "+90 to maximum Life",
-          "+42% to Lightning Resistance"
+          "+42% to Lightning Resistance",
+          "20% increased Critical Damage Bonus"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Melee Skills",
           "+40% increased maximum Energy Shield",
-          "32% increased Critical Hit Chance"
+          "32% increased Critical Hit Chance",
+          "+25 to Spirit"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2553,41 +2645,27 @@
     "endgame-hollow": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sinister Quarterstaff",
+        "base": "Sinister Quarterstaff",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "Adds 95 to 165 Physical Damage",
-          "22% increased Attack Speed",
           "+3 to Level of all Melee Skills",
           "35% increased Critical Hit Chance",
           "35% increased Critical Damage Bonus",
-          "20% increased Light Radius"
+          "20% increased Attack Speed"
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Rare Maji Talisman",
-        "rarity": "RARE",
-        "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+20 to Intelligence",
-          "25% increased Skill Effect Duration",
-          "12% increased Attack Speed"
-        ],
-        "note": "Weapon set 2 only; keep the damage gem group on set 1. The talisman implicit at 1.0 is UNKNOWN, so re-check it before buying."
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Sorcerous Tiara",
+        "base": "Sorcerous Tiara",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "+120 to maximum Life",
-          "+60% increased maximum Energy Shield",
+          "60% increased maximum Energy Shield",
           "+45% to Fire Resistance",
           "+45% to Cold Resistance",
           "30% increased Critical Hit Chance"
@@ -2595,49 +2673,47 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Forgotten Warden",
-        "rarity": "UNIQUE",
-        "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "Grants Skill: Spirit Vessel",
-          "Deflection Rating per missing Energy Shield",
-          "increased Evasion and Energy Shield",
-          "+40 to Dexterity"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Rare War Wraps",
+        "base": "Exquisite Vest",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "+3 to Level of all Melee Skills",
-          "Adds 16 to 28 Cold Damage to Attacks",
-          "12% increased Attack Speed",
-          "+30% increased Critical Damage Bonus",
+          "+120 to maximum Life",
+          "+45% to Lightning Resistance",
+          "450 to Evasion Rating",
+          "40% increased maximum Energy Shield"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "War Wraps",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2% to Critical Hit Chance",
+          "22% increased Area of Effect for Attacks",
+          "33% faster start of Energy Shield Recharge",
           "Adds 12 to 20 Physical Damage to Attacks"
         ],
-        "note": "Way of the Stonefist converts the base to Fists of Stone; re-check the transformed modifiers after every upgrade."
+        "note": "Best-case Fists of Stone roll for 1.0: +2% critical hit chance, 22% attack area of effect, 33% faster Energy Shield recharge, and the defensive modifiers scale per 2 player levels. Re-check the transformed values in game."
       },
       {
         "slot": "Boots",
-        "base": "Rare Daggerfoot Shoes",
+        "base": "Daggerfoot Shoes",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+100 to maximum Life",
-          "+45% to Cold Resistance",
           "Gain Deflection Rating equal to 6% of Evasion Rating",
           "+45% to Lightning Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2650,20 +2726,20 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Adds 15 to 26 Cold Damage to Attacks",
           "+100 to maximum Life",
           "+45% to Lightning Resistance",
+          "25% increased Critical Damage Bonus",
           "+25 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2676,7 +2752,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2685,7 +2761,7 @@
           "Has 3 Charm Slots",
           "+45% to Cold Resistance",
           "+35 to Strength",
-          "+20% increased Charm Charges gained"
+          "20% increased Charm Charges gained"
         ]
       }
     ]
@@ -2694,7 +2770,7 @@
     "campaign-clearfell": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -2706,7 +2782,7 @@
     "campaign-frozen-locus": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -2716,19 +2792,19 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       }
     ],
     "campaign-herald-ice": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 19,
         "budget": "authored",
@@ -2738,19 +2814,19 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       }
     ],
     "campaign-storm-wave": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 27,
         "budget": "authored",
@@ -2760,19 +2836,19 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       }
     ],
     "maps-whirling-swap": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 50,
         "budget": "authored",
@@ -2782,19 +2858,19 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       }
     ],
     "maps-hollow-focus": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 67,
         "budget": "authored",
@@ -2804,29 +2880,29 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when Ignited"
         ]
       }
     ],
     "maps-crit": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 82,
         "budget": "authored",
@@ -2836,29 +2912,29 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when Ignited"
         ]
       }
     ],
     "endgame-mantra": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 86,
         "budget": "authored",
@@ -2868,57 +2944,54 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when Frozen"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when Ignited"
         ]
       }
     ],
     "endgame-hollow": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Used when Stunned",
-          "20% increased Duration"
+          "Used when Stunned"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage",
-          "20% increased Duration"
+          "Used when Frozen"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Dousing Charm",
         "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage",
-          "20% increased Duration"
+          "Used when Ignited"
         ]
       }
     ]

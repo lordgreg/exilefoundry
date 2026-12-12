@@ -27,11 +27,10 @@ import { encodePoe2FilterMetadata } from './filterMetadata.ts';
 import { getPoe2Registry, validatePoe2MyRules } from './poe2Registry.ts';
 import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
-const LOCAL_BUILD_ID = 'grim-pillars-spell-totem-oracle';
+const LOCAL_BUILD_ID = 'entangle-oracle';
 const reviewedClasses = new Set(getPoe2Registry().classes);
-// The authored guide is a caster Druid: it equips wands and sceptres, and
-// levels with a focus before the Spirit sceptre comes online.
-const authoredBuildClasses = ['Wands', 'Sceptres', 'Foci'].filter(
+// The authored guide is a caster Druid that casts Entangle from a staff.
+const authoredBuildClasses = ['Staves'].filter(
   (name) => reviewedClasses.has(name),
 );
 
@@ -60,7 +59,7 @@ function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFoc
 
 /** The authored Oracle note; other builds carry only their guide summary. */
 const ORACLE_PHASE_NOTICE = {
-  campaign: 'Campaign levels as a physical spell caster before the Spell Totem respec.',
+  campaign: 'Campaign casts Entangle from the first zone and never respecs into totems.',
 };
 
 export const POE2_LOCAL_BUILDS: readonly Poe2BuildFilterOption[] =

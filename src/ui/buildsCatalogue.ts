@@ -105,6 +105,8 @@ export interface CatalogueEntry {
   chips?: BuildChip[];
   medal?: BuildMedal;
   verifiedAt?: string;
+  /** First authored date; breaks a same-day update tie in the newest sort. */
+  createdAt?: string;
 }
 
 export interface CatalogueOptions {
@@ -143,7 +145,7 @@ export function filterBuilds<T extends CatalogueEntry>(builds: readonly T[], sta
 }
 
 function newestKey(build: CatalogueEntry): string {
-  return build.verifiedAt ?? '';
+  return build.verifiedAt ?? build.createdAt ?? '';
 }
 
 function nameOrder(a: CatalogueEntry, b: CatalogueEntry): number {
@@ -176,11 +178,15 @@ export function sortBuilds<T extends CatalogueEntry>(
     }
     // A build that has never been verified stays last in both directions; an
     // empty key is "unknown", not "the oldest".
-    if (!a.verifiedAt && !b.verifiedAt) return nameOrder(a, b);
-    if (!a.verifiedAt) return 1;
-    if (!b.verifiedAt) return -1;
+    if (!newestKey(a) && !newestKey(b)) return nameOrder(a, b);
+    if (!newestKey(a)) return 1;
+    if (!newestKey(b)) return -1;
     const newest = compareValues(newestKey(a), newestKey(b), direction);
-    return newest === 0 ? nameOrder(a, b) : newest;
+    if (newest !== 0) return newest;
+    // Guides updated on the same day keep a stable, meaningful order: the one
+    // authored first is older, and the two directions then differ.
+    const created = compareValues(a.createdAt ?? '', b.createdAt ?? '', direction);
+    return created === 0 ? nameOrder(a, b) : created;
   });
   return sorted;
 }

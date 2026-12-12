@@ -115,14 +115,16 @@ export type CapabilityChannel = 'beta' | 'production';
  * client tag and RePoE export as the same release.
  */
 export const POE2_TARGET: Readonly<CapabilityTarget> = Object.freeze({
-  id: 'poe2-26744644-0.5.5.10',
+  id: 'poe2-unknown-1.0.0.2.4',
   steamApp: '2694490',
-  steamBuildId: '26744644',
-  clientTag: '0.5.5h',
-  engineRevision: '329201',
+  // The 1.0 export records the RePoE data version; the Steam build, client tag
+  // and engine revision were not published with it, so they stay unknown.
+  steamBuildId: 'unknown',
+  clientTag: 'unknown',
+  engineRevision: 'unknown',
   dataSource: 'repoe-fork/poe2',
-  dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
-  dataExport: '0.5.5.10',
+  dataCommit: '9f756c1867074254dee86eeb2b1c000653d588ba',
+  dataExport: '1.0.0.2.4',
   releaseEquivalenceProven: false,
 });
 

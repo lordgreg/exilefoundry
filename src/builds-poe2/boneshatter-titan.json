@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0.",
+  "season": "conquerors-of-wraeclast",
   "id": "boneshatter-titan",
   "name": "Boneshatter Titan",
   "className": "Warrior",
@@ -10,10 +9,14 @@
   "ascendancyId": "titan",
   "family": "melee",
   "mainSkill": "Boneshatter",
-  "summary": "A mace Warrior that primes packs with a Slam and deletes them with the Boneshatter shockwave. Titan turns the same swings into free armour, more life and free small passives, so the bruiser tankiness is a by-product of the damage plan rather than a second build.",
+  "summary": "A mace Warrior that primes a pack with a Slam and then detonates it with Boneshatter. In 1.0 every Slam attacks at 100% of its base attack speed, so Leap Slam is a fast primer rather than a wind-up, and Boneshatter grants an Endurance Charge whenever its shockwave stuns — the mitigation arrives with the damage. Armour break lasts 15 seconds and removes 25% of the target's armour, so one broken rare stays broken for the pack. Titan turns the same swings into armour, life and small-passive scaling, and the endgame spine is a tower shield, block and the Endurance charges the detonator keeps paying out.",
   "pros": [
     {
-      "text": "Boneshatter explodes a whole primed pack in one swing",
+      "text": "Boneshatter clears a whole primed pack in one swing",
+      "weight": 3
+    },
+    {
+      "text": "The detonator hands out Endurance Charges in 1.0",
       "weight": 3
     },
     {
@@ -21,25 +24,25 @@
       "weight": 3
     },
     {
-      "text": "Titan converts armour and life into free survivability",
-      "weight": 3
-    },
-    {
       "text": "One mace, one shield and two warcries is the whole loadout",
       "weight": 2
     },
     {
-      "text": "Rares are the upgrade path, so trade is cheap",
+      "text": "Armour break holds for 15 seconds, so a rare stays broken",
+      "weight": 2
+    },
+    {
+      "text": "Rares are the upgrade path, so trade stays cheap",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Damage depends on priming first; nothing dies unprompted",
+      "text": "Nothing dies until it is primed; the loop needs a primer first",
       "weight": 3
     },
     {
-      "text": "Slow slam windups make late telegraphs lethal",
+      "text": "Slow boss telegraphs still punish a missed dodge roll",
       "weight": 3
     },
     {
@@ -51,11 +54,11 @@
       "weight": 2
     },
     {
-      "text": "Single target leans on a weapon swap most players skip",
+      "text": "Colossal Capacity spends an ascendancy award on inventory slots",
       "weight": 2
     },
     {
-      "text": "The final Titan path spends an award on Colossal Capacity's inventory slots, not combat defence",
+      "text": "Single target leans on a weapon swap to Hammer of the Gods",
       "weight": 2
     }
   ],
@@ -68,12 +71,12 @@
   },
   "tree": {
     "targets": [
-      "increased melee damage",
       "increased stun buildup",
-      "damage against heavy stunned",
+      "damage against heavy stunned enemies",
       "increased armour",
       "increased maximum life",
-      "increased block chance"
+      "increased block chance",
+      "increased endurance charge duration"
     ],
     "checkpoints": {
       "campaign-prime": [],
@@ -364,9 +367,6 @@
         26324,
         27950,
         36629,
-        53373,
-        39517,
-        64327,
         57703,
         19674,
         41493,
@@ -415,7 +415,10 @@
         6689,
         45599,
         62498,
-        61490
+        61490,
+        21390,
+        7972,
+        5663
       ],
       "endgame-minmax": [
         3936,
@@ -474,9 +477,6 @@
         26324,
         27950,
         36629,
-        53373,
-        39517,
-        64327,
         57703,
         19674,
         41493,
@@ -540,7 +540,10 @@
         51672,
         31955,
         62498,
-        61490
+        61490,
+        21390,
+        7972,
+        5663
       ]
     },
     "ascendancyAllocations": {
@@ -594,8 +597,8 @@
         {
           "id": "campaign-prime",
           "level": 1,
-          "label": "Mace Strike, Rolling Slam and the first Boneshatter",
-          "summary": "Boneshatter does nothing on its own: it only explodes a target that is already Primed for Stun. Rolling Slam's first hit primes, Boneshatter then deletes the pack, and Mace Strike finishes whatever the explosion left standing.",
+          "label": "Rolling Slam primer, Boneshatter payoff",
+          "summary": "Boneshatter does nothing on its own: it only detonates a target that is already Primed for Stun. Rolling Slam's first hit primes, Boneshatter's shockwave clears the pack, and in 1.0 that shockwave also grants an Endurance Charge whenever it stuns. Mace Strike finishes whatever is still standing unprimed.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -625,12 +628,12 @@
               ]
             }
           ],
-          "watch": "Do not put a support on Mace Strike out of habit; it is a default attack and spends a slot you need for the detonator. Keep both attack gems at gem level 1 until mana stops being the limit, because Boneshatter and Rolling Slam both cost mana you do not have yet. The tree is trimmed to the legal budget here; the next step adds the Melee Damage and Stun Buildup passives from the Warrior start.",
-          "reason": "Loadout and prime-then-detonate loop are stated by both 0.5.5 references; the tree allocation is an authored path under the pinned 1.0 tree. No PoB2 checkpoint exists at level 1.",
+          "watch": "Read the glowing orb that marks an enemy Primed for Stun before you spend the detonator; a Boneshatter on an unprimed target is a wasted swing and most of your mana. 1.0 runs every Slam at 100% of its base attack speed, so attack speed on the level-1 mace buys very little — physical damage on the weapon and life on the armour carry the act.",
+          "reason": "The prime-then-detonate loop is stated by both 0.5.5 references and every gem name is a pinned RePoE 0.5.5.10 name; the 1.0 Slam speed and the Endurance charge are patch facts, not measurements. Level 1 has no passive point, so the checkpoint is empty by rule.",
           "goals": [
-            "Learn to read the glowing orb that marks an enemy Primed for Stun.",
+            "Learn to read the Primed for Stun marker before pressing Boneshatter.",
             "Buy the highest physical damage two-hand mace the Act 1 vendor offers.",
-            "Take melee damage and stun buildup on the tree before any armour node."
+            "Keep both attack skills at gem level 1 until mana stops being the limit."
           ],
           "lookFor": [
             {
@@ -661,8 +664,8 @@
         {
           "id": "campaign-brutal",
           "level": 6,
-          "label": "Leap Slam priming and Herald of Ash",
-          "summary": "Leap Slam replaces Rolling Slam as the primer because it also moves you, and its stun buildup is what makes the next Boneshatter legal. Herald of Ash turns the overkill on those explosions into burning ground that finishes stragglers.",
+          "label": "Leap Slam, Herald of Ash and Impact Shockwave",
+          "summary": "Leap Slam becomes the primer because it primes and repositions in one button, and Impact Shockwave gives the detonator its own shockwave on top of the explosion. Herald of Ash turns that overkill into burning ground that finishes stragglers while you jump to the next pack.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -694,11 +697,11 @@
               ]
             }
           ],
-          "watch": "Leap Slam only primes reliably when the landing overlaps the enemy; aiming at their feet instead of their chest makes the Boneshatter fail. Roll out of the landing animation before you press Boneshatter. The tree is trimmed to the legal budget here; later steps add Smash.",
-          "reason": "Both 0.5.5 references use Leap Slam as the campaign primer and name the animation cancel; gem names are the pinned RePoE 0.5.5.10 names, not a measured PoB2 import.",
+          "watch": "Leap Slam only primes reliably when the landing overlaps the enemy; aim at their feet instead of their chest, then roll out of the landing animation before you press Boneshatter. Enable Herald of Ash with the Act 1 Spirit reward first — the gem does nothing until it is switched on.",
+          "reason": "Both 0.5.5 references use Leap Slam as the campaign primer and name the animation cancel; gem names are pinned RePoE 0.5.5.10 and no PoB2 import exists for this step.",
           "goals": [
-            "Bank the Act 1 Spirit reward so Herald of Ash can be enabled.",
-            "Take Brutal and Smash on the tree for stun buildup and heavy-stun damage.",
+            "Enable Herald of Ash with the Act 1 Spirit reward.",
+            "Take Brutal on the tree for stun buildup and melee damage.",
             "Keep a resistance ring from the Act 1 quest rewards."
           ],
           "lookFor": [
@@ -727,8 +730,8 @@
         {
           "id": "campaign-stun",
           "level": 14,
-          "label": "Mauling Stuns and armour before the first trial",
-          "summary": "The first Trials of Ascendancy award is next, at level 22, and it goes into Stone Skin, the single largest armour jump available this early. On the tree, Mauling Stuns and Impact Force push stun buildup high enough that a small pack primes itself.",
+          "label": "Holy Descent, Scavenged Plating and Impact Force",
+          "summary": "Two defences arrive before the first trial: Holy Descent makes every Leap Slam landing leave Consecrated Ground, and Scavenged Plating turns kills into armour. On the tree the Warrior connectors and Impact Force push stun buildup and attack area high enough that a small pack primes itself.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -764,12 +767,12 @@
               ]
             }
           ],
-          "watch": "Holy Descent makes Leap Slam leave Consecrated Ground, which is the only recovery this build has before leech. Do not drop it for a damage support on the primer. The tree is trimmed to the legal budget here; later steps add Mauling Stuns.",
-          "reason": "Ascendancy order follows Maxroll's stated first pick; Holy Descent and armour recovery are consistent across both 0.5.5 references. Tree is an authored allocation.",
+          "watch": "Holy Descent is the only recovery this build has before leech, so do not drop it for a damage support on the primer. Impact Force also carries a Surpassing chance for a self-cast Slam to cause an Aftershock, which is the first aftershock source in the build; it pays out on Leap Slam, not on Boneshatter.",
+          "reason": "Holy Descent and armour recovery are consistent across both 0.5.5 references; the node picks and the tree route are authored against the pinned 1.0.0 tree and nothing here is measured.",
           "goals": [
-            "Finish the first Trial of Ascendancy at level 22 and take Stone Skin.",
-            "Add Mauling Stuns and Impact Force before any travel node.",
-            "Meet the strength requirement of a higher base mace tier."
+            "Take Impact Force and the Warrior stun-buildup connectors.",
+            "Keep a rare body armour with armour and life as soon as it drops.",
+            "Meet the strength requirement of the next mace base tier before Act 2."
           ],
           "lookFor": [
             {
@@ -784,22 +787,21 @@
               "slot": "weapon",
               "mods": [
                 "increased physical damage",
-                "added physical damage",
-                "increased attack speed"
+                "added physical damage"
               ]
             }
           ],
           "band": "leveling",
           "trigger": {
             "from": 6,
-            "budget": "first Trial of the Sekhemas award"
+            "skill": "Scavenged Plating"
           }
         },
         {
           "id": "campaign-mace",
           "level": 22,
-          "label": "Earthshatter, Seismic Cry and Skullcrusher",
-          "summary": "Earthshatter plants spikes that Seismic Cry detonates, which is how the build handles a rare that will not group up. Skullcrusher and Split the Earth then convert every heavy stun into more damage and more aftershocks. The first Trial of Ascendancy lands here too: take Stone Skin plus the Armour small passive.",
+          "label": "First trial, Skullcrusher and Split the Earth",
+          "summary": "The first Trial of the Sekhemas award arrives at level 22 and goes into Stone Skin, the largest single armour jump available this early. The tree moves every temporary area point into the mace cluster — Skullcrusher, Split the Earth and the mace stun-buildup nodes — and re-adds the area nodes at 31. Infernal Cry and Raging Cry join the loadout on their own weapon set.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -842,12 +844,12 @@
               ]
             }
           ],
-          "watch": "Set Seismic Cry and Infernal Cry to Weapon Set 2 and everything else to Weapon Set 1. If the warcries sit on the same set as Leap Slam they overwrite each other's empowerment and the Earthshatter burst disappears. The second mace here is a spare two-hander to swap in when yours rolls better; from maps onward it is replaced by a pair of one-hand maces for the Hammer set.",
-          "reason": "The warcry weapon-set split and the Earthshatter plus Seismic Cry sequence are stated by Maxroll; the Titan leveling note from the second reference agrees on warcry timing. Not measured.",
+          "watch": "Set Seismic Cry and Infernal Cry to Weapon Set 2 and everything else to Weapon Set 1. If the warcries sit on the same set as Leap Slam they overwrite each other's empowerment and the Earthshatter burst disappears. The level-22 checkpoint also refunds the area connectors it borrowed at 14; they return at 31, so do not read the respec as a loss.",
+          "reason": "The warcry weapon-set split and the Earthshatter plus Seismic Cry sequence are stated by the Maxroll reference; the Titan leveling note from the second reference agrees on warcry timing. The respec into the mace cluster is authored against the pinned 1.0.0 topology and is not measured.",
           "goals": [
+            "Finish the first Trial of the Sekhemas at level 22 and take Stone Skin.",
             "Bind Seismic Cry and Infernal Cry to Weapon Set 2.",
-            "Take Skullcrusher and Split the Earth on the tree.",
-            "Start carrying a second mace for the later Hammer of the Gods swap."
+            "Take Skullcrusher and Split the Earth before any travel node."
           ],
           "lookFor": [
             {
@@ -870,14 +872,14 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Earthshatter"
+            "skill": "Infernal Cry"
           }
         },
         {
           "id": "maps-entry",
           "level": 31,
           "label": "Shockwaves, Sturdy Metal and capped resistances",
-          "summary": "The late campaign starts by fixing the two things the campaign hides: resistances and area. Shockwaves gives 25% area after a two-hand stun, Sturdy Metal adds 80% increased Armour from Equipped Body Armour, and every rare you keep should trade damage for a capped resistance.",
+          "summary": "The late campaign fixes the two things the campaign hides: resistances and area. Shockwaves gives 25% area after a two-hand stun, Sturdy Metal adds 80% increased armour from the body armour, and Armour Break II goes on the detonator because a 15-second, 25% armour break now covers the whole pack instead of a single swing.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -887,7 +889,8 @@
                 "Brutality II",
                 "Impact Shockwave",
                 "Close Combat I",
-                "Enduring Impact I"
+                "Enduring Impact I",
+                "Armour Break II"
               ]
             },
             {
@@ -902,8 +905,7 @@
               "slot": "Spikes",
               "gems": [
                 "Earthshatter",
-                "Seismic Cry",
-                "Upheaval II"
+                "Seismic Cry"
               ]
             },
             {
@@ -914,13 +916,6 @@
               ]
             },
             {
-              "slot": "Totem",
-              "gems": [
-                "Shockwave Totem",
-                "Ancestral Call I"
-              ]
-            },
-            {
               "slot": "Spirit",
               "gems": [
                 "Herald of Ash",
@@ -928,12 +923,12 @@
               ]
             }
           ],
-          "watch": "Shockwaves only pays out if you actually stunned with a two-hand melee weapon recently, so it is dead weight on the weapon set that holds a one-hand mace. Cap fire, cold and lightning first; an armour node is worth nothing against a resistance hole.",
-          "reason": "Both 0.5.5 references say cap resistances before damage and treat armour as the primary mitigation; Shockwaves and Sturdy Metal are authored picks under the pinned geometry.",
+          "watch": "Shockwaves only pays out if you stunned with a two-hand melee weapon recently, so it is dead weight on a weapon set that holds a one-hand mace. Cap fire, cold and lightning first; an armour node is worth nothing against a resistance hole, and armour break does nothing for a target you cannot survive.",
+          "reason": "Both 0.5.5 references say to cap resistances before damage and treat armour as the primary mitigation; Shockwaves and Sturdy Metal are authored picks under the pinned 1.0.0 geometry. The armour-break window is a 1.0 patch fact.",
           "goals": [
             "Reach 75% in all three elemental resistances.",
             "Buy a six-slot body armour with the highest armour value you can afford.",
-            "Take Shockwaves and Sturdy Metal on the tree."
+            "Take Shockwaves and Sturdy Metal, then re-add the area connectors."
           ],
           "lookFor": [
             {
@@ -968,14 +963,14 @@
           "band": "leveling",
           "trigger": {
             "from": 22,
-            "slot": "body"
+            "support": "Armour Break II"
           }
         },
         {
           "id": "maps-shield",
           "level": 45,
-          "label": "Giant's Blood, a shield and Hammer of the Gods",
-          "summary": "Giant's Blood lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the defensive layer the campaign never had. The second two-point award adds Hulking Form behind Colossal Capacity, and a separate Hammer of the Gods weapon set adds the rare-only swap. Colossal Capacity itself only adds 20 inventory slots, so the respec trades Stone Skin's body-armour armour for small-passive scaling plus convenience.",
+          "label": "Giant's Blood, a tower shield and the second trial",
+          "summary": "Giant's Blood lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the defensive layer the campaign never had. The second trial award buys Colossal Capacity and Hulking Form and refunds Stone Skin, because the pinned Titan topology puts Hulking Form behind Colossal Capacity. Hammer of the Gods moves to Weapon Set 2 for rares and bosses.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -985,7 +980,7 @@
                 "Brutality II",
                 "Impact Shockwave",
                 "Close Combat I",
-                "Armour Break III"
+                "Armour Break II"
               ]
             },
             {
@@ -1000,23 +995,20 @@
               "slot": "Spikes (Weapon Set 1)",
               "gems": [
                 "Earthshatter",
-                "Seismic Cry",
-                "Upheaval II"
+                "Seismic Cry"
               ]
             },
             {
-              "slot": "Hammer (Weapon Set 2)",
+              "slot": "Warcry (Weapon Set 1)",
               "gems": [
-                "Hammer of the Gods",
                 "Infernal Cry",
                 "Raging Cry"
               ]
             },
             {
-              "slot": "Totem (Weapon Set 2)",
+              "slot": "Hammer (Weapon Set 2)",
               "gems": [
-                "Shockwave Totem",
-                "Ancestral Call I"
+                "Hammer of the Gods"
               ]
             },
             {
@@ -1027,11 +1019,11 @@
               ]
             }
           ],
-          "watch": "Giant's Blood triples the attribute requirements of the mace and halves the life Strength gives you. Do not allocate it until the strength is already on gear and the tree, and prefer a mace with reduced attribute requirements over a higher damage one you cannot equip. This snapshot shows the main set: the two-hand mace plus the tower shield. Hammer of the Gods lives on a second weapon set that this single inventory does not model, and Maxroll says to skip that swap until you own two comparable one-hand maces. Defender's Resolve is taken here for its 12% block chance, but its 'Heavy Stun buildup empties 50% faster' fights Boneshatter's priming; it is the first point to refund if you can path around it.",
-          "reason": "Giant's Blood plus a shield, the Colossal Capacity path into Hulking Form, and the Hammer of the Gods weapon set are all stated by Maxroll; the second reference independently runs a one-hand mace with a tower shield on Titan. The respec away from Stone Skin is forced by the pinned Titan topology, where Hulking Form sits behind Colossal Capacity. No PoB2 checkpoint is measured.",
+          "watch": "Giant's Blood triples the attribute requirements of the mace and halves the life Strength gives you. Do not allocate it until the strength is already on gear and on the tree, and prefer a mace with reduced attribute requirements over a higher damage one you cannot equip. Defender's Resolve comes with this path; its 'Heavy Stun buildup empties 50% faster' fights the stun loop and is the first notable refunded at level 85.",
+          "reason": "Giant's Blood with a shield, the Colossal Capacity path into Hulking Form and the Hammer of the Gods weapon set are all stated by the Maxroll reference; the second reference independently runs a one-hand mace with a tower shield on Titan. The respec away from Stone Skin is forced by the pinned Titan topology, and nothing is measured.",
           "goals": [
             "Only take Giant's Blood once the mace requirement is already met.",
-            "Respec Stone Skin into the Colossal Capacity path and Hulking Form.",
+            "Respec Stone Skin into Colossal Capacity and Hulking Form at the second trial.",
             "Buy a tower shield with the highest armour value available."
           ],
           "lookFor": [
@@ -1075,8 +1067,8 @@
         {
           "id": "maps-aftershock",
           "level": 62,
-          "label": "Aftershocks and endgame armour",
-          "summary": "Aftershocks gives 30% increased Aftershock Area of Effect, while Behemoth and Split the Earth add a chance for an extra aftershock, so a single Leap Slam starts covering the gaps between packs. Mysterious Lineage is the third award, and the tree stops buying damage to finish the armour and life shell.",
+          "label": "Aftershocks, the third trial and the armour shell",
+          "summary": "Aftershocks gives 30% increased Aftershock area, Behemoth adds a third Surpassing aftershock chance and 3% maximum life, and the jagged-ground nodes make every Earthshatter spike hit harder. Mysterious Lineage is the third award and 15% more maximum life, so the tree stops buying damage here and finishes the armour and life shell.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1095,45 +1087,43 @@
                 "Leap Slam",
                 "Magnified Area II",
                 "Holy Descent",
-                "Ancestral Call II"
+                "Ancestral Call I"
               ]
             },
             {
               "slot": "Spikes (Weapon Set 1)",
               "gems": [
                 "Earthshatter",
-                "Seismic Cry",
-                "Upheaval II"
+                "Seismic Cry"
+              ]
+            },
+            {
+              "slot": "Warcry (Weapon Set 1)",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
               ]
             },
             {
               "slot": "Hammer (Weapon Set 2)",
               "gems": [
                 "Hammer of the Gods",
-                "Infernal Cry",
-                "Raging Cry",
                 "Tireless"
-              ]
-            },
-            {
-              "slot": "Utility",
-              "gems": [
-                "Scavenged Plating",
-                "Vitality I"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash"
+                "Herald of Ash",
+                "Scavenged Plating"
               ]
             }
           ],
-          "watch": "Aftershock chance does nothing for Boneshatter itself; it belongs to the slam opener. If you are short on links, keep the aftershock supports on Leap Slam and put the armour-break support on Boneshatter, not the other way round.",
-          "reason": "Ascendancy order follows Maxroll's first three picks; the aftershock cluster is an authored route using the pinned tree's slam notables. Not measured at 1.0.",
+          "watch": "Aftershock chance belongs to the Slam opener, not to Boneshatter itself. If you are short on links, keep the armour-break support on the detonator and the aftershock sources on Leap Slam; reversing that wastes both. Molten Fissure is not a replacement here: its 1.0 aftershocks are 70% weaker, so the fissure variant loses to the Earthshatter spike slot.",
+          "reason": "The ascendancy order follows the first three awards named by the Maxroll reference; the aftershock and jagged-ground clusters are authored routes through the pinned 1.0.0 tree. The 70% weaker Molten Fissure aftershock is a 1.0 patch fact; nothing in the step is measured.",
           "goals": [
             "Take Mysterious Lineage as the third award.",
-            "Finish Aftershocks, Behemoth and Flip the Script on the tree.",
+            "Finish Aftershocks, Behemoth and the jagged-ground nodes.",
             "Push armour on helmet, gloves and boots before more damage."
           ],
           "lookFor": [
@@ -1167,8 +1157,8 @@
         {
           "id": "endgame-stun",
           "level": 85,
-          "label": "Heavy Contact culling and Berserk",
-          "summary": "Heavy Contact gives culling strike to any hit that heavy stuns, which turns the Boneshatter shockwave into an execute. Vigilance and Lay Siege put the tower shield to work, adding block chance, maximum block chance and damage per point of block. Earthbreaker is the fourth award, and Berserk converts the rage the mace generates into a damage buff that has to be paid for with life regeneration.",
+          "label": "Endurance charges, Cranial Impact and the fourth award",
+          "summary": "In 1.0 Boneshatter grants an Endurance Charge whenever it stuns, and Cranial Impact guarantees one when you heavy stun a rare or unique. This step refunds the Defender's Resolve block trio for Endurance and two Endurance Charge Duration nodes, so the charges the shockwave makes last through the next pack. Heavy Contact culls anything the shockwave leaves, and Earthbreaker is the fourth award.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1194,17 +1184,21 @@
               "slot": "Spikes (Weapon Set 1)",
               "gems": [
                 "Earthshatter",
-                "Seismic Cry",
-                "Upheaval II"
+                "Seismic Cry"
+              ]
+            },
+            {
+              "slot": "Warcry (Weapon Set 1)",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless"
               ]
             },
             {
               "slot": "Hammer (Weapon Set 2)",
               "gems": [
-                "Hammer of the Gods",
-                "Infernal Cry",
-                "Raging Cry",
-                "Tireless"
+                "Hammer of the Gods"
               ]
             },
             {
@@ -1222,11 +1216,11 @@
               ]
             }
           ],
-          "watch": "Berserk drains life whenever rage is not being spent, so it is only safe with both Vitality tiers and Consecrated Ground from Holy Descent running. If you cannot hold it, keep Berserk on Weapon Set 2 only.",
-          "reason": "Berserk and its life cost appear on the 0.5.5 Titan Boneshatter snapshot; Maxroll does not include it. Earthbreaker is the fourth award, which neither source names, so treat the choice as authored.",
+          "watch": "The refund is the point of the step: Defender's Resolve makes heavy stun buildup empty 50% faster, which is the opposite of what a Boneshatter loop wants. Drop Stun Threshold, Block and Defender's Resolve, take Endurance and both Endurance Charge Duration nodes, and keep the block you already have on the shield. Berserk drains life whenever rage is not being spent, so it is only safe with both Vitality tiers and Holy Descent running.",
+          "reason": "The Endurance package is an authored response to the 1.0 Boneshatter charge gain and to the pinned Defender's Resolve text, which the tree export spells out as faster heavy-stun buildup decay. The exchange is equal-cost and legal in the 1.0.0 tree; no source measures it and no PoB2 checkpoint exists.",
           "goals": [
-            "Take Heavy Contact, Guided Hand and Shattering Blow on the tree.",
-            "Take Vigilance and Lay Siege so the shield carries both block and damage.",
+            "Refund Defender's Resolve, the Stun Threshold node and the Block node before it.",
+            "Take Endurance and both Endurance Charge Duration nodes.",
             "Add both Vitality tiers before enabling Berserk."
           ],
           "lookFor": [
@@ -1257,8 +1251,8 @@
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Level 100 block and armour min-max",
-          "summary": "The level-100 target is the same mace shell with the last block and elemental-mitigation clusters and a mace that carries melee levels and physical damage together. Towering Shield, Unstoppable Barrier and Voll's Protection finish the shield package, and there is no new skill or mechanic here, only gear and the final tree points.",
+          "label": "Level 100 armour, block and charge min-max",
+          "summary": "The level-100 target keeps the same mace shell and spends the last points on block and elemental mitigation: Towering Shield, Unstoppable Barrier and Voll's Protection finish the shield package, the armour-applies-to-elemental-damage cluster makes that armour answer spells, and the Endurance package from 85 stays allocated. There is no new skill or mechanic here, only gear and the final tree points.",
           "main": "Boneshatter",
           "gems": [
             {
@@ -1284,16 +1278,20 @@
               "slot": "Spikes (Weapon Set 1)",
               "gems": [
                 "Earthshatter",
-                "Seismic Cry",
-                "Upheaval II"
+                "Seismic Cry"
+              ]
+            },
+            {
+              "slot": "Warcry (Weapon Set 1)",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry"
               ]
             },
             {
               "slot": "Hammer (Weapon Set 2)",
               "gems": [
                 "Hammer of the Gods",
-                "Infernal Cry",
-                "Raging Cry",
                 "Tireless"
               ]
             },
@@ -1311,11 +1309,11 @@
               ]
             }
           ],
-          "watch": "The last points are defensive and block-focused on purpose: Towering Shield, Unstoppable Barrier and Voll's Protection. Moving them into damage is only correct once the mace has melee levels and block is already high without them.",
-          "reason": "This is an authored level-100 target under the pinned 1.0 tree; no source provides a measured level-100 character and nothing here is imported from PoB2.",
+          "watch": "The last points are defensive on purpose. Moving them into damage is only correct once the mace carries melee levels and block is already high without them, and the Endurance package stays worth more than a second damage wheel because the detonator keeps refreshing it. Re-check the mace's attribute requirement before every Giant's Blood-era weapon swap.",
+          "reason": "This is an authored level-100 target under the pinned 1.0.0 tree; no source provides a measured level-100 character and nothing here is imported from PoB2.",
           "goals": [
             "Finish Towering Shield, Unstoppable Barrier and Voll's Protection.",
-            "Get armour applying to elemental damage before adding critical nodes.",
+            "Get armour applying to elemental damage before any further damage node.",
             "Keep one shield with high block and one with high armour for swapping."
           ],
           "lookFor": [
@@ -1371,8 +1369,8 @@
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvvdToFQ1le4qWuY_qUzcU7E7k05tp5OKnU7t1RREQiLGJMAGQCu624fYJ9wn2ToAKJGyZMtWnLZ7eJPIIgicc_Cdvw-U9OofX6sSXRMhKWenI2_sjhBhGc8pm5-OPl_-8zgd_eOno1cfsSo-zM4aWsIV_6cjhF7pv9A1JYv3PCeno8tPb96MUFZiKX_DFTkdfcFCUC5GKCuwwJki4ldyTcrXjeLmjhkuJRkhhcWcqN9bIdx_eSNUYcoueHZF1FvBm_p05I0Qlhlh-fl6gUuqMBuhEmY9HQXe6EQL9k6RSiKcKXpN4PUFUaejaPTT0Sv7F6K5nlBRVZLT0a_XyEP_9z__i97jjKALJegVcdAnXpaUzdFFiSuEWY5UQdCMCqnQGWdEFlgpIkaokeSCZJzlXwiuOdOLGcVONlb0uyvGesVfCa7NCrWgFSwHK_1CBC5zxGfotSzus0LQ0ym0SjVGD9UwqafHouKNQFMy44J01FKC4vI-y4Xd5XxfL_cGC1VY4zjoglBZ0Qydi6Ve-uKqKctMNLK4n-mi7kqB2a2LgmdXC3xNpAPKiXyJ3hOFS71Qhuua5EgQSaXCLCPyPsvF3eXCSC_3lmKmXkh0VnKeOwgjWVBS5mbDcFURARsG1nzL83utlvRwYcz4eqaIkKCh2TPC8jmuiN27-8yedmdPjS6_EHy9ROecKZwplDUG6bDOGRGSiKv7LDDpgc51LbCvSan_mpY8u-rirqLsuMJf71gCoVcn2pH1y4srWpatT-s_1k7d_vktvfonMysq8RRCy89EcYYVxDIITK_XYpzjMpN62Y0L-j3C8LQk-elIiYaMfnr1llQo4w1T-uo1FoCpd_npqBdRGK7IRU2yjbdtmPNG6I8Gl1QtT0fuCElYbGOKjyVewh1m-bcln-LSs0KgOalgOLhKjhU2Rj55C_9owd-SqrdsX4eT25QQjdKCXTR1zYXqadJeQ-_u1MTevrrlYHVuyHVDJzN2Y9c_ClqRR9tyi0QAYtdQXYDeaanOHIcaqSfOfva5oGxeEpu-H8tMH4mYkUwZ_-0ayl5A7ZU7TNWb51BjbQi1v4u8JyUhH4ulpBkuf8YVnpMtzmLC88WCsvm-zrJl4kOVvE3W_QDyM5nhplQIK4Wzq0dDiNbTruX9AuG-a8xO-L_TmFplM8XBENkm1U6znbRJbDOfPbBmfML5Kx7y17fPXzt1elfVOFOrUnmLZmbEupq-U73tUx6q5C5B75OqtSNU_JpUhD1aQgL320zaK5e8E-Xt3Yeaay3F_lj4hGuav9axWG4Bgr6M7PX9Yd6d9eAiZJuEz7gY2YWCoRj5_sXIRU0FfTRkmPT7YaYJm67xekzOHbDoTHKovXry3L_s-BZE0hOuQbxwKEKGIuSAImSnqucll-ScV1OstqipryJzef897Mx5qILbxHumFdZOH_4zS6z3eM7ojJL8tSDYWvhywfv9qB2CYAx6tzcMenMb5fTUD06pu2TdX91feLn8mcCxzDa0w1VkL--rZGfGg1PgFuGecS25E-9DMfmoxeTuUM8ZYEtg1XOhXrzvDNHuvnfI35j74Li_S9ZnVzvvdIPvXjx_RwtdZPiasDnJP5ZYad9Zm2l1Da0u3mWqzekOtddN8e7fcRx4lvyEmw3ffTbNxkap0uk3HtpwHFShbBVvaDv-om3HLfkBXy-BdXjD8kbAwxx2kg-sVzjpy8BQ2G3dW9ObCxiF9fwPTyK3Sf1Mm66dsWxouoam68Cmq6ZX8JTW48C7W0r0Ykbv_btQ3h19qKX6Kz8FG9kC61wse_Xluuy620DrKQ6uKTvC7GecL1hkMPpxjPOOzYhguCw3zNO-v5992tHfwEB9ge5zCjinbH4uthHM5lpPlTtP_-xshx_9bYr1FBqve7WmO3d9aE03W9PdAeQJtqbf4uHjoT8d-tOhPx3606E_HfrToT8d-tNn35_u1ORzXRB8jcvtQG-v3gPi7S3fAN3bZHsKuz903kPn_ew670uuSPVoHtEWm3aVjle0V5C9dKdn9KY62Ds2BNt_-19DI6gEBhOVWyCwuo5gwP7VYW_eQ9XbLuRTIBoGKmagYr7FB7N3MTHoB_MxZARreT8OxMxAzAzEzPMmZl7rzyecCYKvWiAUgvQ4GTME6THo3f5o7Uxt8WpmfnDe3SXqg4mY7xTPBl5m4GWeAC_zndA-0DTPgab5TmB45qyNrY27tvIfzVZmsQ-zy4KYr0fqRJ4tX550ZxvXn-7g6LMp3X8sqfNdQfHcmL3dNNh3MtjAig2s2MCKDazYBiv2gC8QHFiwgQUbWLDdLNjGVvaJsIczYQft5w4pBz5s4MMGPuw_kQ-7V1G9sZObdfUhhfVBO7lT1ifI-Az030D_DfTfQP_9Fei_nSpdUkFKIrd9RWR7aV992vGHqnNDpCcI8b8EmflZUZBp4GJ2cTE7Vfud7vzavvbS_uRle8ehCt0Q6ikQcs-UstzJvj3sBzYGAm4g4AYCbiDgBgJuIOAGAm4g4AYCbiDgBgJuIOAGAm4g4AYC7j-WgPuE5-TRev72tz07HXL71p29vhl4cJ_frrenNUjGr8njfbR84COfGh-5rz4b9dJapQfqdFC9tE22-_OID_0d3YFJHJjEgUkcmMSBSRyYxIFJHJjEgUkcmMSBSRyYxIFJHJjEgUkcmMSBSRyYxG_IJP4lmDeE7F9Sv74UhCBs9l5rFY2AnatJ1qXk7K9gZ8T-NKeDPnHzYB-0Z7pDXf8Gdo-HUoKQ34mQlLPTkfcvd4SyEkv5znyjnXnNlHZx-x6GfiE_b0dpeEpFxPLNDH6fU56ORojxnMCLk5uyxpY8tM0qqgWt2icQNx60fFTZPN9NnGASxE6UeK4Tp8HE8YJgkjhBGviBE0yi1HPCOPCjbWo88JfHH1knL3GdTcVcL-pq54VxFDq-H0Wp4_uxFztBFPpxX2vP82OjuxOmceA5kedGvhOl_iRy4jAMg202uf9vIz6uOSI_BmtYk_hxGN1ml2AS6H9T19rIC-NJ4Hhx4keOF6dh5HhJMvEcLw3D1PHdNAkd3wvSxNrR9yd-6vhhCosl_iR2_CRIAsefaMu6Xuhts7WxcuLHQWvrIPEmThSmnudESeIG1u7RJEkS-DeNnDjwvHDbHjzwR0C-w0a4aeK0AL1tSyJ_YvYlnvhBD7TfcCvWG-KH4AKh77l3OcJDtsg4ixOHk2Cybbse9kWh32G3-hvlTbzA7lYYxmbLQs9PnTCOo92blyS-53hemsYPdDIvjf2J401CP3R8NwqTjb1eBzG740GUuI4fBzA-jgLf8RM39fsYSEIvdfxkErmAAS_awEMQTlpUBEHo9rERgzwWIWmsTRF5yQotbrDCTBhHEyeMXT_Yhh8TTj0_TpwoAKlaRPmBD_-mwV3ocuMgdGIvgn8t0gI_uQtv-30Fx58TDXaDLPITg7RwkkZOFIf-LZjz3dAAL41hZtePVhj0XXhnCxIjL7o3Hr1JnOyJSn-SRI4fBBCN7oHQMJg8Pk69cBI4YZAkaYvZCHAURgGgdRd-XT8K-ij24onrRL4_SfuIDgCt23AdulEf3Wnkpz2MR5NJuIF0bxKkTuyHk3Qr6iHe78T-3h-AeWrwD2C39vCBOL3VEVwAsOuHyTan8FMv2eEa3lYH8eJ0w008z_82zhIn21wmSGPP8cOJ5zt-FMAM93QiPw1gnjTytjqUN3GDW9zKj6PWuaIwCloXS9w0dILEj9K-u6VpcqfT-X4SrVwvdFdJI0zcpO-GUTQBx5zEu1NKmMaJ64QTuLrNPf3JpHVSLwmiDVcFdEVBlE7ucttwAvPEE8-FfydJ35GTNIz77pymXnSLU4cTd7drB2HkgYN7_nY3d93dzn6Pp1T-JHf3vfBP8Hk3ctM_xfPB37b4P0xxYBRwJ_4DYsGOKOAGE7eNBd4kirZFhGCSpLfEBS--OzqAh98VI4I0fPRIEU6SILwtXiR-P2p4qe-1scMPJv5dESRIIR49jzjixFHk6mgCJBwwb_rVOWczOrcknPnjgmguEi6vBrQPy7VvI_TqHasbhVhTTYk4HQWeYSdPR4SRaqkjk1msM1gq-B2-09FvvP2FPjv8nTzjUrbjX52sFjXSmj_169-4IvKnDsuHLqnCTIfDGRdTmueEHQuqiETX7tiPxu7R0c3hVCKMKuAUv2AhKBdIFVhpvo7ApRpnV2hBVYFwj2VkKDfP-RGJqBp3qL4feqSkZcheZ3BegnBdl5RI3ePq52pykFXzakgqrIjT5S1fSCRXXyuac3tfjis8J44WpEtCGSm7RFSBWV6CFmypCpBIqyYbcU2viRxbC8imI5TC7IoyIiXCZcWl0uLNBCEv0YXijKCLK8r0mzA6w1WN6Zw56JemvIIV_slFpS8TIPuRrOCBiBpLSa-Jg94vIX1Q3kj0K2UEz4ke60V_QxVYqcJfadVUqKQzMkaXmlWE4x5IXUiQWcNyuSlHb-UpyXAjDSFZU8ZIbpVUvOYlny9R3Si5eU9BWY7Oecml1M9w1DijagkEBeMKuGxjOM7KJcJ5LpHvIsquCVMcdCy5kn_XS7YNZk5mhGUEwKWNyhdEWLLDMRnaadMz7CKoa_ZzJYSGZcZhEaqnElgVRIOT6Sv66TnN3xtDCfJHQ6QiOcoEl3LKF-jaJHvDqVCJpg0tc4MjxhUiX6lUiDKAB5K8ERlB7-AEogTSDGeFEYkqlGEGNyy4uEJYooWgShH2cgOqfMHgxEBLQoV5TkyrwRk5BigiQM2Cm9fgcg6SHHhj2Aqq0EzwCnRr5adGTozmBAuUFZzCLVTPyhslaW42Wh9vvJDdhQHcoPK8sYOEcUPcqIIL60c8a2AsMcIYoIzRebt8N1ZQmD3jIic5WODzb__124cvvznrIwdcllOIFFQi8rUuaUbVS1SXeKkvw_xj9G52Qzt2zMicKwogcwDmWIGCGMwmScZZjhbmwFUS2AchlqaNQ7iquNEcLQpakp64UuGlRJytFofbHTSFMM1RRkFnu-OtFaTBeLGcCpojrJA3dq16KzuuoGPMCLstkf4fC-2LVI2PjnTEp2xuXhhdGBcVLvtxVk-uNe6Kjk3QXfLZzLHbLxUWCnD-mSladiKtRrDsnwK9kPYkojBA0ZFg_QRj5_QI6QNJM2KOazQlakEI0xEf8IOvDLwgdHvIfCUHEmSBhQnavWMcBykY333SDey_llVys5DgDctRQXAp0ZI3CANHZaPlv5uqtphqFze6XMKpCsJ6aXB7bVjfR5Qp3o2HbfizscWqnxUE10SqVVjSwKASaQ-yjCuE2DH6tCbLIcaQNn2ZnAM36r3GykqcFSS7qjllygRAAyqJpAW-hGhocg9lKKezGRFgmgUXuRyjs6VJjNoSC8xgt3sRwuS0ulhKmuFynfpycMSNt80TqqQkNiIYM0lj0KmRRzc4ZZOTjoOtwpNxFLNPN-noriNCWCsFwfkSYSlJBced46Oj97iW-h80JXPKjPBqwSF2CSJfwpEE7ChxUMYt713SeaGYdmqFkuhvVtzGyFvQeQE71x63cVjRvAaTZRAIZjMuIK3Yve-OoRItIPYhncpX9hIkbzIFqQH2WOrAawG_PlExx1idQxXHlD0amj0m3yTGhb7YxpvNJGCtVRH1dwhwJVE2NfZ2W1KdkOwzJl5bd3XzJ1yHG_lspm8cozOuCigOAFmAPdGw9dFCC3UssoKoZU1sFPgqeFnqwlO2LbO00tc17Ib2FahauknWIsb0xZhly9YnoSjoFhUvWzH7RQiUMb3aQ1IlbylALBgFkdD26_zY8XYqIQ5lJO_XDi-21ScIC2LD6VbNVEFBD60NlVsKtfHKaILASb_NF-dwxLn-SW1Ik_CQuI5tAuGp_jYrpLiJwQhqfEpstQQZBugDpMhXW12VENDRi_-Gm3-hVuzVGmclX8gXWtkXflsz_mydf44pk8rynlBQg93fmPVeGCQxvjqHrwnDZWtinYS0OhTiAza-sc7zxlEJVOEgt5a5gaeBeIYhlTY6L4FDFnqMqcN0MoRuBnLhBWVzqCOxmNv4gWb0K4GaKCfiJaoFOZYKKoheSS_NQ5g2k0-5lG1EhioBWjVoQJxVLwLDqpuNgOIGKZ2UUmg7SdUw69dteFvgWuubCw4vUPeZq2NS1eCLZNt53RohnSLImFWnApgYKjcdLLhQBco5bMUqSsoaCxM-JMwraUVLLNonWUAJ46C0FVbvHp2tLQ-uMYeIZKvLK1qv1walrgip-xbOlhnUDmP0RVdRWUkw1KPaKKjkXMu8TuM642rHxlDE5zyfE6SV5o1qrVFilus5uoXNqhDJLQp6d2v4Glf8zCAs5ajGYjXjVFAyc7rl41Q0VMKTBwWGmkxjA6wpoQ-AJK84yonMBJ2Sl90bbTEPqaIjXhtrBLFlt-kXTbGoTcc4Elxh7RqK2xJwjC6180ALkZWYVtaNTLMgN30IymSk6-TVZkJhfGGqhpeoUKqWL09OKgOk8Xx-UnPin-jO5VgXofJkupb6WEFcPS5txWlGoB_Oa8XQWyymulhwx9E4gnBrKAH0iWqXaepcO6_v-vGxOzl2wx-dtQDwHNRS0UxaGY79k1rwGS3JSYYFw4I20oglT9zj6Nikm-MFLstjSL7CeLMREP1w3t6zEufTTQn86EdtpVaImhOzwjjLOnY4ueSx4NOvs_TrAv1whv9dECKwnbiPOZ3CTSL8AqbXaejHMXqtwzi2S3v-sZuMj44uFKlNPDo6Roc8b6Xv6_7dNg4aVJwhiOx8wV4CUHQ8gHDBTVVmQ6TB0bpy2GBLxruLfkPd3HA-IGxKoizPYdx3syOYUUZlQaBqwgoqXNPVg3C6ky7JDLgr495jY6W9n_TaGCdIXepQ17dpr2NpazoI9qXkaJVa29Zc6ghuOvumNvUeVqjCV1ZPBqm1a4mSzHE53pBMNYKZ8dAS6eJZpxz4oN5Ke2mC37QRuly1nYzep5Xd4MMn83lJhLTWedgDZPqey377I42wG5UXBCvyVTndtmjFW8wBdhs9kgns0qTjErC2Lq-h_0L4GtPSkj6QyLAol2P0ga26JGeLNvbTm__USbZuZNHfFyjjEWG8mRfGYHjFjGVXLddIlSTlzNrt3g-Z3RgO7AO09baE0Mt2J1jRlw4QCFkBpiz4wqQbzRSt6EMksLAc2AKwAfkDtr9GTT3uS6HFqktqcr6Wxzif5rJE2zeuqw-zP1WnyTQfNASyZv34xngTDRtggIwrkU5fivOXpknplMp12Rh8289k9nhJa_KHPVO2gmoJ5VdLiBrOQkLbOaNfDfWqmx3TDMsee4oKyGsve7MaFyF43O3I5kDbIqh84ZKlDjods6nm-kJDZ5K6f0OUZYJgqT9tqE2gu4k3fzRUa3QGXaO5YtzH7JPeeCivdOEkC00OKoHz1W5BQMY37WJt-qAHv27e8g37xQ7aNQnYb4b6-8J0Cihw3uv-QARNeexq_m5jlGFbkSQ1FgCX21kGPbHu_7AgxzpPQiE7vjmxjR23MtSb3aTexS6b_kJq7uC4JaYtTLj1lmPrLUhmWEc_7VMdirrNh_s8e3VjiIF20Afq6rr5hCyfIXPw7LSUJylIBd3_tqiDczB1VgAaDUoZIl-VwJ24om2C22zQIeuM92qCsHXeueF1ehzhlvOMlvJf99Nrllj3_1JxmKjRRK51IujPdArVwzZOBpAsSFla6-77dM-WUcbE7VhpKh6o5NlS102G_10F5lVeWBcHPYp5dTClA7g2LskaRcbodzqnpTY7CPQrXqILSuaQF9WN4xAQAFoFzemBXIaMMdvmrA6Euu-a7tQYroY8p32Rz8ygsdn-KXzanawo0BlvNCbW-9Hayeal1tHmZM1hzQkjwhzwaRXbRafNbGatBeUaR1OoJ6kpTnUI0tsmiJ2ActZWQ3s_rrFOKzD0GIauuYMVs2qCIMDDdtE6D0nVmZaUmoTD5XFFFZ2b_i0rGwCuTTNmGq0QnDDAUaChUQ2Bqgdtcq2Kzwm0i2N0CbupqyF7vvWZAcRrXUKd6fkMln_n-pTmo-CKGIalg3mLBvCr1eFmpx1FjCwsq8sFqggggWY64Tsm6hleetWRrE4NNTrk-OjoIz_T-6U5Av05F8ATkD26Kr4mpT0zyoDe4TVhmnd5cGEwRhcLqrLCthsmdpr60SgCIV6fmZBKv1bc9GQYGiV9iEPqv7fnqHbj4cGf3Ow1FP8Vh54mb8XXn8_RlBmv4Igu75yHrg5xtKGgsdIN_IqNQPAJn_bEpSJYNkJzWCAcw7UsuBq_OjGH7kevTj5iVXyYnUGdSNnc_-n_AeSC860=",
-    "codeHash": "5ae651536ae024b95a73a58577969e15d6d9642d2703ec0b1b7021640a7655f6",
+    "code": "eJztXVtz27a2fvevwGgm03aGknm_pHH3JG6aZqbZzUTe7eMemIQk1BTAAqAVvZ0fcX7h-SVn1gIpkbIUXxSnTssXjySSwFoL6_Z9gOQX__q4LMk1U5pLcTbyJu6IMJHLgov52eg_Fz-N09G_fjh58Z6axa-zVzUv4Yr_wwkhL_AdueZs9U4W7Gx08eH16xHJS6r1v-mSnY1-p0pxqUYkX1BFc8PUL-yalS9rI-0TM1pqNiKGqjkzv7VCuP_1RmRJuZjK_IqZN0rW1dnIGxGqcyaK8-0EF9xQMSIljHo2CrzRKQr21rClJjQ3_JrB6ykzZ6No9MPJi-Yd4QUOaLgp2dnol2vikf_7n_8lH2RZcjEn05IuSaX4kimHvJKC6QU1hilS0bWczUak1mzKcimK3xmtpMAJrDKnO7P43VlinOUXRiucwiE_M0XLgsgZeakXhIqCvF1WNDdkupD51Ypes_vMFfQ0CnGyn2W5Jj8ysJxxyDSn10zMWUHel9SAqp05f5Iqv9d8YXc-38f5fuJKG2IUp6VDpld1Weaq1gumcKZpVXJDzIKR11SZxX0mi7qTBXa9NlbSDpmaWhVr8o4ZWuJcOa0qVhDFNNeGipzp-0wXd6cLI5zuDafCfKPJq1LKwiGUGLliiugFZ2WBc4JmGiewJrjPjEnPU6w1X84MUxq01A4ObhZcNWNvJqRqKWsQg5X3mjDtTphaFV-LolZgLIzZORj2XFEB0zVe0s46k7UyC0JXVBX3mTXrOanrNiFxzUp8Z5VxyGUp8yu7jigIWXIxXtKPt0xFyItTDH98Ob3iZdlmAnyzTQXt22NzwQ92JFLSS0hCPzIjBTWQ9SCFvdxOfU7LXONUOxfwMyboZcmKs5FRNRv98OINW5Jc1sLg1WuqwPfeFmejjggjIuiSTSuW73zcJERvRP6sacnN-mzkjoiGyXaGeF_SNTxhp39Tyktaeo0QZM6WcDuEVEENtYY9fQN_UPA3bNmbtq_D6aeUULVBwaZ1VUllepq018jbWzVpHt88crQ6N-S6oZO9d2fV36N_PNaSN64Intg1VNdDb7VUZ4xjjdQT5272mXIxL1lT6B_LTO-ZmrHcTI3iV6xrqOYCaa_cYqreOMcaa0eou4fIO1Yy9n6x1jyn5Y90SedsT7D8zOj1mkxXXMzvGix7Bj5WyU_JejcH-ZHNaF0aQo2h-dWjeQjq2czl_fyO5j0_gfd3dRJU2Q5xtIvsk-qg2U7bwrVbw47uNJ9wJYuHSvb5K9lBnaxnbBxjj2Y3Ucot6u0f8lglDwl6n6KNsbCU12zJxKOVJgjE3fK9Cc5bvbx9-lhzbaW4uy98oBUvXmJW1nscAS-T5vrd3bw76tHtyD4Jv-K25JAXDG3Jl29LphVX_NE8w9bkX2cv9aJvvE6pvtUtOoMca6-ePPdvQD4L_fSEmxAvHLqQoQs5ogs5qOp5KTU7l8tLavaoiVeJvXz3NeyMeayC-8T7SlusgzH8V_ZY7-hc8BlnxUvFaGPhi5XsQ9PmFgL3kLd3doPe2FY5HPrBNfWQrHdXF2pCUxL2tQ6dinFXJTsjHl0D9wj3FTeTB_196CYftZs8nOqlAN9S1PRCqJfvO7dguN855e-MfXTePyTrV9c8HwyDL949f0ELbbrtptnumulGJ367qXaHO9ZeN8W7P-Q4fgf6CeMN3_1q8MZOt9KBHA_FHEc1KXvFG5DH3xR5fKJE0Ov11NRic6qhGeRX0eud8DKwEc2y3lnTmxNYhXH8h9eRT0n9leKug7lswF0D7joSd1X8Cs52PY57Y5ewp2D3P7_Ny7t3H2up_sxPwUZTxvWS5-dq3Wsx7acEP77NQNshjm4rO8LczTi_U5XD3Y9jnLdixpSgZbljnvbzu9mnvfszGKgv0H12AudczM_VPo7ZXuupcusOYDPa8dt_u2I9Bex1L3R6cNUHdLqLTg8nkCeITj_HkeUBnw74dMCnAz79avHpQe1f4kn_V4rRq_1Ram8geMc9ArUz7mcI1QNSDjB8gOEDDB9g-ADDBxg-wPABhg8w_OnC8M_0Vd5DSJx8a7-ISmA-77sBmA_AfADmXzcw_2dC0y-UyAakOiDVJ4BUv5C3_52A6xcy2d8Cx34hWw2w9mnC2p_pEspr1wn8R3MCO9mvs4sFeyML3UvSVg45Qzxjr94Kd_vDHZ2od6V7CrB3IAYGYuAz_eLWwAsMvMDACxzmBXaWsk8NPJwbOGo9D0h5FEOwUIx9giM4giSwI39GmqA74EAUDETBQBQcDnQ4hWcUBacu9yi3uU7ghrtznb1xj1Vxv5BPENoPbMjAhgxsyMCGDGzIYTbkoGIXXLGS6X0_w9ZeuqtHtPcfq80NkZ4CczFwOwO38zl_3HwgeAaCZyB4BoJnIHgGgmcgeP4JBM_uaa8djucYkue4E1-HZH2CvMVA9QxUz0D1_J2pnn8AUTEQV8ce4_lA5-zRkDFTmqmrHo5sP7oVEdsbj0bD7Xx3tAbL5TV7vG-5ff3EzkHVfuMHf-G8vXT33bf2iWMVuiHUg_XZaTm3Kj1Qp6P6zH2y3Z-CO_Y__Q2828C7DbzbwLsNvNvAuw2828C7DbzbwLsNvNvAu_3TebeBqRqOWA2828C7_SW829-CpyKkeafx9YVijFC79qhVNAIuq2J5l8BC-uqDLEsoDYBbSIUIziEdaoZUdC1nsxExirHfmNJcirOR9193RPKSav3W_h6RfS0MVq7mMwqddHHe3oUuqQ1T69cz-Oda-mw0IkIWDF6c3pTvIf_x-3Gl9Hw3cYIsiJ0o8VwnToPM8YIgS5wgDfzACbIo9ZwwDvxon0IP_Q-ij6yUl7jOrmauF3XV88I4Ch3fj6LU8f3Yi50gCv24r7bn-bFV3gnTOPCcyHMj34lSP4ucOAzDYJ9RHvQ_jh7XIpEfg0Eaq_hxGH3KNEEW4N_UbczkhXEWOF6c-JHjxWkYOV6SZJ7jpWGYOr6bJqHje0GaNKb0_cxPHT9MYbLEz2LHT4IkcPwMjet6obfP3NbQiR8HrbmDxMucKEw9z4mSxA0a00dZkiTwN42cOPC8cN8yPPDHvL_AQrhp4rQ--qklifzMrkuc-UHPbz_jUmwXxA8hCkLfc2-LhYcskY0XJw6zINu3XA__0bcvsGL9xfIyL2hWLAxju2yh56dOGMfR4QVMEt9zPC9N4wcGmpfGfuZ4WeiHju9GYbKz3ttc1qx6ECWu48cB3B9Hge_4iZv6fT9IQi91_CSLXPADL9rxiSDMWs8IgtDt-0cM8jReksZoishLNh7jBhu_CeMoc8LY9YN9PmSzqufHiRMFIFXrVX7gw980uM3D3DgIndiL4G_jbYGf3OZzD_49gb8mSRz2u8hPrPOFWRo5URz6n3BD3w2tL6YxjOz60cYtfRc-2eOckRfd20W9LE7u6Kh-lkSOHwSQpO7htGGQPb7remEWOGGQJGnrxhG4VhgF4MCHXNr1o6Dv2F6cuU7k-1nad_IAHHifq4du1Hf4NPLTnttHWRbuOL-XBakT-2GW7g0EKAMHw-G4r2D8lYVzJxwCWD2MiW04xHFwIybi9GZgZInfBoYLDu36YbIvSPzUSw6Eirc3YLw43Qkbz_P7wfPpsPGCzN0fPHGyL4SCNPYcP8w83_GjAMa5Z1D5aQDjpJG3N8C8zA0-EWZ-HLXBFoVR0IZc4qahEyR-lPbDL02T-HD4-X4SbYIwdDcVJUzcpB-QUZRBiGbx4XoTpnHiOmEGV_cFqp9lbbh6SRBtghY8KgqiNLstdMMMRogzz4W_WdIP5iQN435Ip6kXfSKww8zdF9hBGHkQ3p6_G96uezjIH3DI4y-qdr4XftnwdiM3_cJBDkF1MNRhiCMD3s38B4T9gYB3Qaom7L0sivYFf5Al6SdSgBffngggpA-ngyANHz0phFkShJ9KDYnfTxBe6nttmvCDzD-cLIIUks7TTRlOHEUuJg4g4IB1w1fnUsz4vCHg7JspQx4SLm9uaI-VtR8T8uKtqGpDRL28ZOpsFHiWmTwbMcGWa0xCdrLOzdrAf9I5G_1btv9jp7n9rX4ltW7vf3G6mdRKa9_i639Lw_QPXdLvghsqMPPlUvxZMyWVHsvZeKUogwxmyLU78aOJe3Jy8zGuCSVLmjPyO1WKS0XMghpLLsKliuZXZMWhF7K0Y9MhCVLYE3FME24m5K0g3sQlDHju5kZjaH6lCTWQi58BFciNJpdUs-Ya0RVjhUO03DKHVqAZSG0JTsKFNowilUjJiotiXFffd1nPbzTRLRVCctCCaWziCrqkc4YSzxUVRhMqOj3gua0FqwUTIDbhsD610BPSnPG5xDM-YEFNvKiB5hrHUwxOzWjiR8_a3SYDowHAb6uOloSSSyWvmCCKKka0oWvdfjJDUzNgaEw7BBh70iyMrquqbDW5rMsrh8yQd5saKRiZXnFBuMCrOV1WlM_Fdm1-rssroCd_ksqu2Ls11Cgua01-4YLROXPIasFLhgMwUczpkhFdccHsCnTJiaaAOi1SbJvkG-20tfrmpOQVY5UGThpEkbWZkHeyNEyQn7jWtcKZhDSk1gwIkPVqweBDUIprMq95wZ6jz4Bn0S2UJWDMxH1GVoxesdbSs2bQZveAFJLZ4Su6RmtTUnJxNSGvwUfNAoSyE2pCa7OQCqSYU_A3uxpcCFbA5BMXGwXCPgLR_z1sDqARuGFLMqO5sSJpA5s-H9h7-Zq4k2gSTTx3cnKCqYCLuX1BKJhXSLWkZT_w0KyKUdOj9KluXAOYfQcVgveyYoKpCfmPMLzshA_7yLXRTm-r4BvduM6CG9AWx9ue_3oHQkyN4leM4EaVvWNOK3LJzIoxgY6pJ-SCXlmHeZkb4hH7MwFEMUBJsAh90j-ngqhaOMTAY10mnUjREVnLJm2UVBQgc8mA1CTnUmiWK2pYQd4oWQtgzcBGrRS44zP2_ZbPQDG4MLIbI5csp7XesByN-vmC0Qoir2AzBh4sG6_TvGCbiFaMTchLA7x3-57QUkui2KyGVADOadiykoqqNfgAJZXkkGlQDHgIlzgva20acys2pkWBYkCSJIH3PbmUZkFsRgFHqqjCnABKKFkbZtedQpyJOcpXlVRMyIctvUtyuWTkks2k2mQ-KcicUQWzWAvnC5ZfoYSWDtKyVvAsnYNqaANqrJUv13gHdr9lXTCyljVZQWBRYlZyvMCjg6AcVodqsdY8p2UztUNoUbBi92N73pCVrFk8TaqyhnjQFegtBcNxmdqkx5KC3W7u6xPNzOTk5B2tNP4hl2zOhZXFrCTJIZ71c-DBwfmZQ3LZ0Kwlny-MwN0bQ5LoWaNvbRVe8PkCHKPxl0tZrNvXYAFwajqbSQVZsXGt7j1cE5vGlhJKWKu-YkWdGy4FLpMmMyWXkw6Db3dOuiR-LsU1U8aW453Eu7E_1ivra-h8aF5u-JzCXFaxnQOrRCo4tkrmkB6l2EnZWqLTedHYVjsHK5wthJ3c0BQqCMQerU2kKNdYUbe-r9ifNVf2hCmk2lIxWqzJkpnvoeSWzOi-UviUhlQlSHOgxGtbkB5n3pQ_OZvhg1jR8kUb4lizMJ3ATq8NMcVmTDEMF1WLTdBTlS-YWVdsQi62HLzNJ22od1IK-Oa5LKXWeDiwojnsQYPo3brbJVy53lOBJ-RHSD4FdjAfmJblNaQpxcEfrCODMFbXipoFuawNppxv8L8ggr8IclnzsqgrwpaVgXYhcp9h-8TUN2QlFVTLTk0DhyGllBUWTVsOrIZQ_AwQZW3kbas7rDbIC_2j1lDJplzMy7blaVo2_pEVRKqCqeekUmysscXrHr-D_uJq63WXUus2YXFjO3DoJ51Na2lzJJqicx6OGAlC5rYINJUNDQLaObYDolVVrrv0tvVhHKtXXkXjtNhfwIprole0gkmoIN2DZWNI9CsGbcLNfGQ9p-0YwWGsYG2OAE_f10hiyrGjQW8rV2BNvZDK2BHf0Y9KluXWc-E6-1iVPOdNcsB1BZG5buJPAndZSPDETUK0GRZiS4Pcmi95SVV7VoJsqhUkUQw69BB8HBx_DtFtI_OKV9s5QQfo8_oLna9z6D4m5HfsMfOSUQA-NiTA_UDWTs_fFkvwNIcUsphD4StL6BpbKzfdQf_Aw6aVKRpn7D2Nnv_9jjefb3pVajrAwabSOXRV4HlgLDTIJpvaB5b0qulzmyxhJ8KKAEc_JmRqa-pzsjCm0s9PT5d2CSfz-WklmX-KETvG9lafXm6VGRto_Mdl0y7aO8i355UR5A1Vl1hWsa-E_HLJi4IJ8oFjxNRVgX2S7_rx2M3GbvidsxUATrasDc91I8PYP62UnPGSneZUCap4ra1Y-tQdR2Obc8YrWpZjCB9lg9kKSL49b5-5szh-9B16SitRJZmdbpLnHaOcXshYycuPs_Tjinz7iv6xYEzRdpbdsJ3azPg7nM5GzPTdhLwsS2LgexAEApVAqbFCeP7YTfAxWFmLODSxUrKCG4kt5LY-NB2XxR5LRgFaQAnTk5OTqWGVzXQnY3Lfwzl4b_fjFqcgIJECE7xcCUA-Npy3QJu2GRddsVNM39sQgNQNRWFyuP23wN45jJ8hVHUnGBHnWHC_EzHYCd8PWHehxowLrhdQ6hbU2Pt0A6GgpUUkUAsb3BNr6AecMuo_AekY-68OBOpk6Jb1wC69kppD3EN_hSnwsjambapuTDPHqt1vppqV7JgMsois2owGaVwC9TzZUcTUSjQJCnouPEuIOfKyVti4zhEO2Ts2doTvCMznJfRoFtpDv_pHvaza5C7YR2Nbt8ZvH3bGCR-6WMkWO-mmaWlr-bYqIy573od-NoFaOLJdlx70O4j8bspmLYWH6do2GKr9hPwqtpANXrQgO5dCsNxIpW_qVdV6YTuktqnCfGG5KuyvARwQJmQ9XzSNOdFLyD9IkzXuw41m5ayx8UOOTFkDb6x4gamp8Zkpu1qwJXAI2J227SI1FlDBfMh3QVLZgcJN9cXqZ4i2LVzTHaGb0GvKSyhititmVJVr24WgGS0-tSu3D_QewLx4VKmjsXND3bYPsu2FqcW4tT9upOAIO8jZTmsvI4ae9Fo1vH17jp78IRusUEpaYE-Bb7nC-LT9jkWUuGgPO2C1WTbArFtSDhrjDcIhmOZ1n7ZbQCfwvDdUU6hoDyPaHAOAzIK9GVbCPhrclRTslbrPCBe5YhTLnl1xQKBNG75Br_sB436kuOFVdsFir98WctXFjauFLG1h6dO6jTPqFTSNdg0efGrq5mOPhzExA2rIfRZk9pbVFr8FLXqosstVXdZrfQck2Tj_Lg7dEhAdttKSx0ZWspTzNalqo_tjXbIFF8XNWSf7SBYb8kaS7hc7sM0AQtu6KcA4ptsK_cBzR7tPNb4e9Dx3ex0DwCGv2IItAdejm9NmlmmtKoo4tUMaI3WWWwIqeEaW9CNf1ktS8hlzNhL9QedzVoyb6mqzC9SrJundxLLYUi0otIKTPQi_dRMrV5OxRUG86BlZSoRjXTG03NYsbSSQWjVy5w15hrwSPL8p-R0zWmZrxqw9m-U46twLPtrs63Qb1vu0fNa2O5PNawpDMEwr9iHsVbYgnlC7YyIVqQX_s0ZiBttDVm0iAeTdw6DYzX6jOLIEHRlRx5W8KfWPtbIID1d8sw7dTY1tC2f7F9xWMwvVdALd3opYcuZcCgPK5jX0JlQ0Ow79wSzTbY2E3oVZk21o6u5ytE3bvU85bOsS8uXwSAMj7AYNigTbPzYpYjhiOalYa2ZUt2G2pejMxEpERbCVsQHKz8kFZFCEH83-0X8E-HOFvcUr3KGzDvubLMtvNHmvpGGWHrWu3We-kH1yOs4-pnZvbGzkeCPBuImStu9okXqXPtWY2StWlnob9TeILlsb06jZsKNlKXPoRTGPt9tWRLCV_XYJeOmSQX7hOcaoY3Gbpd7bwOLQmmBoWztOTk7ey1dkQW0QzPHrJ7hyNAfxcbEat89lYXd80PoPblAmZLriJl806E5j4QKRnEYRzQxB3MKW-NpIi6ApwFOwnGHV900y1Jb4w-M3hS2dgHeWsmDwQSM-fm0GIbdccgP9_LZmtXt81lDdXbjGPeGLN-3ORwPBmz03LWilF9JMXpza_fCTF6fvqVn8OnsFnSMXc_-H_weCYADt",
+    "codeHash": "b9002d74e8b564ca2f308220e022e7a98c208190c2023b7314663611e77ffaed",
     "steps": [
       "campaign-prime",
       "campaign-brutal",
@@ -1387,41 +1385,42 @@
   },
   "guide": {
     "summary": {
-      "text": "Boneshatter Titan is a mace Warrior that primes a pack with a Slam and then detonates it. Leap Slam (Rolling Slam before Act 2) applies the Primed for Stun state, Boneshatter's shockwave does the damage, and Earthshatter with Seismic Cry handles anything that survives. Titan supplies the tankiness almost for free: Stone Skin for the campaign, Hulking Form for every small passive, Mysterious Lineage for 15% more maximum life. The final tree refunds Stone Skin for Hulking Form because the pinned Titan topology puts Hulking Form behind Colossal Capacity, a notable that only adds 20 inventory slots; the endgame defence is the tower shield, block, armour and life, and Colossal is a convenience rather than a combat layer. The requested crossbow version of this build does not exist in any source I could reach, and it cannot work as written: Boneshatter's own gem requirement is a one-hand or two-hand mace, so firing it from a crossbow is not a gear choice, it is outside the skill's requirements. This guide therefore authors the documented mace Titan. Crossbow Boneshatter is recorded as UNKNOWN, and the fallback is explicit: play the mace. If a crossbow is non-negotiable, treat it as a second weapon set carrying an ammo skill while Boneshatter stays on the mace set, but no cited source documents that hybrid at 1.0 and this guide does not author gems or gear for it.",
+      "text": "Boneshatter Titan is a mace Warrior that primes a pack with a Slam and then detonates it. In 1.0 every Slam attacks at 100% of its base attack speed, so Leap Slam is a fast primer instead of a wind-up; Boneshatter's shockwave carries the damage and grants an Endurance Charge whenever it stuns. Armour break lasts 15 seconds and removes 25% of the target's armour, so a broken rare stays broken for the rest of the pack. Titan supplies the bulk, first Stone Skin in the campaign and then Hulking Form and Mysterious Lineage, while the endgame spine is a tower shield, block, armour and the Endurance charges the detonator keeps paying out. Molten Fissure is not used anywhere in this guide: its 1.0 aftershocks are 70% weaker, so a fissure variant does not pay for a link. Everything here is authored against the pinned 1.0.0 tree export; gem and item facts are still RePoE 0.5.5.10.",
       "facts": [
-        "Pinned data: official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, PoB2 0.25.0 share codes. All editorial references are 0.5.5, so none of their numbers are a repository measurement.",
-        "Every step, gear list, tree allocation and charm set here is authored, not measured.",
-        "Boneshatter requires a one-hand or two-hand mace, so a crossbow cannot trigger it (poe2db, read 2026-12-07).",
-        "Crossbow variant is UNKNOWN: no source documents it and the gem requirement rules it out; fallback is the mace shell in this guide.",
-        "No Unique is required to finish the campaign.",
-        "The poebuilds.cc Bajheera snapshot computes a quarterstaff strike, which contradicts its own Boneshatter title; it is used as archetype corroboration only, not for gear or gems.",
-        "Ascendancy order is the final setup; Stone Skin is the campaign pickup, refunded at level 45 for the Colossal Capacity path to Hulking Form."
+        "Pinned data: official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, PoB2 0.25.0 share codes. Every editorial reference is 0.5.5, so none of its numbers are a repository measurement.",
+        "1.0 fact: Slam skills are normalised to 100% of their base attack speed. The leveling plan assumes that speed; it is not a measured DPS figure.",
+        "1.0 fact: Boneshatter grants an Endurance Charge when it stuns. The Endurance notable at level 85 raises the cap and the duration; it does not create the charge.",
+        "1.0 fact: armour break lasts 15 seconds and reduces the target's armour by 25%. Armour Break supports are taken for that window, not for a measured damage gain.",
+        "1.0 fact: Molten Fissure aftershocks deal 70% less damage, so this guide keeps the Earthshatter spike slot and authors no fissure variant.",
+        "No unique is required to finish the campaign. Jarngreipr is optional and its 1.0 availability is UNKNOWN with rare gloves as the fallback."
       ]
     },
     "leveling": {
-      "text": "Level as a normal mace Warrior and treat Boneshatter as a payoff, not a starter. Until Leap Slam exists, Rolling Slam's first hit is the primer and Mace Strike covers the gap between packs. Take the Act 1 Spirit reward for Herald of Ash, take Holy Descent on Leap Slam so the ground heals you after every jump, and take the first Trial award at level 22 into Stone Skin because armour is the cheapest defence on this side of the tree. Resistances come before damage on gear at every checkpoint; the sources say the same thing in different words. By Act 2 you want a two-hand mace with physical damage, added physical damage and melee skill levels, and by the Interludes a second one-hand mace so the Hammer of the Gods weapon set is already assembled.",
+      "text": "Level as a normal mace Warrior and treat Boneshatter as the payoff, not the opener. Until Leap Slam exists, Rolling Slam's first hit is the primer and Mace Strike covers the gap between packs. Take the Act 1 Spirit reward so Herald of Ash can run, take Holy Descent on Leap Slam so every landing leaves Consecrated Ground, and take the level-22 trial award into Stone Skin because armour is the cheapest defence on this side of the tree. At 22 the tree also refunds its temporary area points into the mace cluster and re-adds them at 31; both moves are part of one route, not a change of plan. Resistances come before damage on gear at every checkpoint, the sources agree on that, and by the Interlude you want a two-hand mace with physical damage, added physical damage and melee levels plus a spare one-hander for the later Hammer of the Gods set.",
       "facts": [
-        "Rolling Slam until Leap Slam, then Leap Slam as the only primer.",
+        "Rolling Slam until Leap Slam, then Leap Slam is the only primer.",
+        "Stone Skin is the level-22 award and is refunded at 45 for the Colossal Capacity path into Hulking Form, which the pinned topology forces.",
         "Mace Strike is the default attack and gets no support slot.",
-        "Stone Skin first, armour and life on gear before damage."
+        "Armour and life on gear before damage; resistances before both."
       ]
     },
     "maps": {
-      "text": "Maps begin with two chores: cap fire, cold and lightning at 75%, and buy the highest armour body armour you can afford, because body armour is where most physical reduction comes from. Take Shockwaves and Sturdy Metal, then take Giant's Blood only when the mace requirement is already met; it lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand. Both references run a shield on this archetype and Maxroll names block as the mapping defensive layer. The second ascendancy award adds Hulking Form: in the pinned Titan tree Hulking Form sits behind Colossal Capacity, so the respec from Stone Skin is forced, and Colossal's 20 inventory slots are not a defensive layer. The third award is Mysterious Lineage. Maxroll reports that Crushing Impacts removes your ability to prime enemies; the 1.0 node text only lists 'Your Hits are Crushing Blows' and '25% more Damage against Heavy Stunned Enemies' with no priming penalty, so treat that interaction as UNKNOWN and leave the node unallocated until you have tested it.",
+      "text": "Maps begin with two chores: cap fire, cold and lightning at 75%, and buy the highest armour body armour you can afford, because body armour is where most physical reduction comes from. Shockwaves and Sturdy Metal convert that armour and the two-hand stuns into area and mitigation, and Armour Break II or III goes on the detonator so one 15-second, 25% break covers the pack. Take Giant's Blood only when the mace requirement is already met; it lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the blocking layer both references run on this archetype. The second award refunds Stone Skin for Colossal Capacity and Hulking Form, the third is Mysterious Lineage. Defender's Resolve arrives with the shield path but its 'Heavy Stun buildup empties 50% faster' works against the stun loop, so it is refunded at 85 for the Endurance package.",
       "facts": [
-        "Giant's Blood triples martial weapon attribute requirements and halves Strength's life.",
-        "Crushing Impacts is UNKNOWN: Maxroll reports it prevents priming, while the pinned node text has no such penalty.",
+        "Giant's Blood triples martial weapon attribute requirements and halves the life Strength grants.",
         "Block and armour, not evasion, are the defensive layers.",
         "Hulking Form sits behind Colossal Capacity in the pinned Titan topology, so the level-45 respec away from Stone Skin is structural.",
-        "Sources disagree on the weapon: Maxroll runs a two-hand mace with a shield after Giant's Blood, Carnarius runs a one-hand mace with a tower shield from level 22."
+        "Armour break holds for 15 seconds at 25%, so one application covers a pack and a boss window.",
+        "Defender's Resolve is allocated at 45 and refunded at 85 because its faster heavy-stun decay fights the Boneshatter loop."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed order: pre-stack Earthshatter spikes on the boss before it activates, detonate them with Seismic Cry to force the first heavy stun, then weapon swap and drop an Infernal Cry-empowered Hammer of the Gods. Maxroll is explicit that the swap is only worth doing with two spare maces of similar quality to the main weapon, so if you have one good mace, skip the swap and keep Earthshatter cycling. While clearing, the loop is Leap Slam into the pack, dodge roll out of the landing, Boneshatter the primed target, dodge roll again. The Unnamed part of the brief, a crossbow bruiser, has no bossing sequence to describe: a crossbow cannot use Boneshatter, so there is nothing to cite and no rotation to author. Treat any claim that it works as UNKNOWN and fall back to the mace. Sources: https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide (Cptn Garbage, 0.5.5 Forbidden Rites, updated 2026-09-04), https://mobalytics.gg/poe-2/profile/carnarius/builds/0-5-shield-wall-armor-stack-titan (Carnarius, 0.5.5 FR, updated 2026-09-25) and https://poebuilds.cc/poe2/build/To6robxf8xw (Bajheera, 0.5.5, Boneshatter and Shield Wall Titan). All read 2026-12-07.",
+      "text": "Single target is a fixed order: pre-stack Earthshatter spikes on the boss before it activates, detonate them with Seismic Cry to force the first heavy stun, then apply the armour break with Boneshatter and only afterwards swap to an Infernal Cry-empowered Hammer of the Gods. The break lands first because it lasts 15 seconds and the hammer window is short. The Maxroll reference is explicit that the swap is only worth doing with two spare maces of similar quality to the main weapon, so with one good mace skip the swap and keep Earthshatter cycling. While clearing, the loop is Leap Slam into the pack, dodge roll out of the landing, Boneshatter the primed target, dodge roll again; the Endurance Charges that shockwave stuns generate are the mitigation that makes the second roll affordable. Sources: https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide (Cptn Garbage, 0.5.5 Forbidden Rites, updated 2026-09-04), https://mobalytics.gg/poe-2/profile/carnarius/builds/0-5-shield-wall-armor-stack-titan (Carnarius, 0.5.5 Forbidden Rites, updated 2026-09-25) and https://poebuilds.cc/poe2/build/To6robxf8xw (Bajheera, 0.5.5 Boneshatter and Shield Wall Titan). All three were read 2026-12-07 and are used as dated editorial references, not as 1.0 measurements.",
       "facts": [
-        "Boss order: pre-stack Earthshatter, Seismic Cry, Hammer of the Gods on the swap.",
+        "Boss order: Earthshatter spikes, Seismic Cry, armour-broken Boneshatter, then Hammer of the Gods on the swap.",
         "Only weapon swap with two comparable spare maces.",
-        "Crossbow Boneshatter is UNKNOWN and has no documented rotation."
+        "Boneshatter's own stuns supply the Endurance Charges, so the boss window is where they are most reliable.",
+        "No fissure variant: Molten Fissure aftershocks are 70% weaker at 1.0."
       ]
     }
   },
@@ -1452,6 +1451,16 @@
       "notes": [
         "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
         "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Re-authored for Conquerors of Wraeclast 1.0: Boneshatter now grants an Endurance Charge on stun, armour break lasts 15 seconds at 25%, and every Slam attacks at 100% of base attack speed, so the primer loop and the gear advice are rewritten around those facts.",
+        "Rebuilt the passive tree against the official 1.0.0 export: at level 85 the Defender's Resolve block trio is refunded for Endurance and two Endurance Charge Duration nodes, an equal-cost swap that stops fighting the heavy-stun loop.",
+        "Dropped the Shockwave Totem slot and kept Earthshatter as the spike tool; the guide authors no Molten Fissure variant because its 1.0 aftershocks are 70% weaker.",
+        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
       ]
     }
   ],
@@ -2170,7 +2179,7 @@
           "8% increased Attack Speed",
           "50% increased Armour and Evasion"
         ],
-        "note": "Common unique in the 0.5.5 reference snapshot; confirm it exists at 1.0 before buying."
+        "note": "Optional common unique: it satisfies the Giant's Blood attribute pressure. 1.0 availability is UNKNOWN; fallback is a rare armour glove with life, attack speed and added physical damage."
       },
       {
         "slot": "Boots",
@@ -2301,7 +2310,7 @@
           "8% increased Attack Speed",
           "50% increased Armour and Evasion"
         ],
-        "note": "Common unique in the 0.5.5 reference snapshot; confirm it exists at 1.0 before buying."
+        "note": "Optional common unique: it satisfies the Giant's Blood attribute pressure. 1.0 availability is UNKNOWN; fallback is a rare armour glove with life, attack speed and added physical damage."
       },
       {
         "slot": "Boots",
@@ -2437,7 +2446,7 @@
           "8% increased Attack Speed",
           "50% increased Armour and Evasion"
         ],
-        "note": "Common unique in the 0.5.5 reference snapshot; confirm it exists at 1.0 before buying."
+        "note": "Optional common unique: it satisfies the Giant's Blood attribute pressure. 1.0 availability is UNKNOWN; fallback is a rare armour glove with life, attack speed and added physical damage."
       },
       {
         "slot": "Boots",

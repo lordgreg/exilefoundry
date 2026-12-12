@@ -1,6 +1,6 @@
 {
-  "targetBuildId": "26744644",
-  "dataCommit": "4eb0262760c83dde068921479bfa689bb9d576cd",
+  "targetBuildId": "unknown",
+  "dataCommit": "9f756c1867074254dee86eeb2b1c000653d588ba",
   "classes": [
     {
       "sourceId": null,
@@ -71,6 +71,14 @@
       "clientLoad": "not-tested",
       "clientMatch": "not-tested",
       "note": "PoE 2 wiki item class; not client-probed."
+    },
+    {
+      "sourceId": "CrestShield",
+      "name": "Crest Shields",
+      "probe": null,
+      "clientLoad": "not-tested",
+      "clientMatch": "not-tested",
+      "note": "PoE 2 1.0 item class; not client-probed."
     },
     {
       "sourceId": "Crossbow",
@@ -214,13 +222,6 @@
       "note": "PoE 2 wiki item class; not client-probed."
     },
     {
-      "sourceId": "Shield",
-      "name": "Shields",
-      "probe": "bp57-class-shields",
-      "clientLoad": "accepted",
-      "clientMatch": "not-tested"
-    },
-    {
       "sourceId": "Spear",
       "name": "Spears",
       "probe": "bp57-class-spears",
@@ -249,6 +250,22 @@
       "clientLoad": "not-tested",
       "clientMatch": "not-tested",
       "note": "PoE 2 wiki item class; not client-probed."
+    },
+    {
+      "sourceId": "Targe",
+      "name": "Targes",
+      "probe": null,
+      "clientLoad": "not-tested",
+      "clientMatch": "not-tested",
+      "note": "PoE 2 1.0 item class; not client-probed."
+    },
+    {
+      "sourceId": "TowerShield",
+      "name": "Tower Shields",
+      "probe": null,
+      "clientLoad": "not-tested",
+      "clientMatch": "not-tested",
+      "note": "PoE 2 1.0 item class; not client-probed."
     },
     {
       "sourceId": null,
@@ -724,18 +741,27 @@
       "note": "poe.ninja PoE 2 currency name; not client-probed."
     }
   ],
-  "removedClasses": [],
+  "removedClasses": [
+    {
+      "sourceId": null,
+      "name": "Shields",
+      "probe": "bp57-class-shields",
+      "clientLoad": "accepted",
+      "clientMatch": "not-tested",
+      "note": "1.0 rejects the umbrella class: the client splits shields into Bucklers, Crest Shields, Targes and Tower Shields."
+    }
+  ],
   "removedBases": [],
   "source": {
     "kind": "poe2wiki+poe-ninja",
     "wikiUrl": "https://www.poe2wiki.net/wiki/Special:CargoExport",
     "economy": "src/generated/poe2/economy.json",
-    "fetchedAt": "2026-12-06T12:04:02.620Z",
+    "fetchedAt": "2026-12-12T07:52:04.776Z",
     "parserVersion": 1,
     "rows": {
-      "wikiClasses": 59,
-      "currencyNames": 50
+      "wikiClasses": 60,
+      "currencyNames": 48
     },
-    "sha256": "fb4535f73aaa21241be5894ad360560d2324b2aeb722d16cc09a0922340d08a7"
+    "sha256": "a66fd62b689b7bb9ba8910a1fa0ddba5e3f8aa513dfa1ad6de3974aa41cfdf1b"
   }
 }

@@ -159,15 +159,15 @@ describe('PoE 2 filter adapter UI', () => {
       buildProfiles: POE2_LOCAL_BUILDS,
       initialState: {
         mode: 'build',
-        buildId: 'grim-pillars-spell-totem-oracle',
+        buildId: 'entangle-oracle',
         phase: 'campaign',
         strictness: 'soft',
       },
       compile: { compile: compileLocalPoe2Filter },
     }));
-    expect(buildHtml).toContain('Grim Pillars Spell Totem Oracle');
+    expect(buildHtml).toContain('Entangle Oracle');
     expect(buildHtml).toContain('Druid / Oracle');
-    expect(buildHtml).toContain('builds/grim-pillars-spell-totem-oracle.webp');
+    expect(buildHtml).toContain('builds/entangle-oracle.webp');
     expect(buildHtml).toContain('item matching is not verified');
     expect(buildHtml).toContain('item matching is not verified against the live client');
   });
@@ -187,7 +187,7 @@ describe('PoE 2 filter adapter UI', () => {
     }));
     expect(html).toContain('Arc Stormweaver');
     expect(html).toContain('Boneshatter Titan');
-    expect(html).toContain('Grim Pillars Spell Totem Oracle');
+    expect(html).toContain('Entangle Oracle');
   });
 
   it('keeps the customized generated preview byte-identical to the validated download', async () => {
@@ -240,9 +240,9 @@ describe('PoE 2 filter adapter UI', () => {
     expect(revokeObjectURL).toHaveBeenCalledOnce();
 
     await clickButton('Our builds');
-    await clickButton('Grim Pillars Spell Totem Oracle');
+    await clickButton('Entangle Oracle');
     expect(host.textContent).toContain('item matching is not verified');
-    expect(host.textContent).toContain('Grim Pillars Spell Totem Oracle');
+    expect(host.textContent).toContain('Entangle Oracle');
   });
 
   it('keeps phase and strictness available for a from-scratch PoE 2 filter', () => {

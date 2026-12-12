@@ -1,0 +1,3467 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "stormblast-bolts-tactician",
+  "name": "Stormblast Bolts Tactician",
+  "className": "Mercenary",
+  "ascendancy": "Tactician",
+  "ascendancyId": "tactician",
+  "family": "hybrid",
+  "mainSkill": "Stormblast Bolts",
+  "summary": "A crossbow Mercenary that shoots one kind of bolt to clear and stacks another in the boss. Galvanic Rounds chains lightning through the pack, Stormblast Bolts plants five bolts for the single-target burst, and Right Where We Want Them pins whatever survives. A Solid Plan pays for the persistent stack — Herald of Thunder, Eternal Rage, Berserk and Mirage Archer — that turns two buttons into a damage engine.",
+  "pros": [
+    {
+      "text": "Two buttons: Galvanic Rounds for packs, Stormblast Bolts for bosses",
+      "weight": 3
+    },
+    {
+      "text": "Right Where We Want Them pins a boss out of the fight",
+      "weight": 3
+    },
+    {
+      "text": "A Solid Plan halves the reservation of every persistent buff",
+      "weight": 3
+    },
+    {
+      "text": "One crossbow and one armour/evasion set carry campaign and maps",
+      "weight": 2
+    },
+    {
+      "text": "Trinity, Eternal Rage and Berserk stack on the same hit",
+      "weight": 2
+    },
+    {
+      "text": "Mirage Archer turns a dodge roll into a free detonation",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Defence is crowd control and evasion; a stun or a bad angle kills you",
+      "weight": 3
+    },
+    {
+      "text": "Every reload is a window you have to plan around",
+      "weight": 2
+    },
+    {
+      "text": "The single-target skill only arrives at level 41 in 1.0",
+      "weight": 2
+    },
+    {
+      "text": "The full persistent stack needs A Solid Plan and Spirit gear",
+      "weight": 2
+    },
+    {
+      "text": "A pinned enemy still hits hard if you stand in front of it",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 4,
+    "singleTarget": 9,
+    "clear": 8,
+    "cost": 6,
+    "leveling": 7
+  },
+  "tree": {
+    "targets": [
+      "increased damage with crossbows",
+      "increased projectile damage",
+      "increased lightning damage",
+      "increased chance to shock",
+      "increased magnitude of shock",
+      "increased attack speed",
+      "increased armour and evasion rating",
+      "increased reload speed",
+      "increased spirit"
+    ],
+    "checkpoints": {
+      "campaign-opener": [],
+      "campaign-freeze": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605
+      ],
+      "campaign-rounds": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826
+      ],
+      "campaign-mark": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833
+      ],
+      "campaign-herald": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298
+      ],
+      "campaign-stormblast": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859
+      ],
+      "campaign-ammo": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859,
+        57190,
+        48401,
+        35987,
+        29843,
+        20831,
+        28370,
+        7628,
+        36170,
+        53853,
+        61312,
+        21280,
+        28050,
+        63888
+      ],
+      "maps-entry": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859,
+        57190,
+        48401,
+        35987,
+        29843,
+        20831,
+        28370,
+        7628,
+        36170,
+        53853,
+        61312,
+        21280,
+        28050,
+        63888,
+        35901,
+        27500,
+        26432,
+        12890,
+        42118,
+        49485,
+        12174,
+        18864,
+        2745,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373
+      ],
+      "maps-atlas": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859,
+        57190,
+        48401,
+        35987,
+        29843,
+        20831,
+        28370,
+        7628,
+        36170,
+        53853,
+        61312,
+        21280,
+        28050,
+        63888,
+        35901,
+        27500,
+        26432,
+        12890,
+        42118,
+        49485,
+        12174,
+        18864,
+        2745,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        53405,
+        17468,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        48935,
+        61367,
+        64239,
+        2408,
+        35696,
+        12253,
+        41017,
+        14262,
+        15671,
+        14267,
+        30808,
+        15775
+      ],
+      "endgame-ward": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859,
+        57190,
+        48401,
+        35987,
+        29843,
+        20831,
+        28370,
+        7628,
+        36170,
+        53853,
+        61312,
+        21280,
+        28050,
+        63888,
+        35901,
+        27500,
+        26432,
+        12890,
+        42118,
+        49485,
+        12174,
+        18864,
+        2745,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        53405,
+        17468,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        48935,
+        61367,
+        64239,
+        2408,
+        35696,
+        12253,
+        41017,
+        14262,
+        15671,
+        14267,
+        30808,
+        15775,
+        722,
+        25565,
+        17420,
+        18717,
+        60483,
+        7809,
+        51052,
+        22558,
+        55933,
+        32194
+      ],
+      "endgame-minmax": [
+        59779,
+        97,
+        14254,
+        13081,
+        44605,
+        59881,
+        54417,
+        49657,
+        63526,
+        60191,
+        14602,
+        28556,
+        16489,
+        10909,
+        33053,
+        17726,
+        11826,
+        4844,
+        58013,
+        50795,
+        48568,
+        26786,
+        64352,
+        44345,
+        48833,
+        4,
+        11578,
+        5564,
+        63585,
+        48635,
+        21755,
+        56608,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        39298,
+        38814,
+        17118,
+        62510,
+        56818,
+        51336,
+        53965,
+        12337,
+        22188,
+        38694,
+        27859,
+        57190,
+        48401,
+        35987,
+        29843,
+        20831,
+        28370,
+        7628,
+        36170,
+        53853,
+        61312,
+        21280,
+        28050,
+        63888,
+        35901,
+        27500,
+        26432,
+        12890,
+        42118,
+        49485,
+        12174,
+        18864,
+        2745,
+        41646,
+        48670,
+        13241,
+        51921,
+        36629,
+        16725,
+        27373,
+        53405,
+        17468,
+        22616,
+        14654,
+        58295,
+        23930,
+        45383,
+        30662,
+        26291,
+        48935,
+        61367,
+        64239,
+        2408,
+        35696,
+        12253,
+        41017,
+        14262,
+        15671,
+        14267,
+        30808,
+        15775,
+        722,
+        25565,
+        17420,
+        18717,
+        60483,
+        7809,
+        51052,
+        22558,
+        55933,
+        32194,
+        28002,
+        2955,
+        28800,
+        55308,
+        32183,
+        4806,
+        336,
+        29370,
+        64543
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-mark": [
+        762,
+        1988
+      ],
+      "campaign-stormblast": [
+        762,
+        1988,
+        29162,
+        15044
+      ],
+      "maps-entry": [
+        762,
+        1988,
+        29162,
+        15044,
+        46522,
+        44746
+      ],
+      "maps-atlas": [
+        762,
+        1988,
+        29162,
+        15044,
+        46522,
+        44746,
+        4245,
+        54838
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-opener",
+          "level": 1,
+          "band": "leveling",
+          "label": "Permafrost Bolts and a detonator",
+          "main": "Permafrost Bolts",
+          "summary": "The first act is not the Stormblast Bolts build yet. A Mercenary starts with a crossbow and no Spirit, so the opener is the freeze plan both 1.0 references level with: Permafrost Bolts locks a pack in place, Fragmentation Rounds shatters the frozen ones, and Explosive Grenade covers the rare that will not freeze. Galvanic Rounds arrives at level 14 and Stormblast Bolts at 41, so nothing bought here is thrown away later.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Fragmentation Rounds only pays on a frozen target, so do not open with it: freeze first, then shatter. Permafrost Bolts has no entry in the pinned RePoE 0.5.5.10 extract, so its cost, freeze buildup and reload are UNKNOWN here. If it does not drop early, level on Fragmentation Rounds and Explosive Grenade and take the first freeze skill the campaign gives you; the step still ends on the same tree.",
+          "reason": "Authored from the campaign half of the Maxroll 1.0 Tactician guide, which levels on Permafrost Bolts into Fragmentation Rounds, and the PoExile 1.0 skill notes. Neither skill has a pinned gem entry, so their behaviour is UNKNOWN, not measured.",
+          "goals": [
+            "Buy Permafrost Bolts, Fragmentation Rounds and Explosive Grenade before the first pack.",
+            "Use the first five points on the projectile-damage and attack-speed small passives at the Mercenary start.",
+            "Keep a magic crossbow with attack speed; the crossbow is the damage, not the tree."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "Adds Physical Damage",
+                "increased Attack Speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 1,
+            "skill": "Permafrost Bolts"
+          }
+        },
+        {
+          "id": "campaign-freeze",
+          "level": 6,
+          "band": "leveling",
+          "label": "Mirage Archer throws the detonator",
+          "main": "Permafrost Bolts",
+          "summary": "The first Spirit gem goes to Mirage Archer with Explosive Grenade socketed, so every dodge roll leaves a clone that lobs a grenade into the frozen pack. It is the same trigger the finished build uses to set off Stormblast Bolts, which makes this the cheapest place to learn the timing, on a skill that does not need a perfect setup.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Mirage Archer is a Spirit gem, so the step starts when the Act 1 Spirit reward drops, not at the level. Do not socket Fragmentation Rounds into the clone: it fires one attack and a detonator wants a frozen target it cannot guarantee. The 1.0 Spirit costs are UNKNOWN at the pin, so if the gem will not switch on, keep Explosive Grenade on your own bar and the step loses only convenience.",
+          "reason": "Authored from the Maxroll 1.0 rotation, which uses a dodge-roll Mirage Archer to detonate the bolt field, and the pinned gem tags for Mirage Archer (Spirit, persistent, trigger). The Spirit reward is campaign advice, not a measured checkpoint.",
+          "goals": [
+            "Bank the Act 1 Spirit reward for Mirage Archer and enable it in the skills panel.",
+            "Take Remorseless with the fifth point, then start the crossbow path to Specialised Shots.",
+            "Cap cold resistance before buying any damage roll on the rings."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "attributes",
+                "life",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "cold resistance",
+                "life",
+                "added lightning damage to attacks"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 1,
+            "skill": "Mirage Archer"
+          }
+        },
+        {
+          "id": "campaign-rounds",
+          "level": 14,
+          "band": "leveling",
+          "label": "Galvanic Rounds takes over clear",
+          "main": "Galvanic Rounds",
+          "summary": "Galvanic Rounds is the 1.0 successor to Shockburst Rounds and the reason this build has clear: hold it, walk, and each bolt sends a beam that chains on. It shocks what it hits, so the resonance Trinity needs starts building long before the single-target link exists. Permafrost Bolts and Fragmentation Rounds stay on the bar for the rare that walks through the beams.",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot I",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "gems": [
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Galvanic Rounds is a 1.0 skill with no pinned gem entry: its level requirement (14 in both 1.0 references), cost, damage and beam count are UNKNOWN in the repo extract, and the beams are reported to chain up to two more enemies. If the uncut gem does not appear, Galvanic Shards is the fallback clear skill and Permafrost Bolts remains the fallback lockdown. Do not drop the freeze link to fit it.",
+          "reason": "Authored from the Maxroll 1.0 guide, which names Galvanic Rounds as the new gatling clear skill, and PoExile, which lists it from level 14 with beams that leap twice. The numbers are the sources' 1.0 claims and are UNKNOWN in the pinned 0.5.5.10 data.",
+          "goals": [
+            "Take Specialised Shots and Heavy Ammunition on the crossbow path.",
+            "Keep the clear link at three gems until the first Lesser Jeweller's Orb.",
+            "Run each new area once with Galvanic Rounds before adding supports, so the reload rhythm is familiar."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added lightning damage to attacks",
+                "attack speed",
+                "life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "lightning resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 6,
+            "skill": "Galvanic Rounds"
+          }
+        },
+        {
+          "id": "campaign-mark",
+          "level": 22,
+          "band": "leveling",
+          "label": "First trial, Supporting Fire and a mark",
+          "main": "Galvanic Rounds",
+          "summary": "The first trial at 22 buys Unleash Hell!, which grants Supporting Fire as a free extra skill. PoExile opens the ascendancy with A Solid Plan; this plan takes Unleash Hell! first because the trial is in front of you and Supporting Fire costs no Spirit, then takes A Solid Plan at the second trial where the persistent stack starts to matter. Sniper's Mark goes on the bar for rares and bosses.",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot I",
+                "Elemental Penetration",
+                "Shock"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Supporting Fire comes from the node, not a socket: it reserves nothing and needs no gem. Do not start the persistent stack yet. Herald, Eternal Rage and Berserk all reserve Spirit and until A Solid Plan lands at the second trial that reservation is the whole pool. The 1.0 node text is pinned; Supporting Fire's numbers are UNKNOWN.",
+          "reason": "Authored from the 1.0.0 Tactician node data for Unleash Hell! and from PoExile's ascendancy discussion, which prefers A Solid Plan first. The order here is the owner-specified one and is explained rather than copied.",
+          "goals": [
+            "Run the first trial for Unleash Hell! and put Supporting Fire on the bar next to Galvanic Rounds.",
+            "Take Careful Aim, then start the shock cluster: Spreading Shocks and Thunderstruck.",
+            "Reach 75% fire, cold and lightning resistance before the Act 3 bosses."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "life",
+                "charm slots",
+                "resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 14,
+            "skill": "Supporting Fire"
+          }
+        },
+        {
+          "id": "campaign-herald",
+          "level": 31,
+          "band": "leveling",
+          "label": "Herald of Thunder and the reload cluster",
+          "main": "Galvanic Rounds",
+          "summary": "Herald of Thunder adds lightning strikes whenever something near you is shocked, which is the first time the clear damage comes from something other than the crossbow. The tree at this level is the reload package behind Rapid Reload: the finished build fires two ammo skills, and 1.0 stopped charging you a reload for switching between them.",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot I",
+                "Elemental Penetration",
+                "Shock"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Herald of Thunder reserves Spirit that A Solid Plan will halve at the second trial. If the pool is short, leave the Herald disabled until level 40 rather than dropping the Mirage Archer: the clone is what detonates the bolt field. The 1.0 ammo-swap change is from the patch notes, not the pinned extract, and Herald's reservation is UNKNOWN at the pin.",
+          "reason": "Authored from the PoExile 1.0 notes on ammo skills and from the pinned Herald of Thunder entry (persistent, lightning, herald); the reload cluster is read from the 1.0.0 tree. Nothing here is measured.",
+          "goals": [
+            "Take Spreading Shocks, Thunderstruck and Rapid Reload in that order.",
+            "Add Cold Penetration to the freeze link so a frozen rare still dies to Fragmentation Rounds.",
+            "Keep one crossbow with reload speed in each weapon set for the ammo swap."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added lightning damage to attacks",
+                "accuracy rating",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "life",
+                "attributes"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 22,
+            "skill": "Herald of Thunder"
+          }
+        },
+        {
+          "id": "campaign-stormblast",
+          "level": 41,
+          "band": "leveling",
+          "label": "Stormblast Bolts and A Solid Plan",
+          "main": "Stormblast Bolts",
+          "summary": "Stormblast Bolts is the single-target skill and in 1.0 it is a Tier 11 gem, so the uncut gem opens at level 41; the 1.0 note moves it up from Tier 9 and PoExile lists the level 41 gate, while the committed 0.5.5.10 extract has no entry for the gem at all. Load five bolts into the ground around the boss and let Galvanic Rounds' beams or a Mirage Archer grenade set them off: 1.0 lets an arcing shot detonate them and adds 30% more damage when a detonator does it. The second trial at 40 buys A Solid Plan, which halves the reservation of every persistent buff.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot I",
+                "Shock",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Fragmentation Rounds"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Order matters: bolts first, detonator second, and do not stand in the blast while the boss can still act. If your uncut gem will not open at 41, run this step at whatever level it does and keep Galvanic Rounds on the boss meanwhile; the passive checkpoint stays at level 41. Trinity has no pinned entry in the committed extract, so its resonance values are UNKNOWN and the gem level breakpoint the reference mentions cannot be confirmed here.",
+          "reason": "Authored from the Maxroll 1.0 guide for the bolt-then-detonate rotation and the 1.0 Stormblast Bolts patch note (267-632% attack damage, +30% when detonated, Tier 11), plus PoExile for the level 41 gate. Trinity is absent from the pinned extract.",
+          "goals": [
+            "Run the second trial for A Solid Plan before spending the level 41 passive point.",
+            "Take Flash Storm, then rebuild the boss link around Stormblast Bolts and Trinity.",
+            "Enable the Herald once A Solid Plan is allocated; that is the step where the reservation fits."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added lightning damage to attacks",
+                "attack speed",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 31,
+            "skill": "Stormblast Bolts"
+          }
+        },
+        {
+          "id": "campaign-ammo",
+          "level": 50,
+          "band": "leveling",
+          "label": "Longshot, Pierce and a finished campaign link",
+          "main": "Stormblast Bolts",
+          "summary": "Level 50 is the last campaign checkpoint. Longshot II goes on the boss link and Pierce I on the clear link, and Sniper's Mark is back on the bar. Nothing new is unlocked here, which is the point: the character leaves the campaign with both ammo skills, the freeze detonator, the Herald and the Mirage Archer already in place, so the maps step is an upgrade rather than a rebuild.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot II",
+                "Shock",
+                "Elemental Penetration",
+                "Pierce I"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            }
+          ],
+          "watch": "Do not level Trinity past the attributes you have; its requirement is UNKNOWN at the pin and the reference's gem level 23 breakpoint cannot be checked against the committed data. Keep 75% fire, cold and lightning resistance before any damage roll: the defence here is evasion and pin, not a large life pool.",
+          "reason": "Authored from the Maxroll 1.0 support priorities and the PoExile note that the build alternates two ammo skills. The links are authored; no damage number is claimed.",
+          "goals": [
+            "Take Doomsayer for Herald damage and area, then Blur, Catlike Agility and Backup Plan on the way out of the campaign.",
+            "Finish the campaign with both rings carrying added lightning damage to attacks.",
+            "Bank the Act 5 Spirit reward for the rage pair you are about to add."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "lightning resistance",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added lightning damage to attacks",
+                "accuracy rating",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 41,
+            "slot": "weapon"
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 62,
+          "band": "maps",
+          "label": "Third trial, the rage pair and real gear",
+          "main": "Stormblast Bolts",
+          "summary": "The third trial at 60 buys Suppressing Fire, 40% more immobilisation buildup, so the pin from Right Where We Want Them lands sooner and holds longer. Level 62 is where the persistent stack becomes affordable: Eternal Rage generates rage, Berserk spends it, and with A Solid Plan halving the reservation the Herald, the rage pair and the Mirage Archer all fit at once. The gear turns from campaign rares into a real crossbow and armour and evasion bases.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration",
+                "Longshot II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot II",
+                "Shock",
+                "Elemental Penetration",
+                "Pierce I",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Eternal Rage",
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "Berserk without Eternal Rage is a buff you cannot pay for, so take the two together rather than one at a time. Spirit is the real limiter: if the Herald and the rage pair will not all fit, drop the Herald first, because the rage pair is the larger multiplier. Eternal Rage's gem level and Berserk's rage cost are UNKNOWN at the pin, and the 1.0 reservation values are not in the extract.",
+          "reason": "Authored from the Maxroll 1.0 summary, which names Trinity, Eternal Rage and Berserk as the damage stack and A Solid Plan as the way to pay for it, and the 1.0.0 ascendancy node data for Suppressing Fire. No Spirit total is claimed.",
+          "goals": [
+            "Run the third trial for Suppressing Fire before adding the rage pair.",
+            "Buy a crossbow with projectile levels, attack speed and reload speed before any other slot.",
+            "Keep 75% resistances with three persistent buffs active; add Spirit on the amulet and body armour next."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "Spirit",
+                "life",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Spirit",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 50,
+            "slot": "weapon"
+          }
+        },
+        {
+          "id": "maps-atlas",
+          "level": 75,
+          "band": "maps",
+          "label": "Fourth trial and Right Where We Want Them",
+          "main": "Stormblast Bolts",
+          "summary": "The fourth trial at 75 finishes the ascendancy with Right Where We Want Them: projectile damage now builds pin, and a pinned enemy cannot perform actions. That is the defensive layer the whole guide has been promising, because a boss that is pinned is a boss that is not casting. The tree adds the last lightning package on the way to Storm Swell: Electrifying Nature, Innate Rune's flat lightning to attacks and the ailment magnitude nodes between them.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration",
+                "Longshot II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot II",
+                "Shock",
+                "Elemental Penetration",
+                "Pierce I",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Freeze",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Eternal Rage",
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "Pin is not a stun: it does not stop ground effects or on-death explosions, so keep moving after it lands. The node says projectile damage builds pin, which means the clear skill pins too; expect packs to stop in place rather than scatter. The 1.0 node text is pinned, but the buildup numbers and the duration are not measured anywhere in this guide.",
+          "reason": "Authored from the 1.0.0 Tactician node data for Right Where We Want Them and the pinned 1.0.0 tree for the lightning cluster. The claim that pin is not a stun is read from the node text, not measured.",
+          "goals": [
+            "Run the fourth trial for Right Where We Want Them and spend the last two points there.",
+            "Take Electrifying Nature and Innate Rune before the elemental penetration nodes.",
+            "Test the pin on a map boss before trusting it in a pinnacle fight."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "cold resistance",
+                "accuracy rating"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "fire resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 62,
+            "slot": "amulet"
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-ward",
+          "level": 85,
+          "band": "endgame",
+          "label": "Wild Storm, Trinity and a defensive shell",
+          "main": "Stormblast Bolts",
+          "summary": "Wild Storm adds lightning and cold as extra damage, which is the cheapest way to keep Trinity's three-element resonance honest without touching the links. The rest of the step is defence: Blur and Catlike Agility for evasion, Backup Plan for armour and evasion together, and a charm set that answers freeze, ignite and stun instead of stacking another damage roll.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration",
+                "Longshot II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot II",
+                "Shock",
+                "Elemental Penetration",
+                "Pierce I",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Lockdown",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Eternal Rage",
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "Trinity wants an even spread of added damage types, so do not stack a single gain-damage-as roll: the reference is explicit that uneven gain is a damage loss. Evasion does nothing against ground effects and is only half a defence against spells, and the pin does nothing to a target immune to immobilisation. Those two holes are why the charms and resistances come before a third damage suffix.",
+          "reason": "Authored from the Maxroll 1.0 gear and Trinity advice and the pinned 1.0.0 tree for Wild Storm and the armour and evasion notables. The even-spread rule is the source's claim, not a measurement.",
+          "goals": [
+            "Take Wild Storm, then Sling Shots and Storm Swell with the last points.",
+            "Hold 75% to all three elemental resistances with the full persistent stack running.",
+            "Wear Thawing, Dousing and Stun charms; swap the Stun charm for a Silver Charm in slow-heavy maps."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added lightning damage to attacks",
+                "accuracy rating",
+                "resistance",
+                "life"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "life",
+                "resistance",
+                "charm slots"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 75,
+            "slot": "body"
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "band": "endgame",
+          "label": "Level 100 min-max",
+          "main": "Stormblast Bolts",
+          "summary": "The level-100 target is the same two-button character at the top of its range: a +2 projectile crossbow with attack speed and reload speed, a second crossbow in the other weapon set for the ammo swap, flat lightning on both rings, projectile levels and Spirit on the amulet, and 20% quality on Stormblast Bolts, Galvanic Rounds and Trinity. The eight ascendancy points are fixed, so the gain is gem quality, attributes and gear, not another notable.",
+          "gems": [
+            {
+              "slot": "Boss",
+              "gems": [
+                "Stormblast Bolts",
+                "Trinity",
+                "Multishot II",
+                "Elemental Penetration",
+                "Longshot II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Galvanic Rounds",
+                "Multishot II",
+                "Shock",
+                "Elemental Penetration",
+                "Pierce I",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Lockdown",
+              "gems": [
+                "Permafrost Bolts",
+                "Deep Freeze",
+                "Elemental Penetration",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Eternal Rage",
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "gems": [
+                "Projected Mirage",
+                "Explosive Grenade"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Sniper's Mark"
+              ]
+            }
+          ],
+          "watch": "The last seven points buy Unbound Forces and the ailment magnitude around it, not a new mechanic. If the Spirit pool still cannot hold the whole persistent stack with A Solid Plan, drop Mirage Archer before Eternal Rage: the rage pair is the multiplier and the clone is convenience. Do not chase the reference's corrupted level-23 Trinity through a Vaal Orb unless you can afford to lose the gem; that route is 1.0 advice with no pinned data behind it.",
+          "reason": "Authored level-100 target from the Maxroll 1.0 endgame gear list and the pinned 1.0.0 tree. The Genesis and corrupted-gem routes the source describes are 1.0 content whose values are UNKNOWN in the pinned extract and are not measured here.",
+          "goals": [
+            "Push Stormblast Bolts, Galvanic Rounds and Trinity to 20% quality before buying another damage suffix.",
+            "Recraft the amulet for projectile levels, Spirit and life, then the rings for flat lightning and accuracy.",
+            "Keep a second crossbow in the inactive weapon set with reload speed for the ammo swap."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "Spirit",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "jewels",
+              "mods": [
+                "projectile damage",
+                "lightning damage",
+                "attack speed"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 85,
+            "slot": "weapon"
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "unleash-hell",
+      "award": 1
+    },
+    {
+      "node": "a-solid-plan",
+      "award": 2
+    },
+    {
+      "node": "suppressing-fire",
+      "award": 3
+    },
+    {
+      "node": "right-where-we-want-them",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXd122ziSvvdTYHXObHrO0jL_RTlx5iTpdCZnknRO7N5czoFISMKaBNgAaMVzNQ-xT7hPsqcAkCL1Y0uylU7SvElskgIKVfVV1VeAxWd_-1Lk6IYISTm7GHhDd4AIS3lG2exi8NvVL6fJ4G_PT559xGr-6_RlRXO44z8_QeiZ_g3dULJ4zzNyMbj69Pr1AKU5lvIDLsjF4D0RKWFY3A5QOscCp4qId-SG5C8qxc1npjiXZIAUFjOi_rsWw_2nN0AFpuySp9dEvRG8Ki8G3gBhmRKWvVpOcYVTRVOK2QDlMPLFIPYHZ1q8t4oUEsH9GwI_XxJ1MUgGz0-e2d8QzfSgiqqcXAze3SAP_d-__xd9JKLAU8GlQi95riTCLEMYZURxhhUXA1RJcklSzrLPBJec6ZHNSs5Whvfbw8d6-PdU4BlBL0Q6JwKpueALidScHDZB0JE_1DO8wfkNZjRFn3jFMokUviYS8RsiUJoTvNf4YXt839fj_0KFVEgJinMHXVZlyYWibAbXiVVWgcX1PtNE7WkCY4e_E4HzDPEpuppXLCNCjw2aEiTnOENpXklF9lpO3J4nNPNcKi6KSY479n6BLnlOM_QxB9_afYJRe4LI1RO842wm51w56CMFSFgdTSmjck4ylOKixHTGUE7ZXlpLOt5ljHM1pyKrjaOVBd5WYmrUJwjO0WxPJxi35xlFxgl4JdTcTKRH_kRnc4U-z4kg6DNBnzFT6GpOin0m8tz2TImZ6TOEGW0kB10Jyqi6bSA5JUzSG4LknOT5XjN1ge9aS0EM0b8VlJ0W-Ms9QyL07EzHGf3j5TXN8zrk6F-WMaf-9eCg89wMgXI8gTD3iyDkX8REyRfLCV_hPJV6gpUb-hpheJKT7GKgREUGz5-9IQVKecWUvnuDBcVMvc0uBktptDADxHBBLkuStm8he88GXm-Afq9wTtXtxcAdIAmzbhjrRVHwjzm-Bdwaed7kfIJzz0qFZqSAj70nCmdYYaPfszfwj17JG1Ksiddd2NkdK3uHJcSqX-DDNnS1V_czISWqdXvPwuzH2yM-dGEbpVtbnHl8xSF-Np5yNJf4ReBZQZjCinJmEktbcZ3bqL5_jwY3jPkY7rFR1N20-AkLIo-lwtdfypxDuHojCMMZaeuvuYeam_cob3W0h2ptXbqtKjuro9lqYDus3PnmQ1vch7Y-tG0Obdtcow9tO4S2bcr7A0NbR2UmdvU6OzQdHEROv_ls4IV9OujTwZZKd5tv9Plgl1J3m_b6hPB9KW1rRnhIO_GbTwy-2yeGPjFsTgxbfePbSwzvde_-OCq8ZLQkQpoplqozl59IZG7cp7PWKA_VU0eg7zcJbFXVt5gEHrTZ02eBPgv0WeD4WcAA8lhKNKP_OrVgbytwLRLcr72V0R6qtTXh-rzwVfLCYZvzK1Z4yeXRWO1SmLV0sCrnDkVMd7DHgPuafLung_dVrigcUrDR9mrB28trbqO3b3fNB81nzLL0iIeubKN4u8HymA5hjyO0NdVcus_-9sGH2ryZbzdt9PVSXy_19VJfL_X10vdfLz38rGFfO_W1032r-wWLV7yY4C2rqx1uj8U1Iz7C4jZK1xeGfWHYF4YPLQz7fYC-4usrvm-q4nvQH3z0xV5f7P0Zir3tpsMzRqeUZC8EwVvMVz-C4Jl9bNge-zHsuE3Wvrbta9u-tn1obfvpmHWIIoLh3EzRKkHMZWSu31t9LAd5cOHRluePV89LIiTplv3Npfu0Yh98qEaa-fpCvy_0v53DxT3f3pkIPewv0nsm1DOhngn1TKhnQj0T6plQz4R6JtQzoZ4J9Uzoe2RCD_zKrJ4K9VSop0I9FfrzUaF3PL3O-IL1ZOhPSYb6gNBzv5779dyv53499_tuud-OX2Lck7ye5PUk789R0_Ukryd5PcnrA0JP8v549fQkryd5PcnrSd6eJA_eKqN_M6-VuRKE1C-V0UsxL5QpSXrAq6uUIKR5z5b3T9e-sOutOVNpfmYmitprrXduvc2seeCb-G5fT6ckVfJiMECMZwR-OFsXbPeXXh1VtPHI8QI38Rwv9KPQCcPYjZxoPBqNNwm984u0ji3zaBR6juf64cjx3LE7djwv8ePOUrwwdn3Hi8Nk7HijkR87fhKMXMdPIk__G8VOELhR4IR-ELlO6EeuaxUQjuNo5ERh6I2MMpxonCSeE43HXuTErjf2nNgLg8SJg8iPN6lq33eCHV1jse944yRxwiQMD9RfPEp21WIQRrUukyiGWZMgqPXqjsZRrd3E9YJddOzEYRD5mzS992vRjqrq0BmPnGA8joyioyjeqO1olNQ69wPPu0_znj8KHd8bRdE9VgjG_ji51xZxEG23SBy7iRPF41Gyj3WCKImcOPS88XZL7f5iueObqMHDAbbyg2C0yWKRG4babmFjPc9LrA29ZOwHXUv6XpLU9hwl0XiDVf2xF_u1bZN4HDpBknhhY2df2_kga3tBEDtRMI5XLZ94e9nfB2n38ILD3v739UEb-8mDvOFuP3CTwGu8wU_cO3zCjdyNnpGEQe0Z0TgZOUHsjdwDvCR0vR19JYmC-zxm5I3de_0m8Pzt3hMkSXKfD-39UsevGFD8URgd4kzeKOy6lJ-M3dqxAj_cHGy8OOm6WjzyoxWHS-JwN7eLArgeh4HfuGAwChx_BE5znztCoFpxStfrumYc--NNDurFYeyEPsh8j7OGcTR2wnAEz0fjeOyEceT7G504HrmNK4dJtMmhvbHvOVEQJeMV5_YD_4928f3fJ_o1fTx0O47uh4d5ux8FO_q8D1OHfjyq_T-MDRaipMZCFI88x4tGo-heXITxAejwYy92_GAcuA1S_LHX4CUaJwejJvJGNXbcGBK-m7iJE_gjQJBFUzyO98KU640ORlaQBPvgKxnDlXtQFgKzvBtrYRIk9yEu8cfRdty5kRs16Avi0Y4Y9AOLRCeOXHcj993_rbtfAY--vwbFDSgcJQC_rwTFPUDouytQHHmjvQAZRRthGUVx9Cjg3AZLD8D29cHZhuWBgHQjf39YRuMgeCAswyQ4JjjveFH1VyAOQbyCRH8cNXB04x6TB2HS9bcjM0ngye34TIL9UToK3PAHwGoAKP12EBtGYbDELbTwoW-vf3rF2ZTObAvf_KJfDO8N4HbzwPLt8OYyQs_esrJSiFXFhIiLQeybDY2LAWGkuNUxwEzWelgqQdnsYvCBM9J5_K3UR0Ps88_OmkmNtOZX_fMHroh8vta9uoIFpBQzHYFSzn6viOBCnvLp6UJgkupnb9yhHw3dk5OrOZWISoSRN3TRq-Zx6Fx-bh5_Dy0RhsUt4kwz22aW4Wr73TBfWaUpkZILpDi6nPP0elJB67l-Rjfm5Tma8zxDVDlogfNrp-mRTgguJErnmDK9DVHN5vp6idPr4XrHjppdigmXEk0qpTg7R2UOVGQKBdAEHnKQJAoeKxCfTtGCqjnCeiLEBcIrex8zs1Pm3MlxUEmZRIs5ViBBTqZqiK4WXGtSkCkRhKVEImn67EYvUIud6x_f4y-C5_n6apYWnNyiV6Vi6A0WExAOKzRXqpTnZ2eF-fRwNjsrOfHPJhXNs9NZRTMiz2Qz5Kle-6lqhvxpi4kdaE9kyHf9-NTzTz3vr3rpH_nrLzQnTyRKeVFUur6kGcGoBHnegWIYbCBMBS8QZwSY4WwG3e6lqCUnMMYw5YURU57BEPIsrz9-Ch8_5Yyc1h__yRu66yI5aDGn6Ry0Tb6UOU0paBUrxPiEZ7dojiXY_ZYYL0p5MaHMfGU9ZdostwRs1NK-1pgGoKwLaAe1T0ZoNdj9eYTtdhgu4I5UOL1eaxfXDwmCpUULbCxSqQhTaFJNpxJNqXpa6xblVCq5toulNZqbAiLUk6w5SuuR0DPLgjWuPZfOMZsR9JMfj07jwP8LwkpLbpeBFeyPmoEkGp_6roMC9y-o4IKgxZywevuPZA66okQg8A4q0e8VVyQzYsAyX3Gm1_hbmWGlZRm6iEGY6rgDVnM-1S7ha59gZCHP4iQwK4ACqQY0n07Ba3M7FPkCOHK0tKAQqkiBpjiFnr0g6BP5yF8jdxgNo6HnOmsahY80HEkQ9NuHf3z49fMHkE0biTIDd3JDxK0N52hCcr7QAbJScy5IBtHCLNxBDB5FBcGyEiQbnpzoYE_ZzPxgggyMPdUnsHRMQhOu5u3wUEnioAlJcSWJCWOAkScS8QUzO91meTMwwPn6qtRW_8BK-8XadnPO02uI-BBNARhljlPioE3veEByjpUiQtpl8H8RBjiXRlVrhxtQCvuuFgAgtYbnAg4VMK6sHoboY2V0PtX7kZclFVQhQRZYZIgyxVeisdbj-lySp9cEPBBEKQXEOKvCjGczcqoBbn0XlsRZvQJYOWQEboIyLpaBC0ydQ-C5RRjN8YQqgwGTYHJIKSTPEPkCqB2iF6D-dV9b3YPWIkqFhQKV8vRaB00uaoc0vj9dbs-C8XwfTapbiX5jOcFyjv5O8vw_rOdLrcvVPdynZj0k5dADUCh0zQjt-NQKojp1FVpU-Jzds4QJcqz0CYBOD3s65SKDgxFDdIWvIcJBVMPai7XoDkoFl3LCF02I1KI4KKdTsAwVWRflEC5rYOE856m11I2dvaSMkUyHNfjI8OTkPS7liR5i2W2HpcYujAf6EETKzqa21gnoHjKeDc05REVwGSLOjX91Y3jtAkYmAHs7KTjLjMCyDXu9U6oQZUvnsh5ecp7X6aHj4VahXX0rPiNqTsQyOtSTgry8Ut08pYs4SC_ollcoxQwAV-JbcDOD1kzwsm1ogZU554HZytTU6EnLS7XHCps3p50GsIK-cMqLMifKOpGhq5ilt0at24qn2g1VJZhEpeD_Q1IF6dB6jg4DJWUWObyUtTNAnUwhp6Tg9-cmxND6oErd9dLHgRwddXA9ponpQ_QGEKn11firlrUlhcmGTp0qZUlsnLHb9_qCg7AoeCVs2sDA6tEEyzo8TnOsUFPlQClshpMQikweoGwmh01aWmCmN6AhBzEkS10A8SnCWUayehXqtiQmeOEbTqHXB-6eE40aSf9FMjTDlJ2ax0-xRLpSrJ0w5RKq4XpKQSRngOG7yh4AUp5vyJhgjxKrdP4UKSIVIjidg7S0LrowmFkRVOASTcgUSgolKn0qGFE1PDkBugMZ86ou4AW3GQhqao4zpyk_HJOjBZkKIudDjVS1nvYqpmhu08sN0RUwSnNawoAWlDMBYRph8x9cUVjMiNLkZVnv1CxhNbrfwxo6wMJ1OG7JmWKpnuqghrNMLosta2Cdb1rnwYC5yIa6rLKkDq2Z3BrWRNlsiD6D9O1A1cZ-xbRPdooi1faGZX5updCaaWkyt6As44tdOFLDziBq8anOX4x8URrDnA3RP-CceufwH6rKxtQdz3widaByLBpPDdEDnZE6a-ipCn5Dmgm72XuIXrBbNdfrn8AT5AtOlVW_0wbKRpxsdAd9yhGcQtkyvGL094roIlV2CJ-hHKbq_-k1m_I8A0l-xgvmoI-YQvvviUSXRNxgphwoq6FdoKMdesWLArNM1993wHGILnklUgIU-8GMsUVBnbvaBJsI24NIoGVIetItBPVeVoF-eiMo0xrWYf8NUD1nI1f56_Dk5FKREnGREXFyinY-sWm3_2vAgDNRqXMPGGYtQmkFGC76otVbsfWhDTpNaoK5GLde2RStvCTMlKsbCcZKDyJv-Mj5t8gH1kiNEPTG0Ma7KbCmOFonjBtAT6BZpJAORFo5AngUXuBbU9QOjV13PfC6YlkbGoCBzjhUPHtSFS2qIZiao-jUjHKC9WpRmuseCugo5xO4UqcUXQ61dG46YW-bwqfDYUzotieXjLNV0kgL2QISxaom63KsZgN22HROcAmJXfsEDABsxiRRRQvKZg7UMtgQVSN5BooB6zJdM0H3AzYqYOqqtOrf8ejuxoesaODhd7cZW0cubSuG1tiDTpGeYWMLUlcxOl1IoscxIV6vTqdXKOC09jWXq3uACs2pWtLKJmM0OQQUImuYa0HAY3MObmtrIzClruZOTUWiz5s1bHNjHNqMU4WbZu0EC801V0CI82vZ6a7qesIaaL8DwysouZvB1q42E7raXRsV9K3JLfmihPWsYdMtg7i3mWm0CdxTY2wdD41TdUm0kbPddTEymxJxKjjTZQMwKR13VmTUNXQ7KOuy0UzU5ZGqzcjNHAsdm1b6gqaXaF1DcVToMDtcqYl0zFmxKljUOAKUPaQ24J7nkLc9DPXpksFAHQJrbKotyQti4i4DuIK-qO1wQLBrOg3LYlLRwizeANyWvCmHBqzuJC6H5F16WifEVgdBq5fW6Y3K9sIgQsLQEzKnUKDikmbok753vilCTinoUS04wkXBbefNxAMdahQvSzgIOsdiBtJp36gnA0PIBVWpyUFELYjpGRXWHLseNt78VB3kO5HBhFzdDjLNbaoMqbU9WshSTTCqWFqZvGUA1GTW0HvahFPo1dq6mSpUlcYgerhxezvAFq_wsXoQ3Z7UBs9J3XwvqILuXN2RNXhOlQ6-jCPClLhtApNu6iqgmUP0Tqu02bpZJr913qZLfd2xImo1UzyxDOkOptYmT-daBzkxDByLVHs8_DV9wwf1ozrs7cTbdCaktnPSiQH39ObmOL8htTdLIAKmLTa1tcPKhoL1sUOOMrfOKURu7WeWpNrH0jlJr0tOmRqi1hcMdIMRmEGPp93EzPu2vmugDrcNnrpBDZIyBL9lXBuiD7yOKrr5XrFcRxRd1q2EFS3Zua1WbEuvrqj0xXodOkno4rgD8Fb53FjOWe2HrnXsmg7hsl62SCtwCemXlLa_WZUzsd4UEERHnboa3e8AcZNu13ug2qVWu6AOCmtXpUXBJzSn0niUFgKYthW-NNmv2M7nc6zLC86ZzSVQP0ldxEC-Mq4U-6a9vDXRTYiJ-Mue8nm3_TQDdoOhqSg6_VZZ6ooMci5Mvt65BejoZtsKdpYG3aTaTfbNdRsXK8RZSgyGtfJNx1JrqfEtk4R1nMK2vdymb9vahNb8-x6uXZZb691YC_P9mrHnGxqwjC-Me8jl1hhu92BvmyYzEVMuCtvMgXbm9o6svraY85zYPggkgwkky1LwgkrNKOq6DJu4Ujd47dym0d2-AUKk5qsG2sUBxOgmnC2LmLowsE4BzBDYA-RcdLnQ-_Ovc5IqQae38PwHrCrA0Fumc8CnikEPantvt_YnTHMoy1EB3wygKthmhmNam6qDfU9zrjy9WqbBZ1KgNVjaIrpubXUiZ0PurAquoQln532iqQEhpyQnehVLNjMHvq-aTQjFK1P1aFVTdi2NDQQ8ZFtvdTjUy0jJOXqZWzi8wiqn1wS9mFH4815dDliIOOglTq-r0uAabmyA0XKTxCgKUkBh0zqUE0wuoP9gAryDKJiC2D2FCjrUUtkeuw5MRnum8LQ40E0zy1q3netrAKnLoVO4Y4u0Dj1f8FNzPKWVqSxDULysG6MCduvPEUb_5bdh2d2quG9foi43mk_ZzrdZ2oLgkjOtprr-MjlxgUtn1bU7exXO-iaJSemmMWIxhYsqJzZE--5f6j_ehtvrjYc79umNJxEdtVqxTKd8sys-pV9sV0XXh3BgiEpdTNo59RaOoJNKWZYEMdzuC1lDM670rubJyUf-Ugck6MLM9J-Qd2qKG5KDRBROw2Q1FeXsgAw-RJeaLdhTTVJDG6KWY8t63acR5oiD9mZu-p-1zICop7YalNbP4PypTYngRwXPCFywcuu_edc647YwX9JfUJmOxrN6Z6zelLVuDH81X2-m1ecdrHAMl1ARGu359pCGOfZxskej7RzBdwX8JxytePrRuBjJ7OfM1Zo30Kx2ZpsQ9LzahIYNyXqFw5PdW03t-Vee_drTvzYhF-foI2FECV3AfD0hgGSVVpRXcLk7NSSC_MbMpM9Ktonog9f-qKbfr4l1LA84XIrHd4RDZHk8f_jeNXEEF92zTXcsH32AGI9vmoOEeTwv_f51cQQ_3bV_eVxtHCLFY8Lke9TC4wHjkNU_qhMe0uA8rikeKtFjOuePpJ3Hc9ofSStHgNSevPW4mnmAMI8JpO9fJ48Hn-9fF0cAzb79-uNq5SHSPCZsfgStPB5wfgRtHAE6--50HFctD5HmMaHzI2jl8aDzI2jjGI3sbbtPR-4d7zLto3bMv8l1PmJX_Jtc3yM77LMz8_0EJ8_OPmI1_3X60h539Z__P7J5JGc=",
+    "codeHash": "b5d3a332a239f0fb7a335e8068d8dd1f9973da1509f5c1ea6fc950361d1a735c",
+    "steps": [
+      "campaign-opener",
+      "campaign-freeze",
+      "campaign-rounds",
+      "campaign-mark",
+      "campaign-herald",
+      "campaign-stormblast",
+      "campaign-ammo",
+      "maps-entry",
+      "maps-atlas",
+      "endgame-ward",
+      "endgame-minmax"
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "This is a 1.0 Conquerors of Wraeclast Mercenary on the Tactician. Galvanic Rounds, the successor to Shockburst Rounds, clears: hold it, walk, and the beams chain through the pack. Stormblast Bolts is the boss button: plant five bolts, set them off with a beam or a Mirage Archer grenade, and Right Where We Want Them pins what is left. Two 1.0 references support the shell: the Maxroll Stormblast Bolts Tactician by Cptn Garbage at https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician (Conquerors of Wraeclast, read 2026-12-11) and PoExile's community idea page Lightning from one trigger at https://poexile.com/builds/ideas/lightning-from-one-trigger (1.0, read 2026-12-11), which is explicit that nobody has played the combination in 1.0 yet. The Maxroll guide names Trinity, Eternal Rage and Berserk as the damage stack and A Solid Plan as the reason the persistent buffs fit; PoExile lists Galvanic Rounds from level 14 and Stormblast Bolts from level 41. The 1.0 Stormblast Bolts change (267-632% attack damage at gem levels 9-20, 30% more when detonated, Tier 11) is quoted from the Content Update 1.0.0 notes at https://pathofexile2.com/news/683. The tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, Galvanic Rounds and Trinity are UNKNOWN at the pin, and every number below is authored or quoted, never measured.",
+      "facts": [
+        "The Maxroll 1.0 guide and PoExile's 1.0 idea page both use Galvanic Rounds for clear, Stormblast Bolts for single target and Mirage Archer as the detonator; PoExile marks the combination as untested in 1.0.",
+        "The 1.0.0 Tactician nodes read: Unleash Hell! grants Supporting Fire, A Solid Plan gives persistent buffs 50% less reservation, Suppressing Fire gives 40% more immobilisation buildup, Right Where We Want Them makes projectile damage build pin and stops pinned enemies acting.",
+        "The 1.0.0 notes move Stormblast Bolts from Tier 9 to Tier 11 and PoExile lists its level 41 gate, while the committed 0.5.5.10 extract has no Stormblast Bolts entry, so its cost, damage and exact requirement are UNKNOWN at the pin.",
+        "Galvanic Rounds has no pinned gem entry; its requirement, cost, damage and beam count are UNKNOWN with a Galvanic Shards and Permafrost Bolts fallback."
+      ]
+    },
+    "leveling": {
+      "text": "Level with the freeze plan both references use, because the build's own skills are gated: Galvanic Rounds at 14 and Stormblast Bolts at 41. Permafrost Bolts locks a pack in place, Fragmentation Rounds shatters the frozen ones, and Explosive Grenade covers the rare that will not freeze. Put the first Spirit reward into Mirage Archer with Explosive Grenade socketed and practise the dodge-roll detonation on frozen packs, so the same trigger is already a habit when the bolt field exists. At 14, Galvanic Rounds takes over clear and starts shocking for Trinity. The first trial at 22 buys Unleash Hell! and its free Supporting Fire; the second at 40 buys A Solid Plan, which is what makes the Herald and later the rage pair affordable. Take resistances first, crossbow damage second, life third. The tree is an authored allocation over the pinned 1.0 tree.",
+      "facts": [
+        "Permafrost Bolts freezes, Fragmentation Rounds shatters, Explosive Grenade covers the rare that will not freeze.",
+        "Galvanic Rounds arrives at level 14 and is the 1.0 successor to Shockburst Rounds.",
+        "Stormblast Bolts is a Tier 11 gem in 1.0 and opens at level 41; if your uncut gem opens later, start the step there and keep Galvanic Rounds on the boss meanwhile."
+      ]
+    },
+    "maps": {
+      "text": "The third trial at 60 is Suppressing Fire and the start of the real character: with A Solid Plan already allocated, Eternal Rage, Berserk and Herald of Thunder fit in the same Spirit pool as the Mirage Archer. Take the rage pair together, because Berserk without Eternal Rage is a buff you cannot pay for, and drop the Herald rather than the rage pair if the pool is short. The fourth trial at 75 completes the ascendancy with Right Where We Want Them, which turns projectile damage into pin and stops pinned enemies acting: that is the defensive layer, not a damage number. Gear is a crossbow with projectile levels, attack speed and reload speed, armour and evasion bases, and flat lightning to attacks on both rings. Trinity wants an even spread of added damage types, so avoid a single oversized gain-damage-as roll. Spirit costs, Trinity resonance, Eternal Rage and Berserk are all UNKNOWN at the pinned patch; test each addition in a white map before trusting it.",
+      "facts": [
+        "Suppressing Fire is 40% more immobilisation buildup and Right Where We Want Them makes projectile damage build pin.",
+        "A Solid Plan is the reservation enabler: persistent buffs have 50% less reservation.",
+        "Pin is not a stun and does not stop ground effects or on-death explosions.",
+        "The 1.0 ammo change removes the reload cost of switching between two bolt skills."
+      ]
+    },
+    "bossing": {
+      "text": "The boss rotation is load, detonate, pin, refresh. Plant Stormblast Bolts until the five-bolt clip is in the ground around the target, then detonate with a Galvanic Rounds beam or a Mirage Archer grenade rather than a second Stormblast cast; 1.0 adds 30% more damage when a detonator sets them off, and the beams set them off by chaining. With Berserk and the Herald running and Trinity at resonance, the first detonation is the burst window, and Right Where We Want Them pins the boss out of its next action. Keep Sniper's Mark up, refresh Eternal Rage's rage, and re-plant whenever the boss moves out of the bolt field. Anything about exact damage, Spirit cost, Trinity resonance, Galvanic Rounds beam count or the 1.0 unique items the Maxroll guide lists (Enfolding Dawn, Painter's Servant, Constricting Command) is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician (Cptn Garbage, 1.0 Conquerors of Wraeclast, read 2026-12-11), https://poexile.com/builds/ideas/lightning-from-one-trigger (PoExile, 1.0, read 2026-12-11) and https://pathofexile2.com/news/683 (Grinding Gear Games, Content Update 1.0.0).",
+      "facts": [
+        "Plant the bolts, then detonate with a beam or the Mirage Archer grenade.",
+        "The 1.0 note gives 30% more damage when a detonator sets the bolts off.",
+        "Pin is the boss defence; keep moving because it does not stop ground effects."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-11",
+      "notes": [
+        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Maxroll Stormblast Bolts Tactician and PoExile's Lightning from one trigger, with the 1.0.0 Stormblast Bolts patch note quoted from GGG.",
+        "Pinned to the official 1.0.0 passive-tree export and RePoE 0.5.5.10 gems and items; Galvanic Rounds, Trinity and Eternal Rage are marked UNKNOWN with fallbacks and every step is authored, not measured.",
+        "Eleven steps across leveling, maps and endgame with the ascendancy gate at each trial and a level-100 gear target distinct from the starter crossbow."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11",
+  "gear": {
+    "campaign-opener": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 2 to 4 Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage",
+          "7% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% to Cold Resistance",
+          "10% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+10% to Lightning Resistance",
+          "12% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Lightning Damage to Attacks",
+          "+10 to maximum Life",
+          "6% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+10 to maximum Life",
+          "+8% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "Has 1 Charm Slots",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+8 to all Attributes",
+          "+10 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Lightning Damage to Attacks",
+          "+10% to Fire Resistance",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+12% to Lightning Resistance",
+          "+10 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-freeze": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 5 to 9 Physical Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage",
+          "9% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+27 to maximum Life",
+          "+13% to Cold Resistance",
+          "14% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+13% to Lightning Resistance",
+          "17% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 5 Lightning Damage to Attacks",
+          "+17 to maximum Life",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "13% increased Movement Speed",
+          "+17 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 1 Charm Slots",
+          "+11% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+8 to all Attributes",
+          "+16 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 5 Lightning Damage to Attacks",
+          "+14% to Fire Resistance",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+16% to Lightning Resistance",
+          "+14 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-rounds": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 8 to 14 Physical Damage",
+          "12% increased Attack Speed",
+          "10% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 7 to 13 Physical Damage",
+          "11% increased Attack Speed",
+          "9% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "+16% to Cold Resistance",
+          "18% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+16% to Lightning Resistance",
+          "22% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 8 Lightning Damage to Attacks",
+          "+24 to maximum Life",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "16% increased Movement Speed",
+          "+24 to maximum Life",
+          "+12% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 1 Charm Slots",
+          "+14% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+8 to all Attributes",
+          "+22 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 8 Lightning Damage to Attacks",
+          "+18% to Fire Resistance",
+          "+16% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+18 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-mark": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 8 to 14 Physical Damage",
+          "12% increased Attack Speed",
+          "10% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Adds 7 to 13 Physical Damage",
+          "11% increased Attack Speed",
+          "9% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "+16% to Cold Resistance",
+          "18% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+16% to Lightning Resistance",
+          "22% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 8 Lightning Damage to Attacks",
+          "+24 to maximum Life",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "16% increased Movement Speed",
+          "+24 to maximum Life",
+          "+12% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "Has 1 Charm Slots",
+          "+14% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+8 to all Attributes",
+          "+22 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 8 Lightning Damage to Attacks",
+          "+18% to Fire Resistance",
+          "+16% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+18 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      }
+    ],
+    "campaign-herald": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 11 to 19 Physical Damage",
+          "14% increased Attack Speed",
+          "12% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Physical Damage",
+          "13% increased Attack Speed",
+          "11% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+51 to maximum Life",
+          "+19% to Cold Resistance",
+          "22% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+19% to Lightning Resistance",
+          "27% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 11 Lightning Damage to Attacks",
+          "+31 to maximum Life",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "19% increased Movement Speed",
+          "+31 to maximum Life",
+          "+14% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots",
+          "+17% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+28 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 11 Lightning Damage to Attacks",
+          "+22% to Fire Resistance",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+24% to Lightning Resistance",
+          "+22 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "campaign-stormblast": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 14 to 24 Physical Damage",
+          "16% increased Attack Speed",
+          "14% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 23 Physical Damage",
+          "15% increased Attack Speed",
+          "13% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+63 to maximum Life",
+          "+22% to Cold Resistance",
+          "26% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+22% to Lightning Resistance",
+          "32% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 14 Lightning Damage to Attacks",
+          "+38 to maximum Life",
+          "14% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "22% increased Movement Speed",
+          "+38 to maximum Life",
+          "+16% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+34 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 14 Lightning Damage to Attacks",
+          "+26% to Fire Resistance",
+          "+24% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+26 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "campaign-ammo": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 14 to 24 Physical Damage",
+          "16% increased Attack Speed",
+          "14% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 23 Physical Damage",
+          "15% increased Attack Speed",
+          "13% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+63 to maximum Life",
+          "+22% to Cold Resistance",
+          "26% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+22% to Lightning Resistance",
+          "32% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 14 Lightning Damage to Attacks",
+          "+38 to maximum Life",
+          "14% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "22% increased Movement Speed",
+          "+38 to maximum Life",
+          "+16% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+34 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 14 Lightning Damage to Attacks",
+          "+26% to Fire Resistance",
+          "+24% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+28% to Lightning Resistance",
+          "+26 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 17 to 29 Physical Damage",
+          "18% increased Attack Speed",
+          "16% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 16 to 28 Physical Damage",
+          "17% increased Attack Speed",
+          "15% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+25% to Cold Resistance",
+          "30% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+25% to Lightning Resistance",
+          "37% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 17 Lightning Damage to Attacks",
+          "+45 to maximum Life",
+          "16% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life",
+          "+18% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "Has 2 Charm Slots",
+          "+23% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+40 to maximum Life",
+          "+12 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 17 Lightning Damage to Attacks",
+          "+30% to Fire Resistance",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+32% to Lightning Resistance",
+          "+30 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 20 to 34 Physical Damage",
+          "20% increased Attack Speed",
+          "18% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 33 Physical Damage",
+          "19% increased Attack Speed",
+          "17% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+87 to maximum Life",
+          "+28% to Cold Resistance",
+          "34% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "+28% to Lightning Resistance",
+          "42% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 20 Lightning Damage to Attacks",
+          "+52 to maximum Life",
+          "18% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "28% increased Movement Speed",
+          "+52 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "Has 2 Charm Slots",
+          "+26% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+46 to maximum Life",
+          "+12 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 20 Lightning Damage to Attacks",
+          "+34% to Fire Resistance",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "+36% to Lightning Resistance",
+          "+34 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "Adds 23 to 39 Physical Damage",
+          "22% increased Attack Speed",
+          "20% increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Adds 22 to 38 Physical Damage",
+          "21% increased Attack Speed",
+          "19% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+99 to maximum Life",
+          "+31% to Cold Resistance",
+          "38% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+125 to maximum Life",
+          "+31% to Lightning Resistance",
+          "47% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 23 Lightning Damage to Attacks",
+          "+59 to maximum Life",
+          "20% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "31% increased Movement Speed",
+          "+59 to maximum Life",
+          "+22% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 2 Charm Slots",
+          "+29% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Projectile Skills",
+          "+52 to maximum Life",
+          "+12 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 23 Lightning Damage to Attacks",
+          "+38% to Fire Resistance",
+          "+36% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "+40% to Lightning Resistance",
+          "+38 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Gemini Crossbow",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "Adds 26 to 44 Physical Damage",
+          "24% increased Attack Speed",
+          "22% increased Reload Speed"
+        ],
+        "note": "Gemini Crossbow's extra-bolt implicit is 0.5.5 item data; its 1.0 availability and exact implicit are UNKNOWN at the pin, so confirm the bolt count before paying for the base."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Rare Crossbow",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 25 to 43 Physical Damage",
+          "23% increased Attack Speed",
+          "21% increased Reload Speed"
+        ],
+        "note": "The inactive weapon set in a crossbow build: a second crossbow with reload speed so the ammo swap never waits on a reload."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Armour and Evasion Helmet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+111 to maximum Life",
+          "+34% to Cold Resistance",
+          "42% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Armour and Evasion Body Armour",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+140 to maximum Life",
+          "+34% to Lightning Resistance",
+          "52% increased Armour and Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Armour and Evasion Gloves",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 26 Lightning Damage to Attacks",
+          "+66 to maximum Life",
+          "22% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Armour and Evasion Boots",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "34% increased Movement Speed",
+          "+66 to maximum Life",
+          "+24% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rare Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "Has 2 Charm Slots",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Rare Amulet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Projectile Skills",
+          "+58 to maximum Life",
+          "+12 to Spirit"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 26 Lightning Damage to Attacks",
+          "+42% to Fire Resistance",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+44% to Lightning Resistance",
+          "+42 to maximum Life",
+          "12% increased Accuracy Rating"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-opener": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-freeze": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-rounds": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "campaign-mark": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 24,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      }
+    ],
+    "campaign-herald": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-stormblast": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 43,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-ammo": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 77,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 87,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@
       "className": "Sorceress",
       "ascendancy": "Stormweaver",
       "mainSkill": "Arc",
-      "summary": "A Sorceress that clears with Arc and pays for it from a mana pool: Orb of Storms supplies the Lightning Infusion, Mana Tempest and Sigil of Power supply the multipliers, and Archmage converts maximum mana into lightning damage while an energy shield pool carries the defence to Chaos Inoculation.",
+      "summary": "A Sorceress that clears with Arc and pays for it from a mana pool: Orb of Storms supplies the Lightning Infusion, Mana Tempest and Sigil of Power supply the multipliers, and Archmage converts maximum mana into lightning damage while an energy shield pool carries the defence to Chaos Inoculation. 1.0 halves the infusion to 100% more and leaves no cheap critical scaling, so the plan scales mana, shock and cast speed.",
       "familyId": "caster"
     },
     {
@@ -17,7 +17,7 @@
       "className": "Warrior",
       "ascendancy": "Titan",
       "mainSkill": "Boneshatter",
-      "summary": "A mace Warrior that primes packs with a Slam and deletes them with the Boneshatter shockwave.",
+      "summary": "A mace Warrior that primes a pack with a Slam and then detonates it with Boneshatter.",
       "familyId": "melee"
     },
     {
@@ -26,16 +26,25 @@
       "className": "Sorceress",
       "ascendancy": "Disciple of Varashta",
       "mainSkill": "Kelari, the Tainted Sands",
-      "summary": "A Sorceress that never fights alone: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Skeletal Snipers fill the screen, and a Skeletal Cleric keeps the army standing.",
+      "summary": "A Sorceress that fights through summoned bodies instead of casts: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Snipers carry the clear, and a Skeletal Cleric keeps the skeleton core standing.",
       "familyId": "minion"
     },
     {
-      "id": "grim-pillars-spell-totem-oracle",
-      "name": "Grim Pillars Spell Totem Oracle",
+      "id": "entangle-oracle",
+      "name": "Entangle Oracle",
       "className": "Druid",
       "ascendancy": "Oracle",
-      "mainSkill": "Grim Pillars",
-      "summary": "A Druid Oracle that levels as a physical spell caster, respecs into Spell Totem Grim Pillars once Ancestral Bond and enough Spirit are available, then pivots into a mana-stacking crit endgame.",
+      "mainSkill": "Entangle",
+      "summary": "A Druid Oracle that plants a vine field with Entangle and sets it off by casting Thunderstorm over the vines: the storm makes them Overgrown, Accelerated Growth turns that into nature explosions, and Thrashing Vines slams whatever survives.",
+      "familyId": "caster"
+    },
+    {
+      "id": "essence-drain-lich",
+      "name": "Essence Drain Lich",
+      "className": "Witch",
+      "ascendancy": "Lich",
+      "mainSkill": "Essence Drain",
+      "summary": "A Witch Lich that clears with one Contagion and one Essence Drain: the projectile leaves a chaos damage over time debuff and Contagion copies it to everything nearby.",
       "familyId": "caster"
     },
     {
@@ -62,17 +71,26 @@
       "className": "Witch",
       "ascendancy": "Infernalist",
       "mainSkill": "Skeletal Arsonist",
-      "summary": "A Witch that never fights alone: a Skeletal Sniper's Command detonates Volcano ignites in Act 1, Skeletal Arsonists replace it from Act 2, and Vaal Guard spectres take over the damage once Utzaal is open.",
+      "summary": "A Witch that never fights alone: Volcano ignites, a Skeletal Sniper Command detonates in Act 1, Skeletal Arsonists take over from Act 2, Vaal Guard spectres from Act 3, and in 1.0 the Infernalist adds a Demon Magus that casts the spells you socket into it.",
       "familyId": "minion"
     },
     {
-      "id": "minion-army-lich",
-      "name": "Minion Army Lich",
-      "className": "Witch",
-      "ascendancy": "Lich",
-      "mainSkill": "Bind Spectre",
-      "summary": "A Witch that never takes the hit herself: Energy Shield is the only life pool that matters, and three Lich notables turn it into the defence.",
+      "id": "minion-army-spirit-walker",
+      "name": "Minion Army Spirit Walker",
+      "className": "Huntress",
+      "ascendancy": "Spirit Walker",
+      "mainSkill": "Wild Protector",
+      "summary": "A Huntress that stops being the damage dealer at the Act 2 trial: the Trial of the Sekhemas buys Wild Protector, whose bear does not count against your companion limit, Tame Beast brings a beast out of the Act 1 and Act 3 hunting grounds, and The Natural Order lets that same skill drag the Mighty Silverfist out of the Jungle Ruins.",
       "familyId": "minion"
+    },
+    {
+      "id": "permafrost-bolt-witchhunter",
+      "name": "Permafrost Bolt Witchhunter",
+      "className": "Mercenary",
+      "ascendancy": "Witchhunter",
+      "mainSkill": "Permafrost Bolts",
+      "summary": "A crossbow Mercenary that freezes with Permafrost Bolts and cashes the freeze in with Fragmentation Rounds.",
+      "familyId": "hybrid"
     },
     {
       "id": "poisonburst-arrow-pathfinder",
@@ -80,35 +98,35 @@
       "className": "Ranger",
       "ascendancy": "Pathfinder",
       "mainSkill": "Poisonburst Arrow",
-      "summary": "A bow Ranger that puts one poison skill on the ground and lets it spread.",
+      "summary": "A poison bow Ranger whose poison chance comes from the skills, not the tree: Poisonburst Arrow bursts poison onto the pack, Herald of Plague spreads every poison you apply, Plague Bearer banks 6% of the damage and applies Necrotic, and Toxic Growth pustules carry the boss.",
       "familyId": "bow"
     },
     {
-      "id": "spark-comet-gemling-legionnaire",
-      "name": "Spark Comet Gemling Legionnaire",
-      "className": "Mercenary",
-      "ascendancy": "Gemling Legionnaire",
-      "mainSkill": "Spark",
-      "summary": "A Mercenary that casts a Sorceress spell: Spark fills the screen with piercing lightning projectiles, and every freeze, shock and ignite those projectiles apply feeds Cast on Elemental Ailment until it drops a Comet on the pack.",
-      "familyId": "caster"
+      "id": "shield-wall-warbringer",
+      "name": "Shield Wall Warbringer",
+      "className": "Warrior",
+      "ascendancy": "Warbringer",
+      "mainSkill": "Shield Wall",
+      "summary": "A Warrior that fights behind its own wall: Shield Wall plants a line of earthen segments, and your own Slams, Warcries and Shield Charge shatter them for the explosion, which deals 100% more damage when your own skills destroy it.",
+      "familyId": "melee"
     },
     {
-      "id": "twister-gemling-legionnaire",
-      "name": "Twister Gemling Legionnaire",
+      "id": "stormblast-bolts-tactician",
+      "name": "Stormblast Bolts Tactician",
       "className": "Mercenary",
-      "ascendancy": "Gemling Legionnaire",
-      "mainSkill": "Twister",
-      "summary": "A spear Mercenary that moves with Whirling Slash and kills with the Twisters it leaves behind.",
+      "ascendancy": "Tactician",
+      "mainSkill": "Stormblast Bolts",
+      "summary": "A crossbow Mercenary that shoots one kind of bolt to clear and stacks another in the boss.",
       "familyId": "hybrid"
     },
     {
-      "id": "twister-spirit-walker-huntress",
-      "name": "Twister Spirit Walker",
-      "className": "Huntress",
-      "ascendancy": "Spirit Walker",
-      "mainSkill": "Twister",
-      "summary": "A Huntress that keeps Twister as the main skill and builds a beast pack around it: Whirling Slash feeds the whirlwind, Barrage repeats the cast, The Taming supplies every elemental ground type, and Wild Protector, The Natural Order and The Mórrigan's Balance turn the same spear into companion damage.",
-      "familyId": "hybrid"
+      "id": "trinity-cyclone-master-at-arms",
+      "name": "Trinity Cyclone Master at Arms",
+      "className": "Duelist",
+      "ascendancy": "Master at Arms",
+      "mainSkill": "Cyclone",
+      "summary": "A Duelist that spins: Cyclone on a one-hand sword and shield for clear, Worldcutter on a two-hand axe for single target, with Trinity balancing three elements, Herald of Blood adding the physical layer, and the Echoing Strikes package repeating the hits.",
+      "familyId": "melee"
     },
     {
       "id": "whirling-assault-martial-artist",
@@ -116,7 +134,7 @@
       "className": "Monk",
       "ascendancy": "Martial Artist",
       "mainSkill": "Whirling Assault",
-      "summary": "A quarterstaff Monk that spins Whirling Assault through a pack and lets Herald explosions finish what the spin misses.",
+      "summary": "A quarterstaff Monk that commits to one slow Whirling Assault, duplicates it with the 1.0 Hollow Form, and turns the bell cluster into guaranteed critical hits.",
       "familyId": "melee"
     }
   ]

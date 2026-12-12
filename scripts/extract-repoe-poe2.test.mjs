@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRegistry, maintenanceCatalogue } from './extract-repoe-poe2.mjs';
+import { PIN, buildRegistry, maintenanceCatalogue } from './extract-repoe-poe2.mjs';
 
 const review = {
-  targetBuildId: '26744644',
-  dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
+  targetBuildId: PIN.targetBuildId,
+  dataCommit: PIN.dataCommit,
   classes: [{
     sourceId: 'Map', name: 'Waystones', probe: 'class-known',
     clientLoad: 'accepted', clientMatch: 'matched',

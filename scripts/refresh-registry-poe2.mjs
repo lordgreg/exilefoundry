@@ -93,8 +93,10 @@ export function mergeRegistry(review, { classes, currencyNames }) {
   const next = structuredClone(review);
   const existingClasses = new Set(next.classes.map(({ name }) => name));
   const existingBases = new Set(next.bases.map(({ name }) => name));
+  const removedClasses = new Set((next.removedClasses ?? []).map(({ name }) => name));
+  const removedBases = new Set((next.removedBases ?? []).map(({ name }) => name));
   for (const name of [...classes].sort()) {
-    if (existingClasses.has(name)) continue;
+    if (existingClasses.has(name) || removedClasses.has(name)) continue;
     next.classes.push({
       sourceId: null,
       name,
@@ -105,7 +107,7 @@ export function mergeRegistry(review, { classes, currencyNames }) {
     });
   }
   for (const name of [...currencyNames].sort()) {
-    if (existingBases.has(name)) continue;
+    if (existingBases.has(name) || removedBases.has(name)) continue;
     next.bases.push({
       sourceId: null,
       name,

@@ -1,16 +1,18 @@
-import grimPillars from '../builds-poe2/grim-pillars-spell-totem-oracle.json';
-import twisterGemling from '../builds-poe2/twister-gemling-legionnaire.json';
+import entangleOracle from '../builds-poe2/entangle-oracle.json';
+import essenceDrainLich from '../builds-poe2/essence-drain-lich.json';
 import whirlingAssaultMartialArtist from '../builds-poe2/whirling-assault-martial-artist.json';
-import twisterSpiritWalker from '../builds-poe2/twister-spirit-walker-huntress.json';
+import minionArmySpiritWalker from '../builds-poe2/minion-army-spirit-walker.json';
 import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye-poe2.json';
 import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
 import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
 import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';
-import sparkCometGemling from '../builds-poe2/spark-comet-gemling-legionnaire.json';
 import arcStormweaver from '../builds-poe2/arc-stormweaver.json';
 import poisonburstPathfinder from '../builds-poe2/poisonburst-arrow-pathfinder.json';
-import minionArmyLich from '../builds-poe2/minion-army-lich.json';
 import lightningSpearAmazon from '../builds-poe2/lightning-spear-amazon.json';
+import permafrostBoltWitchhunter from '../builds-poe2/permafrost-bolt-witchhunter.json';
+import stormblastBoltsTactician from '../builds-poe2/stormblast-bolts-tactician.json';
+import trinityCycloneMasterAtArms from '../builds-poe2/trinity-cyclone-master-at-arms.json';
+import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -104,19 +106,21 @@ export interface Poe2Guide {
 }
 
 export const POE2_GUIDES: readonly Poe2Guide[] = [
-  grimPillars as unknown as Poe2Guide,
-  twisterGemling as unknown as Poe2Guide,
+  entangleOracle as unknown as Poe2Guide,
+  essenceDrainLich as unknown as Poe2Guide,
   whirlingAssaultMartialArtist as unknown as Poe2Guide,
-  twisterSpiritWalker as unknown as Poe2Guide,
+  minionArmySpiritWalker as unknown as Poe2Guide,
   iceShotDeadeye as unknown as Poe2Guide,
   djinnDisciple as unknown as Poe2Guide,
   minionArmyInfernalist as unknown as Poe2Guide,
   boneshatterTitan as unknown as Poe2Guide,
-  sparkCometGemling as unknown as Poe2Guide,
   arcStormweaver as unknown as Poe2Guide,
   poisonburstPathfinder as unknown as Poe2Guide,
-  minionArmyLich as unknown as Poe2Guide,
   lightningSpearAmazon as unknown as Poe2Guide,
+  permafrostBoltWitchhunter as unknown as Poe2Guide,
+  stormblastBoltsTactician as unknown as Poe2Guide,
+  trinityCycloneMasterAtArms as unknown as Poe2Guide,
+  shieldWallWarbringer as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {

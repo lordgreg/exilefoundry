@@ -42,6 +42,7 @@ export default function SaveBuildPanel({
   onFileNameChange,
   onLoad,
   onLoadFile,
+  onUpdateFile,
   onSaved,
   onUpdated,
   onWritten,
@@ -77,6 +78,8 @@ export default function SaveBuildPanel({
   onLoad: (build: SavedBuild) => void;
   /** Loads an ExileFoundry filter from the connected folder into the builder. */
   onLoadFile: (file: FilterFileInfo) => void;
+  /** Regenerates and rewrites an outdated file, defaulting to a load. */
+  onUpdateFile?: (file: FilterFileInfo) => void;
   onSaved: (build: SavedBuild) => void;
   onUpdated: (build: SavedBuild) => void;
   /** Called after the .filter file is written to the folder. */
@@ -324,6 +327,16 @@ export default function SaveBuildPanel({
                       <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
                       <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
                       <td className="py-1">
+                        {updateKind !== null && file.selection && (
+                          <button
+                            type="button"
+                            title={`Load the saved selection in ${file.name} and rewrite it with the current presets`}
+                            onClick={() => (onUpdateFile ?? onLoadFile)(file)}
+                            className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
+                          >
+                            Update
+                          </button>
+                        )}
                         {file.selection && file.name !== fileName && (
                           <button
                             type="button"

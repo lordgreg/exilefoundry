@@ -283,7 +283,7 @@ const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> =
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
 const JEWELLERY_CLASSES = ['Amulets', 'Belts', 'Rings'] as const;
 const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms', 'Talismans'] as const;
-const SHIELD_CLASSES = ['Shields', 'Bucklers', 'Foci'] as const;
+const SHIELD_CLASSES = ['Bucklers', 'Crest Shields', 'Targes', 'Tower Shields', 'Foci'] as const;
 const WEAPON_CLASSES = [
   'Bows',
   'Claws',

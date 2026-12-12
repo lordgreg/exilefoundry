@@ -34,6 +34,7 @@ function build(
     medal?: BuildIndexEntry['medal'];
     chips?: BuildChip[];
     verifiedAt?: string;
+    createdAt?: string;
     name?: string;
   } = {},
 ): BuildIndexEntry {
@@ -50,7 +51,8 @@ function build(
     medal: options.medal,
     chips: options.chips ?? [{ label: 'SSF', kind: 'ssf' }],
     verifiedAt: options.verifiedAt,
-  };
+    createdAt: options.createdAt,
+  } as BuildIndexEntry;
 }
 
 const state = (overrides: Partial<CatalogueState> = {}): CatalogueState => ({
@@ -230,6 +232,13 @@ describe('catalogue order', () => {
       'b',
       'd',
     ]);
+  });
+
+  it('breaks a same-day update tie by the authored date, so both directions differ', () => {
+    const older = build('older', { name: 'Zulu', verifiedAt: '2026-12-11', createdAt: '2026-12-07' });
+    const newer = build('newer', { name: 'Alpha', verifiedAt: '2026-12-11', createdAt: '2026-12-11' });
+    expect(sortBuilds([older, newer], 'newest', 'desc').map((b) => b.id)).toEqual(['newer', 'older']);
+    expect(sortBuilds([older, newer], 'newest', 'asc').map((b) => b.id)).toEqual(['older', 'newer']);
   });
 
   it('breaks ties by name so the same controls always give the same page', () => {
