@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '37 5 * * *'
   workflow_dispatch:
+    inputs:
+      restyle:
+        description: 'Rewrite existing post titles and bodies (needs Manage Threads)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +44,13 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
           DISCORD_FORUM_CHANNEL_ID: ${{ vars.DISCORD_FORUM_CHANNEL_ID }}
-        run: npm run feedback:refresh
+          RESTYLE: ${{ inputs.restyle }}
+        run: |
+          if [ "${RESTYLE:-false}" = "true" ]; then
+            npm run feedback:refresh -- --restyle
+          else
+            npm run feedback:refresh
+          fi
       - name: Did any vote change?
         id: votes
         run: |
