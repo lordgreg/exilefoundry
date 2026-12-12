@@ -2,9 +2,9 @@ import data from '../generated/poe1/feedback.json';
 import type { BuildFeedback, FeedbackData } from '../core/feedback.ts';
 
 /**
- * The baked visitor feedback. GitHub reactions are fetched by the weekly
- * `feedback` Action and committed, so the page reads counts from the same
- * offline bundle as the rest of the build data.
+ * The baked visitor feedback. Reactions in the community Discord are fetched by
+ * the daily `feedback` Action and committed, so the page reads counts from the
+ * same offline bundle as the rest of the build data.
  */
 const feedback = data as unknown as FeedbackData;
 

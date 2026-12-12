@@ -1,0 +1,126 @@
+import type { FeedbackCounts } from './feedback.ts';
+import { SITE_ORIGIN } from './site.ts';
+
+/**
+ * Discord payloads for guide feedback.
+ *
+ * Each verified build has one post in the `#build-feedback` forum channel, and
+ * visitors vote with the 👍/👎 reactions on its starter message. The scheduled
+ * `feedback` Action reads those reactions and bakes the counts into
+ * `src/generated/poe1/feedback.json`, so the site never calls Discord at
+ * runtime.
+ *
+ * This module is the pure half: reaction counting and the post text, with no
+ * Node or browser APIs. The REST calls live in `scripts/discord.mjs`.
+ */
+
+/** The two reactions the site counts; every other reaction is ignored. */
+export const UP_REACTION = '👍';
+export const DOWN_REACTION = '👎';
+
+/** A forum post older than this still accepts votes, it just stops showing. */
+export const THREAD_AUTO_ARCHIVE_MINUTES = 10080;
+
+/** Emojis arrive as `{ id: null, name }` for unicode reactions. */
+export interface DiscordEmoji {
+  id: string | null;
+  name: string | null;
+}
+
+export interface DiscordReaction {
+  emoji: DiscordEmoji;
+  /** Unique users who reacted, including the reader itself. */
+  count: number;
+  /** True when the bot that read the message owns this reaction. */
+  me?: boolean;
+}
+
+export interface DiscordMessage {
+  id: string;
+  content: string;
+  reactions?: readonly DiscordReaction[];
+}
+
+/** Stable marker in the starter message; survives a title edit. */
+export function feedbackMarker(buildId: string): string {
+  return `<!-- buildpath-feedback:${buildId} -->`;
+}
+
+/** The build a starter message belongs to, if it carries the marker. */
+export function parseFeedbackMarker(content: string): string | undefined {
+  return /<!-- buildpath-feedback:([a-z0-9-]+) -->/.exec(content)?.[1];
+}
+
+/**
+ * Counts votes, not reactions. The bot seeds both reactions on every post so
+ * members can click instead of hunting the emoji picker, so its own reaction is
+ * subtracted rather than counted as a vote.
+ */
+export function reactionCounts(
+  message: Pick<DiscordMessage, 'reactions'>,
+): FeedbackCounts {
+  let up = 0;
+  let down = 0;
+  for (const reaction of message.reactions ?? []) {
+    const votes = Math.max(0, reaction.count - (reaction.me ? 1 : 0));
+    if (reaction.emoji.name === UP_REACTION) up += votes;
+    else if (reaction.emoji.name === DOWN_REACTION) down += votes;
+  }
+  return { up, down };
+}
+
+/**
+ * The forum post title. The channel name already says "feedback", so the title
+ * is the build name alone.
+ */
+export function feedbackThreadTitle(build: { name: string }): string {
+  return build.name.slice(0, 100);
+}
+
+/** The starter message. Same rule as the issue it replaces: feedback, not a rank. */
+export function feedbackThreadBody(build: { id: string; name: string }): string {
+  return [
+    `Vote with ${UP_REACTION} if this guide worked for you, and ${DOWN_REACTION} if it did not.`,
+    '',
+    `This post is **guide feedback, not a popularity ranking**. The catalogue order stays editorial, and votes never change a build's rating.`,
+    '',
+    `Guide: ${SITE_ORIGIN}/build.html#build=${build.id}`,
+    '',
+    feedbackMarker(build.id),
+  ].join('\n');
+}
+
+export interface ForumThreadPayload {
+  name: string;
+  auto_archive_duration: number;
+  message: {
+    content: string;
+    allowed_mentions: { parse: never[] };
+  };
+}
+
+/** Body for `POST /channels/{forum_id}/threads`. */
+export function forumThreadPayload(build: {
+  id: string;
+  name: string;
+}): ForumThreadPayload {
+  return {
+    name: feedbackThreadTitle(build),
+    auto_archive_duration: THREAD_AUTO_ARCHIVE_MINUTES,
+    message: {
+      content: feedbackThreadBody(build),
+      // A build name is authored text; a post must never ping for it.
+      allowed_mentions: { parse: [] },
+    },
+  };
+}
+
+/** Public link to a forum post. */
+export function forumThreadUrl(guildId: string, threadId: string): string {
+  return `https://discord.com/channels/${guildId}/${threadId}`;
+}
+
+/** Reaction URL segment for `PUT .../reactions/{emoji}/@me`. */
+export function reactionPath(emoji: string): string {
+  return encodeURIComponent(emoji);
+}

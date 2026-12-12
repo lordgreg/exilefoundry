@@ -21,8 +21,15 @@ first question is usually enough to find the right one.
 | `#announcements` | New guides, preset and filter changes, releases, downtime |
 | `#general` | Anything Path of Exile that is not a question or a report |
 | `#help` | Progression, gear, passive tree, PoB codes, filter install, tiers, hidden items |
-| `#feedback` | Filter bugs, guide steps that do not match, feature requests |
+| `#build-feedback` | One post per verified guide: vote 👍 or 👎, and say which step does not match |
+| `#site-feedback` | Filter bugs, feature requests and corrections that are not tied to one guide |
 | `#staff` | Moderation and reports, visible to staff only |
+
+`#build-feedback` is a forum channel: every verified build guide has exactly one
+post there, and the reactions on that post are the guide's feedback counts. Vote
+👍 if the guide worked for you and 👎 if it did not. Votes are feedback, not a
+ranking: they never change the catalogue order or editorial rating, and the
+guide pages read the counts from committed data rather than from Discord.
 
 There is no trading, no price-checking and no recruitment here. Those exist in
 better-run places, and keeping them out is what lets the help channels stay
@@ -63,6 +70,7 @@ can.
 
 Path of Exile 2 guides and the PoE 2 beta filter builder are public on the
 site. The server has no dedicated Path of Exile 2 channel, so PoE 2 questions
-belong in `#help` and PoE 2 bugs and feedback in `#feedback`, with the same
-details as above. [Supported games](./games.html) is the only place to check
-what is live.
+belong in `#help` and PoE 2 bugs and feedback in `#site-feedback`, with the same
+details as above. PoE 2 guides have no `#build-feedback` post yet, so their
+pages show no vote counts. [Supported games](./games.html) is the only place to
+check what is live.

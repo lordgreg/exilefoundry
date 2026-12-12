@@ -1,161 +1,240 @@
 #!/usr/bin/env node
 /**
- * Refreshes the baked visitor feedback for every verified build.
+ * Refreshes the baked visitor feedback for every verified PoE 1 build.
  *
- *   npm run feedback:refresh            # create missing issues, fetch counts
+ *   npm run feedback:refresh            # create missing posts, fetch counts
  *   npm run feedback:refresh -- --dry-run
  *
- * Each build gets one `guide-feedback` issue; visitors vote with the 👍/👎
- * reactions on it. This script reads those reactions through the GitHub CLI and
- * writes `src/generated/poe1/feedback.json`, so the static site never calls GitHub
- * at runtime. It creates an issue only when the build has none, and it leaves
- * `fetchedAt` alone when no count moved, so a quiet week produces no PR.
+ * Each verified build gets one post in the `#build-feedback` forum channel, and
+ * visitors vote with the 👍/👎 reactions on its starter message. This script
+ * reads those reactions through the Discord bot API and writes
+ * `src/generated/poe1/feedback.json`, so the static site never calls Discord at
+ * runtime. It creates a post only when the build has none, and it leaves
+ * `fetchedAt` alone when no count moved, so a quiet day produces no PR.
  *
- * Needs an authenticated `gh` (locally) or `GH_TOKEN` (in Actions).
+ * Requires a bot with `View Channels`, `Read Message History`, `Create Posts`
+ * and `Add Reactions`, plus:
+ *
+ *   DISCORD_BOT_TOKEN          bot token
+ *   DISCORD_GUILD_ID           server that owns the forum channel
+ *   DISCORD_FORUM_CHANNEL_ID   the `#build-feedback` forum channel
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DiscordRequestError, discordRequest } from '../discord.mjs';
 import {
-  FEEDBACK_LABEL,
-  FEEDBACK_REPO,
-  feedbackIssueBody,
-  feedbackIssueMarker,
-  feedbackIssueTitle,
-  summariseReactions,
-} from '../../src/core/feedback.ts';
+  DOWN_REACTION,
+  UP_REACTION,
+  forumThreadPayload,
+  forumThreadUrl,
+  parseFeedbackMarker,
+  reactionCounts,
+  reactionPath,
+} from '../../src/core/discord.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const outPath = resolve(root, 'src/generated/poe1/feedback.json');
 const dryRun = process.argv.includes('--dry-run');
-const repo = process.env.GH_REPO ?? FEEDBACK_REPO;
 
-function gh(...args) {
-  return execFileSync('gh', args, {
-    encoding: 'utf8',
-    env: process.env,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }).trim();
+const token = process.env.DISCORD_BOT_TOKEN;
+const guildId = process.env.DISCORD_GUILD_ID;
+const forumId = process.env.DISCORD_FORUM_CHANNEL_ID;
+
+/** The starter message is the oldest message in the thread. */
+async function readStarterMessage(threadId) {
+  const messages = await discordRequest(
+    `/channels/${threadId}/messages?after=0&limit=1`,
+    { token },
+  );
+  return Array.isArray(messages) ? messages[0] : undefined;
 }
 
-const index = JSON.parse(
-  readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-);
-const verified = index.builds
-  .filter((build) => build.status === 'verified')
-  .sort((a, b) => a.id.localeCompare(b.id));
+/** Every thread in the forum, active and archived, so adoption never duplicates. */
+async function listForumThreads() {
+  const threads = [];
+  const active = await discordRequest(`/guilds/${guildId}/threads/active`, {
+    token,
+  });
+  for (const thread of active.threads ?? []) {
+    if (thread.parent_id === forumId) threads.push(thread.id);
+  }
 
-gh(
-  'label',
-  'create',
-  FEEDBACK_LABEL,
-  '--description',
-  'Visitor feedback on a build guide',
-  '--color',
-  '0E8A16',
-  '--force',
-  '--repo',
-  repo,
-);
+  let before;
+  for (let page = 0; page < 10; page += 1) {
+    const query = before
+      ? `?limit=100&before=${encodeURIComponent(before)}`
+      : '?limit=100';
+    const archived = await discordRequest(
+      `/channels/${forumId}/threads/archived/public${query}`,
+      { token },
+    );
+    const pageThreads = archived.threads ?? [];
+    for (const thread of pageThreads) threads.push(thread.id);
+    if (!archived.has_more) break;
+    before = pageThreads.at(-1)?.thread_metadata?.archive_timestamp;
+    if (!before) break;
+  }
 
-const listed = JSON.parse(
-  gh(
-    'issue',
-    'list',
-    '--label',
-    FEEDBACK_LABEL,
-    '--state',
-    'all',
-    '--limit',
-    '200',
-    '--json',
-    'number,body',
-    '--repo',
-    repo,
-  ),
-);
+  return threads;
+}
 
-/** Marker -> lowest issue number, so a duplicate thread never wins. */
-const issueByMarker = new Map();
-for (const issue of listed) {
-  const match = /<!-- buildpath-feedback:([a-z0-9-]+) -->/.exec(issue.body ?? '');
-  if (!match) continue;
-  const current = issueByMarker.get(match[1]);
-  if (current === undefined || issue.number < current) {
-    issueByMarker.set(match[1], issue.number);
+/** Seed both reactions so members click instead of hunting the emoji picker. */
+async function seedReactions(threadId, messageId) {
+  for (const emoji of [UP_REACTION, DOWN_REACTION]) {
+    await discordRequest(
+      `/channels/${threadId}/messages/${messageId}/reactions/${reactionPath(emoji)}/@me`,
+      { token, method: 'PUT' },
+    );
   }
 }
 
-const missing = verified.filter((build) => !issueByMarker.has(build.id));
+async function main() {
+  for (const [name, value] of Object.entries({
+    DISCORD_BOT_TOKEN: token,
+    DISCORD_GUILD_ID: guildId,
+    DISCORD_FORUM_CHANNEL_ID: forumId,
+  })) {
+    if (!value) throw new Error(`${name} is not set; cannot read guide feedback.`);
+  }
 
-if (dryRun) {
+  const channel = await discordRequest(`/channels/${forumId}`, { token });
+  if (channel.type !== 15) {
+    throw new Error(
+      `DISCORD_FORUM_CHANNEL_ID points at "${channel.name}" (type ${channel.type}), not a forum channel.`,
+    );
+  }
+
+  const index = JSON.parse(
+    readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
+  );
+  const verified = index.builds
+    .filter((build) => build.status === 'verified')
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const previous = existsSync(outPath)
+    ? JSON.parse(readFileSync(outPath, 'utf8'))
+    : null;
+  const known = previous?.builds ?? {};
+
+  /** build id -> { thread, message, up, down } */
+  const resolved = new Map();
+
+  for (const build of verified) {
+    const cached = known[build.id];
+    if (!cached?.thread || !cached?.message) continue;
+    try {
+      const message = await discordRequest(
+        `/channels/${cached.thread}/messages/${cached.message}`,
+        { token },
+      );
+      resolved.set(build.id, {
+        thread: cached.thread,
+        message: cached.message,
+        ...reactionCounts(message),
+      });
+    } catch (error) {
+      // A deleted post is recreated; a permission failure is not masked.
+      if (error instanceof DiscordRequestError && error.status === 404) continue;
+      throw error;
+    }
+  }
+
+  /** A partial listing must abort before anything is created. */
+  const needPost = verified.filter((build) => !resolved.has(build.id));
+  if (needPost.length > 0) {
+    const byBuild = new Map();
+    for (const threadId of await listForumThreads()) {
+      const starter = await readStarterMessage(threadId);
+      const buildId = starter ? parseFeedbackMarker(starter.content) : undefined;
+      if (!buildId) continue;
+      const found = {
+        thread: threadId,
+        message: starter.id,
+        ...reactionCounts(starter),
+      };
+      const existing = byBuild.get(buildId);
+      // Duplicate posts are a human mistake; the oldest one owns the votes.
+      if (!existing || BigInt(threadId) < BigInt(existing.thread)) {
+        byBuild.set(buildId, found);
+      }
+    }
+    for (const build of [...needPost]) {
+      const found = byBuild.get(build.id);
+      if (!found) continue;
+      resolved.set(build.id, found);
+      needPost.splice(needPost.indexOf(build), 1);
+    }
+  }
+
+  if (dryRun) {
+    console.log(
+      `${verified.length} verified builds, ${resolved.size} posts found, ${needPost.length} would be created`,
+    );
+    for (const build of needPost) {
+      const payload = forumThreadPayload(build);
+      console.log(`\n${payload.name}\n${payload.message.content}`);
+    }
+    return;
+  }
+
+  for (const build of needPost) {
+    const thread = await discordRequest(`/channels/${forumId}/threads`, {
+      token,
+      method: 'POST',
+      body: forumThreadPayload(build),
+    });
+    const starter = await readStarterMessage(thread.id);
+    if (!starter) {
+      throw new Error(
+        `${build.id}: created thread ${thread.id} but found no starter message.`,
+      );
+    }
+    await seedReactions(thread.id, starter.id);
+    resolved.set(build.id, {
+      thread: thread.id,
+      message: starter.id,
+      up: 0,
+      down: 0,
+    });
+    console.log(`${build.id}: created post ${thread.id}`);
+  }
+
+  const builds = {};
+  for (const build of verified) {
+    const entry = resolved.get(build.id);
+    if (!entry) continue;
+    builds[build.id] = {
+      thread: entry.thread,
+      message: entry.message,
+      url: forumThreadUrl(guildId, entry.thread),
+      up: entry.up,
+      down: entry.down,
+    };
+  }
+
+  if (previous && JSON.stringify(previous.builds) === JSON.stringify(builds)) {
+    console.log('feedback unchanged; fetchedAt left alone');
+    return;
+  }
+
+  writeFileSync(
+    outPath,
+    `${JSON.stringify(
+      { schemaVersion: 1, fetchedAt: new Date().toISOString(), builds },
+      null,
+      2,
+    )}\n`,
+  );
   console.log(
-    `${verified.length} verified builds, ${issueByMarker.size} issues found, ${missing.length} would be created`,
+    `feedback: ${verified.length} builds, ${Object.values(builds).reduce(
+      (total, entry) => total + entry.up + entry.down,
+      0,
+    )} votes`,
   );
-  for (const build of missing) {
-    console.log(`\n${feedbackIssueTitle(build.name)}\n${feedbackIssueBody(build)}`);
-  }
-  process.exit(0);
 }
 
-for (const build of missing) {
-  const url = gh(
-    'issue',
-    'create',
-    '--title',
-    feedbackIssueTitle(build.name),
-    '--body',
-    feedbackIssueBody(build),
-    '--label',
-    FEEDBACK_LABEL,
-    '--repo',
-    repo,
-  );
-  const number = Number(url.split('/').pop());
-  if (!Number.isInteger(number) || number <= 0) {
-    throw new Error(`${build.id}: could not read the new issue number from "${url}"`);
-  }
-  issueByMarker.set(build.id, number);
-  console.log(`${build.id}: created issue #${number}`);
-}
-
-const builds = {};
-for (const build of verified) {
-  const issue = issueByMarker.get(build.id);
-  const contents = gh(
-    'api',
-    '--paginate',
-    `repos/${repo}/issues/${issue}/reactions?per_page=100`,
-    '--jq',
-    '.[].content',
-  )
-    .split('\n')
-    .filter(Boolean);
-  builds[build.id] = {
-    issue,
-    url: `https://github.com/${repo}/issues/${issue}`,
-    ...summariseReactions(contents),
-  };
-}
-
-const previous = existsSync(outPath)
-  ? JSON.parse(readFileSync(outPath, 'utf8'))
-  : null;
-if (previous && JSON.stringify(previous.builds) === JSON.stringify(builds)) {
-  console.log('feedback unchanged; fetchedAt left alone');
-  process.exit(0);
-}
-
-const report = {
-  schemaVersion: 1,
-  fetchedAt: new Date().toISOString(),
-  builds,
-};
-writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
-console.log(
-  `feedback: ${verified.length} builds, ${Object.values(builds).reduce(
-    (total, entry) => total + entry.up + entry.down,
-    0,
-  )} votes`,
-);
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});
