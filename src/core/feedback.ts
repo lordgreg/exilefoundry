@@ -3,7 +3,7 @@
  *
  * The site is static and makes no runtime network calls, so votes live on a
  * per-build post in the `#build-feedback` forum channel and a scheduled Action
- * bakes the counts into `src/generated/poe1/feedback.json`. This module owns the
+ * bakes the counts into `src/generated/<game>/feedback.json`. This module owns the
  * baked-data contract; `src/core/discord.ts` owns the post text and reaction
  * counting.
  */

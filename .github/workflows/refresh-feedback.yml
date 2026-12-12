@@ -43,7 +43,9 @@ jobs:
       - name: Did any vote change?
         id: votes
         run: |
-          if git status --porcelain --untracked-files=all -- src/generated/poe1/feedback.json | grep -q .; then
+          if git status --porcelain --untracked-files=all -- \
+            src/generated/poe1/feedback.json \
+            src/generated/poe2/feedback.json | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -57,7 +59,7 @@ jobs:
           Automated guide feedback refresh.
 
           - Source: 👍/👎 reactions on the per-build posts in the `#build-feedback` Discord forum channel.
-          - Counts are written to `src/generated/poe1/feedback.json`; the site makes no network call and publishes no usernames or message content.
+          - Counts are written to `src/generated/<game>/feedback.json`; the site makes no network call and publishes no usernames or message content.
           - Votes are feedback, not a ranking: catalogue order and editorial ratings are untouched.
           - `fetchedAt` moves only when the baked data changes (counts, build set or post URLs), so a quiet run produces no diff and no PR.
           - One rolling branch (`automation/refresh-feedback`) and one rolling PR are updated by later runs.
@@ -72,5 +74,5 @@ jobs:
             --category feedback \
             --branch automation/refresh-feedback \
             --title "chore(feedback): refresh guide votes" \
-            --paths "src/generated/poe1/feedback.json" \
+            --paths "src/generated/poe1/feedback.json,src/generated/poe2/feedback.json" \
             --body-file "$RUNNER_TEMP/refresh-feedback-body.md"
