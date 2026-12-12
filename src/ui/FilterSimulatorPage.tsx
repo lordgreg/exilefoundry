@@ -5,6 +5,7 @@ import { APP_VERSION } from '../version.ts';
 import { loadCustomRules } from './rules/storage.ts';
 import {
   asSelected,
+  coerceWizardState,
   parseWizardHash,
   wizardHash,
   type WizardState,
@@ -28,6 +29,20 @@ function latestBuilderHash(): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The default Minion family preset, used only for a first visit with no filter
+ * selected. It is a real compiled selection, not a separate demo filter, so the
+ * simulator runs the same rules and matcher as the builder.
+ */
+const SAMPLE_STATE: WizardState = coerceWizardState({
+  mode: 'family',
+  familyId: 'minion',
+});
+
+function sampleSelectionHash(): string {
+  return wizardHash(SAMPLE_STATE);
 }
 
 function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status: 'ready' }> }) {
@@ -116,17 +131,32 @@ function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status
 
   if (!filter) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6">
+      <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-5 px-6">
         <PageHeading
-          title="No filter selected"
-          description="Pick how you want to build a filter first, then the loot simulator shows what it would label."
+          eyebrow="Loot simulator"
+          title="See a filter in action"
+          description="Try a real ExileFoundry preset on sample drops, or open the builder to make a filter for your own build."
         />
-        <a
-          href="./filter.html"
-          className="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950"
-        >
-          Open the builder
-        </a>
+        <p className="text-xs text-zinc-400">
+          Sample: Minion family preset, leveling, soft strictness.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              window.location.hash = sampleSelectionHash();
+            }}
+            className="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-gold-300"
+          >
+            Try a sample filter
+          </button>
+          <a
+            href="./filter.html"
+            className="rounded-lg border border-ink-600 px-4 py-2 text-sm text-zinc-300 hover:border-ink-500"
+          >
+            Open the builder
+          </a>
+        </div>
       </main>
     );
   }
