@@ -39,25 +39,22 @@ describe('PoE 2 gem metadata', () => {
   });
 
   it('resolves the role-specific variant', () => {
-    expect(poe2GemFact('Unleash', 'link')?.kind).toBe('support');
-    expect(poe2GemFact('Unleash', 'main')?.kind).toBe('skill');
+    expect(poe2GemFact('Accelerated Growth', 'link')?.kind).toBe('support');
+    expect(poe2GemFact('Accelerated Growth', 'main')?.kind).toBe('skill');
     expect(poe2GemFact('Contagion', 'main')?.kind).toBe('skill');
-    expect(poe2GemFact('Grim Pillars', 'link')?.kind).toBe('skill');
   });
 
   it('keeps the game colour and attribute for hybrid gems', () => {
     expect(poe2GemFact('Contagion')?.colour).toBe('blue');
     expect(poe2GemFact('Volcano')?.colour).toBe('white');
-    expect(poe2GemFact('Swift Affliction I')?.colour).toBe('green');
-    expect(poe2GemFact('Grim Pillars')?.colour).toBe('white');
+    expect(poe2GemFact('Charged Staff')?.colour).toBe('white');
+    expect(poe2GemFact('Charged Staff')?.attribute).toBe('Dexterity / Intelligence');
     expect(poe2GemFact('Volcano')?.attribute).toBe('Strength / Intelligence');
   });
 
   it('keeps the guide alias and the source record name', () => {
-    expect(poe2GemFact('Blood Magic')?.sourceName).toBe('Lifetap');
-    expect(poe2GemFacts('Interlude III')[0]?.sourceName).toBe('Remnant Potency III');
-    expect(poe2GemFacts("Morrigan's Insight")[0]?.sourceName).toBe("Mórrigan's Insight");
     expect(poe2GemFact('Skeletal Warrior Minion')?.sourceName).toBe('Skeletal Warrior');
+    expect(poe2GemFact('Skeletal Sniper Minion')?.sourceName).toBe('Skeletal Sniper');
   });
 
   it('returns no facts for an unknown name', () => {
@@ -65,11 +62,11 @@ describe('PoE 2 gem metadata', () => {
     expect(poe2GemFacts('Not A Real Gem')).toEqual([]);
   });
 
-  it('records the pinned 0.5.5 provenance', () => {
+  it('records the pinned 1.0.0.2.4 provenance', () => {
     expect(POE2_GEM_DATA.source.repository).toBe('repoe-fork/poe2');
     expect(POE2_GEM_DATA.source.commit).toMatch(/^[a-f0-9]{40}$/);
     expect(POE2_GEM_DATA.source.sha256).toMatch(/^[a-f0-9]{64}$/);
-    expect(POE2_GEM_DATA.gameVersion).toBe('0.5.5');
-    expect(Object.keys(POE2_GEM_DATA.gems).length).toBeGreaterThan(250);
+    expect(POE2_GEM_DATA.gameVersion).toBe('1.0.0');
+    expect(Object.keys(POE2_GEM_DATA.gems).length).toBeGreaterThan(200);
   });
 });

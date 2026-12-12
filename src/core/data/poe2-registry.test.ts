@@ -37,11 +37,11 @@ describe('PoE 2 development registry', () => {
 
   it('records load and matching outcomes separately for all reviewed names', () => {
     const entries = [...review.classes, ...review.bases];
-    expect(entries).toHaveLength(92);
+    expect(entries).toHaveLength(95);
     expect(entries.filter(({ clientLoad }) => clientLoad === 'accepted')).toHaveLength(17);
-    expect(entries.filter(({ clientLoad }) => clientLoad === 'not-tested')).toHaveLength(75);
+    expect(entries.filter(({ clientLoad }) => clientLoad === 'not-tested')).toHaveLength(78);
     expect(entries.filter(({ clientMatch }) => clientMatch === 'matched').map(({ name }) => name).sort())
       .toEqual(['Gold', 'Waystones']);
-    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(90);
+    expect(entries.filter(({ clientMatch }) => clientMatch === 'not-tested')).toHaveLength(93);
   });
 });
