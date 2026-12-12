@@ -284,7 +284,7 @@ function BuildGuideBody({ build }: { build: Build }) {
                 alt={`${build.name} key art`}
                 width={1400}
                 height={788}
-                className="h-48 w-full object-cover object-center sm:h-64"
+                className="h-48 w-full object-cover object-top sm:h-72"
                 loading="eager"
                 fetchPriority="high"
               />
