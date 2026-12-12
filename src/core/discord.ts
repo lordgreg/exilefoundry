@@ -7,7 +7,7 @@ import { SITE_ORIGIN } from './site.ts';
  * Each verified build has one post in the `#build-feedback` forum channel, and
  * visitors vote with the 👍/👎 reactions on its starter message. The scheduled
  * `feedback` Action reads those reactions and bakes the counts into
- * `src/generated/poe1/feedback.json`, so the site never calls Discord at
+ * `src/generated/<game>/feedback.json`, so the site never calls Discord at
  * runtime.
  *
  * This module is the pure half: reaction counting and the post text, with no
