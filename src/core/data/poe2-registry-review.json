@@ -222,14 +222,6 @@
       "note": "PoE 2 wiki item class; not client-probed."
     },
     {
-      "sourceId": null,
-      "name": "Shields",
-      "probe": "bp57-class-shields",
-      "clientLoad": "accepted",
-      "note": "Reviewed umbrella class kept from the 0.5.7 probe; 1.0 splits shields into Buckler, CrestShield, Targe and TowerShield, so it has no single source class.",
-      "clientMatch": "not-tested"
-    },
-    {
       "sourceId": "Spear",
       "name": "Spears",
       "probe": "bp57-class-spears",
@@ -749,18 +741,27 @@
       "note": "poe.ninja PoE 2 currency name; not client-probed."
     }
   ],
-  "removedClasses": [],
+  "removedClasses": [
+    {
+      "sourceId": null,
+      "name": "Shields",
+      "probe": "bp57-class-shields",
+      "clientLoad": "accepted",
+      "clientMatch": "not-tested",
+      "note": "1.0 rejects the umbrella class: the client splits shields into Bucklers, Crest Shields, Targes and Tower Shields."
+    }
+  ],
   "removedBases": [],
   "source": {
     "kind": "poe2wiki+poe-ninja",
     "wikiUrl": "https://www.poe2wiki.net/wiki/Special:CargoExport",
     "economy": "src/generated/poe2/economy.json",
-    "fetchedAt": "2026-12-12T03:09:09.805Z",
+    "fetchedAt": "2026-12-12T07:52:04.776Z",
     "parserVersion": 1,
     "rows": {
       "wikiClasses": 60,
       "currencyNames": 48
     },
-    "sha256": "3667b70ed962d8ae98b848661af37832c289fa9d107e6ac7fd135047326c2463"
+    "sha256": "a66fd62b689b7bb9ba8910a1fa0ddba5e3f8aa513dfa1ad6de3974aa41cfdf1b"
   }
 }
