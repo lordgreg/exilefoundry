@@ -55,7 +55,7 @@ async function loadManifest(path: string, logger: WarnLogger): Promise<Poe1IconM
     return parsePoe1IconManifest(JSON.parse(await readFile(path, 'utf8')));
   } catch {
     logger.warn(
-      `PoE 1 item artwork manifest is not available at ${path}; run \`npm run icons:poe1:refresh\``,
+      `PoE 1 item artwork manifest is not available at ${path}; run \`npm run icons:refresh:poe1\``,
     );
     return EMPTY_MANIFEST;
   }
@@ -87,7 +87,7 @@ async function prepareBundledAssets(
   for (const [file, entry] of [...entryByFile(manifest).entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const body = await readVerified(file, entry, cacheRoot);
     if (!body) {
-      logger.warn(`PoE 1 item artwork ${file} is missing or does not match its manifest checksum; run \`npm run icons:poe1:import\``);
+      logger.warn(`PoE 1 item artwork ${file} is missing or does not match its manifest checksum; run \`npm run icons:import:poe1\``);
       continue;
     }
     bundled.push({ fileName: `${POE1_ICON_URL_PREFIX.slice(1)}${file}`, body });

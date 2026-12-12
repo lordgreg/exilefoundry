@@ -3,7 +3,7 @@ import type { BuildIndexEntry } from '../core/builds/types.ts';
 
 /**
  * Accessors over the compiled build seeds. Seeds are YAML under `src/builds-poe1/`,
- * compiled by `npm run builds:build`; the browser only ever sees this JSON.
+ * compiled by `npm run builds:build:poe1`; the browser only ever sees this JSON.
  */
 const catalogue = getGameBuildCatalogue('poe1');
 

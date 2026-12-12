@@ -7,7 +7,7 @@
  *   node scripts/extract-poe2-tree.mjs --source /path/to/data.json
  *
  * The committed `src/generated/poe2/tree-geometry.json` is the only tree input
- * used by the app and `verify:poe2`; neither downloads or clones the export at
+ * used by the app and `builds:verify:poe2`; neither downloads or clones the export at
  * build time. This is a maintenance command, like the RePoE and gem extractors.
  *
  * The command reads the `poe2-passive` pin in `sources.ts`, refuses a file whose

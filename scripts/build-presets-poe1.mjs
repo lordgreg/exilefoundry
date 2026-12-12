@@ -3,7 +3,7 @@
  * Compiles YAML presets into JSON and validates them.
  *
  * YAML is the editable source; the browser only ever imports the generated
- * JSON. Run with `npm run presets:build`; `npm test` and `npm run build` do it
+ * JSON. Run with `npm run presets:build:poe1`; `npm test` and `npm run build` do it
  * automatically.
  */
 import { createHash } from 'node:crypto';

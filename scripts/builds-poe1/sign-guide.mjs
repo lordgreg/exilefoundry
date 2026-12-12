@@ -2,9 +2,9 @@
 /**
  * Stamps a guide section with a sign-off.
  *
- *   npm run builds:sign -- --build summon-skeletons-necromancer --section summary --by "your name"
+ *   npm run builds:sign:poe1 -- --build summon-skeletons-necromancer --section summary --by "your name"
  *
- * Then run `npm run builds:build`; the compiler resolves placeholders, computes
+ * Then run `npm run builds:build:poe1`; the compiler resolves placeholders, computes
  * the facts hash and publishes the section as signed. Re-signing after a fact
  * change replaces the old stamp, which is what clears a `stale` section.
  */
@@ -30,7 +30,7 @@ const sections = new Set(['summary', 'leveling', 'maps', 'bossing']);
 
 if (!build || !by) {
   console.error(
-    'usage: npm run builds:sign -- --build <seed-id> --section summary --by "your name"',
+    'usage: npm run builds:sign:poe1 -- --build <seed-id> --section summary --by "your name"',
   );
   process.exit(1);
 }
@@ -71,4 +71,4 @@ if (existing >= 0) {
 }
 writeFileSync(path, `${lines.join('\n')}\n`);
 console.log(`${build}/guide.${section}: signed by ${by} at ${at}`);
-console.log('Run `npm run builds:build` to resolve the prose and update the facts hash.');
+console.log('Run `npm run builds:build:poe1` to resolve the prose and update the facts hash.');

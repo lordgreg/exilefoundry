@@ -242,7 +242,7 @@ describe('compiled build seeds', () => {
 
   it('keeps the committed index in step with the seeds', () => {
     // The drift guard: a committed index that no longer matches the seeds means
-    // someone edited YAML without running `npm run builds:build`.
+    // someone edited YAML without running `npm run builds:build:poe1`.
     const committed = JSON.parse(
       readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
     ) as { version: string; builds: { id: string; seedHash: string }[] };

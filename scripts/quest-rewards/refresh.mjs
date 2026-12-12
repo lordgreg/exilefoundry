@@ -2,8 +2,8 @@
 /**
  * Refreshes the committed quest-reward baselines.
  *
- *   node scripts/refresh-quest-rewards-poe1.mjs
- *   node scripts/refresh-quest-rewards-poe1.mjs --check
+ *   npm run quest-rewards:refresh
+ *   npm run quest-rewards:check
  *
  * PoE 1 comes from the PoE Wiki Cargo tables `quest_rewards` and
  * `vendor_rewards`. PoE 2 comes from the "List of quest rewards" page, which
@@ -20,7 +20,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, stringify } from 'yaml';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const POE1_OUT = resolve(ROOT, 'src/presets/poe1/quest-rewards.yaml');
 const POE2_OUT = resolve(ROOT, 'src/presets/poe2/quest-rewards.yaml');
 const POE1_TABLES = [

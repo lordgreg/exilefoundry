@@ -149,7 +149,7 @@ export default function BuildPagePoe1() {
     return (
       <main className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-zinc-400">
-          No build has been compiled yet. Run <code>npm run builds:build</code>.
+          No build has been compiled yet. Run <code>npm run builds:build:poe1</code>.
         </p>
       </main>
     );
