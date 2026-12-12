@@ -6,12 +6,12 @@ import {
   saveWriteSnapshot,
 } from '../../src/sync/handles.ts';
 import { snapshotFor } from '../../src/sync/snapshot.ts';
-import { ensurePermission, removeFilterFile, writeFilter } from '../../src/sync/fileSystem.ts';
+import { ensurePermission, removeFilterFile, writeFilter } from '../../src/sync/file-system.ts';
 import {
   classifyHashRoute,
   classifyHashRouteForLocalCandidate,
-} from '../../src/ui/gameRouteCore.ts';
-import { encodePoe2CandidateShare } from '../../src/ui/poe2/candidateState.ts';
+} from '../../src/ui/game-route-core.ts';
+import { encodePoe2CandidateShare } from '../../src/ui/poe2/candidate-state.ts';
 import { decodePoe2Share } from '../../src/ui/poe2/share.ts';
 
 const stateKey = 'buildpath-browser-persistence-phase';

@@ -1,6 +1,6 @@
 import ErrorBoundary from '../ErrorBoundary.tsx';
 import FilterBuilderPage from './FilterBuilderPage.tsx';
-import { pageGame } from '../siteHeaderNavigation.ts';
+import { pageGame } from '../site-header-navigation.ts';
 import SiteFooter from '../SiteFooter.tsx';
 import SkipLink from '../SkipLink.tsx';
 

@@ -8,8 +8,24 @@ import {
   writeHint,
   type Platform,
 } from '../../sync/platform.ts';
-import type { WriteProbe } from '../../sync/fileSystem.ts';
+import type { WriteProbe } from '../../sync/file-system.ts';
 import { copyText } from '../download.ts';
+
+/** `2026-12-12 14:05` in the reader's local calendar and timezone. */
+export function savedDateTime(value: number | string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return typeof value === 'string' ? value.slice(0, 10) : '—';
+  }
+  const pad = (part: number) => `${part}`.padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** Enough file metadata for the last-saved timestamp. */
+export interface SavedFileInfo {
+  name: string;
+  modified: number;
+}
 
 /** The folder state both filter pages and the Build Planner already expose. */
 export interface FolderSyncState {
@@ -20,6 +36,8 @@ export interface FolderSyncState {
   probe: WriteProbe | null;
   status: string | null;
   busy: boolean;
+  /** The listed files, when this folder exposes them. */
+  files?: readonly SavedFileInfo[];
   choose: () => Promise<void>;
   grant: () => Promise<void>;
   test: () => Promise<void>;
@@ -194,6 +212,9 @@ export default function FolderSyncPanel({
   const initialLabel = stripAffixes(fileName, fileNamePrefix, fileNameSuffix);
   const [draft, setDraft] = useState(initialLabel);
   const lastFileName = useRef(fileName);
+  const currentFile = folder.files?.find(
+    (file) => file.name.toLowerCase() === fileName.toLowerCase(),
+  );
 
   const draftSlug = slugify(draft);
   const resolved = draftSlug
@@ -288,6 +309,11 @@ export default function FolderSyncPanel({
           </span>
         </span>
         <span className="text-[10px] text-zinc-500">{connectionLabel(folder)}</span>
+        {currentFile && (
+          <span className="text-[10px] text-zinc-400">
+            Last saved {savedDateTime(currentFile.modified)}
+          </span>
+        )}
       </div>
       <p className="mt-1 text-[10px] leading-relaxed text-zinc-500">
         The browser hides the full path. Pick the folder the game reads; the

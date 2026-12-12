@@ -18,7 +18,8 @@
  * than guessing.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { maskTimestamps, writeGenerated } from '../lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -139,5 +140,11 @@ const json = {
   },
   gems: sorted,
 };
-writeFileSync(resolve(root, 'src/generated/poe1/gem-levels.json'), `${JSON.stringify(json, null, 2)}\n`);
+const check = process.argv.includes('--check');
+const status = await writeGenerated(
+  resolve(root, 'src/generated/poe1/gem-levels.json'),
+  `${JSON.stringify(json, null, 2)}\n`,
+  { check, normalize: maskTimestamps },
+);
+if (status === 'stale') process.exitCode = 1;
 console.log(`gem levels: ${names.length} gems (RePoE ${ref.slice(0, 8)})`);

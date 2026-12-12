@@ -2,10 +2,12 @@
 import { act } from 'react';
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { parseFilterHeader, type FilterFileInfo } from '../../sync/fileSystem.ts';
-import type { Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
-import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './localCandidate.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
+import type { Poe2AutoWriteInput, Poe2AutoWriteResult, Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './local-candidate.ts';
+import { encodePoe2CandidateHash } from './candidate-state.ts';
+import { APP_VERSION } from '../../version.ts';
 import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 
 const folderState = vi.hoisted(() => ({ value: null as Poe2FiltersFolder | null }));
@@ -15,6 +17,10 @@ vi.mock('../save/usePoe2FiltersFolder.ts', () => ({
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+beforeEach(() => {
+  localStorage.clear();
+});
 
 afterEach(() => {
   for (const { host, root } of mounted.splice(0)) {
@@ -73,6 +79,7 @@ describe('PoE 2 shared page folder restore', () => {
       choose: async () => undefined,
       grant: async () => undefined,
       test: async () => undefined,
+      autoWrite: async () => ({ ok: false, reason: 'no-snapshot' }),
       write: async () => ({ ok: true, message: 'written' }),
       remove: async () => undefined,
       forget: async () => undefined,
@@ -99,5 +106,155 @@ describe('PoE 2 shared page folder restore', () => {
       await Promise.resolve();
     });
     expect(host.textContent).toContain(`${family.name}`);
+  });
+
+  it('auto-syncs the current outdated file on mount and shows the toast', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+    const state = {
+      mode: 'family' as const,
+      familyId: catalogue.families[0]!.id,
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    const compiled = compileLocalPoe2Filter({ state, rules: [] });
+    if (!compiled.ok) throw new Error('Expected the local filter to compile');
+    const header = parseFilterHeader(compiled.artifact.text);
+
+    const selection = encodePoe2CandidateHash(state).slice(1);
+    const file: FilterFileInfo = {
+      name: compiled.artifact.fileName,
+      size: compiled.artifact.text.length,
+      modified: 0,
+      appVersion: APP_VERSION,
+      formatVersion: header.formatVersion,
+      presetVersion: 'forbidden-rites',
+      build: header.build,
+      selection,
+      game: 'poe2',
+      ambiguous: false,
+    };
+    const autoWrite = vi.fn(
+      async (_input: Poe2AutoWriteInput): Promise<Poe2AutoWriteResult> => ({
+        ok: true,
+        message: 'written',
+      }),
+    );
+    const handle = {
+      name: 'Path of Exile 2',
+      queryPermission: async () => 'granted' as const,
+    } as unknown as FileSystemDirectoryHandle;
+    folderState.value = {
+      supported: true,
+      platform: 'linux',
+      handle,
+      permission: 'granted',
+      files: [file],
+      status: null,
+      probe: 'ok',
+      busy: false,
+      choose: async () => undefined,
+      grant: async () => undefined,
+      test: async () => undefined,
+      autoWrite,
+      write: async () => ({ ok: true, message: 'written' }),
+      remove: async () => undefined,
+      forget: async () => undefined,
+    };
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialState: state,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(autoWrite).toHaveBeenCalledTimes(1);
+    expect(autoWrite.mock.calls[0]![0]).toMatchObject({ selection, dirty: false });
+    expect(host.textContent).toContain('Filter synced');
+  });
+
+  it('reports a failed automatic sync instead of staying silent', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+    const state = {
+      mode: 'family' as const,
+      familyId: catalogue.families[0]!.id,
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    const compiled = compileLocalPoe2Filter({ state, rules: [] });
+    if (!compiled.ok) throw new Error('Expected the local filter to compile');
+    const header = parseFilterHeader(compiled.artifact.text);
+    const selection = encodePoe2CandidateHash(state).slice(1);
+    const file: FilterFileInfo = {
+      name: compiled.artifact.fileName,
+      size: compiled.artifact.text.length,
+      modified: 0,
+      appVersion: APP_VERSION,
+      formatVersion: header.formatVersion,
+      presetVersion: 'forbidden-rites',
+      build: header.build,
+      selection,
+      game: 'poe2',
+      ambiguous: false,
+    };
+    const autoWrite = vi.fn(
+      async (_input: Poe2AutoWriteInput): Promise<Poe2AutoWriteResult> => ({
+        ok: false,
+        reason: 'no-snapshot',
+      }),
+    );
+    const handle = {
+      name: 'Path of Exile 2',
+      queryPermission: async () => 'granted' as const,
+    } as unknown as FileSystemDirectoryHandle;
+    folderState.value = {
+      supported: true,
+      platform: 'linux',
+      handle,
+      permission: 'granted',
+      files: [file],
+      status: null,
+      probe: 'ok',
+      busy: false,
+      choose: async () => undefined,
+      grant: async () => undefined,
+      test: async () => undefined,
+      autoWrite,
+      write: async () => ({ ok: true, message: 'written' }),
+      remove: async () => undefined,
+      forget: async () => undefined,
+    };
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialState: state,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const input = autoWrite.mock.calls[0]![0];
+    expect(input.verifyFile?.(compiled.artifact.text)).toBe(true);
+    expect(host.textContent).toContain('Filter sync failed');
+    expect(host.textContent).toContain('Use Update to rewrite it');
   });
 });

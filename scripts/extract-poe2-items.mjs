@@ -10,7 +10,8 @@
  * not measured. This is a maintenance command, not part of `npm test` or deploy.
  */
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
@@ -54,6 +55,7 @@ function byName(records, project) {
 }
 
 function main() {
+  const check = process.argv.includes('--check');
   const args = process.argv.slice(2);
   let basePath = null;
   let uniquePath = null;
@@ -70,7 +72,7 @@ function main() {
     const output = {
       schemaVersion: 1,
       game: 'poe2',
-      gameVersion: '0.5.5',
+      gameVersion: PIN.dataExport.split('.').slice(0, 3).join('.'),
       source: {
         ...SOURCE,
         scope: 'Every base item and unique item in the pinned 0.5.5.10 export.',
@@ -83,7 +85,12 @@ function main() {
         itemClass: record.item_class ?? null,
       })),
     };
-    await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+    const status = await writeGenerated(
+      OUTPUT,
+      `${JSON.stringify(output, null, 2)}\n`,
+      { check },
+    );
+    if (status === 'stale') process.exitCode = 1;
     console.log(
       `Wrote ${Object.keys(output.bases).length} base items and ` +
       `${Object.keys(output.uniques).length} uniques to ${OUTPUT}`,

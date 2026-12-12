@@ -8,7 +8,7 @@ import {
 } from '../../core/data/poe2-gems.ts';
 import Tooltip from '../Tooltip.tsx';
 import Poe2GemArt from './Poe2GemArt.tsx';
-import { useGemView } from './gemView.ts';
+import { useGemView } from './gem-view.ts';
 
 interface GuideGem {
   name: string;

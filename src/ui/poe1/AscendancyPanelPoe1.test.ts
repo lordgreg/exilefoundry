@@ -63,7 +63,7 @@ const { topology } = vi.hoisted(() => ({
 }));
 const originalTopologyNodes = [...topology.nodes];
 
-vi.mock('../assets/officialTreeArtwork.ts', () => ({
+vi.mock('../assets/official-tree-artwork.ts', () => ({
   useOfficialAscendancyPortrait: () => ({
     href: '/__official-assets/poe1-passive/assets/ascendancy-0.webp',
     sheetWidth: 190,

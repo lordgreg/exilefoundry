@@ -12,6 +12,13 @@
  *
  * The generated YAML carries the fetch timestamp and a content hash so the
  * scheduled check can report drift without rewriting the file.
+ *
+ * The wiki lags brand-new ascendancies on a major release. Pass
+ * `--include-tree-only` to fill any ascendancy the pinned passive-tree export
+ * knows but the wiki does not from `src/generated/poe2/tree-geometry.json`.
+ * The default stays wiki-only, because the filter catalogue
+ * (`src/presets/poe2/filter/group-ascendancies.yaml`) needs a reviewed family
+ * mapping before a new ascendancy may be exposed.
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -21,6 +28,7 @@ import { parse, stringify } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'src/presets/poe2/ascendancies.yaml');
+const GEOMETRY = resolve(ROOT, 'src/generated/poe2/tree-geometry.json');
 const BASE = 'https://www.poe2wiki.net/wiki/Special:CargoExport';
 const PARSER_VERSION = 1;
 const USER_AGENT = 'ExileFoundry/0.1 (+https://exilefoundry.app)';
@@ -126,15 +134,50 @@ async function main() {
     };
   }
 
+  const includeTreeOnly = process.argv.includes('--include-tree-only');
+  const geometry = includeTreeOnly
+    ? JSON.parse(await readFile(GEOMETRY, 'utf8'))
+    : { classes: [], nodes: [] };
+  const wikiNames = new Set(Object.values(ascendancies).map((entry) => entry.name));
+  const geometryNodes = geometry.nodes ?? [];
+  let filled = 0;
+  for (const characterClass of geometry.classes ?? []) {
+    for (const ascendancy of characterClass.ascendancies ?? []) {
+      if (wikiNames.has(ascendancy.name)) continue;
+      const nodes = geometryNodes
+        .filter(
+          (node) =>
+            node.ascendancyName === ascendancy.name &&
+            node.name !== ascendancy.name &&
+            node.onlyImage !== true &&
+            (node.stats ?? []).length > 0,
+        )
+        .map((node) => ({
+          id: slug(node.name),
+          name: node.name,
+          notable: node.notable === true,
+          effect: [...new Set(node.stats.map((stat) => clean(stat)).filter(Boolean))],
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      if (nodes.length === 0) continue;
+      ascendancies[slug(ascendancy.name)] = {
+        name: ascendancy.name,
+        class: characterClass.name,
+        nodes,
+      };
+      filled += 1;
+    }
+  }
+
   const output = {
     schemaVersion: 1,
     game: 'poe2',
     source: {
-      kind: 'poe2wiki-cargo',
+      kind: filled > 0 ? 'poe2wiki-cargo+tree-geometry' : 'poe2wiki-cargo',
       tables: ['ascendancy_classes', 'passive_skills'],
       fetchedAt: new Date().toISOString(),
       parserVersion: PARSER_VERSION,
-      rows: { classes: classes.length, passives: passives.length },
+      rows: { classes: classes.length, passives: passives.length, filledFromTree: filled },
       sha256: hash({ parserVersion: PARSER_VERSION, ascendancies }),
     },
     ascendancies,

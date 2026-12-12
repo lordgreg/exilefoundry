@@ -133,7 +133,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
 | `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |
-| `refresh-feedback.yml` | 05:37 UTC daily, manual | Re-reads guide feedback reactions and bakes the counts into `automation/refresh-feedback`. |
+| `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
@@ -162,44 +162,57 @@ or runtime network calls. Production is a static GitHub Pages site at
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/ (builds docs first)
-npm run compile    # regenerate committed preset/build data only
-npm test           # compile + PoE 2 verifier + typecheck + vitest + node tests
-npm run build      # full package: test + official assets + docs + vite build
-npm run build:site # docs + vite build, reusing already-generated data
-npm run typecheck  # tsc -b
+npm run dev           # http://localhost:5173/ (builds docs first)
+npm run compile       # write committed preset/build data
+npm run compile:check # the same generators in --check mode; no writes
+npm test              # compile:check + verifiers + typecheck + vitest + node tests
+npm run build         # full package: test + official assets + docs + vite build
+npm run build:site    # docs + vite build, reusing already-generated data
+npm run typecheck     # tsc -b
 npm run browser:shared-site   # shared-site browser check
 ```
 
-Script naming: a script that targets one game carries a `-poe1` or `-poe2`
-suffix (including its directory); a shared script keeps a neutral name and
-handles both games in the same file.
+Command grammar: `<domain>:<action>[:<game>]`. The game segment is last and is
+present iff the command targets one game; a command that handles both games in
+one file has no game segment. Actions mean one thing each: `build` compiles
+authored data, `refresh` fetches remote data, `extract` reads an export tree,
+`check` compares without writing, `sign` stamps review data, `verify` gates.
+
+Generators share one contract: `--check` derives the output, compares it with the
+committed file, writes nothing and exits non-zero when it differs. `npm test`
+runs `compile:check`, so a stale committed preset, build or filter-build list
+fails CI instead of being silently rewritten. Remote-fed refreshes (`economy`,
+`quest-rewards`, `ascendancies`, `league`, `registry`) keep last-known-good data
+and are compared by their own workflows.
+
+Source filenames: `PascalCase` for `.tsx` components, `kebab-case` for every
+other module and script, camelCase only for the `use*` hook modules.
 
 Data and build scripts (only when touching generated data):
 
 ```bash
-npm run presets:build          # YAML -> src/generated/poe1/presets.json (schema-validated)
+npm run presets:build:poe1      # YAML -> src/generated/poe1/presets.json (schema-validated)
 npm run presets:build:poe2
-npm run extract:repoe          # RePoE base data and registries
-npm run extract:repoe:poe2
-npm run economy:refresh        # poe.ninja tiers
-npm run quest-rewards:refresh  # re-capture quest rewards; --check to compare
-npm run builds:build           # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
-npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json (filter build list)
-npm run builds:sign -- --build <id> --section summary --by "name"
-npm run changelog:build        # CHANGELOG.md -> src/generated/changelog.json; --check to compare
+npm run repoe:extract:poe1      # RePoE base data and registries
+npm run repoe:extract:poe2
+npm run economy:refresh:poe1    # poe.ninja tiers
+npm run economy:refresh:poe2
+npm run quest-rewards:refresh   # both games; --check to compare
+npm run builds:build:poe1       # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
+npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json
+npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
+npm run changelog:build         # CHANGELOG.md -> src/generated/changelog.json; --check to compare
 ```
 
 - Changelog entries are authored in `CHANGELOG.md`. `npm run changelog:build`
   compiles `src/generated/changelog.json`, `npm test` fails when the compiled
   data is stale, and `release.yml` copies the matching section into the GitHub
   Release.
-
-- The build compiler is offline and Node-only. `npm test` compiles every seed;
+- The build compiler is offline and Node-only. `npm test` checks every seed;
   there is no PoB oracle or measurement step.
-- `src/generated/poe1/builds` has one writer at a time. `builds:build` and
-  `builds:sign` take `.cache/builds/pipeline.lock`; a second run stops with the
-  holder's name.
+- `src/generated/poe1/builds` has one writer at a time. `builds:build:poe1` and
+  `builds:sign:poe1` take `.cache/builds/pipeline.lock`; a second run stops with
+  the holder's name.
 - The `builds:*` dispatcher is PoE 1 only.
 
 ## Architecture
@@ -298,7 +311,7 @@ agents/skills/    guide generator/reviewer instructions
 | Custom rules, templates, share codes | `src/core/rules/` |
 | Rule matching / preview | `src/core/preview/match.ts` |
 | Behaviour audit page / report | `src/core/audit/`, `src/ui/audit/FilterAuditPage.tsx` |
-| Visitor feedback | `scripts/feedback-poe1/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
+| Visitor feedback | `src/core/discord.ts`, `scripts/feedback/refresh.mjs`, `.github/workflows/refresh-feedback.yml` |
 | Base types / economy data | `src/core/data/`, `src/generated/` |
 | UI, URL state, shared header | `src/ui/` (`SiteHeader.tsx`, `InventoryPanel.tsx`) |
 | Folder writing / download | `src/sync/` |

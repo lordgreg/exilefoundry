@@ -1,9 +1,9 @@
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 import type { GameId } from '../core/games/types.ts';
-import type { Poe2Guide } from '../compiled-data/poe2Guides.ts';
+import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
-import { guideChips, titleCase } from './poe2/guideChips.ts';
-import { buildsPageHref, filterToolHref } from './siteHeaderNavigation.ts';
+import { guideChips, titleCase } from './poe2/guide-chips.ts';
+import { buildsPageHref, filterToolHref } from './site-header-navigation.ts';
 
 export interface SearchPage {
   id: string;
@@ -111,7 +111,9 @@ export function poe1SearchEntry(build: BuildIndexEntry): SearchEntry {
     className: build.class,
     family: build.family,
     season: build.season?.name,
-    chips: (build.chips ?? []).map((chip) => chip.label),
+    chips: (build.chips ?? [])
+      .filter((chip) => chip.kind !== 'season')
+      .map((chip) => chip.label),
     summary: build.summary,
   };
 }
@@ -127,7 +129,9 @@ export function poe2SearchEntry(guide: Poe2Guide): SearchEntry {
     className: guide.className,
     family: guide.family ? titleCase(guide.family) : undefined,
     season: guide.season ? titleCase(guide.season) : undefined,
-    chips: guideChips(guide).map((chip) => chip.label),
+    chips: guideChips(guide)
+      .filter((chip) => chip.kind !== 'season')
+      .map((chip) => chip.label),
     summary: guide.summary,
   };
 }

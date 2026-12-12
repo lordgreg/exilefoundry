@@ -5,8 +5,8 @@ import {
   playAlertCue,
   playAlertVoice,
   spokenAlertLabel,
-} from './alertSound.ts';
-import { SOUND_LEGEND, type LegendGroup, type LegendIcon } from './soundLegend.ts';
+} from './alert-sound.ts';
+import { SOUND_LEGEND, type LegendGroup, type LegendIcon } from './sound-legend.ts';
 
 const ICON_COLOR: Record<MinimapColor, string> = {
   Red: '#ff4d4d',

@@ -48,7 +48,7 @@ jobs:
       - run: npm ci
       # The refresh script writes only when the snapshot actually changes and
       # exits nonzero on failure, so a failed run leaves the checkout untouched.
-      - run: npm run economy:refresh
+      - run: npm run economy:refresh:poe1
       - name: Did the PoE 1 tiers move?
         id: detect
         run: |

@@ -7,16 +7,34 @@
  * The gear focus stays in the compiled preset families; a build only records
  * the family it belongs to.
  */
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse } from 'yaml';
+import { writeGenerated } from './lib/write-generated.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
 const PRESETS = resolve(ROOT, 'src/generated/poe2/presets.json');
+const LEAGUE = resolve(ROOT, 'src/presets/poe2/league.yaml');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/filter-builds.json');
 
 const REQUIRED = ['id', 'name', 'className', 'ascendancy', 'mainSkill', 'summary', 'family'];
+
+const MINOR_WORDS = new Set(['a', 'an', 'and', 'of', 'on', 'the', 'to']);
+
+/** `conquerors-of-wraeclast` -> `Conquerors of Wraeclast`. */
+export function leagueName(id) {
+  return id
+    .split('-')
+    .filter(Boolean)
+    .map((part, index) => {
+      const word = part.toLowerCase();
+      if (index > 0 && MINOR_WORDS.has(word)) return word;
+      return `${part[0]?.toUpperCase() ?? ''}${part.slice(1)}`;
+    })
+    .join(' ');
+}
 
 export function leadSentence(text) {
   const normalised = text.trim().replace(/\s+/g, ' ');
@@ -24,8 +42,8 @@ export function leadSentence(text) {
   return first || normalised;
 }
 
-/** Builds the filter's build list from the authored guides and preset families. */
-export function compileFilterBuilds(guides, families) {
+/** Builds the filter's build list from the authored guides, families and league. */
+export function compileFilterBuilds(guides, families, league) {
   const familyIds = new Set(families.map(({ id }) => id));
   const ids = new Set();
   const builds = guides.map((guide, index) => {
@@ -49,13 +67,21 @@ export function compileFilterBuilds(guides, families) {
       familyId: guide.family,
     };
   });
-  return { schemaVersion: 1, game: 'poe2', builds };
+  return {
+    schemaVersion: 1,
+    game: 'poe2',
+    ...(league?.league
+      ? { league: { id: league.league, name: leagueName(league.league) } }
+      : {}),
+    builds,
+  };
 }
 
 async function main() {
-  const [files, presets] = await Promise.all([
+  const [files, presets, league] = await Promise.all([
     readdir(BUILDS, { withFileTypes: true }),
     readFile(PRESETS, 'utf8').then(JSON.parse),
+    readFile(LEAGUE, 'utf8').then(parse),
   ]);
   const guides = await Promise.all(
     files
@@ -64,9 +90,12 @@ async function main() {
       .sort()
       .map((name) => readFile(resolve(BUILDS, name), 'utf8').then(JSON.parse)),
   );
-  const output = compileFilterBuilds(guides, presets.families ?? []);
-  await mkdir(dirname(OUTPUT), { recursive: true });
-  await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`);
+  const output = compileFilterBuilds(guides, presets.families ?? [], league);
+  const check = process.argv.includes('--check');
+  const status = await writeGenerated(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, {
+    check,
+  });
+  if (status === 'stale') process.exitCode = 1;
   console.log(`Compiled ${output.builds.length} PoE 2 filter build profiles to src/generated/poe2/filter-builds.json`);
 }
 

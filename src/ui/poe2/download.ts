@@ -2,7 +2,7 @@ import { downloadFilter } from '../download.ts';
 import {
   validatePoe2ArtifactOwnership,
   type ValidatedPoe2Artifact,
-} from '../../sync/poe2File.ts';
+} from '../../sync/poe2-file.ts';
 
 export function downloadValidatedPoe2Artifact(
   artifact: ValidatedPoe2Artifact,

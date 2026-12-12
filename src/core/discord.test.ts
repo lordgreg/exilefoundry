@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+import {
+  DOWN_REACTION,
+  UP_REACTION,
+  feedbackThreadBody,
+  feedbackThreadTitle,
+  forumThreadPayload,
+  forumThreadUrl,
+  gameLabel,
+  gameTagId,
+  guideUrl,
+  parseGuideBuildId,
+  reactionCounts,
+} from './discord.ts';
+
+const BUILD = { id: 'boneshatter-juggernaut', name: 'Boneshatter Juggernaut' };
+
+describe('feedback reactions', () => {
+  it('counts thumbs up and thumbs down and ignores every other reaction', () => {
+    expect(
+      reactionCounts({
+        reactions: [
+          { emoji: { id: null, name: UP_REACTION }, count: 4 },
+          { emoji: { id: null, name: DOWN_REACTION }, count: 1 },
+          { emoji: { id: null, name: '🔥' }, count: 9 },
+        ],
+      }),
+    ).toEqual({ up: 4, down: 1 });
+    expect(reactionCounts({})).toEqual({ up: 0, down: 0 });
+    expect(reactionCounts({ reactions: [] })).toEqual({ up: 0, down: 0 });
+  });
+
+  it('does not count the seeded reaction the bot added itself', () => {
+    expect(
+      reactionCounts({
+        reactions: [
+          { emoji: { id: null, name: UP_REACTION }, count: 6, me: true },
+          { emoji: { id: null, name: DOWN_REACTION }, count: 2, me: true },
+        ],
+      }),
+    ).toEqual({ up: 5, down: 1 });
+
+    expect(
+      reactionCounts({
+        reactions: [{ emoji: { id: null, name: UP_REACTION }, count: 1, me: true }],
+      }),
+    ).toEqual({ up: 0, down: 0 });
+  });
+});
+
+describe('feedback post text', () => {
+  it('links the guide and offers the thread for bugs and ideas', () => {
+    const body = feedbackThreadBody(BUILD);
+    expect(body).toContain(guideUrl(BUILD.id));
+    expect(body).toContain('bugs, questions and ideas');
+    expect(body).toContain('not a ranking');
+  });
+
+  it('carries no HTML comment, which Discord would print literally', () => {
+    expect(feedbackThreadBody(BUILD)).not.toContain('<!--');
+    expect(forumThreadPayload(BUILD, 'poe1').message.content).not.toContain('<!--');
+  });
+
+  it('reads the build back out of the posted guide link', () => {
+    expect(parseGuideBuildId(feedbackThreadBody(BUILD))).toBe(
+      'boneshatter-juggernaut',
+    );
+    // Works for both site origins and for any message that links a guide.
+    expect(
+      parseGuideBuildId('see https://dev.exilefoundry.app/build.html#build=arc-stormweaver'),
+    ).toBe('arc-stormweaver');
+    expect(parseGuideBuildId('Vote with 👍')).toBeUndefined();
+  });
+
+  it('puts the game in the title so the forum reads without tags', () => {
+    expect(feedbackThreadTitle(BUILD, 'poe1')).toBe(
+      '[PoE 1] Boneshatter Juggernaut',
+    );
+    expect(feedbackThreadTitle(BUILD, 'poe2')).toBe(
+      '[PoE 2] Boneshatter Juggernaut',
+    );
+    expect(gameLabel('poe2')).toBe('PoE 2');
+  });
+
+  it('applies the forum tag when the channel defines one', () => {
+    const tags = [
+      { id: '10', name: 'PoE 1' },
+      { id: '20', name: 'POE2' },
+    ];
+    expect(gameTagId(tags, 'poe1')).toBe('10');
+    expect(gameTagId(tags, 'poe2')).toBe('20');
+    expect(gameTagId([], 'poe1')).toBeUndefined();
+
+    expect(forumThreadPayload(BUILD, 'poe2', '20').applied_tags).toEqual(['20']);
+    expect(forumThreadPayload(BUILD, 'poe2').applied_tags).toBeUndefined();
+  });
+
+  it('posts the guide link without allowing mentions', () => {
+    expect(forumThreadPayload(BUILD, 'poe1').message.allowed_mentions).toEqual({
+      parse: [],
+    });
+  });
+
+  it('links a thread by guild and thread id', () => {
+    expect(forumThreadUrl('123', '456')).toBe(
+      'https://discord.com/channels/123/456',
+    );
+  });
+});

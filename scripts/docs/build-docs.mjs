@@ -7,7 +7,7 @@ import { readDeployEnv } from '../deploy-env.mjs';
 
 const SITE_ORIGIN = 'https://exilefoundry.app';
 const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
-const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
+const DISCORD_URL = 'https://discord.gg/mDWsghJGBD';
 const REPO_BLOB_BASE = `${REPO_URL}/blob/master`;
 
 function escapeHtml(value) {

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import type { Poe2Guide } from '../compiled-data/poe2Guides.ts';
+import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import {
   poe1SearchEntry,
   poe2SearchEntry,
   searchPages,
   searchSite,
 } from './search.ts';
-import { buildsPageHref } from './siteHeaderNavigation.ts';
+import { buildsPageHref } from './site-header-navigation.ts';
 
 function build(overrides: Partial<BuildIndexEntry> & Pick<BuildIndexEntry, 'id' | 'name'>): BuildIndexEntry {
   return {

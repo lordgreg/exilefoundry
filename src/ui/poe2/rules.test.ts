@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { loadCustomRules, saveCustomRules } from '../rules/storage.ts';
-import { poe2SelectionKey, type Poe2CandidateState } from './candidateState.ts';
+import { poe2SelectionKey, type Poe2CandidateState } from './candidate-state.ts';
 import { clearPoe2Rules, loadPoe2Rules, savePoe2Rules } from './rules.ts';
 
 function installStorage(): Map<string, string> {

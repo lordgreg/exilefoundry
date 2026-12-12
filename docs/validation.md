@@ -39,7 +39,7 @@ tree, gem and preset namespaces, so changing one game's facts never substitutes
 or overwrites the other game's data.
 
 The shared `builds:*` dispatcher is PoE 1 only. PoE 2 has a structural verifier
-(`npm run verify:poe2`) but no numerical one. The schema validator checks JSON
+(`npm run builds:verify:poe2`) but no numerical one. The schema validator checks JSON
 guides in `src/builds-poe2/`, and the PoE 2 guide route is wired into the
 catalogue.
 
@@ -56,8 +56,8 @@ All checks run offline:
 
 ```bash
 npm test                 # compile presets + builds, PoE 2 verifier, unit + audit tests
-npm run builds:build     # validate YAML seeds -> src/generated/poe1/builds/
-npm run verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
+npm run builds:build:poe1     # validate YAML seeds -> src/generated/poe1/builds/
+npm run builds:verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
 ```
 
 `npm test` runs `verify:poe2`. It checks node existence, connected checkpoints,

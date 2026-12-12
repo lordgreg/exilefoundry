@@ -13,15 +13,15 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from 'react';
 import type { TreeView } from '../../core/builds/types.ts';
-import { treeProgression } from './treeProgression.ts';
+import { treeProgression } from './tree-progression.ts';
 import type { StepRoute } from '../../core/builds/tree-route.ts';
-import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from '../treeView.ts';
-import type { View } from '../treeView.ts';
-import { directionForKey, nextNodeInDirection } from '../treeKeyboard.ts';
+import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from '../tree-view.ts';
+import type { View } from '../tree-view.ts';
+import { directionForKey, nextNodeInDirection } from '../tree-keyboard.ts';
 import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
-import type { OfficialPoe1TreeBackground } from '../assets/officialTreeArtwork.ts';
-import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+import type { OfficialPoe1TreeBackground } from '../assets/official-tree-artwork.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
 
 interface GeometryNode {
   id: number;

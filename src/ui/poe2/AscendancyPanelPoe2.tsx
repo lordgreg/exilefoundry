@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { boundsOf, usePoe2TreeGeometry } from './poe2TreeGeometry.ts';
-import type { Poe2TreeGeometryNode } from './poe2TreeGeometry.ts';
+import { boundsOf, usePoe2TreeGeometry } from './poe2-tree-geometry.ts';
+import type { Poe2TreeGeometryNode } from './poe2-tree-geometry.ts';
 import {
   useOfficialPoe2AscendancyBackground,
   useOfficialTreeArtwork,
-} from '../assets/officialTreeArtwork.ts';
+} from '../assets/official-tree-artwork.ts';
 import TreeSprite from '../assets/TreeSprite.tsx';
-import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
 
 /**
  * The ascendancy start node is flagged by the export. Older geometry named it

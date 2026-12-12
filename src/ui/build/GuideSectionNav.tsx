@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { StepViewRoot } from '../../core/builds/stepView.ts';
-import { currentStep, stepRangeLabel } from '../../core/builds/stepView.ts';
+import type { StepViewRoot } from '../../core/builds/step-view.ts';
+import { currentStep, stepRangeLabel } from '../../core/builds/step-view.ts';
 import StepPicker from './StepPicker.tsx';
 
 export interface GuideSection {

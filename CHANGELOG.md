@@ -2,6 +2,49 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.1.0 — 2026-12-12
+
+Feedback moves to Discord, and a new tagline
+
+- **Guide feedback moves to the community Discord.** Every verified PoE 1 guide
+  and every published PoE 2 guide has one post in the `#build-feedback` forum
+  channel, and the 👍/👎 reactions on that post are the counts the guide page
+  shows. The daily `refresh-feedback` Action creates a missing post, seeds both
+  reactions so members can click instead of hunting the emoji picker, and bakes
+  the counts into `src/generated/<game>/feedback.json`. Voting needs a Discord
+  account; the site still makes no network call, and no username or message text
+  is published.
+- **One bot token replaces the issue API.** The Action authenticates as a bot
+  with `View Channels`, `Read Message History`, `Create Posts` and
+  `Add Reactions`, reads one message per build, and subtracts its own seeded
+  reaction. A missing token fails the run instead of freezing the counts behind
+  a green check, and a partial thread listing aborts it before any post is
+  created. The 26 old `guide-feedback` issues are deleted, not closed, so no
+  zero-vote issue can be mistaken for a live vote booth.
+- **Posts carry their game and can be restyled.** Titles read `[PoE 1]` or
+  `[PoE 2]`, and a post takes the matching forum tag when the channel defines
+  one. The manual run accepts `restyle`, which rewrites an existing post's title
+  and body in place — reactions survive the edit — using `Manage Threads` and
+  `Send Messages in Threads` on top of the four reading permissions.
+- **The `#feedback` channel is now `#site-feedback`.** The rename separates site
+  and filter reports from the per-guide posts in `#build-feedback`.
+- **The community invite is new.** `DISCORD_URL`, the rendered docs header and
+  the Community page carry `https://discord.gg/mDWsghJGBD`.
+- **Votes are still feedback, not a ranking.** Catalogue order and editorial
+  ratings are untouched, and each game reads only its own baked report.
+- **One grammar for commands, filenames and generated data.** `npm run` names end
+  in their game (`presets:build:poe1`, `gems:extract:poe2`) and shared commands
+  stay neutral; every generator takes `--check`, and `npm test` runs
+  `compile:check` so a stale committed preset, build or filter-build list fails
+  CI instead of being quietly rewritten. Source modules are kebab-case,
+  components PascalCase, and two tests keep the command list and the filenames
+  honest.
+- **The site carries a new tagline.** `SITE_TAGLINE` (header, footer, landing
+  page), the documentation header, the README and the package description read
+  "Verified guides. Data-driven filters."
+- **No behaviour change.** Filter output, guide data, ratings and gates are
+  untouched.
+
 ## 1.0.0 — 2026-12-11
 
 The PoE 2 tree moves to the official 1.0.0 export
@@ -140,9 +183,9 @@ Thirteen PoE 2 guides, socket-grid gems and the Forge Gate
 The site is ExileFoundry at exilefoundry.app.
 
 - **The project is ExileFoundry.** The site, package, documentation and every
-  newly generated filter carry the new name and the tagline "Forged by AI.
-  Validated by data.", with a new icon, favicon set and Open Graph image in
-  `public/brand/`. No build, rating or gate changed.
+  newly generated filter carry the new name and the project tagline, with a new
+  icon, favicon set and Open Graph image in `public/brand/`. No build, rating or
+  gate changed.
 - **Production serves the root of its own domain.** The site is built at base
   `/` for `https://exilefoundry.app`, so pages request `/assets/...` instead of
   the `/buildpath/assets/...` paths that 404ed on the custom domain. Requests

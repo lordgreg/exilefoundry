@@ -16,6 +16,7 @@
  * Add `--dry-run` to print the payload instead of posting it.
  */
 import { readFile } from 'node:fs/promises';
+import { NO_MENTIONS, postWebhook } from './discord.mjs';
 
 const SITE = 'https://exilefoundry.app';
 const EMBED_DESCRIPTION_LIMIT = 4096;
@@ -108,22 +109,9 @@ export function buildPayload({ version, tag, repo, body, builds = [] }) {
   return {
     username: 'ExileFoundry',
     // A changelog line can contain `@here`; a webhook must never ping for it.
-    allowed_mentions: { parse: [] },
+    allowed_mentions: NO_MENTIONS,
     embeds: [embed],
   };
-}
-
-export async function postPayload(webhook, payload) {
-  const response = await fetch(webhook, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `Discord rejected the announcement: ${response.status} ${await response.text()}`,
-    );
-  }
 }
 
 function readArg(name) {
@@ -181,7 +169,7 @@ async function main() {
     return;
   }
 
-  await postPayload(webhook, payload);
+  await postWebhook(webhook, payload);
   console.log(`Announced v${version} to the community Discord.`);
 }
 

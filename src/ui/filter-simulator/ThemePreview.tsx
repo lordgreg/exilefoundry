@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
 import { evaluateRules, type MatchResult, type PreviewItem } from '../../core/preview/match.ts';
 import { SAMPLE_ITEMS } from '../../core/preview/samples.ts';
-import { lootLabelStyle } from './lootLabel.ts';
+import { lootLabelStyle } from './loot-label.ts';
 import FilterLootPreview from './FilterLootPreview.tsx';
-import { pickBoard } from './pickBoard.ts';
+import { pickBoard } from './pick-board.ts';
 
 /**
  * Read-only loot overlay shown in the builder. The whole card links to the

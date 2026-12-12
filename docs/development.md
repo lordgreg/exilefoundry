@@ -31,18 +31,18 @@ npm run build                  # bundles the imported files into dist/
 ## Data and preset scripts
 
 ```bash
-npm run presets:build        # compile PoE 1 YAML presets -> src/generated/poe1/presets.json
+npm run presets:build:poe1        # compile PoE 1 YAML presets -> src/generated/poe1/presets.json
 npm run presets:build:poe2   # compile PoE 2 YAML presets
-npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
-REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
-npm run extract:repoe:poe2   # refresh PoE 2 base types
-npm run gems:poe2:extract    # refresh PoE 2 gem metadata from the pinned RePoE export
-npm run tree:poe2:extract    # refresh PoE 2 tree geometry from the pinned official export
-npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
+npm run repoe:extract:poe1        # refresh PoE 1 base types from pinned RePoE export
+REPOE_REF=<commit> npm run repoe:extract:poe1  # override the pinned export commit
+npm run repoe:extract:poe2   # refresh PoE 2 base types
+npm run gems:extract:poe2    # refresh PoE 2 gem metadata from the pinned RePoE export
+npm run tree:extract:poe2    # refresh PoE 2 tree geometry from the pinned official export
+npm run economy:refresh:poe1      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
-npm run icons:poe1:refresh   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
-npm run icons:poe1:import    # download/verify the manifest-listed files into .cache/poe1-icons
-npm run icons:poe1:check     # offline coverage check of the committed icon manifest
+npm run icons:refresh:poe1   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
+npm run icons:import:poe1    # download/verify the manifest-listed files into .cache/poe1-icons
+npm run icons:check:poe1     # offline coverage check of the committed icon manifest
 ```
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
@@ -51,11 +51,11 @@ npm run icons:poe1:check     # offline coverage check of the committed icon mani
 
 ## Build compilation
 
-Compiling build YAML (`npm run builds:build`) runs offline in Node:
+Compiling build YAML (`npm run builds:build:poe1`) runs offline in Node:
 
 ```bash
-npm run builds:build          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
-npm run builds:sign -- --build <id> --section summary --by "name"
+npm run builds:build:poe1          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
+npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 ```
 
 `builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time.
@@ -73,8 +73,8 @@ guide:
 The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:
 
 ```bash
-npm run builds:sign -- --build summon-skeletons-necromancer --section summary --by "your name"
-npm run builds:build
+npm run builds:sign:poe1 -- --build summon-skeletons-necromancer --section summary --by "your name"
+npm run builds:build:poe1
 ```
 
 If a declared fact moves, the section becomes `stale` and the build compiles back to `draft` until it is reviewed and signed again. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
@@ -88,6 +88,14 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 5. After the promotion PR is merged, the owner creates and pushes an annotated tag `v<version>` on the validated `master` commit (`git push origin v<version>`). An unpushed tag is not visible to GitHub. A plain `master` push does **not** publish production.
 6. `.github/workflows/release.yml` validates the tag format, the `package.json` version and `master` ancestry, then calls the reusable `.github/workflows/deploy.yml`. That workflow runs `npm run build` (the full test + assets + site gate) with `DEPLOY_ENV=production`, verifies the release package and publishes to Pages; `deploy.yml` itself has no push or manual-dispatch trigger. Once the deploy succeeds, `release.yml` creates the GitHub Release from the matching `CHANGELOG.md` section.
 7. An `announce` job then posts the release, plus every PoE 1 guide the tag introduced, to the community Discord. It needs the `DISCORD_ANNOUNCEMENTS_WEBHOOK` secret, skips cleanly without it, and never fails the release. Preview the payload with `node scripts/announce-release.mjs --version <version> --dry-run`.
+
+## AI-assisted development
+
+Parts of this repository — code, tests, documentation and data scripts — were
+written with AI assistance under the maintainer's direction. Nothing is
+published unreviewed: every change runs the same validation gate as a
+hand-written one, and the owner reviews and merges each pull request before it
+reaches `develop` or production.
 
 ## Repository status badges
 

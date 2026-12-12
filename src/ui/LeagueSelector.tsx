@@ -25,7 +25,7 @@ export function LeagueSelector({
         League
       </h2>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="relative w-36">
+        <div className="relative w-56 max-w-full">
           <select
             aria-label="League"
             value={value}

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
-import FolderSyncPanel from './FolderSyncPanel.tsx';
+import FolderSyncPanel, { savedDateTime } from './FolderSyncPanel.tsx';
 import { FILTER_PREFIX, SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
@@ -11,7 +11,7 @@ import {
   isOwnedFilterFile as defaultIsOwnedFilterFile,
   staleFilterFiles as defaultStaleFilterFiles,
   type FilterFileInfo,
-} from '../../sync/fileSystem.ts';
+} from '../../sync/file-system.ts';
 import { downloadFilter } from '../download.ts';
 import {
   deleteBuild as defaultDeleteBuild,
@@ -20,8 +20,8 @@ import {
   updateBuild as defaultUpdateBuild,
   type SavedBuild,
 } from '../presets/storage.ts';
-import type { WizardState } from '../wizardState.ts';
-import { asSelected } from '../wizardState.ts';
+import type { WizardState } from '../wizard-state.ts';
+import { asSelected } from '../wizard-state.ts';
 import type { FiltersFolder, WriteResult } from './useFiltersFolder.ts';
 
 export default function SaveBuildPanel({
@@ -42,6 +42,7 @@ export default function SaveBuildPanel({
   onFileNameChange,
   onLoad,
   onLoadFile,
+  onUpdateFile,
   onSaved,
   onUpdated,
   onWritten,
@@ -77,6 +78,8 @@ export default function SaveBuildPanel({
   onLoad: (build: SavedBuild) => void;
   /** Loads an ExileFoundry filter from the connected folder into the builder. */
   onLoadFile: (file: FilterFileInfo) => void;
+  /** Regenerates and rewrites an outdated file, defaulting to a load. */
+  onUpdateFile?: (file: FilterFileInfo) => void;
   onSaved: (build: SavedBuild) => void;
   onUpdated: (build: SavedBuild) => void;
   /** Called after the .filter file is written to the folder. */
@@ -219,6 +222,9 @@ export default function SaveBuildPanel({
                 )}
               </span>
               <span className="text-[10px] text-zinc-400">
+                {savedDateTime(build.updatedAt ?? build.createdAt)}
+              </span>
+              <span className="text-[10px] text-zinc-400">
                 {build.customRules?.length
                   ? `${build.customRules.length} custom rules`
                   : 'preset only'}
@@ -309,6 +315,7 @@ export default function SaveBuildPanel({
                 <tr>
                   <th className="py-1 pr-3">File</th>
                   <th className="py-1 pr-3">Version</th>
+                  <th className="py-1 pr-3">Saved</th>
                   <th className="py-1">Status</th>
                 </tr>
               </thead>
@@ -323,7 +330,18 @@ export default function SaveBuildPanel({
                     <tr key={file.name} className="border-t border-ink-800">
                       <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
                       <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
+                      <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
                       <td className="py-1">
+                        {updateKind !== null && file.selection && (
+                          <button
+                            type="button"
+                            title={`Load the saved selection in ${file.name} and rewrite it with the current presets`}
+                            onClick={() => (onUpdateFile ?? onLoadFile)(file)}
+                            className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
+                          >
+                            Update
+                          </button>
+                        )}
                         {file.selection && file.name !== fileName && (
                           <button
                             type="button"

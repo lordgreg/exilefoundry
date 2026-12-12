@@ -8,7 +8,7 @@ import {
   resolveStepId,
   stepRangeLabel,
   stepView,
-} from '../../core/builds/stepView.ts';
+} from '../../core/builds/step-view.ts';
 import AscendancyPanelPoe1 from './AscendancyPanelPoe1.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
@@ -19,27 +19,27 @@ import GemsPoe1, { GemLink, gemSourceLabel } from './GemsPoe1.tsx';
 import {
   useOfficialPoe1TreeBackgrounds,
   useOfficialTreeArtwork,
-} from '../assets/officialTreeArtwork.ts';
+} from '../assets/official-tree-artwork.ts';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
-import { ascendancySelectionForStep } from '../build/ascendancySelection.ts';
+import { ascendancySelectionForStep } from '../build/ascendancy-selection.ts';
 import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import StepPicker from '../build/StepPicker.tsx';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
-import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
-import { buildGuideTitle } from './buildTitle.ts';
+import { checkpointTreeOptions, resolveCheckpointTree } from './tree-progression.ts';
+import { buildGuideTitle } from './build-title.ts';
 import { PageHeading } from '../PageHeading.tsx';
 import { JsonLd } from '../seo/JsonLd.tsx';
 import { truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
 import { SITE_ORIGIN } from '../../core/site.ts';
 import PageLoading from '../PageLoading.tsx';
-import { reloadOnStaleChunk } from '../reloadOnStaleChunk.ts';
+import { reloadOnStaleChunk } from '../reload-on-stale-chunk.ts';
 
 export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
   return `${build.class} / ${build.mainSkill}`;
@@ -149,7 +149,7 @@ export default function BuildPagePoe1() {
     return (
       <main className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-zinc-400">
-          No build has been compiled yet. Run <code>npm run builds:build</code>.
+          No build has been compiled yet. Run <code>npm run builds:build:poe1</code>.
         </p>
       </main>
     );
@@ -306,7 +306,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         }
       >
         <BuildIntroduction build={build} notice={build.notice} />
-        <FeedbackPanel buildId={build.id} />
+        <FeedbackPanel game="poe1" buildId={build.id} />
 
         {build.stale ? (
           <p className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs leading-relaxed text-rose-200">

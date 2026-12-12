@@ -6,7 +6,7 @@
  */
 
 export const SITE_NAME = 'ExileFoundry';
-export const SITE_TAGLINE = 'Forged by AI. Validated by data.';
+export const SITE_TAGLINE = 'Verified guides. Data-driven filters.';
 export const SITE_ORIGIN = 'https://exilefoundry.app';
 
 export const REPO_SLUG = 'lordgreg/exilefoundry';
@@ -19,7 +19,7 @@ export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
  * docs header rendered by `scripts/docs/build-docs.mjs`, because those files
  * cannot import this module. Rotating the invite means editing all three.
  */
-export const DISCORD_URL = 'https://discord.gg/rFhC2f65T9';
+export const DISCORD_URL = 'https://discord.gg/mDWsghJGBD';
 
 /**
  * Legacy brand names that must still be recognised when reading filters,

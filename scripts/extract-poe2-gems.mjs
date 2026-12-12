@@ -10,7 +10,8 @@
  * committed; this is a maintenance command, not part of `npm test` or deploy.
  */
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
@@ -173,6 +174,7 @@ async function readSource(path) {
 }
 
 async function main() {
+  const check = process.argv.includes('--check');
   const args = process.argv.slice(2);
   let source = null;
   for (let index = 0; index < args.length; index += 1) {
@@ -190,7 +192,7 @@ async function main() {
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: '0.5.5',
+    gameVersion: SOURCE.dataExport.split('.').slice(0, 3).join('.'),
     source: {
       ...SOURCE,
       rule: 'Colour and attribute are the game data; attribute lists every tied requirement.',
@@ -199,7 +201,10 @@ async function main() {
     },
     gems,
   };
-  await writeFile(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+  const status = await writeGenerated(OUTPUT, `${JSON.stringify(output, null, 2)}\n`, {
+    check,
+  });
+  if (status === 'stale') process.exitCode = 1;
   console.log(`Wrote ${Object.keys(gems).length} gem records to ${OUTPUT}`);
 }
 

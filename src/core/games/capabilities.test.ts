@@ -60,12 +60,12 @@ describe('game capability contract', () => {
     expect(contract.target).toBe(POE2_TARGET);
     expect(contract.target).toMatchObject({
       steamApp: '2694490',
-      steamBuildId: '26744644',
-      clientTag: '0.5.5h',
-      engineRevision: '329201',
+      steamBuildId: 'unknown',
+      clientTag: 'unknown',
+      engineRevision: 'unknown',
       dataSource: 'repoe-fork/poe2',
-      dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
-      dataExport: '0.5.5.10',
+      dataCommit: '9f756c1867074254dee86eeb2b1c000653d588ba',
+      dataExport: '1.0.0.2.4',
       releaseEquivalenceProven: false,
     });
   });

@@ -1,9 +1,9 @@
 import type { Rule } from '../../core/filter/types.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
-import type { WizardState } from '../wizardState.ts';
+import type { WizardState } from '../wizard-state.ts';
 import type { GameId } from '../../core/games/types.ts';
 import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../../core/site.ts';
-import { readMigratedItem, writeItem } from '../legacyStorage.ts';
+import { readMigratedItem, writeItem } from '../legacy-storage.ts';
 
 export interface SavedBuild {
   id: string;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FilterFileInfo } from '../../sync/fileSystem.ts';
+import type { FilterFileInfo } from '../../sync/file-system.ts';
 import { listBuilds as defaultListBuilds, type SavedBuild } from '../presets/storage.ts';
 import type { FiltersFolder } from './useFiltersFolder.ts';
 

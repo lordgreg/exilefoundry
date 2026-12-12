@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "game": "poe2",
-  "season": "forbidden-rites",
-  "notice": "The passive tree follows the official 1.0.0 export; gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists. Step prose and gear have not been re-reviewed for 1.0.",
+  "season": "conquerors-of-wraeclast",
   "id": "djinn-minion-disciple-of-varashta",
   "name": "Djinn Minion Disciple of Varashta",
   "className": "Sorceress",
@@ -10,36 +9,36 @@
   "ascendancyId": "disciple-of-varashta",
   "family": "minion",
   "mainSkill": "Kelari, the Tainted Sands",
-  "summary": "A Sorceress that never fights alone: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Skeletal Snipers fill the screen, and a Skeletal Cleric keeps the army standing.",
+  "summary": "A Sorceress that fights through summoned bodies instead of casts: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Snipers carry the clear, and a Skeletal Cleric keeps the skeleton core standing. At 1.0 the spectre and tamed-beast route is weaker, so the army here is the Djinn plus skeletons rather than a bound-spectre zoo.",
   "pros": [
     {
-      "text": "Command minions keep your damage off your character (invulnerability UNKNOWN at the pin)",
+      "text": "Command minions keep your own damage rotation short: summon, Command, reposition",
       "weight": 3
     },
     {
-      "text": "No required unique to finish the campaign",
+      "text": "The skeleton core needs no unique and no spectre binding to finish the campaign",
       "weight": 3
     },
     {
-      "text": "Energy Shield plus Sacred Rituals' armour conversion is a real defensive layer, not a dodge build",
+      "text": "Energy Shield plus Sacred Rituals converts the defensive pool into physical mitigation",
       "weight": 3
     },
     {
-      "text": "+ to Level of all Minion Skills scales damage and minion life at once",
+      "text": "+ to Level of all Minion Skills scales skeleton damage and minion life together",
       "weight": 2
     },
     {
-      "text": "The army clears while you Command from range",
+      "text": "One ascendancy grants the whole damage engine, so gear can go to defence first",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Command skills make the rotation button-heavy",
+      "text": "Command skills make the damage rotation button-heavy in long fights",
       "weight": 3
     },
     {
-      "text": "Minions and Djinn effects hide ground hazards",
+      "text": "Minions and Djinn effects hide ground hazards under the army",
       "weight": 3
     },
     {
@@ -47,17 +46,17 @@
       "weight": 3
     },
     {
-      "text": "Spirit budget forces a choice between bodies and buffs",
+      "text": "Spirit is split between skeletons, Raging Spirits and reservations",
       "weight": 2
     },
     {
-      "text": "Chaos Inoculation only works after the Energy Shield pool exists",
+      "text": "Chaos Inoculation only works once the Energy Shield pool exists",
       "weight": 2
     }
   ],
   "ratings": {
     "tankiness": 8,
-    "singleTarget": 9,
+    "singleTarget": 8,
     "clear": 7,
     "cost": 6,
     "leveling": 7
@@ -65,10 +64,10 @@
   "tree": {
     "targets": [
       "minions deal increased damage",
-      "increased maximum energy shield",
       "minions deal increased damage with command skills",
-      "increased reservation efficiency of minion skills",
       "increased minion maximum life",
+      "increased maximum energy shield",
+      "increased reservation efficiency of minion skills",
       "chaos inoculation"
     ],
     "checkpoints": {
@@ -84,11 +83,11 @@
         36286,
         14033,
         34553,
-        59376,
-        46358,
-        50423,
-        38856,
-        49357
+        41130,
+        31644,
+        14739,
+        49235,
+        18845
       ],
       "campaign-command": [
         4739,
@@ -101,16 +100,16 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
         38856,
         49357,
-        57710,
-        40783,
-        15358,
-        44255,
-        8616,
+        58651,
+        5777,
         30979,
         44733,
         1433,
@@ -130,6 +129,9 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
@@ -137,14 +139,6 @@
         49357,
         58651,
         5777,
-        57710,
-        40783,
-        15358,
-        44255,
-        41905,
-        8616,
-        46819,
-        14543,
         30979,
         44733,
         1433,
@@ -152,9 +146,16 @@
         8737,
         41511,
         35560,
-        15782,
-        46628,
-        40894,
+        10742,
+        41991,
+        61026,
+        57710,
+        40783,
+        15358,
+        10320,
+        41905,
+        34552,
+        14945,
         32194,
         55933,
         22558,
@@ -162,13 +163,10 @@
         761,
         22133,
         39857,
-        39037,
-        1826,
-        10320
+        38972
       ],
       "maps-entry": [
         4739,
-        18845,
         22419,
         18407,
         47555,
@@ -178,6 +176,9 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
@@ -185,17 +186,6 @@
         49357,
         58651,
         5777,
-        57710,
-        40783,
-        15358,
-        44255,
-        41905,
-        8616,
-        46819,
-        14543,
-        5314,
-        54733,
-        7104,
         30979,
         44733,
         1433,
@@ -203,10 +193,15 @@
         8737,
         41511,
         35560,
-        15782,
-        46628,
-        40894,
-        1218,
+        10742,
+        41991,
+        61026,
+        57710,
+        40783,
+        15358,
+        10320,
+        41905,
+        34552,
         14945,
         32194,
         55933,
@@ -215,26 +210,32 @@
         761,
         22133,
         39857,
-        39037,
-        1826,
-        60685,
-        2254,
-        34552,
-        61026,
-        34840,
-        29148,
-        11679,
-        61042,
-        54453,
-        19006,
-        39461,
-        229,
-        46365,
-        10320
+        38972,
+        14548,
+        59541,
+        31238,
+        48552,
+        44495,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        1447,
+        3443,
+        22393,
+        25927,
+        28458,
+        32847,
+        33612,
+        44951,
+        63545,
+        47155
       ],
       "maps-archon": [
         4739,
-        18845,
         22419,
         18407,
         47555,
@@ -244,6 +245,9 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
@@ -251,17 +255,6 @@
         49357,
         58651,
         5777,
-        57710,
-        40783,
-        15358,
-        44255,
-        41905,
-        8616,
-        46819,
-        14543,
-        5314,
-        54733,
-        7104,
         30979,
         44733,
         1433,
@@ -269,10 +262,15 @@
         8737,
         41511,
         35560,
-        15782,
-        46628,
-        40894,
-        1218,
+        10742,
+        41991,
+        61026,
+        57710,
+        40783,
+        15358,
+        10320,
+        41905,
+        34552,
         14945,
         32194,
         55933,
@@ -281,21 +279,9 @@
         761,
         22133,
         39857,
-        39037,
-        1826,
-        60685,
-        2254,
-        34552,
-        61026,
-        34840,
-        29148,
-        11679,
-        61042,
-        54453,
-        19006,
-        39461,
-        229,
-        46365,
+        38972,
+        14548,
+        59541,
         31238,
         48552,
         44495,
@@ -306,23 +292,43 @@
         40200,
         61842,
         33240,
-        56926,
-        59541,
-        29009,
-        59362,
-        50720,
-        11376,
+        1447,
+        3443,
+        22393,
+        25927,
+        28458,
+        32847,
+        33612,
+        44951,
+        63545,
+        47155,
+        47168,
+        54521,
         45885,
         4345,
         14598,
         50837,
         43979,
         26926,
-        10320
+        5695,
+        32309,
+        59070,
+        59362,
+        62677,
+        46554,
+        10131,
+        3251,
+        40313,
+        56844,
+        40929,
+        43633,
+        10841,
+        41394,
+        50720,
+        30523
       ],
       "endgame-ci": [
         4739,
-        18845,
         22419,
         18407,
         47555,
@@ -332,6 +338,9 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
@@ -339,16 +348,6 @@
         49357,
         58651,
         5777,
-        57710,
-        40783,
-        15358,
-        44255,
-        41905,
-        8616,
-        46819,
-        14543,
-        5314,
-        54733,
         30979,
         44733,
         1433,
@@ -356,10 +355,15 @@
         8737,
         41511,
         35560,
-        15782,
-        46628,
-        40894,
-        1218,
+        10742,
+        41991,
+        61026,
+        57710,
+        40783,
+        15358,
+        10320,
+        41905,
+        34552,
         14945,
         32194,
         55933,
@@ -368,21 +372,9 @@
         761,
         22133,
         39857,
-        39037,
-        1826,
-        60685,
-        2254,
-        34552,
-        61026,
-        34840,
-        29148,
-        11679,
-        61042,
-        54453,
-        19006,
-        39461,
-        229,
-        46365,
+        38972,
+        14548,
+        59541,
         31238,
         48552,
         44495,
@@ -393,12 +385,12 @@
         40200,
         61842,
         33240,
-        56926,
-        59541,
-        29009,
-        59362,
-        50720,
-        11376,
+        1447,
+        3443,
+        22393,
+        25927,
+        47168,
+        54521,
         45885,
         4345,
         14598,
@@ -408,10 +400,7 @@
         5695,
         32309,
         59070,
-        11672,
-        48030,
-        62436,
-        3215,
+        59362,
         62677,
         46554,
         10131,
@@ -425,14 +414,31 @@
         48736,
         61403,
         56349,
-        50755,
-        19355,
+        50816,
+        37974,
         62230,
-        10320
+        11672,
+        48030,
+        62436,
+        3215,
+        34840,
+        29148,
+        11679,
+        15885,
+        56956,
+        54632,
+        36507,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        54964,
+        23078
       ],
       "endgame-max": [
         4739,
-        18845,
         22419,
         18407,
         47555,
@@ -442,6 +448,9 @@
         36286,
         14033,
         34553,
+        41130,
+        31644,
+        14739,
         59376,
         46358,
         50423,
@@ -449,17 +458,6 @@
         49357,
         58651,
         5777,
-        57710,
-        40783,
-        15358,
-        44255,
-        41905,
-        8616,
-        46819,
-        14543,
-        5314,
-        54733,
-        7104,
         30979,
         44733,
         1433,
@@ -467,10 +465,15 @@
         8737,
         41511,
         35560,
-        15782,
-        46628,
-        40894,
-        1218,
+        10742,
+        41991,
+        61026,
+        57710,
+        40783,
+        15358,
+        10320,
+        41905,
+        34552,
         14945,
         32194,
         55933,
@@ -479,21 +482,9 @@
         761,
         22133,
         39857,
-        39037,
-        1826,
-        60685,
-        2254,
-        34552,
-        61026,
-        34840,
-        29148,
-        11679,
-        61042,
-        54453,
-        19006,
-        39461,
-        229,
-        46365,
+        38972,
+        14548,
+        59541,
         31238,
         48552,
         44495,
@@ -504,12 +495,12 @@
         40200,
         61842,
         33240,
-        56926,
-        59541,
-        29009,
-        59362,
-        50720,
-        11376,
+        1447,
+        3443,
+        22393,
+        25927,
+        47168,
+        54521,
         45885,
         4345,
         14598,
@@ -519,10 +510,7 @@
         5695,
         32309,
         59070,
-        11672,
-        48030,
-        62436,
-        3215,
+        59362,
         62677,
         46554,
         10131,
@@ -536,21 +524,43 @@
         48736,
         61403,
         56349,
-        50755,
-        19355,
+        50816,
+        37974,
         62230,
+        11672,
+        48030,
+        62436,
+        3215,
+        34840,
+        29148,
+        11679,
+        15885,
+        56956,
+        54632,
+        36507,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        54964,
+        23078,
         55011,
         31773,
-        14666,
+        39037,
+        517,
         9642,
         6744,
         10156,
         28950,
+        8616,
         36746,
         40691,
         25893,
         51169,
-        10320
+        9065,
+        752
       ]
     },
     "ascendancyAllocations": {
@@ -604,8 +614,8 @@
         {
           "id": "campaign-spark",
           "level": 1,
-          "label": "Firebolt, Spark and a Rattling Sceptre",
-          "summary": "The first levels are a plain caster: Firebolt for single targets, Spark for packs, and a Rattling Sceptre from Una the moment one appears. The sceptre carries two free Skeletal Warriors, which is the whole army until Act 1 unlocks the real minion gems.",
+          "label": "Firebolt, Spark and a free skeletal warrior",
+          "summary": "The first levels are a plain caster: Firebolt for single targets, Spark for packs, and a Rattling Sceptre the moment one drops or appears at a vendor. The sceptre carries two free Skeletal Warriors, which is the entire army until the first real minion gem.",
           "main": "Spark",
           "gems": [
             {
@@ -627,12 +637,12 @@
               ]
             }
           ],
-          "watch": "Do not spend Spirit on extra Skeletal Warriors. The two that come with the sceptre are free; every further Warrior eats the Spirit you need for Raging Spirits later. The tree is trimmed to the legal budget here; later steps add the two Spell Damage passives.",
+          "watch": "Do not reserve Spirit on extra Skeletal Warriors. The two that come with the sceptre are free; every further Warrior eats the Spirit the skeleton core needs from Act 1 onwards.",
           "reason": "Authored from the cited 0.5.5 references, which all open on Firebolt and Spark before the first minion gem. There is no pinned PoB2 checkpoint at level 1.",
           "goals": [
-            "Buy or loot a Rattling Sceptre before leaving the first zone.",
-            "Take the two nearby Spell Damage passives; they carry the first ten levels.",
-            "Keep the sceptre upgraded every few levels from the vendor."
+            "Loot or buy a Rattling Sceptre before leaving the first zone.",
+            "Cast Spark into packs and Firebolt the rares; keep the free Warriors between you and the enemy.",
+            "Reforge the sceptre every few levels instead of paying for a rare early."
           ],
           "lookFor": [
             {
@@ -658,7 +668,7 @@
           "id": "campaign-skeletons",
           "level": 12,
           "label": "Skeletal Snipers, Unearth and Raging Spirits",
-          "summary": "Volcano is the first real skill gem and doubles as the ignite source: Skeletal Snipers fire a gas arrow on Command that explodes on ignited enemies, and that is the campaign's single-target damage. Unearth adds temporary bone constructs, Frost Bomb applies exposure, and the King in the Mists Spirit gem buys Raging Spirits so every Volcano spawns two more bodies.",
+          "summary": "Volcano is the first real skill gem and doubles as the ignite source: Skeletal Snipers fire a gas arrow on Command that explodes on ignited enemies, which is the campaign's single-target damage. Unearth adds temporary bone constructs, Frost Bomb applies exposure, and the King in the Mists Spirit gem buys Raging Spirits so every Volcano spawns more bodies.",
           "main": "Skeletal Sniper",
           "gems": [
             {
@@ -695,7 +705,7 @@
               ]
             }
           ],
-          "watch": "Raging Spirits must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns your pool long before the damage matters.",
+          "watch": "Raging Spirits must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns the pool long before the damage matters. The Spell Damage and Energy Shield recharge points taken here are temporary filler and are refunded at level 24.",
           "reason": "Authored from the cited 0.5.5 references; the Volcano-then-gas-arrow sequence and the Raging Spirits toggle are stated by both Maxroll and the archive entries.",
           "goals": [
             "Cut Volcano from the Primal tab, then Skeletal Sniper from the Occult tab.",
@@ -737,7 +747,7 @@
           "id": "campaign-command",
           "level": 24,
           "label": "Barya of Kelari and the command rotation",
-          "summary": "The first two ascendancy points go into Barya of Kelari and Kelari's Deception, which is what makes the build a Djinn build: Kelari is invulnerable, only acts when Commanded, and Kelari's Deception hits a wide area for heavy physical damage. Skeletal Arsonists replace the Snipers for pack clearing, Freezing Mark armour-breaks bosses, and Wolf Pack is the cheapest Spirit body that still counts as a different minion type for Muster.",
+          "summary": "The first two ascendancy points go into Barya of Kelari and Kelari's Deception, which is what makes this a Djinn build: Kelari is summoned once and then acts on Command, and Kelari's Deception is the heavy hit. Skeletal Arsonists take over pack clearing, Freezing Mark armour-breaks bosses, and the two filler points from the early levels are refunded to reach At your Command.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -746,7 +756,7 @@
                 "Kelari, the Tainted Sands",
                 "Bidding I",
                 "Muster",
-                "Brutality III"
+                "Brutality II"
               ]
             },
             {
@@ -766,7 +776,7 @@
               "slot": "Mark",
               "gems": [
                 "Freezing Mark",
-                "Mark for Death",
+                "Mark for Death I",
                 "Armour Demolisher I"
               ]
             },
@@ -774,17 +784,16 @@
               "slot": "Spirit",
               "gems": [
                 "Raging Spirits",
-                "Wolf Pack",
                 "Loyalty"
               ]
             }
           ],
-          "watch": "Kelari never attacks on his own. The whole shell is broken if you stop pressing the Command key, so bind Kelari's Deception to a comfortable slot next to Frost Bomb. Never level Freezing Mark, it is a debuff application, not damage.",
-          "reason": "Authored from the cited 0.5.5 references; the command-only behaviour and the Barya-of-Kelari-first order are stated by all three.",
+          "watch": "Kelari does not act on his own. The shell is broken if you stop pressing the Command key, so bind Kelari's Deception next to Frost Bomb. Never level Freezing Mark, it is a debuff application, not damage.",
+          "reason": "Authored from the cited 0.5.5 references; the command-only behaviour and the Barya-of-Kelari-first order are stated by all three. The level-22 trial gate for the first award is met here at level 24.",
           "goals": [
             "Finish the first Trial of the Sekhemas and take Barya of Kelari and Kelari's Deception.",
             "Spend the first Lesser Jeweller's Orb on the Raging Spirits gem.",
-            "Take At your Command so Command skills carry the damage; Mentorship lands with the level 38 tree."
+            "Refund the Spell Damage and Energy Shield recharge filler points and take At your Command."
           ],
           "lookFor": [
             {
@@ -822,45 +831,47 @@
         {
           "id": "campaign-army",
           "level": 38,
-          "label": "Barya of Ruzhan and the Skeletal Cleric",
-          "summary": "The second ascendancy award is still ahead at level 52 and adds Barya of Ruzhan plus an Energy Shield small passive: any damaging cast, including Frost Bomb, now also sends Ruzhan at the enemy, and Ruzhan's Trap leaves fire tornadoes behind. A Skeletal Cleric heals the reviving army and a Vaal Guard Spectre bound in Utzaal adds bombs on top, which is the last big campaign power step before maps.",
+          "label": "Skeletal Cleric and the full skeleton core",
+          "summary": "This step finishes the army before the second trial: Skeletal Reavers join the Arsonists and Snipers, a Skeletal Cleric heals the reviving skeletons, and Growing Swarm plus Restless Dead keep the bodies coming back. Spectres are deliberately absent; at 1.0 spectres and tamed beasts are weaker, so the campaign damage stays on the Djinn and skeletons.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
-              "slot": "Djinns",
+              "slot": "Djinn",
               "gems": [
                 "Kelari, the Tainted Sands",
                 "Bidding II",
                 "Muster",
-                "Brutality III"
+                "Brutality II"
               ]
             },
             {
-              "slot": "Second Djinn",
+              "slot": "Arsonists",
               "gems": [
-                "Ruzhan, the Blazing Sword",
+                "Skeletal Arsonist Minion",
+                "Muster",
                 "Magnified Area II"
               ]
             },
             {
-              "slot": "Army",
+              "slot": "Snipers",
               "gems": [
-                "Skeletal Arsonist Minion",
-                "Muster"
-              ]
-            },
-            {
-              "slot": "Support minion",
-              "gems": [
-                "Skeletal Cleric Minion"
-              ]
-            },
-            {
-              "slot": "Spectre",
-              "gems": [
-                "Bind Spectre",
+                "Skeletal Sniper Minion",
                 "Multishot I",
                 "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Reavers",
+              "gems": [
+                "Skeletal Reaver Minion",
+                "Feeding Frenzy II"
               ]
             },
             {
@@ -870,12 +881,12 @@
               ]
             }
           ],
-          "watch": "Three different monsters are called Vaal Guard. Identify the bomber by its attack: it plants and lobs a bomb from range, while the melee guard swings a weapon and the third fires a projectile. Bind the bomber; the Spirit cost alone does not separate them, so watch each one attack once. A wrong bind is invisible until you wonder why the Spectre does nothing.",
-          "reason": "Authored from the cited 0.5.5 references; the Vaal Guard naming trap and the Ruzhan-on-cast behaviour are stated by Maxroll and confirmed by the archive entries.",
+          "watch": "Do not bind a spectre out of habit. The pinned 0.5.5 data still lists Bind Spectre, but the 1.0 design keeps Spirit for skeletons; the exact 1.0 spectre penalty is UNKNOWN at the pin, and the fallback is more skeleton bodies.",
+          "reason": "Authored from the cited 0.5.5 references for the skeleton shell, with the 1.0 spectre and tamed-beast weakness applied as the stated design constraint. The second trial is not available until level 40, so this step holds the two-point allocation.",
           "goals": [
-            "Finish the second ascendancy at level 52 and take Barya of Ruzhan; spend the pair's second point on the Energy Shield small passive beside the Disciple start.",
-            "Bind a Vaal Guard bomber in Utzaal before the Act 4 boss.",
-            "Take Mentorship now; Gigantic Following and Lord of Horrors arrive with the level 52 tree."
+            "Add the Cleric and Reavers and stop summoning temporary Unearth constructs.",
+            "Take Restless Dead and Growing Swarm so skeleton deaths are cheap.",
+            "Keep every resistance above 40% before the Act 3 boss."
           ],
           "lookFor": [
             {
@@ -906,7 +917,7 @@
           "band": "leveling",
           "trigger": {
             "from": 24,
-            "skill": "Ruzhan, the Blazing Sword"
+            "skill": "Skeletal Cleric Minion"
           }
         }
       ]
@@ -916,8 +927,8 @@
         {
           "id": "maps-entry",
           "level": 52,
-          "label": "Powered Zealots and Elemental Weakness",
-          "summary": "Early mapping swaps the Vaal Guard bombers for Powered Zealot Spectres that cast Spark, which is the single-target Spectre the references settle on. Elemental Weakness goes on a Cursed Ground setup so the army hits harder, Pain Offering buffs the whole Presence for bosses, and Discipline starts converting the build's mana and gear into an Energy Shield pool. The second ascendancy award is taken here: Barya of Ruzhan plus the Energy Shield small passive beside the Disciple start.",
+          "label": "Barya of Ruzhan and the second trial",
+          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn that attacks whenever you cast a damaging spell, and the pair's second point is an Energy Shield small passive beside the Disciple start. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the skeleton core into a permanent, reviving army.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -926,7 +937,7 @@
                 "Kelari, the Tainted Sands",
                 "Bidding II",
                 "Muster",
-                "Brutality III",
+                "Brutality II",
                 "Kurgal's Leash"
               ]
             },
@@ -939,19 +950,19 @@
               ]
             },
             {
-              "slot": "Spectres",
+              "slot": "Army",
               "gems": [
-                "Bind Spectre",
-                "Muster",
-                "Wildshards II",
-                "Pierce III"
+                "Skeletal Arsonist Minion",
+                "Skeletal Cleric Minion",
+                "Muster"
               ]
             },
             {
-              "slot": "Army",
+              "slot": "Command core",
               "gems": [
-                "Skeletal Cleric Minion",
-                "Muster"
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Pierce III"
               ]
             },
             {
@@ -971,12 +982,12 @@
               ]
             }
           ],
-          "watch": "Only bind Powered Zealots after Wildshards II and Pierce III exist, and never put Projectile Acceleration III on them: it lowers their damage. Several monsters share the name, so watch for the large blue lightning ball before binding.",
-          "reason": "Authored from the cited 0.5.5 references; the Spectre swap and the Projectile Acceleration warning are Maxroll statements, the Spectre supports appear in the archive entry.",
+          "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb or Elemental Weakness is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage.",
+          "reason": "Authored from the cited 0.5.5 references for Ruzhan-on-cast and the offering rotation, with the 1.0 skeleton-first Spirit budget. The level-40 second trial gate is met at level 52.",
           "goals": [
+            "Finish the second ascendancy and take Barya of Ruzhan plus the Energy Shield small passive.",
             "Cap fire, cold and lightning resistance at 75% before buying damage.",
-            "Get one source of Minions Break Armour on a ring or instill it.",
-            "Keep Discipline running and rebuild the armour and amulet for Energy Shield."
+            "Run Pain Offering on cooldown for bosses and keep Elemental Weakness on the ground."
           ],
           "lookFor": [
             {
@@ -1014,21 +1025,21 @@
           "band": "maps",
           "trigger": {
             "from": 38,
-            "skill": "Bind Spectre"
+            "skill": "Ruzhan, the Blazing Sword"
           }
         },
         {
           "id": "maps-archon",
           "level": 68,
-          "label": "Archon of Undeath and a Spirit budget",
-          "summary": "Archon of Undeath is the mid-game payoff: every Command has a chance to grant the buff, which is the reason the rotation never stops. Lord of Horrors and Gigantic Following pull in opposite directions on Spirit, so the body armour and amulet have to carry Spirit before more bodies are added. Necrotised Flesh and Necrotic Touch keep the reviving Skeletons alive and critting while the first real Energy Shield pieces replace life gear. The third ascendancy award is an endgame trial (a Djinn Barya at area level 60+ with three floors, or a ten-room Inscribed Ultimatum), so it is taken here and not in the campaign: The Fourth Teaching, which shortens the base Energy Shield Recharge delay and adds 40% more recharge rate while you are on low Energy Shield, plus the Energy Shield small passive behind it.",
+          "label": "Archon of Undeath and the third trial",
+          "summary": "Archon of Undeath is the mid-game payoff: every Command has a chance to grant the buff, which is why the rotation never stops. Enduring, Energising and Invigorating Archon keep it up, while Dead can Dance and the minion-life cluster keep the reviving skeletons alive. The third award is an endgame trial (a three-floor Djinn Barya at area level 60+ or a ten-room Inscribed Ultimatum), so it is taken here: The Fourth Teaching plus the Energy Shield small passive behind it.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
               "slot": "Djinn",
               "gems": [
                 "Kelari, the Tainted Sands",
-                "Bidding III",
+                "Bidding II",
                 "Muster",
                 "Concentrated Area",
                 "Kurgal's Leash"
@@ -1043,20 +1054,20 @@
               ]
             },
             {
-              "slot": "Spectres",
-              "gems": [
-                "Bind Spectre",
-                "Muster",
-                "Wildshards II",
-                "Pierce III"
-              ]
-            },
-            {
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
                 "Skeletal Cleric Minion",
+                "Skeletal Reaver Minion",
                 "Muster"
+              ]
+            },
+            {
+              "slot": "Command core",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Pierce III"
               ]
             },
             {
@@ -1074,18 +1085,18 @@
             }
           ],
           "watch": "Do not take Heavy Buffer. It reads as a large Energy Shield notable but its damage-bypass line makes Chaos Inoculation lethal, which is the exact trap the Maxroll FAQ calls out.",
-          "reason": "Authored from the cited 0.5.5 references; the Archon buff chain and the Heavy Buffer warning are Maxroll statements, ES stacking appears in both archive entries.",
+          "reason": "Authored from the cited 0.5.5 references for the Archon chain and the Heavy Buffer warning, with the 1.0 tree supplying the Archon and minion-life clusters. The level-60 third trial gate is met at level 68.",
           "goals": [
             "Reach roughly 5,000 Energy Shield before considering Chaos Inoculation.",
             "Run Discipline permanently and put Spirit on the body armour and amulet.",
-            "Take Archon of Undeath, then Necrotised Flesh and Necrotic Touch for the army.",
-            "Run the area-60 endgame trial for the third award: The Fourth Teaching and one Energy Shield small passive."
+            "Take Archon of Undeath, then the Archon chain and Dead can Dance for the army.",
+            "Run the area-60 endgame trial for The Fourth Teaching and one Energy Shield small passive."
           ],
           "lookFor": [
             {
               "slot": "body armour",
               "mods": [
-                "Sacramental Robe or Vile Robe base",
+                "Sacramental Robe base",
                 "high energy shield",
                 "Spirit",
                 "resistances"
@@ -1129,15 +1140,15 @@
         {
           "id": "endgame-ci",
           "level": 85,
-          "label": "Chaos Inoculation at a safe pool",
-          "summary": "Chaos Inoculation around level 83 is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. The step finishes the Archon chain first: Enduring, Energising and Invigorating Archon turn constant Commanding into resistances, movement speed and faster recharge, and Melding plus Patient Barrier grow the pool that the keystone depends on. The fourth ascendancy award, from an area-75 trial, closes the Energy Shield branch with Sacred Rituals: it adds 60% of your current Energy Shield to Armour for physical damage reduction, which is the mitigation this build actually models instead of a shield.",
+          "label": "Chaos Inoculation and the fourth award",
+          "summary": "Chaos Inoculation is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. Melding and Patient Barrier grow the pool the keystone depends on, Vile Mending and Holy Protector keep the skeletons alive without gear, and the fourth award from an area-75 trial closes the Energy Shield branch with Sacred Rituals: 60% of your current Energy Shield is added to Armour for physical damage reduction.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
               "slot": "Djinn",
               "gems": [
                 "Kelari, the Tainted Sands",
-                "Bidding III",
+                "Bidding II",
                 "Muster",
                 "Concentrated Area",
                 "Kurgal's Leash"
@@ -1152,21 +1163,20 @@
               ]
             },
             {
-              "slot": "Spectres",
+              "slot": "Army",
               "gems": [
-                "Bind Spectre",
-                "Muster",
-                "Wildshards II",
-                "Pierce III"
+                "Skeletal Arsonist Minion",
+                "Skeletal Cleric Minion",
+                "Skeletal Storm Mage Minion",
+                "Muster"
               ]
             },
             {
-              "slot": "Army",
+              "slot": "Command core",
               "gems": [
-                "Skeletal Cleric Minion",
-                "Muster",
-                "Skeletal Reaver Minion",
-                "Last Gasp"
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Pierce III"
               ]
             },
             {
@@ -1185,11 +1195,11 @@
             }
           ],
           "watch": "Nothing equipped may say damage taken bypasses Energy Shield once Chaos Inoculation is allocated. If the pool is under about 5,000, delay the keystone by a level rather than dying to the first physical pack.",
-          "reason": "Authored from the cited 0.5.5 references; the level-83 Chaos Inoculation timing and the bypass warning are Maxroll statements. Whether the pinned 1.0 tree grants the same point total is UNKNOWN.",
+          "reason": "Authored from the cited 0.5.5 references; the Chaos Inoculation timing and the bypass warning are Maxroll statements, and the fourth trial gate at level 75 is met at 85. The 1.0 tree supplies the Energy Shield and minion-life nodes used here.",
           "goals": [
             "Allocate Chaos Inoculation only with a fully Energy Shield gear set.",
             "Take Sacred Rituals and the Cast Speed small passive with the fourth award.",
-            "If the physical max hit is still low, push Energy Shield rather than a shield: Sacred Rituals turns the pool into physical mitigation."
+            "If the physical max hit is low, push Energy Shield rather than a shield: Sacred Rituals turns the pool into physical mitigation."
           ],
           "lookFor": [
             {
@@ -1203,9 +1213,9 @@
             {
               "slot": "body armour",
               "mods": [
+                "Enfolding Dawn",
                 "high energy shield",
-                "Spirit",
-                "resistances"
+                "Spirit"
               ]
             },
             {
@@ -1233,15 +1243,15 @@
         {
           "id": "endgame-max",
           "level": 100,
-          "label": "Level 100 Djinn commander min-max",
-          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Devoted Protector converts armour into elemental mitigation while Dampening Shield turns the Energy Shield pool into stun and ailment threshold. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree is complete around 96, so the last levels are jewels and rolls.",
+          "label": "Djinn commander min-max",
+          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Dampening Shield turns the pool into stun and ailment threshold while Devoted Protector converts armour into elemental mitigation. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree is complete before 100, so the last levels are jewels and rolls.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
               "slot": "Djinn",
               "gems": [
                 "Kelari, the Tainted Sands",
-                "Bidding III",
+                "Bidding II",
                 "Muster",
                 "Concentrated Area",
                 "Kurgal's Leash"
@@ -1251,27 +1261,26 @@
               "slot": "Second Djinn",
               "gems": [
                 "Ruzhan, the Blazing Sword",
-                "Xoph's Pyre",
-                "Magnified Area II"
-              ]
-            },
-            {
-              "slot": "Spectres",
-              "gems": [
-                "Bind Spectre",
-                "Muster",
-                "Wildshards II",
-                "Pierce III",
-                "Feeding Frenzy II"
+                "Magnified Area II",
+                "Fire Attunement"
               ]
             },
             {
               "slot": "Army",
               "gems": [
+                "Skeletal Arsonist Minion",
                 "Skeletal Cleric Minion",
-                "Skeletal Reaver Minion",
                 "Skeletal Storm Mage Minion",
                 "Muster"
+              ]
+            },
+            {
+              "slot": "Command core",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot II",
+                "Pierce III",
+                "Feeding Frenzy II"
               ]
             },
             {
@@ -1285,16 +1294,16 @@
               "slot": "Offering",
               "gems": [
                 "Pain Offering",
-                "Prolonged Duration II",
+                "Prolonged Duration III",
                 "Brutus' Brain"
               ]
             }
           ],
-          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the physical mitigation that keeps a 1-life character alive.",
-          "reason": "Authored from the cited 0.5.5 references. This is an authored level-100 target, not a measured character, and neither archive entry is a level-100 min-max.",
+          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive.",
+          "reason": "Authored from the cited 0.5.5 references and the 1.0.0 tree export. This is an authored level-100 target, not a measured character, and none of the references is a level-100 min-max.",
           "goals": [
             "Instill the amulet and replace the last rare ring with a second minion ring.",
-            "Take Resurging Archon and Soul Bloom so the CI pool recovers between packs.",
+            "Take Resurging Archon and Soul Bloom so the Chaos Inoculation pool recovers between packs.",
             "Keep one physical-mitigation swap for pinnacle invitations."
           ],
           "lookFor": [
@@ -1356,8 +1365,8 @@
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXdty2zi2ffdXoFQ1lZ4aWuZVF3fcU3Fu7dOdblecdM7MyxREbknokAAHAO2on85HnC88X3JqAyBFyVQsWXZPOq2XxBJBYGPvtW8LlPT075-KnFyDVEzws17Q93sEeCoyxmdnvffvXh2Pen__7ujpJdXzn6fnFcvxSvjdESFPzStyzeDmjcjgrPfu7cuXPZLmVKmfaAFnvSshU5CgVI-kcyppqkH-CNeQP6u0sPdMaa6gRzSVM9C_1GL4_wp6pKCMX4n0I-jXUlTlWS_oEapS4Nnz5RIvmEpZmQMRU_ILlVTNNe2RHBc56yVh78RIeqGhUISmml0D_n0F-qyX9L47eupeEZaZ-TXTOZz1frwmAfm___lf8opJmIhce-SqpPIjoTwjlLylWueMz8hVCqWW0COVgitIBc8-AC0FN_PbrZ2sLRKuLBKaVa4-Qg6a5uSKsxKk8sh7DlTquVnvLZ2ZtUommVa7rBW11wpjs9Y5lQuK2voBciqZWUHPgaSiKPBvKTTVTPBd1onb60Sj1XXeVr_NKW_Wafb6PAfJ0l2WSdrLJFZ1l-IGJGTkn0BzoZVZ5mUOBXBc4wPQj9zgb_tVBu1VBnYzz2Q6Fxx3855nQJ1hqLMJmVTZDPQuiwzbi4wSs8jzORWKXHCRVrkxAaGaUKLoFEgpRL7L_KMVlPm-WcC4nnn14lfGeW1ykKRg_Lign-5YgZCnJ8aTzJ9XH1me105lXiy9qn65p1t9ZyciOZ2gOz_PgUobF54tV31O81SZVdYumPeA00kO2VlPywonfA0FSUXFtbl6TSWjXF9kZz0jSI9wWsBVCWnzhgslQY_8u6I504uznt8jChdobrvM6QJkvdjrXExoHrglyQwKHPgGNM2oplaDJ6_xHyPmayjcUquynnz31A5Y08IV47McXMR8LG3UBmorZPneHTqpB-6rluWCW2rGwgbRzARXj4YUF8E-UCmZkCuYqYObu0beGFHuRlFVFIKvTaz2htW6oBvVeFI77Lrv7p2t1kx0MeNMw2NZ5heRp5SLtkWat2oLhBtM4Abuq_NmvVu63ij1M5lSDleVnMFVVZZCrnidvUrM5S1wZO5vzbjvfrqE29IbLToe2wvtMp1OaC_d8sFNCFh1Qif-Q_lgLeb2sHhT5ZqpudAdoGiukYttMdHcsu-Obsu1A9SzDDIM6y9oQTvhjhfJM60rbmq4rRG_OvHeqN8g53bIfwdFKSSVC0JlsXgsB3BBt6285q27oO4G7qumZr3t9PLyUylUJR8t_L-SQulzUUxWAIVvEvvuXWppJti7cllKsmWwNOnysRRjc3LTQC6Vs95a3qWglYn2VdKaVLsXJ3u1t2sGMB3RY-n_mWEtKE8XLsdQnrkFl7awAntG2neUcQ0ZwYFLs4T-5zNXPeve0W-zuNuH-nOWIVPUEeLdle1Tl7th322tS7RLKlYaZGcexgvbp2AcvX_-XRFmB4vIShvh3L3v5hJgxTD1AHJxsb1x6pvsvtyk97ZRt4zbBdFLmn4k6aOSBK6aeyaV4EzpzrKzvrheeN7lvmtzP1jpuRT2K0V8Jxj-453mRnM_eqfZqY83hmJ6rMIL4DfGZ2_WKLT6ffKmTaVtVEx7mv0rsLZIOwCfyo-vhHyBJG8X_JGtnApJzICt3aA16d7O0CXgLmRDISr5AgqRMzXvdHE7hCzHbJ-p12ffn33YIO0fsareiPvftareuJ0fxYLmTeJt78dd2RYEbvi-G1mX50sw-QeRT7HKaGsH3yP2zbsMXd--r2qWYuzeNO1zVtfVMz0awXdomt7diM6-6X6Nk5ntYXqn1lRfXTH5522f7MEv-V2ZEMOxrju1jULWqc9zairIqxshs22dupn1oZ26Je4uJeWMsymD7JkE2u3azRCCY3bw8JW5H8DPN8q6HYSePSLffei9v8Rw2R1J7HB3EP_YgKgfJOqAg710TzDYmx8MCrWY29axkOrHOypxO60XaRcZPCPN-1sqzA7fW1GrMh1OSv8EJ6WSzWbwaHTttgeCn2GkfscDwY0t2x7PPR5OuQ4N26Fh--M3bBs3-UMlZzRXPwJVXXy1vfxEETNg2z22J93XfJ0CHhrSQ0P60A3pn7yUcnXz4z1v-XV1DF9DgvvA8kzNqcxUtxMvr-_gwMubHsB7uyXcfoeXDGQKm_K3vbpL8rZ3PEjm7hLtyyHJ_uicyNfhuZ3mf15J9Wi8TtMCLj_5tlRR1-fi7jL_rQn31VmHhNtb3-guw4-D8qwDA_Yysde3hUJ7zn031ynf9tt7OZ2ylIGp7m5tbnlxeyprec_eZrst2nZw_3k6Bcn47LEQf0kZX67RSg6UcbK8cBfO29Psq6tVkXbIdlLkgs8ge1FJ85Byd1pvhpF63DbpfdPkD5DlPyv3DqEdqL6aM8izDT0JUE3sgF0akmbWh-hGOkXcndG7_2eMD4Te70ro3aKMGkrvnpzennRRl3RfafG0uQgQPAWuJdUrrMBKIdAaYhiMrYuBtbn3Lgg2yXpg-A4M34HhOzB8B4bvwPAdGL4Dw3d4DO4P7cEHovchH357Vkn6WIpzXxjH-Eqgab97l6KWY_fVTnvVA3l8II-3IY_v5Jbu9dVyB1rpQCsdaKUDrXSglQ600oFWOtBKB1rpa051B1rpQCt9pXzCV-65P1KlX1NVduwDLxG8tvX3dLi59v6ijnWZvhw0vwV6veHLYe2le6LZ3vxgaK7FPLBj-7Fjh2fNDs-abf_ZsEqdS_yJkduh1F59Qsz1XT4Y5qbc-5sqO6TbnQi8529AHKjAAxV4oAIPVOCBCjxQgZv3_N-inKvLhexixfDaE0Xw6rZoaabbd3O35fqz05sH0u9A-h1Ivz8C6bf5e2wAsCh7JYH_tui2nhtC7JgdLLgy9wMYcaOsXw4rdOA4v4RAdSAFH5QU_B0Ud6WFxMIDOnVnrhK8fE_9NdM_3I9uLQU-UKtbU6ub22LkYfSGBOQu7pB53B0PkHM6BDsQxgfC-EAY30UY4y_6mlf2J33fSYD6B33NvuyP-ZaQ3vuHsbUEaH7WO_iX734f_MI-qGr_5hokp7l7r_UT3xf2R74KipXE4uV0CqlWZ70e4SID_OOkQ7z7_KT2o0oZ-XHgxcNo7A2GcewFfpAMvCD2o8gLRrE_9IJxGPteGMbB2ItiPxl5UZwkkRcNwtHAi0ajZOBF49Fo4MWDKBl58TBJEi8eR8nQS_w4jLwkGoyHXjIYR4mXjKPhwEvGw3HSpZ-dfwb8UXUzTrwgjiJvTUejQTDwRsNoWGsrCkfjWmcJ6uC25sIoHCRe5I-Ha1pMkoHfpUt_OIq8OEiCwIvjEDUaD6NoOx0Ph4F_l6Z3_SH0x1b0cBBYZQejcNDSeDIcDtfVPo5HSa17Pwr9VQvESdzYIRmOwjVrBFFU2yRMktGqZcJgHN9pHz8aopWS4aqt_NE4ri0WjP1k1W7xaBjU1hsMQvx3FIy7LBn4SVjbMxlHkZcMwmCwatvRIAnaFvYG_mDUaecdf4n-sc0chmNr6jAYtewdhkncNnoUxC3LDwP_8-b3h3HoBcFgOO6CQjyOk1VAJCOcwcJiNMKrY98f3AGRcBzEIy8cD8YIFwuaKB50Qif0hzWA4lHsfwZG8SDYDkzBeBx4cTSMBp8BVjRINsIrHidB2AWyOE4iLzGz7Qg4bxD44QD_jcMu8O305SFfAPaiONkGgKPxKNqMQtTRZiwmMa6djEf3xmUUBV3oHIxxL2PfH9-F1CCMRjVeI5x5K9QOExx_B3ZD398OwRFKUuM4Hq-h2eghHvjjO5E9SpJwDd9oK4dyfxj6XuKPouH9ET8IG9wncbAJ_d4gGOG_cRhGXZ6w7Ued_vNOEIVB4kVhEnixn4y9OPSjW46BwGol5mQw3uQdUbDmIxHifM1TPhe77-8vwThKkru8JkmS4X19J4z88XYelIxGa340HA-39aYoiFZ9yh-HYy8OfPNv1O1lofWyAfrULh4XxZ1-lyRxp_f5kV_74MisMvbjwZ3-OEwS9Er0uG18MxlHo8ZDo3jsJYNRjChEXa36bDSIGs_1h_5O_hv7Ue3FYRj53iCMo4E3CAeI801-vf2TS39Ez7Z5b5N7jwfoxQ_s44PBYLOnD33c3_7-nozGUe31I38ceuFonPi7RIBgOIz2iwODYXz_aDBAD33gmBDF8ZcaGYJgMP5jxAfkrJCoMn89F3zKZo6zsi-uwJB3eLkZUD8SWb9NyNMLXlaa8KqYgDzrJaGl8856wKFYmFhjF2sNVhpJ07PeT6Lm8N3wC3UulKrHPz1pFrXS2pfm75-EBvWdDWD2lIQ4Lh6weP-FSqrmmpqANxVywrIM-LFkGhS59vth0vePju6-nSms_YVMQYJSRM-pJs9tvFREUo0_6qqRjEip0qpPNj5iiTMxfl3lHCTSiaatEDxfoMoVuZkDJwtR1ZOTOSs8cjNn6ZwU9CMoN_MTRV4AUoIoMS6CrDrJzMfVyKTSWvBvbxMlWYbbUK0nuOxOqNY0_WhXBzyvQwlwJ2T52y6ekfTWF6Iob0kI0vq0F0dO8FP39YMpikzxkAAFlaA0yoR_q1QC8D55AVPgKaBuXnKQs4X7VkqrvyuaIg3wlumK5msjjrU4dj-vmwp-bVMVru-RqRSFVQ3LjoHN5pqB8rrLWcGB5GwKffJujvpjeUY4QKYIF6Ti7N8VEC3IlHGm5pbWo0VJ2cw8fyaq2Zy85FORmycGXtAb7pFzwUGZ_jHPpeUurkHOJFUlDnqL_1AJZrJMpBXSGpCRqpxJmoFCSZgis4plRi8Sjmml5wI14XaG3LLfT_oJgYxpIRnNiYQpSNQl3kERWST0w8FxEB77w1PyPeQFOZdAP4J8osgb-kmKPO-GvP2tMSuBRy6KK5b9wlImKoXgM-Bpxl6Z5phn5CIFQmU6Z9dA8CHKhd35p1d5BVw_UQ072h5jtV5SpfAtrDlwx6gYYb4kl-Yk6Pt9n8AnZOI9JPDNvExDQabGcVCVb-FSvLQq6Qe-BeylOA-J9XOiqrLMGdip8bkYZGczBIUSBHG_cOHreAIUIxNWOKywPjIVeS5ujP-iK9W20FTOQHuEC2yKCqCqkoaispuizaOBJKWlImaiShJ9I45Lwbgm2tiN3uBTOh4xOCXmivIaZrPMKSeqBIwfeg4FmnWNb_Y6AoO3HgE8I9MrUSFt_w5oOjcoRD9d9bEyr5RDmCpontfGUX3yM0fM4n1Mkfc__fDTzx9-wm0ZORk_xSBiwmEdwTQrcLTSGAEKqtM5KGukb81NU5rnE5p-xPmW4cbYGnVZywJ1LCFUFov-0ZFJKYzPjlwdiw4ahDZScyELmpsQBvJ0_Wxlqdgpk0rfOmRx4Y-TSbXwyARSWikgTCs0G5miVpo4-IFKyYRUJEXJuXAEUZ880yiNjXg0J2oOeU6UphLTg_upecJmHDORd-t0BSUDDKhOiTOKEJfixoIRPpU5IheBYOfICCZOE-GacxkM9xqKUkgqFxgflZZV2gbWD8aONoO8wWhe81voYSVdKPPT7KuHO3U6QiUVldJEi9kMYwevZ7IHYKSkHHLrBlbPxhmUC7lhXDu5riTH-Q3qT28dpBj7d4EbN1EHeY7LWxcuHZYa5VkRXNYzjobrJ6FVUNdpAuWrWWbVCSxs9ZxJG_Om1p-sC5tABDyb0QKsb1viGmFyDaihgpaqT14IEzLMwWYDhxJTLqrevj00d9qMbN95JQHMg85vDIytIcxeM5hU0ymhGOFSm9faZYmtDPrkfGGEByw6piuJzLxA18L56phSh42utE_XD1wcQ2oT_y-U5uR1hcqeCIyp_aOjN7RU-E_pogediEoTCWVOU3xridWJyDBO3zA9JyXIgnLgJktbZdaIQZFnQCVhXIvbVkN2qk-ubmhpRt4SyaJ7_ZjBOJgpflywmFTaVWhTDZKsPNZpc0zzICSBT_glcUuzmR1cSvErpJrlQJ6lKeTQnONf9DtONBDKK9-dZBdpP-HQVA4YkNDwitwIBCHKjdcFtvMiz8QNx5Btx0oAr4PYtoWTVk2wKbHGBWW1ine6eyzCMJ_zrEIxPPIWVCVn5s8Lfs1mArfmcooxBlP40k3wEaAkTJOq7JPvgV4vyHmFO2oigaTlqQm0Fq_HkwX6HMHnanDMlKKe8PMZHWUcAirPRYqf23BRxznmMgdb79emkF5NebUzIbQUGfh_QQ0tTF1ZSYnoW8WW0Y2rPBFF5XyhWErzugaXkFUpymWihTTic0GUvdsARJBJLjBWoXmYsmWnqUUsBJf1rFNPwTSbmc32yTNWmHUlFp_5giSe7_trMk5gKhxOPsJCacHBs8ESNYCGoBZfNriMov7REfZdmFTd_za4TNknyIgoAb3uFPFxbBykA7u3oOqZ4TW0bEB5osg7SUu7VbC5TgvJaSbARlCaY_m6IK67meZCSG-9JTEKaOoEExgEUdAsQxh3-62Xb9LI8pfqDJpwIlznuWTaWLHZTx1XTZzHCtC69O181CcXGovuEr9UfyJ4pcg3t8sjDhkpsQb6a21UU2JCRhL_L6RAczkAmU7QbLhxQ4U5hUqg2F9CWe_K9BxNM3gzxzhjnzywAcC4BVauXGnTE0yxm1DmUUHrqwtT0H1rcefSbko5JqiMQXeh1-zEILaZcCXrUKWqAvprVncbdwm5KRNxkqkENV-2oSYmNLiATyWT0CcX01ZhZK6goBOY02ssuEkGKpVsAhkxjtcpspZoJvSA1t7QxpjnTTWqBYEG3p8vRm_vGdVqWzMjFjNxBEsAdKNrkH1yJSqZgjolc61LdXpyUtherD-bnZQCwhMTDY5N96VOMtegHYvp8bVruo5tg3bcGki-aTd4nhPB1vyO-sB4h0Wi6Q6XreFfvUaQUoCZUvXTtCXKiV_-V_KPfwT-y-fvyTftdrBe5wHWuPpn9f5n__n31c2IfFN3jVvP3z86utJQEiEzkEfHZMdnq8zQZbVqgqKLRtiBMX6rnzBxA8MkepxpBFW9hMkJSKp4m1Yzpet7Tm1oF4WrcLCEAyqVq1rdYAuezzUgrWoQJ7yZi9yhs-Ka5eRZqklAKo4pRy37krrLh0L1ncp2f97L3ND0NKrVWtnexzwhWjftmagmOYZ5O862L0QZfzjd2AgtGyCxDOd390LNqDraumr3iXJ2O7Z2awrkDc3TBC3T7qBaWYg6VqEOElu2V5Nqodb12PAQtTJVSW-4NbtJDrYwdpba8cmzNXzjnK3SyHIOZCZsvumatKsJa0B3g1q2FKVuODTqiCLz6rSea40C9db5T2deyLwNy5I5KouSG4x5mBCNu81NRblWiPU7ehfXctgs2eDMOSxJc0v-eKvdFvqSqOTxBIOrIhOBJbIV8IPIp-TStZ1G83OgJZgOwj4tIrKFhaFlQcwDscYDKMnY1FB2unZFvShtQWI_7-Fsvduzb42p6653vQRmyolC5xhEad2JYleM47s6Y5P7Pt8an2IxYTVv6DOqtEcYT_PKfZZqySZzcUNormzBppr9aNefQrGwyl2tHXL8DIdarxgnMGfY5z-7pYc5YANuo901u7atU7FwMbnVEdb53HavjJP3-je8ajSB7aKJL1qUa3E2xwptwmbLPrrEfpIoTESuADcdvzXjTo-2maEvqcwXOIXpmtUNsohbd7NL_v1WV7uyi9VYWOvCqq0hlBVobXiezqZ1JmwIpmu9qwJdNZW-0b1xXmygsURZbWttK7vMX5cSFNQFetvllp-3cJxa3cXWtICJOE8UKSin5o47eYI73AVbJm4qytNuz8BVP-MaZAIKwxUOa_h2I7uDxi4Pnm0Y2fSJ2bHhn0q6ENPpqcspzZGSiTvpnKJitSAzSbl2SptO15AhgSrXhDV5xBbnSgsksn4U0rQU3wspkQfFFV6zGeWapeSVaZkMuVflObqVKEuhMOFnTIJpkA1q7O68GicmYNqAa7dfVDloYip8LUw1tGg04pxsmR5tzYbf4dgnP0EqhWYIyFc5Nhc4nXszJe9Elc4tLbESI2wYQdlojrbDm1LJtIHXssNq1ThriGJgj2BsnsGjJQNAizJHHXaAjPJV7pB8U2dQCzk8q8N0Z4P1wP-b7UYtU2-aZOURIQklGk85hSjIBa-7ofe5ZgXVVfFXo2emV2HtSAldFyx1QDvtOjSoUaLmQmrgLudTte4CbyGdY1AhGeR0scwtcd3tynoAft-GUy0yy2hCwQk23GtHgls6G2YEwmrn2vJZtk2DVmmS2jcyPLY0y6XAckONFPQTK6rCWnwCqShAkcBDbxM1q2WPR3P3-WJ0I0sbGrXiNcdjm-MhMV0nnpRJncsYiSlOz8mkRpfJPPak0tViLlCkc4y1BrOnLQqvRdOZE7w2jefuRFLMVr8YKVq0g4mnEhTDKykG50Jcm9SAx1Xg-HHTNTWWtnt8A_aw1FjzkmqG95ybLkeSmXQ7NDYxqatNYpEM7FkYpqLPEH3uDBjLCgn0eJhYp_JImgsFXSCaSMrTuXWqVX7w1JAFCN27ucEtmcG1SLtk91p0IFbFFc2xAhAZtqMtEoc6NrHu27Z9rKspDg2ej3GkS_x1NYDxxx5YufDi6pwl4NGEValZAaSoco2pGKQ6XfLBNXRWAoR7T0IqDMRvGM_EjYdkSE7OcwxXEwTl2iH_MkgYZsbS8DjfOm5MkHEFAlwL7AQvpdCQaiGXNLfLKwa7S4qnpX4bhV7QwhKejVkNNXwbNAakZjalK3eAxHLjBBiY1VzkWZ-8xvoDvUMhPij5W1QX_K7HxxMVR-nYQDMVaaXq8yi0O8tzqHPhtw2lj1ZLRVHmoKGOVONBk0qN4Vpcxq9wA-5MCvkm1T86uhTnpihA15qZj8phrJA01fXBk3saAU_LDQ1scvau5SwexTCdWjy1T_s9xxAo0Ji8zKk-_m1iC3YnXBh-DSPbty46KgdXfKoxszDFstJ4CWS11OaTfTaXFEwjHurTXL18usJWhmr9TJ_gZwPXDvbdIweK01LNhe4_PbHPHx09Pbmkev7z9BydlvFZ-N3_A-zvAi0=",
-    "codeHash": "d98a67cda02a138387a4737ac21fe91afb5475b7326b36d5c3ce10dc5f2e824c",
+    "code": "eJztXVtz2ziWfvevQKlqt2dqaJl3SekkU3Fu7e1OdypOd9fsyxREHkkYkwAbAO1onvZH7C_cX7J1AJCiZCqWLLtv0YujiCBwcPCd2wdQfPr3T2VBrkEqJvizQTD0BwR4JnLG588GP358czoe_P35ydP3VC9-mJ3XrMAr4fMTQp6a_5FrBjfvRA7PBh8_vH49IFlBlfqelvBscClkBhKUGpBsQSXNNMjv4BqKF7UW9p4ZLRQMiKZyDvqnRgz_n8GAlJTxS5FdgX4rRV09GwQDQlUGPH-5GuIVUxmrCiBiRn6ikqqFpgNS4CDPBkk4ODOSXmgoFaGZZteAny9BPxskg-cnT93_CMtN_5rpAp4NvrsmAfm___lf8oZJmIpCe-SyovKKUJ4TSmYSgKgrKEDTgtxQKZmQA1IruIRM8PxnoJXgZhA7v7ONkcK1kUIz1GXT3yVnFUjlkR85UKkXZtAPdM74nFxWTDKt9hkr6o4VxmascyqXFFX2LRRUMjOCXgDJRFniZyk01UzwfcaJu-NE4_U5vSxAsqwdZ1YXhVOg4CQTEvYZKemOlITrM_pQ_3tBeTuSMl0SLRkt9hkj7Y6R2tm8kNlCcBzkR54DdSuDo-gFk_cYZNQdZJyYQV4uqFDkgousLswarJQmaoOGGyrzfUYZr4HN980wr_7FOG_WGyQpGT8t6ac7-iXk6ZmxJfPx8ooVRWNW5j8ru2r--xCG9dz2Rgo6Rat-WQCV1j28WA39khaZMkNtXDDfAafTAvJnAy1rGDx_-hZKkomaa3P1mkpGub7Inw2MNAPCaQmXFWTtF86jBAPyS00LppfPBv6AKBygve19QZcgm8HeFmJKi8ANSeZQYsN3oGlONbVqPHuLf4yYb6F0Q63Levb8qW2woYVLxucFOMf5WNpoVqmrkNV3d-ikaXioWlYD7qiZDCotASHNBFePhhQH058b99_BTINgd428M6LcjaK6LAXf6FgdDKtNQbeq8ayx2k0DPjhebSzRxZwzDY-1Mj-JIqNcdFek_apZgXDLEriGh-q8He-WrrdK_UJmlMNlLedwWVeVkGtWZ68Sc3kHHJn7Oz0eOp8-4Xa0RouOx7ZCO0yvEdpLt2xwGwLWjdCJ_1A22Ii5Oyze1YVmaiF0Dyjaa-RiV0y0txw6o9ty7QH1PIcc3forWtJeuONF8kLrmkMJ_O5Y0yB-veODUb9Fzt2Q_xHKSkgql4TKcvlYBuCcbld57Vd3Qd01PFRN7Xi76eX1p0qoWj6a-38jhdLnopyuAQq_JPbbu9TSdnBw5rKSZEdnacLlYynGxuS2hFwpZ7O4vEtBax0dqqQNqfZPTg4qcDcWwJRFj6X_F4a8oDxbuhhDee4GXK2FFdgz0n6kjGvICTZcLUvofz5yNb0e7P22i7u7qz9nORJGPS7eXdk9dLkbDp3WpkT7hGKlQfbGYbywewjG1ofH3zVh9lgRWWsjnLv3481aptxeJhe7r0xzj52U6fHey9Mn3m7e8z3Nrkj2qOyAS-NeSCU4U7o332wubmacd9ntRt8PlnOuhP2TQr0XDL95ibl1uR-9xOzVxzvDLT1WxgXwb8bn7za4s-Z78q7LoW1VTLebw1Ovrkj7VOGlqOUrKEXB1KLXBGwTsmqzewjb7P3wsnyLtH_EdHMrLn7VdHPrdL4TS1q0Yak7H3dlVxC45odOZFOe_RPnA3dsjqnzr5k6b6ZpTfZ8v_T5sBTttmB_0sziC0yi2_TzmEN_STn09lnQOWczBvkLCbQf7W0Tgm32gPxa3w8A-62y_rG3KnYE_XGr4rhVcc-tCpvsPTbwm1F6gO-yzfsB3978YMBvxNyjNKBKv6Wq6qsNqNIEr-1cHbi-Di4PNmXaDQkfgF7_Cj7QDtMLBXvpnlBw4j8UFBoxd4fCGwDMjd9I4P_ekhy6JsS22SNcrvX9AOFyq6w77m9KNp_Do3Gtu27jfYZO-hW38bYW2fc-rHgsr4_l9bG8_gOX11tn920t57RQ3wFVi56Vspe_UsQ02HV-3U4PXbdeAXesoawL-1W9lUl7N72Vda3WW50X1GxDXN4IPDq9m7dqe31ob9UR90svw7_wsuvFI54LO9Jsv8eI95vB4I9ee_fTFu40l32A6MjaHVk7N6f3DGTWeOOPCwnQnZW9Si52j5D2DhcabXf3nVafaDuivZbq0WD-ujBhlBY_A73i5pHNlcLai2R19S6U3-rwUDz0SLg7IIzucnyOlOc9OLeXib2-Kyi6fR46uV75dp_e69mMZQxMinlrcquLu1vx6p6Dl-22aLvB_YfZDCTj88dC_HvK-GqMjnegjJPVhbtw3u3mUF2ti7SHu5OiEHwO-atammPN_QVC24w07XYpErZ1_gCFwmfl3iOCAdWXCwZFvqUwAqqJbbBPVdT2-hAlUa-I-7OJ938s-UgnHunEL5VOfCl4BlxLqtc4ibUMoNPE8Cc7ZwEbfR-cCWyT9cgvHvnFI7945Bd_Z8TSkV_8PYXAI7_4kPzir6G4P_pJmCMxeyRmv3Bi9kUt6WOh3P2-HeNriup-exeqV20PXfjuqEfK-khZ70JZ38loHfAbeEdK60hpHSmtI6V1pLSOlNaR0jpSWkdK688YAo-U1h-N0rrUQqJHg35SBq8SvHxfYqbp_uG4mZXAR37ryG8d-a0jv3U8o3Y8o_aQZ9TwkbFanUt8p8ltd2evfkXM9X2eaHNdHvybmD3S7U_l7fWiiSN5dyTvjuTdkbw7kndH8u5I3h3JuyN592cMgUfy7kjeHcm7L4C824zNK_7uvgTeYSG5T7wvh8Y7_jzZkbW8owRFsmPb7yu5i3usvbvjAVa9R7AjF_vAXOyfk4zEl9Oa_9m3037Ed8m6d9Oaedn30laQHfaWZy0B2hdVB__03RuvL-xZRvuZa5CcFu67zkurL-z7qkqKafPy9WwGmVbPBgPCRQ744axHxvu8H_pRpYxH0cQLYj-KvMB-Hsf-yAvG4zjxwjAOJl4UpHHsRbGfjL0oTpLIi9JwnHrRZDxOvTgIIt-LR0mSePEkjBIvSSdR0jf7vd9Y_agznyReEEeRF_lx4JmpJ6PRyEtHceyNR9HIC_wgSb0gCse9GpqEse80FEZhmniRPxn1aitJUr_R2XicbGguSILAi-NRFHlxGiXjVpdRMvISPw4jL4nSycjq1UvGaRJ4ySQapV4yGU16NX2Pd3Y_tq5HaeAFYTD-jNJxwl3N-1Hoe4E_isO-VYgnceIFCWosSEbjcGNdgihqVidMknHfGoXB5M6VGk9GIa5XMmpWzR-NIy_2x5N4fQWDiZ_g38nGaqZp2LumgZ-Ezcomkyhq1nc0Cvzbq-ylgR-mfWu911vTf91VDuJ4ZJc6iuNo-3qPJ-PozkVP4vFeSx9FAf6d9MEgTCbhyAvHMX4zniS-F_ldeITReB0k4RhnEmH_UZQGYQub0B_1gWeU4F1bIRT6_o5AiidJA6d4kgQboAoQVBZa4yQJW4AFfuwlfhik9wBbEgddyHlpMI5DL43idOKlURL3Opy9fr_it0NhmDRQ9JOJF4d-5MVRnDhkRkGMekluYTRJJ944DdIOWifxOEHIRsEGcCOEYy98VyBOJg8J5SQZNYBOJ2G6Butw4vuTFtxJGH0G4hG2fBSgR0G0Dnd_Ek68OPDNXwv9yJjBLQMIR1HqxVGKBhCh5OsmMR4FjWEk43Hixakfxfh3sjKVJIkbg0nHwaQ1myAdrxvP2Iw18eN0uyH5o9D3En8cjdaNKk7CoDGtZBKNvSQ1d6XjON4wtiiNWpPzRz4aXhr2mZ-fjjeMMEwRmCtT9NI4DKM-g9zv8ZvfwiKDcZg2Zhkkt2wziP01Aw0fy0qDdGT_Tu5rsQZ5-9itP2qtN0JJttqwsd5wEsTjOwOUsV5rt2sWG0-ixm7jMV611puMx60Npwm2tJY8mow27dmPRr-FVe9jzx1L9nHcLfaMjgKDZDKJWtu2Vj02Fr7FquM0Cr0knqRxr4VH8aS1c9SSs_Z0kqSfsXkfZdjJ8mM_au0_jHwvDeMobXzBNvu_68zOo1t8Eoy8URJutfwwTOJHN38_TawPmKRo6g_mCNI0vcsdjHyc-AM4hTG2XHMN_iTsCfLWTYQT1E3jLKI47XMZwWgUPZzjSEdxem_3kaJhP4ATsZ-tK4ni-PfnUIIgnfyu3IqPDmU354J0HHJw5tNLwWds7ug4-59LMLwkXm4bNCcJm68JeXrBq1oTXpdTkM8GSWiZymcD4FAuv0Nu0g7Waaw0EqLPBt-Lhp93zS_UuVCqaf_0rB3USmv_az5_LzSo59YP2h064nh2wELlJyqpWmhqvGUm-C81SCHVqZid3kgK6Ag1ufaHYTL0T07u7oYpQsmlkBlIUIroBdXEbVMqIqnGl8xqLNAzqrQakq1nFbEnZXYKISd4cqtJ3TjJJbsGTqbLpmePKOF6-kqRV5BBZZI9pky_SJaT3BzzINNaa8G_vs0X5DlKrjqHoKzwVGuaXSlyswAO-CMmS1Eb4T0j0K0DGcpb0Zrul0scC7tJR82Q8jccRSYB-JC8ghngRJkirznI-dL91KPVziXNJOTkA9M1LTZanGpx6l7mmwl-beMaMZqZSVFaLbD8FNh8oRkory8z1kRwIAWbwZB8XKCqWJETDpArwgWpOfulBqIFmTHO1MKSlrSsKJvzr8lrPhOF2W57RW-4R84FB2VK4aKQRgOvr0HOJVUVNvqAf6gEkousxmNAkJO6mkuao3RcaCLhl5pJc0RIDckLTYKhb9VVQaalwwMtIT-dAqJUilob5d0AvQJpQIHtqSyXDRTswlZFrVoC0C4PF22_U8bNPJgiFZUa54C3VgXlX5tP8IlmVpzSWkKJe7RVwcxaSyA_fv_t9z_8_D2qFNt_gPfiNfGHyTAZBj6pGEcFM0XmNcuBSDiltV4IaUVUCyiKZtmQuDc3EsiZFsgfEAkzkAgURSRQNA4S-mF6GoSn_oj85RsoSnIujQ6-UuQd_SRFUfRbq5PfyOGRi_KS5T-xjIlaoR0ZXbVtLw2KeU4u0BZltmDXQPA85dKu7qc3RQ1cf6VaYrvb5q8eoXPKuLIqEea3dGmBWhz6pKJKsWs4xayMwCfcKRmS9-I8JNbzEFVXqN9GQ6jkTKDMShC0yqXzqwgFdJmYwbHSeCNOrHYB0SLnoC28KCmBqtoCbHhyYhww43P7gQQI9CC0_owLWdLCWD3IJ5ubLN6qqGRSafKBal2YLQz0QxI8MoWM1goI04roG2H3Y1p38LPdj1EkwzdCceG2Pizmww4mlKYSbcG9L50w82J4dDgbGyooCBDauEcyp4hLKW6sS4NPVYGJKiLH9pETjCrGMbRbMegQNZSVkFQu0a0oLesM_Vsz3W-NlXDz-R26Pic5bo2Rii4VmQm5sZ_jkZsFyxbGi5Y1okHM54hK3vRkN75IRTkU1hFZtZr8WzlPFcaNRetacuy_EozrJ7d2V4yp3w4NHrlh2rowXBCgsliuu9QGk2hks5rnCB-BBpctcGGW6GudfofklTCYMhuM7fJU6JRQFfbrkfUzJobYb9ZeKt8oxgAuh2k9mxGKoM-se-7GThvLhuR8iVsdXR9XgSwpB9REG5DMKmQFUOmtACIkUYyj5hujaIIVXpqKHI3Nxi0XrrQgC6AmYpVDcmmdpfV3OPdNV4mrFAx96zErxjGMW0-mRC3ReSmNATAHlUk2BdOvh_G5ccRq5eGJ8fB2MOvdWxA6yDFFpqA1SLybYyhbOfjhyck7Win8Y2KPhKqgKMEK3m7CBhStDokJYWagWnILtzlQSRjXAh3LBmCEKIzRJmF368FQTNac-jYpbnWjSloUDfo6Ds4sunFtiCsFmCO5fjCg3P6ZINTB2m_rmPHWNvmNQhsjQMgpciPQ-nEMvG72x0SRCwzpePt3QuY4g2-ExDzR2tf3kEmhGY70pgC1IFcAldVBd5eto1mz0QnX7Jrx-ZD8YC0fvb_XQ6LblEar1p9VmFuCsuuAd7p7rNFgMOJ5jfPzrG6ZMnPF2MWv2Vzg40983txlhGWa1NWQfAP0eknOa9RP62EkrZ4Y323t7nS6xNUheFAF28woat2kqLezKjTnohAZPnTgvFmHeSSaXoHaSO0aT2BBl_r_gbow_iarpUTtrQPGaMFlf2i81WKpWEaLJuWVkNcZCmNsURqZMd2xd7vkZ1qI7Mq6YDQlTP1cAkV1N6dsUmqm2dzMcEhesNKMK0U9XxRLkni-72_IOIWZcFC7gqXSgoNnk3nUAGqfWohazzhOhicnWOFgQHb_Ws84Y5-wHqgAnf4TRMKpsYce-N9Cu2eaNyBytuOSRBMxtZCc5sJ5NVpgerVEGzAtCiGkZ61v9fJGM3PMWDCVsL5CGONc2aabaDNuT52CXxsUujZmthphUIA7G2Bt0GDpBoGvtEn9Zpg92jLJQnypF8ak7OhfKfJR0qpZNeeRGklMPJtJNNi2ujGAb9UAnyomYUguZp1swlxBlz-FBb0GQlXrxPMm5XUOv6I6W3ho2FSbRVar3JjnZIaebkqzKxQF2hVs1Wmcy5obMXGuGwqpUnWJU7exxYjEjK1gVoVQuQZ5SPmwshd3n7qh1e34-cQGI3sStmD8qg1QzeEDB_-pUJjcZFcmgl_aWPiELLSu1JOzs9Km68P5_KwSEJ4ZSzw1Cbo6y10Oj9X5tcvLT20Of9ppuF4DeE416HveCDlleQ4cfQ1me6aAWFUPf_VaQSoBpks1zLKOKGd-9V_JP_4R-K9f_kj-0q0YmnEeYIzL_65__MF_-U19MyZ_aQqLnfsfnpxcaqiIkDnIk1Nyn8NRpv0q9zReyXkFzG4Yv1UM3IaEasYxThlJBM8NuVkhWJcqSpdzkFyKShEhMQEEikUl1ivXwHMhbRBR7kaL8s9VFZ280tSuXJvaAO2o5poVncJFYnrXlIRQDp3u9j-0ZW5oqxS1OYQ5cWcyY-tO6mmBLte2swWJSxKfbC1tViWNWLnWu6ubNV005MVXyi3cqV24Nr_eUgtNcY26BVEnHFBXpzY-bMdqaVov1aYS28yv0aSq6A1XpMRIahNWt0R7nizbADdih7ZPutlCSpG5sIlFX6e99VSj2RtchNLkNSaXoI5IMKb9pOlmO7tHM606i-ptGbFZxIXJ2BZYL9_m4mx2gSHAGKCtgkwmsFZ7oTmIWp5O0WMq46KhU-ca42JFgb1Y5bSkmi0cO-7h7mLRLtneR9TcoqHe0LlZDs4RIsaaOylW99BTx4SaCu9fwsFwpSdDZTaGfZuqxMLPDtUk7avqyurprRQ39kFNKksbuD-A0gUmYq_QQbclgSu1MmHCNkb_jWoyh4JNAR_TLZaEThVw_bWrJncqDVvir7HvJhFWGjkJl85ZUGI3nTrRLM0eJ8pMw6astPTMilho6r-VaZmc_8kDcM9IETTloKqgKFZgrShD2s91ZvDqaLDPlJlkCgoTB6OYhig08-ktLOcCeqpLp_UVr7pgmiwoRmFvo-y0pSa2vlmIAsh7CcpQ35Z8WJnfbuUmVko95aYt01dVp7dCL1qMW-59zm5tadkWRfnpnJa4Bksxmz1x7ruJTgsMWSRbUJyoFmQuKbfZMqpjzYMura01_touvtKiUsP71raeKyeMMWaUk1e043Zd2D9F9p9khXkWcmWyt42e0IJdu30Cqx9bz1qkAc-NHqzO_kItkX1qKiiHb2sDiHF84tlWfan_N5P0EA38VApRkgve1BU_FpqVVNflX415W8YHvTsnmKM_cemtKa0_ot81nGBTP3we-gvGc8K0w8NeR4e2NHWAyHFDxwySAStMwVrST6ysS7PNgrywKEGRwENYiIZgMCNNC_f0Ei47gU_MEDLWKiyurG2L2SYdgNXKTce40HnrBZlSOSTvwO7R2NpYM8w4z00OKclcutuQyFor1UkOleGbMND_hCh6B7zt5xtRLMl7KTRkWsjb3I8Di3GMotaGQvP6tWniKnpECfR0lDgAZYVQ0LeQU0l5trAed51DebILb6LQ89pQvQt90uTDnz9a0iZXBtOn2NpllU0RjpZhCf02VJhd1hVaUDd1pVkJ3a2lJxhRaznvmLdaCKnBUZPuOwmZMPi4YTwXNx7WmAU5L9Cepug4NvYO8YYFSmgrcTrTjgbYxEcOBV3ahXtFS8vANH2sCFIDHuN5la4dxckKU9qgF1ALUeStK7oWmJ2vsNMyfTYhs_2siIEu6_QWidhSIEFvvPzfoqZ0Uc22C229mnEvM5HVquFckUHBlC4ntKwL0F-3DCSuUybKqgANTVIV-H6bVZi16mR8_4Ib89Ek2EWBbPN7cW68PZrO3Dw1hPYtaaYb7t9tAOIeliGzTDjdL_cYkssbprOFi_rWmVkK1RZYCjS6U6ahNJ9tRoqzF4Y_wTzya-dLlMMnHqDKLS6xBClFDviFk9k84mQmLUqmtUm-7M6WXm1nWoZcbe66EXxIamPrLXfCcVrhE65Wc6HbAMSmoE72L2-eEHxc7D9_qYX--l1Tf78ygfrCfmsWB0vTvCnIHF9lhtf4gJbpnalmosOTuy2_O27vj3_df_SnZ_YYx8nTs_dUL36YnWMxxfg8fP7_KErPbg==",
+    "codeHash": "a9af74582c8b345bbdc78d204becd42a512e7fa8e66fb7147fd24eead9be3218",
     "steps": [
       "campaign-spark",
       "campaign-skeletons",
@@ -1371,37 +1380,39 @@
   },
   "guide": {
     "summary": {
-      "text": "Djinn Minion Disciple of Varashta is a Sorceress that Commands rather than casts. Kelari, the Tainted Sands is invulnerable and only acts when you Command him, which makes Kelari's Deception the main damage button; Barya of Ruzhan adds a second Djinn that attacks whenever you cast Frost Bomb, and Skeletal Arsonists, Snipers, a Cleric and bound Spectres fill the rest of the screen. Defence is Energy Shield, the Sacred Rituals Energy Shield-to-Armour conversion and, from the mid-eighties, Chaos Inoculation at one life. The build needs no unique to finish the campaign, though Enfolding Dawn, Bones of Ullr and Evergrasping Ring are the documented upgrades. This guide is re-authored from three 0.5.5 editorial references read on 2026-12-07: Helm Breaker's Maxroll Disciple of Varashta minion guide, ImSidVicious's Djinn Varashta Sand and Ice archive entry and ExFluent's Kelari archive entry. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 0.25.0 supplies the share codes, so every number-bearing claim that follows is an authored target, not a measurement. The ascendancy caps at four two-point trial awards, eight points, and the plan spends them on Barya of Kelari, Kelari's Deception, Barya of Ruzhan, The Fourth Teaching and Sacred Rituals plus three small passives. One thing is UNKNOWN at the pin: whether Command timing still matches 0.5.5; the fallback is Frost Bomb exposure plus the Spectre army.",
+      "text": "Djinn Minion Disciple of Varashta is a Sorceress that Commands rather than casts. Kelari, the Tainted Sands is summoned once and then driven by Command, so Kelari's Deception is the main damage button; Barya of Ruzhan adds a second Djinn that attacks whenever you cast, and Skeletal Arsonists, Snipers, Reavers and a Skeletal Cleric fill the screen. Defence is Energy Shield, the Sacred Rituals Energy Shield-to-Armour conversion and, from the mid-eighties, Chaos Inoculation at one life. The build needs no unique to finish the campaign; Enfolding Dawn, Bones of Ullr and Evergrasping Ring are documented upgrades, not requirements. At 1.0 the spectre and tamed-beast route is weaker, so the army is the Djinn plus skeletons and no spectre binding is part of the plan; the exact 1.0 minion multipliers are UNKNOWN at the RePoE 0.5.5.10 pin. This guide re-authors the shell from three 0.5.5 editorial references read on 2026-12-07 (Helm Breaker's Maxroll Disciple of Varashta minion guide, ImSidVicious's Djinn Varashta Sand and Ice archive entry and ExFluent's Kelari archive entry), against the official 1.0.0 passive-tree export. PoB2 0.25.0 supplies the share code, so every number-bearing claim is an authored target, not a measurement.",
       "facts": [
         "References are 0.5.5, read 2026-12-07; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
-        "UNKNOWN at the pinned patch: Kelari and Ruzhan being invulnerable and only acting on Command (0.5.5 sources); fallback is elemental exposure plus the Spectre army.",
-        "No required campaign unique.",
-        "Eight ascendancy points is the cap (four two-point trial awards), so the plan takes five notables and three small passives; Sacred Rituals is the fourth award, not a fifth one."
+        "UNKNOWN at the pin: the exact 1.0 penalty to spectres and tamed beasts. The plan avoids both and keeps skeletons plus the Djinn.",
+        "Eight ascendancy points is the cap (four two-point trial awards), so the plan takes five notables and three small passives.",
+        "No required campaign unique; the listed uniques are upgrades."
       ]
     },
     "leveling": {
-      "text": "Level 1 to 12 is a normal caster: Firebolt, Spark, and the first Rattling Sceptre you can buy, because its two free Skeletal Warriors cost no Spirit. At 12 the real shell starts. Volcano ignites, Skeletal Snipers fire a Command gas arrow that explodes on ignited enemies, Unearth adds temporary constructs, and the King in the Mists Spirit gem pays for Raging Spirits, which you must toggle on in the Skills panel. The first ascension at 24 is the turning point: Barya of Kelari plus Kelari's Deception, and from then on every pack is a Command. The second award at 52 adds Barya of Ruzhan and an Energy Shield small passive; the third and fourth awards are endgame trials and arrive in maps. Do not level Volcano past gem level 7 and never level Freezing Mark, which is a debuff application rather than damage. By the end of the campaign the army is Kelari, Ruzhan, Skeletal Arsonists, a Skeletal Cleric and a bound Vaal Guard bomber.",
+      "text": "Level 1 to 12 is a normal caster: Firebolt, Spark, and the first Rattling Sceptre, because its two free Skeletal Warriors cost no Spirit. At 12 the shell starts. Volcano ignites, Skeletal Snipers fire a Command gas arrow that explodes on ignited enemies, Unearth adds temporary constructs, and the King in the Mists Spirit gem pays for Raging Spirits, which you must toggle on in the Skills panel. The first ascension at 24 is the turning point: Barya of Kelari plus Kelari's Deception, with the two early Energy Shield passives refunded to reach At your Command. Do not level Volcano past gem level 7 and never level Freezing Mark, which is a debuff application rather than damage. By 38 the army is permanent: Arsonists for clear, Snipers for single target, Reavers for bodies and a Cleric to heal them. Spectres are not part of the plan at 1.0; the pinned 0.5.5 sources still describe them, but spectres and tamed beasts are weaker and the Spirit is better spent on skeletons.",
       "facts": [
         "Volcano stays at gem level 7 or lower.",
         "Raging Spirits needs the Skills-panel toggle.",
-        "Bind the Vaal Guard that lobs a bomb, identified by its throw animation rather than by the Spirit cost, not the melee or projectile variant."
+        "The two Energy Shield passives from levels 2 to 23 are refunded at level 24.",
+        "No spectre is bound: at 1.0 the skeleton core is the army."
       ]
     },
     "maps": {
-      "text": "Mapping is about replacing temporary bodies with permanent ones and turning the gear into an Energy Shield pool. Swap the Vaal Guard bombers for Powered Zealots that cast Spark, but only after Wildshards II and Pierce III exist and never with Projectile Acceleration III. Elemental Weakness on Cursed Ground and Pain Offering are the two buffs worth casting on cooldown. On the tree, Archon of Undeath converts Command presses into the Archon buff and Enduring, Resurging, Invigorating and Energising Archon keep it up. Heavy Buffer is the trap: its damage-bypass line is fatal once Chaos Inoculation is allocated. The fourth ascendancy award takes Sacred Rituals, which turns 60% of your current Energy Shield into Armour for physical damage reduction; there is no shield and no block in this build, so that conversion is the mitigation. Aim for roughly 5,000 Energy Shield before the keystone, then take it around level 83.",
+      "text": "Mapping replaces temporary bodies with permanent ones and turns the gear into an Energy Shield pool. At 52 the second award adds Barya of Ruzhan and an Energy Shield small passive, so every damaging cast sends Ruzhan in. Elemental Weakness on Cursed Ground and Pain Offering are the two buffs worth casting on cooldown, and Lord of Horrors plus Necrotised Flesh keep the skeleton core permanent and reviving. On the tree, Archon of Undeath converts Command presses into the Archon buff and Enduring, Energising and Invigorating Archon keep it up. Heavy Buffer is the trap: its damage-bypass line is fatal once Chaos Inoculation is allocated. The fourth award takes Sacred Rituals, which turns 60% of your current Energy Shield into Armour for physical damage reduction; there is no shield and no block in this build, so that conversion is the mitigation. Aim for roughly 5,000 Energy Shield before the keystone, then take it around level 85.",
       "facts": [
-        "Powered Zealot Spectres need Wildshards II and Pierce III first.",
+        "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
         "Heavy Buffer must never be allocated with Chaos Inoculation.",
         "The only physical mitigation layer is Energy Shield plus Sacred Rituals' armour conversion, not block.",
         "Chaos Inoculation is an endgame swap, not a campaign choice."
       ]
     },
     "bossing": {
-      "text": "Bossing is a fixed opening: pre-cast Elemental Weakness and Pain Offering, pre-Command Ruzhan's Trap so the fire tornadoes are already on the floor, cast Frost Bomb for exposure and to send Ruzhan in, then Command Kelari's Brutality once for the Critical Weakness debuff and follow with Kelari's Deception. Its repeat bonus (UNKNOWN at the pinned patch) is the claimed 50% more damage when cast into the same area. Keep Commanding Deception while the cooldown allows instead of re-summoning anything; that Kelari cannot die is UNKNOWN at the pinned patch, so re-summon rather than assume. Ruzhan's Trap is the second Command to refresh whenever the tornadoes expire. If a Command does not behave as described here at the pinned patch, treat it as UNKNOWN and fall back to elemental exposure plus the Spectre army rather than assuming 0.5.5 behaviour carried over. Sources: https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/0pJ5YY10ECU (ImSidVicious, 0.5.5 Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/SZuUO0CHuw8 (ExFluent, 0.5.5 Forbidden Rites, read 2026-12-07).",
+      "text": "Bossing is a fixed opening: pre-cast Elemental Weakness and Pain Offering, pre-Command Ruzhan so the fire tornadoes are already on the floor, cast Frost Bomb for exposure and to send Ruzhan in, then Command Kelari's Deception and keep Commanding it while the cooldown allows instead of re-summoning anything. Ruzhan's Trap is the second Command to refresh whenever the tornadoes expire. If a Command does not behave as described at the pinned patch, treat it as UNKNOWN and fall back to elemental exposure plus the skeleton army rather than assuming 0.5.5 behaviour carried over. At 1.0 the spectre and tamed-beast route is weaker, so there is no spectre swap for single target: the Sniper link and the Cleric are the boss package. Sources: https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/0pJ5YY10ECU (ImSidVicious, 0.5.5 Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/SZuUO0CHuw8 (ExFluent, 0.5.5 Forbidden Rites, read 2026-12-07).",
       "facts": [
-        "Kelari's Deception deals 50% more damage when repeated in the same area.",
+        "Kelari's Deception is the main damage Command; its repeat bonus is UNKNOWN at the pin.",
         "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
-        "Kelari cannot die, so Command uptime is the only damage gate."
+        "Kelari cannot die or not is UNKNOWN at the pin; re-summon rather than assume.",
+        "No spectre is bound in this plan."
       ]
     }
   },
@@ -1419,19 +1430,18 @@
       "season": "forbidden-rites",
       "date": "2026-12-08",
       "notes": [
-        "Completed the ascendancy to the eight-point cap: Barya of Kelari plus Kelari's Deception at 24, Barya of Ruzhan plus an Energy Shield small at 52, The Fourth Teaching at 68 and Sacred Rituals at 85, with the endgame trial requirements named.",
-        "Dropped the block claim: the build carries no shield and allocates no block node, so the defensive layer is Energy Shield plus Sacred Rituals' armour conversion.",
-        "Trimmed the Lv85 tree by four points (the Vile Mending limb) so the checkpoint fits its point budget.",
-        "Reworded step goals to the level where each named notable is actually allocated.",
-        "Replaced the Sacred Rituals UNKNOWN with the four-award cap statement and identified the Vaal Guard bomber by animation instead of Spirit cost."
+        "Completed the ascendancy to the eight-point cap: Barya of Kelari plus Kelari's Deception at 24, Barya of Ruzhan plus an Energy Shield small at 52, The Fourth Teaching at 68 and Sacred Rituals at 85.",
+        "Dropped the block claim: the build carries no shield and allocates no block node."
       ]
     },
     {
-      "season": "forbidden-rites",
+      "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+        "Re-authored for Conquerors of Wraeclast 1.0: new notice, season, labels, prose, gear and charm sets, and a rebuilt passive tree on the official 1.0.0 export.",
+        "Dropped the spectre and tamed-beast route because both are weaker at 1.0; the army is now the Djinn plus Skeletal Arsonists, Snipers, Reavers and a Cleric, with the exact 1.0 penalty marked UNKNOWN at the RePoE 0.5.5.10 pin.",
+        "Relabelled every step to `Lv <level> — <milestone>` using the modelled step level.",
+        "Refunds the two early Energy Shield passives at level 24 to afford At your Command, and keeps the eight-step trial ledger at 2/4/6/8 points on the 22/40/60/75 gates."
       ]
     }
   ],
@@ -1440,7 +1450,7 @@
     "campaign-spark": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Rattling Sceptre",
+        "base": "Rattling Sceptre",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
@@ -1489,7 +1499,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1501,7 +1511,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+35 to maximum Life",
@@ -1513,7 +1523,7 @@
         "slot": "Body Armour",
         "base": "Rare Energy Shield Body Armour",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
@@ -1525,7 +1535,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+20 to maximum Life",
@@ -1536,7 +1546,7 @@
         "slot": "Boots",
         "base": "Rare Energy Shield Boots",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "15% increased Movement Speed",
@@ -1547,7 +1557,7 @@
         "slot": "Ring 1",
         "base": "Rare Iron Ring",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "Minions deal 10% increased Damage",
@@ -1558,7 +1568,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1569,7 +1579,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "+25 to maximum Life",
@@ -1582,7 +1592,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -1595,7 +1605,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1607,7 +1617,7 @@
         "slot": "Body Armour",
         "base": "Rare Energy Shield Body Armour",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+60 to maximum Life",
@@ -1620,7 +1630,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
@@ -1632,7 +1642,7 @@
         "slot": "Boots",
         "base": "Rare Energy Shield Boots",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "20% increased Movement Speed",
@@ -1644,7 +1654,7 @@
         "slot": "Ring 1",
         "base": "Rare Gold Ring",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "Minions deal 15% increased Damage",
@@ -1655,7 +1665,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+10% to all Elemental Resistances",
@@ -1666,7 +1676,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1678,7 +1688,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
@@ -1692,7 +1702,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -1705,7 +1715,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1717,7 +1727,7 @@
         "slot": "Body Armour",
         "base": "Rare Sacramental Robe",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "90 to maximum Energy Shield",
@@ -1730,7 +1740,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
@@ -1742,7 +1752,7 @@
         "slot": "Boots",
         "base": "Rare Energy Shield Boots",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "25% increased Movement Speed",
@@ -1754,7 +1764,7 @@
         "slot": "Ring 1",
         "base": "Rare Gold Ring",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "Minions Break Armour equal to 10% of Physical Damage dealt",
@@ -1765,7 +1775,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+12% to all Elemental Resistances",
@@ -1776,7 +1786,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -1788,7 +1798,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
@@ -1802,7 +1812,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Minion Skills",
@@ -1815,7 +1825,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1827,7 +1837,7 @@
         "slot": "Body Armour",
         "base": "Rare Sacramental Robe",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "180 to maximum Energy Shield",
@@ -1840,7 +1850,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
@@ -1852,7 +1862,7 @@
         "slot": "Boots",
         "base": "Rare Energy Shield Boots",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
@@ -1864,7 +1874,7 @@
         "slot": "Ring 1",
         "base": "Rare Gold Ring",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "Minions Break Armour equal to 12% of Physical Damage dealt",
@@ -1875,7 +1885,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+14% to all Elemental Resistances",
@@ -1887,7 +1897,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -1899,7 +1909,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
@@ -1913,7 +1923,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Minion Skills",
@@ -1926,7 +1936,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -1938,7 +1948,7 @@
         "slot": "Body Armour",
         "base": "Rare Sacramental Robe",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "260 to maximum Energy Shield",
@@ -1951,7 +1961,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "100 to maximum Energy Shield",
@@ -1963,7 +1973,7 @@
         "slot": "Boots",
         "base": "Bones of Ullr",
         "rarity": "UNIQUE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "movement speed",
@@ -1975,7 +1985,7 @@
         "slot": "Ring 1",
         "base": "Evergrasping Ring",
         "rarity": "UNIQUE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Minions deal extra Chaos damage",
@@ -1986,7 +1996,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+16% to all Elemental Resistances",
@@ -1998,7 +2008,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -2010,7 +2020,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
@@ -2024,7 +2034,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Minion Skills",
@@ -2037,7 +2047,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
@@ -2049,7 +2059,7 @@
         "slot": "Body Armour",
         "base": "Enfolding Dawn",
         "rarity": "UNIQUE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "high maximum Energy Shield",
@@ -2061,7 +2071,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "140 to maximum Energy Shield",
@@ -2073,7 +2083,7 @@
         "slot": "Boots",
         "base": "Bones of Ullr",
         "rarity": "UNIQUE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "movement speed",
@@ -2086,7 +2096,7 @@
         "slot": "Ring 1",
         "base": "Evergrasping Ring",
         "rarity": "UNIQUE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "Minions deal extra Chaos damage"
@@ -2096,7 +2106,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "+16% to all Elemental Resistances",
@@ -2108,7 +2118,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -2120,7 +2130,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
@@ -2134,7 +2144,7 @@
         "slot": "Weapon 1",
         "base": "Rare Rattling Sceptre",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Minion Skills",
@@ -2147,7 +2157,7 @@
         "slot": "Helmet",
         "base": "Rare Energy Shield Helmet",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -2159,7 +2169,7 @@
         "slot": "Body Armour",
         "base": "Enfolding Dawn",
         "rarity": "UNIQUE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "runeforged high maximum Energy Shield",
@@ -2171,7 +2181,7 @@
         "slot": "Gloves",
         "base": "Rare Adherent Cuffs",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "170 to maximum Energy Shield",
@@ -2183,7 +2193,7 @@
         "slot": "Boots",
         "base": "Bones of Ullr",
         "rarity": "UNIQUE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "runeforged",
@@ -2196,7 +2206,7 @@
         "slot": "Ring 1",
         "base": "Evergrasping Ring",
         "rarity": "UNIQUE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "Minions deal extra Chaos damage"
@@ -2206,7 +2216,7 @@
         "slot": "Ring 2",
         "base": "Rare Prismatic Ring",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "+18% to all Elemental Resistances",
@@ -2218,7 +2228,7 @@
         "slot": "Amulet",
         "base": "Rare Azure Amulet",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
@@ -2231,7 +2241,7 @@
         "slot": "Belt",
         "base": "Rare Plate Belt",
         "rarity": "RARE",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
@@ -2242,12 +2252,24 @@
     ]
   },
   "charms": {
+    "campaign-spark": [
+      {
+        "slot": "Charm 1",
+        "base": "Stun Charm",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
     "campaign-skeletons": [
       {
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 12,
+        "ilvl": 13,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2259,7 +2281,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2269,7 +2291,7 @@
         "slot": "Charm 2",
         "base": "Cold Charm",
         "rarity": "MAGIC",
-        "ilvl": 29,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "Used when you take Cold Damage"
@@ -2281,7 +2303,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2291,7 +2313,7 @@
         "slot": "Charm 2",
         "base": "Cold Charm",
         "rarity": "MAGIC",
-        "ilvl": 43,
+        "ilvl": 40,
         "budget": "authored",
         "mods": [
           "Used when you take Cold Damage"
@@ -2303,7 +2325,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2313,7 +2335,7 @@
         "slot": "Charm 2",
         "base": "Cold Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "Used when you take Cold Damage"
@@ -2323,7 +2345,7 @@
         "slot": "Charm 3",
         "base": "Lightning Charm",
         "rarity": "MAGIC",
-        "ilvl": 57,
+        "ilvl": 55,
         "budget": "authored",
         "mods": [
           "Used when you take Lightning Damage"
@@ -2335,7 +2357,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2345,7 +2367,7 @@
         "slot": "Charm 2",
         "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Also grants Guard when used"
@@ -2355,7 +2377,7 @@
         "slot": "Charm 3",
         "base": "Lightning Charm",
         "rarity": "MAGIC",
-        "ilvl": 73,
+        "ilvl": 70,
         "budget": "authored",
         "mods": [
           "Used when you take Lightning Damage"
@@ -2367,7 +2389,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2377,7 +2399,7 @@
         "slot": "Charm 2",
         "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "Also grants Guard when used"
@@ -2387,7 +2409,7 @@
         "slot": "Charm 3",
         "base": "Lightning Charm",
         "rarity": "MAGIC",
-        "ilvl": 82,
+        "ilvl": 84,
         "budget": "authored",
         "mods": [
           "Used when you take Lightning Damage"
@@ -2399,7 +2421,7 @@
         "slot": "Charm 1",
         "base": "Stun Charm",
         "rarity": "MAGIC",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "Used when Stunned"
@@ -2409,7 +2431,7 @@
         "slot": "Charm 2",
         "base": "Stone Charm",
         "rarity": "MAGIC",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "Also grants Guard when used",
@@ -2420,22 +2442,10 @@
         "slot": "Charm 3",
         "base": "Poison Charm",
         "rarity": "MAGIC",
-        "ilvl": 86,
+        "ilvl": 88,
         "budget": "authored",
         "mods": [
           "Used when you become Poisoned"
-        ]
-      }
-    ],
-    "campaign-spark": [
-      {
-        "slot": "Charm 1",
-        "base": "Stun Charm",
-        "rarity": "MAGIC",
-        "ilvl": 2,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
         ]
       }
     ]

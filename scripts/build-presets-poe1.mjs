@@ -3,14 +3,15 @@
  * Compiles YAML presets into JSON and validates them.
  *
  * YAML is the editable source; the browser only ever imports the generated
- * JSON. Run with `npm run presets:build`; `npm test` and `npm run build` do it
+ * JSON. Run with `npm run presets:build:poe1`; `npm test` and `npm run build` do it
  * automatically.
  */
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { writeGenerated } from './lib/write-generated.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PRESETS = resolve(ROOT, 'src/presets/poe1/filter');
@@ -94,8 +95,11 @@ const version = createHash('sha256')
   .slice(0, 12);
 const output = { ...base, version };
 
-await mkdir(dirname(OUT), { recursive: true });
-await writeFile(OUT, `${JSON.stringify(output, null, 2)}\n`);
+const check = process.argv.includes('--check');
+const status = await writeGenerated(OUT, `${JSON.stringify(output, null, 2)}\n`, {
+  check,
+});
+if (status === 'stale') process.exitCode = 1;
 
 console.log(
   `Compiled ${output.families.length} families and ${output.ascendancies.length} ascendancies to src/generated/poe1/presets.json`,

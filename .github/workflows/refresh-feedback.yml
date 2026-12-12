@@ -4,13 +4,16 @@ on:
   schedule:
     - cron: '37 5 * * *'
   workflow_dispatch:
+    inputs:
+      restyle:
+        description: 'Rewrite existing post titles and bodies (needs Manage Threads)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
   actions: write
-  # The refresh creates the missing guide-feedback issues before reading votes.
-  issues: write
 
 # A refresh must finish before the next one starts; never cancel a run that is
 # halfway through reading reactions.
@@ -32,16 +35,28 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Creates a labelled issue for a verified build that has none, then reads
-      # the 👍/👎 reactions. The site only ever reads the committed JSON.
+      # Creates a post in the #build-feedback forum channel for a verified build
+      # that has none, then reads the 👍/👎 reactions. The site only ever reads
+      # the committed JSON. A missing token fails the run: silently skipping
+      # would freeze the counts behind a green check.
       - name: Refresh feedback counts
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: npm run feedback:refresh
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ vars.DISCORD_GUILD_ID }}
+          DISCORD_FORUM_CHANNEL_ID: ${{ vars.DISCORD_FORUM_CHANNEL_ID }}
+          RESTYLE: ${{ inputs.restyle }}
+        run: |
+          if [ "${RESTYLE:-false}" = "true" ]; then
+            npm run feedback:refresh -- --restyle
+          else
+            npm run feedback:refresh
+          fi
       - name: Did any vote change?
         id: votes
         run: |
-          if git status --porcelain --untracked-files=all -- src/generated/poe1/feedback.json | grep -q .; then
+          if git status --porcelain --untracked-files=all -- \
+            src/generated/poe1/feedback.json \
+            src/generated/poe2/feedback.json | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -54,10 +69,10 @@ jobs:
           cat > "$RUNNER_TEMP/refresh-feedback-body.md" <<'EOF'
           Automated guide feedback refresh.
 
-          - Source: 👍/👎 reactions on the per-build `guide-feedback` issues.
-          - Counts are written to `src/generated/poe1/feedback.json`; the site makes no network call.
+          - Source: 👍/👎 reactions on the per-build posts in the `#build-feedback` Discord forum channel.
+          - Counts are written to `src/generated/<game>/feedback.json`; the site makes no network call and publishes no usernames or message content.
           - Votes are feedback, not a ranking: catalogue order and editorial ratings are untouched.
-          - `fetchedAt` moves only when the baked data changes (counts, build set or issue URLs), so a quiet run produces no diff and no PR.
+          - `fetchedAt` moves only when the baked data changes (counts, build set or post URLs), so a quiet run produces no diff and no PR.
           - One rolling branch (`automation/refresh-feedback`) and one rolling PR are updated by later runs.
           - No synthetic votes are created and no auto-merge is performed.
           - CI is dispatched explicitly because pushes made with `GITHUB_TOKEN` do not trigger workflows.
@@ -70,5 +85,5 @@ jobs:
             --category feedback \
             --branch automation/refresh-feedback \
             --title "chore(feedback): refresh guide votes" \
-            --paths "src/generated/poe1/feedback.json" \
+            --paths "src/generated/poe1/feedback.json,src/generated/poe2/feedback.json" \
             --body-file "$RUNNER_TEMP/refresh-feedback-body.md"

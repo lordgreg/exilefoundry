@@ -157,7 +157,7 @@ async function importIcons(options: Options): Promise<Record<string, unknown>> {
       try {
         const { body, pixelSha256: actual } = await downloadIcon(entry.artPath);
         if (actual !== entry.pixelSha256) {
-          throw new Error(`artwork changed upstream (${entry.artPath}); run \`npm run icons:poe1:refresh\``);
+          throw new Error(`artwork changed upstream (${entry.artPath}); run \`npm run icons:refresh:poe1\``);
         }
         await writeAtomic(target, body);
         return { file, state: 'imported' as const };
@@ -191,7 +191,7 @@ async function check(options: Options): Promise<Record<string, unknown>> {
     throw new Error(`PoE 1 icon manifest is missing ${missing.length} guide item`
       + `${missing.length === 1 ? '' : 's'}:\n`
       + missing.map((key) => `  - ${key}`).join('\n')
-      + '\nRun `npm run icons:poe1:refresh` and commit src/generated/poe1/icons.json.');
+      + '\nRun `npm run icons:refresh:poe1` and commit src/generated/poe1/icons.json.');
   }
   const cachePresent = Object.values(manifest.icons)
     .some((entry) => existsSync(join(options.cacheRoot, entry.file)));

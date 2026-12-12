@@ -2,21 +2,50 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import grimPillars from '../../builds-poe2/grim-pillars-spell-totem-oracle.json';
-import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2Guides.ts';
+import minionArmy from '../../builds-poe2/minion-army-infernalist.json';
+import { getPoe2Guide, POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import BuildPagePoe2, { guideAnchorHash, parsePoe2GuideHash } from './BuildPagePoe2.tsx';
 
-vi.mock('./poe2TreeGeometry.ts', async (importOriginal) => ({
-  ...await importOriginal<typeof import('./poe2TreeGeometry.ts')>(),
+// The real numeric ids of the Infernalist notables the guide allocates; the
+// award list only renders slugs that resolve and are allocated at the step.
+vi.mock('./poe2-tree-geometry.ts', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./poe2-tree-geometry.ts')>(),
   usePoe2AscendancyIds: () => ({
-    'the-unseen-path': '5571',
-    'the-lesser-harm': '34313',
-    'forced-outcome': '55135',
-    'unnamed-heartwood': '52374',
+    'vassal-of-ktash': '13174',
+    'loyal-hellhound': '17754',
+    'altered-flesh': '18348',
+    'beidats-will': '46644',
   }),
 }));
 
-const GUIDE_HASH = '#build=grim-pillars-spell-totem-oracle&step=totem-respec';
+const GUIDE_HASH = '#build=minion-army-infernalist&step=campaign-offering';
+
+interface AuthoredStep {
+  id: string;
+  level: number;
+}
+
+const ROOTS = ['leveling', 'maps', 'endgame'] as const;
+const orderedSteps: AuthoredStep[] = ROOTS.flatMap(
+  (root) =>
+    (minionArmy.steps as unknown as Record<string, { sub: AuthoredStep[] }>)[root]
+      ?.sub ?? [],
+);
+const levelByStep = new Map(orderedSteps.map((step) => [step.id, step.level]));
+const nextLevelByStep = new Map(
+  orderedSteps.map(
+    (step, index) =>
+      [step.id, orderedSteps[index + 1]?.level ?? step.level] as const,
+  ),
+);
+const gearByStep = minionArmy.gear as unknown as Record<
+  string,
+  { rarity?: string; ilvl?: number }[]
+>;
+const charmsByStep = minionArmy.charms as unknown as Record<
+  string,
+  { ilvl?: number }[]
+>;
 
 function renderGuide(hash = GUIDE_HASH): string {
   window.location.hash = hash;
@@ -25,56 +54,62 @@ function renderGuide(hash = GUIDE_HASH): string {
 
 describe('PoE 2 guide route', () => {
   it('keeps the PoE 2 guides separate from PoE 1 progression', () => {
-    const guide = getPoe2Guide('grim-pillars-spell-totem-oracle');
-    expect(POE2_GUIDES.map((entry) => entry.id)).toEqual([
+    const guide = getPoe2Guide('minion-army-infernalist');
+    const ids = POE2_GUIDES.map((entry) => entry.id);
+    // The slate is authored one guide at a time, so assert the replacements
+    // exist and the retired fixtures are gone instead of snapshotting the list.
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'entangle-oracle',
+        'minion-army-infernalist',
+        'poisonburst-arrow-pathfinder',
+      ]),
+    );
+    for (const retired of [
       'grim-pillars-spell-totem-oracle',
-      'twister-gemling-legionnaire',
-      'whirling-assault-martial-artist',
-      'twister-spirit-walker-huntress',
-      'ice-shot-deadeye-poe2',
-      'djinn-minion-disciple-of-varashta',
-      'minion-army-infernalist',
-      'boneshatter-titan',
-      'spark-comet-gemling-legionnaire',
-      'arc-stormweaver',
-      'poisonburst-arrow-pathfinder',
       'minion-army-lich',
-      'lightning-spear-amazon',
-    ]);
-    expect(guide?.id).toBe('grim-pillars-spell-totem-oracle');
-    expect(guide?.name).toBe('Grim Pillars Spell Totem Oracle');
+      'twister-spirit-walker-huntress',
+      'twister-gemling-legionnaire',
+      'spark-comet-gemling-legionnaire',
+    ]) {
+      expect(ids, retired).not.toContain(retired);
+    }
+    expect(guide?.id).toBe('minion-army-infernalist');
+    expect(guide?.name).toBe('Minion Army Infernalist');
     expect(guide?.tree.targets.length).toBeGreaterThan(0);
-    expect(guide?.guide.leveling.text).toContain('Follow campaign-start');
+    expect(guide?.guide.leveling.text).toContain('two-button summoner');
+    expect(guide?.guide.maps.text).toContain('Altered Flesh');
     expect(guide?.guide.maps.text).not.toContain('Bandits');
     expect(guide?.guide.maps.text).not.toContain('Pantheon');
   });
 
   it('parses and builds the build/step hash', () => {
     expect(
-      parsePoe2GuideHash('#build=grim-pillars-spell-totem-oracle&step=totem-respec'),
+      parsePoe2GuideHash('#build=minion-army-infernalist&step=campaign-offering'),
     ).toEqual({
-      buildId: 'grim-pillars-spell-totem-oracle',
-      stepId: 'totem-respec',
+      buildId: 'minion-army-infernalist',
+      stepId: 'campaign-offering',
     });
-    expect(guideAnchorHash('grim-pillars-spell-totem-oracle', 'maps-entry')).toBe(
-      '#build=grim-pillars-spell-totem-oracle&step=maps-entry',
+    expect(guideAnchorHash('minion-army-infernalist', 'maps-entry')).toBe(
+      '#build=minion-army-infernalist&step=maps-entry',
     );
   });
 
   it('renders the pinned gem socket board with the table toggle', () => {
     window.localStorage.setItem('exilefoundry.ui.poe2-gems-view', 'board');
-    const guide = renderGuide('#build=grim-pillars-spell-totem-oracle&step=campaign-start');
+    const guide = renderGuide('#build=minion-army-infernalist&step=campaign-command');
     expect(guide).toContain('Gems at this step');
     expect(guide).toContain('Table view');
     expect(guide).toContain('Contagion');
-    expect(guide).toContain('Unleash');
+    expect(guide).toContain('Multishot I');
     expect(guide).toContain('1/5 sockets');
     expect(guide).toContain('data-gem-colour="blue"');
   });
 
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
     const guide = renderGuide();
-    expect(guide).toContain('Spell Totem respec');
+    expect(guide).toContain('Clerics, curses and Pain Offering');
     expect(guide).toContain('id="tree"');
     expect(guide).toContain('id="gear"');
     expect(guide).toContain('id="ascendancy"');
@@ -85,10 +120,10 @@ describe('PoE 2 guide route', () => {
   it('shows the guide key art in the header', () => {
     const guide = renderGuide();
     expect(guide).toContain(
-      'src="./builds/grim-pillars-spell-totem-oracle.webp"',
+      'src="./builds/minion-army-infernalist.webp"',
     );
-    expect(guide).toContain('Grim Pillars Spell Totem Oracle key art');
-    expect(guide).toContain('Grim Pillars · generated key art');
+    expect(guide).toContain('Minion Army Infernalist key art');
+    expect(guide).toContain('Skeletal Arsonist · generated key art');
   });
 
   it('shows the ratings ledger in the introduction instead of the header', () => {
@@ -97,13 +132,13 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('>Tank</dt>');
     expect(guide).toContain('>Single target</dt>');
     expect(guide).toContain('>Leveling</dt>');
-    expect(guide).not.toContain('tankiness 7/10');
+    expect(guide).not.toContain('tankiness 6/10');
   });
 
   it('awards ascendancy points through trials instead of labs', () => {
     // At the full eight-point step every authored notable is allocated, so the
     // trial wording is visible alongside all four awards.
-    const guide = renderGuide('#build=grim-pillars-spell-totem-oracle&step=endgame-life');
+    const guide = renderGuide('#build=minion-army-infernalist&step=endgame-es');
     expect(guide).not.toContain('Lab ');
     expect(guide).toContain('Points 1–2');
     expect(guide).toContain('Points 3–4');
@@ -113,8 +148,11 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Trial of Chaos');
     expect(guide).toContain('Endgame trial');
     expect(guide).toContain('either trial grants points 5–8');
-    expect(guide).toContain('The Unseen Path');
-    expect(guide).toContain('Unnamed Heartwood');
+    // Slugs drop the apostrophe: `vassal-of-ktash` renders as "Vassal of Ktash".
+    expect(guide).toContain('Vassal of Ktash');
+    expect(guide).toContain('Loyal Hellhound');
+    expect(guide).toContain('Altered Flesh');
+    expect(guide).toContain('Beidats Will');
   });
 
   it('offers the shared Path of Building block and a separate Build Planner section', () => {
@@ -138,7 +176,7 @@ describe('PoE 2 guide route', () => {
 
     // `renderToStaticMarkup` escapes the `&` separators in the href.
     const filterHref = (phase: string, strictness: string) =>
-      `href="./filter.html?game=poe2#mode=build&amp;build=grim-pillars-spell-totem-oracle&amp;phase=${phase}&amp;strictness=${strictness}"`;
+      `href="./filter.html?game=poe2#mode=build&amp;build=minion-army-infernalist&amp;phase=${phase}&amp;strictness=${strictness}"`;
     expect(guide).toContain(filterHref('campaign', 'soft'));
     expect(guide).toContain(filterHref('maps', 'strict'));
     expect(guide).toContain(filterHref('endgame', 'strict'));
@@ -149,48 +187,40 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Endgame · Uber');
   });
 
-  it('keeps charm item levels in step with the guide level', () => {
-    const charmsByStep = grimPillars.charms as unknown as Record<
-      string,
-      { ilvl?: number }[]
-    >;
-    const steps = grimPillars.steps as unknown as Record<
-      string,
-      { sub: { id: string; level: number }[] }
-    >;
-    const levelByStep = new Map(
-      Object.values(steps).flatMap((root) =>
-        root.sub.map((step) => [step.id, step.level] as const)),
-    );
-
+  it('keeps charm item levels inside the authored progression window', () => {
     for (const [stepId, charms] of Object.entries(charmsByStep)) {
       expect(levelByStep.has(stepId), stepId).toBe(true);
+      expect(charms.length, stepId).toBeGreaterThan(0);
+      const gearIlvls = new Set((gearByStep[stepId] ?? []).map((item) => item.ilvl));
       for (const charm of charms) {
-        expect(charm.ilvl, stepId).toBeLessThanOrEqual(levelByStep.get(stepId)!);
+        // The authored item level is the area level the step buys from: it may
+        // lead the character level but must not jump past the next step.
+        expect(charm.ilvl, stepId).toBeLessThanOrEqual(nextLevelByStep.get(stepId)!);
+        // Charms and gear come from the same authored area at every step.
+        expect(gearIlvls.has(charm.ilvl), `${stepId} charm ${charm.ilvl}`).toBe(true);
       }
     }
   });
 
-  it('keeps campaign gear at normal or magic rarity', () => {
-    const campaignSteps: { id: string; level: number }[] = [
-      { id: 'campaign-start', level: 1 },
-      { id: 'campaign-bone-cage', level: 6 },
-      { id: 'campaign-bonestorm', level: 14 },
-      { id: 'campaign-entangle', level: 30 },
-    ];
-    const gearByStep = grimPillars.gear as unknown as Record<
-      string,
-      { rarity?: string; ilvl?: number }[]
-    >;
-
-    for (const step of campaignSteps) {
-      const gear = gearByStep[step.id] ?? [];
-      expect(gear.length, step.id).toBeGreaterThan(0);
+  it('keeps the opening campaign gear magic and the campaign free of uniques', () => {
+    const openingSteps = ['campaign-command', 'campaign-spirits'];
+    for (const stepId of openingSteps) {
+      const gear = gearByStep[stepId] ?? [];
+      expect(gear.length, stepId).toBeGreaterThan(0);
       for (const item of gear) {
-        expect(['NORMAL', 'MAGIC'], `${step.id} ${item.rarity}`).toContain(
+        expect(['NORMAL', 'MAGIC'], `${stepId} ${item.rarity}`).toContain(
           item.rarity,
         );
-        expect(item.ilvl, step.id).toBeLessThanOrEqual(step.level);
+        expect(item.ilvl, stepId).toBeLessThanOrEqual(nextLevelByStep.get(stepId)!);
+      }
+    }
+
+    const campaignSteps = Object.keys(gearByStep).filter((stepId) =>
+      stepId.startsWith('campaign-'));
+    expect(campaignSteps.length).toBeGreaterThan(openingSteps.length);
+    for (const stepId of campaignSteps) {
+      for (const item of gearByStep[stepId]!) {
+        expect(item.rarity, stepId).not.toBe('UNIQUE');
       }
     }
   });

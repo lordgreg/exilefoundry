@@ -1,4 +1,8 @@
-import { getFeedback, FEEDBACK_FETCHED_AT } from '../compiled-data/feedback.ts';
+import {
+  feedbackFetchedAt,
+  getFeedback,
+  type FeedbackGame,
+} from '../compiled-data/feedback.ts';
 
 function votesLabel(counts: { up: number; down: number }): string {
   const total = counts.up + counts.down;
@@ -8,11 +12,17 @@ function votesLabel(counts: { up: number; down: number }): string {
 
 /**
  * Visitor feedback, separate from the editorial ratings. The counts are baked
- * into the bundle by the weekly feedback Action; the vote itself happens on
- * GitHub, so the page makes no network call.
+ * into the bundle by the daily feedback Action; the vote itself happens on the
+ * community Discord, so the page makes no network call.
  */
-export default function FeedbackPanel({ buildId }: { buildId: string }) {
-  const feedback = getFeedback(buildId);
+export default function FeedbackPanel({
+  game,
+  buildId,
+}: {
+  game: FeedbackGame;
+  buildId: string;
+}) {
+  const feedback = getFeedback(game, buildId);
   if (!feedback) {
     return (
       <section
@@ -61,14 +71,14 @@ export default function FeedbackPanel({ buildId }: { buildId: string }) {
           rel="noreferrer noopener"
           className="rounded border border-ink-600 bg-ink-800/60 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-gold-400 hover:text-gold-200"
         >
-          Vote on GitHub
+          Vote on Discord
         </a>
       </div>
       <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
-        Votes live on GitHub, so they need a GitHub account and are public.
-        Counts last updated {FEEDBACK_FETCHED_AT.slice(0, 10)}. This is feedback,
-        not a ranking: it never changes the catalogue order or the editorial
-        rating.
+        Votes live in our Discord server, so they need a Discord account and
+        membership of the server. Counts last updated{' '}
+        {feedbackFetchedAt(game).slice(0, 10)}. This is feedback, not a ranking: it
+        never changes the catalogue order or the editorial rating.
       </p>
     </section>
   );

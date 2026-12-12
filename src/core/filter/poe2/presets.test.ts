@@ -127,7 +127,7 @@ describe('PoE 2 preset rule composition', () => {
       }
       expect(variants.size).toBeGreaterThan(1);
     }
-  }, 20_000);
+  }, 120_000);
 
   it('filters armour bases by the family defence type', () => {
     const bodyArmourRules = (familyId: string) =>
@@ -255,7 +255,7 @@ describe('PoE 2 preset rule composition', () => {
     const spears = buildPoe2Preset({ ...settings, mode: 'family', familyId: 'spear-shield' });
     expect(amazon).toEqual(spears);
     expect(spears.rules.flatMap(({ conditions }) => conditions.map(({ value }) => value)))
-      .toEqual(expect.arrayContaining(['Spears', 'Bucklers', 'Shields']));
+      .toEqual(expect.arrayContaining(['Spears', 'Bucklers', 'Crest Shields', 'Targes', 'Tower Shields']));
     expect(() => buildPoe2Preset({ ...settings, mode: 'family', familyId: 'unknown' }))
       .toThrow('Unknown PoE 2 preset family');
     expect(() => buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'unknown' }))

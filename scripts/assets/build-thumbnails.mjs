@@ -5,7 +5,7 @@
  * Cards paint the key art at 22% opacity behind a gradient, so the full
  * 1400x788 source (138-250 KB each) is wasted bytes on the catalogue: one page
  * loaded ~4 MB of it. The thumbnails are committed next to the sources and
- * verified by `src/ui/build/catalogueThumbnails.test.ts`; this script is only
+ * verified by `src/ui/build/catalogue-thumbnails.test.ts`; this script is only
  * run when the art changes, never during a build.
  *
  * Requires ImageMagick 7 (`magick`). There is no npm image dependency because
