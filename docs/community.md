@@ -4,7 +4,7 @@ The ExileFoundry Discord server is where members compare builds, ask why an item
 is hidden, and report a filter or guide that looks wrong. Joining is optional:
 every tool on the site works without an account and without the server.
 
-**Invite:** https://discord.gg/rFhC2f65T9
+**Invite:** https://discord.gg/mDWsghJGBD
 
 If that invite stops working, report it through
 [GitHub Issues](https://github.com/lordgreg/exilefoundry/issues) rather than
