@@ -111,7 +111,9 @@ export function poe1SearchEntry(build: BuildIndexEntry): SearchEntry {
     className: build.class,
     family: build.family,
     season: build.season?.name,
-    chips: (build.chips ?? []).map((chip) => chip.label),
+    chips: (build.chips ?? [])
+      .filter((chip) => chip.kind !== 'season')
+      .map((chip) => chip.label),
     summary: build.summary,
   };
 }
@@ -127,7 +129,9 @@ export function poe2SearchEntry(guide: Poe2Guide): SearchEntry {
     className: guide.className,
     family: guide.family ? titleCase(guide.family) : undefined,
     season: guide.season ? titleCase(guide.season) : undefined,
-    chips: guideChips(guide).map((chip) => chip.label),
+    chips: guideChips(guide)
+      .filter((chip) => chip.kind !== 'season')
+      .map((chip) => chip.label),
     summary: guide.summary,
   };
 }

@@ -18,8 +18,21 @@ export interface CatalogueCardModel {
    */
   thumbnail?: string;
   draft?: boolean;
+  /** The guide was not updated for the current league. */
+  outdated?: boolean;
   testId?: string;
   chipsLabel?: string;
+}
+
+function OutdatedBadge() {
+  return (
+    <span
+      title="This guide was not updated for the current league."
+      className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-300"
+    >
+      Outdated
+    </span>
+  );
 }
 
 function Backdrop({ image, thumbnail }: { image?: string; thumbnail?: string }) {
@@ -59,7 +72,12 @@ export function CatalogueCard({ model }: { model: CatalogueCardModel }) {
             </h2>
             <p className="mt-0.5 text-[11px] text-zinc-400">{model.subtitle}</p>
           </div>
-          {model.badge && <div className="flex shrink-0 items-center gap-2">{model.badge}</div>}
+          {(model.outdated || model.badge) && (
+            <div className="flex shrink-0 items-center gap-2">
+              {model.outdated && <OutdatedBadge />}
+              {model.badge}
+            </div>
+          )}
         </div>
         {model.summary && (
           <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{model.summary}</p>
@@ -80,7 +98,12 @@ export function CatalogueRow({ model }: { model: CatalogueCardModel }) {
     >
       <Backdrop image={model.image} thumbnail={model.thumbnail} />
       <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        {model.badge && <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">{model.badge}</div>}
+        {(model.outdated || model.badge) && (
+          <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">
+            {model.badge}
+            {model.outdated && <OutdatedBadge />}
+          </div>
+        )}
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">{model.classLine}</p>
           <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">

@@ -8,8 +8,17 @@ import {
   writeHint,
   type Platform,
 } from '../../sync/platform.ts';
-import type { WriteProbe } from '../../sync/fileSystem.ts';
+import type { FilterFileInfo, WriteProbe } from '../../sync/fileSystem.ts';
 import { copyText } from '../download.ts';
+
+/** `2026-12-12` in the reader's local calendar, not the UTC day. */
+export function savedDate(value: number | string): string {
+  if (typeof value === 'string') return value.slice(0, 10);
+  const date = new Date(value);
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
 
 /** The folder state both filter pages and the Build Planner already expose. */
 export interface FolderSyncState {
@@ -20,6 +29,8 @@ export interface FolderSyncState {
   probe: WriteProbe | null;
   status: string | null;
   busy: boolean;
+  /** The listed files, when this folder exposes them (filters, not Build Planner). */
+  files?: readonly FilterFileInfo[];
   choose: () => Promise<void>;
   grant: () => Promise<void>;
   test: () => Promise<void>;
@@ -194,6 +205,9 @@ export default function FolderSyncPanel({
   const initialLabel = stripAffixes(fileName, fileNamePrefix, fileNameSuffix);
   const [draft, setDraft] = useState(initialLabel);
   const lastFileName = useRef(fileName);
+  const currentFile = folder.files?.find(
+    (file) => file.name.toLowerCase() === fileName.toLowerCase(),
+  );
 
   const draftSlug = slugify(draft);
   const resolved = draftSlug
@@ -288,6 +302,11 @@ export default function FolderSyncPanel({
           </span>
         </span>
         <span className="text-[10px] text-zinc-500">{connectionLabel(folder)}</span>
+        {currentFile && (
+          <span className="text-[10px] text-zinc-400">
+            Last saved {savedDate(currentFile.modified)}
+          </span>
+        )}
       </div>
       <p className="mt-1 text-[10px] leading-relaxed text-zinc-500">
         The browser hides the full path. Pick the folder the game reads; the

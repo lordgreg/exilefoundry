@@ -148,8 +148,8 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Trial of Chaos');
     expect(guide).toContain('Endgame trial');
     expect(guide).toContain('either trial grants points 5–8');
-    // Slugs drop the apostrophe: `vassal-of-ktash` renders as "Vassal Of Ktash".
-    expect(guide).toContain('Vassal Of Ktash');
+    // Slugs drop the apostrophe: `vassal-of-ktash` renders as "Vassal of Ktash".
+    expect(guide).toContain('Vassal of Ktash');
     expect(guide).toContain('Loyal Hellhound');
     expect(guide).toContain('Altered Flesh');
     expect(guide).toContain('Beidats Will');

@@ -57,6 +57,19 @@ describe('syncBuildPlannerFile', () => {
     expect(writes).toEqual([]);
   });
 
+  it('rewrites a verified pre-snapshot file for the same guide', async () => {
+    const { files, store, writes, saved } = harness({ snapshot: null });
+    await expect(
+      syncBuildPlannerFile(files, store, {
+        fileName: FILE,
+        text: NEXT,
+        verifyText: (text) => text === OLD,
+      }),
+    ).resolves.toEqual({ ok: true, wrote: true });
+    expect(writes).toEqual([{ name: FILE, text: NEXT }]);
+    expect(saved).toEqual([{ fileName: FILE, textHash: hashText(NEXT) }]);
+  });
+
   it('refuses a file that changed outside ExileFoundry', async () => {
     const { files, store, writes } = harness({ file: '{"name":"edited"}\n' });
     await expect(syncBuildPlannerFile(files, store, { fileName: FILE, text: NEXT }))

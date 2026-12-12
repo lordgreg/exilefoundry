@@ -71,6 +71,7 @@ import {
   poe2PreviewMatchResult,
 } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import FilterPreview from '../FilterPreview.tsx';
+import { POE2_CURRENT_LEAGUE } from '../../compiled-data/poe2League.ts';
 import { APP_VERSION } from '../../version.ts';
 import SyncToast, { type SyncNotice } from '../save/SyncToast.tsx';
 import { detectPlatform } from '../../sync/platform.ts';
@@ -196,6 +197,14 @@ export function Poe2FilterAdapter({
   const summary = state
     ? describePoe2Selection(catalogue, state, buildProfiles)
     : null;
+  // The guides define the current league. A committed economy snapshot from
+  // another league must never be presented as the current one; Standard is the
+  // honest fallback for those tiers.
+  const economyLeagueIsCurrent =
+    POE2_CURRENT_LEAGUE !== null &&
+    economy?.league.id === POE2_CURRENT_LEAGUE.id;
+  const leagueName = POE2_CURRENT_LEAGUE?.name ?? 'Standard';
+  const economyLeagueName = economyLeagueIsCurrent ? leagueName : 'Standard';
   const autoFileName =
     compiled?.ok && compiled.artifact ? compiled.artifact.fileName : '';
   const resolvedFileName = fileNameOverride ?? autoFileName;
@@ -554,12 +563,23 @@ export function Poe2FilterAdapter({
     );
     if (!updateKind) return;
 
-    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
+    // A state, rule or dirty change must re-arm the attempt; a failure from an
+    // earlier selection is not evidence that this one cannot sync.
+    const key = `${resolvedFileName}:${selection}:${dirty ? 'dirty' : 'clean'}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
     if (autoSyncRef.current === key) return;
     autoSyncRef.current = key;
 
+    const verifyFile = (text: string): boolean => {
+      const metadata = parsePoe2FilterMetadata(text, ids);
+      return Boolean(
+        metadata &&
+          encodePoe2CandidateHash(metadata.state).slice(1) === selection &&
+          JSON.stringify(metadata.rules) === JSON.stringify(rules),
+      );
+    };
+
     void folder
-      .autoWrite({ artifact: compiled.artifact, selection, dirty })
+      .autoWrite({ artifact: compiled.artifact, selection, dirty, verifyFile })
       .then((result) => {
         if (result.ok) {
           setSyncNotice({
@@ -571,18 +591,30 @@ export function Poe2FilterAdapter({
           });
           return;
         }
-        if (result.reason !== 'file-changed' && result.reason !== 'write-failed') return;
+        if (result.reason === 'up-to-date') return;
+        const files = `${resolvedFileName} in ${folder.handle?.name}`;
+        const detail =
+          result.reason === 'permission'
+            ? `Grant folder write access, then the automatic sync retries. The old file is kept.`
+            : result.reason === 'dirty'
+              ? `Save or reset the unsaved changes first; the old file is kept.`
+              : result.reason === 'missing-file'
+                ? `The file is no longer in the folder. Choose the folder again or write it once.`
+                : result.reason === 'write-failed'
+                  ? (result.message ?? `Could not write ${files}. The old file is kept.`)
+                  : `${files} was left untouched. Use Update to rewrite it with ${
+                      updateKind === 'presets' ? 'the latest presets' : 'the latest version'
+                    }; the old file is kept as .bak.`;
+        setSyncNotice({ kind: 'error', title: 'Filter sync failed', detail });
+      })
+      .catch(() => {
         setSyncNotice({
           kind: 'error',
           title: 'Filter sync failed',
-          detail:
-            result.message ??
-            `${resolvedFileName} in ${folder.handle?.name} was made with ${
-              updateKind === 'presets' ? 'older presets' : 'an older build'
-            }. Check the build, then Save to update it; the old file is kept as .bak.`,
+          detail: `Could not update ${resolvedFileName}. Check the folder, then Save to update it.`,
         });
       });
-  }, [compiled, state, folder, dirty, resolvedFileName]);
+  }, [compiled, state, rules, folder, dirty, resolvedFileName, ids]);
 
   useEffect(() => {
     if (!pendingUpdate || !state) return;
@@ -772,7 +804,7 @@ export function Poe2FilterAdapter({
               phaseAppliesToScratch
               strictnessAppliesToScratch
               showLeague
-              leagueName={economy?.league.name ?? 'Current league'}
+              leagueName={leagueName}
               themeId="poe2-filter-theme"
             />
 
@@ -784,7 +816,7 @@ export function Poe2FilterAdapter({
                 {...(buildBackgroundImage ? { backgroundImage: buildBackgroundImage } : {})}
                 chips={summaryChips}
                 economyNote={state.mode !== 'from-scratch'
-                  ? <EconomyTierNote leagueName={economy?.league.name ?? 'Current league'} />
+                  ? <EconomyTierNote leagueName={economyLeagueName} />
                   : undefined}
                 share={
                   <FilterSharePanel

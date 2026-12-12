@@ -48,7 +48,11 @@ export interface Poe2BuildPlannerFolder {
   test: () => Promise<void>;
   write: (fileName: string, text: string) => Promise<BuildPlannerWriteResult>;
   /** Rewrites an outdated build only when the write is proven safe. */
-  autoWrite: (fileName: string, text: string) => Promise<BuildPlannerSyncResult>;
+  autoWrite: (
+    fileName: string,
+    text: string,
+    verifyText?: (text: string) => boolean,
+  ) => Promise<BuildPlannerSyncResult>;
   forget: () => Promise<void>;
 }
 
@@ -250,7 +254,11 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
   );
 
   const autoWrite = useCallback(
-    async (fileName: string, text: string): Promise<BuildPlannerSyncResult> => {
+    async (
+      fileName: string,
+      text: string,
+      verifyText?: (text: string) => boolean,
+    ): Promise<BuildPlannerSyncResult> => {
       if (!handle) return { ok: false, reason: 'missing-file' };
 
       const current = await ensurePermission(handle, false);
@@ -270,7 +278,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
             load: (name) => loadBuildPlannerWriteSnapshot(name, GAME),
             save: (snapshot) => saveBuildPlannerWriteSnapshot(snapshot, GAME),
           },
-          { fileName, text },
+          { fileName, text, ...(verifyText ? { verifyText } : {}) },
         );
         if (result.ok) setProbe('ok');
         return result;

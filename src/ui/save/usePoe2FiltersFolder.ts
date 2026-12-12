@@ -47,6 +47,11 @@ export interface Poe2AutoWriteInput {
   /** The selection hash of the build the builder currently holds. */
   selection: string;
   dirty: boolean;
+  /**
+   * Proves that a file written before snapshots existed still belongs to this
+   * exact selection and My rules. Only then is it safe to rewrite unattended.
+   */
+  verifyFile?: (text: string) => boolean;
 }
 
 export type Poe2AutoWriteReason =
@@ -379,7 +384,6 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       if (current !== 'granted') return { ok: false, reason: 'permission' };
 
       const snapshot = await loadWriteSnapshot(input.artifact.fileName, GAME);
-      if (!snapshot) return { ok: false, reason: 'no-snapshot' };
 
       const listed = await listFilterFiles(handle);
       const existing = listed.find((file) =>
@@ -400,8 +404,13 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       }
 
       const text = await readFilterText(handle, existing.name);
-      if (!text || hashText(text) !== snapshot.textHash) {
-        return { ok: false, reason: 'file-changed' };
+      if (!text) return { ok: false, reason: 'missing-file' };
+      if (snapshot) {
+        if (hashText(text) !== snapshot.textHash) {
+          return { ok: false, reason: 'file-changed' };
+        }
+      } else if (!input.verifyFile?.(text)) {
+        return { ok: false, reason: 'no-snapshot' };
       }
 
       const result = await write(input.artifact, existing.name);

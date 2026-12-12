@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 import { BUILDS } from '../compiled-data/builds.ts';
 import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2Guides.ts';
+import { POE2_CURRENT_LEAGUE } from '../compiled-data/poe2League.ts';
 import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
 import { guideChips, titleCase } from './poe2/guideChips.ts';
@@ -17,11 +18,14 @@ import {
   catalogueOptions,
   directionLabel,
   filterBuilds,
+  isOutdatedGuide,
   keepKnown,
+  latestCatalogueSeason,
   readCatalogueState,
   saveCatalogueState,
   sortBuilds,
   type CatalogueEntry,
+  type CatalogueLeague,
   type CatalogueSort,
   type CatalogueState,
 } from './buildsCatalogue.ts';
@@ -45,6 +49,7 @@ interface CatalogueItem extends CatalogueEntry {
   href: string;
   image?: string;
   thumbnail?: string;
+  outdated?: boolean;
 }
 
 /** Shared catalogue copy; only the entries differ between games. */
@@ -59,7 +64,10 @@ function cardModel(item: CatalogueItem): CatalogueCardModel {
     href: item.href,
     subtitle: item.mainSkill,
     summary: item.summary,
-    chips: item.chips,
+    // The current league is the baseline, not a card detail. Only a guide that
+    // did not reach it is called out.
+    chips: item.chips?.filter((chip) => chip.kind !== 'season'),
+    outdated: item.outdated,
     image: item.image,
     thumbnail: item.thumbnail,
     badge: item.medal ? (
@@ -68,6 +76,10 @@ function cardModel(item: CatalogueItem): CatalogueCardModel {
       <span aria-hidden="true" className="block h-7 w-7" />
     ),
   };
+}
+
+function itemLeague(item: CatalogueItem, current?: CatalogueLeague): CatalogueItem {
+  return { ...item, outdated: isOutdatedGuide(item, current) };
 }
 
 export function BuildCard({ build }: { build: BuildIndexEntry }) {
@@ -91,6 +103,8 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     chips: build.chips,
     medal: presentableMedal(build, build.medal),
     verifiedAt: build.verifiedAt,
+    seasonId: build.season?.id,
+    seasonName: build.season?.name,
     image: `./builds/${build.id}.webp`,
     thumbnail: `./builds/thumbs/${build.id}.webp`,
   };
@@ -113,6 +127,8 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     // first changelog entry carries the authored-on date for same-day ties.
     verifiedAt: guide.updatedAt,
     createdAt: guide.changelog?.[0]?.date,
+    seasonId: guide.season,
+    seasonName: guide.season ? titleCase(guide.season) : undefined,
     image: `./builds/${guide.id}.webp`,
     thumbnail: `./builds/thumbs/${guide.id}.webp`,
   };
@@ -126,6 +142,14 @@ function poe1Source(): CatalogueItem[] {
 
 function poe2Source(): CatalogueItem[] {
   return POE2_GUIDES.map(poe2Item);
+}
+
+function currentLeague(
+  game: GameId,
+  entries: readonly CatalogueItem[],
+): CatalogueLeague | undefined {
+  if (game === 'poe2') return POE2_CURRENT_LEAGUE ?? latestCatalogueSeason(entries);
+  return latestCatalogueSeason(entries);
 }
 
 function FilterRow({
@@ -166,18 +190,20 @@ function FilterRow({
 
 export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
   const entries = game === 'poe2' ? poe2Source() : poe1Source();
+  const league = currentLeague(game, entries);
+  const catalogue = entries.map((entry) => itemLeague(entry, league));
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
   useEffect(() => {
     saveCatalogueState(controls);
   }, [controls]);
 
-  const options = catalogueOptions(entries);
+  const options = catalogueOptions(catalogue);
   const classes = keepKnown(controls.classes, options.classes);
   const tags = keepKnown(controls.tags, options.tags);
   const effective: CatalogueState = { ...controls, classes, tags };
   const visible = sortBuilds(
-    filterBuilds(entries, effective),
+    filterBuilds(catalogue, effective),
     effective.sort,
     effective.direction,
   );
@@ -341,7 +367,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
         </p>
       }
       controls={controlsNode}
-      allEntries={entries.map(cardModel)}
+      allEntries={catalogue.map(cardModel)}
       entries={visible.map(cardModel)}
       empty={emptyNode}
       view={controls.view}

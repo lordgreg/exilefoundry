@@ -107,6 +107,43 @@ export interface CatalogueEntry {
   verifiedAt?: string;
   /** First authored date; breaks a same-day update tie in the newest sort. */
   createdAt?: string;
+  /** The league the guide was authored or last updated for. */
+  seasonId?: string;
+  seasonName?: string;
+}
+
+/** The league a catalogue is currently built for. */
+export interface CatalogueLeague {
+  id: string;
+  name: string;
+}
+
+/**
+ * The newest season in the catalogue. A guide is current when it carries that
+ * season; anything else is visibly marked as outdated instead of showing a
+ * league name on every card.
+ */
+export function latestCatalogueSeason(
+  builds: readonly CatalogueEntry[],
+): CatalogueLeague | undefined {
+  return builds
+    .filter(
+      (build): build is CatalogueEntry & { seasonId: string; seasonName: string } =>
+        Boolean(build.seasonId && build.seasonName),
+    )
+    .sort(
+      (a, b) =>
+        newestKey(b).localeCompare(newestKey(a)) ||
+        a.name.localeCompare(b.name),
+    )
+    .map((build) => ({ id: build.seasonId, name: build.seasonName }))[0];
+}
+
+export function isOutdatedGuide(
+  build: CatalogueEntry,
+  current: CatalogueLeague | undefined,
+): boolean {
+  return Boolean(current && build.seasonId !== current.id);
 }
 
 export interface CatalogueOptions {
@@ -120,7 +157,11 @@ export function catalogueOptions(builds: readonly CatalogueEntry[]): CatalogueOp
   const tags = new Set<string>();
   for (const build of builds) {
     classes.add(build.class);
-    for (const chip of build.chips ?? []) tags.add(chip.label);
+    for (const chip of build.chips ?? []) {
+      // The league is not a browsing facet; a stale guide gets an Outdated
+      // marker instead of a season tag.
+      if (chip.kind !== 'season') tags.add(chip.label);
+    }
   }
   return {
     classes: [...classes].sort((a, b) => a.localeCompare(b)),
