@@ -169,6 +169,10 @@ export function Poe2FilterAdapter({
   const [buildSort, setBuildSort] = useState<string>('tier');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pendingUpdate, setPendingUpdate] = useState<{
+    name: string;
+    selection: string;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
   const skipInitialSave = useRef(preserveStoredGood);
@@ -513,6 +517,30 @@ export function Poe2FilterAdapter({
     setFileNameOverride(file.name);
   };
 
+  const updateFolderFile = (file: FilterFileInfo) => {
+    if (!file.selection) return;
+    setPendingUpdate({ name: file.name, selection: file.selection });
+    if (file.name !== resolvedFileName) {
+      void restoreFolderFile(file);
+    }
+  };
+
+  useEffect(() => {
+    if (!pendingUpdate || !state) return;
+    const current = encodePoe2CandidateHash(state).slice(1);
+    if (current !== pendingUpdate.selection) return;
+    if (!compiled?.ok || !compiled.artifact) return;
+    const { name } = pendingUpdate;
+    setPendingUpdate(null);
+    void folder.write(compiled.artifact, name).then((result) => {
+      setNotice(
+        result.ok
+          ? `Updated ${name} with the current presets.`
+          : result.message,
+      );
+    });
+  }, [pendingUpdate, state, compiled, folder]);
+
   const registry = getPoe2Registry();
   const editorBaseRules = compiled?.ok
     ? poe2PresetRulesToRules(compiled.presetRules ?? [])
@@ -751,6 +779,7 @@ export function Poe2FilterAdapter({
               onFileNameChange={setFileNameOverride}
               onLoad={loadSharedBuild}
               onLoadFile={(file) => void restoreFolderFile(file)}
+              onUpdateFile={updateFolderFile}
               onSaved={(build) => {
                 setActiveBuildId(build.id);
                 setBuilds(listPoe2SavedBuilds(ids));
