@@ -190,7 +190,7 @@ async function main() {
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: '0.5.5',
+    gameVersion: SOURCE.dataExport.split('.').slice(0, 3).join('.'),
     source: {
       ...SOURCE,
       rule: 'Colour and attribute are the game data; attribute lists every tied requirement.',

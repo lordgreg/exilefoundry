@@ -4,14 +4,14 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 export const PIN = Object.freeze({
-  targetBuildId: '26744644',
-  dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
-  dataExport: '0.5.5.10',
-  exportedVersionSha256: 'c8f922560a533da099d93a29278d504f3506c95d3542272b9f2e4995b325bc52',
-  baseItemsSha256: 'da8c113624dde7c494e853a8d538a09aab4daa343434829b39f907e14f0d83a8',
-  itemClassesSha256: 'c235f54b1801a84bc03c121072d2003615b8efd40be423cf498c9b6965d35d60',
-  skillGemsSha256: '48b1c8fc2650d44ff73e58c85beb932fec72b71666fc63e1e90797257b740ca2',
-  uniquesSha256: '5c303e991763d4f89c7e41306561c1eb02bb55d79ebe0c26f43520906f9c059b',
+  targetBuildId: 'unknown',
+  dataCommit: '9f756c1867074254dee86eeb2b1c000653d588ba',
+  dataExport: '1.0.0.2.4',
+  exportedVersionSha256: '0712a71fbf4ba64aae7cc31ffd4361f5ac0320edfd6eafeb775f5a2a315c041a',
+  baseItemsSha256: '8116f0177c49cf6bf657fc416bdabb3bba43ee2e34efdacf546ef2e247012475',
+  itemClassesSha256: '6c7e99d0ea3888d9bb33a13d9ace5f98d5c06873aa71989544a7d1fda260e872',
+  skillGemsSha256: '34b7419b3d46008d2f8b06f08adc1013f6afe946faf75482fba044f1a8720545',
+  uniquesSha256: '145b7fc17e0c4a9615a31a9a236ed00755f635d03cd4b5d75fe37c14b2ff21c2',
 });
 
 const ROOT = 'https://raw.githubusercontent.com/repoe-fork/poe2';

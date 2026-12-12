@@ -70,7 +70,7 @@ function main() {
     const output = {
       schemaVersion: 1,
       game: 'poe2',
-      gameVersion: '0.5.5',
+      gameVersion: PIN.dataExport.split('.').slice(0, 3).join('.'),
       source: {
         ...SOURCE,
         scope: 'Every base item and unique item in the pinned 0.5.5.10 export.',

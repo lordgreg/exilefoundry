@@ -18,32 +18,13 @@
     },
     "gemFallback": {
       "repository": "repoe-fork/poe2",
-      "commit": "4eb0262760c83dde068921479bfa689bb9d576cd",
+      "commit": "9f756c1867074254dee86eeb2b1c000653d588ba",
       "path": "data/skill_gems.json",
-      "sha256": "48b1c8fc2650d44ff73e58c85beb932fec72b71666fc63e1e90797257b740ca2"
+      "sha256": "34b7419b3d46008d2f8b06f08adc1013f6afe946faf75482fba044f1a8720545"
     },
     "scope": "Only ids referenced by src/builds-poe2/*.json.",
     "missingPassives": [],
-    "unresolvedGems": {
-      "Chance to Freeze": "not-in-pinned-table",
-      "Cluster Trap": "not-in-pinned-table",
-      "Concussive Trap": "not-in-pinned-table",
-      "Cyclone": "not-in-pinned-table",
-      "Demon Magus": "not-in-pinned-table",
-      "Detonate": "not-in-pinned-table",
-      "Echoing Strikes": "not-in-pinned-table",
-      "Electrocution Trap": "not-in-pinned-table",
-      "Ethereal Knives": "not-in-pinned-table",
-      "Freezing Trap": "not-in-pinned-table",
-      "Galvanic Rounds": "not-in-pinned-table",
-      "Izaro's Prototype": "not-in-pinned-table",
-      "Null Trap": "not-in-pinned-table",
-      "Rearm": "not-in-pinned-table",
-      "Shrapnel Trap": "not-in-pinned-table",
-      "Shroud": "not-in-pinned-table",
-      "Viper Strike": "not-in-pinned-table",
-      "Worldcutter": "not-in-pinned-table"
-    }
+    "unresolvedGems": {}
   },
   "ascendancies": {
     "Druid/Oracle": "Druid1",
@@ -1356,13 +1337,11 @@
   },
   "gems": {
     "Accelerated Growth": {
+      "skill": "Metadata/Items/Gems/SkillGemTriggeredAcceleratedGrowthOnDrench",
       "support": "Metadata/Items/Gems/SupportGemExplosiveGrowth"
     },
     "Ahn's Citadel": {
       "support": "Metadata/Items/Gems/SupportGemAhnsCitadel"
-    },
-    "Ambush": {
-      "support": "Metadata/Items/Gems/SupportGemAmbush"
     },
     "Ammo Conservation I": {
       "support": "Metadata/Items/Gem/SupportGemAmmoConservation"
@@ -1403,9 +1382,6 @@
     "Bidding II": {
       "support": "Metadata/Items/Gem/SupportGemBiddingTwo"
     },
-    "Bidding III": {
-      "support": "Metadata/Items/Gem/SupportGemBiddingThree"
-    },
     "Bind Spectre": {
       "skill": "Metadata/Items/Gems/SkillGemBindSpectre"
     },
@@ -1421,8 +1397,8 @@
     "Blazing Critical": {
       "support": "Metadata/Items/Gems/SupportGemBlazingCritical"
     },
-    "Blind II": {
-      "support": "Metadata/Items/Gems/SupportGemBlindTwo"
+    "Blindside": {
+      "support": "Metadata/Items/Gem/SupportGemBlindside"
     },
     "Blink": {
       "skill": "Metadata/Items/Gem/SkillGemBlink"
@@ -1439,9 +1415,6 @@
     "Brutality II": {
       "support": "Metadata/Items/Gems/SupportGemBrutalityTwo"
     },
-    "Brutality III": {
-      "support": "Metadata/Items/Gems/SupportGemBrutalityThree"
-    },
     "Brutus' Brain": {
       "support": "Metadata/Items/Gems/SupportGemBrutusBrain"
     },
@@ -1453,6 +1426,9 @@
     },
     "Chain II": {
       "support": "Metadata/Items/Gems/SupportGemChainTwo"
+    },
+    "Chance to Freeze": {
+      "support": "Metadata/Items/Gems/SupportGemChanceToFreeze"
     },
     "Chaos Mastery": {
       "support": "Metadata/Items/Gems/SupportGemChaosMastery"
@@ -1484,14 +1460,17 @@
     "Close Combat II": {
       "support": "Metadata/Items/Gems/SupportGemCloseCombatTwo"
     },
-    "Cold Penetration": {
-      "support": "Metadata/Items/Gems/SupportGemColdPenetration"
+    "Cluster Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemClusterTrap"
     },
     "Combat Frenzy": {
       "skill": "Metadata/Items/Gem/SkillGemCombatFrenzy"
     },
     "Concentrated Area": {
       "support": "Metadata/Items/Gems/SupportGemConcentratedEffect"
+    },
+    "Concussive Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemConcussiveTrap"
     },
     "Considered Casting": {
       "support": "Metadata/Items/Gem/SupportGemConsideredCasting"
@@ -1514,6 +1493,9 @@
     "Cursed Ground": {
       "support": "Metadata/Items/Gem/SupportGemCursedGround"
     },
+    "Cyclone": {
+      "skill": "Metadata/Items/Gem/SkillGemCyclone"
+    },
     "Dark Effigy": {
       "skill": "Metadata/Items/Gem/SkillGemDarkEffigy"
     },
@@ -1529,8 +1511,14 @@
     "Deliberation": {
       "support": "Metadata/Items/Gem/SupportGemDeliberation"
     },
+    "Demon Magus": {
+      "skill": "Metadata/Items/Gems/SkillGemDemonMagus"
+    },
     "Despair": {
       "skill": "Metadata/Items/Gems/SkillGemDespair"
+    },
+    "Detonate": {
+      "skill": "Metadata/Items/Gems/SkillGemDetonate"
     },
     "Discipline": {
       "skill": "Metadata/Items/Gems/SkillGemDiscipline"
@@ -1541,11 +1529,17 @@
     "Earthshatter": {
       "skill": "Metadata/Items/Gems/SkillGemEarthshatter"
     },
+    "Echoing Strikes": {
+      "skill": "Metadata/Items/Gems/SkillGemEchoingStrikes"
+    },
     "Efficiency I": {
       "support": "Metadata/Items/Gems/SupportGemInspiration"
     },
     "Efficiency II": {
       "support": "Metadata/Items/Gems/SupportGemInspirationTwo"
+    },
+    "Electrocution Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemElectrocutionTrap"
     },
     "Elemental Armament I": {
       "support": "Metadata/Items/Gems/SupportGemPrimalArmament"
@@ -1553,11 +1547,11 @@
     "Elemental Armament II": {
       "support": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo"
     },
-    "Elemental Armament III": {
-      "support": "Metadata/Items/Gems/SupportGemPrimalArmamentThree"
-    },
     "Elemental Army": {
       "support": "Metadata/Items/Gems/SupportGemElementalArmy"
+    },
+    "Elemental Penetration": {
+      "support": "Metadata/Items/Gems/SupportGemColdPenetration"
     },
     "Elemental Weakness": {
       "skill": "Metadata/Items/Gem/SkillGemElementalWeakness"
@@ -1580,6 +1574,9 @@
     "Eternal Rage": {
       "skill": "Metadata/Items/Gems/SkillGemEternalRage"
     },
+    "Ethereal Knives": {
+      "skill": "Metadata/Items/Gems/SkillGemEtherealKnives"
+    },
     "Explosive Grenade": {
       "skill": "Metadata/Items/Gem/SkillGemExplosiveGrenade"
     },
@@ -1601,8 +1598,8 @@
     "Fire Mastery": {
       "support": "Metadata/Items/Gems/SupportGemFireMastery"
     },
-    "Fire Penetration I": {
-      "support": "Metadata/Items/Gems/SupportGemFirePenetration"
+    "Fire Penetration II": {
+      "support": "Metadata/Items/Gems/SupportGemFirePenetrationTwo"
     },
     "Firebolt": {
       "skill": "Metadata/Items/Gems/SkillGemFirebolt"
@@ -1634,11 +1631,11 @@
     "Freezing Salvo": {
       "skill": "Metadata/Items/Gem/SkillGemFreezingSalvo"
     },
-    "Fresh Clip I": {
-      "support": "Metadata/Items/Gem/SupportGemFreshClip"
+    "Freezing Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemFreezingTrap"
     },
-    "Fresh Clip II": {
-      "support": "Metadata/Items/Gem/SupportGemFreshClipTwo"
+    "Fresh Clip": {
+      "support": "Metadata/Items/Gem/SupportGemFreshClip"
     },
     "Frost Bomb": {
       "skill": "Metadata/Items/Gems/SkillGemFrostBomb"
@@ -1648,6 +1645,9 @@
     },
     "Frozen Locus": {
       "skill": "Metadata/Items/Gem/SkillGemFrozenLocus"
+    },
+    "Galvanic Rounds": {
+      "skill": "Metadata/Items/Gem/SkillGemShockburstRounds"
     },
     "Gas Arrow": {
       "skill": "Metadata/Items/Gem/SkillGemGasArrow"
@@ -1721,11 +1721,8 @@
     "Impact Shockwave": {
       "support": "Metadata/Items/Gems/SupportGemImpactShockwave"
     },
-    "Inexorable Critical I": {
+    "Inexorable Critical": {
       "support": "Metadata/Items/Gems/SupportGemInevitableCritical"
-    },
-    "Inexorable Critical II": {
-      "support": "Metadata/Items/Gems/SupportGemInevitableCriticalTwo"
     },
     "Infernal Cry": {
       "skill": "Metadata/Items/Gems/SkillGemInfernalCry"
@@ -1735,6 +1732,9 @@
     },
     "Innervate": {
       "support": "Metadata/Items/Gem/SupportGemInnervate"
+    },
+    "Izaro's Prototype": {
+      "skill": "Metadata/Items/Gems/SkillGemIzarosPrototype"
     },
     "Kaom's Madness": {
       "support": "Metadata/Items/Gem/SupportGemKaomsMadness"
@@ -1760,13 +1760,10 @@
     "Lightning Exposure": {
       "support": "Metadata/Items/Gems/SupportGemLightningExposure"
     },
-    "Lightning Penetration": {
-      "support": "Metadata/Items/Gems/SupportGemLightningPenetration"
-    },
     "Lightning Spear": {
       "skill": "Metadata/Items/Gems/SkillGemLightningSpear"
     },
-    "Living Lightning": {
+    "Living Lightning I": {
       "support": "Metadata/Items/Gem/SupportGemLivingLightning"
     },
     "Long Fuse II": {
@@ -1802,10 +1799,10 @@
     "Mantra of Destruction": {
       "skill": "Metadata/Items/Gem/SkillGemMantraOfDestruction"
     },
-    "Mark for Death": {
+    "Mark for Death I": {
       "support": "Metadata/Items/Gem/SupportGemSingleOut"
     },
-    "Mark of Siphoning": {
+    "Mark of Siphoning I": {
       "support": "Metadata/Items/Gems/SupportGemMarkOfSiphoning"
     },
     "Mark of Siphoning II": {
@@ -1820,9 +1817,6 @@
     "Minion Splash I": {
       "support": "Metadata/Items/Gems/SupportGemMinionMeleeSplash"
     },
-    "Mirage Archer": {
-      "skill": "Metadata/Items/Gem/SkillGemMirageArcher"
-    },
     "Mobility": {
       "support": "Metadata/Items/Gems/SupportGemMobility"
     },
@@ -1834,6 +1828,9 @@
     },
     "Muster": {
       "support": "Metadata/Items/Gem/SupportGemMuster"
+    },
+    "Null Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemNullTrap"
     },
     "Orb of Storms": {
       "skill": "Metadata/Items/Gems/SkillGemOrbOfStorms"
@@ -1877,6 +1874,9 @@
     "Potent Exposure": {
       "support": "Metadata/Items/Gem/SupportGemStripAway"
     },
+    "Projected Mirage": {
+      "skill": "Metadata/Items/Gem/SkillGemMirageArcher"
+    },
     "Prolonged Duration I": {
       "support": "Metadata/Items/Gems/SupportGemPersistence"
     },
@@ -1910,9 +1910,6 @@
     "Rapid Attacks II": {
       "support": "Metadata/Items/Gems/SupportGemMartialTempoTwo"
     },
-    "Rapid Attacks III": {
-      "support": "Metadata/Items/Gems/SupportGemMartialTempoThree"
-    },
     "Rapid Casting I": {
       "support": "Metadata/Items/Gems/SupportGemArcaneTempo"
     },
@@ -1921,6 +1918,9 @@
     },
     "Ravenous Swarm": {
       "skill": "Metadata/Items/Gem/SkillGemRavenousSwarm"
+    },
+    "Rearm I": {
+      "support": "Metadata/Items/Gem/SupportGemRearm"
     },
     "Rising Tempest": {
       "support": "Metadata/Items/Gems/SupportGemRisingTempest"
@@ -1955,7 +1955,7 @@
     "Shock": {
       "support": "Metadata/Items/Gems/SupportGemConduction"
     },
-    "Shock Conduction": {
+    "Shock Conduction I": {
       "support": "Metadata/Items/Gems/SupportGemCoursingCurrent"
     },
     "Short Fuse I": {
@@ -1963,6 +1963,12 @@
     },
     "Short Fuse II": {
       "support": "Metadata/Items/Gem/SupportGemExpediteTwo"
+    },
+    "Shrapnel Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemShrapnelTrap"
+    },
+    "Shroud": {
+      "skill": "Metadata/Items/Gems/SkillGemShroud"
     },
     "Sigil of Power": {
       "skill": "Metadata/Items/Gems/SkillGemSigilOfPower"
@@ -2060,6 +2066,9 @@
     "Vine Arrow": {
       "skill": "Metadata/Items/Gem/SkillGemVineArrow"
     },
+    "Viper Strike": {
+      "skill": "Metadata/Items/Gems/SkillGemViperStrike"
+    },
     "Vitality I": {
       "support": "Metadata/Items/Gems/SupportGemVitality"
     },
@@ -2086,6 +2095,9 @@
     },
     "Withering Presence": {
       "skill": "Metadata/Items/Gems/UniqueSkillGemWitheringPresence"
+    },
+    "Worldcutter": {
+      "skill": "Metadata/Items/Gems/SkillGemWorldcutter"
     }
   }
 }
