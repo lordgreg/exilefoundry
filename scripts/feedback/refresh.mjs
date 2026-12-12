@@ -32,7 +32,8 @@ import {
   UP_REACTION,
   forumThreadPayload,
   forumThreadUrl,
-  parseFeedbackMarker,
+  gameTagId,
+  parseGuideBuildId,
   reactionCounts,
   reactionPath,
 } from '../../src/core/discord.ts';
@@ -124,7 +125,7 @@ function forumPosts() {
     const byBuild = new Map();
     for (const threadId of await listForumThreads()) {
       const starter = await readStarterMessage(threadId);
-      const buildId = starter ? parseFeedbackMarker(starter.content) : undefined;
+      const buildId = starter ? parseGuideBuildId(starter.content) : undefined;
       if (!buildId) continue;
       const found = {
         thread: threadId,
@@ -152,7 +153,8 @@ async function seedReactions(threadId, messageId) {
   }
 }
 
-async function refreshGame({ game, outPath, builds }) {
+async function refreshGame({ game, outPath, builds, tags }) {
+  const tagId = gameTagId(tags, game);
   const previous = existsSync(outPath)
     ? JSON.parse(readFileSync(outPath, 'utf8'))
     : null;
@@ -198,7 +200,7 @@ async function refreshGame({ game, outPath, builds }) {
       `${game}: ${builds.length} builds, ${resolved.size} posts found, ${needPost.length} would be created`,
     );
     for (const build of needPost) {
-      const payload = forumThreadPayload(build);
+      const payload = forumThreadPayload(build, game, tagId);
       console.log(`\n${payload.name}\n${payload.message.content}`);
     }
     return false;
@@ -208,7 +210,7 @@ async function refreshGame({ game, outPath, builds }) {
     const thread = await discordRequest(`/channels/${forumId}/threads`, {
       token,
       method: 'POST',
-      body: forumThreadPayload(build),
+      body: forumThreadPayload(build, game, tagId),
     });
     const starter = await readStarterMessage(thread.id);
     if (!starter) {
@@ -276,9 +278,11 @@ async function main() {
       `DISCORD_FORUM_CHANNEL_ID points at "${channel.name}" (type ${channel.type}), not a forum channel.`,
     );
   }
+  // Forum tags are optional: without them the title still carries the game.
+  const tags = channel.available_tags ?? [];
 
   for (const entry of games) {
-    await refreshGame(entry);
+    await refreshGame({ ...entry, tags });
   }
   console.log(`feedback refreshed for ${games.length} games`);
 }
