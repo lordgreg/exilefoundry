@@ -109,8 +109,10 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
     // PoE 2 guides have no PoB checkpoints; the authored update date is the
-    // catalogue's "newest" key so both games share one ordering control.
+    // catalogue's "newest" key so both games share one ordering control. The
+    // first changelog entry carries the authored-on date for same-day ties.
     verifiedAt: guide.updatedAt,
+    createdAt: guide.changelog?.[0]?.date,
     image: `./builds/${guide.id}.webp`,
     thumbnail: `./builds/thumbs/${guide.id}.webp`,
   };
