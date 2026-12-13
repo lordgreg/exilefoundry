@@ -118,19 +118,33 @@ families:
     armourTags: [int_armour, str_int_armour]
     shieldTags: [str_int_armour]
     excludedClasses: [Traps]
-    # The granted skill is fixed by the sceptre base. These bases grant a
-    # non-minion skill, so their normal and magic drops are noise for a summoner;
-    # rare drops stay for their explicit minion mods (PoE 1 excludedMagicBases).
-    # Iron Ring is wasted on a summoner, and Siphoning Wand grants Power Siphon,
-    # an attack skill no minion build uses.
+    # The granted skill is fixed by the base. These bases grant a non-minion
+    # skill, so their normal and magic drops are noise for a summoner; rare drops
+    # stay for their explicit minion mods (PoE 1 excludedMagicBases). Every
+    # skill-granting wand base is listed; Runic Fork, which grants no skill,
+    # stays visible. Iron Ring is wasted on a summoner.
     excludedMagicBases:
+      - Acrid Wand
+      - Attuned Wand
+      - Bone Wand
       - Chronal Sceptre
       - Clasped Sceptre
+      - Critical Wand
+      - Dueling Wand
+      - Frigid Wand
+      - Galvanic Wand
       - Iron Ring
+      - Offering Wand
       - Omen Sceptre
+      - Primordial Wand
+      - Searing Wand
       - Shrine Sceptre
       - Siphoning Wand
       - Stoic Sceptre
+      - Torture Wand
+      - Twisted Wand
+      - Volatile Wand
+      - Withered Wand
       - Wrath Sceptre
     weapon:
       itemClasses: [Wands, Sceptres]

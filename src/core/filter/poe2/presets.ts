@@ -325,8 +325,11 @@ const GOLD_BANDS: readonly {
 
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
 const JEWELLERY_CLASSES = ['Amulets', 'Belts', 'Rings'] as const;
-const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms', 'Talismans'] as const;
+const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms'] as const;
 const SHIELD_CLASSES = ['Bucklers', 'Crest Shields', 'Targes', 'Tower Shields', 'Foci'] as const;
+// Talismans are two-handed martial weapons for shapeshift attacks (0.4.0
+// weapon class), not flasks: no family uses them, so they sit with the off-focus
+// weapons and are hidden at normal, magic and rare rarity.
 const WEAPON_CLASSES = [
   'Bows',
   'Claws',
@@ -340,6 +343,7 @@ const WEAPON_CLASSES = [
   'Sceptres',
   'Spears',
   'Staves',
+  'Talismans',
   'Two Hand Axes',
   'Two Hand Maces',
   'Two Hand Swords',

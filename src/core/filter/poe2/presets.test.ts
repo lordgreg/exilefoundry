@@ -187,29 +187,53 @@ describe('PoE 2 preset rule composition', () => {
     }
   });
 
-  it('hides the Siphoning Wand for minions but leaves it for casters', () => {
+  it('hides non-minion wand bases for minions but leaves them for casters', () => {
+    // Every wand base that grants a skill grants a non-minion one; Runic Fork
+    // grants none, so it is not listed.
+    const skillWands = [
+      'Acrid Wand',
+      'Attuned Wand',
+      'Bone Wand',
+      'Critical Wand',
+      'Dueling Wand',
+      'Frigid Wand',
+      'Galvanic Wand',
+      'Offering Wand',
+      'Primordial Wand',
+      'Searing Wand',
+      'Siphoning Wand',
+      'Torture Wand',
+      'Twisted Wand',
+      'Volatile Wand',
+      'Withered Wand',
+    ];
     const minion = buildPoe2Preset({
       mode: 'family',
       familyId: 'minion',
       phase: 'endgame',
       strictness: 'soft',
     });
-    for (const rarity of ['Normal', 'Magic']) {
-      expect(hideRuleFor(minion.rules, 'Siphoning Wand', rarity)).toBeDefined();
-      const match = matchPoe2StarterCandidate(minion, {
+    for (const baseType of skillWands) {
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(minion.rules, baseType, rarity),
+          `${baseType} ${rarity}`,
+        ).toBeDefined();
+        const match = matchPoe2StarterCandidate(minion, {
+          className: 'Wands',
+          baseType,
+          rarity,
+        });
+        expect(match.match?.action, `minion ${baseType} ${rarity}`).toBe('Hide');
+      }
+      expect(hideRuleFor(minion.rules, baseType, 'Rare')).toBeUndefined();
+      const minionRare = matchPoe2StarterCandidate(minion, {
         className: 'Wands',
-        baseType: 'Siphoning Wand',
-        rarity,
+        baseType,
+        rarity: 'Rare',
       });
-      expect(match.match?.action, `minion ${rarity}`).toBe('Hide');
+      expect(minionRare.match?.action, `minion ${baseType} rare`).toBe('Show');
     }
-    expect(hideRuleFor(minion.rules, 'Siphoning Wand', 'Rare')).toBeUndefined();
-    const minionRare = matchPoe2StarterCandidate(minion, {
-      className: 'Wands',
-      baseType: 'Siphoning Wand',
-      rarity: 'Rare',
-    });
-    expect(minionRare.match?.action).toBe('Show');
 
     const caster = buildPoe2Preset({
       mode: 'family',
@@ -217,14 +241,46 @@ describe('PoE 2 preset rule composition', () => {
       phase: 'endgame',
       strictness: 'soft',
     });
-    for (const rarity of ['Normal', 'Magic']) {
-      expect(hideRuleFor(caster.rules, 'Siphoning Wand', rarity)).toBeUndefined();
-      const match = matchPoe2StarterCandidate(caster, {
-        className: 'Wands',
-        baseType: 'Siphoning Wand',
-        rarity,
-      });
-      expect(match.match?.action, `caster ${rarity}`).toBe('Show');
+    for (const baseType of skillWands) {
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(caster.rules, baseType, rarity),
+          `${baseType} ${rarity}`,
+        ).toBeUndefined();
+        const match = matchPoe2StarterCandidate(caster, {
+          className: 'Wands',
+          baseType,
+          rarity,
+        });
+        expect(match.match?.action, `caster ${baseType} ${rarity}`).toBe('Show');
+      }
+    }
+  });
+
+  it('hides shapeshift talismans as off-focus weapons in every family preset', () => {
+    for (const { id } of catalogue.families) {
+      for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+        const filter = buildPoe2Preset({
+          mode: 'family',
+          familyId: id,
+          phase,
+          strictness: 'soft',
+        });
+        for (const rarity of ['Normal', 'Magic', 'Rare']) {
+          const match = matchPoe2StarterCandidate(filter, {
+            className: 'Talismans',
+            baseType: 'Familial Talisman',
+            rarity,
+          });
+          expect(match.match?.action, `${id} ${phase} ${rarity}`).toBe('Hide');
+        }
+        const unique = matchPoe2StarterCandidate(filter, {
+          className: 'Talismans',
+          baseType: 'Familial Talisman',
+          rarity: 'Unique',
+        });
+        expect(unique.match?.action, `${id} ${phase} unique`).toBe('Show');
+      }
     }
   });
 
