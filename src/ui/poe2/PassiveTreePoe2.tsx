@@ -130,6 +130,7 @@ export default function PassiveTreePoe2({
   const center = useOfficialPoe2CenterBackground(className);
 
   const [view, setView] = useState<View | null>(null);
+  const [focusChanges, setFocusChanges] = useState(false);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
   const artworkCanvas = useRef<HTMLCanvasElement | null>(null);
@@ -647,6 +648,7 @@ export default function PassiveTreePoe2({
             stroke={isNew ? TREE_CONNECTION.colors.poe2New : TREE_CONNECTION.colors.poe2Allocated}
             strokeOpacity={TREE_CONNECTION.active.opacity}
             strokeWidth={TREE_CONNECTION.active.coreWidth}
+            opacity={focusChanges && !isNew ? 0.16 : 1}
           >
             {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
               <line
@@ -662,7 +664,7 @@ export default function PassiveTreePoe2({
         ))}
       </g>
     );
-  }, [artwork.available, baseRadius, points, tree]);
+  }, [artwork.available, baseRadius, points, tree, focusChanges]);
 
   const nodeLayer = useMemo(() => {
     if (!tree || artwork.available) return null;
@@ -682,12 +684,13 @@ export default function PassiveTreePoe2({
               stroke={nodeStroke(node, taken, change)}
               strokeWidth={strokeWidth}
               vectorEffect="non-scaling-stroke"
+              opacity={focusChanges && change !== 'new' && change !== 'refunded' ? 0.16 : 1}
             />
           );
         })}
       </g>
     );
-  }, [artwork.available, baseRadius, strokeWidth, tree]);
+  }, [artwork.available, baseRadius, strokeWidth, tree, focusChanges]);
 
   // One transparent surface covers the tree, so pointer picking happens in tree
   // units. A circle per node used to rewrite thousands of SVG attributes on
@@ -906,8 +909,10 @@ export default function PassiveTreePoe2({
           onKeyDown={onTreeKeyDown}
           onBlur={hideTooltip}
         >
-          {backgroundLayer}
-          {staticLayer}
+          <g opacity={focusChanges ? 0.3 : 1}>
+            {backgroundLayer}
+            {staticLayer}
+          </g>
           {takenLayer}
           {nodeLayer}
           {tooltip && (
@@ -967,6 +972,35 @@ export default function PassiveTreePoe2({
           aria-label="Zoom in"
         >
           +
+        </button>
+        <button
+          type="button"
+          aria-pressed={focusChanges}
+          disabled={!tree.changeById.size}
+          onClick={() => {
+            hideTooltip();
+            const next = !focusChanges;
+            setFocusChanges(next);
+            const changed = tree.nodes.filter((node) => {
+              const change = tree.changeById.get(node.id);
+              return change === 'new' || change === 'refunded';
+            });
+            if (next && changed.length > 0) {
+              setView(fitView(changed, tree.bounds));
+            } else if (!next) {
+              setView(fitView(tree.allocatedSet.size > 0
+                ? tree.nodes.filter((node) => tree.allocatedSet.has(node.id))
+                : tree.nodes, tree.bounds));
+            }
+          }}
+          className={`rounded border px-2 py-1 text-xs ${
+            focusChanges
+              ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
+              : 'border-ink-600 bg-ink-900/80 text-zinc-300 hover:text-gold-300'
+          } disabled:cursor-not-allowed disabled:opacity-40`}
+          title="Dim everything that did not change at this checkpoint"
+        >
+          changes
         </button>
         <button
           type="button"
