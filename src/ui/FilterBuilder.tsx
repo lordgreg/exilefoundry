@@ -820,7 +820,7 @@ function FilterPageBody({
   );
 }
 
-export default function Wizard({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
+export default function FilterBuilder({ game = 'poe1' }: { game?: 'poe1' | 'poe2' }) {
   /**
    * Direct links include build selections (`mode=build&build=…`), so the router
    * catalogue must carry the build ids or a valid guide link would be rejected

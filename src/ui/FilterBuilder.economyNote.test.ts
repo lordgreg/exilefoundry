@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ECONOMY } from '../core/data/economy.ts';
-import { EconomyTierNote } from './Wizard.tsx';
+import { EconomyTierNote } from './FilterBuilder.tsx';
 
 describe('EconomyTierNote', () => {
   it('names the league behind the applied offline tiers and rules out live prices', () => {
