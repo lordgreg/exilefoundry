@@ -379,8 +379,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Gear
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Inventory authored from the cited Maxroll planner. Item modifiers are
-          authored source targets.
+          Inventory authored for this guide. Item modifiers are authored source
+          targets; the guide sources record where they come from.
         </p>
         <div className="mt-3">
           {selectedGear.length > 0 ? (
