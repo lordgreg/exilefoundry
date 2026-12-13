@@ -104,6 +104,7 @@ const BACKGROUND_KINDS: { kind: StyleKind; accent: AccentKey; weight: number }[]
     { kind: 'jewel-other', accent: 'magic', weight: 0.22 },
     { kind: 'league', accent: 'brown', weight: 0.35 },
     { kind: 'currency-top', accent: 'gold', weight: 0.22 },
+    { kind: 'abyss-currency', accent: 'green', weight: 0.28 },
     { kind: 'link', accent: 'gold', weight: 0.6 },
     { kind: 'gear-high', accent: 'gold', weight: 0.6 },
     { kind: 'map-t16', accent: 'mapRed', weight: 0.6 },
@@ -597,6 +598,8 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
     case 'currency-top':
     case 'currency-mid':
       return withColors(rule, palette.colors.currency, palette.colors.currency, background);
+    case 'abyss-currency':
+      return withColors(rule, palette.colors.green, palette.colors.green, background);
     case 'card':
     case 'card-top':
       return withColors(rule, palette.colors.card, palette.colors.card, background);
@@ -716,6 +719,7 @@ export type ThemeColorRole =
   | 'rare'
   | 'unique'
   | 'currency'
+  | 'abyss'
   | 'gold'
   | 'valuable-currency'
   | 'card'
@@ -745,6 +749,7 @@ export function themeColors(
   };
   const roleRule: Partial<Record<ThemeColorRole, Pick<Rule, 'section' | 'styleKind' | 'comment'>>> = {
     currency: { section: 'currency' },
+    abyss: { styleKind: 'abyss-currency' },
     gold: { styleKind: 'gold' },
     'valuable-currency': { styleKind: 'currency-top' },
     card: { section: 'currency', comment: 'Divination cards' },
@@ -790,7 +795,7 @@ export function themePreviewColors(theme: ThemeId): readonly Color[] {
 export function allThemeStyleColors(): readonly Color[] {
   const colors = THEMES.flatMap(({ id }) =>
     (['normal', 'magic', 'rare', 'unique', 'currency', 'valuable-currency',
-      'gold', 'card', 'gem', 'map', 'fragment', 'quest', 'equipment', 'fallback'] as const)
+      'gold', 'abyss', 'card', 'gem', 'map', 'fragment', 'quest', 'equipment', 'fallback'] as const)
       .flatMap((role) => {
         const colors = themeColors(id, role);
         return [colors.textColor, colors.borderColor, colors.backgroundColor]

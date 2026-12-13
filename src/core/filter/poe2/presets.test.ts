@@ -277,7 +277,21 @@ describe('PoE 2 preset rule composition', () => {
     const currencyTiers = Object.keys(economy.tiers.currency);
     // Five Gold bands plus their Gold-only fallback precede the currency tiers.
     expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);
-    expect(currentCurrency.slice(6)).toEqual(currencyTiers);
+    expect(currentCurrency.slice(6, 6 + currencyTiers.length)).toEqual(currencyTiers);
+    // The abyss desecration bases follow the economy tiers with the green role.
+    expect(currentCurrency.slice(6 + currencyTiers.length)).toEqual([
+      'Gnawed Collarbone',
+      'Gnawed Jawbone',
+      'Gnawed Rib',
+      'Preserved Collarbone',
+      'Preserved Cranium',
+      'Preserved Jawbone',
+      'Preserved Rib',
+      'Preserved Vertebrae',
+      'Ancient Collarbone',
+      'Ancient Jawbone',
+      'Ancient Rib',
+    ]);
     expect(standardCurrency).toEqual(currentCurrency);
     for (const { id } of THEMES) {
       const filter = buildPoe2Preset({ ...shared, theme: id });
