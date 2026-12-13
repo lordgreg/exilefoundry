@@ -30,6 +30,7 @@ const PAGE_FILES = {
   filterAudit: 'filter-audit.html',
   build: 'build.html',
   builds: 'builds.html',
+  findMyBuild: 'find-my-build.html',
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);

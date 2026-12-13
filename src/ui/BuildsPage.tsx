@@ -366,7 +366,32 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
           .
         </p>
       }
-      controls={controlsNode}
+      controls={
+        <>
+          {game === 'poe2' && entries.length > 0 && (
+            <section
+              aria-labelledby="find-my-build-title"
+              className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-400/25 bg-gold-400/5 px-4 py-3"
+            >
+              <div>
+                <h2 id="find-my-build-title" className="text-sm font-semibold text-white">
+                  Not sure what to play?
+                </h2>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Answer two quick questions and get one build to start with.
+                </p>
+              </div>
+              <a
+                href="./find-my-build.html"
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-gold-400/40 px-3 text-sm font-medium text-gold-200 hover:bg-gold-400/10"
+              >
+                Find my build <span aria-hidden="true">→</span>
+              </a>
+            </section>
+          )}
+          {controlsNode}
+        </>
+      }
       allEntries={catalogue.map(cardModel)}
       entries={visible.map(cardModel)}
       empty={emptyNode}
