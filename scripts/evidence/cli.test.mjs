@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { deflateSync } from 'node:zlib';
-import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 const cli = 'scripts/evidence/cli.py';
@@ -77,4 +77,34 @@ test('repository PoB exports decode with active character level and gear coverag
       assert.equal(observed.missingGear, game === 'poe2' ? 1 : 0);
     } finally { rmSync(local, { recursive: true, force: true }); }
   }
+});
+test('startup confirms pinned context, allows overrides, and file input needs no snapshot', () => {
+  const r = spawnSync('python3', ['-c', `
+import sys
+from unittest.mock import patch
+from argparse import Namespace
+sys.path.insert(0, 'scripts/evidence')
+from cli import confirm_context
+args = Namespace(game='poe2', patch=None, league=None)
+with patch('builtins.input', side_effect=['', 'n', 'historical-league']) as prompt:
+    confirm_context(args, True)
+    assert 'Current patch: 1.0.0' in prompt.call_args_list[0].args[0]
+    assert 'Current league: conquerors-of-wraeclast' in prompt.call_args_list[1].args[0]
+assert args.patch == '1.0.0'
+assert args.league == 'historical-league'
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const id = 'test-' + randomUUID();
+  const file = '.cache/evidence/' + id + '.txt';
+  const local = '.cache/evidence/poe2/' + id;
+  try {
+    mkdirSync('.cache/evidence', { recursive: true });
+    writeFileSync(file, code('poe2', 17, '1,2') + '\n' + code('poe2', 100, '1,2,3') + '\n');
+    run('import', 'poe2', id, '', ['--file', file]);
+    const report = read(local + '/analysis.json');
+    assert.equal(report.cohorts[0].identity.patch, '1.0.0');
+    assert.equal(report.cohorts[0].identity.league, 'conquerors-of-wraeclast');
+    assert.deepEqual(report.cohorts[0].levels.map(x => x.level), [17, 100]);
+    assert.equal(report.cohorts[0].levels[0].provenance[0].metadata.snapshot, 'unknown');
+  } finally { rmSync(file, { force: true }); rmSync(local, { recursive: true, force: true }); }
 });

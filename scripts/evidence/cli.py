@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 import xml.etree.ElementTree as ET
 import zlib
 
@@ -252,6 +253,34 @@ def compare(folder, game, build, analysis):
     (folder / "comparison.md").write_text("\n".join(lines) + "\n")
 
 
+def confirm_context(args, interactive):
+    """Use the repository's pinned league/patch, not stale economy snapshots."""
+    path = ROOT / "src/presets" / args.game / "league.yaml"
+    # Reuse the repository's YAML parser, including quoted scalar values.
+    defaults = json.loads(subprocess.check_output(
+        ["node", "--input-type=module", "-e",
+         "import {readFileSync} from 'node:fs'; import {parse} from 'yaml'; "
+         "console.log(JSON.stringify(parse(readFileSync(process.argv[1], 'utf8'))));",
+         str(path)], cwd=ROOT, text=True))
+    for key in ("patch", "league"):
+        supplied = getattr(args, key)
+        value = supplied or str(defaults[key])
+        if interactive:
+            while True:
+                answer = input(f"Current {key}: {value}. Correct? [Y/n] ").strip().lower()
+                if answer in ("", "y", "yes"):
+                    break
+                if answer in ("n", "no"):
+                    replacement = input(f"Enter {key} for this import (or unknown): ").strip()
+                    if replacement:
+                        value = replacement
+                        break
+                print("Please confirm, or enter a replacement.")
+        elif not supplied:
+            print(f"Non-interactive import: using repository {key}={value}; override with --{key}.", flush=True)
+        setattr(args, key, value)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["import", "analyze", "compare"])
@@ -266,6 +295,11 @@ def main():
     folder = ROOT / ".cache/evidence" / args.game / args.build
     folder.mkdir(parents=True, exist_ok=True)
     if args.action == "import":
+        try:
+            confirm_context(args, sys.stdin.isatty())
+        except (EOFError, KeyboardInterrupt):
+            print("Import cancelled before confirmation.")
+            return
         print("Paste one PoB code per line. :status, :set field=value, :done or EOF.", flush=True)
         if args.file:
             with args.file.open() as stream:
