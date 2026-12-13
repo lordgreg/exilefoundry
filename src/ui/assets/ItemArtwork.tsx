@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { poe1IconUrl } from '../../compiled-data/poe1-icons.ts';
 import { poe2IconUrl } from '../../compiled-data/poe2-icons.ts';
 import type { GameId } from '../../core/games/types.ts';
@@ -46,16 +46,25 @@ export default function ItemArtwork({
   game = 'poe1',
   kind,
   name,
+  officialName = name,
   item,
   fallbackKey,
+  compactLabel = false,
+  lastResort,
   frames = 'single',
   className = '',
 }: {
   game?: GameId;
   kind: Poe1IconKind;
   name: string;
+  /** A pinned exact source ID; null explicitly disables uncertain official lookup. */
+  officialName?: string | null;
   item?: FallbackItem;
   fallbackKey?: ItemArtKey;
+  /** Gem sockets keep the label legible without widening or covering the icon. */
+  compactLabel?: boolean;
+  /** Original synthetic art retained only when all image candidates fail. */
+  lastResort?: ReactNode;
   frames?: Poe1ArtFrames;
   className?: string;
 }) {
@@ -63,8 +72,8 @@ export default function ItemArtwork({
   const [failedFallback, setFailedFallback] = useState<ItemArtKey>();
   const [layout, setLayout] = useState<SheetLayout>();
   const compatible = !item || officialItemArtMatchesSlot(game, item);
-  const official = compatible
-    ? (game === 'poe1' ? poe1IconUrl : poe2IconUrl)(kind, name, import.meta.env.BASE_URL)
+  const official = compatible && officialName !== null
+    ? (game === 'poe1' ? poe1IconUrl : poe2IconUrl)(kind, officialName, import.meta.env.BASE_URL)
     : undefined;
   const src = official === failedOfficial ? undefined : official;
   const key = fallbackKey ?? (item ? itemArtFallbackKey(game, item) : undefined);
@@ -98,8 +107,11 @@ export default function ItemArtwork({
           <img src={fallbackSrc} alt="" className="max-h-full max-w-full object-contain" loading="lazy"
             onError={() => setFailedFallback(key)} />
         </span>
-        <span className="pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40"
-          title={fallbackLabel}>AI generated</span>
+        <span className={compactLabel
+          ? 'pointer-events-none absolute right-0 top-0 z-20 rounded bg-[#090c12]/80 px-[1px] text-[6px] font-semibold leading-none text-white/75'
+          : 'pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40'}
+          aria-label={compactLabel ? 'AI generated' : undefined}
+          title={fallbackLabel}>{compactLabel ? 'AI' : 'AI generated'}</span>
       </>
     );
   }
@@ -108,7 +120,7 @@ export default function ItemArtwork({
     // The marker makes a genuinely uncovered item observable in coverage tests.
     return (
       <span className="contents" data-artwork-status="missing" data-artwork-name={name} data-artwork-game={game} data-artwork-reason={reason}>
-        <AssetPlaceholder
+        {lastResort ?? <AssetPlaceholder
           descriptor={{
             game,
             entityType: kind === 'gem' ? 'skill' : 'item',
@@ -117,7 +129,7 @@ export default function ItemArtwork({
           }}
           decorative
           className={className}
-        />
+        />}
       </span>
     );
   }

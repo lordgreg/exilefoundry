@@ -25,7 +25,7 @@ import {
   type ResolvedPoe1Icon,
 } from '../../../src/core/assets/poe1-icons-resolve.ts';
 import { collectPoe1IconRefs, collectPoe2IconRefs } from './collect.ts';
-import { POE2_ICON_CACHE_DIR, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, parsePoe2IconManifest, poe2IconSourceUrl, filterPoe2EquipmentMetadata, normalizePoe2IconArtPath } from '../../../src/core/assets/poe2-icons.ts';
+import { POE2_ICON_CACHE_DIR, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, parsePoe2IconManifest, poe2IconSourceUrl, filterPoe2EquipmentMetadata, normalizePoe2IconArtPath, resolvePoe2GemArtPath } from '../../../src/core/assets/poe2-icons.ts';
 import { pngPixelSha256 } from './png.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -88,7 +88,10 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
   const fallback: string[] = [];
   for (const ref of refs) {
     const normalized = IS_POE2 && ref.kind === 'base' ? { ...ref, name: ref.name.replace(/^Rare /, '') } : ref;
-    const hit = resolveRef(normalized, index);
+    const gemPath = IS_POE2 && ref.kind === 'gem' ? resolvePoe2GemArtPath(baseItems, ref.name) : null;
+    const hit = IS_POE2 && ref.kind === 'gem'
+      ? (gemPath ? { ...ref, artPath: gemPath, artVia: 'base-item' as const } : null)
+      : resolveRef(normalized, index);
     if (hit) resolved.push({ ...hit, name: ref.name, artPath: IS_POE2 ? normalizePoe2IconArtPath(hit.artPath) : hit.artPath });
     else fallback.push(poe1IconKey(ref.kind, ref.name));
   }
@@ -100,10 +103,28 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
     byArtPath.set(icon.artPath, list);
   }
 
-  const files = assignFileNames([...byArtPath.keys()].sort());
+  // Only the immutable PoE 2 pin permits reusing a previously verified
+  // image during refresh. PoE 1's mutable CDN is queried on every refresh.
+  const previous = new Map<string, Poe1IconEntry>();
+  if (IS_POE2 && existsSync(MANIFEST_PATH)) {
+    const manifest = parseManifest(JSON.parse(await readFile(MANIFEST_PATH, 'utf8')));
+    for (const entry of Object.values(manifest.icons)) previous.set(entry.artPath, entry);
+  }
+  const files = assignFileNames([...byArtPath.keys()].sort(), previous);
   const downloads = await mapLimit([...byArtPath.keys()].sort(), CONCURRENCY, async (artPath) => {
     try {
+      const existing = previous.get(artPath);
+      if (existing) {
+        try {
+          const body = await readFile(join(options.cacheRoot, existing.file));
+          if (pngPixelSha256(body) === existing.pixelSha256) {
+            if (existing.file !== files.get(artPath)) await writeAtomic(join(options.cacheRoot, files.get(artPath)!), body);
+            return { artPath, pixelSha256: existing.pixelSha256, bytes: body.byteLength };
+          }
+        } catch { /* Missing or corrupt cache is fetched and verified below. */ }
+      }
       const { body, pixelSha256 } = await downloadIcon(artPath);
+      if (existing && pixelSha256 !== existing.pixelSha256) throw new Error(`Immutable PoE 2 artwork changed upstream (${artPath})`);
       await writeAtomic(join(options.cacheRoot, files.get(artPath)!), body);
       return { artPath, pixelSha256, bytes: body.byteLength };
     } catch (error) {
@@ -219,13 +240,24 @@ async function check(options: Options): Promise<Record<string, unknown>> {
   };
 }
 
-function assignFileNames(artPaths: readonly string[]): Map<string, string> {
+function assignFileNames(artPaths: readonly string[], previous: ReadonlyMap<string, Poe1IconEntry>): Map<string, string> {
   const used = new Set<string>();
   const files = new Map<string, string>();
+  // Preserve filenames from an immutable manifest before assigning new paths,
+  // so a new art sheet cannot steal a cache filename during parallel refresh.
   for (const artPath of artPaths) {
+    const file = previous.get(artPath)?.file;
+    if (!file) continue;
+    if (used.has(file)) throw new Error(`Conflicting prior artwork filename: ${file}`);
+    used.add(file);
+    files.set(artPath, file);
+  }
+  for (const artPath of artPaths) {
+    if (files.has(artPath)) continue;
     const stem = slug(basename(artPath, '.dds'));
     let file = `${stem}.png`;
-    if (used.has(file)) file = `${stem}-${sha256(Buffer.from(artPath)).slice(0, 8)}.png`;
+    if (used.has(file)) file = `${stem}-${sha256(Buffer.from(artPath))}.png`;
+    if (used.has(file)) throw new Error(`Conflicting artwork filename: ${file}`);
     used.add(file);
     files.set(artPath, file);
   }

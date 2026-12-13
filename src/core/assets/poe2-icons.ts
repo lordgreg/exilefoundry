@@ -46,3 +46,18 @@ export function filterPoe2EquipmentMetadata(value: unknown): Record<string, unkn
     return EQUIPMENT_CLASSES.has(String((raw as { item_class?: unknown }).item_class));
   }));
 }
+
+/** Exact BaseItemTypes ID from the guide's role-selected pinned gem fact.
+ * Do not substitute similarly named skill/support gems or the game's blank
+ * art sheet; the matching original fallback represents those instead. */
+export function resolvePoe2GemArtPath(baseItems: unknown, itemId: string): string | null {
+  if (!/^Metadata\/Items\/Gems?\//.test(itemId) || baseItems === null || typeof baseItems !== 'object') return null;
+  const row = (baseItems as Record<string, unknown>)[itemId];
+  if (row === null || typeof row !== 'object') return null;
+  const record = row as { item_class?: string; visual_identity?: { dds_file?: unknown } };
+  if (!['Active Skill Gem', 'Support Skill Gem', 'Meta Skill Gem'].includes(record.item_class ?? '')) return null;
+  const path = record.visual_identity?.dds_file;
+  if (typeof path !== 'string' || !path.startsWith('Art/2DItems/Gems/')) return null;
+  if (/(?:^|\/)(?:Blank|Generic|Placeholder)[^/]*\.dds$/i.test(path)) return null;
+  return path;
+}

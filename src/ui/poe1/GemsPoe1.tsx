@@ -226,6 +226,7 @@ function Socket({
           kind="gem"
           name={gem.name}
           fallbackKey={gemArtFallbackKey(Boolean(gemInfo?.[gem.name]?.support || role === 'support'))}
+          compactLabel
           frames="composite"
           className="relative h-8 w-8"
         />

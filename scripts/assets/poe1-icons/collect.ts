@@ -11,6 +11,7 @@ import {
   type Poe1IconRef,
 } from '../../../src/core/assets/poe1-icons-resolve.ts';
 import type { Poe1IconKind } from '../../../src/core/assets/poe1-icons.ts';
+import { POE2_ICON_COMMIT } from '../../../src/core/assets/poe2-icons.ts';
 
 const SKIP_FILES = new Set(['index.json', 'pob-links.json']);
 
@@ -72,8 +73,27 @@ function asArray(value: unknown): unknown[] {
 export async function collectPoe2IconRefs(buildsDirectory: string): Promise<Poe1IconRef[]> {
   const entries = (await readdir(buildsDirectory)).filter((name) => name.endsWith('.json')).sort();
   const refs = new Map<string, Poe1IconRef>();
+  const gemFacts = asRecord(JSON.parse(await readFile(join(buildsDirectory, '../generated/poe2/gems.json'), 'utf8')));
+  if (asRecord(gemFacts.source).commit !== POE2_ICON_COMMIT) throw new Error('PoE 2 gem and artwork pins differ');
+  const gemsByName = asRecord(gemFacts.gems);
+  const addGem = (raw: unknown, role: 'main' | 'link') => {
+    const name = typeof raw === 'string' ? raw : asRecord(raw).name;
+    if (typeof name !== 'string' || !name.trim()) return;
+    const facts = asArray(gemsByName[name]).map(asRecord);
+    const fact = facts.find((candidate) => candidate.kind === (role === 'main' ? 'skill' : 'support')) ?? facts[0];
+    const id = typeof fact?.id === 'string' && fact.id ? fact.id : `unresolved:${role}:${name}`;
+    refs.set(`gem:${id}`, { kind: 'gem', name: id });
+  };
   for (const entry of entries) {
     const build = asRecord(JSON.parse(await readFile(join(buildsDirectory, entry), 'utf8')));
+    addGem(build.mainSkill, 'main');
+    for (const root of Object.values(asRecord(build.steps))) {
+      for (const step of asArray(asRecord(root).sub)) {
+        for (const group of asArray(asRecord(step).gems)) {
+          asArray(asRecord(group).gems).forEach((gem, index) => addGem(gem, index === 0 ? 'main' : 'link'));
+        }
+      }
+    }
     for (const checkpoint of [build.gear, build.charms]) {
       for (const items of Object.values(asRecord(checkpoint))) {
         for (const raw of asArray(items)) {

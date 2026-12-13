@@ -160,9 +160,13 @@ export function flaskArtFallbackKey(game: GameId, name: string, slot: 'life' | '
   return slot === 'life' ? 'flask-life' : slot === 'mana' ? 'flask-mana' : 'flask-utility';
 }
 
-/** Skill/support gem archetypes are always available, even if a guide gem is absent from the icon manifest. */
-export function gemArtFallbackKey(support: boolean): ItemArtKey {
-  return support ? 'gem-support' : 'gem-active';
+export type GemArtRole = 'skill' | 'support' | 'spirit' | 'meta';
+
+/** Skill/support/spirit gem archetypes are shared; meta uses the original spirit exemplar. */
+export function gemArtFallbackKey(role: GemArtRole | boolean): ItemArtKey {
+  if (role === true || role === 'support') return 'gem-support';
+  if (role === 'spirit' || role === 'meta') return 'gem-spirit';
+  return 'gem-active';
 }
 
 /** The generated catalogue is shared by both games; retain existing local paths. */
