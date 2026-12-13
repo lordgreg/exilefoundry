@@ -365,7 +365,12 @@ function BuildGuideBody({ build }: { build: Build }) {
                 This step
               </h3>
               <div className="mt-2">
-                <StepPlanPanel plan={build.stepPlans[step]} step={step} game="poe1" />
+                <StepPlanPanel
+                  plan={build.stepPlans[step]}
+                  step={step}
+                  game="poe1"
+                  act={current?.act}
+                />
               </div>
             </section>
           )}

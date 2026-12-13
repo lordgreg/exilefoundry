@@ -110,6 +110,7 @@ steps:
     sub:
       - id: leveling-1-12
         level: 12
+        act: 1
         main: Ground Slam
         watch: >-
           Ground Slam with Ruthless and Added Fire Damage carries acts 1-2. Take
@@ -182,6 +183,7 @@ steps:
 
       - id: leveling-12-28
         level: 28
+        act: 3
         main: Sunder
         trigger: { from: 12, skill: Sunder }
         watch: >-
@@ -284,6 +286,7 @@ steps:
 
       - id: leveling-28-38
         level: 38
+        act: 4
         main: Sunder
         trigger: { from: 28 }
         # A level-38 character has 37 points from levels alone, so the step
@@ -406,6 +409,7 @@ steps:
 
       - id: leveling-38-68
         level: 68
+        act: 10
         main: Boneshatter
         trigger: { from: 38, skill: Boneshatter }
         watch: >-
@@ -527,6 +531,7 @@ steps:
     sub:
       - id: maps-white
         level: 80
+        act: 10
         main: Boneshatter
         trigger: { from: 68, link: 5 }
         watch: >-
@@ -621,6 +626,7 @@ steps:
 
       - id: maps-yellow
         level: 85
+        act: 10
         main: Boneshatter
         trigger: { from: 80, link: 6 }
         watch: >-
@@ -712,6 +718,7 @@ steps:
 
       - id: maps-red
         level: 90
+        act: 10
         main: Boneshatter
         trigger: { from: 85, budget: ssf-week1 }
         watch: >-
@@ -816,6 +823,7 @@ steps:
     sub:
       - id: endgame-pinnacle
         level: 96
+        act: 10
         main: Boneshatter
         trigger: { from: 90, budget: trade }
         watch: >-
@@ -914,6 +922,7 @@ steps:
             note: Bench chaos resistance.
       - id: endgame-level-100
         level: 100
+        act: 10
         main: Boneshatter
         trigger: { from: 96, budget: trade }
         points: 123

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { GameId } from '../core/games/types.ts';
 import type { StepPlan } from '../core/builds/types.ts';
-import { CHECKLISTS, whereLine } from './quest-checklist/checklist.ts';
+import { CHECKLISTS, whereLine, type ChecklistEntry } from './quest-checklist/checklist.ts';
 
 type Advice = StepPlan['lookFor'][number] & { kind: 'gear' | 'crafting' };
 
@@ -21,13 +21,13 @@ function goalForAdvice(goals: readonly string[], detail: Advice): number | undef
   return uniqueGoal(goals, new RegExp(`\\b${slot}\\b`, 'i'));
 }
 
-interface PlanGroup {
+export interface PlanGroup {
   goal: string;
   details: Advice[];
 }
 
 /** Assign each gear or crafting entry to the one authored goal that names it. */
-function groupPlan(plan: StepPlan): { grouped: PlanGroup[]; unmatched: Advice[] } {
+export function groupPlan(plan: StepPlan): { grouped: PlanGroup[]; unmatched: Advice[] } {
   const grouped: PlanGroup[] = plan.goals.map((goal) => ({ goal, details: [] }));
   const unmatched: Advice[] = [];
   const advice: Advice[] = [
@@ -42,7 +42,7 @@ function groupPlan(plan: StepPlan): { grouped: PlanGroup[]; unmatched: Advice[] 
   return { grouped, unmatched };
 }
 
-function adviceLine(detail: Advice): { line: string; note?: string } {
+export function adviceLine(detail: Advice): { line: string; note?: string } {
   return {
     line: `${detail.kind === 'gear' ? 'Look for' : 'Crafting'} (${detail.slot}): ${detail.mods.join(', ')}`,
     ...(detail.note ? { note: detail.note } : {}),
@@ -102,17 +102,54 @@ function Row({
  * beside it. Both columns use the same rows; priorities are numbered, rewards
  * carry a gold dot so they never read as an ordered step.
  */
+function ActList({ rewards, acts }: { rewards: readonly ChecklistEntry[]; acts: number[] }) {
+  return (
+    <div className="divide-y divide-ink-700">
+      {acts.map((act) => {
+        const entries = rewards.filter((entry) => entry.act === act);
+        return (
+          <details key={act} className="py-2">
+            <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.14em] text-zinc-300">
+              Act {act}
+              <span className="ml-2 font-normal normal-case tracking-normal text-zinc-500">{entries.length}</span>
+            </summary>
+            <ul className="mt-1">
+              {entries.map((entry) => (
+                <Row
+                  key={entry.id}
+                  tone="reward"
+                  title={entry.reward}
+                  lines={[{ line: whereLine(entry) }]}
+                />
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function StepPlanPanel({
   plan,
   step,
   game,
+  act,
 }: {
   plan: StepPlan;
   step: string;
   game: GameId;
+  /** Campaign act of this checkpoint; drives which rewards are shown. */
+  act?: number;
 }) {
   const { grouped, unmatched } = groupPlan(plan);
-  const rewards = CHECKLISTS[game].slice(0, 6);
+  const allRewards = CHECKLISTS[game];
+  const acts = [...new Set(allRewards.map((entry) => entry.act))].sort((a, b) => a - b);
+  // Past the last act (maps and endgame) every reward is listed, collapsed.
+  const lateGame = act === undefined || act >= acts.length;
+  const reachable = lateGame
+    ? allRewards
+    : allRewards.filter((entry) => entry.act <= act);
 
   return (
     <div key={step} className="grid gap-x-6 gap-y-5 md:grid-cols-2">
@@ -155,18 +192,27 @@ export default function StepPlanPanel({
         >
           Campaign rewards
         </h4>
-        <ul className="mt-1 divide-y divide-ink-700">
-          {rewards.map((entry) => (
-            <Row
-              key={entry.id}
-              tone="reward"
-              title={entry.reward}
-              lines={[{ line: whereLine(entry) }]}
-            />
-          ))}
-        </ul>
+        {!lateGame && act !== undefined && (
+          <p className="mt-0.5 text-xs text-zinc-500">Through Act {act}.</p>
+        )}
+        {lateGame ? (
+          <div className="mt-1">
+            <ActList rewards={allRewards} acts={acts} />
+          </div>
+        ) : (
+          <ul className="mt-1 divide-y divide-ink-700">
+            {reachable.map((entry) => (
+              <Row
+                key={entry.id}
+                tone="reward"
+                title={entry.reward}
+                lines={[{ line: whereLine(entry) }]}
+              />
+            ))}
+          </ul>
+        )}
         <p className="mt-2 text-xs text-zinc-400">
-          First {rewards.length} of {CHECKLISTS[game].length}.{' '}
+          {lateGame ? `All ${allRewards.length} rewards, by act.` : `${reachable.length} of ${allRewards.length} shown.`}{' '}
           <a
             href={`./quest-checklist.html?game=${game}`}
             className="text-gold-300 underline underline-offset-4 hover:text-gold-200"
