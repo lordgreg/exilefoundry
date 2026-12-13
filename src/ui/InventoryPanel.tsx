@@ -402,12 +402,26 @@ function WeaponInventoryPrototype({
               {panel(0, true)}{shared}{panel(1, true)}
             </div>
           ) : layout === 'tabs' ? (
-            <>
-              <div className="flex gap-2" role="group" aria-label="Visible weapon set">
-                {[0, 1].map(index => <button key={index} type="button" aria-pressed={active === index} onClick={() => setActive(index)} className={`flex-1 rounded border p-2 text-xs ${active === index ? 'border-gold-400 text-gold-400' : 'border-ink-700 text-zinc-400'}`}>Set {index === 0 ? 'I' : 'II'}</button>)}
-              </div>
-              <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">{panel(active)}{shared}</div>
-            </>
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
+              {[0, 1].map(hand => {
+                const set = sets[active]!;
+                return (
+                  <div key={hand} className={hand === 0 ? 'sm:col-start-1 sm:row-start-1' : 'sm:col-start-3 sm:row-start-1'}>
+                    <div className="mb-1 flex justify-center gap-1" role="group" aria-label={hand === 0 ? 'Main hand weapon set' : 'Off hand weapon set'}>
+                      {[0, 1].map(index => <button key={index} type="button" aria-label={`Switch to weapon set ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)}
+                        className={`h-7 w-8 rounded-sm border text-xs font-semibold ${active === index ? 'border-gold-400 bg-[#302718] text-gold-400' : 'border-ink-700 text-zinc-400'}`}>{index === 0 ? 'I' : 'II'}</button>)}
+                    </div>
+                    {hand === 1 && set.blocked ? (
+                      <div className="flex min-h-[10rem] items-center justify-center rounded border border-dashed border-ink-700 p-2 text-center text-xs text-zinc-400">Off hand occupied by two-handed weapon</div>
+                    ) : (
+                      <InventorySlotCell entry={{ slot: hand === 0 ? 'Weapon 1' : 'Weapon 2', label: hand === 0 ? (set.shared ? 'Main hand · shared' : 'Main hand') : 'Off hand', tall: true }}
+                        item={hand === 0 ? set.main : set.off} game={game} annotation="Demo item — not guide gear" />
+                    )}
+                  </div>
+                );
+              })}
+              <div className="sm:col-start-2 sm:row-start-1">{characterShared}</div>
+            </div>
           ) : layout === 'character' ? (
             <div className="grid gap-2">
               {characterShared}
