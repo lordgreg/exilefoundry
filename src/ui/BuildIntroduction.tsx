@@ -100,9 +100,11 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
 export default function BuildIntroduction({
   build,
   notice,
+  showProgressionLink = true,
 }: {
   build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings'>;
   notice?: string;
+  showProgressionLink?: boolean;
 }) {
   const overview = overviewPreview(build.summary);
   const summarySentences = new Set(
@@ -126,13 +128,15 @@ export default function BuildIntroduction({
         >
           Introduction
         </h2>
-        <a
-          href="#guide"
-          onClick={(event) => scrollToSection(event, 'guide')}
-          className="inline-flex min-h-10 items-center rounded-lg border border-gold-400/40 bg-gold-400/[0.05] px-3 py-2 text-xs font-medium text-gold-200 transition-colors hover:border-gold-400/70 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-        >
-          Jump to progression guide <span aria-hidden="true" className="ml-1">↓</span>
-        </a>
+        {showProgressionLink && (
+          <a
+            href="#guide"
+            onClick={(event) => scrollToSection(event, 'guide')}
+            className="inline-flex min-h-10 items-center rounded-lg border border-gold-400/40 bg-gold-400/[0.05] px-3 py-2 text-xs font-medium text-gold-200 transition-colors hover:border-gold-400/70 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          >
+            Jump to progression guide <span aria-hidden="true" className="ml-1">↓</span>
+          </a>
+        )}
       </div>
 
       {notice && (

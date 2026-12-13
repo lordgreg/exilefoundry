@@ -1,16 +1,12 @@
-import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
-import { poe2QuickStart } from './quick-start.ts';
+import type { Poe2QuickStart } from './quick-start.ts';
 
 export default function QuickStartPoe2({
-  guide,
+  quickStart,
   onSelect,
 }: {
-  guide: Poe2Guide;
+  quickStart: Poe2QuickStart;
   onSelect: (stepId: string) => void;
 }) {
-  const quickStart = poe2QuickStart(guide);
-  if (!quickStart) return null;
-
   const openStep = (stepId: string, scrollTo: 'guide' | 'tree') => {
     onSelect(stepId);
     requestAnimationFrame(() => {

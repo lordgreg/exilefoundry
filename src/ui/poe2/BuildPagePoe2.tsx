@@ -15,6 +15,7 @@ import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
 import QuickStartPoe2 from './QuickStartPoe2.tsx';
+import { poe2QuickStart } from './quick-start.ts';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
 import type { BuildGuide } from '../../core/builds/guide.ts';
 import type { StepPlan } from '../../core/builds/types.ts';
@@ -185,6 +186,7 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
   const roots = toStepRoots(guide);
   const step = resolveStepId(roots, stepId);
+  const quickStart = poe2QuickStart(guide);
   const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
   const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
@@ -236,12 +238,16 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>
-          <QuickStartPoe2 guide={guide} onSelect={selectStep} />
+          {quickStart && <QuickStartPoe2 quickStart={quickStart} onSelect={selectStep} />}
         </header>
       }
     >
 
-      <BuildIntroduction build={introduction} notice={guide.notice} />
+      <BuildIntroduction
+        build={introduction}
+        notice={guide.notice}
+        showProgressionLink={!quickStart}
+      />
       <FeedbackPanel game="poe2" buildId={guide.id} />
 
       <section
