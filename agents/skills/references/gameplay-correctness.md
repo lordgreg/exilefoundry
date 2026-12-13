@@ -7,7 +7,9 @@ shows what a character equipped, not whether it was obtainable earlier or how
 it was played. Never silently substitute one game/version's mechanics.
 
 - **Resources:** enumerate each simultaneously active reservation and its
-  effective cost including support multipliers, efficiency and gear. Check
+  effective cost including support multipliers, efficiency and gear. Itemize
+  base costs, applicable modifiers and rounding; distinguish additive
+  increased/reduced from multiplicative more/less. Check
   mana/life reservation in PoE1 and Spirit in PoE2, separately for every active
   weapon set. Never sum inactive equipment or assume a granted skill persists
   after swapping. Check mana/life costs and sustain separately.
@@ -18,7 +20,8 @@ it was played. Never silently substitute one game/version's mechanics.
 - **Acquisition and sockets:** verify minimum level, attribute, quest/vendor/
   drop and socket/link/support tier requirements independently. Show the
   minimum functioning links and prioritized upgrades as sockets become
-  available. Gear/item level is not character equip level; check base and
+  available; distinguish currently obtainable sockets from the maximum.
+  Gear/item level is not character equip level; check base and
   modifier requirements, unique availability, budget and realistic fallback.
 - **Playable transitions:** every displayed checkpoint is a functional state,
   not a refund-only marker. Show ordered legal refunds and allocations in the
@@ -30,7 +33,12 @@ it was played. Never silently substitute one game/version's mechanics.
   explain intentional unspent points and alternative choices. A frequency
   is not proof of optimality.
 - **Evidence:** observed imports, inferred route, validated game facts, PoB
-  simulations and playtesting are distinct. Missing facts are UNVERIFIED, not
+  simulations and playtesting are distinct. Successful PoB import alone is
+  not verification: check that active skills, groups/meta links, equipment,
+  passive allocations and weapon-set restrictions survive export; document
+  unsupported functionality. Validate only the actual configuration: an
+  item-less PoB cannot establish gear-dependent damage, attributes or
+  reservation. Partial validation is not full verification. Missing facts are UNVERIFIED, not
   fabricated or passed. Do not recommend demonstrably impossible setups;
   record critical unknowns and provide a verified fallback where possible.
   Keep raw external data local, honor source rights; no extraction or AI calls
