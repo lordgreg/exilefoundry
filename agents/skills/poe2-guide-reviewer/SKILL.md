@@ -54,9 +54,36 @@ Verify the stated respec and prerequisites, not merely the legal point budget.
 Compare every material gameplay deviation with the primary baseline at matched
 levels and budgets; use PoB2 measurements where supported, with identical
 enemy/configuration assumptions and explicit simulation limitations. Do not
-invent thresholds, scores or gameplay claims. A historical heatmap is useful
-directional evidence only; check cohort level, patch, mode, selection bias,
-variant and actual skill/equipment. No scraping or unsupported APIs.
+invent thresholds, scores or gameplay claims. A historical heatmap is directional evidence only, not proof of performance.
+
+### Historical progression review (required when available)
+
+Independently verify the generator's Time Machine evidence for every build.
+Check which available Hour 3/6/12/18, Day 1, later and latest windows were
+considered and why particular windows were selected or skipped. Require
+campaign, maps and endgame coverage where comparable public snapshots exist.
+Verify actual level, league, patch, mode, archetype, cohort size and representative
+profiles; prefer the same characters over time and multiple compatible examples
+over one high-ranked character. Check the unascended class before the final
+ascendancy/skill is available. Report selection bias, missing windows and
+incompatible variants rather than assuming a ranked cohort proves quality.
+
+For every guide checkpoint compare observed skills/supports, gear bases and
+modifier priorities, ascendancies, passive clusters and transitions at matched
+levels. Check independently derived passive paths against the official tree,
+legal budgets, preceding checkpoints and any permitted complete reference
+exports. A frequency heatmap alone is insufficient: mixed variants and missing
+connecting nodes can invalidate consensus. Check actual gem/gear acquisition,
+rotation and affordability separately using game facts and editorial evidence.
+Require evidence for meaningful deviations; preserve effective choices rather
+than demanding arbitrary originality.
+
+Missing research where comparable public evidence is available is a blocking
+finding. Where it is genuinely absent or inaccessible, record the gap and
+review alternate dated progression evidence; critical unknowns remain BLOCKED.
+Do not claim all builds or checkpoints are empirically verified merely because
+a snapshot exists. Manual public inspection and offline analysis of permitted
+supplied exports only; no scraping, unsupported API use or bulk extraction.
 
 A missing or incompatible required skill, unverified critical acquisition,
 impossible reservation or gear, missing boss/clear strategy, premature switch,

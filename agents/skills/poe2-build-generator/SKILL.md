@@ -24,8 +24,8 @@ expansion. Never substitute PoE 1 facts or commands.
 
 Use the [shared evidence sources](../references/sources.md): `poebuilds.cc`,
 `pobarchives.com`, the official ladder at `https://pathofexile2.com/ladders`,
-`poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat
-their builds as dated editorial references, not as ladder truth. Record the URL,
+`poe.ninja/poe2/builds`, the PoE 2 wiki, poe2db, Maxroll and Mobalytics. Treat editorial guides as dated gameplay references and public historical
+character snapshots as observed configurations, not proof of performance. Record the URL,
 author, league, date read and the exact variant used. Keep the repository pins:
 the 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, and PoB2 v0.25.0.
 If a source is from another patch, say
@@ -73,19 +73,47 @@ damage, defenses, resource sustain and uncertainties. A material regression
 requires justification; do not make up numbers or treat successful imports as
 performance evidence. Record gameplay limitations the simulator cannot model.
 
-### Historical tree evidence (optional)
+### Historical progression evidence (required when available)
 
-Manually inspect small, public Time Machine cohorts in the same patch, mode,
-level band and archetype. Include unascended class snapshots for the pre-trial
-route; a filter for an ascendancy skill excludes or misclassifies some earlier
-setups. Confirm the actual skill and equipment on representative profiles, not
-just the search filter. Record snapshot time, cohort limits and source links;
-rank and heatmap are directional, not proof of quality or popularity.
-If the owner supplies permitted exported trees/PoB codes, compare allocation
-frequencies offline; separate incompatible variants, retain connecting paths and
-validate the level/quest budget against the pinned tree. Do not mechanically
-union high-frequency nodes. No automated extraction or builds/profile API use;
-do not acquire or redistribute character data without permission.
+Before authoring or repairing any build, manually inspect the public poe.ninja
+Time Machine for the matching league, patch, mode and archetype. Consider every
+available progression window (Hour 3, 6, 12, 18, Day 1, later daily/weekly
+snapshots and latest); select relevant windows covering campaign, maps and
+endgame. Record which windows were inspected, absent or inaccessible and why.
+Match actual character levels and milestone conditions, not elapsed league
+time. Include unascended class snapshots for pre-trial leveling; an ascendancy
+or final-skill filter alone excludes earlier setups. Track the same characters
+across windows where publicly visible; compare several compatible characters
+per stage where available, not only the highest-ranked one. Avoid party,
+twink, respec and luxury-gear biases; do not assume rank implies quality.
+
+For each authored checkpoint record dated source links, snapshot window, actual
+level, mode, archetype and relevant observations: weapon/gear bases and
+attainable modifiers, skills/supports, ascendancy choices, passive clusters,
+connecting paths and transitions. Note sample size, incompatible variants,
+disagreement and evidence gaps. Historical character data is the empirical
+progression baseline; an owner-supplied editorial guide remains the gameplay
+baseline for rotations, acquisition and intended variant. Resolve conflicts
+explicitly using pinned game facts and matched PoB2 comparisons. Do not copy
+a character wholesale or force arbitrary differences from effective choices.
+
+Use the visible heatmap as directional evidence, never as an optimal tree or
+proof of power. Where permitted owner-supplied PoB codes or .build exports are
+available, compare their complete allocations offline, grouping by comparable
+level and variant. Identify repeatable core nodes and synergies, connect them
+using the pinned official tree, enforce quest/weapon-set/ascendancy budgets,
+and check each complete candidate against representative trees and preceding
+checkpoints. Do not mechanically union common nodes or truncate an endgame tree.
+Check gems and gear against actual acquisition and requirements; snapshots
+cannot prove rotation, affordability, damage or level-one acquisition.
+
+If a checkpoint lacks a comparable snapshot, seek dated creator progression
+evidence and pinned game facts; record the gap and block recommendation when
+critical evidence remains unknown. Do not invent historical observations or
+claim population-wide coverage. No bulk collection, automated extraction,
+builds/profile APIs, undocumented endpoints, authenticated data or redistribution
+without permission. Only manual public inspection and permitted supplied
+exports for offline analysis are allowed. See https://poe.ninja/docs/api.
 
 ## Output
 
