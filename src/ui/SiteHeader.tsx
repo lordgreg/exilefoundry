@@ -28,10 +28,22 @@ const FILTER_TOOLS: { id: FilterTool; label: string }[] = [
  * shared search, so the filter builder and the build guide read as one site
  * instead of two applications that happen to share a palette.
  */
-export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage; game?: GameId }) {
+export default function SiteHeader({
+  active,
+  game = 'poe1',
+  onGameChange,
+}: {
+  active: SitePage;
+  game?: GameId;
+  onGameChange?: (game: GameId) => void;
+}) {
   const showTools = active === 'filter' || active === 'demo' || active === 'tests';
   const selectGame = (nextGame: GameId) => {
     if (nextGame === game) return;
+    if (onGameChange) {
+      onGameChange(nextGame);
+      return;
+    }
     window.location.assign(
       gameSelectionDestination(nextGame, active),
     );

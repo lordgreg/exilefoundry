@@ -288,7 +288,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               This step
             </h3>
             <div className="mt-2">
-              <StepPlanPanel plan={plan} step={step} />
+              <StepPlanPanel plan={plan} step={step} game="poe2" />
             </div>
           </section>
         )}
