@@ -189,14 +189,12 @@ A guide is not ready for review without all three assets:
   guide's class, ascendancy and main skill. The guide header and OG metadata
   load it, so a missing file is a broken guide. Use only permitted artwork and
   check it on desktop and mobile.
-- **PoB2 export** in the guide's `pob` block. Generate it with the pinned PoB 2
-  runtime, never by hand:
-  `npm run pob:export:poe2 -- --guide src/builds-poe2/<id>.json`.
-  The block carries `ref`, `checkpoint`, `code`, `codeHash` and `steps`. One
-  code carries every authored step as its own passive-tree spec, skill set and
-  item set; it opens on `maps-entry` (or the first `maps-*` step). PoB has one
-  global character level, so each set title carries its modeled level. It is
-  not an item snapshot.
+- **PoB2 export** generated on demand in the browser from the current guide.
+  Never add a `pob` block, share code or code hash to the guide JSON. The shared
+  serializer uses pinned metadata and opens on level 1; each authored checkpoint
+  is a passive-tree spec, skill set and item set. Run `npm run pob:check:poe2 -- --guide src/builds-poe2/<id>.json`
+  with pinned PoB2 when available to validate the live-generated import.
+  Generic or unavailable named gear targets remain in the export notes.
 - **Build Planner export** for every step. It is generated in the browser from
   the guide through `src/compiled-data/poe2-build-planner.ts`; keep the pinned id
   map current with `npm run build-planner:refresh:poe2` after changing passives
@@ -216,13 +214,13 @@ fallbacks and block recommendation if critical acquisition remains unknown. Run 
 which `npm test` runs: it enforces the passive budget, earned ascendancy points, the trial gates, node existence, connectivity,
 legal respecs, ascendancy membership and gear/gem shape, and comparisons of explicit gameplay facts. Missing facts remain warnings; this is not a PoB measurement. Run
 `npm run pob:check:poe2` with the pinned PoB 2 checkout: it re-imports every
-committed code and fails if any intended node was dropped. Feasibility fixtures
+live-generated code and fails on unexpected importer differences. Feasibility fixtures
 are not evidence for this build. Compare only useful alternatives at matched
 levels and budgets.
 
 ## Handoff
 
-Report the guide path, the cover art path, the PoB2 checkpoint and `codeHash`,
+Report the guide path, the cover art path, the on-demand PoB2 import validation result,
 the Build Planner/`build-planner:check:poe2` result, checks completed and
 evidence still needed. Use `poe2-guide-reviewer` once and fix material findings.
 Never verify or publish without owner authorization, valid pinned evidence and
