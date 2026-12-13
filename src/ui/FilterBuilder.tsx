@@ -7,6 +7,7 @@ import {
 } from '../core/filter/presets.ts';
 import {
   filterUpdateKind,
+  isOwnedFilterFile,
   sameFileName,
   type FilterFileInfo,
 } from '../sync/file-system.ts';
@@ -42,9 +43,10 @@ import { useFiltersFolder } from './save/useFiltersFolder.ts';
 import {
   discardLegacyBuilds,
   listBuilds,
+  markGameBuildsCurrent,
   type SavedBuild,
 } from './presets/storage.ts';
-import { summarizePoe1SavedBuilds } from './filter/stored-filters.ts';
+import { poe1SelectionId, summarizePoe1SavedBuilds } from './filter/stored-filters.ts';
 import {
   discardLegacyClones,
   loadCustomRules,
@@ -243,10 +245,38 @@ function FilterPageBody({
   );
   // Saved builds are local storage, not reactive; saving, updating or deleting
   // one bumps the revision so the card badges follow.
+  const currentFileSelections = useMemo(() => {
+    const selections = new Set<string>();
+    for (const file of folder.files) {
+      if (!file.selection || !isOwnedFilterFile(file)) continue;
+      if (filterUpdateKind(file, APP_VERSION, PRESET_VERSION) !== null) continue;
+      if (isRetiredPresetHash(file.selection)) continue;
+      const state = parseWizardHash(`#${file.selection}`);
+      const identity = poe1SelectionId(state);
+      if (identity) selections.add(identity);
+    }
+    return selections;
+  }, [folder.files]);
   const storedFilters = useMemo(
-    () => summarizePoe1SavedBuilds(listBuilds(), PRESET_VERSION),
-    [storedRevision],
+    () =>
+      summarizePoe1SavedBuilds(
+        listBuilds(),
+        PRESET_VERSION,
+        currentFileSelections,
+      ),
+    [storedRevision, currentFileSelections],
   );
+
+  const markSavedBuildsCurrent = (savedState: WizardState) => {
+    const identity = poe1SelectionId(savedState);
+    if (!identity) return;
+    const changed = markGameBuildsCurrent(
+      'poe1',
+      (stored) => poe1SelectionId(stored) === identity,
+      PRESET_VERSION,
+    );
+    if (changed > 0) setStoredRevision((revision) => revision + 1);
+  };
 
   const makePayload = () => ({
     v: 2 as const,
@@ -321,6 +351,7 @@ function FilterPageBody({
         source: { selection: asSelected(state), rules: customRules },
       });
       if (result.ok) {
+        markSavedBuildsCurrent(state);
         importedRef.current = null;
         commit(state, customRules);
         setNotice(result.message);
@@ -334,6 +365,7 @@ function FilterPageBody({
     }
     downloadFilter(fileName, filter.text);
     // Writing the .filter counts as saving, so the "unsaved changes" badge clears.
+    markSavedBuildsCurrent(state);
     importedRef.current = null;
     commit(state, customRules);
   };
@@ -382,6 +414,7 @@ function FilterPageBody({
       })
       .then((result) => {
         if (result.ok) {
+          markSavedBuildsCurrent(state);
           setSyncNotice({
             kind: 'success',
             title: 'Filter synced',
@@ -781,10 +814,12 @@ function FilterPageBody({
                 commit(state, customRules);
               }}
               onWritten={() => {
+                markSavedBuildsCurrent(state);
                 importedRef.current = null;
                 commit(state, customRules);
               }}
               onDownloaded={() => {
+                markSavedBuildsCurrent(state);
                 importedRef.current = null;
                 commit(state, customRules);
               }}

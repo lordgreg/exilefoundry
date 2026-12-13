@@ -2,7 +2,10 @@ import { ASCENDANCY_BY_ID } from '../../compiled-data/ascendancies.ts';
 import { isBuildId } from '../../compiled-data/builds.ts';
 import { FAMILY_BY_ID } from '../../compiled-data/families.ts';
 import type { FamilyId } from '../../compiled-data/types.ts';
-import type { Poe2CatalogueIds } from '../poe2/candidate-state.ts';
+import type {
+  Poe2CandidateState,
+  Poe2CatalogueIds,
+} from '../poe2/candidate-state.ts';
 import type { Poe2SavedBuild } from '../poe2/saved-builds.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { WizardState } from '../wizard-state.ts';
@@ -36,6 +39,8 @@ interface StoredFilterRecord {
   resolves: boolean;
   /** The stored record cannot be used, even if its selection still resolves. */
   broken?: boolean;
+  /** A current filter in the connected folder already covers this selection. */
+  currentFile?: boolean;
 }
 
 function emptyCounts(): StoredFilterCounts {
@@ -71,6 +76,7 @@ function statusOf(
   currentPresetVersion: string | undefined,
 ): StoredFilterStatus {
   if (record.broken || !record.resolves) return 'problem';
+  if (record.currentFile) return 'current';
   return record.presetVersion === currentPresetVersion ? 'current' : 'outdated';
 }
 
@@ -119,7 +125,27 @@ function summarizeStoredFilters(
   return summary;
 }
 
-function poe1Record(build: SavedBuild): StoredFilterRecord {
+/** Identity shared by a saved build and a filter file's selection header. */
+export function poe1SelectionId(state: unknown): string | null {
+  if (!state || typeof state !== 'object') return null;
+  const value = state as Partial<WizardState>;
+  if (value.mode === 'family' && typeof value.familyId === 'string') {
+    return `family:${value.familyId}`;
+  }
+  if (value.mode === 'ascendancy' && typeof value.ascendancyId === 'string') {
+    return `ascendancy:${value.ascendancyId}`;
+  }
+  if (value.mode === 'build' && typeof value.buildId === 'string') {
+    return `build:${value.buildId}`;
+  }
+  if (value.mode === 'scratch') return 'scratch';
+  return null;
+}
+
+function poe1Record(
+  build: SavedBuild,
+  currentFileSelections: ReadonlySet<string>,
+): StoredFilterRecord {
   const presetVersion = build.presetVersion;
   const base = presetVersion === undefined ? {} : { presetVersion };
   const state = build.state as Partial<WizardState> | null | undefined;
@@ -128,6 +154,9 @@ function poe1Record(build: SavedBuild): StoredFilterRecord {
   if (!state || typeof state !== 'object') {
     return { mode: 'unknown', resolves: false, broken, ...base };
   }
+  const identity = poe1SelectionId(state);
+  const currentFile =
+    identity !== null && currentFileSelections.has(identity);
   if (state.mode === 'family') {
     const familyId =
       typeof state.familyId === 'string' ? state.familyId : undefined;
@@ -136,6 +165,7 @@ function poe1Record(build: SavedBuild): StoredFilterRecord {
       ...(familyId === undefined ? {} : { familyId }),
       resolves: familyId !== undefined && FAMILY_BY_ID.has(familyId as FamilyId),
       broken,
+      currentFile,
       ...base,
     };
   }
@@ -148,6 +178,7 @@ function poe1Record(build: SavedBuild): StoredFilterRecord {
       resolves:
         ascendancyId !== undefined && ASCENDANCY_BY_ID.has(ascendancyId),
       broken,
+      currentFile,
       ...base,
     };
   }
@@ -159,11 +190,12 @@ function poe1Record(build: SavedBuild): StoredFilterRecord {
       ...(buildId === undefined ? {} : { buildId }),
       resolves: isBuildId(buildId),
       broken,
+      currentFile,
       ...base,
     };
   }
   if (state.mode === 'scratch') {
-    return { mode: state.mode, resolves: true, broken, ...base };
+    return { mode: state.mode, resolves: true, broken, currentFile, ...base };
   }
   return {
     mode: typeof state.mode === 'string' ? state.mode : 'unknown',
@@ -176,16 +208,46 @@ function poe1Record(build: SavedBuild): StoredFilterRecord {
 export function summarizePoe1SavedBuilds(
   builds: readonly SavedBuild[],
   currentPresetVersion: string,
+  currentFileSelections: ReadonlySet<string> = new Set(),
 ): StoredFilterSummary {
   return summarizeStoredFilters(
-    builds.map(poe1Record),
+    builds.map((build) => poe1Record(build, currentFileSelections)),
     currentPresetVersion,
   );
+}
+
+/** Identity shared by a saved PoE 2 build and a filter's selection hash. */
+export function poe2SelectionId(state: Poe2CandidateState): string {
+  if (state.mode === 'family') return `family:${state.familyId}`;
+  if (state.mode === 'ascendancy') return `ascendancy:${state.ascendancyId}`;
+  if (state.mode === 'build') return `build:${state.buildId}`;
+  return 'scratch';
+}
+
+/** The same identity from the query string stored in a PoE 2 filter header. */
+export function poe2FileSelectionId(selection: string): string | null {
+  const params = new URLSearchParams(selection.replace(/^#/, ''));
+  const mode = params.get('mode');
+  if (mode === 'family') {
+    const family = params.get('family');
+    return family ? `family:${family}` : null;
+  }
+  if (mode === 'ascendancy') {
+    const ascendancy = params.get('ascendancy');
+    return ascendancy ? `ascendancy:${ascendancy}` : null;
+  }
+  if (mode === 'build') {
+    const build = params.get('build');
+    return build ? `build:${build}` : null;
+  }
+  if (mode === 'from-scratch') return 'scratch';
+  return null;
 }
 
 function poe2Record(
   build: Poe2SavedBuild,
   ids: Poe2CatalogueIds,
+  currentFileSelections: ReadonlySet<string>,
 ): StoredFilterRecord {
   const presetVersion = build.presetVersion;
   const base = presetVersion === undefined ? {} : { presetVersion };
@@ -194,12 +256,16 @@ function poe2Record(
   if (!state) {
     return { mode: 'unknown', resolves: false, broken, ...base };
   }
+  const identity = poe2SelectionId(state);
+  const currentFile =
+    identity !== null && currentFileSelections.has(identity);
   if (state.mode === 'family') {
     return {
       mode: state.mode,
       familyId: state.familyId,
       resolves: ids.families.includes(state.familyId),
       broken,
+      currentFile,
       ...base,
     };
   }
@@ -209,6 +275,7 @@ function poe2Record(
       ascendancyId: state.ascendancyId,
       resolves: ids.ascendancies.includes(state.ascendancyId),
       broken,
+      currentFile,
       ...base,
     };
   }
@@ -218,19 +285,21 @@ function poe2Record(
       buildId: state.buildId,
       resolves: (ids.builds ?? []).includes(state.buildId),
       broken,
+      currentFile,
       ...base,
     };
   }
-  return { mode: state.mode, resolves: true, broken, ...base };
+  return { mode: state.mode, resolves: true, broken, currentFile, ...base };
 }
 
 export function summarizePoe2SavedBuilds(
   builds: readonly Poe2SavedBuild[],
   currentPresetVersion: string | undefined,
   ids: Poe2CatalogueIds,
+  currentFileSelections: ReadonlySet<string> = new Set(),
 ): StoredFilterSummary {
   return summarizeStoredFilters(
-    builds.map((build) => poe2Record(build, ids)),
+    builds.map((build) => poe2Record(build, ids, currentFileSelections)),
     currentPresetVersion,
   );
 }
