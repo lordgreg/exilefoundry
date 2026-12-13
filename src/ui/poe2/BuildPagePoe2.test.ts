@@ -159,7 +159,7 @@ describe('PoE 2 guide route', () => {
     const guide = renderGuide();
     expect(guide).toContain('id="pob"');
     expect(guide).toContain('Path of Building');
-    expect(guide).toContain('Copy full PoB2 code');
+    expect(guide).toContain('Generate PoB2 code');
     expect(guide).toContain('href="#build-planner"');
     expect(guide).toContain('id="build-planner"');
     expect(guide).toContain('Build Planner');

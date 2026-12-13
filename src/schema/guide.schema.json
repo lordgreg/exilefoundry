@@ -510,7 +510,7 @@
     },
     "pob": {
       "type": "object",
-      "description": "An exported Path of Building code for the published guide. Required for PoE 2 seeds.",
+      "description": "An exported Path of Building code for a PoE 1 guide. PoE 2 generates codes on demand.",
       "additionalProperties": false,
       "required": [
         "ref",
@@ -1281,6 +1281,7 @@
         ]
       },
       "then": {
+        "not": { "required": ["pob"] },
         "required": [
           "className",
           "ascendancy",
@@ -1289,7 +1290,6 @@
           "steps",
           "tree",
           "ascendancyOrder",
-          "pob",
           "guide",
           "updatedAt"
         ],
