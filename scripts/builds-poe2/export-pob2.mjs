@@ -154,7 +154,7 @@ export function buildSkillGroups(step, gemsByName) {
   const mainName = String(step.main ?? '').toLowerCase();
   for (const group of step.gems ?? []) {
     const resolved = group.gems
-      .map((gem) => {
+      .map((gem, index) => {
         const name = typeof gem === 'string' ? gem : gem.name;
         const lookup = name.startsWith('Companion: ')
           ? 'Companion: {0}'
@@ -169,7 +169,12 @@ export function buildSkillGroups(step, gemsByName) {
           warnings.push(`Companion "${name}" has no authored skillMinion metadata and is omitted.`);
           return null;
         }
-        return { name, record: records[0], minion };
+        // A name can exist as both a skill and a support (Unleash). The first
+        // position is the active skill; later positions are supports, matching
+        // the guide and Build Planner conventions.
+        const record = records.find((entry) => (index === 0 ? !entry.support : entry.support))
+          ?? records[0];
+        return { name, record, minion };
       })
       .filter(Boolean);
     // A meta gem (for example Blasphemy) stays inside the linked socket group;

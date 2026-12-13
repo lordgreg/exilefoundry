@@ -30,14 +30,23 @@ export function checkGameplay(steps, { gemData, checkpoints, label = 'guide' } =
     if (step.main && !names.includes(step.main)) unknown('main skill not explicitly listed; verify granted skills or aliases');
     if (gemData) {
       const records = name => gemData.gems?.[gemData.source?.aliases?.[name] ?? name] ?? [];
+      // A name can exist as both a skill and a support (Unleash). The first
+      // position is the active skill; later positions are supports, matching
+      // the Build Planner and PoB export conventions.
+      const recordFor = (name, index) => {
+        const found = records(name);
+        return found.find(g => (index === 0 ? g.kind === 'skill' : g.kind === 'support'))
+          ?? found.find(g => g.kind === 'support')
+          ?? found[0];
+      };
       for (const group of groups) {
         const links = (group.gems ?? []).map(g => typeof g === 'string' ? g : g.name);
         if (!links.length) continue;
-        const first = records(links[0]);
-        if (first.length && first.every(g => g.kind === 'support')) error(`group "${group.slot}" begins with a support, not an active skill`);
+        const first = recordFor(links[0], 0);
+        if (first?.kind === 'support') error(`group "${group.slot}" begins with a support, not an active skill`);
         // Tags are not complete compatibility rules. Flag multiple active gems
         // for inspection rather than treating meta-gem links as regular supports.
-        const active = links.filter(name => records(name).some(g => g.kind === 'skill'));
+        const active = links.filter((name, index) => recordFor(name, index)?.kind === 'skill');
         // Blasphemy is a meta gem whose linked curse is intentionally a second
         // active skill in the same group; that is not an ambiguous support link.
         const blasphemyMeta = gemData?.game === 'poe2' && links.includes('Blasphemy');

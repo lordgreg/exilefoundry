@@ -418,3 +418,53 @@ test('pinned gem roles reject a support as the first gem without guessing tag co
   assert.equal(result.errors.length, 1);
   assert.match(result.errors[0], /begins with a support/);
 });
+
+test('a name that is both a skill and a support keeps the later link as a support', async () => {
+  const { buildSkillGroups } = await import('./export-pob2.mjs');
+  const record = (name, extra = {}) => ({
+    name,
+    support: false,
+    meta: false,
+    variantId: name,
+    skillId: `${name}Player`,
+    id: `Metadata/Items/Gems/${name}`,
+    naturalMaxLevel: 20,
+    ...extra,
+  });
+  const gemsByName = {
+    Contagion: [record('Contagion')],
+    'Magnified Area I': [record('Magnified Area I', { support: true })],
+    // PoB2 lists the ascendancy skill before the support of the same name.
+    Unleash: [
+      record('Unleash', { id: 'Metadata/Items/Gem/SkillGemAscendancyUnleash' }),
+      record('Unleash', { support: true, id: 'Metadata/Items/Gems/SupportGemUnleash' }),
+    ],
+  };
+  const result = buildSkillGroups({
+    level: 58,
+    main: 'Contagion',
+    gems: [{ slot: 'Spread', gems: ['Contagion', 'Magnified Area I', 'Unleash'] }],
+  }, gemsByName);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.skills.length, 1);
+  assert.match(result.skills[0], /nameSpec="Contagion"/);
+  assert.match(result.skills[0], /gemId="Metadata\/Items\/Gems\/SupportGemUnleash"/);
+  assert.ok(!/SkillGemAscendancyUnleash/.test(result.skills[0]));
+});
+
+test('a name that is both a skill and a support is not a second active gem in a link', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      Contagion: [{ kind: 'skill' }],
+      'Magnified Area I': [{ kind: 'support' }],
+      Unleash: [{ kind: 'skill' }, { kind: 'support' }],
+    },
+  };
+  const result = checkGameplay([
+    { id: 'spread', gems: [{ slot: 'Spread', gems: ['Contagion', 'Magnified Area I', 'Unleash'] }] },
+  ], { gemData });
+  assert.ok(!result.warnings.some((warning) => /multiple active gems/.test(warning)));
+  assert.equal(result.errors.length, 0);
+});

@@ -623,7 +623,17 @@
         39241,
         58932
       ],
+      "campaign-curse": [
+        39241,
+        58932
+      ],
       "campaign-soulless": [
+        39241,
+        58932,
+        33141,
+        33570
+      ],
+      "maps-entry": [
         39241,
         58932,
         33141,
@@ -638,6 +648,16 @@
         28431
       ],
       "endgame-es": [
+        39241,
+        58932,
+        33141,
+        33570,
+        36696,
+        28431,
+        58751,
+        17788
+      ],
+      "endgame-minmax": [
         39241,
         58932,
         33141,
@@ -731,6 +751,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; the level-1 tree is empty.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Contagion support slots (default two)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 2,
+                "required": 1
               }
             ]
           }
@@ -840,6 +868,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (default two)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 2,
+                "required": 2
               }
             ]
           }
@@ -947,6 +983,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
               }
             ]
           }
@@ -1051,6 +1095,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
               }
             ]
           }
@@ -1107,7 +1159,7 @@
             }
           ],
           "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Despair's activation delay and mana cost are why it goes down first, from range, before the DoTs. Only one curse can be on a target until Whispers of Doom at 45, so Temporal Chains waits: Despair is the curse that pays. Blasphemy is not taken yet because it costs 60 Spirit for a single curse and this level cannot afford it.",
-          "reason": "Authored from poe2db 1.0 gem text: Despair tier 9 and level 31, 1.5 s activation delay, -41 to -49% chaos resistance, 89 mana at gem level 9; Dark Effigy level 31, one totem, eight-second duration, targets chaos DoT debuffs only; Convalescence level 10 and 30 Spirit; Blasphemy 60 Spirit per curse with 41-47% less curse magnitude. Gem names and attributes are pinned by RePoE 0.5.5.10 and the tiers and levels come from the poe2db pages; no step is measured.",
+          "reason": "Authored from poe2db 1.0 gem text: Despair tier 9 and level 31, 1.5 s activation delay, -41 to -49% chaos resistance, 89 mana at gem level 9; Dark Effigy level 31, one totem, eight-second duration, targets chaos DoT debuffs only; Convalescence level 10 and 30 Spirit; Blasphemy 60 Spirit per curse with 41-47% less curse magnitude. Gem names and attributes are pinned by RePoE 0.5.5.10 and the tiers and levels come from the poe2db pages. The 29/35/42/49 observed exports already run Contagion + Unleash, Chain I/II, Considered Casting, Swift Affliction II and Despair + Focused Curse; the guide runs behind those links only where the support slot or tier is not yet available. No step is measured.",
           "goals": [
             "Take Despair, Dark Effigy and Convalescence in that order.",
             "Finish Spiral into Mania for the cast speed and chaos resistance.",
@@ -1181,6 +1233,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
               }
             ]
           }
@@ -1189,7 +1249,7 @@
           "id": "campaign-soulless",
           "level": 45,
           "label": "Soulless Form and Whispers of Doom",
-          "summary": "The second trial is Soulless Form: mana regeneration derived from 6% of maximum life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. Whispers of Doom is the keystone that allows a second curse, so Temporal Chains can be self-cast beside Despair; it also doubles curse activation delay, so Temporal Chains takes three seconds and Despair is back at 1.5 seconds because Focused Curse halves the doubled delay. Swift Affliction II (item level 33) and Rapid Casting II (45) unlock here, and Night's Bite on the path is only a hit-damage node that is refunded at 85.",
+          "summary": "The second trial is Soulless Form: mana regeneration derived from 6% of maximum life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. Whispers of Doom is the keystone that allows a second curse, so Temporal Chains can be self-cast beside Despair; it also doubles curse activation delay, so Temporal Chains takes three seconds and Despair is back at 1.5 seconds because Focused Curse halves the doubled delay. Swift Affliction II is available from item-level-33 areas late in the campaign and joins here once the fourth support slot is open; Rapid Casting II (item level 45) also unlocks here. Night's Bite on the path is only a hit-damage node that is refunded at 85.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1252,7 +1312,7 @@
             }
           ],
           "watch": "Soulless Form makes mana a life-based resource: keep a mana flask, watch the Despair and Temporal Chains mana costs (89 and 76 at their lowest gem levels, and higher as the gems level) and do not reserve the last of your mana. Whispers of Doom doubles the delay: Temporal Chains takes three seconds to land, while Focused Curse keeps Despair at 1.5 seconds, so cast curses before the pack reaches you. Do not move Temporal Chains into Blasphemy yet: 60 Spirit is not available at this level.",
-          "reason": "Authored from the pinned Lich tree (Soulless Form, Whispers of Doom: additional curse and doubled activation delay) and poe2db gem tiers (Swift Affliction II tier 3, Rapid Casting II tier 4). The second-curse plan is the same shape as the 1.0 references, which run a self-cast Despair and a Temporal Chains curse together.",
+          "reason": "Authored from the pinned Lich tree (Soulless Form, Whispers of Doom: additional curse and doubled activation delay) and poe2db gem tiers (Swift Affliction II tier 3, Rapid Casting II tier 4). The second-curse plan is the same shape as the 1.0 references, which run a self-cast Despair and a Temporal Chains curse together; the 42 and 49 exports already pair Despair + Focused Curse with Blasphemy Temporal Chains or Cursed Ground.",
           "goals": [
             "Run the second trial at level 40 and take Soulless Form.",
             "Allocate Whispers of Doom, then keep Despair and Temporal Chains self-cast.",
@@ -1327,6 +1387,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
               }
             ]
           }
@@ -1339,7 +1407,7 @@
           "id": "maps-entry",
           "level": 58,
           "label": "Void, Lingering Horror and the first recharge cluster",
-          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. The item-level-55 supports arrive here, so Essence Drain gains Chaos Mastery and Despair gains Heightened Curse; Heightened (140% cost) and Focused Curse (120%) make Despair expensive, and Efficiency II (40% less cost) brings the combined multiplier back to about 101% of the base cost. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses, and Ravenous Swarm adds three to five untargetable swarms that poison and break armour within four metres.",
+          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. Heightened Curse arrives at item level 55; Heightened (140% cost) and Focused Curse (120%) make Despair expensive, and Efficiency II (40% less cost) brings the combined multiplier back to about 101% of the base cost. Chaos Mastery also unlocks here but goes on Dark Effigy first: Essence Drain already holds four supports, and its fifth slot needs a Perfect Jeweller's Orb. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses, and Ravenous Swarm adds three to five untargetable swarms that poison and break armour within four metres.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1349,7 +1417,6 @@
                 "Chain II",
                 "Considered Casting",
                 "Swift Affliction II",
-                "Chaos Mastery",
                 "Arcane Surge"
               ]
             },
@@ -1411,8 +1478,8 @@
               ]
             }
           ],
-          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2: it is a ground sigil, so place it, stand in it and spend mana for up to four stages, then swap back. Convalescence must be active in both weapon sets or the staff swap turns it off. Blink is not taken: 60 Spirit and a slot in both sets is too much for a movement skill that does no damage. If Spirit is short, Ravenous Swarm is the first reservation to drop, not Convalescence.",
-          "reason": "Authored from poe2db item levels (Chaos Mastery and Heightened Curse tier 5 at item level 55, Magnified Area II and Efficiency II tiers 3/4) and the 1.0 reference shape, which runs Chaos Mastery and Heightened Curse only in maps. The passive allocation is mapped to the pinned 1.0.0 tree geometry. The PoB2 code is generated by the pinned v0.25.0 runtime; no step is a damage measurement.",
+          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2: it is a ground sigil, so place it, stand in it and spend mana for up to four stages, then swap back. Convalescence must be active in both weapon sets or the staff swap turns it off. Blink is not taken: 60 Spirit and a slot in both sets is too much for a movement skill that does no damage. Essence Drain has four support slots here; the fifth (Chaos Mastery on Essence Drain) waits for a Perfect Jeweller's Orb at 85. If Spirit is short, Ravenous Swarm is the first reservation to drop, not Convalescence.",
+          "reason": "Authored from poe2db item levels (Chaos Mastery and Heightened Curse tier 5 at item level 55, Magnified Area II and Efficiency II tiers 3/4) and the 1.0 reference shape, which runs Chaos Mastery and Heightened Curse only in maps. The 4-support Essence Drain matches the observed level-69/70/71 links; the 5-support form appears at 85. The passive allocation is mapped to the pinned 1.0.0 tree geometry. The PoB2 code is generated by the pinned v0.25.0 runtime; no step is a damage measurement.",
           "goals": [
             "Take Void before any further spell damage.",
             "Buy a Chiming Staff for weapon set 2 and put Sigil of Power on the bar.",
@@ -1464,9 +1531,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "Chaos Mastery, Heightened Curse, Efficiency II and Chain II at level 58",
+                "context": "Heightened Curse, Efficiency II, Chain II and Chaos Mastery at level 58",
                 "status": "validated",
-                "source": "poe2db.tw/us/Chaos_Mastery and poe2db.tw/us/Heightened_Curse (tier 5, item level 55), poe2db.tw/us/Efficiency_II (tier 4, item level 45), poe2db.tw/us/Chain_II (tier 2, item level 16) (read 2026-12-13).",
+                "source": "poe2db.tw/us/Heightened_Curse (tier 5, item level 55), poe2db.tw/us/Efficiency_II (tier 4, item level 45), poe2db.tw/us/Chain_II (tier 2, item level 16), poe2db.tw/us/Chaos_Mastery (tier 5, item level 55; placed on Dark Effigy until the fifth Essence Drain slot) (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -1489,6 +1556,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
               }
             ]
           }
@@ -1571,12 +1646,12 @@
               ]
             }
           ],
-          "watch": "Blasphemy's curses have 41-47% less magnitude, so aura Temporal Chains is a slow and a debuff-extender, not a damage multiplier; the self-cast Despair is the curse that adds damage. Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and never reserve below it. If Spirit is tight, drop Ravenous Swarm first and keep Convalescence.",
+          "watch": "Blasphemy's curses have 41-47% less magnitude, so aura Temporal Chains is a slow and a debuff-extender, not a damage multiplier; the self-cast Despair is the curse that adds damage. Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and never reserve below it. If Spirit is tight, drop Ravenous Swarm first; without the authored Spirit rolls on body, amulet and ring, even that is not enough for a 60-Spirit Blasphemy, so either Convalescence or Blasphemy must go. Keep Convalescence if you are dying to burst, Blasphemy if you need the slow.",
           "reason": "Authored from poe2db 1.0 reservation costs (Blasphemy 60 per curse, 41-47% less magnitude; Ravenous Swarm 30 Spirit; Convalescence 30 Spirit) and the pinned quest Spirit rewards, plus the 1.0 reference shape in which the Despair curse is self-cast. The Energy Shield plan follows the pinned tree. Element values are not measured.",
           "goals": [
             "Finish the recharge cluster and Melding before buying damage gear.",
             "Move Temporal Chains into Blasphemy only when the Spirit budget reaches 150.",
-            "Run the third trial at level 60 for Eternal Life as soon as it is available."
+            "With this order, run the third trial at level 60 for Eternal Life; it can be taken with the second award instead of Soulless Form."
           ],
           "lookFor": [
             {
@@ -1617,7 +1692,7 @@
                 "check": "reservation",
                 "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 70",
                 "status": "inferred",
-                "source": "Pinned quest rewards: 30 + 30 + 40 = 100 Spirit, authored body 30 + amulet 45 + ring 18 = 93, total 193. Withering Presence 30 + Convalescence 30 + Ravenous Swarm 30 + Blasphemy 60 = 150.",
+                "source": "Pinned quest rewards: 30 + 30 + 40 = 100 Spirit; the authored body +30, amulet +45 and ring +18 are target gear, not observed. Total 193: Withering 30 + Convalescence 30 + Ravenous Swarm 30 + Blasphemy 60 = 150. Without the gear rolls, 100 cannot hold all four: keep Withering + one of Convalescence/Blasphemy (90) and drop the rest.",
                 "available": 193,
                 "required": 150
               },
@@ -1648,6 +1723,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
               }
             ]
           }
@@ -1660,7 +1743,7 @@
           "id": "endgame-es",
           "level": 85,
           "label": "Eternal Life and Crystalline Phylactery",
-          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree refunds Night's Bite (spell hits, which the damage over time does not use), Open Mind (mana regeneration, which Soulless Form replaces) and Devoted Protector (armour the build never scales), and spends the three points on the Withered Effect smalls and Wither Away: unwithered enemies are Withered for eight seconds when they enter your Presence, and Withered magnitude is 20% higher.",
+          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree refunds Night's Bite (spell hits, which the damage over time does not use) and Open Mind (mana regeneration, which Soulless Form replaces) and spends the eighteen points gained here on the recharge and Energy Shield cluster, Heavy Buffer, the two Withered Effect smalls and Wither Away: unwithered enemies are Withered for eight seconds when they enter your Presence, and Withered magnitude is 20% higher. A Perfect Jeweller's Orb opens the fifth Essence Drain slot for Chaos Mastery.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1734,11 +1817,11 @@
               ]
             }
           ],
-          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield. The three refunds cost gold at 1.0 prices that the pinned data does not record; they can be deferred until the Wither Away path is affordable.",
-          "reason": "Authored from the pinned Lich ascendancy data and the 18 supplied 1.0 Witch Lich exports: Wither Away appears in 9 of 10 level-85-plus exports, Night's Bite in none, Open Mind in one and Devoted Protector in none. The refunds and the Wither Away path are checked by the structural verifier; they are not a PoB damage measurement.",
+          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield. The two refunds cost gold at 1.0 prices that the pinned data does not record; they can be deferred until the Wither Away path is affordable.",
+          "reason": "Authored from the pinned Lich ascendancy data and the 18 supplied 1.0 Witch Lich exports: Wither Away appears in 9 of 10 level-85-plus exports, Night's Bite in none and Open Mind in one; Devoted Protector is not taken by any observed level-85-plus export either. The refunds and the Wither Away path are checked by the structural verifier; they are not a PoB damage measurement.",
           "goals": [
             "Run the fourth trial at level 75 and take Crystalline Phylactery.",
-            "Refund Night's Bite, Open Mind and Devoted Protector, then take the Withered Effect smalls and Wither Away.",
+            "Refund Night's Bite and Open Mind, then take the Withered Effect smalls and Wither Away.",
             "Socket a maximum Energy Shield jewel in the phylactery.",
             "Keep Convalescence active in both weapon sets while the staff swap is part of your rotation."
           ],
@@ -1786,14 +1869,14 @@
                 "check": "acquisition",
                 "context": "Wither Away and the refunded nodes at level 85",
                 "status": "validated",
-                "source": "Pinned tree: Wither Away (44373) is three points from the allocated chaos wheel through the two Withered Effect smalls (26762, 35380); Night's Bite (56466) and Open Mind (59636) only affect hits and mana regeneration, and Devoted Protector scales armour the build does not have.",
+                "source": "Pinned tree: Wither Away (44373) is three points from the allocated chaos wheel through the two Withered Effect smalls (26762, 35380); Night's Bite (56466) and Open Mind (59636) only affect hits and mana regeneration. poe2db.tw/us/Chaos_Mastery plus the fifth Essence Drain slot from a Perfect Jeweller's Orb (read 2026-12-13).",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "three refunds and three allocations between level 70 and 85",
+                "context": "two refunds and eighteen allocations between level 70 and 85",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; the 1.0 gold cost of a refund is UNKNOWN at the pin.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta (92 - 2 + 18 = 108); the 1.0 gold cost of a refund is UNKNOWN at the pin.",
                 "satisfied": true
               },
               {
@@ -1802,6 +1885,14 @@
                 "status": "validated",
                 "source": "poe2db.tw/us/Withering_Presence withers enemies in your Presence; the Wither Away notable withers enemies that enter it (read 2026-12-13).",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 5,
+                "required": 5
               }
             ]
           }
@@ -1884,8 +1975,8 @@
               ]
             }
           ],
-          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge is your limiter, keep the three points in recharge smalls instead and take Dark Entries alone. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
-          "reason": "Authored level-100 target from the 18 supplied 1.0 Witch Lich exports: Dark Entries and Patient Barrier each appear in all 10 level-85-plus exports; the path costs are checked against the pinned tree. The exact 1.0 quality values and rare affix ranges are UNKNOWN at the pinned data and are not measured.",
+          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge is your limiter, keep the three points in recharge smalls instead and take Dark Entries alone. The Intelligence path to Patient Barrier is a minority choice in the observations; the notable itself is universal, so take the three points if the pool is the limiter. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
+          "reason": "Authored level-100 target from the 18 supplied 1.0 Witch Lich exports: Dark Entries and Patient Barrier each appear in all 10 level-85-plus exports; the path costs are checked against the pinned tree; the Intelligence route to Patient Barrier appears in only 2 of the 10 observed level-85-plus exports while the notable appears in all 10. The exact 1.0 quality values and rare affix ranges are UNKNOWN at the pinned data and are not measured.",
           "goals": [
             "Take Dark Entries for +1 to all chaos skills before any further spell damage.",
             "Take Patient Barrier only if the Energy Shield pool, not the recharge start, is the limiter.",
@@ -1947,6 +2038,14 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs point budget: 123 nodes at level 100 with 24 campaign points.",
                 "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 5,
+                "required": 5
               }
             ]
           }
@@ -1975,8 +2074,8 @@
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztXVtzGzeyftevQLHKFbkyoud-ke1s2bKTdW2c-FjO5nELnAFJxMPBLABK5nk6P-L8wvNLTnUDM5zhxSJDa-Mo8yKLc2k0-t5fg9azv31alOSGScVF9Xzkjd0RYVUuCl7Nno9--fD9RTr623dnz95RPf95-nLJS7jjf3dGyDP8RG44u30rCvZ89OH969cjkpdUqZ_ogj0f_cp1Ph-RfE4lzTWTP7IbVr5YamGen9JSsRHRVM6Y_mfDgvsvb0QWlFfXIv_I9A9SLOvnI29EqMpZVVytyf_IgXoJRJ-PonT0BLl6o9lCEZprfsPg92umn4-S0Xdnz-wnwgukp7kugcoN8cj__c__kitRaTrjoiITNhWSkddKsSpn5JWkvBqRpWLXLBdV8SujtaiQrtnCkw3ifpd4gsR7tAiVkt8wdQzNoMdwZIhWTM5W5HrOWVkQNWdlSWhVED1nZMql0qSgCzpjx6wTdtfxfbNOWUhQJXm9qMUtkwtW6Xah65pLWpK8XCrN5DFLRd2lArPUK6ZqyqVDXlH5kbyeTvlshUtdieqGlgxsID9qQ3F3ldAI7losy5IpRb4XcoHkf51zVTOpiJiSV0Isjlkh6a4QpbjCPwUvHPIjr2ZM8mpG_i6kFHJDO5KBa8zY7xFe2rMxFxd9y9A7HfJuKRm5mlOhemrimkyWxYzpYxbKugul1vA0kxUtyY98yox25EppWpa8YuTdfFWiu6-OWcZzewbumh1hxMBPC15dLOinO0gS8uwJBgD89fojL8smFuCHdTBoPv7OaPCdIUBKOoHoc11LRgsTt16sl7uiZa6Q_MYNvMYqOilZ8Xyk5ZKNvnv2A1uQXCwrjXdvqOS00m-K56OWlxGp6IJd1yzvXbQh0BuRfy9pyfXq-cgdEQUL9V5_V9IVWJlZ-IdSTGjp2eXJjC3g4bdM04JqasT45Af4gSz_wBadJfu8P_kM82_prOJTzooXktHrZV0Lqbv7aO8TeIC8uXM7lkaP7qk7283k1ibN882_10xvGtLBkX_DfjZSzf2YkV3ErrHWwMbiVvzJHvF3qZwq9j5Hh9vU1Rzqg21bwuuHmxA-frJT9Hg5fA_vac2LK6o0r2Y7toK3ib1_-Ja6VE_d2U4O9_rE1xcP91nwEA-_dDzs6f5KyFpBcXs_yv-lYlTqeVdk7aU7FG-fO1U47XLH54eTqvivP2d40ZA0hqRxQNLYu8EXMqcVu17KGduxP3OX4O1DN9eheOredjH3J8qHe71zSIj3mhDvV_m_VCWjaiMf2kt3Kd4-eHpCtOsdJo9fuZ7DcvcjD0MdIplkyoBFa8m0N8n67l1C2iJ4qrh2cHh8JXEqTvf1FxO-OxQT91pMXIlK8YJJ9pmKYv1MU1YcvLVN6l8guexhdygvvobyYq-_DuXFwy4v9ip-KC_Y3UL6OsuLE2ZzQ2UxVBZDZTFUFkNlMVQWD6uyuFpKOLB0P-Kw2bUrjvbSXeKwD54qjna9w33ge5EvFStQMjtcwN4mVnKH2X-X5qlb2snfYdo2Bc69qZvKj80KHY2vK6sDtN6SOFnxHWaOyvI5q7Skem8I7D6CUfCIHN-j_QUC_G5eh57iS_cUPcG9YlPz-L0VEN1TgT3D6944oJBYP_4FbK279vHN1-88sjg0XkPj9ddrvK5v-VS_mE5LnmsuGqF9uBXdPeNDZP0UeXOwPjfomy0j-d-7689wPPSbQ7_5l-g3H_wJl6GhHhrqoaEeGuqhoT4m1G-UbRvR_oRwf1LBto_Rw8z-7-zTfdn8B7aohaQltguqK7nmDmlu3WX7fVKnWscmYwPKMqAsfxDK0hPUOzgWd19iuuYzXv48tWt0mk-4DiiNvXOXmLp0TpVSn6fjoagv993WAZ36YujURpa0ANXvQahOSotbLA041YBT7bBbod5SCAGr3eCqUMTeP8KAW5pfAGnd5m-A4QYY7igYbsONN5G4U6C4k1x4L69DlzZAcwM0dxw0hyJ5PZ2yXO-I9X9nfDbXrDoWnOtQPTmc7WDwr4Y87u8FplOec1blq91RbH3_iBC2fukLBLDdHA7Y6pfBVh92HTpAxw-xKBmg4wE6HqDjrwM6vr6lcnFfYnpPb1gllsou0g1j5gaxd-6SU4_Q6ScdelwNEPu9QOyn_U-OA6w-wOoDrD7A6g-rnRlg9QFWH2D1B9DBDrD6AKsPsPoAqw-w-gCr_wnr0AFWf4hFycuSqnrOFvfm2H9ecH3vljoyW--mc_GufbSPnrqFzpp_9eZimIQMk5BhEjJMQh7KJOSUPzU1zEGGOcgwBxnmIA-r_xzmIMMc5EG0Kn91yGGYgwxzkGEOMsxBhjnIMAf5E9ahwxzkIRYlwxxkmIM8hOZimIMMc5BhDjLMQR7KHMRze38m2jXfCfkRdoCfFry6WNBPw8xjmHkMM49h5vHAes1h5jHMPB5EW_JXhxeGmccw8xhmHsPMY5h5DDOPP2EdOsw8HmJRMsw8hpnHQ2guhpnHMPMYZh7DzOPPO_MgxH5S-PsHyRihRiS4m2QEc5Ga5d1ZCE5CWoyJTNhUSEY2hg9aMvZPJhUX1fOR9y93RPKSKgVb8JrfK_O9EnuNghcUV81TASgI60bT-qnnoxGpRMHglyfbbCXmqypdLgiVkt8wdc_c-H4UOn4WZ5ETuEEYO2GQBLEThmni7eLUs9-qqZicrcj1nLOyIGrOynLj73cUdEEBYb1X7r0kihzcQuCHvhMmQeaESZg6WRz6jhckceZ4YRzHjpdkSeB4aRpGjp9Frt_bdBAHru-EXhZHXQEAQTdxIs9LQyfK4iDeJRLfNyIpC8l1PievFzUY8YJVuvd_rtGy_Vsm9yuVNEodIxkvSK143NA7WEahmzSS8kMv2yuvIPNDb5fU4tgNrezCJIqiRoJ-GIVOFMRZ4kRpkMLPLPD3SzYwkrW4kEM63a35Klc_A92_UKMwPkSyYRomTuxn4Q4Zh1kQ7pC0l_mh6_iem3qN1KNkt616aeY2GkhTP4GfUbxTD0GU7tKGG_rBWid-tkcz7n7NHP5Hpf-TWvFSPz5ENVHghUY_aezFThamUV9TURhs6Cvxs8O05seZ1-rOdXd6j9Fg4AF7QZTs0maQuUFiPSzI0vRO_capl_W0HCZJlN2l69jNXCeKfS92ojiM4WcWRE6UJJ7btwTrqV4QO1EWxNZrndiN08iJ_ThJdtnJSX_x6aswnSDMjrAfL058x_ODOHE8tIe9FhWlaeR4cZhl-60rzbzA8TLP80-zNB_uWhtDmwniOIArqRfutDqwtyDL0uRAq_OSZIfthVnk-XdbYBwcY4fHWuDR_yHqH291XmRNz488a38uiNN3gy1L9NK4Y45x6rpOGoSZk0ZxtmWdrhd4jucG6ecsNQTmevYKS35pq42ipLFdUKzjp2HgfcaO4zDsW7MfBmk_hoYuWva2lccZVCwJ1i37LH4dZ63du8Bn6Ll-1viA74KV--gJPX9wg7D1iigKD_ON1A1cJ0yRTuZC4Z35QbTpM3G233MiL8w-4z9RHG54kev7d8b0IIn7fuWFbuDEfghX9vnYkV-1v-eewIsd9LIwCA5ztb6XubG309XCLPC2_C3xIuN0SeiHd3ueF8V9__PiJPsiXpik6TG-6IVueJdHxknsO34Swt0kTsINH_XC1PGzMPB3-aubJZkTeD746OG-G6ah6wRRkLqH-XGcZb_Hm4PE3-XTfuqvM52b-k4IH5wwTILgj_b1IIniz3j85309ibw7PT7JomM8fv-Z0j_KuYMv4eFgAH03j4Ig-np8PXb9I_KulwUgmyxJstP8_kt5vJ-hIg7x9S0vT7Jkj68Dhd_n636WZTs9Po6z_5Tfuwl25Cn48T3GgO3aee338DPd8H4_cLsxwIkDNwmdOEgzhAUBewXAFX-7EtWUzyz2aj5cMwSd4Xb7QHs63V4m5Nmbql5qUi0XEyafj6LUgNHPR6xiixXGFrNY52GloYN8PvpJVKz3-Bv1UijVPP_sSbuo4dZ8xN9_Epqp7_po6488n2NEy0X17yWTQqoLMb24lZRByNLkxh370dg9O9tAaQ0MZeFkKhmhRN-Ki4JNltMpyUtGJWHVjFfssvOgwqNtinCtWDlFKuyGyRURMIAiOfYnr8QHIipsUTQ0xprczllFuCYFZ8oxb9F8bqmRBf3IkCQRtxWxHCxrogUJXPcRiE5ABz7uAWlc4QoToRTRQjOD44iqXEFfzhSh2i4PD1JNaAmrrUhOpVwRumb2aYPUNTQNBkxyOB6EVDcm2O1zMD1T_IYRUbEx-TBnRh8GVz7fhaw6fezJ6RWfzp7K8zHRS1mpDfSaV1qQidDzLs-SKbGUOWubxBKKWpAok057cbLkZUEqUB1ROUCRJJdc85yWZM61MnuZLXnBYK81r-Asmhb4ssCzRbQk3tgdu5g3HfKevROviTuOxtHYc2Fwgotx0MuU5tp0re_ES7-xSKLmYHY5JMinYBxckUpoQputLBhVS8lAauOzM_QqXs3ObOqGx1u7dPDNnoVfIq-1FL-xXPOSIUsVY4UCxUsUrBkUkXhM_sFYTX6pGJV6TqgilExEsSLLSvNy93zDAfoVycHH1v5hECHYav8l1BUwpOiCEfR7ooQ1IqpbVwDb5EwZtRpPUGNiv5WBdDcOo6DrrrEoZUbn6imxZzRBTLSEpTiTxEMSvwmwYTg5QyhRLBdV0byIUiqkqK2bbn9xgtxS8NSpkEa5RoRebEzGcFFTBV6hWuY2xi4LWpaKTBiQxvu_opsoTaUmt1zP7S7fW2TNIROW06Viu4cV6PM1XSkilhBrQNsQjtB2-0trQRTNJZ_ynI3J9ux-j4V4LkojcC3m4oDyuDYcK8My7ONFronX4DKS3VJZPO2j_R3xtbL_tqVLrPNCQG_oBZYQwVfsc3SxLJnG56gmgT9uQxjw2Q2TsCG7i8Abb-Hc8HoYEVqW4tYENcsUBj_HOjEpxHICUQJzJcWvkxSspCsUBD5qlI3uYIeT6H80_9h4zJi0x1haX59OhSxgZEqKJSoCXsrpoqZ8VgFvcSuaGvILrDQ-O3tLa3UG9vZCl1SRuqQVkBQVI6WoZhtKX9YzSQs2Rji3id0V-9QM-4AV5KGxMlymQDcFZywFXMNsIZniStMqZ0-Ryib2S-gUfoKFNAHgTTVdKoxREPnJyxKlXhVraM9yJBktTUrJ77J4jRmTElXyHAIyWdBPfLFcbGwcRUbVepxXC1GSOYWESSSbwtx-wvQtYxVqSo3Jm7VPRxGZgE4U6Z1oRGKbJ5TRDvohb4aZklpiaJbWRM0dP3pkM-wCDv_oZcHQLbzQfUQWtKIOqSkvyARMaLIivUO148YqmioAMdBL7OimUiz6dlSXS_MYXeq5gGA2g_JGQhHCFPGyAEwtcR0IHvncxBLgZTtAOH13dkj_iAbuk5LYvbD8rU2eLiU1kSIMiKqpZOM-8gSR-obyEk3R2BGWUHMuC6IlZFzjEOiTiqg5lEvcFFoo5YvEpOMxeSVFvcmadct-OOLTjvwsVQn5FopSSLc_16wybDfqQ_lKWs3YJYSGklaFIt44spFDdXgH4zMxpHfkm3xkrIaKDzbUfZPdsMq-vhWomhCE7FLFugEIbJz3Ag-WhY2CV2KJ6anqZOp-gXpwxsbE_Ep8MOFuWT81tS2tCC0KW9-uF2nSOcrCRsmq6BBpVwH3s2rrTYtRFp1aFa2krkvOClP0mD2baseUwf0SmJov3XXCGXAArYEi6MSN8Mfk5wrrHqUciKg5I_1zNWvHuprzBTjFtabTKVjgLaM1dAdME9-BrAgWihU__KZqVhXo0uhUprKfiqWEJ2dtKaVuaY3ePibv2VQyNd9Qiek0puy2YfkSmwbbMHBlaVpbQhuB5T1oIcCqmTSGvOObkWhGkl2AaFcdU-KaTLFYEdOpMWQw3a1-wBoTyG686WAQAwP3okmrQpQF-C22JLwCWely1VQS_fjdZheUohbGZyYMZM8Bi5LLWoMhmGqkjYVaA0OC1BL6DDTQNvpPJKMflbEdW6cRyWasYhLz-lOzQ1Ad9sWgR7TXtY7VmLzQ_80l_0aRV1wVoJvzH0RZkCsu85Lpx2CijEo0QIxMCqNrGjkkjR2SJg5JU9xVFhixvlqqj5MS7RF19JYXFX56KSEJdOglrkm9Na9AQEIWypi8njNui1JE68wezVVv7JKFKOCIqVSOLb1R6isiatg3LceQoGXO1CWpBfOLSdvFQOyXtuypwWIJFuu-68cXnn_hBU_JXOtaXT55sqCfpCjL8Wz2BIg8wU7rAjsp9YQZc74owJwvSp7PLzr3yfmc3ogcUDmspb8XcsKLglXkPddMmebK2Vjae7xeuxYMyalxnndWf_LW--X2v3Tw29WVIuevXr949f7Fy5feBwelctXiBuDovza4wa51mirCS7FdgBiEJEz1jp0v-4TtB6EVLVcQ7wV4WcXI-bL6WIHdq4rWai40WdhDdY_HZ2fXmtVEyILJswty4HE3fORFt3WwhXj7GqYnG_9McWjCOD7VxFRbAgpohTVfMBtOjFVa16Havgnx3TYYFDFehtVxHxWBV1dNuBdtFISLXZRkz8JYm2Gk03Pwc-hJJ6unPcAEGzqDmrSb_aaHnhRQS3oAnixAcGYtpwOqjDeEuaczblyFiBoiRFNkW95tpIGgvm5BqWQU-09spr-xFcVFyW8YZL4KWv5KabkEpUArik497qJRW8k4pzYITWyLYXSwEDdYQJuqjYNqVtv4BsTNsbGrz5xX_MwdtBeIBdhDB-R8S0yPTVpnuVg0zTuWDryaleyiU2NgIYDYGq3yuZCXW9iBlXfzTgezwty9rgRs1ryzaulYskXgdhQoXbxhsyhp0AebXnpAQ9umcG0NEtv9Hk8dDCafN9ijSbTwMBQ10JaDsmjZVClPMbXXrKKlxnZxznVrxkbfBjwxuX9WCQkd5iY6wns9Lejvwmt4tzZx5MnQ7vgoMjbHbM25hgPN6-wTV1pdmqMbhj6cBVzUrMLqySy1BnUauGONJ7QFQAuZmGZNz9nCMW3Ne3pryzNbhKga1rbMAsKyE-dYVqXIP64TNPFcx-Y5ptZAR9NrsE8011ZhBuT4hylC8Mpb2GeLd3QrEV4W36j2nNQ6izaSxcRtQQ9IP8goKyzwZj6SF7d0RRbLfE5KqgEG7ldYGA07-_FcCExNmwt4Sx9u6UMtrQAC3xrE8edi8fk1_GV6tclypXYSuWxiOeipRaMUiR7t7-TNulQ32mW0BC1thPeGu5YoKQQzSEtbLrY2ZQA7aBdNgQ4qg_5PSwYM39LyYwPIUK0lnyw1A0CggPrHBoi-GBzrC9385ph4rWqAoYC_TRyFKK6JFjMGqh7vAhzPezjj4zbMlmwGcDWsaK20eyaPlhvh13r9JQmintgM6BA9IgjKr7m11nDUWd7uo1tIHDSMpk0PPPNdBNWojLcjBQWV0DqkmERmSn9T9-tbYYxArTG_EkxLbYt2siKhdxFmjxz0CIioBnG5q2c3mhLg1WlmOjdqsGGjhuzpRkM_p-UNa4YiJV1tjWog75v21FRflWk-m7aoWJruwxg5RoWJWEwoFPdt39qd34AoOslwMyYYiJsqogREG_WlwFYoRGq6svA3oYA2Ioq9Cymy2OlGWwYblOyz_Z41vYMPK7fxp8lzGIC46r96aRTZbfZIwSTWZdjax70AVOJAqhKEV2COld5-3Wn7azFtvAmgyYpMVthbbkKxO_BnK52PbKU0GokZ1SEcTTfAaCW2Om-sDGHj5fTCgs-oD-saT42WlGjhIzvU24Vjb9LWtqDBENn4SQfH5MqAkxsgVlMS7fcQZKVoPGUHHNGLeUHweNfk5w05D6PHNvFhGDTq-An86htFXnLNmpqghhETt30yhVrqooW-CytzDqFjuqwKCNSapJG1wlOOQpsjrLRW2D-s65qmOvnISoYdBK-4mrPi0kD0ppI8BIXfxVFRqH6LhegJfkmNYdPWRpt1xtxifMLmvNOGNCA-vtDB8a0bA54F9Hllsipo78LE-ihqh3K2obC62gOYb2Ptfdh8E3l_2r1yjuA5BO7HO1DXc893Hz1G6bZE2afa1KxGFj2QnZwDNZMWkaQdB2CWEIsJhyUXy1JzwAKkcQYtCJ3AHM5zPYwLLV4LNMbkxTZ62KnQO0CihRjUFgopJAJtzUmCTQC-KBqfRa3cQK1rSgAE1hU8ZU8E1IIrq1OExQiVC4AQwU55ZeDEBdPQWdj-8chD2W1gNnMqTO424G30G5rVl58dGTnNqmaQ3i7sGK_6Hg0GZCo1yKpPvu0sRIOiYkOB2J5pKYzdthOTVvgwUOm0AttDFFoZUAOAPCU68w6IzFNe0bJsjlxsxldIy5Wdi2A_3xglwHKqE9NBiutBIBgAwgjrCSVUOUljqv2Z0njTQKz88XBMWwtsTmnNgKIXGUz-toZw3Mnho541sdBIGg8Y0ipfXZpzHDmtoJjP5zB9aYCoarVVRsC3bNU6utVr6k0aBAEqkX9kAGH9xm5Z2ekHTB5Q_VRybloPOB7S68C3YKym5Vgq9tghOD96C7H0fEf9YOj0KxzJcPqgHtvodyOAx3dSaJZrIcm59dLdB1keO-uZg7IDNNhTLXilW6S-bTTNUc2mv8biat10XpJldds82ZahsvM62GJvitKi7SvCoOWC2ZPcqAnbt9eDT66I7z4icz6DLsgCE_vOqrZRxWQYuGN7nKaJAPDHQhjaToZqiArQAdjJHSXfBjZN3iJABFFk3f04hG4EanwAIUVe5YDxMWilYY1XxgT6kVwxmPy1tc7uthYND2UCu7ff1QYd9TKjs4EN2jDR9BiVRgjr_FsPk09Z2m2ZFstY0TuqOZSwLxHvkuQ8wiHzDp4cZEVhS9XBXyCuPm7Ps2DwgE7MnhxQ47Ozd-IlYg7gWTP8GvkmnAoexhWeeMJ6CK3xxAoLy0dtfbGZ55gjWabkgVTanNWB33HyDxiyjduQeZ42ScGaEByXthYBFrMQBSubUyTmiIBxA7HgGnyzqXixkTWzDMwNMPtqkoW1UED8HXvOyx7wsqfEmsHA-NkTc9Dx7NmTd1TPf56-BCfn1cz_7v8BnFzAAQ==",
-    "codeHash": "fd7f918c1a33c6a8ff4292a01269c59aa052fb45e5a2500846ea0cb8fc2ff4f7",
+    "code": "eJztXdty28aWfddXdLHKFbsORON-kexM2bKTeE6ceCzn5PFUE2iSHYFonO6mZM7TfMR84XzJ1N7dAAGQsqhIOvEFLxJJAH3Z17XXbkrP_uPjqiSXTCouqucTb-pOCKtyUfBq8Xzy24cfjtPJf3x_9Owd1ctf5y_XvIQr_vdHhDzDd-SSs6u3omDPJx_ev349IXlJlfqFrtjzye9c58sJyZdU0lwz-TO7ZOWLtRbm_jktFZsQTeWC6X80S3D_6U3IivLqXOQXTP8oxbp-PvEmhKqcVcXZdvifOYxewqDPJ1E6eYqreqPZShGaa37J4PU5088nyeT7o2f2HeEFjqe5LmGUS-KR__uf_yVnotJ0wUVFZmwuJCOvlWJVzsgrSXk1IWvFzlkuquJ3RmtR4bhmC08Hg_vdwRMcvDcWoVLyS6ZuM2bQW3BkBq2YXGzI-ZKzsiBqycqS0KogesnInEulSUFXdMFuM0_Yncf3zTxlIUGV5PWqFldMrlil24nOay5pSfJyrTSTt5kq6k4VmKleMVVTLh3yisoL8no-54sNTnUmqktaMrCB_FYbiruzhEZw52Jdlkwp8oOQKxz-9yVXNZOKiDl5JcTqNjMk3RmiFGf4h-CFQ37m1YJJXi3IT0JKIQfakQxcY8H-jPDSno25OOlbht7pkHdrycjZkgrVUxPXZLYuFkzfZqKsO1FqDU8zWdGS_MznzGhHbpSmZckrRt4tNyW6--Y203huz8BdsyOMGPhuxavjFf14w5CEPHuKAQBfnl_wsmxiAb7ZBoPm7Z-MBt-bAUhJZxB9zmvJaGHi1ovtdGe0zBUOP7iAn7GKzkpWPJ9ouWaT75_9yFYkF-tK49VLKjmt9Jvi-aRdy4RUdMXOa5b3PrQh0JuQf61pyfXm-cSdEAUT9R5_V9INWJmZ-MdSzGjp2enJgq3g5rdM04JqasT49Ef4gUv-ka06U_bX_vQTi39LFxWfc1a8kIyer-taSN3dR3udwA3kzY3bsWP0xr3rzvYvcmeT5v7m9znTQ0M6OPIP7GeQah7GjOwkdo6tBgaTW_En14i_O8pdxd5f0eE2dbYEfLBrS_j54SaEt9_ZKXprOXwP72nNizOqNK8We7aCl4m9fviWuqPedWd7V3itT3x-8fA6Cx7j4X3Hw57uz4SsFYDbh1H-bxWjUi-7Ims_ukHx9r67Cqed7vb54U4o_vPPGV40Jo0xaRyQNK7d4AuZ04qdr-WC7dmfuUrw8qGb64x4173tW9wXlA-v9c4xId5XQvxE1ioZVcs927NXDt2Vvf3uOay_nsPM-HeulzDrw5ixGR1ikGTK0DxbMbUXyfbqTXa9M-BdpbZnhbfHAHdl2D5_GOC7Iwx4UBhwJirFCybZJ7DA9p4GEBy8teHo95AWrlnuCAw-B2Bwrb-OwGAEBl8wMLjWrj9PYHCHftiICUZMMGKCEROMmGDEBJ8LJjhbSzje8zBWbPNiVzbtRzdZsL3xrlJp5ztcsT-IfK1YgZLZo117mVjJHabj7ph33dLe9R2mbQNNHkzdVF40M3Q0vsVEB2i9HeLOiu8s5lb5OWeVllRfG7y6t2D8ukV27o19D6F5_1rHauC-q4Ge4F6xubn9wVJ_9wxdz_C6Fw6AANvb78HWunPfvmz6kwf8xpJpLJm-vZLp_IrP9Yv5vOS55qIR2ocr0d0z3kS2d5E3B-tzML7ZMg7_Z3f9iRWPleJYKY6V4hdVKX71J1vGUngshcdS-FsshW8T2gaAaxDd7hDe7gS1rlvoYWb_E_v4UDb_ga1qIWmJQF91JddcIc2lm2y_P9RdrWO4sJEfGfmRv4gf6QnqHRwieygxnfMFL3-d2zk6ZSN8DvyKvXKTmLrj3FVK_TXdnkS6v-9wjrzSvfFKgyxpqaU_wy3dKS3uLGlkmEaGaWSYvnmG6eshX_bRUAOPHdJld-HL7uSt1651LMhG1unGfAwieT2fs1zvcdufGF8sNatuyzt1Rr1zINqzwG-NVLse5s7nPOesyjf7vXZ7_RYuu33oHhx2_wpH2vB-aEP4gzZvKVRZm304Gv_ejb1-ixqhHfMe2tC76xtZ0W87CY-s6MiKjqzo58GKnl9RuXooMb2nl6wSa2Un6YYxc4HYKzfJqTfQ3ZvWvVWN7PGDsMd3-2N8I2M8MsYjY_zNMcZfeTkzEuIjIT4S4iMh_hnV4iMhPhLiIyE-EuIjIf5FIMiREP8ak_DLkqp6yVYP5thfLi1-7ZY6MtvupvPhTftob73rFjpzfutgeuxhjD2MsYcx9jC-lh7GXf7Pz9jBGDsYYwdj7GB8XfXn2MEYOxhjB-OzKrq-dfJk7GCMHYyxgzF2MMYOxheBIMcOxteYhMcOxtjB-BrA9NjBGDsYYwdj7GB8LR0Mz-39d13XfA_jZ9gBvlvx6nhFP47dirFbMXYrxm7FV1Zrjt2KsVsxdis-qwLrWydKxm7F2K0YuxVjt2LsVnwRCHLsVnyNSXjsVozdiq8BTI_dirFbMXYrxm7Fl9utIMS-U_j6g2SMUCMS3E0ygY5GzfJuFwN7GC07RGZsLiQjg7aBloz9g0nFRfV84v3TnZC8pErBFrzmdWW-y2E_o-AFxVlzVwAKQtxoSj_1fDIhlSgYvHi6u6zEfD2kuwpCpeSXTD3wanw_Ch0_i7PICdwgjJ0wSILYCcM08fat1LPfZKmYXGzI-ZKzsiBqycpy8I8cCrqiwI0-6Oq9JIoc3ELgh74TJkHmhEmYOlkc-o4XJHHmeGEcx46XZEngeGkaRo6fRa7f23QQB67vhF4WR10BwIBu4kSel4ZOlMVBvE8kvm9EUhaS63xJXq9qMOIVq3TvL5TRsv2nFg8rlTRKHSMZL0iteNzQO1hGoZs0kvJDL7tWXkHmh94-qcWxG1rZhUkURY0E_TAKnSiIs8SJ0iCFn1ngXy_ZwEjW8kIO6VS35utT_Qz08EKNwvgQyYZpmDixn4V7ZBxmQbhH0l7mh67je27qNVKPkv226qWZ22ggTf0EfkbxJ7QRROk-nbihH2w142fX6Me9SUuH_4_gf6eGvNSPD1FTFHih0VUae7GThWnU11oUBgPdJX52mAb9OPNaPbruXk8y2gw8WF4QJfs16waJ1W-QpWl8k5bj1Mt6ug6TJMpu0njsZq4Txb4XO1EcxvAzCyInShLP3WsPXhA7URbE1jac2I3TyIn9OEn22cmd_g3QZ2E6QZjdwn68OPEdzw_ixPHQHq61qChNI8eLwyy73rrSzAscL_M8_26W5sPVPfaG9hPEcZA5QZx64Q0WGGRZmhxoh16S7LHGMIs8_2abjIOHt8xb_4nRv94avciapB951i5dEKrvBjsW6qVxx0zj1HWdNAgzJ43ibMdqXS_wHM8N0k9ZcAiL69kxTHnf1hxFSWPToFjHT8PA-4R9x2HYt3I_DNK-rYcuWvmuxccZoJoEsc3B1u_COkPP9bPGE3wXbN1Hf-h5hRuErW9EUXiYh6Ru4DphiuNkLoDzzA-ioefE2fX-E3lh9gkviuJw4Euu79_oUUES9_3KC93Aif0QPrnOx275FfgHrhu82EEvC4PgMFfre5kbe3tdLcwCb8ffEi8yTpeEfniz53lR3Pc_L06ye_HCJE1v44te6IY3eWScxL7jJyFcTeIkHPioF6aOn4WBv89f3SzJnMDzwUcP990wDV0niIJ0f-ba8eM4y_6MNweJv8-n_dTf5js39Z0Q3jhhmATBX-3rQRLFn_D4T_t6Enk3enySRbfx-OtPjP5Vzh3ch4eDAfTdPAqC6PPx9dj1b-3xXhaAhLIkyT4n7_czUMp9xYAkSz4VCXwY7c_FAz_Lsr1RIY6zf1dscBOs6VPw9c8gTsDPdBAt_MDtxgwnDtwkdOIgzZBqBD4XSFx8dSaqOV9YPte8OWdIZMPl9ob2rLr9mJBnb6p6rUm1Xs2YfD6JUkNwP5-wiq02GIvMZJ2blYZK9PnkF1Gx3u1v1EuhVHP_s6ftpGa15i2-_kVopr7vM7g_83yJETAX1b_WTAqpjsX8-EpSBiFOk0t36kdT9-howPwaastS1FQyQom-EscFm63nc5KXjErCqgWv2EnnRoVHOxXhWrFyjqOwSyY3REBTi-RYz7wSH4iosKTRUGBrcrVkFeGaFJwpxzxF86UdjazoBcMhibiqiF3BuiZakMB1H4HoBFTy0x45xxXOMBNKES00M3yQqMoN1PdMEart9HAj1YSWMNuG5FTKDaHbxZ427F8zpuGVSQ5HjnDUQVe8vQ86copfMiIqNiUflszow3DVj_extU6fw3J6YNW5Bqk-IXotKzVgxHmlBZkJveyuWTIl1jJnbVFZAggGiTLptB_O1rwsSAWqIyoHepPkkmue05IsuVZmL4s1LxjsteYVnG_TAh8WeF6JlsSbulMX86xD3rN34jVxp9E0mnouNGNwMg56mdNcmyr3nXjpNxZJ1BLMLoeEegrGwRWphCa02cqKUbWWDKQ2PTpCr-LV4simeri9tUsHn-xZ-AmutZbiD5ZrXjJcUsVYoUDxEgVrmk8knpK_M1aT3ypGpV4SqgglM1FsyLrSvNzfM3Fg_Irk4GNb_zDMEmy1_xDqChak6IoR9HuihDUiqltXANvkTBm1Gk9QU2K_o4HjDg64oOtuOS1l2vHqlNiDvSAmWsJUnEni4RB_CLBhOI1DKFEsF1XRPIhSKqSorZvufo2CXFHw1LmQRrlGhF48JfYogMIlKZFfMDhxtN05th4XbHVCKJlLppY42ZIqCDztAlQptJ38Z6YUWO2PklHQFloQk4DFyH-yK1aWTH6nyK9ypoikXDGwIpwNTXIu1uaZOb9kDojbBB3N6u8UKXl1oQhVar1iJj4IOUMpGeM38qypAv9WrZgHTakVLUtFZgyEhNd_R4dXmkpNrrheWn29t1yjQ2Ysp2vF9rdyMHrVdKOIWEPUBLuFwIpe2J9aC6JoLvmc52xKdk82XGPrnosiCVzLNqFcuDYrVmbJsI8XuSZew0hJdkVlcdrvhXQMobWiv7XjEhuGIDU14wV2IIKP2Pvoal0yjfdRTQJ_2gZjWGc34MOG7C4Cb7rD_MPjYURoWYorE57tojCMOzYckUKsZxDvMOtT_JpMwUq6QUHgrUbZ6Ni2dYuRhOYXje9PSXvIp41a87mQBTSUSbFGRcBDOV3VlC8qWFvciqaGTAkzTY-O3tJaHYG9vdAlVaQuaQVDioqRUlSLgdLX9ULSgk2R4G6yUMU-Nq1QWAquobEynKbAgANhpRTwGeY9yRRXmlY5O8VRhmw4oXP4CRbShLI31XytMNpCDiMvS5R6VWxJTbsiyWhpkmN-k8VrzP2UqJLnkFrIin7kq_VqsHEUGVXbZmctRGlihyCSzSG0zJi-YqxCTakpebONTlFEZqATRXrnPXGw4flttIN-8F5gzqd2MDRLa6Lmih89slhhBUej9Lpg6BZe6D4iK1pRh9SUF2QGJjTbkN6R42ljFQ2eQfb3BGvZuRSrvh3V5drcRtd6KSAsLwCoSYhsTBEvC8DUEteB4JEvTSyBtewGCKfvzg7pH2DBfVISu8d2fVuTp2tJTaQIA6JqKtm0z7nlFE49oG6rbUix7kgxBICzuoTPyUasSb4UwkRvAYikh5BOCQcoCT4hCzRIkosV64QqveSyIFoCJDF-hq6uiFoCnuQGiaLyjhODV6bklRT1cMfW2_tRjs87arGjSgAkgNoBj_xaN5tsrALVJmm1YCew3JJWhSLeNLISUNa1jGKVNqGpd86eXDBWAySGDXWfZJesso_vxL8msuFyqWLduAauw3vxDHFzYzcbscasV3WgTB_BHwxpELm8Eh9MFF3Xpwb804rQorAFwHaSBu-gLGzwrYrOIO0s4NVWbb0WPcqiA-YR8NR1yVlhUKHZs4GDpk7o1wjUfEexEyVhBVA7KYKxoRH-lPxaITBUyoFAnTPSP8y09dezJV-Br51rOp-DBV4xWkP5xDTxHUi2YKFYEsErVbOqwEiBvmpKH4QvStNFizXVFa0xiEzJe2YQVF8lphSbs6tmySdYVdmKiis7prUltBGY3oMaC6yaSWPIe75IimYk2TGIdtMxJa7JHDGQmM-NIYPp7hRM1phAdtOhg0FoDdzjJlsLURbgt4jJeAWy0uWmASj9tNAmLZSiFsZnZgxkz4Hck-tagyEYkNOGWK1hQYLUEsIMGmibVGaS0QtlbMfCPyLZglVMIlw4NTsE1SFxAHpEe93qWE3JC_3fXPLvFHnFVQG6efyjKAtyxmVeMv0ETJRRiQaIkUlh0E4jh6SxQ9LEIWmKu8oCI9ZXa3UxK9EeUUdveVHhu5cScktnvMQ1Gb3mFQhIyEIZk9dLxi1qR_rT7NF86k1dshIFnOuVyrG1CUp9Q0QN-6blFCKzzJk6IbVgfjFryzxIKdKiqRoslmA147t-fOz5x15wSpZa1-rk6dMV_ShFWU4Xi6cwyFMsRY-x1FRPmTHn4wLM-bjk-fK4c508XtJLkQPNiRD9ByFnvChYRd5zzZSpPp3B1N6T7dy1YDicmuZ5Z_anb73frv5LB3-cnSny-NXrF6_ev3j50vvgoFTOWmIFHP33hljZN08DTrwUyxmIQTiEKQqQGmAfbY1U0XID8V6Al1WMPF5XFxXYvaporZZCk5U9yfhkenR0rlltEuDRMTnwjCHe8qJbkdik2T6G6cnGP4M5TRjHu5qYapElZmbNV8yGE2OV1nWotk9CfLd1C0XSnCHo7tNG8OimCfeijYLwYZdGumZihHwY6fQS_ByK9tnmtMcoYcVraKV2s9_16KUCIKoH7NIKBGfmcjqs03QgzGuog8ZViKghQjTY3a7dRhoI6tsanUpGsUBHtuE7iyiOS37JIPNVwIlUSss1KAVqdXTqaZeu20nGiLggCM1s5WJ0sBKXiMsNGOSgms0uAQRxc2rs6hOHRD9xBe0FYgGSDAF5vCOmJyatMwPdWtIKAFTJjjsYA4EAko-0ypdCnuyQK1bezTMdUg9z9xYJ2Kx5I2rpWLKlKPcAlC4hMwQlDT1j00uPiWmrH66tQSKL0FtTh6TKlw05axIt3AygBqp9UBYtG5Ryiqm9ZhUtNVahS65bMzb6NuySyf2LSkgoXIf0Ee-VyqC_Y69Zu7WJWx7H7fbjImNzzGLOLV9qHmcfudLqxJyFMePDAcxVzSpET2aqLevVsChb7N8CgJaJMTWgXrKVY6ql9_TKwjMLQlQNc9vFAnGzlz5ZV6XIL7YJmniuY_McU1v-pKk12Eeaa6sww5383YAQ_OQt7LOlUbpIhJfFd6o9kLbNoo1kMXFbLgXSDy6UFZaZNG_Jiyu6Iat1viQlEGVDhIXRsLMfz4XA1FTPQOP0WZw-g9MKIPCtQdz-MDLev2XVTK02W2_U3kFOmlgOempJLkWiR9cTBGZeqhvtMlqClgbhvVldOygpBDMETgsXW5syPCCUiwagK1OGKi0ZLPiKlhcNz0O1lny21gx4hgLwjw0QfTE41he6-c0x8VrVwG7B-ob0DFHIai4YqHq6j5F93CNin7RhtmQL4PNhRmul3cOPtByEX-v1JySIemIzXEb0iGBNvl2ttYZbHaDu3rpD8EHBaMr0wDN0sWpUxtueC9C3nZBiEpmB_gb3I5kMRqC2VGIJpqV2RTvbkNA7DrNHDnoERFRD5NxUsxtNCfDqNDOVGzXkuVFDdjoo6Je0vGRN16ikm51eFuR9U54a9FWZ4rMpi4q1qT4sVQ1RYSZWMwrgvq1buw0uEEUnGQ5jgukBUEWUgGij7ovDBSBS043tDxAKJCaS4_sIKEvJDsoy2KBkn6z3rOkdfCq8jT9NnsMAxFX_0ROjyG6xRwomEZdhaR_3AlCJHbtKEF6BOVZ693Gnra_FvPEmw4rNNlhbDhnePbS2lc4F2yiNRmJ6mchy0wHHrcRO5W25OMDdx5bTRn1Y1zg1WlKipY9s13MfPT4cW1tAgyGy8ZMOPcqV4TwHJFYDia73EFxK0XjKHjoCWYNLyktku1E5EASPbfgIDMjGdNjk4C0X37bAMIpgHwwDo1hD96_biELHrFl1OsRNb3pBN4ye9JMsDDwlv4ADf6fIS65ZAz5qaPZxW5BTAG3HLXVfWOVyiFHzdVUw5EnTyJr7XQ63m8PHtDb72QKoBgZdsJJhqcIrrpasODEtBgNZD-ki7FtRUah-LYc0DfYBGVaHbVjbpuadhc_YknfqnaYJgQ90-hA2XgBxBuPzarpD7bf1Csi42x047d76GGl7iO1P9hCzjz3fffQE5dKaOftYG1hrdtGj98ljGM1kThzSNiLQIsVqxmHK1brUHOgCafxFC0Jn0AH0XA9DR0vpwhjTYRdjaHmYyxbCFNfdNIOmcTIs4mzWWIqyaBhC28ltIjQA1Dm4BriEKYTpNZ3YKXmxy352KowOEWopErXDogqJRGFzVGTYlyiKJuagsi8BqxsIg8FAwV32yEctuLKmgrQeoXIFGwTz55XZ7IppqIxs_XvLU_ptYjHtOwQnNmAP6iXN6pNPdtKcZlbT524ndoyz_oDaBplKDbLqD99WRqJhgbEgQm7SlEQGzbZBsBU-9Jk6pcxub4lWhpQBIlKJThsIMsucV7QsmzM1w_wAsKKy7SLkIxqPAVpRdXISSHHbHwUDQBpk27gFlJY0ftRvtU2HBmLlj6efWiwzbF6bBksv4Bj8YQ3hdkfJb3WvCbFG0njilFb55sQc1MlpBcVIvoTuUUOkVZsdGARfzVbboFlvR2_SOAiwPYTxB_hop54x6UX1M9RjUzrB-Z8eg7BDwzUl01oxEyKxBfYWovTjPRDIDNUHaZJhA0U92fY_jDZMHIYuruCVVthhZUWTqfsKw2DbE0xbZ_3E6OWGvLTHnpAvuhLb6tkc6G1IA0SM20r6hKyrq-bOFltLtn0cDLTXGmpbCBvCoI6EhpocAN326W2TmCviu4_Iki-wtHtxTUzFlN0UbxCH-wEcozIsqZcWGvLmugPSbeQykAmu2DqwKbSAILM0j7bdsxoiD-QD292k5G-BzfBXSKJBpNpWiA6hg2SANyDtyqscIBoDugHmeGXMrJ8tFIPuaIsH95f-aNwoYhCm_SMCYCw9MTkD_tSGoqYOqzTSfI__5mH2LUu7LVOGGjN9RzUHmP8SOUFJHkfY39-zJgeXorDs7HBUELuftEeJMECBWdpDG2p6dPROvEReBrx3gX_fYEg5gxdzhcfmrF2I6q7gECG2tv7e9LzMuT6D1iBdNwe-4DUeugCe3eYGyG6nTeKxJgRn9K1FgMWsRMHK5gCPOZ1hvEqsuIYY1VQFWOybfg_mH0D6TUKyFgpdEcceFrSnBO1Rw6Z5Mn321JyWPXr29B3Vy1_nL4Eo4NXC__7_AdEMoOs=",
+    "codeHash": "0f4b0a5acba23e88213e49af70442c0c4ccf589f16fd049fca22bc64a5bd2c9a",
     "steps": [
       "campaign-contagion",
       "campaign-drain",
@@ -2001,7 +2100,7 @@
       ]
     },
     "leveling": {
-      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem needs character level 6. Keep Unearth as a body until Essence Drain arrives, then cast Contagion first and Essence Drain into the same enemy so the death spread carries both debuffs. Chain I and Rapid Casting I are the first supports; Unleash is also tier 1 and joins once a second support gem drops, and Considered Casting waits for item level 16. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. Withering Presence needs character level 10 and 30 Spirit, so it starts with the Act 1 Spirit reward; Convalescence waits for a second +30 Spirit source — the Act 3 reward or a Spirit amulet — at 32. Despair and Dark Effigy need level 31. Whispers of Doom at 45 allows the second curse, and it doubles activation delay, so curses are cast before the pack arrives. Blasphemy is not affordable during the campaign at 60 Spirit per curse.",
+      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem needs character level 6. Keep Unearth as a body until Essence Drain arrives, then cast Contagion first and Essence Drain into the same enemy so the death spread carries both debuffs. Chain I and Rapid Casting I are the first supports; Unleash is also tier 1 and joins once a second support gem drops, and Considered Casting waits for item level 16. Supports are socketed into the skill gem: a fresh gem has two support slots, and Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five, so each step's links assume that orb tier. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. Withering Presence needs character level 10 and 30 Spirit, so it starts with the Act 1 Spirit reward; Convalescence waits for a second +30 Spirit source — the Act 3 reward or a Spirit amulet — at 32. Despair and Dark Effigy need level 31. Whispers of Doom at 45 allows the second curse, and it doubles activation delay, so curses are cast before the pack arrives. Blasphemy is not affordable during the campaign at 60 Spirit per curse.",
       "facts": [
         "Contagion first, Essence Drain second: the spread happens when the affected enemy dies and copies both debuffs.",
         "Withering Presence is level 10 and 30 Spirit; it cannot be part of the level-1 or level-7 loadout.",
@@ -2009,7 +2108,7 @@
       ]
     },
     "maps": {
-      "text": "The Atlas plan is one long Energy Shield upgrade. Void is the next damage notable because cursed enemies lose chaos resistance; the recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Item level 55 brings Chaos Mastery and Heightened Curse, so Essence Drain gains a level and Despair gains 25% curse magnitude for 140% mana, paid back by Efficiency II. Spirit is the budget: 100 from the campaign plus the authored gear reaches 193 at 70, which pays for Withering Presence, Convalescence, Ravenous Swarm and a 60-Spirit Blasphemy aura with 43 spare. Eternal Life is available after the third trial at 60 and is shown in the level-70 tree. Drop Ravenous Swarm before Convalescence if the budget is short.",
+      "text": "The Atlas plan is one long Energy Shield upgrade. Void is the next damage notable because cursed enemies lose chaos resistance; the recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Item level 55 brings Chaos Mastery and Heightened Curse, so Essence Drain gains a level and Despair gains 25% curse magnitude for 140% mana, paid back by Efficiency II. Spirit is the budget: 100 from the campaign plus the authored gear reaches 193 at 70, which pays for Withering Presence, Convalescence, Ravenous Swarm and a 60-Spirit Blasphemy aura with 43 spare. Eternal Life can be taken with the second award at 40 if you choose it over Soulless Form; in this order it comes with the third trial at 60 and is shown in the level-70 tree. Drop Ravenous Swarm before Convalescence if the budget is short.",
       "facts": [
         "Void only pays on cursed enemies: Despair goes down first on every rare.",
         "Blasphemy costs 60 Spirit for one curse and its curse has 41-47% less magnitude.",
@@ -2043,7 +2142,7 @@
         "Re-checked against 18 supplied 1.0 Witch Lich exports and the 1.0 gem data: support acquisition now respects item-level tiers instead of using tier-5 supports from level 7.",
         "Spirit is a real ledger: Withering Presence and Convalescence at 30 each, Blasphemy at 60 for one curse, Ravenous Swarm at 30, and Blink removed because 60 Spirit bought no damage.",
         "Despair uses Focused Curse and Efficiency II so it lands through Whispers of Doom's doubled delay without tripling its mana cost; Temporal Chains is self-cast until Blasphemy is affordable at 70.",
-        "The endgame tree refunds Night's Bite (hit damage), Open Mind (mana regeneration) and Devoted Protector (armour) for the Withered Effect smalls and Wither Away, then adds Dark Entries and Patient Barrier at level 100."
+        "The endgame tree refunds Night's Bite (hit damage) and Open Mind (mana regeneration) for the Withered Effect smalls and Wither Away, then adds Dark Entries and Patient Barrier at level 100."
       ]
     }
   ],
