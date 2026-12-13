@@ -1979,9 +1979,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "max 205 = 60 quest (Freythorn+Azak) + 100 sceptre + 20 body + 25 amulet. Mighty 47.4% x 205 = 97.17 / 1.30 (Trusted Kinship) = 74.75 x 1.30 (Hulking Minions) = 97.17; Diretusk 39% x 205 = 79.95 / 1.30 = 61.50; Skeletal Warrior 22 flat; total 180.67 -> 181.",
+                "source": "max 205 = 60 quest (Freythorn+Azak) + 100 sceptre + 20 body + 25 amulet. Mighty 47.4% x 1.30 (Hulking) / 1.30 (Trusted Kinship) = 47.40%; ceil(205 x 47.40%) = 98. Diretusk 39% / 1.30 = 30.00%; ceil(205 x 30.00%) = 62. Skeletal Warrior 22 / 0.80 (Trusted non-companion penalty) = 27.5 -> 28. Total 188.",
                 "available": 205,
-                "required": 181
+                "required": 188
               },
               {
                 "check": "target",
@@ -2164,9 +2164,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "max 235 = 60 quest + 100 sceptre + 30 body + 30 amulet + 15 ring. Mighty 47.4% x 235 = 111.39 / 1.25 (Easy Going) / 1.30 (Trusted Kinship) = 68.55 x 1.30 (Hulking) = 89.12; Diretusk 39% x 235 = 91.65 / 1.625 = 56.40; Skeletal Cleric 21; Vulnerability self-cast = 0; no aura; total 166.52 -> 167.",
+                "source": "max 235 = 60 quest + 100 sceptre + 30 body + 30 amulet + 15 ring. Easy Going +25% and Companion Reservation +0% are additive increased efficiency (1.25); Trusted Kinship is 1.30 more. Mighty 47.4% x 1.30 (Hulking) / 1.25 / 1.30 = 37.92%; ceil(235 x 37.92%) = 90. Diretusk 39% / 1.625 = 24.00%; ceil(235 x 24.00%) = 57. Skeletal Cleric 21 / 0.80 = 26.25 -> 26. Vulnerability self-cast = 0. Total 173.",
                 "available": 235,
-                "required": 167
+                "required": 173
               },
               {
                 "check": "target",
@@ -2235,7 +2235,7 @@
           "label": "Third trial: Shared Companion Damage and the first six-link",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-60 trial is available, but hold its two points until level 77: with no maul and no spare Spirit, The Mórrigan's Balance does nothing here. This checkpoint keeps the sceptre set, the six-link companions and four ascendancy points.",
-          "watch": "Complete the third trial when convenient and hold the two points; do not take The Mórrigan's Balance yet. At level 77 take Shared Companion Damage and Mórrigan together with the maul and Treefingers ready. Only one weapon set is active; the sceptre set supplies Spirit and minion levels. Pain Offering needs a living skeletal minion; keep a Skeletal Cleric in the active set. Reserve the core companions and skeleton first, then the curse aura and defensive buffs only if Spirit fits.",
+          "watch": "Complete the third trial when convenient and hold the two points; do not take The Mórrigan's Balance yet. At level 77 take Shared Companion Damage and Mórrigan together with the maul and Treefingers ready. Only one weapon set is active; the sceptre set supplies Spirit and minion levels. Pain Offering needs a living skeletal minion; keep a Skeletal Cleric in the active set. Reserve the core companions and skeleton first; Blasphemy has only 0.5 Spirit of headroom here, so self-cast Vulnerability if the budget is short.",
           "reason": "Third-trial gate at level 60; the level 57-74 window has no export. The two trial points are held until 77, where the observed 75-96 maul/Treefingers setup makes Mórrigan functional; the verifier permits unspent trial points.",
           "trigger": {
             "from": 52,
@@ -2351,9 +2351,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "max 269.5 = (60 quest + 100 sceptre + 35 body + 35 amulet + 15 ring) x 1.10 sceptre increased Spirit. Mighty 47.4% x 269.5 = 127.74 / 1.625 = 78.61 x 1.30 (Hulking) = 102.19; Diretusk 39% x 269.5 = 105.11 / 1.625 = 64.68 (no Hulking); Skeletal Cleric 21; Blasphemy 60 / 0.80 (20% less non-companion efficiency) = 75; total 262.87 -> 263.",
+                "source": "max 269.5 = (60 quest + 100 sceptre + 35 body + 35 amulet + 15 ring) x 1.10 sceptre increased Spirit. Mighty 47.4% x 1.30 (Hulking) / 1.25 / 1.30 = 37.92%; ceil(269.5 x 37.92%) = 103. Diretusk 39% / 1.625 = 24.00%; ceil(269.5 x 24.00%) = 65. Skeletal Cleric 21 / 0.80 = 26.25 -> 26. Blasphemy 60 / 0.80 = 75. Total 269. Blasphemy is conditional: only 0.5 Spirit of headroom; self-cast if short.",
                 "available": 269.5,
-                "required": 263
+                "required": 269
               },
               {
                 "check": "target",
@@ -2545,19 +2545,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty 47.4% x 205 = 97.17 / 1.755 = 56.20 x 1.30 (Hulking) = 73.06; Plague 42.3% x 205 = 86.72 / 1.755 = 50.16 x 1.30 = 65.21; Skeletal Cleric 20; Vulnerability self-cast = 0; no aura; total 158.27 -> 159.",
-                "available": 205,
-                "required": 159
+                "source": "max 366 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.20. Additive increased companion efficiency = 25% Easy Going + 8% Companion Reservation = 1.33; Trusted Kinship 30% more = 1.30; combined 1.33 x 1.30 = 1.729. Mighty 47.4% x 1.30 (Hulking) / 1.729 = 35.64%; ceil(366 x 35.64%) = 131. Plague 42.3% x 1.30 / 1.729 = 31.80%; ceil(366 x 31.80%) = 117. Skeletal Cleric 20 / 0.80 = 25. Blasphemy 75. No aura. Total 348.",
+                "available": 366,
+                "required": 348
               },
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
                 "status": "inferred",
-                "source": "max 366 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.20. Mighty 47.4% x 366 = 173.48 / 1.25 / 1.30 / 1.08 = 100.34 x 1.30 (Hulking) = 130.44; Plague 42.3% x 366 = 154.82 / 1.755 = 89.55 x 1.30 = 116.42; Skeletal Cleric 20; Blasphemy 75; no aura; total 341.86 -> 342.",
-                "available": 366,
-                "required": 342
+                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty ceil(205 x 35.64%) = 74. Plague ceil(205 x 31.80%) = 66. Skeletal Cleric 25. Self-cast curse. Total 165.",
+                "available": 205,
+                "required": 165
               },
               {
                 "check": "target",
@@ -2649,7 +2649,7 @@
           "label": "The 89 gear pass: Hammer of Faith and minion levels",
           "main": "Companion: Mighty Silverfist",
           "summary": "The 89 exports add Hammer of Faith or a rare Giant Maul, +2 to +3 minion levels on the sceptre and +2 on the helmet and amulet. Evasion and deflection replace the campaign's life-only gear; the tree's defensive cluster is the same one the 87-91 exports use.",
-          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, Blasphemy and Wind Dancer; Ghost Dance is optional with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
+          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set is exactly at 427 Spirit with Wind Dancer; Wind Dancer is conditional and must be dropped if actual Spirit is below 427. Ghost Dance is optional only with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
           "reason": "Observed level 87-89 trees, skills and gear; the exact rare rolls are authored targets, not item snapshots.",
           "trigger": {
             "from": 77,
@@ -2749,7 +2749,7 @@
               "gems": [
                 {
                   "name": "Wind Dancer",
-                  "note": "Sceptre set only; drop on the maul set."
+                  "note": "Conditional at level 89: the full 427 Spirit budget is required; drop if short."
                 }
               ]
             },
@@ -2775,19 +2775,27 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "context": "active sceptre set / Spirit (Wind Dancer conditional)",
                 "status": "inferred",
-                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty 56.20 x 1.30 = 73.06; Plague 50.16 x 1.30 = 65.21; Skeletal Cleric 20; self-cast curse; total 158.27 -> 159.",
-                "available": 205,
-                "required": 159
+                "source": "max 427 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.40. Mighty ceil(427 x 35.64%) = 153. Plague ceil(427 x 31.80%) = 136. Skeletal Cleric 20 / 0.80 = 25. Blasphemy 75. Wind Dancer 30 / 0.80 = 37.5 -> 38. Total 427. Wind Dancer is the last 38 Spirit; drop it if actual Spirit is below 427.",
+                "available": 427,
+                "required": 427
               },
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active sceptre set / Spirit without Wind Dancer",
                 "status": "inferred",
-                "source": "max 427 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.40. Mighty 47.4% x 427 = 202.40 / 1.755 = 117.06 x 1.30 (Hulking) = 152.18; Plague 42.3% x 427 = 180.62 / 1.755 = 104.47 x 1.30 = 135.81; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 30 / 0.80 = 37.5; total 420.49 -> 421.",
+                "source": "same max 427 and companion/skeleton/Blasphemy costs; 153 + 136 + 25 + 75 = 389. This is the minimum functional sceptre set at level 89.",
                 "available": 427,
-                "required": 421
+                "required": 389
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "status": "inferred",
+                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty 74 + Plague 66 + Skeletal Cleric 25 + self-cast = 165.",
+                "available": 205,
+                "required": 165
               },
               {
                 "check": "target",
@@ -2976,7 +2984,7 @@
               "gems": [
                 {
                   "name": "Wind Dancer",
-                  "note": "Sceptre set only; drop on the maul set."
+                  "note": "Conditional: only 4-9 Spirit spare with Wind Dancer; drop if short."
                 }
               ]
             },
@@ -3008,19 +3016,27 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "context": "active sceptre set / Spirit (Wind Dancer tight)",
                 "status": "inferred",
-                "source": "max 215 = 100 quest + 50 body + 45 amulet + 20 ring (no sceptre). Mighty 47.4% x 215 = 101.91 / 1.755 = 58.94 x 1.30 = 76.62; Plague 42.3% x 215 = 90.95 / 1.755 = 52.60 x 1.30 = 68.38; Skeletal Cleric 20; self-cast; total 165.00 -> 165.",
-                "available": 215,
-                "required": 165
+                "source": "max 441 = (100 quest + 100 sceptre + 50 body + 45 amulet + 20 ring) x 1.40. Mighty ceil(441 x 35.64%) = 158. Plague ceil(441 x 31.80%) = 141. Skeletal Cleric 25. Blasphemy 75. Wind Dancer 38. Total 437; 4 Spirit spare. Drop Wind Dancer if short.",
+                "available": 441,
+                "required": 437
               },
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active sceptre set / Spirit without Wind Dancer",
                 "status": "inferred",
-                "source": "max 441 = (100 quest + 100 sceptre + 50 body + 45 amulet + 20 ring) x 1.40. Mighty 47.4% x 441 = 209.03 / 1.755 = 120.90 x 1.30 (Hulking) = 157.17; Plague 42.3% x 441 = 186.54 / 1.755 = 107.90 x 1.30 = 140.27; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 37.5; total 429.94 -> 430.",
+                "source": "same max 441; 158 + 141 + 25 + 75 = 399.",
                 "available": 441,
-                "required": 430
+                "required": 399
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "status": "inferred",
+                "source": "max 215 = 100 quest + 50 body + 45 amulet + 20 ring (no sceptre). Mighty ceil(215 x 35.64%) = 77. Plague ceil(215 x 31.80%) = 69. Skeletal Cleric 25. Total 171.",
+                "available": 215,
+                "required": 171
               },
               {
                 "check": "target",
@@ -3112,7 +3128,7 @@
           "label": "Level 100 target from the 94-96 exports",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-100 target is the 94-96 convergence: the level-96 tree plus three 94-96 consensus nodes (six nodes over the 94 checkpoint). It is a target, not a measured character: +2 minion levels on helmet and amulet, +3 on the sceptre, Hammer of Faith, Treefingers, and Spirit on every free slot.",
-          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, Blasphemy and Wind Dancer; Ghost Dance is optional with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
+          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set is tight with Wind Dancer (4 Spirit spare at 94, 9 at 100); Wind Dancer is conditional and should be dropped if actual Spirit is short. Ghost Dance is optional only with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
           "reason": "Inferred level-100 target from the level 94-96 exports and the pinned tree; no level-100 export exists and no PoB measurement is claimed.",
           "trigger": {
             "from": 94
@@ -3216,7 +3232,7 @@
               "gems": [
                 {
                   "name": "Wind Dancer",
-                  "note": "Sceptre set only; drop on the maul set."
+                  "note": "Conditional: only 4-9 Spirit spare with Wind Dancer; drop if short."
                 }
               ]
             },
@@ -3248,19 +3264,27 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "context": "active sceptre set / Spirit (Wind Dancer tight)",
                 "status": "inferred",
-                "source": "max 225 = 100 quest + 50 body + 50 amulet + 25 ring (no sceptre). Mighty 47.4% x 225 = 106.65 / 1.755 = 61.68 x 1.30 = 80.18; Plague 42.3% x 225 = 95.18 / 1.755 = 55.05 x 1.30 = 71.57; Skeletal Cleric 20; self-cast; total 171.75 -> 172.",
-                "available": 225,
-                "required": 172
+                "source": "max 455 = (100 quest + 100 sceptre + 50 body + 50 amulet + 25 ring) x 1.40. Mighty ceil(455 x 35.64%) = 163. Plague ceil(455 x 31.80%) = 145. Skeletal Cleric 25. Blasphemy 75. Wind Dancer 38. Total 446; 9 Spirit spare. Drop Wind Dancer if short.",
+                "available": 455,
+                "required": 446
               },
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active sceptre set / Spirit without Wind Dancer",
                 "status": "inferred",
-                "source": "max 455 = (100 quest + 100 sceptre + 50 body + 50 amulet + 25 ring) x 1.40. Mighty 47.4% x 455 = 215.67 / 1.755 = 124.74 x 1.30 (Hulking) = 162.16; Plague 42.3% x 455 = 192.47 / 1.755 = 111.32 x 1.30 = 144.72; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 37.5; total 439.38 -> 440.",
+                "source": "same max 455; 163 + 145 + 25 + 75 = 408.",
                 "available": 455,
-                "required": 440
+                "required": 408
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
+                "status": "inferred",
+                "source": "max 225 = 100 quest + 50 body + 50 amulet + 25 ring (no sceptre). Mighty ceil(225 x 35.64%) = 81. Plague ceil(225 x 31.80%) = 72. Skeletal Cleric 25. Total 178.",
+                "available": 225,
+                "required": 178
               },
               {
                 "check": "target",
@@ -3428,7 +3452,8 @@
         "Treefingers (Riveted Mitts) ignores the Strength requirement of the main-hand weapon and is the enabler for a Giant Maul or Hammer of Faith.",
         "Three exports take eight ascendancy points: level 76 and one level-94 sample use Spirit + Movement Speed; the level-95 sample uses Spirit + Idolatry. Both level-96 exports and the other level-94 samples stop at six.",
         "Idolatry gives 10% companion damage per Idol and -4% all elemental resistance per non-Idol augment; the optional Idolatry variant assumes at least one socketed idol.",
-        "Hulking Minions is a 30% more reservation multiplier on each supported companion. Trusted Kinship applies 20% less non-companion reservation efficiency, so Blasphemy 60 becomes 75 and Wind Dancer/Ghost Dance 30 become 37.5 in the itemized budgets."
+        "Hulking Minions is a 30% more reservation multiplier on each supported companion. Trusted Kinship applies 20% less non-companion reservation efficiency, so Skeletal Warrior/Cleric, Blasphemy and Wind Dancer/Ghost Dance pay it: 22 becomes 28, 21 becomes 26, 20 becomes 25, 60 becomes 75 and 30 becomes 38 after per-skill rounding.",
+        "Companion efficiency is additive for increased modifiers and multiplicative for more modifiers: at 77+ the 25% Easy Going and 8% Companion Reservation give 1.33, then Trusted Kinship 30% more gives 1.33 x 1.30 = 1.729 (not 1.755). At 52-61 only the 25% increased modifier is present, so 1.25 x 1.30 = 1.625."
       ]
     },
     "bossing": {
