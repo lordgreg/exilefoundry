@@ -5,8 +5,7 @@ import { copyText } from '../download.ts';
 
 /**
  * One published code per guide. PoE 1 carries every measured step; PoE 2
- * carries one authored checkpoint because its gear is target data, not a
- * measured item snapshot.
+ * carries each authored checkpoint including exact named gear targets.
  */
 export default function PobCodeActions({
   buildId,
@@ -25,7 +24,7 @@ export default function PobCodeActions({
     <div>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
         {isPoe2
-          ? `One code, every step: each authored step is its own passive tree, skill set and item set. PoB opens on the ${pob.checkpoint} step; switch the tree, skill set or item set to read another step. PoB has one global character level, so each set title carries its step level. Items are omitted; use the Gear section for the authored targets.`
+          ? `One code, every step: each authored step is its own passive tree, skill set and item set. PoB opens on the ${pob.checkpoint} step; switch the tree, skill set or item set to read another step. PoB has one global character level, so each set title carries its step level. Exact named equipment targets are included; unresolved targets are listed in PoB notes.`
           : 'One code, every step: each measured step is its own passive tree, item set and skill set, and the notes carry the introduction and what changes at each step. PoB opens on the red-map step; switch tree, item set or skill set to read another step. Measurements above are bound to each exact step setup.'}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">

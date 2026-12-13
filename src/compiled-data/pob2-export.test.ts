@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { POE2_GUIDES, poe2OrderedSteps } from './poe2-guides.ts';
+import { poe2CanonicalCheckpoint } from '../core/poe2/guide-checkpoints.ts';
+import geometry from '../generated/poe2/tree-geometry.json';
 
 function activeSpecNodes(xml: string): { nodes: number[]; active: number } {
   const tree = /<Tree [^>]*activeSpec="(\d+)"/.exec(xml);
@@ -22,7 +24,8 @@ describe('published PoB 2 exports', () => {
       const steps = poe2OrderedSteps(guide);
       const stepIds = steps.map((step) => step.id);
       expect(pob.steps).toEqual(stepIds);
-      expect(pob.steps).toContain(pob.checkpoint);
+      expect(pob.checkpoint).toBe(stepIds[0]);
+      expect(steps[0].level).toBe(1);
       expect(pob.ref).toBe('v0.25.0');
       expect(pob.codeHash).toMatch(/^[a-f0-9]{64}$/);
       expect(createHash('sha256').update(pob.code).digest('hex')).toBe(pob.codeHash);
@@ -42,7 +45,34 @@ describe('published PoB 2 exports', () => {
       expect(ascendancy?.[1]).toBe(guide.ascendancy);
 
       const { active, nodes } = activeSpecNodes(xml);
-      expect(active).toBe(stepIds.indexOf(pob.checkpoint) + 1);
+      expect(active).toBe(1);
+      expect(xml).toContain('activeItemSet="1"');
+      expect(xml).toContain('activeSkillSet="1"');
+      const specs = [...xml.matchAll(/<Spec [^>]*nodes="([^"]*)"/g)];
+      const geometryById = new Map(geometry.nodes.map((node) => [Number(node.id), node]));
+      const itemSets = [...xml.matchAll(/<ItemSet [^>]*>([\s\S]*?)<\/ItemSet>/g)];
+      const items = new Map([...xml.matchAll(/<Item id="(\d+)">([\s\S]*?)<\/Item>/g)].map((match) => [match[1], match[2]]));
+      for (const [index, step] of steps.entries()) {
+        const snapshot = poe2CanonicalCheckpoint(guide, step.id);
+        const expected = [...snapshot.tree, ...snapshot.ascendancy].filter((id) => {
+          const node = geometryById.get(id);
+          return !node?.classesStart?.length && !node?.ascendancyStart && !node?.onlyImage;
+        }).sort((a, b) => a - b);
+        const actual = specs[index][1].split(',').filter(Boolean).map(Number);
+        expect(actual, `${guide.id} ${step.id} nodes`).toEqual(expected);
+        const slots = [...itemSets[index][1].matchAll(/<Slot name="([^"]+)" itemId="(\d+)"\/>/g)];
+        expect(slots.length).toBeGreaterThan(0);
+        const equipment = [...snapshot.gear, ...snapshot.charms];
+        expect(slots.length).toBeLessThanOrEqual(equipment.length);
+        for (const [, , id] of slots) expect(items.get(id)).toBeDefined();
+        for (const target of equipment) {
+          const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+          const rendered = slots.map(([, , id]) => items.get(id) ?? '');
+          const name = escape(target.base.replace(/^(Rare|Magic|Normal) /i, ''));
+          const equipped = rendered.some((raw) => raw.includes(name) && target.mods.every((mod) => raw.includes(escape(mod))));
+          if (!equipped) expect(xml).toContain(escape(`Gear target ${target.slot}: ${target.base}`));
+        }
+      }
       for (const id of guide.tree.ascendancyAllocations?.[pob.checkpoint] ?? []) {
         expect(nodes, `${guide.id} is missing ascendancy node ${id}`).toContain(id);
       }

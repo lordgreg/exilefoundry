@@ -64,7 +64,7 @@ test('both game formats and real authored guide comparison', () => {
 test('repository PoB exports decode with active character level and gear coverage', () => {
   for (const [game, code, expectedLevel] of [
     ['poe1', readFileSync('public/builds/absolution-guardian.pob', 'utf8').trim(), 90],
-    ['poe2', read('src/builds-poe2/minion-army-spirit-walker.json').pob.code, 52],
+    ['poe2', read('src/builds-poe2/minion-army-spirit-walker.json').pob.code, 1],
   ]) {
     const id = 'test-' + randomUUID();
     const local = `.cache/evidence/${game}/${id}`;
@@ -72,9 +72,12 @@ test('repository PoB exports decode with active character level and gear coverag
       run('import', game, id, code + '\n');
       const observed = read(local + '/analysis.json').cohorts[0].levels[0];
       assert.equal(observed.level, expectedLevel);
-      assert.ok(observed.representative.nodes.length > 0);
-      assert.ok(observed.supports.length > 0);
-      assert.equal(observed.missingGear, game === 'poe2' ? 1 : 0);
+      if (game === 'poe2') assert.equal(observed.representative.nodes.length, 0);
+      else {
+        assert.ok(observed.representative.nodes.length > 0);
+        assert.ok(observed.supports.length > 0);
+      }
+      assert.equal(observed.missingGear, 0);
     } finally { rmSync(local, { recursive: true, force: true }); }
   }
 });

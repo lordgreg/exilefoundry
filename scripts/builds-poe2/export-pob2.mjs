@@ -8,13 +8,12 @@
  * title carries its modeled level.
  *
  * Per-weapon-set persistent skill activation is not encoded: every authored
- * group is emitted for both sets. The code is a structural tree/skill export
- * and does not validate per-set Spirit reservations or authored gear.
+ * group is emitted for both sets. Equipment is an authored target, not a
+ * measured snapshot; per-set Spirit reservations are not validated.
  *
  * The pinned headless PoB 2 import is the authority: the script asks it to load
  * the XML, then asserts that every intended passive and ascendancy node survived
- * in every step. Items are deliberately omitted; the guide's gear is authored
- * target data, not a measured item snapshot.
+ * in every step. Exact authored equipment is exported as targets, not measured snapshots.
  *
  * This step needs the pinned PoB 2 checkout and a LuaJIT with lua-utf8. It is
  * not part of `npm test` or the browser build. Use `pob:check:poe2` to verify
@@ -36,6 +35,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { deflateSync, inflateSync } from 'node:zlib';
+import { poe2OrderedSteps as orderedSteps, poe2CanonicalCheckpoint } from '../../src/core/poe2/guide-checkpoints.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
@@ -43,6 +43,8 @@ const HELPER = resolve(ROOT, 'scripts/builds-poe2/pob2-export.lua');
 // PoB2 release v0.25.0 (2026-12-11) is the first release that ships the PoE 2
 // 1.0 tree. The tag points at commit `9a094f80`.
 const POB2_REF = 'v0.25.0';
+// Reviewed importer differences for this pin. Never silently accept new losses.
+const KNOWN_IMPORT_DIFFERENCES = JSON.parse(readFileSync(join(dirname(HELPER), 'pob2-known-import-differences.json'), 'utf8'));
 
 const GEM_ALIASES = {
   'Bind Spectre': 'Spectre: {0}',
@@ -102,49 +104,8 @@ function decode(code) {
   return inflateSync(Buffer.from(code, 'base64url')).toString('utf8');
 }
 
-function orderedSteps(guide) {
-  return ['leveling', 'maps', 'endgame'].flatMap((root) => guide.steps[root]?.sub ?? []);
-}
-
-/** The step the published code opens on: maps-entry, else the first maps step. */
-function checkpointFor(guide) {
-  const ids = orderedSteps(guide).map((step) => step.id);
-  if (ids.includes('maps-entry')) return 'maps-entry';
-  return ids.find((id) => id.startsWith('maps-')) ?? ids[ids.length - 1];
-}
-
 function stepTitle(step) {
   return `Lv ${step.level} — ${step.label ?? step.main ?? step.id}`;
-}
-
-/** Shortest path to each target; returns every node on those paths. */
-function closure(targets, start, allowed, adjacency) {
-  const nodes = new Set();
-  const dropped = [];
-  for (const target of targets) {
-    if (target === start) continue;
-    const verdict = allowed(target);
-    if (!verdict.ok) {
-      dropped.push({ id: target, reason: verdict.reason });
-      continue;
-    }
-    const previous = new Map([[start, null]]);
-    const queue = [start];
-    for (let head = 0; head < queue.length && !previous.has(target); head += 1) {
-      for (const next of adjacency.get(queue[head]) ?? []) {
-        if (previous.has(next) || (next !== start && !allowed(next).ok)) continue;
-        previous.set(next, queue[head]);
-        queue.push(next);
-      }
-    }
-    if (!previous.has(target)) {
-      dropped.push({ id: target, reason: 'unreachable' });
-      continue;
-    }
-    for (let at = target; at !== null; at = previous.get(at)) nodes.add(at);
-  }
-  nodes.delete(start);
-  return { nodes, dropped };
 }
 
 export function buildSkillGroups(step, gemsByName) {
@@ -218,54 +179,24 @@ function buildStep(guide, step, tree, gemsByName) {
   const ascendancy = characterClass.ascendancies[guide.ascendancy];
   if (!ascendancy) throw new Error(`unknown ascendancy ${guide.ascendancy}`);
 
-  const adjacency = new Map();
-  for (const [id, node] of Object.entries(tree.nodes)) {
-    adjacency.set(Number(id), node.links.map(Number));
-  }
-  const nodeById = (id) => tree.nodes[String(id)];
-
-  const normalTargets = (guide.tree.checkpoints?.[step.id] ?? []).map(Number);
-  const normal = closure(
-    normalTargets,
-    characterClass.startNodeId,
-    (id) => {
-      const node = nodeById(id);
-      if (!node) return { ok: false, reason: 'unknown' };
-      if (node.type === 'OnlyImage') return { ok: false, reason: 'only-image' };
-      if (node.type === 'ClassStart' || node.type === 'AscendClassStart') {
-        return { ok: false, reason: 'start' };
+  const checkpoint = poe2CanonicalCheckpoint(guide, step.id);
+  const nodes = [];
+  const dropped = [];
+  for (const [ids, asc] of [[checkpoint.tree, false], [checkpoint.ascendancy, true]]) {
+    for (const id of ids) {
+      const node = tree.nodes[String(id)];
+      if (!node) throw new Error(`${guide.id} ${step.id}: unknown node ${id}`);
+      if (['ClassStart', 'AscendClassStart', 'OnlyImage'].includes(node.type)) {
+        dropped.push({ id, reason: node.type === 'OnlyImage' ? 'only-image' : 'start' });
+        continue;
       }
-      return node.ascendancyName ? { ok: false, reason: 'ascendancy' } : { ok: true };
-    },
-    adjacency,
-  );
-
-  const ascendancyTargets = (guide.tree.ascendancyAllocations?.[step.id] ?? []).map(Number);
-  const ascended = closure(
-    ascendancyTargets,
-    ascendancy.startNodeId,
-    (id) => {
-      const node = nodeById(id);
-      if (!node) return { ok: false, reason: 'unknown' };
-      if (node.type === 'AscendClassStart') return { ok: false, reason: 'start' };
-      return node.ascendancyName === guide.ascendancy
-        ? { ok: true }
-        : { ok: false, reason: 'wrong-ascendancy' };
-    },
-    adjacency,
-  );
-
-  const dropped = [...normal.dropped, ...ascended.dropped];
-  const fatal = dropped.filter((entry) => entry.reason !== 'only-image' && entry.reason !== 'start');
-  if (fatal.length > 0) {
-    throw new Error(
-      `${guide.id} ${step.id}: ${fatal
-        .map((entry) => `${entry.id} (${entry.reason})`)
-        .join(', ')}; fix the authored tree before exporting`,
-    );
+      if (asc ? node.ascendancyName !== guide.ascendancy : node.ascendancyName) {
+        throw new Error(`${guide.id} ${step.id}: wrong allocation category ${id}`);
+      }
+      nodes.push(id);
+    }
   }
-
-  const nodes = [...new Set([...normal.nodes, ...ascended.nodes])].sort((a, b) => a - b);
+  nodes.sort((a, b) => a - b);
 
   const { skills, warnings, mainSocketGroup } = buildSkillGroups(step, gemsByName);
   if (skills.length === 0) throw new Error(`${guide.id} ${step.id}: no resolvable gem groups`);
@@ -281,6 +212,40 @@ function buildStep(guide, step, tree, gemsByName) {
     characterClass,
     ascendancy,
   };
+}
+
+/** Exact named items only; generic targets stay in notes, never guessed. */
+function buildItemSets(guide, built, tree) {
+  const items = [];
+  const sets = built.map((entry, index) => {
+    const snapshot = poe2CanonicalCheckpoint(guide, entry.step.id);
+    const slots = [];
+    entry.items = {};
+    for (const item of [...snapshot.gear, ...snapshot.charms]) {
+      const base = item.rarity === 'UNIQUE' ? tree.uniques[item.base] :
+        (tree.bases[item.base] ? item.base : item.base.replace(/^(Rare|Magic|Normal) /i, ''));
+      const metadata = tree.bases[base];
+      if (!metadata) {
+        entry.warnings.push(`Gear target ${item.slot}: ${item.base} — ${item.mods.join('; ')} (no exact PoB2 base; not equipped)`);
+        continue;
+      }
+      const rarity = item.rarity ?? 'RARE';
+      const offhand = ['Shield', 'Focus', 'Quiver', 'Buckler'].includes(metadata.type);
+      const explicitSwap = /weapon set 2/i.test(item.note ?? '');
+      const slot = item.slot === 'Weapon 2' && (explicitSwap || !offhand)
+        ? (offhand ? 'Weapon 2 Swap' : 'Weapon 1 Swap') : item.slot;
+      const raw = [`Rarity: ${rarity}`,
+        ...(rarity === 'RARE' ? ['Authored target', base] : rarity === 'UNIQUE' ? [item.base, base] : [base]),
+        ...(item.ilvl ? [`Item Level: ${item.ilvl}`] : []),
+        'Implicits: 0', ...item.mods].join('\n');
+      const id = items.length + 1;
+      items.push(`<Item id="${id}">${xmlEscape(raw)}</Item>`);
+      slots.push(`<Slot name="${xmlEscape(slot)}" itemId="${id}"/>`);
+      entry.items[slot] = base;
+    }
+    return `<ItemSet id="${index + 1}" title="${xmlEscape(stepTitle(entry.step))}" weaponSet="1">${slots.join('')}</ItemSet>`;
+  });
+  return [...items, ...sets].join('\n');
 }
 
 function guideNotes(guide, built, activeIndex) {
@@ -308,7 +273,7 @@ function guideNotes(guide, built, activeIndex) {
     `Step order\n${stepList}`,
     `PoB has one global character level. This code opens on ${active ? stepTitle(active) : 'the maps checkpoint'}. ` +
       'Switch the passive tree, skill set or item set to read another step; every set is titled with its modeled level. ' +
-      'Items are omitted because this guide gear is authored target data, not a measured item snapshot.',
+      'Equipment is authored target data, not a measured item snapshot; unresolved generic targets are listed in export notes.',
     exportWarnings.length > 0
       ? `PoB2 export notes\n${exportWarnings.join('\n')}`
       : '',
@@ -319,8 +284,8 @@ function guideNotes(guide, built, activeIndex) {
 
 function buildXml(guide, tree, gemsByName) {
   const steps = orderedSteps(guide);
-  const activeIndex = steps.findIndex((step) => step.id === checkpointFor(guide));
-  if (activeIndex < 0) throw new Error(`${guide.id}: no checkpoint step`);
+  const activeIndex = 0;
+  if (steps.length === 0 || steps[0].level !== 1) throw new Error(`${guide.id}: no checkpoint step`);
   const built = steps.map((step) => buildStep(guide, step, tree, gemsByName));
   const active = built[activeIndex];
   const specAttributes = (entry) =>
@@ -337,12 +302,7 @@ function buildXml(guide, tree, gemsByName) {
         `<SkillSet id="${index + 1}" title="${xmlEscape(stepTitle(entry.step))}">${entry.skills.join('')}</SkillSet>`,
     )
     .join('\n');
-  const itemSets = built
-    .map(
-      (entry, index) =>
-        `<ItemSet id="${index + 1}" title="${xmlEscape(stepTitle(entry.step))}" useSecondWeaponSet="false"/>`,
-    )
-    .join('\n');
+  const itemSets = buildItemSets(guide, built, tree);
   const notes = xmlEscape(guideNotes(guide, built, activeIndex));
   // `<Build targetVersion>` is the build's game data version, not the tree id:
   // PoB2 `GameVersions.lua` keeps `liveTargetVersion = "0_1"` for 1.0, and
@@ -420,8 +380,7 @@ function main() {
   let failed = false;
   for (const path of paths) {
     const guide = JSON.parse(readFileSync(path, 'utf8'));
-    const { xml, built, activeIndex, steps } = buildXml(guide, tree, gems);
-    const code = encode(xml);
+    let { xml, built, activeIndex, steps } = buildXml(guide, tree, gems);
 
     // The pinned importer is the oracle: every step's intended nodes and gems
     // must survive, and the code must open on the published checkpoint.
@@ -433,34 +392,48 @@ function main() {
         `${guide.id}: PoB 2 loaded ${state.class}/${state.level}, expected ${guide.className}/${built[activeIndex].step.level}`,
       );
     }
-    if (state.specs.length !== steps.length || state.skillSets.length !== steps.length) {
+    if (state.specs.length !== steps.length || state.skillSets.length !== steps.length || state.itemSets.length !== steps.length) {
       throw new Error(
         `${guide.id}: PoB 2 loaded ${state.specs.length} specs and ${state.skillSets.length} skill sets for ${steps.length} steps`,
       );
     }
-    if (state.activeSpec !== activeIndex + 1 || state.activeSkillSet !== activeIndex + 1) {
+    if (state.activeSpec !== activeIndex + 1 || state.activeSkillSet !== activeIndex + 1 || state.activeItemSet !== activeIndex + 1) {
       throw new Error(`${guide.id}: PoB 2 did not open on the published checkpoint`);
     }
     for (const [index, entry] of built.entries()) {
+      for (const [slot, base] of Object.entries(entry.items)) {
+        if (state.itemSets[index].slots[slot] !== base) throw new Error(
+          `${guide.id} ${entry.step.id}: item ${slot} ${base} failed import (got ${state.itemSets[index].slots[slot]})`);
+      }
       const specNodes = new Set(state.specs[index].nodes.map(String));
       const missing = entry.nodes.filter((id) => !specNodes.has(String(id)));
+      const extra = state.specs[index].nodes.filter((id) => !entry.nodes.includes(id) && !['ClassStart', 'AscendClassStart', 'OnlyImage'].includes(tree.nodes[String(id)]?.type));
+      if (extra.length) throw new Error(`${guide.id} ${entry.step.id}: unexpected nodes ${extra.join(', ')}`);
+      const knownMissing = KNOWN_IMPORT_DIFFERENCES[guide.id]?.[entry.step.id] ?? [];
+      if (JSON.stringify(missing) !== JSON.stringify(knownMissing)) {
+        throw new Error(`${guide.id} ${entry.step.id}: unexpected importer difference; expected [${knownMissing}], got [${missing}]`);
+      }
       if (missing.length > 0) {
-        throw new Error(
-          `${guide.id} ${entry.step.id}: PoB 2 dropped ${missing.length} intended node(s): ${missing.join(', ')}`,
-        );
+        const warning = `Pinned PoB2 importer dropped authored node IDs: ${missing.join(', ')}. The code preserves the official guide allocations; PoB2 may show fewer points.`;
+        entry.warnings.push(warning);
+        console.warn(`${guide.id} ${entry.step.id}: ${warning}`);
       }
       if (state.skillSets[index].groups.length === 0) {
         throw new Error(`${guide.id} ${entry.step.id}: PoB 2 loaded no gem groups`);
       }
     }
 
+    // Importer warnings must travel in the code, not just the generator log.
+    xml = xml.replace(/<Notes>[\s\S]*?<\/Notes>/, () =>
+      `<Notes>${xmlEscape(guideNotes(guide, built, activeIndex))}</Notes>`);
+    const code = encode(xml);
     const roundTripPath = join(workDir, `verify-${guide.id}-code.xml`);
     writeFileSync(roundTripPath, decode(code));
     const roundTrip = runLua('verify', roundTripPath);
     if (
       roundTrip.class !== guide.className ||
       roundTrip.level !== built[activeIndex].step.level ||
-      roundTrip.specs.length !== steps.length
+      JSON.stringify(roundTrip) !== JSON.stringify(state)
     ) {
       throw new Error(`${guide.id}: the encoded code does not round-trip`);
     }

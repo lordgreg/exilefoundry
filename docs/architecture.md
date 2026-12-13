@@ -22,6 +22,8 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 
 The PoE 2 guide also exports an in-game Build Planner file (`*.build`). `src/compiled-data/poe2-build-planner.ts` builds it from the same step snapshot the page renders, `src/generated/poe2/build-planner.json` maps guide node and gem names to the pinned official ids, and `src/sync/build-files.ts` reuses the folder-writing primitives while checking the filename, author and link before writing into the game's `BuildPlanner` folder. `src/sync/build-planner-sync.ts` rewrites a previously written file only when its stored hash still matches the file on disk, mirroring the filter snapshot contract.
 
+PoE 2 share-code exports use the canonical checkpoint (actual allocations, not the level-one opening-route preview), with the first tree, skill and item sets active. Exact named equipment targets are serialized using the pinned PoB2 base and unique data; unresolved generic targets remain in the export notes. The official and pinned PoB2 graphs can differ even for identical node IDs. The exporter never adds connector allocations to compensate; the headless importer reports any dropped official nodes in the exported notes and rejects unexpected allocations. The website point count excludes the free class start and decorative nodes.
+
 Inside `src/core/`, domain responsibilities are split into focused modules:
 
 - `archetypes/` — archetype types, validator, and curated matrix.
