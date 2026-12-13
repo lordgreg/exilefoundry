@@ -1,11 +1,6 @@
 import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
 import { poe2QuickStart } from './quick-start.ts';
 
-/**
- * The guide-top answer to "what do I press, when does the build come online,
- * and where does the tree start". Every value comes from the authored step
- * data; a guide without a `switchWhen` step has no quick start.
- */
 export default function QuickStartPoe2({
   guide,
   onSelect,
@@ -31,12 +26,12 @@ export default function QuickStartPoe2({
       aria-labelledby="quick-start-title"
       className="mt-5 rounded-xl border border-gold-400/25 bg-ink-900/40 p-4 sm:p-5"
     >
-      <p
+      <h2
         id="quick-start-title"
         className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300"
       >
         Quick start
-      </p>
+      </h2>
       <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <dl className="grid gap-4 sm:grid-cols-3 sm:gap-6">
           <div>
@@ -53,22 +48,19 @@ export default function QuickStartPoe2({
               </dd>
             )}
           </div>
-          <div>
-            <dt className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-              Main skill online
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-white">
-              {quickStart.online.skill}{' '}
-              <span className="font-normal text-zinc-400">
-                Lv {quickStart.online.level}
-              </span>
-            </dd>
-            {quickStart.online.previousMain && (
-              <dd className="mt-0.5 text-[11px] leading-snug text-zinc-400">
-                Replaces {quickStart.online.previousMain}
+          {quickStart.online && (
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                Main skill checkpoint
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-white">
+                {quickStart.online.skill}{' '}
+                <span className="font-normal text-zinc-400">
+                  Lv {quickStart.online.level}
+                </span>
               </dd>
-            )}
-          </div>
+            </div>
+          )}
           <div>
             <dt className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
               Start tree

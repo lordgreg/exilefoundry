@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import GuidePageShell from '../guide/GuidePageShell.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import BuildIntroduction from '../BuildIntroduction.tsx';
-import StepPicker from '../build/StepPicker.tsx';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
@@ -250,23 +249,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         aria-labelledby="guide-title"
         className="flex scroll-mt-24 flex-col gap-6"
       >
-        <div>
-          <h2
-            id="guide-title"
-            className="text-lg font-semibold tracking-tight text-white"
-          >
-            Guide
-          </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-            Pick a root step, then a sub-step. Everything below follows that choice:
-            tree, gems and gear. On smaller screens the Steps bar at the bottom
-            opens the same menu.
-          </p>
-        </div>
-
-        <div className="hidden lg:block">
-          <StepPicker roots={roots} step={step} onSelect={selectStep} />
-        </div>
+        <h2
+          id="guide-title"
+          className="text-lg font-semibold tracking-tight text-white"
+        >
+          Guide
+        </h2>
 
         {stepData && (
           <div className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
@@ -338,7 +326,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             </p>
             {previousMain && previousMain !== stepData.main && (
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                Until then: {previousMain}.
+                Previous checkpoint: {previousMain}.
               </p>
             )}
           </section>

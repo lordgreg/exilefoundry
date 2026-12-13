@@ -1,4 +1,4 @@
-import type { Poe2Guide, Poe2GuideStep } from '../../compiled-data/poe2-guides.ts';
+import { poe2OrderedSteps, type Poe2Guide } from '../../compiled-data/poe2-guides.ts';
 
 /** The three facts the guide top can state without measuring anything. */
 export interface Poe2QuickStart {
@@ -9,13 +9,10 @@ export interface Poe2QuickStart {
     skill: string;
     label?: string;
   };
-  /** The authored step that switches the guide's main skill on. */
-  online: {
-    stepId: string;
+  /** The first checkpoint using the guide's main skill, when it starts later. */
+  online?: {
     level: number;
     skill: string;
-    switchWhen: string;
-    previousMain?: string;
   };
   /** The first authored checkpoint with passive points to spend. */
   tree: {
@@ -25,34 +22,19 @@ export interface Poe2QuickStart {
   };
 }
 
-function levelingSteps(guide: Poe2Guide): Poe2GuideStep[] {
-  return guide.steps.leveling?.sub ?? [];
-}
-
-/**
- * Derive the quick start from authored step data only.
- *
- * A guide opts in by writing `switchWhen` on the step that brings its main
- * skill online. Every other fact is read from the authored leveling steps and
- * tree checkpoints, so the panel cannot drift from the guide it summarises.
- */
 export function poe2QuickStart(guide: Poe2Guide): Poe2QuickStart | undefined {
-  const steps = levelingSteps(guide);
-  const first = steps[0];
+  const leveling = guide.steps.leveling?.sub ?? [];
+  const first = leveling[0];
   if (!first?.main) return undefined;
 
-  const onlineIndex = steps.findIndex(
-    (step, index) =>
-      index > 0 && step.main === guide.mainSkill && Boolean(step.switchWhen),
-  );
-  if (onlineIndex < 0) return undefined;
-  const online = steps[onlineIndex]!;
-
-  const treeIndex = steps.findIndex(
+  const treeStep = leveling.find(
     (step) => (guide.tree.checkpoints?.[step.id]?.length ?? 0) > 0,
   );
-  if (treeIndex < 0) return undefined;
-  const treeStep = steps[treeIndex]!;
+  if (!treeStep) return undefined;
+
+  const online = first.main === guide.mainSkill
+    ? undefined
+    : poe2OrderedSteps(guide).find((step) => step.main === guide.mainSkill);
 
   return {
     now: {
@@ -61,15 +43,7 @@ export function poe2QuickStart(guide: Poe2Guide): Poe2QuickStart | undefined {
       skill: first.main,
       ...(first.label ? { label: first.label } : {}),
     },
-    online: {
-      stepId: online.id,
-      level: online.level,
-      skill: online.main!,
-      switchWhen: online.switchWhen!,
-      ...(steps[onlineIndex - 1]?.main
-        ? { previousMain: steps[onlineIndex - 1]!.main! }
-        : {}),
-    },
+    ...(online && { online: { level: online.level, skill: guide.mainSkill } }),
     tree: {
       stepId: treeStep.id,
       level: treeStep.level,
