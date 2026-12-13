@@ -341,6 +341,38 @@ test('shared gameplay checks keep weapon sets separate and distinguish unknowns 
   assert.ok(result.warnings.some(e => e.includes('refund affordability')));
 });
 
+test('meta gem remains in the linked socket group in the exported XML', async () => {
+  const { buildSkillGroups } = await import('./export-pob2.mjs');
+  const record = (name, extra = {}) => ({
+    name,
+    support: false,
+    meta: false,
+    variantId: name,
+    skillId: `${name}Player`,
+    id: `Metadata/Items/Gems/${name}`,
+    naturalMaxLevel: 20,
+    ...extra,
+  });
+  const gemsByName = {
+    Blasphemy: [record('Blasphemy', { meta: true })],
+    Vulnerability: [record('Vulnerability')],
+    'Rapid Attacks II': [record('Rapid Attacks II', { support: true })],
+  };
+  const result = buildSkillGroups({
+    level: 100,
+    main: 'Vulnerability',
+    gems: [{ slot: 'Curse', gems: ['Blasphemy', 'Vulnerability', 'Rapid Attacks II'] }],
+  }, gemsByName);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.skills.length, 1);
+  const xml = result.skills[0];
+  assert.equal((xml.match(/<Skill /g) ?? []).length, 1);
+  assert.match(xml, /nameSpec="Blasphemy"/);
+  assert.match(xml, /nameSpec="Vulnerability"/);
+  assert.match(xml, /nameSpec="Rapid Attacks II"/);
+  assert.ok(xml.indexOf('nameSpec="Blasphemy"') > xml.indexOf('<Skill '));
+});
+
 test('Blasphemy meta link is not an ambiguous multi-active group', async () => {
   const { checkGameplay } = await import('../gameplay-checks.mjs');
   const gemData = {

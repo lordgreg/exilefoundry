@@ -1058,9 +1058,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1082,6 +1082,13 @@
                 "context": "no respec at this step",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -1186,9 +1193,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1210,6 +1217,13 @@
                 "context": "no respec at this step",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -1312,7 +1326,7 @@
                 "check": "reservation",
                 "context": "Herald of Ice",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 30 = Act 1 Freythorn only; Herald of Ice reserves 30 flat; total 30.",
                 "available": 30,
                 "required": 30
               },
@@ -1339,9 +1353,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1363,6 +1377,13 @@
                 "context": "no respec at this step",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -1472,7 +1493,7 @@
                 "check": "reservation",
                 "context": "Herald of Ice + Tame Beast",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 65 = 30 quest + 15 body + 20 amulet; Tame Beast 39% x 65 = 25.35; Herald of Ice 30; total 55.35 -> 56.",
                 "available": 65,
                 "required": 56
               },
@@ -1499,9 +1520,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1523,6 +1544,13 @@
                 "context": "no respec at this step",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -1626,7 +1654,7 @@
                 "check": "reservation",
                 "context": "Tame Beast only",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 75 = 30 quest (Freythorn) + 20 body + 25 amulet; no sceptre. Tame Beast 39% x 75 = 29.25; no efficiency; Herald of Ice is not linked; total 30.",
                 "available": 75,
                 "required": 30
               },
@@ -1653,9 +1681,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1677,6 +1705,13 @@
                 "context": "no respec at this step",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -1777,9 +1812,9 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Tame Beast only; bow set",
+                "context": "Tame Beast only",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 105 = 60 quest (Freythorn+Azak) + 20 body + 25 amulet; no sceptre. Tame Beast 39% x 105 = 40.95; no efficiency; Herald of Ice is not linked; total 41.",
                 "available": 105,
                 "required": 41
               },
@@ -1806,9 +1841,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1831,6 +1866,13 @@
                 "status": "unknown",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
                 "satisfied": false
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -1937,9 +1979,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 205 = 60 quest (Freythorn+Azak) + 100 sceptre + 20 body + 25 amulet. Mighty 47.4% x 205 = 97.17 / 1.30 (Trusted Kinship) = 74.75 x 1.30 (Hulking Minions) = 97.17; Diretusk 39% x 205 = 79.95 / 1.30 = 61.50; Skeletal Warrior 22 flat; total 180.67 -> 181.",
                 "available": 205,
-                "required": 159
+                "required": 181
               },
               {
                 "check": "target",
@@ -1964,9 +2006,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -1996,6 +2038,13 @@
                 "status": "observed",
                 "source": "Observed 47-56 exports use Skeletal Warrior + Meat Shield I + Last Gasp with the Rattling Sceptre",
                 "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -2012,7 +2061,7 @@
           "label": "Maps: two beasts, one bear and a Spirit budget",
           "main": "Companion: Mighty Silverfist",
           "summary": "Maps are a Spirit and reservation budget. The sceptre base supplies 100 Spirit; buy Spirit on the body armour and amulet before another damage roll, because one more beast or one more reservation is worth more than any single modifier.",
-          "watch": "Keep the bear, the Mighty Silverfist and a second beast; add Pain Offering, Vulnerability through Blasphemy and Skeletal Cleric as the support layer. Easy Going is the reservation notable; Trusted Kinship is the two-companion upgrade. If Spirit is short, drop the second beast first, not the bear or the unique. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The per-set Spirit budgets are recorded in the gameplay facts; reserve the core companions and skeleton first, then the curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
+          "watch": "Keep the bear, the Mighty Silverfist and a second beast; add Pain Offering, self-cast Vulnerability; add Blasphemy when Spirit allows and Skeletal Cleric as the support layer. Easy Going and Trusted Kinship are already taken; Blasphemy is optional until the Spirit budget allows it. If Spirit is short, drop the second beast first, not the bear or the unique. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The per-set Spirit budgets are recorded in the gameplay facts; reserve the core companions and skeleton first, then the curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Observed level 47-56 skill and gear shape; the level-52 tree is authored between the observed 47 and 54 checkpoints on the pinned budget.",
           "trigger": {
             "from": 47,
@@ -2090,7 +2139,6 @@
             {
               "slot": "Curse",
               "gems": [
-                "Blasphemy",
                 "Vulnerability"
               ]
             },
@@ -2116,9 +2164,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
+                "source": "max 235 = 60 quest + 100 sceptre + 30 body + 30 amulet + 15 ring. Mighty 47.4% x 235 = 111.39 / 1.25 (Easy Going) / 1.30 (Trusted Kinship) = 68.55 x 1.30 (Hulking) = 89.12; Diretusk 39% x 235 = 91.65 / 1.625 = 56.40; Skeletal Cleric 21; Vulnerability self-cast = 0; no aura; total 166.52 -> 167.",
                 "available": 235,
-                "required": 221
+                "required": 167
               },
               {
                 "check": "target",
@@ -2143,9 +2191,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -2170,10 +2218,10 @@
                 "satisfied": true
               },
               {
-                "check": "support-compatibility",
-                "context": "Blasphemy + Vulnerability meta link",
-                "status": "validated",
-                "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -2262,8 +2310,8 @@
                 "Rapid Attacks II",
                 "Rage III",
                 "Feeding Frenzy II",
-                "Hulking Minions",
-                "Minion Mastery"
+                "Minion Mastery",
+                "Loyalty"
               ]
             },
             {
@@ -2303,9 +2351,9 @@
                 "check": "reservation",
                 "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency. Includes the ring +15 and the sceptre 10% increased Spirit; Act 5 Kriar Village is not earned at level 61.",
-                "available": 270,
-                "required": 240
+                "source": "max 269.5 = (60 quest + 100 sceptre + 35 body + 35 amulet + 15 ring) x 1.10 sceptre increased Spirit. Mighty 47.4% x 269.5 = 127.74 / 1.625 = 78.61 x 1.30 (Hulking) = 102.19; Diretusk 39% x 269.5 = 105.11 / 1.625 = 64.68 (no Hulking); Skeletal Cleric 21; Blasphemy 60 / 0.80 (20% less non-companion efficiency) = 75; total 262.87 -> 263.",
+                "available": 269.5,
+                "required": 263
               },
               {
                 "check": "target",
@@ -2330,9 +2378,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -2362,6 +2410,13 @@
                 "status": "validated",
                 "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
                 "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -2378,7 +2433,7 @@
           "label": "The maul, Treefingers and the 77 tree",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-75-77 exports run a six-link Mighty Silverfist, a second beast and a five-link bear, and this is where the held third-trial points become Shared Companion Damage and The Mórrigan's Balance. Treefingers plus a high-physical Giant Maul is the damage shape; Hammer of Faith is the unique upgrade, not a requirement.",
-          "watch": "Take The Mórrigan's Balance here, with the maul and Treefingers ready. Only one weapon set is active: the maul set is the Mórrigan damage set and needs two companions, a skeleton and the curse aura to fit its own Spirit budget; the sceptre set is the full-defence set. The maul set does not fit Wind Dancer/Ghost Dance; keep those on the sceptre set. Pain Offering needs a living skeleton; keep the Skeletal Cleric. Diretusk Boar is the cheaper 39% maul-set beast; Plague Harvester is the damage choice and leaves only a few Spirit of slack.",
+          "watch": "Take The Mórrigan's Balance here, with the maul and Treefingers ready. Only one weapon set is active: the maul set is the Mórrigan damage set and can fit two companions and a skeleton with self-cast Vulnerability; the Blasphemy aura belongs to the sceptre set; the sceptre set at this level fits the companions, skeleton and Blasphemy; Wind Dancer starts at 89 and Ghost Dance is optional with more Spirit. Pain Offering needs a living skeleton; keep the Skeletal Cleric. Diretusk Boar is the cheaper 39% maul-set beast; Plague Harvester is the damage choice and leaves only a few Spirit of slack.",
           "reason": "Observed level 75-77 companion trees and gear, trimmed to the 1.0 quest budget; no PoB measurement.",
           "trigger": {
             "from": 61,
@@ -2469,15 +2524,6 @@
               ]
             },
             {
-              "slot": "Defence",
-              "gems": [
-                {
-                  "name": "Wind Dancer",
-                  "note": "Sceptre set only; drop on the maul set."
-                }
-              ]
-            },
-            {
               "slot": "Skeleton",
               "gems": [
                 "Skeletal Cleric Minion",
@@ -2499,19 +2545,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 366,
-                "required": 322
+                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty 47.4% x 205 = 97.17 / 1.755 = 56.20 x 1.30 (Hulking) = 73.06; Plague 42.3% x 205 = 86.72 / 1.755 = 50.16 x 1.30 = 65.21; Skeletal Cleric 20; Vulnerability self-cast = 0; no aura; total 158.27 -> 159.",
+                "available": 205,
+                "required": 159
               },
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + curse, no defensive auras)",
+                "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 205,
-                "required": 201
+                "source": "max 366 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.20. Mighty 47.4% x 366 = 173.48 / 1.25 / 1.30 / 1.08 = 100.34 x 1.30 (Hulking) = 130.44; Plague 42.3% x 366 = 154.82 / 1.755 = 89.55 x 1.30 = 116.42; Skeletal Cleric 20; Blasphemy 75; no aura; total 341.86 -> 342.",
+                "available": 366,
+                "required": 342
               },
               {
                 "check": "target",
@@ -2536,9 +2582,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -2584,6 +2630,13 @@
                 "status": "validated",
                 "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
                 "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -2596,7 +2649,7 @@
           "label": "The 89 gear pass: Hammer of Faith and minion levels",
           "main": "Companion: Mighty Silverfist",
           "summary": "The 89 exports add Hammer of Faith or a rare Giant Maul, +2 to +3 minion levels on the sceptre and +2 on the helmet and amulet. Evasion and deflection replace the campaign's life-only gear; the tree's defensive cluster is the same one the 87-91 exports use.",
-          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, curse aura and both defensive auras; the maul set fits the two companions, skeleton and curse aura but not Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
+          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, Blasphemy and Wind Dancer; Ghost Dance is optional with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
           "reason": "Observed level 87-89 trees, skills and gear; the exact rare rolls are authored targets, not item snapshots.",
           "trigger": {
             "from": 77,
@@ -2701,15 +2754,6 @@
               ]
             },
             {
-              "slot": "Guard",
-              "gems": [
-                {
-                  "name": "Ghost Dance",
-                  "note": "Sceptre set only; drop on the maul set."
-                }
-              ]
-            },
-            {
               "slot": "Skeleton",
               "gems": [
                 "Skeletal Cleric Minion",
@@ -2731,19 +2775,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 427,
-                "required": 392
+                "source": "max 205 = 100 quest + 50 body + 40 amulet + 15 ring (no sceptre). Mighty 56.20 x 1.30 = 73.06; Plague 50.16 x 1.30 = 65.21; Skeletal Cleric 20; self-cast curse; total 158.27 -> 159.",
+                "available": 205,
+                "required": 159
               },
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + curse, no defensive auras)",
+                "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 205,
-                "required": 201
+                "source": "max 427 = (100 quest + 100 sceptre + 50 body + 40 amulet + 15 ring) x 1.40. Mighty 47.4% x 427 = 202.40 / 1.755 = 117.06 x 1.30 (Hulking) = 152.18; Plague 42.3% x 427 = 180.62 / 1.755 = 104.47 x 1.30 = 135.81; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 30 / 0.80 = 37.5; total 420.49 -> 421.",
+                "available": 427,
+                "required": 421
               },
               {
                 "check": "target",
@@ -2768,9 +2812,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -2815,6 +2859,13 @@
                 "context": "Blasphemy + Vulnerability meta link",
                 "status": "validated",
                 "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
                 "satisfied": true
               }
             ]
@@ -2930,15 +2981,6 @@
               ]
             },
             {
-              "slot": "Guard",
-              "gems": [
-                {
-                  "name": "Ghost Dance",
-                  "note": "Sceptre set only; drop on the maul set."
-                }
-              ]
-            },
-            {
               "slot": "Movement",
               "gems": [
                 "Pounce"
@@ -2966,19 +3008,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 441,
-                "required": 399
+                "source": "max 215 = 100 quest + 50 body + 45 amulet + 20 ring (no sceptre). Mighty 47.4% x 215 = 101.91 / 1.755 = 58.94 x 1.30 = 76.62; Plague 42.3% x 215 = 90.95 / 1.755 = 52.60 x 1.30 = 68.38; Skeletal Cleric 20; self-cast; total 165.00 -> 165.",
+                "available": 215,
+                "required": 165
               },
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + curse, no defensive auras)",
+                "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 215,
-                "required": 207
+                "source": "max 441 = (100 quest + 100 sceptre + 50 body + 45 amulet + 20 ring) x 1.40. Mighty 47.4% x 441 = 209.03 / 1.755 = 120.90 x 1.30 (Hulking) = 157.17; Plague 42.3% x 441 = 186.54 / 1.755 = 107.90 x 1.30 = 140.27; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 37.5; total 429.94 -> 430.",
+                "available": 441,
+                "required": 430
               },
               {
                 "check": "target",
@@ -3003,9 +3045,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -3051,6 +3093,13 @@
                 "status": "validated",
                 "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
                 "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -3063,7 +3112,7 @@
           "label": "Level 100 target from the 94-96 exports",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-100 target is the 94-96 convergence: the level-96 tree plus three 94-96 consensus nodes (six nodes over the 94 checkpoint). It is a target, not a measured character: +2 minion levels on helmet and amulet, +3 on the sceptre, Hammer of Faith, Treefingers, and Spirit on every free slot.",
-          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, curse aura and both defensive auras; the maul set fits the two companions, skeleton and curse aura but not Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
+          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. The sceptre set fits the two companions, skeleton, Blasphemy and Wind Dancer; Ghost Dance is optional with more Spirit. The maul set fits the two companions, skeleton and self-cast curse, but not Blasphemy or Wind Dancer/Ghost Dance. Self-cast Vulnerability if the curse aura is not affordable.",
           "reason": "Inferred level-100 target from the level 94-96 exports and the pinned tree; no level-100 export exists and no PoB measurement is claimed.",
           "trigger": {
             "from": 94
@@ -3172,15 +3221,6 @@
               ]
             },
             {
-              "slot": "Guard",
-              "gems": [
-                {
-                  "name": "Ghost Dance",
-                  "note": "Sceptre set only; drop on the maul set."
-                }
-              ]
-            },
-            {
               "slot": "Movement",
               "gems": [
                 "Pounce"
@@ -3208,19 +3248,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "active sceptre set / Spirit",
+                "context": "active maul set / Spirit (two companions + skeleton + self-cast curse, no auras)",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 455,
-                "required": 406
+                "source": "max 225 = 100 quest + 50 body + 50 amulet + 25 ring (no sceptre). Mighty 47.4% x 225 = 106.65 / 1.755 = 61.68 x 1.30 = 80.18; Plague 42.3% x 225 = 95.18 / 1.755 = 55.05 x 1.30 = 71.57; Skeletal Cleric 20; self-cast; total 171.75 -> 172.",
+                "available": 225,
+                "required": 172
               },
               {
                 "check": "reservation",
-                "context": "active maul set / Spirit (two companions + skeleton + curse, no defensive auras)",
+                "context": "active sceptre set / Spirit",
                 "status": "inferred",
-                "source": "PoB2 v0.25.0 companionReservation (Mighty 47.4%, Diretusk 39%, Plague 42.3%), Skeletal Cleric 20-22 flat, Blasphemy 60, Wind Dancer/Ghost Dance 30; pinned quest Spirit +30/+60/+100; authored gear; Easy Going +25% and Trusted Kinship +30% companion efficiency.",
-                "available": 225,
-                "required": 212
+                "source": "max 455 = (100 quest + 100 sceptre + 50 body + 50 amulet + 25 ring) x 1.40. Mighty 47.4% x 455 = 215.67 / 1.755 = 124.74 x 1.30 (Hulking) = 162.16; Plague 42.3% x 455 = 192.47 / 1.755 = 111.32 x 1.30 = 144.72; Skeletal Cleric 20; Blasphemy 75; Wind Dancer 37.5; total 439.38 -> 440.",
+                "available": 455,
+                "required": 440
               },
               {
                 "check": "target",
@@ -3245,9 +3285,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links fit the support cap",
-                "status": "validated",
-                "source": "PoE2 1.0: one active skill plus at most five supports; authored groups stay within six gems",
+                "context": "maximum support capacity; actual sockets not verified",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not acquired support gems or actual socket availability",
                 "satisfied": true
               },
               {
@@ -3293,6 +3333,13 @@
                 "status": "validated",
                 "source": "PoE2 meta gem: Blasphemy turns a linked curse into an aura; the group lists both",
                 "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "actual support sockets and uncut support gems",
+                "status": "inferred",
+                "source": "Guide links are targets; uncut support drops/vendor and socket counts are not guaranteed",
+                "satisfied": true
               }
             ]
           }
@@ -3317,8 +3364,8 @@
   "pob": {
     "ref": "v0.25.0",
     "checkpoint": "maps-entry",
-    "code": "eJztfety27iW7v88BcpVpzqppmXeL3bSU7l00pmddOe0s3d-TkEkJOGYItgAaMX71zzEeZN5hHmTeZKpBYA3WYoly852EvyIyyZBcGHhW_cF5um_fV6W6JJwQVn17MibuEeIVDkraDV_dvT3j6-P06N_--XR0w9YLv6YvWhoCXf8Xx4h9FT9hS4pWb1nBXl29PHPX389QnmJhfgdL8mzo9-aSnIixBHKF5jjXBL-jlyS8nkjmX5khktBjpDEfE7kP1oq3P_wjtAS0-qc5RdEvuGsqZ8deUcIi5xUxcv-Dec15VSiT7i8IPwIlTD7s6PIPzpRFL6VZCkQziW9JPD7OZHPjtKjXx49NX8hWqiJJZUleXb07hJ56H_-8_-j85pg7iC5IBX8QDPKhURTtjpCjSDnJGdV8YngmlVqSr2Mk7V5_eG8sZr3eS6Rd4re0flCVrSao-ecsxXKS4L5PlMHI5L13O-wJO0L3uYEnS-YRLgq9AI4If8kqMb5BZ6TfV4VDl_l--pVrxU7JKe4PEWfAAUfOJMkl2yvVUTDqUNXc1492s79cUHQ71g2HJfoD14Q3i3oPbDwCp3T8pLwGRVynxfHoxdr9n3gpMacqMlztqxxRVmFJMeVoJKyap_5k9H8iZr_GsHdUoZvI3vtTTp8T6T35j2uxSmSK4amBAspHMQqAr9r3mFkZGbaFHOyF9eyEZ61oHxcUN7t1vkCc1Kgl916XuElnpMehAo2gn4-Lml1sc-rPXf47iQx7yZoiZvSQR85ITNazQkX3cuSZG92eiNNkGbdW9IMzYGBNRbiFP2Gl0vCEZuh15jKhXrjkqoFKwUk9nrnSEtkoXrnn7AaDUXgVs1oJQcwyRnfb11jdeFqSVOqWP2l1S-acbZU78zC4yxG5HPNuLxpMQg9PVFqVv16fkHLstW46o9e5bZ_7q9zf9HPohJPQb2_JyXsKxiI5_2LXuIyF2ritRvqGqnwtCTFsyPJG3L0y9M3ZIly1lRS3b3EnOJKvi2eHX0o8RXhr8gMN6VUJB2hCi_JeU1ysDcAg3OJp52x8Y7QXw0uqbx6duQeIQGvhIkUlWq8nrKl4U3Jprj0DCVoTpZ6tMQFlljz8uQN_FDUvyHLTSSN13Pyy1M9eo1THxccTNbX4pR53Tq7zOUb-NXPcPf8MhTsxrQX98eyzu4rsz_k1JpHcCO3xjMdyrF1urYy6qQV4nV53tfXWeP5S-0APRSuxw-D61tX9CeuafFcSpxfiPOmBj09XJa6jcx99PZm0dNTDGc9dG0bKdxV_iBieFA6axse_hU668cExd8lBRLvCxevORPyBVtOhxxTF5G-egMQuucPZdGAkP2V8KFR4ddUym9zAqQM-d2S10NzG7vNw4cyu6NhdyH7tSRLUklcPudLDL9tkLRuDGoH7S5u1-Y_dI3bCf7xNMuXwPiCSrJhbYBJuLX7ssxcd4DNEUn_etv5GpQFrebnuLxkYz2pbyBz5ybpHU10uMIcUbX7nr9kVU4qybEkxXNO8IbNHw5BMGZXDKzPfegit9K6-3IVnzYhXN_YdWV69J1s2r7YfiAuwBdg_RV8gK3kv8fzis7oVix39xWQd1dno3kPXdlmInfb_t8Ix2VxX7uvZ_9j9jYnQ67py5DqUzdugsBglkNZNSLI-idbYfEe84v7tnj6HRsMnr6xq72D0Xdl7vSbd8fFB85KVs1J8arhGMoZG3DRjUHtoB1wsW3igwPirQTviAs2vVdz8YmVsw-sqcb6or1yEyT6pw_l05CO_SPGfYt7Dy1C9N1vJkL8uGI3KeFDtbB6xV0r4sGkNla0seL9xIpb5djGivcXK25GxT1qdDAmg0aRnnnrLSQ3oWI00cEWdEzV7qh4x65wKa82gMHc2RUCZvjB9aQ1enasEePlvRXTYe4X0IUyZA5cRObqTRvdTXAobwaUfFPZhi8oRpttuMdsw8MJK280jTas_Iph5QPKQm0FxsPNQn1fMdCN0fXd9rfa2NvizsbeNva2sbeNvX_42Ps1IXAQ6TUn1T83ReDmPtIDdtcKo3kPxvxGIq0-txmU7yyDsn2DsZBvsKg37TAWEsG9nffYzHXwJq_TZDMCNiNw-4yATRT-aInCrfH-rY6V2rDehvU_uBtow3ob1tuw3ob1Nqz_PvS5DettWG_DehvW27DehvXfQVh_0NecrC9ofcEf2Rf8E883BfZweZ_1zA-O6EeE7GYDhh-Xux-RPW-WS1Zd8wS7L6idbvrO3U3iO5j0UKaN6BuvSr_vvfru2WCS96wSknBx8n8bXHBalrj_DdIj-gFv9Lhh5kFz9Mxfv9htlZXDhy-HP7Y1-K0pL8A5V-DdhEMzAJkRuy5yPO_BTaGbqdw1RXp_DtDN2vQV5UQ24gJpMr4NTfqGcfJyAd9o5MPfd1Ohuzxsded3oTs3-zAXpCQSPl97TzKn5sflJ8w5HYcd7S1k7hmttavYrc18MAiuUbpHuEuwPF9QUhabYl2CJdJ39wh0uxkPjnKv02YTeTaRZxN5D-lDENtTLQ_kQxB38CVxGzzb4Llzr9Zac9Z8wAOcwIMacrYReitX8NoSwRu8hTt44IrG9BwWUK8taT2mPiSoPmiVW2n9UUPr7Z6qevI9BhWwKU2i7yMzYGdvdTjrwQ7rRhJtK80dl0-sUrZK2Splm--0-c6vkO-0mvVb1Kzfav1oo6L5YzYjnFbze_uvMzCt-ncMMh2YVqi_cZOKGU5zcGpoRNJubHrZcHFvbZ0vSizqBVleDRk0uHgTc7qhh3Jm8M4HwJZ_NGVFOG7zcD1r1m7cxJ7R8ENZtPbuh1VNeVkSTvONxRR965a1FP3wnZVSWjJtwcEWHH7kgsPWtPpd_5eZNsduc-w_VNCxUP-F67Ww4zZxh57qLiKP4Uw2q_OdZ3Vsqt2m2m2q3epmq5u_Id38fZxAtrUDWzuwpsKaCmsqrBt_WzfeloUOzlSuyfimZOWh2cqDZP2LdO--_HOcczqjOcVly70N4jAYdX17bxCK9tn-BQd7Cl-g-QEUvmw98DuvB9oa0I6fC-EXrxl_RbBcbFaqMALNGEdqzB6O03DqO9Cl2yi15WFbHr59GdBzh3XAJDF1QIKWuCkd9JETMqPVnHDRFf6SZOP3Y2zFz1b8bKrApgpsqsCmCu46VfAb5pcEHvzXmZYPJZ43BA0o-TYsi6b7BVdGfPzXbmZl1wmsTbE2xdoUa1O-FZtiu0hsF4nVzVY3P2TdbOtmtm5m62a2bmbrZrZuZutm_4q62SsyI-rDZfcVKFTFK1zlZC1KqArUXr45RGinODw-6ImxVUVbVdzP7L6mZXl_CVq9qFdkhptSer-9x-OPGsLf6FxyerHDlw3fk5IQPcfBjukmsm5RhfWGVdg066qwaYbm8FXDGgtxin7DyyXhiM3Qa0zlQlVklzoLo9YsbE3W1mRtjsbmaGyOxubPbU32wVoWW5O1NsXaFGtTrE2xNVlbk7W62ermb0g325qsrcnamqytydqarK3J2prsPddkt65VfwClgIk2qE9zd7x3NyxxMOOhG7iJuN2X9qskvMLllqWZu3stbTDjoUvbRJytpB9eSX_TYF7cF2_eLJiQip4hb9RVZC7fxJt-ikN5MyTGdhnYLgPbZfDVugz8YZdBFqougz_hfDdRB7vhW841o5VEeffR55xxe9LbdhXYLKPNMtoso60A2a6Ch2tZbFeBtSnWplibYm2K7SqwXQVWN1vd_A3pZttVYLsKbFfBnvJh68K2LvxjFE9t_4ztn7l9_4wtvdvS--1K7-_ZJVmS6t4KfZ9YOfvAmjX2tFduRE339MGoGdBhmxJsU4JtSvhqTQnBsCnBc13VlfAO1qH-ktBKJ9GMs6VqUsjC4yxG5DPsj_3ege1MsJlKm6m0mUpbRbKdCQ_XstjOBGtTrE2xNsXaFNuZYDsTrG62uvkb0s22M8F2JtjOBNuZYDsTbGeC7Ux4EGyxnQm2M8F2JtjOBNuZYDsTbGfC3XUmIGT-Eur3j5wQhDVz1ILSI-heqEk-7FhQ_QrnNcHcgQaFSnUpzCgXEk3Z6ghJTsg_CBeqNuL9h3uE8hILAYtI298r7X6Za1jkpCpetqN82CWVXfx1NiO5FM-OjlDFCgK_nFynKFYUPc8l8k7RO-hGqCAqeM45W6G8VCnHeyUqDLzAiZM0c4LID0IniuPI20Spp0l9hyVp6X0LkFkwqf5vC8VJCC0IqnF-gefknin3vNB1DPmJr9fgBamfOl4UuYnjxWHsOr7np67j-26YOb6fZJHjx26cOn4Sua7jp24EP7PMN-sPosz1nCAJgCOpFwZO6LlZ7IR-knpOGCRh7IRp6HpOFIV-pvnlxG7kRk7sBZ7vxH4Yh04cpGm6iY--r_j4WoFOcorLU7Se5f36fPNSP9rAPS9Jo3ATD6MEuLeBk27stfz0vSjquJom6Zi3SRIfyGE_CYPtfA51c9I5yRmgUzMa_puW37FsOKQueEF4B90NnUD3vwtBGHh6K6IAVre-H37seY4XJNkmZI_2xgthV4Y7FPpp4viRG-24W14YBO2eBYmfOUHoehv3L8rSxAniKIk37GWQpWnS7qgXpW67r36ShU4YuKnf7nHou6ETRr6fOmGUeL7Z9TCLM8-J3DQNnSjM4OcAB1EWR0GHBs-Nt2HCiSPXzTYiQ2uyD5zUmOuv6fTf0JEcV4JK5QpZAHynAEgUAK6JfKcMhnAg923HYOEKDF4Ypo4fpb4TxHHkRF7mOXEUuE6aZJ7juZnb4yLNgnVEpKH6mTleHMWp4yWJ6zteGnmZ46WZHzi-m8Sx47tZ5LeoCTLYf42UMEljxw8z33f8OAzgp7qSuGGHmiRxow47Xug7fhp6oRO4cZQ4gZt5rhN4HmDH91LAUQQ_NY5CH7ATAlUjHBnshDFgB1DcIiiNATV-5DphGKcdUpIgiZwwSaPACVPPa41FmMKqDXY8oDny4YpBUBaHSYudEWoApy1qvMx34sAPYycOYi_tcOTFySYcRdqUv8e1OEVyxdAUGm6Eg1hF4HdtXTA6rymnEk2bYk7u267sjKbAi26LKaV3vg6y_DRMok348lI__gLKQtBWt8Na4MbhXSAuiuM13LmgZzehb6i59sRg7Jn_f47yzss5X2BOCtQ1o6FXeAml6M5NV74nfEGupNXFAwBkmrWodMNdselF7kaExq77UHHqgx0_HK1BlqXxTZiNAxhzCHKTLAjuH79J0v3_iUvclA6CQH6mugVFB9gk-RqGOAg8B9CaxNEQsUEQGtj6bnYb7PpRMEZw6Me-44VRkDleGEcdpqMYxkdx4vX4jjeiPM6CW2DdC8A79GCM7wc-_Ew9z_EDoLCVBDdx1-QBVtFKReCmnWxEWdpLiJfsISd-FiaZ42dZ4N4sMyAPWnL8NIPfM_Ayb5CiOIvXZMmP47GfquUqTfx0o3TBiloZ89xgLGnGf1XyFsZZ5oRhksRrsuemN9qONEmCzt8N46yVRi9xk00yqT3gGLxzI59pkCUjKY2yxHcPlFVXwXuLxB7wP55-Rfl1QRBuFuLI95MdJNnNsvQryLPn7SnVSbgm22GQWgnfJOFpCnFK5mf3JO1x6Pq3kPkg9FvJd-MkuK38p5Ef76cFAPaH64I9vkv8AGTfTwEV36ACSLIoui81EGffpzLwXasSdlMJXqBUwp0qhn3PBj947ZAAO3sVkSVB_A3piTTw7kZbhLfSGYl_oOaArfmq-iN2w_AOtYgfB7fQJW6Q9OnxJLyFXoFV30K7JNHd6xjQHFrTeFlysL6B6j9kCtRvL1k1o3NT_dd_nBPVAAG3uwHdVwzMZYSevq3qRqKqWU4Jf3YU-boj4tkRqcjySuku_bLBYCGhxfjZ0e-sIqPhbwWcnm_HPz3pXqqp1X-q339nkohfzHGo53x51WaIP-HygnClOHNW_dUQzrg4ZrPjFccEdKBEl-7Ejybuo0fP0W9NJTkRYu3p1YIJggqd8svZkgitdDt_TDioYgNNPGUrJBbEBGloReViAiV-gbxjH0GJDKsx-QJznEvCz9BHvCRIHS9FmHN6SQTCUk-AfN_ZVGeV6l1qyHHo6lQlKokUiEqU41o2phZ3vSxDdZ8GdB0E6N-bal4S9GdDYSE6wT5ryhJxIsAGdXSECZINr4R6FswLopVkAzZMFJmaorilCBeFUNff__d_cU7nuPpJoBe4hHY3B60WNF-guVowuST8auDlxu7_gdj3ijVcdeocL4C4FcE1q8x2OEgwRQ6pijmwsMYU0lxoQeeLY7NlcsXUo6RQGTG1H8OsGJBNBYLqJeWICjRtaGm2M0gQW1WEH4umrktKCuRN3Im7hhBjdNFjs-N-cpzFDnrZQQ7W8amF3BPECS4Qm81KWhHVN4NqWlXd5BD900vNYwf9ST6wX_WdiT8JoQdIJ_IoNP_oHfvAXvgtkvUutCQB2thUEH5JCpCBGZ2bEw0GtTXhM8aXsB2o5ozNJtrHUKsIAgPXTjSmbHUioN8HkVK1IOJyiOM-G64g1G-mpge424LprJWPJALHRRA52knt3qjFcALPVaydZEpKtmqFI0GMIzxllwZ5CDgvWDu5d-zHXdpTQ3PgPMHiaDUjnJNC8w3zfEGBV-4kmkToPf7MWVmieUOLPt_vTVyzuUK-xHVNCjNgyuQCsZpUGmQY5ZwJAbIOj845qXBBhIOmoCSZUbC6DQzVnAAPjGxq5re72AgCYoelmpxWc-A0FeatM1aWbKXlsttreClnjdRUXxBS6wEdRWYmhEFeCpY3sJukQLhUXiFQNlErxflfDdUlfK0elJ-Iq_wKzTBotRXsUL4g-QUpEKtQzYhfTNHjXqk5ax05znaNADdeYrnAPwn0pqHwHvJkyHklIDJfAHqJQI8XUtbi9OQE3jopyOVJRVbiRA05VkNOclZJUsnjpi6wJLD_xzWWC7AD5DMtybF_DGg95qQkWJAnE_SrVkWwJB17UwF2qsmVBi6v0CUuKUxWqOMZOasqAntJ5RVIFV_iEukHdY1ynW9zLInQ0uKHRqUdw-6rh7TUFkTknE5JgQT0VWBJyis1TwXVUDbTCKCwex_YC7QkWDRciaSSCFSX-EoSISePHimBptX80btWKLxWsLUsw7TrzXIGH1osOvkXEgMgFbxV3x86l3iqJtB_flxwtnI2zkgFkpRw5Km7K8YvzES4ugK8KrnVprGp5xwXSu5JxZr5Akmm363VJWf_DxheEo3xCXoukRf2DXSP1YuiJ0jiCyIQuyRcd_-pV3eHhc5xeQlVZm3Vte0GJddIyaqzsUC1-mYol8BDUZdQiyZyRUiFaK4FrmzX7hjsdtJqZJmooaazD0jAjSADLdW9ZU17-YnesxN43IzgTQVGXxsFgUZnoVAODgUR2ljDPCaFLIhsar3GjtjRwnCFCHSrtnAfa4bnEjrven2vrb225GNh1-DYXEKdrI39Seg6f8GIUOZJtd4iPMe0EnKtl6SkSyo1fwf-E0jEJaYldLwOnSiDicRBoYdekc-ScCqvnmgXAh7HiMOyVc-BxmUjyKwp0ZIVdEahfkaXS1JQJYpaiYNe7Xw-rPfVuB1NJWm5ofsFKV8Dl4qF4LhBkm_QVGd4uLmzruffOzrTSHvOCZ5sGK5cwQFfWpewqehfDelaK9rV7-0pgm4B1ClOdW6vBFNG_mooWEW9N6wqr3RzMCezpir0wpOxdA2BB8r4yrifOSk2u5mtUR1kRctGfTAFiYWCb7mE0xwV00mLzlXURCiYlOUx42AkFrSanxrNopWtkhBJ6qHlZMu6JJIozarQpVYMYuT0rQDKFoMoqafFojXMYxBM0Fvl2aIcVwBzXJYsh07ggU-ftE62an8Bp9ABFXgFJnbk-mvGk_qsh-N1Egd47FvyDBaLqwn6W_soK4uNT01b6QK4FN2CRU5qyYnTusRwXeg-feOqctK-A_btHvyqXz_XJVMe8xvtYZ1pX0nZxmuqS1sMLb5Uas9SotXCBFTGJ9N6XvtkQm2jUa_tAxxAzo0DoNQ7hA3Gi-w9B73-1iUwjr25A4Khx290Arp48mcffdJRD0TcH8wk-qjDBz2WA8yMRTfeAqoZK08RhNhyQZYtasQK17C3Pwm0NKeIHEQusejcOyk5nYLjKDm-JKUOE8zTQ-VbXYhxrFEwNbQjQGFtxRQhvfyRzziXw-Uq8TRskpCZpEtSTB49gjYw9cMsbAAw2BZ-qaXUeFhTMmM64L0y440e1vcn6HkLVTTFgiAT0AmVSzVTrxbgUQxQ3UabyjEXBhu9sOd4WWM6r5BCrIBYF2FQJ-Dk9NM-fs3JlVwwXqGfA1e7uM__iS_QCzbXV_7GKeboH_DFwDlBP4fuWac1jXmN3bFhM8sFxRw9maA_qpHrXwAPlhA4g5S1CY0zFXMsm5LIljQlhCssuocn6EXTpU_Mpuv5ABr6WfPudqWGzzCVliqDAyxEsxyx86cutcL4uJINYagAg9NvgYrVR4w3ih_8AyrU2YhNiZFuY0FrGmOnVdZUhyLKX-BgKwr0N1qJBQX9XSodpfzFCk2veg2LwuTnFuKOUtSg0VdDiwTeeEHhsDx43_KqJiZCX9acgTHvxWaIXDKDY_akyo0WUCtW-tOgT3VTr9gAhSZoxyohglRCRP-DdILKchjkwOI7xoEbhJGkS2Js73EUG3HWsbXR7_oQz5Y-XoxeUU5kIwC3MFTHAGun3hjvL30Cz9P4f6NvV4CnZGzERLk0yqzK68kjQNMCDBK4tVqVgLo7gwVBDxO-IF9sztsSZSLJ5gSwCwkoc2ipY75BqOrDGNiu10YbgzVuE0z14krApxeupZiU5ek33UgIJGzORv1YhvUlWx1rrLV4VeZrXjEOjrsUcJCMVHO5aM0OqG3wneWCNXI45dhFaIEkTAhqJHPGeN4LmQZfX2cexKktPlrXp9CMH7BtQUoV3fDiWG_ZwOqJWlGpvpjTGQm1Z9pTarhcqIzdqZG0JDYOYwuELEQCw6vBFW935mfUHn-FkLP1Mnv0ZNHgIdE_9bZgJZb86gwpx3BUL0NCshoWJ-hnzY82GchqkFVcTh49gnQ0RNGdq9S1JCv_RHvUSKjznErdtBYJ1U1ZTtBLcKDGgqBsLiIlnVPQ6iW9VK6jOcSKHrMl1W4Ja59QnK9YP2ZoFp44CNd1eYVG59GRXHAVQ3cH-buc0FqsyDha--ZEZwKEyldAJhy2ViVldZgsnLFnoPe-D4Qm6O-CoMFxyHbOTsE_Vh5U53r12u4ngWbqDCc4JTi_eNKF2YodWskuMb9o1aJond_qDjXqIIrZqlU_rhksOVQ8rfy3UpjjSoXsYyPigO_WbmrnYcCXFBBuOAaugSZgq2rc_352TdLN-1VOq9DfGFDXlcIenP8_GZx3n6CX4LOaCKm3USYAhMchXFGeVS51VqARXX6DzsZbWhKsahgmamgqPScIa8FB0iqzKN7HLN0eGWP_J7nU4jCAFiRq0BTnFwZElANDtNsx0rgKvCprB15y5wyWCsecaCEdimhFPktUL8A17JTbnCxbg091KlqFKP1rnr91jD875FlNeA6Z8TnpO24h4m-JYDPAjXJJNpha4wfrfJ7y9cwemBoBHPxVznTF0KsP56bYprS0cZ3ROWt4ToSOaKGEoUsNfZAN6XKnzdOCsN8iVdsZ2PVsrbM5U6svb8mv99Z7XFnR4V-X413q4ZP5XKV7T1TIdawGQZrXzHEs1BzHKzXH8WDQE43WV0sqOftJbAo4TRXxi2Tk5pFcPTLJ2fLE0LCWVz7RTu4mgk6eTB49OoccAQO39dExuvk8ddcnujEdO0zmgnPc_qm_xqfVcHuoGC3hxLm5hx73mdwngDZzc5zTBXXHcTU38Y_K8QzIa0SXbwBAreV-J3p9N5_O1gPUNLrYeC2J3KYx9XBVOzHZiyGxQAOop5J0tR4wAyqDDDYFJizbFBonEHsAdsWwhKX2uHNojCAr4rvwiawwLzqDp2xETaCaBt5JzVYQj9QUUtBQxjJc2P_ktxrfjVnPcHqhdkIGaewBc87W0930WqbbAe9WSPSCLae6YAuaAsoJ43S58g10QswkS7VOMhVUM3FLcx9BBe4oad7aD95UhiM3n-HuoP9ReZlM25tzcrEgSyxukXdeDyXbKdfSyzdll6E4P9UpFgXazuT0DtBZV6lRVk5B8NrLwGfRnohO0lCZLwxzDj143bFurVfgVnnmW-eY90svd2DumH22S8K5T01ctclmw8PdjiirQZ17DxUqgH0neEorAVb6rOhamXtTatVQsN8Z2W7T-svKbLQaH9TJaa_O--DdsH6nGF7Vhq6GRYs-_VKr74ho71o7wMrl1oKjMwidQEOzCPizAHOxwDUxyYFhV0sNylnF_hJFoWHKrQ58do_skhc0we0Nmb8zNN2S9dJZtF2TX6aKB9QvWVdLYry_MvKtBUBMLvQduQCnuLpqzVZbdWpN58HnEtf0QJdkGao0Z1vKxUDexOnJqd7givUhFsSkSrg0G7f7jW1tD4ou2ixq8zEot_dFl0Fco_HdrWYYcILHo_apT11osg3z9jkUt8amJDpOkg7qAHPc03BNylQQpxW13nvTT0UviX5CC2pXEgYIqAaXL-VStC68TaJrMlpoXTbiWurqDXzPCL03WauBKlCCfHbtEJIZZNSMqdO3MfQwO6U5f_vDTcPnOk1TFNceVM0Oyhnpl-JAzUQy9HOwNudaXgxe-rPfXl2Qctn2aihhh0aQvjBSkFkJTQcqi1uX2KTQ2iLAT0I5lMfKCYSFnpliG4G8t4rDVd3GlCk7fwB0JDOHPdLkOPOGXT-Gi7sfC9HKEZy5rmOt7ajSSTE1LTx-XVjOhnk5rDzbYQIMvRpmD9tsWuvT7tefviZkg_GGLXp0zqpLwueQwTgdZvhiLakK0FKlF7vxglSiEaao9BjWqX9VLSB65oGmeTJBb02hUL-_ywbpdpqib247BaRcQ9M1zDgAujHMnHXMOuOM7SDrDFUB1XukA7iSQfsOtPcssC5ozNUHwXqqNCmtBmUFUWVSRdpt7esEnSv30zjzw15E3akGCR7GVTpbt-0x3dHY2kRdi9braPNRcJCh0EYDDMuSFaRsm2pgD9pKMSQ8pXLk2oaYrnFmbrx13EAtjRQtYnRCZG3bNHEVrsWCycnTE90i_OjpyQcsF3_MXoAvRau5_8v_AiIse1c=",
-    "codeHash": "0082ed2adc0e618cd058fc02aeef220c9c268f7b1a3ee669f841ad0c0e621c9b",
+    "code": "eJztfety27iW7v88BcpVpzqppmXeL3bSU7l00pmddOe0s3d-TkEkJOGYItgAaMX71zzEeZN5hHmTeZKpBYA3WYoly852EvxIShJBcGHhW_cF-um_fV6W6JJwQVn17MibuEeIVDkraDV_dvT3j6-P06N_--XR0w9YLv6YvWhoCVf8Xx4h9FR9Q5eUrN6zgjw7-vjnr78eobzEQvyOl-TZ0W9NJTkR4gjlC8xxLgl_Ry5J-byRTN8yw6UgR0hiPifyHy0V7n94R2iJaXXO8gsi33DW1M-OvCOERU6q4mX_hPOacirRJ1xeEH6ESpj92VHkH50oCt9KshQI55JeEvh8TuSzo_Tol0dPzTdECzWxpLIkz47eXSIP_c9__n90XhPMHSQXpIL_0IxyIdGUrY5QI8g5yVlVfCK4ZpWaUi_jZG1efzhvrOZ9nkvknaJ3dL6QFa3m6DnnbIXykmC-z9TBiGQ99zssSfuAtzlB5wsmEa4KvQBOyD8JqnF-gedkn0eFw0f5vnrUa8UOySkuT9EnQMEHziTJJdtrFdFw6tDVnFe3tnN_XBD0O5YNxyX6gxeEdwt6Dyy8Que0vCR8RoXc58Hx6MGafR84qTEnavKcLWtcUVYhyXElqKSs2mf-ZDR_oua_RnC3lOHTyF57kw6fE-m9eY9rcYrkiqEpwUIKB7GKwGfNO4yMzEybYk724lo2wrMWlI8LyrvdOl9gTgr0slvPK7zEc9KDUMFG0M_HJa0u9nm05w6fnSTm2QQtcVM66CMnZEarOeGie1iS7M1Ob6QJ0qx7SpqhOTCwxkKcot_wckk4YjP0GlO5UE9cUrVgpYDEXs8caYksVM_8E1ajoQjcqhmt5AAmOeP7rWusLlwtaUoVq29a_aIZZ0v1zCw8zmJEPteMy5sWg9DTE6Vm1cfzC1qWrcZVX3qV237dX-f-ou9FJZ6Cen9PSthXMBDP-we9xGUu1MRrF9RvpMLTkhTPjiRvyNEvT9-QJcpZU0l19RJziiv5tnh29KHEV4S_IjPclFKRdIQqvCTnNcnB3gAMziWedsbGO0J_Nbik8urZkXuEBDwSJlJUqvF6ypaGNyWb4tIzlKA5WerREhdYYs3Lkzfwn6L-DVluImm8npNfnurRa5z6uOBgsr4Wp8zj1tllfr6BX_0Md88vQ8FuTHtxfyzr7L4y-0NOrXkEN3JrPNOhHFunayujTlohXpfnfX2dNZ6_1A7QQ-F6_DC4vnVFf-KaFs-lxPmFOG9q0NPDZanLyFxHb28WPT3FcNZD17aRwl3lDyKGB6WztuHhX6GzfkxQ_F1SIPG-cPGaMyFfsOV0yDH1I9K_3gCE7v5DWTQgZH8lfGhU-DWV8tucAClDfrfk9dDcxm5z86HM7mjYXch-LcmSVBKXz_kSw6cNktaNQe2g3cXt2vyHrnE7wT-eZvkSGF9QSTasDTAJl3ZflpnrDrA5Iulfbztfg7Kg1fwcl5dsrCf1BWSu3CS9o4kOV5gjqnbf85esykklOZakeM4J3rD5wyEIxuyKgfW5D13kVlp3X67i0yaE6wu7rkyPvpNN2xfbD8QF-AKsv4IPsJX893he0RndiuXuugLy7upsNO-hK9tM5G7b_xvhuCzua_f17H_M3uZkyDX9M6T61IWbIDCY5VBWjQiy_slWWLzH_OK-LZ5-xgaDpy_sau9g9F2ZO_3k3XHxgbOSVXNSvGo4hnLGBlx0Y1A7aAdcbJv44IB4K8E74oJN79VcfGLl7ANrqrG-aH-5CRL93YfyaUjH_hHjvsW9hxYh-u43EyF-XLGblPChWlg94q4V8WBSGyvaWPF-YsWtcmxjxfuLFTej4h41OhiTQaNIz7z1FpKbUDGa6GALOqZqd1S8Y1e4lFcbwGCu7AoBM_zgetIaPTvWiPHy3orpMPcL6EIZMgd-RObXmza6m-BQ3gwo-aayDV9QjDbbcI_ZhocTVt5oGm1Y-RXDygeUhdoKjIebhfq-YqAbo-u77W-1sbfFnY29bextY28be__wsfdrQuAg0mtOqn9uisDNdaQH7K4VRvMejPmNRFp9bjMo31kGZfsGYyHfYFFv2mEsJIJrO--xmevgTV6nyWYEbEbg9hkBmyj80RKFW-P9Wx0rtWG9Det_cDfQhvU2rLdhvQ3rbVj_fehzG9bbsN6G9Tast2G9Deu_g7D-oLc5WV_Q-oI_si_4J55vCuzh533WMz84oh8RspsNGL5c7n5E9rxZLll1zRPs3qB2uuk9dzeJ72DSQ5k2om-8Kv289-q9Z4NJ3rNKSMLFyf9tcMFpWeL-E6RH9A3e6HbDzIPm6Jm__mO3VVYOH74c_tjW4LemvADnXIF3Ew7NAGRG7LrI8bwHN4VupnLXFOn9OUA3a9NXlBPZiAukyfg2NOkbxsnLBbyjkQ8_76ZCd7nZ6s7vQndu9mEuSEkkvL72nmROzY_LT5hzOg472kvIXDNaa1exW5v5YBBco3SPcJdgeb6gpCw2xboES6Sv7hHodjMeHOVep80m8mwizybyHtKLILanWh7IiyDu4E3iNni2wXPnXq215qz5gAc4gQc15Gwj9Fau4LUlgjd4C3fwwBWN6TksoF5b0npMfUhQfdAqt9L6o4bW2z1Vded7DCpgU5pEX0dmwM7e6nDWgx3WjSTaVpo7Lp9YpWyVslXKNt9p851fId9pNeu3qFm_1frRRkXzx2xGOK3m9_anMzCt-mcMMh2YVqi_cJOKGU5zcGpoRNJubHrZcHFvbZ3_aMqKcNwmnHomrV24iUmj4Ydyae3ZD6ts8LIknOYbqwb60i2LBvrmO6sZtGTazLrNrP_ImfWt-eO7_tuQNplsk8k_lHe9UH-r9Jp_fRsHW091Fy72cCabvvjO0xc2p2xzyjanbHWz1c3fkG7-Po7a2iS5TZJbU2FNxb_GVHw__u13biZsiePgZOSaGG_KRx6akDxInL9I9-7LP8c5pzOaU1y23NuA_cGo69t7gyC09_YPONgZ-ALNtrZ1u9rW1tW8KLGoF2Q5Wsngx5tW0Q09dAWDZ9pqzB1WY2D8a8ZfESwXm3UfjEAzxpEas4cLM5z6DlTeNkptodYWam9fkPPcYUUuSUxFjqAlbkoHfeSEzGg1J1x0Jbgk2fjKElt7s7U3G7TboP1hBe0_SH73-8lNbPRefsP8ksCN_zrT8qHE84agASXfhmXRdL_gyoiPv-1mVnadwNoUa1OsTbE25VuxKbafw_ZzWN1sdfND1s22vGXLW7a8Zctbtrxly1u2vGXLW7a8tQMWXtOyvL9MoV7UKzLDTSm9397j8Qvd4Ds6l5xe7PBWt_ekJETPcbCHtImsW5QDvWE5MM26cmCaoTm80a3GQpyi3_BySThiM_QaU7lQpcGlTgeoNQtbHLTFQZsssMkCmyywiVxbHHywlsUWB61NsTbF2hRrU2xx0BYHrW62uvkb0s22OGiLg7Y4aIuDtjhoi4O2OHjDWvWrKwqYaIOWM1fHe3fDEgczHrqBm4jbfWm_SsIrXG5Zmrm619IGMx66tE3E7SbEr8iMqL9SdF9RWFW8wlVO1kKwqkDtzzfHX-0UhwdfPTG24G0L3rbg_dUK3v6w4J2FquD9J5x5JeqwK7xptma0kijvXkmbM25Pv9oCt0142YSXTXjZYoQtcD9cy2IL3NamWJtibYq1KbbAbQvcVjdb3fwN6WZb4LYFblvg3lM-bO3T1j5_jAKhbeX4AVo5bBX4i8qeXZIlqe6t5vSJlbMPrKnGJb_2lxs50919MGcGdNj6uK2P2_r4V6uPB8P6uOe6qkD-DtahvknoXJJoxtlS1cuz8DiLEfkM-2NPgdsiuU2a2aSZTZrZgoYtkj9cy2KL5NamWJtibYq1KbZIbovkVjdb3fwN6WZbJLdFclskt0VyWyS3RXJbJLdFclskt0VyWyS3RXJbJL_PIjlC5ptQn-HPJCOsmaMWlB5BIb0m-bB4rkrn5zXB3IFaeaUK5jPKhURTtjpSf1X5H4QLlab3_sM9QnmJhYBFpO3nSnsC5jcsclIVL9tRPuySSnT9OpuRXIpnR0eoYgWBDyfXKYoVRc9zibxT9A4K4xU4qM85ZyuUlyr7da9EhYEXOHGSZk4Q-UHoRHEceZso9TSp77AkLb1vATILJru_Sz0DL5egGucXeE7umXLPC13HkJ_4eg1ekPqp40WRmzheHMau43t-6jq-74aZ4_tJFjl-7Map4yeR6zp-6kbwf5b5Zv1BlLmeEyQBcCT1wsAJPTeLndBPUs8JgySMnTANXc-JotDPNL-c2I3cyIm9wPOd2A_j0ImDNE038dH3FR9fK9BJTnF5itYTjl-fb17qRxu45yVpFG7iYZQA9zZw0o29lp--F0UdV9MkHfM2SeIDOewnYbCdz6HukzknOQN0akbD31H4HcuGQxTNC8I76G5oSrn_XQjCwNNbEQWwuvX98GPPc7wgyTYhe7Q3Xgi7Mtyh0E8Tx4_caMfd8sIgaPcsSPzMCULX27h_UZYmThBHSbxhL4MsTZN2R70oddt99ZMsdMLATf12j0PfDZ0w8v3UCaPE882uh1mceU7kpmnoRGEG_w9wEGVxFHRo8Nx4GyacOHLdbCMytCb7wEmNuX7HSP9mEclxJahUrpAFwHcKgEQB4JrId8pgCAdy33YMFq7A4IVh6vhR6jtBHEdO5GWeE0eB66RJ5jmem7k9LtIsWEdEGqr_M8eLozh1vCRxfcdLIy9zvDTzA8d3kzh2fDeL_BY1QQb7r5ESJmns-GHm-44fhwH8r35J3LBDTZK4UYcdL_QdPw290AncOEqcwM081wk8D7DjeyngKIL_NY5CH7ATAlUjHBnshDFgB1DcIiiNATV-5DphGKcdUpIgiZwwSaPACVPPa41FmMKqDXY8oDny4ReDoCwOkxY7I9QATlvUeJnvxIEfxk4cxF7a4ciLk004irQpf49rcYrkiqEp9H4IB7GKwGdtXTA6rymnEk2bYk7u267sjKbAi26LKaV3vg6y_DRMok348lI__gLKQtBWt8Na4MbhXSAuiuM13LmgZzehb6i59sRg7Jk_EEV55-WcLzAnBer6otArvISqaOemK98T3qtV0uriAQAyzVpUuuGu2PQidyNCY9d9qDj1wY4fjtYgy9L4JszGAYw5BLlJFgT3j98k6f7A2RI3pYMgkJ-pxjXRATZJvoYhDgLPAbQmcTREbBCEBra-m90Gu34UjBEc-rHveGEUZI4XxlGH6SiG8VGceD2-440oj7PgFlj3AvAOPRjj-4EP_6ee5_gBUNhKgpu4a_IAq2ilInDTTjaiLO0lxEv2kBM_C5PM8bMscG-WGZAHLTl-msHnDLzMG6QozuI1WfLjeOynarlKEz_dKF2wolbGPDcYS5rxX5W8hXGWOWGYJPGa7LnpjbYjTZKg83fDOGul0UvcZJNMag84Bu_cyGcaZMlISqMs8d0DZdVV8N4isQf8ScKvKL8uCMLNQhz5frKDJLtZln4Fefa8PaU6CddkOwxSK-GbJDxNIU7J_OyepD0OXf8WMh-Efiv5bpwEt5X_NPLj_bQAwP5wXbDH21ofgOz7KaDiG1QASRZF96UG4uz7VAa-a1XCbirBC5RKuFPFsO8x1QevHRJgZ68isiSIvyE9kQbe3WiL8FY6I_EP1BywNV9Vf8RuGN6hFvHj4Ba6xA2SPj2ehLfQK7DqW2iXJLp7HQOaQ2saL0sO1jdQ_YdMgfr0klUzOjfVf_3lnKgGCLjcDegO1JufEXr6tqobiapmOSX82VHk646IZ0ekIssrpbv0wwaDhYRu12dHv7OKjIa_FXCQux3_9KR7qKZWf1Wff2eSiF_MyZznfHnVZog_4fKCcKU4c1b91RDOuDhms-MVxwR0oESX7sSPJu6jR8_Rb00lORFi7e7VggmCCp3yy9mSCK10O39MOKhiA008ZSskFsQEaWhF5WICJX6BvGMfQYkMqzH5AnOcS8LP0Ee8JEiddESYc3pJBMJST4B839lUZ5XqWWrIcejqVCUqiRSISpTjWjamFne9LEN1nwZ0HQTo35tqXhL0Z0NhITrBPmvKEnEiwAZ1dIQJkg2vhLoXzAuilWQDNkwUmZqiuKUIF4VQv7__7__inM5x9ZNAL3AJ_W4OWi1ovkBztWBySfjVwMuN3f8Dse8Va7jq1DleAHErgmtWme1wkGCKHFIVc2BhjSmkudCCzhfHZsvkiqlbSaEyYmo_hlkxIJsKBNVLyhEVaNrQ0mxnkCC2qgg_Fk1dl5QUyJu4E3cNIcboosdmx_3kOIsd9LKDHKzjUwu5J4gTXCA2m5W0IqpvBtW0qrrJIfqnl5rHDvqTfGC_6isTfxJCD5BO5FFo_tE79oG98Fsk611oSQK0sakg_JIUIAMzOjfN9Qa1NeEzxpewHajmjM0m2sdQqwgCA9dONKZsdSKg3weRUrUg4nKI4z4briDUb6amB7jbgumslY8kAsdFEDnaSe3eqMVwAvdVrJ1kSkq2aoUjQYwjPGWXBnkIOC9YO7l37Mdd2lNDc-A8weJoNSOck0LzDfN8QYFX7iSaROg9_sxZWaJ5Q4s-3-9NXLO5Qr7EdU0KM2DK5AKxmlQaZBjlnAkBsg63zjmpcEGEg6agJJlRsLoNDNWcAA-MbGrmt7vYCAJih6WanFZz4DQV5qkzVpZspeWy22t4KGeN1FRfEFLrAR1FZiaEQV4Kljewm6RAuFReIVA2USvF-V8N1SV8rR6Un4ir_ArNMGi1FexQviD5BSkQq1DNiF9M0eNeqTlrHTnOdo0AF15iucA_CfSmofAc8mTIeSUgMl8AeolAjxdS1uL05ASeOinI5UlFVuJEDTlWQ05yVklSyeOmLrAksP_HNZYLsAPkMy3JsX8MaD3mpCRYkCcT9KtWRbAkHXtTAXaqyZUGLq_QJS4pTFaokwI5qyoCe0nlFUgVX-IS6Rt1jXKdb3MsidDS4odGpR3D7qubtNQWROScTkmBBPRVYEnKKzVPBdVQNtMIoLB7H9gLtCRYNFyJpJIIVJf4ShIhJ48eKYGm1fzRu1YovFawtSzDtOvNcgYfWiw6-RcSAyAVvFXfHzqXeKom0F8_LjhbORtnpAJJSjjy1NUV4xdmIlxdAV6V3GrT2NRzjgsl96RizXyBJNPP1uqSs_8HDC-JxvgEPZfIC_sGusfqQdETJPEFEYhdEq67_9Sju3Mr57i8hCqzturadoOSa6Rk1dlYoFp9M5RL4KGoS6hFE7kipEI01wJXtmt3DHY7aTWyTNRQ09kHJOBGkIGW6p6ypr38RO_ZCdxuRvCmAqOvjYJAo2M5KAeHgghtrGEek0IWRDa1XmNH7GhhuEIEulVbuI81w3MJnXe9vtfWXlvysbBrcGwuoU7Wxv4kdJ2_YEQo86RabxGeY1oJudZLUtIllZq_A_8JJOIS0xI6XodOlMFE4qDQQ6_IZ0k4lVdPtAsBt2PEYdmq50DjshFk1pRoyQo6o1A_o8slKagSRa3EQa92Ph_W-2rcjqaStNzQ_YKUr4FLxUJw3CDJN2iqMzzc3FnX8-8dnWmkPecETzYMV67ggC-tS9hU9K-GdK0V7er39hRBtwDqFKc6t1eCKSN_NRSsot4bVpVXujmYk1lTFXrhyVi6hsADZXxl3M-cFJvdzNaoDrKiZaPe3YHEQsG3XDKhzKxKWnSuoiZCwaQsjxkHI7Gg1fzUaBatbJWESFIPLSdb1iWRRGlWhS61YhAjp28FULYYREndLRatYR6DYILeKs8W5bgCmOOyZDl0Ag98-qR1slX7CziFDqjAKzCxI9dfM57UZz0cr5M4wGPfkmewWFxN0N_aW1lZbLxr2koXwKXoFixyUktOnNYlht-F7tM3rion7TNg3-7Br_r1c10y5TG_0R7WmfaVlG28prq0xdDiS6X2LCVaLUxAZXwyree1TybUNhr12t7AAeTcOABKvUPYYLzI3nPQ629dAuPYmysgGHr8Riegiyd_9tEnHfVAxP3BTKKPOnzQYznAzFh04y2gmrHyFEGILRdk2aJGrHANe_uTQEtzishB5BKLzr2TktMpOI6S40tS6jDB3D1UvtWFGMcaBVNDOwIU1lZMEdLLH_mMczlcrhJPwyYJmUm6JMXk0SNoA1P_mYUNAAbbwi-1lBoPa0pmTAe8V2a80cP6-gQ9b6GKplgQZAI6oXKpZurVAjyKAarbaFM55sJgoxf2HC9rTOcVUogVEOsiDOoEnJx-2sevObmSC8Yr9HPgahf3-T_xBXrB5vqXv3GKOfoHvLxuTtDPoXvWaU1jXmN3bNjMckExR08m6I9q5PoXwIMlBM4gZW1C40zFHMumJLIlTQnhCovu5gl60XTpE7Ppej6Ahr7XPLtdqeEzTKWlyuAAC9EsR-z8qUutMD6uZEMYKsDg9FugYvUR443iB_-ACnU2YlNipNtY0JrG2GmVNdWhiPIXONiKAv2NVmJBQX-XSkcpf7FC06tew6Iw-bmFuKMUNWj01dAigTdeUDi3Dd63vKqJidCXNWdgzHuxGSKXzODEN6lyowXUipX-NOhT3dQrNkChCdqxSogglRDR_yCdoLIcBjmw-I5x4AZhJOmSGNt7HMVGnHVsbfS7PsSzpY8Xo1eUE9kIwC0M1THA2qk3xvufPoHnafy_0WsUwFMyNmKiXBplVuX15BGgaQEGCdxarUpA3Z3BgqCHCV-QLzbnbYkykWRzAtiFBJQ5tNQx3yBU9WEMbNdro43BGrcJpnpxJeAtANdSTMry9JtuJAQSNmejfizD-pKtjjXWWrwq8zWvGAfHXQo4SEaquVy0ZgfUNvjOcsEaOZxy7CK0QBImBDWSOWM874VMg6-vMw_i1BYfretTaMYP2LYgpYpueHGst2xg9UStqFQvb-mMhNoz7Sk1XC5Uxu7USFoSG4exBUIWIoHh0eCKtzvzM2qPv0LI2XqZPXqyaHCT6O96W7ASS351hpRjOKqXISFZDYsT9LPmR5sMZDXIKi4njx5BOhqi6M5V6lqSlX-iPWok1HlOpW5ai4Tqpiwn6CU4UGNBUDYXkZLOKWj1kl4q19EcYkWP2ZJqt4S1dyjOV6wfMzQLTxyE67q8QqMT40guuIqhu1PY_f7hhmOVlaPVBSnO-oAp8s1ejJSxgwQpZ8c51r5_m1paCzkZR2tvUegsiVBpD0ioA0JUbldH28IZOxgaQn08NUF_FwQNTlWuk4YeK0es8-B6pfmTQDN1FBR8G5xfPOmidcVVrauXmF-02lW0PnR1h4p5EAxtVc4f1-yeHOqvVo20wpzjSkX-Y1vkgAvYYkPR3G3YGBQAHXBCV9W4n_4MNraLv2cGfz10FGIYR4PD8idvFiBR6ovRJgPFY9ahUmyFPtavflf2YzBvVQznPEODSYeCqO9bgmhpuifoJbjbJrjrzauJXeFREGkppzCXOqHRiC41Q2djGJUEq_KLCXiaSs8JeqbgoCSqjgVduNXhwvgpf5JLLckDOEOOCU1xfmGASznwXntMI2OhBEYlHMHB7_zYUskOJ1q_DLVLRT5LVC_Aq-3kek6Wra9CdRZdRVf9Y56_dYwrPuRZTXgOSf056ZuFIVnREsFmgFXlTW3wEowLr1ORyk01e2DKG3BmWcUBFUOvPpybOqEyMMbrR-es4TkROhiH6ouukvT5Acj0O22KGRTMLbLMnW-wnmh2NieZ9c9bSgO94zEuCunItUtPL_XwyXyuMtUnKlo8VoMgQ23mOBZqjuOVmuN4MOiJRuurJZWc_SQ2xcqmAPpFMnJzS65umeRseWJoWEuJn2j_fBNBJ08mjx6dQ3qDgcf96BjdfBS8a3HdmEke5qHBr2-_6nfaadXfnodGSzgsb66hx30S-gmgzVwcp6NBxXJczU3optJTA_Ia0aVKAFBraeuJXt_NB8v1ADWNrpNey3-3GVg9XJV9TOJlSCzQAOqpJF2ZCtS4Sn6DHYMJyzb7xwmETYBdMay-qT3ufDEjyIr4LvIjK8yLzsgqu1QTKASCY1WzFYRSNYXsOVTgDBf2P7Suxndj1pOzXqj9p0EGfsCcs_VMPb2WpHfAMRcSvWDLqa41g6aASsg406_8EZ3LM3lerZNM8ddM3NLcB3-BO8r3t_aDN5XhyM3Hzzvof1QOMtP25pxcLMgSi1ukzNej4HbKtcz4TYlx6CuY6uyQAm1ncnqn66wrMikrpyB47WHgJ2nvR-eXqMwXhjmHnhnvWLfW5nCrFPmt0-P7ZcY7MHfMPtslV95nVa7aPLnh4W6nq9WgLjKB4hrAvhM8pZUAK31Cd61CvykrbCjY73hvt2n9z8pstBof1Mlpr877vINh_U7pB1XWuhrWW_rMUa1egaI9eu10KzdfC45OfnQCDX0u4EMDzMUC18TkNYYNOTUoZ5W2kCgKDVNudVa1u2WXlObYk96WtDxD0y0JO50A3DVvZwqQQL3yrbX3y3j_y8i3FgCx1g-XC3CKq6vWbLUFs9Z0Hnykck0PdPmhoUpztmWLDORNiiE51RtcsT6sg3BaCZdm43a_sQ2LoF6kzaI2H4NOgb5eNIiBNL671QyDXPB41D71WRdNtmHePuf51tiURMdJ0kEdYI57Gq5JmQoctaLWe29awegl0XdoQe2q2QAB1ZvzpTSQ1oW3ydFNRguty0Zcy7q9gVcxofcm4TZQBUqQz66dnzKDjJoxLQZt3D5MrGnO3_5c1vC-TtMUxbUbVZ-Gckb6pThQ7pEM_RyszbmW0oOH_uy3vy5IuWzbTJSwQw9LX9MpyKyEfgmVgK5LbLJ_bf3iJ6EcymPlBMJCz0ydkEDKXsXsquRkKqydPwA6kplzKmlynHnDhiXDxd1PtGjlCM5c12zXNoPpfJ6aFm6_Lixnw5QiVp7tMHeHXg0Tn20isPVp92utXxOywXjDFj06Z9Ul4XPIdpwOk5OxllQFaKkyo914QSrRCFMPewzr1B9V94qeeaBpnkzQW1Pj1M_vMlC6E6jo-_JOASnX0HQNMw6AbgwzZx2zzjjZPEiYQ0FDtU3pAK5k0HkEnUkLrGsxc_Uus54qTUqrQVlBVIVXkXZb-zpB58r9NM78sI1SN9lBgodxlYnXHYdMN2O2NlGX0fU62twVnMEotNEAw7JkBSnbfiDYg7bIDblaqRy5tpen6_mZG28dN1AGJEWLGJ0QWds2TVyFa7FgcvL0RHc3P3p68gHLxR-zF-BL0Wru__K_EHY1Eg==",
+    "codeHash": "15067654c4b1478b745647a794cf556f31ef6acd066705667dffcada33801f18",
     "steps": [
       "campaign-grenade",
       "campaign-act1",
@@ -3356,7 +3403,8 @@
         "The committed PoB2 code is generated from the checkpoints with the exporter's shortest-path closure; it is a structural export, not a measurement.",
         "The Catha's Guidance is the Vivid-stag Spirit Walker node; this plan does not use it and uses The Mórrigan's Balance instead.",
         "The current authored corrections change the playable preparation tree and final ascendancy; the previous PoB code must be regenerated with the pinned runtime before use. Exact per-weapon-set reservations remain unverified.",
-        "The late tree allocates 29 '+5 to any Attribute' nodes; assign them to Dexterity and Intelligence alongside the amulet/ring attributes to meet the level-20 gem requirements (about 157 each per poe2db), with Strength only for gear."
+        "The late tree allocates 29 '+5 to any Attribute' nodes; assign them to Dexterity and Intelligence alongside the amulet/ring attributes to meet the level-20 gem requirements (about 157 each per poe2db), with Strength only for gear.",
+        "The committed PoB2 code omits items and does not encode weapon-set-specific persistent skill activation; every authored group is exported for both sets. It is a structural tree/skill export, not a Spirit or item validation; per-set Spirit facts are inferred from the authored configurations."
       ]
     },
     "leveling": {
@@ -3379,11 +3427,12 @@
         "The Mórrigan's Balance gives companions 60% of main-hand weapon damage and is the third-trial pair at level 60.",
         "Treefingers (Riveted Mitts) ignores the Strength requirement of the main-hand weapon and is the enabler for a Giant Maul or Hammer of Faith.",
         "Three exports take eight ascendancy points: level 76 and one level-94 sample use Spirit + Movement Speed; the level-95 sample uses Spirit + Idolatry. Both level-96 exports and the other level-94 samples stop at six.",
-        "Idolatry gives 10% companion damage per Idol and -4% all elemental resistance per non-Idol augment; the optional Idolatry variant assumes at least one socketed idol."
+        "Idolatry gives 10% companion damage per Idol and -4% all elemental resistance per non-Idol augment; the optional Idolatry variant assumes at least one socketed idol.",
+        "Hulking Minions is a 30% more reservation multiplier on each supported companion. Trusted Kinship applies 20% less non-companion reservation efficiency, so Blasphemy 60 becomes 75 and Wind Dancer/Ghost Dance 30 become 37.5 in the itemized budgets."
       ]
     },
     "bossing": {
-      "text": "Keep the bear and both beasts summoned before the pull. Cast Pain Offering on an eligible living skeleton (omit the offering when no skeleton is available), apply Vulnerability through Blasphemy and keep Freezing Mark or Mark for Death on the boss; those are your buttons, the companions are the damage. Use Mace Strike on the maul set (or the active weapon set's filler attack) between offers and marks, not as the plan. The maul and sceptre are two weapon sets, not a main hand and an off-hand, and only one is active at a time. The maul set is the Mórrigan damage set and can run two companions, a skeleton and the curse aura on its own Spirit budget; the sceptre set is the full-defence set with Wind Dancer/Ghost Dance. Check the reservation in the set you are actually using, and if the maul set leaves a beast unreserved, drop an aura or keep the sceptre active. Reviving companions come back on their own, but a companion death is still a damage loss; resummon before the next phase when the gem allows it. The 1.0 companion AI, exact reservation percentages and the real damage of a tamed Mighty Silverfist are not measurable in the pinned data, so no DPS number is claimed. Sources: the 37 offline exports above, poe2db for Tame Beast, Wild Protector, The Mórrigan's Balance and The Catha's Guidance, the 1.0.0 patch notes, the archived 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build/).",
+      "text": "Keep the bear and both beasts summoned before the pull. Cast Pain Offering on an eligible living skeleton (omit the offering when no skeleton is available), apply Vulnerability through Blasphemy when the aura is linked; at level 52 and on the maul set, self-cast it and keep Freezing Mark or Mark for Death on the boss; those are your buttons, the companions are the damage. Use Mace Strike on the maul set (or the active weapon set's filler attack) between offers and marks, not as the plan. The maul and sceptre are two weapon sets, not a main hand and an off-hand, and only one is active at a time. The maul set is the Mórrigan damage set and can run two companions, a skeleton and self-cast Vulnerability on its own Spirit budget; it does not fit the Blasphemy aura or Wind Dancer/Ghost Dance. The sceptre set is the full-defence set with Blasphemy and Wind Dancer; Ghost Dance is optional with more Spirit. Check the reservation in the set you are actually using, and if the maul set leaves a beast unreserved, drop an aura or keep the sceptre active. Reviving companions come back on their own, but a companion death is still a damage loss; resummon before the next phase when the gem allows it. The 1.0 companion AI, exact reservation percentages and the real damage of a tamed Mighty Silverfist are not measurable in the pinned data, so no DPS number is claimed. Sources: the 37 offline exports above, poe2db for Tame Beast, Wild Protector, The Mórrigan's Balance and The Catha's Guidance, the 1.0.0 patch notes, the archived 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build/).",
       "facts": [
         "Pain Offering is cast on an eligible living skeleton; Vulnerability and the marks are the player's damage amplification.",
         "The Mórrigan's Balance reads the main-hand weapon, so the maul is the damage set and the sceptre is the Spirit and minion-level set.",
