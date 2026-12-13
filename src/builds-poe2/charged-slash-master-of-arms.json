@@ -1,0 +1,4037 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "charged-slash-master-of-arms",
+  "name": "Charged Slash Master of Arms",
+  "className": "Duelist",
+  "ascendancy": "Master at Arms",
+  "ascendancyId": "master-at-arms",
+  "family": "melee",
+  "mainSkill": "Charged Slash",
+  "summary": "A Duelist Master at Arms that cleaves with Charged Slash, a level-1 two-hand sword skill that converts 75% of physical damage to lightning and has 325% more chance to Shock. Bloodied Blade holds Ready Stance, so the same skill becomes a spinning slash that fires chaining lightning projectiles; the level-22 trial adds Conduit of the Stormy Seas from Lessons in War, and striking the Conduit triggers Living Conduits while the Ready Stance projectiles passing through it trigger Brinerot Arcs. The endgame keeps two swords: the main sword attacks and the second sword holds the Conduit; Manifold Master converts six points to weapon-set points and the third set is optional. The guide is built from 19 owner-supplied 1.0.0 Master at Arms exports (levels 30-92, Conquerors of Wraeclast) read offline, the pinned 1.0.0 passive tree, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.25.0. None of the 19 active skill presets uses Charged Slash or Conduit of the Stormy Seas, so the class, ascendancy, passive clusters, sword bases and banner/herald links are observed, while the Charged Slash links, campaign route and level-100 target are inferred. Every checkpoint is structurally validated for connectivity, point budget and ascendancy gates; this is not a PoB measurement or a playtest.",
+  "pros": [
+    {
+      "text": "Charged Slash is available at level 1, so the guide never asks you to level with a different main skill",
+      "weight": 3
+    },
+    {
+      "text": "Bloodied Blade turns the same skill into a Ready Stance spin with chaining lightning projectiles",
+      "weight": 3
+    },
+    {
+      "text": "Conduit of the Stormy Seas gives the build a real boss opener as a setup tool, not a second damage rotation",
+      "weight": 2
+    },
+    {
+      "text": "Two-hand swords are cheap to self-fund; the second sword only has to be a valid martial weapon",
+      "weight": 2
+    },
+    {
+      "text": "War Banner, Herald of Thunder and Manifold Master are all observed Master at Arms choices",
+      "weight": 2
+    },
+    {
+      "text": "The campaign tree is the endgame tree; Manifold Master converts six points but needs no refund",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "No supplied export uses Charged Slash, so the skill links and rotation are inferred",
+      "weight": 3
+    },
+    {
+      "text": "Conduit is a weapon-set skill: throwing it locks the weapon until you recall it",
+      "weight": 3
+    },
+    {
+      "text": "The build wants a second sword; Manifold Master adds an optional third set",
+      "weight": 2
+    },
+    {
+      "text": "Eternal Rage reserves 100 Spirit, so the endgame Spirit budget is exact",
+      "weight": 2
+    },
+    {
+      "text": "Charged Slash is a strike, not a screen-clearing spell; clear depends on the Ready Stance spin",
+      "weight": 2
+    },
+    {
+      "text": "A six-link Charged Slash costs a lot of mana; a mana flask or Efficiency I is part of the plan",
+      "weight": 1
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 7,
+    "cost": 7,
+    "leveling": 7
+  },
+  "ascendancyOrder": [
+    {
+      "node": "lessons-in-war",
+      "award": 1
+    },
+    {
+      "node": "lightning-strikes",
+      "award": 2
+    },
+    {
+      "node": "the-storm-lord",
+      "award": 2
+    },
+    {
+      "node": "manifold-master",
+      "award": 3
+    },
+    {
+      "node": "deadly-current",
+      "award": 4
+    }
+  ],
+  "pob": {
+    "ref": "v0.25.0",
+    "checkpoint": "maps-entry",
+    "code": "eJztXVtz2ziWfvevQLlqdjo1tMy7pDjJVJK-jGs73ak4M121LymYhCR0KIANgHY0T_sj9hfuL9k6ByBFUpKtm_uyrZfEEkFczjnfuZN68fcv84LcMaW5FC_Pg4F_TpjIZM7F9OX5Pz9-ezE6__ursxfvqZn9OHlT8QKuhK_OCHmBn8gdZ_fvZM5enn_88M035yQrqNY_0Dl7ef51xQquzTnJZlTRzDD1PbtjxevKSHvHhBaanRND1ZSZf9Wb8D8F52ROubiR2WdmvlOyKl-eB-eE6oyJ_O1ygXdUG6YINeS1mutzUsD0L8-T8PwSd3ht2FwTmhl-x-DvG2Zenqfnr85euE-E5ziz4aZgL8-_vyMB-d___h_ydgZbyslNQfWMTJScEzNjZMKVNuSW0Wx2TirNblgmRf4To6UUOLc90GVvgbC9QIoLXAvB1B01jFCRt-bWVVlKZfQu00ed_cc4_09UkTcUFuktoJjGhbkUu6wRt9cI7RneSpFX3BA5wflvjFTzBblhVPfWNIrTYpfVkvZqsT3RDf9CCi4-LyfXONnus6ft2ZMQZ39HS_3cbrkqCqLvpcqJnrFip5mH7ZmHvptZ8IksclILq9v9PU52oZkhmRQOgbssNmovNrJy-3HG4M8po4qUVO8kRuP2fGM739eM5sWCvK2UYsLg3r8xTAlakA90ynaZPvA7Yupb6qBCwE9zLi7m9MsjUxLy4hJRjX_efOZFUQMcPywRXn88AOKv7CSkoLegVt5TpRZWM71erviWFpnGFXoX8Dsm6G3B8pfnRlXs_NWL79icZLISBq_eUcWpMNd5M7mgc3ZTsqz5wqm04Jz8UtGCm8XLc_-caFigue19QRdM1Yt9V8hbWgRuSTJlcxj4jhmaU0Mt9S6_g39wm9-xuVuqu9fLVy_sgPr_G2b6ZN1HsZ2I-ghR91bnPcou73kq8v5EVb3AksTtZWs6xxsI3UzwYXmMQ-ne2tQK7TcLipKFFFOWf10p3MWNFdeO7NRjSD2IXD8uShsmPli6Nm54o8CdYPcg7I7g4fxuARj6JwD-zgD4D6ZokT-VYNjZf5x8nFUi74qHvQQi3Vx8TEp6sx1KupXNbS8m7-hU8Aln-WvF6BoRaa4TGLCFeLg5OvMeer71mzzp5f308h6x4EkPH10Pf7yXj6niQ3UxLnFsddya9KRfTmbnZHZOZudhVt8YRvMJ1WYNm5tr23O4ueXQg6zua3dTumPi82RGT2b0eGa0d_S-yjxEZx505I17PRnUpzOor_Oc5d_z6cwILqZf0zmdsjUKtxlBXhtTCTZnwmwrJ-uWOPTED277BI-TY_EndSwOr3uefI2Tr3HyNU6-xsnXOPka-8LjDVOaqc9PhY9m-iXlmq8eQ4MbeKhMNOudnK8_jfP1wJmqDaYeruwAYxh-BPT297O7G7lVR9vJUzx5iidP8eQpnjzFk6d48hRPnuLJU_wTeor7PKtwchxPjuPJcTw5jifH8eQ47guP7sNvTwMSt4ZdYknC7tKPYaM1yaFS0tnPyb8--dcn__r_vX-97cO6J5_65FOffOqTT33yqU8-9cmnPvnUJ5_65FOffOrap4aX1eAn-7aaj4qx-l01eBL7npqSZXu9f8ooxpp3ZgWffPfqrWv7ChH7t7B6xn3Xen_Wde4wAr25i28mE5YZ_fL8nAiZM_jjcnVr27656kk3Nh56YZwkXjxKRiMvGQ-HYy8Zj4Nk3Y53ehnWr7Lt4TAOvJE_Dr0g8keBF8RhEntR7KeBF43gMHEQBr4Xh4nve3GUDEdeHKd-4sXxKEq9eBgkvjt8PE6ToZeEcRx6SRwHQy9Jx4HvJWM_XJJmNAo2E2jPN3k9NanSKOmTaxyksRf4YTysKRcN_ZGjXxCPgcCjaOh74SgJfC8KE6DoGrpGQL8wTsaP0XgYpZEXD0dJ2qV3MAqT7anupUEcjdbRfsv3mv1qtA5HMUhTErap7ofjDumDOPA3MiAA2njBMIp9LxiO0qEXjMMw8kLf90deGAxhlWA0DLwwCYPIC5ME_m2zLQhG45p50XjYQCNNxqkXDWFPj7AzHKfBOqYmfhBtZu0IyNBhcGDJEbSYHY4alsejYOQlaeqPavan4-HoYSGAf0dDLw39JACyh6mXRulw7KVxmq6F5xYvp_t1xSMcpbEXJUHqRePx2IuTYS0yYTBaKzfjYTQ8hvD4ESC8LULxCEVoR0HCu6I0CcOeUKVp5EQrGidp_JsImD8e7yRm8chfJ2x-6Ed9kYvGuwjefu8ufHoLGrfkMR4HjwhlEo4TLwF29cRzFI8jkFG_L6jjYRrW0uoPR1Ets2EUbbY7TnKTUZJ4QRqPYvx37AXDIBh1JXo0DqOeXPtwjG2kOx2OUi8chmO_I-nhKEnSB-Q9Brm2Up8Mo_E62R-maeJFw2E69KLhGHEACNiMiTBpISPYCR_JKIy9OE3SZD1W0tE6xPg-4COIonQzeqJxmjQYCqJRD0npMKnxlIz8sEGVRVgLW6NREDcIC9NoW5zFwTq0hcCjDuaiYRRsRt7GF3n-DsA1Sv6fIAz20MFZPA7DBm3RMF6LuWAIVjDy43X488d-UqMwGPvRWiyGfh-RISBvIy7DZLQLOv1onO6E0TiMHkNqMk7Hu-B1lA59Lx7HcdzDbgi4fBjBIVAyiZLR-A-H5iD2vTSOhw8ge9tX6v5qQI_i8R8A7RHc-6fDfDhMl8iHkVvhPwgD0AL236PqgmgcP6oR4rF_oF4A6q3TDtEwWqsjgDK_mabwk_HoKfXFA6_I_l2qiHg4ivt6AiXbKYsgPURjANSPrjeC5LfTHuE4jod_CB0SDIO9NUkMGuP3p0-S-A-tVWIYs4tugUoElB_wr7dSTPjUVSLsB3xtfnAOl5sBy3fn26_h9zREWRkiqvktU_gzG1iWeXnOBJsvUE_ZxVqDtVH4UyI_SME6w6_1G6l1Pf7FZbOo3a39iH__IA3Tr7olEZeQkBP85Q_Uk5kUv1RMSaUv5OTiXlEGitCQO38QJgP_7OzjjGvCNaEug9b8KolNbg96VRcciTWmi8AjUrALIhUx9_JiBk6bnYMaQ7PPxMxonQoxmgyTv8DOytlC84wWJMcuAGIkKerGAI_MqCZRmPyFzKVisBeR4ZCbmcw-g1vo2brPB0bzBbkxcN0jtyyTc4ZnKLnAvgeNu8UdTLhiGubieKVZjZRK_swywwumB-RNIWUOfQNvCpozOCfkdNrrkNvKGCmekxkkf7iBfcEOBSs8oljBqLblH3f8e25mXeoNCFYxrXsrpnD8TN4xhUvlbMKE5neMaJ6zq359ZqVthVDFWkWIEiyfNuA931aTiR6Q1wYvW2aFoU2de-R7prUUmnCBS0wVFUY_UOwYYNhdX0f-m5mS94LMqTKcFhc28WVrjM-BMJli1AA_BGEFy4yyHRlujisU_8_AAY7Fk-mUKU2-53fwlRukvSav1uFBi2eYAoBbYDvVdNaajbxRXDAl4SdwMj0g34LMICFIHHtk2R5zAzuBnRZaLrdCBaEqI_czJshCVm4U4QI4g3tyu_yrJormvHJEYiKf0jmOUGwCElxppgEdFhgaEUMm0nLcycmyztG-2BCrn25sAKX5FyKkmtOClJIDE41sJyHtl0s6mhmHDDlDJsoS6nu0sBuXt03Jj9yCGHNNgjGR94KpC6hhFsC_YOAPfNL9eSHCvmCB08LybaNtQJB-qrWNZ2mvSeRfjENcckH0TN7jvtAz8yxF0CGjIltYv8t-i7S7pGouK4Xb014LHd4qNC5f65nXCSAbIqDM3MGiFRxDA4dyAvxy28olEdLY3XVVn1QPlQS5IFQsnP2wWCAllFJNwwGFdBXS0YzcskLeO7GMfJifGvcx8H3LmYzOS8qnwlKiu6FugcwpZd93vxxV6wcniVxMmFIsX9bNQVU2XJ2yuaO2nEx4xmnhLhisz7s1rJyw3PIMRNGwL2gjWPbZCSEsq42qMlMpWhQLckcLnlPDcg8pO2dUV7ARqUhZ0IVh2rB8QG5kpTKmiWIUkEBCP0wvgvAiiJ6TUrIwv3U7KumUacRJlxxfzYwp9fPLSzt6YO4vK33pxnzCMc-8vp5ff1M96BMOeuY9xPgNy9obPsnJJzNjn-wNn-CGZ0jNHorWT2IHfaLmEwx6drWOPyU12QwIy3qzDHJ2dynYvb7EIRc45BJZJsxFVQJLQFwuSmpm4BywL7xgF-EFlNMunD17dtXwPmc6UxzVBn6XyTm0FeqaJsHAJ3c8Z5L8xy-VNFfvFuRruiAhcT949rzHrsueu2LvWp7h_v5-sJCVqW7ZIJPzy3s4xd_vXv5bsP_Kpv9IP9F_PiNUk5wrMAigzAhoX5CppWQChuyuuNGsmJB7qlEMcTqQux8kiNct_GybHmQZiqW8pSqb8TumYWniPuC9oC8sI4IxyUBJocT3VGUhwcV5L9-EhM9RQVotICQpaJ6D1iolGwgufqbk9ftrBH9lZkwYngFWCLTc4II0y5jWsNOPS9DizM6HA-wSA403JJfMng7OT7noknxF-B_UaB4BkwgqSM7n3Bi7Kh6ZZFQpzqyLBArCa2luD_PzF1zkrGQiB4ckc741mrhiYZW67YxhOW5_Cj9np6-I9TDgBLR2EJ2-AFmrdwlNbFbFWqLY39x7X1hvyWlXpEVm_a2iACeBMVRzA_KazKmowBkSUlzQysg50ryQ8jNAErVjdVvwrMWlj3zOyDuazbgAbZqzL10tRSayEvkmE9gHfONmazLhhWGgEG8XfX5xkRUV_LZg43SPkpaHvuphkiC5DH0rn8txVmOCmGYFB_QrYAwsCSy5B8MEJGdfDN6Q16xf4D1tgDlcIRutOi-VnCqmIetCGCBNZMyZrlW54ZpMmWAKqX27aJuhWpgt95i6ss57_ZFkVDhywMxCsMxIZb0EcssW0mkpAJGEk2WNSWoEeVqB-1a23YG1klM71nYubiiadFoAqIEO9njtQ1mBLdiUFhe3VQ7WV1lFJCeE3TG1aO0HF39AygdnZxg1cjG1f6zj87rutwG5Np0AzYVjUzZvaID4Y1QVCzKFdrVl5He1JgRCt9h5JPW2N4RFzpEsGfrVShrrTXLdn3bGihw8VQa5uF4g56wOOiLi0dgJPQ1WUhAntwv9nNAJzNuEV0JXEBq-R41lBd6FPJR8q5j4dw06D1T7ioZ08acGVdagygkQsBmFCO6pqcG-lIUENLhDYLDYm5VOQYEhV4WsZ5Sq2WTOIITbRKRbllHYas87BcZC-KtXI-QBeZ0Z4GCe616r4gda8hyeEqDZZ32F40I7rhV_4k7XPHNjqTNjbvqbkisOkn9PlRUV-pk5wWh1yoEOhHCUQuDVi0bRsZhJCWHTQyHp-8osr4t2g5jrA2K1jsJYFe2KAMIsjUhJs88e0fcc_KdbzFfIlnWxiQyYsOzb0RpL_Vi0FYi2YlzTjp6tD_JwzIvsi-N1USrwhXaC201BKjfL0HQ1dfCzBDmxSKn5F_X499X1VNBpXn1-Rm4hW2WR77SbkST1r0glDC-snKtKdFIWhRTODrQ794D3sV_zfvWAIsdbkNfke6lyrxffxDHRhpVkwgXXM-eCTPgdu4BoyErqNwXqUVqAqaXoOFxf4zxvIQlErq_Ia5ExbRQtyFtwDq5rxWbFdE5LTapyqgCsNdya5Adn6iKu_RfyFTesyS0kz-x-_yULc-kWa8zJrdT2hFkBDQz6npYub2Aj84ZAaU2gdZ1G710A-x6jreerY6yM2CnrzAwEoZhcAB_I_oKoG7-AxBFpotQHkgtcrEsv2ANYy4pKEugoNcMJHDIBUPaWBjB1_H21OTPhTqvU4tIpc23AoIoWSJnz8CeyUma2pOAwcRRcU1d-bfMIaEfuqK7teROcK6ZLlj2vzbaLv9HTsAJQKjaBw1k10uR8rBtshaylKwTMQ7SRJfgptULoe7DNMiVdaBLGNe1hvjDeRHZIUoiWZ6EbDwllGZjtgi-gnTKtBOrQ95BFOdN8KtAfay2CbpXlTRgvN7eyDesfsoLfok9XLEglQApMgxqrM8DJwlQYCGHNuiblVWtHYOfZGfR14j81JiG53Oru7GekQSpg4pawk8Aqgq7Z9VY8iKuH4noNKrQ7LaaulEtb1bfW8QJYEKlWzAygvjEz4Eng9h42LA9mPB-3MtuZlwWgYJPR6CdEOzZn0KwE6XpK0gun4jMpixxEErPgkO1zF3LnMaAbqthFY5TRa0ETZtXrFORBKiIrJGApNbce9wdW6dZZiGIZhV85XjZeXtWpu2by-xlomra2QABjhm7QNlY2-CffFRLEQ6M5dclZZ30EpKogOwUkopWiV2usalk5m6ShWsFygk-5bFLxqKh72tuDPWezXXO8Xa_2ASW_xolep1Qf0MqD2kuADLHvW2n6pWLaaFIWlYaT4XdNIIbdepCtC8BjeLSqAUoj9b2VFiCg2jhwCfUZI4rNXUEHc6WdoVyDHmoSDBxOB8IFVgpFELgIu1-eBaEKme9ManNF-MQKQZ6Tf3GDz1ERTNL8g6lbWnA9J9ee1bxuN8sEOuw8V7JcczhXUvtn7TaRv0XNJm5lbhlD51Xh0rfsl4qXJQTk69wrHF0wesfWLCUnE8jdkUrYvbGG2FyTe6lQN1PHd24LKTYWXamF4RKoBCrVCg-FVSHvYX6RsataWRP7fK-DX_-eergL3QUDBhmnGCaK6b7aJrc2gU3JbYXU--iSThZBoCthrNOWbm2qMBlj3bIkbJxIW0S4ZNbw49ffMlaA3X8Pwu_cEoyQee2euMxLq_GUzCVQxEhCyQeI-jkl30sxRTPlgVKflzD_24orLG78RFWOHCjmHvnIDRXkHTcOuR8Ym2gD2_hOIak7BSuw1Bjf8C8tW3Dh8gaWirZYTrAphdiOAIIdJQTbQnAVLLc7g73G5jcZglYdAYgMOA-GtRL6G0lb91he2BuGdalA24Abkw21K4d9N-iY2OBCNwjTn3mJY5shnhNpBtFBreBqt0IqcDeoSyEaVg7OzqBiDrmSH0swI6JjPZ-vjb_ryLsXb0vVzQgQ8Ge5mDZak5TwP2ZaZyCzaBicHoVisE02NNOC0uslGSzAxTJLcNXJV2yZg1id8ldIRShmKiXgrzaBr3ZKQ1jv6aEH68wyVPpqxa_w1rgUz9rO1XHC90751Qoaekmb_KplcbE149pK9HYB_qPV5zqw70c3lnidYGiOYRBo5Xq3LnQAsmzTGWGJCA6NvurF5gQEQrdum_E6TvwGy_4yq2xJGfyrqnRGvbnEcleq1PZpZ3C9bpzrNLG2tt_yIPJl_mpA_pOx8jGz1BTUH7ZMqEcHq3kBV9Gx-uyNlFCrJPaJ-3sucnmP838Lu5Wijivh4xtqTMGW6Ys1Xtlz8jUzTM25aHKlrURWvZjGuugVMdx2FljWOWnAJEs7UwdCY_1YrvHBOI-4NwjYa7V_NOPTmQdJU_vN9fW1hW6dntf2e7ynqzL-qh0eYBIz6HaGaGaqkhgpC8_lt2u4WsrXeWErhDYwnGFFblkX_vr9jYUd-0KzZZoPRcRDaKDEQlSFXUFzeNOGAeOy4jNWJVKNugKH5vOqQLvXFPzr8gOW2zIqXEnjzgGNLRuV5AROw7_YRFOvUNMJCFVGoKunoCVxsqcrdcfvaOEmKVnGJzwjCjaGToUNfW8gsyVVztTZBdnhsXcc9rqJ9SEJr61OpyutWXUzyL2sU-Y2hprJos7jgI_9vG8oNiSjVxP1DeCQO8teLCwfQEhTt2htasSSZmZTIza9sFLLsJVJrKTCfipRgBRMUWibdMOKE4ub110DyYWGlzGAL4IC1qsVSFWntHpW_KqFwzUFEffo38AycbsXBFgWrsvSG9mj70raHoZ0T9vOua9k5bUB7UVnjNpCX1t9UG70VXtx1PCt7SLiUMVjtbDFRBc8OMnd_h0DzclX6w6YAVwpO3QUXidvG_kXzWmb-bEjbYcIH8xvpagtP9ZBtR1qj-jVH3XJXEWJZlmlaLZwp9_rBQLNE27dhr3D6iQf1xVGhLxHX7C59fnvq0ryoJ8F_z_qZw3W-VZYeXDp8ZuOR4f5D1nuWSlxTN_qzQU9JkMpxKaEYFvb1EOer8vbtYnn8nfA4w3pO-uT9Lw2a4q7blutHuUECrMLGCuFa8W1rbmDx2strlLTrdPsUoBx5H30qf_mss11OwPYjGyS2Di434zUSYDZIL5nP8CqdU3fA_VH79E81wBrRE3mCeKdVnXEWYWrhohunG1baRWQHHH2eTK9J4qp39E325SeqFhG-HvUm0L_L0SxvMpYXrcS1xNQYxS_rQx4YL9U3PZFuOhpNSXqsqUsX5schYwlazvh9hkfjtUI8qECjec8lk5louub99pybTIV44-VjOoOyVTLvQ1PN6__8mkzT55FTSst6U7Ty05umYVrSrcsm10qN6ZT-mu8wU7Iif76_ZKMKPCOWts9MdqTbigILhXtVlXB58vIw7Wzt6NoHNkpxNugBN2HPOc1LPic9ZLTXy0Tz8-ceXm81d_YYKhYQBbd3X3VRHZLL02xZX-VDfUEigqmTl3EWrtom56k65Gu1VHcFHgZwZ42hz8L2MYj8lacQjwVayxFx5vCa2XV1PJRkP-q-8-JrHO64KWSy7WsSLYbjyoBVmpa92s6e6KbgrzDzM_sHnrTbRrNZV314OwMGrwgNgVFNsVXo7Va6nAULMm17QKzQZcUW9mqAblxOatWS7qtINvOcexfUQR7C7Ttt8C-aCoktHRj6vPKlaidUsFnJHOLXxDQucwZfOF2im9vs62qritvWaKtayNWzUAgXxdvHOMhOq4D-iZOt5sTtNQzaSy9wrqFDpuNz3YIYZ8TeOmd7QHujHZtwS5JwF01p9sIa5tfXX-aO95g99WxCfXxPSimZXFnl2x3-x-8vl2m63f8Rsd_aBNPfH5rRX-jc69bfIfzbhfrP42s77L28SV995MfUc73PfqRpHz3sx9Bxvc984ESvkNi54lU-q4beAKtvh8NjqnYDyHCsXT7flQ4hno_5PQHyv9eqb2nQcIBWzk-Jg6myxHRcSTCHAknh0vMxjt_D1Ry9_925DmCQjkSKQ5ULVslkJ9Gleyw9PFVx87nPqKq2PPgR1INu3P8aVTBvuw_EPo7H_8IUN_zqAdC-9GE0NPAestljw_pnc57RDjvceAjQXk3Dj8NjPdh94EQ3unYR4DvHkc8ELr7lNaeBs377-T4AD-UKkfE_HHIciQ1cLC0PI1mOJLoHKgsDiXOEfTHcQhxoErZUO99Gq3x4GLHVwxbnO2I2N_6cEeC9zacexoEb8_GA0G6xRGPgMOtj3Mg1LZrFnga5O2y9vGBuPvJj4jLfY9-JJjuwfWnQe3eInAgiHcnwBEwve9hD61IbepjeaL608PLPUG1aZvzHbO2tP0Bj1VJ2oqDT4PQXdh5ICi3OuYxymPbH-kA6L24tG8gPntx-Z6a2Y8TfJUWF9Pw1f8B38FmIg==",
+    "codeHash": "0661327697386c7c465a33e5cbf009d46a35be0e6775bff9bde8aece837fcde0",
+    "steps": [
+      "campaign-start",
+      "campaign-act1",
+      "campaign-act2",
+      "campaign-act3",
+      "campaign-act4",
+      "maps-entry",
+      "maps-conduit",
+      "endgame-gear",
+      "endgame-rage",
+      "endgame-minmax"
+    ]
+  },
+  "tree": {
+    "targets": [
+      "damage with swords",
+      "lightning damage",
+      "projectile damage",
+      "readied",
+      "attack speed",
+      "armour and evasion"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-act1": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588
+      ],
+      "campaign-act2": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836
+      ],
+      "campaign-act3": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164
+      ],
+      "campaign-act4": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847
+      ],
+      "maps-entry": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847,
+        2864,
+        39564,
+        62039,
+        3516,
+        34813,
+        7218,
+        60203,
+        54099,
+        36522,
+        9737,
+        24813,
+        20397
+      ],
+      "maps-conduit": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847,
+        2864,
+        39564,
+        62039,
+        3516,
+        34813,
+        7218,
+        60203,
+        54099,
+        36522,
+        9737,
+        24813,
+        20397,
+        42410,
+        35739,
+        55802,
+        8493,
+        45824,
+        61441,
+        54138,
+        37963,
+        59263,
+        15855,
+        46565,
+        20091,
+        38564,
+        27290,
+        2491,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        54675,
+        5961,
+        5295,
+        12337,
+        53965,
+        51336
+      ],
+      "endgame-gear": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847,
+        2864,
+        39564,
+        62039,
+        3516,
+        34813,
+        7218,
+        60203,
+        54099,
+        36522,
+        9737,
+        24813,
+        20397,
+        42410,
+        35739,
+        55802,
+        8493,
+        45824,
+        61441,
+        54138,
+        37963,
+        59263,
+        15855,
+        46565,
+        20091,
+        38564,
+        27290,
+        2491,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        54675,
+        5961,
+        5295,
+        12337,
+        53965,
+        51336,
+        56818,
+        43423,
+        64140,
+        3985,
+        64471,
+        28175,
+        21762,
+        28304,
+        49444,
+        40396,
+        52556
+      ],
+      "endgame-rage": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847,
+        2864,
+        39564,
+        62039,
+        3516,
+        34813,
+        7218,
+        60203,
+        54099,
+        36522,
+        9737,
+        24813,
+        20397,
+        42410,
+        35739,
+        55802,
+        8493,
+        45824,
+        61441,
+        54138,
+        37963,
+        59263,
+        15855,
+        46565,
+        20091,
+        38564,
+        27290,
+        2491,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        54675,
+        5961,
+        5295,
+        12337,
+        53965,
+        51336,
+        56818,
+        43423,
+        64140,
+        3985,
+        64471,
+        28175,
+        21762,
+        28304,
+        49444,
+        40396,
+        52556,
+        16347,
+        52373,
+        37276,
+        51561,
+        40321,
+        37739,
+        40121,
+        53739,
+        47490,
+        60598
+      ],
+      "endgame-minmax": [
+        50986,
+        59915,
+        97,
+        2455,
+        48588,
+        52442,
+        13081,
+        44605,
+        8092,
+        59028,
+        41210,
+        43578,
+        59779,
+        34061,
+        56910,
+        47150,
+        44836,
+        42350,
+        61438,
+        28510,
+        10247,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        13708,
+        47363,
+        9164,
+        25513,
+        49657,
+        63526,
+        48635,
+        21755,
+        11410,
+        61487,
+        36596,
+        45013,
+        62051,
+        17340,
+        42961,
+        20008,
+        56608,
+        15182,
+        54282,
+        17867,
+        37092,
+        56978,
+        64665,
+        51847,
+        33974,
+        31189,
+        52125,
+        54818,
+        2847,
+        2864,
+        39564,
+        62039,
+        3516,
+        34813,
+        7218,
+        60203,
+        54099,
+        36522,
+        9737,
+        24813,
+        20397,
+        42410,
+        35739,
+        55802,
+        8493,
+        45824,
+        61441,
+        54138,
+        37963,
+        59263,
+        15855,
+        46565,
+        20091,
+        38564,
+        27290,
+        2491,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        54675,
+        5961,
+        5295,
+        12337,
+        53965,
+        51336,
+        56818,
+        43423,
+        64140,
+        3985,
+        64471,
+        28175,
+        21762,
+        28304,
+        49444,
+        40396,
+        52556,
+        16347,
+        52373,
+        37276,
+        51561,
+        40321,
+        37739,
+        40121,
+        53739,
+        47490,
+        60598,
+        44424,
+        62498,
+        7716,
+        11786,
+        29447,
+        18157,
+        6596,
+        4784,
+        30905
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-act3": [
+        42459,
+        635
+      ],
+      "campaign-act4": [
+        42459,
+        635,
+        5252,
+        9029
+      ],
+      "maps-entry": [
+        42459,
+        635,
+        5252,
+        9029
+      ],
+      "maps-conduit": [
+        42459,
+        635,
+        5252,
+        9029,
+        34463,
+        50042
+      ],
+      "endgame-gear": [
+        42459,
+        635,
+        5252,
+        9029,
+        34463,
+        50042
+      ],
+      "endgame-rage": [
+        42459,
+        635,
+        5252,
+        9029,
+        34463,
+        50042,
+        2349,
+        45394
+      ],
+      "endgame-minmax": [
+        42459,
+        635,
+        5252,
+        9029,
+        34463,
+        50042,
+        2349,
+        45394
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Charged Slash from the first beach",
+          "main": "Charged Slash",
+          "summary": "A Duelist opens with a two-hand sword and the two buttons the whole guide uses: Bloodied Blade to enter Ready Stance, then Charged Slash for the shocking slash and its spinning lightning projectiles. Both skills are level-1 sword gems, so no later unlock gates the build. Bloodied Blade enters Blood Stance instead if it consumes Parried or spends a Frenzy Charge; the spin is the Ready Stance version.",
+          "watch": "Charged Slash has 325% more chance to Shock and converts 75% of physical damage to lightning. Bloodied Blade is the Ready Stance enabler and a dash, not the damage skill. If you have a Parried debuff or a Frenzy Charge, Bloodied Blade enters Blood Stance; use that for the explosion, then hold it again with no charge to enter Ready Stance. Parry and Engage are separate buttons.",
+          "reason": "Inferred from the pinned 1.0.0 sword skills, the 19 observed Master at Arms exports (levels 30-92) and the 1.0.0 tree; no supplied export uses Charged Slash or Conduit.",
+          "goals": [
+            "Find or buy the highest-physical two-hand sword you can equip.",
+            "Hold Bloodied Blade with no Parried debuff or Frenzy Charge pending to enter Ready Stance, then release and use Charged Slash.",
+            "Parry a big hit, then Engage to consume Parried for a Frenzy Charge and an explosion; use Bloodied Blade once to spend the charge, then re-enter Ready Stance before the next Charged Slash.",
+            "Keep a mana flask: Charged Slash costs 4 mana at gem level 1 but rises to 33 at level 20."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "two-hand sword",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "validated",
+                "source": "src/presets/poe2/quest-rewards.yaml only (+30 Act 1 Spirit, +60 by Act 3); no gear Spirit is required at this step",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 0,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 0,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 0,
+                "required": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-act1",
+          "level": 6,
+          "act": 1,
+          "band": "leveling",
+          "label": "Innervate and the first supports",
+          "main": "Charged Slash",
+          "summary": "Act 1 adds Innervate to Charged Slash and Rapid Attacks to Bloodied Blade. The first Spirit reward is still ahead, so War Banner waits; Innervate turns the first shock into extra lightning damage.",
+          "watch": "Innervate has 50% less chance to Shock, but Charged Slash has 325% more, so the link still shocks. Do not add a second 30-Spirit buff before the Act 1 Spirit reward.",
+          "reason": "Inferred from the pinned 1.0.0 sword skills, the 19 observed Master at Arms exports (levels 30-92) and the 1.0.0 tree; no supplied export uses Charged Slash or Conduit.",
+          "goals": [
+            "Upgrade the two-hand sword before adding damage supports.",
+            "Keep Bloodied Blade fast so Ready Stance is easy to re-enter.",
+            "Take projectile damage and attack speed first; the armour/evasion and Feel no Pain branch starts at 14."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "two-hand sword",
+                "added physical damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "fire resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "lightning resistance",
+                "maximum life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "validated",
+                "source": "src/presets/poe2/quest-rewards.yaml only (+30 Act 1 Spirit, +60 by Act 3); no gear Spirit is required at this step",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 0,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 0,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 0,
+                "required": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-act2",
+          "level": 14,
+          "act": 2,
+          "band": "leveling",
+          "label": "War Banner and the first reservation",
+          "main": "Charged Slash",
+          "summary": "Act 2 adds War Banner and Prolonged Duration. War Banner is the first 30-Spirit reservation: it builds Glory as you attack and then places an aura that grants attack damage, attack speed and accuracy.",
+          "watch": "War Banner needs character level 10 and 13 Str/Dex. Keep it active in both weapon sets. The first trial is at 22, so Conduit is still ahead and the build is a pure sword character here.",
+          "reason": "Inferred from the pinned 1.0.0 sword skills, the 19 observed Master at Arms exports (levels 30-92) and the 1.0.0 tree; no supplied export uses Charged Slash or Conduit.",
+          "trigger": {
+            "from": 6,
+            "skill": "War Banner"
+          },
+          "goals": [
+            "Take the Act 1 Spirit reward and reserve War Banner.",
+            "Use the banner when Glory is full, not on cooldown.",
+            "Cap fire and cold resistance before Act 2 bosses."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "two-hand sword",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "maximum life",
+                "attributes",
+                "lightning damage"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 10,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 10,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 0,
+                "required": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-act3",
+          "level": 26,
+          "act": 3,
+          "band": "leveling",
+          "label": "Conduit of the Stormy Seas and the first trial",
+          "main": "Charged Slash",
+          "summary": "The level-22 trial takes Lessons in War and chooses Conduit of the Stormy Seas. The second sword set now holds Conduit: throw it in front of the pack, switch back to the main sword and spin Charged Slash so the projectiles pass through it; striking the Conduit triggers Living Conduits and its projectiles trigger Brinerot Arcs. Lightning Strikes at 40 adds a Strike trigger on top. Herald of Thunder joins after the Act 3 Spirit reward.",
+          "watch": "Conduit is a weapon-set skill. Put it on set 2 only and keep Charged Slash and Bloodied Blade on set 1. Reusing Conduit recalls the weapon, so do not throw it while the main set is active. The conduit itself deals no damage; the Living Conduits and arcs do. Herald of Thunder needs the Act 3 Spirit reward (Ignagduk); until then run War Banner alone.",
+          "reason": "Inferred transition. One level-81 export takes Lessons in War, Lightning Strikes and The Storm Lord; no observed preset uses Charged Slash or a Conduit rotation.",
+          "trigger": {
+            "from": 14,
+            "skill": "Conduit of the Stormy Seas"
+          },
+          "goals": [
+            "Run the first trial at 22 and take Lessons in War: Conduit of the Stormy Seas.",
+            "Buy a second two-hand sword for the Conduit set; it does not need the main sword damage.",
+            "Add Herald of Thunder when the Act 3 Spirit reward raises the budget to 60.",
+            "Use Conduit on rares and bosses, not on every white pack."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "second two-hand sword",
+                "any physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "lightning resistance",
+                "added lightning damage to attacks"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 35,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 35,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 25,
+                "required": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-act4",
+          "level": 44,
+          "act": 4,
+          "band": "leveling",
+          "label": "Six links and the second trial",
+          "main": "Charged Slash",
+          "summary": "The level-40 trial adds Lightning Strikes and The Storm Lord: your Strike inside the Conduit radius now triggers a Brinerot Arc, and lightning hits build Electrocution instead of relying on Shock chance. Elemental Armament II and Chain I finish the five-link; Ancestral Call I is the first maps upgrade.",
+          "watch": "Ancestral Call I is a tier-4 support (item level 45), so it is not assumed at 44; add it as soon as it drops, then move Chain I to the clear swap. The authored link uses Volt for bosses; swap Volt for Chain I for clear, not both at once. If mana runs dry, swap Chain I for Efficiency I, not a damage support. The third trial is at 60; Manifold Master is not available yet, so only two weapon sets exist.",
+          "reason": "Inferred. The observed level-45 export uses Parry, Pounce, Frost Bomb, Herald of Thunder and Elemental Armament II; Pounce requires a Talisman and is not part of this sword build, so the links are authored from the pinned 1.0 gem tags.",
+          "trigger": {
+            "from": 26,
+            "support": "Elemental Armament II"
+          },
+          "goals": [
+            "Run the second trial at 40 for Lightning Strikes and The Storm Lord.",
+            "Finish Charged Slash with Elemental Armament II and Chain I; add Ancestral Call I when it drops.",
+            "Use Chain I for clear and Volt for bosses; keep one six-link, not two half-links.",
+            "Take the Act 4 permanent rewards and fix chaos resistance."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "two-hand sword",
+                "high physical damage",
+                "added lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "elemental resistance",
+                "chaos resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "attack speed",
+                "added physical damage to attacks",
+                "maximum life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Elemental Armament II",
+                "Chain I"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage I",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area I",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 90,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 90,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 80,
+                "required": 100
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "act": 5,
+          "band": "maps",
+          "label": "Maps: the full sword shell",
+          "main": "Charged Slash",
+          "summary": "Maps starts with the full campaign shell: Charged Slash on the main sword, Bloodied Blade for Ready Stance, Conduit on the second sword, War Banner and Herald of Thunder. Volt is the boss projectile support; Chain I is the manual clear swap.",
+          "watch": "The campaign pays 24 normal and 24 weapon-set points. The shown tree includes the free Duelist start and, from 70, six designated weapon-set nodes (59915, 2455, 48588, 8092, 13081, 59028); the 24 campaign weapon-set points are deliberately unspent because the build uses one main set and one Conduit set. Only one weapon set is active at a time, so Conduit and the sword skills cannot be used simultaneously. Until the +30 Spirit body and amulet are equipped, run War Banner alone and keep Herald of Thunder off; an unreserved Herald is worse than the missing damage. If you want to use the 24 campaign weapon-set points, spend them on the same main-set projectile/sword nodes; they only apply while set 1 is active.",
+          "reason": "Inferred maps entry. The observed level-47 and 71 exports are Master at Arms characters with sword trees and War Banner/Herald links, but no Charged Slash.",
+          "trigger": {
+            "from": 44,
+            "support": "Ancestral Call I"
+          },
+          "goals": [
+            "Finish the campaign and take the Act 5 Spirit reward (+40) for 100 quest Spirit.",
+            "Put +30 Spirit on the body armour and +30 on the amulet so the endgame reservations fit.",
+            "Use Charged Slash from Ready Stance for clear; use Conduit before rares and bosses.",
+            "Cap all elemental resistances and keep chaos resistance positive."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "two-hand sword",
+                "high physical damage",
+                "added lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "+30 Spirit",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+30 Spirit",
+                "maximum life",
+                "attributes"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Ancestral Call I",
+                "Elemental Armament II",
+                "Volt"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage I",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Lightning Attunement",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 160,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 119,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 103,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "inferred",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 93,
+                "required": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-conduit",
+          "level": 70,
+          "act": 5,
+          "band": "maps",
+          "label": "Manifold Master and the weapon-set conversion",
+          "main": "Charged Slash",
+          "summary": "The level-60 trial takes Manifold Master and Passive Points: an optional third weapon set, one free Weapon Mastery per set, 20% reduced martial weapon attribute requirements, and six normal points converted to weapon-set points. Spend the free masteries on Ruin for the main set and Determination for the Conduit set. Keep Parry and Engage on the main set; the third set is optional.",
+          "watch": "Manifold Master does not add a second Conduit; Deadly Current at the fourth trial does. The conversion is automatic when you take the node; no refund is needed. It converts six normal points into weapon-set points; this guide designates the six projectile-damage nodes 59915, 2455, 48588, 8092, 13081 and 59028, so the level-70 tree is 87 normal + 6 weapon-set. Berserk is available at 59 and spends Rage from Bloodied Blade, but Rage III only generates Rage when its strikes hit. The level-70 tree assumes the optional Interlude rewards; if you skip the Interlude, leave eight points unspent or delay the step.",
+          "reason": "Inferred. The level-71 export takes Manifold Master and Passive Points; one level-81 export takes Lessons in War, Lightning Strikes and The Storm Lord. This guide combines the two observed choices because the Charged Slash rotation needs the Conduit and the weapon-set points; the third set is optional.",
+          "trigger": {
+            "from": 52,
+            "skill": "Manifold Master"
+          },
+          "goals": [
+            "Run the third trial at 60 for Manifold Master and Passive Points.",
+            "Spend the free Weapon Mastery choices on Ruin (main set) and Determination (Conduit set).",
+            "Keep Parry and Engage on the main set; the third set is optional.",
+            "Add Berserk and keep Rage III on Bloodied Blade; it generates Rage only when the strikes hit.",
+            "Upgrade the main sword before the Conduit sword.",
+            "Take the optional Interlude rewards before allocating the level-70 tree; the last eight points depend on them."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Regalia Longsword",
+                "high physical damage",
+                "added lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "maximum life",
+                "+30 Spirit",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "maximum life",
+                "elemental resistance"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Ancestral Call I",
+                "Elemental Armament II",
+                "Volt"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage III",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Lightning Attunement",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Berserk",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I",
+                "Stun II"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 160,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 134,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 118,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 108,
+                "required": 100
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points; 59915, 2455, 48588, 8092, 13081 and 59028 are designated weapon-set, so the shown tree is 6 weapon-set + the rest normal",
+                "status": "validated",
+                "source": "pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\"; poe2db Manifold Master 1.0.0",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-gear",
+          "level": 81,
+          "act": 5,
+          "band": "endgame",
+          "label": "The 81 gear pass",
+          "main": "Charged Slash",
+          "summary": "The 81 gear pass moves to a Regalia Longsword, Champion Cuirass, Warded Helm, Titan Mitts and Reefsteel Greaves, with +30 Spirit on the body and amulet. The tree adds Readied Stance Damage and the leech/readied cluster; the spinning projectiles are now the main clear.",
+          "watch": "Spirit is 160: 100 from quests and 60 from authored gear. War Banner and Herald of Thunder use 60, so the reservation is exact at this step. Do not add another 30-Spirit buff without more Spirit. The two-handed sword is the damage set; the Conduit sword only needs to be a valid martial weapon.",
+          "reason": "Observed gear bases and passive clusters from the level-79-85 exports; the exact rare rolls are authored targets, not item snapshots. The exact-level 81 export is the lightning/Conduit shell; the Readied Stance and Feel no Pain limbs are inferred additions, so the extra nodes are a documented deviation rather than observed consensus.",
+          "trigger": {
+            "from": 70,
+            "slot": "weapon"
+          },
+          "goals": [
+            "Replace the campaign sword with a Regalia Longsword.",
+            "Add +30 Spirit on the body armour and amulet.",
+            "Finish the Readied Stance Damage node and the leech/readied cluster.",
+            "Keep chaos resistance positive and cap elemental resistances."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Regalia Longsword",
+                "high physical damage",
+                "added lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Champion Cuirass",
+                "armour and evasion",
+                "maximum life",
+                "+30 Spirit"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "Warded Helm",
+                "maximum life",
+                "elemental resistance",
+                "attributes"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Ancestral Call I",
+                "Elemental Armament II",
+                "Volt"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage III",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Lightning Attunement",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Berserk",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I",
+                "Stun II"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 160,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 154,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 138,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 128,
+                "required": 100
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points; 59915, 2455, 48588, 8092, 13081 and 59028 are designated weapon-set, so the shown tree is 6 weapon-set + the rest normal",
+                "status": "validated",
+                "source": "pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\"; poe2db Manifold Master 1.0.0",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-rage",
+          "level": 91,
+          "act": 5,
+          "band": "endgame",
+          "label": "Deadly Current and Eternal Rage",
+          "main": "Charged Slash",
+          "summary": "The level-75 trial adds Deadly Current and Armour and Evasion: Conduit creates two Conduits and Brinerot Arc chains an additional time. Eternal Rage (100 Spirit) joins War Banner and Herald of Thunder at exactly 160 Spirit; Berserk turns the regenerated Rage into a burst window.",
+          "watch": "Eternal Rage must be active in both weapon sets, so it reserves 100 Spirit in each. Eternal Rage is unsupported in this guide, so the 100 Spirit is the base cost; if you add Vitality I or Herbalism I, check the reservation and drop Herald of Thunder first. Do not run Eternal Rage on one set only. Rage III only generates Rage when Bloodied Blade's strikes hit.",
+          "reason": "Observed Brinerot ascendancy choices at levels 79-85 and Eternal Rage in the level-81-92 exports; the exact eight-point combination is inferred. The three exact-level 91 exports are a shield/banner/armour variant with Svalinn and no Lessons in War; this guide keeps the 81-85 lightning/Conduit shell, so the 91 comparison is a variant mismatch, not a measured regression.",
+          "trigger": {
+            "from": 81,
+            "skill": "Eternal Rage"
+          },
+          "goals": [
+            "Run the fourth trial at 75 for Deadly Current and Armour and Evasion.",
+            "Add Eternal Rage and keep it active in both weapon sets.",
+            "Use Berserk only when Rage is high and Bloodied Blade is connecting; do not hold it for a perfect moment.",
+            "Upgrade the sword and jewels before chasing another aura."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Regalia Longsword",
+                "high physical damage",
+                "added lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "jewel",
+              "mods": [
+                "maximum life",
+                "lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "lightning resistance",
+                "added lightning damage to attacks",
+                "maximum life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Ancestral Call I",
+                "Elemental Armament II",
+                "Volt"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage III",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Lightning Attunement",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Eternal Rage",
+              "gems": [
+                "Eternal Rage"
+              ]
+            },
+            {
+              "slot": "Berserk",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I",
+                "Stun II"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 159,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 143,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 133,
+                "required": 100
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points; 59915, 2455, 48588, 8092, 13081 and 59028 are designated weapon-set, so the shown tree is 6 weapon-set + the rest normal",
+                "status": "validated",
+                "source": "pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\"; poe2db Manifold Master 1.0.0",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "act": 5,
+          "band": "endgame",
+          "label": "Level 100 min-max",
+          "main": "Charged Slash",
+          "summary": "The level-100 target spends the last points on attack speed, lightning damage and elemental attack damage and pushes the sword's physical damage, attack speed and added lightning. The rotation is unchanged; the upgrades are the sword, jewels and gem levels.",
+          "watch": "Do not replace the two-hand sword with a one-hand and shield: Charged Slash's damage comes from the main-hand weapon and the Conduit set needs a second sword. A rare Regalia Longsword with increased physical damage and added lightning is the target; the exact rolls are authored, not an item snapshot. The six projectile-damage nodes 59915, 2455, 48588, 8092, 13081 and 59028 remain designated weapon-set at 100.",
+          "reason": "Inferred level-100 target from the observed 81-92 trees and the pinned 1.0 sword gems; no level-100 export exists for this build.",
+          "trigger": {
+            "from": 91,
+            "slot": "weapon"
+          },
+          "goals": [
+            "Push the sword to high physical damage, added lightning and attack speed.",
+            "Add lightning damage and attack speed jewels in the sockets.",
+            "Keep the six-link; upgrade gem levels and quality instead of adding a seventh gem.",
+            "Only replace the Conduit sword if the new sword is also a valid martial weapon."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Regalia Longsword",
+                "high physical damage",
+                "added lightning damage",
+                "increased attack speed"
+              ]
+            },
+            {
+              "slot": "jewel",
+              "mods": [
+                "lightning damage",
+                "attack speed",
+                "maximum life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Champion Cuirass",
+                "maximum life",
+                "+30 Spirit",
+                "elemental resistance"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Charged Slash",
+              "gems": [
+                "Charged Slash",
+                "Lightning Attunement",
+                "Innervate",
+                "Ancestral Call I",
+                "Elemental Armament II",
+                "Volt"
+              ]
+            },
+            {
+              "slot": "Bloodied Blade",
+              "gems": [
+                "Bloodied Blade",
+                "Rapid Attacks II",
+                "Rage III",
+                "Cadence"
+              ]
+            },
+            {
+              "slot": "Conduit",
+              "gems": [
+                "Conduit of the Stormy Seas",
+                "Lightning Attunement",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "War Banner",
+              "gems": [
+                "War Banner",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "gems": [
+                "Herald of Thunder",
+                "Lightning Attunement",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Eternal Rage",
+              "gems": [
+                "Eternal Rage"
+              ]
+            },
+            {
+              "slot": "Berserk",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Parry",
+              "gems": [
+                "Parry",
+                "Steadfast I",
+                "Stun II"
+              ]
+            },
+            {
+              "slot": "Engage",
+              "gems": [
+                "Engage",
+                "Rapid Attacks II",
+                "Culling Strike II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active Spirit reservations on the played weapon set; base costs only, no reservation-multiplying supports",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml (+30 Act 1, +30 Act 3, +40 Act 5 Spirit); authored gear Spirit; poe2db War Banner 30, Herald of Thunder 30, Eternal Rage 100. Quest gates: Act 1 reward before War Banner, Act 3 reward (Ignagduk) before Herald of Thunder.",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash requires a one- or two-hand sword; Conduit of the Stormy Seas requires a non-Talisman melee martial weapon",
+                "status": "validated",
+                "source": "poe2db Charged Slash and Conduit of the Stormy Seas (1.0.0); RePoE 1.0.0.2.4 item table",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Charged Slash hits enemies; striking the Conduit triggers Living Conduits, its projectiles trigger Brinerot Arcs, and Lightning Strikes adds a Strike trigger; Parry needs a parryable hit",
+                "status": "validated",
+                "source": "poe2db Charged Slash, Conduit of the Stormy Seas, Parry (1.0.0)",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports; Bloodied Blade is physical/channelling, Conduit is a triggered projectile attack",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 gem table; poe2db support tags",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Charged Slash, Bloodied Blade and the supports are level-1 uncut gems; Conduit is granted by Lessons in War at the level-22 trial; War Banner and Herald of Thunder drop from level 11",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 item table dropLevel; poe2db Lessons in War (Conduit of the Stormy Seas)",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links use at most six gems; actual acquired sockets and uncut support drops are not guaranteed",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active plus five supports; the guide lists target links, not a socket snapshot",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; Charged Slash is available from level 1 and the main tree only grows",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 1.0 refund gold cost is not recorded",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Strength for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 164,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dexterity for Charged Slash (86 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "poe2db Charged Slash 1.0.0 requirement table; pinned 1.0.0 tree geometry; gem level scales with character level",
+                "available": 148,
+                "required": 86
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Intelligence for Magnified Area II (100 at gem level 20); tree-only, class base not counted",
+                "status": "validated",
+                "source": "RePoE 1.0.0.2.4 gem requirement weights; pinned 1.0.0 tree geometry; the support is lower level before 100",
+                "available": 138,
+                "required": 100
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points; 59915, 2455, 48588, 8092, 13081 and 59028 are designated weapon-set, so the shown tree is 6 weapon-set + the rest normal",
+                "status": "validated",
+                "source": "pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\"; poe2db Manifold Master 1.0.0",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Corroded Longsword",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1,
+        "note": "Two-hand sword; any level-1 sword works."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      }
+    ],
+    "campaign-act1": [
+      {
+        "slot": "Weapon 1",
+        "base": "Bastard Sword",
+        "mods": [
+          "added physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8,
+        "note": "Upgrade the physical damage before anything else."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "mods": [
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "mods": [
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "mods": [
+          "increased attack speed"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "mods": [
+          "movement speed"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "mods": [
+          "attributes"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 6
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "mods": [
+          "added physical damage to attacks"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 8
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "mods": [
+          "fire resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 6
+      }
+    ],
+    "campaign-act2": [
+      {
+        "slot": "Weapon 1",
+        "base": "Bastard Sword",
+        "mods": [
+          "added physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 16,
+        "note": "A rare sword is the largest single upgrade in Act 1-2."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Pelt Mantle",
+        "mods": [
+          "maximum life",
+          "fire resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Helmet",
+        "base": "Brimmed Helm",
+        "mods": [
+          "maximum life",
+          "cold resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Gloves",
+        "base": "Ringmail Gauntlets",
+        "mods": [
+          "increased attack speed",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Boots",
+        "base": "Iron Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [
+          "maximum life",
+          "charm slot"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amber Amulet",
+        "mods": [
+          "attributes",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "cold resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 16
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Lazuli Ring",
+        "mods": [
+          "lightning resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      }
+    ],
+    "campaign-act3": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ritual Sword",
+        "mods": [
+          "added physical damage",
+          "increased attack speed",
+          "added lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 26,
+        "note": "Main sword set."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Bastard Sword",
+        "mods": [
+          "added physical damage"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26,
+        "note": "Conduit set only; the Conduit itself deals no damage."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Raider Plate",
+        "mods": [
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Helmet",
+        "base": "Cowled Helm",
+        "mods": [
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Gloves",
+        "base": "Tempered Mitts",
+        "mods": [
+          "increased attack speed",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Boots",
+        "base": "Bronze Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "mods": [
+          "maximum life",
+          "charm slot"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amber Amulet",
+        "mods": [
+          "attributes",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "mods": [
+          "cold resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 26
+      }
+    ],
+    "campaign-act4": [
+      {
+        "slot": "Weapon 1",
+        "base": "Saw Blade",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44,
+        "note": "Main sword set."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Ritual Sword",
+        "mods": [
+          "added physical damage"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 44,
+        "note": "Conduit set only."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Explorer Armour",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "chaos resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warrior Greathelm",
+        "mods": [
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Gloves",
+        "base": "Tempered Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Boots",
+        "base": "Bronze Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "mods": [
+          "maximum life",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 44
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 44
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Claymore",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52,
+        "note": "Main sword set."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Saw Blade",
+        "mods": [
+          "added physical damage"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 52,
+        "note": "Conduit set only."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Explorer Armour",
+        "mods": [
+          "armour and evasion",
+          "maximum life",
+          "+30 Spirit",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Helmet",
+        "base": "Commander Greathelm",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Gloves",
+        "base": "Tempered Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Boots",
+        "base": "Reefsteel Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "+30 Spirit",
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 52
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance",
+          "added lightning damage to attacks"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 52
+      }
+    ],
+    "maps-conduit": [
+      {
+        "slot": "Weapon 1",
+        "base": "Regalia Longsword",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70,
+        "note": "Main sword set."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Claymore",
+        "mods": [
+          "added physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 70,
+        "note": "Conduit set only."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Champion Cuirass",
+        "mods": [
+          "armour and evasion",
+          "maximum life",
+          "+30 Spirit",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warded Helm",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Boots",
+        "base": "Reefsteel Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "+30 Spirit",
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance",
+          "added lightning damage to attacks"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 70
+      }
+    ],
+    "endgame-gear": [
+      {
+        "slot": "Weapon 1",
+        "base": "Regalia Longsword",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage",
+          "accuracy rating"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81,
+        "note": "Main sword set; the exact rolls are authored targets."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Regalia Longsword",
+        "mods": [
+          "added physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81,
+        "note": "Conduit set only; a valid non-Talisman martial weapon is enough."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Champion Cuirass",
+        "mods": [
+          "armour and evasion",
+          "maximum life",
+          "+30 Spirit",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warded Helm",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "attributes",
+          "chaos resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Boots",
+        "base": "Reefsteel Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "+30 Spirit",
+          "maximum life",
+          "attributes",
+          "lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance",
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance",
+          "added lightning damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 81
+      }
+    ],
+    "endgame-rage": [
+      {
+        "slot": "Weapon 1",
+        "base": "Regalia Longsword",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage",
+          "accuracy rating"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91,
+        "note": "Main sword set."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Regalia Longsword",
+        "mods": [
+          "added physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91,
+        "note": "Conduit set only."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Champion Cuirass",
+        "mods": [
+          "armour and evasion",
+          "maximum life",
+          "+30 Spirit",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warded Helm",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "attributes",
+          "chaos resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Boots",
+        "base": "Reefsteel Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "+30 Spirit",
+          "maximum life",
+          "attributes",
+          "lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance",
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance",
+          "added lightning damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 91
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Regalia Longsword",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed",
+          "added lightning damage",
+          "accuracy rating",
+          "increased lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100,
+        "note": "Main sword set; target the highest physical damage roll you can afford."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Regalia Longsword",
+        "mods": [
+          "increased physical damage",
+          "increased attack speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100,
+        "note": "Conduit set only."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Champion Cuirass",
+        "mods": [
+          "armour and evasion",
+          "maximum life",
+          "+30 Spirit",
+          "elemental resistance",
+          "chaos resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warded Helm",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "attributes",
+          "chaos resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "mods": [
+          "increased attack speed",
+          "added physical damage to attacks",
+          "maximum life",
+          "lightning resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Boots",
+        "base": "Ornate Greaves",
+        "mods": [
+          "movement speed",
+          "maximum life",
+          "elemental resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "mods": [
+          "maximum life",
+          "elemental resistance",
+          "charm slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "mods": [
+          "+30 Spirit",
+          "maximum life",
+          "attributes",
+          "lightning damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "mods": [
+          "elemental resistance",
+          "maximum life",
+          "attributes"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "lightning resistance",
+          "added lightning damage to attacks",
+          "maximum life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      }
+    ]
+  },
+  "charms": {
+    "campaign-act2": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "campaign-act3": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "campaign-act4": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you are Bleeding"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you are Bleeding"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "maps-conduit": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you are Bleeding"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "endgame-gear": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "endgame-rage": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Silver Charm",
+        "mods": [
+          "Used when you kill a Rare or Unique enemy"
+        ],
+        "rarity": "MAGIC"
+      }
+    ]
+  },
+  "notice": "Built from 19 owner-supplied 1.0.0 Master at Arms exports (levels 30-92). Charged Slash and Conduit of the Stormy Seas appear in no export, so the campaign, links and level-100 target are inferred; class, ascendancy, passive clusters and gear bases are observed. Structurally validated, not measured or playtested. Pinned PoB2 v0.25.0 omits Charged Slash, Bloodied Blade and Conduit of the Stormy Seas from its gem table, so the PoB code is a tree/ascendancy scaffold, not a damage measurement.",
+  "updatedAt": "2026-12-13",
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-13",
+      "notes": [
+        "New guide for 1.0: Duelist Master at Arms with Charged Slash, Bloodied Blade and Conduit of the Stormy Seas.",
+        "The 19 offline exports establish the class, ascendancy, sword/armour bases and banner/herald links; none uses Charged Slash, so the campaign and links are inferred.",
+        "Ascendancy: Lessons in War (Conduit of the Stormy Seas), Lightning Strikes, The Storm Lord, Manifold Master, Deadly Current.",
+        "Tree checkpoints follow the observed level-81-85 lightning/Conduit clusters plus the Readied Stance and armour/evasion limbs; every checkpoint is connected and within budget.",
+        "PoB2 export and cover art are generated from this revision; no gameplay claims are made.",
+        "Pinned PoB2 v0.25.0 omits the three 1.0 sword gems from its table; the committed code is a tree/ascendancy scaffold and the limitation is recorded in the guide."
+      ]
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "This is a sword character first. Charged Slash is a level-1, one- or two-hand sword attack that converts 75% of physical damage to lightning, has 325% more chance to Shock and, from Ready Stance, becomes a spinning slash that fires chaining lightning projectiles. Bloodied Blade is the Ready Stance button: hold it to channel, release and attack with Charged Slash. Parry and Engage cover the defensive side; War Banner and Herald of Thunder are the first persistent buffs. At the level-22 trial, Lessons in War grants Conduit of the Stormy Seas. The Conduit is a thrown martial-weapon skill: it creates an electrified Conduit; striking it triggers Living Conduits, and the Ready Stance projectiles passing through it trigger Brinerot Arcs. From level 44, Lightning Strikes also triggers an arc when you Strike inside the Conduit's radius. The endgame therefore uses two swords, one for the attack links and one for the Conduit; Manifold Master converts six normal points to weapon-set points, and the third set is optional. The observation base is 19 owner-supplied 1.0.0 Master at Arms exports from Conquerors of Wraeclast, levels 30-92. They show the class, the ascendancy nodes, the sword/armour bases, War Banner, Herald of Thunder/Ash, Eternal Rage and the passive clusters used here. They do not show Charged Slash or Conduit of the Stormy Seas in any active skill preset, and there is no export below level 30 or at level 100. The campaign, the Charged Slash links and the level-100 target are therefore inferred from the pinned 1.0.0 gems, the official 1.0.0 tree and the observed class context. Checkpoints are structurally validated, not measured or playtested. Sources read on 2026-12-13: poe2db 1.0.0 pages for Charged Slash (https://poe2db.tw/us/Charged_Slash), Bloodied Blade (https://poe2db.tw/us/Bloodied_Blade), Conduit of the Stormy Seas (https://poe2db.tw/us/Conduit_of_the_Stormy_Seas) and Master at Arms (https://poe2db.tw/us/Master_at_Arms); the official 1.0.0 patch notes (https://poe2.dev/news/patch-notes/content-update-100-path-of-exile-2-full-release); and the description and comments of the 1.0 video \"My Day 2 Duelist: Charged Slash / Master of Arms\" (https://www.youtube.com/watch?v=zneZcgH6_aU) as directional gameplay context. The video itself was not watched. No poebuilds.cc or pobarchives.com archive was used; the 19 codes are owner-supplied local PoB2 imports, and no ladder, poe.ninja API or authenticated data was accessed. The pinned PoB2 v0.25.0 gem table does not contain Charged Slash, Bloodied Blade or Conduit of the Stormy Seas, so the committed PoB code carries the tree, ascendancy, gear-independent config and only the supported gem groups; it is not a damage measurement of the main skill. The Build Planner export does carry all three gems. A manual, non-automated look at the public poe.ninja Time Machine index on 2026-12-13 found Conquerors of Wraeclast Master at Arms characters filtered by Charged Slash, including a level-85 character with Charged Slash 15/20; the character pages are client-rendered and were not extracted, so they are directional context only, not progression evidence. The committed PoB code is generated by the pinned v0.25.0 exporter; that exporter can include connector nodes beyond the authored checkpoint, so the guide page and the Build Planner export are the authoritative allocation. The PoB code is not a legal-budget replay of every checkpoint and is not a damage measurement.",
+      "facts": [
+        "19 exports, levels 30-92, patch 1.0.0, league Conquerors of Wraeclast, class Duelist, ascendancy Master at Arms; no export below level 30 or at level 100.",
+        "Observed ascendancy nodes include Lessons in War, Lightning Strikes, The Storm Lord, Manifold Master, Weapon Mastery nodes and Eternal Rage/War Banner links; the eight-point combination is inferred from those choices.",
+        "Charged Slash, Bloodied Blade and Conduit of the Stormy Seas are not present in any observed active skill preset; the links are authored from poe2db 1.0.0 tags and RePoE 1.0.0.2.4 gem data.",
+        "The guide uses only the pinned 1.0.0 tree, RePoE 1.0.0.2.4 gems/items and PoB2 v0.25.0; no PoE 1 data is used.",
+        "No PoB DPS, life or Spirit measurement is claimed; the structured facts are budgets and game-fact checks.",
+        "Sources read 2026-12-13: poe2db Charged Slash, Bloodied Blade, Conduit of the Stormy Seas and Master at Arms; official 1.0.0 patch notes; the YouTube video description/comments for \"My Day 2 Duelist: Charged Slash / Master of Arms\" as directional context only. No archive, ladder, API or authenticated data was used.",
+        "A manual, non-automated look at the public poe.ninja Time Machine index on 2026-12-13 found Conquerors of Wraeclast Master at Arms characters filtered by Charged Slash, including a level-85 character with Charged Slash at gem level 15/20. The character pages are client-rendered and were not extracted, so no Time Machine level snapshot was used as progression evidence; no ladder, builds API, scraping or authenticated data was used.",
+        "The pinned PoB2 v0.25.0 gem table omits Charged Slash, Bloodied Blade and Conduit of the Stormy Seas; the committed PoB code carries every authored passive and ascendancy node but cannot measure the main skill.",
+        "Ratings are editorial; no PoB DPS, life, Spirit or playtest measurement exists.",
+        "The committed PoB code is generated by the pinned v0.25.0 exporter; the exporter can add connector nodes beyond the authored checkpoint, so the guide page and Build Planner are the authoritative allocation.",
+        "Cover art is the owner-supplied \"Stormbound Master of Arms\" image, resized to 1400x788; provenance is owner-attested, not independently licensed in the repository.",
+        "The checkpoint counts include the free Duelist start node 50986; the spendable normal points are one fewer at every step, matching the repository verifier."
+      ]
+    },
+    "leveling": {
+      "text": "Level with Charged Slash from the first beach. It is a level-1 sword gem, so the only early gate is a sword; Bloodied Blade is also level 1 and is the Ready Stance button. The opening rotation is Bloodied Blade held to enter Ready Stance, release, then Charged Slash. Parry and Engage are separate buttons: after Engage consumes Parried and grants a Frenzy Charge, use Bloodied Blade once to spend the charge and get the Blood Stance explosion, then hold Bloodied Blade again with no charge or Parried debuff to enter Ready Stance, because Charged Slash only spins from Ready Stance. Act 1 adds Innervate and Rapid Attacks; Act 2 adds War Banner with Prolonged Duration once the Act 1 Spirit reward is taken. The first trial at 22 takes Lessons in War and chooses Conduit of the Stormy Seas. Put Conduit on the second sword set only, throw it in front of the pack, switch back to the main sword and spin Charged Slash so the projectiles pass through it; striking the Conduit itself triggers Living Conduits, and from 44 Lightning Strikes adds a Brinerot Arc when you Strike inside its radius. Herald of Thunder joins after the Act 3 Spirit reward (Ignagduk) brings the budget to 60; until then run War Banner alone. The second trial at 40 takes Lightning Strikes and The Storm Lord, and the level-44 step finishes the five-link with Elemental Armament II and Chain I; Ancestral Call I is the first maps upgrade because it is a tier-4 support (item level 45), and Volt/Chain I are the boss and clear swaps. The third trial at 60 takes Manifold Master and Passive Points: Manifold Master adds a third weapon set, one free Weapon Mastery per set, and converts six normal points into weapon-set points. The guide spends those six on the main-set projectile cluster; the third set is optional and Parry/Engage stay on the main set. The fourth trial at 75 takes Deadly Current and Armour and Evasion. There is no respec: every campaign node is a prefix of the endgame tree, and Charged Slash never stops being the main skill. The campaign pays 24 normal and 24 weapon-set points. The shown checkpoints include the free Duelist start and, from 70, six designated weapon-set nodes; the 24 campaign weapon-set points are deliberately unspent because the build uses one main set and one Conduit set.",
+      "facts": [
+        "Charged Slash and Bloodied Blade are level-1 sword gems; Conduit is granted by Lessons in War at the level-22 trial.",
+        "War Banner and Herald of Thunder are level-11 drops; Ancestral Call I is a tier-4 support (item level 45) and arrives in maps, not at 44.",
+        "The first three trials are at levels 22, 40 and 60; the fourth is at 75. The guide never spends a trial point before its gate. Manifold Master converts six normal points to weapon-set points from the third trial onward.",
+        "No respec is required; every checkpoint is a connected prefix of the previous one."
+      ]
+    },
+    "maps": {
+      "text": "Maps is the two-sword shell. Charged Slash stays on weapon set 1 with Bloodied Blade, Parry and Engage; Conduit of the Stormy Seas sits on weapon set 2. Throw the Conduit at the pack or in front of the boss, switch to set 1 and spin Charged Slash so the Ready Stance projectiles pass through it; striking the Conduit triggers Living Conduits, and from 44 your Strike inside its radius also triggers a Brinerot Arc. Conduit has a 6-second cooldown and a 30-second duration, so re-throw it only when it is gone or out of position. Reusing Conduit recalls the weapon; do not throw it while the main set is active. War Banner builds Glory as you attack and then places its aura; Herald of Thunder punishes shocked kills. The third trial at 60 adds Manifold Master, which converts six normal points to weapon-set points and grants a free Weapon Mastery per set. Parry and Engage stay on the main set; the third set is optional. Spirit is 100 from quests plus 60 from authored gear for 160; War Banner and Herald of Thunder use 60, and Eternal Rage at 91 uses the remaining 100. Eternal Rage is unsupported in this guide, so its 100 Spirit is the base cost; if you add Vitality I or Herbalism I, check the reservation and drop Herald of Thunder first. Until the +30 Spirit body and amulet are equipped, run War Banner alone and leave Herald of Thunder off; an unreserved Herald is worse than the missing damage. Bloodied Blade leaves a Buried Blade in your Presence; the two Damage while Buried Blade in Presence nodes need it, so refresh Bloodied Blade before a burst. The tree adds Readied Stance Damage around level 52 and the armour/evasion and Feel no Pain cluster earlier; the level-81 gear pass moves to a Regalia Longsword, Champion Cuirass, Warded Helm, Titan Mitts and Reefsteel Greaves. From level 70, the six projectile-damage nodes 59915, 2455, 48588, 8092, 13081 and 59028 are designated weapon-set, so the level-100 tree is 117 normal + 6 weapon-set. The level-70 tree assumes the optional Interlude rewards; if you skip the Interlude, leave eight points unspent or delay the step.",
+      "facts": [
+        "Two-handed swords are the main-hand damage; the second sword only needs to be a valid non-Talisman melee martial weapon for Conduit.",
+        "Spirit: 100 from the campaign and 60 from authored gear; War Banner 30, Herald of Thunder 30, Eternal Rage 100.",
+        "Manifold Master is the third trial pair with Passive Points; it can add an optional third weapon set but not a second Conduit.",
+        "Only one weapon set is active at a time; reservations and skills must be checked per set."
+      ]
+    },
+    "bossing": {
+      "text": "Open in Ready Stance: hold Bloodied Blade with no Parried debuff or Frenzy Charge pending. Parry a parryable hit, then Engage to consume Parried for a Frenzy Charge and an explosion; after Engage, use Bloodied Blade once to spend the Frenzy Charge and get the Blood Stance explosion, then hold Bloodied Blade again with no charge or Parried debuff to return to Ready Stance; Charged Slash only spins from Ready Stance. Throw Conduit of the Stormy Seas at the boss (6-second cooldown, 30-second duration), switch to the main sword and spin Charged Slash so the projectiles pass through the Conduit; the strike triggers Living Conduits and the projectiles trigger Brinerot Arcs, and from 44 Lightning Strikes adds an arc when you Strike inside the radius. Deadly Current at the fourth trial makes two Conduits. The spin fires chaining lightning projectiles and shocks; The Storm Lord turns lightning hits into Electrocution buildup, and Electrocuted targets count as Shocked for Herald of Thunder and Innervate. Keep a Buried Blade in your Presence for the two Damage while Buried Blade nodes. Ancestral Call I supplies the Boosted Skill window for For Honour and For Battle, and the free Weapon Mastery: Determination is the second Boosted source; time the spin inside one. War Banner when Glory is full, Berserk when Rage is high, but Rage III only generates Rage when Bloodied Blade's strikes hit. Conduit is a setup tool, not a second damage rotation. The build has no measured DPS; the exact Conduit count, arc chains, shock magnitude and Eternal Rage uptime are not simulated here. The pinned data cannot prove the real damage of a six-link Charged Slash, the Conduit arc overlap or the survival of a specific rare gear set.",
+      "facts": [
+        "The boss rotation is Parry -> Engage -> Conduit -> Ready Stance -> Charged Slash; no second damage skill is required.",
+        "Lightning Strikes adds a Brinerot Arc when you Strike inside the Conduit radius; the Ready Stance projectiles passing through the Conduit are the other trigger.",
+        "The Storm Lord changes lightning hits from Shock chance to Electrocution buildup; Electrocuted targets are Shocked.",
+        "No DPS, life or Spirit measurement is claimed; the rotation is inferred from the pinned gem text and the observed ascendancy choices.",
+        "Bloodied Blade leaves the Buried Blade that the two Damage while Buried Blade in Presence nodes require; Ancestral Call I supplies the Boosted Skill window for For Honour and For Battle."
+      ]
+    }
+  }
+}
