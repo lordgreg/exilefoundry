@@ -188,13 +188,32 @@ describe('PoE 2 preset rule composition', () => {
   });
 
   it('hides non-minion wand bases for minions but leaves them for casters', () => {
+    // Every wand base that grants a skill grants a non-minion one; Runic Fork
+    // grants none, so it is not listed.
+    const skillWands = [
+      'Acrid Wand',
+      'Attuned Wand',
+      'Bone Wand',
+      'Critical Wand',
+      'Dueling Wand',
+      'Frigid Wand',
+      'Galvanic Wand',
+      'Offering Wand',
+      'Primordial Wand',
+      'Searing Wand',
+      'Siphoning Wand',
+      'Torture Wand',
+      'Twisted Wand',
+      'Volatile Wand',
+      'Withered Wand',
+    ];
     const minion = buildPoe2Preset({
       mode: 'family',
       familyId: 'minion',
       phase: 'endgame',
       strictness: 'soft',
     });
-    for (const baseType of ['Siphoning Wand', 'Withered Wand']) {
+    for (const baseType of skillWands) {
       for (const rarity of ['Normal', 'Magic']) {
         expect(
           hideRuleFor(minion.rules, baseType, rarity),
@@ -213,7 +232,7 @@ describe('PoE 2 preset rule composition', () => {
         baseType,
         rarity: 'Rare',
       });
-      expect(minionRare.match?.action).toBe('Show');
+      expect(minionRare.match?.action, `minion ${baseType} rare`).toBe('Show');
     }
 
     const caster = buildPoe2Preset({
@@ -222,7 +241,7 @@ describe('PoE 2 preset rule composition', () => {
       phase: 'endgame',
       strictness: 'soft',
     });
-    for (const baseType of ['Siphoning Wand', 'Withered Wand']) {
+    for (const baseType of skillWands) {
       for (const rarity of ['Normal', 'Magic']) {
         expect(
           hideRuleFor(caster.rules, baseType, rarity),
