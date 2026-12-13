@@ -193,6 +193,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
   const previousMain = stepIndex > 0 ? orderedSteps[stepIndex - 1]?.main : undefined;
   const plan = planFor(stepData);
+  // Map and endgame checkpoints may still have the old Act 5 cap.
+  const postCampaign = stepData?.band === 'maps' || stepData?.band === 'endgame';
   const chips = guideChips(guide);
   const snapshot = poe2StepSnapshot(guide, step);
   const selectedTree = snapshot.tree;
@@ -292,7 +294,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
                 plan={plan}
                 step={step}
                 game="poe2"
-                act={stepData?.act}
+                act={postCampaign ? undefined : stepData?.act}
               />
             </div>
           </section>

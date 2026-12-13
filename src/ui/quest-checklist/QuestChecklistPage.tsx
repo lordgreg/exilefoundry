@@ -26,7 +26,9 @@ export default function QuestChecklistPage() {
         <PageHeading
           eyebrow={`${GAME_LABEL[game]} · Campaign`}
           title="Permanent rewards"
-          description="Every permanent reward in the campaign, in act order. Check it against your own character; nothing is stored here."
+          description={game === 'poe2'
+            ? 'Known permanent rewards in act order. Acts 5 and 6 are not yet a complete list for 1.0.'
+            : 'Every permanent reward in the campaign, in act order. Check it against your own character; nothing is stored here.'}
         />
 
         <div className="mt-6 grid gap-4">
