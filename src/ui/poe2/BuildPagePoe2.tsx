@@ -477,7 +477,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
 
       <PathOfBuildingPanel
         buildId={guide.id}
-        pob={guide.pob}
+        poe2Guide={guide}
         game="poe2"
       />
 

@@ -1,4 +1,6 @@
 import type { Build } from '../../core/builds/types.ts';
+import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
+import Pob2CodeActions from '../poe2/Pob2CodeActions.tsx';
 import PobCodeActions from './PobCodeActions.tsx';
 
 /**
@@ -8,10 +10,12 @@ import PobCodeActions from './PobCodeActions.tsx';
 export default function PathOfBuildingPanel({
   buildId,
   pob,
+  poe2Guide,
   game = 'poe1',
 }: {
   buildId: string;
   pob?: Build['pob'];
+  poe2Guide?: Poe2Guide;
   game?: 'poe1' | 'poe2';
 }) {
   const isPoe2 = game === 'poe2';
@@ -23,7 +27,9 @@ export default function PathOfBuildingPanel({
       >
         Path of Building
       </h2>
-      {pob ? (
+      {isPoe2 && poe2Guide ? (
+        <Pob2CodeActions key={poe2Guide.id} guide={poe2Guide} />
+      ) : pob ? (
         <PobCodeActions buildId={buildId} pob={pob} game={game} />
       ) : (
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
