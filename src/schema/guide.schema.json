@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/lordgreg/exilefoundry/src/schema/guide.schema.json",
   "title": "Guide",
-  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`.",
+  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`. Path of Building codes are generated from checkpoints and never stored in guides.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -508,42 +508,6 @@
       "type": "string",
       "format": "date"
     },
-    "pob": {
-      "type": "object",
-      "description": "An exported Path of Building code for a PoE 1 guide. PoE 2 generates codes on demand.",
-      "additionalProperties": false,
-      "required": [
-        "ref",
-        "checkpoint",
-        "code",
-        "codeHash",
-        "steps"
-      ],
-      "properties": {
-        "ref": {
-          "type": "string",
-          "minLength": 1
-        },
-        "checkpoint": {
-          "type": "string",
-          "minLength": 1
-        },
-        "code": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codeHash": {
-          "type": "string",
-          "minLength": 1
-        },
-        "steps": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -1000,6 +964,12 @@
                     "maximum": 20,
                     "description": "PoB skill part for a multi-part skill, e.g. 2 for the Storm Burst explosion."
                   },
+                  "skillPartCalcs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "Explicit PoB calculation part, when different from the default selected part."
+                  },
                   "note": {
                     "type": "string",
                     "minLength": 4
@@ -1281,7 +1251,6 @@
         ]
       },
       "then": {
-        "not": { "required": ["pob"] },
         "required": [
           "className",
           "ascendancy",

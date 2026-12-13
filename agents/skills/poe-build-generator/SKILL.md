@@ -103,7 +103,7 @@ Give each playable step a short milestone for the displayed label
 `Lv <level> — <milestone>`, such as `Lv 28 — Sunder`. Use the step's exact
 modeled `level`, even if it covers a range, not a gem level, area level,
 trial recommendation or estimated trigger. Label-only edits must not change
-step IDs or PoB exports.
+step IDs or the underlying exported allocations and equipment.
 
 Reuse existing notes. For each step show the tree, ascendancy, skills/supports,
 gear, requirements, meaningful transition and prioritized **What to work on
@@ -137,19 +137,29 @@ A guide is not ready for review without both assets:
   guide's class, ascendancy and main skill. The guide header and OG metadata
   load it, so a missing file is a broken guide. Use only permitted artwork and
   check it on desktop and mobile.
-- **PoB export** in the guide's `pob` block. Publish a real exported code with
-  its `ref`, `checkpoint`, `code`, `codeHash` and measured `steps` through the
-  existing PoE 1 `builds:*` workflow, then run `npm run builds:build`. Never
-  hand-write or guess a code, and never let a label-only edit change the code or
-  its steps.
+- **PoB export** generated on demand in the browser from the current compiled
+  guide. Never add a `pob` block, share code, generated hash or `.pob` delivery
+  file to a guide. Keep the source evidence and the frozen canonical checkpoints;
+  use the actual authored character levels, allocations, item and flask slots,
+  socket/link groups, gems/supports, ascendancies, bandit and Pantheon choices.
+  The full code starts at level 1 with matching first tree, skill and item sets.
+  Author an actual fresh-character checkpoint when evidence supports it; if the
+  earliest authored checkpoint is later, the export starts with an empty
+  unallocated opening state rather than inventing a level-1 loadout. All authored
+  checkpoints remain intact.
 
 ## Checks
 
 Run `npm run yaml:validate` and `npm run builds:build`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
 resource sustain, item parsing and guide facts. Confirm the cover art exists at
-the guide id and the `.pob` source/`pob` block is current for the tested
-revision. Label unknown acquisition and use only evidenced, obtainable fallbacks; block critical unknowns. Compare a small
+the guide id and validate the on-demand PoB1 code with the pinned importer (`npm run pob:check:poe1`),
+including every authored checkpoint, not just the default selection. Compare
+normal and ascendancy node IDs, mastery choices, item/flask slots, gem/support
+identities and socket groups, and supported quest choices against the canonical
+snapshots. Record importer limitations distinctly from genuine export defects;
+never add connecting nodes or fabricate equipment to conceal a discrepancy.
+Label unknown acquisition and use only evidenced, obtainable fallbacks; block critical unknowns. Compare a small
 number of promising tree, support or gear alternatives at matched level and
 budget. Record source metadata (URL, league, mode, date, rank/level and
 character when relevant) and keep ladder-derived choices directional. Label
@@ -158,7 +168,7 @@ verify. Editorial ratings are separate; use the reviewer rubric.
 
 ## Handoff
 
-Report the authored path, cover art path, PoB `ref`/`checkpoint`, checks run,
+Report the authored path, cover art path, pinned PoB1 import results, checks run,
 trade-offs and unresolved gaps. Use `poe-guide-reviewer` for one independent
 review; fix material findings and recheck affected data. Keep drafts isolated.
 Only the owner authorizes publication; preserve asset provenance, patch pinning

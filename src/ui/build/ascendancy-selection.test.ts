@@ -53,10 +53,11 @@ describe('ascendancySelectionForStep', () => {
     });
   });
 
-  it('marks authored lab choices even when the checkpoint has no measured ascendancy path', () => {
+  it('uses the migrated canonical path alongside authored lab choices', () => {
     const selection = ascendancySelectionForStep(absolutionBuild, 'endgame-pinnacle');
 
-    expect(selection.selectedNodeIds).toEqual([]);
+    expect(selection.selectedNodeIds).toEqual(absolutionBuild.tree!.ascendancyAllocations!['endgame-pinnacle']);
+    expect(selection.selectedNodeIds).toHaveLength(8);
     expect(selection.selected).toEqual(absolutionBuild.ascendancyOrder);
   });
 

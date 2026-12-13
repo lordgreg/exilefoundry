@@ -21,21 +21,26 @@ import { stepRoute, treeAllocationDelta } from '../../src/core/builds/tree-route
  * @param {string} [options.treeVersion] version the checkpoints were planned on
  */
 export function withRoute({ tree, measurements, seed, geometry, treeVersion }) {
-  // Migration is opt-in: existing guides retain their accepted tree payload
-  // until their authored allocation sequences are reviewed.
-  if (seed.treeAllocationDeltas !== true) return tree;
-  if (!geometry || !measurements) return tree;
-  if (treeVersion && geometry.version !== treeVersion) return tree;
+  // Exact numeric ascendancy paths are canonical snapshot data, independent
+  // of whether the normal tree's allocation sequence has been reviewed.
+  const ascendancyAllocations = Object.fromEntries(
+    Object.entries(measurements ?? {})
+      .filter(([, measurement]) => Array.isArray(measurement.ascendancyNodeIds))
+      .map(([stepId, measurement]) => [stepId, [...measurement.ascendancyNodeIds].sort((a, b) => a - b)]),
+  );
+  const withAscendancy = Object.keys(ascendancyAllocations).length
+    ? { ...tree, ascendancyAllocations } : tree;
+  // Normal allocation deltas remain opt-in for reviewed routes.
+  if (seed.treeAllocationDeltas !== true) return withAscendancy;
+  if (!geometry || !measurements) return withAscendancy;
+  if (treeVersion && geometry.version !== treeVersion) return withAscendancy;
   const targets = seed.tree?.targets ?? [];
   const route = {};
   const allocations = {};
-  const ascendancyAllocations = {};
   let previous = [];
   for (const [stepId, measurement] of Object.entries(measurements)) {
     const current = (measurement.tree?.nodes ?? []).map((node) => node.id);
     if (current.length === 0) continue;
-    ascendancyAllocations[stepId] = [...(measurement.ascendancyNodeIds ?? [])]
-      .sort((a, b) => a - b);
     allocations[stepId] = treeAllocationDelta({
       nodes: geometry.nodes,
       edges: geometry.edges,
@@ -55,5 +60,5 @@ export function withRoute({ tree, measurements, seed, geometry, treeVersion }) {
   }
   return Object.keys(route).length > 0 || Object.keys(allocations).length > 0
     ? { ...tree, ...(Object.keys(route).length ? { route } : {}), allocations, ascendancyAllocations }
-    : tree;
+    : withAscendancy;
 }

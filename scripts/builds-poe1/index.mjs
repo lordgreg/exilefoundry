@@ -11,7 +11,7 @@ import {
   editorialDigestFor,
 } from '../../src/core/builds/catalogue-digest.ts';
 
-const NON_BUILD_FILES = new Set(['index.json', 'pob-links.json']);
+const NON_BUILD_FILES = new Set(['index.json']);
 
 /** A Tanky note is only honest when the published tankiness rating earns it. */
 export const TANKY_MIN = 8;

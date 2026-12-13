@@ -12,7 +12,7 @@ import {
 } from '../../../src/core/assets/poe1-icons-resolve.ts';
 import type { Poe1IconKind } from '../../../src/core/assets/poe1-icons.ts';
 
-const SKIP_FILES = new Set(['index.json', 'pob-links.json']);
+const SKIP_FILES = new Set(['index.json']);
 
 export async function collectPoe1IconRefs(buildsDirectory: string): Promise<Poe1IconRef[]> {
   const entries = (await readdir(buildsDirectory)).filter(
