@@ -16,7 +16,6 @@ import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
-  Build,
   BuildChangelogEntry,
   BuildTradeoff,
   GearItem,
@@ -104,7 +103,6 @@ export interface Poe2Guide {
   ascendancyOrder: Poe2AscendancyAward[];
   guide: Poe2GuideSections;
   /** A published Path of Building code; absent when the guide has no PoB2 export. */
-  pob?: Build['pob'];
   changelog?: BuildChangelogEntry[];
   updatedAt: string;
 }

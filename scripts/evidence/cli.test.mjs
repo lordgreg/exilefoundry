@@ -1,3 +1,4 @@
+import { generatePob2 } from '../../src/core/poe2/pob2-export.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -61,10 +62,10 @@ test('both game formats and real authored guide comparison', () => {
     } finally { rmSync(target, { force: true }); rmSync(local, { recursive: true, force: true }); }
   }
 });
-test('repository PoB exports decode with active character level and gear coverage', () => {
+test('repository PoB exports decode with active character level and gear coverage', async () => {
   for (const [game, code, expectedLevel] of [
     ['poe1', readFileSync('public/builds/absolution-guardian.pob', 'utf8').trim(), 90],
-    ['poe2', read('src/builds-poe2/minion-army-spirit-walker.json').pob.code, 1],
+    ['poe2', (await generatePob2(read('src/builds-poe2/minion-army-spirit-walker.json'))).code, 1],
   ]) {
     const id = 'test-' + randomUUID();
     const local = `.cache/evidence/${game}/${id}`;

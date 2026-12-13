@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { generatePob2 } from '../core/poe2/pob2-export.mjs';
 import { POE2_GUIDES, poe2OrderedSteps } from './poe2-guides.ts';
 import { poe2CanonicalCheckpoint } from '../core/poe2/guide-checkpoints.ts';
 import geometry from '../generated/poe2/tree-geometry.json';
@@ -17,20 +17,19 @@ function activeSpecNodes(xml: string): { nodes: number[]; active: number } {
 }
 
 describe('published PoB 2 exports', () => {
-  it('carries every authored step in one pinned code', () => {
+  it('generates every authored step from current guide data', async () => {
     for (const guide of POE2_GUIDES) {
-      expect(guide.pob, `${guide.id} has no PoB2 export`).toBeDefined();
-      const pob = guide.pob!;
+      expect(guide).not.toHaveProperty('pob');
+      const pob = await generatePob2(guide);
       const steps = poe2OrderedSteps(guide);
       const stepIds = steps.map((step) => step.id);
-      expect(pob.steps).toEqual(stepIds);
+      expect(pob.steps.map(step => step.id)).toEqual(stepIds);
       expect(pob.checkpoint).toBe(stepIds[0]);
       expect(steps[0].level).toBe(1);
       expect(pob.ref).toBe('v0.25.0');
-      expect(pob.codeHash).toMatch(/^[a-f0-9]{64}$/);
-      expect(createHash('sha256').update(pob.code).digest('hex')).toBe(pob.codeHash);
 
       const xml = inflateSync(Buffer.from(pob.code, 'base64url')).toString('utf8');
+      expect(xml).toBe(pob.xml);
       expect(xml).toContain('<PathOfBuilding2>');
       expect(xml).toContain('treeVersion="1_0"');
       expect(xml.match(/<Spec /g)?.length).toBe(steps.length);
@@ -77,6 +76,16 @@ describe('published PoB 2 exports', () => {
         expect(nodes, `${guide.id} is missing ascendancy node ${id}`).toContain(id);
       }
     }
+  });
+
+  it('a guide edit immediately changes the exported XML without stored code', async () => {
+    const guide = structuredClone(POE2_GUIDES[0]);
+    const before = await generatePob2(guide);
+    const step = poe2OrderedSteps(guide)[0];
+    step.label = 'Edited checkpoint';
+    const after = await generatePob2(guide);
+    expect(after.code).not.toEqual(before.code);
+    expect(inflateSync(Buffer.from(after.code, 'base64url')).toString('utf8')).toContain('Edited checkpoint');
   });
 
   it('keeps the fixed award slugs resolvable', () => {
