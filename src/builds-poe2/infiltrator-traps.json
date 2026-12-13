@@ -9,7 +9,7 @@
   "ascendancyId": "infiltrator",
   "family": "hybrid",
   "mainSkill": "Dart Traps",
-  "summary": "A Shadow Infiltrator built on the ascendancy's trap engine: Target: The Lord's Labyrinth grants Dart Traps and triggers them when a Hazard detonates, while the tree takes trap cooldown, rearm, trap limit, extraction and impale. Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice are the observed utility package: exposure, freeze, resistance stripping and shatter. Levels 34, 55 and 76 are anchored to exact-level 1.0 exports; the level 1-22 starter and the level 90-100 defence are inferred. The local exports contain no trap gem and no trap tool, and PoB2 0.25.0 has no trap gem entry, so Dart Traps damage and the exact trigger are UNVERIFIED; poe2db's 1.0 trap gems are the verified fallback if a separate Hazard is required. Sources: the owner-supplied offline PoB2 exports (read 2026-12-13); poe2db 1.0 trap gem pages (read 2026-12-13); the official 1.0.0 tree export at https://github.com/grindinggear/poe2-skilltree-export; RePoE PoE 2 0.5.5.10 at https://github.com/repoe-fork/poe2; PoB2 v0.25.0 at https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2. No public guide or ladder scrape was used.",
+  "summary": "A Shadow Infiltrator built on the ascendancy's trap engine: Target: The Lord's Labyrinth grants Dart Traps and triggers them when a Hazard detonates, while the tree takes trap cooldown, rearm, trap limit, extraction and impale. Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice are the observed utility package: exposure, freeze, resistance stripping and shatter. Levels 34, 55 and 76 are anchored to exact-level 1.0 exports; levels 1-22, 52, 64 and 90-100 are inferred. The local exports contain no trap gem and no trap tool, and PoB2 0.25.0 has no trap gem entry, so Dart Traps damage and the exact trigger are UNVERIFIED; poe2db's 1.0 trap gems are the verified fallback if a separate Hazard is required. Sources: the owner-supplied offline PoB2 exports (read 2026-12-13); poe2db 1.0 trap gem pages (read 2026-12-13); the official 1.0.0 tree export at https://github.com/grindinggear/poe2-skilltree-export; RePoE PoE 2 0.5.5.10 at https://github.com/repoe-fork/poe2; PoB2 v0.25.0 at https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2. No public guide or ladder scrape was used.",
   "pros": [
     {
       "text": "Dart Traps comes from the first trial; the ascendancy grants it, so the engine needs no unique and no gem, though its trigger is unverified in the pinned table.",
@@ -38,7 +38,7 @@
       "weight": 3
     },
     {
-      "text": "Levels 1-21 are a plain dagger character; the trap build does not exist before the first trial at 22.",
+      "text": "Levels 1-21 are a plain quarterstaff character; the trap build does not exist before the first trial at 22.",
       "weight": 3
     },
     {
@@ -807,7 +807,7 @@
               ]
             }
           ],
-          "watch": "The evidence begins at level 34, so this starter is inferred, not observed. Killing Palm needs a quarterstaff and 4 Dexterity/4 Intelligence at gem level 1; the requirement rises with gem level, so take the early +5 attribute smalls. The pinned PoB2 0.25.0 table has no 1.0 trap entry, so this guide does not list a trap gem at level 1; the trap engine starts at the first trial.",
+          "watch": "The evidence begins at level 34, so this starter is inferred, not observed. Killing Palm needs a quarterstaff; its Dexterity/Intelligence requirement rises with gem level (the pinned table records the level-20 value, 50/50), so take the early +5 attribute smalls. The pinned PoB2 0.25.0 table has no 1.0 trap entry, so this guide does not list a trap gem at level 1; the trap engine starts at the first trial.",
           "reason": "Inferred starter: the owner-supplied evidence has no level 1-20 sample. Killing Palm and Whirling Assault are the playable quarterstaff skills; the trap engine is not available until the first trial at 22.",
           "goals": [
             "Use the default quarterstaff attack until Killing Palm is equipped.",
@@ -888,7 +888,7 @@
           "act": 2,
           "band": "leveling",
           "label": "First trial: Dart Traps online",
-          "summary": "The first trial takes Target: The Lord's Labyrinth and Hazard Damage. Dart Traps is granted by the ascendancy, not by a gem, and from here the build's damage is the trap engine. Whirling Assault and Killing Palm stay on the bar until Frost Bomb is equipped at 34; the gear stays on a quarterstaff until then, because both skills require one.",
+          "summary": "The first trial takes Target: The Lord's Labyrinth and Hazard Damage. Dart Traps is granted by the ascendancy, not by a gem, so the trap engine is available from here; Whirling Assault and Killing Palm stay on the bar as the verified clear until the trigger is confirmed, and the gear stays on a quarterstaff until 34.",
           "main": "Dart Traps",
           "gems": [
             {
@@ -919,7 +919,7 @@
               ]
             }
           ],
-          "watch": "Dart Traps cannot be linked like a gem in PoB2 0.25.0; the code shows the trigger skills and the ascendancy node instead. In game, put Dart Traps on the bar; the trap itself is the Hazard. If the client requires a separate Hazard, equip a Basket Trap and Freezing Trap (poe2db: level 1, 7 mana, 6 s cooldown) and keep Whirling Assault until the trap tool is equipped. Herald of Ice takes the first 30 Spirit from the Act 1 reward.",
+          "watch": "Dart Traps cannot be linked like a gem in PoB2 0.25.0; the code shows the utility skills and the ascendancy node instead. In game, put Dart Traps on the bar. The ascendancy text does not say whether Dart Traps counts as its own Hazard; that is UNVERIFIED. If your client requires a separate Hazard, equip a Basket Trap and Freezing Trap (poe2db: level 1, 7 mana, 6 s cooldown) and keep Whirling Assault as the clear until the trap tool is equipped. Herald of Ice takes the first 30 Spirit from the Act 1 reward.",
           "reason": "The first trial is a level-22 gate and every compatible export allocates Target: The Lord's Labyrinth plus Hazard Damage. The trap skill is granted, so its damage is not in the pinned gem data.",
           "goals": [
             "Clear the Trial of the Sekhemas at 22.",
@@ -941,8 +941,7 @@
                 "life"
               ]
             }
-          ],
-          "switchWhen": "Switch from Whirling Assault to Dart Traps as soon as the first trial is complete and the ascendancy points are spent."
+          ]
         },
         {
           "id": "campaign-traps",
@@ -951,7 +950,7 @@
           "band": "leveling",
           "label": "Trap cooldown, rearm and the cold utility",
           "summary": "At 34 the cold package is online: Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice. The tree takes the trap cooldown and rearm smalls, Engineering Enigma, Specialty Sapper and Catalytic Trigger; the level-34 export is the first exact-level anchor.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -989,7 +988,7 @@
               ]
             }
           ],
-          "watch": "Frost Bomb applies exposure, Freezing Mark adds freeze buildup, Elemental Weakness strips resistance and Herald of Ice spreads the shatter; none of them is the trap. Dart Traps is the damage, and the cooldown and rearm nodes keep it available. Frost Bomb and Elemental Weakness need 100 Intelligence; the attribute smalls on the way are not optional. This is the point to swap the quarterstaff for the two daggers and drop Whirling Assault, which cannot be used with them. If Dart Traps needs a separate Hazard, a trap tool and Freezing Trap are the poe2db-verified fallback.",
+          "watch": "Frost Bomb applies exposure, Freezing Mark adds freeze buildup, Elemental Weakness strips resistance and Herald of Ice spreads the shatter; none of them is the trap. Dart Traps is the intended damage, and the cooldown and rearm nodes keep it available once the trigger is confirmed. Frost Bomb and Elemental Weakness need 100 Intelligence; the attribute smalls on the way are not optional. This is the point to swap the quarterstaff for the two daggers and drop Whirling Assault, which cannot be used with them. If Dart Traps needs a separate Hazard, a trap tool and Freezing Trap are the poe2db-verified fallback.",
           "reason": "Exact level-34 anchor: the cold package and the trap cooldown/rearm wheel are observed in the two level-34 exports. Frost Bomb is exposure, not a Hazard; the exact Dart Traps trigger is UNVERIFIED.",
           "goals": [
             "Equip Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice.",
@@ -1013,8 +1012,7 @@
                 "cold resistance"
               ]
             }
-          ],
-          "switchWhen": "Switch from Whirling Assault to Frost Bomb when 100 Intelligence is reached and the gem is equipped; keep Whirling Assault as the fallback until then."
+          ]
         }
       ]
     },
@@ -1027,7 +1025,7 @@
           "band": "maps",
           "label": "Maps, Expert Planning and the impale/extraction wheel",
           "summary": "Maps open with the second trial already spent on Cooldown Recovery Rate and Expert Planning. The tree adds the impale and extraction wheel; the cold utility package remains the clear and the traps are the single-target engine.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1073,7 +1071,7 @@
             }
           ],
           "watch": "The second trial at 40 is Expert Planning: +1 cooldown use and 30% cooldown recovery on non-instant skills with cooldowns. The maps tree now spends on impale and extraction; do not skip Maligaro's Workshop at 60, because the chaos area damage on extraction is the first real single-target jump. The 67-point tree assumes all Act 1-4 weapon-set rows; drop the last attack or attribute smalls if you skipped one.",
-          "reason": "The second-trial award is observed in six-point and eight-point exports; the level-52 cut is inferred between the exact 34 and 55 anchors.",
+          "reason": "The second-trial award is observed in six-point and eight-point exports. The level-34 exports already show four ascendancy points, but the repository's pinned trial gate requires level 40 for the second award, so the second pair is shown at level 52; if your client awards it earlier, take it as soon as the game allows. The 52 cut is inferred between the exact 34 and 55 anchors.",
           "goals": [
             "Take Expert Planning and Cooldown Recovery Rate at the second trial.",
             "Add the impale and extraction smalls before the next cold notable.",
@@ -1105,7 +1103,7 @@
           "band": "maps",
           "label": "First maps upgrade and the exact 55 anchor",
           "summary": "The level-55 exports keep the cold package and add Thunderstorm for the single-target window. The tree has the trap cooldown, rearm and extraction smalls; the build is fully online before the third trial.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1183,7 +1181,7 @@
           "band": "maps",
           "label": "Third-trial payoff: Maligaro's Workshop",
           "summary": "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop. Extracted impales become spectral and deal chaos area damage, which is the trap build's single-target payoff. The level-64 step is the first legal six-point state after that trial, and the tree is close to the level-76 shell.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1261,7 +1259,7 @@
           "band": "maps",
           "label": "Fourth trial, The Grand Heist and the full trap shell",
           "summary": "The fourth trial at 75 takes the second Impale Effect and The Grand Heist; the notable in the award list is The Grand Heist, and the second Impale Effect is the small passive beside it. The level-76 export is the last exact-level anchor: 4 trap cooldown, 3 rearm, 3 extraction and 2 maximum-impale smalls, plus Clever Construction, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1344,7 +1342,7 @@
           "band": "endgame",
           "label": "Evasion/ES, Ghost Dance and Wind Dancer",
           "summary": "The level-87 and 90 exports add Ghost Dance, Wind Dancer and the evasion/ES smalls. The damage tree is already complete; the last 20 points are defence, ES delay and the physical/impale smalls.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1411,7 +1409,7 @@
           "reason": "The level-87 and 90 exports are observed for Ghost Dance, Wind Dancer and the evasion/ES clusters; the level-90 cut is inferred from those exports. Spirit costs are UNVERIFIED.",
           "goals": [
             "Add Ghost Dance and Wind Dancer only after the Spirit rewards.",
-            "Take the evasion/ES smalls and Mindful Awareness.",
+            "Take the evasion/ES smalls and Spectral Ward; Mindful Awareness is in the level-100 finish.",
             "Keep the cold curse setup; do not switch to Despair."
           ],
           "lookFor": [
@@ -1441,7 +1439,7 @@
           "band": "endgame",
           "label": "Min-max: +2 trap levels, impale and energy shield",
           "summary": "The last ten points finish the physical/impale smalls, the evasion/ES cluster and the ES delay. The endgame amulet's +2 to Level of all Trap Skills is the single biggest upgrade; after that, trap cooldown/rearm and cold penetration.",
-          "main": "Frost Bomb",
+          "main": "Dart Traps",
           "gems": [
             {
               "slot": "Trap",
@@ -1566,24 +1564,6 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXdty27iWffdXoPQwPVNNy7xf4jin0ok77eqkOxPnnH48BZGQhAoFsAHQis_TfMR84XzJ1AZAitQlliw5k-nwJbFEEtjYe-2FtQFIev63z4sS3REhKWdXI2_sjhBhOS8om12N_v7x5_N09LcXZ8_fYzX_ffpTTUu44r84Q-i5foXuKFm-4wW5Gn38cH09QnmJpfwNL8jV6HaOC74coXyOBc4VEW_JHSlf1oqbB6a4lGSEFBYzov7R2OD-0xuhBabsluefiHojeF1djbwRwjInrHi1av-GTWmpBFZcjFAJbV-NIn90oa27UWQhEc4VvSPw9y1RV6No9OLsuX2FaKGbVVSV5Gr09g556H_-67_Rf9ZYKCKkwtOpg6ZUSIVqltcKzcgCYVYgxpESuEL3RI1QLcktyTkr_iC44kx3YwZ2sdaX3-vL1Z39MaeipGyGXkqJ61KhvCRYSAf9Skv9_ntcLtCUMirnRB7SW9Dtzfd1bz_rwShBcfkMvcZCoY8CVxJxVlJGDmk97LYehLp1aAvlnJcFXzIHCYKF8ZeaE5TzskC1oiVV94d0FHU7isww3uFKOuj6c0WEQu9LzBh4qumJLipckgvyWQHoKGdoOSekPKTTuNdp1PHdAtxVVzOBC9L2SD7jXMF9mOVzwOL-PSXdnmLrxzkVxbmOEqrwPZ9On6F3uKQzLPgPEv3BxSc559Uh3aTdbpLYDIjXQs0NGhz0cU7QGwEj-oVQqdqxTeuyNGiXc1Ie5MWs22lm8H59hyHLL65vHfRmzqVCrzHLjSv_oKwwLw9yoef288p09I6y8wX-_Az96BvzNT9Ix8JDd0gYEbN7JOeUlMUDXSL0_EJTiv7z9hMty4Zd9IsVvTQvT8MvL0x7qMQToLdbpR82BPly1f0rXOZSd7d2Qb9HGJ6UpLgaKVGT0Yvnb8gC5bxmSl-9w4Jipm6Kq5FlHSCdEWJ4QW4rkrdvI_O-ZVpvhP6sMeTz1cgdIQm9rbXxvsT3YKzp_03JJ7j0rBUwWrj9HVG4wAob7168gX-05W_IomdOfxAXL56b25r_b4lad_4JCHfN_a_g5qdyfmOatawbgHWrV0Fwd0RhrbFjI7Fh20Y0dg7rA65o8VIpnH-St3VVcdEbmr6M7HV08yC8bBPdVo8d3FYL9x_gOzxjdEpJ8VIQvGWE7XUEN-w_xF67x45xu5E7c6pPOpTNSmJ12jdBPbtQ_9W45y-P9gfJ9RH68lsnU38g04FMvzsy3Yn6_3syfcVZThhU-Dvx0L1FQ2JfQKy3fewQd9q6JywqKuiT4eEXInBZ_D69yUnXeeZtxKdIX3gIEJ1WjvVWz6DDJ5_jlh_WXP8L_hcWxVO5_mfBpfqJLyZdx-s3kXn3Ia-3DRzr844l-6fge64IU9efKy5rQbYkoLkBNXfsm379do8d2g4rh2mnBfk7LD49HcQJ-RdlM9NHF-XmfWQuPAz0VTPHY71r0gFwF7zkbEaK17XAsHi4DfHNPai5aQ887Gr4aOTvNHiYdw6ed74Letg5yOuSLAhTuHwpFhj-2jLQ9h7U3LT_YDfaP3bAuw3eD_uvagH7T08D_da4Pwj-xIiU2924uvpQFmw0eDL3rWw4XImdbn9mUGWDKvveZ-NBpX33uNg9oSgiGC7BV9smZnO1H8SHJuRVi0fPJVuMGwTo0wrQj0v-JQ16jAjVTZ9Sh3YaPEaKrg15mxo9Vo4eNfQv2j2I0hOL0rWTEVwsnspvH-c1K-DMhu5j5bL--w85q3v3sX7q93y4bj_yiNMg1gex_h2JskGsD2J9EOuDWB_E-iDWB7E-iPWvLNaP-ZTAoNQHpf4dKbJBqQ9KfVDqg1IflPqg1AelPij1r6zUT_dB20G3D7r9O9Jng24fdPug2wfdPuj2QbcPun3Q7V9Ztx_zXTWDUh-U-p6KbI2wt4myY1XZUYT9RbsHzf4VNPtfCyGDeh_U-3ev3l8WBSle8bJ4jRd4tm3Sg4vwrS0102pv37GuNXxsNHfZOQj1Ewn13d9zAr67nk5Jvu0zt78QOpsrwkiBrJP3_IaTVatHf7nJFgP3H97PPK8lKXQjW8ZnLx82uG6bR8_h2-zbD_Vv6ifU-rro0EVG112dUuRhnK-aONZJXWMOQLb9PpYPJOd3RNxvZ_vmLtTcdgDhr_dwAs7_ktH7wQLKwyf7ZjPKiuZbUjtfatb98tQHv8-sbeLorzLrGLM_Kn5lPP80wfk27dde2xcA7QNHf0nVhlXDUsvhSy2D6vse12x3Lqyd6tuZh0W2YZFtWELpS6uyeE8YUTv3fHVZ2bllf0nVa_n4b0bcbuiwnjisJw7riQ8O7S2WirKZngm2jO01IRXSqNmbx7stHju2rdYNi6XDYumwWDoslg6LpcNi6bBYOiyWDoulw2LpsFg6qL5hsXR9sRR-Vk6_Mr8r91EQ0vyqnB6x-UW5iuTH_kylEoS0P7Hp_dO1P9R5Y35MwfzNTJ1q3-v83OaN-TG1BZaKiHsjbeTVaIQYLwj8cbHFysf9wOWT2plESex4bhCHjhcmfuQEQRrHThD6QeAEcZhkThAnSeqEfholTpj5vrttbHv-nOaTjiVKXN9J3Ch09KjSLImaoXmxC_9mQep4fuZHjheEnmeH7MVBmjhe4qap4yV-mDpemiWu44dxmDh-mEWp4yeZ5zqBH6fBThcFqR8HTpDGSewEWRaHTui6MbguidzGgWEQBk6YuG7mhKmXpcalTuRnqetEgRdmThSAnVGQxa4TRX4SO1EUhL4TxW4YOVEcRp4Te14WbwvE4b88-qQx8UIY3KkD4wap6_ieF_r9IEVZ4tlQ-WkcJI6fhUno-Fnix07gxmGwLYRR4Ib9QMZZ4DlB4keuEyRx5q2F1ouTgwMcZnHkO5EbB5ETeUnorYXcT5O1wHte2A9_lPrZfiA47ldhnx4Qoe8GThjH4QY0ojjr48OP_FOgxEvCeA0rLtxjEBNHWbqOGzdt0QPIaDAURVGDJC-JIyfw0jR1Ai8DrPhRGDUI8xPXa3HmBS3awsB1nSDMPH8NeXGcPoi_IEjXUeh5u7EYwLNhkCYtLuMk9Rt0JlkStxh1w3gNqWGcPYjXOEsfRG3kJluwC_8GTpSkvudEaQBX09BLnSiLgvQLyD78p4f_H8E5DONvENShps2_KrQj3_-WAH7oL14_MbpBFvYQHmYZeCpKDNajxA22Aj7zQm8_1AcJoLuHfc_NIAPiZCMP4m3Z4GZe3M8JP4gyx_cTLzgoPwLf_2pZEobZYbkCfR2aMZ7rZ7vzRuO6yR43CNdyKM2iBzPJA3S74O2vmlVxmH0ht9w4802GObEHmIlD3wu2ZdtxP_z-dXIv8Py0l4BRdqosjCH_TpCLfho7XhpEic1LL0sgkx6ZnVGUrOVoGoQHZKqfJZAf_XyFv58ka4PIfzB3I7BnrwwO_eALeexF3reVzZCjp83pOIOnEsjjfn4H6YNZHsRRtjvXD_wM61fKbi_KMpPiAYxtd57HUXRcsvtB4nh-kD068ePEjb5a-qeRd3ISADvh3_QRhBDGwZ604CXBk5JDmnq7KcLTVPBNEEWcRV-NLvzA3ZM0vB3UEcTRQwTy-KO63zuXRLoEfhJGCYL40bwC2D8JuwThV-CYwA-_daZxo78836TQwqlYx8_S0IkBOpsM5MRRGCTAQ7AjBttg-q9XnE3pzO6ImRe3RO8ewuX2hvbDBvZthJ7fsKpWiNWLCRFXo8g324hXI8LI4v4tUJjprHOzVIKy2dXoN85I7_Yb-ROXsrn_-UXbqbHWvNR__8YVkS9u2JSWcNqZC7sjBESac_ZnTQQX8pxPz5cCE2BChe7csR-N3bOzlwx1n9RkO6lpWYzRRyxmRD3TxdpbLoofJHqLJ_eCMjVHM4GZkt0NKF3DCTqbESGhmFvAYjdDGJmPTaCCKM6wIvJSl3oVlpLeEc3biLI7IpVElBkL1rZVHDsJ0AVVDuosp0OfZkpwVjXkaoMMVbXStpjnCZtRRuxO2RitPlvhoN7hawdtHlhDpljtnONEWBDdNp9IIu5Iu9-DKpx_wjPyDBH7OQMHTfVZWePZuoJhSSqVVsWAgKpqtg3kHCtFxFh73csQXzIizmVdVSXsuntjV7cqlITYKkxZu-XabMEuCRaowCYQAqs5EUjNMYRC36c4L1fuqiiDc2vv-U8-MqDQDSnYRkZzLNvmCVPi3kGStw79QYJ5qNCHEddWhy0StJP-_ts_rj_c_Hxz_XqMKk78YoJKKm1kYESN-RL9--1c4IqRchUSB73iLK81Whz0qqxhjv4PtKRqjrDF3pLgijMkyJ81FTp0ADKsEDWd3BFhTi1McVnCARJEp13sMkIKiTCSpMICK2IxO0Y6aSUKQsesdxewngFj0qM817LELoPLS6tSkHfu-_rezD0HRQP3UzYlQpDCBLYHfrjTaBHM8vsVrKZTmgOIvbHbRv2yjTJVZIGmOFdSP_GBvOfXyB1H42jsuSbFdExzXhBwg8348dmZHhNls7O3rbmebgPDUYZ2fx_lcwx5RoSDGFcNetp3zUjIHS0IwHhCZpRJhJV2lkWJVLo96H_lgL9LsrYRL_iik7r9AwW4KDb387FCMZpyoVNNXqJPcB59woGXAEU6DiUp0HJOS-1NKtBr8lkRAfkJzYIWLEs607Z3cCORoJKYsRlzGHBGxSmznsZKAYA6qNeHPpCsCCkc9HPJl-gt_UTQH1j7Tr9xqwBVcPO1lLpPPtVD1keTTHeMfFZNRwp_Mij4MYIOBZ3UiiC5wGUpDbJLAiG5neOCL4El87lJJ9ftjw28tGI6Y8IGu43Rh5ptsCdWyAJZm_PF-UDToyF6czi5dziBSjNhgIMASwBeKuEVPKfjPycW98rMJvaVcfMYvQRcrbbWLcWinC9Ic_bh2WGM7qzTueWv3gR0Ybb19batiZKlGrmkKp8TuQJvadOqn0TK0uWSt5QMr4Pwx5bHga8thDeAXjNFy278qEQA1qoiRWvxLizDzQuiHLiJoULwClGFJiTHtWy8a0zKMYOwwNtUmXFKknMzoxskhK5GgUSbR0E_tNju74OP0bW-ns9J_kkDG2Epa4iYDiReVJjOmHXpuSQKCb6UDvJDxLhYwARu0gF0AYfgTe7bEYuyLsgY3UzRPa8hByuEGeIVCANcQktI1vkcYYl-pWwmF1jkc8e4QccLdNCUliURTWJxkwN5LQS4T3BIOhMC6INgwRBVl4iRO3ioIsBPE35HVgBAk7qYETVGr7lG-qS-70xvGiyYcT0nz2pakGcbk3B35mWdabUh2oITqZuWc75EmN2Pz87gGIL-R-cNPGZm-rnQtxQIoyUuP417TKAlheyIlF7KoBknrUcEhutbVFGJWSHRhEy5zVfDH3OqtggmWQmCCxN8q3Mud6Z8M3AqGuVIOVvd1JkwG6lhyB4CpXNpwe80BgHMkX-exHa2LawF3aWEtQMaWzcCIQm0sbBvaPNioTPCPk4aLSoBGrkSkDhmBpMwbXJtPbbjM9S3sRFi-ph2dksaDQNOOpcKS3jNFbGzhpFbGnvnUWRJRXtAou5BUD0RaM9TNivJudJsjpaUFXx5CcRAZZs9zYxvSQDOx5pZrsX1lJcwr0GDSXqehS2bUaY4ek1khanQQ_yA7wjjtUS3S6BSa8WEL9EbLNFLIfhSJwEs5WyJ7qRWOugFnU6JTkt7hFOa8esTCqaIkKs0hHBvSrQGDA6KQ0crOS3S9OPN5G4xZ9xqkvnSmGe4CxHNaX3O0tRACkNP2IZjjF5qWgKqhnsWBDOJBDHA7FOPcbio7fkhVEJ0hDZsjN6AoAfiN-vqm6tfRgyXdGrgvCoupNOdeazoX62nNemNF3VphwlmKSJ-kGh-PxEUFPOClvcWUN05A9rqTXV3VNJJSUwzVpjYp21ouupbEyrMZN2yZHx2BlUviNNbDVNkYUpBnU_pZ1IgSf6sgQifbeMjTT9Ol-Z0BljIwaTfJznOOrWmniY1d7Q6oK4UXZCVjrRUZTO-yffxVr5QtWASaWXWIRidHxtscLnBBHNeFrLLjqxAVV1KM3kuxmvcSqU55GqAJLvOu0SFyVkzYZlPQMLI2_yem6YsjX9hy2bcpxQb1nbOLeFjUBrBhlYgzhuSCp6C_00ydurIVSA6M4AgUFybDw33a8lnvZq1W6k2pUNnZjXlURO27s1S4YZK9IQMTwnjiHamzUtMFwij1-9v7eqOgzDSql_DgwuENbxgxiUSQtetIOz5KcMw_RXtfgY6a54yDtALIEb1rj7Q3tEFZrPNEMK5JYTclMmXK6XTqWC0X-b3kua4vLDToFVAK2ppWipIiUFi3CpSIS4KIs7O0eMOhOsnXlqC9hqKsMFoSmKrE1dPjqF4EqrxVI9yNO91a0lnd73YsB9p5lhtrO81kcByZwHcriUsMVWau-0s1qmWxtYtjzmBbs8j7VVxOqcoNzfMs5kMZRXMuMoCrGdtIwTtDZem4IY32tL6oleK9Jyp9e9yzuWWctvEERCjY9EuHxAsyvutJTD0WmlUmHFVJWY2Anudk1_zuBFapr45rMwdby9zm0JlJWQMMU_uEYaBbit89eLgD7JhP7qxcrklbhtBkgrfN6kyweKBAhKKasMRM9AY8LA0M0MvdqYRmB6dtnzUwddQlE1AofCwQTj0jLyhhu01Pn1kgb9ZgTRTDiE21puTU0u5rTC71r4nsEyPrhmdLbCDYNuS4lLdo1tcVcQI3VdY4fJe0Rx9NBXJZUePBo1CbrWQBt4WjWoceMz58vZJxCvCTHKpjZK-hGLsXosCTa6H1PWtG_eppi43o92EVhAoLexyADBkbxVmNVv1axabDdZRhx5XblN_rWaSK-nXg1-zCLl3MdVxD8xtGxjr5kHHVwZvlysqAKTAgbj7hrM6ZXanCLV-OOxUa-uEbjULs2SzynNj4mm2wk2panlxS2tjdL1RAk8IrM31K-GC4HJbJbyc03zeI7yGC_v-NQMad6IXh0iCMOklVUlmuESSfj43YkKa2XDazuT2FOIKa8QKaJid7IpdW0bqk4jWycccZlxNOd3iHiuURB02sjm6xf39XgxOGDerRdSqyCVMTLC3AsNZe2I13q19WA9qFLZibEIkSOJmTbBTWnepTOvLTSZ7hsJ14AeNnA3Wd_F8tMCf6aJenPcEqYOqspboValX3F5xJpWo9VPHELON5mHH1dZ4I02a1YOGPoAkOs87vYfX5fr1rR2h8ayd8xskNuSc80VVEkU6Ot53u9KwIFOi-7q-NUp9VfhsFfitSn3kOZuVE8AWRVhjjJGyX-jZWR--LVFag5sR2GUtVszwoimMfpDaQm7242A2B5RqdWE-yNrC1xS-EwjzqvK67CS_s3WBH4xYL7HGZ2fv-U-aw2FFdaY_qNspCuwiz8c5UAfsssFsq-XTkfP3GN3q3YWNffJW-xMFNafeAoS_FYe8KtqVZaDES7tQJc3qiT5jZReKqJJowQsCb9hB6I8Zm8XjBVVawLbbBKBqdWU8s-tQuFZzLkjRLM7AB5WbFcMFwbCYbPcnJcOVnHNlXOk3vMHgxMLZvlr9GYKPcP_bnzVXl6uL5nVTPdKi4cDNpXS9WyqbgY0P7HcmeF3Z3uFqv19BJC_vTDf6vIiN0JY-D5XETzDsx5lwMg8ckxNP4I3jzTmdZw4VsU_hjsfZcDIfHCZgn8ABjzHgZKM_Rlk-gS-ON-dknjlMpT2BLx5jwMlG_2il9gSOONKWk_jk-YU57nj2_OI9VvPfpz9BpUjZzH_xvxEdcKo=",
-    "codeHash": "853db7ec22b994aefb56a241a16cd863eb181e796306ad333604bce44758ea2d",
-    "steps": [
-      "campaign-start",
-      "campaign-attack",
-      "campaign-first-trial",
-      "campaign-traps",
-      "maps-entry",
-      "maps-upgrade",
-      "maps-trials",
-      "maps-shell",
-      "endgame-defense",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
       "text": "An Infiltrator trap build. Target: The Lord's Labyrinth grants Dart Traps and triggers them when a Hazard detonates; the passive tree invests in trap cooldown, rearm, trap limit, extraction and impale, and the first trial puts the trap engine online. Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice are the observed utility package: exposure, freeze buildup, resistance stripping and shatter. The 19 owner-supplied 1.0 exports contain no trap gem and wear daggers rather than a trap tool, and the pinned PoB2 0.25.0 gem table has no trap entry, so the trap's own damage and the exact trigger are UNVERIFIED. poe2db lists the 1.0 trap gems (Shrapnel, Freezing, Concussive, Cluster) with a Traps weapon requirement; that is the verified fallback if Dart Traps needs a separate Hazard. Levels 34, 55 and 76 are exact-level anchors; levels 1-22 and 90-100 are inferred. The passive tree and ascendancy are the official 1.0.0 export; gem and item facts are RePoE 0.5.5.10; the PoB2 code is v0.25.0.",
@@ -1597,7 +1577,7 @@
       ]
     },
     "leveling": {
-      "text": "Levels 1-21 are a quarterstaff character, not a trap character. The evidence begins at 34, so the starter is inferred. Use Killing Palm from the first uncut gem and add Whirling Assault at 6 for packs; keep both gems levelled while their Dexterity and Intelligence requirements rise. The first nine points are attack damage and skill speed, Flow Like Water, Flow State and Essence of the Storm. The next points take the +5 attribute smalls that let a Shadow reach the 100 Intelligence for Frost Bomb and Elemental Weakness. Run the first trial at 22 and take Target: The Lord's Labyrinth and Hazard Damage: Dart Traps is granted, not itemised, and from here the traps are the damage. At 34 the cold package comes online: Frost Bomb, Freezing Mark, Elemental Weakness, Herald of Ice and the trap cooldown/rearm wheel. The weapon switches from the leveling quarterstaff to the two daggers the 34+ exports wear; keep Whirling Assault until Frost Bomb is equipped and the Intelligence requirement is met, then drop it because the daggers cannot use it. The second trial at 40 takes Cooldown Recovery Rate and Expert Planning. Every checkpoint assumes the campaign weapon-set rows, 24 normal points in total by the Interlude. If you skip an optional row such as Kingsmarch, drop the last filler smalls on the current route until you earn it; never spend above the level budget. Do not buy trap gems from another guide: the pinned PoB2 table has none and the evidence does not show any.",
+      "text": "Levels 1-21 are a quarterstaff character, not a trap character. The evidence begins at 34, so the starter is inferred. Use Killing Palm from the first uncut gem and add Whirling Assault at 6 for packs; keep both gems levelled while their Dexterity and Intelligence requirements rise. The first nine points are attack damage and skill speed, Flow Like Water, Flow State and Essence of the Storm. The next points take the +5 attribute smalls that let a Shadow reach the 100 Intelligence for Frost Bomb and Elemental Weakness. Run the first trial at 22 and take Target: The Lord's Labyrinth and Hazard Damage: Dart Traps is granted, not itemised, and from here the traps are the damage. At 34 the cold package comes online: Frost Bomb, Freezing Mark, Elemental Weakness, Herald of Ice and the trap cooldown/rearm wheel. The weapon switches from the leveling quarterstaff to the two daggers the 34+ exports wear; keep Whirling Assault until Frost Bomb is equipped and the Intelligence requirement is met, then drop it because the daggers cannot use it. The second trial at 40 takes Cooldown Recovery Rate and Expert Planning. Every checkpoint assumes the campaign weapon-set rows, 24 normal points in total by the Interlude; the 24 weapon-set points themselves are not shown in the normal checkpoints, so spend them on the same trap/attribute smalls or on movement and defence for the swap set. If you skip an optional row such as Kingsmarch, drop the last filler smalls on the current route until you earn it; never spend above the level budget. Do not buy trap gems from another guide: the pinned PoB2 table has none and the evidence does not show any.",
       "facts": [
         "Evidence begins at level 34; the level 1-21 starter is inferred from the Shadow dagger identity and the level-1-34 tree.",
         "Killing Palm and Whirling Assault are Dexterity/Intelligence quarterstaff gems in the pinned RePoE data; their requirements scale from 4 at gem level 1.",
@@ -1607,7 +1587,7 @@
       ]
     },
     "maps": {
-      "text": "Maps are one trap throw and a walk. Frost Bomb applies exposure, Freezing Mark goes on the rare, Elemental Weakness lands before the first hit and Herald of Ice spreads the shatter; the traps are the damage and their detonations are the ascendancy trigger while you keep moving. The 52-76 tree adds the impale and extraction wheel: Maligaro's Workshop at the third trial makes extracted impales spectral and adds chaos area damage, and The Grand Heist at the fourth trial is the trap-stasis totem. The exact level-55 export keeps Thunderstorm for the single-target window; it is optional, not a second main skill. Do not follow the 78-94 exports into Despair and Ravenous Swarm or the bow Gas Arrow: they share the ascendancy but are different variants. The maps tree is the level-76 exact-level anchor. The 52, 64, 76 and 90 trees are at their exact budget; they assume every weapon-set row earned by that level. A skipped row means removing filler smalls, not running a larger tree. Gear is evasion and energy shield with life and resistances, two daggers, and trap levels on the amulet; the filter's hybrid family keeps the daggers and quarterstaff visible; the Shadow family is the fallback if you equip a trap tool.",
+      "text": "Maps are one trap throw and a walk. Frost Bomb applies exposure, Freezing Mark goes on the rare, Elemental Weakness lands before the first hit and Herald of Ice spreads the shatter; the traps are the intended damage and their detonations are the ascendancy trigger while you keep moving. Until the trigger is confirmed, Whirling Assault is the fallback clear. The 52-76 tree adds the impale and extraction wheel: Maligaro's Workshop at the third trial makes extracted impales spectral and adds chaos area damage, and The Grand Heist at the fourth trial is the trap-stasis totem. The exact level-55 export keeps Thunderstorm for the single-target window; it is optional, not a second main skill. Do not follow the 78-94 exports into Despair and Ravenous Swarm or the bow Gas Arrow: they share the ascendancy but are different variants. The maps tree is the level-76 exact-level anchor. The 52, 64, 76 and 90 trees are at their exact budget; they assume every weapon-set row earned by that level. A skipped row means removing filler smalls, not running a larger tree. Gear is evasion and energy shield with life and resistances, two daggers, and trap levels on the amulet; the filter's hybrid family keeps the daggers and quarterstaff visible; the Shadow family is the fallback if you equip a trap tool.",
       "facts": [
         "Exact-level anchors at 55 and 76; levels 52, 64 and 90 are inferred.",
         "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop; the fourth at 75 takes Impale Effect and The Grand Heist.",
@@ -1617,9 +1597,9 @@
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence: Elemental Weakness first, Frost Bomb under the boss, Freezing Mark on cooldown, then keep the trap uptime while the traps extract impales. Maligaro's Workshop turns each extraction into chaos area damage; The Grand Heist holds the traps and pulses them. Herald of Ice is clear, not single target; do not spend Spirit on a second herald before Ghost Dance and Wind Dancer. Thunderstorm is the optional lightning window if the trap cooldown is down. The trap's own cooldown, damage and reservation are UNVERIFIED: PoB2 0.25.0 has no trap gem and the pinned RePoE extract has no trap stats. The guide therefore does not claim a DPS number, a kill time or a boss threshold. The first upgrades are +2 trap levels on the amulet, trap cooldown and rearm, cold penetration and the evasion/energy-shield cluster; the last points are the physical/impale smalls and energy-shield delay.",
+      "text": "Single target is a fixed sequence once the trap engine is active: Elemental Weakness first, Frost Bomb under the boss, Freezing Mark on cooldown, then keep the trap uptime while the traps extract impales. If the trigger is not confirmed, keep the cold utility and the quarterstaff attack and treat the trap tree as the target. Maligaro's Workshop turns each extraction into chaos area damage; The Grand Heist holds the traps and pulses them. Herald of Ice is clear, not single target; do not spend Spirit on a second herald before Ghost Dance and Wind Dancer. Thunderstorm is the optional lightning window if the trap cooldown is down. The trap's own cooldown, damage and reservation are UNVERIFIED: PoB2 0.25.0 has no trap gem and the pinned RePoE extract has no trap stats. The guide therefore does not claim a DPS number, a kill time or a boss threshold. The first upgrades are +2 trap levels on the amulet, trap cooldown and rearm, cold penetration and the evasion/energy-shield cluster; the last points are the physical/impale smalls and energy-shield delay.",
       "facts": [
-        "Rotation: Elemental Weakness, Frost Bomb, Freezing Mark, Herald of Ice; the traps are the damage and their Hazard detonations are the ascendancy trigger.",
+        "Rotation: Elemental Weakness, Frost Bomb, Freezing Mark, Herald of Ice; the traps are the intended damage and their Hazard detonations are the ascendancy trigger. The trigger is UNVERIFIED until tested.",
         "Maligaro's Workshop is the third-trial payoff; The Grand Heist is the fourth-trial trap totem.",
         "No DPS, kill time or boss threshold is claimed; trap damage is UNVERIFIED in the pinned PoB2 0.25.0.",
         "Spirit: Herald of Ice, Ghost Dance and Wind Dancer compete for the 100 quest Spirit; exact costs are UNVERIFIED."
