@@ -1,9 +1,9 @@
 /**
- * Serve imported PoE 1 item artwork in Vite development and bundle it into the
+ * Serve imported PoE 1 / PoE 2 item artwork in Vite development and bundle it into the
  * deployed build. Both paths use the same committed manifest and SHA-256
  * verification; only manifest-listed files under the cache are ever served or
  * emitted. A checkout without an import still builds: missing or mismatched
- * files are skipped and the UI keeps its neutral placeholder.
+ * files are skipped and the UI uses its matching fallback.
  */
 import { readFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -11,19 +11,21 @@ import { join, resolve } from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import {
   parsePoe1IconManifest,
-  parsePoe1IconRequestPath,
+  parseItemIconRequestPath,
   POE1_ICON_CACHE_DIR,
   POE1_ICON_URL_PREFIX,
   type Poe1IconEntry,
   type Poe1IconManifest,
 } from '../../../src/core/assets/poe1-icons.ts';
 import { pngPixelSha256 } from './png.ts';
+import { parsePoe2IconManifest, POE2_ICON_CACHE_DIR, POE2_ICON_URL_PREFIX } from '../../../src/core/assets/poe2-icons.ts';
 
 export interface Poe1ItemIconsDevPluginOptions {
   /** Test seam; defaults to the repository `.cache/poe1-icons` directory. */
   readonly cacheRoot?: string;
   /** Test seam; defaults to `src/generated/poe1/icons.json`. */
   readonly manifestPath?: string;
+  readonly game?: 'poe1' | 'poe2';
 }
 
 interface BundledAsset {
@@ -50,12 +52,13 @@ function defaultCacheRoot(): string {
   return resolve(POE1_ICON_CACHE_DIR);
 }
 
-async function loadManifest(path: string, logger: WarnLogger): Promise<Poe1IconManifest> {
+async function loadManifest(path: string, logger: WarnLogger, game: 'poe1' | 'poe2'): Promise<Poe1IconManifest> {
   try {
-    return parsePoe1IconManifest(JSON.parse(await readFile(path, 'utf8')));
+    const value = JSON.parse(await readFile(path, 'utf8'));
+    return game === 'poe2' ? parsePoe2IconManifest(value) : parsePoe1IconManifest(value);
   } catch {
     logger.warn(
-      `PoE 1 item artwork manifest is not available at ${path}; run \`npm run icons:refresh:poe1\``,
+      `${game} item artwork manifest is not available at ${path}; run \`npm run icons:refresh:${game}\``,
     );
     return EMPTY_MANIFEST;
   }
@@ -82,15 +85,17 @@ async function prepareBundledAssets(
   manifest: Poe1IconManifest,
   cacheRoot: string,
   logger: WarnLogger,
+  game: 'poe1' | 'poe2',
+  prefix: string,
 ): Promise<BundledAsset[]> {
   const bundled: BundledAsset[] = [];
   for (const [file, entry] of [...entryByFile(manifest).entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const body = await readVerified(file, entry, cacheRoot);
     if (!body) {
-      logger.warn(`PoE 1 item artwork ${file} is missing or does not match its manifest checksum; run \`npm run icons:import:poe1\``);
+      logger.warn(`${game} item artwork ${file} is missing or does not match its manifest checksum; run \`npm run icons:import:${game}\``);
       continue;
     }
-    bundled.push({ fileName: `${POE1_ICON_URL_PREFIX.slice(1)}${file}`, body });
+    bundled.push({ fileName: `${prefix.slice(1)}${file}`, body });
   }
   return bundled;
 }
@@ -117,9 +122,11 @@ async function middleware(
   res: ServerResponse,
   next: (error?: unknown) => void,
   logger: WarnLogger,
+  game: 'poe1' | 'poe2',
+  prefix: string,
 ): Promise<void> {
   const pathname = requestPath(req);
-  if (!pathname || !pathname.startsWith(POE1_ICON_URL_PREFIX)) {
+  if (!pathname || !pathname.startsWith(prefix)) {
     next();
     return;
   }
@@ -128,12 +135,12 @@ async function middleware(
     end(res, 405, 'method not allowed');
     return;
   }
-  const file = parsePoe1IconRequestPath(pathname);
+  const file = parseItemIconRequestPath(pathname, prefix);
   if (!file) {
     end(res, 400, 'invalid item artwork path');
     return;
   }
-  const manifest = await loadManifest(manifestPath, logger);
+  const manifest = await loadManifest(manifestPath, logger, game);
   const entry = entryByFile(manifest).get(file);
   if (!entry) {
     end(res, 404, 'unknown item artwork');
@@ -157,12 +164,14 @@ async function middleware(
 export function poe1ItemIconsDevPlugin(
   options: Poe1ItemIconsDevPluginOptions = {},
 ): Plugin {
-  const cacheRoot = options.cacheRoot ?? defaultCacheRoot();
-  const manifestPath = options.manifestPath ?? defaultManifestPath();
+  const game = options.game ?? 'poe1';
+  const prefix = game === 'poe2' ? POE2_ICON_URL_PREFIX : POE1_ICON_URL_PREFIX;
+  const cacheRoot = options.cacheRoot ?? (game === 'poe2' ? resolve(POE2_ICON_CACHE_DIR) : defaultCacheRoot());
+  const manifestPath = options.manifestPath ?? (game === 'poe2' ? resolve('src/generated/poe2/icons.json') : defaultManifestPath());
   let bundledAssets: BundledAsset[] = [];
   let staticBuild = false;
   return {
-    name: 'exilefoundry-poe1-item-icons',
+    name: `exilefoundry-${game}-item-icons`,
     apply(_config, { command }) {
       staticBuild = command === 'build';
       return command === 'serve' || command === 'build';
@@ -170,7 +179,7 @@ export function poe1ItemIconsDevPlugin(
     configureServer(server: ViteDevServer) {
       if (server.config.command !== 'serve') return;
       server.middlewares.use((req, res, next) => {
-        void middleware(cacheRoot, manifestPath, req, res, next, server.config.logger).catch((error: unknown) => {
+        void middleware(cacheRoot, manifestPath, req, res, next, server.config.logger, game, prefix).catch((error: unknown) => {
           server.config.logger.error(
             `item artwork route failed: ${error instanceof Error ? error.message : String(error)}`,
           );
@@ -181,8 +190,8 @@ export function poe1ItemIconsDevPlugin(
     },
     async buildStart() {
       if (!staticBuild) return;
-      const manifest = await loadManifest(manifestPath, this);
-      bundledAssets = await prepareBundledAssets(manifest, cacheRoot, this);
+      const manifest = await loadManifest(manifestPath, this, game);
+      bundledAssets = await prepareBundledAssets(manifest, cacheRoot, this, game, prefix);
     },
     generateBundle() {
       for (const asset of bundledAssets) {

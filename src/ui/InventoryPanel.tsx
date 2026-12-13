@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { FlaskChoice, GearItem, UniqueRef } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
 import Tooltip from './Tooltip.tsx';
-import Poe1ItemArt from './assets/Poe1ItemArt.tsx';
-import Poe2ItemArt from './poe2/Poe2ItemArt.tsx';
+import ItemArtwork from './assets/ItemArtwork.tsx';
+import { flaskArtFallbackKey, normalizedItemBase } from './assets/item-art-fallback.ts';
 import {
   FLASK_COUNT,
   INVENTORY_AREAS,
@@ -157,7 +157,7 @@ export function uniqueNameForItem(
   return matches.length === 1 ? matches[0]?.displayName : undefined;
 }
 
-/** The art layer behind a slot's text. PoE 2 has no official item art here. */
+/** Both games resolve exact official art, then a shared original archetype. */
 function SlotArt({
   game,
   item,
@@ -169,13 +169,13 @@ function SlotArt({
   uniqueName?: string;
   className: string;
 }) {
-  if (game === 'poe2') {
-    return <Poe2ItemArt item={item} className={className} />;
-  }
+  const unique = uniqueName ?? (game === 'poe2' && item.rarity?.toUpperCase() === 'UNIQUE' ? item.base : undefined);
   return (
-    <Poe1ItemArt
-      kind={uniqueName ? 'unique' : 'base'}
-      name={uniqueName ?? item.base}
+    <ItemArtwork
+      game={game}
+      kind={unique ? 'unique' : 'base'}
+      name={unique ?? normalizedItemBase(item.base)}
+      item={item}
       className={className}
     />
   );
@@ -245,14 +245,7 @@ export function InventorySlotCell({
           <ArtScrim />
         </>
       )}
-      {game === 'poe2' && item && (
-        <span
-          className="pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40"
-          title="AI-generated placeholder art, not official game art"
-        >
-          AI generated
-        </span>
-      )}
+
       <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
         {entry.label}
       </span>
@@ -391,9 +384,10 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
       {!flask && <SlotGlyph slot="Flask" />}
       {flask && (
         <>
-          <Poe1ItemArt
+          <ItemArtwork
             kind="flask"
             name={flask.name}
+            fallbackKey={flaskArtFallbackKey('poe1', flask.name, flask.slot)}
             frames="composite"
             className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
           />
@@ -525,14 +519,7 @@ export default function InventoryPanel({
                       className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
                     />
                     <ArtScrim />
-                    {game === 'poe2' && (
-                      <span
-                        className="pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40"
-                        title="AI-generated placeholder art, not official game art"
-                      >
-                        AI generated
-                      </span>
-                    )}
+
                     <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
                       {jewel.slot}
                     </span>

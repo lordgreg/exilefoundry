@@ -7,6 +7,7 @@ export interface Poe2TreeGeometryNode {
   name: string;
   stats?: string[];
   classesStart?: string[];
+  onlyImage?: boolean;
   ascendancyName?: string | null;
   /** The ascendancy's start node; the export gives it its own name. */
   ascendancyStart?: boolean;

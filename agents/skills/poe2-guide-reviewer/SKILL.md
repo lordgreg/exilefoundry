@@ -144,9 +144,9 @@ schema check or import does not demonstrate gameplay quality.
   pinned data, mark it `UNVERIFIED`, not pass.
 
 Check the delivery assets: `public/builds/<id>.webp` exists at 1400 × 788; the
-guide has a `pob` block whose `checkpoint` is a real step, whose `steps` lists
-every authored step, whose `codeHash` matches the code and whose decoded build
-imports at the pinned PoB2 version; and
+guide has no embedded `pob` block; the on-demand code opens at level 1,
+contains every authored step and its decoded build imports at the pinned PoB2
+version (check for documented importer differences); and
 the Build Planner id map is current (`npm run build-planner:check:poe2`). The
 `.build` export must build for every authored step; `npm test` exercises this.
 Flag a missing asset, a code that drops intended nodes, or a planner export whose
