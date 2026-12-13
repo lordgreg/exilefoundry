@@ -364,10 +364,6 @@ function BuildGuideBody({ build }: { build: Build }) {
               >
                 This step
               </h3>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                What to prioritise at this step, the modifiers worth paying for on
-                each slot, and the crafting recipes that are actually available now.
-              </p>
               <div className="mt-2">
                 <StepPlanPanel plan={build.stepPlans[step]} step={step} />
               </div>

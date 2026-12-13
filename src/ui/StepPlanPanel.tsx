@@ -1,88 +1,94 @@
 import type { StepPlan } from '../core/builds/types.ts';
 
-function SlotList({
-  entries,
-  tone,
-}: {
-  entries: StepPlan['lookFor'];
-  tone: 'gold' | 'amber';
-}) {
-  const border = tone === 'gold' ? 'border-gold-400/25' : 'border-amber-400/25';
-  const label = tone === 'gold' ? 'text-gold-200' : 'text-amber-200';
+type Advice = StepPlan['lookFor'][number] & { kind: 'gear' | 'crafting' };
+
+function uniqueGoal(goals: readonly string[], pattern: RegExp): number | undefined {
+  const indexes = goals.flatMap((goal, index) => pattern.test(goal) ? [index] : []);
+  return indexes.length === 1 ? indexes[0] : undefined;
+}
+
+function goalForAdvice(goals: readonly string[], detail: Advice): number | undefined {
+  // An authored note about fixing resistance gaps can override the crafting
+  // slot so it sits under the elemental resistance goal instead of an upgrade.
+  if (detail.kind === 'crafting' && /\bresistance gaps\b/i.test(detail.note ?? '')) {
+    const capGoal = uniqueGoal(goals, /\b(?:cap|reach)\b[^.!?]*\belemental resistances?\b/i);
+    if (capGoal !== undefined) return capGoal;
+  }
+  const slot = detail.slot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return uniqueGoal(goals, new RegExp(`\\b${slot}\\b`, 'i'));
+}
+
+function AdviceRows({ details }: { details: readonly Advice[] }) {
   return (
-    <ul className="space-y-2">
-      {entries.map((entry) => (
-        <li key={`${entry.slot}-${entry.mods.join('|')}`} className={`rounded border ${border} bg-ink-950/30 p-2`}>
-          <p className={`text-[10px] uppercase tracking-[0.16em] ${label}`}>{entry.slot}</p>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {entry.mods.map((mod) => (
-              <span
-                key={mod}
-                className="rounded bg-ink-800/80 px-1.5 py-0.5 text-[10px] leading-snug text-zinc-300"
-              >
-                {mod}
-              </span>
-            ))}
-          </div>
-          {entry.note && (
-            <p className="mt-1 text-[10px] leading-snug text-zinc-400">{entry.note}</p>
-          )}
+    <ul aria-label="Gear and crafting advice" className="space-y-2 text-xs leading-relaxed text-zinc-300">
+      {details.map((detail, index) => (
+        <li key={`${detail.kind}:${detail.slot}:${index}`}>
+          <span className="font-semibold text-zinc-200">
+            {detail.kind === 'gear' ? 'Look for' : 'Crafting'} ({detail.slot}):
+          </span>{' '}
+          {detail.mods.join(', ')}
+          {detail.note && <p className="mt-0.5 text-zinc-400">{detail.note}</p>}
         </li>
       ))}
     </ul>
   );
 }
 
-/**
- * The section heading above already names the step plan and the step chip, so
- * the panel starts straight at the content instead of repeating both.
- */
-export default function StepPlanPanel({ plan, step }: { plan: StepPlan; step: string }) {
+function AdviceDisclosure({ details, label }: { details: readonly Advice[]; label: string }) {
   return (
-    <div className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
-      <div className="grid gap-3 lg:grid-cols-2">
-        <section aria-labelledby={`goals-${step}`}>
-          <h4
-            id={`goals-${step}`}
-            className="text-[10px] uppercase tracking-[0.16em] text-emerald-300"
-          >
-            Goals this step
-          </h4>
-          <ul className="mt-1.5 space-y-1 text-xs leading-snug text-zinc-300">
-            {plan.goals.map((goal) => (
-              <li key={goal} className="flex gap-1.5">
-                <span aria-hidden className="text-emerald-400">
-                  +
-                </span>
-                <span>{goal}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby={`look-${step}`}>
-          <h4
-            id={`look-${step}`}
-            className="text-[10px] uppercase tracking-[0.16em] text-gold-200"
-          >
-            Attributes to look for
-          </h4>
-          <div className="mt-1.5">
-            <SlotList entries={plan.lookFor} tone="gold" />
-          </div>
-        </section>
+    <details className="mt-2 text-sm text-zinc-300">
+      <summary className="cursor-pointer text-xs font-medium text-gold-200">{label}</summary>
+      <div className="mt-2 border-l border-ink-700 pl-3">
+        <AdviceRows details={details} />
       </div>
-      {plan.crafting && plan.crafting.length > 0 && (
-        <section aria-labelledby={`craft-${step}`} className="mt-3 border-t border-ink-700 pt-3">
-          <h4
-            id={`craft-${step}`}
-            className="text-[10px] uppercase tracking-[0.16em] text-amber-200"
-          >
-            Crafting this step
-          </h4>
-          <div className="mt-1.5">
-            <SlotList entries={plan.crafting} tone="amber" />
-          </div>
-        </section>
+    </details>
+  );
+}
+
+export default function StepPlanPanel({ plan, step }: { plan: StepPlan; step: string }) {
+  const grouped = plan.goals.map(goal => ({ goal, details: [] as Advice[] }));
+  const unmatched: Advice[] = [];
+  const advice: Advice[] = [
+    ...plan.lookFor.map(entry => ({ ...entry, kind: 'gear' as const })),
+    ...(plan.crafting ?? []).map(entry => ({ ...entry, kind: 'crafting' as const })),
+  ];
+  for (const detail of advice) {
+    const index = goalForAdvice(plan.goals, detail);
+    const details = index === undefined ? unmatched : grouped[index]!.details;
+    details.push(detail);
+  }
+
+  return (
+    <div key={step} className="rounded-xl border border-ink-700 bg-ink-900/40 px-4 sm:px-5">
+      {grouped.length > 0 && (
+        <ol aria-label="Priorities this step" className="divide-y divide-ink-700">
+          {grouped.map(({ goal, details }, index) => (
+            <li key={`${index}:${goal}`} className="grid grid-cols-[auto_1fr] items-start gap-x-3 py-3">
+              <span aria-hidden="true" className={`grid size-6 place-items-center rounded-full border text-xs ${
+                index === 0 ? 'border-emerald-400/40 text-emerald-200' : 'border-ink-600 text-zinc-300'
+              }`}>
+                {index + 1}
+              </span>
+              <div>
+                <h4 className="text-sm font-semibold leading-6 text-white">{goal}</h4>
+                {details.length === 1 && details[0]?.kind === 'gear' && !details[0].note ? (
+                  <div className="mt-0.5"><AdviceRows details={details} /></div>
+                ) : details.length > 0 && (
+                  <AdviceDisclosure details={details} label="Gear & crafting details" />
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {unmatched.length > 0 && (
+        <div className={`py-2 ${grouped.length ? 'border-t border-ink-700' : ''}`}>
+          {grouped.length > 0 ? (
+            <AdviceDisclosure details={unmatched} label="Other gear & crafting details" />
+          ) : (
+            <AdviceRows details={unmatched} />
+          )}
+        </div>
       )}
     </div>
   );
