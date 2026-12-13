@@ -13,7 +13,9 @@ export type Poe2AscendancyClass =
   | 'Sorceress'
   | 'Mercenary'
   | 'Druid'
-  | 'Monk';
+  | 'Monk'
+  | 'Duelist'
+  | 'Shadow';
 
 export interface ExpectedPoe2Ascendancy {
   id: string;
@@ -45,4 +47,8 @@ export const EXPECTED_POE2_ASCENDANCIES: ExpectedPoe2Ascendancy[] = [
   { id: 'martial-artist', name: 'Martial Artist', class: 'Monk' },
   { id: 'invoker', name: 'Invoker', class: 'Monk' },
   { id: 'acolyte-of-chayula', name: 'Acolyte of Chayula', class: 'Monk' },
+  { id: 'master-at-arms', name: 'Master at Arms', class: 'Duelist' },
+  { id: 'knight', name: 'Knight', class: 'Duelist' },
+  { id: 'assassin', name: 'Assassin', class: 'Shadow' },
+  { id: 'infiltrator', name: 'Infiltrator', class: 'Shadow' },
 ];

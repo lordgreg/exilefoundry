@@ -1,6 +1,11 @@
 # Authored gear-focus archetypes. Every ascendancy below maps to one of these
 # families; the filter compiler validates the item classes against the PoE 2
 # registry.
+#
+# Traps are Dexterity/intelligence two-handed weapons. The ranged and caster
+# families list them in excludedClasses because none of them uses a trap tool;
+# the shadow family focuses daggers and traps, and the melee, spear,
+# quarterstaff and hybrid families leave them visible.
 schemaVersion: 1
 game: poe2
 families:
@@ -22,6 +27,7 @@ families:
     jewelTag: dexjewel
     armourTags: [dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Bows]
     offhand:
@@ -44,6 +50,7 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour]
     shieldTags: [int_armour]
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Wands]
     offhand:
@@ -55,6 +62,7 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour]
     shieldTags: []
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Staves]
     offhand: null
@@ -65,6 +73,7 @@ families:
     jewelTag: strjewel
     armourTags: [str_dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Crossbows]
     offhand: null
@@ -85,6 +94,7 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour, str_int_armour]
     shieldTags: [int_armour, str_int_armour]
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Wands, Staves, Sceptres]
     offhand:
@@ -95,11 +105,24 @@ families:
     attributes: [int]
     jewelTag: intjewel
     armourTags: [int_armour, str_int_armour]
-    shieldTags: [int_armour, str_int_armour]
+    shieldTags: [str_int_armour]
+    excludedClasses: [Traps]
+    # The granted skill is fixed by the sceptre base. These bases grant a
+    # non-minion skill, so their normal and magic drops are noise for a summoner;
+    # rare drops stay for their explicit minion mods (PoE 1 excludedMagicBases).
+    excludedMagicBases:
+      - Chronal Sceptre
+      - Clasped Sceptre
+      - Omen Sceptre
+      - Shrine Sceptre
+      - Stoic Sceptre
+      - Wrath Sceptre
     weapon:
       itemClasses: [Wands, Sceptres]
     offhand:
-      itemClasses: [Foci, Tower Shields, Crest Shields]
+      # Crest Shield is the armour/energy-shield shield a minion build wears;
+      # Foci and Tower Shields are other builds' offhands.
+      itemClasses: [Crest Shields]
   - id: bow
     name: Bow
     summary: Bows and crossbows with quivers, mirroring the PoE 1 bow preset.
@@ -107,6 +130,7 @@ families:
     jewelTag: dexjewel
     armourTags: [dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
     weapon:
       itemClasses: [Bows, Crossbows]
     offhand:
@@ -133,3 +157,13 @@ families:
       itemClasses: [Spears, Quarterstaves, Claws, Daggers]
     offhand:
       itemClasses: [Bucklers, Tower Shields, Crest Shields, Targes, Foci]
+  - id: shadow
+    name: Shadow
+    summary: Daggers and trap tools for the Dexterity/intelligence Shadow, the 1.0 trap archetype.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Daggers, Traps]
+    offhand: null
