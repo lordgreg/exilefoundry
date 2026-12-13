@@ -10,7 +10,7 @@ interface GuideStep {
 
 /**
  * Dynamic tamed companions and 1.0-only gems have no record in the pinned
- * RePoE 0.5.5.10 export. They are listed in one reviewed exception file so the
+ * RePoE 1.0.0.2.4 export. They are listed in one reviewed exception file so the
  * coverage test still catches every other unknown or misspelled name.
  */
 function exceptionNames(): Set<string> {

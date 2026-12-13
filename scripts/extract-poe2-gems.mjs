@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the guide gem metadata from the pinned RePoE PoE 2 0.5.5.10 export.
+ * Build the guide gem metadata from the pinned RePoE PoE 2 1.0.0.2.4 export.
  *
  *   node scripts/extract-poe2-gems.mjs
  *   node scripts/extract-poe2-gems.mjs --source /path/to/skill_gems.json

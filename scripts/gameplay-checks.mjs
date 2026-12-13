@@ -3,6 +3,15 @@
  * error; absent facts are warnings, never assumed zero or implicitly verified.
  * Numeric evidence must be supplied from the exact authored configuration.
  */
+const POE2_SKELETON_SKILLS = new Set([
+  'Skeletal Warrior', 'Skeletal Warrior Minion',
+  'Skeletal Cleric', 'Skeletal Cleric Minion',
+  'Skeletal Sniper', 'Skeletal Sniper Minion',
+  'Skeletal Arsonist', 'Skeletal Arsonist Minion',
+  'Skeletal Reaver', 'Skeletal Reaver Minion',
+  'Skeletal Storm Mage', 'Skeletal Storm Mage Minion',
+]);
+
 export function checkGameplay(steps, { gemData, checkpoints, label = 'guide' } = {}) {
   const errors = [], warnings = [];
   for (const step of steps) {
@@ -13,6 +22,11 @@ export function checkGameplay(steps, { gemData, checkpoints, label = 'guide' } =
     if (step.gameplay?.playable === false) error('non-playable checkpoint; move refunds into the next playable transition');
     const groups = step.gems ?? [];
     const names = groups.flatMap(group => (group.gems ?? []).map(g => typeof g === 'string' ? g : g.name));
+    // Pain Offering skewers a Skeleton in PoE 2; a companion cannot be the target.
+    if (gemData?.game === 'poe2' && names.includes('Pain Offering') &&
+        !names.some(name => POE2_SKELETON_SKILLS.has(name))) {
+      error('Pain Offering requires a living Skeleton in the same step');
+    }
     if (step.main && !names.includes(step.main)) unknown('main skill not explicitly listed; verify granted skills or aliases');
     if (gemData) {
       const records = name => gemData.gems?.[gemData.source?.aliases?.[name] ?? name] ?? [];
@@ -24,7 +38,10 @@ export function checkGameplay(steps, { gemData, checkpoints, label = 'guide' } =
         // Tags are not complete compatibility rules. Flag multiple active gems
         // for inspection rather than treating meta-gem links as regular supports.
         const active = links.filter(name => records(name).some(g => g.kind === 'skill'));
-        if (active.length > 1) unknown(`group "${group.slot}" contains multiple active gems; verify meta-gem direction and links`);
+        // Blasphemy is a meta gem whose linked curse is intentionally a second
+        // active skill in the same group; that is not an ambiguous support link.
+        const blasphemyMeta = gemData?.game === 'poe2' && links.includes('Blasphemy');
+        if (active.length > 1 && !blasphemyMeta) unknown(`group "${group.slot}" contains multiple active gems; verify meta-gem direction and links`);
       }
     }
     const facts = step.gameplay?.facts ?? [];

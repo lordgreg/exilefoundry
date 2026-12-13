@@ -341,6 +341,44 @@ test('shared gameplay checks keep weapon sets separate and distinguish unknowns 
   assert.ok(result.warnings.some(e => e.includes('refund affordability')));
 });
 
+test('Blasphemy meta link is not an ambiguous multi-active group', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      Blasphemy: [{ kind: 'skill' }],
+      Vulnerability: [{ kind: 'skill' }],
+    },
+  };
+  const result = checkGameplay([
+    { id: 'curse', gems: [{ slot: 'Curse', gems: ['Blasphemy', 'Vulnerability'] }] },
+  ], { gemData });
+  assert.ok(!result.warnings.some((warning) => /multiple active gems/.test(warning)));
+});
+
+test('PoE2 Pain Offering requires a skeleton in the same step', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      'Pain Offering': [{ kind: 'skill' }],
+      'Skeletal Cleric Minion': [{ kind: 'skill' }],
+      'Companion: Mighty Silverfist': [{ kind: 'skill' }],
+    },
+  };
+  const withoutSkeleton = checkGameplay([
+    { id: 'offering', gems: [{ slot: 'Offering', gems: ['Pain Offering'] }] },
+  ], { gemData });
+  assert.ok(withoutSkeleton.errors.some((error) => /living Skeleton/.test(error)));
+  const withSkeleton = checkGameplay([
+    { id: 'offering', gems: [
+      { slot: 'Offering', gems: ['Pain Offering'] },
+      { slot: 'Skeleton', gems: ['Skeletal Cleric Minion'] },
+    ] },
+  ], { gemData });
+  assert.ok(!withSkeleton.errors.some((error) => /living Skeleton/.test(error)));
+});
+
 test('pinned gem roles reject a support as the first gem without guessing tag compatibility', async () => {
   const { checkGameplay } = await import('../gameplay-checks.mjs');
   const gemData = {gems: {Support:[{kind:'support'}], Active:[{kind:'skill'}]}};
