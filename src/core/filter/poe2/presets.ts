@@ -326,11 +326,13 @@ const WEAPON_CLASSES = [
   'Wands',
 ] as const;
 const QUIVER_CLASSES = ['Quivers'] as const;
+/** PoE 2 trap tools are their own class; no family preset targets them. */
+const TRAP_CLASSES = ['Traps'] as const;
 
 /**
  * Every equipment class the junk pass may hide. Mirrors the PoE 1 equipment
- * list so a build filter hides the weapons, armour and flasks it does not use
- * instead of letting them reach the final Show fallback.
+ * list so a build filter hides the weapons, armour, flasks and trap tools it
+ * does not use instead of letting them reach the final Show fallback.
  */
 const EQUIPMENT_CLASSES: readonly string[] = [
   ...WEAPON_CLASSES,
@@ -339,6 +341,7 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   ...ARMOUR_CLASSES,
   ...JEWELLERY_CLASSES,
   ...FLASK_CLASSES,
+  ...TRAP_CLASSES,
 ];
 
 const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {
