@@ -144,6 +144,7 @@ export default function PassiveTreePoe1({
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [geometryFailed, setGeometryFailed] = useState(false);
   const [view, setView] = useState<View | null>(null);
+  const [focusChanges, setFocusChanges] = useState(false);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
@@ -395,12 +396,19 @@ export default function PassiveTreePoe1({
               }
               strokeWidth={strokeWidth}
               vectorEffect="non-scaling-stroke"
+              opacity={
+                focusChanges &&
+                progression.get(node.id) !== 'new' &&
+                progression.get(node.id) !== 'refunded'
+                  ? 0.16
+                  : 1
+              }
             />
           );
         })}
       </g>
     );
-  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
+  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt, focusChanges]);
 
   const artworkNodes = useMemo(() => {
     if (!treeArt || !geometry) return [];
@@ -572,6 +580,7 @@ export default function PassiveTreePoe1({
       context.moveTo(edge.from.x, edge.from.y);
       context.lineTo(edge.to.x, edge.to.y);
     }
+    context.globalAlpha = focusChanges ? 0.16 : 1;
     context.strokeStyle = TREE_CONNECTION.active.casingColor;
     context.lineWidth = TREE_CONNECTION.active.casingWidth;
     context.stroke();
@@ -585,7 +594,7 @@ export default function PassiveTreePoe1({
       context.strokeStyle = isNew
         ? TREE_CONNECTION.colors.poe1New
         : TREE_CONNECTION.colors.poe1Allocated;
-      context.globalAlpha = TREE_CONNECTION.active.opacity;
+      context.globalAlpha = focusChanges && !isNew ? 0.16 : TREE_CONNECTION.active.opacity;
       context.lineWidth = TREE_CONNECTION.active.coreWidth;
       context.stroke();
     }
@@ -658,6 +667,7 @@ export default function PassiveTreePoe1({
           : node.keystone
             ? '#2a2118'
             : 'transparent';
+      context.globalAlpha = focusChanges && change !== 'new' && change !== 'refunded' ? 0.16 : 1;
       if (!frame || !images.get(frame.href)) context.fill();
       context.strokeStyle = change === 'new'
         ? '#b5ffce'
@@ -738,6 +748,7 @@ export default function PassiveTreePoe1({
             stroke={isNew ? TREE_CONNECTION.colors.poe1New : TREE_CONNECTION.colors.poe1Allocated}
             strokeOpacity={TREE_CONNECTION.active.opacity}
             strokeWidth={TREE_CONNECTION.active.coreWidth}
+            opacity={focusChanges && !isNew ? 0.16 : 1}
           >
             {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
               <line key={`${isNew}-${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
@@ -758,6 +769,7 @@ export default function PassiveTreePoe1({
     previousTree,
     previousTaken,
     treeArt,
+    focusChanges,
   ]);
 
   const jewelLayer = useMemo(() => {
@@ -1316,6 +1328,33 @@ export default function PassiveTreePoe1({
           aria-label="Zoom in"
         >
           +
+        </button>
+        <button
+          type="button"
+          aria-pressed={focusChanges}
+          disabled={previousTree === undefined}
+          onClick={() => {
+            hideTooltip();
+            const next = !focusChanges;
+            setFocusChanges(next);
+            const changed = tree.nodes.filter((node) => {
+              const change = progression.get(node.id);
+              return change === 'new' || change === 'refunded';
+            });
+            if (next && changed.length > 0 && full) {
+              setView(fitView(changed, full));
+            } else if (!next && full) {
+              setView(fitView(tree.nodes, full));
+            }
+          }}
+          className={`rounded border px-2 py-1 text-xs ${
+            focusChanges
+              ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
+              : 'border-ink-600 bg-ink-900/80 text-zinc-300 hover:text-gold-300'
+          } disabled:cursor-not-allowed disabled:opacity-40`}
+          title="Dim everything that did not change at this checkpoint"
+        >
+          changes
         </button>
         <button
           type="button"
