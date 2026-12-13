@@ -297,6 +297,24 @@
           "Foci"
         ]
       }
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "summary": "Daggers and trap tools for the Dexterity/intelligence Shadow, the 1.0 trap archetype.",
+      "kind": "gear-focus",
+      "armourTags": [
+        "dex_int_armour"
+      ],
+      "shieldTags": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
+      "gearFocus": {
+        "weaponClasses": [
+          "Daggers",
+          "Traps"
+        ]
+      }
     }
   ],
   "ascendancies": [
@@ -480,14 +498,14 @@
       "name": "Assassin",
       "kind": "ascendancy",
       "characterClass": "Shadow",
-      "defaultFamily": "hybrid"
+      "defaultFamily": "shadow"
     },
     {
       "id": "infiltrator",
       "name": "Infiltrator",
       "kind": "ascendancy",
       "characterClass": "Shadow",
-      "defaultFamily": "hybrid"
+      "defaultFamily": "shadow"
     }
   ],
   "fromScratch": {
@@ -601,5 +619,5 @@
     "strict": "emphasize-selected-focus",
     "uber": "strongly-emphasize-selected-focus"
   },
-  "version": "98df539b0530"
+  "version": "2a8d7b6d22a1"
 }

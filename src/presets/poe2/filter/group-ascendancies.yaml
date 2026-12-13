@@ -143,9 +143,8 @@ ascendancies:
     attributes: [dex, int]
     jewelTag: dexjewel
   # Filled from the pinned 1.0 passive-tree export because the PoE 2 wiki Cargo
-  # tables still lag the launch classes. Duelist and Shadow have no reviewed
-  # filter family of their own yet, so they borrow the closest melee and
-  # Dex/Int family. Traps stay visible in Hybrid through the fallback.
+  # tables still lag the launch classes. Duelist borrows the melee family;
+  # Shadow gets its own daggers-and-traps family.
   - id: master-at-arms
     name: Master at Arms
     class: Duelist
@@ -161,12 +160,12 @@ ascendancies:
   - id: assassin
     name: Assassin
     class: Shadow
-    defaultFamily: hybrid
+    defaultFamily: shadow
     attributes: [dex, int]
     jewelTag: dexjewel
   - id: infiltrator
     name: Infiltrator
     class: Shadow
-    defaultFamily: hybrid
+    defaultFamily: shadow
     attributes: [dex, int]
     jewelTag: dexjewel

@@ -4,7 +4,8 @@
 #
 # Traps are Dexterity/intelligence two-handed weapons. The ranged and caster
 # families list them in excludedClasses because none of them uses a trap tool;
-# the melee, spear, quarterstaff and hybrid families leave them visible.
+# the shadow family focuses daggers and traps, and the melee, spear,
+# quarterstaff and hybrid families leave them visible.
 schemaVersion: 1
 game: poe2
 families:
@@ -156,3 +157,13 @@ families:
       itemClasses: [Spears, Quarterstaves, Claws, Daggers]
     offhand:
       itemClasses: [Bucklers, Tower Shields, Crest Shields, Targes, Foci]
+  - id: shadow
+    name: Shadow
+    summary: Daggers and trap tools for the Dexterity/intelligence Shadow, the 1.0 trap archetype.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Daggers, Traps]
+    offhand: null
