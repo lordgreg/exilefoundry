@@ -81,7 +81,8 @@ describe('local PoE 2 filter candidate', () => {
     expect(minion.ok, minion.ok ? '' : JSON.stringify(minion.diagnostics)).toBe(true);
     if (!minion.ok) return;
     const minionClasses = classValues(minion.rules ?? [], 'Show');
-    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
+    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Crest Shields']));
+    expect(minionClasses).not.toContain('Foci');
     expect(minionClasses).not.toContain('Bows');
     expect(classValues(minion.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Bows', 'Crossbows']),

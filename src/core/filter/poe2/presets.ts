@@ -33,6 +33,8 @@ interface GearFocus {
   shieldTags: readonly string[];
   /** Bases hidden at normal and magic rarity, kept at rare (PoE 1 parity). */
   excludedMagicBases: readonly string[];
+  /** Classes hidden at normal, magic and rare; unique drops stay visible. */
+  excludedClasses: readonly string[];
 }
 
 function familyFocus(
@@ -45,6 +47,7 @@ function familyFocus(
     armourTags: [],
     shieldTags: [],
     excludedMagicBases: [],
+    excludedClasses: [],
   };
   if (selection.mode === 'from-scratch') return empty;
   if (selection.mode === 'build') {
@@ -60,6 +63,7 @@ function familyFocus(
       armourTags: family?.armourTags ?? [],
       shieldTags: family?.shieldTags ?? [],
       excludedMagicBases: family?.excludedMagicBases ?? [],
+      excludedClasses: family?.excludedClasses ?? [],
     };
   }
   let familyId = selection.familyId;
@@ -78,6 +82,7 @@ function familyFocus(
     armourTags: family.armourTags ?? [],
     shieldTags: family.shieldTags ?? [],
     excludedMagicBases: family.excludedMagicBases,
+    excludedClasses: family.excludedClasses,
   };
 }
 
@@ -326,13 +331,11 @@ const WEAPON_CLASSES = [
   'Wands',
 ] as const;
 const QUIVER_CLASSES = ['Quivers'] as const;
-/** PoE 2 trap tools are their own class; no family preset targets them. */
-const TRAP_CLASSES = ['Traps'] as const;
 
 /**
  * Every equipment class the junk pass may hide. Mirrors the PoE 1 equipment
- * list so a build filter hides the weapons, armour, flasks and trap tools it
- * does not use instead of letting them reach the final Show fallback.
+ * list so a build filter hides the weapons, armour and flasks it does not use
+ * instead of letting them reach the final Show fallback.
  */
 const EQUIPMENT_CLASSES: readonly string[] = [
   ...WEAPON_CLASSES,
@@ -341,7 +344,6 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   ...ARMOUR_CLASSES,
   ...JEWELLERY_CLASSES,
   ...FLASK_CLASSES,
-  ...TRAP_CLASSES,
 ];
 
 const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {
@@ -735,7 +737,8 @@ export function buildPoe2Preset(
       ...JEWELLERY_CLASSES,
       ...FLASK_CLASSES,
     ]);
-    for (const className of EQUIPMENT_CLASSES) {
+    const hiddenClasses = new Set<string>([...EQUIPMENT_CLASSES, ...focus.excludedClasses]);
+    for (const className of hiddenClasses) {
       if (usedClasses.has(className)) continue;
       for (const rarity of ['Magic', 'Normal', 'Rare'] as const) {
         rules.push({
