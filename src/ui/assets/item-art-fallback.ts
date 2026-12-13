@@ -168,5 +168,5 @@ export function gemArtFallbackKey(support: boolean): ItemArtKey {
 /** The generated catalogue is shared by both games; retain existing local paths. */
 export function itemArtFallbackUrl(key: ItemArtKey, baseUrl = import.meta.env.BASE_URL): string {
   const root = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  return `${root}assets/poe2/ai/${key}.webp`;
+  return `${root}assets/ai/${key}.webp`;
 }

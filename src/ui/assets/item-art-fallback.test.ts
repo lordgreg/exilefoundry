@@ -104,7 +104,7 @@ describe('shared original item art fallback', () => {
 describe('shared original artwork files', () => {
   it('ships a valid local WebP for every declared fallback key', () => {
     for (const key of ITEM_ART_KEYS) {
-      const image = readFileSync(new URL('../../../public/assets/poe2/ai/' + key + '.webp', import.meta.url));
+      const image = readFileSync(new URL('../../../public/assets/ai/' + key + '.webp', import.meta.url));
       expect(image.subarray(0, 4).toString('ascii'), key).toBe('RIFF');
       expect(image.subarray(8, 12).toString('ascii'), key).toBe('WEBP');
       expect(image.length, key).toBeGreaterThan(100);

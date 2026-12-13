@@ -203,7 +203,7 @@ describe('InventoryPanel gear tooltip labels', () => {
     }));
 
     expect(markup).toContain('data-art-key="body-es"');
-    expect(markup).toContain('/assets/poe2/ai/body-es.webp');
+    expect(markup).toContain('/assets/ai/body-es.webp');
     expect(markup).toContain('AI generated');
     expect(markup).not.toContain('__poe1-icons');
   });

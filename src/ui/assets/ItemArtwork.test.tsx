@@ -26,7 +26,7 @@ describe('shared item artwork priorities', () => {
   it('uses shared matching AI artwork for missing exact images in both games', () => {
     for (const [game, base] of [['poe1', 'Composite Bow'], ['poe2', 'Adherent Bow']] as const) {
       const markup = renderToStaticMarkup(<ItemArtwork game={game} kind="base" name={base} item={{ slot: 'Weapon 1', base }} />);
-      expect(markup).toContain('/assets/poe2/ai/weapon-bow.webp');
+      expect(markup).toContain('/assets/ai/weapon-bow.webp');
       expect(markup).toContain('data-artwork-status="ai"');
       expect(markup).toContain('AI generated');
     }

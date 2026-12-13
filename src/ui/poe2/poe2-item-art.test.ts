@@ -44,12 +44,12 @@ describe('PoE 2 placeholder item art', () => {
   });
 
   it('builds a local URL under the site base path', () => {
-    expect(poe2ItemArtUrl('body-es', '/')).toBe('/assets/poe2/ai/body-es.webp');
-    expect(poe2ItemArtUrl('ring', '/exilefoundry/')).toBe('/exilefoundry/assets/poe2/ai/ring.webp');
+    expect(poe2ItemArtUrl('body-es', '/')).toBe('/assets/ai/body-es.webp');
+    expect(poe2ItemArtUrl('ring', '/exilefoundry/')).toBe('/exilefoundry/assets/ai/ring.webp');
   });
 
   it('ships a bundled WebP for every placeholder key', () => {
-    const directory = fileURLToPath(new URL('../../../public/assets/poe2/ai/', import.meta.url));
+    const directory = fileURLToPath(new URL('../../../public/assets/ai/', import.meta.url));
     const missing = POE2_ART_KEYS.filter((key) => !existsSync(join(directory, `${key}.webp`)));
     expect(missing).toEqual([]);
   });
