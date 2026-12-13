@@ -7,6 +7,7 @@ import {
 } from '../core/filter/presets.ts';
 import {
   filterUpdateKind,
+  isOwnedFilterFile,
   sameFileName,
   type FilterFileInfo,
 } from '../sync/file-system.ts';
@@ -39,7 +40,13 @@ import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import SyncToast, { type SyncNotice } from './save/SyncToast.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
-import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
+import {
+  discardLegacyBuilds,
+  listBuilds,
+  markGameBuildsCurrent,
+  type SavedBuild,
+} from './presets/storage.ts';
+import { poe1SelectionId, summarizePoe1SavedBuilds } from './filter/stored-filters.ts';
 import {
   discardLegacyClones,
   loadCustomRules,
@@ -151,6 +158,7 @@ function FilterPageBody({
   const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
+  const [storedRevision, setStoredRevision] = useState(0);
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
   const folder = useFiltersFolder();
@@ -235,6 +243,40 @@ function FilterPageBody({
     () => sortBuilds(BUILDS, buildSort, 'desc'),
     [buildSort],
   );
+  // Saved builds are local storage, not reactive; saving, updating or deleting
+  // one bumps the revision so the card badges follow.
+  const currentFileSelections = useMemo(() => {
+    const selections = new Set<string>();
+    for (const file of folder.files) {
+      if (!file.selection || !isOwnedFilterFile(file)) continue;
+      if (filterUpdateKind(file, APP_VERSION, PRESET_VERSION) !== null) continue;
+      if (isRetiredPresetHash(file.selection)) continue;
+      const state = parseWizardHash(`#${file.selection}`);
+      const identity = poe1SelectionId(state);
+      if (identity) selections.add(identity);
+    }
+    return selections;
+  }, [folder.files]);
+  const storedFilters = useMemo(
+    () =>
+      summarizePoe1SavedBuilds(
+        listBuilds(),
+        PRESET_VERSION,
+        currentFileSelections,
+      ),
+    [storedRevision, currentFileSelections],
+  );
+
+  const markSavedBuildsCurrent = (savedState: WizardState) => {
+    const identity = poe1SelectionId(savedState);
+    if (!identity) return;
+    const changed = markGameBuildsCurrent(
+      'poe1',
+      (stored) => poe1SelectionId(stored) === identity,
+      PRESET_VERSION,
+    );
+    if (changed > 0) setStoredRevision((revision) => revision + 1);
+  };
 
   const makePayload = () => ({
     v: 2 as const,
@@ -309,6 +351,7 @@ function FilterPageBody({
         source: { selection: asSelected(state), rules: customRules },
       });
       if (result.ok) {
+        markSavedBuildsCurrent(state);
         importedRef.current = null;
         commit(state, customRules);
         setNotice(result.message);
@@ -322,6 +365,7 @@ function FilterPageBody({
     }
     downloadFilter(fileName, filter.text);
     // Writing the .filter counts as saving, so the "unsaved changes" badge clears.
+    markSavedBuildsCurrent(state);
     importedRef.current = null;
     commit(state, customRules);
   };
@@ -370,6 +414,7 @@ function FilterPageBody({
       })
       .then((result) => {
         if (result.ok) {
+          markSavedBuildsCurrent(state);
           setSyncNotice({
             kind: 'success',
             title: 'Filter synced',
@@ -683,6 +728,7 @@ function FilterPageBody({
             onUpdate={(patch) => update(patch as Partial<WizardState>)}
             getFamily={(id) => getFamily(id as FamilyId)}
             folder={folder}
+            storedFilters={storedFilters}
             onLoadBuild={loadBuild}
             onLoadFile={loadFile}
             notice={notice}
@@ -759,22 +805,27 @@ function FilterPageBody({
               onLoadFile={loadFile}
               onSaved={(build) => {
                 setActiveBuildId(build.id);
+                setStoredRevision((revision) => revision + 1);
                 commit(state, customRules);
               }}
               onUpdated={(build) => {
                 setActiveBuildId(build.id);
+                setStoredRevision((revision) => revision + 1);
                 commit(state, customRules);
               }}
               onWritten={() => {
+                markSavedBuildsCurrent(state);
                 importedRef.current = null;
                 commit(state, customRules);
               }}
               onDownloaded={() => {
+                markSavedBuildsCurrent(state);
                 importedRef.current = null;
                 commit(state, customRules);
               }}
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
+                setStoredRevision((revision) => revision + 1);
               }}
             />
 

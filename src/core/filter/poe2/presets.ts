@@ -170,6 +170,11 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       ];
     case 'socketables':
       return [{ action: 'MinimapIcon', values: [1, 'Yellow', 'Moon'] }];
+    case 'abyss-currency-ancient':
+      return [
+        { action: 'PlayEffect', values: ['Green'] },
+        { action: 'MinimapIcon', values: [1, 'Green', 'Star'] },
+      ];
     default:
       return [];
   }
@@ -178,7 +183,9 @@ function mediaFor(priority: string): Poe2StyleAction[] {
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const role: ThemeColorRole =
     priority === 'gold' ? 'gold'
-      : priority === 'known-currency-bases' || priority === 'currency-tier-1'
+      : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
+          priority === 'abyss-currency-ancient' ? 'abyss'
+        : priority === 'known-currency-bases' || priority === 'currency-tier-1'
         ? 'valuable-currency'
         : priority === 'currency-stack-class' || priority === 'currency-tier-2' ||
             priority === 'currency-tier-3' ? 'currency'
@@ -220,6 +227,14 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
     (selection.phase === 'endgame' && endgamePriority);
   if (focus && selection.strictness === 'uber') {
     styles.push({ action: 'SetFontSize', values: [42] });
+  }
+  // Abyss desecration currency keeps one green role and grows by tier, so the
+  // leveling bones stay quiet and the endgame bones read across a drop pile.
+  const abyssFontSize = priority === 'abyss-currency-preserved'
+    ? 40
+    : priority === 'abyss-currency-ancient' ? 45 : undefined;
+  if (abyssFontSize !== undefined) {
+    styles.push({ action: 'SetFontSize', values: [abyssFontSize] });
   }
   // The muted theme intentionally drops sounds and minimap icons.
   if (selection.theme !== 'muted') styles.push(...mediaFor(priority));
@@ -697,6 +712,9 @@ export function buildPoe2Preset(
 
   rules.push(...goldRules(selection));
   rules.push(...currencyTierRules(selection));
+  pushPriority('abyss-currency-gnawed');
+  pushPriority('abyss-currency-preserved');
+  pushPriority('abyss-currency-ancient');
   pushPriority('currency-stack-class');
   rules.push(...gemTierRules(selection));
   pushPriority('skill-gem-materials');

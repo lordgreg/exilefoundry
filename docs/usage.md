@@ -47,7 +47,7 @@ Eight themes are available. **Rarity** is the base theme, and the other seven re
 ## Custom rules, saved builds, and share codes
 
 - **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them.
-- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds.
+- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. The selection cards show how many saved filters each family, ascendancy or build has, with a badge for current, older presets or needing attention.
 - **Share codes** — copy or import **full-build** or **rules-only** share codes, or share the URL directly (wizard state is stored in the URL hash).
 
 ## Download, copy, and folder writing

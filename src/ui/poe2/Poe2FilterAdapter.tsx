@@ -21,6 +21,8 @@ import {
 import FilterSelectionControls, {
   type FilterSelection,
 } from '../filter/FilterSelectionControls.tsx';
+import { summarizePoe2SavedBuilds } from '../filter/stored-filters.ts';
+import { poe2FileSelectionId, poe2SelectionId } from '../filter/stored-filters.ts';
 import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from '../filter/FilterSharePanel.tsx';
 import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
@@ -50,6 +52,7 @@ import {
   updatePoe2Build,
   type Poe2SavedBuild,
 } from './saved-builds.ts';
+import { markGameBuildsCurrent } from '../presets/storage.ts';
 import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { SavedBuild } from '../presets/storage.ts';
@@ -163,6 +166,41 @@ export function Poe2FilterAdapter({
     listPoe2SavedBuilds(ids),
   );
   const folder = usePoe2FiltersFolder();
+  const currentFileSelections = useMemo(() => {
+    const selections = new Set<string>();
+    for (const file of folder.files) {
+      if (!file.selection || file.game !== 'poe2' || file.ambiguous) continue;
+      if (filterUpdateKind(file, APP_VERSION, presetVersion ?? '') !== null) {
+        continue;
+      }
+      const identity = poe2FileSelectionId(file.selection);
+      if (identity) selections.add(identity);
+    }
+    return selections;
+  }, [folder.files, presetVersion]);
+  const storedFilters = useMemo(
+    () =>
+      summarizePoe2SavedBuilds(
+        builds,
+        presetVersion,
+        ids,
+        currentFileSelections,
+      ),
+    [builds, currentFileSelections, ids, presetVersion],
+  );
+  const markSavedBuildsCurrent = (savedState: Poe2CandidateState | null) => {
+    if (!savedState) return;
+    const identity = poe2SelectionId(savedState);
+    const changed = markGameBuildsCurrent(
+      'poe2',
+      (stored) => {
+        const valid = validatePoe2CandidateState(stored, ids);
+        return valid !== null && poe2SelectionId(valid) === identity;
+      },
+      presetVersion,
+    );
+    if (changed > 0) setBuilds(listPoe2SavedBuilds(ids));
+  };
   const [buildName, setBuildName] = useState('');
   const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [shareCode, setShareCode] = useState('');
@@ -582,6 +620,7 @@ export function Poe2FilterAdapter({
       .autoWrite({ artifact: compiled.artifact, selection, dirty, verifyFile })
       .then((result) => {
         if (result.ok) {
+          markSavedBuildsCurrent(state);
           setSyncNotice({
             kind: 'success',
             title: 'Filter synced',
@@ -624,6 +663,7 @@ export function Poe2FilterAdapter({
     const { name } = pendingUpdate;
     setPendingUpdate(null);
     void folder.write(compiled.artifact, name).then((result) => {
+      if (result.ok) markSavedBuildsCurrent(state);
       setNotice(
         result.ok
           ? `Updated ${name} with the current presets.`
@@ -651,7 +691,10 @@ export function Poe2FilterAdapter({
     if (!compiled?.ok || !compiled.artifact) return;
     const result = downloadValidatedPoe2Artifact(compiled.artifact, fileName);
     setNotice(result.message);
-    if (result.ok) commitCurrent();
+    if (result.ok) {
+      markSavedBuildsCurrent(state);
+      commitCurrent();
+    }
   };
 
   const summaryChips = state && summary && compiled
@@ -796,6 +839,7 @@ export function Poe2FilterAdapter({
               getFamily={(id) => getFamily(catalogue, id)}
               notice={notice}
               folder={sharedFolder}
+              storedFilters={storedFilters}
               onLoadBuild={loadSharedBuild}
               onLoadFile={(file) => void restoreFolderFile(file)}
               listBuilds={() => listPoe2SavedBuilds(ids).map(toSharedBuild)}
@@ -881,9 +925,15 @@ export function Poe2FilterAdapter({
                 setBuilds(listPoe2SavedBuilds(ids));
                 commitCurrent();
               }}
-              onWritten={commitCurrent}
+              onWritten={() => {
+                markSavedBuildsCurrent(state);
+                commitCurrent();
+              }}
               onDownload={downloadCompiled}
-              onDownloaded={commitCurrent}
+              onDownloaded={() => {
+                markSavedBuildsCurrent(state);
+                commitCurrent();
+              }}
               permissionHint={poe2PermissionHint(folder.platform)}
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
