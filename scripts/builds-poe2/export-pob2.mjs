@@ -45,12 +45,25 @@ const GEM_ALIASES = {
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
+  'Mark for Death I': 'Mark for Death',
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',
   'Skeletal Sniper Minion': 'Skeletal Sniper',
   'Skeletal Storm Mage Minion': 'Skeletal Storm Mage',
   'Skeletal Warrior Minion': 'Skeletal Warrior',
+};
+
+/**
+ * Tamed beasts are one PoB 2 gem with a `skillMinion` variant. The pinned
+ * PoB 2 table names it `Companion: {0}` and cannot infer which beast the
+ * export means, so the authored companion name selects the monster metadata.
+ */
+const COMPANION_MINIONS = {
+  'Companion: Mighty Silverfist': 'Metadata/Monsters/Quadrilla/QuadrillaBossMinion1',
+  'Companion: Diretusk Boar': 'Metadata/Monsters/GoreCharger/GoreCharger',
+  'Companion: Zekoa, the Headcrusher': 'Metadata/Monsters/Quadrilla/QuadrillaBossMinion2',
+  'Companion: Plague Harvester': 'Metadata/Monsters/PlagueBringer/PlagueBringer',
 };
 
 function parseArgs(args) {
@@ -193,12 +206,20 @@ function buildStep(guide, step, tree, gemsByName) {
     const resolved = group.gems
       .map((gem) => {
         const name = typeof gem === 'string' ? gem : gem.name;
-        const records = gemsByName[GEM_ALIASES[name] ?? name] ?? [];
+        const lookup = name.startsWith('Companion: ')
+          ? 'Companion: {0}'
+          : (GEM_ALIASES[name] ?? name);
+        const records = gemsByName[lookup] ?? [];
         if (records.length === 0) {
           warnings.push(`Gem "${name}" has no id in the pinned PoB2 table and is omitted.`);
           return null;
         }
-        return { name, record: records[0] };
+        const minion = COMPANION_MINIONS[name] ?? null;
+        if (name.startsWith('Companion: ') && !minion) {
+          warnings.push(`Companion "${name}" has no authored skillMinion metadata and is omitted.`);
+          return null;
+        }
+        return { name, record: records[0], minion };
       })
       .filter(Boolean);
     const active = resolved.find((entry) => !entry.record.support);
@@ -214,7 +235,10 @@ function buildStep(guide, step, tree, gemsByName) {
       const level = support
         ? 1
         : Math.min(step.level, entry.record.naturalMaxLevel ?? step.level);
-      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"/>`;
+      const minion = entry.minion
+        ? ` skillMinion="${xmlEscape(entry.minion)}" skillMinionCalcs="${xmlEscape(entry.minion)}" skillMinionSkill="1" skillMinionSkillCalcs="1"`
+        : '';
+      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"${minion}/>`;
     };
     const push = (main, supportsForGroup) => {
       const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';

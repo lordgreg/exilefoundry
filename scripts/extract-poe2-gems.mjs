@@ -141,6 +141,12 @@ export function resolveGuideGems(byName, usages) {
   return gems;
 }
 
+async function readGemExceptions() {
+  const path = resolve(ROOT, 'src/core/data/poe2-gem-exceptions.json');
+  const data = JSON.parse(await readFile(path, 'utf8'));
+  return new Set(data.names ?? []);
+}
+
 async function readUsages() {
   const usages = new Map();
   for (const file of (await readdir(BUILDS)).filter((name) => name.endsWith('.json')).sort()) {
@@ -187,7 +193,9 @@ async function main() {
   }
 
   const skillGems = await readSource(source);
-  const gems = resolveGuideGems(indexSkillGems(skillGems), await readUsages());
+  const usages = await readUsages();
+  for (const name of await readGemExceptions()) usages.delete(name);
+  const gems = resolveGuideGems(indexSkillGems(skillGems), usages);
 
   const output = {
     schemaVersion: 1,
