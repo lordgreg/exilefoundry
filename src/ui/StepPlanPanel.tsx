@@ -206,7 +206,7 @@ export default function StepPlanPanel({
                 key={entry.id}
                 tone="reward"
                 title={entry.reward}
-                lines={[{ line: whereLine(entry) }]}
+                lines={[{ line: `Act ${entry.act}: ${whereLine(entry)}` }]}
               />
             ))}
           </ul>
