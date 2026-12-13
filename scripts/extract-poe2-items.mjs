@@ -54,6 +54,29 @@ function byName(records, project) {
   return Object.fromEntries([...out].sort(([a], [b]) => a.localeCompare(b)));
 }
 
+// The upstream item class collapses some unique weapon families and charms.
+// Preserve that class for validation; derive the more specific art category
+// from the pinned visual-identity metadata, not localized item names.
+function artworkFacts(record) {
+  const artPath = record.visual_identity?.dds_file ?? '';
+  const itemClass = record.item_class;
+  const weaponHand = artPath.includes('/TwoHandWeapons/') ? 'Two'
+    : artPath.includes('/OneHandWeapons/') ? 'One' : undefined;
+  const artClass = (itemClass === 'Sword' || itemClass === 'Mace') && weaponHand
+    ? `${weaponHand} Hand ${itemClass}`
+    : itemClass === 'UtilityFlask' && artPath.includes('/Charms/') ? 'Charm' : undefined;
+  const properties = record.properties;
+  const armourProfile = properties && ['Helmet', 'Body Armour', 'Gloves', 'Boots'].includes(itemClass)
+    ? [['armour', 'armour'], ['evasion', 'evasion'], ['energy_shield', 'es']]
+      .filter(([property]) => properties[property]?.max > 0)
+      .map(([, profile]) => profile).join('-')
+    : undefined;
+  return {
+    ...(artClass ? { artClass } : {}),
+    ...(armourProfile ? { armourProfile } : {}),
+  };
+}
+
 function main() {
   const check = process.argv.includes('--check');
   const args = process.argv.slice(2);
@@ -80,9 +103,11 @@ function main() {
       bases: byName(baseItems, (record) => ({
         itemClass: record.item_class ?? null,
         dropLevel: Number.isFinite(record.drop_level) ? record.drop_level : null,
+        ...artworkFacts(record),
       })),
       uniques: byName(uniques, (record) => ({
         itemClass: record.item_class ?? null,
+        ...artworkFacts(record),
       })),
     };
     const status = await writeGenerated(
