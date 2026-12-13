@@ -5,6 +5,30 @@ description: Independently review Path of Exile 2 guide drafts and pinned eviden
 
 # Path of Exile 2 Guide Reviewer
 
+## Offline reference evidence
+
+When owner-supplied PoB codes exist, run `npm run evidence:analyze:poe2 -- --build <id>`
+and `npm run evidence:compare:poe2 -- --build <id>` (if a guide exists).
+Read `.cache/evidence/poe2/<id>/analysis.json` and `comparison.json`
+alongside their Markdown summaries. See [offline evidence CLI](../../../scripts/evidence/README.md).
+Treat same-level frequencies and representative complete active trees as **observed**
+only within compatible known patch, league, mode, class and variant cohorts.
+Unknown metadata, absent gear and missing levels are coverage gaps, not evidence
+of incompatibility or agreement. Do not copy entire reference builds.
+
+A single level-100 export is a useful target, not a historical leveling path.
+Construct or independently review an **inferred** playable route backwards from
+that target: identify build-enabling skills, supports, gear, attributes,
+reservation/Spirit, ascendancy and quest unlocks, then choose connected affordable
+early allocations and temporary skills with practical clear and boss rotations.
+Explain when and why to switch, prerequisites, respec cost and fallback until
+acquisition. Do not require an early tree to be a subset of the final tree.
+Validate point budgets, connectivity, game facts and supported PoB measurements
+at each intended checkpoint before calling anything **validated**. Never
+describe inferred steps as observed snapshots or PoB performance as playtesting.
+Keep raw codes, individual profiles and local reports out of Git; only separately
+reviewed, rights-cleared derived summaries may be committed.
+
 ## Inputs
 
 Read `src/builds-poe2/<id>.json`, the
