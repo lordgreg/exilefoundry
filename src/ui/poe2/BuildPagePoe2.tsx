@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import GuidePageShell from '../guide/GuidePageShell.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import BuildIntroduction from '../BuildIntroduction.tsx';
-import StepPicker from '../build/StepPicker.tsx';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
@@ -15,6 +14,9 @@ import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
+import QuickStart from '../build/QuickStart.tsx';
+import SkillSwitch from '../build/SkillSwitch.tsx';
+import { poe2QuickStart } from './quick-start.ts';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
 import type { BuildGuide } from '../../core/builds/guide.ts';
 import type { StepPlan } from '../../core/builds/types.ts';
@@ -185,8 +187,11 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
 function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null }) {
   const roots = toStepRoots(guide);
   const step = resolveStepId(roots, stepId);
+  const quickStart = poe2QuickStart(guide);
   const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
+  const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
+  const previousMain = stepIndex > 0 ? orderedSteps[stepIndex - 1]?.main : undefined;
   const plan = planFor(stepData);
   const chips = guideChips(guide);
   const snapshot = poe2StepSnapshot(guide, step);
@@ -234,11 +239,16 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>
+          {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
         </header>
       }
     >
 
-      <BuildIntroduction build={introduction} notice={guide.notice} />
+      <BuildIntroduction
+        build={introduction}
+        notice={guide.notice}
+        showProgressionLink={!quickStart}
+      />
       <FeedbackPanel game="poe2" buildId={guide.id} />
 
       <section
@@ -246,23 +256,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         aria-labelledby="guide-title"
         className="flex scroll-mt-24 flex-col gap-6"
       >
-        <div>
-          <h2
-            id="guide-title"
-            className="text-lg font-semibold tracking-tight text-white"
-          >
-            Guide
-          </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-            Pick a root step, then a sub-step. Everything below follows that choice:
-            tree, gems and gear. On smaller screens the Steps bar at the bottom
-            opens the same menu.
-          </p>
-        </div>
-
-        <div className="hidden lg:block">
-          <StepPicker roots={roots} step={step} onSelect={selectStep} />
-        </div>
+        <h2
+          id="guide-title"
+          className="text-lg font-semibold tracking-tight text-white"
+        >
+          Guide
+        </h2>
 
         {stepData && (
           <div className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
@@ -316,6 +315,19 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
             {stepData.reason}
           </p>
+        )}
+
+        {stepData?.switchWhen && (
+          <SkillSwitch>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+              {stepData.switchWhen}
+            </p>
+            {previousMain && previousMain !== stepData.main && (
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Previous checkpoint: {previousMain}.
+              </p>
+            )}
+          </SkillSwitch>
         )}
 
         {stepData?.gems && stepData.gems.length > 0 && (
