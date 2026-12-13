@@ -5,6 +5,34 @@ description: Independently review Path of Exile 2 guide drafts and pinned eviden
 
 # Path of Exile 2 Guide Reviewer
 
+## Offline reference evidence
+
+When owner-supplied PoB codes exist, run `npm run evidence:analyze:poe2 -- --build <id>`
+and `npm run evidence:compare:poe2 -- --build <id>` (if a guide exists).
+Read `.cache/evidence/poe2/<id>/analysis.json` and `comparison.json`
+alongside their Markdown summaries. See [offline evidence CLI](../../../scripts/evidence/README.md).
+Treat same-level frequencies and representative complete active trees as **observed**
+only within compatible known patch, league, mode, class and variant cohorts.
+Unknown metadata, absent gear and missing levels are coverage gaps, not evidence
+of incompatibility or agreement. Do not copy entire reference builds.
+
+A single level-100 export is a useful target, not a historical leveling path.
+Construct or independently review an **inferred** playable route backwards from
+that target: identify build-enabling skills, supports, gear, attributes,
+reservation/Spirit, ascendancy and quest unlocks, then choose connected affordable
+early allocations and temporary skills with practical clear and boss rotations.
+Explain when and why to switch, prerequisites, respec cost and fallback until
+acquisition. Do not require an early tree to be a subset of the final tree.
+Validate point budgets, connectivity, game facts and supported PoB measurements
+at each intended checkpoint before calling anything **validated**. Never
+describe inferred steps as observed snapshots or PoB performance as playtesting.
+Keep raw codes, individual profiles and local reports out of Git; only separately
+reviewed, rights-cleared derived summaries may be committed.
+
+## Shared gameplay correctness
+
+Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+
 ## Inputs
 
 Read `src/builds-poe2/<id>.json`, the
@@ -28,19 +56,69 @@ Check that every `ascendancyOrder` slug resolves to the pinned ascendancy and
 that each step's `ascendancyAllocations` is a connected path from the
 ascendancy start. Check that each playable label starts with the selected
 snapshot's exact `steps[].level` and names its milestone.
-Check the major-notable order and the legal level-100 target. Use the
+Check the chosen ascendancy order and the legal level-100 target. Use the
 [shared evidence sources](../references/sources.md). Check source
 provenance: the guide must name dated creator archives (`poebuilds.cc`,
 `pobarchives.com`) or explain a manual, non-automated ladder check. Flag
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
 authenticated data, and popularity or "top 10" claims. Check that a source from
 another patch is not presented as proof for the pinned 1.0 tree or the RePoE
-0.5.5.10 gem and item facts. Flag gear,
-gem and tree sets that are a
-verbatim copy of one external guide, especially reused rare item names, and a
-starter step that assumes a level-100 re-created tree or luxury gear. Record
-unavailable verification checks. Schema validation and feasibility fixtures do
-not verify the guide.
+0.5.5.10 gem and item facts. Flag wholesale replication of one external guide or character, particularly
+copied prose and rare equipment examples, and starter steps that assume luxury
+gear or a recreated endgame tree. Do not penalize shared optimal skills, links,
+ascendancy choices, mandatory uniques or effective passive paths. The PoE 2
+generator's reference-fidelity rules govern this review.
+
+### Gameplay acceptance
+
+Independently read the exact owner-supplied reference (or record that access
+failed). Trace every campaign checkpoint and transition as a fresh character,
+not as an equipped endgame player. Check actual skill and support acquisition,
+minimum levels, attributes, available sockets, weapon and mod legality, mana
+and Spirit, clear and single-target rotations, damage scaling, affordable gear
+and next upgrades. Check that the build works before refunding the old setup.
+Verify the stated respec and prerequisites, not merely the legal point budget.
+
+Compare every material gameplay deviation with the primary baseline at matched
+levels and budgets; use PoB2 measurements where supported, with identical
+enemy/configuration assumptions and explicit simulation limitations. Do not
+invent thresholds, scores or gameplay claims. A historical heatmap is directional evidence only, not proof of performance.
+
+### Historical progression review (required when available)
+
+Independently verify the generator's Time Machine evidence for every build.
+Check which available Hour 3/6/12/18, Day 1, later and latest windows were
+considered and why particular windows were selected or skipped. Require
+campaign, maps and endgame coverage where comparable public snapshots exist.
+Verify actual level, league, patch, mode, archetype, cohort size and representative
+profiles; prefer the same characters over time and multiple compatible examples
+over one high-ranked character. Check the unascended class before the final
+ascendancy/skill is available. Report selection bias, missing windows and
+incompatible variants rather than assuming a ranked cohort proves quality.
+
+For every guide checkpoint compare observed skills/supports, gear bases and
+modifier priorities, ascendancies, passive clusters and transitions at matched
+levels. Check independently derived passive paths against the official tree,
+legal budgets, preceding checkpoints and any permitted complete reference
+exports. A frequency heatmap alone is insufficient: mixed variants and missing
+connecting nodes can invalidate consensus. Check actual gem/gear acquisition,
+rotation and affordability separately using game facts and editorial evidence.
+Require evidence for meaningful deviations; preserve effective choices rather
+than demanding arbitrary originality.
+
+Missing research where comparable public evidence is available is a blocking
+finding. Where it is genuinely absent or inaccessible, record the gap and
+review alternate dated progression evidence; critical unknowns remain BLOCKED.
+Do not claim all builds or checkpoints are empirically verified merely because
+a snapshot exists. Manual public inspection and offline analysis of permitted
+supplied exports only; no scraping, unsupported API use or bulk extraction.
+
+A missing or incompatible required skill, unverified critical acquisition,
+impossible reservation or gear, missing boss/clear strategy, premature switch,
+unjustified material regression or invented fallback is a blocking finding.
+If critical evidence is unavailable, report BLOCKED rather than passing the
+guide. Separate technical, source, simulation and in-game evidence; a successful
+schema check or import does not demonstrate gameplay quality.
 
 ### Point and ascendancy ledger
 
@@ -53,13 +131,13 @@ not verify the guide.
   than its level and quests pay for.
 - Check each step's `ascendancyAllocations` count: two points per award, never
   more than eight at one step. A step may show more than one award if two trials
-  fall between steps; each pair needs a notable.
-- Check the trial gates: the first step reaching 2, 4, 6 or 8 points must meet
+  fall between steps; no notable per award is required, and unspent points are legal.
+- Check the trial gates: the first step spending any points from each of the four awards must meet
   level 22, 40, 60 or 75.
 - Check that every allocated node exists in the pinned tree, belongs to the
-  stated ascendancy and connects to the ascendancy start. Accept respecs between
-  steps without a note.
-- Check that every `ascendancyOrder` notable appears in at least one step's
+  stated ascendancy and connects to the ascendancy start. Check respec instructions and actual transition feasibility separately from
+  structural legality.
+- Check that every `ascendancyOrder` node appears in at least one step's
   `ascendancyAllocations`. A later respec is allowed, so the final allocation is
   not required to contain it.
 - Quote the step id with each finding. If a fact cannot be checked against the

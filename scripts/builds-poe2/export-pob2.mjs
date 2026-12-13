@@ -7,6 +7,10 @@
  * character level, so the code opens on the published checkpoint and each set
  * title carries its modeled level.
  *
+ * Per-weapon-set persistent skill activation is not encoded: every authored
+ * group is emitted for both sets. The code is a structural tree/skill export
+ * and does not validate per-set Spirit reservations or authored gear.
+ *
  * The pinned headless PoB 2 import is the authority: the script asks it to load
  * the XML, then asserts that every intended passive and ascendancy node survived
  * in every step. Items are deliberately omitted; the guide's gear is authored
@@ -30,7 +34,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { deflateSync, inflateSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -45,12 +49,25 @@ const GEM_ALIASES = {
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
+  'Mark for Death I': 'Mark for Death',
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',
   'Skeletal Sniper Minion': 'Skeletal Sniper',
   'Skeletal Storm Mage Minion': 'Skeletal Storm Mage',
   'Skeletal Warrior Minion': 'Skeletal Warrior',
+};
+
+/**
+ * Tamed beasts are one PoB 2 gem with a `skillMinion` variant. The pinned
+ * PoB 2 table names it `Companion: {0}` and cannot infer which beast the
+ * export means, so the authored companion name selects the monster metadata.
+ */
+const COMPANION_MINIONS = {
+  'Companion: Mighty Silverfist': 'Metadata/Monsters/Quadrilla/QuadrillaBossMinion1',
+  'Companion: Diretusk Boar': 'Metadata/Monsters/GoreCharger/GoreCharger',
+  'Companion: Zekoa, the Headcrusher': 'Metadata/Monsters/Quadrilla/QuadrillaBossMinion2',
+  'Companion: Plague Harvester': 'Metadata/Monsters/PlagueBringer/PlagueBringer',
 };
 
 function parseArgs(args) {
@@ -130,6 +147,71 @@ function closure(targets, start, allowed, adjacency) {
   return { nodes, dropped };
 }
 
+export function buildSkillGroups(step, gemsByName) {
+  const skills = [];
+  const warnings = [];
+  let mainSocketGroup = 1;
+  const mainName = String(step.main ?? '').toLowerCase();
+  for (const group of step.gems ?? []) {
+    const resolved = group.gems
+      .map((gem) => {
+        const name = typeof gem === 'string' ? gem : gem.name;
+        const lookup = name.startsWith('Companion: ')
+          ? 'Companion: {0}'
+          : (GEM_ALIASES[name] ?? name);
+        const records = gemsByName[lookup] ?? [];
+        if (records.length === 0) {
+          warnings.push(`Gem "${name}" has no id in the pinned PoB2 table and is omitted.`);
+          return null;
+        }
+        const minion = COMPANION_MINIONS[name] ?? null;
+        if (name.startsWith('Companion: ') && !minion) {
+          warnings.push(`Companion "${name}" has no authored skillMinion metadata and is omitted.`);
+          return null;
+        }
+        return { name, record: records[0], minion };
+      })
+      .filter(Boolean);
+    // A meta gem (for example Blasphemy) stays inside the linked socket group;
+    // it is not a support record but it must not be split into its own group.
+    const active = resolved.find((entry) => !entry.record.support && !entry.record.meta)
+      ?? resolved.find((entry) => !entry.record.support);
+    if (!active) {
+      warnings.push(
+        `Gem group "${group.slot ?? 'unnamed'}" has no resolvable active skill and is omitted.`,
+      );
+      continue;
+    }
+    const supports = resolved.filter(
+      (entry) => entry !== active && (entry.record.support || entry.record.meta),
+    );
+    const extras = resolved.filter(
+      (entry) => entry !== active && !entry.record.support && !entry.record.meta,
+    );
+    const gemXml = (entry, support) => {
+      const level = support
+        ? 1
+        : Math.min(step.level, entry.record.naturalMaxLevel ?? step.level);
+      const minion = entry.minion
+        ? ` skillMinion="${xmlEscape(entry.minion)}" skillMinionCalcs="${xmlEscape(entry.minion)}" skillMinionSkill="1" skillMinionSkillCalcs="1"`
+        : '';
+      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"${minion}/>`;
+    };
+    const push = (main, supportsForGroup) => {
+      const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';
+      skills.push(
+        `<Skill${label} mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
+          .map((entry) => gemXml(entry, Boolean(entry.record.support)))
+          .join('')}</Skill>`,
+      );
+      if (mainName && main.name.toLowerCase() === mainName) mainSocketGroup = skills.length;
+    };
+    push(active, supports);
+    for (const extra of extras) push(extra, []);
+  }
+  return { skills, warnings, mainSocketGroup };
+}
+
 function buildStep(guide, step, tree, gemsByName) {
   const characterClass = tree.classes[guide.className];
   if (!characterClass) throw new Error(`unknown class ${guide.className}`);
@@ -185,50 +267,9 @@ function buildStep(guide, step, tree, gemsByName) {
 
   const nodes = [...new Set([...normal.nodes, ...ascended.nodes])].sort((a, b) => a - b);
 
-  const skills = [];
-  const warnings = [];
-  let mainSocketGroup = 1;
-  const mainName = String(step.main ?? '').toLowerCase();
-  for (const group of step.gems ?? []) {
-    const resolved = group.gems
-      .map((gem) => {
-        const name = typeof gem === 'string' ? gem : gem.name;
-        const records = gemsByName[GEM_ALIASES[name] ?? name] ?? [];
-        if (records.length === 0) {
-          warnings.push(`Gem "${name}" has no id in the pinned PoB2 table and is omitted.`);
-          return null;
-        }
-        return { name, record: records[0] };
-      })
-      .filter(Boolean);
-    const active = resolved.find((entry) => !entry.record.support);
-    if (!active) {
-      warnings.push(
-        `Gem group "${group.slot ?? 'unnamed'}" has no resolvable active skill and is omitted.`,
-      );
-      continue;
-    }
-    const supports = resolved.filter((entry) => entry.record.support && entry !== active);
-    const extras = resolved.filter((entry) => entry !== active && !entry.record.support);
-    const gemXml = (entry, support) => {
-      const level = support
-        ? 1
-        : Math.min(step.level, entry.record.naturalMaxLevel ?? step.level);
-      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"/>`;
-    };
-    const push = (main, supportsForGroup) => {
-      const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';
-      skills.push(
-        `<Skill${label} mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
-          .map((entry) => gemXml(entry, true))
-          .join('')}</Skill>`,
-      );
-      if (mainName && main.name.toLowerCase() === mainName) mainSocketGroup = skills.length;
-    };
-    push(active, supports);
-    for (const extra of extras) push(extra, []);
-  }
+  const { skills, warnings, mainSocketGroup } = buildSkillGroups(step, gemsByName);
   if (skills.length === 0) throw new Error(`${guide.id} ${step.id}: no resolvable gem groups`);
+
 
   return {
     step,
@@ -467,4 +508,4 @@ function main() {
   if (failed) process.exitCode = 1;
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

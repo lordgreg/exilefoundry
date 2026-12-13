@@ -67,6 +67,7 @@ if mode == "gems" then
 				skillId = gem.grantedEffectId,
 				baseTypeName = gem.baseTypeName,
 				support = gem.tags and gem.tags.support or false,
+				meta = gem.tags and gem.tags.meta or false,
 				gemType = gem.gemType,
 				naturalMaxLevel = gem.naturalMaxLevel,
 			}

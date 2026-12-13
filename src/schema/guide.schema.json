@@ -726,6 +726,68 @@
           "maximum": 10,
           "description": "The campaign act this checkpoint plays in; drives which permanent rewards are shown."
         },
+        "gameplay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "playable": {
+              "type": "boolean"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "check",
+                  "context",
+                  "status"
+                ],
+                "properties": {
+                  "check": {
+                    "enum": [
+                      "reservation",
+                      "skill-dependency",
+                      "target",
+                      "support-compatibility",
+                      "acquisition",
+                      "socket-capacity",
+                      "equipment-requirement",
+                      "respec"
+                    ]
+                  },
+                  "context": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "validated",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "available": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "required": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "satisfied": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
         "main": {
           "type": "string",
           "minLength": 1,
