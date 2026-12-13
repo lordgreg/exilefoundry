@@ -1,11 +1,18 @@
 import itemData from '../../generated/poe2/items.json';
 
-export interface Poe2BaseItemFact {
+interface ItemArtworkFact {
+  /** More specific class from pinned artwork metadata (e.g. Charm or Two Hand Sword). */
+  artClass?: string;
+  /** Actual defensive properties from pinned base data, when present. */
+  armourProfile?: string;
+}
+
+export interface Poe2BaseItemFact extends ItemArtworkFact {
   itemClass: string | null;
   dropLevel: number | null;
 }
 
-export interface Poe2UniqueItemFact {
+export interface Poe2UniqueItemFact extends ItemArtworkFact {
   itemClass: string | null;
 }
 

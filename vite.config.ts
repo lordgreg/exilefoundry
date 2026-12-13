@@ -21,6 +21,7 @@ const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 const officialAssetsPlugin = officialAssetsDevPlugin();
 const poe1ItemIconsPlugin = poe1ItemIconsDevPlugin();
+const poe2ItemIconsPlugin = poe1ItemIconsDevPlugin({ game: 'poe2' });
 
 const PAGE_FILES = {
   main: 'index.html',
@@ -171,6 +172,7 @@ export default defineConfig({
     deployEnvironmentPlugin(deployEnv),
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
+    poe2ItemIconsPlugin,
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),

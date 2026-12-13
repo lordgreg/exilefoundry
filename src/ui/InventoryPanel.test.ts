@@ -194,7 +194,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       game: 'poe2',
       gear: [{
         slot: 'Body Armour',
-        base: 'Tattered Robe',
+        base: 'Rare Energy Shield Body Armour',
         mods: ['+20 to maximum Energy Shield'],
         rarity: 'NORMAL',
         budget: 'authored',
@@ -202,7 +202,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       }],
     }));
 
-    expect(markup).toContain('data-poe2-art-key="body-es"');
+    expect(markup).toContain('data-art-key="body-es"');
     expect(markup).toContain('/assets/poe2/ai/body-es.webp');
     expect(markup).toContain('AI generated');
     expect(markup).not.toContain('__poe1-icons');

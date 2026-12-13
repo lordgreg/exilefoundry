@@ -67,3 +67,31 @@ function asRecord(value: unknown): Record<string, unknown> {
 function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
+
+/** Collect actual equipment/charms at every authored PoE 2 checkpoint. */
+export async function collectPoe2IconRefs(buildsDirectory: string): Promise<Poe1IconRef[]> {
+  const entries = (await readdir(buildsDirectory)).filter((name) => name.endsWith('.json')).sort();
+  const refs = new Map<string, Poe1IconRef>();
+  for (const entry of entries) {
+    const build = asRecord(JSON.parse(await readFile(join(buildsDirectory, entry), 'utf8')));
+    for (const checkpoint of [build.gear, build.charms]) {
+      for (const items of Object.values(asRecord(checkpoint))) {
+        for (const raw of asArray(items)) {
+          const item = asRecord(raw);
+          const kind = item.rarity === 'UNIQUE' ? 'unique' : 'base';
+          const name = kind === 'unique' ? item.uniqueName ?? item.base : item.base;
+          if (typeof name !== 'string' || name.trim() === '') continue;
+          refs.set(`${kind}:${name}`, { kind, name });
+        }
+      }
+    }
+  }
+  // Seed the small trap and flask/charm families even when a guide has not yet
+  // selected an exact base. This covers upcoming trap guides and consumables.
+  const facts = asRecord(JSON.parse(await readFile(join(buildsDirectory, '../generated/poe2/items.json'), 'utf8')));
+  const seedClasses = new Set(['TrapTool', 'LifeFlask', 'ManaFlask', 'UtilityFlask']);
+  for (const [name, fact] of Object.entries(asRecord(facts.bases))) {
+    if (seedClasses.has(String(asRecord(fact).itemClass))) refs.set(`base:${name}`, { kind: 'base', name });
+  }
+  return [...refs.values()].sort(comparePoe1IconRefs);
+}

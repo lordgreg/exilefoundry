@@ -7,8 +7,8 @@
  * requests the local `/__poe1-icons/` copies bundled into the deployment.
  *
  * Scope is deliberately narrow: gems, flasks, unique items and gear base types
- * referenced by the authored PoE 1 guides. No PoE 2 artwork is covered here —
- * GGG's PoE 2 art routes are signed and return 403 unsigned.
+ * referenced by the authored PoE 1 guides. The manifest format and validation
+ * are shared with the pinned PoE 2 artwork pipeline.
  */
 
 export const POE1_ICON_URL_PREFIX = '/__poe1-icons/';
@@ -120,8 +120,12 @@ export function parsePoe1IconManifest(value: unknown): Poe1IconManifest {
 
 /** Resolve a manifest-listed request path; anything else returns null. */
 export function parsePoe1IconRequestPath(pathname: string): string | null {
-  if (typeof pathname !== 'string' || !pathname.startsWith(POE1_ICON_URL_PREFIX)) return null;
-  const encoded = pathname.slice(POE1_ICON_URL_PREFIX.length);
+  return parseItemIconRequestPath(pathname, POE1_ICON_URL_PREFIX);
+}
+
+export function parseItemIconRequestPath(pathname: string, prefix: string): string | null {
+  if (typeof pathname !== 'string' || !pathname.startsWith(prefix)) return null;
+  const encoded = pathname.slice(prefix.length);
   let decoded: string;
   try {
     decoded = decodeURIComponent(encoded);
@@ -132,10 +136,14 @@ export function parsePoe1IconRequestPath(pathname: string): string | null {
 }
 
 export function poe1IconUrl(artPath: string): string {
+  return itemIconSourceUrl(artPath, POE1_ICON_CDN_ROOT);
+}
+
+export function itemIconSourceUrl(artPath: string, source: string): string {
   if (!ART_PATH.test(artPath) || artPath.includes('..')) {
     throw new Error(`Invalid PoE 1 item art path "${artPath}"`);
   }
-  return `${POE1_ICON_CDN_ROOT}${artPath.slice(0, -'.dds'.length)}.png`;
+  return `${source}${artPath.slice(0, -'.dds'.length)}.png`;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
