@@ -13,6 +13,7 @@
       "shieldTags": [
         "str_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "One Hand Maces",
@@ -33,6 +34,7 @@
         "dex_armour"
       ],
       "shieldTags": [],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Bows"
@@ -54,6 +56,7 @@
         "dex_armour",
         "dex_int_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Spears"
@@ -77,6 +80,7 @@
       "shieldTags": [
         "int_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Wands"
@@ -95,6 +99,7 @@
         "int_armour"
       ],
       "shieldTags": [],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Staves"
@@ -110,6 +115,7 @@
         "str_dex_armour"
       ],
       "shieldTags": [],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Crossbows"
@@ -125,6 +131,7 @@
         "dex_int_armour"
       ],
       "shieldTags": [],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Quarterstaves"
@@ -144,6 +151,7 @@
         "int_armour",
         "str_int_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Wands",
@@ -170,6 +178,14 @@
         "int_armour",
         "str_int_armour"
       ],
+      "excludedMagicBases": [
+        "Chronal Sceptre",
+        "Clasped Sceptre",
+        "Omen Sceptre",
+        "Shrine Sceptre",
+        "Stoic Sceptre",
+        "Wrath Sceptre"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Wands",
@@ -191,6 +207,7 @@
         "dex_armour"
       ],
       "shieldTags": [],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Bows",
@@ -212,6 +229,7 @@
       "shieldTags": [
         "str_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "One Hand Maces",
@@ -240,6 +258,7 @@
         "dex_armour",
         "dex_int_armour"
       ],
+      "excludedMagicBases": [],
       "gearFocus": {
         "weaponClasses": [
           "Spears",
@@ -459,15 +478,6 @@
     "hideUnlisted": false,
     "priorities": [
       {
-        "id": "gold",
-        "condition": {
-          "baseTypes": [
-            "Gold"
-          ]
-        },
-        "alwaysVisible": true
-      },
-      {
         "id": "known-currency-bases",
         "condition": {
           "baseTypes": [
@@ -540,5 +550,5 @@
     "strict": "emphasize-selected-focus",
     "uber": "strongly-emphasize-selected-focus"
   },
-  "version": "020f0dfc6f91"
+  "version": "cb7d60bdbee7"
 }

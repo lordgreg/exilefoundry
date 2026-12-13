@@ -31,6 +31,8 @@ interface GearFocus {
   offhandClasses: readonly string[];
   armourTags: readonly string[];
   shieldTags: readonly string[];
+  /** Bases hidden at normal and magic rarity, kept at rare (PoE 1 parity). */
+  excludedMagicBases: readonly string[];
 }
 
 function familyFocus(
@@ -42,6 +44,7 @@ function familyFocus(
     offhandClasses: [],
     armourTags: [],
     shieldTags: [],
+    excludedMagicBases: [],
   };
   if (selection.mode === 'from-scratch') return empty;
   if (selection.mode === 'build') {
@@ -56,6 +59,7 @@ function familyFocus(
       weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
       armourTags: family?.armourTags ?? [],
       shieldTags: family?.shieldTags ?? [],
+      excludedMagicBases: family?.excludedMagicBases ?? [],
     };
   }
   let familyId = selection.familyId;
@@ -73,6 +77,7 @@ function familyFocus(
     offhandClasses: family.gearFocus.offhandClasses ?? [],
     armourTags: family.armourTags ?? [],
     shieldTags: family.shieldTags ?? [],
+    excludedMagicBases: family.excludedMagicBases,
   };
 }
 
@@ -280,6 +285,24 @@ const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> =
   endgame: { soft: 10, strict: 15, uber: 15 },
 };
 
+/**
+ * Gold stack floors mirror the PoE 1 bands in `src/core/filter/rules/currency.ts`.
+ * AreaLevel, not character level, keeps an area's lower threshold when the
+ * character returns to it. `AreaLevel` and `StackSize` matching is documented
+ * but not matched on the PoE 2 client; the development probe is
+ * `fixtures/filter-probes/gold-area-stack-size.filter`.
+ */
+const GOLD_BANDS: readonly {
+  areaLevel: { min: number; max?: number };
+  minStack?: number;
+}[] = [
+  { areaLevel: { min: 1, max: 10 } },
+  { areaLevel: { min: 11, max: 30 }, minStack: 11 },
+  { areaLevel: { min: 31, max: 60 }, minStack: 21 },
+  { areaLevel: { min: 61, max: 75 }, minStack: 51 },
+  { areaLevel: { min: 76 }, minStack: 251 },
+];
+
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
 const JEWELLERY_CLASSES = ['Amulets', 'Belts', 'Rings'] as const;
 const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms', 'Talismans'] as const;
@@ -355,6 +378,30 @@ function tagConditions(tag: string): Poe2Condition[] {
   const conditions = ARMOUR_TAG_CONDITIONS[tag];
   if (!conditions) throw new Error(`Unknown armour tag "${tag}"`);
   return conditions;
+}
+
+function goldRules(selection: Poe2PresetSelection): Poe2Rule[] {
+  const rules: Poe2Rule[] = [];
+  for (const { areaLevel, minStack } of GOLD_BANDS) {
+    const conditions: Poe2Condition[] = [
+      { condition: 'BaseType', operator: '==', value: 'Gold' },
+      { condition: 'AreaLevel', operator: '>=', value: areaLevel.min },
+    ];
+    if (areaLevel.max !== undefined) {
+      conditions.push({ condition: 'AreaLevel', operator: '<=', value: areaLevel.max });
+    }
+    if (minStack !== undefined) {
+      conditions.push({ condition: 'StackSize', operator: '>=', value: minStack });
+    }
+    rules.push({ action: 'Show', conditions, styles: stylesFor('gold', selection) });
+  }
+  // Keep the Gold-only fallback before generic currency and catch-all rules.
+  rules.push({
+    action: 'Hide',
+    conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+    styles: [],
+  });
+  return rules;
 }
 
 function currencyTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
@@ -577,6 +624,29 @@ function gearDefenceHides(classes: readonly string[]): Poe2Rule[] {
   }));
 }
 
+/**
+ * PoE 1 parity for `excludedMagicBases`: hide the normal and magic drops of a
+ * base the build cannot use, but keep the rare, which can still roll the mods
+ * the build wants. For the minion family these are the sceptre bases whose
+ * fixed granted skill is not a minion skill.
+ */
+function excludedMagicBaseRules(focus: GearFocus): Poe2Rule[] {
+  const rules: Poe2Rule[] = [];
+  for (const baseType of focus.excludedMagicBases) {
+    for (const rarity of ['Normal', 'Magic'] as const) {
+      rules.push({
+        action: 'Hide',
+        conditions: [
+          { condition: 'BaseType', operator: '==', value: baseType },
+          { condition: 'Rarity', operator: '==', value: rarity },
+        ],
+        styles: [],
+      });
+    }
+  }
+  return rules;
+}
+
 /** Combines the authored matrix with a final safety show for unlisted drops. */
 export function buildPoe2Preset(
   selection: Poe2PresetSelection,
@@ -620,7 +690,7 @@ export function buildPoe2Preset(
     }
   };
 
-  pushPriority('gold');
+  rules.push(...goldRules(selection));
   rules.push(...currencyTierRules(selection));
   pushPriority('currency-stack-class');
   rules.push(...gemTierRules(selection));
@@ -629,6 +699,7 @@ export function buildPoe2Preset(
   rules.push(...waystoneTierRules(selection));
   pushPriority('waystones');
   pushPriority('quest-items');
+  rules.push(...excludedMagicBaseRules(focus));
   rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
   rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
   rules.push(...campaignGearBandRules(selection, otherOffhand));

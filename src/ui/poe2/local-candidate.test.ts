@@ -197,7 +197,14 @@ describe('local PoE 2 filter candidate', () => {
     if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics));
     expect(compiled.artifact.fileName).toBe('exilefoundry2-from-scratch-campaign-soft.filter');
     expect(compiled.artifact.text).toContain('# Game: poe2\n# Build-specific loot filter - local candidate\n');
-    expect(compiled.artifact.text).not.toContain('Hide');
+    // The from-scratch matrix has one Hide: the Gold-only stack fallback.
+    expect(compiled.presetRules?.filter((rule) => rule.action === 'Hide')).toEqual([
+      {
+        action: 'Hide',
+        conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+        styles: [],
+      },
+    ]);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
     expect(compiled.rules?.[0]?.conditions[0]).toMatchObject({
       condition: 'BaseType',

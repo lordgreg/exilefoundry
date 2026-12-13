@@ -96,6 +96,16 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour, str_int_armour]
     shieldTags: [int_armour, str_int_armour]
+    # The granted skill is fixed by the sceptre base. These bases grant a
+    # non-minion skill, so their normal and magic drops are noise for a summoner;
+    # rare drops stay for their explicit minion mods (PoE 1 excludedMagicBases).
+    excludedMagicBases:
+      - Chronal Sceptre
+      - Clasped Sceptre
+      - Omen Sceptre
+      - Shrine Sceptre
+      - Stoic Sceptre
+      - Wrath Sceptre
     weapon:
       itemClasses: [Wands, Sceptres]
     offhand:
