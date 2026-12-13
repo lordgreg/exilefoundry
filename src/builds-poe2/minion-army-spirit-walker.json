@@ -757,7 +757,7 @@
           "id": "campaign-grenade",
           "level": 1,
           "label": "Crossbow and Explosive Grenade",
-          "summary": "Level 1 is one button: Explosive Grenade, thrown from a crossbow, with Wind Dancer as the only defensive buff a Dexterity character can keep up this early. Magnified Area I is the first support because a grenade that misses the pack is a wasted fuse. Nothing on this tree is a companion yet and the first points buy crossbow damage on purpose.",
+          "summary": "Start with the weapon and skills actually offered to the Huntress. The planned crossbow setup is a later target once a usable crossbow and tier-one uncut skill gem are acquired; Explosive Grenade is not assumed to be available before the first pack.",
           "main": "Explosive Grenade",
           "gems": [
             {
@@ -774,12 +774,12 @@
               ]
             }
           ],
-          "watch": "Explosive Grenade is in the pinned item table as an Active Skill Gem with drop level 1, but it has no record in the scoped 0.5.5.10 gem extract, so its tags, colour and attribute requirements are UNKNOWN. If it will not link a support, use another crossbow grenade with the same supports and keep the plan. The tree is trimmed to the legal budget here; the next step spends the Act 1 Books of Specialisation.",
-          "reason": "Opening authored from the 0.5.5 Maxroll leveling note (crossbow plus Explosive Grenade) and the 1.0 ConquestCapped leveling section (crossbow until the Act 2 trial). No PoB2 checkpoint exists for level 1 and nothing is measured.",
+          "watch": "UNVERIFIED snapshot: the displayed grenade/support and Wind Dancer loadout is not a guaranteed level-one loadout. Keep the starting weapon skill until a crossbow and Explosive Grenade can be equipped; activate Wind Dancer only after obtaining the gem and sufficient Spirit.",
+          "reason": "ConquestCapped 1.0 recommends a spear opening before obtaining a crossbow from Renly. PoE2DB lists Explosive Grenade as tier 1, but minimum level is not proof of starting acquisition. Exact Maxroll planner and this checkpoint remain unverified.",
           "goals": [
-            "Buy Explosive Grenade before the first pack and keep it at level 1 while mana is the limit.",
-            "Take the two projectile passives at the Huntress start before anything else.",
-            "Bank every uncut support gem except one area support for the grenade."
+            "Use the starting spear skill until a usable crossbow is available.",
+            "Cut Explosive Grenade when a tier-one uncut skill gem and requirements are available.",
+            "Use the crossbow basic attack between grenade cooldowns; do not force a gem to stay at level 1."
           ],
           "lookFor": [
             {
@@ -811,7 +811,7 @@
           "id": "campaign-act1",
           "level": 6,
           "label": "A faster crossbow and the first resistances",
-          "summary": "The Crowbell in the Hunting Grounds and Una's Lute in the Ogham Farmlands each pay a Book of Specialisation: two normal points and two weapon-set points. Spend the normal points on attack speed, put the weapon-set points into the same projectile cluster, and replace the crossbow with the fastest one the vendor offers. Resistance rings matter more than damage rolls from here to the trial.",
+          "summary": "Once the crossbow is equipped, build toward a practical pack and boss rotation. Prioritize a weapon upgrade that improves actual hit damage; balance life and resistances with damage. Spend quest points only after earning their rewards.",
           "main": "Explosive Grenade",
           "gems": [
             {
@@ -829,12 +829,12 @@
               ]
             }
           ],
-          "watch": "Do not spend the Act 1 Spirit reward on a second companion yet: nothing can summon one until Wild Protector. Keep the Spirit for the bear and for the tamed beast later. The attribute ring toward the companion side starts here, so take the Dexterity and Intelligence nodes as they come instead of backtracking for them at 22.",
+          "watch": "Flash Grenade becomes a candidate at level 6 with a tier-three uncut gem and attributes (PoE2DB); use its stun to set up Explosive Grenade, with Crossbow Shot during cooldowns. The displayed gem set is not yet a verified complete rotation. Wind Dancer requires actual Spirit and acquisition.",
           "reason": "Authored Act 1 boundaries from both 1.0 references; the quest rewards are read from src/presets/poe2/quest-rewards.yaml. Not a measured checkpoint.",
           "goals": [
-            "Bank the Crowbell and Una's Lute Books of Specialisation for the crossbow cluster.",
-            "Cap fire and cold resistance before buying a damage roll.",
-            "Start walking the attribute ring: the minion supports need Intelligence."
+            "Upgrade crossbow damage and keep enough attributes for skill gems.",
+            "Obtain Flash Grenade when its tier and requirements are met.",
+            "Use stun and grenade bursts, then basic shots while cooldowns recover."
           ],
           "lookFor": [
             {
@@ -871,7 +871,7 @@
           "id": "campaign-act2",
           "level": 16,
           "label": "Clean Shot and the attribute ring",
-          "summary": "Act 2 turns the crossbow into a real weapon: Clean Shot adds pierce and projectile damage, and Longshot I rewards the distance a grenade already wants. The rest of the points walk the attribute ring toward the companion half of the tree, which is why the build looks like an attribute build for a few levels. This is the last step that is purely a crossbow character.",
+          "summary": "Prepare for the first ascendancy trial with a working crossbow rotation, not just travel passives. Gas Grenade becomes a candidate at level 14 when the tier-five gem and attributes are available; Explosive Grenade can detonate its cloud.",
           "main": "Explosive Grenade",
           "gems": [
             {
@@ -896,12 +896,12 @@
               ]
             }
           ],
-          "watch": "Elemental Weakness costs Intelligence. If it stops equipping, drop it and re-add it after the next attribute node rather than losing the curse for the rest of the campaign. Keep about 5,000 gold in reserve: the level 22 respec is the largest single cost of the campaign.",
+          "watch": "The full gem set, socket availability and boss damage are UNVERIFIED. Keep a working crossbow setup until the trial is completed and companion damage is ready. Save gold for the respec; the cited cost is an estimate.",
           "reason": "Authored from the 1.0 ConquestCapped campaign tree (Honed Instincts, Clean Shot, Careful Aim, Heavy Ammunition and Blur) re-routed onto the pinned 1.0.0 geometry; the respec cost is that source's figure, not a measurement.",
           "goals": [
-            "Take Clean Shot, then the projectile and attack speed nodes around it.",
-            "Keep Elemental Weakness only while Intelligence allows it.",
-            "Save gold: the Act 2 respec is the expensive part of this build."
+            "Use the existing crossbow setup for clear and bosses; add Gas Grenade only after meeting its requirements.",
+            "Check attributes, mana and support sockets before replacing any working link.",
+            "Save gold for a later verified companion respec."
           ],
           "lookFor": [
             {
@@ -939,8 +939,8 @@
           "id": "campaign-ascend",
           "level": 22,
           "label": "Wild Protector and the respec into companions",
-          "summary": "The Trial of the Sekhemas is open at level 22 and the first two points buy Wild Protector: a bear companion that does not count against your companion limit and is the cheapest damage the ascendancy offers. At the same time refund the six crossbow-only passives and spend them on the companion side of the ring. This is the step where the character stops being a crossbow build; the crossbow stays equipped for grenade utility only.",
-          "switchWhen": "At Lv 22, after the Trial of the Sekhemas and its first two points buy Wild Protector; the crossbow stays for Explosive Grenade.",
+          "summary": "After completing the Trial of the Sekhemas, Wild Protector unlocks the bear. Test the bear and available supports before refunding personal damage; retain the crossbow rotation until the companion setup can clear packs and kill bosses reliably.",
+          "switchWhen": "After completing the first trial and unlocking Wild Protector, switch only once the bear, supports, attributes and resource budget are ready; level 22 alone is not sufficient.",
           "main": "Wild Protector",
           "gems": [
             {
@@ -972,12 +972,12 @@
               ]
             }
           ],
-          "watch": "Refund every crossbow node except the single Projectile Damage point that bridges the ring, and confirm the bear is summoned before you start the trial. The crossbow stays equipped: Explosive Grenade is the attack that fires Vivid Stampede later, and a sceptre with +minion levels would cost you that attack. Wild Protector's bear is not part of your companion limit, which is what makes the next two steps possible.",
+          "watch": "Summon the bear after the trial has awarded Wild Protector, not before. Keep the crossbow damage setup until the replacement is usable. The exact support links and transition performance remain unverified.",
           "reason": "Both 1.0 references put Wild Protector first and respec into minions at the Act 2 trial (ConquestCapped gives the level 22 and 5,000 gold figures). Authored tree, not measured.",
           "goals": [
-            "Clear the Trial of the Sekhemas and take Wild Protector.",
-            "Refund the six crossbow passives into Bond of the Cat and the companion ring.",
-            "Put +1 to Level of all Minion Skills on the helmet and amulet; the crossbow stays."
+            "Complete the trial with the working crossbow setup, then allocate Wild Protector.",
+            "Confirm the bear and available supports work before refunding crossbow damage.",
+            "Verify the companion transition against the actual gear and Spirit budget."
           ],
           "lookFor": [
             {
@@ -1731,7 +1731,7 @@
   },
   "guide": {
     "summary": {
-      "text": "This is a Huntress Spirit Walker that plays as a minion army. Act 1 is a crossbow and Explosive Grenade with no companions at all. The Trial of the Sekhemas at level 22 buys Wild Protector, whose bear does not count against the companion limit, and the same step refunds the crossbow passives into the companion ring. Tame Beast adds a tamed beast in Act 2 and the Mighty Silverfist in the Act 3 Jungle Ruins once The Natural Order is allocated. Idolatry is skipped: its -4% to all elemental resistances per non-idol augment is a real cost for a build that wants runes and soul cores. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 v0.25.0 is the pinned share-code runtime (the code itself is generated centrally), so every step is authored rather than measured. Three references were read on 2026-12-11: Zizaran's 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), the 1.0 Maxroll Spirit Walker ascendancy overview (https://maxroll.gg/poe2/resources/spirit-walker-ascendancy-overview) and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build).",
+      "text": "This is a Huntress Spirit Walker that plays as a minion army. Act 1 is a crossbow and Explosive Grenade with no companions at all. The Trial of the Sekhemas at level 22 buys Wild Protector, whose bear does not count against the companion limit, and the same step refunds the crossbow passives into the companion ring. Tame Beast adds a tamed beast in Act 2 and the Mighty Silverfist in the Act 3 Jungle Ruins once The Natural Order is allocated. Idolatry is skipped: its -4% to all elemental resistances per non-idol augment is a real cost for a build that wants runes and soul cores. The passive tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and PoB2 v0.25.0 is the pinned share-code runtime (the code itself is generated centrally), so every step is authored rather than measured. Three references were read on 2026-12-11: Zizaran's 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), the 1.0 Maxroll Spirit Walker ascendancy overview (https://maxroll.gg/poe2/resources/spirit-walker-ascendancy-overview) and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build). Campaign loadouts remain UNVERIFIED pending exact primary reference and acquisition/rotation review.",
       "facts": [
         "Both 1.0 references agree on the plan: crossbow and Explosive Grenade first, Wild Protector at the Act 2 trial, Mighty Silverfist tamed in the Act 3 Jungle Ruins with The Natural Order.",
         "Wild Protector's bear does not count against the companion limit (1.0 Maxroll ascendancy overview).",
@@ -1740,11 +1740,11 @@
       ]
     },
     "leveling": {
-      "text": "Level as a crossbow character and do not apologise for it. Explosive Grenade plus Magnified Area I clears Act 1 on its own, the Act 1 Books of Specialisation go into projectile damage, and Clean Shot carries Act 2. Keep about 5,000 gold for the level 22 respec. At the Trial of the Sekhemas take Wild Protector, refund the six crossbow-only passives, put them into Bond of the Cat and the companion ring, and move +1 to Level of all Minion Skills onto the helmet and amulet while the crossbow stays your attack. Tame Beast arrives with a normal beast in Act 2; the Mighty Silverfist in the Act 3 Jungle Ruins needs The Natural Order from the second trial, so take that award before you enter the ruins. Resistances first, minion levels second, Spirit third. The tree is an authored allocation over the pinned 1.0.0 tree.",
+      "text": "Campaign correction (partial, UNVERIFIED): start with the actual Huntress spear setup and transition to a crossbow when it is obtained. ConquestCapped 1.0 describes adding Flash Grenade, Permafrost Bolts and Gas Grenade to the crossbow route instead of relying on Explosive Grenade alone. Flash Grenade provides stun; Explosive Grenade can detonate Gas Grenade clouds, and Crossbow Shot fills cooldown gaps. PoE2DB lists Flash Grenade at level 6/tier 3 and Gas Grenade at level 14/tier 5; these are eligibility gates, not guaranteed acquisition. Complete the first trial before summoning Wild Protector and retain the prior rotation until the companion transition works. Existing displayed loadouts are not yet a verified leveling route; exact Maxroll planner, gear, support progression and performance still need review. Sources: https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build/ ; https://poe2db.tw/us/Flash_Grenade ; https://poe2db.tw/us/Gas_Grenade .",
       "facts": [
-        "Act 1 and Act 2 are a crossbow character; the first companion arrives with the Act 2 trial.",
-        "Wild Protector is award one; The Natural Order is award two and gates unique taming.",
-        "The Jungle Ruins quest pays two weapon-set points (src/presets/poe2/quest-rewards.yaml)."
+        "Start with the actual available weapon before the crossbow transition.",
+        "Flash Grenade stuns; Explosive Grenade is a detonator for Gas Grenade clouds.",
+        "Wild Protector must be awarded before the bear can be summoned."
       ]
     },
     "maps": {

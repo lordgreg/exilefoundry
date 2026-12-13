@@ -35,12 +35,35 @@ provenance: the guide must name dated creator archives (`poebuilds.cc`,
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
 authenticated data, and popularity or "top 10" claims. Check that a source from
 another patch is not presented as proof for the pinned 1.0 tree or the RePoE
-0.5.5.10 gem and item facts. Flag gear,
-gem and tree sets that are a
-verbatim copy of one external guide, especially reused rare item names, and a
-starter step that assumes a level-100 re-created tree or luxury gear. Record
-unavailable verification checks. Schema validation and feasibility fixtures do
-not verify the guide.
+0.5.5.10 gem and item facts. Flag wholesale replication of one external guide or character, particularly
+copied prose and rare equipment examples, and starter steps that assume luxury
+gear or a recreated endgame tree. Do not penalize shared optimal skills, links,
+ascendancy choices, mandatory uniques or effective passive paths. The PoE 2
+generator's reference-fidelity rules govern this review.
+
+### Gameplay acceptance
+
+Independently read the exact owner-supplied reference (or record that access
+failed). Trace every campaign checkpoint and transition as a fresh character,
+not as an equipped endgame player. Check actual skill and support acquisition,
+minimum levels, attributes, available sockets, weapon and mod legality, mana
+and Spirit, clear and single-target rotations, damage scaling, affordable gear
+and next upgrades. Check that the build works before refunding the old setup.
+Verify the stated respec and prerequisites, not merely the legal point budget.
+
+Compare every material gameplay deviation with the primary baseline at matched
+levels and budgets; use PoB2 measurements where supported, with identical
+enemy/configuration assumptions and explicit simulation limitations. Do not
+invent thresholds, scores or gameplay claims. A historical heatmap is useful
+directional evidence only; check cohort level, patch, mode, selection bias,
+variant and actual skill/equipment. No scraping or unsupported APIs.
+
+A missing or incompatible required skill, unverified critical acquisition,
+impossible reservation or gear, missing boss/clear strategy, premature switch,
+unjustified material regression or invented fallback is a blocking finding.
+If critical evidence is unavailable, report BLOCKED rather than passing the
+guide. Separate technical, source, simulation and in-game evidence; a successful
+schema check or import does not demonstrate gameplay quality.
 
 ### Point and ascendancy ledger
 
@@ -57,8 +80,8 @@ not verify the guide.
 - Check the trial gates: the first step reaching 2, 4, 6 or 8 points must meet
   level 22, 40, 60 or 75.
 - Check that every allocated node exists in the pinned tree, belongs to the
-  stated ascendancy and connects to the ascendancy start. Accept respecs between
-  steps without a note.
+  stated ascendancy and connects to the ascendancy start. Check respec instructions and actual transition feasibility separately from
+  structural legality.
 - Check that every `ascendancyOrder` notable appears in at least one step's
   `ascendancyAllocations`. A later respec is allowed, so the final allocation is
   not required to contain it.

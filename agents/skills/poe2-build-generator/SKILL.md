@@ -35,14 +35,57 @@ Do not scrape poe.ninja, the ladders, GGG APIs or any character ladder. Do not
 use undocumented internal endpoints or authenticated data. Do not add popularity
 or "top 10" claims. A manual, non-automated look at public ladder rank, level and
 character is allowed as directional context, never as proof of power.
-Top-ladder characters are usually level-100 min-maxed snapshots with re-created
-trees and expensive gear: use them for direction, never as the leveling plan,
-starter budget or a character to copy.
+Late-league ladder snapshots may contain respecs and luxury gear. Early Time
+Machine snapshots at the actual character level can inform progression instead.
+Use the shared source rules; for PoE 2, the reference-fidelity rules below
+override any instruction to change otherwise effective pathing for originality.
 
-Re-author gear, gems and tree from at least two independent references when they
-agree. Keep mandatory interactions, but change rare item names, rolls and pathing
-so the guide is not a copy of one source. Mark any unverified acquisition or
-interaction `UNKNOWN` and give a fallback.
+## Reference fidelity and gameplay quality
+
+When the owner supplies a guide, use that exact guide and variant as the primary
+gameplay baseline. Read its campaign sections and planner sets before authoring.
+Record the actual opening weapon/skill, clear and boss rotations, gem and support
+acquisition, gear priorities, ascendancy and transition prerequisites separately
+from endgame. Corroborate with independent, patch-matched sources; a guide that
+derives from the same planner is not independent confirmation. Never claim to
+have read an inaccessible source.
+
+Preserve effective skills, support combinations, weapon types, unique interactions,
+ascendancy order and passive synergies unless a documented gameplay reason and
+evidence justify changing them. Do not change pathing or rare rolls merely for
+difference. Independently author the explanations, realistic rare gear examples
+and progression; never reproduce a complete external guide or character wholesale.
+
+For each checkpoint, establish actual acquisition (quest/vendor/drop or uncut
+gem tier), character/attribute requirements, support compatibility and available
+sockets, affordable gear, damage scaling, clear and boss rotations, mana/Spirit
+budget, defenses and upgrade priorities. Start from the equipment and skills a
+fresh character actually has; a gem's minimum level does not guarantee acquisition.
+Retain the previous playable setup until the new setup is acquired, equipped and
+functional. Explain required refunds and their cost/availability, even though
+the structural validator permits respecs. No invented fallback: a fallback must
+itself be obtainable and compatible. If critical evidence is UNKNOWN, stop
+short of a recommended/verified checkpoint and report the blocker.
+
+Compare meaningful deviations at matched character levels, budget, enemy and
+configuration assumptions in the pinned PoB2 runtime wherever supported. Record
+damage, defenses, resource sustain and uncertainties. A material regression
+requires justification; do not make up numbers or treat successful imports as
+performance evidence. Record gameplay limitations the simulator cannot model.
+
+### Historical tree evidence (optional)
+
+Manually inspect small, public Time Machine cohorts in the same patch, mode,
+level band and archetype. Include unascended class snapshots for the pre-trial
+route; a filter for an ascendancy skill excludes or misclassifies some earlier
+setups. Confirm the actual skill and equipment on representative profiles, not
+just the search filter. Record snapshot time, cohort limits and source links;
+rank and heatmap are directional, not proof of quality or popularity.
+If the owner supplies permitted exported trees/PoB codes, compare allocation
+frequencies offline; separate incompatible variants, retain connecting paths and
+validate the level/quest budget against the pinned tree. Do not mechanically
+union high-frequency nodes. No automated extraction or builds/profile API use;
+do not acquire or redistribute character data without permission.
 
 ## Output
 
@@ -81,7 +124,7 @@ owner authorization.
 - Respecs are allowed between steps with no note. Only the per-step count is
   capped; the allocation may move as long as each award is two points with a
   notable.
-- Never exceed the budget. `npm run verify:poe2` fails a step that overspends,
+- Never exceed the budget. `npm run builds:verify:poe2` fails a step that overspends,
   awards an odd or oversized pair without a notable, or runs ahead of a trial
   gate.
 
@@ -95,7 +138,7 @@ A guide is not ready for review without all three assets:
   check it on desktop and mobile.
 - **PoB2 export** in the guide's `pob` block. Generate it with the pinned PoB 2
   runtime, never by hand:
-  `npm run pob2:export:poe2 -- --guide src/builds-poe2/<id>.json`.
+  `npm run pob:export:poe2 -- --guide src/builds-poe2/<id>.json`.
   The block carries `ref`, `checkpoint`, `code`, `codeHash` and `steps`. One
   code carries every authored step as its own passive-tree spec, skill set and
   item set; it opens on `maps-entry` (or the first `maps-*` step). PoB has one
@@ -116,13 +159,13 @@ allocations, skills/supports, gear, attributes, life/mana, Spirit and
 reservation. Every awarded ascendancy slug must resolve to a node in the pinned
 tree, and the allocation must be a connected path from the ascendancy start.
 Reach one major notable per two-point ascendancy award where legal; cite any
-pinned topology exception. Label unknown acquisition `UNKNOWN` and give a
-fallback. Run `npm run verify:poe2` (or `-- --guide src/builds-poe2/<id>.json`),
+pinned topology exception. Label unknown acquisition `UNKNOWN`; use only evidenced
+fallbacks and block recommendation if critical acquisition remains unknown. Run `npm run builds:verify:poe2` (or `-- --guide src/builds-poe2/<id>.json`),
 which `npm test` runs: it enforces the passive budget, two-point ascendancy
 awards with a notable per pair, the trial gates, node existence, connectivity,
 legal respecs, ascendancy membership and gear/gem shape, and nothing at all
 about damage, life or Spirit. Run
-`npm run pob2:check:poe2` with the pinned PoB 2 checkout: it re-imports every
+`npm run pob:check:poe2` with the pinned PoB 2 checkout: it re-imports every
 committed code and fails if any intended node was dropped. Feasibility fixtures
 are not evidence for this build. Compare only useful alternatives at matched
 levels and budgets.
