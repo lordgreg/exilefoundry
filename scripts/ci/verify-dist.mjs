@@ -16,6 +16,7 @@ const FILES = [
   'build.html',
   'builds.html',
   'quest-checklist.html',
+  'find-my-build.html',
   'filter.html',
   'filter-simulator.html',
   'changelog.html',

@@ -151,6 +151,8 @@ export function compilePoe2PresetData(documents, registry, review) {
     kind: 'gear-focus',
     armourTags: family.armourTags,
     ...(family.shieldTags ? { shieldTags: family.shieldTags } : {}),
+    excludedMagicBases: family.excludedMagicBases ?? [],
+    excludedClasses: family.excludedClasses ?? [],
     gearFocus: {
       weaponClasses: family.weapon.itemClasses,
       ...(family.offhand ? { offhandClasses: family.offhand.itemClasses } : {}),
@@ -195,6 +197,16 @@ export function compilePoe2PresetData(documents, registry, review) {
       ],
       classes,
       `families/${family.id}.gearFocus`,
+    );
+    assertKnownNames(
+      family.excludedMagicBases,
+      baseTypes,
+      `families/${family.id}.excludedMagicBases`,
+    );
+    assertKnownNames(
+      family.excludedClasses,
+      classes,
+      `families/${family.id}.excludedClasses`,
     );
   }
 

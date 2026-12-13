@@ -109,6 +109,8 @@ describe('PoE 2 preset rule composition', () => {
           const gold = matchPoe2StarterCandidate(filter, {
             className: 'Stackable Currency',
             baseType: 'Gold',
+            areaLevel: 5,
+            stackSize: 1,
           });
           expect(gold.match?.action).toBe('Show');
           const waystone = matchPoe2StarterCandidate(filter, {
@@ -272,7 +274,10 @@ describe('PoE 2 preset rule composition', () => {
     const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = conditionValues(current.rules, 'BaseType');
     const standardCurrency = conditionValues(standard.rules, 'BaseType');
-    expect(currentCurrency).toEqual(['Gold', ...Object.keys(economy.tiers.currency)]);
+    const currencyTiers = Object.keys(economy.tiers.currency);
+    // Five Gold bands plus their Gold-only fallback precede the currency tiers.
+    expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);
+    expect(currentCurrency.slice(6)).toEqual(currencyTiers);
     expect(standardCurrency).toEqual(currentCurrency);
     for (const { id } of THEMES) {
       const filter = buildPoe2Preset({ ...shared, theme: id });
