@@ -153,7 +153,7 @@ function planFor(step: Poe2GuideStep | undefined): StepPlan | undefined {
   if (!step) return undefined;
   const goals = step.goals ?? [];
   const lookFor = step.lookFor ?? [];
-  if (goals.length === 0 && lookFor.length === 0) return undefined;
+  if (goals.length === 0 && lookFor.length === 0 && !step.crafting?.length) return undefined;
   return {
     goals,
     lookFor,
@@ -287,10 +287,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             >
               This step
             </h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-              What to prioritise at this step, the modifiers worth paying for on
-              each slot, and the crafting recipes that are actually available now.
-            </p>
             <div className="mt-2">
               <StepPlanPanel plan={plan} step={step} />
             </div>
