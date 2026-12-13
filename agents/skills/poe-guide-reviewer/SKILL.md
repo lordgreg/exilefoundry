@@ -29,6 +29,10 @@ describe inferred steps as observed snapshots or PoB performance as playtesting.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
+## Shared gameplay correctness
+
+Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+
 ## Inputs
 
 Read the authored YAML in `src/builds-poe1/`, its compiled JSON and bound PoB
@@ -102,7 +106,7 @@ BLOCKED. No scraping, unsupported API use or bulk extraction.
   four labs, so the compiler requires the full plan.
 - Check that each step that has cleared a lab meets the lab gate: 33, 55, 68 and
   75.
-- Accept a respec between steps with no note; a step may refund and respend
+- Accept a legal respec between steps with transition instructions; a step may refund and respend
   points. Do not require the order list to repeat a node that was refunded.
 - PoE 1 connectivity is a manual check: the official ascendancy topology is not
   committed. The compiler checks node existence, two per lab and the lab gates.

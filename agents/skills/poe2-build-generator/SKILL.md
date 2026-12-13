@@ -29,6 +29,10 @@ describe inferred steps as observed snapshots or PoB performance as playtesting.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
+## Shared gameplay correctness
+
+Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+
 ## Inputs
 
 Read `AGENTS.md`, the guide schema selected by `scripts/yaml-validator.mjs`,
@@ -168,16 +172,13 @@ owner authorization.
   first point is spent at level 2.
 - Each trial awards two ascendancy points: four trials, eight points in total,
   and no step holds more than eight.
-- `ascendancyAllocations` is the per-step prefix of the allocation. Each added
-  pair needs a notable, and the allocation must be a connected path from the
+- `ascendancyAllocations` is the per-step prefix of the allocation. Allocated points may be left unspent; the allocation must be a connected path from the
   ascendancy start.
 - Trial gates are level 22, 40, 60 and 75; the first step that reaches 2, 4, 6 or
   8 points must have reached that trial's level.
-- Respecs are allowed between steps with no note. Only the per-step count is
-  capped; the allocation may move as long as each award is two points with a
-  notable.
+- Respecs are allowed between steps; explain material changes. Only the earned per-step budget and connectivity constrain allocations.
 - Never exceed the budget. `npm run builds:verify:poe2` fails a step that overspends,
-  awards an odd or oversized pair without a notable, or runs ahead of a trial
+  exceeds the earned ascendancy budget, or runs ahead of a trial
   gate.
 
 ### Delivery assets
@@ -210,13 +211,10 @@ availability, ordinary and weapon-set points, connected normal and ascendancy
 allocations, skills/supports, gear, attributes, life/mana, Spirit and
 reservation. Every awarded ascendancy slug must resolve to a node in the pinned
 tree, and the allocation must be a connected path from the ascendancy start.
-Reach one major notable per two-point ascendancy award where legal; cite any
-pinned topology exception. Label unknown acquisition `UNKNOWN`; use only evidenced
+Choose the best legal allocations without forcing a notable per award. Label unknown acquisition `UNKNOWN`; use only evidenced
 fallbacks and block recommendation if critical acquisition remains unknown. Run `npm run builds:verify:poe2` (or `-- --guide src/builds-poe2/<id>.json`),
-which `npm test` runs: it enforces the passive budget, two-point ascendancy
-awards with a notable per pair, the trial gates, node existence, connectivity,
-legal respecs, ascendancy membership and gear/gem shape, and nothing at all
-about damage, life or Spirit. Run
+which `npm test` runs: it enforces the passive budget, earned ascendancy points, the trial gates, node existence, connectivity,
+legal respecs, ascendancy membership and gear/gem shape, and comparisons of explicit gameplay facts. Missing facts remain warnings; this is not a PoB measurement. Run
 `npm run pob:check:poe2` with the pinned PoB 2 checkout: it re-imports every
 committed code and fails if any intended node was dropped. Feasibility fixtures
 are not evidence for this build. Compare only useful alternatives at matched

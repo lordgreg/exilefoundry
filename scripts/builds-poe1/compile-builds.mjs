@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { checkGameplay } from '../gameplay-checks.mjs';
 import { resolveGuide } from './guide.mjs';
 import { medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
@@ -165,6 +166,9 @@ function compiledSteps(build) {
 function pointAndLabErrors(build, ascendancies) {
   const errors = [];
   const steps = compiledSteps(build);
+  const gameplay = checkGameplay(steps, { label: build.id });
+  errors.push(...gameplay.errors);
+  for (const warning of gameplay.warnings) console.warn(warning);
   const hasBanditPoint = build.bandit === 'kill-all';
 
   for (const step of steps) {

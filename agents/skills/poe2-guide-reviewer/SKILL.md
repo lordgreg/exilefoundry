@@ -29,6 +29,10 @@ describe inferred steps as observed snapshots or PoB performance as playtesting.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
+## Shared gameplay correctness
+
+Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+
 ## Inputs
 
 Read `src/builds-poe2/<id>.json`, the
@@ -52,7 +56,7 @@ Check that every `ascendancyOrder` slug resolves to the pinned ascendancy and
 that each step's `ascendancyAllocations` is a connected path from the
 ascendancy start. Check that each playable label starts with the selected
 snapshot's exact `steps[].level` and names its milestone.
-Check the major-notable order and the legal level-100 target. Use the
+Check the chosen ascendancy order and the legal level-100 target. Use the
 [shared evidence sources](../references/sources.md). Check source
 provenance: the guide must name dated creator archives (`poebuilds.cc`,
 `pobarchives.com`) or explain a manual, non-automated ladder check. Flag
@@ -127,13 +131,13 @@ schema check or import does not demonstrate gameplay quality.
   than its level and quests pay for.
 - Check each step's `ascendancyAllocations` count: two points per award, never
   more than eight at one step. A step may show more than one award if two trials
-  fall between steps; each pair needs a notable.
-- Check the trial gates: the first step reaching 2, 4, 6 or 8 points must meet
+  fall between steps; no notable per award is required, and unspent points are legal.
+- Check the trial gates: the first step spending any points from each of the four awards must meet
   level 22, 40, 60 or 75.
 - Check that every allocated node exists in the pinned tree, belongs to the
   stated ascendancy and connects to the ascendancy start. Check respec instructions and actual transition feasibility separately from
   structural legality.
-- Check that every `ascendancyOrder` notable appears in at least one step's
+- Check that every `ascendancyOrder` node appears in at least one step's
   `ascendancyAllocations`. A later respec is allowed, so the final allocation is
   not required to contain it.
 - Quote the step id with each finding. If a fact cannot be checked against the

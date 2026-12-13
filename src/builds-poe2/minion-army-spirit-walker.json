@@ -178,19 +178,52 @@
         63888
       ],
       "campaign-respec": [
+        3431,
+        4313,
+        5305,
+        6789,
         11825,
+        12611,
         13828,
+        17854,
         21280,
+        21495,
+        22049,
+        22795,
+        24287,
+        25055,
+        25700,
+        26068,
         27500,
         28050,
+        28061,
+        28992,
+        31433,
+        32155,
+        34015,
+        35234,
+        35878,
         35901,
         35987,
+        36576,
+        37389,
+        41096,
+        41580,
+        42781,
+        42794,
+        43082,
         48401,
         49691,
         50459,
+        50884,
+        54984,
+        55429,
+        56651,
         59653,
+        60505,
         61106,
         61312,
+        62464,
         63888
       ],
       "campaign-silverfist": [
@@ -908,9 +941,7 @@
         45228,
         39887,
         21519,
-        765,
-        5733,
-        56489
+        765
       ],
       "endgame-minmax": [
         37769,
@@ -918,9 +949,7 @@
         45228,
         39887,
         21519,
-        765,
-        5733,
-        56489
+        765
       ]
     }
   },
@@ -1060,7 +1089,7 @@
           "label": "Late Act 1: Ice Shot and the freeze package",
           "main": "Ice Shot",
           "summary": "Ice Shot is available at 14 and becomes the clear skill; Freezing Salvo is the boss button, Frost Bomb adds exposure and Freezing Mark keeps a rare pinned. This is the package the level 30-33 exports actually run.",
-          "watch": "Ice Shot is a tier-5 uncut gem and needs level 14; use it when one drops or is bought. Elemental Armament I is the level-16 support; the level-30 exports show Elemental Armament II as the upgrade. Freezing Salvo, Frost Bomb, Freezing Mark and Herald of Ice are the observed utility; Rapid Attacks I, Ice Bite I and Concentrated Area are the observed supports, with Elemental Armament I now and II as the upgrade. Use the highest tier you can equip, not a lower-tier gem held back.",
+          "watch": "Ice Shot is a tier-5 uncut gem and needs level 14; use it when one drops or is bought. Elemental Armament I is the level-16 support; the level-30 exports show Elemental Armament II as the upgrade. Freezing Salvo, Frost Bomb, Freezing Mark and Herald of Ice are the observed utility; Rapid Attacks I, Ice Bite I and Concentrated Area are the observed supports, with Elemental Armament I now and II as the upgrade. Use the highest tier you can equip, not a lower-tier gem held back. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements.",
           "reason": "Observed level 30-33 ice package on the pinned tree; support tiers are the 0.5.5.10 data and may lag 1.0.",
           "trigger": {
             "from": 6,
@@ -1151,9 +1180,9 @@
           "label": "First trial: Wild Protector",
           "main": "Ice Shot",
           "summary": "The Trial of the Sekhemas gives Wild Protector and Shared Companion Damage. The bear is free of the companion limit and Tame Beast is available at 22, but the bow is still the damage; this is the start of the companion plan, not the switch.",
-          "watch": "Tame a rare beast with useful modifiers now and keep it, but do not refund the bow tree. Wild Protector's bear does not count against the companion limit. Tame Beast is a tier-7 uncut gem and needs level 22 and 41 Dexterity; the level gate is not a guarantee that the gem has dropped; a gem's tier is not a guarantee that a specific beast is in the zone.",
+          "watch": "Tame a rare beast with useful modifiers now and keep it, but do not refund the bow tree. Wild Protector's bear does not count against the companion limit. Tame Beast is a tier-7 uncut gem and needs level 22 and 41 Dexterity; the level gate is not a guarantee that the gem has dropped; a gem's tier is not a guarantee that a specific beast is in the zone. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements.",
           "reason": "First-trial gate at level 22 and the observed level 27-33 bear/bow overlap; the full companion switch is not observed until level 47.",
-          "switchWhen": "Take the first trial only after the level-2 bow rotation can finish the trial; keep Ice Shot as the main skill until the level-47 companion tree is paid for.",
+          "switchWhen": "Take the first trial only after the current bow rotation can finish the trial; keep Ice Shot as the main skill until the level-47 companion tree is paid for.",
           "trigger": {
             "from": 16,
             "skill": "Wild Protector"
@@ -1249,7 +1278,7 @@
           "label": "Second trial: The Natural Order and the Mighty Silverfist",
           "main": "Ice Shot",
           "summary": "The level-40 trial gives The Natural Order and Companion Life and Area. Natural Order lets Tame Beast capture unique beasts, so the Mighty Silverfist in the Act 3 Jungle Ruins becomes available; test it with the bow still equipped before any refund.",
-          "watch": "The Natural Order is the second award and is gated at level 40. Tame the Mighty Silverfist by weakening it in the wisp window, then summon it and watch a map with the bow still equipped. Do not refund a single bow point until the beast, a sceptre with +1 minion levels and the Spirit gear are ready.",
+          "watch": "The Natural Order is the second award and is gated at level 40. Tame the Mighty Silverfist by weakening it in the wisp window, then summon it and watch a map with the bow still equipped. Do not refund a single bow point until the beast, a sceptre with +1 minion levels and the Spirit gear are ready. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion.",
           "reason": "Second-trial gate at level 40, Tame Beast level 22, Natural Order unique-beast capture and the observed level 47 companion exports; the level 34-46 window has no export.",
           "trigger": {
             "from": 22,
@@ -1337,30 +1366,55 @@
                 "Magnified Area I"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "campaign-respec",
           "level": 46,
           "act": 4,
           "band": "leveling",
-          "label": "Respec marker: refund the bow tree",
+          "label": "Prepare the companion transition",
           "main": "Ice Shot",
-          "summary": "This checkpoint records the refund, not a playable end state. The bow and companion clusters share almost no nodes, so refund the whole bow tree in one pass; the marker keeps the shared evasion shell so the tree history stays connected.",
-          "watch": "Do not enter a map with this tree. It exists so the next checkpoint can start from a connected shell. If you cannot afford the full refund yet, stay on the previous bow step and keep farming; the observed exports are already fully respecced at level 47.",
-          "reason": "Inferred transition: the level 47 exports are fully respecced and the two clusters share almost no nodes. Respec cost is not recorded in the 1.0 data and is not claimed.",
+          "summary": "Keep the working Ice Shot bow tree until the full companion transition is ready.",
+          "watch": "Before refunding, tame the beast, obtain the sceptre and check the complete Spirit budget and support links. Stay on this playable bow tree if the new configuration is not ready. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion.",
+          "reason": "Inferred preparation step; no exact level-46 export. The next checkpoint contains the full companion tree.",
           "trigger": {
             "from": 40,
             "skill": "Tame Beast"
           },
           "goals": [
-            "Refund every bow passive in one pass at the vendor.",
-            "Keep the tamed Mighty Silverfist and the sceptre ready before confirming.",
-            "Do not play this marker; allocate the next step immediately."
+            "Keep clearing with Ice Shot until the companion setup works.",
+            "Prepare the full refund and allocation at the next checkpoint."
           ],
           "lookFor": [
             {
               "slot": "weapon",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "maximum life",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "amulet",
               "mods": [
                 "+1 to Level of all Minion Skills",
                 "Spirit"
@@ -1378,19 +1432,60 @@
               ]
             },
             {
+              "slot": "Boss",
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area"
+              ]
+            },
+            {
               "slot": "Bear",
               "gems": [
                 "Wild Protector",
+                "Feeding Frenzy I",
+                "Rapid Attacks I",
                 "Loyalty"
               ]
             },
             {
               "slot": "Tame",
               "gems": [
-                "Tame Beast"
+                "Tame Beast",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "gems": [
+                "Frost Bomb",
+                "Magnified Area I"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "campaign-silverfist",
@@ -1400,7 +1495,7 @@
           "label": "Mighty Silverfist and the companion tree",
           "main": "Companion: Mighty Silverfist",
           "summary": "The companion build starts here: the free bear, the unique Mighty Silverfist and a Diretusk Boar carry the damage while the player marks and offers. The 47-56 exports all run this shape, with Tame Beast appearing at 54.",
-          "watch": "The bear is free, The Natural Order supplies the one unique tame, and Trusted Kinship (already in this tree) allows a second companion of a different type. Skeletal Warrior is the sceptre-granted skill in the observed gear, so keep the sceptre equipped. Tame the second beast only after the Spirit budget is stable. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints.",
+          "watch": "The bear is free, The Natural Order supplies the one unique tame, and Trusted Kinship (already in this tree) allows a second companion of a different type. Skeletal Warrior is the sceptre-granted skill in the observed gear, so keep the sceptre equipped. Tame the second beast only after the Spirit budget is stable. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Observed level 47-54 companion configurations (Wild Protector, Mighty Silverfist, Diretusk Boar, Tame Beast) on the pinned tree; checkpoint trimmed to the 1.0 quest budget. The trim trades three Companion Damage smalls for movement/evasion travel; add the damage smalls back first when you have spare normal points.",
           "trigger": {
             "from": 46,
@@ -1485,7 +1580,23 @@
                 "Pounce"
               ]
             }
-          ]
+          ],
+          "switchWhen": "Keep the level-46 bow setup until the beast, sceptre, affordable complete legal refund, companion allocations and reservation are ready. Refund outer nodes first, retaining connectivity, then allocate the companion path from the start.",
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1499,7 +1610,7 @@
           "label": "Maps: two beasts, one bear and a Spirit budget",
           "main": "Companion: Mighty Silverfist",
           "summary": "Maps are a Spirit and reservation budget. The sceptre base supplies 100 Spirit; buy Spirit on the body armour and amulet before another damage roll, because one more beast or one more reservation is worth more than any single modifier.",
-          "watch": "Keep the bear, the Mighty Silverfist and a second beast; add Pain Offering, Vulnerability through Blasphemy and Skeletal Cleric as the support layer. Easy Going is the reservation notable; Trusted Kinship is the two-companion upgrade. If Spirit is short, drop the second beast first, not the bear or the unique. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints.",
+          "watch": "Keep the bear, the Mighty Silverfist and a second beast; add Pain Offering, Vulnerability through Blasphemy and Skeletal Cleric as the support layer. Easy Going is the reservation notable; Trusted Kinship is the two-companion upgrade. If Spirit is short, drop the second beast first, not the bear or the unique. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Observed level 47-56 skill and gear shape; the level-52 tree is authored between the observed 47 and 54 checkpoints on the pinned budget.",
           "trigger": {
             "from": 47,
@@ -1595,7 +1706,28 @@
                 "Prolonged Duration I"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "maps-vivid",
@@ -1605,7 +1737,7 @@
           "label": "Third trial: The Mórrigan's Balance and the maul",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-60 trial adds Shared Companion Damage and The Mórrigan's Balance. Mórrigan gives every companion added attack damage equal to 60% of your main-hand weapon damage, so a high-physical two-handed maul becomes a companion item, and Treefingers is what lets a Dexterity Huntress wield it.",
-          "watch": "Take Mórrigan only when you have Treefingers or enough Strength for a maul; without one the node does nothing. Treefingers is a low-level unique (Riveted Mitts) and is cheap. Only one weapon set is active at a time: the sceptre set supplies Spirit and +minion levels while active, and the maul is the Mórrigan damage set. Do not buy Hammer of Faith yet: a rare Giant Maul is the budget target.",
+          "watch": "Take Mórrigan only when you have Treefingers or enough Strength for a maul; without one the node does nothing. Treefingers is a low-level unique (Riveted Mitts) and is cheap. Only one weapon set is active at a time: the sceptre set supplies Spirit and +minion levels while active, and the maul is the Mórrigan damage set. Do not buy Hammer of Faith yet: a rare Giant Maul is the budget target. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Third-trial gate at level 60 and the observed 75-96 maul/Treefingers gear; the level 57-74 window has no export, so the gear transition is inferred from the later exports and 1.0 item facts.",
           "trigger": {
             "from": 52,
@@ -1705,7 +1837,28 @@
                 "Last Gasp"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1719,7 +1872,7 @@
           "label": "The maul, Treefingers and the 77 tree",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-75-77 exports run a six-link Mighty Silverfist, a second six-link beast and a five-link bear. Treefingers plus a high-physical Giant Maul is the damage shape; Hammer of Faith is the unique upgrade, not a requirement.",
-          "watch": "Only one weapon set is active at a time: the maul set is the Mórrigan damage set and the sceptre set supplies Spirit and minion levels while active; check the reservation in the set you use. The observed 77 exports use Plague Harvester or Diretusk Boar as the second beast, so treat the beast name as a choice, not a requirement. Minion Mastery is the last support in the linked group; Minion Splash II is the clear-speed swap. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints.",
+          "watch": "Only one weapon set is active at a time: the maul set is the Mórrigan damage set and the sceptre set supplies Spirit and minion levels while active; check the reservation in the set you use. The observed 77 exports use Plague Harvester or Diretusk Boar as the second beast, so treat the beast name as a choice, not a requirement. Minion Mastery is the last support in the linked group; Minion Splash II is the clear-speed swap. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool; spend them on the swap set, not on these normal checkpoints. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Observed level 75-77 companion trees and gear, trimmed to the 1.0 quest budget; no PoB measurement.",
           "trigger": {
             "from": 61,
@@ -1815,7 +1968,28 @@
                 "Wind Dancer"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "endgame-gear",
@@ -1825,7 +1999,7 @@
           "label": "The 89 gear pass: Hammer of Faith and minion levels",
           "main": "Companion: Mighty Silverfist",
           "summary": "The 89 exports add Hammer of Faith or a rare Giant Maul, +2 to +3 minion levels on the sceptre and +2 on the helmet and amulet. Evasion and deflection replace the campaign's life-only gear; the tree's defensive cluster is the same one the 87-91 exports use.",
-          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare.",
+          "watch": "Hammer of Faith is a unique giant maul and is optional; a rare Giant Maul with high physical damage is the budget path. Treefingers is still required to ignore its Strength requirement. The sceptre's +3 minion levels and ally damage apply while the sceptre set is active; only one weapon set is active at a time, so do not sacrifice both sets for one rare. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Observed level 87-89 trees, skills and gear; the exact rare rolls are authored targets, not item snapshots.",
           "trigger": {
             "from": 77,
@@ -1932,26 +2106,46 @@
                 "Ghost Dance"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "endgame-ascendant",
           "level": 94,
           "act": 5,
           "band": "endgame",
-          "label": "Fourth trial: Spirit and Idolatry",
+          "label": "Refine the six-point companion core",
           "main": "Companion: Mighty Silverfist",
-          "summary": "The fourth trial is available at 75. Three exports take it: level 76 and one level-94 sample use Spirit + Movement Speed, and the level-95 sample uses Spirit + Idolatry. This guide takes Spirit + Idolatry because it is the only observed pair with a notable, and delays it to the 94 checkpoint because the 75-91 majority stops at six and spends its normal points on the companion and evasion clusters first.",
-          "watch": "Only one weapon set is active at a time. Idolatry gives 10% companion damage per idol and -4% all elemental resistance per non-idol augment; count your non-idol augments and re-check 75% elemental resistance. If you have no idol, stop at six points or take Spirit + Movement Speed and skip the notable.",
-          "reason": "Observed eight-point allocations at levels 76, 94 and 95; Idolatry is the only observed pair that satisfies the two-point notable rule. The guide places the pair at 94, where the 94-96 target has the spare points; the exact idol count and reservation values are not recorded.",
+          "summary": "Most supplied endgame samples use six ascendancy points; the fourth award is optional. Do not force Idolatry.",
+          "watch": "Only one weapon set is active. Idolatry is optional and its resistance penalty must be checked; Spirit and Movement Speed are another reported alternative. Confirm the full reservation budget before changing gear.",
+          "reason": "The guide reports three eight-point samples, only one with Idolatry. Six points are the default until an optional fourth award is justified by actual gear and gameplay.",
           "trigger": {
-            "from": 89,
-            "skill": "Idolatry"
+            "from": 89
           },
           "goals": [
-            "Take the fourth trial only when the six-point core is working.",
-            "Take Spirit and Idolatry, or leave the pair unspent.",
-            "Re-check elemental resistance after Idolatry and after every idol change."
+            "Keep the six-point core.",
+            "Consider the fourth trial and choose legal points based on the actual equipment.",
+            "If using Idolatry, verify idol count and elemental resistance."
           ],
           "lookFor": [
             {
@@ -2053,7 +2247,28 @@
                 "Pounce"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
@@ -2063,7 +2278,7 @@
           "label": "Level 100 target from the 94-96 exports",
           "main": "Companion: Mighty Silverfist",
           "summary": "The level-100 target is the 94-96 convergence plus the three consensus nodes those exports share outside the 96 tree. It is a target, not a measured character: +2 minion levels on helmet and amulet, +3 on the sceptre, Hammer of Faith, Treefingers, and Spirit on every free slot.",
-          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop.",
+          "watch": "Do not buy +3 minion levels on the helmet and amulet as a leveling requirement; +2 is the observed target and +3 is luxury. The same applies to Hammer of Faith: a rare Giant Maul clears the same content. Re-test Spirit after every gear change, because the second beast is the first reservation to drop. Prioritize the first compatible supports in each group; add later links only after acquiring the necessary sockets and meeting their requirements. Pain Offering needs a living skeletal minion; if the active weapon set has none, omit the offering rather than trying to target a companion. Exact per-set Spirit totals remain unverified; reserve the core companion(s) first, then optional skeletons, curse aura and defensive buffs only if they fit. Self-cast Vulnerability if the aura is not affordable.",
           "reason": "Inferred level-100 target from the level 94-96 exports and the pinned tree; no level-100 export exists and no PoB measurement is claimed.",
           "trigger": {
             "from": 94
@@ -2180,7 +2395,28 @@
                 "Pounce"
               ]
             }
-          ]
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "active sceptre set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "reservation",
+                "context": "active maul set / Spirit",
+                "status": "unknown"
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering / eligible living skeleton in active set",
+                "status": "unknown",
+                "source": "https://poe2db.tw/Pain_Offering"
+              }
+            ]
+          }
         }
       ]
     }
@@ -2197,10 +2433,6 @@
     {
       "node": "the-morrigans-balance",
       "award": 3
-    },
-    {
-      "node": "idolatry",
-      "award": 4
     }
   ],
   "pob": {
@@ -2240,14 +2472,15 @@
         "Uncut skill and support gems are drop or vendor acquisition, not quest guarantees; a listed tier or level is a gate, not proof that the gem is available.",
         "The verifier counts each +2 Weapon Set Passive Skill Points row as two normal points; 1.0 gives 24 separate weapon-set points (12 rows). The normal checkpoints do not spend them. Put the weapon-set points on the swap set's movement, evasion, attributes and sceptre/maul utility; the exports do not separate the two pools, so no exact weapon-set tree is claimed.",
         "A sceptre base supplies 100 Spirit while the sceptre weapon set is active; the campaign quests add +100 (Freythorn +30, The Azak Bog +30, Kriar Village +40). Body armour, amulet and rings add more. Only the active weapon set contributes; exact 1.0 reservation percentages are not in the pinned data.",
-        "Idolatry gives companions 10% increased damage per Idol in your equipment and -4% to all elemental resistances per non-Idol augment. The level-100 target assumes at least one socketed idol; without one, stop at six points.",
+        "Idolatry gives companions 10% increased damage per Idol in your equipment and -4% to all elemental resistances per non-Idol augment. Six points are the default; optional Idolatry requires suitable idols and a resistance check.",
         "Every checkpoint spends the full conservative budget including the free class start. If you miss a Book of Specialisation row, delay the next checkpoint instead of overspending.",
         "The committed PoB2 code is generated from the checkpoints with the exporter's shortest-path closure; it is a structural export, not a measurement.",
-        "The Catha's Guidance is the Vivid-stag Spirit Walker node; this plan does not use it and uses The Mórrigan's Balance instead."
+        "The Catha's Guidance is the Vivid-stag Spirit Walker node; this plan does not use it and uses The Mórrigan's Balance instead.",
+        "The current authored corrections change the playable preparation tree and final ascendancy; the previous PoB code must be regenerated with the pinned runtime before use. Exact per-weapon-set reservations remain unverified."
       ]
     },
     "leveling": {
-      "text": "Levels 1-13 are a spear and Lightning Arrow opening. The Huntress starts with Spear Stab and Spear Throw, and Lightning Arrow is tier 1 and works with any bow, so a bow upgrade is enough to start the projectile route. At 14 Ice Shot (tier 5) takes over clear and Freezing Salvo becomes the boss button; the observed level 27-33 exports are split between ice and lightning, and this guide uses the ice package because the level-33 export and the level-27 spear/ice export run it and its Freezing Mark carries into the minion setup; the lightning exports are an equally valid alternative. At 22 the first trial gives Wild Protector and Shared Companion Damage. Wild Protector's bear does not count against the companion limit, and Tame Beast is available at level 22 (tier 7, 41 Dexterity), so tame a rare beast with useful modifiers immediately, but keep the bow as the damage until the companion tree is real. At 40 the second trial gives The Natural Order and Companion Life and Area. The Natural Order lets Tame Beast capture unique beasts, so tame the Mighty Silverfist in the Act 3 Jungle Ruins, test it with the bow still equipped, and only then refund. At 47 the observed exports are fully respecced into companions. The bow and companion clusters share almost no nodes, so the refund is all-or-nothing: the respec marker step shows the shared evasion shell, and the following step shows the companion tree. If you cannot allocate the level-47 tree in one pass, stay on the level-40 bow step; the marker is a record, not a playable build. Keep the old bow setup until the beast is tamed and the sceptre, Spirit and support gems are ready. The 0.5.5 Maxroll guide and the 1.0 ConquestCapped guide both open with a crossbow and Explosive Grenade; that is a valid alternative route, but it is not what the active 27-33 presets show and it is not required for this build. The checkpoints are normal passive points only. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool: put them on the swap set's movement, evasion and attribute travel, not on the companion links. The exports do not separate the two pools, so the exact weapon-set nodes are not claimed.",
+      "text": "Levels 1-13 are a spear and Lightning Arrow opening. The Huntress starts with Spear Stab and Spear Throw, and Lightning Arrow is tier 1 and works with any bow, so a bow upgrade is enough to start the projectile route. At 14 Ice Shot (tier 5) takes over clear and Freezing Salvo becomes the boss button; the observed level 27-33 exports are split between ice and lightning, and this guide uses the ice package because the level-33 export and the level-27 spear/ice export run it and its Freezing Mark carries into the minion setup; the lightning exports are an equally valid alternative. At 22 the first trial gives Wild Protector and Shared Companion Damage. Wild Protector's bear does not count against the companion limit, and Tame Beast is available at level 22 (tier 7, 41 Dexterity), so tame a rare beast with useful modifiers immediately, but keep the bow as the damage until the companion tree is real. At 40 the second trial gives The Natural Order and Companion Life and Area. The Natural Order lets Tame Beast capture unique beasts, so tame the Mighty Silverfist in the Act 3 Jungle Ruins, test it with the bow still equipped, and only then refund. At 47 the observed exports are fully respecced into companions. The bow and companion clusters share almost no nodes, so the refund is all-or-nothing: the preparation step keeps the complete playable bow setup, and the following step shows the companion tree. If you cannot allocate the level-47 tree in one pass, stay on the level-40 bow step; keep the playable bow setup until the transition is ready. Keep the old bow setup until the beast is tamed and the sceptre, Spirit and support gems are ready. The 0.5.5 Maxroll guide and the 1.0 ConquestCapped guide both open with a crossbow and Explosive Grenade; that is a valid alternative route, but it is not what the active 27-33 presets show and it is not required for this build. The checkpoints are normal passive points only. The 24 weapon-set points from the +2 Weapon Set Passive Skill Points rows are a separate pool: put them on the swap set's movement, evasion and attribute travel, not on the companion links. The exports do not separate the two pools, so the exact weapon-set nodes are not claimed.",
       "facts": [
         "The Huntress starts with Spear Stab and Spear Throw; Lightning Arrow is tier 1 and needs only a bow.",
         "Ice Shot is tier 5 and becomes available at level 14; Freezing Salvo is the single-target package observed at levels 30-33.",
@@ -2266,13 +2499,13 @@
         "The Mórrigan's Balance gives companions 60% of main-hand weapon damage and is the third-trial pair at level 60.",
         "Treefingers (Riveted Mitts) ignores the Strength requirement of the main-hand weapon and is the enabler for a Giant Maul or Hammer of Faith.",
         "Three exports take eight ascendancy points: level 76 and one level-94 sample use Spirit + Movement Speed; the level-95 sample uses Spirit + Idolatry. Both level-96 exports and the other level-94 samples stop at six.",
-        "Idolatry gives 10% companion damage per Idol and -4% all elemental resistance per non-Idol augment; the level-100 target assumes at least one socketed idol."
+        "Idolatry gives 10% companion damage per Idol and -4% all elemental resistance per non-Idol augment; the optional Idolatry variant assumes at least one socketed idol."
       ]
     },
     "bossing": {
-      "text": "Keep the bear and both beasts summoned before the pull. Cast Pain Offering on the strongest companion, apply Vulnerability through Blasphemy and keep Freezing Mark or Mark for Death on the boss; those are your buttons, the companions are the damage. Use Mace Strike or a spear skill as a filler between offers and marks, not as the plan. The maul and sceptre are two weapon sets, not a main hand and an off-hand, and only one is active at a time. The maul set is the Mórrigan damage set; the sceptre set supplies Spirit and minion levels while it is active. Check the reservation in the set you are actually using, and if the maul set leaves a beast unreserved, keep the sceptre active or drop the second beast. Reviving companions come back on their own, but a companion death is still a damage loss; resummon before the next phase when the gem allows it. The 1.0 companion AI, exact reservation percentages and the real damage of a tamed Mighty Silverfist are not measurable in the pinned data, so no DPS number is claimed. Sources: the 37 offline exports above, poe2db for Tame Beast, Wild Protector, The Mórrigan's Balance and The Catha's Guidance, the 1.0.0 patch notes, the archived 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build/).",
+      "text": "Keep the bear and both beasts summoned before the pull. Cast Pain Offering on an eligible living skeleton (omit the offering when no skeleton is available), apply Vulnerability through Blasphemy and keep Freezing Mark or Mark for Death on the boss; those are your buttons, the companions are the damage. Use Mace Strike or a spear skill as a filler between offers and marks, not as the plan. The maul and sceptre are two weapon sets, not a main hand and an off-hand, and only one is active at a time. The maul set is the Mórrigan damage set; the sceptre set supplies Spirit and minion levels while it is active. Check the reservation in the set you are actually using, and if the maul set leaves a beast unreserved, keep the sceptre active or drop the second beast. Reviving companions come back on their own, but a companion death is still a damage loss; resummon before the next phase when the gem allows it. The 1.0 companion AI, exact reservation percentages and the real damage of a tamed Mighty Silverfist are not measurable in the pinned data, so no DPS number is claimed. Sources: the 37 offline exports above, poe2db for Tame Beast, Wild Protector, The Mórrigan's Balance and The Catha's Guidance, the 1.0.0 patch notes, the archived 0.5.5 Maxroll Companion Spirit Walker guide (https://maxroll.gg/poe2/build-guides/companion-spirit-walker-build-guide), and Dmitro's 1.0 ConquestCapped Minion Spirit Walker guide (https://conquestcapped.com/guides/path-of-exile-2/minion-spirit-walker-build/).",
       "facts": [
-        "Pain Offering is cast on a companion; Vulnerability and the marks are the player's damage amplification.",
+        "Pain Offering is cast on an eligible living skeleton; Vulnerability and the marks are the player's damage amplification.",
         "The Mórrigan's Balance reads the main-hand weapon, so the maul is the damage set and the sceptre is the Spirit and minion-level set.",
         "Reviving companions return automatically after Tame Beast captures them; the exact delay is not stated here.",
         "The guide does not claim a PoB DPS measurement or a playtest."
@@ -3687,6 +3920,124 @@
         "budget": "authored",
         "ilvl": 100
       }
+    ],
+    "campaign-respec": [
+      {
+        "slot": "Weapon 1",
+        "base": "Composite Bow",
+        "mods": [
+          "Adds 25 to 40 Physical Damage",
+          "18% increased Attack Speed",
+          "+20 to Dexterity"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40,
+        "note": "Weapon Set 1; only one set is active at a time."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Barbed Spear",
+        "mods": [
+          "Adds 16 to 25 Physical Damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40,
+        "note": "Weapon Set 2; only one set is active at a time."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Hooded Mask",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+60 to maximum Life",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Pathfinder Coat",
+        "mods": [
+          "+80 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+20 to Spirit"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Gloves",
+        "base": "Riveted Mitts",
+        "mods": [
+          "+45 to maximum Life",
+          "+20% to Fire Resistance",
+          "+15% to Chaos Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Boots",
+        "base": "Embossed Boots",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [
+          "Has 1 Charm Slot",
+          "+40 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+40 to maximum Life",
+          "+25 to Spirit"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+30 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+30 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 40
+      }
     ]
   },
   "charms": {
@@ -3916,6 +4267,24 @@
         "base": "Dousing Charm",
         "mods": [
           "Used when you become Ignited"
+        ],
+        "rarity": "MAGIC"
+      }
+    ],
+    "campaign-respec": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "mods": [
+          "Used when you become Chilled"
+        ],
+        "rarity": "MAGIC"
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
         ],
         "rarity": "MAGIC"
       }

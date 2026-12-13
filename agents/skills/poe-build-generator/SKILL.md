@@ -29,6 +29,10 @@ describe inferred steps as observed snapshots or PoB performance as playtesting.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
+## Shared gameplay correctness
+
+Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+
 ## Inputs
 
 Read `AGENTS.md`, the guide schema selected by `scripts/yaml-validator.mjs`,
@@ -104,7 +108,7 @@ step IDs or PoB exports.
 Reuse existing notes. For each step show the tree, ascendancy, skills/supports,
 gear, requirements, meaningful transition and prioritized **What to work on
 next**. Explain the ordered legal tree changes, including refunds or no change,
-and aim for a major notable per two ascendancy points where legal. Next actions
+and select legal ascendancy allocations for gameplay value. Next actions
 are advice, not equip or use requirements. Keep step ids stable when updating
 a guide. Never hand-edit compiled JSON.
 
@@ -116,11 +120,10 @@ a guide. Never hand-edit compiled JSON.
 - Most books award one point. `An End to Hunger` awards two, `Web of Secrets`
   awards none, and `The Way Forward` is earned after reaching Act 2.
 - A `kill-all` bandit choice adds the 24th point; the full campaign total is 24.
-- `ascendancyOrder` lists both nodes each lab awards: the notable and its
-  partner, two per lab, four labs, eight points in total.
+- `ascendancyOrder` lists both nodes each lab awards: the selected connected nodes, two per completed lab. No mandatory notable.
 - Lab gates are level 33, 55, 68 and 75; a step that has cleared a lab must have
   reached its level.
-- Respecs are allowed at any step without a note. A step may refund points and
+- Respecs are allowed at any step; explain material transitions. A step may refund points and
   spend them elsewhere as long as the total stays legal.
 - Never exceed the budget. `npm run builds:build` fails a step that spends more
   points than its level and quests pay for, lists a lab early or assigns the
