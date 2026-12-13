@@ -32,6 +32,23 @@ function findRule(
   return rules.findIndex(predicate);
 }
 
+function hideRuleFor(
+  rules: readonly Poe2Rule[],
+  baseType: string,
+  rarity: string,
+): Poe2Rule | undefined {
+  return rules.find(
+    (rule) =>
+      rule.action === 'Hide' &&
+      rule.conditions.some(
+        (condition) => condition.condition === 'BaseType' && condition.value === baseType,
+      ) &&
+      rule.conditions.some(
+        (condition) => condition.condition === 'Rarity' && condition.value === rarity,
+      ),
+  );
+}
+
 describe('PoE 2 preset rule composition', () => {
   it('builds a full show/hide matrix that keeps the fallback visible', () => {
     for (const selection of selections) {
@@ -130,6 +147,86 @@ describe('PoE 2 preset rule composition', () => {
       expect(variants.size).toBeGreaterThan(1);
     }
   }, 120_000);
+
+  it('hides normal and magic Iron Rings for caster, minion and ranged families', () => {
+    for (const familyId of [
+      'caster',
+      'minion',
+      'wand-focus',
+      'staff',
+      'bow-quiver',
+      'bow',
+      'crossbow',
+    ]) {
+      const filter = buildPoe2Preset({
+        mode: 'family',
+        familyId,
+        phase: 'endgame',
+        strictness: 'soft',
+      });
+      const { rules } = filter;
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(rules, 'Iron Ring', rarity),
+          `${familyId} ${rarity}`,
+        ).toBeDefined();
+        const match = matchPoe2StarterCandidate(filter, {
+          className: 'Rings',
+          baseType: 'Iron Ring',
+          rarity,
+        });
+        expect(match.match?.action, `${familyId} ${rarity}`).toBe('Hide');
+      }
+      expect(hideRuleFor(rules, 'Iron Ring', 'Rare')).toBeUndefined();
+      const rare = matchPoe2StarterCandidate(filter, {
+        className: 'Rings',
+        baseType: 'Iron Ring',
+        rarity: 'Rare',
+      });
+      expect(rare.match?.action).toBe('Show');
+    }
+  });
+
+  it('hides the Siphoning Wand for minions but leaves it for casters', () => {
+    const minion = buildPoe2Preset({
+      mode: 'family',
+      familyId: 'minion',
+      phase: 'endgame',
+      strictness: 'soft',
+    });
+    for (const rarity of ['Normal', 'Magic']) {
+      expect(hideRuleFor(minion.rules, 'Siphoning Wand', rarity)).toBeDefined();
+      const match = matchPoe2StarterCandidate(minion, {
+        className: 'Wands',
+        baseType: 'Siphoning Wand',
+        rarity,
+      });
+      expect(match.match?.action, `minion ${rarity}`).toBe('Hide');
+    }
+    expect(hideRuleFor(minion.rules, 'Siphoning Wand', 'Rare')).toBeUndefined();
+    const minionRare = matchPoe2StarterCandidate(minion, {
+      className: 'Wands',
+      baseType: 'Siphoning Wand',
+      rarity: 'Rare',
+    });
+    expect(minionRare.match?.action).toBe('Show');
+
+    const caster = buildPoe2Preset({
+      mode: 'family',
+      familyId: 'caster',
+      phase: 'endgame',
+      strictness: 'soft',
+    });
+    for (const rarity of ['Normal', 'Magic']) {
+      expect(hideRuleFor(caster.rules, 'Siphoning Wand', rarity)).toBeUndefined();
+      const match = matchPoe2StarterCandidate(caster, {
+        className: 'Wands',
+        baseType: 'Siphoning Wand',
+        rarity,
+      });
+      expect(match.match?.action, `caster ${rarity}`).toBe('Show');
+    }
+  });
 
   it('filters armour bases by the family defence type', () => {
     const bodyArmourRules = (familyId: string) =>
