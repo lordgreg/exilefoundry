@@ -14,7 +14,8 @@ import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
 import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
-import QuickStartPoe2 from './QuickStartPoe2.tsx';
+import QuickStart from '../build/QuickStart.tsx';
+import SkillSwitch from '../build/SkillSwitch.tsx';
 import { poe2QuickStart } from './quick-start.ts';
 import AscendancyPanelPoe2 from './AscendancyPanelPoe2.tsx';
 import type { BuildGuide } from '../../core/builds/guide.ts';
@@ -238,7 +239,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
             {guide.summary}
           </p>
-          {quickStart && <QuickStartPoe2 quickStart={quickStart} onSelect={selectStep} />}
+          {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
         </header>
       }
     >
@@ -317,16 +318,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         )}
 
         {stepData?.switchWhen && (
-          <section
-            aria-labelledby="switch-when"
-            className="rounded-lg border border-gold-400/40 bg-gold-400/[0.06] px-3 py-2.5"
-          >
-            <h3
-              id="switch-when"
-              className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300"
-            >
-              Switch when…
-            </h3>
+          <SkillSwitch>
             <p className="mt-1 text-sm leading-relaxed text-zinc-200">
               {stepData.switchWhen}
             </p>
@@ -335,7 +327,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
                 Previous checkpoint: {previousMain}.
               </p>
             )}
-          </section>
+          </SkillSwitch>
         )}
 
         {stepData?.gems && stepData.gems.length > 0 && (

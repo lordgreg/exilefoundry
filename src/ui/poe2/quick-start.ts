@@ -1,28 +1,7 @@
 import { poe2OrderedSteps, type Poe2Guide } from '../../compiled-data/poe2-guides.ts';
+import type { GuideQuickStart } from '../build/QuickStart.tsx';
 
-/** The three facts the guide top can state without measuring anything. */
-export interface Poe2QuickStart {
-  /** The first authored leveling step: what the character actually plays. */
-  now: {
-    stepId: string;
-    level: number;
-    skill: string;
-    label?: string;
-  };
-  /** The first checkpoint using the guide's main skill, when it starts later. */
-  online?: {
-    level: number;
-    skill: string;
-  };
-  /** The first authored checkpoint with passive points to spend. */
-  tree: {
-    stepId: string;
-    level: number;
-    points: number;
-  };
-}
-
-export function poe2QuickStart(guide: Poe2Guide): Poe2QuickStart | undefined {
+export function poe2QuickStart(guide: Poe2Guide): GuideQuickStart | undefined {
   const leveling = guide.steps.leveling?.sub ?? [];
   const first = leveling[0];
   if (!first?.main) return undefined;

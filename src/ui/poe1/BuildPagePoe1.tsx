@@ -28,7 +28,10 @@ import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancy-selection.ts';
 import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
+import QuickStart from '../build/QuickStart.tsx';
+import SkillSwitch from '../build/SkillSwitch.tsx';
 import StepPicker from '../build/StepPicker.tsx';
+import { poe1QuickStart, poe1SkillSwitch } from './quick-start.ts';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './tree-progression.ts';
@@ -208,6 +211,8 @@ function BuildGuideBody({ build }: { build: Build }) {
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
   const current = currentStep(roots, step);
+  const quickStart = poe1QuickStart(build);
+  const skillSwitch = poe1SkillSwitch(build, step);
   const ascendancySelection = ascendancySelectionForStep(build, step);
   const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
   const measurementKey = measuredStep?.measurementKey ?? step;
@@ -302,10 +307,15 @@ function BuildGuideBody({ build }: { build: Build }) {
               verifiedAt={catalogueEntry?.verifiedAt}
             />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
+            {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
           </header>
         }
       >
-        <BuildIntroduction build={build} notice={build.notice} />
+        <BuildIntroduction
+          build={build}
+          notice={build.notice}
+          showProgressionLink={!quickStart}
+        />
         <FeedbackPanel game="poe1" buildId={build.id} />
 
         {build.stale ? (
@@ -333,16 +343,18 @@ function BuildGuideBody({ build }: { build: Build }) {
             >
               Guide
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-              Pick a root step, then a sub-step. Everything below follows that choice:
-              tree, gems and gear for that setup. On smaller screens the Steps bar
-              at the bottom opens the same menu.
-            </p>
+            {quickStart && current && (
+              <p className="mt-1 text-sm font-medium text-zinc-300">
+                {stepRangeLabel(current)}
+              </p>
+            )}
           </div>
 
-          <div className="hidden lg:block">
-            <StepPicker roots={roots} step={step} onSelect={selectStep} />
-          </div>
+          {!quickStart && (
+            <div className="hidden lg:block">
+              <StepPicker roots={roots} step={step} onSelect={selectStep} />
+            </div>
+          )}
 
           {build.stepPlans?.[step] && (
             <section aria-labelledby="step-plan">
@@ -433,6 +445,14 @@ function BuildGuideBody({ build }: { build: Build }) {
                 />
               </div>
             </section>
+          )}
+
+          {skillSwitch && (
+            <SkillSwitch>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+                <strong>{skillSwitch.skill}:</strong> {skillSwitch.detail}
+              </p>
+            </SkillSwitch>
           )}
 
           {measurement?.gems && (

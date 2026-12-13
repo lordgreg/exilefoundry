@@ -1,10 +1,14 @@
-import type { Poe2QuickStart } from './quick-start.ts';
+export interface GuideQuickStart {
+  now: { stepId: string; level?: number; skill: string; label?: string };
+  online?: { level: number; skill: string };
+  tree: { stepId: string; level: number; points: number };
+}
 
-export default function QuickStartPoe2({
+export default function QuickStart({
   quickStart,
   onSelect,
 }: {
-  quickStart: Poe2QuickStart;
+  quickStart: GuideQuickStart;
   onSelect: (stepId: string) => void;
 }) {
   const openStep = (stepId: string, scrollTo: 'guide' | 'tree') => {
@@ -35,8 +39,10 @@ export default function QuickStartPoe2({
               Play now
             </dt>
             <dd className="mt-1 text-sm font-semibold text-white">
-              {quickStart.now.skill}{' '}
-              <span className="font-normal text-zinc-400">Lv {quickStart.now.level}</span>
+              {quickStart.now.skill}
+              {quickStart.now.level !== undefined && (
+                <> <span className="font-normal text-zinc-400">Lv {quickStart.now.level}</span></>
+              )}
             </dd>
             {quickStart.now.label && (
               <dd className="mt-0.5 text-[11px] leading-snug text-zinc-400">
