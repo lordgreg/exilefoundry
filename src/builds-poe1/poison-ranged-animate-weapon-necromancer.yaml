@@ -54,6 +54,7 @@ steps:
     sub:
       - id: leveling-1-12
         level: 12
+        act: 1
         main: Animate Weapon
         measure: true
         gems:
@@ -112,6 +113,7 @@ steps:
             note: Movement speed is defence.
       - id: leveling-12-28
         level: 28
+        act: 3
         main: Animate Weapon
         trigger: { from: 12 }
         measure: true
@@ -182,6 +184,7 @@ steps:
             note: Bench minion damage on a free suffix.
       - id: leveling-28-38
         level: 38
+        act: 4
         main: Animate Weapon
         trigger: { from: 28 }
         points: 42
@@ -264,6 +267,7 @@ steps:
             note: Bench minion damage on a free suffix.
       - id: leveling-38-68
         level: 68
+        act: 10
         main: Animate Weapon
         trigger: { from: 38, link: 5 }
         measure: true
@@ -349,6 +353,7 @@ steps:
     sub:
       - id: maps-white
         level: 80
+        act: 10
         main: Animate Weapon
         trigger: { from: 68 }
         measure: true
@@ -429,6 +434,7 @@ steps:
             note: Bench the resistance the gear is missing.
       - id: maps-red
         level: 90
+        act: 10
         main: Animate Weapon of Ranged Arms
         trigger: { from: 80, skill: Animate Weapon of Ranged Arms }
         measure: true
@@ -512,6 +518,7 @@ steps:
     sub:
       - id: endgame-pinnacle
         level: 96
+        act: 10
         main: Animate Weapon of Ranged Arms
         trigger: { from: 90 }
         measure: true

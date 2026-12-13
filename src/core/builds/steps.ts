@@ -72,6 +72,8 @@ export interface SeedSubStep {
   id: string;
   /** The level the step describes; a measurement is optional. */
   level: number;
+  /** The campaign act this checkpoint plays in, 1..10. */
+  act?: number;
   /** The reviewed checkpoint band this step belongs to, e.g. maps-red. */
   band?: string;
   /** Optional display label for compact guides. */

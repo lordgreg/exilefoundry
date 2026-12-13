@@ -35,6 +35,8 @@ export interface StepViewStep {
   root: StepRootId;
   /** Level the step is read and measured at. */
   level: number;
+  /** Campaign act of the checkpoint; absent on pre-`steps` projections. */
+  act?: number;
   /** Short milestone from the authored `main` skill, shown after the level. */
   milestone?: string;
   /** First level it covers; equals `level` outside Leveling. */
@@ -71,6 +73,7 @@ export function stepView(build: StepViewSource): StepViewRoot[] {
         id: step.id,
         root: root.id,
         level: step.level,
+        act: step.act,
         milestone: step.main,
         from: step.from,
         measured: step.measure,

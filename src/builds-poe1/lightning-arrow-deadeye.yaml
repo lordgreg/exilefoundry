@@ -78,6 +78,7 @@ steps:
     sub:
       - id: leveling-1-12
         level: 12
+        act: 1
         main: Lightning Arrow
         measure: true
         gems:
@@ -142,6 +143,7 @@ steps:
             note: Bench attack speed if the bow has a free suffix.
       - id: leveling-12-28
         level: 28
+        act: 3
         main: Lightning Arrow
         trigger: { from: 12 }
         measure: true
@@ -218,6 +220,7 @@ steps:
             note: Bench crit multi on a free suffix.
       - id: leveling-28-38
         level: 38
+        act: 4
         main: Lightning Arrow
         trigger: { from: 28 }
         points: 42
@@ -304,6 +307,7 @@ steps:
             note: Bench crit multi on a free suffix.
       - id: leveling-38-68
         level: 68
+        act: 10
         main: Lightning Arrow
         trigger: { from: 38, link: 5 }
         measure: true
@@ -392,6 +396,7 @@ steps:
     sub:
       - id: maps-white
         level: 80
+        act: 10
         main: Lightning Arrow
         trigger: { from: 68 }
         measure: true
@@ -485,6 +490,7 @@ steps:
             note: Bench crit chance if the bow has a free suffix.
       - id: maps-red
         level: 90
+        act: 10
         main: Lightning Arrow
         trigger: { from: 80 }
         measure: true
@@ -555,6 +561,7 @@ steps:
     sub:
       - id: endgame-pinnacle
         level: 96
+        act: 10
         main: Lightning Arrow
         trigger: { from: 90 }
         measure: true

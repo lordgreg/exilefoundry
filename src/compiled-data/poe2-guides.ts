@@ -33,6 +33,8 @@ export interface Poe2AscendancyAward {
 }
 
 export interface Poe2GuideStep {
+  /** Campaign act this checkpoint plays in, 1..5. */
+  act?: number;
   id: string;
   level: number;
   label?: string;

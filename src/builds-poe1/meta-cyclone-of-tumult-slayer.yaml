@@ -101,6 +101,7 @@ steps:
     sub:
       - id: leveling-1-12
         level: 12
+        act: 1
         main: Ground Slam
         measure: true
         gems:
@@ -151,6 +152,7 @@ steps:
             note: Movement speed is defence.
       - id: leveling-12-28
         level: 28
+        act: 3
         main: Ground Slam
         trigger:
           from: 12
@@ -216,6 +218,7 @@ steps:
             note: Bench attack speed on a free suffix.
       - id: leveling-28-38
         level: 38
+        act: 4
         main: Cyclone
         trigger:
           from: 28
@@ -292,6 +295,7 @@ steps:
             note: Bench attack speed on a free suffix.
       - id: leveling-38-68
         level: 68
+        act: 10
         main: Cyclone
         trigger:
           from: 38
@@ -382,6 +386,7 @@ steps:
     sub:
       - id: maps-white
         level: 80
+        act: 10
         main: Cyclone
         trigger:
           from: 68
@@ -471,6 +476,7 @@ steps:
             note: Bench attack speed until the crit staff.
       - id: maps-red
         level: 90
+        act: 10
         main: Cyclone of Tumult
         trigger:
           from: 80
@@ -562,6 +568,7 @@ steps:
     sub:
       - id: endgame-pinnacle
         level: 96
+        act: 10
         main: Cyclone of Tumult
         trigger:
           from: 90

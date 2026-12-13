@@ -31,6 +31,7 @@ export const EDITORIAL_STEP_KEYS = [
   'summary',
   'reason',
   'band',
+  'act',
 ] as const;
 
 export type EditorialStepKey = (typeof EDITORIAL_STEP_KEYS)[number];
