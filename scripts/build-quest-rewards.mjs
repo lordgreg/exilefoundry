@@ -14,7 +14,9 @@ const OUT = 'src/generated/quest-rewards.json';
 const check = process.argv.includes('--check');
 
 const poe1 = parse(readFileSync('src/presets/poe1/quest-rewards.yaml', 'utf8'));
-const poe2 = parse(readFileSync('src/presets/poe2/quest-rewards.yaml', 'utf8'));
+// The 1.0 display list is reviewed independently of the legacy PoE 2
+// quest-rewards.yaml baseline used by the build verifier for passive budgets.
+const poe2 = parse(readFileSync('src/presets/poe2/campaign-checklist.yaml', 'utf8'));
 
 const poe1Rewards = poe1.quests
   .flatMap((quest) => {
