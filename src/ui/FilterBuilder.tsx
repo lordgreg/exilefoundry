@@ -39,7 +39,12 @@ import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import SyncToast, { type SyncNotice } from './save/SyncToast.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
-import { discardLegacyBuilds, type SavedBuild } from './presets/storage.ts';
+import {
+  discardLegacyBuilds,
+  listBuilds,
+  type SavedBuild,
+} from './presets/storage.ts';
+import { summarizePoe1SavedBuilds } from './filter/stored-filters.ts';
 import {
   discardLegacyClones,
   loadCustomRules,
@@ -151,6 +156,7 @@ function FilterPageBody({
   const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
+  const [storedRevision, setStoredRevision] = useState(0);
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
   const folder = useFiltersFolder();
@@ -234,6 +240,12 @@ function FilterPageBody({
   const buildOptions = useMemo(
     () => sortBuilds(BUILDS, buildSort, 'desc'),
     [buildSort],
+  );
+  // Saved builds are local storage, not reactive; saving, updating or deleting
+  // one bumps the revision so the card badges follow.
+  const storedFilters = useMemo(
+    () => summarizePoe1SavedBuilds(listBuilds(), PRESET_VERSION),
+    [storedRevision],
   );
 
   const makePayload = () => ({
@@ -683,6 +695,7 @@ function FilterPageBody({
             onUpdate={(patch) => update(patch as Partial<WizardState>)}
             getFamily={(id) => getFamily(id as FamilyId)}
             folder={folder}
+            storedFilters={storedFilters}
             onLoadBuild={loadBuild}
             onLoadFile={loadFile}
             notice={notice}
@@ -759,10 +772,12 @@ function FilterPageBody({
               onLoadFile={loadFile}
               onSaved={(build) => {
                 setActiveBuildId(build.id);
+                setStoredRevision((revision) => revision + 1);
                 commit(state, customRules);
               }}
               onUpdated={(build) => {
                 setActiveBuildId(build.id);
+                setStoredRevision((revision) => revision + 1);
                 commit(state, customRules);
               }}
               onWritten={() => {
@@ -775,6 +790,7 @@ function FilterPageBody({
               }}
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
+                setStoredRevision((revision) => revision + 1);
               }}
             />
 

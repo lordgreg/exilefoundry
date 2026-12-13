@@ -21,6 +21,7 @@ import {
 import FilterSelectionControls, {
   type FilterSelection,
 } from '../filter/FilterSelectionControls.tsx';
+import { summarizePoe2SavedBuilds } from '../filter/stored-filters.ts';
 import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from '../filter/FilterSharePanel.tsx';
 import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
@@ -161,6 +162,10 @@ export function Poe2FilterAdapter({
   );
   const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
     listPoe2SavedBuilds(ids),
+  );
+  const storedFilters = useMemo(
+    () => summarizePoe2SavedBuilds(builds, presetVersion, ids),
+    [builds, ids, presetVersion],
   );
   const folder = usePoe2FiltersFolder();
   const [buildName, setBuildName] = useState('');
@@ -796,6 +801,7 @@ export function Poe2FilterAdapter({
               getFamily={(id) => getFamily(catalogue, id)}
               notice={notice}
               folder={sharedFolder}
+              storedFilters={storedFilters}
               onLoadBuild={loadSharedBuild}
               onLoadFile={(file) => void restoreFolderFile(file)}
               listBuilds={() => listPoe2SavedBuilds(ids).map(toSharedBuild)}
