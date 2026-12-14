@@ -4,8 +4,10 @@ import {
   clearDirectoryHandle,
   loadDirectoryHandle,
   loadWriteSnapshot,
+  loadPobWriteSnapshot,
   saveDirectoryHandle,
   saveWriteSnapshot,
+  savePobWriteSnapshot,
 } from './handles.ts';
 
 type Request<T> = IDBRequest<T> & { onsuccess: ((event: Event) => void) | null };
@@ -205,5 +207,32 @@ describe('game-scoped folder storage', () => {
       saveDirectoryHandle({ name: 'uncloneable' } as FileSystemDirectoryHandle, 'poe2'),
     ).rejects.toMatchObject({ name: 'DataCloneError' });
     expect(closeCount()).toBe(closedBefore + 1);
+  });
+});
+
+describe('PoB folder storage', () => {
+  it('isolates PoB snapshots from filters, Build Planner and the other game', async () => {
+    const first = { name: 'pob1' } as FileSystemDirectoryHandle;
+    const second = { name: 'pob2' } as FileSystemDirectoryHandle;
+    const filter = { name: 'filter' } as FileSystemDirectoryHandle;
+    const planner = { name: 'planner' } as FileSystemDirectoryHandle;
+    const fileName = 'same.xml';
+    await saveDirectoryHandle(first, 'poe1', 'pob');
+    await saveDirectoryHandle(second, 'poe2', 'pob');
+    await saveDirectoryHandle(filter, 'poe2');
+    await saveDirectoryHandle(planner, 'poe2', 'build-planner');
+    await savePobWriteSnapshot({ fileName, textHash: 'first' }, 'poe1');
+    await savePobWriteSnapshot({ fileName, textHash: 'second' }, 'poe2');
+    expect(await loadDirectoryHandle('poe1', 'pob')).toBe(first);
+    expect(await loadDirectoryHandle('poe2', 'pob')).toBe(second);
+    expect(await loadDirectoryHandle('poe2')).toBe(filter);
+    expect(await loadDirectoryHandle('poe2', 'build-planner')).toBe(planner);
+    expect(await loadWriteSnapshot(fileName, 'poe2')).toBeNull();
+    expect(await loadPobWriteSnapshot(fileName, 'poe1')).toMatchObject({ textHash: 'first' });
+    expect(await loadPobWriteSnapshot(fileName, 'poe2')).toMatchObject({ textHash: 'second' });
+    await clearDirectoryHandle('poe2', 'pob');
+    expect(await loadPobWriteSnapshot(fileName, 'poe2')).toBeNull();
+    expect(await loadPobWriteSnapshot(fileName, 'poe1')).toMatchObject({ textHash: 'first' });
+    expect(await loadDirectoryHandle('poe2')).toBe(filter);
   });
 });

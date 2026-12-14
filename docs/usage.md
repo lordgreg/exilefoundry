@@ -13,8 +13,16 @@ Opening a build guide presents:
 - **Passive tree and jewels** — one endgame tree pruned into each leveling step, with required jewels pinned to their sockets (selecting a jewel zooms to and pulses its socket).
 - **Inventory sheet and Eldritch implicits** — gear rendered in game slot positions (weapons, armour, rings, belt, boots, and five flasks) with inline mods, faint slot glyphs behind empty space, and Eldritch Ember and Ichor implicits on endgame armour.
 - **Gems, ascendancy, pantheon, and bandits** — gem tooltips explaining what each gem does and whether 20% quality is worthwhile, the full ascendancy graph with lab timing and effect lines, a pantheon wheel, a separate bandit section, and weighted pros and cons.
-- **Path of Building and filter tools** — generate and copy a full progression share code directly in the browser for desktop Path of Building. The import opens at level 1, with later checkpoints available in the tree, skill and item-set dropdowns. Switch all three sets and adjust PoB's global character level to inspect a later checkpoint. Older authored PoE 1 guides that begin above level 1 use an empty opening state; their real checkpoint gear, gems and allocations remain unchanged. The **Filter** section opens the filter builder pre-configured for that build and phase.
+- **Path of Building and filter tools** — generate and copy a full progression share code directly in the browser for desktop Path of Building. The import opens at level 1, with later checkpoints available in the tree, skill and item-set dropdowns. Switch all three sets and adjust PoB's global character level to inspect a later checkpoint. Older authored PoE 1 guides that begin above level 1 use an empty opening state; their real checkpoint gear, gems and allocations remain unchanged. The **Build & Loot Filter** panel also lets you download the PoB XML and generate a build-specific loot filter without leaving the guide. It recommends a phase and strictness from the active checkpoint; the advanced filter builder remains available for customization.
 - **Prose sign-off** — each guide section publishes its sign-off state (`signed`, `auto-breadth`, `auto-retry`, or `stale`).
+
+### Build & Loot Filter files
+
+- Select the filter phase and strictness, then download the `.filter` or connect your game’s filter folder and save it there. PoE 1 uses its existing Leveling and Endgame filter phases; PoE 2 also supports Maps separately.
+- Generate or copy a PoB share code, download the `.xml`, or choose the appropriate Path of Building builds folder and save a managed XML there. PoE 2 also supports the game's separate native `.build` planner export.
+- **Keep my locally saved build files updated** controls automatic checking on guide pages. **Sync all files for this guide** checks the current guide's connected files on demand. A shared popup reports updates or problems; choosing a folder is not the same as opting in to create a file.
+- Automatic rewriting requires a remembered folder, granted write permission, and verification of the previous file. A locally changed PoB XML is left untouched, even when using manual sync. Use the download option to keep a separate fresh export rather than replacing your personal changes.
+- A plain browser download is not a connected file: the site cannot update it automatically. Folder permissions are browser- and origin-specific, and updates run while a guide is open, not while the site is closed.
 
 ## Filter builder
 

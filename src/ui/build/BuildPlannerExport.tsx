@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import type { SyncNotice } from '../save/SyncToast.tsx';
 import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
 import { FILTER_PREFIX } from '../../core/site.ts';
 import { poe2BuildPlannerPermissionHint } from '../../sync/platform.ts';
@@ -13,15 +15,25 @@ import { useBuildPlannerExport } from './buildPlanner/useBuildPlannerExport.ts';
  * as the shared Path of Building export and deliberately has no extra card
  * chrome.
  */
-export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
-  const state = useBuildPlannerExport(guide);
+export default function BuildPlannerExport({
+  guide, autoUpdate = true, syncRequest = 0, onNotice,
+}: {
+  guide: Poe2Guide;
+  autoUpdate?: boolean;
+  syncRequest?: number;
+  onNotice?: (notice: SyncNotice) => void;
+}) {
+  const state = useBuildPlannerExport(guide, autoUpdate, syncRequest);
+  useEffect(() => {
+    if (state.autoSync && onNotice) onNotice(state.autoSync);
+  }, [state.autoSync, onNotice]);
   const { preview, folder } = state;
 
   return (
     <section
       id="build-planner"
       aria-labelledby="build-planner-title"
-      className="mt-8 min-w-0"
+      className="min-w-0 scroll-mt-24"
     >
       <h2
         id="build-planner-title"
@@ -80,7 +92,7 @@ export default function BuildPlannerExport({ guide }: { guide: Poe2Guide }) {
           </pre>
         </details>
       )}
-      <SyncToast notice={state.autoSync} onDismiss={state.dismissAutoSync} />
+      {!onNotice && <SyncToast notice={state.autoSync} onDismiss={state.dismissAutoSync} />}
     </section>
   );
 }
