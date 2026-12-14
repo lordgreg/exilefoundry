@@ -1,4 +1,4 @@
-name: Refresh economy
+name: Synchronize upstream data
 
 on:
   schedule:
@@ -6,218 +6,150 @@ on:
   workflow_dispatch:
     inputs:
       league:
-        description: "PoE 2 poe.ninja league id (overrides vars.POE2_LEAGUE)"
+        description: "Optional exact PoE 2 poe.ninja league ID (defaults to league.yaml)"
         required: false
         type: string
 
+# Generate using read-only permissions. Only the publisher can push, edit PRs
+# or dispatch CI, and it never runs the downloaded upstream code.
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
-# Refresh and propose are deliberately not cancelled mid-run: a half-written
-# snapshot must never replace the last-known-good files.
 concurrency:
-  group: refresh-economy
+  group: upstream-sync
   cancel-in-progress: false
 
 jobs:
-  # PoE 1 and PoE 2 refresh independently: one game failing must not block the
-  # other from proposing an already validated snapshot.
-  poe1:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
-      changed: ${{ steps.detect.outputs.changed }}
+      changed: ${{ steps.generate.outputs.changed }}
+      base: ${{ steps.base.outputs.sha }}
+    env:
+      POE2_LEAGUE: ${{ inputs.league }}
+      POB1_SOURCE: ${{ github.workspace }}/.cache/pob
+      POB1_LUAJIT: ${{ github.workspace }}/.cache/pob1-runtime/luajit/src/luajit
+      POB1_LUA_CPATH: ${{ github.workspace }}/.cache/pob1-runtime/utf8
+      POB2_SOURCE: ${{ github.workspace }}/.cache/poe2-spike/upstream
+      POB2_LUAJIT: ${{ github.workspace }}/.cache/pob1-runtime/luajit/src/luajit
+      POB2_LUA_CPATH: ${{ github.workspace }}/.cache/pob1-runtime/utf8
     steps:
       - uses: actions/checkout@v7
         with:
           ref: develop
           fetch-depth: 0
+          persist-credentials: false
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      # ETags and last bodies per endpoint; an unchanged endpoint answers 304.
+      # Preserve conditional-request data, hashed download caches and verified
+      # asset imports between runs, even when only one upstream changed.
       - uses: actions/cache@v5
         with:
           path: .cache/economy
-          key: economy-cache-${{ github.run_id }}
+          key: economy-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             economy-cache-
-      - run: npm ci
-      # The refresh script writes only when the snapshot actually changes and
-      # exits nonzero on failure, so a failed run leaves the checkout untouched.
-      - run: npm run economy:refresh:poe1
-      - name: Did the PoE 1 tiers move?
-        id: detect
-        run: |
-          if git status --porcelain --untracked-files=all -- src/generated/poe1/economy.json | grep -q .; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No PoE 1 economy changes; last-known-good snapshot left untouched."
-          fi
-      # Golden filters and the behaviour summary embed economy-derived tiers, so
-      # a tier change rewrites them. The compiled presets embed the same tiers,
-      # so they are regenerated first; `npm test` starts with `compile:check` and
-      # would otherwise fail on a stale preset. Both diffs travel with this
-      # proposal.
-      - if: steps.detect.outputs.changed == 'true'
-        name: Regenerate compiled presets, golden filters and behaviour summary
-        run: |
-          npm run presets:build:poe1
-          GOLDEN_WRITE=1 AUDIT_WRITE=1 npm test
-      - if: steps.detect.outputs.changed == 'true'
-        run: npm test
-      - if: steps.detect.outputs.changed == 'true'
-        name: Reject changes outside the validated snapshot
-        run: |
-          node scripts/ci/changed-paths.mjs \
-            --allow src/generated/poe1/economy.json,src/generated/poe1/presets.json \
-            --allow-dir src/core/filter/__golden__,src/core/audit/__golden__
-      - if: steps.detect.outputs.changed == 'true'
-        name: Package the validated PoE 1 snapshot
-        run: |
-          tar -czf "$RUNNER_TEMP/economy-poe1.tar.gz" \
-            src/generated/poe1/economy.json \
-            src/generated/poe1/presets.json \
-            src/core/filter/__golden__ \
-            src/core/audit/__golden__
-      - if: steps.detect.outputs.changed == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: economy-poe1
-          path: ${{ runner.temp }}/economy-poe1.tar.gz
-          if-no-files-found: error
-
-  poe2:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    outputs:
-      configured: ${{ steps.league.outputs.configured }}
-      changed: ${{ steps.detect.outputs.changed }}
-    steps:
-      - name: Require an explicitly configured league
-        id: league
-        env:
-          LEAGUE: ${{ inputs.league || vars.POE2_LEAGUE }}
-        run: |
-          if [ -z "$LEAGUE" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "No PoE 2 league configured (set vars.POE2_LEAGUE or dispatch with league); skipping."
-            exit 0
-          fi
-          echo "configured=true" >> "$GITHUB_OUTPUT"
-      - if: steps.league.outputs.configured == 'true'
-        uses: actions/checkout@v7
-        with:
-          ref: develop
-          fetch-depth: 0
-      - if: steps.league.outputs.configured == 'true'
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      # ETags and last bodies are isolated from the PoE 1 cache.
-      - if: steps.league.outputs.configured == 'true'
-        uses: actions/cache@v5
+      - uses: actions/cache@v5
         with:
           path: .cache/poe2-economy
-          key: poe2-economy-cache-${{ github.run_id }}
+          key: poe2-economy-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             poe2-economy-cache-
-      - if: steps.league.outputs.configured == 'true'
-        run: npm ci
-      - if: steps.league.outputs.configured == 'true'
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/official-assets
+            .cache/poe1-icons
+            .cache/poe2-icons
+          key: upstream-assets-${{ hashFiles('src/core/assets/official-tree/sources.ts', 'src/generated/poe1/icons.json', 'src/generated/poe2/icons.json') }}
+      - run: npm ci
+      - name: Prepare the rolling automation branch
         env:
-          POE2_LEAGUE: ${{ inputs.league || vars.POE2_LEAGUE }}
-        run: npm run economy:refresh:poe2
-      - name: Did the PoE 2 snapshot change?
-        if: steps.league.outputs.configured == 'true'
-        id: detect
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/ci/sync-upstream.mjs --prepare
+      - name: Detect and synchronize each independent upstream
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types scripts/ci/sync-upstream.mjs --generate
+      - if: steps.generate.outputs.changed == 'true'
+        uses: actions/cache@v5
+        with:
+          path: |
+            .cache/pob
+            .cache/poe2-spike/upstream
+            .cache/pob1-runtime
+          key: upstream-runtimes-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/core/builds/pob1-metadata.json', 'src/generated/poe2/pob2-metadata.json', 'scripts/ci/setup-pob-runtimes.sh') }}
+      - name: Validate every guide, generated artifact and full site build
+        if: steps.generate.outputs.changed == 'true'
         run: |
-          # Include untracked output (the first successful refresh) as a change.
-          if git status --porcelain --untracked-files=all -- src/generated/poe2/economy.json | grep -q .; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No PoE 2 economy changes; last-known-good snapshot left untouched."
-          fi
-      - if: steps.detect.outputs.changed == 'true'
-        run: npm test
-      - if: steps.detect.outputs.changed == 'true'
-        name: Reject changes outside the validated snapshot
+          npm run build
+          node scripts/ci/verify-generated.mjs
+      - name: Validate all on-demand exports with pinned headless PoB runtimes
+        if: steps.generate.outputs.changed == 'true'
         run: |
-          node scripts/ci/changed-paths.mjs --allow src/generated/poe2/economy.json
-      - if: steps.detect.outputs.changed == 'true'
-        name: Package the validated PoE 2 snapshot
+          bash scripts/ci/setup-pob-runtimes.sh both
+          npm run pob:metadata:refresh:poe1 -- "$POB1_SOURCE" "$POB1_LUAJIT" --check
+          npm run pob:check:poe1
+          npm run pob:check:poe2
+      - name: Package the exact validated commits for the isolated publisher
+        if: steps.generate.outputs.changed == 'true'
         run: |
-          tar -czf "$RUNNER_TEMP/economy-poe2.tar.gz" src/generated/poe2/economy.json
-      - if: steps.detect.outputs.changed == 'true'
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"
+          printf '\nFull candidate validation: tests, production build and both pinned PoB importers **passed**.\n' | tee -a "$RUNNER_TEMP/upstream-body.md" >> "$GITHUB_STEP_SUMMARY"
+          git bundle create "$RUNNER_TEMP/upstream.bundle" HEAD ^"${BASE_SHA}"
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+      - if: steps.generate.outputs.changed == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: economy-poe2
-          path: ${{ runner.temp }}/economy-poe2.tar.gz
+          name: validated-upstream
+          path: |
+            ${{ runner.temp }}/upstream.bundle
+            ${{ runner.temp }}/upstream-state.json
+            ${{ runner.temp }}/upstream-body.md
           if-no-files-found: error
+          retention-days: 1
 
-  propose:
-    # Run even when one game failed: only validated artifacts are downloaded,
-    # so the failed game keeps its last-known-good snapshot and is not proposed.
-    needs: [poe1, poe2]
-    if: always() && !cancelled()
+  publish:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      GH_TOKEN: ${{ github.token }}
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: develop
+          ref: ${{ needs.generate.outputs.base }}
           fetch-depth: 0
-      - name: Download the PoE 1 artifact
-        if: needs.poe1.result == 'success' && needs.poe1.outputs.changed == 'true'
-        uses: actions/download-artifact@v7
+      - uses: actions/setup-node@v7
         with:
-          name: economy-poe1
-          path: ${{ runner.temp }}/economy-poe1
-      - name: Download the PoE 2 artifact
-        if: needs.poe2.result == 'success' && needs.poe2.outputs.changed == 'true'
-        uses: actions/download-artifact@v7
+          node-version: 22
+      - uses: actions/download-artifact@v7
         with:
-          name: economy-poe2
-          path: ${{ runner.temp }}/economy-poe2
-      - name: Extract validated artifacts
+          name: validated-upstream
+          path: ${{ runner.temp }}
+      - name: Import the exact validated candidate
         run: |
-          if [ -f "$RUNNER_TEMP/economy-poe1/economy-poe1.tar.gz" ]; then
-            tar -xzf "$RUNNER_TEMP/economy-poe1/economy-poe1.tar.gz" -C "$GITHUB_WORKSPACE"
-          fi
-          if [ -f "$RUNNER_TEMP/economy-poe2/economy-poe2.tar.gz" ]; then
-            tar -xzf "$RUNNER_TEMP/economy-poe2/economy-poe2.tar.gz" -C "$GITHUB_WORKSPACE"
-          fi
-      - name: Verify only expected paths changed
-        run: |
-          node scripts/ci/changed-paths.mjs \
-            --allow src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/generated/poe2/economy.json \
-            --allow-dir src/core/filter/__golden__,src/core/audit/__golden__
-      - name: Write the pull request body
-        run: |
-          cat > "$RUNNER_TEMP/refresh-economy-body.md" <<'EOF'
-          Automated poe.ninja economy refresh for both games.
-
-          - **PoE 1**: poe.ninja economy tiers; golden filters, the behaviour summary and the compiled presets are regenerated to match.
-          - **PoE 2**: poe.ninja PoE 2 currency snapshot, refreshed only when `vars.POE2_LEAGUE` or the dispatch `league` input configures a league.
-          - Each game refreshes independently. A failed refresh leaves the last-known-good snapshot untouched and is never proposed.
-          - The refresh scripts only write when the data changes, so a timestamp-only run produces no diff and no PR.
-          - One rolling branch (`automation/refresh-economy`) and one rolling PR are updated by later runs; no new PR is opened per day.
-          - No auto-merge: review the tier changes and the regenerated golden/preset diffs before merging.
-          - CI is dispatched explicitly because pushes made with `GITHUB_TOKEN` do not trigger workflows.
-          EOF
-      - name: Propose the refresh
-        run: |
-          node scripts/ci/propose-refresh.mjs \
-            --category economy \
-            --branch automation/refresh-economy \
-            --title "chore(economy): refresh tiers" \
-            --paths "src/generated/poe1/economy.json,src/generated/poe1/presets.json,src/core/filter/__golden__,src/core/audit/__golden__,src/generated/poe2/economy.json" \
-            --body-file "$RUNNER_TEMP/refresh-economy-body.md"
+          set -euo pipefail
+          # Never execute generated or upstream-provided scripts in this job.
+          git worktree add --detach "$RUNNER_TEMP/trusted-base" HEAD
+          git bundle verify "$RUNNER_TEMP/upstream.bundle"
+          git fetch "$RUNNER_TEMP/upstream.bundle" HEAD
+          git checkout --detach FETCH_HEAD
+      - name: Create or update the single bot PR and dispatch CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types "$RUNNER_TEMP/trusted-base/scripts/ci/sync-upstream.mjs" --publish

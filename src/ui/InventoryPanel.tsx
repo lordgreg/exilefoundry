@@ -1,15 +1,16 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { FlaskChoice, GearItem, UniqueRef } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
 import Tooltip from './Tooltip.tsx';
-import Poe1ItemArt from './assets/Poe1ItemArt.tsx';
-import Poe2ItemArt from './poe2/Poe2ItemArt.tsx';
+import ItemArtwork from './assets/ItemArtwork.tsx';
+import { flaskArtFallbackKey, normalizedItemBase } from './assets/item-art-fallback.ts';
 import {
   FLASK_COUNT,
   INVENTORY_AREAS,
   INVENTORY_SLOTS,
   normalizeSlotName,
   splitGear,
+  weaponSetSlots,
 } from './inventory.ts';
 
 export type InventoryGame = 'poe1' | 'poe2';
@@ -59,6 +60,7 @@ export interface InventoryDisplayItem {
   /** PoE 1 budget band; absent when the item was decoded, not authored. */
   budget?: string;
   rarity?: string;
+  note?: string;
 }
 
 /** One box in an inventory grid. `area` is optional for non-grid sections. */
@@ -116,6 +118,7 @@ export function ItemTooltipContent({
           ))}
         </span>
       )}
+      {item.note && <span className="mt-1 block text-zinc-400">{item.note}</span>}
       <span className="mt-1 block">
         {item.mods.map((mod) => (
           <span key={mod} className="block text-zinc-300">
@@ -129,8 +132,8 @@ export function ItemTooltipContent({
 
 function uniqueSlotMatches(uniqueSlot: string, gearSlot: string): boolean {
   switch (uniqueSlot) {
-    case 'weapon': return gearSlot === 'Weapon 1';
-    case 'offhand': return gearSlot === 'Weapon 2';
+    case 'weapon': return gearSlot === 'Weapon 1' || gearSlot === 'Weapon 1 Swap';
+    case 'offhand': return gearSlot === 'Weapon 2' || gearSlot === 'Weapon 2 Swap';
     case 'helmet': return gearSlot === 'Helmet';
     case 'body': return gearSlot === 'Body Armour';
     case 'amulet': return gearSlot === 'Amulet';
@@ -157,7 +160,7 @@ export function uniqueNameForItem(
   return matches.length === 1 ? matches[0]?.displayName : undefined;
 }
 
-/** The art layer behind a slot's text. PoE 2 has no official item art here. */
+/** Both games resolve exact official art, then a shared original archetype. */
 function SlotArt({
   game,
   item,
@@ -169,13 +172,13 @@ function SlotArt({
   uniqueName?: string;
   className: string;
 }) {
-  if (game === 'poe2') {
-    return <Poe2ItemArt item={item} className={className} />;
-  }
+  const unique = uniqueName ?? (game === 'poe2' && item.rarity?.toUpperCase() === 'UNIQUE' ? item.base : undefined);
   return (
-    <Poe1ItemArt
-      kind={uniqueName ? 'unique' : 'base'}
-      name={uniqueName ?? item.base}
+    <ItemArtwork
+      game={game}
+      kind={unique ? 'unique' : 'base'}
+      name={unique ?? normalizedItemBase(item.base)}
+      item={item}
       className={className}
     />
   );
@@ -198,9 +201,11 @@ export function InventorySlotCell({
   item,
   uniqueName,
   annotation,
+  emptyText = 'Empty',
   game = 'poe1',
 }: {
   entry: InventorySheetSlot;
+  emptyText?: string;
   item?: InventoryDisplayItem;
   uniqueName?: string;
   annotation?: string;
@@ -245,14 +250,7 @@ export function InventorySlotCell({
           <ArtScrim />
         </>
       )}
-      {game === 'poe2' && item && (
-        <span
-          className="pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40"
-          title="AI-generated placeholder art, not official game art"
-        >
-          AI generated
-        </span>
-      )}
+
       <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
         {entry.label}
       </span>
@@ -282,7 +280,7 @@ export function InventorySlotCell({
           </span>
         </span>
       ) : (
-        <span className="relative z-10 mt-1 block text-[10px] text-[#3e3a31]">Empty</span>
+        <span className="relative z-10 mt-1 block text-[10px] text-zinc-500">{emptyText}</span>
       )}
       {item && (
         <span
@@ -306,6 +304,60 @@ export function InventorySlotCell({
   );
 }
 
+function WeaponInventory({
+  game, shared, children, bySlot, uniqueNames, annotation, label, note, weaponSkills,
+}: {
+  game: InventoryGame;
+  shared: ReactNode;
+  children?: ReactNode;
+  bySlot: ReadonlyMap<string, InventoryDisplayItem>;
+  uniqueNames?: ReadonlyMap<string, string | undefined>;
+  annotation?: string;
+  label: string;
+  note?: string;
+  weaponSkills?: readonly { name: string; sets: readonly (1 | 2)[] }[];
+}) {
+  const [active, setActive] = useState<1 | 2>(1);
+  const names = weaponSetSlots(active);
+  const skills = weaponSkills?.filter(skill => skill.sets.includes(active)) ?? [];
+  const hasSet = names.some(name => bySlot.has(normalizeSlotName(name)));
+  return (
+    <div className="space-y-2 rounded-lg border border-[#5b4a28] bg-[#11161e] p-2">
+      <div className="flex items-center justify-between border-b border-[#3a3529] pb-1.5">
+        <h4 className="text-[10px] uppercase tracking-[0.28em] text-[#8d7a4c]">{label}</h4>
+        {note && <span className="text-[9px] uppercase tracking-[0.16em] text-[#8d7a4c]">{note}</span>}
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
+        {names.map((slot, hand) => {
+          const item = bySlot.get(normalizeSlotName(slot));
+          const main = hand === 0;
+          return (
+            <div key={hand} className={main ? 'min-w-0 sm:col-start-1 sm:row-start-1' : 'min-w-0 sm:col-start-3 sm:row-start-1'}>
+              <div className="mb-1 flex justify-center gap-1" role="group" aria-label={main ? 'Main hand weapon set' : 'Off hand weapon set'}>
+                {([1, 2] as const).map(index => (
+                  <button key={index} type="button" aria-label={`Switch to weapon set ${index}`} aria-pressed={active === index} onClick={() => setActive(index)}
+                    className={`h-7 w-8 rounded-sm border text-xs font-semibold focus-visible:outline focus-visible:outline-gold-400 ${active === index ? 'border-gold-400 bg-[#302718] text-gold-400' : 'border-ink-700 text-zinc-400'}`}>
+                    {index === 1 ? 'I' : 'II'}
+                  </button>
+                ))}
+              </div>
+              <InventorySlotCell entry={{ slot: main ? 'Weapon 1' : 'Weapon 2', label: main ? 'Main hand' : 'Off hand', tall: true }}
+                item={item} game={game} uniqueName={uniqueNames?.get(slot)} annotation={annotation} emptyText="Not authored" />
+            </div>
+          );
+        })}
+        <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">{shared}</div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-ink-700 pt-2 text-xs text-zinc-400" aria-live="polite">
+        <span className="text-gold-400">Weapon set {active === 1 ? 'I' : 'II'}</span>
+        {!hasSet && <span>No equipment authored for this set at this checkpoint.</span>}
+        {skills.length > 0 && <span>Assigned skills: {skills.map(skill => skill.name).join(', ')}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 /**
  * The dark inventory sheet around a grid of slots. PoE 1 passes its budget gear;
  * the measured PoE 2 guide passes decoded equipment with no budget band.
@@ -319,6 +371,7 @@ export function InventorySheet({
   mobileAreas,
   annotation,
   uniqueNames,
+  weaponSkills,
   children,
   game = 'poe1',
 }: {
@@ -330,12 +383,13 @@ export function InventorySheet({
   mobileAreas?: string;
   annotation?: string;
   uniqueNames?: ReadonlyMap<string, string | undefined>;
+  weaponSkills?: readonly { name: string; sets: readonly (1 | 2)[] }[];
   children?: ReactNode;
   game?: InventoryGame;
 }) {
   const slotKey = mobileAreas ? normalizeSlotName : (name: string) => name;
   const bySlot = new Map(items.map((item) => [slotKey(item.slot), item]));
-  return (
+  const original = (
     <div className={mobileAreas ? 'min-w-0' : 'overflow-x-auto md:overflow-visible'}>
       <div
         className={`${mobileAreas ? '' : 'min-w-[640px] '}rounded-lg border border-[#5b4a28] p-3 shadow-[0_18px_50px_rgba(0,0,0,0.45)]`}
@@ -379,6 +433,22 @@ export function InventorySheet({
       </div>
     </div>
   );
+  if (!slots.some(entry => entry.slot === 'Weapon 1')) return original;
+
+  const shared = (
+    <section className="min-w-0 rounded border border-[#5b4a28] p-2" aria-label="Shared equipment">
+      <h4 className="mb-2 text-xs uppercase tracking-widest text-gold-400">Shared equipment</h4>
+      <div className="grid grid-cols-3 gap-2"
+        style={{ gridTemplateAreas: '". helmet amulet" "ring1 body ring2" "gloves belt boots"' }}>
+        {slots.filter(entry => entry.slot !== 'Weapon 1' && entry.slot !== 'Weapon 2').map(entry => (
+          <InventorySlotCell key={entry.slot} entry={{ ...entry, compact: false }}
+            item={bySlot.get(slotKey(entry.slot))} uniqueName={uniqueNames?.get(entry.slot)} annotation={annotation} game={game} />
+        ))}
+      </div>
+    </section>
+  );
+  return <WeaponInventory game={game} shared={shared} bySlot={new Map(items.map(item => [normalizeSlotName(item.slot), item]))} uniqueNames={uniqueNames} annotation={annotation} label={label} note={note} weaponSkills={weaponSkills}>{children}</WeaponInventory>;
+
 }
 
 function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
@@ -391,9 +461,10 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
       {!flask && <SlotGlyph slot="Flask" />}
       {flask && (
         <>
-          <Poe1ItemArt
+          <ItemArtwork
             kind="flask"
             name={flask.name}
+            fallbackKey={flaskArtFallbackKey('poe1', flask.name, flask.slot)}
             frames="composite"
             className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
           />
@@ -450,6 +521,7 @@ export default function InventoryPanel({
   note = 'budget gear',
   showFlasks = true,
   slotLabels,
+  weaponSkills,
   game = 'poe1',
 }: {
   gear: GearItem[];
@@ -459,6 +531,7 @@ export default function InventoryPanel({
   note?: string;
   showFlasks?: boolean;
   slotLabels?: Partial<Record<string, string>>;
+  weaponSkills?: readonly { name: string; sets: readonly (1 | 2)[] }[];
   game?: InventoryGame;
 }) {
   const { bySlot, jewels } = splitGear(gear);
@@ -475,9 +548,10 @@ export default function InventoryPanel({
       slots={slots}
       items={gear}
       areas={INVENTORY_AREAS}
-      uniqueNames={new Map(INVENTORY_SLOTS.map(({ slot }) => [
-        slot, uniqueNameForItem(bySlot.get(slot), uniques, checkpointBand),
+      uniqueNames={new Map([...bySlot].map(([slot, item]) => [
+        slot, uniqueNameForItem(item, uniques, checkpointBand),
       ]))}
+      weaponSkills={weaponSkills}
       game={game}
     >
       {showFlasks && (
@@ -525,14 +599,7 @@ export default function InventoryPanel({
                       className="absolute inset-0 flex items-center justify-center p-1 opacity-30"
                     />
                     <ArtScrim />
-                    {game === 'poe2' && (
-                      <span
-                        className="pointer-events-none absolute right-1 top-1 z-20 text-[6px] uppercase tracking-[0.08em] text-white/40"
-                        title="AI-generated placeholder art, not official game art"
-                      >
-                        AI generated
-                      </span>
-                    )}
+
                     <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
                       {jewel.slot}
                     </span>

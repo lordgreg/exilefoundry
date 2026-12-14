@@ -9,7 +9,7 @@
   "ascendancyId": "lich",
   "family": "caster",
   "mainSkill": "Essence Drain",
-  "summary": "A Witch Lich that clears with one Contagion and one Essence Drain: the projectile leaves a chaos damage over time debuff and Contagion copies it to everything nearby. Dark Effigy is the single-target totem and only fires at enemies that already carry a chaos DoT, Despair strips chaos resistance, and a Withering Presence keeps wither stacks rolling. The ascendancy is Eldritch Empowerment (spend Energy Shield for more spell damage), Soulless Form (mana from life, and damage partially bypasses Energy Shield), Eternal Life (life cannot change while Energy Shield remains) and Crystalline Phylactery (one jewel counts twice). Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge rather than a life pool, and the build is deliberately crit-free. There is no minion army, because 1.0 cut spectre and tamed-beast damage by 25-55% and none of it is needed here.",
+  "summary": "A Witch Lich that clears with Essence Drain and Contagion: the projectile leaves a chaos damage over time debuff, and when a Contagion-afflicted enemy dies it spreads that debuff, any curses on the target and any other chaos damage over time debuffs to everything nearby. Each spread also makes Contagion's own damage over time deal 100% more damage, up to 300%. Curse first, then Contagion, then Essence Drain is the whole clear loop. Dark Effigy is the single-target answer: one totem with an eight-second duration that only bombards enemies already carrying a chaos DoT. Despair lowers chaos resistance by 41-49% but lands 1.5 seconds after the cast, and Withering Presence keeps Withered stacks rolling. The Lich shell is Eldritch Empowerment, Soulless Form, Eternal Life and Crystalline Phylactery in that order: sacrifice Energy Shield per spell for more damage, regenerate mana from life while part of the damage taken bypasses Energy Shield, freeze the life total while any Energy Shield remains, and finally double one socketed jewel. Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge, and the build takes no critical nodes or critical supports. It runs no skeletal or spectre army; the only minion is the optional Ravenous Swarm, three to five untargetable insects that poison and break armour within four metres for 30 Spirit. The direction agrees with havoc616's Maxroll Essence Drain Lich guide at https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (The Forbidden Rites 0.5.5, updated 2026-09-04, read 2026-12-11) and with DEADRABB1T's 1.0 ED Contagion Lich league starter indexed at https://poebuilds.cc/poe2/build/M1UwQt3jCCs (1.0 Conquerors of Wraeclast, read 2026-12-11; its Mobalytics page refuses automated readers, so it is used for variant direction only). Eighteen supplied 1.0 Witch Lich exports at levels 29-94 with unknown snapshot metadata were read as observed configurations, not as a leveling path. The passive tree is the official 1.0.0 export, gem and item facts stay RePoE 0.5.5.10, and no step is a PoB measurement.",
   "pros": [
     {
       "text": "Two-button clear: Contagion spreads a chaos DoT that Essence Drain keeps refreshing",
@@ -50,7 +50,11 @@
       "weight": 2
     },
     {
-      "text": "Spirit is tight once Temporal Chains, Convalescence and Ravenous Swarm are all wanted",
+      "text": "Spirit is the real budget: Blasphemy costs 60 for one curse, and Withering Presence, Convalescence and Ravenous Swarm cost 30 each",
+      "weight": 3
+    },
+    {
+      "text": "Curses land 1.5 seconds after the cast; Whispers of Doom doubles that, and only Focused Curse halves it back",
       "weight": 2
     }
   ],
@@ -379,7 +383,6 @@
         55149
       ],
       "endgame-es": [
-        44871,
         30346,
         29695,
         43736,
@@ -389,7 +392,6 @@
         47307,
         36302,
         13769,
-        59636,
         14666,
         9642,
         29502,
@@ -419,7 +421,6 @@
         56090,
         59136,
         17729,
-        56466,
         22691,
         39037,
         57710,
@@ -474,7 +475,6 @@
         53756,
         59795,
         10156,
-        28950,
         41372,
         6715,
         116,
@@ -486,10 +486,13 @@
         4931,
         7424,
         36994,
-        27491
+        27491,
+        44373,
+        26762,
+        35380,
+        44871
       ],
       "endgame-minmax": [
-        44871,
         30346,
         29695,
         43736,
@@ -499,7 +502,6 @@
         47307,
         36302,
         13769,
-        59636,
         14666,
         9642,
         29502,
@@ -529,7 +531,6 @@
         56090,
         59136,
         17729,
-        56466,
         22691,
         39037,
         57710,
@@ -584,7 +585,6 @@
         53756,
         59795,
         10156,
-        28950,
         41372,
         6715,
         116,
@@ -603,7 +603,19 @@
         1823,
         17602,
         59798,
-        5335
+        5335,
+        44373,
+        42999,
+        4925,
+        19779,
+        63891,
+        63074,
+        50755,
+        19355,
+        62230,
+        26762,
+        35380,
+        44871
       ]
     },
     "ascendancyAllocations": {
@@ -611,7 +623,17 @@
         39241,
         58932
       ],
+      "campaign-curse": [
+        39241,
+        58932
+      ],
       "campaign-soulless": [
+        39241,
+        58932,
+        33141,
+        33570
+      ],
+      "maps-entry": [
         39241,
         58932,
         33141,
@@ -634,6 +656,16 @@
         28431,
         58751,
         17788
+      ],
+      "endgame-minmax": [
+        39241,
+        58932,
+        33141,
+        33570,
+        36696,
+        28431,
+        58751,
+        17788
       ]
     }
   },
@@ -644,36 +676,23 @@
           "id": "campaign-contagion",
           "level": 1,
           "label": "Contagion before Essence Drain",
-          "summary": "A Witch starts with Contagion as the only real damage spell: cast it into a pack and it spreads its own chaos damage over time debuff to the neighbours. Unearth adds bone constructs from corpses and Withering Presence starts stacking the chaos damage taken debuff. Essence Drain is six levels away, so the opener is deliberately one damage button plus utility.",
+          "summary": "A Witch starts with Contagion: it afflicts one enemy with a chaos damage over time debuff, and when that enemy dies while affected it spreads itself, any curses on it and any other chaos damage over time debuffs to everything nearby; each spread also makes Contagion's own debuff deal 100% more damage, up to 300%. Essence Drain needs character level 6, so the opener is one damage button for the first areas; Unearth's short-lived bone constructs join at 7. Contagion and Essence Drain can both be cast while moving, which is why the build never stops.",
           "main": "Contagion",
           "gems": [
             {
               "slot": "Spread",
               "gems": [
                 "Contagion",
-                "Magnified Area I",
-                "Rapid Casting I"
-              ]
-            },
-            {
-              "slot": "Corpses",
-              "gems": [
-                "Unearth"
-              ]
-            },
-            {
-              "slot": "Wither",
-              "gems": [
-                "Withering Presence"
+                "Magnified Area I"
               ]
             }
           ],
-          "watch": "Contagion is the damage and the spread; do not chase a single rare with it. Withering Presence and Unearth are utility only. The tree is empty at level 1 and the first point at level 2 goes into the Energy Shield cluster beside the Witch start, because every Lich damage node later is paid for with Energy Shield.",
-          "reason": "Authored from the Maxroll leveling section, which levels with Unearth until Essence Drain, and mapped to pinned RePoE 0.5.5.10 availability: Contagion and Unearth drop from area level 1 and Essence Drain from 7. Nothing here is measured.",
+          "watch": "Cast Contagion into the pack and keep moving; it afflicts a single enemy, and the spread only happens when that enemy dies, so finish it rather than walking away. Unearth arrives at level 7 as a body and a corpse tool, not as damage. The tree is empty at level 1 and the first point at level 2 goes into the Energy Shield cluster beside the Witch start, because Eldritch Empowerment later pays for damage with Energy Shield. Socket Magnified Area I only once your first uncut support gem drops; a level-1 character has no support to put in it yet.",
+          "reason": "Authored from the pinned RePoE 0.5.5.10 gem list and poe2db 1.0 skill text: Contagion is tier 1, spreads itself, curses and other chaos DoTs on death and gains 100% more damage per spread up to 300%; Unearth is tier 1. Passive direction comes from the pinned 1.0.0 tree export. Nothing here is a PoB measurement.",
           "goals": [
-            "Buy Contagion and Unearth before the first pack; Contagion is the only damage gem a level 1 Witch needs.",
+            "Pick Contagion from your first uncut skill gem; it is the only damage you need at level 1.",
             "Spend the first point at level 2 on the Energy Shield cluster next to the Witch start.",
-            "Pick up any focus with maximum Energy Shield; the off-hand is not modelled in the gear list."
+            "Put your first uncut support gem into Magnified Area I; there is no support socket before it drops."
           ],
           "lookFor": [
             {
@@ -700,22 +719,63 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "acquisition",
+                "context": "Contagion at character level 1",
+                "status": "validated",
+                "source": "poe2db.tw/us/Contagion: tier 1 and usable at level 1 (read 2026-12-13); Unearth is tier 1 and joins at level 7 in the next step.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Magnified Area I supports Contagion's area",
+                "status": "validated",
+                "source": "poe2db.tw/us/Magnified_Area_I: tier 1, supports area skills; Contagion has the area tag (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "no persistent skill at level 1 / Spirit",
+                "status": "inferred",
+                "source": "Nothing in this step reserves Spirit; the first reservation is Withering Presence at level 10.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; the level-1 tree is empty.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Contagion support slots (default two)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 2,
+                "required": 1
+              }
+            ]
+          }
         },
         {
           "id": "campaign-drain",
           "level": 7,
           "label": "Essence Drain arrives",
-          "summary": "Essence Drain drops from area level 7 and becomes both the single-target and the clear anchor: Contagion first so the pack already carries a chaos DoT, then Essence Drain into the same pack so Contagion's spread carries the Essence Drain debuff as well. Chaos Mastery and Considered Casting are the first two supports, and both are blue, so the Witch can wear them without strength or dexterity.",
-          "switchWhen": "From area level 7, when the Essence Drain gem drops: Contagion first, then Essence Drain; Contagion keeps spreading it.",
+          "summary": "Essence Drain arrives with gem tier 3 (character level 6) and becomes both the single-target and the clear anchor: Contagion first so the target already carries a chaos DoT, then Essence Drain into the same enemy, and when it dies Contagion carries both debuffs into the pack. Chain I is the first support because it makes the Essence Drain projectile chain and apply the DoT to several enemies; its penalty is hit damage, which the debuff ignores. Rapid Casting I is the second tier-1 support.",
+          "switchWhen": "At character level 7, once the tier-3 Essence Drain gem drops: Contagion first, then Essence Drain into the same target; Contagion spreads it when the target dies.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
-                "Considered Casting",
+                "Chain I",
                 "Rapid Casting I"
               ]
             },
@@ -731,16 +791,10 @@
               "gems": [
                 "Unearth"
               ]
-            },
-            {
-              "slot": "Wither",
-              "gems": [
-                "Withering Presence"
-              ]
             }
           ],
-          "watch": "The order matters: Contagion spreads chaos DoTs that already exist, so it goes first on a fresh pack and Essence Drain follows into the same target. The tree has just finished the Energy Shield Delay path; the next two points reach Rapid Recharge, the first real Faster Start of Energy Shield Recharge notable.",
-          "reason": "Authored from the Maxroll level-6 swap and the 1.0 Lich ED Contagion starter indexed on poebuilds.cc; gem availability is pinned RePoE 0.5.5.10. No PoB2 measurement exists for this step.",
+          "watch": "The order matters: Contagion only spreads chaos DoTs that are already on the target when it dies, so put Essence Drain on the same enemy rather than a neighbour. Chain I is a clear support, not a boss support; the 30% less hit damage is irrelevant because the damage is the debuff. Considered Casting and Swift Affliction II are item level 16 and 33 supports and do not exist yet.",
+          "reason": "Authored from the pinned RePoE 0.5.5.10 list and poe2db skill text: Essence Drain tier 3 with a level-6 character requirement, Chain I tier 1, Rapid Casting I tier 1. The level-6 swap also matches the Maxroll leveling section cited by the previous revision; no PoB2 measurement exists for this step.",
           "goals": [
             "Level Essence Drain and Contagion together; Essence Drain is the skill that kills rares.",
             "Take Rapid Recharge before any chaos damage node.",
@@ -775,21 +829,69 @@
             "from": 1,
             "skill": "Essence Drain"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "acquisition",
+                "context": "Essence Drain at character level 7",
+                "status": "validated",
+                "source": "poe2db.tw/us/Essence_Drain: tier 3, character level 6 at gem level 3 (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Chain I and Rapid Casting I on Essence Drain",
+                "status": "validated",
+                "source": "poe2db.tw/us/Chain_I (tier 1, projectile) and poe2db.tw/us/Rapid_Casting_I (tier 1, spell); Essence Drain is a projectile spell (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Contagion spread needs a chaos DoT already on the target",
+                "status": "validated",
+                "source": "poe2db.tw/us/Contagion: spreads itself, curses and other chaos DoTs when the affected enemy dies (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "no persistent skill at level 7 / Spirit",
+                "status": "inferred",
+                "source": "Nothing in this step reserves Spirit; Withering Presence needs level 10 and 30 Spirit.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (default two)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 2,
+                "required": 2
+              }
+            ]
+          }
         },
         {
           "id": "campaign-es",
           "level": 15,
           "label": "Energy Shield shell and the first damage",
-          "summary": "Level 15 is where the defensive shell exists: Pure Energy, Dampening Shield and Rapid Recharge with the recharge smalls between them, plus Raw Power on the spell damage side. Withering Presence and Convalescence both come online from area level 10, and Convalescence is what makes Eldritch Empowerment safe to take at the first trial.",
+          "summary": "Level 15 is where the defensive shell exists: Pure Energy, Dampening Shield and Rapid Recharge with the recharge smalls between them, plus Raw Power on the spell damage side. Withering Presence unlocks at level 10, reserves 30 Spirit and is exactly the Act 1 King in the Mists reward; it is the build's first reservation and the only source of Withered until Wither Away much later. Convalescence also unlocks at 10 but has to wait for a second Spirit source at level 32.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
-                "Considered Casting",
+                "Chain I",
                 "Rapid Casting I",
                 "Arcane Surge"
               ]
@@ -799,7 +901,7 @@
               "gems": [
                 "Contagion",
                 "Magnified Area I",
-                "Rapid Casting I"
+                "Unleash"
               ]
             },
             {
@@ -807,24 +909,13 @@
               "gems": [
                 "Withering Presence"
               ]
-            },
-            {
-              "slot": "Aura",
-              "gems": [
-                "Withering Presence"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Convalescence"
-              ]
             }
           ],
-          "watch": "Convalescence is the enabler, not a luxury: it restarts Energy Shield Recharge, and Eldritch Empowerment only grants its more damage when the Energy Shield sacrifice was fully paid. Keep the pool comfortably above the per-cast cost or the buff silently stops working.",
-          "reason": "Authored from the Maxroll passive and skill progression for the campaign and the 1.0 starter variant; ascendancy effects are from the pinned 1.0 data. Not measured.",
+          "watch": "Withering Presence is 30 Spirit, so with one +30 campaign reward you cannot also run Convalescence: choose the damage aura now and add the defensive cooldown at 32. Keep the pool comfortably above the Energy Shield that Eldritch Empowerment will later sacrifice per cast. Unleash seals Contagion casts and repeats them, which is what turns a single spread into a pack clear.",
+          "reason": "Authored from the pinned 1.0.0 tree export and poe2db 1.0 gem text: Withering Presence level 10 and 30 Spirit, Unleash tier 1 and repeatable-spell only, Arcane Surge tier 1. Spirit comes from the pinned quest-rewards data (+30 Act 1). Not measured.",
           "goals": [
             "Hold both energy shield clusters and Rapid Recharge before taking chaos damage.",
+            "Reserve the first 30 Spirit on Withering Presence; do not add Convalescence until a second Spirit source.",
             "Wear a focus with maximum Energy Shield: it is the largest single Energy Shield slot you can buy at this level.",
             "Take no critical nodes; the build never scales critical hits."
           ],
@@ -836,7 +927,7 @@
                 "+ to Level of all Chaos Spell Skills",
                 "cast speed"
               ],
-              "note": "Kept in the same weapon set as the wand; no off-hand slot is modelled."
+              "note": "Kept in the same weapon set as the wand; no off-hand item is authored in this snapshot."
             },
             {
               "slot": "body armour",
@@ -860,22 +951,63 @@
             "from": 7,
             "skill": "Withering Presence"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence / Spirit at level 15",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit from King in the Mists (Act 1). Withering Presence is 30 Spirit. Convalescence (30) does not fit until the Act 3 +30 reward and a Spirit amulet.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "acquisition",
+                "context": "Withering Presence, Unleash and Arcane Surge at level 15",
+                "status": "validated",
+                "source": "poe2db.tw/us/Withering_Presence (level 10, 30 Spirit), poe2db.tw/us/Unleash (tier 1), poe2db.tw/us/Arcane_Surge (tier 1) (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Unleash on Contagion, Arcane Surge on Essence Drain",
+                "status": "validated",
+                "source": "poe2db.tw/us/Unleash supports repeatable self-cast spells; Contagion is repeatable without a cooldown. poe2db.tw/us/Arcane_Surge supports self-cast spells (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
+              }
+            ]
+          }
         },
         {
           "id": "campaign-trial",
           "level": 22,
           "label": "Eldritch Empowerment and the Spiral cluster",
-          "summary": "The first trial buys Eldritch Empowerment: each spell sacrifices a slice of maximum Energy Shield and that spell deals 30% more damage, and the sacrifice does not interrupt recharge. The tree spends this stretch walking the attribute bridges to the Spiral cluster, where chaos damage, cast speed and chaos resistance sit together.",
+          "summary": "The first trial buys Eldritch Empowerment: each spell sacrifices 5% of maximum Energy Shield and that spell deals 30% more damage, and the sacrifice does not interrupt recharge. The tree spends this stretch walking the attribute bridges to the Spiral cluster, where chaos damage, cast speed and chaos resistance sit together. Considered Casting (item level 16) becomes legal here and is the first real single-target support: 35% more damage for 15% less cast speed.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain I",
                 "Considered Casting",
-                "Rapid Casting I",
                 "Arcane Surge"
               ]
             },
@@ -884,7 +1016,7 @@
               "gems": [
                 "Contagion",
                 "Magnified Area I",
-                "Rapid Casting I"
+                "Unleash"
               ]
             },
             {
@@ -892,26 +1024,14 @@
               "gems": [
                 "Withering Presence"
               ]
-            },
-            {
-              "slot": "Aura",
-              "gems": [
-                "Withering Presence"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Convalescence"
-              ]
             }
           ],
-          "watch": "The trial is gated at level 22, so run it as soon as the level is reached. The tree ends this step on Spiral into Insanity; the Armour and Energy Shield smalls and Spiral into Depression are next, and they are the only armour the build takes.",
-          "reason": "Authored from the first-trial order shared by both references; node choices come from the pinned 1.0.0 tree export. Nothing is measured.",
+          "watch": "The trial is gated at level 22, so run it as soon as the level is reached. Eldritch Empowerment only pays when the 5% sacrifice was fully made, so keep Energy Shield above zero; a broken pool is also a damage loss. The tree ends this step on Spiral into Insanity; the Armour and Energy Shield smalls and Spiral into Depression are next, and they are the only armour the build takes.",
+          "reason": "Authored from the pinned Lich ascendancy data (Eldritch Empowerment: 5% Energy Shield sacrifice, 30% more damage when fully paid) and poe2db Considered Casting (tier 2, item level 16). Node choices come from the pinned 1.0.0 tree export. Nothing is measured.",
           "goals": [
             "Run the first trial at level 22 and take Eldritch Empowerment.",
             "Finish Spiral into Insanity, then take the Armour and Energy Shield smalls toward Spiral into Depression.",
-            "Keep intelligence high enough for Despair at 32; the attribute bridges already carry most of it."
+            "Put Considered Casting on Essence Drain and keep intelligence high for Despair at 31."
           ],
           "lookFor": [
             {
@@ -943,22 +1063,63 @@
             "from": 15,
             "slot": "amulet"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence / Spirit at level 22",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit from Act 1. Withering Presence is 30 Spirit; Convalescence and Blasphemy are deliberately not taken yet.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "acquisition",
+                "context": "Considered Casting at level 22",
+                "status": "validated",
+                "source": "poe2db.tw/us/Considered_Casting: tier 2, item level 16, level 22 meets the drop tier (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Considered Casting on Essence Drain",
+                "status": "validated",
+                "source": "poe2db.tw/us/Considered_Casting supports spells that hit and are cast by you; Essence Drain has a projectile hit and applies the DoT (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
+              }
+            ]
+          }
         },
         {
           "id": "campaign-curse",
           "level": 32,
-          "label": "Despair, Dark Effigy and Temporal Chains",
-          "summary": "Despair and Dark Effigy are both area level 32 gems, and this is the step where the build stops being two spells. Despair lowers chaos resistance, Blasphemy Temporal Chains slows the pack and keeps debuffs on it longer, and Dark Effigy fires chaos projectiles at anything already carrying a chaos DoT.",
+          "label": "Despair, Dark Effigy and Convalescence",
+          "summary": "Despair and Dark Effigy are level-31 skills, and this is the step where the build stops being two spells. Despair lowers chaos resistance by 41-49%, but its curse lands 1.5 seconds after the cast and costs 89 mana at gem level 9; Focused Curse halves the delay. Dark Effigy is one totem with an eight-second duration that only bombards enemies already carrying a chaos DoT. Convalescence joins as soon as a second +30 Spirit source — the Act 3 reward or a Spirit amulet — can pay for it alongside Withering Presence, and it is the button that restarts Energy Shield recharge.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain I",
                 "Considered Casting",
-                "Rapid Casting II",
                 "Arcane Surge"
               ]
             },
@@ -967,34 +1128,25 @@
               "gems": [
                 "Contagion",
                 "Magnified Area I",
-                "Rapid Casting I"
+                "Unleash"
               ]
             },
             {
               "slot": "Curse",
               "gems": [
                 "Despair",
-                "Heightened Curse"
+                "Focused Curse"
               ]
             },
             {
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
-                "Concentrated Area",
-                "Rapid Casting II"
+                "Concentrated Area"
               ]
             },
             {
-              "slot": "Blasphemy",
-              "gems": [
-                "Temporal Chains",
-                "Blasphemy"
-              ]
-            },
-            {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1006,12 +1158,12 @@
               ]
             }
           ],
-          "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Blasphemy reserves Spirit, so do not add Ravenous Swarm on the same budget.",
-          "reason": "Authored from the Maxroll Dark Effigy and Despair notes and the 1.0 starter variant; gem availability is pinned RePoE 0.5.5.10. Neither the effigy nor the curse is measured here.",
+          "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Despair's activation delay and mana cost are why it goes down first, from range, before the DoTs. Only one curse can be on a target until Whispers of Doom at 45, so Temporal Chains waits: Despair is the curse that pays. Blasphemy is not taken yet because it costs 60 Spirit for a single curse and this level cannot afford it.",
+          "reason": "Authored from poe2db 1.0 gem text: Despair tier 9 and level 31, 1.5 s activation delay, -41 to -49% chaos resistance, 89 mana at gem level 9; Dark Effigy level 31, one totem, eight-second duration, targets chaos DoT debuffs only; Convalescence level 10 and 30 Spirit; Blasphemy 60 Spirit per curse with 41-47% less curse magnitude. Gem names and attributes are pinned by RePoE 0.5.5.10 and the tiers and levels come from the poe2db pages. The 29/35/42/49 observed exports already run Contagion + Unleash, Chain I/II, Considered Casting, Swift Affliction II and Despair + Focused Curse; the guide runs behind those links only where the support slot or tier is not yet available. No step is measured.",
           "goals": [
-            "Take Despair, Dark Effigy and Blasphemy Temporal Chains in that order.",
+            "Take Despair, Dark Effigy and Convalescence in that order.",
             "Finish Spiral into Mania for the cast speed and chaos resistance.",
-            "Check Spirit before adding a second persistent buff."
+            "Keep 60 Spirit for Withering Presence plus Convalescence and do not add a second reservation yet."
           ],
           "lookFor": [
             {
@@ -1042,22 +1194,71 @@
             "from": 22,
             "skill": "Despair"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence + Convalescence / Spirit at level 32",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit from Act 1, plus +30 on the authored level-32 amulet = 60. Withering Presence 30 + Convalescence 30 = 60; the Act 3 +30 and Blasphemy (60) are headroom that does not exist yet.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "acquisition",
+                "context": "Despair, Dark Effigy, Convalescence and Focused Curse at level 32",
+                "status": "validated",
+                "source": "poe2db.tw/us/Despair (level 31), poe2db.tw/us/Dark_Effigy (level 31), poe2db.tw/us/Convalescence (level 10), poe2db.tw/us/Focused_Curse (tier 2, item level 16) (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Dark Effigy totem needs a chaos DoT on the target",
+                "status": "validated",
+                "source": "poe2db.tw/us/Dark_Effigy: bombards enemies afflicted by chaos damage over time debuffs (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Focused Curse on Despair, Concentrated Area on Dark Effigy",
+                "status": "validated",
+                "source": "poe2db.tw/us/Focused_Curse supports curse skills; poe2db.tw/us/Concentrated_Area supports area skills; Dark Effigy is an area totem (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
+              }
+            ]
+          }
         },
         {
           "id": "campaign-soulless",
           "level": 45,
           "label": "Soulless Form and Whispers of Doom",
-          "summary": "The second trial is Soulless Form: mana regeneration derived from life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. The tree reaches Whispers of Doom in the same stretch, which is what lets Despair stay self-cast while Blasphemy runs Temporal Chains, and Night's Bite sits on the same path and adds extra chaos damage to spell hits, which the damage over time does not use, so treat it as a free pickup rather than a damage engine.",
+          "summary": "The second trial is Soulless Form: mana regeneration derived from 6% of maximum life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. Whispers of Doom is the keystone that allows a second curse, so Temporal Chains can be self-cast beside Despair; it also doubles curse activation delay, so Temporal Chains takes three seconds and Despair is back at 1.5 seconds because Focused Curse halves the doubled delay. Swift Affliction II is available from item-level-33 areas late in the campaign and joins here once the fourth support slot is open; Rapid Casting II (item level 45) also unlocks here. Night's Bite on the path is only a hit-damage node that is refunded at 85.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain I",
                 "Considered Casting",
-                "Rapid Casting II",
+                "Swift Affliction II",
                 "Arcane Surge"
               ]
             },
@@ -1065,7 +1266,8 @@
               "slot": "Spread",
               "gems": [
                 "Contagion",
-                "Magnified Area II",
+                "Magnified Area I",
+                "Unleash",
                 "Rapid Casting I"
               ]
             },
@@ -1073,28 +1275,25 @@
               "slot": "Curse",
               "gems": [
                 "Despair",
-                "Heightened Curse",
-                "Ritualistic Curse"
+                "Focused Curse"
               ]
             },
             {
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
                 "Concentrated Area",
                 "Rapid Casting II"
               ]
             },
             {
-              "slot": "Blasphemy",
+              "slot": "Hex",
               "gems": [
-                "Temporal Chains",
-                "Blasphemy"
+                "Temporal Chains"
               ]
             },
             {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1104,14 +1303,21 @@
               "gems": [
                 "Convalescence"
               ]
+            },
+            {
+              "slot": "Power",
+              "weaponSets": [2],
+              "gems": [
+                "Sigil of Power"
+              ]
             }
           ],
-          "watch": "Soulless Form makes mana a life-based resource; keep a mana flask and do not reserve the last of your mana. Whispers of Doom is a keystone, so it costs one point and changes the whole curse plan rather than adding a number.",
-          "reason": "Authored from the second-trial order in both references and the Maxroll curse plan; the keystone and nodes come from the pinned 1.0.0 tree export. Not measured.",
+          "watch": "Soulless Form makes mana a life-based resource: keep a mana flask, watch the Despair and Temporal Chains mana costs (89 and 76 at their lowest gem levels, and higher as the gems level) and do not reserve the last of your mana. Whispers of Doom doubles the delay: Temporal Chains takes three seconds to land, while Focused Curse keeps Despair at 1.5 seconds, so cast curses before the pack reaches you. Do not move Temporal Chains into Blasphemy yet: 60 Spirit is not available at this level.",
+          "reason": "Authored from the pinned Lich tree (Soulless Form, Whispers of Doom: additional curse and doubled activation delay) and poe2db gem tiers (Swift Affliction II tier 3, Rapid Casting II tier 4). The second-curse plan is the same shape as the 1.0 references, which run a self-cast Despair and a Temporal Chains curse together; the 42 and 49 exports already pair Despair + Focused Curse with Blasphemy Temporal Chains or Cursed Ground.",
           "goals": [
             "Run the second trial at level 40 and take Soulless Form.",
-            "Allocate Whispers of Doom, then keep Despair self-cast and Temporal Chains on Blasphemy.",
-            "Take Night's Bite before the campaign ends."
+            "Allocate Whispers of Doom, then keep Despair and Temporal Chains self-cast.",
+            "Add Swift Affliction II to Essence Drain and Rapid Casting II to Dark Effigy."
           ],
           "lookFor": [
             {
@@ -1143,7 +1349,56 @@
             "from": 32,
             "link": 5
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence + Convalescence / Spirit at level 45",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit Act 1 and +30 Act 3, plus +35 on the authored amulet = 95. Withering Presence 30 + Convalescence 30 = 60. Temporal Chains is self-cast and reserves nothing.",
+                "available": 95,
+                "required": 60
+              },
+              {
+                "check": "acquisition",
+                "context": "Swift Affliction II, Rapid Casting II, Temporal Chains and Sigil of Power at level 45",
+                "status": "validated",
+                "source": "poe2db.tw/us/Swift_Affliction_II (tier 3, item level 33), poe2db.tw/us/Rapid_Casting_II (tier 4, item level 45), poe2db.tw/us/Temporal_Chains (level 22), poe2db.tw/us/Sigil_of_Power (level 1, granted by the Chiming Staff) (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Swift Affliction II on Essence Drain, Rapid Casting II on Dark Effigy",
+                "status": "validated",
+                "source": "poe2db.tw/us/Swift_Affliction_II supports non-ailment damage over time; poe2db.tw/us/Rapid_Casting_II supports spells (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Chiming Staff in weapon set 2 grants Sigil of Power",
+                "status": "inferred",
+                "source": "Authored level-45 gear places a Chiming Staff in weapon set 2; the base grants Sigil of Power. The focus in set 1 is described in prose and not modelled.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
+              }
+            ]
+          }
         }
       ]
     },
@@ -1153,16 +1408,16 @@
           "id": "maps-entry",
           "level": 58,
           "label": "Void, Lingering Horror and the first recharge cluster",
-          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses.",
+          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. Heightened Curse arrives at item level 55; Heightened (140% cost) and Focused Curse (120%) make Despair expensive, and Efficiency II (40% less cost) brings the combined multiplier back to about 101% of the base cost. Chaos Mastery also unlocks here but goes on Dark Effigy first: Essence Drain already holds four supports, and its fifth slot needs a Perfect Jeweller's Orb. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses, and Ravenous Swarm adds three to five untargetable swarms that poison and break armour within four metres.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain II",
                 "Considered Casting",
-                "Rapid Casting II",
+                "Swift Affliction II",
                 "Arcane Surge"
               ]
             },
@@ -1170,8 +1425,9 @@
               "slot": "Spread",
               "gems": [
                 "Contagion",
+                "Unleash",
                 "Magnified Area II",
-                "Rapid Casting I"
+                "Rapid Casting II"
               ]
             },
             {
@@ -1179,7 +1435,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Ritualistic Curse"
+                "Focused Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1192,14 +1449,13 @@
               ]
             },
             {
-              "slot": "Blasphemy",
+              "slot": "Hex",
               "gems": [
-                "Temporal Chains",
-                "Blasphemy"
+                "Temporal Chains"
               ]
             },
             {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1211,24 +1467,26 @@
               ]
             },
             {
-              "slot": "Power",
+              "slot": "Swarm",
               "gems": [
-                "Sigil of Power"
+                "Ravenous Swarm"
               ]
             },
             {
-              "slot": "Movement",
+              "slot": "Power",
+              "weaponSets": [2],
               "gems": [
-                "Blink"
+                "Sigil of Power"
               ]
             }
           ],
-          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2, so it is a swap, not a mapping skill. Void only pays on cursed enemies, which is why Despair is cast before anything else on a rare.",
-          "reason": "Authored from the Maxroll maps rotation and the 1.0 starter variant; the passive allocation is mapped to the pinned 1.0.0 tree geometry. No PoB2 code is committed for this step.",
+          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2: it is a ground sigil, so place it, stand in it and spend mana for up to four stages, then swap back. Convalescence must be active in both weapon sets or the staff swap turns it off. Blink is not taken: 60 Spirit and a slot in both sets is too much for a movement skill that does no damage. Each skill gem needs its own orb: a Greater Jeweller's Orb for Essence Drain's four supports, and a Lesser each for the three-support Contagion, Despair and Dark Effigy links. The fifth Essence Drain support (Chaos Mastery) waits for a Perfect orb at 85. If Spirit is short, Ravenous Swarm is the first reservation to drop, not Convalescence.",
+          "reason": "Authored from poe2db item levels (Chaos Mastery and Heightened Curse tier 5 at item level 55, Magnified Area II and Efficiency II tiers 3/4) and the 1.0 reference shape, which runs Chaos Mastery and Heightened Curse only in maps. The 4-support Essence Drain matches the observed level-69/70/71 links; the 5-support form appears at 85. The passive allocation is mapped to the pinned 1.0.0 tree geometry. The PoB2 code is generated by the pinned v0.25.0 runtime; no step is a damage measurement.",
           "goals": [
             "Take Void before any further spell damage.",
             "Buy a Chiming Staff for weapon set 2 and put Sigil of Power on the bar.",
-            "Hold 75% elemental resistance and real chaos resistance before entering red maps."
+            "Hold 75% elemental resistance and real chaos resistance before entering red maps.",
+            "Keep Convalescence active in both weapon sets before you start swapping to the staff."
           ],
           "lookFor": [
             {
@@ -1261,22 +1519,71 @@
             "from": 45,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence + Convalescence + Ravenous Swarm / Spirit at level 58",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit in Act 1 and +30 in Act 3 = 60 before the Act 5 +40; authored amulet +40 and ring +15 = 55, so 115. Withering Presence 30 + Convalescence 30 + Ravenous Swarm 30 = 90. Blasphemy 60 still does not fit.",
+                "available": 115,
+                "required": 90
+              },
+              {
+                "check": "acquisition",
+                "context": "Heightened Curse, Efficiency II, Chain II and Chaos Mastery at level 58",
+                "status": "validated",
+                "source": "poe2db.tw/us/Heightened_Curse (tier 5, item level 55), poe2db.tw/us/Efficiency_II (tier 4, item level 45), poe2db.tw/us/Chain_II (tier 2, item level 16), poe2db.tw/us/Chaos_Mastery (tier 5, item level 55; placed on Dark Effigy until the fifth Essence Drain slot) (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Heightened + Focused + Efficiency II on Despair; Chaos Mastery on Essence Drain and Dark Effigy",
+                "status": "validated",
+                "source": "poe2db.tw/us/Heightened_Curse (curse support, 140% cost), poe2db.tw/us/Focused_Curse (curse support, 120% cost), poe2db.tw/us/Efficiency_II (40% less cost, cannot support Spirit-reserving skills), poe2db.tw/us/Chaos_Mastery (+1 level to chaos skills) (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Sigil of Power needs the caster to stand in the sigil",
+                "status": "validated",
+                "source": "poe2db.tw/us/Sigil_of_Power: 3 m radius, buff while standing in it, 10 s cooldown, up to four stages (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
+              }
+            ]
+          }
         },
         {
           "id": "maps-es",
           "level": 70,
           "label": "Melding, Pure Chaos and the Spirit budget",
-          "summary": "The Atlas step is the Energy Shield step: Essence Infusion, Soul Bloom, Melding and Pure Chaos, with Faster Start of Energy Shield Recharge on every small in between. Ravenous Swarm joins as a second persistent buff and competes with Convalescence for Spirit.",
+          "summary": "The Atlas step is the Energy Shield step: Essence Infusion, Soul Bloom, Melding and Pure Chaos, with Faster Start of Energy Shield Recharge on every small in between. The campaign supplies 100 Spirit and the authored gear another 93, so Blasphemy can finally carry Temporal Chains as an aura while Despair stays self-cast — 60 Spirit for one curse, and 41-47% less curse magnitude. Ravenous Swarm is the last 30 Spirit; Convalescence keeps the recharge button.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain II",
                 "Considered Casting",
-                "Rapid Casting II",
+                "Swift Affliction II",
                 "Arcane Surge"
               ]
             },
@@ -1284,8 +1591,9 @@
               "slot": "Spread",
               "gems": [
                 "Contagion",
+                "Unleash",
                 "Magnified Area II",
-                "Rapid Casting I"
+                "Rapid Casting II"
               ]
             },
             {
@@ -1293,7 +1601,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Ritualistic Curse"
+                "Focused Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1309,11 +1618,12 @@
               "slot": "Blasphemy",
               "gems": [
                 "Temporal Chains",
-                "Blasphemy"
+                "Blasphemy",
+                "Magnified Area II"
               ]
             },
             {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1332,23 +1642,18 @@
             },
             {
               "slot": "Power",
+              "weaponSets": [2],
               "gems": [
                 "Sigil of Power"
               ]
-            },
-            {
-              "slot": "Movement",
-              "gems": [
-                "Blink"
-              ]
             }
           ],
-          "watch": "Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and do not reserve below it. If Spirit cannot carry both Convalescence and Ravenous Swarm, Convalescence is the survivability pick and Ravenous Swarm the damage pick.",
-          "reason": "Authored from the Maxroll endgame Energy Shield plan and the 1.0 starter variant, with the Spirit warning taken from the Maxroll FAQ. Element values are not measured.",
+          "watch": "Blasphemy's curses have 41-47% less magnitude, so aura Temporal Chains is a slow and a debuff-extender, not a damage multiplier; the self-cast Despair is the curse that adds damage. Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and never reserve below it. Essence Drain stays at four supports here; the fifth (Chaos Mastery) needs a Perfect Jeweller's Orb at 85. If Spirit is tight, drop Ravenous Swarm first; without the authored Spirit rolls on body, amulet and ring, even that is not enough for a 60-Spirit Blasphemy, so either Convalescence or Blasphemy must go. Keep Convalescence if you are dying to burst, Blasphemy if you need the slow.",
+          "reason": "Authored from poe2db 1.0 reservation costs (Blasphemy 60 per curse, 41-47% less magnitude; Ravenous Swarm 30 Spirit; Convalescence 30 Spirit) and the pinned quest Spirit rewards, plus the 1.0 reference shape in which the Despair curse is self-cast. The Energy Shield plan follows the pinned tree. Element values are not measured.",
           "goals": [
             "Finish the recharge cluster and Melding before buying damage gear.",
-            "Add Ravenous Swarm only after the extra Spirit from amulet and body armour.",
-            "Run the third trial at level 60 for Eternal Life as soon as it is available."
+            "Move Temporal Chains into Blasphemy only when the Spirit budget reaches 150.",
+            "With this order, run the third trial at level 60 for Eternal Life; it can be taken with the second award instead of Soulless Form."
           ],
           "lookFor": [
             {
@@ -1381,7 +1686,56 @@
             "from": 58,
             "slot": "body"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 70",
+                "status": "inferred",
+                "source": "Pinned quest rewards: 30 + 30 + 40 = 100 Spirit; the authored body +30, amulet +45 and ring +18 are target gear, not observed. Total 193: Withering 30 + Convalescence 30 + Ravenous Swarm 30 + Blasphemy 60 = 150. Without the gear rolls, 100 cannot hold all four: keep Withering + one of Convalescence/Blasphemy (90) and drop the rest.",
+                "available": 193,
+                "required": 150
+              },
+              {
+                "check": "acquisition",
+                "context": "Blasphemy at level 70",
+                "status": "validated",
+                "source": "poe2db.tw/us/Blasphemy: tier 8, level 26, 60 Spirit per socketed curse (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Magnified Area II on the Blasphemy curse and Contagion",
+                "status": "validated",
+                "source": "poe2db.tw/us/Magnified_Area_II supports area skills; Temporal Chains and Contagion are area skills; support gems can be used in more than one skill (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "two curses need Whispers of Doom",
+                "status": "validated",
+                "source": "poe2db.tw/us/Whispers_of_Doom: an additional curse, and doubled curse activation delay; the default limit is one curse per target (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 4,
+                "required": 4
+              }
+            ]
+          }
         }
       ]
     },
@@ -1391,16 +1745,17 @@
           "id": "endgame-es",
           "level": 85,
           "label": "Eternal Life and Crystalline Phylactery",
-          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree adds Heavy Buffer and the last Faster Start of Energy Shield Recharge smalls around it.",
+          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree refunds Night's Bite (spell hits, which the damage over time does not use) and Open Mind (mana regeneration, which Soulless Form replaces) and spends the eighteen points gained here on the recharge and Energy Shield cluster, Heavy Buffer, the two Withered Effect smalls and Wither Away: unwithered enemies are Withered for eight seconds when they enter your Presence, and Withered magnitude is 20% higher. A Perfect Jeweller's Orb opens the fifth Essence Drain slot for Chaos Mastery.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain II",
                 "Considered Casting",
-                "Rapid Casting II",
+                "Swift Affliction II",
+                "Chaos Mastery",
                 "Arcane Surge"
               ]
             },
@@ -1408,8 +1763,9 @@
               "slot": "Spread",
               "gems": [
                 "Contagion",
+                "Unleash",
                 "Magnified Area II",
-                "Rapid Casting I"
+                "Rapid Casting II"
               ]
             },
             {
@@ -1417,7 +1773,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Ritualistic Curse"
+                "Focused Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1433,11 +1790,12 @@
               "slot": "Blasphemy",
               "gems": [
                 "Temporal Chains",
-                "Blasphemy"
+                "Blasphemy",
+                "Magnified Area II"
               ]
             },
             {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1456,23 +1814,19 @@
             },
             {
               "slot": "Power",
+              "weaponSets": [2],
               "gems": [
                 "Sigil of Power"
               ]
-            },
-            {
-              "slot": "Movement",
-              "gems": [
-                "Blink"
-              ]
             }
           ],
-          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, the damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat rather than a formality. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield, which is another reason to keep the pool above zero.",
-          "reason": "Authored from the third and fourth trial order in both references; the ascendancy effects are pinned 1.0 data and the tree is the 1.0.0 export. Not measured.",
+          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield. The two refunds cost gold at 1.0 prices that the pinned data does not record; they can be deferred until the Wither Away path is affordable.",
+          "reason": "Authored from the pinned Lich ascendancy data and the 18 supplied 1.0 Witch Lich exports: Wither Away appears in 9 of 10 level-85-plus exports, Night's Bite in none and Open Mind in one; Devoted Protector is not taken by any observed level-85-plus export either. The refunds and the Wither Away path are checked by the structural verifier; they are not a PoB damage measurement.",
           "goals": [
             "Run the fourth trial at level 75 and take Crystalline Phylactery.",
+            "Refund Night's Bite and Open Mind, then take the Withered Effect smalls and Wither Away.",
             "Socket a maximum Energy Shield jewel in the phylactery.",
-            "Take Heavy Buffer, then the recharge smalls toward Dependable Ward."
+            "Keep Convalescence active in both weapon sets while the staff swap is part of your rotation."
           ],
           "lookFor": [
             {
@@ -1502,22 +1856,65 @@
             "from": 70,
             "jewel": "maximum Energy Shield jewel"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 85",
+                "status": "inferred",
+                "source": "Pinned quest Spirit 100 plus authored body 35 + amulet 50 + ring 20 = 205. Requirement 150.",
+                "available": 205,
+                "required": 150
+              },
+              {
+                "check": "acquisition",
+                "context": "Wither Away and the refunded nodes at level 85",
+                "status": "validated",
+                "source": "Pinned tree: Wither Away (44373) is three points from the allocated chaos wheel through the two Withered Effect smalls (26762, 35380); Night's Bite (56466) and Open Mind (59636) only affect hits and mana regeneration. poe2db.tw/us/Chaos_Mastery plus the fifth Essence Drain slot from a Perfect Jeweller's Orb (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "two refunds and eighteen allocations between level 70 and 85",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta (92 - 2 + 18 = 108); the 1.0 gold cost of a refund is UNKNOWN at the pin.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Wither Away depends on Withering Presence or another Withered source",
+                "status": "validated",
+                "source": "poe2db.tw/us/Withering_Presence withers enemies in your Presence; the Wither Away notable withers enemies that enter it (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 5,
+                "required": 5
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The level-100 target is the same shell at the top of its range: a +3 chaos wand with cast speed, a Chiming Staff with 100% increased Spell Damage in the second set, a doubled maximum Energy Shield jewel and 20% quality on Essence Drain, Contagion and Despair. Preservation and Illuminated Crown are the last two notables.",
+          "summary": "The level-100 target is the same shell at the top of its range: a +3 chaos wand with cast speed, a Chiming Staff with 100% increased Spell Damage in the second set, a doubled maximum Energy Shield jewel and 20% quality on Essence Drain, Contagion and Despair. Dark Entries (+1 to all chaos skills) and Patient Barrier (50% maximum Energy Shield, 20% slower recharge start) are the last two notables.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chaos Mastery",
+                "Chain II",
                 "Considered Casting",
-                "Rapid Casting II",
+                "Swift Affliction II",
+                "Chaos Mastery",
                 "Arcane Surge"
               ]
             },
@@ -1525,8 +1922,9 @@
               "slot": "Spread",
               "gems": [
                 "Contagion",
+                "Unleash",
                 "Magnified Area II",
-                "Rapid Casting I"
+                "Rapid Casting II"
               ]
             },
             {
@@ -1534,7 +1932,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Ritualistic Curse"
+                "Focused Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1550,11 +1949,12 @@
               "slot": "Blasphemy",
               "gems": [
                 "Temporal Chains",
-                "Blasphemy"
+                "Blasphemy",
+                "Magnified Area II"
               ]
             },
             {
-              "slot": "Aura",
+              "slot": "Wither",
               "gems": [
                 "Withering Presence"
               ]
@@ -1573,22 +1973,18 @@
             },
             {
               "slot": "Power",
+              "weaponSets": [2],
               "gems": [
                 "Sigil of Power"
               ]
-            },
-            {
-              "slot": "Movement",
-              "gems": [
-                "Blink"
-              ]
             }
           ],
-          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
-          "reason": "Authored level-100 target from both references. The exact 1.0 quality values and the affix ranges on the rares are UNKNOWN at the pinned data and are not measured.",
+          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge is your limiter, keep the three points in recharge smalls instead and take Dark Entries alone. The Intelligence path to Patient Barrier is a minority choice in the observations; the notable itself is universal, so take the three points if the pool is the limiter. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
+          "reason": "Authored level-100 target from the 18 supplied 1.0 Witch Lich exports: Dark Entries and Patient Barrier each appear in all 10 level-85-plus exports; the path costs are checked against the pinned tree; the Intelligence route to Patient Barrier appears in only 2 of the 10 observed level-85-plus exports while the notable appears in all 10. The exact 1.0 quality values and rare affix ranges are UNKNOWN at the pinned data and are not measured.",
           "goals": [
+            "Take Dark Entries for +1 to all chaos skills before any further spell damage.",
+            "Take Patient Barrier only if the Energy Shield pool, not the recharge start, is the limiter.",
             "Push Essence Drain, Contagion and Despair to 20% quality before buying another damage roll.",
-            "Finish Preservation, Illuminated Crown and the ailment threshold cluster.",
             "Keep chaos resistance capped with Eternal Life allocated."
           ],
           "lookFor": [
@@ -1621,7 +2017,42 @@
             "from": 85,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 100",
+                "status": "inferred",
+                "source": "Pinned quest Spirit 100 plus authored body 40 + amulet 55 + ring 22 = 217. Requirement 150.",
+                "available": 217,
+                "required": 150
+              },
+              {
+                "check": "acquisition",
+                "context": "Dark Entries and Patient Barrier at level 100",
+                "status": "validated",
+                "source": "Pinned tree: Dark Entries (+1 level of all chaos skills) is five points from the allocated chaos wheel; Patient Barrier is three points from the allocated Energy Shield wheel (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no further refunds; 15 points from 85 to 100",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point budget: 123 nodes at level 100 with 24 campaign points.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 5,
+                "required": 5
+              }
+            ]
+          }
         }
       ]
     }
@@ -1644,55 +2075,39 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvvdToFTV1TO1tMx_iU6cqcRJ96Smk87G6c7lFEQeSehQAAcA7Wiu9iH2CfdJtg4ASqQs2VIUbztZ3rgs_gAH5_c7HyD76d8-L0pyDVIxwS8GwdAfEOC5KBifXQx--_DT6Xjwt2cnT99RPf91-qJmJd4Jn50Q8tR8ItcMbt6IAi4GH96_ejUgeUmVeksXcDH4yHQ-H5B8TiXNNchf4BrK57UW9vkpLRUMiKZyBvr3RgT_n8GALCjjVyL_BPpnKerqYhAMCFU58OJyPfwvDEcvcdCLQTIenBmpXmtYKEJzza4Bf78CfTEYDZ6dPHWfCCvMeJrpEke5JgH5n__6b3IpuKYzJjiZwFRIIK-UAp4DeSkp4wNSK7iCXPDiI9BKcDOuXcLZxuBhe_CRGbwzFqFSsmtQh4wZdQRO7KAc5GxJruYMyoKoOZQlobwgeg5kyqTSpKALOoND5onb84ShnacsJJqSvFpU4gbkArheTXRVMUlLkpe10iAPmSppTxXZqV6CqiiTHnlJ5Sfyajpls6WZ6gMsKoETXc4p4wepLm3PE1vVXYm6LEEp8pOQCzPBxzlTFUhFxJS8FGJxyAyj9gzJ2Mzwu2CFR35hfAaS8Rn5u5BSyA37SMDgmMGXqG_c8TLfTPoGTHx65F0tAVUlVMdQTJNJXcxAHzJR1p5o7FxPg-S0JL-wKZgZLuVSaVqWjAN5N1-WJuCXh0wT-B0X9-2KTM4wnxaMny7o53uGJOTpmUkB5terT6wsm2xgPqzTQfPxC_PBMzsAKekE889VJYEWNnM9X093SctcmeE3bphrwOmkhOJioGUNg2dPf4YFyUXNtbl7TSWjXL8uLgYrWQaE0wVcVZB3LrokGAzIv2paMr28GPgDonCizuvvSrpEL7MT_1yKCS0DNz2ZwQIffgOaFlRTq8azn_GHEflnWLSm7Mp-dofwb-iMsymD4rkEelVXlZC6vY7VfYIPkNf3LseN0Rn32JVtF3L_Rb6nFSsuqdKMz7as0dwm7v7-S2yPeuwKt0p4a4H28Q3nvhSyUlivHsa7f-NApZ639bW6dI-e3HPH6mY13X76-Mj0HKd7GHXY0dHiEkzGaStmdZOs796jo1vjHautLQLu1NtZk2Y3M-7eIGlD9xuo7GFM4CZxc6y1vzG5U_xoh-Lboxyr865E--clgwHeUAQXyy15yUIEd3_frNQe8-iKsk2-A5YnuGIFSLgj966faRLw3gvdHP0r1M8d4vaV5vHAqF3x3MOorwWjHinK2GX4HmXAvTp6nCjjKNrk8SOPIOmhRw89euhxIPTYucDnMqccrmo5gy3rs3eJub3v4lojHru2bcJ9Q6hqZ67qYVXPTh3TMzxOnLTT3f9UoNRR3PNa0l5tB6vtJUzt4w-WTq9pCbjb2dXaxo090ur68a-QWttzHw7Ej91XfPxYPPR7LN5j8R6L91j88WPxnbmqx-I9Fv_-sPhOd388oPIxYvFvQG2PC4vflVYfERY_6uBdD8R7IN4D8bvr-YcbcUdJP6Kmm4G_YllvjddD8h6S95D8O4Tkl7VUDwaQHGxoa2t16T7Hdg8eq5rVfAdUKVTJq-kUcr3F3H8HNptr4FifrO72rE7rUY8O1S0C7mdti9wezNxUfmpmaFl8DRn3sPpqiKMN3xKmB2DrapMD15LqnSm7_YjJ2gfAr87YX6EgbZf1_zP42hrVL0qqqjksHiywmy6v-XbVWn-3vnh1X4B3hzrWRzYFeyT6ak2wVlXr4n1KWj16rH5ac_ZEU080PS6i6Qu_edlTTD3F1FNM3zXK6SmmnmK6i2LacO9NlukYmukoB98pa0829WTT90w27XZnplFMpVluBtrm0utHDlvk5thHO_YuWXturefWem7tu0edPbfWc2s9t9Zza98Dt_b1_uZYT7f1dFtPt33XwKen23q6rafberqtp9t6uq2n23q67VtBnj3d9i2jzp5u6-m2nm7r6bZviG7rKOod_lGSh1LTFZux8tepm2OtJXMdj8K5O_epqT3OsVrqyrSfkt6Ia8A_3PJw6YnxT-9BgbymeqPnNvf2yVDdIY5PVJsiHU7fHvffG3rKtqdse8r2uwbPPWXbU7Y9ZdtTtj1l21O2PWXbU7bfCvLsKdtvGXX2lG1P2faUbU_ZfquU7dUNlYuHUtN7eg1c1MpN0s7y9gZxd-7TU2eg43uRjlQ9td1T238utX3M_wvuie2e2O6J7e-6xeiJ7Z7Y7ontntjuie2e2O6J7Z7Y_laQZ09sf8uosye2e2K7J7Z7Yrsntntiuye2e2L7S4jtwG8z24FvT23_gisxnxaMny7o557E7knsnsT-vtuJnsTuSeyexO5J7J7E7knsnsTuSexvBXn2JPa3jDp7ErsnsXsSuyexexK7J7F7ErsnsfcjsQlxn5T5_YMEINRqxSxmNECiu4K8TW4bantFh5AJTIUEssEmawnwO0jFBL8YBP_0ByQvqVK4jKD5nduT3-4axYRRXDZPRWgjA2dt_6YuBgPCRQH4y9ltsUb2MHlbCkKlZNegHliaMExiL8zSLPEiP4pTL45GUerF8XgUbJM0cOfeOcjZklzNGZQFUXMoy40_x13QBUUy8EGlD0ZJ4pklRGEcevEoyrx4FI-9LI1DL4hGaeYFcZqmXjDKRpEXjMdx4oVZ4oedRUdp5IdeHGRp0lYADuiPvCQIxrGXZGmUblNJGFqVlIVkOp-TV4sK4x1juPNnbmi5-tPkD6uVcTL2rGaCaOzU48fB3jqK_VGjqTAOsp36irIwDrZpLU392OkuHiVJ0mgwjJPYS6I0G3nJOBrjzywKd2s2spp15I5HWk230ewtnP7wak3idB_dxuN45KVhFm_RcpxF8RZdB1kY-14Y-OOg0Xsy2u6twTjzGxuMx-EIfybpVktEyXibPfw4jNZWCbMdtvF322b_f3v5f2mVYBym-5gmiYLY2mecBqmXxeOka6kkjjbsNQqz_awWplmwsp3vb40fa8EoQPGiZLTNmlHmRyMXY1E2Ht9r33QcZB0rx6NRkt1n69TPfC9JwyD1kjRO8WcWJV4yGgV-1xNcrAZR6iVZlLq49VI_HSdeGqaj0TY_OepfODwK14ni7AD_CdJR6AVhlI68wPjDTo9KxuPEC9I4y3Z71zgLIi_IgiA8ztNCvOt8zPhMlKYRXhkH8VavQ3-Lsmw82tPrgtFoi-_FWRKE93tgGh3ih4d64MF_he7P97ogca4XJoHzPx_VGfrRLU8MxmnLHdOx73vjKM68cZJmt7zTD6LAC_xofJenxihcx19xyq_ttUkyanwXDeuF4zgK7vDjNI673hzG0bibQ2PfePZtL08zxCwjg1x2efw6zzq_91HOOPDDrImB0EcvD00kdOLBj-JVVCRJvF9sjP3I9-KxGSfzEXpnYZRsxkya7Y6cJIizO-InSeONKPLD8N6cHo3SblwFsR95aRjjlV0xduDXYR-4KwhSz0RZHEVfHGp-GmyNtziLgltBNwoSG3mjOIzvD78gSbtBGKSj7KuE4mg8PiQgg9iP7wvLUYzXR-kobkJ0nCX-KlCDeOyFWRyF24LWz0aZFwUhBur-ARyPY3-_ME6z7EuCORqF20I6HIfrQuePQy-OR1H0Zwd5NErSI0N9lAR7BXySjbLkkLDffVbwz4rw6GHCPImi5PHEeuqHhxffg2P9q0Z5mBm93x3fe0X22P8qkZ2m2XcT37dh8WZM48_xXZGNZCoyqOa3S8GnbObIVPvhCgyRjLdXD6zOD7vLhDx9zataE14vJiAvBsnYkssXA-CwWJosYSdrPaw0NoQXg7eCQ-fx1-qFUKp5_unZalIrrf1ofn8rNKhnXfr0F5bPTW7KBf9XDVJIdSqmpzeSAiYfTa79YZgM_ZOT7ntMEUoqKf6AXLMSiJ5TTUqg14A3ctM2WG6TiGuQRLMFkAIm9XTqWcizIpdzUTF8ixP4zOxevH3_pfhAtCBwDXKp53idSlG7XkRjB6yfEC1mgBt3eHFJ8hKoJJSoXAJwcsP0nOgbQXKqtBp2mDGmzDiK8VkJp3Y4Qrm6AXlOKNFCw8Iua8okKCfTesmKUE3QAkb4Eg9ILklOpVwaSddr8IgShGmcUPBySW6E1HMjkXlwqkFucNpCttQzp4qUlBdQDBuKj5TInDYiSVBMaYqvG2Lp1mYq-QRQKaMMkERpmn9CUczyK5p_GpIPc7CeYClqprbStF6XxvL2xbGEcatIIQtUrqK5ZFOWwwY_XqF0FQowFZIscMfBupBHJMyAAx4HIQvKKZlKsSAlTnszR_erqNTIpOGSnNtp-gk4mSwrqhSo7lQePsjJVAL8G8xLZiwtNC3diJQvN8STgBtKyrrvlHFalktSiHpSAhEciBL5J8CDM3_ADZRoLLMvbEOlNITNxnqFKK2L_mQqOLnSbhnd5947vsdbNeKTmpWFWaEiXJBcMs1yWtq6b55qX1X2UIkikyUpQLEZH5LXmsiam7cXjKOfUblYnpNg6JOqVnMo0BS5lm48TRdQkAlgHJEwOU2SH0ghbribzIansTNT5BPThAMUJsIW1r0KJjFucKKZBLDuSOb0WuRpkP6IB6s-S1GWZEt-mtWsAAy3udaVOj87W9hnh7PZWSUgPDP6ODWPqTOwA5wWOMBpyfL5aes--QtK85OQE1YUwMl7pkERf5gME4_UVWGOPoV-mJ762akfo-tRdyEIT4Pgr2bFRviXr56_fP_8xYvgw4_KKO7Vy1bcGslLoLMaMOYkGpjxAj5D0V5KJcBIp4Z53lrM2Zvgt5v_1NEfl5eK_AUHv1wlaPSQj02CviXgE8K0Im9wc3GpWa5IhdEgYVpjGNBai4VZI74GUrWyU62gMKHntkFbNsPE9VdrSIwndg0GuTZJVEynLGe0RC0MfQKf0d883NM02mKYSqc01wo1sSTv4Z14ZXU-DHyvcVilobLR8k68IAugqpZmj3d4cmKKIuOzE4eh8bmVrj30wK7jnNvsti5QKEshRaVs7qB4ENts4JLRkPwDoCK_caCYmXckUapIrRnu8pKaa7bpqG4f0mUWzO4tX7C8Lfo-5hw1N2nXTLRRVbkWtirRhc3NaB1zwZzAN_UF6w1e6r5qayvRQlgz2SmdsRSu177U3ZFc0LJUZAL4HQ9z_6NJ-sZfrZPbQ3LrFDSBnNYKtu_jmfpW0aUiotYukaIijaN0p9ZiXQeG5Ce0iSnrANwuz_jXDS0_2Y9Ua8kmtQYykayYoQ4EeU9v7HmFVWbUc3zN7SNyoXF_XHkoSj5HIW6MNG184lljqQowMHlxu6rmYgHGa9YFGJ_rbLNJaLtUFKK_uVKxOoe1uRG3giC1vGbXdGKdyxwSIHj-sfUmRsU1ZSUuZ0je17y1HaAlRh7VuMOK0XvnDquCXHCTgGLfPN0p6U9ubUuRErRaLdtEr4Jyemp0Zg28ltLijI1VDsnzlelcfZJNdUYBZgax8cJEqIR_1cwGvbJRTTEfTBlmzYrq-fDk5A2t1Am6-HNdUkWqknKLrYCUgs82_KyuZpIWMLy9Mivtamk7V7VpNVWKG9VGpZg3JsuWk9FSCXKDiKeDvBobrJChIprln3AIFBzk0Oz_NG7B4XNzPqDx5HOS48HvYoU7S6HglsPaBLC5S-SQJtPeKnO85tNamfyJXkBelKgWlHK1CeBEkUBLUlg8c08KsKCEElUiwBNTsqCf2aJebMF6RtuNUgwYQqyrBRYrPOkzAX2DKB7zoBpuoE2bbh3CN4HPZLGOBRuHqX9-H5wjS1FLC_9yytHjFuIaGmPqWrp0pObotmK6gpdo3u3ocp3GTT50L6znmVBp3IcoAOWKjxT1bF4uSeI3uyyqwgmnthdYH7YzCuueaXtC2LR5iymi5qb4dt_ammoq5qpQd7w2isZHhicn2GJi9f21arqqdXFzncREqKb6dSuTEmQisONZuz2urK7c06tzC-YT1uh2arWFHGyaNfq07RjVrgVU1hSdDqzdfg1J92ibrf846OWcLTD4rjSdTi14XSXIG6CV4ESBtogEV3dqpkevfYKZEIGNe8dMgBdUBbwwLcqQvAdb628do2IaEZJZhavuptLbXLEu9rZ6SDilVVUuN5TqHEyiJm9Qbwj6HAZAgSdYgLUgU1ri0qc2J9i-gfFrQBjfgu2rXmHOtIWEq7LNBZnUWGduGC_EjSncoEldnbf9hK1mryvs9Yfkt7f_ePvrx7fGULhExGTtkomxTjmxB_SIPduHp_EmVAGK1AWJZIKEicD8Z9CrLRa5kIUDsMqFfF5LDF8XDkK6Rn4Cc3rNMARRqRPAit-0RcYb-TVI89W4J7a00rKcoFUQZ7a_-EGqslZk86sDDYSd1tKkeqtikxAtWLShqUFp7OOf638zyX5U5CVTBWXcIy8FFBJ-xOrJceMVx_udKcOfTMnzJZ0bMblpw6giokJcTkvs6VDepnuSMAXp0nRtNM-k6U1UKbRt5a5pWbsqvLJRq4kzdnd1uN3AuabPdYXrpvDUNIVEQlHbXgHhklpHGU5Oaz0XBk5PJIOprewWhzftCS3MzEMsRTIHdf51mr2mwfTIHW3f1hbvoAZt3Qp65JBm7a_Dk5MrbHsMNXJySvY8fGkeed5G62ozLVO1LkG2fttINQzLuS2-6JVYq-i6ITGVB6VUJqiwxb-TzWsyEcdvAk5ELdVw3UkVhSITBGa54ErLGjtAY_ZcyEo5amFLr-VWZKgqvLFGTR1yx0ow3GyiFFHss00HitAbumwSGhEVskg2WZVsYgilcmmgoxt4UmstuA1y1-4NrVnuOHy65c6OVtNlHxsipipu4yAdTLRcJs_nQp7faibblaNd-1iLgDXk45aKvL3NXM3wo9q73aSK3EBZDjdypCN4N_6IwaoJdX3LjVjlYFvrjELwoUlZw8po1slzyrEoG553YXxdWFYc-EzPMdEX8FmDXBvswDO47R26ZN0qmhqHyNeQHvZ1w1Orc3tExo6Ppy4XFXCDJ-xUFli1u-c1Wl2B81UHbqEuLs5rSkzT2zqAZanRJoqZ6Wm20BRW9S3oZ8EX9rCCG2Z20ysbCuYWYjQtzMIA-q1YX1FDmppobOp8qyd1djj84K95_sNGgzupl9vFOCdAMQsa9aw4hT16EDs51Y1mgZaKRP4PXep51TmvWOtCGNrV5E6Qsq7WR_JsqTTUhYGCyhKi6KYoNdIZTT7bSmjc1oX3RZSFYnq1M-LMcOAp4fbDW-mOJli3ch5m1U3PgfVtHUwWgyqN-XECRhuYCNAE6t4dDu_evnydFHnhILXNVWbLg2nXanu31nTHLg_lzf7THds8Ts17H_hdObnrOKyXM9V99dzud6z2P7AAFIBVp1hvgiCeIoyjirm-_YJda-D_0G5fW7sjbJM0aXmxxNgCdVv6pvXBCuLcu0OzmR58f-rIbEZsWNTK_Rb_wsCPirxg2vj1auvKFS_H2BqsAZ-13Nh91M63XGfj2vp149LCM01Y18oVHwnUYCTLQaE6sB2uKyKp23KkSOm6kYDPGAfnBsec57XnMGmlDF5ZF40m9X-CErQBApzhTs25pY1sot6HINomEaqvozjTzpquDMzBElLUbXfS2yimCcxZi9Ru-CXzQoticvAO21Mcn_Eheb5vN46IocSVbXb1QpomHVSD1w48z7qKR0srNpsRW0hzDdX5nRya18xqZlpP7B2y24dubkhGixFQIw4lDDf5mj8E5j_jpU5hGKpMaUwHFqdhkRCLCjSsG4VWsTdMsNGG095hJxUPeta6ra2B5iwT5fnyvEPB5XPKZ7DfTqxJ-OvR7Yas2roju8pqxtv_DvR6SV7U02mLmzVnHvY0kMNu7lDCSnU7T3utPMwUzFO84yB_UylNMrUI1aIpLSoUALOeRJXgyYT_iFyg3qx2ItdwwCN0I5LMA4Hv_0AYzyVQzA5XJiO-dNRNJ9QUaBzDqrHYgZyMPo3OQv-H5suP6LCdJsFrd6NYbW0pGFqw6r7EaO68Lst6wbhhdi6l2VZ2aMHYAwFCs5czPDnB3UFkj9DEM_MtSlSINA5gdYumZorkorA9n6kZR2blIbm6MdBTb2yCei5NYnYS0m524u-GyKYI0IQ7eAHVkyakndHxiKCzIdp4IQrAC24R5jugRhViwbQ2G_CWejf4ylIcZv-EKcexQNH4FH6L1G2hNHupbidWcVqpudDDp2f2SNDJ07N3VM9_nb5AbMb4LHz2v_6mf-g=",
-    "codeHash": "99fc4b5d66322de2c4aa9dea942f92d058cba842ca384c86f6c1d3afce776a59",
-    "steps": [
-      "campaign-contagion",
-      "campaign-drain",
-      "campaign-es",
-      "campaign-trial",
-      "campaign-curse",
-      "campaign-soulless",
-      "maps-entry",
-      "maps-es",
-      "endgame-es",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "Essence Drain is a projectile that leaves a chaos damage over time debuff, and Contagion copies an existing chaos DoT to everything around the target; together they clear a screen with two casts. Dark Effigy is the single-target answer: a totem that fires chaos projectiles at enemies already carrying a chaos DoT, so it is only worth casting after Essence Drain or Contagion has landed. Despair lowers chaos resistance and Withering Presence keeps wither stacks on the pack. The Lich shell is Eldritch Empowerment, Soulless Form, Eternal Life and Crystalline Phylactery in that order: sacrifice Energy Shield per spell for more damage, regenerate mana from life while part of the damage taken bypasses Energy Shield, then freeze the life total while any Energy Shield remains, and finally double one socketed jewel. Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge, and the build takes no critical nodes and no critical supports by design. It runs no minion army: 1.0 pushed spectres and tamed beasts 25-55% down and nothing in this kit needs them. The direction agrees with havoc616's Maxroll Essence Drain Lich guide at https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (The Forbidden Rites 0.5.5, updated 2026-09-04, read 2026-12-11) and with DEADRABB1T's 1.0 ED Contagion Lich league starter indexed at https://poebuilds.cc/poe2/build/M1UwQt3jCCs (1.0 Conquerors of Wraeclast, read 2026-12-11; its Mobalytics page refuses automated readers, so it is used for variant direction only). The passive tree is the official 1.0.0 export, gem and item facts stay RePoE 0.5.5.10, and no step is a PoB measurement.",
+      "text": "Essence Drain and Contagion are a two-debuff clear engine: Contagion spreads itself and every other chaos DoT on the target when it dies, and each spread makes its own debuff up to 300% stronger. Dark Effigy is the boss totem and only fires at targets that already carry a chaos DoT; Despair is the damage curse and Temporal Chains is the defensive one. The Lich shell (Eldritch Empowerment, Soulless Form, Eternal Life, Crystalline Phylactery) turns Energy Shield into both the damage resource and the life buffer, and the build never scales critical hits. The guide is pinned to the official 1.0.0 tree, RePoE 0.5.5.10 gem and item facts and PoB2 v0.25.0 share codes; it is not a damage measurement.",
       "facts": [
-        "Two independent references agree on Essence Drain plus Contagion, Dark Effigy for single target, Despair, and the Eldritch Empowerment, Soulless Form, Eternal Life, Crystalline Phylactery order.",
-        "The guide is pinned to the official 1.0.0 passive-tree export; gem and item facts are RePoE 0.5.5.10 and no step is a PoB measurement.",
-        "No minion army: 1.0 reduced spectre and tamed-beast damage, and Energy Shield with Faster Start of Energy Shield Recharge is the defensive plan."
+        "Contagion spreads on death and carries curses and other chaos DoTs with it, which is why the curse goes down before the DoTs.",
+        "From maps, Despair is self-cast and Blasphemy carries Temporal Chains; the aura curse has 41-47% less magnitude and costs 60 Spirit.",
+        "The build reserves Spirit for Withering Presence (30), Convalescence (30), Ravenous Swarm (30) and Blasphemy (60 for one curse).",
+        "No step is a PoB damage measurement; the pinned tree export and gem data define legality, not performance."
       ]
     },
     "leveling": {
-      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem drops from area level 7. Keep Unearth and Withering Presence as utility until Essence Drain arrives, then cast Contagion first on a fresh pack and Essence Drain into the same pack so the spread carries the Essence Drain debuff too. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. From the teens the tree walks the attribute bridges to Raw Power and the three Spiral notables, which is where chaos damage, cast speed and chaos resistance come from. Despair and Dark Effigy are area level 32 gems, and Blasphemy Temporal Chains is the survivability layer once Blasphemy is available. Run the first trial at 22 for Eldritch Empowerment and the second at 40 for Soulless Form; Whispers of Doom lets Despair stay self-cast while Blasphemy keeps Temporal Chains. Attribute nodes are taken for gear and gem requirements, not as a fixed path.",
+      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem needs character level 6. Keep Unearth as a body until Essence Drain arrives, then cast Contagion first and Essence Drain into the same enemy so the death spread carries both debuffs. Chain I and Rapid Casting I are the first supports; Unleash is also tier 1 and joins once a second support gem drops, and Considered Casting waits for item level 16. Supports are socketed into the skill gem: a fresh gem has two support slots, and Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five, so each step's links assume that orb tier. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. Withering Presence needs character level 10 and 30 Spirit, so it starts with the Act 1 Spirit reward; Convalescence waits for a second +30 Spirit source — the Act 3 reward or a Spirit amulet — at 32. Despair and Dark Effigy need level 31. Whispers of Doom at 45 allows the second curse, and it doubles activation delay, so curses are cast before the pack arrives. Blasphemy is not affordable during the campaign at 60 Spirit per curse.",
       "facts": [
-        "Contagion first, Essence Drain second: the spread copies the chaos DoT that is already on the pack.",
-        "Energy Shield and Faster Start of Energy Shield Recharge come before the first chaos damage node.",
-        "Whispers of Doom is what allows a self-cast Despair plus a Blasphemy curse."
+        "Contagion first, Essence Drain second: the spread happens when the affected enemy dies and copies both debuffs.",
+        "Withering Presence is level 10 and 30 Spirit; it cannot be part of the level-1 or level-7 loadout.",
+        "Blasphemy is 60 Spirit per curse and arrives in maps, not in the campaign."
       ]
     },
     "maps": {
-      "text": "The Atlas plan is one long Energy Shield upgrade. Whispers of Doom keeps Despair self-cast while Blasphemy Temporal Chains slows everything nearby, which is also what keeps wither and the chaos DoTs ticking longer. Void is the next damage notable: cursed enemies lose chaos resistance. The recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Eternal Life arrives with the third trial at level 60: while any Energy Shield remains your life cannot move, which turns the share of damage that bypasses Energy Shield into the only damage your life bar ever sees. Keep roughly 50 Spirit spare for Convalescence and Ravenous Swarm; if Spirit is short, Convalescence is the survivability pick and Ravenous Swarm the damage pick.",
+      "text": "The Atlas plan is one long Energy Shield upgrade. Void is the next damage notable because cursed enemies lose chaos resistance; the recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Item level 55 brings Heightened Curse on Despair and Chaos Mastery on Dark Effigy; Essence Drain gains its own level from Chaos Mastery only when the fifth support slot opens at 85. Heightened makes Despair cost 140% mana and Efficiency II pays most of it back. Spirit is the budget: 100 from the campaign plus the authored gear reaches 193 at 70, which pays for Withering Presence, Convalescence, Ravenous Swarm and a 60-Spirit Blasphemy aura with 43 spare. Eternal Life can be taken with the second award at 40 if you choose it over Soulless Form; in this order it comes with the third trial at 60 and is shown in the level-70 tree. Drop Ravenous Swarm before Convalescence if the budget is short.",
       "facts": [
         "Void only pays on cursed enemies: Despair goes down first on every rare.",
-        "Eldritch Empowerment spends Energy Shield, so the recharge cluster is both defence and damage.",
-        "Eternal Life plus a bypass share is the pseudo damage reduction the shell is built around."
+        "Blasphemy costs 60 Spirit for one curse and its curse has 41-47% less magnitude.",
+        "Chaos Mastery and Heightened Curse are item level 55 supports and do not exist before maps."
       ]
     },
     "bossing": {
-      "text": "Open with Contagion on the boss, then Essence Drain so both chaos DoTs are up, then Despair, then drop Dark Effigy: the effigy only fires at targets that already carry a chaos DoT. Sigil of Power from the Chiming Staff in the second weapon set is a boss-only cast; stand in the sigil and spend mana. Refresh Contagion before it expires so the pack keeps the spread, and re-apply Essence Drain to the rare when its debuff is about to fall off. The build invests nothing in critical hits, so there is no burst window to set up: the damage is debuff uptime. UNKNOWN at the pin: Dark Effigy has an Active Skill Gem base in RePoE 0.5.5.10 but no curated gem record, so its level curve, Spirit or totem behaviour and best supports are unverified; the fallback is Chaos Mastery plus Rapid Casting II and no further investment until it is tested. Atziri's Disdain, Doedre's Tenure and Visage of Ayah are named as optional by the Maxroll reference, but their 1.0 slots and values are UNKNOWN and nothing here requires them. The 25-55% spectre and tamed-beast reduction comes from the 1.0 authoring brief, not from a page read here. Sources: https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-11) and https://poebuilds.cc/poe2/build/M1UwQt3jCCs (DEADRABB1T, 1.0 Conquerors of Wraeclast, read 2026-12-11).",
+      "text": "Open with Despair from range: it lands 1.5 seconds after the cast, and Focused Curse keeps it at 1.5 seconds even after Whispers of Doom doubles the base delay, so cast it before the boss reaches you. Then Contagion on the target and Essence Drain into the same enemy so both DoTs are up; when an add dies, Contagion carries the curses and both DoTs into the pack. Drop Dark Effigy after a chaos DoT is applied, not before: the totem only fires at afflicted enemies and lasts eight seconds. On a boss, place Sigil of Power from the Chiming Staff in weapon set 2, stand in it and spend mana for up to four stages, then swap back. Refresh Essence Drain every few seconds: its debuff is four seconds base and 10% shorter with Swift Affliction II, so re-apply it before it falls off, and keep Temporal Chains on the boss. Convalescence is a 30-second cooldown that instantly starts Energy Shield recharge and stops it being interrupted, so it is the button to press when the pool breaks, not passive regeneration; keep it active in both weapon sets. Atziri's Disdain (Gold Circlet) appears at levels 70, 85, 86, 87, 88 and 93, and Duskblight with Midnight Braid appears at 70; the pin records only their item class, not their 1.0 modifiers, so they stay optional. Sources: poe2db gem and reservation pages read 2026-12-13; https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-11); https://poebuilds.cc/poe2/build/M1UwQt3jCCs (DEADRABB1T, 1.0 Conquerors of Wraeclast, read 2026-12-11); and the 18 supplied 1.0 Witch Lich exports analysed offline (unknown snapshot metadata).",
       "facts": [
-        "Contagion, Essence Drain, Despair, then Dark Effigy: the effigy needs an existing chaos DoT.",
-        "Sigil of Power needs the Chiming Staff in weapon set 2.",
-        "Dark Effigy 1.0 details and the optional uniques are UNKNOWN at the pinned data."
+        "Despair first, then Contagion, then Essence Drain: the effigy needs an existing chaos DoT and the boss needs the curse.",
+        "Sigil of Power needs the Chiming Staff in weapon set 2 and the caster standing in the sigil.",
+        "Convalescence must be active in both weapon sets or the staff swap disables it.",
+        "The 1.0 modifiers of the observed optional uniques are UNKNOWN at the pinned item data."
       ]
     }
   },
@@ -1705,9 +2120,19 @@
         "Ten steps across leveling, maps and endgame, with the 1.0.0 tree export, authored Energy Shield gear and the four-trial ascendancy order.",
         "Gem and item facts stay on RePoE 0.5.5.10; the PoB2 export is generated centrally and is not committed here yet."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-13",
+      "notes": [
+        "Re-checked against 18 supplied 1.0 Witch Lich exports and the 1.0 gem data: support acquisition now respects item-level tiers instead of using tier-5 supports from level 7.",
+        "Spirit is a real ledger: Withering Presence and Convalescence at 30 each, Blasphemy at 60 for one curse, Ravenous Swarm at 30, and Blink removed because 60 Spirit bought no damage.",
+        "Despair uses Focused Curse and Efficiency II so it lands through Whispers of Doom's doubled delay without tripling its mana cost; Temporal Chains is self-cast until Blasphemy is affordable at 70.",
+        "The endgame tree refunds Night's Bite (hit damage) and Open Mind (mana regeneration) for the Withered Effect smalls and Wither Away, then adds Dark Entries and Patient Barrier at level 100."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-13",
   "gear": {
     "campaign-contagion": [
       {
@@ -2230,7 +2655,7 @@
         "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
         "rarity": "RARE",
         "ilvl": 50,
@@ -2350,7 +2775,7 @@
         "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
         "rarity": "RARE",
         "ilvl": 68,
@@ -2472,7 +2897,7 @@
         "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
         "rarity": "RARE",
         "ilvl": 78,
@@ -2596,7 +3021,7 @@
         "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
         "rarity": "RARE",
         "ilvl": 86,
@@ -2720,7 +3145,7 @@
         "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
         "rarity": "RARE",
         "ilvl": 100,

@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { getGuidePath, validateProseDigits } from '../core/builds/guide.ts';
@@ -15,11 +14,11 @@ import {
   WICKERMAN_SLOTS,
   WICKERMAN_STEPS,
   type BuildChip,
+  type Build,
 } from '../core/builds/types.ts';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { chipsFor, TANKY_MIN } from '../../scripts/builds-poe1/index.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
-import { getPobLink } from './pob-links.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 
@@ -1194,114 +1193,60 @@ describe('build mode', () => {
   });
 });
 
-/**
- * The published code is the evidence for R3, and the cheap half of that check
- * runs here: the code must carry the XML the gate measured. Whether real PoB
- * loads it is the pinned PoB check that used to run in CI. The committed code
- * remains the guide's published import.
- * pinned checkout (it needs Lua, which `npm test` must not).
- */
-describe('published PoB code', () => {
-  const compiled = BUILDS.map(
-    (entry) =>
-      JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
-      ) as {
-        id: string;
-        class: string;
-        status: string;
-        pipeline?: { pobRef: string };
-        pob?: {
-          ref: string;
-          checkpoint: string;
-          code: string;
-          codeHash: string;
-          steps?: string[];
-        };
-        measurements?: Record<
-          string,
-          {
-            level: number;
-            tree: { nodes: { id: number }[] };
-            gear: { slot: string }[];
-            gems: { gems: { name: string }[] }[];
-            flasks?: { slot: string; name: string }[];
-          }
-        >;
-      },
+/** The browser exports current snapshots; generated codes are not source evidence. */
+describe('PoB source checkpoints', () => {
+  const compiled: Build[] = BUILDS.map((entry) =>
+    JSON.parse(readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8')),
   );
 
-  function decode(code: string): string {
-    // PoB's import tab: url-safe base64 around zlib-deflated XML.
-    const standard = code.replaceAll('-', '+').replaceAll('_', '/');
-    return inflateSync(Buffer.from(standard, 'base64')).toString('utf8');
-  }
-
-  it('publishes one full journey code per build (D24)', () => {
+  it('keeps canonical checkpoint snapshots and provenance, but no embedded or static exports', () => {
     for (const build of compiled) {
-      expect(build.pob, build.id).toBeDefined();
-      expect(build.pob!.checkpoint, build.id).toBe('maps-red');
-      expect(build.pob!.ref, build.id).toBe(build.pipeline?.pobRef);
-      expect(build.pob!.code, build.id).toMatch(/^[A-Za-z0-9_-]+={0,2}$/);
-      expect(build.pob!.steps?.length, build.id).toBeGreaterThan(0);
+      expect(build, build.id).not.toHaveProperty('pob');
+      expect(build.pipeline?.pobRef, build.id).toBeTruthy();
+      expect(build.measurements, build.id).toBeDefined();
+      const seed = parse(readFileSync(resolve(seedsDir, `${build.id}.yaml`), 'utf8'));
+      expect(seed, build.id).not.toHaveProperty('pob');
+    }
+    expect(readdirSync(resolve(root, 'public/builds')).filter((name) => name.endsWith('.pob'))).toEqual([]);
+    expect(existsSync(resolve(root, 'src/generated/poe1/builds/pob-links.json'))).toBe(false);
+  });
+
+  it('uses the exact checkpoint ascendancy path, within each lab budget, even for guides without normal-tree allocation deltas', () => {
+    for (const build of compiled) {
+      for (const step of (build.steps ?? []).flatMap((group) => group.sub)) {
+        const snapshot = build.measurements?.[step.id];
+        if (!snapshot) continue;
+        const ids = snapshot.ascendancyNodeIds;
+        const label = `${build.id}/${step.id}`;
+        expect(ids, label).toBeDefined();
+        expect(new Set(ids).size, label).toBe(2 * (step.labs ?? 0));
+        expect(ids?.length, label).toBe(2 * (step.labs ?? 0));
+        expect(build.tree?.ascendancyAllocations?.[step.id], label).toEqual(ids);
+      }
     }
   });
 
-  it('applies META budget overrides and pinnacle-only uniques', () => {
+  it('honors Bane of Legends as the prerequisite for Headsman in the Slayer path', () => {
+    const build = compiled.find((entry) => entry.id === 'flicker-strike-slayer')!;
+    expect(build.ascendancyOrder.find((entry) => entry.node === 'bane-of-legends')?.lab).toBe(1);
+    expect(build.ascendancyOrder.find((entry) => entry.node === 'headsman')?.lab).toBe(4);
+    expect(build.measurements?.['leveling-38-68']?.ascendancyNodeIds).toEqual([10143, 34215, 34484, 42293, 45696, 62817]);
+    expect(build.measurements?.['maps-red']?.ascendancyNodeIds).toContain(3184);
+  });
+
+  it('preserves META budget overrides and pinnacle-only uniques', () => {
     const build = compiled.find(
       (entry) => entry.id === 'meta-storm-burst-repulsion-hierophant',
     )!;
-    const item = (step: string, slot: string) =>
-      (
-        build.measurements![step].gear as {
-          slot: string;
-          base?: string;
-          mods?: string[];
-          rarity?: string;
-        }[]
-      ).find((entry) => entry.slot === slot);
-
+    const item = (step: string, slot: string) => build.measurements?.[step]?.gear?.find((entry) => entry.slot === slot);
     expect(item('maps-red', 'Weapon 2')?.base).toBe('Titanium Spirit Shield');
-    expect(item('maps-red', 'Weapon 2')?.mods).toContain(
-      '+1 to maximum number of Summoned Totems',
-    );
+    expect(item('maps-red', 'Weapon 2')?.mods).toContain('+1 to maximum number of Summoned Totems');
     expect(item('maps-red', 'Amulet')?.rarity).toBe('RARE');
     expect(item('endgame-pinnacle', 'Amulet')?.rarity).toBe('UNIQUE');
     expect(item('endgame-pinnacle', 'ring')?.rarity).toBe('UNIQUE');
-
-    const xml = decode(build.pob!.code);
-    expect(xml).toContain('variantId="StormBurstAltX"');
-    expect(xml).toContain('skillPart="2"');
-  });
-
-  it('publishes a plain .pob asset that matches the code', () => {
-    const assets = readdirSync(resolve(root, 'public/builds')).filter((name) => name.endsWith('.pob'));
-    expect(assets.sort()).toEqual(compiled.map((build) => `${build.id}.pob`).sort());
-    for (const build of compiled) {
-      const path = resolve(root, `public/builds/${build.id}.pob`);
-      expect(existsSync(path), `${build.id} has no .pob asset`).toBe(true);
-      expect(readFileSync(path, 'utf8').trim(), build.id).toBe(build.pob!.code);
-    }
-  });
-
-  it('keeps current local PoB codes and hides stale public paste links', () => {
-    const links = JSON.parse(
-      readFileSync(resolve(root, 'src/generated/poe1/builds/pob-links.json'), 'utf8'),
-    ) as {
-      links: Record<string, { id: string; url: string; codeHash: string }>;
-    };
-    for (const build of compiled) {
-      const link = links.links[build.id];
-      const currentHash = createHash('sha256').update(build.pob!.code).digest('hex');
-      expect(build.pob!.codeHash, `${build.id} local code hash`).toBe(currentHash);
-      if (link) expect(link.url, build.id).toBe(`https://pobb.in/${link.id}`);
-      const currentLink = getPobLink(build.id, currentHash);
-      if (link?.codeHash === currentHash.slice(0, 16)) {
-        expect(currentLink, build.id).toEqual(link);
-      } else {
-        expect(currentLink, `${build.id} stale paste must not appear current`).toBeUndefined();
-      }
-    }
+    expect(item('endgame-pinnacle', 'Amulet')?.pobItemText).toContain('Ashes of the Stars');
+    const main = build.measurements?.['maps-red']?.gems?.find((group) => group.slot === 'Body Armour')?.gems[0];
+    expect(main).toMatchObject({ variant: 'StormBurstAltX', skillPart: 2, skillPartCalcs: 2 });
   });
 
   it('has a header image for every published build', () => {
@@ -1310,55 +1255,6 @@ describe('published PoB code', () => {
         existsSync(resolve(root, `public/builds/${build.id}.webp`)),
         `${build.id} has no generated header image`,
       ).toBe(true);
-    }
-  });
-
-  it('decodes the full code to every measured step and opens on maps-red', () => {
-    for (const build of compiled) {
-      const gate = build.measurements?.[build.pob!.checkpoint];
-      expect(gate, `${build.id} has no maps-red gate`).toBeDefined();
-      const xml = decode(build.pob!.code);
-      const label = build.id;
-      expect(xml.startsWith('<?xml'), label).toBe(true);
-      expect(xml, label).toContain('<PathOfBuilding>');
-      expect(xml, label).toContain(`className="${build.class}"`);
-      expect(xml, label).toContain(`<Build level="${gate!.level}"`);
-      expect(xml, label).toContain('<URL>');
-      expect(xml, label).toContain('<Notes>');
-
-      const steps = build.pob!.steps ?? [];
-      expect((xml.match(/<Spec /g) ?? []).length, label).toBe(steps.length);
-      expect((xml.match(/<ItemSet /g) ?? []).length, label).toBe(steps.length);
-      expect((xml.match(/<SkillSet /g) ?? []).length, label).toBe(steps.length);
-
-      const tree = xml.match(/<Tree\b[^>]*activeSpec="(\d+)"[^>]*>([\s\S]*?)<\/Tree>/);
-      expect(tree, label).toBeTruthy();
-      const specs = [...tree![2].matchAll(/<Spec\b[^>]*\bnodes="([^"]*)"/g)];
-      const activeNodes = specs[Number(tree![1]) - 1]?.[1] ?? '';
-      expect(activeNodes.split(',').filter(Boolean).length, label).toBeGreaterThanOrEqual(
-        gate!.tree.nodes.length,
-      );
-
-      const items = xml.match(/<Items\b[^>]*activeItemSet="(\d+)"[^>]*>([\s\S]*?)<\/Items>/);
-      expect(items, label).toBeTruthy();
-      const itemSets = [
-        ...items![2].matchAll(/<ItemSet\b[^>]*\bid="(\d+)"[^>]*>([\s\S]*?)<\/ItemSet>/g),
-      ];
-      const activeSet = itemSets.find((entry) => entry[1] === items![1])?.[2] ?? '';
-      expect((activeSet.match(/<Slot /g) ?? []).length, label).toBe(
-        gate!.gear.filter((item) => !item.slot.startsWith('Jewel')).length +
-          (gate!.flasks?.length ?? 0),
-      );
-
-      const skills = xml.match(/<Skills\b[^>]*activeSkillSet="(\d+)"[^>]*>([\s\S]*?)<\/Skills>/);
-      expect(skills, label).toBeTruthy();
-      const skillSets = [
-        ...skills![2].matchAll(/<SkillSet\b[^>]*\bid="(\d+)"[^>]*>([\s\S]*?)<\/SkillSet>/g),
-      ];
-      const activeSkills = skillSets.find((entry) => entry[1] === skills![1])?.[2] ?? '';
-      expect((activeSkills.match(/<Gem /g) ?? []).length, label).toBe(
-        gate!.gems.reduce((sum, group) => sum + group.gems.length, 0),
-      );
     }
   });
 });

@@ -16,6 +16,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse as parseYaml } from 'yaml';
+import { checkGameplay } from '../gameplay-checks.mjs';
 import { treeAllocationDelta } from '../../src/core/builds/tree-route.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -33,12 +34,14 @@ const ASCENDANCY_TRIAL_GATES = [
   { count: 6, level: 60 },
   { count: 8, level: 75 },
 ];
-const ASCENDANCY_AWARD_SIZES = new Set([0, 2, 4, 6, 8]);
+
 /** Last Act 4 area level; the Interlude is optional, so a legal maps step starts at 52. */
 const CAMPAIGN_END_LEVEL = 52;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
+  'Weapon 1 Swap',
+  'Weapon 2 Swap',
   'Helmet',
   'Body Armour',
   'Gloves',
@@ -229,7 +232,7 @@ function reachableFrom(adjacency, start, ids) {
 
 /**
  * Ascendancy points are awarded two at a time by the trials, up to eight at any
- * one step, and each award must include a notable. A respec may replace points
+ * one step. Allocations may leave points unspent or select small nodes. A respec may replace points
  * between steps; only the per-step cap applies, never a cap on the nodes used
  * across the whole guide. The order list is the chosen notables, not a second
  * copy of the allocation, so it is not required to hold eight slugs.
@@ -269,7 +272,6 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
   }
 
   entries.sort((a, b) => a.level - b.level);
-  let previous = new Set();
   for (const entry of entries) {
     const ids = entry.nodeIds;
     if (ids.some((id) => !Number.isInteger(id))) {
@@ -292,28 +294,10 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
 
     const current = new Set(ids);
     const count = current.size;
-    if (!ASCENDANCY_AWARD_SIZES.has(count)) {
+    if (count > 8) {
       errors.push(
-        `${label}: ascendancy allocation "${entry.stepId}" awards ${count} points; awards are 0, 2, 4, 6 or 8`,
+        `${label}: ascendancy allocation "${entry.stepId}" awards ${count} points; maximum is 8`,
       );
-    }
-
-    // A respec between checkpoints is allowed without a note: the award is what
-    // this step adds, and its notables are the newly present nodes.
-    const added = [...current].filter((id) => !previous.has(id));
-    if (added.length % 2 !== 0) {
-      errors.push(
-        `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} node(s); awards are two points`,
-      );
-    }
-    if (added.length > 0) {
-      const notables = added.filter((id) => nodesById.get(id)?.notable).length;
-      const required = Math.ceil(added.length / 2);
-      if (notables < required) {
-        errors.push(
-          `${label}: ascendancy award at step "${entry.stepId}" adds ${added.length} points with ${notables} notable(s); needs at least ${required}`,
-        );
-      }
     }
 
     if (start === null) {
@@ -327,25 +311,17 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
       }
     }
 
-    previous = current;
   }
 
-  // Each gate applies to the first step that reaches its count; a later respec
+  // Each gate applies to the first step spending any points from that award; a later respec
   // and re-add does not re-trigger it.
   for (const gate of ASCENDANCY_TRIAL_GATES) {
-    const first = entries.find((entry) => new Set(entry.nodeIds).size >= gate.count);
+    const first = entries.find((entry) => new Set(entry.nodeIds).size > gate.count - 2);
     if (first && first.level < gate.level) {
       errors.push(
         `${label}: ascendancy allocation "${first.stepId}" first reaches ${gate.count} points at level ${first.level}; ${gate.count} points need level ${gate.level}`,
       );
     }
-  }
-
-  const final = entries.at(-1);
-  if (final && new Set(final.nodeIds).size !== 8) {
-    errors.push(
-      `${label}: the final ascendancy allocation "${final.stepId}" has ${new Set(final.nodeIds).size} points; it must be 8`,
-    );
   }
 
   const ascendancyNodes = new Map();
@@ -362,9 +338,6 @@ export function verifyAscendancy(guide, geometry, label = 'guide') {
     if (!node) {
       errors.push(`${label}: ascendancy order node "${slug}" is not a ${guide.ascendancy} node`);
     } else {
-      if (!node.notable) {
-        errors.push(`${label}: ascendancy order node "${slug}" is a small passive, not a notable`);
-      }
       if (!allocatedIds.has(Number(node.id))) {
         errors.push(`${label}: ascendancy order node "${slug}" is never allocated`);
       }
@@ -488,6 +461,11 @@ function verifyGuide(guidePath) {
       errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
     } else {
       for (const group of step.gems) {
+        const sets = group?.weaponSets;
+        if (sets !== undefined && (!Array.isArray(sets) || sets.length === 0
+          || sets.some((set) => set !== 1 && set !== 2) || new Set(sets).size !== sets.length)) {
+          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has invalid weaponSets (expected [1], [2], or [1, 2])`);
+        }
         const gems = group?.gems;
         if (!Array.isArray(gems) || gems.length === 0) {
           errors.push(`${idLabel}: step "${step.id}" has an empty gem group`);
@@ -508,6 +486,9 @@ function verifyGuide(guidePath) {
   }
 
   const checkpoints = guide.tree?.checkpoints ?? {};
+  const gameplay = checkGameplay(steps, { gemData: JSON.parse(readFileSync(resolve(ROOT, "src/generated/poe2/gems.json"), "utf8")), checkpoints, label: idLabel });
+  errors.push(...gameplay.errors);
+  warnings.push(...gameplay.warnings);
   for (const [stepId, nodeIds] of Object.entries(checkpoints)) {
     if (!stepIds.has(stepId)) errors.push(`${idLabel}: checkpoint "${stepId}" has no matching step`);
     if (!Array.isArray(nodeIds)) {
@@ -562,8 +543,7 @@ function verifyGuide(guidePath) {
       } catch (error) {
         errors.push(`${idLabel}: checkpoint "${stepId}" has an illegal tree change: ${error.message}`);
       }
-      previous = current;
-    }
+      }
   }
 
   errors.push(...verifyPointBudget(guide, idLabel));
@@ -603,26 +583,7 @@ function verifyGuide(guidePath) {
     if (!Array.isArray(charms)) errors.push(`${idLabel}: charm checkpoint "${checkpoint}" is not an array`);
   }
 
-  if (guide.pob) {
-    if (!stepIds.has(guide.pob.checkpoint)) {
-      errors.push(`${idLabel}: PoB checkpoint "${guide.pob.checkpoint}" has no matching step`);
-    }
-    if (!guide.pob.code) errors.push(`${idLabel}: PoB block has no code`);
-    if (!/^[a-f0-9]{64}$/i.test(guide.pob.codeHash ?? '')) {
-      errors.push(`${idLabel}: PoB codeHash is not a 64-character hex digest`);
-    }
-    if (!Array.isArray(guide.pob.steps) || guide.pob.steps.length !== stepIds.size) {
-      errors.push(`${idLabel}: PoB steps must list every authored step`);
-    } else {
-      for (const id of stepIds) {
-        if (!guide.pob.steps.includes(id)) {
-          errors.push(`${idLabel}: PoB steps is missing "${id}"`);
-        }
-      }
-    }
-  } else {
-    errors.push(`${idLabel}: no PoB block; every published PoE 2 guide needs one`);
-  }
+  if (Object.hasOwn(guide, 'pob')) errors.push(`${idLabel}: remove embedded PoB block; PoB2 is generated on demand`);
 
   const prose = Object.values(guide.guide ?? {})
     .map((section) => section?.text ?? '')

@@ -8,6 +8,16 @@ interface GuideStep {
   gems?: { gems: (string | { name: string })[] }[];
 }
 
+/**
+ * Dynamic tamed companions and 1.0-only gems have no record in the pinned
+ * RePoE 1.0.0.2.4 export. They are listed in one reviewed exception file so the
+ * coverage test still catches every other unknown or misspelled name.
+ */
+function exceptionNames(): Set<string> {
+  const path = resolve(fileURLToPath(new URL('./poe2-gem-exceptions.json', import.meta.url)));
+  return new Set(JSON.parse(readFileSync(path, 'utf8')).names as string[]);
+}
+
 function guideGemNames(): { name: string; role: 'main' | 'link' }[] {
   const root = resolve(fileURLToPath(new URL('../../builds-poe2', import.meta.url)));
   const result: { name: string; role: 'main' | 'link' }[] = [];
@@ -33,7 +43,9 @@ function guideGemNames(): { name: string; role: 'main' | 'link' }[] {
 
 describe('PoE 2 gem metadata', () => {
   it('covers every gem name used by every guide', () => {
+    const exceptions = exceptionNames();
     for (const { name, role } of guideGemNames()) {
+      if (exceptions.has(name)) continue;
       expect(poe2GemFact(name, role), `${name} (${role})`).toBeDefined();
     }
   });

@@ -208,6 +208,10 @@ export default function PassiveTreePoe2({
       byId,
       edges,
       allocatedSet,
+      pointCount: allocated.filter((id) => {
+        const node = byId.get(String(id));
+        return !node?.classesStart?.length && !node?.onlyImage;
+      }).length,
       previousSet,
       changeById,
       bounds: boundsOf(nodes),
@@ -894,7 +898,7 @@ export default function PassiveTreePoe2({
           viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
           role="group"
           tabIndex={0}
-          aria-label={`Path of Exile 2 passive tree at ${label}: ${allocated.length} points, ${tree.allocatedNotables.length} notables`}
+          aria-label={`Path of Exile 2 passive tree at ${label}: ${tree.pointCount} points, ${tree.allocatedNotables.length} notables`}
           aria-describedby={instructionsId}
           aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft"
           className={`relative h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 ${
@@ -934,7 +938,7 @@ export default function PassiveTreePoe2({
       <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
         <span>
           <span className="text-sm font-semibold normal-case tracking-normal text-zinc-100">
-            {allocated.length}
+            {tree.pointCount}
           </span>{' '}
           passive points
         </span>
@@ -1068,7 +1072,7 @@ export default function PassiveTreePoe2({
       </p>
 
       <figcaption className="mt-2 text-xs text-zinc-400">
-        {allocated.length} points and {tree.allocatedNotables.length} notables at {label}.
+        {tree.pointCount} points and {tree.allocatedNotables.length} notables at {label}.
         Hover a node to read it; click to pin it, and scrolling or Escape dismisses
         it. With the tree focused, the arrow keys step between neighbouring nodes
         and announce them. Scroll to zoom; drag pans once you are zoomed in.{' '}

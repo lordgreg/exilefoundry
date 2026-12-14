@@ -1,0 +1,36 @@
+name: Validate PoE 2 PoB import
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      POB2_SOURCE: ${{ github.workspace }}/.cache/poe2-spike/upstream
+      POB2_LUAJIT: ${{ github.workspace }}/.cache/pob1-runtime/luajit/src/luajit
+      POB2_LUA_CPATH: ${{ github.workspace }}/.cache/pob1-runtime/utf8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/poe2-spike/upstream
+            .cache/pob1-runtime
+          key: pob2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/generated/poe2/pob2-metadata.json', 'scripts/ci/setup-pob-runtimes.sh') }}
+      - name: Fetch and verify pinned PoB2 and native Lua dependencies
+        run: bash scripts/ci/setup-pob-runtimes.sh poe2
+      - name: Verify the pinned metadata and every browser-generated export
+        run: npm run pob:check:poe2

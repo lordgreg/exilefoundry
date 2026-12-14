@@ -6,6 +6,7 @@ import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
+import Poe2ItemArt from './Poe2ItemArt.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
@@ -379,8 +380,8 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Gear
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Inventory authored from the cited Maxroll planner. Item modifiers are
-          authored source targets.
+          Inventory authored for this guide. Item modifiers are authored source
+          targets; the guide sources record where they come from.
         </p>
         <div className="mt-3">
           {selectedGear.length > 0 ? (
@@ -389,6 +390,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               note="authored gear"
               showFlasks={false}
               game="poe2"
+              weaponSkills={stepData?.gems?.flatMap(group => {
+                const main = group.gems[0];
+                return group.weaponSets?.length && main
+                  ? [{ name: typeof main === 'string' ? main : main.name, sets: group.weaponSets }]
+                  : [];
+              })}
             />
           ) : (
             <p className="rounded-lg border border-ink-700 bg-ink-900/30 p-3 text-xs text-zinc-400">
@@ -405,14 +412,15 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               {selectedCharms.map((charm) => (
                 <li
                   key={charm.slot}
-                  className="rounded border border-ink-700 bg-ink-900/40 p-2"
+                  className="relative rounded border border-ink-700 bg-ink-900/40 p-2"
                 >
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                  <Poe2ItemArt item={charm} className="absolute inset-0 flex items-center justify-center p-1 opacity-30" />
+                  <p className="relative z-10 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                     {charm.slot}
                   </p>
-                  <p className="mt-0.5 text-xs text-zinc-200">{charm.base}</p>
+                  <p className="relative z-10 mt-0.5 text-xs text-zinc-200">{charm.base}</p>
                   {charm.mods.length > 0 && (
-                    <p className="mt-0.5 text-[10px] leading-snug text-zinc-400">
+                    <p className="relative z-10 mt-0.5 text-[10px] leading-snug text-zinc-400">
                       {charm.mods.join(' · ')}
                     </p>
                   )}
@@ -477,7 +485,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
 
       <PathOfBuildingPanel
         buildId={guide.id}
-        pob={guide.pob}
+        poe2Guide={guide}
         game="poe2"
       />
 

@@ -13,10 +13,11 @@ import permafrostBoltWitchhunter from '../builds-poe2/permafrost-bolt-witchhunte
 import stormblastBoltsTactician from '../builds-poe2/stormblast-bolts-tactician.json';
 import trinityCycloneMasterAtArms from '../builds-poe2/trinity-cyclone-master-at-arms.json';
 import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
+import chargedSlashMasterOfArms from '../builds-poe2/charged-slash-master-of-arms.json';
+import infiltratorTraps from '../builds-poe2/infiltrator-traps.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
-  Build,
   BuildChangelogEntry,
   BuildTradeoff,
   GearItem,
@@ -104,7 +105,6 @@ export interface Poe2Guide {
   ascendancyOrder: Poe2AscendancyAward[];
   guide: Poe2GuideSections;
   /** A published Path of Building code; absent when the guide has no PoB2 export. */
-  pob?: Build['pob'];
   changelog?: BuildChangelogEntry[];
   updatedAt: string;
 }
@@ -125,18 +125,16 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   stormblastBoltsTactician as unknown as Poe2Guide,
   trinityCycloneMasterAtArms as unknown as Poe2Guide,
   shieldWallWarbringer as unknown as Poe2Guide,
+  chargedSlashMasterOfArms as unknown as Poe2Guide,
+  infiltratorTraps as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
   return POE2_GUIDES.find((guide) => guide.id === id);
 }
 
-export const POE2_ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
-
-/** Every authored sub-step, in root order. */
-export function poe2OrderedSteps(guide: Poe2Guide): Poe2GuideStep[] {
-  return POE2_ROOT_IDS.flatMap((rootId) => guide.steps[rootId]?.sub ?? []);
-}
+export { POE2_ROOT_IDS, poe2OrderedSteps } from '../core/poe2/guide-checkpoints.ts';
+import { poe2OrderedSteps, poe2CanonicalCheckpoint } from '../core/poe2/guide-checkpoints.ts';
 
 /**
  * The tree, gear and charms the page shows for one step. PoE 2 authors a
@@ -170,9 +168,8 @@ export function poe2StepSnapshot(
     .slice()
     .reverse()
     .find((entry) => guide.tree.checkpoints?.[entry.id])?.id;
-  const tree = checkpointStep
-    ? (guide.tree.checkpoints?.[checkpointStep] ?? [])
-    : [];
+  const canonical = poe2CanonicalCheckpoint(guide, step);
+  const tree = canonical.tree;
   const previousCheckpoint = checkpointStep
     ? ordered
         .slice(0, ordered.findIndex((entry) => entry.id === checkpointStep))
@@ -192,23 +189,13 @@ export function poe2StepSnapshot(
           .find((nodes): nodes is number[] => Boolean(nodes && nodes.length > 0))
       : undefined;
 
-  const latest = <T>(value: Record<string, T[]> | undefined): T[] => {
-    const direct = value?.[step];
-    if (direct) return direct;
-    for (const entry of window.slice().reverse()) {
-      const found = value?.[entry.id];
-      if (found) return found;
-    }
-    return [];
-  };
-
   return {
     step,
     stepData: index >= 0 ? ordered[index] : undefined,
     tree: openingCheckpoint ?? tree,
     previousTree: previousCheckpoint ?? [],
-    ascendancy: guide.tree.ascendancyAllocations?.[step] ?? [],
-    gear: latest(guide.gear),
-    charms: latest(guide.charms),
+    ascendancy: canonical.ascendancy,
+    gear: canonical.gear,
+    charms: canonical.charms,
   };
 }
