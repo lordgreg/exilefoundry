@@ -17,7 +17,11 @@ the same compiled build object.
    level unlocks.
 3. **Guide compilation** — prose placeholders resolve against declared facts.
    If a declared fact changes, its signed section becomes stale until reviewed.
-4. **Publication safeguards** — draft isolation, technical validity, patch
+4. **On-demand Path of Building export** — the browser uses the same canonical
+   snapshots as the guide, preserving the actual checkpoints rather than serving
+   a separate static code. The import starts at level 1; where the guide starts
+   later, an empty opening state is distinct from the authored checkpoints.
+5. **Publication safeguards** — draft isolation, technical validity, patch
    pinning, evidence binding, licensing, and explicit owner authorization remain
    in force.
 

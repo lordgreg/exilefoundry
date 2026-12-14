@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { BUILDS } from '../compiled-data/builds.ts';
+import { publishedBuilds } from '../compiled-data/builds.ts';
 import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { POE2_CURRENT_LEAGUE } from '../compiled-data/poe2-league.ts';
 import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
+import { findMyBuildHref } from './site-header-navigation.ts';
 import { guideChips, titleCase } from './poe2/guide-chips.ts';
 import MedalBadge from './MedalBadge.tsx';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
@@ -137,7 +138,7 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
 function poe1Source(): CatalogueItem[] {
   // A build that has not passed every checkpoint is not in the catalogue (R10);
   // its own page still shows the named failures.
-  return BUILDS.filter((build) => build.status === 'verified').map(poe1Item);
+  return publishedBuilds().map(poe1Item);
 }
 
 function poe2Source(): CatalogueItem[] {
@@ -366,7 +367,32 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
           .
         </p>
       }
-      controls={controlsNode}
+      controls={
+        <>
+          {entries.length > 0 && (
+            <section
+              aria-labelledby="find-my-build-title"
+              className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-400/25 bg-gold-400/5 px-4 py-3"
+            >
+              <div>
+                <h2 id="find-my-build-title" className="text-sm font-semibold text-white">
+                  Not sure what to play?
+                </h2>
+                <p className="mt-1 text-sm text-zinc-400">
+                  Answer two quick questions and get one build to start with.
+                </p>
+              </div>
+              <a
+                href={findMyBuildHref(game)}
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-gold-400/40 px-3 text-sm font-medium text-gold-200 hover:bg-gold-400/10"
+              >
+                Find my build <span aria-hidden="true">→</span>
+              </a>
+            </section>
+          )}
+          {controlsNode}
+        </>
+      }
       allEntries={catalogue.map(cardModel)}
       entries={visible.map(cardModel)}
       empty={emptyNode}

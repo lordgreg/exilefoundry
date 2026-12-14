@@ -33,7 +33,7 @@ folder handle, not a full path, and asks for permission again when it needs to.
 2. Scroll to **Save build and filters folder**.
 3. Choose **Choose folder** and select the folder the game reads.
 4. If the browser asks, choose **Grant access**.
-5. Choose **Test access** and wait for **read/write OK**.
+5. The connection is checked automatically. If the folder changes or write access needs attention, use **Test access** in the folder options to retry.
 
 The panel also shows the detected OS and browser, because the folder path and
 the write permission differ per platform. The browser hides the full path, so
@@ -129,8 +129,8 @@ removes the current file, a foreign file, or a file written by a newer release.
 A file with the same version but a different preset hash is marked, but it is
 not part of the bulk removal.
 
-If you rename the filter, the builder may notice that an older versioned file
-name is still in the folder. It shows a reminder to download once so the game
+If the generated filename changes or a legacy custom filename differs, the
+builder may notice that an older filename is still in the folder. It shows a reminder to download once so the game
 can see the new name. It does not silently delete the old file.
 
 ## Troubleshooting

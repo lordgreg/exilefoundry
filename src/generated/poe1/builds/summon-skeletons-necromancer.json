@@ -6,7 +6,7 @@
   "ascendancyId": "necromancer",
   "family": "minion",
   "mainSkill": "Summon Skeletons",
-  "summary": "League-start minion build. Skeletons do the damage, so a bad weapon is not a brick: cap your resistances, keep your minions alive, and the damage arrives with the gem levels. No required uniques, which is why it is the first build the pipeline proves.",
+  "summary": "Summon skeletons to attack while you move, using zombies for protection. Minion gem levels and rare caster gear make this an accessible starter without required uniques.",
   "dad": true,
   "pros": [
     {
@@ -15,15 +15,15 @@
     },
     {
       "weight": 3,
-      "text": "Cheap league start"
+      "text": "Affordable league start"
     },
     {
       "weight": 3,
-      "text": "Minions take the hits"
+      "text": "Minions absorb hits"
     },
     {
       "weight": 2,
-      "text": "Clean gem scaling"
+      "text": "Straightforward gem scaling"
     },
     {
       "weight": 1,
@@ -33,19 +33,19 @@
   "cons": [
     {
       "weight": 3,
-      "text": "Minion AI"
+      "text": "Relies on minion AI"
     },
     {
       "weight": 3,
-      "text": "Fragile without minions"
+      "text": "Vulnerable without minions"
     },
     {
       "weight": 2,
-      "text": "Slow clear"
+      "text": "Slower clear"
     },
     {
       "weight": 2,
-      "text": "Offering setup"
+      "text": "Offering needs setup"
     },
     {
       "weight": 1,
@@ -1250,6 +1250,49 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [],
+      "leveling-38-68": [
+        5415,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159
+      ],
+      "maps-white": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
+      ],
+      "maps-red": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
+      ],
+      "endgame-pinnacle": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
+      ]
     }
   },
   "steps": [
@@ -1259,6 +1302,7 @@
         {
           "id": "leveling-1-12",
           "level": 12,
+          "act": 1,
           "main": "Raise Zombie",
           "measure": true,
           "gems": [
@@ -1327,7 +1371,7 @@
           "enemyLevel": 13,
           "goals": [
             "Level with Raise Zombie and Summon Skeletons; the skeletons are the damage and the zombies are the shield.",
-            "Life and a 3-link matter more than minion damage in Act 1."
+            "Prioritise life and a 3-link in Act 1."
           ],
           "lookFor": [
             {
@@ -1352,7 +1396,7 @@
                 "Movement speed",
                 "Life"
               ],
-              "note": "Movement speed is defence while leveling."
+              "note": "Prioritise movement speed to dodge attacks."
             }
           ],
           "root": "leveling",
@@ -1361,6 +1405,7 @@
         {
           "id": "leveling-12-28",
           "level": 28,
+          "act": 3,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 12,
@@ -1431,7 +1476,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-28",
@@ -1442,7 +1487,7 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "Swap to Summon Skeletons and add Minion Damage; the minions start carrying packs.",
+            "Swap to Summon Skeletons and add Minion Damage; let minions handle packs.",
             "Keep Flesh Offering and Desecrate for the offering buff."
           ],
           "lookFor": [
@@ -1461,7 +1506,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Jewels",
@@ -1469,7 +1514,7 @@
                 "Minion Damage",
                 "Minion Life"
               ],
-              "note": "Any minion jewel is useful."
+              "note": "Look for minion damage or life."
             }
           ],
           "crafting": [
@@ -1487,13 +1532,14 @@
         {
           "id": "leveling-28-38",
           "level": 38,
+          "act": 4,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 28
           },
           "points": 42,
           "measure": true,
-          "watch": "Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast when Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast when Damage Taken with Immortal Call become available; the fifth link waits for 68 and the sixth for red maps.",
           "gems": [
             {
               "slot": "Body Armour",
@@ -1563,7 +1609,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-38",
@@ -1573,9 +1619,9 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "At 38 the body link is Summon Skeletons, Minion Damage, Multistrike, Melee Physical Damage.",
-            "Gems new at 38 are Generosity, Cast when Damage Taken, Immortal Call.",
-            "Summon Skeletons keeps this link until 68, and the 42 points stay on the notables already chosen."
+            "Level 38 body links: Summon Skeletons, Minion Damage, Multistrike, Melee Physical Damage.",
+            "Add at 38: Generosity, Cast when Damage Taken, Immortal Call.",
+            "Keep Summon Skeletons's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1593,7 +1639,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Jewels",
@@ -1601,7 +1647,7 @@
                 "Minion Damage",
                 "Minion Life"
               ],
-              "note": "Any minion jewel is useful."
+              "note": "Look for minion damage or life."
             }
           ],
           "crafting": [
@@ -1619,6 +1665,7 @@
         {
           "id": "leveling-38-68",
           "level": 68,
+          "act": 10,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 38,
@@ -1712,7 +1759,7 @@
           "enemyLevel": 68,
           "goals": [
             "Six-link Summon Skeletons and reach 2,000 life; cap elemental resistances first.",
-            "The 6-link is the largest damage step; do not skip it for a rare chest."
+            "Prioritise six links over better chest modifiers."
           ],
           "lookFor": [
             {
@@ -1764,6 +1811,7 @@
         {
           "id": "maps-white",
           "level": 80,
+          "act": 10,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 68
@@ -1855,7 +1903,7 @@
           "gemQuality": 0,
           "enemyLevel": 75,
           "goals": [
-            "A 5-link clears white maps; start saving for the 6-link body.",
+            "Use a 5-link in white maps; save for six links.",
             "Cap resistances and reach 3,000 life before red maps."
           ],
           "lookFor": [
@@ -1902,6 +1950,7 @@
         {
           "id": "maps-red",
           "level": 90,
+          "act": 10,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 80
@@ -1994,8 +2043,8 @@
           "gemQuality": 20,
           "enemyLevel": 83,
           "goals": [
-            "Six-link the main skill and move to 20% quality gems from this step.",
-            "Reach 4,500 life and 6,000 physical max hit; the minions do not tank for you."
+            "Six-link the main skill and upgrade gems to 20% quality.",
+            "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
           ],
           "lookFor": [
             {
@@ -2014,7 +2063,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "The 6-link is the red-map damage gate."
+              "note": "Get six links before red maps."
             },
             {
               "slot": "Jewels",
@@ -2046,6 +2095,7 @@
         {
           "id": "endgame-pinnacle",
           "level": 96,
+          "act": 10,
           "main": "Summon Skeletons",
           "trigger": {
             "from": 90
@@ -2545,7 +2595,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3090,7 +3141,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3776,7 +3828,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-38-68": {
       "level": 68,
@@ -4942,6 +4995,14 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159
       ]
     },
     "maps-white": {
@@ -6241,6 +6302,16 @@
           "name": "Amethyst Flask",
           "note": "Swap for a damage flask once chaos is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
       ]
     },
     "maps-red": {
@@ -7823,6 +7894,16 @@
           "name": "Amethyst Flask",
           "note": "Swap for a damage flask once chaos is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
       ]
     },
     "endgame-pinnacle": {
@@ -9489,25 +9570,20 @@
           "name": "Amethyst Flask",
           "note": "Swap for a damage flask once chaos is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        14603,
+        18309,
+        26298,
+        36017,
+        48719,
+        54159,
+        55646
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXd1y4rjWvR6eQkXVVJ1TDYll2bLdX9KnCElIOuSXJN3JTZcCAhyMTdsGQl_NO8wbzpN8JRsHG4SwE_46NTcpYkuW9t5La-8lg733v5euBQbU9UzH3s_DHSkPqF13Gqbd2s_f3R4X9fz_vuT2rojfvmwe9E2LnfmS2ws-AosOqLWfN6Q88Inbov59dCX0Q8qDukU874J06X7-m-nX23lAvDq1G-XJ8Qtad50usevUzYMuMe2aU-9Qv-I6_d5-HubBE7Ebpr-fv3Bsmgc9Yvtt6tjn5NlxK05jP2_1beKaXuyUaY9Ptdy-3-70rTwYmHR47jTofr5cqpZr-S-5P_7Yu7LIiLo1n_jA84m_ny873SfTpo3Dq1oeDIjVp_t5GcoS3NEQxJJk6Di_y-966_jEekO_qtmkr30w1I15DY9s6rZGtbZJrcZrB6hounBGRydXkxkZUNF2kK7qkmxocwe6ao88s06sc_JidvvdE9O_JR1qT8ZECKrzOh-bLr2hnun5r-21uY3LjtVI3bhqttq-bdqt9JdvE8ebaj1_5ufEJmUnfmFN1PTOdqlH3QGdBAMb0rwetR6NNUQ7MIza3m6wir7k9m5dSgGp--aA1nq0vp_H-S-5PfYR-C6lsVWFomV12tjPo8SCYkekPLCdBvX28woytIJuKHpBhljTC7KGVaOAoK6pBSTLUCogrCpyAWkqNgqqoihaQdVkGbO_WClgSTNgHvimb9H9fHUAYBHKwcL5Y-_uphp8-KPt-z3v8-7ucDjc6RG_7TTpi2nRnbrT3e0RzzMHtOh1TMsqMjN2S6VS6aB1Xiq3j_zTwc2d2x1Wm6cXhuTgYsc7aZp-cVgqlfaDQXbHo-ztMj-81x1QQrAQ-EQzkB46BkJFlgoQSZJRgKqkwwI0MFILMkQSjNwmS1guyJosIZ4LkaaqCUciDWuwgAys6AVFR1guKLqm6QXFkJiDoQo1rrORoYcuL2CIZCnheFSU9SV5_qR0fXJUk5olsypVvw5H0q3bu61e3F7c1_r3pvrzWo4icvX07OLa8PHc7vbLOnbx2UBtfr1qFM-Qduhq_eLp6iOFdF0cLk1DagFquvwaOklVcDKA0FBnwgjhomBijBReSKGMUUHRZBXODy-SNf6KmgpyAUNDlwsYaYYRD7hsFNGyAn4WBryODvTy6eDasw-rN5d96_hG-ta4rV5cX1vn8P5MvX-xHvqkc-HKSQBcVXrVg86IEuXsaND_ehkDQqmJFLfpXQ76mvI8Ohl00CoBAVnkoIa1AtRlFh8VhyBRVEkuqApUCxqE8hgzOAkcSTGkApRUTS1AyZCUJJSQrqsRoLDG2sRhpSPWRtexyoUYQtIr0PSAO2JwUyX2GcsG-6spEgeAsgGNaRgqmhGBEWk6KiBF16UCUnVDKSAsQS0JUmxANQlVzWDXjAMWKppcUKChGwUFG1CahjA0EkBWDFlVJnCG6BXUUH2FtioHfw0JJ2Cu6rLC_iqSzIW8Ao0ChjpS4vAvYGRoOL4IkFHEy1oEd63rk4PqeUUd1ulhp3VTval8O67Vn0YHv-onrVbAhmdXTu929PMhZMUH47JvHbSl-5ObR3jSvuu-RIvlDn69c6376n398Vu1e2I-uj2nUekdEsP3yuj0Klw81ZOW0T80lHbp-ZCcew-4-Pzy8_pcDRbT3ZPqtpxa0SydXR_7v7DS0X79HHSKRdMtfh9Wnr5e1X80pIMft89G80ruVoO8qCi3ndN-sNgG-EflTG9r6sUP25lZdH_shSW0F7ps_F-wmIKVxkCTB6ZPu-xfdVzmzDYMkBNrqM9rGIQ01nBcWrLVP5nIeqkAy0h6Jx8omI2SjhXY5zdyAzTwIobQNF0X8YQiTbEFZBygyJL2VubQoSFF_CEFDLFyFsEKTsklbA48RsEqmscrBaxKDPQTdtGlJVHLQ4lLLQ_37cHpycWQlsO86xRN6-qs1wry78WzpJZ_ub3rh0aQh2-U-6_e3ehxLsVYN91-ty1F-fnp9GV0iEaHzcZZ-UW5Og-p5l5rPxZPr0-H8nO1cjlwdNI5vAwKOKtSvK_23JZNfrar-LTUK31DV655O7j8WbzVgnxeevQ6xi8DXZ8Yl1dQ__H43e-ZYX6_PFLLVVfrD5WQeg7v9Qc3yPdF-lwst0qlLPTDVuaEKyL1NtsuWBmxhnhewyk-i2Tb2tgHYo1LQaqmoJCHMFKNAtYYGS2NkVRFUgW8pOF3shOSZC3iKBUhecJUmpSWryS8StbChmK8lbtUXUJZGEzSsZySxxRdXT2bKcyTM5xmLIvTnoYxTjvWL2sHR_7R48P915fHQeX44QG-OEpFb9XRgXJ6Mjw1jfIzPrvTf3bLo_q5fyRf3Xaql_2OXr2rnNzcNY7tO3pcuz-ez3GW_euBfjWNyuPdY0-d5roXz46VVfroUFauUPt7_9ieKa8O7jte5farejOwapgoX-WfUZnl9fscziP90S26Qo1SU1J-fP9lmIZ8r5EHPxC5z-3LaxMXNe_ysniqFQdD2JyUXUW_-k7uM1BK7jOUlNxnzGXTqVrOmMumU7WcMbc6DLAZa6hvjHahpq2PexX8BgaGrO8CHlYg2nI2lvE7OVln3Lu1zAz1lfMzXhI_N1rT_Hxwc1STbqz2nX3c1R_u28_fK88tsby99vDLs9u7KsOYzLVuak_HZ7aU4OnbHtscvPODPaJvzYu20q1KrCa1uwSTk5uf1_Lg6anke88nlVG9ZegthGotjx7-Or16av2gx1T51jSPyl8Hydr0-v4xksN3_e6R_G6-Jn1hrYqlgXKWVS4nORvCuVw8RdoQziXjKdaGcC4bT9E2hAI6TvA2hAK1ridHF8v1XXZrgjE4g6EX3aNg_9SoH92nGP8LzEZwy27mnkHYAlCbPFm0sZ_33T7NA89y_P38gdMYgZLbdfrjG4ClyRDsauHcKrQLWuGMz6lPGsQnu6c-7Xq7FfYnaF2h3Vq_23XsWoda1HdsLw-C1ZO5l0264_sw4SkQOze-5Qnz4GefWKY_ClLV-DMb6ZA2Sd_y89PmcmzbzWhcr-e4_rlpm459SLqkRRcZGPao0G6y08S-8DiIToyNk5dm3F44ezEEvlHSc2wAlxX_G9Iy7VatZ7qmnwkCyY4zKAhPg-j82FnKep0V3QJ-r6vKFnFNf5TSP6-tJ055PbT0FZHKDyfU6lL__X44tqjXvmw2qWvarZTemOoz8UlwAkzObMY1FcsZUO_9rrkhpkcf2ZciFhINr8fELcFhEB0fO0Vdr1MOHMdfgk-OLdKlh8Rrp4bKa_s4TEiXgvDoxvNJya0Tm9b6boZ0kugzsSs8DMbHVxjn3ajkmK4-ZN6N8w9YfizPqVtYfuDNGUctSqNvQGW1kdc3Zio7DaLz0yajDcdz_A2lTOEc95mJ5vj40i1bcy25jsJgA8v4kHq07hI_bUqPtZ-YEzu4mSp4WdXfJgSD_m81OFsNGv-qqE0xQtmxB06d-KZjp7Vj0uOCDhPmxK-1md2ELS_0N1e5HRPPp26ZeH6KhPaa6ye9EoYFR8HrxTZexqxaxayCn-aqGMT7NugHVDHLy4RbqGKWh5jMxvUt3_R81-xksC3eJ2Za_PDGtyo2Js-0f0XMfBGzuVVcoTZ1HS9FAfYKg3iXiWXxo_9u6ycK0g1Ed9UF6Zp3npelVVek3NfMbcuSo-MlzSrQb206zsrjnyqm5ALW9zLZMwYc4vlg2KZRXgfjFptLgqfdruP6xCoTy0oJgWSXiXHRcRCe2MxW3ZYLtc2ltTUIteUt-m0TanAVN1vnKjWF95OlD6jU4AbVzOql2iatW7FW26DE3pRY22A0D9y-HwyW2tJYj4l9sYPLj-MHVKAbjPgqJegSzfq9Negm4rtqEbru4G65Cl23Oz6IDN3A3aSVy9B157ot16EbTG5rEKIbtG7lSnSt9wzVmZ-3f0AZKksfWYZu0rrVytBNWrYpGbpBm1cmQ5do0weUoRuM-Cpl6LqDvrUydBPxXfmX89Yc3C2Xoet2x78ydGtl6LqhsOUydIPJbQ0ydIPWrVqGrgTHc2Uonnki0UeXofLH1qHrNm-NQnTdpm2FEl2z0euRoms26phS9hqEY5fav9IbNtUrlpPCEyA6swILP7raXjMA1ia31xH230NvryvCaxXc6wjv76S41-GPDyi517U21qu51wGG30l0r7vIWbPqXrN5a5XdS4PyXN2tzTxp8iPqbvixdfcmzVux7t6kaRvT3Rs0enW6e4NGrUl3L9HCj6i7NwiAlerudYd9e3X3JiK8ct297vBuu-5etz_-1d1brLvXDYZt192bLHLWoLs3aN7KdfdKoBzX3eFnb_za3nuTDsEvx-l-D-6us08Pr5-q0Q_rg7f9Rs2_5PYCM8dP02efJw_TZ_-NH6T_JXcTJObP4LxUOS3naiP2hmvP9GgDDIOaMXfomk1_6DgN8I3YjVzQORj0M4By7jo0_TOQcqfdnmXWTd9j_3yCwHfCdsBpAmJZIHp2Z7BkmfsD89n14nOShXNqBxkvd9J_ck0PlE23blE_9ZxklU2qG752GrAXY3OngIRTeHIao9w9IRa4oS1imUQw_Ph1B5_BQfGgePC22SjC2bSClJerOW6dutQFYQpMHyX5TzYJ9lJtEL7Imr0nnTsPdYFXHD82jYB83xMXqP4JTLvuUsKufu4MaJfafvjgV-70sHh61PJzVUr8Npsc-2fJmNGEw5Nun-G07LjEAqXwn4when07-aI46cKZMJ0Fc6cue3SoabeW7QZj4eDyGwYfu4C9zX2R9VASzsBpNtuMxW6HZvTQVBCKpGV7AorJ1TKbFDQt4nVy57Rhjq8EjoMjKafCHVbMn11ik_GwtW5AyuzA-0cVU2bfN9mlxgNf9816xzOtAXWXMLKYHhfnMEVdfg6DYq5cnMREk8LSDP4-ISk1jcMFRCnMbsl5JbPbTH7jTFROsPqRTd3WKFp_3MmKaTVF8svoSe4kxIy6MPNlnIIsZcx8UEy64tS3BP_IYsod575Le_TCS31ZoQ4D-j2kLz5lI_JnJObeMAfeDp1izXdsOpuL3rj8UqdoWUzSYZp84_zGc5nOlen8JqbxKHk-0KEgdy4DUWJSj-XOiklsf17qFMyEO6qYtWOps-JSwkTvnOSZdVwxIyeTZ6lL_fbI85cwrJhbs-TsrCOLCXUzOVsWs-hGczYSM-x25WwkJt_15GwkZtiN52y0YI9h1TkbiRl2Azkbidl34zkbiVl6YzkbiWl8bTkbiUl9RTkbiVl7ZTlbETPyqnK2IubWFeZsNQ6zm9LNUWLgZzqkFoC5Spt4vjUCRyMKvrJjiSE1OTlOmJg90KDEAlCJU2h4X-y1RZsMKEg0KPk-qXcEDKvqiycsb9WEjcUTRts0YUUWTXhcxQX3yTuMX2eqOC220wPfUsYlrFNVjnXjzbpT26eWZbboPHJXkMiUiEPLbbM7edkSj0eFJumcLKTwi8DoeJodT0URzX1x3bqROauiOYvr2an5The0MyUtxwRFml_SRmakLgwULLIlRbm7kQAI6XxheSyasiy6c_NJHs-xTRyPN_n0bhfyu7iAXprH51nDnbCQ3xdU3O_mSpFZXJ_PQ9OYUsVFqSqJbF1Yyy97RaQGlQoXzVtY47913jM-zjxvsdyNFd-H5sC06bzqW2QAd1yxjI2V3yfEspwhIwR-_Z15ZLGATVbCFZfYpr8Ug8UqdboAJ67_axmjLmmHMOu4mjBNb2HRrwlz8RYW_VoKWbVVRT8WMvtvVfRjIdlvd9GPhdprO4t-LBRZv1fRj4Wia0uLfrxAdW1_0Y-F_L6FRT8W8vvHKvqxUJFtb9GPhcJse4t-TbwHvbKiXxNvQseK_iOfujaZ-yWzzAOLVc6qan4ty5fbvpLGUsbMIm-WWPEbwhydruLXV1WP4viZxV9FFabodFpgW0xJocMWqYRtMSWFQlN-E1NSaDf1NzElxc0y_HuYoglNWSxQ9RhjyqsRqAm7kZTNPGGxkl60Cs1ckf7QhXsHi0Xr_DnLSZ_-R0ZFWf3vXMfC5Nd1WHVyQz3qDoLf84KjZtOsm9Suj1iUw59irc4pwl0IsSqecsisKk7qYjn3H2gUZSnhGNps0rrPDI1-hu_lPv0HwiKU_xsYwVB-ZAV6LphGZA3fJUtV2bpwlyOFyk6DmGCdchAT7Sbpf4J6m02RTZ39YNClnseoybImbVaEjQU7JgsEu8h6XaDXk8sjUA03tMUeZxCuD_Yj7wWKn-eQLLpZFxZvYqG_NGrLNGFhibZA6L8756xX6OvCGi4U-pc9RhbTWnnZWSc9kwhrtVDjL3fK75b3euov1InlvcgA7ripv1K3QN5nHdjI8p26-fI-87BZvlM3R95nHjPLToZA3mcdF8IUonihvseiQh8vKnjVuYW-lqkShjCFKl4o8LfFlhSyeKHC3xZbUujihRJ_W2xJIYwXavxtsSXFF0wXivztsMUQmpJC5ONlinxNWri5kU3kQ0molDOofIGdWKTUoMSrbNQMP8MXytoUWn_uzGe0vl6UDYHWl9-g9UXmz9aiWdwiVLQL1D7OqvaZqFXSqH21CPFCtc9zihBEY8ekrnihJNS7afR-CtSM9f4MaiItz9TvQsG_OoCIhe9CyS9wABT9SC25TOZofiS6wuuvmGbv8mfGgfiLCmL1L6T2LGGbZw9_ysICbpH-f286EhrG3wCYHy1p8Q4AlBbq6blbAEuLz5vM41uz8JsLc3cH3mrN7PbA8qwRC_j0GwcC2_gFpljAZ9g5yDxyFg0v2DrIPG4WHT9v7yDzoFm-jyDaPEg_cPQIeBh_BDy7RZAHfY_WaN2xG-EjhoOnzDWJ5dHxYxZrluMHD9SLP4TY9MOH-b0-4C_WKnqoadRG5rRJPFw-aog4DaMngkZtFO7FggdFRk1UXhNqxWaEOS1CVp-00ThtGHvErdfntZEnbQxOm7EfY62gxGkWRDzhbZgfPw9w_FTCeX3iV5ZT9kGxPojXJwRU-HzDOKbkBKZQUdbfCypekKdRBblh5sEK8sI9jSvIi_cUsCAv3klkQV64p6El84I9jS2Zt7SmwSXz1tYsumTeyppBl6xkR5esZkeXjFP2UWJ9tCyIRHFEykYRvReRMi_yMzzHiz2f6HgAmEYk4gFgCpGIy60JRCJe7KcRiXgrbhqRiLfiphGJeIttFpGIt9xmEMnilhWRyMiOSEXKjkiFy8XzEKnEEYmMIn4vIpV0K1_hRX8auAo_qXKAq_AgMJOieRCYAq7CpdsEcBXempsGrsJbc9PAVefybcxTKm-5zSBSTZtN41fmZlMxItW0XBxDpJqWi9VYHy4Xz0OxGkexLr0TwpgXllkI4zQ1Jk5dZOI0VSZOUWbiFHVmmkITp6k0cZpSE_MWwwyEtbRkF7uylrbwjEFYS7tUYhDW0i6VGIQ17lKZB-Hpd0-_D8IaLyyzENZ4gZmGsM5bDlwI67wVMQ1hnb8iEhDWeWshCWGdtxKmIazPrQziYom3GKYhrKeqC_Q31AX6G-oC4w11gZF2qcQgbHCXyjwIT7_G7X0QNtIKVB48Z0SZxC9aeapM4gF0RpZJXIhO6TKJS9dJYSbxMDoNZLYLvBjJbPN0MZTZpmQaTS-lBWb82jAtMuOqPvX2gRLvlJbG1XinhRsI4UscvuT2yo7dNFvB6VO714-uSW3aHQX7XHlg97tP1J3Q1WzDowHxghf5RE01PaouEo2b8dd8Jd75Fb7aIc9u0FiU2LFp7-1GU9y7cHzqfZl-9SC4oHXX6bL9XBcUQdkZUNsDaAdJO1IuJ2xteoAAi5JWnxY9n7g-6Ia3Bp76ptUAfpv4oEuJ13epB6Cs7cgdQHzgBpuxPQ8QuwFkGe9oweGeadukbtEddk8hfNdF2GR8US98WYYH6sR1R8BvU9AIbocVgs_e6xR90qHBobbpe4XgErYD-rb5s0_ZnF36s2-6tLGTywUhYpvq4Q2Ooem3YxdiPUk0fDhWNItgTBt0KO2Fow-J2wVP1B9SaoOR0w86szM9Uu_sgNs2BU3T9XxQb9N6p-eYdsw3SFHCfXHWSVPHY_1feOWAG2NtsbYDSrHdbFB3BtT1gsb0pUdtzxxQQIlrjYAXhM_byeXOSc_LlWLOZ83DOE2HKPKqbEBFG9-yZZd8nSFECKqgF70TsEtemKt3wNmrN15dOM8jBVAnPUBf7_S6kzu9YcQs6geNm6bFHpvXNhthTF3q-Tu53IHjeSxuV2PQTIwYA2ocriCiCpRVzDVERRhyDLmhTZe9GW7alqbj0rHjXM8vhOFPvkQO9HuhAV1nQMOXLAUdHM8Dft8NYnHlOl7uE7hwXqE4Ric7Wm5T0huvKhCsqtwnEN08TkCbNWarnb2aBnh1EgD5E5vPi_lkUdCixA1eRuTl2JdRvFwxunVXOs0VwbFLWqYVusjpR2uXtapZzhDULUrcXHFimEf9fi9XBGWrb3dGY4BZ0QLK3RD2Ah7vM_CJ3TFtds9aLQAWJIsCn7gt6gOjEF6Wnak7ng-MnVyu5tMeeBoBz6e9HNuD_eevv6H8GdwQ06Pg0ek-mTQ4jv75629Z_wymOSkXbJP989ffSP8MYq_mBC7tWaROvdc7luxGMTDDiDSdvlu0TLvD-CZ6VV4BvL5GLAgi_01ZIaoS75kCdadLgWNbpj1et02z6bcBGwAMiel7oOm4AOuvq8AzX_x2cDBakju5YHfln7_-xnOs1CX-cWPecTx7fG83zAO5vd0r4rcvmweMBEy79SX3_1hMi0I=",
-    "codeHash": "4fd66fa8b096eaf4bea2b007da3d34711be9ad84dada81f2b18d84bb83f257e6",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9726,7 +9802,7 @@
     "leveling-1-12": {
       "goals": [
         "Level with Raise Zombie and Summon Skeletons; the skeletons are the damage and the zombies are the shield.",
-        "Life and a 3-link matter more than minion damage in Act 1."
+        "Prioritise life and a 3-link in Act 1."
       ],
       "lookFor": [
         {
@@ -9751,13 +9827,13 @@
             "Movement speed",
             "Life"
           ],
-          "note": "Movement speed is defence while leveling."
+          "note": "Prioritise movement speed to dodge attacks."
         }
       ]
     },
     "leveling-12-28": {
       "goals": [
-        "Swap to Summon Skeletons and add Minion Damage; the minions start carrying packs.",
+        "Swap to Summon Skeletons and add Minion Damage; let minions handle packs.",
         "Keep Flesh Offering and Desecrate for the offering buff."
       ],
       "lookFor": [
@@ -9776,7 +9852,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Jewels",
@@ -9784,7 +9860,7 @@
             "Minion Damage",
             "Minion Life"
           ],
-          "note": "Any minion jewel is useful."
+          "note": "Look for minion damage or life."
         }
       ],
       "crafting": [
@@ -9799,9 +9875,9 @@
     },
     "leveling-28-38": {
       "goals": [
-        "At 38 the body link is Summon Skeletons, Minion Damage, Multistrike, Melee Physical Damage.",
-        "Gems new at 38 are Generosity, Cast when Damage Taken, Immortal Call.",
-        "Summon Skeletons keeps this link until 68, and the 42 points stay on the notables already chosen."
+        "Level 38 body links: Summon Skeletons, Minion Damage, Multistrike, Melee Physical Damage.",
+        "Add at 38: Generosity, Cast when Damage Taken, Immortal Call.",
+        "Keep Summon Skeletons's links until level 68 and retain the 42-point tree."
       ],
       "lookFor": [
         {
@@ -9819,7 +9895,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Jewels",
@@ -9827,7 +9903,7 @@
             "Minion Damage",
             "Minion Life"
           ],
-          "note": "Any minion jewel is useful."
+          "note": "Look for minion damage or life."
         }
       ],
       "crafting": [
@@ -9843,7 +9919,7 @@
     "leveling-38-68": {
       "goals": [
         "Six-link Summon Skeletons and reach 2,000 life; cap elemental resistances first.",
-        "The 6-link is the largest damage step; do not skip it for a rare chest."
+        "Prioritise six links over better chest modifiers."
       ],
       "lookFor": [
         {
@@ -9887,7 +9963,7 @@
     },
     "maps-white": {
       "goals": [
-        "A 5-link clears white maps; start saving for the 6-link body.",
+        "Use a 5-link in white maps; save for six links.",
         "Cap resistances and reach 3,000 life before red maps."
       ],
       "lookFor": [
@@ -9931,8 +10007,8 @@
     },
     "maps-red": {
       "goals": [
-        "Six-link the main skill and move to 20% quality gems from this step.",
-        "Reach 4,500 life and 6,000 physical max hit; the minions do not tank for you."
+        "Six-link the main skill and upgrade gems to 20% quality.",
+        "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
       ],
       "lookFor": [
         {
@@ -9951,7 +10027,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "The 6-link is the red-map damage gate."
+          "note": "Get six links before red maps."
         },
         {
           "slot": "Jewels",
@@ -10455,10 +10531,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "46bb9d05a79a",
+  "seedHash": "289ed0cc8e23",
   "guide": {
     "summary": {
-      "text": "Summon Skeletons Necromancer is a league-start minion build. Gem levels and minion supports carry the damage, the skeletons take the hits, and no unique is required.",
+      "text": "Early damage comes from the skeleton gem and its supports, so prioritise links over an expensive weapon. Improve minion damage and life as you progress while keeping your own elemental resistances capped. Summons are temporary: replace them before boss damage windows and use Desecrate with Flesh Offering to support their attacks.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10471,21 +10547,21 @@
       "factsHash": "b8faa50e888b2c67"
     },
     "leveling": {
-      "text": "Level with skeletons and a minion damage support, then keep the swarm between you and the pack. A mana flask covers the expensive early summons.",
+      "text": "Use skeletons with a minion damage support and keep the swarm ahead. Carry a mana flask for early summons.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "Keep the skeletons between you and the pack, cap elemental resistances, and let the filter hide the rest.",
+      "text": "Keep skeletons ahead and cap elemental resistances.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "Refresh the skeletons before the burst, keep Flesh Offering up, and move when the boss turns.",
+      "text": "Refresh skeletons before the burst, maintain Flesh Offering and move when the boss turns.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

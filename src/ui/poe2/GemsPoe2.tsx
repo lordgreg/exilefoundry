@@ -21,6 +21,11 @@ interface ResolvedLink {
   fact?: Poe2GemFact;
 }
 
+function weaponSetLabel(group: SkillGroup): string | undefined {
+  if (!group.weaponSets?.length) return undefined;
+  return `Set ${group.weaponSets.map(set => set === 1 ? 'I' : 'II').join(' + ')}`;
+}
+
 function guideGem(gem: SkillGroup['gems'][number]): GuideGem {
   return typeof gem === 'string' ? { name: gem } : gem;
 }
@@ -85,7 +90,7 @@ function GemTooltip({
       </strong>
       {fact?.sourceName && (
         <span className="mt-0.5 block text-[10px] text-zinc-500">
-          RePoE 0.5.5.10 source record: {fact.sourceName}
+          RePoE: {fact.sourceName}
         </span>
       )}
       {fact && fact.tags.length > 0 && (
@@ -95,7 +100,7 @@ function GemTooltip({
       )}
       <span className="mt-2 block border-t border-ink-700 pt-1.5 text-[11px] text-zinc-300">
         <span className="block text-[9px] uppercase tracking-[0.14em] text-zinc-500">
-          Pinned metadata
+          Gem details
         </span>
         {fact ? (
           <>
@@ -109,7 +114,7 @@ function GemTooltip({
           </>
         ) : (
           <span className="block">
-            No pinned metadata for this gem; neutral styling is used.
+            Gem details are unavailable.
           </span>
         )}
       </span>
@@ -121,9 +126,6 @@ function GemTooltip({
       {!gem.maxLevel && gem.note && (
         <span className="mt-1 block text-zinc-400">{gem.note}</span>
       )}
-      <span className="mt-1 block text-[10px] text-zinc-500">
-        RePoE 0.5.5.10 metadata; no measured quality or links.
-      </span>
     </>
   );
 }
@@ -269,6 +271,7 @@ function BoardView({
                   <span className="rounded border border-ink-600 bg-ink-800/40 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.14em] text-zinc-400">
                     {group.slot}
                   </span>
+                  {weaponSetLabel(group) && <span className="rounded border border-[#5b4a28] px-1.5 py-0.5 text-[10px] text-gold-400">{weaponSetLabel(group)}</span>}
                   <h4 className="text-base font-semibold leading-tight">
                     <GemTrigger
                       link={main}
@@ -288,7 +291,7 @@ function BoardView({
                 <p className="mt-0.5 text-[11px] text-zinc-500">
                   {main.fact && main.fact.tags.length > 0
                     ? main.fact.tags.join(' · ')
-                    : 'Pinned metadata unavailable for this gem.'}
+                    : 'Gem details unavailable.'}
                 </p>
                 <LinkRail links={links} />
               </div>
@@ -321,6 +324,7 @@ function TableView({ groups }: { groups: SkillGroup[] }) {
               >
                 <td className="whitespace-nowrap py-2 pr-4 text-[11px] text-zinc-400">
                   {group.slot}
+                  {weaponSetLabel(group) && <span className="block text-gold-400">{weaponSetLabel(group)}</span>}
                 </td>
                 <td className="py-2">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -400,9 +404,8 @@ export default function GemsPoe2({
             Gems at this step
           </h3>
           <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-            One main gem and up to five linked sockets. Hover or tap a gem for its
-            pinned RePoE 0.5.5.10 metadata. The guide does not claim measured
-            quality or links.
+            One main gem and up to five supports. Add sockets as you unlock them.
+            Hover or tap a gem for its details.
           </p>
           <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[9px] uppercase tracking-[0.12em] text-zinc-600">
             <span>{visibleGroups.length} links</span>

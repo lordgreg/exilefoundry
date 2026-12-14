@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the guide gem metadata from the pinned RePoE PoE 2 0.5.5.10 export.
+ * Build the guide gem metadata from the pinned RePoE PoE 2 1.0.0.2.4 export.
  *
  *   node scripts/extract-poe2-gems.mjs
  *   node scripts/extract-poe2-gems.mjs --source /path/to/skill_gems.json
@@ -14,7 +14,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import { fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import PIN from '../src/core/data/poe2-facts-pin.json' with { type: 'json' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/gems.json');
@@ -141,6 +142,12 @@ export function resolveGuideGems(byName, usages) {
   return gems;
 }
 
+async function readGemExceptions() {
+  const path = resolve(ROOT, 'src/core/data/poe2-gem-exceptions.json');
+  const data = JSON.parse(await readFile(path, 'utf8'));
+  return new Set(data.names ?? []);
+}
+
 async function readUsages() {
   const usages = new Map();
   for (const file of (await readdir(BUILDS)).filter((name) => name.endsWith('.json')).sort()) {
@@ -170,7 +177,7 @@ async function readSource(path) {
     }
     return JSON.parse(bytes.toString('utf8'));
   }
-  return fetchPinnedJson(SOURCE.path, SOURCE.sha256);
+  return fetchPinnedJson(SOURCE.path, SOURCE.sha256, PIN.dataCommit);
 }
 
 async function main() {
@@ -187,7 +194,9 @@ async function main() {
   }
 
   const skillGems = await readSource(source);
-  const gems = resolveGuideGems(indexSkillGems(skillGems), await readUsages());
+  const usages = await readUsages();
+  for (const name of await readGemExceptions()) usages.delete(name);
+  const gems = resolveGuideGems(indexSkillGems(skillGems), usages);
 
   const output = {
     schemaVersion: 1,

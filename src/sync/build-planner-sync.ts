@@ -19,7 +19,7 @@ export type BuildPlannerSyncResult =
 
 export interface BuildPlannerSyncFiles {
   readText(name: string): Promise<string | null>;
-  write(name: string, text: string): Promise<void>;
+  write(name: string, text: string, expectedPrevious?: string): Promise<void>;
 }
 
 export interface BuildPlannerSnapshotStore {
@@ -60,7 +60,7 @@ export async function syncBuildPlannerFile(
   if (current === request.text) return { ok: true, wrote: false };
 
   try {
-    await files.write(request.fileName, request.text);
+    await files.write(request.fileName, request.text, current);
   } catch {
     return { ok: false, reason: 'write-failed' };
   }

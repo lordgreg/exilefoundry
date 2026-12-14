@@ -9,6 +9,9 @@ import {
 } from '../../sync/file-system.ts';
 import {
   listBuildFiles,
+  managedBuildStatus,
+  removeManagedBuildFile,
+  type ManagedBuildStatus,
   validateBuildArtifact,
   writeBuildFile,
   type BuildFileInfo,
@@ -20,6 +23,7 @@ import {
 import { hashText } from '../../sync/snapshot.ts';
 import {
   clearDirectoryHandle,
+  clearWriteSnapshot,
   loadBuildPlannerWriteSnapshot,
   loadDirectoryHandle,
   saveBuildPlannerWriteSnapshot,
@@ -61,6 +65,8 @@ export interface Poe2BuildPlannerFolder {
     verifyText?: (text: string) => boolean,
   ) => Promise<BuildPlannerSyncResult>;
   forget: () => Promise<void>;
+  check: (fileName: string, text: string) => Promise<ManagedBuildStatus>;
+  clear: (fileName: string, text: string) => Promise<BuildPlannerWriteResult>;
 }
 
 /**
@@ -143,7 +149,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
           return;
         }
         setStatus(
-          `Restored the BuildPlanner folder ${stored.name}. Choose Test access to prove writing.`,
+          `Restored the BuildPlanner folder ${stored.name}. Browser write permission granted.`,
         );
         await refreshFiles(stored);
       } catch {
@@ -164,6 +170,11 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     try {
       const directory = await pickDirectory();
       const current = await ensurePermission(directory);
+      // A different physical directory may not reuse another directory's
+      // previous-write snapshots, even if the files have the same names.
+      if (!handle || !(await handle.isSameEntry(directory))) {
+        await clearDirectoryHandle(GAME, 'build-planner');
+      }
       setHandle(directory);
       setPermission(current);
       try {
@@ -184,7 +195,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     } finally {
       setBusy(false);
     }
-  }, [abandonRestore, runProbe, supported]);
+  }, [abandonRestore, handle, runProbe, supported]);
 
   const grant = useCallback(async () => {
     if (!handle) return;
@@ -250,7 +261,14 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
           };
         }
 
-        const { backup } = await writeBuildFile(handle, checked.fileName, checked.text);
+        const previous = await readTextFile(handle, checked.fileName);
+        const snapshot = await loadBuildPlannerWriteSnapshot(checked.fileName, GAME);
+        if (previous !== null && previous !== checked.text &&
+            managedBuildStatus(checked.fileName, previous, checked.text, snapshot) === 'problem' &&
+            !window.confirm(`Replace ${checked.fileName}? This file is untracked or has been modified. The previous file is kept as a backup.`)) {
+          return { ok: false, message: 'File not replaced.' };
+        }
+        const { backup } = await writeBuildFile(handle, checked.fileName, checked.text, previous);
         await saveBuildPlannerWriteSnapshot({
           fileName: checked.fileName,
           textHash: hashText(checked.text),
@@ -293,8 +311,8 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
         const result = await syncBuildPlannerFile(
           {
             readText: (name) => readTextFile(handle, name),
-            write: async (name, next) => {
-              await writeBuildFile(handle, name, next);
+            write: async (name, next, expectedPrevious) => {
+              await writeBuildFile(handle, name, next, expectedPrevious);
             },
           },
           {
@@ -314,6 +332,41 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     },
     [handle, refreshFiles],
   );
+
+  const check = useCallback(async (fileName: string, text: string): Promise<ManagedBuildStatus> => {
+    if (!handle) return 'not-saved';
+    try {
+      return managedBuildStatus(
+        fileName, await readTextFile(handle, fileName), text,
+        await loadBuildPlannerWriteSnapshot(fileName, GAME),
+      );
+    } catch {
+      return 'problem';
+    }
+  }, [handle]);
+
+  const clear = useCallback(async (fileName: string, text: string): Promise<BuildPlannerWriteResult> => {
+    if (!handle || !validateBuildArtifact(fileName, text).ok) {
+      return { ok: false, message: 'No valid local Build Planner file selected.' };
+    }
+    setBusy(true);
+    try {
+      const current = await ensurePermission(handle);
+      setPermission(current);
+      if (current !== 'granted') return { ok: false, message: 'Grant folder access before clearing the file.' };
+      await removeManagedBuildFile(handle, fileName, text,
+        () => loadBuildPlannerWriteSnapshot(fileName, GAME),
+        () => clearWriteSnapshot(fileName, GAME, 'build-planner'),
+      );
+      await refreshFiles(handle);
+      return { ok: true, message: `Removed ${fileName}. Any backup was kept.` };
+    } catch (error) {
+      await refreshFiles(handle);
+      return { ok: false, message: error instanceof Error ? error.message : 'The file could not be removed.' };
+    } finally {
+      setBusy(false);
+    }
+  }, [handle, refreshFiles]);
 
   const forget = useCallback(async () => {
     abandonRestore();
@@ -345,6 +398,8 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
     test,
     write,
     autoWrite,
+    check,
+    clear,
     forget,
   };
 }

@@ -22,8 +22,11 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { failWhenStale, maskTimestamps, writeGenerated } from './lib/write-generated.mjs';
 
-/** Export 3.30.0.4.3, published by repoe-fork/repoe-fork.github.io. */
-const REF = process.env.REPOE_REF ?? '1d825f53356023dee0fbb3ec23d94057da8fe0ac';
+// The committed generated snapshot is the canonical pin. A successful refresh
+// adopts its candidate SHA atomically with the dependent generated outputs.
+const previous = JSON.parse(await readFile(new URL('../src/core/data/base-types.json', import.meta.url), 'utf8'));
+const REF = process.env.REPOE_REF ?? previous.meta.ref;
+if (!/^[a-f0-9]{40}$/.test(REF)) throw new Error('REPOE_REF must be a full Git commit SHA');
 const DATA_ROOT = `https://raw.githubusercontent.com/repoe-fork/repoe-fork.github.io/${REF}/data`;
 const SOURCE = `${DATA_ROOT}/base_items.json`;
 const OUT = fileURLToPath(new URL('../src/core/data/base-types.json', import.meta.url));

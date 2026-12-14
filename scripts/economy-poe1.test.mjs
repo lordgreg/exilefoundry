@@ -294,3 +294,68 @@ test('resolves repository data paths inside the checkout', () => {
   assert.match(POE1_ECONOMY_OUTPUT, /\/src\/generated\/poe1\/economy\.json$/);
   assert.equal(existsSync(resolve(dirname(POE1_ECONOMY_OUTPUT), '../../core/data/known-base-types.json')), true);
 });
+
+test('market telemetry distinguishes fresh, revalidated, unavailable and retained-on-failure data', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-poe1-report-'));
+  const outputPath = join(directory, 'economy.json');
+  const { createMarketReport } = await import('./economy-report.mjs');
+  const initialPayloads = structuredClone(responses);
+  initialPayloads[3].core = { primary: 'chaos' };
+  const repriced = structuredClone(initialPayloads);
+  repriced[1].lines.find(line => line.currencyTypeName === 'Low Currency').chaosEquivalent = 5;
+  async function run(payloads, { revalidate = false, fail = false, fetchedAt = '2026-12-03T00:00:00.000Z' } = {}) {
+    const report = createMarketReport('poe1');
+    let index = 0;
+    const fetchJson = createCachedFetcher({
+      cacheDirectory: directory,
+      report,
+      fetchImpl: async () => {
+        const body = payloads[index++];
+        if (fail && index === 4) return new Response(null, { status: 503 });
+        return revalidate ? new Response(null, { status: 304 })
+          : new Response(JSON.stringify(body), { status: 200, headers: { etag: `"fixture-${index}"` } });
+      },
+    });
+    const options = { outputPath, knownNames, fetchJson, report, fetchedAt };
+    if (fail) {
+      await assert.rejects(refreshPoe1Economy(options), /HTTP 503/);
+      return report;
+    }
+    return (await refreshPoe1Economy(options)).report;
+  }
+  try {
+    const initial = await run(initialPayloads);
+    assert.equal(initial.league.id, 'Keepers');
+    assert.equal(initial.pricesRetrieved, 12);
+    assert.equal(initial.changedPrices, null);
+    assert.equal(initial.changedTiers, null);
+    assert.equal(initial.freshness, 'fresh');
+    assert.equal(initial.snapshotDisposition, 'updated');
+    const bytes = await readFile(outputPath);
+
+    const changed = await run(repriced, { fetchedAt: '2026-12-04T00:00:00.000Z' });
+    assert.equal(changed.changedPrices, 1);
+    assert.equal(changed.changedTiers, 0);
+    assert.equal(changed.snapshotDisposition, 'retained');
+    assert.equal(changed.snapshotFetchedAt, initial.snapshotFetchedAt);
+    assert.deepEqual(await readFile(outputPath), bytes);
+
+    const cached = await run(repriced, { revalidate: true });
+    assert.equal(cached.changedPrices, 0);
+    assert.equal(cached.changedTiers, 0);
+    assert.equal(cached.freshness, 'revalidated');
+    assert.equal(cached.pricesRetrieved, 12);
+    assert.ok(cached.requests.every(request => request.cacheStoredAt && request.checkedAt));
+
+    const failed = await run(repriced, { fail: true });
+    assert.equal(failed.league.name, 'Keepers');
+    assert.equal(failed.pricesRetrieved, null);
+    assert.equal(failed.changedPrices, null);
+    assert.equal(failed.changedTiers, null);
+    assert.equal(failed.freshness, 'failed');
+    assert.equal(failed.snapshotDisposition, 'retained-on-failure');
+    assert.equal(failed.requests.at(-1).status, 'failed');
+    assert.match(failed.error, /HTTP 503/);
+    assert.deepEqual(await readFile(outputPath), bytes);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

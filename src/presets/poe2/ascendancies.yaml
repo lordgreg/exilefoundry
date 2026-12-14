@@ -1,17 +1,17 @@
 schemaVersion: 1
 game: poe2
 source:
-  kind: poe2wiki-cargo
+  kind: poe2wiki-cargo+tree-geometry
   tables:
     - ascendancy_classes
     - passive_skills
-  fetchedAt: 2026-12-11T18:13:50.765Z
+  fetchedAt: 2026-12-13T08:28:29.211Z
   parserVersion: 1
   rows:
     classes: 23
     passives: 577
-    filledFromTree: 0
-  sha256: 99edf24f53d45fce8a24e5e5df31c46d1e5536ce3cb8e68d61f59ccc2441fa77
+    filledFromTree: 4
+  sha256: b02240a169290aa66a3dfbf7bff81a54c1267c48bf1e26ccc0e3fb4a95a03976
 ascendancies:
   titan:
     name: Titan
@@ -2341,3 +2341,504 @@ ascendancies:
         notable: true
         effect:
           - "Grants Skill: Into the Breach"
+  master-at-arms:
+    name: Master at Arms
+    class: Duelist
+    nodes:
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: attack-damage
+        name: Attack Damage
+        notable: false
+        effect:
+          - 15% increased Attack Damage
+      - id: attack-speed
+        name: Attack Speed
+        notable: false
+        effect:
+          - 4% increased Attack Speed
+      - id: avalanche
+        name: Avalanche
+        notable: true
+        effect:
+          - Tempests destroyed by Projectiles Trigger Icy Slam under enemies
+            within their radius
+      - id: deadly-current
+        name: Deadly Current
+        notable: true
+        effect:
+          - Brinerot Arc Chains an additional time
+          - Conduit of the Stormy Seas creates two Conduits
+      - id: forged-in-pain
+        name: Forged in Pain
+        notable: true
+        effect:
+          - Molten Eruptions grant Redblade-Forged on Hit
+      - id: formative-years
+        name: Formative Years
+        notable: true
+        effect:
+          - Select a clever trick learned in your youth
+      - id: from-the-ashes
+        name: From the Ashes
+        notable: true
+        effect:
+          - Ignites you inflict spread to other Enemies that
+          - stay within 1.5 metres for 0.5 seconds
+      - id: heat-mirage
+        name: Heat Mirage
+        notable: true
+        effect:
+          - Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike
+      - id: karui-artefacts
+        name: Karui Artefacts
+        notable: false
+        effect:
+          - +200 to maximum Life
+          - Attacks gain added Physical damage equal to 15% of their Life Cost
+          - Using a Mana Flask grants Guard equal to 100% of Flask's recovery
+            amount for 4 seconds
+      - id: lessons-in-war
+        name: Lessons in War
+        notable: true
+        effect:
+          - Select a Skill learned from your time with a Warband
+          - Enables a set of passives associated with the selected Skill
+      - id: lightning-strikes
+        name: Lightning Strikes
+        notable: true
+        effect:
+          - Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a
+            Strike within the its radius
+      - id: manifold-master
+        name: Manifold Master
+        notable: true
+        effect:
+          - Gain an additional Weapon Set
+          - Select 1 free Weapon Mastery for each Weapon Set
+          - Martial Weapons have 20% reduced Attribute Requirements
+          - 6 Passive Skill Points become Weapon Set Skill Points
+      - id: maraketh-artefacts
+        name: Maraketh Artefacts
+        notable: false
+        effect:
+          - Cold Damage from Hits also Contributes to Flammability and Ignite
+            Magnitudes
+          - Hits from your Sand Disks inflict 1 Wind Blade
+          - 15% increased Strength
+      - id: molten-offering
+        name: Molten Offering
+        notable: true
+        effect:
+          - Gain added Fire Attack damage equal to 30% of thrown weapon's Fire
+            damage
+      - id: mountain-s-favour
+        name: Mountain's Favour
+        notable: true
+        effect:
+          - Gain added Cold Attack damage equal to 30% of thrown weapon's Cold
+            damage
+      - id: myriad-flurry
+        name: Myriad Flurry
+        notable: true
+        effect:
+          - Create 3 Tempests with 40% less Durability
+          - Tempests no longer copy Projectiles
+      - id: one-with-winter
+        name: One with Winter
+        notable: true
+        effect:
+          - Freeze you inflict can be Consumed +1 times before being removed
+      - id: passive-points
+        name: Passive Points
+        notable: false
+        effect:
+          - Grants 1 Passive Skill Point
+      - id: the-storm-lord
+        name: The Storm Lord
+        notable: true
+        effect:
+          - Lightning damage from Hits does not Contribute to Shock Chance
+          - Lightning damage from Hits Contributes to Electrocution Buildup
+          - Targets you Electrocute are Shocked
+      - id: traditions-of-combat
+        name: Traditions of Combat
+        notable: true
+        effect:
+          - Choose a culture from which to learn and unlock passive benefits
+      - id: tsoatha-s-blessing
+        name: Tsoatha's Blessing
+        notable: true
+        effect:
+          - Gain added Lightning Attack damage equal to 30% of thrown weapon's
+            Lightning damage
+      - id: vaal-artefacts
+        name: Vaal Artefacts
+        notable: false
+        effect:
+          - 10% chance to Aggravate Bleeding on targets you Hit with Attacks
+          - Martial Weapons have 30% reduced Attribute Requirements
+          - Life Leech recovers based on your Fire damage as well as Physical
+            damage
+      - id: warband-fighting
+        name: "Warband: Fighting"
+        notable: true
+        effect:
+          - Select a Warband to reveal new Passive Skills
+      - id: warband-introduction
+        name: "Warband: Introduction"
+        notable: true
+        effect:
+          - Select a Warband to reveal new Passive Skills
+      - id: warband-mastery
+        name: "Warband: Mastery"
+        notable: true
+        effect:
+          - Select a Warband to reveal new Passive Skills
+      - id: warband-training
+        name: "Warband: Training"
+        notable: true
+        effect:
+          - Select a Warband to reveal new Passive Skills
+      - id: weapon-mastery-bombardment
+        name: "Weapon Mastery: Bombardment"
+        notable: true
+        effect:
+          - Repeatable Attacks have 20% chance to Repeat an additional time
+          - Projectiles have 50% additional chance to Chain
+          - Targets can be affected by +1 of your Poisons at the same time
+      - id: weapon-mastery-consideration
+        name: "Weapon Mastery: Consideration"
+        notable: true
+        effect:
+          - +15% to Block chance
+          - 10% increased Spirit
+          - Fissures Branch an additional time
+      - id: weapon-mastery-conviction
+        name: "Weapon Mastery: Conviction"
+        notable: true
+        effect:
+          - 20% of Blood Loss on enemies Leeched as Life on Killing Blow
+          - Physical Damage with Hits is Lucky
+          - Final Strikes can be performed twice in succession
+      - id: weapon-mastery-determination
+        name: "Weapon Mastery: Determination"
+        notable: true
+        effect:
+          - Intimidate enemies in your Presence on kill
+          - Parried Debuff lasts for an additional +1 second
+          - Your Strikes are Vampirically Boosted once every 6 seconds
+      - id: weapon-mastery-malice
+        name: "Weapon Mastery: Malice"
+        notable: true
+        effect:
+          - Hits with Empowered Attacks Impale
+          - Ambushing Hits inflict Corrupted Blood equal to 30% of Damage
+          - +5 to Maximum Darkness
+      - id: weapon-mastery-pinpoint
+        name: "Weapon Mastery: Pinpoint"
+        notable: true
+        effect:
+          - 20% more Ignite duration
+          - 20% increased Cooldown Recovery Rate
+          - 20% less Movement Speed Penalty from using Skills while moving
+      - id: weapon-mastery-ruin
+        name: "Weapon Mastery: Ruin"
+        notable: true
+        effect:
+          - Strikes deal Splash Damage
+          - Generate 1 Glory when you kill an enemy
+          - Warcries Empower an additional Attack
+  knight:
+    name: Knight
+    class: Duelist
+    nodes:
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: armour-and-evasion
+        name: Armour and Evasion
+        notable: false
+        effect:
+          - 15% increased Armour and Evasion Rating
+      - id: banner-area
+        name: Banner Area
+        notable: false
+        effect:
+          - Banner Skills have 15% increased Area of Effect
+      - id: banner-duration
+        name: Banner Duration
+        notable: false
+        effect:
+          - Banner Skills have 25% increased Duration
+      - id: block
+        name: Block
+        notable: false
+        effect:
+          - 8% increased Block chance
+      - id: companion-damage
+        name: Companion Damage
+        notable: false
+        effect:
+          - Companions deal 15% increased Damage
+      - id: esteemed-mentor
+        name: Esteemed Mentor
+        notable: true
+        effect:
+          - "Grants Skill: Summon Squire"
+      - id: glorious-entrance
+        name: Glorious Entrance
+        notable: true
+        effect:
+          - "Grants Skill: Liberator's Chariot"
+      - id: glory-generation
+        name: Glory Generation
+        notable: false
+        effect:
+          - Skills which require Glory generate 1 Glory every 2 seconds
+      - id: glory-generation
+        name: Glory Generation
+        notable: false
+        effect:
+          - Skills which require Glory generate 1 Glory every 2 seconds
+      - id: honourbound
+        name: Honourbound
+        notable: true
+        effect:
+          - Gain 4 Valour every 2 seconds while a Rare or Unique monster is in
+            your Presence
+          - Gain 4 Valour per 10 Glory consumed
+          - "Grants Skill: Honourbound Blade"
+      - id: lead-the-crusade
+        name: Lead the Crusade
+        notable: true
+        effect:
+          - Skills which require Glory generate 3 Glory every 2 seconds
+      - id: oathsworn
+        name: Oathsworn
+        notable: true
+        effect:
+          - When you become Honourbound, gain a random non-damaging Shrine buff
+            for 20 seconds
+      - id: righteous-bastion
+        name: Righteous Bastion
+        notable: true
+        effect:
+          - Gain Guard for 4 seconds equal to 25% of Damage Blocked
+  assassin:
+    name: Assassin
+    class: Shadow
+    nodes:
+      - id: ambush-damage
+        name: Ambush Damage
+        notable: false
+        effect:
+          - 20% increased Damage with Ambushing Skills
+      - id: critical-hits-against-unique-targets
+        name: Critical Hits against Unique Targets
+        notable: false
+        effect:
+          - 20% increased Critical Damage Bonus against Unique Enemies
+      - id: damage-against-unique-targets
+        name: Damage against Unique Targets
+        notable: false
+        effect:
+          - 20% increased damage with Hits against Unique enemies
+      - id: dark-fortune
+        name: Dark Fortune
+        notable: true
+        effect:
+          - Regenerate 3 Darkness per second
+          - Darkness Remnants you create also grant 5 Shadowcloak
+      - id: darkness-effect
+        name: Darkness Effect
+        notable: false
+        effect:
+          - Skills that consume Darkness count as consuming 8% increased amount
+            of Darkness
+      - id: first-blood
+        name: First Blood
+        notable: true
+        effect:
+          - "Grants Skill: Bloodstalker"
+      - id: into-the-shadows
+        name: Into the Shadows
+        notable: true
+        effect:
+          - "Grants Skill: Into The Shadows"
+      - id: lethal-venom
+        name: Lethal Venom
+        notable: true
+        effect:
+          - Poisons you inflict deal Damage 30% faster
+          - Cannot inflict non-Necrotic Poison on targets already inflicted with
+            non-Necrotic Poison
+          - Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as
+            Necrotic Poison after expiring, with an unscalable duration of 16
+            seconds
+      - id: life-and-mana-on-kill
+        name: Life and Mana on Kill
+        notable: false
+        effect:
+          - Recover 1% of maximum Life on Kill
+          - Recover 1% of maximum Mana on Kill
+      - id: mark-effect
+        name: Mark Effect
+        notable: false
+        effect:
+          - 12% increased Effect of your Mark Skills
+      - id: marked-for-death
+        name: Marked for Death
+        notable: true
+        effect:
+          - "Grants Skill: Assassin's Mark"
+      - id: movement-speed-while-stealthed
+        name: Movement Speed while Stealthed
+        notable: false
+        effect:
+          - 4% increased Movement Speed while in Stealth
+      - id: poison-damage
+        name: Poison Damage
+        notable: false
+        effect:
+          - 12% increased Magnitude of Poison you inflict
+      - id: prospero-s-blade
+        name: Prospero's Blade
+        notable: true
+        effect:
+          - "Unlocks: Soul Contracts"
+          - Unique Bosses drop Prospero's Coins when slain
+          - You can equip up to 2 Prospero's Coins
+      - id: reaper-s-touch
+        name: Reaper's Touch
+        notable: true
+        effect:
+          - Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
+          - 15% more Damage against Rare and Unique enemies
+      - id: reduced-enemy-detection-range
+        name: Reduced Enemy Detection Range
+        notable: false
+        effect:
+          - Enemies within 10 metres have 15% reduced Stealth detection range
+      - id: soul-collector
+        name: Soul Collector
+        notable: true
+        effect:
+          - Gain 1 Killstreak per Power of slain enemies
+  infiltrator:
+    name: Infiltrator
+    class: Shadow
+    nodes:
+      - id: blind-effect
+        name: Blind Effect
+        notable: false
+        effect:
+          - 15% increased Blind Effect
+      - id: cooldown-recovery-rate
+        name: Cooldown Recovery Rate
+        notable: false
+        effect:
+          - 8% increased Cooldown Recovery Rate
+      - id: detonator-area
+        name: Detonator Area
+        notable: false
+        effect:
+          - Detonator skills have 10% increased Area of Effect
+      - id: expert-planning
+        name: Expert Planning
+        notable: true
+        effect:
+          - Non-Instant Skills with Cooldowns have +1 Cooldown Use
+          - 30% increased Cooldown Recovery Rate
+      - id: hazard-damage
+        name: Hazard Damage
+        notable: false
+        effect:
+          - 20% increased Hazard Damage
+      - id: hazard-damage
+        name: Hazard Damage
+        notable: false
+        effect:
+          - 20% increased Hazard Damage
+      - id: impale-effect
+        name: Impale Effect
+        notable: false
+        effect:
+          - 15% increased Impale Magnitude
+      - id: impale-effect
+        name: Impale Effect
+        notable: false
+        effect:
+          - 15% increased Impale Magnitude
+      - id: leave-no-trace
+        name: Leave No Trace
+        notable: true
+        effect:
+          - Non-Persistent Area Fire Skills are Detonators
+          - Skills detonated by Detonators deal 20% more Damage
+      - id: perfect-crime
+        name: Perfect Crime
+        notable: true
+        effect:
+          - 20% of Damage from Hits is taken from your nearest Shade's Life
+            before you
+          - "Grants Skill: Scapegoat"
+      - id: runic-ward
+        name: Runic Ward
+        notable: false
+        effect:
+          - 5% increased maximum Runic Ward
+      - id: runic-ward
+        name: Runic Ward
+        notable: false
+        effect:
+          - 5% increased maximum Runic Ward
+      - id: shade-life
+        name: Shade Life
+        notable: false
+        effect:
+          - Shades have 20% increased maximum Life
+      - id: stolen-sight
+        name: Stolen Sight
+        notable: true
+        effect:
+          - Enemies Blinded by you have 30% reduced Critical Hit Chance
+          - You have Stolen Sight while a Blinded enemy is in your Presence
+      - id: target-cadigan-s-forge
+        name: "Target: Cadigan's Forge"
+        notable: true
+        effect:
+          - "You infiltrated the forges of Kalguur, and returned with the
+            secrets of Runeforging:"
+          - • +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body
+            Armour
+          - • +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body
+            Armour
+          - • Chosen Skill has 100% increased Runic Ward Cost Efficiency and no
+            Reservation
+      - id: target-maligaro-s-workshop
+        name: "Target: Maligaro's Workshop"
+        notable: true
+        effect:
+          - "You discovered Maligaro's Workshop and stole the Black Venom,
+            granting:"
+          - • Impales inflicted are Spectral
+          - • Chaos area damage dealt when Extracting Impales inflicts Neurotoxin
+      - id: target-the-lord-s-labyrinth
+        name: "Target: The Lord's Labyrinth"
+        notable: true
+        effect:
+          - "You secretly entered the Lord's Labyrinth, taking its defences for
+            your own:"
+          - • Trigger Dart Traps when one of your Hazards detonate
+          - "Grants Skill: Dart Traps"

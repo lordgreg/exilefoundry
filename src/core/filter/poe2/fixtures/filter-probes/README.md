@@ -116,8 +116,9 @@ area gates; `Hide` + `BaseType` appears elsewhere in the same filter (for
 example line 2318). That source evidence shows the forms were used in a real
 PoE 2 filter, but no target-client match is recorded for any area or stack
 rule. The exact thresholds and every expected outcome above are hypotheses;
-this probe does not establish client syntax or semantics. Do not use it to
-enable the PoE 2 Gold rules or mark them verified.
+this probe does not establish client syntax or semantics. The shipped preset
+emits these bands as a beta assumption (`src/core/filter/poe2/presets.ts`);
+run the probe before marking any of them verified.
 
 AreaLevel is not printed by the filter: derive it from the area the item
 dropped in using a cited reference, or mark that row `NOT RUN`. Exact boundary

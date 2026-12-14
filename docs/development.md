@@ -43,11 +43,14 @@ npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 npm run icons:refresh:poe1   # resolve guide items against RePoE and rewrite the PoE 1 icon manifest
 npm run icons:import:poe1    # download/verify the manifest-listed files into .cache/poe1-icons
 npm run icons:check:poe1     # offline coverage check of the committed icon manifest
+npm run icons:refresh:poe2   # resolve PoE 2 gear and gem references against pinned RePoE 2
+npm run icons:import:poe2    # import and verify the local PoE 2 artwork cache
+npm run icons:check:poe2     # offline coverage report, including gem fallback references
 ```
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 0.5.5.10 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. The shared icon pipeline looks up PoE 2 gem artwork by pinned base-item ID (not the display name), imports the matching PNG and verifies the decoded pixel hash. Missing artwork uses the shared category-specific AI icons in `public/assets/ai/`; official PNGs remain gitignored. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
 
 ## Build compilation
 
@@ -81,7 +84,7 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 
 ## Release workflow
 
-1. Optionally add the `dev-preview` label to an open PR to check it on `https://preview.exilefoundry.app/`; remove the label to return the preview domain to `develop`. Then merge the feature PR into `develop` and accept the change on `https://dev.exilefoundry.app/`.
+1. The owner can optionally add `dev-preview` to any number of open, same-repository PRs targeting `develop`. The workflow rebuilds from current `develop` and merges eligible labelled PRs in ascending number order. A conflicting PR keeps its label, receives an actionable conflict comment, and is skipped; the remaining PRs continue. The banner at `https://preview.exilefoundry.app/` identifies the deployed SHA, included PRs and skipped conflicting PRs. Removing a label or closing a PR removes it on the next successful rebuild; a failed combined validation preserves the last good preview. Then merge authorized feature PRs into `develop` and accept the change on `https://dev.exilefoundry.app/`.
 2. Open an authorized promotion PR from `develop` to `master`; `Required validation` and the specialist checks must be green.
 3. Bump `package.json`, move the `## Unreleased` notes under `## <version> — <date>` in `CHANGELOG.md`, and run `npm run changelog:build`. `npm test` fails when `src/generated/changelog.json` is stale, and `release.yml` copies the matching section into the GitHub Release.
 4. Re-sign guide sections only after their declared facts have been reviewed.

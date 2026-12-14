@@ -6,11 +6,11 @@
   "ascendancyId": "guardian",
   "family": "minion",
   "mainSkill": "Absolution",
-  "summary": "Absolution turns a single cast into a squad of lightning sentinels that keep attacking while you move. The Guardian shell supplies the defences and the relic army, so the build is a relaxed mapper that still has a real boss rotation, and it needs no unique.",
+  "summary": "Summon lightning sentinels with Absolution and let them attack while you move. Guardian relics and defensive tools make this a relaxed league starter without required uniques.",
   "pros": [
     {
       "weight": 3,
-      "text": "Minions fight for you"
+      "text": "Sentinels attack independently"
     },
     {
       "weight": 3,
@@ -18,7 +18,7 @@
     },
     {
       "weight": 2,
-      "text": "No required unique"
+      "text": "No required uniques"
     },
     {
       "weight": 2,
@@ -26,29 +26,29 @@
     },
     {
       "weight": 1,
-      "text": "Relaxed league starter"
+      "text": "Relaxed league start"
     }
   ],
   "cons": [
     {
       "weight": 3,
-      "text": "Minion AI"
+      "text": "Relies on minion AI"
     },
     {
       "weight": 3,
-      "text": "Needs setup for bosses"
+      "text": "Bosses need setup"
     },
     {
       "weight": 2,
-      "text": "Recasting loses damage"
+      "text": "Recasting interrupts damage"
     },
     {
       "weight": 2,
-      "text": "Slower mapper"
+      "text": "Slower mapping"
     },
     {
       "weight": 1,
-      "text": "No elemental reflect"
+      "text": "Avoid elemental reflect"
     }
   ],
   "gearProfile": "caster",
@@ -1276,6 +1276,49 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [],
+      "leveling-38-68": [
+        4494,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
+      ],
+      "maps-white": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
+      ],
+      "maps-red": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
+      ],
+      "endgame-pinnacle": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
+      ]
     }
   },
   "steps": [
@@ -1285,6 +1328,7 @@
         {
           "id": "leveling-1-12",
           "level": 12,
+          "act": 1,
           "main": "Absolution",
           "measure": true,
           "gems": [
@@ -1319,7 +1363,7 @@
             {
               "slot": "life",
               "name": "Medium Life Flask",
-              "note": "Small until level 3."
+              "note": "Use a Small Life Flask until level 3."
             },
             {
               "slot": "mana",
@@ -1341,7 +1385,7 @@
           "enemyLevel": 13,
           "goals": [
             "Level with Absolution; life and a 3-link matter more than minion damage in Act 1.",
-            "Keep the weapon current, but do not spend currency on a rare yet."
+            "Upgrade dropped weapons; save currency for later."
           ],
           "lookFor": [
             {
@@ -1366,7 +1410,7 @@
                 "Movement speed",
                 "Life"
               ],
-              "note": "Movement speed is defence while leveling."
+              "note": "Prioritise movement speed to dodge attacks."
             }
           ],
           "root": "leveling",
@@ -1375,6 +1419,7 @@
         {
           "id": "leveling-12-28",
           "level": 28,
+          "act": 3,
           "main": "Absolution",
           "trigger": {
             "from": 12
@@ -1436,7 +1481,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-28",
@@ -1447,7 +1492,7 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "Swap to Absolution and add Minion Damage; the minions start carrying packs.",
+            "Swap to Absolution and add Minion Damage; let minions handle packs.",
             "Take the first two labs when they unlock; the relics are a large damage step."
           ],
           "lookFor": [
@@ -1466,7 +1511,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Jewels",
@@ -1474,7 +1519,7 @@
                 "Minion Damage",
                 "Minion Life"
               ],
-              "note": "Any minion jewel is useful."
+              "note": "Look for minion damage or life."
             }
           ],
           "crafting": [
@@ -1492,13 +1537,14 @@
         {
           "id": "leveling-28-38",
           "level": 38,
+          "act": 4,
           "main": "Absolution",
           "trigger": {
             "from": 28
           },
           "points": 42,
           "measure": true,
-          "watch": "The four-link is unchanged at 38. Convocation, Clarity, Desecrate and Cast when Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Keep the four-link at 38. Convocation, Clarity, Desecrate and Cast when Damage Taken with Immortal Call become available; the fifth link waits for 68 and the sixth for red maps.",
           "gems": [
             {
               "slot": "Body Armour",
@@ -1566,7 +1612,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-38",
@@ -1577,8 +1623,8 @@
           "enemyLevel": 28,
           "goals": [
             "The body link is unchanged at 38.",
-            "Gems new at 38 are Desecrate, Cast when Damage Taken, Immortal Call.",
-            "Absolution keeps this link until 68, and the 42 points stay on the notables already chosen."
+            "Add at 38: Desecrate, Cast when Damage Taken, Immortal Call.",
+            "Keep Absolution's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1596,7 +1642,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Jewels",
@@ -1604,7 +1650,7 @@
                 "Minion Damage",
                 "Minion Life"
               ],
-              "note": "Any minion jewel is useful."
+              "note": "Look for minion damage or life."
             }
           ],
           "crafting": [
@@ -1622,6 +1668,7 @@
         {
           "id": "leveling-38-68",
           "level": 68,
+          "act": 10,
           "main": "Absolution",
           "trigger": {
             "from": 38,
@@ -1713,7 +1760,7 @@
           "enemyLevel": 68,
           "goals": [
             "Six-link Absolution and reach 2,000 life; cap elemental resistances first.",
-            "The 6-link is the largest damage step; do not skip it for a rare chest."
+            "Prioritise six links over better chest modifiers."
           ],
           "lookFor": [
             {
@@ -1765,6 +1812,7 @@
         {
           "id": "maps-white",
           "level": 80,
+          "act": 10,
           "main": "Absolution",
           "trigger": {
             "from": 68
@@ -1843,7 +1891,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "maps-early",
@@ -1854,7 +1902,7 @@
           "gemQuality": 0,
           "enemyLevel": 75,
           "goals": [
-            "A 5-link clears white maps; start saving for the 6-link body.",
+            "Use a 5-link in white maps; save for six links.",
             "Cap resistances and reach 3,000 life before red maps."
           ],
           "lookFor": [
@@ -1901,6 +1949,7 @@
         {
           "id": "maps-red",
           "level": 90,
+          "act": 10,
           "main": "Absolution",
           "trigger": {
             "from": 80
@@ -1980,7 +2029,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "maps-red",
@@ -1991,8 +2040,8 @@
           "gemQuality": 20,
           "enemyLevel": 83,
           "goals": [
-            "Six-link the main skill and move to 20% quality gems from this step.",
-            "Reach 4,500 life and 6,000 physical max hit; the minions do not tank for you."
+            "Six-link the main skill and upgrade gems to 20% quality.",
+            "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
           ],
           "lookFor": [
             {
@@ -2011,7 +2060,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "The 6-link is the red-map damage gate."
+              "note": "Get six links before red maps."
             },
             {
               "slot": "Jewels",
@@ -2043,6 +2092,7 @@
         {
           "id": "endgame-pinnacle",
           "level": 96,
+          "act": 10,
           "main": "Absolution",
           "trigger": {
             "from": 90
@@ -2122,7 +2172,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "pinnacle",
@@ -2522,7 +2572,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3051,7 +3102,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3727,7 +3779,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-38-68": {
       "level": 68,
@@ -4885,6 +4938,14 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        4494,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
       ]
     },
     "maps-white": {
@@ -6177,6 +6238,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
       ]
     },
     "maps-red": {
@@ -7751,6 +7822,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
       ]
     },
     "endgame-pinnacle": {
@@ -9418,25 +9499,20 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4494,
+        16745,
+        19641,
+        32364,
+        32992,
+        39728,
+        40010,
+        55146
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXV1z2rravd78Cg0zZ-acKSSWbMt236RnCCSQNp8kaZvedBQswI2xiS1D6NX-D_sf7l_yjmwTDBhhN3ylZ99kiJEsPY-WltaSjX3w3-eeDQbU8y3XOSzCPakIqNNyTcvpHBbvbk_KevG_HwoHV4R1L9tHgWXzbz4UDsKPwKYDah8WDakIGPE6lH0en0n-LhVByya-f0F69LB4S3t9m3hFQPwWdczq5Jt6QDzTIk4R9Ijl3LitR8rqnhv0D4uwCB6IY1rssHjhOrQI-sRhXeo65-SH69Vd87BoBw7xLD_xleXEX3W8gHUfA7sIBhYdnrsmPSxWK2fVm-KHwh9_HFzZZES9G0YY8Blhh8Wq23uwHGrWrm6KYEDsgB4WoSqpyh6WVFWCqqwX99Or3rqM2L9Q78xq05c6qqHARQWPHep1Rjddi9rmpBHJ0IQ9Om5cvRRWZENV9qCEsazqirKo3lV35FstYp-TZ6sX9BoWuyWP1EkEBmW8qPKJ5dEm9S2fvZTXFhauurY5W1hdnKhOlzmW08lco9olrj9TGsmLSp8Th1TdRFHDEBW9czzqU29AJ4OB0MIaN32aLLiHOCQUHP0NKx3sh_PpQ-Hg1qMUkBazBvSmT1uHRVz8UDjgHwHzKE3ML3k8wU7Nw6I6NbH4EakIHNek_mFRkYwSVKAKS1DTZLWEJIT0EtJUrJRkRdelkqyqKi7JhgFxSVEMSS-puiKhEoYqUktYNrBaBMxiNj0sng0ALEMUzqE_Du6aZ-GHP7qM9f33-_vD4XCvT1jXbdNny6Z7Lbe33ye-bw1o2X-0bLvMw9ivVCqVo85dpfrDbDTvzKujeuBbx9VP6seB76Gfj6cDx6xUKodhI_txKwf7PA-rSAcyoFzCGlZKmqzrJSipmlqCkiEpJShLk3ypiqROZw3rGMe5QwY0jJIMdU2dziM2oFqSDazo45xKMsYlBSoaKikKll6yLOkYjXMtyYZewlDR4MK8y2WkryjxjQrr1nvDlly1rz71OyPp1mxcVeFJU9KPydVHz2ucXrVPL0-vT73Hx9olUT4OfIdgq_JJKXvoZ90Lri1c1oaN7-sfKBliraTIhlbCsmpkGjcJK1OjBzUdwZcxVJG8eCRlLMOZ8cSyMh5VzeAlM4ytoiEVTo2wqmtYXjDO8vxoI6Msr2q0P1VYt3aiN8-aP77Ojvol6-hnd58bzW_w6qhOHxKjX_uqdCtWcHNV71d-2vXyDApGyqNOArV6ZlvlQaAffVfRetEAJRkmIQF1JcKFohhKDA5FwQmEaIbMYcLrQUkxpGnIQAVJJYhkzXiBj4TgEhBBA0_oQFJVWEJQlqUSggqUSwghXS0hDA38AjRNkV7ghiR5DDoNQziGnoSQOgYgkjkxI0Xlnw0DlWRZ0YwxMGWNH1egJgApNhRjBqoamgBWgtIMbKEulxRFQUYKhBVd5hCOgCxDqJdUGWlGSZU1Qy6pKlRwSVWxYrzAXAk_J8Au8VYwhLPAR3IM_Bj-_K-Gk5NANsp4VZPgrnPdqKLj86_PR_fHN1LzR_fH1_qNQh6OfrYaw1PnbPQDf7rTn3rVUev8xB9Jtw8nF1ILo9qQNe_ME-du9PN22LxuwoubO_z5a-3Lt7tvKnPN-o8RebzwvPrgodUx0PHXUa3dey4_K7VOx6e1r8rVQ_drEFLpj-en63P16HM0mfxhrzxq3fRR4Haqvo3RhfcDDx7OrNvBpVf3fKMsHX2_OTXNJ_Sl8XgaNJvq_cDTgqGiDTn1Xj6UzYEqtx13btL9cRApaT9KWfxfOJn4vAoBWgQWo71w4sU6cr5giLpEQX1hQQ7ARMFYDfHZP-nIVqlAVdWV8QHWlPCvlsYN0MAKXMwQ0FD1GZ5AmjRhC6SulTOQpK2EOaAhLeMPbPDyeVlENSSclUugMcMoEtQW8UoJKwhKSXbRpRVRy31FQC335-2K1Rp8unL7t6On-7OPw-GXn2fNC_9Obv707q-q8Ijc1RsvFHNmXx2dHDXu4Mfb_uev9c9D2PtcJ5RTzbcvXYlcfXy6RoFPDDaqyffN9ulF-aGhNTqX1eqzctHuGMEJVb60Qzl9qpPH2uX152_NQS-oPpzz9fv4yfSear1pymmVg4-XOvZJ8FPWrhvGaRci79u92bfU6tnjHf1yhsuaf3mpX2rlwbDx_eORrg7C9b5Mf2CpU6m8gn7GLi6toIbUREGckac0bRv0M5apIQepmiJzKEprZSMItaWcBCWZcxI_w6v4SdHhaliKc9IUVyFdy8hYCG-At1RdklPYSzFUXV_KYYquzjAZgvr6-KyEVYkvvBNWM1bFag_DBKtdc_dQvzzp6fefc7Db5VDSz-5O-tf35klT-mLe9I3znojl5BOnh7o2aTRdvdevEfzsIfn0yuye6B1Z9dtPRiSsOnSW7T4ORALrkliVT6Ov3j0Krp4M3w8C-coLhdYRO59ivfuBaXdR7-wHCa4t9aQRuhut9mNQC757-tH30XV7IrzK7Kxczcl-nBQmVGXIi8lviiUNJSNLGgvpdIYljcV0Oq3mjIX6MMRsoqC-Yd7V1kq-EHNK_YeCF1IwRHADRKxg49V0rE2TMtYgLqlaKEpzEDTCyspoGq-Ips0JTTePTzrN2vMxO75Xvjw8d7_UL1rfzrp9v3ExNDvPevXjSHfLVrj54ztVaEz7XP9iWow-tW8_2ue-NFITvvfzs926-GY3e07PfBaLUjxo-7SinJ42Ej74xOGbSg-jT-qp9C0HXcPuw1ik1qXnJ-2qzSptyWp8Jcwy0OfvoViV7392joOLpznRCmsD_L3S1h8bP3vfnYeyKav4yrv53gmtcy7vPE3fEApoeYq_IcwqcyHMqnMhXOzcpykcwoXWfYbDIRR7931-jYKTOYeiP75Ywf-5oWx8wSL-F1hmeBlv7uJBVAJQhzzY1DwsMi-gReDbLjssHrnmCFS8nht40UXByqQJfraob3XaA52ox-eUEZMwsn_KaM_fr_M_Yek67VUefNcOmOU6RRBOnjwVHNKLL8Mkj8ZXPWERPAXEttgoXKXiz_z0Ndomgc2Ks-GlxLKfK5iboN93PVYxTWq-XBKrkR7p0GXRRTV5fKmVE5Hy78FLATAuEUeNVhb1QRSWGAtfKOm7DoCvB0LDtUcnNunRW5fRXkYwJCtMUsRPBcKvQPxdnBxls8lpULtH2etTU7WJZ7FRxpy8lJ4k5OXQyqdGpjwcuS7zX5-GcERrxO_mAUdUfpKKCBbR0e0ThdciDr0JvDz8kKyToIXwMIiPx5Gpaxjn_fHaMbuMoLRrob_BOrK6JL6ldQRvLepzy7FcJ2e005UmUUbHdye4Y5v2qMOIfeK2Aj9zeLPVJgG-fAPir-IQ5X90wGIdoG82OeP7wl6bmhpl1OtZDslBczN1JsmZ-WLl8jG7unGdgdvKE1OixgUdTgmd5Lm2o4h3VvStQwy8XdG3xVV9zaLP2KTok9NuifoNRN_qVoi3JPpWB50dFH3bC25jok97q6Jv3RpgC2y_8vX7H9G6SLRuWNmsSuHVqE9bHmFLCW--fDIjLwe3QwJ12x3QFQi9mPeqxGdfujRm9fjHLRkJk9e9nK6ZmE7EZ2DYpeN1AcQltrcJeNrruR4jdpXYdkYITFeZBDc-DqIvtrMHsOOKf4uSbs2KH65jP3-h5FfSbgD_DSQ_3J5A3Kbm32LYGxD9W4xuY6p_izFWXYd5rm1Ts0Z95gWtLBNzsl6n156S8nEBMFVi9YH_Zn5nG5BY_VXqDQ_vG3I8m07NjlueTafjN_E8W9gVWbvngRveJtlx07NNUbtu17PRCx3q3A_TfgPLg6T_ScuzxbA3YHm2GN3GLM8WY7zyqEmY62WOrkYJ6_aI95gMbHKW1Uf0m3mZbYz1yr3Mpof3DXmZTadmx73MptPxj5fZWS-zaSjsuJfZplpds5dZy0gv9DJ47ufov5uXQf-jZmbDcW_azWw4vO3YmQ0HuQk_s-GQXubKFXUo8zJp15fw0itPIp1MxKkCawj7d_Zxm0LEeo3cJgb4rTq5TeTmLVm5TeTjN_RymyKKzZq5TYDhLbm5Tev1Tdq5lY31Qj-nzT235nfwc_B_1M9tMe5N-Lkthrc5P7fFINfl57YY0jb93ArD_t383DYQsXo_t-kBfkt-btO52XU_t-l8_OPndtjPbRoMu-7ntqnX1-3n1jLWST8XffbjN0x9tugQ_HTd3tfwaiD_dP_y6Wz8477wxVTj4h8KB2GY8fMe-efJ4x75f_GjHj8UmuEC-B6cV-qn1cLNiL-Xzbd8aoJhqD0KNc9qs6HrmuALccxCWDls9D2AqHAdhf4eSIXTXt-2Whbz-T_vIGBuVA64bUBsG8QOIMI0T38YPj9fsk9I2KduuCQUGsGDZ_mganktm7LMfUIq71Qvelka4K9zS-2CLOzCg2uOCp8JsUGTdohtEUHz8QM534Oj8lH56Nd6owh70wnXhMKN67WoRz0QrRHZRwn9i3eCvwoORK9fI04rvR_qkqy4LNGNkJ1eMy5Q_RewnJZHCT_7uTsIrRUIX86W2j0s7h61WeGMWxveOf7PijGjCZsnvYDjtOp6xAaV6J-cQzQxJkvGSRf2xLOcDiyceq4DmpbTWXUajKWNo19oPE4BfwfhsuihJOyB2253OYvdDq0OuOlbnsVAJMFXnQkoJlfbalPQton_WDinphWfiT-ezH_M2pXUZsX82SMOiZu96YWkzA-8vlUxZQbM4qeKG74OrNajb9kD6q2gZTE9Ll_DFHX1axgUc-XyRUzUKSzN4e-dLGWmcbiEKIWr23S_ple3ufUtpaNoitWj16SO519qZ8W0mmHxy5nJ1E6IGXXpypezC0jKufJBMemKl74V5AeJKTde-y6d0XPa0pcX6jCk3xp9ZpS3mN4jMfdGa-Dt0C3fMNeh82vRL06_zEs0EpN0tEz-Yv_ivsyuldnyJqbx8eJ5T4eCtXMViBKTemLtrFvEYYuWTkFPUlsVs3Zi6ax7lDDqLVo887YrZuTpxbPSo6w78tkKmhVza541O2_LYkLdzpqNxCy61TVbFjPsbq3Zsph8N7Nmy2KG3fqaLS_ZY1j3mi2LGXYLa7YsZt-tr9mymKW3tmbLYhrf2Joti0l9TWu2LGbtta3ZipiR17VmK2JuXeOarSZh1qw0j6ca_kGH1AawUO8Sn9kjcDyi4CM_NtWkhqbbiRZmH5iU2AAqSQqNLhy9lOiSAQVTBSqMkdajgGFVfXmH0U512FjeYXmXOqwgUYdjFRfeKvDI-XVOxWmJnR74KzJuKjpVTYku3qw7dRi1batDF5G7IotCGXNotWv1eCSLeVQYkp6yCinpInB8PMuOp6KI-r5ct26lz6qoz2I9O9PfWUE7J2lTQlCkxZJ2HEZmYaBgUSwZ5O5WBkBI50vlsajLSHTl5h2K-9glrp_W-expF_K7WECvLOOLokntsJDflyjuV3OlKKzUnC9CU0ypYlGqSqJYl2r5Vc-IzKBS4bJ-CzX-r_Z7Lse5-y22uwnxXbMGlkMXqW9RAKntim1sQn43iG27Q04I6fo7d8tiAzuthOsecSy2koDFLnVWgBOP_VxFqyvaIczbriZcpndQ9GvCtXgHRb-WwVbtlOjHQmZ_U6IfC8l-t0U_Fnqv3RT9WGiy3pbox0LTtaOiHy9xXbsv-rGQ33dQ9GMhv_9eoh8LHdnuin4sNGa7K_o18R702kS_Jt6EToj-Y0Y9hyy8ySx3w2KXsy7Nr-W7uW1Fml_LY3BWqPkN4SqdTfPr61KkOPnN8ptRhYt0NjewK6FkcGLLfMKuhJLBoylvJJQM7k19I6FkuFyG30YomjCU5RZVTzAmWo9FnYpblvKFJ5Qr2W2rMMw1ORBduHuw3LYu7jOazum_kVxG6n8WJhZO37DD9UmT-tQbhD95BcftttWyqNMa8VGOfoy1vqQI9yHEvngmIfO-eNoZo8K_oVFG0lRiaLtNW4wHetluU653_cK7f0NYhug_YRAc5ZNnG0yiSU_JSn22LtznyOCzsyAmnKcpiBnvJ-n_Aq0u7yLvOv_JoEd9n1OTbU_KrAkbS_ZMllh2UfS6wLFPT4_QNzRphzo0eh4C4L-DXuL50xKSxznrQvEmtvoro7ZcHRZKtCVW_9Vrzmatvi7UcJHVv-xzsph1y6tedbIziVCrRS5_tV1-tcHXM99SJzb4ogBS2818U90Sg5-3YSPPXXWLDX7uZvPdVbfA4OduNc9uhsDg520Xwgy2eKnDxyKpj5dJXnWh1NdyaWEIM_jipRZ_V2LJYIyXevxdiSWDM15q8ncllgzWeKnL35VYMtxkutTm70YshjCUDDYfr9Lma9LS7Y18Nh9KQq-cw-cL4sQirwalNG2j5vgpvtDYZnD7C3s-5_b1MjIEbh_9gtsXhT-vRvOkRehpl_h9nNfvc1urZPH7ahnipX4_LSlCEMWJyax5oSR0vFkcfwbUxI5_DjVjN8_971LLvz6AiK3vUtMvSAAU_VBteposcP2y6Awvv2Sav9KfGwfimxXE_l9I7XmGbVE86V0WCrhlOwCvXY6EgaVvASweLWn5HgCUljrqhZsAKxufXwovPZqldy8s3B_41WjmNwhWF43YwmffOhDEli4wxRY-x95B7pbzuHjB5kHudvP4-MW7B7mbzXNXgmj7IHvD4weMw-QDxvllgiIIfHpDW65jRg-sDZ811ya2T-OnEd7YLgsfq5d8pK3Fokf6vTzmL1Fq_OzPcRmUUmbq0eXjgnJKwfGDM8dllNSThc9THBdR04pQO9EjnFIi4vVJGS2lDOePZPT6ojJoUsZIKRPnMVEKSinFwhGfyjYsxk8FjJ9NuKhO8swoYx05UUdOqxMBKnrKYRJTaApTchnprwVV2iDPogqmDnMarGDacM_iCqaN9wywYNp4TyMLpg33LLRQ2mDPYgulTa1ZcKG0uTWPLpQ2s-bQhZT86EJqfnQhnLGOkqij5UGknEQkMsryaxGJ0kZ-jufSxj6d6NIAMItIOQ0AM4iUU7l1CpFy2tjPIlJOm3GziJTTZtwsIuW0yTaPSDltus0hko9bXkTKRn5EKlJ-RCqpXLwIkUoSkbJRxq9FpJJt5itpoz8LXCV9UU0BrpIGgbklOg0CM8BVUul2CrhK2pybBa6SNudmgasu5NtEptS06TaHSDXrapo8c-pqKkakmpWLE4hUs3KxmqiTysWLUKwmUaxLr4QwThuWeQjjLBoTZxaZOIvKxBlkJs6gM7MITZxFaeIsUhOnTYY5CGtZyS5xZi2r8ExAWMs6VRIQ1rJOlQSEtdSpsgjCs2_MfR2EtbRhmYewljYwsxDW06ZDKoT1tBkxC2E9fUZMQVhPmwvTENbTZsIshPWFyiBpltImwyyE9Uy6QP8FXaD_gi4wfkEXGFmnSgLCRupUWQTh2ZeEvQ7CRlaDmgbPOVMmpYvWNFcmpQF0zpZJqRCd8WVSKl1PGzMpDaOzQOb7wMuRzLdPl0OZb0tm8fRSVmAmzw2zIjPp6jNvHyjJSllpXE1WWrqBEL3K4UPhoOo6basTfn3q9IPxOalDe6Nwn6sInKD3QL0JXc0XPB4QP3oRTlxU02N1cbA_buDgwmXU_zB5QR2oB8QzLeKAMqi6A-r4QN6TpT2pUEgrxALP8QH_HVmLvyTFcvjlNuA_BYRf0gX2y86vTx1mOdT2AesSBh4p7QMSXizn3w67lk3ByA1Azx3QPXDKQI8SP_CoD6C6Bx8BYcAL91v7PiCOCRS0p4VH-5bjkJZNS-Fhh1LTB44LAsd6CuheoRCmi29xR5cbhhbrgoZrj0D0ko9bl-8dBg6zbJAI0PIBGRDL5u-8KAHG3_0Sdpl1aSKUB8qGlDphx3nr_Ns-aT3ugdsuBW3L8xlodWnrse9aTiIkWUPRljWvJBvADK_A_V98dk5aifAVY69QOCd9v1BJ5IAXfQgs25xNVHSuElBkQ1Xia6PWgE7agyqUMeh3R77VIjbfyQddi-2BT_PxebTtUb_LL_Z0aTSi4xDDU9mUhQfals0fRde1TBr-71Gf7RUKR67v88xfxUM06Wo0elFXoyFRNd2Aqd3FqqqldLdJQ8QlxuyBtl2PxpnxfFaKhizxci_gUWKOIqRwoEUv9QljtkkP2MQx_b1C4cpz_cI7ML642uYgBm3X4-NceAdOXK_DLzJ0JtPApG0aXVAGFy7w6FNg8ZGKQFh4B-r8sa9h2lo2JV7hHWhSmzzzKxeUdAIKfEY8Rr0Cv8HDL5THl8Mqp4UyuAgx7VMW9MNePLi-T3mhKAW8I7brUz_OZ6EMbvijSTwOlD71-BlcQF-uf3u0bdMWKxRuGO2DhxHwGe0X-C7l33_-BdH7RErDo_Lff_6F9NnDyPj7z79k_X2EdDfwyrblPPJ5Ezj8SnOHg4YBWd9LDkAJxC8oK4GX90-Fo5H-iqUIGlMvKAItt0eB69iWE0-YttVmXRC2PiQW88McYf1lQvrWM-uGB8eTZ68Q7jf8_edfeC4uXZo9YswfwckjB_sRhxYO9q8I6162j_i0tJzOh8L_A2zJoMk=",
-    "codeHash": "b7baf458331e5cf9cb076416975010cc41ad1c05b529bc39dc716f56f50f2e34",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9655,7 +9731,7 @@
     "leveling-1-12": {
       "goals": [
         "Level with Absolution; life and a 3-link matter more than minion damage in Act 1.",
-        "Keep the weapon current, but do not spend currency on a rare yet."
+        "Upgrade dropped weapons; save currency for later."
       ],
       "lookFor": [
         {
@@ -9680,13 +9756,13 @@
             "Movement speed",
             "Life"
           ],
-          "note": "Movement speed is defence while leveling."
+          "note": "Prioritise movement speed to dodge attacks."
         }
       ]
     },
     "leveling-12-28": {
       "goals": [
-        "Swap to Absolution and add Minion Damage; the minions start carrying packs.",
+        "Swap to Absolution and add Minion Damage; let minions handle packs.",
         "Take the first two labs when they unlock; the relics are a large damage step."
       ],
       "lookFor": [
@@ -9705,7 +9781,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Jewels",
@@ -9713,7 +9789,7 @@
             "Minion Damage",
             "Minion Life"
           ],
-          "note": "Any minion jewel is useful."
+          "note": "Look for minion damage or life."
         }
       ],
       "crafting": [
@@ -9729,8 +9805,8 @@
     "leveling-28-38": {
       "goals": [
         "The body link is unchanged at 38.",
-        "Gems new at 38 are Desecrate, Cast when Damage Taken, Immortal Call.",
-        "Absolution keeps this link until 68, and the 42 points stay on the notables already chosen."
+        "Add at 38: Desecrate, Cast when Damage Taken, Immortal Call.",
+        "Keep Absolution's links until level 68 and retain the 42-point tree."
       ],
       "lookFor": [
         {
@@ -9748,7 +9824,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Jewels",
@@ -9756,7 +9832,7 @@
             "Minion Damage",
             "Minion Life"
           ],
-          "note": "Any minion jewel is useful."
+          "note": "Look for minion damage or life."
         }
       ],
       "crafting": [
@@ -9772,7 +9848,7 @@
     "leveling-38-68": {
       "goals": [
         "Six-link Absolution and reach 2,000 life; cap elemental resistances first.",
-        "The 6-link is the largest damage step; do not skip it for a rare chest."
+        "Prioritise six links over better chest modifiers."
       ],
       "lookFor": [
         {
@@ -9816,7 +9892,7 @@
     },
     "maps-white": {
       "goals": [
-        "A 5-link clears white maps; start saving for the 6-link body.",
+        "Use a 5-link in white maps; save for six links.",
         "Cap resistances and reach 3,000 life before red maps."
       ],
       "lookFor": [
@@ -9860,8 +9936,8 @@
     },
     "maps-red": {
       "goals": [
-        "Six-link the main skill and move to 20% quality gems from this step.",
-        "Reach 4,500 life and 6,000 physical max hit; the minions do not tank for you."
+        "Six-link the main skill and upgrade gems to 20% quality.",
+        "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
       ],
       "lookFor": [
         {
@@ -9880,7 +9956,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "The 6-link is the red-map damage gate."
+          "note": "Get six links before red maps."
         },
         {
           "slot": "Jewels",
@@ -10325,10 +10401,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "038feda43b2c",
+  "seedHash": "a3408a083c1e",
   "guide": {
     "summary": {
-      "text": "Absolution Guardian turns one cast into a squad of lightning sentinels that keep attacking while you move. It needs no unique.",
+      "text": "Invest in minion gem levels, life and resistances. Your sentinels handle packs, but bosses take more setup: refresh the army before dealing damage and use Convocation to reposition it. A rare wand and shield are enough to start. Add links as you progress, and dodge dangerous attacks yourself rather than relying on minions to absorb them.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [
@@ -10338,21 +10414,21 @@
       "factsHash": "c5d3703e8fd6b4fc"
     },
     "leveling": {
-      "text": "Level with Holy Flame Totem until Absolution is available, then keep the sentinels between you and the pack.",
+      "text": "Use Holy Flame Totem until Absolution unlocks, then keep the sentinels ahead of you.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "Keep the sentinels refreshed ahead of the pack and let the filter hide the rest.",
+      "text": "Refresh sentinels before advancing into each pack.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "Recast Absolution before the burst, keep Convocation ready, and move when the slam lands.",
+      "text": "Recast Absolution before bursts, keep Convocation ready and dodge boss slams.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

@@ -263,6 +263,16 @@ export function buildPoe2BuildPlannerFile(
 
   /** Active skill id -> the step indexes where it is active and its supports. */
   const skillSteps = new Map<string, Map<number, Set<string>>>();
+  // Build Planner has no native weapon-set field on skill entries. Keep the
+  // authored assignment in the skill's text with its own checkpoint interval.
+  const assignmentWindows = new Map<string, Map<string, StepWindow[]>>();
+  const recordAssignment = (id: string, window: StepWindow, sets: readonly number[] | undefined) => {
+    if (!sets?.length) return;
+    const label = sets.length === 2 ? 'Weapon sets I and II' : sets[0] === 1 ? 'Weapon set I' : 'Weapon set II';
+    const assignments = assignmentWindows.get(id) ?? new Map<string, StepWindow[]>();
+    addWindow(assignments, label, window);
+    assignmentWindows.set(id, assignments);
+  };
   const gemNotes = new Map<string, string>();
   for (const window of windows) {
     for (const group of window.step.gems ?? []) {
@@ -295,6 +305,7 @@ export function buildPoe2BuildPlannerFile(
       for (const support of supports) existing.add(support);
       use.set(window.index, existing);
       skillSteps.set(active.id, use);
+      recordAssignment(active.id, window, group.weaponSets);
       if (active.note) gemNotes.set(active.id, active.note);
       for (const support of resolved) {
         if (support.kind === 'support' && support.id && support.note) {
@@ -312,6 +323,7 @@ export function buildPoe2BuildPlannerFile(
           otherUse.set(window.index, new Set());
         }
         skillSteps.set(other.id, otherUse);
+        recordAssignment(other.id, window, group.weaponSets);
         if (other.note && !gemNotes.has(other.id)) {
           gemNotes.set(other.id, other.note);
         }
@@ -346,9 +358,14 @@ export function buildPoe2BuildPlannerFile(
         }
       }
 
+      const assignmentNotes = [...(assignmentWindows.get(id) ?? [])].flatMap(([label, assigned]) =>
+        mergeWindows(group.windows.filter((window) => assigned.includes(window)))
+          .map((interval) => `${label} (Lv ${interval.start}–${interval.end})`),
+      );
       const note = combineNotes(
         gemNotes.get(id),
         rangeNote(group.start, group.end),
+        ...assignmentNotes,
       );
       skills.push({
         id,

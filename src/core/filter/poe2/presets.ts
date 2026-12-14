@@ -31,6 +31,10 @@ interface GearFocus {
   offhandClasses: readonly string[];
   armourTags: readonly string[];
   shieldTags: readonly string[];
+  /** Bases hidden at normal and magic rarity, kept at rare (PoE 1 parity). */
+  excludedMagicBases: readonly string[];
+  /** Classes hidden at normal, magic and rare; unique drops stay visible. */
+  excludedClasses: readonly string[];
 }
 
 function familyFocus(
@@ -42,6 +46,8 @@ function familyFocus(
     offhandClasses: [],
     armourTags: [],
     shieldTags: [],
+    excludedMagicBases: [],
+    excludedClasses: [],
   };
   if (selection.mode === 'from-scratch') return empty;
   if (selection.mode === 'build') {
@@ -56,6 +62,8 @@ function familyFocus(
       weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
       armourTags: family?.armourTags ?? [],
       shieldTags: family?.shieldTags ?? [],
+      excludedMagicBases: family?.excludedMagicBases ?? [],
+      excludedClasses: family?.excludedClasses ?? [],
     };
   }
   let familyId = selection.familyId;
@@ -73,6 +81,8 @@ function familyFocus(
     offhandClasses: family.gearFocus.offhandClasses ?? [],
     armourTags: family.armourTags ?? [],
     shieldTags: family.shieldTags ?? [],
+    excludedMagicBases: family.excludedMagicBases,
+    excludedClasses: family.excludedClasses,
   };
 }
 
@@ -160,6 +170,11 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       ];
     case 'socketables':
       return [{ action: 'MinimapIcon', values: [1, 'Yellow', 'Moon'] }];
+    case 'abyss-currency-ancient':
+      return [
+        { action: 'PlayEffect', values: ['Green'] },
+        { action: 'MinimapIcon', values: [1, 'Green', 'Star'] },
+      ];
     default:
       return [];
   }
@@ -168,7 +183,9 @@ function mediaFor(priority: string): Poe2StyleAction[] {
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const role: ThemeColorRole =
     priority === 'gold' ? 'gold'
-      : priority === 'known-currency-bases' || priority === 'currency-tier-1'
+      : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
+          priority === 'abyss-currency-ancient' ? 'abyss'
+        : priority === 'known-currency-bases' || priority === 'currency-tier-1'
         ? 'valuable-currency'
         : priority === 'currency-stack-class' || priority === 'currency-tier-2' ||
             priority === 'currency-tier-3' ? 'currency'
@@ -210,6 +227,14 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
     (selection.phase === 'endgame' && endgamePriority);
   if (focus && selection.strictness === 'uber') {
     styles.push({ action: 'SetFontSize', values: [42] });
+  }
+  // Abyss desecration currency keeps one green role and grows by tier, so the
+  // leveling bones stay quiet and the endgame bones read across a drop pile.
+  const abyssFontSize = priority === 'abyss-currency-preserved'
+    ? 40
+    : priority === 'abyss-currency-ancient' ? 45 : undefined;
+  if (abyssFontSize !== undefined) {
+    styles.push({ action: 'SetFontSize', values: [abyssFontSize] });
   }
   // The muted theme intentionally drops sounds and minimap icons.
   if (selection.theme !== 'muted') styles.push(...mediaFor(priority));
@@ -280,10 +305,31 @@ const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> =
   endgame: { soft: 10, strict: 15, uber: 15 },
 };
 
+/**
+ * Gold stack floors mirror the PoE 1 bands in `src/core/filter/rules/currency.ts`.
+ * AreaLevel, not character level, keeps an area's lower threshold when the
+ * character returns to it. `AreaLevel` and `StackSize` matching is documented
+ * but not matched on the PoE 2 client; the development probe is
+ * `fixtures/filter-probes/gold-area-stack-size.filter`.
+ */
+const GOLD_BANDS: readonly {
+  areaLevel: { min: number; max?: number };
+  minStack?: number;
+}[] = [
+  { areaLevel: { min: 1, max: 10 } },
+  { areaLevel: { min: 11, max: 30 }, minStack: 11 },
+  { areaLevel: { min: 31, max: 60 }, minStack: 21 },
+  { areaLevel: { min: 61, max: 75 }, minStack: 51 },
+  { areaLevel: { min: 76 }, minStack: 251 },
+];
+
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
 const JEWELLERY_CLASSES = ['Amulets', 'Belts', 'Rings'] as const;
-const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms', 'Talismans'] as const;
+const FLASK_CLASSES = ['Life Flasks', 'Mana Flasks', 'Charms'] as const;
 const SHIELD_CLASSES = ['Bucklers', 'Crest Shields', 'Targes', 'Tower Shields', 'Foci'] as const;
+// Talismans are two-handed martial weapons for shapeshift attacks (0.4.0
+// weapon class), not flasks: no family uses them, so they sit with the off-focus
+// weapons and are hidden at normal, magic and rare rarity.
 const WEAPON_CLASSES = [
   'Bows',
   'Claws',
@@ -297,6 +343,7 @@ const WEAPON_CLASSES = [
   'Sceptres',
   'Spears',
   'Staves',
+  'Talismans',
   'Two Hand Axes',
   'Two Hand Maces',
   'Two Hand Swords',
@@ -355,6 +402,30 @@ function tagConditions(tag: string): Poe2Condition[] {
   const conditions = ARMOUR_TAG_CONDITIONS[tag];
   if (!conditions) throw new Error(`Unknown armour tag "${tag}"`);
   return conditions;
+}
+
+function goldRules(selection: Poe2PresetSelection): Poe2Rule[] {
+  const rules: Poe2Rule[] = [];
+  for (const { areaLevel, minStack } of GOLD_BANDS) {
+    const conditions: Poe2Condition[] = [
+      { condition: 'BaseType', operator: '==', value: 'Gold' },
+      { condition: 'AreaLevel', operator: '>=', value: areaLevel.min },
+    ];
+    if (areaLevel.max !== undefined) {
+      conditions.push({ condition: 'AreaLevel', operator: '<=', value: areaLevel.max });
+    }
+    if (minStack !== undefined) {
+      conditions.push({ condition: 'StackSize', operator: '>=', value: minStack });
+    }
+    rules.push({ action: 'Show', conditions, styles: stylesFor('gold', selection) });
+  }
+  // Keep the Gold-only fallback before generic currency and catch-all rules.
+  rules.push({
+    action: 'Hide',
+    conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+    styles: [],
+  });
+  return rules;
 }
 
 function currencyTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
@@ -577,6 +648,29 @@ function gearDefenceHides(classes: readonly string[]): Poe2Rule[] {
   }));
 }
 
+/**
+ * PoE 1 parity for `excludedMagicBases`: hide the normal and magic drops of a
+ * base the build cannot use, but keep the rare, which can still roll the mods
+ * the build wants. For the minion family these are the sceptre bases whose
+ * fixed granted skill is not a minion skill.
+ */
+function excludedMagicBaseRules(focus: GearFocus): Poe2Rule[] {
+  const rules: Poe2Rule[] = [];
+  for (const baseType of focus.excludedMagicBases) {
+    for (const rarity of ['Normal', 'Magic'] as const) {
+      rules.push({
+        action: 'Hide',
+        conditions: [
+          { condition: 'BaseType', operator: '==', value: baseType },
+          { condition: 'Rarity', operator: '==', value: rarity },
+        ],
+        styles: [],
+      });
+    }
+  }
+  return rules;
+}
+
 /** Combines the authored matrix with a final safety show for unlisted drops. */
 export function buildPoe2Preset(
   selection: Poe2PresetSelection,
@@ -620,8 +714,11 @@ export function buildPoe2Preset(
     }
   };
 
-  pushPriority('gold');
+  rules.push(...goldRules(selection));
   rules.push(...currencyTierRules(selection));
+  pushPriority('abyss-currency-gnawed');
+  pushPriority('abyss-currency-preserved');
+  pushPriority('abyss-currency-ancient');
   pushPriority('currency-stack-class');
   rules.push(...gemTierRules(selection));
   pushPriority('skill-gem-materials');
@@ -629,6 +726,7 @@ export function buildPoe2Preset(
   rules.push(...waystoneTierRules(selection));
   pushPriority('waystones');
   pushPriority('quest-items');
+  rules.push(...excludedMagicBaseRules(focus));
   rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
   rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
   rules.push(...campaignGearBandRules(selection, otherOffhand));
@@ -661,7 +759,8 @@ export function buildPoe2Preset(
       ...JEWELLERY_CLASSES,
       ...FLASK_CLASSES,
     ]);
-    for (const className of EQUIPMENT_CLASSES) {
+    const hiddenClasses = new Set<string>([...EQUIPMENT_CLASSES, ...focus.excludedClasses]);
+    for (const className of hiddenClasses) {
       if (usedClasses.has(className)) continue;
       for (const rarity of ['Magic', 'Normal', 'Rare'] as const) {
         rules.push({

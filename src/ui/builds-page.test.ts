@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 import { BUILDS } from '../compiled-data/builds.ts';
-import { BuildCard, BuildRow } from './BuildsPage.tsx';
+import BuildsPage, { BuildCard, BuildRow } from './BuildsPage.tsx';
 
 function entry(): BuildIndexEntry {
   const base = BUILDS[0]!;
@@ -67,5 +67,13 @@ describe('build catalogue cards and rows', () => {
     delete build.medal;
     const html = renderToStaticMarkup(createElement(View, { build }));
     expect(html).not.toContain('endgame medal');
+  });
+});
+
+describe('shared catalogue wizard entry', () => {
+  it.each(['poe1', 'poe2'] as const)('links the %s catalogue to its own wizard', game => {
+    const html = renderToStaticMarkup(createElement(BuildsPage, { game }));
+    expect(html).toContain(`href="./find-my-build.html?game=${game}"`);
+    expect(html).toContain('Find my build');
   });
 });

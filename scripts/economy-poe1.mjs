@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createMarketReport, fetchMarketRequest, finishMarketRequests, priorSnapshot, recordMarketRequest, recordSnapshot, recordMarketFailure } from './economy-report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const POE1_ECONOMY_OUTPUT = resolve(ROOT, 'src/generated/poe1/economy.json');
@@ -110,6 +111,7 @@ export function createCachedFetcher({
   cacheDirectory = POE1_ECONOMY_CACHE,
   fetchImpl = fetch,
   userAgent = 'ExileFoundry economy refresh (+https://exilefoundry.app)',
+  report,
 } = {}) {
   return async (endpoint) => {
     const path = cachePath(cacheDirectory, endpoint);
@@ -140,15 +142,20 @@ export function createCachedFetcher({
     }
     if (response.status === 304) {
       if (!cachedValid) throw new Error(`${endpoint}: HTTP 304 without a valid matching cache entry`);
+      recordMarketRequest(report, endpoint, 'revalidated', { body: cache.body, baseline: cache.body,
+        cacheStoredAt: cache.storedAt ?? null, baselineStoredAt: cache.storedAt ?? null });
       return cache.body;
     }
     if (!response.ok) throw new Error(`${endpoint}: HTTP ${response.status} ${response.statusText}`);
     const body = await response.json();
     validateEndpoint(endpoint, body);
     const etag = response.headers.get('etag');
+    const storedAt = etag ? new Date().toISOString() : null;
     if (etag) {
-      await atomicWrite(path, JSON.stringify({ endpoint, etag, body }));
+      await atomicWrite(path, JSON.stringify({ endpoint, etag, body, storedAt }));
     }
+    recordMarketRequest(report, endpoint, 'fresh', { body, baseline: cachedValid ? cache.body : undefined,
+      cacheStoredAt: storedAt, baselineStoredAt: cachedValid ? cache.storedAt ?? null : null });
     return body;
   };
 }
@@ -290,60 +297,69 @@ export async function refreshPoe1Economy({
   outputPath = POE1_ECONOMY_OUTPUT,
   knownNames,
   knownNamesPath = KNOWN_BASE_TYPES,
-  fetchJson = createCachedFetcher(),
+  report = createMarketReport('poe1'),
+  fetchJson = createCachedFetcher({ report }),
   fetchedAt = new Date().toISOString(),
 } = {}) {
-  const leagues = await fetchJson('/leagues');
-  validateEndpoint('/leagues', leagues);
-  const league = leagues[0];
-  if (!league) throw new Error('No economy leagues returned');
-  const query = `?league=${encodeURIComponent(league.id)}`;
-  const endpoints = [
-    `/stash/current/currency/overview${query}&type=Currency`,
-    `/stash/current/currency/overview${query}&type=Fragment`,
-    `/exchange/current/overview${query}&type=DivinationCard`,
-    ...UNIQUE_TYPES.map((type) => `/stash/current/item/overview${query}&type=${type}`),
-  ];
+  const previous = await priorSnapshot(report, outputPath);
+  try {
+    const leagues = await fetchMarketRequest(report, fetchJson, '/leagues', validateEndpoint);
+    const league = leagues[0];
+    if (!league) throw new Error('No economy leagues returned');
+    report.league = { id: league.id, name: league.name };
+    const query = `?league=${encodeURIComponent(league.id)}`;
+    const endpoints = [
+      `/stash/current/currency/overview${query}&type=Currency`,
+      `/stash/current/currency/overview${query}&type=Fragment`,
+      `/exchange/current/overview${query}&type=DivinationCard`,
+      ...UNIQUE_TYPES.map((type) => `/stash/current/item/overview${query}&type=${type}`),
+    ];
 
-  // Keep requests sequential: the daily refresh needs few calls and this avoids
-  // bursts against the documented API. Conditional ETags suppress unchanged bodies.
-  const payloads = [];
-  for (const endpoint of endpoints) {
-    const payload = await fetchJson(endpoint);
-    validateEndpoint(endpoint, payload);
-    payloads.push(payload);
-  }
-  const [currencyPayload, fragmentPayload, divinationPayload, ...uniquePayloads] = payloads;
-  const calculated = calculatePoe1Tiers({
-    currency: currencyPayload,
-    fragments: fragmentPayload,
-    divination: divinationPayload,
-    uniqueGroups: uniquePayloads,
-    knownNames: knownNames ?? await loadKnownNames(knownNamesPath),
-  });
-  const snapshot = {
-    schemaVersion: 1,
-    league: { id: league.id, name: league.name },
-    fetchedAt,
-    source: 'https://poe.ninja/poe1/economy',
-    divineChaos: calculated.divineChaos,
-    tiers: calculated.tiers,
-  };
+    // Keep requests sequential: the daily refresh needs few calls and this avoids
+    // bursts against the documented API. Conditional ETags suppress unchanged bodies.
+    const payloads = [];
+    for (const endpoint of endpoints) {
+      const payload = await fetchMarketRequest(report, fetchJson, endpoint, validateEndpoint);
+      payloads.push(payload);
+    }
+    const [currencyPayload, fragmentPayload, divinationPayload, ...uniquePayloads] = payloads;
+    const calculated = calculatePoe1Tiers({
+      currency: currencyPayload,
+      fragments: fragmentPayload,
+      divination: divinationPayload,
+      uniqueGroups: uniquePayloads,
+      knownNames: knownNames ?? await loadKnownNames(knownNamesPath),
+    });
+    const snapshot = {
+      schemaVersion: 1,
+      league: { id: league.id, name: league.name },
+      fetchedAt,
+      source: 'https://poe.ninja/poe1/economy',
+      divineChaos: calculated.divineChaos,
+      tiers: calculated.tiers,
+    };
 
-  const previous = await readFile(outputPath, 'utf8').then(JSON.parse).catch(() => null);
-  if (previous?.schemaVersion === snapshot.schemaVersion &&
-      previous?.source === snapshot.source &&
-      previous?.league?.id === league.id &&
-      previous?.league?.name === league.name &&
-      previous?.divineChaos === snapshot.divineChaos &&
-      JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers)) {
-    // fetchedAt records when this committed snapshot last changed. Ignoring a
-    // timestamp-only refresh avoids daily data PRs; meaningful source metadata
-    // changes (league name or Divine anchor) still produce a fresh snapshot.
-    return { changed: false, snapshot: previous };
+    if (previous?.schemaVersion === snapshot.schemaVersion &&
+        previous?.source === snapshot.source &&
+        previous?.league?.id === league.id &&
+        previous?.league?.name === league.name &&
+        previous?.divineChaos === snapshot.divineChaos &&
+        JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers)) {
+      // fetchedAt records when this committed snapshot last changed. Ignoring a
+      // timestamp-only refresh avoids daily data PRs; meaningful source metadata
+      // changes (league name or Divine anchor) still produce a fresh snapshot.
+      recordSnapshot(report, previous, previous, false);
+      finishMarketRequests(report, true);
+      return { changed: false, snapshot: previous, report };
+    }
+    await atomicWrite(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
+    recordSnapshot(report, previous, snapshot, true);
+    finishMarketRequests(report, true);
+    return { changed: true, snapshot, report };
+  } catch (error) {
+    recordMarketFailure(report, error);
+    throw error;
   }
-  await atomicWrite(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
-  return { changed: true, snapshot };
 }
 
 export const POE1_UNIQUE_TYPES = UNIQUE_TYPES;

@@ -67,7 +67,8 @@ describe('hidden bases', () => {
   it('keeps unique Gold Rings such as Andvarius visible', () => {
     const found = result(item('Gold Ring', 'Unique'), 'leveling', 'soft');
     expect(found.shown).toBe(true);
-    expect(found.reason).toBe('Uniques');
+    // The economy tier decides whether it lands in the high-value bucket.
+    expect(found.reason).toMatch(/^Uniques/);
   });
 
   it('does not hide Gold Ring at endgame', () => {

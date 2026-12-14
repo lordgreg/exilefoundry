@@ -71,7 +71,7 @@ place review screenshots in `public/` or another production bundle.
 Feature branches target `develop`; the owner merges the green PR. `develop`
 deploys automatically to DEV (Cloudflare Pages,
 `https://dev.exilefoundry.app`). A derived `preview` branch is rebuilt from
-`develop` plus at most one open PR labelled `dev-preview` and is served on
+`develop` plus all eligible open PRs labelled `dev-preview` and is served on
 `https://preview.exilefoundry.app`. `master` is the production baseline, and
 **merging to `master` never deploys**:
 
@@ -91,10 +91,10 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 
 - The required PR check is the `CI` workflow's `Required validation` job. Rename
   the workflow and the job together with the branch ruleset.
-- `preview` is rebuilt by `dev-preview.yml` from `develop` plus at most one open
-  PR labelled `dev-preview`; removing the label removes the PR from the preview
-  domain. Build steps are read-only and the write token is confined to the
-  publish job.
+- `preview` is rebuilt by `dev-preview.yml` from `develop` plus all eligible open
+  PRs labelled `dev-preview`, in ascending PR-number order; removing a label
+  removes that PR from the preview. Validation runs with read-only permissions;
+  the publish job alone can update the preview branch.
 - There is still one Cloudflare Pages project and one GitHub Pages site:
   `dev` points at the production branch `develop`, `preview` at the `preview`
   branch alias. No separate project or worker.
@@ -102,17 +102,22 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 
 ### On-demand DEV preview
 
-- Add `dev-preview` to an open PR targeting `develop` (owner only). The workflow
-  rebuilds `preview = develop + that PR`, runs `npm test` and the development
-  build, and force-pushes `preview`.
-- Only one open PR may carry the label; the workflow comments and stops if two
-  do. Remove the label (or close the PR) to rebuild from `develop` alone.
-- A new trigger cancels the previous build and publish, so only the latest
-  preview reaches the `preview` branch. No-op events on unlabelled PRs do not
-  cancel a live preview.
-- A failed merge or build leaves the last good `preview` deployment in place and
-  comments on the PR. `develop` is never modified, so promotion and
+- The owner can add `dev-preview` to multiple open PRs targeting `develop`
+  from branches in this repository. The workflow rebuilds from the latest
+  `develop`, attempting each eligible PR in ascending PR-number order.
+- A conflicting PR is skipped without removing its label. The workflow updates
+  its conflict comment with actionable information, continues with the remaining
+  PRs, and resolves stale conflict notifications when appropriate.
+- The combined result must pass `npm test` and the development build before
+  `preview` is force-pushed. Failed validation leaves the last good deployment
+  in place; neither `develop` nor `master` is modified, and promotion and
   `Required validation` are unaffected.
+- Label additions/removals, labelled PR updates and closure, `develop` pushes,
+  and manual dispatch rebuild the cumulative preview. Runs are serialized to
+  avoid publishing competing snapshots. Removing a label (or closing the PR)
+  removes that PR on the next successful rebuild.
+- The preview banner displays the actual deployed SHA, included PRs, and skipped
+  conflicting PRs as clickable links on a single horizontally scrollable line.
 - Cloudflare Pages must allow preview deployments for the `preview` branch and
   attach `preview.exilefoundry.app` to its branch alias. `dev` stays on the
   production branch `develop`; no production-branch switch is needed.
@@ -126,19 +131,25 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | every PR, `workflow_dispatch` | `Core validation`: `yaml:validate`, preset and build compilation, tests, `tsc -b`, build, generated-data integrity. Detects changed areas and calls the specialist checks below (comprehensive for `master` promotion PRs). Exposes the stable required check `Required validation`. |
-| `dev-preview.yml` | `dev-preview` label, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus at most one labelled PR, validates the merge, and force-pushes it for the `preview.exilefoundry.app` branch alias. Removing the label rebuilds without the PR. |
+| `dev-preview.yml` | PR label/update/closure, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus all eligible labelled PRs in ascending PR-number order, reports and skips conflicts, validates the combined result, and force-pushes it for the `preview.exilefoundry.app` branch alias. |
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog and announces it in the community Discord when `DISCORD_ANNOUNCEMENTS_WEBHOOK` is set. |
-| `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
-| `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |
+| `refresh-economy.yml` | 04:23 UTC daily, manual | Central upstream synchronization: checks RePoE, GGG exports, PoB and both economy sources; proposes one rolling PR against `develop` with source-specific commits. |
 | `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
 
+The upstream sync tests candidate pin upgrades in isolated source transactions,
+retaining approved pins only where client, licensing or frozen evidence
+compatibility cannot be established. Run outcomes and market freshness appear
+in the native Actions summary, including no-change/failed runs. See
+[upstream synchronization](docs/upstream-synchronization.md).
+
 Refresh workflows keep the last known good data on failure, never auto-merge,
-and dispatch `ci.yml` on their own branch because `GITHUB_TOKEN` pushes do not
-trigger workflows. Scheduled workflows only start once their definitions are on
+and use a repository-scoped GitHub App token for publication when configured.
+The legacy token fallback explicitly dispatches `ci.yml`; App publication
+triggers normal PR CI. Scheduled workflows only start once their definitions are on
 the default branch.
 
 ## What this is

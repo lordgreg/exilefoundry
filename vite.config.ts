@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
@@ -6,10 +6,12 @@ import type { HtmlTagDescriptor, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
+import { parsePreviewInfo } from './src/ui/preview-info.ts';
 import { SITE_ORIGIN } from './src/core/site.ts';
 import { siteGraph } from './src/core/seo.ts';
 import { RELEASES } from './src/content/changelog.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
+import { gameLogosPlugin } from './scripts/assets/game-logos.ts';
 import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -19,8 +21,15 @@ const pkg = JSON.parse(
 
 const deployEnv = readDeployEnv();
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
+// The preview branch records actual merge outcomes in its own commit. Cloudflare
+// supplies that commit's SHA separately; embedding it in the file would be circular.
+const previewInfoPath = resolve(root, '.preview-info.json');
+const previewInfo = deployEnv === 'preview' && existsSync(previewInfoPath)
+  ? parsePreviewInfo(readFileSync(previewInfoPath, 'utf8'))
+  : null;
 const officialAssetsPlugin = officialAssetsDevPlugin();
 const poe1ItemIconsPlugin = poe1ItemIconsDevPlugin();
+const poe2ItemIconsPlugin = poe1ItemIconsDevPlugin({ game: 'poe2' });
 
 const PAGE_FILES = {
   main: 'index.html',
@@ -30,6 +39,8 @@ const PAGE_FILES = {
   filterAudit: 'filter-audit.html',
   build: 'build.html',
   builds: 'builds.html',
+  questChecklist: 'quest-checklist.html',
+  findMyBuild: 'find-my-build.html',
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['filter-audit.html']);
@@ -169,11 +180,14 @@ export default defineConfig({
     deployEnvironmentPlugin(deployEnv),
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
+    poe2ItemIconsPlugin,
+    gameLogosPlugin(),
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
-    __COMMIT_SHA__: JSON.stringify(commitSha)
+    __COMMIT_SHA__: JSON.stringify(commitSha),
+    __PREVIEW_INFO__: JSON.stringify(previewInfo),
   },
   envPrefix: ['VITE_'],
   build: {

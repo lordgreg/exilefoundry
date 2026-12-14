@@ -184,3 +184,25 @@ export function deleteBuild(id: string): void {
 export function deleteGameBuild(game: GameId, id: string): void {
   writeAll(readAll(game).filter((build) => build.id !== id), game);
 }
+
+/**
+ * Marks saved builds that match a written filter as current without touching
+ * their dates or My rules. Returns how many records changed.
+ */
+export function markGameBuildsCurrent(
+  game: GameId,
+  isMatch: (state: unknown) => boolean,
+  presetVersion: string | undefined,
+): number {
+  const builds = readAll(game);
+  let changed = 0;
+  for (const build of builds) {
+    if (build.presetVersion === presetVersion) continue;
+    if (!isMatch(build.state)) continue;
+    if (presetVersion === undefined) delete build.presetVersion;
+    else build.presetVersion = presetVersion;
+    changed += 1;
+  }
+  if (changed > 0) writeAll(builds, game);
+  return changed;
+}

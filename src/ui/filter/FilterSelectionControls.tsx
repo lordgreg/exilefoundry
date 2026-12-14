@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ThemeId } from '../../core/filter/themes.ts';
 import type { GameId } from '../../core/games/types.ts';
 import type { FilterFileInfo } from '../../sync/file-system.ts';
@@ -6,6 +7,13 @@ import { ThemeSelector } from '../ThemeSelector.tsx';
 import ResumePanel from '../save/ResumePanel.tsx';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { SavedBuild } from '../presets/storage.ts';
+import {
+  describeStoredCounts,
+  storedFilterStatus,
+  type StoredFilterCounts,
+  type StoredFilterStatus,
+  type StoredFilterSummary,
+} from './stored-filters.ts';
 
 export type FilterMode = 'start' | 'family' | 'ascendancy' | 'build' | 'scratch';
 
@@ -71,18 +79,81 @@ function cx(...parts: (string | false | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }
 
+const STORED_BADGE_STYLE: Record<StoredFilterStatus, string> = {
+  current: 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200',
+  outdated: 'border-amber-400/50 bg-amber-400/10 text-amber-200',
+  problem: 'border-red-400/50 bg-red-400/10 text-red-200',
+};
+
+const STORED_BADGE_GLYPH: Record<StoredFilterStatus, string> = {
+  current: '✓',
+  outdated: '↻',
+  problem: '!',
+};
+
+/** Shared saved-file status vocabulary for filter cards and guide files. */
+export function StoredFileBadge({ status, children, title }: {
+  status: StoredFilterStatus;
+  children?: ReactNode;
+  title?: string;
+}) {
+  return (
+    <span
+      title={title}
+      aria-label={title}
+      className={cx(
+        'inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium leading-none',
+        STORED_BADGE_STYLE[status],
+      )}
+    >
+      <span aria-hidden="true">{STORED_BADGE_GLYPH[status]}</span>
+      {children}
+    </span>
+  );
+}
+
+/** A saved-filter count on a selection card; the colour is the worst status. */
+function StoredFilterBadge({ counts }: { counts?: StoredFilterCounts }) {
+  const status = storedFilterStatus(counts);
+  if (!counts || !status) return null;
+  return <StoredFileBadge status={status} title={describeStoredCounts(counts)}>{counts.total}</StoredFileBadge>;
+}
+
+function StoredFilterLegend({ summary }: { summary: StoredFilterSummary }) {
+  if (summary.total.total === 0) return null;
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-400">
+      <span>Saved in this browser:</span>
+      <span className="inline-flex items-center gap-1">
+        <span aria-hidden="true" className="text-emerald-300">✓</span>
+        current
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span aria-hidden="true" className="text-amber-300">↻</span>
+        older presets
+      </span>
+      <span className="inline-flex items-center gap-1">
+        <span aria-hidden="true" className="text-red-300">!</span>
+        needs attention
+      </span>
+    </p>
+  );
+}
+
 export function OptionButton({
   selected,
   onClick,
   title,
   subtitle,
   compact = false,
+  stored,
 }: {
   selected: boolean;
   onClick: () => void;
   title: string;
   subtitle?: string;
   compact?: boolean;
+  stored?: StoredFilterCounts;
 }) {
   return (
     <button
@@ -97,7 +168,12 @@ export function OptionButton({
           : 'border-ink-700 bg-ink-800/40 text-zinc-300 hover:border-ink-500',
       )}
     >
-      <span className="block text-sm font-medium leading-tight">{title}</span>
+      <span className="flex items-start justify-between gap-2">
+        <span className="block min-w-0 text-sm font-medium leading-tight">
+          {title}
+        </span>
+        <StoredFilterBadge counts={stored} />
+      </span>
       {subtitle && (
         <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-zinc-400">
           {subtitle}
@@ -136,6 +212,7 @@ export default function FilterSelectionControls({
   scratchNote,
   phaseAppliesToScratch = false,
   strictnessAppliesToScratch = false,
+  storedFilters,
 }: {
   game: GameId;
   state: FilterSelection;
@@ -165,6 +242,8 @@ export default function FilterSelectionControls({
   scratchNote?: string;
   phaseAppliesToScratch?: boolean;
   strictnessAppliesToScratch?: boolean;
+  /** Filters saved in this browser, grouped by the card that reopens them. */
+  storedFilters?: StoredFilterSummary;
 }) {
   const isStart = state.mode === 'start';
   const groups = new Map<string, FilterAscendancyOption[]>();
@@ -209,8 +288,11 @@ export default function FilterSelectionControls({
                   : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
               )}
             >
-              <span className="block text-sm font-medium text-white">
-                {mode.label}
+              <span className="flex items-start justify-between gap-1">
+                <span className="block text-sm font-medium text-white">
+                  {mode.label}
+                </span>
+                <StoredFilterBadge counts={storedFilters?.modes[mode.id]} />
               </span>
               <span className="mt-0.5 block text-[11px] leading-tight text-zinc-400">
                 {mode.hint}
@@ -218,6 +300,7 @@ export default function FilterSelectionControls({
             </button>
           ))}
         </div>
+        {storedFilters && <StoredFilterLegend summary={storedFilters} />}
       </section>
 
       {isStart && (
@@ -288,6 +371,7 @@ export default function FilterSelectionControls({
                 onClick={() => onUpdate({ familyId: family.id })}
                 title={family.name}
                 subtitle={family.summary}
+                stored={storedFilters?.families[family.id]}
               />
             ))}
           </div>
@@ -315,6 +399,7 @@ export default function FilterSelectionControls({
                     selected={entry.id === state.ascendancyId}
                     onClick={() => onUpdate({ ascendancyId: entry.id })}
                     title={entry.name}
+                    stored={storedFilters?.ascendancies[entry.id]}
                     subtitle={
                       entry.defaultFamilyId
                         ? getFamily(entry.defaultFamilyId)?.name
@@ -381,6 +466,7 @@ export default function FilterSelectionControls({
                 selected={entry.id === state.buildId}
                 onClick={() => onUpdate({ buildId: entry.id })}
                 title={entry.name}
+                stored={storedFilters?.builds[entry.id]}
                 subtitle={`${entry.class} / ${entry.mainSkill}${entry.medal ? ` · ${entry.medal}` : ''}`}
               />
             ))}

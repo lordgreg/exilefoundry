@@ -64,6 +64,10 @@ describe('site header game selection', () => {
     expect(markup).toContain('Path of Exile 1');
     expect(markup).toContain('Path of Exile 2');
     expect(markup).toContain('aria-pressed="true" data-game="poe1"');
+    expect(markup).toContain('aria-pressed="false" data-game="poe2"');
+    expect(markup).toContain('/assets/game-logos/poe1.png');
+    expect(markup).toContain('/assets/game-logos/poe2.png');
+    expect(markup).not.toContain('Game selector design');
     expect(markup.indexOf('aria-label="Game selection"')).toBeLessThan(
       markup.indexOf('aria-label="Site"'),
     );
@@ -75,6 +79,8 @@ describe('site header game selection', () => {
     );
     expect(markup).toContain('href="./filter.html?game=poe2"');
     expect(markup).not.toContain('Filter unavailable');
+    expect(markup).toContain('aria-pressed="true" data-game="poe2"');
+    expect(markup).toContain('aria-pressed="false" data-game="poe1"');
   });
 
   it('offers search for both games and shows the changelog version badge', () => {

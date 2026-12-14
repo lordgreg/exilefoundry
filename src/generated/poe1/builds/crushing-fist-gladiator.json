@@ -6,38 +6,38 @@
   "ascendancyId": "gladiator",
   "family": "melee",
   "mainSkill": "Crushing Fist",
-  "summary": "A block tank that hits back. Retaliation skills in 3.30 cannot be used until you block a hit, so the build is built around blocking: Determined Survivor turns any equipped shield into a flat 50% block chance, More Than Skill makes the roll lucky, and Crushing Fist - a slam with 2193% damage effectiveness at gem level 20 - is the payoff. The axe and shield are rares, so nothing here waits on a unique; the defence is armour, 75% block and life.",
+  "summary": "Block incoming attacks, then retaliate with a powerful Crushing Fist slam. The Gladiator's shield, armour and life provide strong defences without requiring a unique item.",
   "dad": true,
   "pros": [
     {
       "weight": 3,
-      "text": "75% block with a rare shield"
+      "text": "High block with a rare shield"
     },
     {
       "weight": 3,
-      "text": "No required unique"
+      "text": "No required uniques"
     },
     {
       "weight": 2,
-      "text": "Damage only needs one button"
+      "text": "Simple damage rotation"
     },
     {
       "weight": 2,
-      "text": "Armour and life stack with the block"
+      "text": "Armour and life reinforce block"
     },
     {
       "weight": 1,
-      "text": "Cheap to start: the main skill is an act 1 reward"
+      "text": "Main skill available in Act 1"
     }
   ],
   "cons": [
     {
       "weight": 3,
-      "text": "Retaliation needs a block first"
+      "text": "Requires a block before attacking"
     },
     {
       "weight": 2,
-      "text": "Cooldown-gated single target"
+      "text": "Cooldown-limited boss damage"
     },
     {
       "weight": 2,
@@ -45,11 +45,11 @@
     },
     {
       "weight": 2,
-      "text": "Slower clear than a hit build"
+      "text": "Slower clear"
     },
     {
       "weight": 1,
-      "text": "One-handed axe caps the damage"
+      "text": "One-handed damage ceiling"
     }
   ],
   "gearProfile": "melee-block",
@@ -1351,6 +1351,52 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [
+        1675,
+        8419
+      ],
+      "leveling-38-68": [
+        1675,
+        2598,
+        8419,
+        24538,
+        37623,
+        63490
+      ],
+      "maps-white": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
+      ],
+      "maps-red": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
+      ],
+      "endgame-pinnacle": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
+      ]
     }
   },
   "steps": [
@@ -1360,8 +1406,9 @@
         {
           "id": "leveling-1-12",
           "level": 12,
+          "act": 1,
           "main": "Cleave",
-          "watch": "Cleave is the Duelist's first reward; buy Double Strike from Nessa and use it on anything that does not die to one Cleave. Take Crushing Fist as the act 1 reward anyway - the swap is at 38, and the gem levels in the stash until then. Added Fire joins at 8 and Faster Attacks at the same quest. Keep a mana flask; nothing leeches yet.",
+          "watch": "Take Cleave and buy Double Strike from Nessa for tougher enemies. Obtain Crushing Fist in Act 1 and level it before the later swap. Add Added Fire and Faster Attacks at level 8. Keep a mana flask.",
           "measure": true,
           "gems": [
             {
@@ -1418,7 +1465,7 @@
           "enemyLevel": 13,
           "goals": [
             "Level with Cleave: retaliation skills do nothing until you block, so the swap waits for Determined Survivor.",
-            "Take Crushing Fist as the act 1 reward and let it level in the stash; it is the 33 swap, not the leveling skill."
+            "Take Crushing Fist in Act 1 and level it before the later switch."
           ],
           "lookFor": [
             {
@@ -1443,7 +1490,7 @@
                 "Movement speed",
                 "Life"
               ],
-              "note": "Movement speed is defence while leveling."
+              "note": "Prioritise movement speed to dodge attacks."
             }
           ],
           "crafting": [
@@ -1461,6 +1508,7 @@
         {
           "id": "leveling-12-28",
           "level": 28,
+          "act": 3,
           "main": "Double Strike",
           "trigger": {
             "from": 12
@@ -1574,13 +1622,14 @@
         {
           "id": "leveling-28-38",
           "level": 38,
+          "act": 4,
           "main": "Double Strike",
           "trigger": {
             "from": 28
           },
           "points": 42,
           "labs": 1,
-          "watch": "The normal lab is what turns this into a tank: Determined Survivor gives fifty percent block from any equipped shield, so every blocked hit opens the retaliation window. Stay on Double Strike through this step anyway: a four-link Crushing Fist measures below it at this level, so the swap waits for Brutality and the fifth link. Pulverise is already bought and levelling. Molten Shell is self-cast until Cast when Damage Taken exists.",
+          "watch": "Take Determined Survivor in Normal Labyrinth for fifty percent shield block. Keep Double Strike until Brutality and the fifth link are ready. Level Pulverise and self-cast Molten Shell until Cast when Damage Taken is available.",
           "measure": true,
           "gems": [
             {
@@ -1642,9 +1691,9 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "At 38 the body link is Double Strike, Melee Physical Damage, Added Fire Damage, Faster Attacks.",
-            "Gems new at 38 are Determination, Molten Shell.",
-            "Double Strike keeps this link until 68, and the 42 points stay on the notables already chosen."
+            "Level 38 body links: Double Strike, Melee Physical Damage, Added Fire Damage, Faster Attacks.",
+            "Add at 38: Determination, Molten Shell.",
+            "Keep Double Strike's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1689,12 +1738,13 @@
         {
           "id": "leveling-38-68",
           "level": 68,
+          "act": 10,
           "main": "Crushing Fist",
           "trigger": {
             "from": 38,
             "skill": "Crushing Fist"
           },
-          "watch": "Crushing Fist takes over when Brutality unlocks and the fifth link is available: nothing in the link converts physical damage, so the slam is pure physical. Retaliation is only usable after a block, so the weapon swap and the block chance come first. War Banner replaces Blood and Sand; Cast when Damage Taken carries Molten Shell, which is armour as well as a shield. Take the labs as they unlock: Determined Survivor, More Than Skill, then Measured Retaliation.",
+          "watch": "Switch to Crushing Fist with Brutality and five links after securing shield block. Replace Blood and Sand with War Banner and trigger Molten Shell with Cast when Damage Taken. Take Determined Survivor, More Than Skill and Measured Retaliation in order.",
           "measure": true,
           "gems": [
             {
@@ -1834,6 +1884,7 @@
         {
           "id": "maps-white",
           "level": 80,
+          "act": 10,
           "main": "Crushing Fist",
           "trigger": {
             "from": 68,
@@ -1970,12 +2021,13 @@
         {
           "id": "maps-red",
           "level": 90,
+          "act": 10,
           "main": "Crushing Fist",
           "trigger": {
             "from": 80,
             "link": 6
           },
-          "watch": "The sixth link is Expert Retaliation: 78% more cooldown recovery and a longer use window, which is what makes the slam available often enough to matter. Twenty percent quality and capped resistances are the rest of the red-map gate. Swap Expert Retaliation for Concentrated Effect on a boss you can block reliably and the average hit goes up.",
+          "watch": "Add Expert Retaliation for 78% more cooldown recovery and a longer retaliation window. Use 20% quality gems and capped resistances. Swap it for Concentrated Effect on bosses you can block reliably for a larger hit.",
           "measure": true,
           "gems": [
             {
@@ -2115,12 +2167,13 @@
         {
           "id": "endgame-pinnacle",
           "level": 96,
+          "act": 10,
           "main": "Crushing Fist",
           "trigger": {
             "from": 90,
             "budget": "trade"
           },
-          "watch": "War of Attrition is the last lab and the boss answer: 1% more damage per second the rare or unique has been in your presence, to 100%. Cap chaos resistance, keep Enduring Cry up, and stand still - the build damages nothing while it kites.",
+          "watch": "Take War of Attrition last: rare and unique enemies take 1% more damage per second in your presence, up to 100%. Cap chaos resistance, maintain Enduring Cry and stay close when safe to trigger retaliation.",
           "measure": true,
           "gems": [
             {
@@ -2610,7 +2663,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3132,7 +3186,8 @@
           "name": "Basalt Flask",
           "note": "Physical damage reduction, from level 27."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3792,6 +3847,10 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance from level 18."
         }
+      ],
+      "ascendancyNodeIds": [
+        1675,
+        8419
       ]
     },
     "leveling-38-68": {
@@ -4942,6 +5001,14 @@
           "name": "Silver Flask",
           "note": "Onslaught covers the walk between packs."
         }
+      ],
+      "ascendancyNodeIds": [
+        1675,
+        2598,
+        8419,
+        24538,
+        37623,
+        63490
       ]
     },
     "maps-white": {
@@ -6228,6 +6295,16 @@
           "name": "Silver Flask",
           "note": "Onslaught."
         }
+      ],
+      "ascendancyNodeIds": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
       ]
     },
     "maps-red": {
@@ -7810,6 +7887,16 @@
           "name": "Silver Flask",
           "note": "Onslaught."
         }
+      ],
+      "ascendancyNodeIds": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
       ]
     },
     "endgame-pinnacle": {
@@ -9473,25 +9560,20 @@
           "name": "Silver Flask",
           "note": "Onslaught."
         }
+      ],
+      "ascendancyNodeIds": [
+        758,
+        1675,
+        2598,
+        8419,
+        14726,
+        24538,
+        37623,
+        63490
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXdty2sq2fV58RRdVq84-FbDVusvLzinAjuPEtwQ7txdXAw3IFmqiboHx0_6H_Yf7S051SwIBoi0lXOKs9eLCoqXueRtzzNlCOvy_x4EHRjigLvGPynBPKQPst0nH9XtH5dubN1W7_H-vS4fXiPWvuvXQ9fg3r0uH4iPw8Ah7R2VHKQOGgh5mn5IraXdKGbQ9ROklGuCj8nGIPZeyMkC0jf1OY_bNqYc6LmIkKIMBcv0maT9gdhqQcHhUhmXQQn7HZUflS-LjMhgin_Ux8S_QPQlOSeeo7IU-Clya-sr14696Qcj6D6FXBiMXjy9IBx-VG7XzRrP8uvTHH4fXHprgoMkQA5QhdlRukEHL9XHn-LpZBiPkhfioDFXV1vQ9CE3HhNAq72efekMY8n7gvHO3i6fnGKoJVw088XHQmzT7LvY60xMU6XJO3l7PLq3ZhrKnKVDRddtZOct1f0LdNvIu0KM7CAdvXXaDHrA_k0qDqrPq5DdugD9iKqwcj7fMVYMbxOssDjZWa6nXZ77r93Kf0egjQhdGGytHXyAfNUhqqC4deusHmOJghGeWUJ2VZzSHODVQ2TNt21IMVdOh4Vi2OOtwX4TT69LhTYAxQG3mjnBziNtHZbP8unTIPwIWYJwKLy2Jr7POUVmfiyt-RCkDn3QwPSrrllkxDVupaKqlKRVNVxSnojmWalR0xTatiq46EFZ0S7Odim7bilXRHVsxK4bi2GbF1EzdKQPmMg8flc9HAFahKgLoj8Pbj-fiwx99xob0YH9_PB7vDRHrky5-dD281yaD_SGi1B3hKn1wPa_Kpdiv1Wq1eu9DrdF72z5tNU_Ub5T55pXvWw-d0fdu437k9mu12pGYZD-e5XCfq2Ed2jB0xY5UAqFpwApUVc2sQEtVYAU6FoQVVTd1_tc2jYpqOJpW0RTTgfMq1BUNZilS0yx9QZ26-Gto9pxqDejw1ZiKAiuG6ahKxbBVqFdMDWpOhuK1qmqvSfNva2_bb5q1b6yhHp_bj8cXt093X0_e9M8-f7rsVK9O1K83o8FE7RITd79_No23LdMfX9_Ve_T91WR8j8Yd46uutlRyt1FLQdMyKqpmGCmb2Tp0KhDqjpXTfLphxkZUbZ1fz0kZFCqLkRGZVddt7Vnj6tygsYmhZU8NrUN1tbk1w7CzjA41xVxletWpausy_fve23ad0HcXj7e909aHnj55Gp5_vRg9nVw83lw7vQ-fT_pftbp389m2OldQ0zWP9C8HJ5aOnuZdQlFH37u1U3p8N_5wk7jGx0sW1DXv_v5b6JjO92udfKjVNuAeKtcudxFNNVJ-ohqOzf84FQMa6qLb2I6mVBzFUCuOqpgVqNjqgi9B23AqUFUcI_ErE5pW4l22ZlgVaOuKWoEO1PXE31TVNiqqrthaRdU18Zdbv7AfQt3iIAOhtdonLUPRK5plqlpFsyGcYblpaImvQts05z3W0B0o8VtN14p4r2Y5WsXQoWrxv7paMQxTd-a92nKUqW8rjq5WTAgdO_FzVYFWxVQ1U5v6vO4okedXTM3WtYppqFBJR4HmVM11RcFt7zisdcZvzj-g88bNxft3PeK_adQ-ndUHytnVhau7l-2zu6_fb5oiOsLbiX13bo_v3ikXjx-tT2_1h-Ds5tr5cvxJv_ny5HTVQb3-tfnmvn366bL1xBTrS_cef-6blgZhEj0PpNF0jBt_MFHx07fqPdG_-77phbR1lYqmxh0H2vrFaWNMrPPG5YmquG9vWs5lVf38NgJe9-n-W6hfWWNrhEfv6rYxUsldr1F9_9b4emeaS4D8x2HEqmmksvg_EUk8qIQ7loHL8ID_a8RsdXmg8MDUQDseeLifuv56w9sy7M2HuG6p-QIdOrZhJ-GuQVXdTNCrlmZXNE21rXwAYGu6LYEBRYdTMICmmkCCpkOtouu66lR0A5ratkDCMBdZzxxUWJqxLsCwlTWhxdeaQIuG07tlIneOyaDhtm_P6kkOPXfP4PjecYeX51cPrDcxbs6f7NHT8eD0etI5vrjF8GP13fvJydPdzbd3X44_DZtf-pfda3iHItp1Of52C0dX2g3rVC8N9DYYdb98utPJ2dtF9PDak9b5N-vSN6_u3e8fjKFRJYPvXvj922d236oHBdDkW_dS5Gr3_OpyYN3chcehfWVpweRD96rFc3dt5Parn6-rYW8hhxdDFEvPiShJQbczRNE0Hk-mrsfYoipaxVA1LYUylmIbMqhRbAEyOQBH5-dvHHZMDgvPgA80ObBsBII0xcgJRCoHFl017QSUdEdV1w5NENq7AyidO-ESTDnrgqnWOBOmLpyxbr9p1G5vHz8-iqqvHrJ5kjO8X4StK-9skexcPnjty8_eO3wC7bsvzjBVKvS9edIzOs4BX_3P6Or98Hjg-6aLvn82hx6ajIKrCbtHjklPw0fK-wE3qDq0a2h8fle7s09Oxl_PG_eUnj1p1sdLdtZX1LubLvP66penFDlS7qyeNToOHdN-ePs0uEP31dq5TrrefTW0isMZj6EZSiX9s2dxz1FX4h6PuNRALSdAOiuRVPhxaqCxaqBw4NRAczuQa5swD-zqDo_PLOxVbecZAHYEbv48CluGav3NsRhytC2AyHxtvx8um2vC5U4vweXLTr2pnLrjh6eG-_X9u_GTdnw_vrnsf-i9eXNx2_542zt9d7KIzw-hO7x8P7igZlM9PvcuRteTu4urr1_N23vb__D05qSj5KKX5FuqpYNDxxprEHar7xt1_eZb_6p6So33tYcRvjWMLxfTIvXTYJFmUt_MwOl3VecyMP1xPaiN7LmW0HWX_RDtNK3RDxSz81gN4UoMXgBrCFeD8DxaQ5iXz0K4EoYX8BpCMydgT3eTViD2Pt9D4MjN_ZAmmwn8nyZmyYZC_C9wO2KTbam7H40A2EctD3eOyiwIcRlQj7Cjcp10JqAWDEgYb9nVZlPwq0VrO8UD0ItWfIEZ6iCG9s8YHtD9U_5HjD7Fg4aH0Yhfmv-fd7CPBvH2SHIk3og0yuB7iDyXTUQaij_zyx7jLgo9Vl4UKWP9-4UEaIbDIQlYrdPBHb4DdowGqPesQNFJp3iwdN5MNvEV4N-B5MtYTHVnYr5BlOGgxhhqP9DcQqbPSksYHQfTy61dvMNo_XJ__ozRkPgA_rwzn2M0bHpokNOdZ8NnKuHHQHQw1gbcvrFP_E4YuH6vEUxyijJ3xkya5DAQx9cuUC7zvsXeALOfN-5nFNSR7-Mgp0pS42cK-YwCkByN1aFvVx11Qhj9eW1EdyI0-vyuj5wKmT9lppPoOEi-2KBa9pO8t5gC1ax91q3lwGMStjzcZIH7kFeX86fMdBkdB8kXyf05f4-0aP7eaXF34l1gD-Pk3qCClsw8dyar-Bok3y9aVPuHCaSYwA7Y7WaZwPoE-i2YgL19-9Y9Qjo1v9NEfienNPOnzAQSxwHyOyD6Zjch_FLozfpsnYPeaFn3Ev0-9AbuoETadWa0_h6UbnfMdSuUbn3i_Q78Zgf5b7P8ZhMgvwV-c4wZDgauj5hL_LyIPX9OCrLnv9gdld0Ua4PKi2Q4F8Rj2G_2seflVMjcGak8JQ6D-PgO09OmKdtGDL2Ss-lZd75ub1smCGnf9XtvxA9ocinzE_Z7GPnt-f2Z-DogulCiyd2l9Z0Rth3KfB16Ixy4NL-kqTNm8qUO7l4m7k-k-xk9i-YzauZSdhWdkeJlLmWAdIE4nEi1Ax4SL7MehExMlluq1BmpUnx2cP0y_Q5McxeOu-FNtS2XEi-Ia-7C2Bsjm1s286lHRngd_bQIsBqIss997Ee5Mf5tcU6k4-dezZ-Z4hmIMjDuYz9OuyAesbty46Xw69-qq7qR8FhJ0Y2l35r8JvxcXV-l82L4-Q5l3hg_36FMG-TnO5RqY_x8jTL9Dvx8FybeLD_ftoFfED_fhbE3xc-3beZ_-Pk__PwF8fONhMdKfm4u_cjyd-Tn6t-RoG9Z6O0w9C0LtS2KvmWxtsPRtyzUyeMQB-wj5kvKRcWmwmWcmaKq4ksw9-0GpP3tSpJtWX-LNck2TPxSi5JtmXsrVck2DP0bliXb8oHt1SXbcIQXWZisTTErKxNr6TEDv0tlAv-OlckOhd5cZbJDoTZZmexQrM1VJjsUageVyRql_S0qk11Yf8OVybZN_JIqk12Ye2OVybYN_U9l8k9l8rIqk41ESLoyiT7T-O0Tn1w8Bk-EDL6IHRr-6ev003nym17x0opk-OvSoRAzftYU_zx71BT_L37M1OvSRxS4bHIALmqnZ41Sc8Lf2EJdijtgLHJs6R3qYPAWsXYfs5I4VUx5AKBa-hAJfgCU0tlg6Lltl1H-T63TocAGjABoLnL0kvEncP12gBGfJPr5HRBv5BDq4DOk16hK19gXSaLUID4GUcLIu8RXqsHXN4heqwL4W18y59ek87dIZ1Jq9DFlQw8xLJk8fi7YAahX69X6j61Fl66lJ3C0dM0X0gGnKPSZhxldt0KMZxRCGC01GcYeOA34k8B-agFwzlkuyAgPsM8k7mLKV4c9VjrHiPVxAOr8nzUrx5JOjwahJ7w1QB6oRf-seQG2dAGc1cHSWUB88NH1e-ue3Hl2cvUHJofqn3x2_noiEL0_iDc-MhcAFekKSLfbR36n9BGN-24HgxsyxgGIQH7duoBycPXcLgZdD9GH0gXuuPGVwBtxJOdSMqeV4-UA-SietjlAngf4y5PWMKscJUPm8kvFE38I3fYDdXl3Yw0zyzExzmE1ztl7oPY4j9C6Ic9gqsJNrStLKcwplMKgHDKTHOYRmpnEJKt8ZSr5nPEZWORZ7E3oeeB6KYvNzz6fxZbyWN7lyGEyTmT1gPhPeEUiW4dS5FgZZbIkm2aksoJLUJWCqQzK4VSey9agH1UOpnEyu_Inj1m5rOACXkEBq8f4kWE-Y_aK5JgaZbebMak2GSeES1mm6Jo0RWSe6bvunks_qhx8owT4g-uL15InC6pyNE6yYIMMhzhYnQTX4UJydE4lwVMX-WxVDpSsJHNWOd6mciAPa_4QkBVZsOi8cpSdz4KnAfJdtg5p5WA6P2sdUeSxNUwqx85fIu2qcvzcQtrV5Ai67bSryeFzS2lXk4PkztOu9kzFv-m0q8kxcwdpV5Pj6c7TribH3W2lXU0OxFtMu5ocnTeUdjU53m4o_elyjN1M-tPlSDo_aW2AWX9C1zCtkfawj7WPJ3Oz3uMx9gAsNQJ3QIkP3vH_56az1Pk5zDQ0znmVvjLTwrmvFjN05qrt51et_nKr1lXZqmOC08ABHhDf5e28BZJjpfoYcMG2UFdkyxEkSBOhbi6TIKgVYkG6JpMjAaWTJzKYMElHTCbOKzsDxPUIOMUTBFPAmRzPA6i6Llt6zN8-kgnyQD0MesRfyIWF16wq4mB0X9d6RDBkIggCeOqRwCUhzSCBCwIsssAlHphfpszcWkgwUyZYTCU_IeStIJKFbWOnxZDEwCohVlkzUzgpzkYM9cZlyM8kqDLRVNl-xvNyPydcbsqkSzFZznF_znQro0qNResjQp9dviNb_jMU-UehTBozucWJ9w_kjNtQZPI9S7jXDdbZkhcxmAGfE0jK0H9UoEJxUkwgeRWbotjH7sj18SqOLZMsc94iOy2rSXbhaeVFaU6WXXhWeeGZm2YXnrdII6-5aier6KyWlO78quzekjKcX5XdG9IE8nLYvSlNFL80uzelKeFFsHtTWiO-YHZvSovGF87uTSnO_g7s3pRXnb86uzelteXLZ_emtLx8gezelFaTL5Ddm_JW9sbYvVWkmb0-dm8VaWevjd1b8hJqY-zeKlJCrY3dO1K68zy7t3fCkx0pw3me3e9o1VL6Eq1a-_VWnaP-03-9Veeo_4xfb9VSihGt2vzlVm1JVx1XrR85Zw2WKlY7hVfqDitWS0p-kor12vV91PYkJatMng2Uf-Iu9Eaff-Zf1z0SSenJDSYlRrMfr3wPcUCC_6FZ9yGtFlQt_UuDVU3937mqg9_K1iCUgZNu12272G9PSv9Stapq_G-GoeLFb6lgtqRtF1Ewn-OeS_yMcnlBD8vl8nzBrJb-pepV1ZwT-tQjLeQtufDcrzpBH1HwL9Wuasq8wsIAcZ3iNttqLW5LWzzJj34C3A4DSoIVBbnMiSBcGcDKnvEn_7n-gsLAOcbtPq_F6FwRuLua3payq6imr3M0FxXITYBRJ7-CbElVr-p_gvYUFmoj4nbAiSdG8Lah6_FP9JfpDNjyjpW0M1AYcdffGbClxO6ZzkDh9W-_M2BLKWDUGbgaIm-5hv5R4TbXFLClxDBqCqxXls31A2z5hlDufoBMssx5i9zbvbofUHha-f2DOfsBhWctcv-gpB9QdF6nSNNlZT-g6KwQ5iitpQ0Bc34Sa2UJsvoH19AsWoJAmKO2lnYEdrTsHMW1tCWwo2XnqK6lPYEdLTtHeS1tCuxo2Tnur5V2BXaybEe66qQrIDZSl5oCpqQpYD3fFNBFMrYzmgJWoaaAI62TCzQFJPK8gkrmbw3mSaqxghUZK7oCxg90BRxpFRx3BcSd-dRDExxkdgVWSsq7AkZVM_N0Beyq6si6AhtQWfbP9qU1rugLRA6c0RYwC7cFnMXSPn9bQNMXNTvXFiigrxVVRRGlSWveuDFwjkcuYn2-mZ3dGJD4kaRmV_asfI2BTI3A6FdHSWtgNVasjLsVTpetp2fu0uC9gZSaMvb8pUqS_b6M_3ooR3dAk10jjwqf01Pu_gBUpPTumQZBYfTNlmIJSrQCpRpUpEzvuR5BYRHyhHNugV5FCVXeJIDKs5X1yi7Bj4q3Ct2zxS5mLylXlPYJflSaQmFSUBp5xZ6_UyCRLXviIjW7pFVQeN4iVfvqXkHRaZ950k_-ZkHhiYvcK7G6W5B_2uQB1TD9gGpYhWoZhBQ3cZv4nehxqOIJb13kURw_MK_pESaeZpd-YKrLokfoTZ81mBqVPHMzGaNmjJl79HUyUMsYmDzXMRmjZ15MPPIvGWJkDcFeakVmxogIx2djrIwxHDzS0turxqizMU7GmFiPqVFQyRgmLD6nbViOn8UXPxFw1TnpK6s5z9FS52hZ50QOFT1bMO1T6pxPaVXV_lmnyjLyolfBTDNnuRXMMveiX8Esey84Fsyy97xnwSxzL7qWmmXsRd9Ss0Jr0bnUrNha9i41K7KWvEvVi3uXahT3LtXMeY6eOscq4pFa2iN5pfazHqlmWX4J57Jsnw10WQ6w6JFalgMseKSWia1zHqll2X7RI7WsiFv0SC0r4hY9UssKtmWP1LLCbckjud2KeqTmFPdIXSnukXomFq_ySD3tkZpTNX_WI_V8ka9nWX_RcfXspJrhuHqWCyyl6CwXWHBcPRNu5xxXz4q5RcfVs2Ju0XGNlXib0pSRFW5LHmnkzabpK2dmU7lHGnmxOOWRRl4sNlLnZGLxKi9efDH6z7mwkY8amVnWW3RhMxssM1zYzAqcRRc2s8JmwYXNzKiZ55lZ4bLowmZWuCy6sLmSjqY1lRUxSy5s5gXI1JWtvACZcmErL1lNubCVN7xSLmwVIquL7w79ORe28mU7K8t6iy5sZbLLLBe2sgJn0YXtrLBZcGE7M2rmXNjOCpdFF7azwmWpWFrJMVKasrMiZsmF7bwMMn3lTAYpd2E7L_9IubCdN7xSLuxkhtcqF158ydTPubCT5ZvLLuzkYcBObgbMN2tyFGVKDg7MW_PPlmVKHhbMu77P-zHvnD7vyLwjmaeiV_K65dy18_pluqZX8jpmypl5h6ywN8PsNkXanaPXJ7wuHTaI33V74uszfxgm18Q-HkxEl6sM_HDQwsEMZJYHnowQjV6xEg-17Jg0HO4nExxeEobp67m3m4FTD3VcxEgAqqBBRtinQNvTlD2lVFo10KUAgZbYomXIfwDjPn_yYyfauEJB4I4wjd7v4TI-uO-yPXDTx2CAEQ0D3EnGuhRAVd2zHwBiIBBb-0MKkN8B0NH3FHF4GO9VV8DYZX1g6tCOmr9imGFBDQyTvbMBeowmq4EABRigR1wBKPrMxFY3jd5Dwc9lfZySKRLHJx1MQRsFwQS47C_gExD67vdQLDXA30M3wJ29UkmYhXfRxYdoZQ2P73dVQAu3UUgxCGavd4rencEv7PuEgRbmcNUBoc9cD0xIGM-erCpeZHSQ-N4E4EeXMgpQlz9jlQ_xSTBAHvBQa0-8PQUkW6y4A5phMHJHJABdN6Cswsf7gI7RUDTf52wqjDR95xYIfT4lnS6k63ZZH3iu_8Dl53tVODJktDTK8DCxKQWWY059gJtGNZXIUMQHxyRseRg0WeA-4L_EtdtoMERuzweMvxKEza6jmtzyQqUIdN0RrvIF7JVKF2hIS7WUo_DLtELX68xOjt0pWkcFGJptKACLTWV3hFOOo0HVyXCc-Z1qPnL2Yh8g3KiPAQoDRP8C2a-xEd7jYgrSb4IRVtyLb2uIVAk6uIt9KlbF702oAEpAn--nDAl1xfSuD4aI2yOI9gnFtuqDy1y_dwDwCAeTyBD8Xoco0tC8ffdKpTqhlDvq9JaPmaqiEItNJvRtGVAxM9W1Is64ckiXbzUH0ZIDNBjy2He9SFUtQilfmOtzPw_AMMAU-20spI1crNdnoIcZBRhRN3Zvj_g9HHD48BBldA-8x3gI0q_TAuFQrKxDAA-pdh9RfCDOTcfd2PU7ZCw0PiaACoKQhFEMYRVxmYsEmVIvZQOI35mDfBIpf0z2SqXrgNDSK2AZf8YxEPupgJgobkuvwCWZgkWMH6VXiZOIePYx7lDA76BvhYwRv_QqZgdiMULtVOzei8uzJOJKr0Cjj6NApgwFLJKYvxInghjhAz5PPACCAI9R0Cnxn8XQUnVOsmj-BMQFTpQ4_BOvQ8Z-tSeeGcv9hptRxGepCqIXRQbI7-FSFTQ9AahtD6PYM5HwQhGQpSq48nGV32zEt4ofebjHARv5W4m_2WQIWhMBIiXeNP_vv_8D1YMYRpMgOQ6x51L2PzRaZCzTX6AVTuZBBXQDMgCXmFIkdMgR2GVABPGEiYhgfcRAh2AqPKbjilsJuA2iKWMgnQdIFC0jrVB-wTGagGqE1RxXudYZ0OzKFDl7eBC95Ei4vhjIEO3HkM8ReQ_UOlw5YkP4nri-uIYtrvAGUe6h0R0c4ri4Ahpg8D3ElMXxgFJP4Oa5KhLTE3eOUDDBbE8oVvvvv_-j2gcCuLskDASeTmEKtRkFKleFfgAy3wU6Wx20YyWhhXRKASVc1ZFPdwIypKAaZ3-04Ng-GUd64s6C22SAqUg0EzDEQZvfrhFnQ7aU6Y6jYOfGR9MMzwWNUkp0h17iOhw5QGx5ArruY0WcHIFOQCPlqM5___0fLVbObCp-jTF3FxYGPr-cgDBGuODIfzjITLc9wXuyRBG-ifwJ4KAwHPLYEooTKLgM5GSIfboCy_ZAk6HJUk4FrB-QsNePlioSc-SmBzyJTo0-79zTVNDCHkdJFuncpZHrTjFa-PgYuYyCLglSfGGZJ-yB6dtWhe09_gOhCWjxtbHIB_ilOXfam8-QfNnY61bb3GxRmKxIsBEZEubTuPlM-2BBMIYeMAWE7xgXYjhohFyPv23sYBpNcfRGIUP8EQ4YnSXChGckivLQgF9nGAZ4OmhvDnldGmWAkPJ5FlNRfJ3YkYXek5VGnhTfA8WjJvbiNEEJ8NBDbUw50SARy20iv1OIqlR49m7305FLwZhbCPGMETluDANRmLVoDJOJejPDowIuSIDBDc8U4qVsMTHNyrzCtrYSQ1ZCAaNcI9gFw4IBplgETw7tMAj4_Zigx0GekTSZTtQYTG87oTM84HjJUvSsjUSQtibiWxbgiAVlBX1rwgHtr0XhwEC4oJiReB7wwvbDJKXaFLggQfISeMmI-JLo0kXKoO5jyl-XXyR7ACz7TzDgi2nH2RwEuE0ExnAZUMKteIKMJlhc1mzpwp-nQQFIl3sJ9iOg4bcEMYaDPXAzxn4K8-KX-InpYk2mtD5l0QGO3mAcfe5UB2gIOPHYA03u98uyCfBpEJ9PEgiGEt0tKpJ8xDR5LdVGfhwsAfZc1PJmOMV_z829n4Os8JFwGGnXPFimsuk0wlPCNBD5RMinYxwcABgrO2bR_HnkEcuMxOKykiCpIfmNry2M_Qw2zF_wpyh_7oEGGvIgJzSlswp4yKC_URLlI_hf7nPVVEUULYhOcSyi5C7j9QOme4f7US-gdLh_jVj_qlvnZ7l-73Xp_wEizG5B",
-    "codeHash": "908b32466f22c282271695ed11d7d54bb02a9ff68b5bba06cf5acc7d2ab4c4d2",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9514,8 +9596,8 @@
       "season": "covens",
       "date": "2026-11-29",
       "notes": [
-        "First guide for the Covens league: a Gladiator block tank built around the 3.30 retaliation skills.",
-        "Crushing Fist is the measured main skill from the fifth link; Cleave and Double Strike carry acts 1-4 because retaliation needs a block first.",
+        "First Covens guide for a Gladiator block tank using retaliation skills.",
+        "Cleave and Double Strike carry Acts 1–4; switch to Crushing Fist with the fifth link and shield block.",
         "Determined Survivor, More Than Skill, Measured Retaliation and War of Attrition are the four labs."
       ],
       "seasonName": "Covens"
@@ -9632,7 +9714,7 @@
     "leveling-1-12": {
       "goals": [
         "Level with Cleave: retaliation skills do nothing until you block, so the swap waits for Determined Survivor.",
-        "Take Crushing Fist as the act 1 reward and let it level in the stash; it is the 33 swap, not the leveling skill."
+        "Take Crushing Fist in Act 1 and level it before the later switch."
       ],
       "lookFor": [
         {
@@ -9657,7 +9739,7 @@
             "Movement speed",
             "Life"
           ],
-          "note": "Movement speed is defence while leveling."
+          "note": "Prioritise movement speed to dodge attacks."
         }
       ],
       "crafting": [
@@ -9715,9 +9797,9 @@
     },
     "leveling-28-38": {
       "goals": [
-        "At 38 the body link is Double Strike, Melee Physical Damage, Added Fire Damage, Faster Attacks.",
-        "Gems new at 38 are Determination, Molten Shell.",
-        "Double Strike keeps this link until 68, and the 42 points stay on the notables already chosen."
+        "Level 38 body links: Double Strike, Melee Physical Damage, Added Fire Damage, Faster Attacks.",
+        "Add at 38: Determination, Molten Shell.",
+        "Keep Double Strike's links until level 68 and retain the 42-point tree."
       ],
       "lookFor": [
         {
@@ -10373,10 +10455,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "cc9e775d5aad",
+  "seedHash": "b4f99778377d",
   "guide": {
     "summary": {
-      "text": "Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. A rare axe, a rare tower shield and the Gladiator block nodes carry it; no unique is required.",
+      "text": "Determined Survivor provides fifty percent block with a shield and More Than Skill makes the roll lucky. Build towards seventy-five percent block, then use each successful block to open a retaliation window. Cleave and Double Strike carry the campaign until Brutality and the fifth link are ready. The main skill cannot attack on demand, so bosses that rarely hit you are slower.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10389,21 +10471,21 @@
       "factsHash": "7796d4e0905b1bf4"
     },
     "leveling": {
-      "text": "Level with Cleave, because retaliation skills cannot be used until you block and the shield block only exists after the normal lab. Take Determined Survivor first, then swap to Crushing Fist when Brutality unlocks and the fifth link is there.",
+      "text": "Level with Cleave because retaliation requires a block. Take Determined Survivor in the Normal Labyrinth, then swap to Crushing Fist when Brutality and the fifth link are ready.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "Determination and War Banner are the auras; Cast when Damage Taken carries Molten Shell only. Block is the defensive layer, so hold position in packs rather than kiting: every blocked hit is a Crushing Fist.",
+      "text": "Run Determination and War Banner; Cast when Damage Taken triggers only Molten Shell. Hold position against manageable packs so blocked hits open retaliation windows.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "War of Attrition ramps while the boss is in your presence, so the fight gets easier the longer it lasts. Keep Enduring Cry up and do not chase: the retaliation window is two seconds after a block, and Measured Retaliation adds another two.",
+      "text": "War of Attrition ramps while the boss remains nearby. Refresh Enduring Cry, avoid chasing and use the retaliation window within two seconds of a block, or four with Measured Retaliation.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

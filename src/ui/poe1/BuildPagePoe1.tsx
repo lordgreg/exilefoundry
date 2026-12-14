@@ -27,8 +27,11 @@ import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancy-selection.ts';
-import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
+import BuildFilesPanel from '../build/BuildFilesPanel.tsx';
+import QuickStart from '../build/QuickStart.tsx';
+import SkillSwitch from '../build/SkillSwitch.tsx';
 import StepPicker from '../build/StepPicker.tsx';
+import { poe1QuickStart, poe1SkillSwitch } from './quick-start.ts';
 import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import { checkpointTreeOptions, resolveCheckpointTree } from './tree-progression.ts';
@@ -97,8 +100,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pantheon', label: 'Pantheon & Bandits', nested: true },
   { id: 'wickerman', label: 'Wickerman', nested: true },
-  { id: 'pob', label: 'Path of Building' },
-  { id: 'filter', label: 'Filter' },
+  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
 
@@ -208,6 +210,8 @@ function BuildGuideBody({ build }: { build: Build }) {
   const roots = stepView(build);
   const step = resolveStepId(roots, stepOverride);
   const current = currentStep(roots, step);
+  const quickStart = poe1QuickStart(build);
+  const skillSwitch = poe1SkillSwitch(build, step);
   const ascendancySelection = ascendancySelectionForStep(build, step);
   const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
   const measurementKey = measuredStep?.measurementKey ?? step;
@@ -224,13 +228,6 @@ function BuildGuideBody({ build }: { build: Build }) {
       ? comparisonChoice.measurementKey
       : null,
   );
-  const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
-  const filterLinks = [
-    { label: 'Leveling · Soft', href: `${builderHash}` },
-    { label: 'Early maps · Strict', href: `#mode=build&build=${build.id}&phase=leveling&strictness=strict` },
-    { label: 'Endgame · Strict', href: `#mode=build&build=${build.id}&phase=endgame&strictness=strict` },
-    { label: 'Bossing · Uber', href: `#mode=build&build=${build.id}&phase=endgame&strictness=uber` },
-  ];
   const showFlasks = measurement?.flasks ?? build.flasks?.[flaskStep(current, step)];
   const showGemQuality =
     build.gemQualityFrom === 'leveling' ||
@@ -284,7 +281,7 @@ function BuildGuideBody({ build }: { build: Build }) {
                 alt={`${build.name} key art`}
                 width={1400}
                 height={788}
-                className="h-48 w-full object-cover object-center sm:h-64"
+                className="h-48 w-full object-cover object-top sm:h-72"
                 loading="eager"
                 fetchPriority="high"
               />
@@ -302,10 +299,15 @@ function BuildGuideBody({ build }: { build: Build }) {
               verifiedAt={catalogueEntry?.verifiedAt}
             />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
+            {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
           </header>
         }
       >
-        <BuildIntroduction build={build} notice={build.notice} />
+        <BuildIntroduction
+          build={build}
+          notice={build.notice}
+          showProgressionLink={!quickStart}
+        />
         <FeedbackPanel game="poe1" buildId={build.id} />
 
         {build.stale ? (
@@ -333,16 +335,18 @@ function BuildGuideBody({ build }: { build: Build }) {
             >
               Guide
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-              Pick a root step, then a sub-step. Everything below follows that choice:
-              tree, gems and gear for that setup. On smaller screens the Steps bar
-              at the bottom opens the same menu.
-            </p>
+            {quickStart && current && (
+              <p className="mt-1 text-sm font-medium text-zinc-300">
+                {stepRangeLabel(current)}
+              </p>
+            )}
           </div>
 
-          <div className="hidden lg:block">
-            <StepPicker roots={roots} step={step} onSelect={selectStep} />
-          </div>
+          {!quickStart && (
+            <div className="hidden lg:block">
+              <StepPicker roots={roots} step={step} onSelect={selectStep} />
+            </div>
+          )}
 
           {build.stepPlans?.[step] && (
             <section aria-labelledby="step-plan">
@@ -352,12 +356,13 @@ function BuildGuideBody({ build }: { build: Build }) {
               >
                 This step
               </h3>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                What to prioritise at this step, the modifiers worth paying for on
-                each slot, and the crafting recipes that are actually available now.
-              </p>
               <div className="mt-2">
-                <StepPlanPanel plan={build.stepPlans[step]} step={step} />
+                <StepPlanPanel
+                  plan={build.stepPlans[step]}
+                  step={step}
+                  game="poe1"
+                  act={current?.act}
+                />
               </div>
             </section>
           )}
@@ -433,6 +438,14 @@ function BuildGuideBody({ build }: { build: Build }) {
                 />
               </div>
             </section>
+          )}
+
+          {skillSwitch && (
+            <SkillSwitch>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+                <strong>{skillSwitch.skill}:</strong> {skillSwitch.detail}
+              </p>
+            </SkillSwitch>
           )}
 
           {measurement?.gems && (
@@ -625,50 +638,19 @@ function BuildGuideBody({ build }: { build: Build }) {
               </div>
             </section>
           )}
-
-          {build.pob && <PathOfBuildingPanel buildId={build.id} pob={build.pob} />}
-
-          <section aria-labelledby="filter">
-            <h3
-              id="filter"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
-            >
-              Filter
-            </h3>
-            <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-              The filter is generated from this build object, not from a family tag:
-              the bases, gems and tiers are the ones shown above. Pick the phase
-              that matches where you are.
-            </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {filterLinks.map((entry) => (
-                <a
-                  key={entry.label}
-                  href={`./filter.html${entry.href}`}
-                  className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
-                >
-                  {entry.label}
-                  <span className="mt-0.5 block text-[10px] text-zinc-400">
-                    open in the filter builder
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
         </section>
+
+        <BuildFilesPanel
+          buildId={build.id}
+          game="poe1"
+          poe1Build={build.measurements ? build : undefined}
+          recommendedPhase={current?.root ?? 'leveling'}
+        />
 
         {build.changelog && build.changelog.length > 0 && (
           <BuildChangelog changelog={build.changelog} />
         )}
 
-        <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-          <p>
-            Provenance: seed <code>{build.seedHash}</code>
-            {build.pipeline?.checkedAt
-              ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}`
-              : ''}
-          </p>
-        </div>
       </GuidePageLayout>
     </GuidePageShell>
   );

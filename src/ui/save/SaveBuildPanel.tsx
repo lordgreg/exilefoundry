@@ -39,7 +39,6 @@ export default function SaveBuildPanel({
   activeBuildId,
   folder,
   onNameChange,
-  onFileNameChange,
   onLoad,
   onLoadFile,
   onUpdateFile,
@@ -74,7 +73,6 @@ export default function SaveBuildPanel({
   activeBuildId: string | null;
   folder: FiltersFolder;
   onNameChange: (name: string) => void;
-  onFileNameChange?: (name: string | null) => void;
   onLoad: (build: SavedBuild) => void;
   /** Loads an ExileFoundry filter from the connected folder into the builder. */
   onLoadFile: (file: FilterFileInfo) => void;
@@ -102,8 +100,7 @@ export default function SaveBuildPanel({
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // The name feeds the generated text and file name, so a local draft keeps the
-  // whole filter from regenerating on every keystroke.
+  // The name labels the saved configuration, not the generated file.
   const [nameDraft, setNameDraft] = useState(name);
 
   useEffect(() => {
@@ -122,9 +119,9 @@ export default function SaveBuildPanel({
     presetVersion,
   );
 
-  const writeToFolder = async (target = fileName): Promise<WriteResult> => {
+  const writeToFolder = async (): Promise<WriteResult> => {
     if (!folder.handle) return { ok: false, message: '' };
-    return folder.write(target, text, {
+    return folder.write(fileName, text, {
       confirmOverwrite: true,
       source: { selection: asSelected(state), rules: customRules ?? [] },
     });
@@ -185,9 +182,9 @@ export default function SaveBuildPanel({
     }
   };
 
-  const saveFile = async (target = fileName) => {
+  const saveFile = async () => {
     if (!folder.handle) return;
-    const result = await writeToFolder(target);
+    const result = await writeToFolder();
     setStatus(result.message);
     if (result.ok) onWritten();
   };
@@ -202,7 +199,7 @@ export default function SaveBuildPanel({
         onSave={() => void save()}
         busy={busy || folder.busy}
         buttonLabel={busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
-        description={<>Saves the selection and any advanced rules locally. Leave the name empty to use <span className="text-zinc-400">{autoName}</span>.</>}
+        description={<>Saves the selection and advanced rules locally. The name is a saved configuration label only; the filter filename is always generated from its selection.</>}
       />
       {children}
 
@@ -272,15 +269,14 @@ export default function SaveBuildPanel({
         autoFileName={autoFileName}
         fileNamePrefix={fileNamePrefix}
         fileNameSuffix={fileNameSuffix}
-        {...(onFileNameChange ? { onFileNameChange } : {})}
         downloadLabel="Download .filter"
-        onDownload={(name) => {
-          if (onDownload) onDownload(name);
-          else downloadFilter(name, text);
+        onDownload={() => {
+          if (onDownload) onDownload(fileName);
+          else downloadFilter(fileName, text);
           onDownloaded();
         }}
         writeLabel="Write file now"
-        onWrite={(name) => void saveFile(name)}
+        onWrite={() => void saveFile()}
         {...(permissionHint ? { permissionHint } : {})}
         extraActions={
           staleFiles.length > 0 ? (
@@ -332,10 +328,10 @@ export default function SaveBuildPanel({
                       <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
                       <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
                       <td className="py-1">
-                        {updateKind !== null && file.selection && (
+                        {updateKind !== null && file.selection && isOwnedFilterFile(file) && (
                           <button
                             type="button"
-                            title={`Load the saved selection in ${file.name} and rewrite it with the current presets`}
+                            title={`Regenerate ${file.name} with the current presets`}
                             onClick={() => (onUpdateFile ?? onLoadFile)(file)}
                             className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
                           >

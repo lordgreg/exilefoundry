@@ -6,15 +6,15 @@
   "ascendancyId": "necromancer",
   "family": "minion",
   "mainSkill": "Animate Weapon of Ranged Arms",
-  "summary": "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line of animated bows, supported by spectres and an Animate Guardian. The trade version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block shell, and levels with Absolution until the transfigured weapon gem is available.",
+  "summary": "Command animated bows that stack poison from range while spectres and an Animate Guardian support them. The trade version adds unique gear and a defensive block setup.",
   "pros": [
     {
       "weight": 3,
-      "text": "Weapons fire while you move"
+      "text": "Weapons attack while you move"
     },
     {
       "weight": 3,
-      "text": "Poison scales without your gear"
+      "text": "Poison scales through minions"
     },
     {
       "weight": 2,
@@ -22,11 +22,11 @@
     },
     {
       "weight": 2,
-      "text": "Block-capped Necromancer shell"
+      "text": "Strong Necromancer block"
     },
     {
       "weight": 1,
-      "text": "Cheap guide uniques before pinnacle"
+      "text": "Accessible early uniques"
     }
   ],
   "cons": [
@@ -44,11 +44,11 @@
     },
     {
       "weight": 2,
-      "text": "Poison needs ramp"
+      "text": "Poison takes time to ramp"
     },
     {
       "weight": 1,
-      "text": "Wealthy pinnacle uniques"
+      "text": "Costly pinnacle uniques"
     }
   ],
   "gearProfile": "minion-caster",
@@ -1124,6 +1124,49 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [],
+      "leveling-38-68": [
+        18309,
+        26298,
+        39818,
+        48719,
+        54159,
+        65153
+      ],
+      "maps-white": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
+      ],
+      "maps-red": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
+      ],
+      "endgame-pinnacle": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
+      ]
     }
   },
   "steps": [
@@ -1133,6 +1176,7 @@
         {
           "id": "leveling-1-12",
           "level": 12,
+          "act": 1,
           "main": "Summon Raging Spirit",
           "measure": true,
           "gems": [
@@ -1170,12 +1214,12 @@
             {
               "slot": "life",
               "name": "Medium Life Flask",
-              "note": "Small until level 3."
+              "note": "Use a Small Life Flask until level 3."
             },
             {
               "slot": "mana",
               "name": "Small Mana Flask",
-              "note": "Spells are expensive early."
+              "note": "Use for early spell costs."
             },
             {
               "slot": "utility",
@@ -1217,7 +1261,7 @@
                 "Movement speed",
                 "Life"
               ],
-              "note": "Movement speed is defence."
+              "note": "Prioritise movement speed."
             }
           ],
           "root": "leveling",
@@ -1226,6 +1270,7 @@
         {
           "id": "leveling-12-28",
           "level": 28,
+          "act": 3,
           "main": "Summon Raging Spirit",
           "trigger": {
             "from": 12
@@ -1322,7 +1367,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Body Armour",
@@ -1348,6 +1393,7 @@
         {
           "id": "leveling-28-38",
           "level": 38,
+          "act": 4,
           "main": "Absolution",
           "trigger": {
             "from": 28
@@ -1419,8 +1465,8 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "At 38 the body link is Absolution, Physical to Lightning, Spell Echo, Minion Damage.",
-            "Absolution keeps this link until 68, and the 30 points stay on the notables already chosen."
+            "Level 38 body links: Absolution, Physical to Lightning, Spell Echo, Minion Damage.",
+            "Keep Absolution's links until level 68 and retain the 30-point tree."
           ],
           "lookFor": [
             {
@@ -1438,7 +1484,7 @@
                 "Life",
                 "Elemental resistances"
               ],
-              "note": "Stay defensive; the minions do the damage."
+              "note": "Prioritise life and resistances."
             },
             {
               "slot": "Body Armour",
@@ -1464,6 +1510,7 @@
         {
           "id": "leveling-38-68",
           "level": 68,
+          "act": 10,
           "main": "Absolution",
           "trigger": {
             "from": 38,
@@ -1593,6 +1640,7 @@
         {
           "id": "maps-white",
           "level": 80,
+          "act": 10,
           "main": "Animate Weapon of Ranged Arms",
           "trigger": {
             "from": 68,
@@ -1719,6 +1767,7 @@
         {
           "id": "maps-red",
           "level": 90,
+          "act": 10,
           "main": "Animate Weapon of Ranged Arms",
           "trigger": {
             "from": 80
@@ -1850,6 +1899,7 @@
         {
           "id": "endgame-pinnacle",
           "level": 96,
+          "act": 10,
           "main": "Animate Weapon of Ranged Arms",
           "trigger": {
             "from": 90
@@ -2475,7 +2525,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3023,7 +3074,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3559,7 +3611,8 @@
           "slot": "utility",
           "name": "Quicksilver Flask"
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-38-68": {
       "level": 68,
@@ -4709,6 +4762,14 @@
           "slot": "utility",
           "name": "Amethyst Flask"
         }
+      ],
+      "ascendancyNodeIds": [
+        18309,
+        26298,
+        39818,
+        48719,
+        54159,
+        65153
       ]
     },
     "maps-white": {
@@ -6002,6 +6063,16 @@
           "slot": "utility",
           "name": "Amethyst Flask"
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
       ]
     },
     "maps-red": {
@@ -7362,7 +7433,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nThe Covenant\nSpidersilk Robe\nItem Level: 82\nQuality: 0\nSockets: B-B-B-B-B-B\nVariant: Pre 1.0.0\nVariant: Pre 2.0.0\nVariant: Pre 2.6.0\nVariant: Pre 3.0.0\nVariant: Pre 3.19.0\nVariant: Current\nImplicits: 0\n{variant:1,2,3,4,5}Socketed Gems are Supported by Level 15 Added Chaos Damage Support\n{variant:6}Socketed Gems are Supported by Level 29 Added Chaos Damage Support\n{variant:4,5}Socketed Gems Cost and Reserve Life instead of Mana\n+(20-30) to Intelligence\n{variant:1}(125-150)% increased Energy Shield\n{variant:2}(180-220)% increased Energy Shield\n{variant:3,4}(280-320)% increased Energy Shield\n{variant:5,6}(210-250)% increased Energy Shield\n{variant:1,2,3}20% reduced maximum Life\n{variant:4,5,6}10% increased maximum Life\n{variant:6}Skills gain a Base Life Cost equal to 100% of Base Mana Cost\n{variant:1,2,3}Blood Magic"
         },
         {
           "slot": "Belt",
@@ -7375,7 +7447,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nDarkness Enthroned\nStygian Vise\nItem Level: 82\nQuality: 0\nLeague: Abyss\nSource: Drops from unique{Amanamu, Liege of the Lightless} or unique{Ulaman, Sovereign of the Well}\nVariant: Pre 3.11.0\nVariant: Pre 3.21.0\nVariant: Current\nImplicits: 1\nHas 1 Abyssal Socket\nHas 1 Abyssal Socket\n{variant:1}50% increased Effect of Socketed Abyss Jewels\n{variant:2}75% increased Effect of Socketed Abyss Jewels\n{variant:3}(50-100)% increased Effect of Socketed Abyss Jewels"
         },
         {
           "slot": "Jewel 1",
@@ -7583,6 +7656,16 @@
           "slot": "utility",
           "name": "Amethyst Flask"
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
       ]
     },
     "endgame-pinnacle": {
@@ -9020,7 +9103,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nThe Covenant\nSpidersilk Robe\nItem Level: 82\nQuality: 0\nSockets: B-B-B-B-B-B\nVariant: Pre 1.0.0\nVariant: Pre 2.0.0\nVariant: Pre 2.6.0\nVariant: Pre 3.0.0\nVariant: Pre 3.19.0\nVariant: Current\nImplicits: 0\n{variant:1,2,3,4,5}Socketed Gems are Supported by Level 15 Added Chaos Damage Support\n{variant:6}Socketed Gems are Supported by Level 29 Added Chaos Damage Support\n{variant:4,5}Socketed Gems Cost and Reserve Life instead of Mana\n+(20-30) to Intelligence\n{variant:1}(125-150)% increased Energy Shield\n{variant:2}(180-220)% increased Energy Shield\n{variant:3,4}(280-320)% increased Energy Shield\n{variant:5,6}(210-250)% increased Energy Shield\n{variant:1,2,3}20% reduced maximum Life\n{variant:4,5,6}10% increased maximum Life\n{variant:6}Skills gain a Base Life Cost equal to 100% of Base Mana Cost\n{variant:1,2,3}Blood Magic"
         },
         {
           "slot": "Belt",
@@ -9033,7 +9117,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nDarkness Enthroned\nStygian Vise\nItem Level: 82\nQuality: 0\nLeague: Abyss\nSource: Drops from unique{Amanamu, Liege of the Lightless} or unique{Ulaman, Sovereign of the Well}\nVariant: Pre 3.11.0\nVariant: Pre 3.21.0\nVariant: Current\nImplicits: 1\nHas 1 Abyssal Socket\nHas 1 Abyssal Socket\n{variant:1}50% increased Effect of Socketed Abyss Jewels\n{variant:2}75% increased Effect of Socketed Abyss Jewels\n{variant:3}(50-100)% increased Effect of Socketed Abyss Jewels"
         },
         {
           "slot": "Amulet",
@@ -9046,7 +9131,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nAshes of the Stars\nOnyx Amulet\nItem Level: 82\nQuality: 0\nVariant: Pre 3.23.0\nVariant: Current\nSource: Drops from unique{The Eater of Worlds} (Uber)\nRequires Level 60\nImplicits: 1\n{tags:attribute}+(10-16) to all Attributes\n(5-10)% increased Experience Gain of Gems\n{variant:1}(10-20)% increased Reservation Efficiency of Skills\n+1 to Level of all Skill Gems\n+(20-30)% to Quality of all Skill Gems"
         },
         {
           "slot": "Jewel 1",
@@ -9254,25 +9340,20 @@
           "slot": "utility",
           "name": "Amethyst Flask"
         }
+      ],
+      "ascendancyNodeIds": [
+        5415,
+        18309,
+        26298,
+        36017,
+        39818,
+        48719,
+        54159,
+        65153
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXelu27gW_j1-CsLAAB1UTkTt6k164SxNlyTNxE067Z8BY9M2Gy2uKDn1XBSYd5g3nCe5oBZbsmlaTmwrTvsniCku5_B8Z6WWvf9-cx0wxAElvrdfhztyHWCv7XeI19uvX3141bDq_31Z27tAYf999yAiDrvysrYX_wscPMTOft2W6yBEQQ-H19lM6p9yHbQdROk5cvF-_SMJ2_06QLSNvc7hpP0ctwPfRV4bB3XgIuK1_PYtDk8CPxrs12Ed3CCvQ8L9-rnv4ToYIC_sY987Q1_84MTv7NedyEMBoblLxEsv9YIo7N9GTh0MCb478zt4v37YPD1s1V_WfvllrzXA7TDAgHT262c4RB0Uot0z36MhDujugeP7ncM-wd0QEY-13-JR_Du-cuwFqIfru2ymX_auLk_jf37ph-GAvtjdvbu72xmgsO938Tfi4J227-4OEKVkiBv0ljhOIwww3m02m82D3lnz5u4iOmi2j-ndjXfwTTv7405_c9ySL53-lffKtT5d97_8cdLS0M3B8M3r87vOsG8dvhn-fvuVtIfvLvzBh9HXT6dv70byh_evz7_IivEh-HRxCA_68vXry8_w5M9b_Kp1_eotvRr9dXX89sP59Xnryri-Cpzr0-v2577mfr76HAw8V-nL6PY8UJS705s330ZH6uio23l3-E27OOvZ0ZGt9ZtfjtAZ_WQ0vnz7-vuZfnB9S08-vNUvh07LQNrb6J2HvvZPjTfNQfNjdBG0G9Hb95YR6BdDP2h-pujdt6_mhdppdmXtzz_-somtfHyNPoWNd6p59AVF74_1w9PbKzyMTO3L0Pjz6Nr6FOjnf3r-n72g0fu92Yw3fDfd8QVCPMWoF-HmXy4OyC7rSpBz6AcDiunupX_jh82gF9Ez0kkE-YDZrskt8XrZTHu7sX68rO19CDAGqB2SIWYj9utG_WUtXgcwBOT0Rc0U5k1nv64WVIW1yHXg-R1M9-uaapuSZWuWpEDDtCTFNHRbUqFl6pKqKFCWVEPXFEk1dcOWdE3TTEk3FcVgfw1NMmTThnUQktDB-_XTIYANqCQqEXP1UPqgrEIpJtJULUsybdVKyIVQU2QJqrJsS9A2VF1SoCrDMRuKrPKYUU1dL7CkmoYJJdU2NEvSLNVQJM0yTUvSZYsxqSomn23VthLmJQOqiiwZqmnbhY1QG4r1cydOh0CxG-rKdwIytqBpmBK0FIUxYiS7o-myIhmmoUkmhEq6WQbUcjtmq5YhQVmzZQnKuqlLULZlrbiRKrShBFXL0iWoybopQV02NAkaJutvmir7aylQghY0NQlaKhtlWYaeCUHWNWMsClWVM4FAKxaRrVuSosvsr6HY7K-pyRNxQZgKTbGhPS06zbQzAaqmpUqqZlmypOqWrWUiNQyV_W9DvShe02azxUJWbQtakgYVQ5U0qJmKpEHbsiXNVHQ4gQC0UyBotqJrEzhAdQwKqI-hoStTANEtRWN_NSaWWbBADdqSAS1VS4AjGaptGpKhQ13Ng0i1G0YCol_2ErdOEy-Z_orBESOHcV4HJMQu-6mbqV-d6RgznutozesY05jraGeeejdHyKqgLTNkLsQ323JJNzW1HNLjCR8R3qFtrBz1MjR52DdszeZpgAVtuagHcoz3WW0wbCivQid0WzamNQNaJfXD0FWulsisZVpXLLmMosRimMDa1Ofhf0qjTKOkRplmFYoCDVOgLYrKHJRuS4amGWtXHl2T9YUqZBqLFUmDakl10hV1vlKZpmWJVEuTq1AwzZCNZdRMtgxlobJpli7puqHZpRRPtzTNXpX62aXUj0Fxoiu2Ok-pptTU1kqqqT1Xn6fU1J6rz1OOz57rSuOtyXW0fir-_RVf1nVYTv0VxdJXaAQUy6zcFGjK_Q0CZEqdNwuqaatrMg6Q_T_PRChsf8oYCmN5QwHhXAMwZSkgLOvRISzr0iEU2ICCsYBQEE9bxdXFAfUuK3sws8FKXTSrf7AfLRxmNZD0Z1xs4dUjkh4Ae-jGwZ39ehhEuA6o44f79QO_MwLNwPWjtGzYnCzBZktoO8Eu6CUUj6s5b0Ls0t0T9ifufYLdVuS6vneJesTrtQYkIGEdxEW6-wz0kJtWepKrILkMsutpyVSrg68Rckg4ii1l-j9b8Ah3UeSE9WnGOVzuLsnmYOAHYbPTwZ1T0uuHHvF6R8hldcwF_CYjT7DLHzzhOb4Oxh1A1iPlWqmM68M-qzGH_oVPqO-V5vcUU4qDbNCEz2Q6EPogu5ZyqK-Mw72EBbEevMaOi8OHq8AlIhR_9t0bshALvBGTjYmbQda-8k1ZVuxnxCO-tyTIi4MmvCXtjwfTiYG56CMvRNQtzV4y7KTv0_C99444DsdoTSZdub0qheuPGA18D8AVGPc-wU7nsM-Op8qa9cKQ3N7E7SC7ULklf4XYuUQzDFH7lpYWf35UnrukHYynWzm8Swn-wPdD-nCpv3KQi48Q7ZcUea5_bkdYI0ha092Aa9iN3SwSmg6KFN7ZxJOOiqyn7CiMHzLkq47rTYV89s-QbzbkW92mPOaoqAJ7Fe92ep_CMnIbD5kW3PjCyl3c_WzwKekua4GTITP2N2lO2VK3NI7BtP--28UB8XqlY5nCmHw8g2kfTK5Ul50dYYrbAQrLIjjXf8JOrrG6UPzQ9zoRm4CEo5LMFIfkHEyhvZrwO0lxHo7biygg4eh999jBLvbChdlJYVh-U5IW4HfBZKpqtmZ1KelrHCCn876bcVtqa6YHTbYoucK2KLtWeWb6pKPphJ7WAOPOkrylY2ZYS9vX6Knm5pgq766vjeWYzRvqO1FIFofnnAG5FCTXWnkmedEfUdJGzgd_nBOVhgl3bM4YppdZEpLrkLJsVhdyD7DjHLf7fnl9iJyQtBEtlgbYNCCZ55EEo2s1YT8TR07iCKsT-SYzRyg_wdSx6oBjTanj6gzrU0sdK_Cya0odK3Ce604dN3wUvU2p44a3ZvtSx3WYvLk5iMZ7aOAJ5CCwuiJ4ZUlIhTyvMQt50ueSFYrs0PfCwHcc3DnCNAyYC1vipG7O6IJbTDuAQo_VM_6UErAf4-iuCjbXf3ZXnezWmoFtWlO3KAWrQuRrysGqYGXdSdimkbtNWdim92b70rC17NDcPEyfeSB1c0mYR1wU4kRCTSf8VDYXy48rpGPJBZDK3O-CS-T1cIdRnDtCrqAKu-G70ypkcRM331fHXXzf42Ef-fQ-N1QWBk7fTBlffESsXvukc4Y8MogctFSGNjtwwiq7BooXV89pKb9w4vhDvIJw78D38JLRXnHIZHNY-2ysVwUE1hTrVcHKoe8N_XYpBM-OOMd3U8HeZK6KcLuiLGXtWWnlLmhNWWkVfKVxzUmEgg5BpUvWyagsWpsNkybzVWtqBogEJXm6jhwPB-iGOFPR9HiaitRyVSnYEQ5x4BJvGYM1NSa_KYULVVphBy2RNI1750xv1lSRfLfo2cQKLe9mHk5ch-jn5sfGzBtjfqj8WHna2eOG2asyp9owqycBRiEOrjwHl3gid8zo9LAJm-kVML7Eu6luw0xeEBy0ywM1654rlKYtj0dg8fH4wMEXgf8Ft0Pi4PKGXDTFrCCzbqDQbw078YTrAZvCyCYKApviZaMVgU1AdytLApUEFpuoCWyKsUqKAhu0N2uvCmxCNbe1LLAxW7zWusAmJLythYEN29_NVwZWJvy5pQFz5h2RT740AKv24OstDVTI3qZLAxWyurnSgF4dkysvDVQvsMdSGljhTjyx0kAVGFlXaaAKXtZeGtg0dLemNFB5YLGu0kAVjG2sNFCRvVlLaWDTqrlNpYFKbPHKSwOblvA2lQYqtL-bKQ2sRfj50kDyP00__3hN8B34y_fdP-J7FNh_n8b_nWbvfIq_Gpl1f1nbizlNv5zA_p98OIH9Sj-a8LJ2GQP7BThrnrw5rLVG7BuolFDcAXcx5GpHAemGd77fAR-R16nFg-NFXwCo1H5PWH8B5Nobd-CQNgkp-_Ecxo_3sn6sAIAcB2TvqopBziQQs8_my9OkCGnqx09A1l5HNwGh4JAEbQeHpWlSdEaUi74RN3Jj38olQRWScON3RrVrhBxwiXvIIUiwfPppixfgoHHQOLgfNZqQml6cT9RaftDGAQ5Akl-Ul5LyKyPiFQkwuGRThuwpAC4d-oJd8cMcGXGs-BC5QP1XQLx2gBGb_cwfxo_-JC8645JniMnDTlg7xSjsM-LYjxVjxhQuj9yI4fTQD5ADmsmPJUU0eT_yAjlZQkpYjgdrbwL2Bm3i9Va9DfbCxZV7LJ5uwaHvdBZxD2UhBX6322dW7MMdyd4dDhIvtuqdgGLj6pAuBl0H0dvaGe6QdCbwKm4pSQp3WbH9dJGH0mVbbmyUWcPDVxWbzCiMQ-Z04d8j0r6lxBniYAUri83jYh-m6av3YVBsKxc7MRFRhjyDv-eqXNqMwwWGUujdinQVvduMf-MQqhSs-rGHg94o0z8usWKzWsL5LbmTXCLEFnWh51uSBEVe0vNBsdEVu74V7I8iNrmp73vvjb7xXN-yUIex-W2FAfZ6YZ9PkNj0Ji7ww53faIWs9Dnjiu6pfaU9tCK20YmXXCF9ZbZMbMAzt_kJ3wm85iqwJDbnOa95QpAXznOaAkq4q4rtdc5pjg8V-G5z2XXFtrjoNpsuDvsjGq5gWbFVXcZbL7uy2JRW460Vsf2s1FurYtv6uLy1Kra7m_HWqti4Vu6t1QXVhXV7a1VsYTfvrVWx8a3cW6tiI12Ft1bFBnxj3loVm_M1eWtVbK_X5q01sS1el7fWxFZ1jd5az8Pssnl5XFj4C77DDoC1kz6ioTMCxyMM3rK2wpKmUlwncckUdDByANTyxjO5gWrco4-GGBQ6JHV4gW3VrcUEK4-KYHsxwepjIlhTRASn8Vt8t8ItM60z8ZuZq-7A-wRwBe50ncNdWqB744XYcUgPz7PrmipiJbOhh33iTr4zyLOjQpYsjoHX-OFf1l6myqlpItoXR6yV0KyLaBZHslP0ToeyM8EshwVNnh_MZmyUjgk0Q8RLiUC3EgEIzfnCwFhEsiI6rXmupDTGLyXiEF9-24X2XRw6r2zH53KjLA7cNKG9XxB7CzngGD0RV9wtnwemdPIj_C3EjHS-K5NFrC2M4letEKUxpcNFdAuj-_vSPbPHS9MtznNzsfcRGRIPzwu-RQxw1xXnr7no-zVyHP8Od-aF30uvLM5ci4HwSYA8Eq6EYXF-Oh1_oyD8axWrrqg0uOy6ptBLP8KY3xS64kcY85slsqpHFfMbQsu-VTG_ITT2jzvmN4Sp1-OM-Q1hjrVdMb8hzLkeacxvLEi6Hn_Mbwjt-xbE_IbQ3m91zG8I87HHG_MbwjTs8cb8prgCvbaY3xSXoHMx_3GIAw_Nva1s6YXFSc66Qn5zudvZVhTym8vkNysM-W2hky4X8luGKCA1FgWk-tyA1MxfWXz7qdBHl0sGHgsrJRKxRWnCY2GlRIqmbQkrJZI3fUtYKXFYZmwHK6aQlcUZqmVMLKby4AzVlBfm3_Jy7AnDlfJZq4hNQ5QqQZkX1OhzghqdH6Spc2Jo7jMMwpLD4lx3PqdKURLPFKuh2L_NFQd78iCX5LCo5hJTHAzjhxrBcbdL2gR77fj7NMlDW-Ltmo1d-dvI3RVh9aJEBlpmW2IIc7Ylq7RA-VfQHn8rhD1DF2BKQfLRw0mnNe2AsAayMJ0V8Q9FN3IVYRBH1Ze4h9nTwDEO2NsGaqpohrnwz9gv_3yPMFxbkE8-2NIJRcvPMOdzLi9OMS1hRJekmO8HrIQ0naWJWd0wF8JgLkk4V8XFvYBWjot8HHd1_ub3q-Pahz4Gh_4Qe8gLa60B6eCAEucWXPo3uMiI4MHItJ53jQJ2m9gLcBFgAHfkHbnYpPCajOkmdbaXugPtfNthFATYC4u7-b9hehlKiqRKmqR_T6jEnRj6AAUYpM8MM2MzSlUF6mD2oztZx8msRrnZFLvUbLPUHfo0BMjrpP4pzf2JR0OM4i-DMedVe_5MkRuq_NtM4WjC_fdnUNEbUJd_mx8RjHsr359BS24oSqneqqR9f6ZYckMt11-XjO_PFCg3lHLUxJL7zop1Ae5E7Wlnnt89yfgO50dheanFTh30EPEAAgeIpjsb7zdmT36zvYSy_Cvb5Ph6HCaw69OUHTjspvYz1CPtGl_DzFkNO0LBrcdc7LEX9gPfw51aKxz1CPLANaEiJTvFqBfhF6B5M6LML0ZBG78AR4E_oKAb-C6IPPI1wv9rsgKOG0nglOAeZmyEfZzYCQdT-h34Qdb1ykEu8iTQ8oc4wKTnZb0_Ysf5PqN1cFYTFbhAE2HtNaIAJlQjByQw5zfmUKsXA9huF7fDOCjLtCQemuQwNA9gU7_XQPX7M11uQHkKmAuG86Ve-jZacVlP5Cu465a-kXZBWW_Zhe1l7qSdX9Zbetnl7qSdU9ZbetVlapiCst6y60JYohi2JXU9CEtUw7aksAdhiXLYllT2ICxRD9uS0h6EJQpiW1Lbg7DEjeVbUtyzhaxsfXEPysJa11Os7kFZWMj6Uct7UBZWt36E-h6UF9ww9CMU-KD8JGpeUH4SRS8o_6x6_ax6_ax6rbHqBeWfZa8fsOwFZWtW7E3axzTb3VaIAjr_LKsg9en9Vnn7PR8MzKIfxw-L-13w0Q-cDv0Onl3d4OC32iX-GpEA09RYGXJRbv8LUY--QGEYkJsoxN-fP4NyAxqxtWEZRTO7QmvP9Aac2rlvAxywEBODE6ZsfjdJOgqWSW5MWY4SQepMYpM_xEvtYewa0z3kdJsjNXHVcG3VSrjg1X7rK1fCBe_yW1e9Ei54md-aCpZwqbf5raZimX0GB-Y_gwMbUKmDiOIWbvteJ3kFcvwa2y5yKE5fe9xy_DB-Z2_-JckkTF4ZPH6NcK7X6zi_nPRROH0KH9jJOqqcjtn3HLI-Gney-MX5WRed1wU7OYoMTo_EAE76mJw-LJDOc2_N66NM-ticPuk-5npBmdMtlnhht2E9feFw-trjeWPyMyslx6i5MSpvTAKo5AXKeUwpBUypDcV6KKh4Qp5GFeSKmQcryBP3NK4gT95TwII8eReRBXninoaWwhP2NLYUnmpNg0vh6dYsuhSeZs2gS9GWR5eiL48uxSg5RsuNMZdBpJpHpGI31IciUuFJfsbO8WTPN3Q8AEwjUuUBYAqRKte2FhCp8mQ_jUiVp3HTiFR5GjeNSJWnbLOIVHnqNoNIJrdlEanayyNSk5dHpMa1xfMQqeURqdoN46GI1MppvsaT_jRwNb5T5QBX40FgxkXzIDAFXI1rbgvA1Xg6Nw1cjadz08DV59rb3E7pPHWbQaRe1pvmZ-Z6UzEi9bK2OIdIvawt1nNjuLZ4Hor1PIot-YEQNnhimYWwUSbGNEoHmUaZKNMoEWYaJeLMMoGmUSbSNMqEmgZPGWYgbJY1drmZzbKBZw7CZllVyUHYLKsqOQibXFWZB2Gj8B3Qh0LY5IllFsImTzDTELbKBAVWiaDA4unCNOosnhrM5Ddzw4Icc1bpQNziOoaCxlil4gLrHnGBdY-4wL5HXGCXVZUchG2uqsyD8PSnbB8GYbtsgsqD50xSJvPwOZNryXxrXUy25DIIZWd5iyHKjsrKJovyYpCyevpiDWPl1zI5vVwWmHmGYFlk5rP60uUDLT-orBnX84MWFhCSD0W9rO0d-l6X9OLLb7xBlM2JPeyO4jpXHXiRe4ODic2a7Xg8RDT5Olra1bTS6GJvN1tg79wPMX2ZfSq58A1lCs5xO_BddmwZgEZy9kiBuqOyU79aiTEuRjRiNWxoGTv6LUAhOy0CLhrQ-PxMkc0dO24eEM9DbQfvAFYTR8mc7Oz9joKBT6jvJYXzgC0K7vrEwWDkR2DgU8IK0v8B-dPRePLZsxzQRkEwiov8YYA6GNA-dhwp7j17BAAIjX9kpKVPueyAwqdLJXBGaBjfrcAK4agdkC5p43hONpom34mk4BbjQdJyhwIXIIcM8U6tFkuTHUUnZfM7EvZBK3Jd9rUa1MvdfBOfN8afnvzsuzcES2wyDzRvqO9EcU2ecUdwQrRLOh0HgzZyB4idHE2Rs-un5IMBat-yY08aohFNqQKnvn8Lun4wfscE8L3k_i0HByNwg7t-wBghYbvPJgn9HB0pYb4XL8jelZENYHLfAVcUg9c4QE58VHoRsYpvzLcfhYAmp68UkGR4jj0a4gFlSzmY3WUT-L7LfrURDRPUpGjrgE5ykovCeIouCWgI2n3cvh34xAuZXBXL-E-yH7GLyAF1R73dqdXO0IDWmjm0xqxExOnMYDpZTAKqaVkQ4PhMigxxciTBtt1WdBMM-iNK2shhZ5-gT8Id8I7hoQClWcxEgwScAWZcJkQwjfA9ZwTu2C6zJnaLi-9hCvC3AQkYqA58ShmmLjLojolONS7doRhtmmFpFo9wKKuqxqG8Fd9VNyYmFW6yQwENJRDgboBpPyFurCdsyrESTH-REzDhp9qXCIw6yN2p1S4Cn9aej61Ll93nM1F_1x_i2nNwkVgI2kYOpmMsjfwoAD2Mgtrz7HOtidmZWfwm6nbZKgeO375ttNFggDsFQxYbitpzcNjHaAB6Eeng9AxvzH9mJmrstkBaa4BzjDs0MVjZHYM004pe4Edep9YY85WIrtaYpa2NPNAh7FLKpZfO6w6S8U7YH02MVEpVrdYK8YDd68DUpsZq0P_-_Q9UXnCNS3xd_ffvfxRrfgfF_vfvf1TrRU4na3Hd5t-__zFmmi35xZRrYOLNfEbg0lqcapTpZCzotLebOLHa3u4FCvvvuwdMUYnXe1n7P8yW3cI=",
-    "codeHash": "804bc81de85d54592ec38333668179156c3f43892ebcaf0580510497029fbf96",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9436,7 +9517,7 @@
             "Movement speed",
             "Life"
           ],
-          "note": "Movement speed is defence."
+          "note": "Prioritise movement speed."
         }
       ]
     },
@@ -9461,7 +9542,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Body Armour",
@@ -9484,8 +9565,8 @@
     },
     "leveling-28-38": {
       "goals": [
-        "At 38 the body link is Absolution, Physical to Lightning, Spell Echo, Minion Damage.",
-        "Absolution keeps this link until 68, and the 30 points stay on the notables already chosen."
+        "Level 38 body links: Absolution, Physical to Lightning, Spell Echo, Minion Damage.",
+        "Keep Absolution's links until level 68 and retain the 30-point tree."
       ],
       "lookFor": [
         {
@@ -9503,7 +9584,7 @@
             "Life",
             "Elemental resistances"
           ],
-          "note": "Stay defensive; the minions do the damage."
+          "note": "Prioritise life and resistances."
         },
         {
           "slot": "Body Armour",
@@ -10461,10 +10542,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "14c84c6dbe55",
+  "seedHash": "148f75f92f98",
   "guide": {
     "summary": {
-      "text": "The animated bows poison from range while you position; The Covenant and Darkness Enthroned carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone Offering, Mistress of Sacrifice and the spectres keep the swarm alive.",
+      "text": "The Covenant and Darkness Enthroned support map damage, while Ashes of the Stars is a pinnacle upgrade. Bone Offering and Mistress of Sacrifice provide block. Start on campaign minion skills and change to the ranged transfigured gem only when available. Maintain enough weapons and spectres, and protect the Animate Guardian during dangerous bosses.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [
@@ -10475,21 +10556,21 @@
       "factsHash": "bebf3fc4d403db46"
     },
     "leveling": {
-      "text": "Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle campaign and the spectre/offering package stays alive. Look for Strength on jewellery before switching to Absolution, then on the belt before maps. Use Herald of Purity without supports in the Absolution steps to leave room to cast.",
+      "text": "Start with Summon Raging Spirit and Raise Zombie, then switch to Absolution with the spectre/offering setup. Get Strength from jewellery before Absolution and the belt before maps. Run Herald of Purity without supports to leave mana for casts.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "Keep Bone Offering and the spectres up, and recast the bows only when the old ones expire.",
+      "text": "Maintain Bone Offering and spectres, and replace expiring bows.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "Stack the bows before the burst, refresh the offering, and keep the Animate Guardian out of the first slam.",
+      "text": "Build your bow army before the boss burst, refresh Bone Offering and protect the Animate Guardian from the first slam.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

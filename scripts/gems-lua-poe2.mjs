@@ -7,18 +7,19 @@
  * metadata (`src/generated/poe2/gems.json`) comes from RePoE 0.5.5.10 instead;
  * see `extract-poe2-gems.mjs`.
  *
- * Pin: PoB2 release `v0.25.0` (2026-12-11), the first release with the PoE 2
- * 1.0 data export. The tag points at `9a094f80`.
+ * The pin and exact gem-table checksum accompany the committed runtime metadata.
  */
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import metadata from '../src/generated/poe2/pob2-metadata.json' with { type: 'json' };
+import pin from '../src/generated/poe2/pob2-gems-pin.json' with { type: 'json' };
 
 export const SOURCE = Object.freeze({
   repository: 'PathOfBuildingCommunity/PathOfBuilding-PoE2',
-  ref: 'v0.25.0',
-  commit: '9a094f80853e72e5ca4a71530363dd5ea478dcb0',
+  ref: metadata.ref,
+  commit: metadata.commit,
   path: 'src/Data/Gems.lua',
-  sha256: '28649ca509d1356fc44be7c020611c09bd189e385e6908955ae92d8855cf5ff6',
+  sha256: pin.sha256,
   gameVersion: '1.0.0',
 });
 

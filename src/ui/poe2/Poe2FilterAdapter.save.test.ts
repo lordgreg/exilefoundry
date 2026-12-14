@@ -48,12 +48,12 @@ describe('PoE 2 shared page folder restore', () => {
 
     const header = parseFilterHeader(compiled.artifact.text);
     const file: FilterFileInfo = {
-      name: compiled.artifact.fileName,
+      name: 'exilefoundry2-legacy-custom.filter',
       size: compiled.artifact.text.length,
       modified: 0,
       appVersion: header.appVersion,
       formatVersion: header.formatVersion,
-      presetVersion: header.presetVersion,
+      presetVersion: 'outdated',
       build: header.build,
       selection: header.selection,
       game: header.game,
@@ -67,6 +67,7 @@ describe('PoE 2 shared page folder restore', () => {
       queryPermission: async () => 'granted' as const,
       getFileHandle: async () => fileHandle,
     } as unknown as FileSystemDirectoryHandle;
+    const write = vi.fn<Poe2FiltersFolder['write']>(async () => ({ ok: true, message: 'written' }));
     folderState.value = {
       supported: true,
       platform: 'linux',
@@ -80,7 +81,7 @@ describe('PoE 2 shared page folder restore', () => {
       grant: async () => undefined,
       test: async () => undefined,
       autoWrite: async () => ({ ok: false, reason: 'no-snapshot' }),
-      write: async () => ({ ok: true, message: 'written' }),
+      write,
       remove: async () => undefined,
       forget: async () => undefined,
     };
@@ -106,6 +107,21 @@ describe('PoE 2 shared page folder restore', () => {
       await Promise.resolve();
     });
     expect(host.textContent).toContain(`${family.name}`);
+    expect(host.querySelector('#folder-sync-file-name')).toBeNull();
+    expect(host.textContent).toContain(compiled.artifact.fileName);
+    const update = [...host.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === 'Update');
+    expect(update).toBeTruthy();
+    vi.stubGlobal('confirm', vi.fn(() => true));
+    try {
+      await act(async () => { update!.click(); });
+      expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: compiled.artifact.fileName }), file.name);
+    } finally { vi.unstubAllGlobals(); }
+    const save = [...host.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === 'Write file now');
+    expect(save).toBeTruthy();
+    await act(async () => { save!.click(); });
+    expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: compiled.artifact.fileName }), compiled.artifact.fileName);
   });
 
   it('auto-syncs the current outdated file on mount and shows the toast', async () => {
@@ -123,7 +139,7 @@ describe('PoE 2 shared page folder restore', () => {
 
     const selection = encodePoe2CandidateHash(state).slice(1);
     const file: FilterFileInfo = {
-      name: compiled.artifact.fileName,
+      name: 'exilefoundry2-old-custom.filter',
       size: compiled.artifact.text.length,
       modified: 0,
       appVersion: APP_VERSION,
@@ -179,7 +195,7 @@ describe('PoE 2 shared page folder restore', () => {
     });
 
     expect(autoWrite).toHaveBeenCalledTimes(1);
-    expect(autoWrite.mock.calls[0]![0]).toMatchObject({ selection, dirty: false });
+    expect(autoWrite.mock.calls[0]![0]).toMatchObject({ artifact: { fileName: file.name }, selection, dirty: false });
     expect(host.textContent).toContain('Filter synced');
   });
 

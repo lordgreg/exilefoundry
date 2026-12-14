@@ -81,10 +81,31 @@ describe('local PoE 2 filter candidate', () => {
     expect(minion.ok, minion.ok ? '' : JSON.stringify(minion.diagnostics)).toBe(true);
     if (!minion.ok) return;
     const minionClasses = classValues(minion.rules ?? [], 'Show');
-    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
+    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Crest Shields']));
+    expect(minionClasses).not.toContain('Foci');
     expect(minionClasses).not.toContain('Bows');
     expect(classValues(minion.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Bows', 'Crossbows']),
+    );
+  });
+
+  it('narrows the Charged Slash filter to swords instead of every melee weapon', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'charged-slash-master-of-arms',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    const shown = classValues(compiled.rules ?? [], 'Show');
+    expect(shown).toEqual(expect.arrayContaining(['One Hand Swords', 'Two Hand Swords']));
+    expect(shown).not.toContain('Two Hand Maces');
+    expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Two Hand Maces', 'Tower Shields']),
     );
   });
 
@@ -197,7 +218,14 @@ describe('local PoE 2 filter candidate', () => {
     if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics));
     expect(compiled.artifact.fileName).toBe('exilefoundry2-from-scratch-campaign-soft.filter');
     expect(compiled.artifact.text).toContain('# Game: poe2\n# Build-specific loot filter - local candidate\n');
-    expect(compiled.artifact.text).not.toContain('Hide');
+    // The from-scratch matrix has one Hide: the Gold-only stack fallback.
+    expect(compiled.presetRules?.filter((rule) => rule.action === 'Hide')).toEqual([
+      {
+        action: 'Hide',
+        conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+        styles: [],
+      },
+    ]);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
     expect(compiled.rules?.[0]?.conditions[0]).toMatchObject({
       condition: 'BaseType',
