@@ -6,7 +6,6 @@ import type { GuideSection } from '../build/GuideSectionNav.tsx';
 import GuidePageLayout from '../guide/GuidePageLayout.tsx';
 import StepPlanPanel from '../StepPlanPanel.tsx';
 import InventoryPanel from '../InventoryPanel.tsx';
-import Poe2ItemArt from './Poe2ItemArt.tsx';
 import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
@@ -378,11 +377,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           targets; the guide sources record where they come from.
         </p>
         <div className="mt-3">
-          {selectedGear.length > 0 ? (
+          {(selectedGear.length > 0 || selectedCharms.length > 0) ? (
             <InventoryPanel
               gear={selectedGear}
               note="authored gear"
-              showFlasks={false}
+              charms={selectedCharms}
               game="poe2"
               weaponSkills={stepData?.gems?.flatMap(group => {
                 const main = group.gems[0];
@@ -397,32 +396,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
             </p>
           )}
         </div>
-        {selectedCharms.length > 0 && (
-          <div className="mt-3 border-t border-ink-700 pt-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-              Charms
-            </h3>
-            <ul className="mt-2 grid gap-2 sm:grid-cols-3">
-              {selectedCharms.map((charm) => (
-                <li
-                  key={charm.slot}
-                  className="relative rounded border border-ink-700 bg-ink-900/40 p-2"
-                >
-                  <Poe2ItemArt item={charm} className="absolute inset-0 flex items-center justify-center p-1 opacity-30" />
-                  <p className="relative z-10 text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                    {charm.slot}
-                  </p>
-                  <p className="relative z-10 mt-0.5 text-xs text-zinc-200">{charm.base}</p>
-                  {charm.mods.length > 0 && (
-                    <p className="relative z-10 mt-0.5 text-[10px] leading-snug text-zinc-400">
-                      {charm.mods.join(' · ')}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </section>
 
       <section id="ascendancy" aria-labelledby="ascendancy-title">

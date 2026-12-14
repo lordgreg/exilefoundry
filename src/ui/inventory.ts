@@ -12,22 +12,28 @@ export const INVENTORY_SLOTS = [
   { area: 'helmet', slot: 'Helmet', label: 'Helmet' },
   { area: 'amulet', slot: 'Amulet', label: 'Amulet' },
   { area: 'offhand', slot: 'Weapon 2', label: 'Off hand', tall: true },
-  { area: 'ring1', slot: 'Ring 1', label: 'Ring' },
+  { area: 'ring1', slot: 'Ring 1', label: 'Ring 1' },
   { area: 'body', slot: 'Body Armour', label: 'Body Armour', tall: true },
-  { area: 'ring2', slot: 'Ring 2', label: 'Ring' },
+  { area: 'ring2', slot: 'Ring 2', label: 'Ring 2' },
   { area: 'gloves', slot: 'Gloves', label: 'Gloves' },
   { area: 'belt', slot: 'Belt', label: 'Belt' },
   { area: 'boots', slot: 'Boots', label: 'Boots' },
 ] as const;
 
-// Seven equal columns keep the one-slot boxes (helmet, body, rings, gloves,
-// boots) the same width. Weapon and offhand span two columns, so they read as
-// the tall side slots without making the armour cells wide.
+// One shared eight-column, six-row equipment grid for both games. Each
+// track is a square unit; gaps are added uniformly between tracks.
 export const INVENTORY_AREAS = `
-  "weapon weapon . helmet amulet offhand offhand"
-  "weapon weapon ring1 body ring2 offhand offhand"
-  ". . gloves belt boots . ."
+  "weapon weapon . helmet helmet . offhand offhand"
+  "weapon weapon . helmet helmet . offhand offhand"
+  "weapon weapon . body body amulet offhand offhand"
+  "weapon weapon ring1 body body ring2 offhand offhand"
+  ". gloves gloves body body boots boots ."
+  ". gloves gloves belt belt boots boots ."
 `;
+
+export const INVENTORY_COLUMNS = 8;
+export const INVENTORY_ROWS = 6;
+export const CHARM_COUNT = 3;
 
 export const FLASK_COUNT = 5;
 
