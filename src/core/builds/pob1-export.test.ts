@@ -14,6 +14,17 @@ function parseXml(xml: string) {
 }
 
 describe('PoE1 browser PoB exports', () => {
+  it('uses the live runtime pin without rewriting historical measurement provenance', async () => {
+    const historical = structuredClone(guides[0]);
+    historical.pipeline!.pobRef = 'v0.0.1';
+    const original = JSON.stringify(historical);
+    const result = await generatePob1(historical);
+    expect(result.ref).toBe(metadata.ref);
+    expect(JSON.stringify(historical)).toBe(original);
+    historical.pipeline!.treeVersion = 'unsupported';
+    await expect(generatePob1(historical)).rejects.toThrow(/tree version/);
+  });
+
   it('round-trips every authored checkpoint with synchronized sets and an empty level-1 opening', async () => {
     expect(guides.length).toBeGreaterThan(0);
     for (const build of guides) {

@@ -112,6 +112,7 @@ const repoe1 = {
   dirs: [...goldens, buildsDir],
   async run({ observe = () => {} } = {}) {
     const before = requireCommit(read(basePinFile).meta.ref);
+    observe({ before });
     const after = await latestHead('repoe-fork/repoe-fork.github.io');
     observe({ before, after });
     if (before === after) return { before, after, status: 'unchanged' };
@@ -189,6 +190,7 @@ const repoe2 = {
     const repository = 'repoe-fork/poe2';
     const old = read(factsPinFile);
     const pinned = { commit: requireCommit(old.dataCommit) };
+    observe({ before: format(pinned) });
     const upstream = { commit: await latestHead(repository) };
     const report = (pin, reason) => writeReviewSignal('docs/review/upstream-repoe2.json', { repository, pinned: pin, upstream, reason });
     const versions = { before: format(pinned), after: format(upstream) };
@@ -228,6 +230,7 @@ function gggAdapter(source) {
   const paths = [ggState, gggPinFile, ...(source.id === 'poe2-passive' ? ['src/generated/poe2/tree-geometry.json', plannerFile] : [])];
   return { id: `ggg-${source.id}`, paths, dirs: [],
     async run({ observe = () => {} } = {}) {
+      observe({ before: format(source) });
       const probe = await probeSource(client(), source);
       const built = buildUpstreamState([source], new Map([[source.id, probe]]));
       if (!built.state) throw new Error(built.failures.map(failure => failure.reason).join('; '));
@@ -286,6 +289,7 @@ function pobAdapter(game, repository, path) {
     async run({ observe = () => {} } = {}) {
       const current = read(path);
       const pinned = { tag: current.ref, commit: requireCommit(current.commit) };
+      observe({ before: format(pinned) });
       const upstream = await latestRelease(repository);
       const versions = { before: format(pinned), after: format(upstream) };
       observe(versions);

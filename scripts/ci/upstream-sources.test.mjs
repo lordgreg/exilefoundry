@@ -107,3 +107,8 @@ test('official asset candidates cannot widen inventory or change licensing notic
   assert.equal(officialScopeMatches(before, { ...before, notice: 'new' }), false);
   assert.equal(officialScopeMatches(before, { ...before, assets: [...before.assets, { path: 'new.png', mode: '100644', type: 'blob' }] }), false);
 });
+
+test('current facts pin preserves reviewed client inputs', () => {
+  const pin = JSON.parse(readFileSync(new URL('../../src/core/data/poe2-facts-pin.json', import.meta.url), 'utf8'));
+  assert.ok(reviewedRePoEInputsMatch(pin));
+});
