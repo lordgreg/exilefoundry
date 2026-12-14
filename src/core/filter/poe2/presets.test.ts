@@ -257,46 +257,38 @@ describe('PoE 2 preset rule composition', () => {
     }
   });
 
-  it('hides the reported Shrine Sceptre for Minion Army Spirit Walker', () => {
+  it('hides the reported Shrine and Omen Sceptres for Minion Army Spirit Walker', () => {
     const classes = ['Wands', 'Sceptres', 'Crest Shields'] as const;
     const focus = {
       id: 'minion-army-spirit-walker',
       familyId: 'minion',
       classesByPhase: { campaign: classes, maps: classes, endgame: classes },
     } as const;
-    const item = {
-      className: 'Sceptres',
-      baseType: 'Shrine Sceptre',
-      itemLevel: 35,
-      areaLevel: 35,
-    };
+    const items = [
+      { baseType: 'Shrine Sceptre', itemLevel: 35 },
+      { baseType: 'Omen Sceptre', itemLevel: 37 },
+    ];
     for (const phase of ['campaign', 'maps', 'endgame'] as const) {
       for (const strictness of ['soft', 'strict', 'uber'] as const) {
         const filter = buildPoe2Preset(
           { mode: 'build', buildId: focus.id, phase, strictness },
           focus,
         );
-        for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+        for (const item of items) {
+          const sample = { className: 'Sceptres', areaLevel: item.itemLevel, ...item };
+          for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+            expect(
+              matchPoe2StarterCandidate(filter, { ...sample, rarity }).match?.action,
+              `${item.baseType}/${phase}/${strictness}/${rarity}`,
+            ).toBe('Hide');
+          }
           expect(
-            matchPoe2StarterCandidate(filter, { ...item, rarity }).match?.action,
-            `${phase}/${strictness}/${rarity}`,
-          ).toBe('Hide');
+            matchPoe2StarterCandidate(filter, { ...sample, rarity: 'Unique' }).match?.action,
+            `${item.baseType}/${phase}/${strictness}/Unique`,
+          ).toBe('Show');
         }
-        expect(
-          matchPoe2StarterCandidate(filter, { ...item, rarity: 'Unique' }).match?.action,
-          `${phase}/${strictness}/Unique`,
-        ).toBe('Show');
       }
     }
-    const campaign = buildPoe2Preset(
-      { mode: 'build', buildId: focus.id, phase: 'campaign', strictness: 'soft' },
-      focus,
-    );
-    expect(matchPoe2StarterCandidate(campaign, {
-      ...item,
-      baseType: 'Omen Sceptre',
-      rarity: 'Rare',
-    }).match?.action).toBe('Show');
   });
 
   it('hides shapeshift talismans as off-focus weapons in every family preset', () => {
