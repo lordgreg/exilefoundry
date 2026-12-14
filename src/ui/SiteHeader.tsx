@@ -60,6 +60,24 @@ const GAMES = [
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400';
 
+function GameLogo({ id, short, selected }: {
+  id: GameId;
+  short: string;
+  selected: boolean;
+}) {
+  const [unavailable, setUnavailable] = useState(false);
+  return unavailable ? <span className="font-medium">{short}</span> : (
+    <img
+      src={`/assets/game-logos/${id}.png`}
+      alt=""
+      width={96}
+      height={44}
+      className={`h-11 w-24 object-contain transition-opacity ${selected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
+      onError={() => setUnavailable(true)}
+    />
+  );
+}
+
 function GameSelector({
   layout,
   game,
@@ -115,7 +133,7 @@ function GameSelector({
           : layout === 'roman'
             ? `min-h-10 min-w-10 rounded border font-serif text-lg font-bold ${selected ? 'border-gold-400 bg-gold-400/15 text-gold-300' : `border-ink-600 bg-ink-900 ${muted}`}`
             : layout === 'logos'
-              ? `flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 ${selected ? 'border-gold-400/70 bg-gold-400/10 text-gold-300' : `border-ink-700 bg-ink-900 ${muted}`}`
+              ? `group flex min-h-11 items-center justify-center rounded-md border px-1.5 ${selected ? 'border-gold-400/70 bg-gold-400/10 text-gold-300' : `border-ink-700 bg-ink-900 ${muted}`}`
               : `min-h-9 whitespace-nowrap border-b-2 px-2 py-1.5 font-medium ${selected ? 'border-gold-400 text-gold-300' : `border-transparent ${muted}`}`;
         return (
           <button
@@ -129,13 +147,7 @@ function GameSelector({
             className={`cursor-pointer transition-colors ${FOCUS} ${className}`}
           >
             {layout === 'roman' ? roman : layout === 'logos' ? (
-              <>
-                <span aria-hidden="true" className="flex flex-col items-center font-serif uppercase leading-none">
-                  <span className="text-[8px] tracking-wide">Path of</span>
-                  <span className="text-sm font-bold tracking-widest">Exile</span>
-                </span>
-                <span aria-hidden="true" className="border-l border-current/30 pl-1.5 font-serif text-lg font-bold">{roman}</span>
-              </>
+              <GameLogo id={id} short={short} selected={selected} />
             ) : integrated ? (
               <>
                 <span className="hidden sm:inline">{name}</span>

@@ -11,6 +11,7 @@ import { SITE_ORIGIN } from './src/core/site.ts';
 import { siteGraph } from './src/core/seo.ts';
 import { RELEASES } from './src/content/changelog.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
+import { gameLogosPlugin } from './scripts/assets/game-logos.ts';
 import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -180,6 +181,7 @@ export default defineConfig({
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
     poe2ItemIconsPlugin,
+    gameLogosPlugin(deployEnv !== 'production'),
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
