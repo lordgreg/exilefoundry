@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
+import type { GameId } from '../../core/games/types.ts';
+import { wizardGuides } from './find-my-build-data.ts';
+import { usePageMeta } from '../seo/meta.ts';
+import { buildsPageHref } from '../site-header-navigation.ts';
 import { PageHeading } from '../PageHeading.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SkipLink from '../SkipLink.tsx';
 import {
   PLAYSTYLES, availablePlaystyles, availablePreferences, rankCandidates,
-  surpriseCandidate, wizardCandidates, type Candidate, type Playstyle,
+  surpriseCandidate, wizardCandidates, recommendationHref, type Candidate, type Playstyle,
 } from './find-my-build.ts';
-
-const CANDIDATES = wizardCandidates(POE2_GUIDES);
 
 type Answers =
   | { stage: 'playstyle' }
@@ -19,14 +20,13 @@ type Answers =
 const CHOICE = 'rounded-lg border border-ink-600 bg-ink-950/50 px-4 py-3 text-left text-sm text-zinc-100 hover:border-gold-400/60 hover:bg-gold-400/5';
 const SECONDARY = 'px-2 py-2 text-sm text-zinc-300 underline underline-offset-4 hover:text-white';
 const PRIMARY = 'inline-flex min-h-10 items-center rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 hover:bg-gold-300';
-const PLAYSTYLE_IDS = availablePlaystyles(CANDIDATES);
 
 function Recommendation({ pick, preference, alternative = false }: {
   pick: Candidate;
   preference?: string;
   alternative?: boolean;
 }) {
-  const { guide, firstStepId } = pick;
+  const { guide } = pick;
   const Heading = alternative ? 'h4' : 'h3';
   return (
     <>
@@ -49,16 +49,16 @@ function Recommendation({ pick, preference, alternative = false }: {
               <dt className="font-semibold text-white">Playstyle</dt>
               <dd className="mt-1">{guide.summary}</dd>
             </div>
-            {guide.cons?.[0] && (
+            {guide.tradeoff && (
               <div>
                 <dt className="font-semibold text-white">Trade-off</dt>
-                <dd className="mt-1">{guide.cons[0].text}</dd>
+                <dd className="mt-1">{guide.tradeoff}</dd>
               </div>
             )}
           </dl>
           <a
             className={`${PRIMARY} mt-5`}
-            href={`./build.html?game=poe2#build=${encodeURIComponent(guide.id)}&step=${encodeURIComponent(firstStepId)}`}
+            href={recommendationHref(pick)}
           >
             Start leveling<span className="sr-only"> {guide.name}</span>
           </a>
@@ -68,7 +68,14 @@ function Recommendation({ pick, preference, alternative = false }: {
   );
 }
 
-export default function FindMyBuildPage() {
+export default function FindMyBuildPage({ game }: { game: GameId }) {
+  const candidates = wizardCandidates(wizardGuides(game));
+  const gameName = game === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2';
+  usePageMeta({
+    title: `Find a ${gameName} Build | ExileFoundry`,
+    description: `Find a ${gameName} build that fits your playstyle and start at its first leveling checkpoint.`,
+    canonicalPath: `/find-my-build.html?game=${game}`,
+  });
   const [answers, setAnswers] = useState<Answers>({ stage: 'playstyle' });
   const stageHeading = useRef<HTMLHeadingElement>(null);
   const previousStage = useRef(answers.stage);
@@ -78,11 +85,11 @@ export default function FindMyBuildPage() {
   }, [answers.stage]);
   const surprise = () => {
     const previous = answers.stage === 'surprise' ? answers.pick.guide.id : undefined;
-    const pick = surpriseCandidate(CANDIDATES, previous);
+    const pick = surpriseCandidate(candidates, previous);
     if (pick) setAnswers({ stage: 'surprise', pick });
   };
   const ranked = answers.stage === 'result'
-    ? rankCandidates(CANDIDATES, answers.playstyle, answers.preference)
+    ? rankCandidates(candidates, answers.playstyle, answers.preference)
     : [];
   const pick = answers.stage === 'surprise' ? answers.pick : ranked[0];
   const preference = answers.stage === 'result' ? answers.preference : undefined;
@@ -90,16 +97,16 @@ export default function FindMyBuildPage() {
   return (
     <>
       <SkipLink />
-      <SiteHeader game="poe2" active="builds" />
+      <SiteHeader game={game} active="find-my-build" />
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
         <a
-          href="./builds.html?game=poe2"
+          href={buildsPageHref(game)}
           className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-300 underline underline-offset-4 hover:text-white"
         >
           <span aria-hidden="true">←</span> Back to builds
         </a>
         <PageHeading
-          eyebrow="Path of Exile 2"
+          eyebrow={gameName}
           title="Find my build"
           description="Pick how you like to play. Find a matching guide and a clear place to start."
         />
@@ -108,13 +115,13 @@ export default function FindMyBuildPage() {
             <section aria-labelledby="playstyle-heading">
               <h2 id="playstyle-heading" tabIndex={-1} ref={stageHeading} className="text-xl font-semibold text-white">How do you want to play?</h2>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {PLAYSTYLE_IDS.map(playstyle => (
+                {availablePlaystyles(candidates).map(playstyle => (
                   <button type="button" className={CHOICE} key={playstyle} onClick={() => setAnswers({ stage: 'preference', playstyle })}>
                     <span className="block font-semibold">{PLAYSTYLES[playstyle].label}</span>
                     <span className="block text-xs text-zinc-400">{PLAYSTYLES[playstyle].description}</span>
                   </button>
                 ))}
-                <button type="button" className={CHOICE} onClick={surprise} disabled={!CANDIDATES.length}>
+                <button type="button" className={CHOICE} onClick={surprise} disabled={!candidates.length}>
                   <span className="block font-semibold text-gold-300">Surprise me</span>
                   <span className="block text-xs text-zinc-400">Skip straight to a build</span>
                 </button>
@@ -127,7 +134,7 @@ export default function FindMyBuildPage() {
               <h2 id="preference-heading" tabIndex={-1} ref={stageHeading} className="mt-2 text-xl font-semibold text-white">Anything you want to lean into?</h2>
               <p className="mt-1 text-sm text-zinc-400">{PLAYSTYLES[answers.playstyle].label} · Optional</p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {availablePreferences(CANDIDATES, answers.playstyle).map(preference => (
+                {availablePreferences(candidates, answers.playstyle).map(preference => (
                   <button type="button" className={CHOICE} key={preference} onClick={() => setAnswers({ ...answers, stage: 'result', preference })}>
                     {preference}
                   </button>
@@ -136,7 +143,7 @@ export default function FindMyBuildPage() {
               </div>
             </section>
           )}
-          {!CANDIDATES.length && <p role="status" className="mt-4 text-sm text-zinc-300">No guides with leveling checkpoints are available yet.</p>}
+          {!candidates.length && <p role="status" className="mt-4 text-sm text-zinc-300">No guides with leveling checkpoints are available yet.</p>}
           {pick && (
             <section aria-labelledby="result-heading">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

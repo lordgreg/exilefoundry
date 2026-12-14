@@ -9,6 +9,11 @@ const catalogue = getGameBuildCatalogue('poe1');
 
 export const BUILDS = catalogue.builds;
 
+/** The same publication gate for catalogue browsing and recommendations. */
+export function publishedBuilds(entries: readonly BuildIndexEntry[] = BUILDS): BuildIndexEntry[] {
+  return entries.filter((build) => build.status === 'verified');
+}
+
 export const BUILD_VERSION = catalogue.version;
 
 export function getBuildEntry(id: string): BuildIndexEntry | undefined {

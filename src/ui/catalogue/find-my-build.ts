@@ -1,5 +1,5 @@
-import type { Poe2Guide } from '../../compiled-data/poe2-guides.ts';
-import { poe2GemFact } from '../../core/data/poe2-gems.ts';
+import type { GameId } from '../../core/games/types.ts';
+import type { BuildRatings } from '../../core/builds/ratings.ts';
 import { titleCase } from '../poe2/guide-chips.ts';
 
 export const PLAYSTYLES = {
@@ -9,13 +9,31 @@ export const PLAYSTYLES = {
   minions: { label: 'Minions', description: 'Let summons do the damage' },
   dot: { label: 'Damage over time', description: 'Apply damage that keeps ticking' },
   traps: { label: 'Traps', description: 'Set traps to damage enemies' },
+  totems: { label: 'Totems', description: 'Let placed totems deal damage' },
+  mines: { label: 'Mines', description: 'Place and detonate mines' },
   other: { label: 'Other playstyles', description: 'Explore other combat mechanics' },
 } as const;
 
 export type Playstyle = keyof typeof PLAYSTYLES;
 
+/** The small common input; game-specific catalogue adapters supply these facts. */
+export interface WizardGuide {
+  game: GameId;
+  id: string;
+  name: string;
+  className: string;
+  ascendancy: string;
+  family?: string;
+  mainSkill: string;
+  summary: string;
+  tags: readonly string[];
+  firstStepId?: string;
+  tradeoff?: string;
+  ratings?: BuildRatings;
+}
+
 export interface Candidate {
-  guide: Poe2Guide;
+  guide: WizardGuide;
   firstStepId: string;
   playstyles: Playstyle[];
   preferences: string[];
@@ -29,12 +47,10 @@ const PREFERENCE_TAGS = new Set([
   'sword', 'ammunition', 'channelling', 'chaining', 'command',
 ]);
 
-export function wizardCandidates(guides: readonly Poe2Guide[]): Candidate[] {
+export function wizardCandidates(guides: readonly WizardGuide[]): Candidate[] {
   return guides.flatMap(guide => {
-    const firstStep = guide.steps.leveling?.sub[0];
-    if (!firstStep) return [];
-    const fact = poe2GemFact(guide.mainSkill, 'main');
-    const tags = new Set(fact?.kind === 'skill' ? fact.tags : []);
+    if (!guide.firstStepId) return [];
+    const tags = new Set(guide.tags);
     const skill = guide.mainSkill;
     const playstyles = new Set<Playstyle>();
 
@@ -48,13 +64,15 @@ export function wizardCandidates(guides: readonly Poe2Guide[]): Candidate[] {
     }
     // Some granted skills, including traps, have no gem registry entry.
     if (tags.has('trap') || /\btraps?\b/i.test(skill)) playstyles.add('traps');
+    if (tags.has('totem') || tags.has('totems')) playstyles.add('totems');
+    if (tags.has('mine') || /\bmines?\b/i.test(skill)) playstyles.add('mines');
     if (tags.has('damage_over_time') || tags.has('poison') ||
-      /poison|bleed|ignite|drain/i.test(skill)) playstyles.add('dot');
+      /poison|bleed|ignite|drain|righteous fire/i.test(`${skill} ${guide.name}`)) playstyles.add('dot');
     if (playstyles.size === 0) playstyles.add('other');
 
     return [{
       guide,
-      firstStepId: firstStep.id,
+      firstStepId: guide.firstStepId,
       playstyles: [...playstyles],
       preferences: [...new Set([skill, ...[...tags].filter(tag => PREFERENCE_TAGS.has(tag)).map(titleCase)])],
     }];
@@ -94,4 +112,9 @@ export function surpriseCandidate(
   const others = candidates.filter(candidate => candidate.guide.id !== previousId);
   const pool = others.length ? others : candidates;
   return pool[Math.floor(random() * pool.length)];
+}
+
+/** Keep game and authored checkpoint in every recommendation link. */
+export function recommendationHref(candidate: Candidate): string {
+  return `./build.html?game=${candidate.guide.game}#build=${encodeURIComponent(candidate.guide.id)}&step=${encodeURIComponent(candidate.firstStepId)}`;
 }
