@@ -14,7 +14,7 @@
       "Blood Magic": "Lifetap",
       "Fleeting Remnants II": "Harmonic Remnants II",
       "Interlude III": "Remnant Potency III",
-      "Morrigan's Insight": "M\u00f3rrigan's Insight"
+      "Morrigan's Insight": "Mórrigan's Insight"
     }
   },
   "gems": {
@@ -190,26 +190,6 @@
         "tags": [
           "spell",
           "duration"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
-    "Archmage": [
-      {
-        "name": "Archmage",
-        "id": "Metadata/Items/Gem/SkillGemArchmage",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "buff",
-          "persistent",
-          "lightning"
         ],
         "requirements": {
           "strength": 0,
@@ -953,6 +933,27 @@
         }
       }
     ],
+    "Comet": [
+      {
+        "name": "Comet",
+        "id": "Metadata/Items/Gems/SkillGemComet",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area",
+          "cold",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Compressed Duration II": [
       {
         "name": "Compressed Duration II",
@@ -1495,6 +1496,29 @@
         }
       }
     ],
+    "Elemental Conflux": [
+      {
+        "name": "Elemental Conflux",
+        "id": "Metadata/Items/Gem/SkillGemElementalConflux",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "buff",
+          "persistent",
+          "lightning",
+          "cold",
+          "fire",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Elemental Penetration": [
       {
         "name": "Elemental Penetration",
@@ -1942,24 +1966,6 @@
           "fire",
           "duration",
           "repeatable"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
-    "Focused Curse": [
-      {
-        "name": "Focused Curse",
-        "id": "Metadata/Items/Gem/SupportGemFocusedCurse",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "curse"
         ],
         "requirements": {
           "strength": 0,
@@ -4042,25 +4048,6 @@
         "colour": "blue",
         "attribute": "Intelligence",
         "tags": [],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
-    "Ritualistic Curse": [
-      {
-        "name": "Ritualistic Curse",
-        "id": "Metadata/Items/Gem/SupportGemRitualisticCurse",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "area",
-          "curse"
-        ],
         "requirements": {
           "strength": 0,
           "dexterity": 0,
