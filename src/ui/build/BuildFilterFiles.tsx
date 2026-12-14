@@ -32,40 +32,56 @@ interface Props {
 const PHASE_LABELS = { leveling: 'Campaign / early maps', campaign: 'Campaign', maps: 'Mapping', endgame: 'Endgame' };
 
 function useFilterChoice<P extends Phase | Poe2Phase>(phase: P, strictness: Strictness) {
-  const [phaseOverride, setPhaseOverride] = useState<P>();
+  const [phaseOverride, setPhaseOverride] = useState<P[]>();
   const [strictnessOverride, setStrictnessOverride] = useState<Strictness>();
+  const phases = useMemo(() => phaseOverride ?? [phase], [phaseOverride, phase]);
   return {
-    phase: phaseOverride ?? phase,
+    phases,
     strictness: strictnessOverride ?? strictness,
-    setPhase: setPhaseOverride,
+    setPhases: setPhaseOverride,
     setStrictness: setStrictnessOverride,
   };
 }
 
-function FilterControls<P extends Phase | Poe2Phase>({ phases, choice, recommended }: {
+function FilterControls<P extends Phase | Poe2Phase>({ phases, choice, recommended, disabled }: {
   phases: readonly P[];
   choice: ReturnType<typeof useFilterChoice<P>>;
   recommended: { phase: P; strictness: Strictness };
+  disabled: boolean;
 }) {
   const style = 'mt-1 w-full min-w-0 rounded border border-ink-600 bg-ink-900/60 px-2 py-1.5 text-xs text-zinc-200';
   return (
     <>
-      <div className="mt-2 grid max-w-md grid-cols-2 gap-2">
-        <label className="min-w-0 text-[11px] text-zinc-400">
-          Progression
-          <select className={style} value={choice.phase} onChange={(event) => choice.setPhase(event.target.value as P)}>
-            {phases.map((phase) => <option key={phase} value={phase}>{PHASE_LABELS[phase]}</option>)}
-          </select>
-        </label>
-        <label className="min-w-0 text-[11px] text-zinc-400">
+      <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <fieldset disabled={disabled} className="min-w-0">
+          <legend className="text-[11px] text-zinc-400">Progression</legend>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {phases.map((phase) => {
+              const selected = choice.phases.includes(phase);
+              return <label key={phase} className={`inline-flex cursor-pointer items-center gap-1.5 rounded border px-2 py-1.5 text-xs ${selected ? 'border-gold-400/60 bg-gold-400/10 text-gold-200' : 'border-ink-600 bg-ink-900/60 text-zinc-300'}`}>
+                <input type="checkbox" className="accent-gold-400" checked={selected} onChange={(event) => {
+                  const checked = event.currentTarget.checked;
+                  choice.setPhases((current) => {
+                    const next = new Set(current ?? [recommended.phase]);
+                    if (checked) next.add(phase);
+                    else next.delete(phase);
+                    return phases.filter((entry) => next.has(entry));
+                  });
+                }} />
+                {PHASE_LABELS[phase]}
+              </label>;
+            })}
+          </div>
+        </fieldset>
+        <label className="min-w-24 text-[11px] text-zinc-400">
           Strictness
-          <select className={style} value={choice.strictness} onChange={(event) => choice.setStrictness(event.target.value as Strictness)}>
+          <select className={style} value={choice.strictness} disabled={disabled} onChange={(event) => choice.setStrictness(event.target.value as Strictness)}>
             {STRICTNESS_ORDER.map((id) => <option key={id} value={id}>{STRICTNESS_LABELS_PUBLIC[id]}</option>)}
           </select>
         </label>
       </div>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-1 text-[10px] text-zinc-400"><span>For this checkpoint: {PHASE_LABELS[recommended.phase]} · {STRICTNESS_LABELS_PUBLIC[recommended.strictness]}</span>
-        <button type="button" className="text-gold-300 underline underline-offset-2" onClick={() => { choice.setPhase(undefined); choice.setStrictness(undefined); }}>Use recommendation</button>
+        <button type="button" disabled={disabled} className="text-gold-300 underline underline-offset-2 disabled:opacity-40" onClick={() => { choice.setPhases(undefined); choice.setStrictness(undefined); }}>Use recommendation</button>
       </p>
     </>
   );
@@ -82,6 +98,7 @@ function useBuildFilterSync({
   const lastFolder = useRef(folder.handle);
   const lastManual = useRef(syncRequest);
   const running = useRef(false);
+  const [checking, setChecking] = useState(false);
   const [failed, setFailed] = useState<Set<string>>(new Set());
   const owned = folder.files.filter((file) => filterBelongsToGuide(file, game, buildId));
   const pending = owned.filter((file) => filterUpdateKind(file, APP_VERSION, presetVersion));
@@ -112,6 +129,7 @@ function useBuildFilterSync({
       return;
     }
     running.current = true;
+    setChecking(true);
     for (const file of targets) attempted.current.add(key(file));
     void (async () => {
       const updated: string[] = [];
@@ -126,6 +144,7 @@ function useBuildFilterSync({
         }
       }
       running.current = false;
+      setChecking(false);
       setFailed((recent) => {
         const next = new Set(recent);
         for (const file of targets) next.delete(key(file));
@@ -142,7 +161,7 @@ function useBuildFilterSync({
     })();
   }, [autoUpdate, syncRequest, folder.handle, folder.permission, folder.busy, folder.files, candidates, updateFile, onNotice]);
   const problems = owned.filter((file) => failed.has(`${file.name}:${file.appVersion}:${file.presetVersion}:${file.modified}`));
-  return { owned, pending, problems };
+  return { owned, pending, problems, checking };
 }
 
 function FilterStatus({ fileName, owned, pending, problems, folder }: {
@@ -163,10 +182,28 @@ function FilterStatus({ fileName, owned, pending, problems, folder }: {
           problems.includes(saved) ? <StoredFileBadge status="problem">Needs attention</StoredFileBadge> :
           pending.includes(saved) ? <StoredFileBadge status="outdated">Update available</StoredFileBadge> :
           <StoredFileBadge status="current">Saved locally</StoredFileBadge>}
-        {owned.length > 0 && <span className="text-zinc-500">{owned.length} guide filter{owned.length === 1 ? '' : 's'} in folder</span>}
       </span>
     </div>
   );
+}
+
+function FilterFileList({ names, sync, folder }: {
+  names: string[];
+  sync: ReturnType<typeof useBuildFilterSync>;
+  folder: FolderSyncState;
+}) {
+  const otherSaved = sync.owned.filter((file) => !names.some((name) => sameFileName(file.name, name)));
+  return <div className="mt-2">
+    {names.length ? <ul aria-label="Selected filter files" className="space-y-1">
+      {names.map((name) => <li key={name}><FilterStatus fileName={name} folder={folder} {...sync} /></li>)}
+    </ul> : <p className="text-[11px] text-zinc-500">Select at least one progression phase to download or save.</p>}
+    {otherSaved.length > 0 && <details className="mt-1 text-[11px] text-zinc-500">
+      <summary className="cursor-pointer">Other saved filters for this guide ({otherSaved.length})</summary>
+      <ul className="space-y-1">
+        {otherSaved.map((file) => <li key={file.name}><FilterStatus fileName={file.name} folder={folder} {...sync} /></li>)}
+      </ul>
+    </details>}
+  </div>;
 }
 
 function ClearGuideFilters({ game, buildId, folder, files, onStatus }: {
@@ -210,15 +247,58 @@ async function confirmFilterReplacement(handle: FileSystemDirectoryHandle | null
   return current === null || current === text || window.confirm(`Replace ${fileName} with the recommended filter? The previous file is kept as a backup.`);
 }
 
+/** Batch writes stay sequential: each existing filter gets an explicit replacement
+ * decision, and a declined or failed file cannot prevent the others from saving. */
+function useBatchSave<T extends { fileName: string; text: string }>(
+  folder: FolderSyncState,
+  write: (file: T) => Promise<{ ok: boolean; message: string }>,
+  setNotice: (message: string) => void,
+) {
+  const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+  async function save(files: T[]) {
+    if (lock.current || !files.length) return;
+    if (folder.permission !== 'granted' || !folder.handle) { setNotice('Grant access before saving.'); return; }
+    lock.current = true;
+    setBusy(true);
+    const saved: string[] = [];
+    const skipped: string[] = [];
+    const failed: string[] = [];
+    try {
+      for (const file of files) {
+        try {
+          if (!await confirmFilterReplacement(folder.handle, file.fileName, file.text)) {
+            skipped.push(file.fileName);
+            continue;
+          }
+          const result = await write(file);
+          if (result.ok) saved.push(file.fileName);
+          else failed.push(`${file.fileName}: ${result.message}`);
+        } catch { failed.push(`${file.fileName}: Could not write; check folder access.`); }
+      }
+      setNotice([`Saved ${saved.length} of ${files.length} selected filters.`,
+        skipped.length ? `Skipped: ${skipped.join(', ')}.` : '',
+        failed.length ? `Failed: ${failed.join(' · ')}` : ''].filter(Boolean).join(' '));
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  return { busy, save };
+}
+
 function Poe1Files(props: Props) {
   const folder = useFiltersFolder();
   const recommendation = { phase: recommendedFilterPhase('poe1', props.recommendedPhase), strictness: recommendedStrictness(props.recommendedPhase) };
   const choice = useFilterChoice(recommendation.phase, recommendation.strictness);
-  const state = useMemo(() => poe1BuildFilterState(props.buildId, choice.phase, choice.strictness), [props.buildId, choice.phase, choice.strictness]);
-  const filter = useMemo(() => state && generatePoe1BuildFilter(state), [state]);
+  const files = useMemo(() => choice.phases.flatMap((phase) => {
+    const state = poe1BuildFilterState(props.buildId, phase, choice.strictness);
+    return state ? [{ ...generatePoe1BuildFilter(state), state }] : [];
+  }), [props.buildId, choice.phases, choice.strictness]);
   const [notice, setNotice] = useState('');
+  const batch = useBatchSave<typeof files[number]>(folder, (file) => folder.write(file.fileName, file.text, { source: { selection: asSelected(file.state), rules: [] } }), setNotice);
   const sync = useBuildFilterSync({
-    ...props, folder, presetVersion: PRESET_VERSION,
+    ...props, folder: { ...folder, busy: folder.busy || batch.busy }, presetVersion: PRESET_VERSION,
     updateFile: async (file) => {
       const snapshot = await loadWriteSnapshot(file.name);
       if (!snapshot || snapshot.selection.mode !== 'build' || snapshot.selection.buildId !== props.buildId || !file.selection) return filterUpdateKind(file, APP_VERSION, PRESET_VERSION) ? 'skipped' : 'current';
@@ -233,23 +313,22 @@ function Poe1Files(props: Props) {
       return (await folder.autoWrite({ fileName: file.name, text: generated.text, selection: snapshot.selection, rules: snapshot.rules, dirty: false, imported: false })).ok ? 'updated' : 'skipped';
     },
   });
-  if (!filter || !state) return <p className="mt-2 text-xs text-zinc-400">This guide has no build-specific filter.</p>;
-  const write = async (name: string) => {
-    if (folder.permission !== 'granted') { setNotice('Grant access before saving.'); return; }
-    try {
-      if (!await confirmFilterReplacement(folder.handle, name, filter.text)) return;
-      const result = await folder.write(name, filter.text, { source: { selection: asSelected(state), rules: [] } });
-      setNotice(result.message);
-    } catch { setNotice('Could not write the filter. Check folder access.'); }
-  };
+  const first = files[0];
+  const advancedState = first?.state ?? poe1BuildFilterState(props.buildId, recommendation.phase, choice.strictness);
+  const locked = folder.busy || batch.busy || sync.checking;
+  const uiFolder = { ...folder, busy: locked };
+  const enabled = files.length > 0 && files.length === choice.phases.length;
   return <>
-    <FilterStatus fileName={filter.fileName} folder={folder} {...sync} />
-    <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} />
-    <FolderSyncPanel compact title="Filters folder" folder={folder} fileName={filter.fileName} autoFileName={filter.fileName} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
-      downloadLabel="Download .filter" onDownload={() => downloadFilter(filter.fileName, filter.text)} writeLabel="Save to folder" onWrite={() => void write(filter.fileName)}
+    <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} />
+    {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no build-specific filter for the selected phase.</p>}
+    <FolderSyncPanel compact title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
+      downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}
+      onDownload={() => { for (const file of files) downloadFilter(file.fileName, file.text); if (files.length > 1) setNotice('Multiple downloads requested. Your browser may ask you to allow them.'); }}
+      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={() => void batch.save(files)}
       className="mt-2" extraActions={<>
-        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={folder} files={sync.owned} onStatus={setNotice} />
-        <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(state)}`}>Advanced filter customization</a>
+        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
+        {advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;
@@ -259,11 +338,15 @@ function Poe2Files(props: Props) {
   const folder = usePoe2FiltersFolder();
   const recommendation = { phase: recommendedFilterPhase('poe2', props.recommendedPhase), strictness: recommendedStrictness(props.recommendedPhase) };
   const choice = useFilterChoice(recommendation.phase, recommendation.strictness);
-  const state = useMemo(() => poe2BuildFilterState(props.buildId, choice.phase, choice.strictness), [props.buildId, choice.phase, choice.strictness]);
-  const compiled = useMemo(() => state && compileLocalPoe2Filter({ state, rules: [] }), [state]);
+  const files = useMemo(() => choice.phases.flatMap((phase) => {
+    const state = poe2BuildFilterState(props.buildId, phase, choice.strictness);
+    const compiled = state && compileLocalPoe2Filter({ state, rules: [] });
+    return state && compiled?.ok ? [{ ...compiled.artifact, state }] : [];
+  }), [props.buildId, choice.phases, choice.strictness]);
   const [notice, setNotice] = useState('');
+  const batch = useBatchSave<typeof files[number]>(folder, (file) => folder.write(file, file.fileName), setNotice);
   const sync = useBuildFilterSync({
-    ...props, folder, presetVersion: POE2_PRESET_VERSION,
+    ...props, folder: { ...folder, busy: folder.busy || batch.busy }, presetVersion: POE2_PRESET_VERSION,
     updateFile: async (file) => {
       if (!folder.handle || !POE2_LOCAL_CATALOGUE_IDS || !file.selection) return 'skipped';
       const snapshot = await loadWriteSnapshot(file.name, 'poe2');
@@ -279,24 +362,27 @@ function Poe2Files(props: Props) {
       return result.ok ? 'updated' : result.reason === 'up-to-date' ? 'current' : 'skipped';
     },
   });
-  if (!compiled?.ok || !state) return <p className="mt-2 text-xs text-zinc-400">This guide has no validated build-specific filter.</p>;
-  const artifact = compiled.artifact;
-  const write = async (name: string) => {
-    if (folder.permission !== 'granted') { setNotice('Grant access before saving.'); return; }
-    try {
-      if (!await confirmFilterReplacement(folder.handle, name, artifact.text)) return;
-      const result = await folder.write(artifact, name);
-      setNotice(result.message);
-    } catch { setNotice('Could not write the filter. Check folder access.'); }
-  };
+  const first = files[0];
+  const advancedState = first?.state ?? poe2BuildFilterState(props.buildId, recommendation.phase, choice.strictness);
+  const locked = folder.busy || batch.busy || sync.checking;
+  const uiFolder = { ...folder, busy: locked };
+  const enabled = files.length > 0 && files.length === choice.phases.length;
   return <>
-    <FilterStatus fileName={artifact.fileName} folder={folder} {...sync} />
-    <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} />
-    <FolderSyncPanel compact title="Filters folder" folder={folder} fileName={artifact.fileName} autoFileName={artifact.fileName} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
-      downloadLabel="Download .filter" onDownload={() => setNotice(downloadValidatedPoe2Artifact(artifact).message)} writeLabel="Save to folder" onWrite={() => void write(artifact.fileName)}
+    <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} />
+    {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no validated build-specific filter for the selected phase.</p>}
+    <FolderSyncPanel compact title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
+      downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}
+      onDownload={() => {
+        const results = files.map((file) => downloadValidatedPoe2Artifact(file));
+        const failed = results.filter((result) => !result.ok);
+        setNotice(failed.length ? failed.map((result) => result.message).join(' · ') :
+          files.length > 1 ? 'Multiple downloads requested. Your browser may ask you to allow them.' : results[0]?.message ?? '');
+      }}
+      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={() => void batch.save(files)}
       permissionHint={poe2PermissionHint(folder.platform)} className="mt-2" extraActions={<>
-        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={folder} files={sync.owned} onStatus={setNotice} />
-        <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(state)}`}>Advanced filter customization</a>
+        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
+        {advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;

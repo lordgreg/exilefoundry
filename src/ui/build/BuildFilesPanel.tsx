@@ -6,7 +6,7 @@ import BuildFilterFiles from './BuildFilterFiles.tsx';
 import ManagedPobFiles from './ManagedPobFiles.tsx';
 import BuildPlannerExport from './BuildPlannerExport.tsx';
 
-type Source = 'pob' | 'filter' | 'planner';
+type Source = 'filter' | 'planner';
 type Notices = Partial<Record<Source, SyncNotice>>;
 
 /** Show one shared popup even when more than one file format is updated. */
@@ -36,9 +36,6 @@ export default function BuildFilesPanel({
 }) {
   const [notices, setNotices] = useState<Notices>({});
   const notice = useMemo(() => combineFileNotices(notices), [notices]);
-  const onPobNotice = useCallback((value: SyncNotice) => {
-    setNotices((current) => ({ ...current, pob: value }));
-  }, []);
   const onFilterNotice = useCallback((value: SyncNotice) => {
     setNotices((current) => ({ ...current, filter: value }));
   }, []);
@@ -59,7 +56,6 @@ export default function BuildFilesPanel({
           <div className={ROW}>
             <ManagedPobFiles
               buildId={buildId} game={game} poe1Build={poe1Build} poe2Guide={poe2Guide}
-              autoUpdate={true} syncRequest={0} onNotice={onPobNotice}
             />
           </div>
           {game === 'poe2' && poe2Guide && (

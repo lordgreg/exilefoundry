@@ -10,11 +10,17 @@ import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import { APP_VERSION } from '../../version.ts';
 import { asSelected } from '../wizard-state.ts';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
+import type { Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
+import type { ValidatedPoe2Artifact } from '../../sync/poe2-file.ts';
+import { compileLocalPoe2Filter } from '../poe2/local-candidate.ts';
+import { poe2BuildFilterState } from './build-filter-files.ts';
 import { generatePoe1BuildFilter, poe1BuildFilterState } from './build-filter-files.ts';
 import BuildFilterFiles from './BuildFilterFiles.tsx';
 
-const mocks = vi.hoisted(() => ({ folder: null as FiltersFolder | null, load: vi.fn() }));
+const mocks = vi.hoisted(() => ({ folder: null as FiltersFolder | null, poe2Folder: null as Poe2FiltersFolder | null, load: vi.fn(), download: vi.fn<(name: string, text: string) => void>() }));
 vi.mock('../save/useFiltersFolder.ts', () => ({ useFiltersFolder: () => mocks.folder }));
+vi.mock('../save/usePoe2FiltersFolder.ts', () => ({ usePoe2FiltersFolder: () => mocks.poe2Folder }));
+vi.mock('../download.ts', async (importOriginal) => ({ ...await importOriginal<typeof import('../download.ts')>(), downloadFilter: mocks.download }));
 vi.mock('../../sync/handles.ts', async (importOriginal) => ({
   ...await importOriginal<typeof import('../../sync/handles.ts')>(),
   loadWriteSnapshot: mocks.load,
@@ -113,5 +119,97 @@ describe('BuildFilterFiles sync', () => {
     await act(async () => { button.click(); });
     expect(remove).toHaveBeenCalledWith([artifacts[0]!.fileName]);
     expect(host.textContent).toContain('Some filters were left untouched');
+  });
+});
+
+describe('BuildFilterFiles batch export', () => {
+  function mount(game: 'poe1' | 'poe2', buildId: string, recommendedPhase: 'leveling' | 'maps' | 'endgame') {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+    const onNotice = vi.fn();
+    const render = async (phase = recommendedPhase) => act(async () => {
+      root.render(<BuildFilterFiles game={game} buildId={buildId} recommendedPhase={phase} autoUpdate={false} syncRequest={0} onNotice={onNotice} />);
+    });
+    const check = (phase: string) => [...host.querySelectorAll('fieldset label')].find((label) => label.textContent?.trim() === phase)!.querySelector('input')!;
+    const click = async (label: string) => act(async () => { [...host.querySelectorAll('button')].find((item) => item.textContent === label)!.click(); });
+    const names = () => [...host.querySelectorAll('[aria-label="Selected filter files"] li .font-mono')].map((item) => item.textContent);
+    return { host, render, check, click, names };
+  }
+
+  it('selects both PoE1 phases, applies one strictness, downloads both and resets to the checkpoint', async () => {
+    const id = BUILDS[0]!.id;
+    mocks.folder = {
+      supported: true, platform: 'linux', handle: null, permission: 'unknown', files: [], status: null, probe: null, busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined, forget: async () => undefined,
+      write: async () => ({ ok: true, message: 'written' }), autoWrite: async () => ({ ok: true }), remove: async () => undefined,
+    };
+    const view = mount('poe1', id, 'maps');
+    await view.render();
+    expect(view.check('Campaign / early maps').checked).toBe(true);
+    expect(view.check('Endgame').checked).toBe(false);
+    await act(async () => { view.check('Endgame').click(); });
+    const select = view.host.querySelector('select')!;
+    await act(async () => { select.value = 'uber'; select.dispatchEvent(new Event('change', { bubbles: true })); });
+    const artifacts = (['leveling', 'endgame'] as const).map((phase) => generatePoe1BuildFilter(poe1BuildFilterState(id, phase, 'uber')!));
+    expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
+    await view.click('Download all (2)');
+    expect(mocks.download.mock.calls).toEqual(artifacts.map((artifact) => [artifact.fileName, artifact.text]));
+    await view.render('endgame');
+    expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
+    await view.click('Use recommendation');
+    expect(view.check('Campaign / early maps').checked).toBe(false);
+    expect(view.check('Endgame').checked).toBe(true);
+    expect(view.names()).toEqual([generatePoe1BuildFilter(poe1BuildFilterState(id, 'endgame', 'strict')!).fileName]);
+    await act(async () => { view.check('Endgame').click(); });
+    expect(view.names()).toEqual([]);
+    expect([...view.host.querySelectorAll('button')].find((item) => item.textContent === 'Download .filter')?.disabled).toBe(true);
+  });
+
+  it('downloads all validated PoE2 artifacts and saves sequentially without replacing a declined file', async () => {
+    const id = 'entangle-oracle';
+    const artifacts = (['campaign', 'maps', 'endgame'] as const).map((phase) => {
+      const state = poe2BuildFilterState(id, phase, 'strict')!;
+      const compiled = compileLocalPoe2Filter({ state, rules: [] });
+      if (!compiled.ok) throw new Error('Expected valid filter');
+      return compiled.artifact;
+    });
+    const disk = new Map([[artifacts[1]!.fileName, 'modified locally']]);
+    const handle = {
+      name: 'Path of Exile 2',
+      getFileHandle: async (name: string) => {
+        if (!disk.has(name)) throw new DOMException('Missing', 'NotFoundError');
+        return { getFile: async () => new File([disk.get(name)!], name) };
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    const steps: string[] = [];
+    const write = vi.fn(async (artifact: ValidatedPoe2Artifact, _name?: string) => {
+      steps.push('start ' + artifact.fileName);
+      await Promise.resolve();
+      steps.push('finish ' + artifact.fileName);
+      return { ok: true, message: 'written' };
+    });
+    mocks.poe2Folder = {
+      supported: true, platform: 'linux', handle, permission: 'granted', files: [], status: null, probe: 'ok', busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined, forget: async () => undefined,
+      write, autoWrite: async () => ({ ok: true, message: 'written' }), remove: async () => undefined,
+    };
+    const confirm = vi.fn((_message: string) => false);
+    vi.stubGlobal('confirm', confirm);
+    cleanup.push(() => vi.unstubAllGlobals());
+    const view = mount('poe2', id, 'maps');
+    await view.render();
+    expect(view.check('Mapping').checked).toBe(true);
+    await act(async () => { view.check('Campaign').click(); view.check('Endgame').click(); });
+    expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
+    await view.click('Download all (3)');
+    expect(mocks.download.mock.calls).toEqual(artifacts.map((artifact) => [artifact.fileName, artifact.text]));
+    await view.click('Save all (3) to folder');
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(confirm.mock.calls[0]![0]).toContain(artifacts[1]!.fileName);
+    expect(write.mock.calls.map(([artifact, name]) => [artifact.fileName, name])).toEqual([artifacts[0], artifacts[2]].map((artifact) => [artifact!.fileName, artifact!.fileName]));
+    expect(steps).toEqual([artifacts[0], artifacts[2]].flatMap((artifact) => ['start ' + artifact!.fileName, 'finish ' + artifact!.fileName]));
+    expect(view.host.textContent).toContain('Saved 2 of 3 selected filters');
   });
 });

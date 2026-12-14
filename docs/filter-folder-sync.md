@@ -129,8 +129,8 @@ removes the current file, a foreign file, or a file written by a newer release.
 A file with the same version but a different preset hash is marked, but it is
 not part of the bulk removal.
 
-If you rename the filter, the builder may notice that an older versioned file
-name is still in the folder. It shows a reminder to download once so the game
+If the generated filename changes or a legacy custom filename differs, the
+builder may notice that an older filename is still in the folder. It shows a reminder to download once so the game
 can see the new name. It does not silently delete the old file.
 
 ## Troubleshooting

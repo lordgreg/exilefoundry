@@ -10,12 +10,9 @@ const BUILD_PLANNER_DIRECTORY_KEY = 'buildplanner-directory';
 const BUILD_PLANNER_SNAPSHOTS_KEY = 'buildplanner-writes';
 
 /** Separate folder memories: filters and the PoE 2 Build Planner. */
-export type HandleKind = 'filters' | 'build-planner' | 'pob';
+export type HandleKind = 'filters' | 'build-planner';
 
 function keys(game: GameId, kind: HandleKind = 'filters') {
-  if (kind === 'pob') {
-    return { directory: `pob-directory:${game}`, snapshots: `pob-writes:${game}` };
-  }
   if (kind === 'build-planner') {
     return {
       directory: `${BUILD_PLANNER_DIRECTORY_KEY}:${game}`,
@@ -126,13 +123,13 @@ export async function clearDirectoryHandle(
   });
 }
 
-async function readSnapshots<T = WriteSnapshot>(
+async function readSnapshots(
   game: GameId,
   kind: HandleKind = 'filters',
-): Promise<Record<string, T>> {
+): Promise<Record<string, WriteSnapshot>> {
   if (typeof indexedDB === 'undefined') return {};
   try {
-    const value = await transaction<Record<string, T> | undefined>(
+    const value = await transaction<Record<string, WriteSnapshot> | undefined>(
       'readonly',
       (store) => store.get(keys(game, kind).snapshots),
     );
@@ -181,7 +178,8 @@ export async function loadBuildPlannerWriteSnapshot(
   fileName: string,
   game: GameId = 'poe2',
 ): Promise<BuildPlannerWriteSnapshot | null> {
-  const snapshots = await readSnapshots<BuildPlannerWriteSnapshot>(game, 'build-planner');
+  const snapshots = await readSnapshots(game, 'build-planner') as unknown as
+    Record<string, BuildPlannerWriteSnapshot>;
   return snapshots[fileName.toLowerCase()] ?? null;
 }
 
@@ -230,32 +228,4 @@ export async function clearWriteSnapshot(
   } catch {
     // Nothing to clear.
   }
-}
-
-/** PoB XML files are stored separately from filter and in-game Build Planner snapshots. */
-export async function loadPobWriteSnapshot(
-  fileName: string,
-  game: GameId,
-): Promise<BuildPlannerWriteSnapshot | null> {
-  const snapshots = await readSnapshots<BuildPlannerWriteSnapshot>(game, 'pob');
-  return snapshots[fileName.toLowerCase()] ?? null;
-}
-
-export async function savePobWriteSnapshot(
-  snapshot: BuildPlannerWriteSnapshot,
-  game: GameId,
-): Promise<void> {
-  if (typeof indexedDB === 'undefined') throw new Error('Persistent browser storage is unavailable.');
-  const snapshotKey = keys(game, 'pob').snapshots;
-  await transaction('readwrite', (store) => {
-    const request = store.get(snapshotKey);
-    request.onsuccess = () => {
-      const snapshots = request.result && typeof request.result === 'object'
-        ? { ...request.result as Record<string, BuildPlannerWriteSnapshot> }
-        : {};
-      snapshots[snapshot.fileName.toLowerCase()] = snapshot;
-      store.put(snapshots, snapshotKey);
-    };
-    return request;
-  });
 }
