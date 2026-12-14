@@ -1,0 +1,4447 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "spark-stormweaver",
+  "name": "Spark Stormweaver",
+  "className": "Sorceress",
+  "ascendancy": "Stormweaver",
+  "ascendancyId": "stormweaver",
+  "family": "caster",
+  "mainSkill": "Spark",
+  "summary": "A Spark Stormweaver that opens with Spark and Orb of Storms, then uses Call of the Brotherhood and Shaper of Storms to freeze and shock, triggering Comet while Mana Remnants and Siphon Elements sustain mana.",
+  "pros": [
+    {
+      "text": "Spark is the main skill from the first zone to level 100",
+      "weight": 3
+    },
+    {
+      "text": "Orb of Storms adds clear and infusions without early uniques",
+      "weight": 3
+    },
+    {
+      "text": "Call of the Brotherhood turns Spark into freeze and shock triggers",
+      "weight": 3
+    },
+    {
+      "text": "Mana Remnants and Siphon Elements keep the mana-hungry rotation running",
+      "weight": 2
+    },
+    {
+      "text": "Comet triggers add burst once the ring and Spirit are ready",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Spark depends on a strong staff that needs steady upgrades",
+      "weight": 3
+    },
+    {
+      "text": "Call of the Brotherhood and the 160 Spirit setup gate the endgame",
+      "weight": 3
+    },
+    {
+      "text": "Cast on Elemental Ailment needs Freeze, Shock or Ignite to start",
+      "weight": 3
+    },
+    {
+      "text": "Six-links need duplicate copies of popular support gems",
+      "weight": 2
+    },
+    {
+      "text": "Not yet playtested; level-100 gear is an authored target",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 8,
+    "clear": 9,
+    "cost": 6,
+    "leveling": 8
+  },
+  "tree": {
+    "targets": [
+      "increased Spell Damage",
+      "increased Elemental Damage",
+      "increased Cast Speed",
+      "Exposure Effect",
+      "increased Magnitude of Shock",
+      "increased Mana Regeneration Rate",
+      "increased maximum Energy Shield",
+      "increased Freeze Buildup",
+      "Orb Skills have +1 to Limit"
+    ],
+    "keystones": [
+      "Elemental Equilibrium"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-orb": [
+        1755,
+        3823,
+        4739,
+        10192,
+        18845,
+        19125,
+        22314,
+        22821,
+        33254,
+        41965,
+        51184,
+        53975,
+        54447,
+        55104,
+        56935,
+        57710,
+        60230
+      ],
+      "campaign-trial": [
+        1755,
+        3823,
+        4739,
+        6950,
+        8616,
+        10192,
+        14543,
+        18845,
+        19125,
+        22314,
+        22821,
+        24035,
+        33254,
+        33922,
+        40783,
+        41965,
+        46819,
+        49512,
+        49804,
+        51184,
+        53975,
+        54447,
+        55104,
+        56935,
+        57710,
+        60230
+      ],
+      "campaign-infusion": [
+        1755,
+        2254,
+        3091,
+        3823,
+        4739,
+        6950,
+        8616,
+        8782,
+        10192,
+        11679,
+        14543,
+        15885,
+        18845,
+        19125,
+        22314,
+        22821,
+        24035,
+        24060,
+        25829,
+        29502,
+        33254,
+        33922,
+        36302,
+        40783,
+        41965,
+        44372,
+        46819,
+        47307,
+        49512,
+        49804,
+        51184,
+        51194,
+        52229,
+        53975,
+        54447,
+        55104,
+        56935,
+        57710,
+        57791,
+        60230
+      ],
+      "campaign-tempest": [
+        1755,
+        2254,
+        3091,
+        3823,
+        4739,
+        5936,
+        6950,
+        8616,
+        8782,
+        9642,
+        10192,
+        11679,
+        14543,
+        14666,
+        15885,
+        18845,
+        19125,
+        22314,
+        22821,
+        24035,
+        24060,
+        25829,
+        29502,
+        33254,
+        33922,
+        36302,
+        38068,
+        39752,
+        40783,
+        41965,
+        43139,
+        44372,
+        44498,
+        46819,
+        47307,
+        49512,
+        49804,
+        51184,
+        51194,
+        52199,
+        52229,
+        53975,
+        54447,
+        55104,
+        56935,
+        57710,
+        57791,
+        60230
+      ],
+      "campaign-prep": [
+        1755,
+        2254,
+        3091,
+        3215,
+        3823,
+        4739,
+        5257,
+        5703,
+        5936,
+        6950,
+        8569,
+        8616,
+        8782,
+        9642,
+        10192,
+        11672,
+        11679,
+        14543,
+        14666,
+        15885,
+        16367,
+        18845,
+        19125,
+        22314,
+        22821,
+        24035,
+        24060,
+        25829,
+        29502,
+        33254,
+        33922,
+        36302,
+        38068,
+        38338,
+        39752,
+        40783,
+        41372,
+        41965,
+        43139,
+        44372,
+        44498,
+        46819,
+        47177,
+        47307,
+        48030,
+        49512,
+        49804,
+        51184,
+        51194,
+        52199,
+        52229,
+        53975,
+        54447,
+        55104,
+        55507,
+        56935,
+        57710,
+        57791,
+        60230,
+        60692,
+        62436
+      ],
+      "maps-entry": [
+        94,
+        116,
+        1433,
+        1755,
+        1823,
+        2254,
+        3091,
+        3215,
+        3823,
+        4739,
+        4850,
+        5257,
+        5695,
+        5703,
+        5936,
+        6006,
+        6715,
+        6950,
+        7405,
+        7424,
+        7777,
+        8569,
+        8616,
+        8782,
+        9642,
+        10192,
+        11672,
+        11679,
+        14543,
+        14666,
+        15885,
+        16367,
+        18845,
+        19125,
+        22314,
+        22821,
+        24035,
+        24060,
+        25829,
+        26739,
+        27491,
+        28092,
+        29148,
+        29502,
+        33254,
+        33922,
+        34840,
+        36302,
+        36994,
+        38068,
+        38105,
+        38338,
+        39752,
+        40783,
+        41372,
+        41965,
+        43139,
+        43842,
+        43893,
+        44299,
+        44344,
+        44372,
+        44498,
+        46742,
+        46819,
+        47168,
+        47177,
+        47307,
+        48030,
+        49512,
+        49804,
+        50104,
+        51184,
+        51194,
+        51335,
+        51968,
+        52199,
+        52229,
+        52241,
+        53975,
+        54447,
+        55104,
+        55507,
+        56935,
+        57710,
+        57791,
+        58115,
+        60230,
+        60692,
+        61042,
+        62436
+      ],
+      "maps-conversion": [
+        94,
+        116,
+        1433,
+        1755,
+        1823,
+        2254,
+        3091,
+        3215,
+        3823,
+        4739,
+        4850,
+        5257,
+        5695,
+        5703,
+        5936,
+        6006,
+        6715,
+        6950,
+        7405,
+        7424,
+        7777,
+        8569,
+        8616,
+        8782,
+        9642,
+        10192,
+        11672,
+        11679,
+        13769,
+        14543,
+        14666,
+        15885,
+        16367,
+        18845,
+        19125,
+        22314,
+        22821,
+        22873,
+        23764,
+        24035,
+        24060,
+        25829,
+        26739,
+        27491,
+        28092,
+        29148,
+        29502,
+        33254,
+        33922,
+        34840,
+        35503,
+        36302,
+        36994,
+        38068,
+        38105,
+        38338,
+        38535,
+        39752,
+        40783,
+        41372,
+        41965,
+        43139,
+        43842,
+        43893,
+        44299,
+        44344,
+        44372,
+        44498,
+        46742,
+        46819,
+        47168,
+        47177,
+        47307,
+        48030,
+        49512,
+        49804,
+        50104,
+        51184,
+        51194,
+        51335,
+        51968,
+        52199,
+        52229,
+        52241,
+        53975,
+        54447,
+        55101,
+        55104,
+        55507,
+        56935,
+        57710,
+        57791,
+        58016,
+        58115,
+        59636,
+        60230,
+        60692,
+        61042,
+        61063,
+        62436,
+        64318,
+        65393
+      ],
+      "maps-ailments": [
+        94,
+        116,
+        517,
+        1433,
+        1755,
+        1823,
+        2254,
+        2732,
+        3091,
+        3215,
+        3823,
+        4739,
+        4850,
+        5257,
+        5695,
+        5703,
+        5936,
+        6006,
+        6715,
+        6950,
+        7405,
+        7424,
+        7777,
+        8569,
+        8616,
+        8782,
+        9141,
+        9642,
+        10192,
+        11672,
+        11679,
+        13748,
+        13769,
+        14543,
+        14666,
+        15885,
+        16367,
+        16790,
+        18845,
+        19125,
+        22314,
+        22821,
+        22873,
+        23764,
+        24035,
+        24060,
+        25829,
+        26739,
+        27491,
+        28092,
+        29148,
+        29502,
+        33254,
+        33922,
+        34840,
+        35503,
+        36302,
+        36994,
+        38068,
+        38105,
+        38338,
+        38535,
+        39752,
+        40783,
+        41372,
+        41965,
+        43139,
+        43842,
+        43893,
+        44299,
+        44344,
+        44372,
+        44498,
+        46742,
+        46819,
+        47168,
+        47177,
+        47307,
+        48030,
+        49512,
+        49804,
+        50104,
+        51184,
+        51194,
+        51335,
+        51968,
+        52199,
+        52229,
+        52241,
+        53975,
+        54447,
+        55101,
+        55104,
+        55507,
+        56935,
+        57710,
+        57791,
+        58016,
+        58115,
+        59636,
+        60230,
+        60692,
+        61042,
+        61063,
+        62436,
+        64318,
+        65393
+      ],
+      "endgame-max": [
+        94,
+        116,
+        517,
+        1433,
+        1755,
+        1823,
+        2254,
+        2732,
+        3091,
+        3215,
+        3823,
+        4739,
+        4850,
+        5257,
+        5695,
+        5703,
+        5936,
+        6006,
+        6715,
+        6950,
+        7405,
+        7424,
+        7777,
+        8569,
+        8616,
+        8782,
+        9141,
+        9642,
+        10192,
+        11672,
+        11679,
+        13748,
+        13769,
+        14543,
+        14666,
+        15885,
+        16367,
+        16790,
+        18407,
+        18845,
+        19125,
+        22314,
+        22419,
+        22821,
+        22873,
+        23764,
+        24035,
+        24060,
+        25557,
+        25829,
+        26739,
+        27491,
+        28092,
+        29148,
+        29502,
+        29763,
+        33254,
+        33922,
+        34840,
+        35503,
+        36302,
+        36994,
+        38068,
+        38105,
+        38338,
+        38535,
+        39037,
+        39423,
+        39752,
+        39886,
+        40783,
+        41029,
+        41372,
+        41965,
+        43139,
+        43842,
+        43893,
+        44299,
+        44344,
+        44372,
+        44498,
+        46034,
+        46742,
+        46819,
+        47168,
+        47177,
+        47307,
+        47555,
+        48030,
+        49512,
+        49804,
+        50104,
+        51184,
+        51194,
+        51335,
+        51968,
+        52199,
+        52229,
+        52241,
+        53207,
+        53975,
+        54447,
+        55101,
+        55104,
+        55507,
+        56935,
+        57710,
+        57791,
+        58016,
+        58115,
+        58362,
+        59636,
+        60230,
+        60692,
+        60741,
+        61042,
+        61063,
+        62436,
+        64318,
+        65393
+      ],
+      "endgame-level100": [
+        94,
+        116,
+        517,
+        1433,
+        1755,
+        1823,
+        2254,
+        2732,
+        3091,
+        3128,
+        3215,
+        3823,
+        4739,
+        4850,
+        5257,
+        5695,
+        5703,
+        5936,
+        6006,
+        6715,
+        6950,
+        7405,
+        7424,
+        7777,
+        8569,
+        8616,
+        8782,
+        9141,
+        9642,
+        10192,
+        11672,
+        11679,
+        13748,
+        13769,
+        14543,
+        14666,
+        15885,
+        16367,
+        16790,
+        18407,
+        18845,
+        19125,
+        19722,
+        22314,
+        22419,
+        22821,
+        22873,
+        23764,
+        24035,
+        24060,
+        25557,
+        25829,
+        26739,
+        27491,
+        28092,
+        29148,
+        29502,
+        29763,
+        33254,
+        33922,
+        34840,
+        35503,
+        36302,
+        36994,
+        38068,
+        38105,
+        38338,
+        38535,
+        39037,
+        39423,
+        39752,
+        39886,
+        40783,
+        41029,
+        41372,
+        41965,
+        43139,
+        43842,
+        43893,
+        44299,
+        44344,
+        44372,
+        44498,
+        46034,
+        46742,
+        46819,
+        47168,
+        47177,
+        47307,
+        47555,
+        48030,
+        49512,
+        49804,
+        50104,
+        51184,
+        51194,
+        51335,
+        51968,
+        52199,
+        52229,
+        52241,
+        53207,
+        53975,
+        54447,
+        55101,
+        55104,
+        55507,
+        56914,
+        56935,
+        57710,
+        57791,
+        58016,
+        58115,
+        58362,
+        59636,
+        60230,
+        60692,
+        60741,
+        61042,
+        61063,
+        62436,
+        64318,
+        65393
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-trial": [
+        64789,
+        8867
+      ],
+      "campaign-infusion": [
+        64789,
+        8867
+      ],
+      "campaign-tempest": [
+        64789,
+        8867,
+        12488,
+        49189
+      ],
+      "campaign-prep": [
+        64789,
+        8867,
+        12488,
+        49189
+      ],
+      "maps-entry": [
+        64789,
+        8867,
+        12488,
+        49189,
+        2857,
+        49759
+      ],
+      "maps-conversion": [
+        64789,
+        8867,
+        12488,
+        49189,
+        2857,
+        49759,
+        7998,
+        39640
+      ],
+      "maps-ailments": [
+        64789,
+        8867,
+        12488,
+        49189,
+        2857,
+        49759,
+        7998,
+        39640
+      ],
+      "endgame-max": [
+        64789,
+        8867,
+        12488,
+        49189,
+        2857,
+        49759,
+        7998,
+        39640
+      ],
+      "endgame-level100": [
+        64789,
+        8867,
+        12488,
+        49189,
+        2857,
+        49759,
+        7998,
+        39640
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "constant-gale",
+      "award": 1
+    },
+    {
+      "node": "storms-recollection",
+      "award": 2
+    },
+    {
+      "node": "strike-twice",
+      "award": 3
+    },
+    {
+      "node": "shaper-of-storms",
+      "award": 4
+    }
+  ],
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Spark and Frost Bomb",
+          "main": "Spark",
+          "summary": "Open with Spark for packs and Frost Bomb for rares; cast Flame Wall before Spark when a boss stands still. No persistent reservation is available yet, so spend mana freely and keep a mana flask.",
+          "watch": "Spark is Tier 1 and needs only level 1; Frost Bomb and Flame Wall are also Tier 1. Use Frost Bomb first on rares and bosses so its exposure and Cold Infusion boost Spark, and recast it when the orb expires. Add uncut support gems only as they drop or appear at vendors; a one-link Spark is fine until then.",
+          "reason": "Inferred opening: pinned level-1 gem facts and dated 1.0 references; no character snapshot exists below level 23.",
+          "goals": [
+            "Start Spark, Frost Bomb and Flame Wall from level 1 and keep their gem levels current.",
+            "Check vendors for a staff with Spell Damage or +1 to Lightning Spell Skills each time you return to town.",
+            "Keep a Sapphire or Thawing Charm for the Act 1 cold bosses; do not reserve Spirit yet."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Spell Damage",
+                "+1 to Level of all Lightning Spell Skills",
+                "Cast Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Cold Resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Movement Speed",
+                "Life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb"
+              ]
+            },
+            {
+              "slot": "Wall",
+              "gems": [
+                "Flame Wall"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent reservation",
+                "status": "validated",
+                "source": "No persistent skill is listed in this step; Spirit is not reserved. Pinned RePoE 1.0.0.2.4 and PoB2 v0.25.0 gem data list these as non-persistent skills.",
+                "available": 0,
+                "required": 0,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Frost Bomb leaves a Cold Infusion for Spark; Flame Wall adds fire damage to projectiles passing through it",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and https://poe2db.tw/us/Spark , https://poe2db.tw/us/Frost_Bomb , https://poe2db.tw/us/Flame_Wall ; no weapon requirement on the listed spells.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Spark, Frost Bomb and Flame Wall are Tier 1 gems available at level 1; no supports are required for this opening",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Spark (Tier 1, level 1), https://poe2db.tw/us/Frost_Bomb (Tier 1, level 1), https://poe2db.tw/us/Flame_Wall (Tier 1, level 1); PoB2 v0.25.0 gem table.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-orb",
+          "level": 14,
+          "act": 1,
+          "band": "leveling",
+          "label": "Orb of Storms and Mana Remnants",
+          "main": "Spark",
+          "summary": "At level 14 add Orb of Storms and Mana Remnants. Drop Orb of Storms in the pack, then cast Spark near it so the orb fires chaining bolts; Frost Bomb leaves a Cold Infusion that Spark consumes for a ring of projectiles.",
+          "watch": "Orb of Storms needs a Tier 5 uncut gem and level 14. Take the Act 1 Freythorn quest for 30 Spirit before turning on Mana Remnants; if you have not done it yet, leave Mana Remnants off. Minimum working links are Spark + Unleash + Controlled Destruction and Orb of Storms + Overabundance I; add the other supports only as sockets and uncut gems are available. You need a second Unleash copy if both Spark and Orb use it.",
+          "reason": "Inferred transition at the level-14 Orb of Storms gate; the earliest observed character is level 23, after Orb of Storms and Mana Remnants are already in use.",
+          "goals": [
+            "Buy Orb of Storms from a Tier 5 uncut gem at level 14 and link it with Overabundance I.",
+            "Finish the Act 1 Freythorn quest for 30 Spirit and enable Mana Remnants.",
+            "Craft or buy a Voltaic Staff with +1 to Lightning Spell Skills and Spell Damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+1 to Level of all Lightning Spell Skills",
+                "Spell Damage",
+                "Cast Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Movement Speed",
+                "Resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting I",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Wall",
+              "gems": [
+                "Flame Wall",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants I"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 Spirit",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Mana_Remnants (Reservation: 30 Spirit, Tier 4, level 10) and src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30 Spirit; requires the Act 1 quest to be completed, otherwise leave Mana Remnants off.",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Orb of Storms fires when you cast a Spell near it; Frost Bomb leaves a Cold Infusion that Spark consumes; Mana Remnants creates remnants on qualifying kills and critical hits",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags, https://poe2db.tw/us/Orb_of_Storms , https://poe2db.tw/us/Mana_Remnants ; support tags from PoB2 v0.25.0.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Orb of Storms is Tier 5 and needs level 14; Mana Remnants is Tier 4 and needs level 10; Unleash, Controlled Destruction, Overabundance I, Rapid Casting I and Prolonged Duration I are Tier 1 support gems; Harmonic Remnants I and Potent Exposure are Tier 2 support gems; supports are uncut drops or vendor items, not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Orb_of_Storms (Tier 5, level 14), https://poe2db.tw/us/Mana_Remnants (Tier 4, level 10), https://poe2db.tw/us/Unleash ; PoB2 v0.25.0 gem table and pinned RePoE 1.0.0.2.4; duplicate Unleash support requires a second copy.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-trial",
+          "level": 23,
+          "act": 2,
+          "band": "leveling",
+          "label": "Elemental Weakness and first trial",
+          "main": "Spark",
+          "summary": "At level 23 add Elemental Weakness for bosses and take the first trial for Constant Gale and Mana Regeneration. Cast Orb of Storms, Frost Bomb and Elemental Weakness, then hold Spark; the first trial's Arcane Surge and mana regeneration keep the long fight stable.",
+          "watch": "Elemental Weakness is Tier 7 and needs level 22 and Intelligence; its curse lands after a 1.5-second delay and does not affect enemies above its gem level, so keep it levelled. Do not reserve more than the 30 Spirit from the Act 1 quest until the Act 3 Spirit quest is done. Put Focused Curse and Expanse on Elemental Weakness when they drop; minimum links are Spark + Unleash + Controlled Destruction and Orb of Storms + Overabundance I.",
+          "reason": "Observed level-23 core (Spark, Orb of Storms, Elemental Weakness, Mana Remnants) adapted to a legal 26-point tree and two ascendancy points; levels 1–22 are inferred; no PoB measurement.",
+          "goals": [
+            "Complete the first trial at level 22 for Constant Gale and Mana Regeneration.",
+            "Link Elemental Weakness with Focused Curse and Expanse before boss fights.",
+            "Upgrade the staff toward +1 or +2 Lightning Spell Skills and keep cold and lightning resistance near cap."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+1 or +2 to Level of Lightning Spell Skills",
+                "more Spell Damage",
+                "Cast Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Mana",
+                "Resistances",
+                "Cast Speed"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Controlled Destruction",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting I",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Expanse"
+              ]
+            },
+            {
+              "slot": "Wall",
+              "gems": [
+                "Flame Wall",
+                "Prolonged Duration I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants I"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 Spirit",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Mana_Remnants (30 Spirit) and src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30 Spirit; if the Act 1 quest is not complete, disable Mana Remnants until it is.",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Elemental Weakness applies after a 1.5-second delay; Orb of Storms fires on nearby casts; Mana Remnants triggers from qualifying kills and critical hits",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and https://poe2db.tw/us/Elemental_Weakness (1.5 s delay; curse limited by gem level), https://poe2db.tw/us/Orb_of_Storms , https://poe2db.tw/us/Mana_Remnants .",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Elemental Weakness is Tier 7 and needs level 22; Considered Casting and Focused Curse are Tier 2 supports; Expanse is Tier 1; the Spark and Orb links reuse Tier 1 supports; uncut gems and supports are not guaranteed drops",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Elemental_Weakness (Tier 7, level 22), https://poe2db.tw/us/Orb_of_Storms (Tier 5, level 14), https://poe2db.tw/us/Mana_Remnants (Tier 4, level 10); PoB2 v0.25.0 gem table; Focused Curse is a 1.0 support recorded in src/core/data/poe2-gem-exceptions.json.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-infusion",
+          "level": 33,
+          "act": 3,
+          "band": "leveling",
+          "label": "Infusions and Orb limit",
+          "main": "Spark",
+          "summary": "At level 33 the infusion clusters come online: Empowering Infusions, Practiced Signs and Secrets of the Orb raise Spark damage and the Orb limit. Keep Orb of Storms and Frost Bomb rolling, use Flame Wall through bosses, and refresh Mana Remnants and Elemental Weakness before packs.",
+          "watch": "Empowering Infusions only applies after you consume an Elemental Infusion, so pick up Frost Bomb's Cold Infusion before the next Spark burst. Secrets of the Orb gives Orb of Storms +1 limit; with Overabundance I you can keep multiple orbs active. Keep the level-23 links until replacement supports are socketed; do not drop a working support just because a higher tier has dropped.",
+          "reason": "Observed level-33 core (Spark, Orb of Storms, Frost Bomb, Elemental Weakness, Mana Remnants) adapted to a legal 40-point tree; no PoB measurement.",
+          "goals": [
+            "Take Empowering Infusions, Practiced Signs, Pure Energy and Secrets of the Orb.",
+            "Pick up Frost Bomb's Cold Infusion before spending Spark charges and refresh Orb of Storms on packs.",
+            "Upgrade toward a staff with +2 to Level of all Spell Skills and Energy Shield bases."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed",
+                "extra Fire or Lightning Damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "Life",
+                "Energy Shield",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Controlled Destruction",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting I",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Expanse"
+              ]
+            },
+            {
+              "slot": "Wall",
+              "gems": [
+                "Flame Wall",
+                "Prolonged Duration I",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants I"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 Spirit",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Mana_Remnants (30 Spirit); Act 1 Freythorn +30 Spirit from src/presets/poe2/quest-rewards.yaml covers the reservation before Act 3.",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Empowering Infusions requires a consumed Elemental Infusion; Secrets of the Orb adds +1 Orb limit; Orb of Storms fires on nearby casts",
+                "status": "validated",
+                "source": "Pinned GGG 1.0.0 tree geometry (Empowering Infusions, Secrets of the Orb), pinned RePoE 1.0.0.2.4 gem tags and https://poe2db.tw/us/Orb_of_Storms .",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "no new active gem is required at level 33; keep the level-23 uncut supports and add upgrades only when found; Spell Damage and +spell-level staff mods are authored targets",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Orb_of_Storms , https://poe2db.tw/us/Spark , https://poe2db.tw/us/Mana_Remnants ; PoB2 v0.25.0 gem table; authored rare gear.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-tempest",
+          "level": 41,
+          "act": 3,
+          "band": "leveling",
+          "label": "Mana Tempest and second trial",
+          "main": "Spark",
+          "summary": "At level 41 add Mana Tempest and complete the second trial for Storm's Recollection and Remnant Range. Cast Mana Tempest before your burst, stand inside it for the empowered casts, then leave so the drain stops; Storm's Recollection makes each remnant reappear once.",
+          "watch": "Mana Tempest drains 1% of your mana per second and drains faster when you spend mana inside it; stay in only for the burst and let the two-second linger carry the buff. Magnified Area II replaces Expanse on Elemental Weakness because both are area supports and cannot be socketed together. Mana Remnants reserves 30 Spirit; keep within the Act 1 and Act 3 quest Spirit.",
+          "reason": "Observed level-41 core (Mana Tempest, second trial, Elemental Weakness with Magnified Area II) adapted to a legal 48-point tree and four ascendancy points; no PoB measurement.",
+          "goals": [
+            "Complete the second trial at level 40 for Storm's Recollection and Remnant Range.",
+            "Use Mana Tempest only for bursts and step out to stop the drain.",
+            "Replace Expanse with Magnified Area II on Elemental Weakness; do not socket both."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed",
+                "extra Fire and Lightning Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Spirit",
+                "Cast Speed",
+                "Mana"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Rapid Casting I",
+                "Considered Casting",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting I",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Wall",
+              "gems": [
+                "Flame Wall"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 Spirit",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Mana_Remnants (30 Spirit); Act 1 Freythorn +30 Spirit from src/presets/poe2/quest-rewards.yaml covers it even if Act 3 The Azak Bog is not complete.",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Mana Tempest empowers Mana-costing Spells only while inside it and lingers for 2 seconds after leaving; Elemental Weakness applies after 1.5 seconds; Magnified Area II replaces Expanse because both are area supports",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Mana_Tempest (level 22, 1% Mana per second, 2 s linger), https://poe2db.tw/us/Elemental_Weakness , https://poe2db.tw/us/Magnified_Area_II ; pinned RePoE 1.0.0.2.4 gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Mana Tempest is Tier 7 and needs level 22; Magnified Area II is Tier 3 support (item level 33); Harmonic Remnants II is Tier 3 support in PoB2 v0.25.0; Supports are uncut drops or vendor items, not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Mana_Tempest (Tier 7, level 22), https://poe2db.tw/us/Magnified_Area_II (Tier 3, item level 33); https://poe2db.tw/us/Elemental_Weakness (Tier 7, level 22); PoB2 v0.25.0 gem table.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-prep",
+          "level": 50,
+          "act": 4,
+          "band": "leveling",
+          "label": "Campaign finish and Spirit budget",
+          "main": "Spark",
+          "summary": "Finish the campaign near level 50 with Arctic Armour added and Flame Wall retired. Spark, Orb of Storms, Frost Bomb, Elemental Weakness, Mana Tempest and Mana Remnants are the full kit; keep Spirit at 60 or less until the Act 5 Spirit quest.",
+          "watch": "Mana Remnants and Arctic Armour reserve 30 Spirit each, exactly the 60 Spirit from the Act 1 and Act 3 quests. If either quest is unfinished, run Mana Remnants and leave Arctic Armour off. Keep Frost Bomb's gem level near the area level so its exposure is not wasted; Spell Cascade joins it in maps. Finish the campaign and Spirit quests before adding more reservations.",
+          "reason": "Authored 61-point bridge at level 50 from the observed level-50 profile shell (Spark, Orb of Storms, Frost Bomb, Elemental Weakness, Mana Tempest, Mana Remnants and Arctic Armour) toward the level-68 maps anchor; no PoB measurement.",
+          "goals": [
+            "Complete the Act 1 and Act 3 Spirit quests and run Mana Remnants plus Arctic Armour within 60 Spirit.",
+            "Keep Frost Bomb and Elemental Weakness gem levels current for their exposure and curse limits.",
+            "Prepare maps gear: +2 spell levels staff, capped resistances and an amulet with Spirit."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+2 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed",
+                "extra Fire or Lightning Damage"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Spirit",
+                "Cast Speed",
+                "Life"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Mana",
+                "Resistances",
+                "Cast Speed"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Rapid Casting I",
+                "Considered Casting",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting I",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Arctic Armour"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 + Arctic Armour 30 = 60 Spirit",
+                "status": "inferred",
+                "source": "Act 1 Freythorn +30 Spirit and Act 3 The Azak Bog +30 Spirit from src/presets/poe2/quest-rewards.yaml; https://poe2db.tw/us/Mana_Remnants and https://poe2db.tw/us/Arctic_Armour each reserve 30 Spirit. If either quest is unfinished, run Mana Remnants and leave Arctic Armour off.",
+                "available": 60,
+                "required": 60,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells with no weapon requirement; Mana Tempest lingers for 2 seconds after leaving, Mana Remnants and Arctic Armour are persistent buffs",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Mana_Tempest , https://poe2db.tw/us/Mana_Remnants , https://poe2db.tw/us/Arctic_Armour ; pinned RePoE 1.0.0.2.4 gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Arctic Armour is Tier 4 and needs level 10; the other gems were acquired earlier; uncut gems and supports are not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Arctic_Armour (Tier 4, level 10, 30 Spirit); PoB2 v0.25.0 gem table and pinned RePoE 1.0.0.2.4; authored gear.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 68,
+          "act": 5,
+          "band": "maps",
+          "label": "Maps: Equilibrium and Siphon",
+          "main": "Spark",
+          "summary": "In early maps take Elemental Equilibrium and Siphon Elements, place Sigil of Power on weapon set 2, and use Spark inside Orb of Storms. Equilibrium turns Orb of Storms' Lightning Infusion into Cold for Spark while Frost Bomb supplies Fire Infusions; keep Arctic Armour until the Comet trigger needs the Spirit.",
+          "watch": "Equilibrium changes your infusions: Orb of Storms now creates Cold Infusions for Spark, and Frost Bomb creates Fire Infusions. Stand near the orbs while casting so they fire, and refresh them before they expire. Siphon Elements, Mana Remnants and Arctic Armour reserve 90 Spirit; the Act 1, Act 3 and Act 5 Spirit quests give 100, so finish Kriar Village first or drop Arctic Armour. Sigil of Power is on Weapon Set 2 with a Chiming Staff and costs no mana or Spirit; swap to it before a boss burst.",
+          "reason": "Observed level-68 maps variant (Spark with Rapid Casting II and Lightning Mastery, Elemental Equilibrium, Siphon Elements, Sigil of Power on weapon set 2) adapted to a legal 91-point tree and six ascendancy points; no PoB measurement.",
+          "goals": [
+            "Take the third trial at level 60 for Strike Twice and Shock Chance, and allocate Elemental Equilibrium.",
+            "Add Siphon Elements and Sigil of Power; keep Spirit within the 100 quest Spirit.",
+            "Move to Energy Shield bases and add +Spirit on body armour and amulet."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+3 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed",
+                "extra Fire Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+40 Spirit",
+                "Cast Speed",
+                "Mana"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Controlled Destruction",
+                "Rapid Casting II",
+                "Lightning Mastery"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Expanse",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting II",
+                "Potent Exposure",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Siphon Elements",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Arctic Armour"
+              ]
+            },
+            {
+              "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Sigil of Power"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Mana Remnants 30 + Siphon Elements 30 + Arctic Armour 30 = 90 Spirit",
+                "status": "inferred",
+                "source": "Act 1 +30, Act 3 +30 and Act 5 Kriar Village +40 Spirit from src/presets/poe2/quest-rewards.yaml total 100; https://poe2db.tw/us/Mana_Remnants , https://poe2db.tw/us/Siphon_Elements and https://poe2db.tw/us/Arctic_Armour each reserve 30 Spirit. If Kriar Village is unfinished, only 60 Spirit is available: drop Arctic Armour until it is done.",
+                "available": 100,
+                "required": 90,
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: same shared persistent reservations (90) plus Sigil of Power 0 Spirit",
+                "status": "inferred",
+                "source": "Sigil of Power is a cooldown Spell with 0 Mana cost and no Spirit reservation (https://poe2db.tw/us/Sigil_of_Power) and is supplied by Chiming Staff on Weapon Set 2 (observed 1.0.0 profiles; PoB2 v0.25.0). Shared persistent skills are not additive across weapon sets.",
+                "available": 100,
+                "required": 90,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "self-cast Spells on weapon set 1; Sigil of Power on weapon set 2 is a 0-cost cooldown Spell supplied by Chiming Staff; Elemental Equilibrium swaps infusion types (Orb creates Cold, Frost Bomb creates Fire); Siphon Elements creates Infusion Remnants on Freeze, Shock or Ignite; Orb of Storms fires on nearby casts",
+                "status": "validated",
+                "source": "Pinned GGG 1.0.0 tree geometry (Elemental Equilibrium), pinned RePoE 1.0.0.2.4 gem tags and https://poe2db.tw/us/Siphon_Elements , https://poe2db.tw/us/Sigil_of_Power , https://poe2db.tw/us/Orb_of_Storms .",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Siphon Elements is Tier 8 and needs level 26; Sigil of Power is supplied by the Chiming Staff swap rather than a required uncut gem; supports are uncut drops or vendor items, not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Siphon_Elements (Tier 8, level 26), https://poe2db.tw/us/Arctic_Armour (Tier 4, level 10), https://poe2db.tw/us/Sigil_of_Power ; PoB2 v0.25.0 gem table and observed 1.0.0 profiles.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-conversion",
+          "level": 79,
+          "act": 5,
+          "band": "maps",
+          "label": "Cold conversion and Comet trigger",
+          "main": "Spark",
+          "summary": "At level 79 equip Call of the Brotherhood and Shaper of Storms, then add Cast on Elemental Ailment with Comet. Spark now deals cold damage that can freeze and still shock through Shaper; extra fire from the staff ignites, and those ailments feed Comet while Orb of Storms and Mana Remnants keep mana flowing.",
+          "watch": "Take the fourth trial at level 75 for Shaper of Storms before equipping Call of the Brotherhood; without it, converted cold hits cannot shock. Cast on Elemental Ailment needs Freeze, Shock or Ignite energy, so keep Frost Bomb, Orb of Storms and Spark active and let Comet trigger rather than casting it manually. Cast on Elemental Ailment reserves 100 Spirit; with Mana Remnants and Siphon Elements the total is 160, so the amulet (+40 Spirit) and body armour (+30 Spirit) supply the missing 70 over the 100 quest Spirit. If Spirit or the ring is missing, keep the level-68 Spark setup until they are ready.",
+          "reason": "Observed level-79 conversion variant (Call of the Brotherhood, Shaper of Storms, Cast on Elemental Ailment with Comet, extra fire damage) adapted to a legal 102-point tree and eight ascendancy points; no PoB measurement.",
+          "goals": [
+            "Complete the fourth trial at level 75 for Shaper of Storms before wearing Call of the Brotherhood.",
+            "Equip Call of the Brotherhood and add Cast on Elemental Ailment + Comet; drop Arctic Armour.",
+            "Reach 160 Spirit with the +40 amulet and +30 body armour and keep an extra fire source."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "Gain % of Damage as Extra Fire Damage",
+                "+3 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+40 Spirit",
+                "Cast Speed",
+                "Spell Damage"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Call of the Brotherhood or rare mana and cast-speed ring"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Pierce III",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Boundless Energy II",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Expanse",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting II",
+                "Potent Exposure",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Siphon Elements",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Sigil of Power",
+                "Prolonged Duration II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Cast on Elemental Ailment 100 + Mana Remnants 30 + Siphon Elements 30 = 160 Spirit",
+                "status": "inferred",
+                "source": "Quest Spirit 100 (Act 1 +30, Act 3 +30, Act 5 +40; src/presets/poe2/quest-rewards.yaml) plus authored amulet +40 Spirit and body armour +30 Spirit = 170; https://poe2db.tw/us/Cast_on_Elemental_Ailment reserves 100 Spirit, Mana Remnants 30, Siphon Elements 30. If gear Spirit is missing, stay on the level-68 setup without Cast on Elemental Ailment.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: same shared persistent reservations (160) plus Sigil of Power 0 Spirit",
+                "status": "inferred",
+                "source": "Shared persistent reservations are not additive across weapon sets; Sigil of Power on weapon set 2 costs 0 Mana and reserves no Spirit (https://poe2db.tw/us/Sigil_of_Power) and is supplied by Chiming Staff. Same 170 available from quests and authored gear.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "weapon set 1 self-cast Spells plus Call of the Brotherhood cold conversion and Shaper of Storms shock chance; Cast on Elemental Ailment is a meta gem that gains Energy from Freeze, Shock or Ignite and triggers linked Comet; extra fire on the staff enables Ignite; weapon set 2 Chiming Staff grants Sigil of Power",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment , https://poe2db.tw/us/Comet , https://poe2db.tw/us/Call_of_the_Brotherhood (100% Lightning converted to Cold, level 32), pinned GGG 1.0.0 tree geometry (Shaper of Storms), https://poe2db.tw/us/Sigil_of_Power .",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked Cast on Elemental Ailment + Comet is a meta trigger group; keep Comet linked directly to Cast on Elemental Ailment.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Cast on Elemental Ailment is Tier 14 and needs level 58; Comet is Tier 11 and needs level 41; Boundless Energy II is Tier 4 support (item level 45); Call of the Brotherhood needs level 32; Shaper of Storms needs the level-75 fourth trial; supports are uncut drops or vendor items, not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment (Tier 14, level 58), https://poe2db.tw/us/Comet (Tier 11, level 41), https://poe2db.tw/us/Boundless_Energy_II (Tier 4, item level 45), https://poe2db.tw/us/Call_of_the_Brotherhood (level 32); pinned GGG 1.0.0 tree geometry and PoB2 v0.25.0.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-ailments",
+          "level": 84,
+          "act": 5,
+          "band": "maps",
+          "label": "Ailment trigger and energy shield",
+          "main": "Spark",
+          "summary": "At level 84 tighten the ailment loop: upgrade Cast on Elemental Ailment with Efficiency II, add Cooldown Recovery II to Mana Tempest and upgrade Elemental Weakness. Higher Energy Shield gear lets you stand in range of packs while the orb and Comet trigger do the work.",
+          "watch": "Elemental Weakness now uses Focused Curse, Heightened Curse and Efficiency II; Expanse is dropped to make room for the two curse supports. Keep each support link supplied with its own gem copies; Mana Tempest, Sigil of Power and Cast on Elemental Ailment each socket their own supports. Stay at 160 Spirit and keep the Call of the Brotherhood ring; do not add another reservation.",
+          "reason": "Observed level-84 ailment-trigger shell (Cast on Elemental Ailment with Comet and Efficiency II, Heightened Curse, Energy Shield tree) adapted to a legal 107-point tree; authored rares; no PoB measurement.",
+          "goals": [
+            "Upgrade Cast on Elemental Ailment with Efficiency II and Boundless Energy II; add Cooldown Recovery II to Mana Tempest.",
+            "Use Focused Curse, Heightened Curse and Efficiency II on Elemental Weakness.",
+            "Raise Energy Shield on helmet, body, gloves and boots; keep resistances capped."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Unleash",
+                "Pierce III",
+                "Controlled Destruction"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Unleash",
+                "Considered Casting"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Controlled Destruction",
+                "Efficiency II",
+                "Boundless Energy II"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Efficiency II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Rapid Casting II",
+                "Potent Exposure",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Siphon Elements",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Sigil of Power",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Rapid Casting II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Cast on Elemental Ailment 100 + Mana Remnants 30 + Siphon Elements 30 = 160 Spirit",
+                "status": "inferred",
+                "source": "Quest Spirit 100 from src/presets/poe2/quest-rewards.yaml plus authored amulet +40 Spirit and body armour +30 Spirit = 170; Cast on Elemental Ailment reserves 100 Spirit, Mana Remnants 30 and Siphon Elements 30 per https://poe2db.tw/us/Cast_on_Elemental_Ailment and pinned RePoE 1.0.0.2.4.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: same shared persistent reservations (160) plus Sigil of Power 0 Spirit",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets and not additive; Sigil of Power on weapon set 2 reserves no Spirit (https://poe2db.tw/us/Sigil_of_Power) and is supplied by Chiming Staff.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "weapon set 1 self-cast Spells plus Call of the Brotherhood cold conversion and Shaper of Storms shock chance; Cast on Elemental Ailment triggers linked Comet only after Freeze, Shock or Ignite; weapon set 2 Chiming Staff grants Sigil of Power",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment , https://poe2db.tw/us/Comet , https://poe2db.tw/us/Mana_Tempest , https://poe2db.tw/us/Sigil_of_Power ; pinned RePoE 1.0.0.2.4 gem tags and GGG 1.0.0 tree geometry.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked Cast on Elemental Ailment + Comet meta trigger group; separate Efficiency II copies serve the trigger, curse and Mana Tempest links.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "no new active gem is required; Efficiency II, Cooldown Recovery II and Boundless Energy II are Tier 4 supports in the PoB2 v0.25.0 gem table; duplicate support names need separate copies; supports are uncut drops or vendor items, not guaranteed",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment (Tier 14, level 58), https://poe2db.tw/us/Mana_Tempest (Tier 7, level 22), https://poe2db.tw/us/Sigil_of_Power ; PoB2 v0.25.0 gem table and observed 1.0.0 profiles.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-max",
+          "level": 97,
+          "act": 5,
+          "band": "endgame",
+          "label": "Full Spark and Comet links",
+          "main": "Spark",
+          "summary": "The level-97 shell completes the six-gem Spark and Comet links: Spark adds Rising Tempest, Pierce III and Vilenta's Propulsion, Orb of Storms adds Compressed Duration II and Lightning Exposure, and Frost Bomb upgrades to Short Fuse II. Keep the Sigil of Power weapon set for boss bursts and pre-stack orbs and ailments before Spark.",
+          "watch": "Every six-link needs separate copies of the shared supports (Efficiency II, Rising Tempest and the rest); do not move gems between links mid-fight. Keep Mana Remnants, Siphon Elements and Cast on Elemental Ailment at 160 Spirit; the Sigil of Power weapon set is optional when you want fewer buttons. If Vilenta's Propulsion is not available, run Spark with Controlled Destruction, Efficiency II, Rising Tempest and Pierce III until you obtain it.",
+          "reason": "Observed level-97 endgame shell (six-gem Spark, Orb of Storms, Comet trigger, Frost Bomb, Mana Tempest, Mana Remnants, Siphon Elements and Sigil of Power) adapted to a legal 120-point tree; authored rares; no PoB measurement or playtest.",
+          "goals": [
+            "Finish the Spark and Cast on Elemental Ailment + Comet links and add Vilenta's Propulsion when available.",
+            "Cast Sigil of Power on weapon set 2 for boss bursts and keep it levelled.",
+            "Cap all resistances and raise Energy Shield and mana regeneration before chasing more spell levels."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+4 to Level of all Spell Skills",
+                "more Spell Damage",
+                "Cast Speed",
+                "extra Fire Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Call of the Brotherhood or rare mana and cast-speed ring",
+                "Resistance"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Controlled Destruction",
+                "Vilenta's Propulsion",
+                "Efficiency II",
+                "Rising Tempest",
+                "Pierce III"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Compressed Duration II",
+                "Unleash",
+                "Lightning Exposure",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Boundless Energy II",
+                "Zenith II",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Efficiency II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Short Fuse II",
+                "Cooldown Recovery II",
+                "Potent Exposure",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Siphon Elements",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Sigil of Power",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Rapid Casting II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Cast on Elemental Ailment 100 + Mana Remnants 30 + Siphon Elements 30 = 160 Spirit",
+                "status": "inferred",
+                "source": "Quest Spirit 100 from src/presets/poe2/quest-rewards.yaml plus authored amulet +40 Spirit and body armour +30 Spirit = 170; Cast on Elemental Ailment reserves 100 Spirit per https://poe2db.tw/us/Cast_on_Elemental_Ailment and Mana Remnants/Siphon Elements 30 each per pinned RePoE 1.0.0.2.4.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: same shared persistent reservations (160) plus Sigil of Power 0 Spirit",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets and not additive; Sigil of Power on weapon set 2 reserves no Spirit (https://poe2db.tw/us/Sigil_of_Power) and is supplied by Chiming Staff.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "weapon set 1 self-cast Spells, Call of the Brotherhood cold conversion and Shaper of Storms shock chance; Cast on Elemental Ailment meta trigger drives Comet with Zenith II and Rising Tempest; extra fire on the staff enables Ignite; weapon set 2 Chiming Staff grants Sigil of Power",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment , https://poe2db.tw/us/Comet , https://poe2db.tw/us/Call_of_the_Brotherhood , https://poe2db.tw/us/Vilentas_Propulsion (requires level 65), https://poe2db.tw/us/Short_Fuse_II , https://poe2db.tw/us/Rising_Tempest ; pinned GGG 1.0.0 tree geometry and PoB2 v0.25.0.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked Cast on Elemental Ailment + Comet is a meta trigger group; repeated Efficiency II, Rising Tempest and Cooldown Recovery II names require separate gem copies.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Vilenta's Propulsion needs level 65 and is a lineage support (safe fallback: drop it and keep Spark + Controlled Destruction + Efficiency II + Rising Tempest + Pierce III); Rising Tempest is Tier 2 (item level 16); Short Fuse II is Tier 4 (item level 45); Compressed Duration II and Lightning Exposure are Tier 4 supports in PoB2 v0.25.0; duplicate supports need separate copies",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Vilentas_Propulsion (level 65), https://poe2db.tw/us/Rising_Tempest (Tier 2, item level 16), https://poe2db.tw/us/Short_Fuse_II (Tier 4, item level 45); PoB2 v0.25.0 gem table and observed 1.0.0 profiles.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-level100",
+          "level": 100,
+          "act": 5,
+          "band": "endgame",
+          "label": "Level 100 min-max",
+          "main": "Spark",
+          "summary": "The level-100 target finishes the curse-area cluster, raises gem quality to 20% and upgrades the rare staff, Energy Shield pieces and accessories. The rotation is unchanged from level 97: pre-place Orb of Storms, apply Frost Bomb and Elemental Weakness, cast Sigil of Power and Mana Tempest, then feed Spark and Comet.",
+          "watch": "This is an authored min-max target, not a measured character. The level-97 setup remains fully playable; upgrade one slot at a time and keep resistances capped and Spirit at 160 before adding damage. Do not replace the Chiming Staff swap unless Sigil of Power remains available on weapon set 2.",
+          "reason": "Authored level-100 extension of the level-97 shell: three additional connected passive points finish the curse-area cluster, gem quality rises to 20% and the rare gear targets higher tiers; no PoB measurement or playtest.",
+          "goals": [
+            "Finish the final three passive points and keep the six-gem Spark and Comet links intact.",
+            "Raise gem quality to 20% on Spark, Orb of Storms, Comet and the trigger supports with Gemcutter's Prisms.",
+            "Upgrade the staff, amulet and Energy Shield rares while keeping resistances capped and Spirit at 160."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "+4 to Level of all Spell Skills",
+                "high more Spell Damage",
+                "Cast Speed",
+                "extra Fire Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "high Energy Shield",
+                "Life",
+                "Resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Call of the Brotherhood or high mana and cast-speed ring",
+                "Resistance"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Spark",
+                "Controlled Destruction",
+                "Vilenta's Propulsion",
+                "Efficiency II",
+                "Rising Tempest",
+                "Pierce III"
+              ]
+            },
+            {
+              "slot": "Orb",
+              "gems": [
+                "Orb of Storms",
+                "Overabundance I",
+                "Compressed Duration II",
+                "Unleash",
+                "Lightning Exposure",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Cast on Elemental Ailment",
+                "Comet",
+                "Efficiency II",
+                "Boundless Energy II",
+                "Zenith II",
+                "Rising Tempest"
+              ]
+            },
+            {
+              "slot": "Buff",
+              "gems": [
+                "Mana Tempest",
+                "Efficiency II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Focused Curse",
+                "Efficiency II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                "Frost Bomb",
+                "Short Fuse II",
+                "Cooldown Recovery II",
+                "Potent Exposure",
+                "Spell Cascade"
+              ]
+            },
+            {
+              "slot": "Persistent",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Infusion",
+              "gems": [
+                "Siphon Elements",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Sigil of Power",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Rapid Casting II"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Cast on Elemental Ailment 100 + Mana Remnants 30 + Siphon Elements 30 = 160 Spirit",
+                "status": "inferred",
+                "source": "Quest Spirit 100 from src/presets/poe2/quest-rewards.yaml plus authored amulet +40 Spirit and body armour +30 Spirit = 170; Cast on Elemental Ailment 100 Spirit, Mana Remnants 30, Siphon Elements 30 per poe2db/pinned RePoE 1.0.0.2.4.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: same shared persistent reservations (160) plus Sigil of Power 0 Spirit",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets and not additive; Sigil of Power on weapon set 2 reserves no Spirit (https://poe2db.tw/us/Sigil_of_Power) and is supplied by Chiming Staff.",
+                "available": 170,
+                "required": 160,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "same working rotation and trigger dependencies as level 97; gem quality increases damage without changing targeting or conditions",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Cast_on_Elemental_Ailment , https://poe2db.tw/us/Comet , https://poe2db.tw/us/Call_of_the_Brotherhood , https://poe2db.tw/us/Short_Fuse_II , https://poe2db.tw/us/Rising_Tempest ; pinned GGG 1.0.0 tree geometry and PoB2 v0.25.0.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "No targeted minion, corpse or Pain Offering prerequisite is linked.",
+                "status": "validated",
+                "source": "poe2db.tw skill pages and pinned RePoE 1.0.0.2.4 gem tags; no minion or Pain Offering target is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill plus at most five supports per group; meta trigger direction and support categories checked Cast on Elemental Ailment + Comet is a meta trigger group; repeated supports need separate gem copies.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 support table; support positions follow 1.0.0 Stormweaver references; Cast on Elemental Ailment is a meta gem whose linked Comet is triggered; repeated support names require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "no new gem names at level 100; 20% quality is applied with Gemcutter's Prisms and is an authored target; duplicate supports need separate copies; supports are not guaranteed drops",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem data, PoB2 v0.25.0 gem table and observed 1.0.0 profiles; authored level-100 gear.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "authored links are target socket counts; minimum functioning links are named in the step prose",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports per socket group (six gems maximum); the listed links are target socket counts and do not assert acquired Jeweller sockets or uncut supports. Minimum functioning links are named in the step prose.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gem attribute weights, weapon-set requirements and authored gear attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, PoB2 v0.25.0 item bases and the authored gear in this step; any-Attribute passives and authored gear supply attributes; no exact character attributes are asserted beyond the pinned requirement weights.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; connected tree advances by added points only",
+                "status": "validated",
+                "source": "No refund or respec is required: this checkpoint extends the previous connected allocation; verified by scripts/builds-poe2/verify.mjs ordered tree delta. Refund gold cost is not applicable.",
+                "satisfied": true
+              }
+            ]
+          },
+          "gemQuality": 20
+        }
+      ]
+    }
+  },
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Tattered Robe",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "mods": [],
+        "rarity": "NORMAL",
+        "budget": "authored",
+        "ilvl": 1
+      }
+    ],
+    "campaign-orb": [
+      {
+        "slot": "Weapon 1",
+        "base": "Voltaic Staff",
+        "mods": [
+          "+1 to Level of all Lightning Spell Skills",
+          "36% increased Spell Damage"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "mods": [
+          "+20 to maximum Life",
+          "+15% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Hexer's Robe",
+        "mods": [
+          "+30 to maximum Energy Shield",
+          "+20 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Gloves",
+        "base": "Sombre Gloves",
+        "mods": [
+          "+15 to maximum Energy Shield",
+          "+15 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Boots",
+        "base": "Wrapped Sandals",
+        "mods": [
+          "10% increased Movement Speed",
+          "+15% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [
+          "+20 to maximum Life",
+          "Has 1 Charm Slot"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "mods": [
+          "+20 to maximum Life",
+          "+10 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "mods": [
+          "+20 to maximum Mana",
+          "+15% to Fire Resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Lazuli Ring",
+        "mods": [
+          "+20 to maximum Life",
+          "+20 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Voltaic Staff",
+        "mods": [
+          "+1 to Level of all Lightning Spell Skills",
+          "45% more Spell Damage",
+          "12% increased Cast Speed",
+          "+30 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "mods": [
+          "+35 to maximum Life",
+          "+20% to Lightning Resistance",
+          "+20 to maximum Energy Shield"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Hexer's Robe",
+        "mods": [
+          "+45 to maximum Energy Shield",
+          "+30 to maximum Life",
+          "+15% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Gloves",
+        "base": "Sombre Gloves",
+        "mods": [
+          "+20 to maximum Mana",
+          "+15 to maximum Energy Shield",
+          "+15% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Boots",
+        "base": "Wrapped Sandals",
+        "mods": [
+          "15% increased Movement Speed",
+          "+15% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "mods": [
+          "+30 to maximum Life",
+          "+20% to Fire Resistance",
+          "Has 1 Charm Slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% increased Cast Speed",
+          "+15 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+25 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+20 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 23
+      }
+    ],
+    "campaign-infusion": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "50% more Spell Damage",
+          "15% increased Cast Speed",
+          "Gain 8% of Damage as Extra Fire Damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Helmet",
+        "base": "Cultist Crown",
+        "mods": [
+          "+45 to maximum Life",
+          "+25 to maximum Energy Shield",
+          "+20% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Silk Robe",
+        "mods": [
+          "+60 to maximum Energy Shield",
+          "+40 to maximum Life",
+          "+15% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Gloves",
+        "base": "Pauascale Gloves",
+        "mods": [
+          "+25 to maximum Energy Shield",
+          "+25 to maximum Mana",
+          "+15% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Boots",
+        "base": "Lattice Sandals",
+        "mods": [
+          "20% increased Movement Speed",
+          "+20 to maximum Energy Shield",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "mods": [
+          "+35 to maximum Life",
+          "+30 to maximum Mana",
+          "+15% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+20 to Spirit",
+          "+10% increased Cast Speed",
+          "+25 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+25 to maximum Mana",
+          "+20 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 33
+      }
+    ],
+    "campaign-tempest": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "62% more Spell Damage",
+          "18% increased Cast Speed",
+          "Gain 8% of Damage as Extra Fire Damage",
+          "Gain 8% of Damage as Extra Lightning Damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Helmet",
+        "base": "Gold Circlet",
+        "mods": [
+          "+65 to maximum Life",
+          "+35 to maximum Energy Shield",
+          "+25% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Silk Robe",
+        "mods": [
+          "+80 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+20% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Gloves",
+        "base": "Pauascale Gloves",
+        "mods": [
+          "+30 to maximum Energy Shield",
+          "+30 to maximum Mana",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Boots",
+        "base": "Lattice Sandals",
+        "mods": [
+          "20% increased Movement Speed",
+          "+25 to maximum Energy Shield",
+          "+20% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "mods": [
+          "+45 to maximum Life",
+          "+30 to maximum Mana",
+          "+20% to Lightning Resistance",
+          "Has 1 Charm Slot"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+30 to Spirit",
+          "+12% increased Cast Speed",
+          "+30 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+30 to maximum Mana",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+25 to maximum Life",
+          "+20 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 41
+      }
+    ],
+    "campaign-prep": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+2 to Level of all Spell Skills",
+          "72% more Spell Damage",
+          "20% increased Cast Speed",
+          "Gain 10% of Damage as Extra Fire Damage",
+          "Gain 10% of Damage as Extra Lightning Damage"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Helmet",
+        "base": "Gold Circlet",
+        "mods": [
+          "+80 to maximum Life",
+          "+45 to maximum Energy Shield",
+          "+25% to Lightning Resistance",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Silk Robe",
+        "mods": [
+          "+100 to maximum Energy Shield",
+          "+55 to maximum Life",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Gloves",
+        "base": "Pauascale Gloves",
+        "mods": [
+          "+35 to maximum Energy Shield",
+          "+35 to maximum Mana",
+          "+20% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Boots",
+        "base": "Lattice Sandals",
+        "mods": [
+          "25% increased Movement Speed",
+          "+30 to maximum Energy Shield",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "mods": [
+          "+55 to maximum Life",
+          "+40 to maximum Mana",
+          "+20% to Fire Resistance",
+          "Has 2 Charm Slots"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lunar Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+12% increased Cast Speed",
+          "+25 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+35 to maximum Mana",
+          "+20 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+25 to maximum Mana",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 50
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "80% more Spell Damage",
+          "20% increased Cast Speed",
+          "Gain 12% of Damage as Extra Fire Damage",
+          "+40 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Chiming Staff",
+        "mods": [
+          "Grants Skill: Level 14 Sigil of Power",
+          "+1 to Level of all Spell Skills",
+          "+30 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 68,
+        "note": "Weapon Set 2; supplies Sigil of Power."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Kamasan Tiara",
+        "mods": [
+          "+90 to maximum Life",
+          "+120 to maximum Energy Shield",
+          "+25% to Lightning Resistance",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Votive Raiment",
+        "mods": [
+          "+30 to Spirit",
+          "+140 to maximum Energy Shield",
+          "+55 to maximum Life",
+          "+25% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Gloves",
+        "base": "Intricate Gloves",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "+35 to maximum Life",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Boots",
+        "base": "Flax Sandals",
+        "mods": [
+          "25% increased Movement Speed",
+          "+35 to maximum Energy Shield",
+          "+25% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "mods": [
+          "+100 to maximum Life",
+          "+60 to maximum Mana",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+15% increased Cast Speed",
+          "+35 to maximum Mana",
+          "+20 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+30% increased Mana Regeneration Rate",
+          "+35 to maximum Mana",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "mods": [
+          "+10% to all Elemental Resistances",
+          "+30 to maximum Life",
+          "+30 to maximum Mana",
+          "+20% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 68
+      }
+    ],
+    "maps-conversion": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "90% more Spell Damage",
+          "22% increased Cast Speed",
+          "Gain 12% of Damage as Extra Fire Damage",
+          "+40 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Chiming Staff",
+        "mods": [
+          "Grants Skill: Level 16 Sigil of Power",
+          "+2 to Level of all Spell Skills",
+          "+40 to maximum Mana",
+          "+20% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79,
+        "note": "Weapon Set 2; supplies Sigil of Power."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Sorcerous Tiara",
+        "mods": [
+          "+90 to maximum Life",
+          "+180 to maximum Energy Shield",
+          "+30% to Fire Resistance",
+          "+30% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Flowing Raiment",
+        "mods": [
+          "+30 to Spirit",
+          "+200 to maximum Energy Shield",
+          "+60 to maximum Life",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Gloves",
+        "base": "Intricate Gloves",
+        "mods": [
+          "+60 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+25% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Boots",
+        "base": "Covered Sabatons",
+        "mods": [
+          "25% increased Movement Speed",
+          "+50 to maximum Energy Shield",
+          "+30 to maximum Life",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "mods": [
+          "+110 to maximum Life",
+          "+70 to maximum Mana",
+          "+30% to Fire Resistance",
+          "+25% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+15% increased Cast Speed",
+          "+30% increased Spell Damage",
+          "+30 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Call of the Brotherhood",
+        "mods": [
+          "100% of Lightning Damage Converted to Cold Damage",
+          "+15 to Intelligence",
+          "30% increased Mana Regeneration Rate",
+          "25% increased Freeze Buildup"
+        ],
+        "rarity": "UNIQUE",
+        "budget": "authored",
+        "ilvl": 79,
+        "note": "Converts Spark and Orb of Storms lightning to cold; keep a rare ring until acquired."
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+30% increased Mana Regeneration Rate",
+          "+35 to maximum Mana",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 79
+      }
+    ],
+    "maps-ailments": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+3 to Level of all Spell Skills",
+          "95% more Spell Damage",
+          "24% increased Cast Speed",
+          "Gain 14% of Damage as Extra Fire Damage",
+          "+50 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Chiming Staff",
+        "mods": [
+          "Grants Skill: Level 18 Sigil of Power",
+          "+2 to Level of all Spell Skills",
+          "+50 to maximum Mana",
+          "+25% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84,
+        "note": "Weapon Set 2; supplies Sigil of Power."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Sorcerous Tiara",
+        "mods": [
+          "+100 to maximum Life",
+          "+220 to maximum Energy Shield",
+          "+35% to Fire Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Flowing Raiment",
+        "mods": [
+          "+30 to Spirit",
+          "+260 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Gloves",
+        "base": "Intricate Gloves",
+        "mods": [
+          "+80 to maximum Energy Shield",
+          "+50 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Boots",
+        "base": "Covered Sabatons",
+        "mods": [
+          "25% increased Movement Speed",
+          "+65 to maximum Energy Shield",
+          "+40 to maximum Life",
+          "+30% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "mods": [
+          "+120 to maximum Life",
+          "+80 to maximum Mana",
+          "+35% to Fire Resistance",
+          "+30% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+18% increased Cast Speed",
+          "+35% increased Spell Damage",
+          "+35 to maximum Life"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Call of the Brotherhood",
+        "mods": [
+          "100% of Lightning Damage Converted to Cold Damage",
+          "+18 to Intelligence",
+          "32% increased Mana Regeneration Rate",
+          "28% increased Freeze Buildup"
+        ],
+        "rarity": "UNIQUE",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+35% to Cold Resistance",
+          "+35% increased Mana Regeneration Rate",
+          "+45 to maximum Mana",
+          "+15% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 84
+      }
+    ],
+    "endgame-max": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+4 to Level of all Spell Skills",
+          "105% more Spell Damage",
+          "25% increased Cast Speed",
+          "Gain 15% of Damage as Extra Fire Damage",
+          "+60 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97,
+        "note": "High-tier rare staff target; Vilenta's Propulsion turns cast speed into Spark projectile speed."
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Chiming Staff",
+        "mods": [
+          "Grants Skill: Level 19 Sigil of Power",
+          "+2 to Level of all Spell Skills",
+          "+60 to maximum Mana",
+          "+30% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97,
+        "note": "Weapon Set 2; supplies Sigil of Power."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Sorcerous Tiara",
+        "mods": [
+          "+110 to maximum Life",
+          "+260 to maximum Energy Shield",
+          "+40% to Lightning Resistance",
+          "+35% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Flowing Raiment",
+        "mods": [
+          "+30 to Spirit",
+          "+300 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Gloves",
+        "base": "Intricate Gloves",
+        "mods": [
+          "+100 to maximum Energy Shield",
+          "+55 to maximum Life",
+          "+35% to Fire Resistance",
+          "+30% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Boots",
+        "base": "Covered Sabatons",
+        "mods": [
+          "30% increased Movement Speed",
+          "+80 to maximum Energy Shield",
+          "+40 to maximum Life",
+          "+35% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "mods": [
+          "+130 to maximum Life",
+          "+90 to maximum Mana",
+          "+40% to Fire Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+20% increased Cast Speed",
+          "+40% increased Spell Damage",
+          "+40 to maximum Life",
+          "+1 to Level of all Spell Skills"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Call of the Brotherhood",
+        "mods": [
+          "100% of Lightning Damage Converted to Cold Damage",
+          "+20 to Intelligence",
+          "35% increased Mana Regeneration Rate",
+          "30% increased Freeze Buildup"
+        ],
+        "rarity": "UNIQUE",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+35% to Cold Resistance",
+          "+40% increased Mana Regeneration Rate",
+          "+60 to maximum Mana",
+          "+18% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 97
+      }
+    ],
+    "endgame-level100": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ashen Staff",
+        "mods": [
+          "+4 to Level of all Spell Skills",
+          "115% more Spell Damage",
+          "28% increased Cast Speed",
+          "Gain 18% of Damage as Extra Fire Damage",
+          "+70 to maximum Mana"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100,
+        "note": "Level-100 target: higher damage and cast-speed rolls than the level-97 shell."
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Chiming Staff",
+        "mods": [
+          "Grants Skill: Level 20 Sigil of Power",
+          "+3 to Level of all Spell Skills",
+          "+70 to maximum Mana",
+          "+35% to Fire Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100,
+        "note": "Weapon Set 2; supplies Sigil of Power."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Sorcerous Tiara",
+        "mods": [
+          "+120 to maximum Life",
+          "+320 to maximum Energy Shield",
+          "+45% to Lightning Resistance",
+          "+40% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Flowing Raiment",
+        "mods": [
+          "+30 to Spirit",
+          "+380 to maximum Energy Shield",
+          "+80 to maximum Life",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Gloves",
+        "base": "Intricate Gloves",
+        "mods": [
+          "+130 to maximum Energy Shield",
+          "+60 to maximum Life",
+          "+40% to Fire Resistance",
+          "+35% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Boots",
+        "base": "Covered Sabatons",
+        "mods": [
+          "35% increased Movement Speed",
+          "+100 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+40% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "mods": [
+          "+140 to maximum Life",
+          "+100 to maximum Mana",
+          "+45% to Fire Resistance",
+          "+40% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "mods": [
+          "+40 to Spirit",
+          "+22% increased Cast Speed",
+          "+45% increased Spell Damage",
+          "+45 to maximum Life",
+          "+1 to Level of all Spell Skills"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Call of the Brotherhood",
+        "mods": [
+          "100% of Lightning Damage Converted to Cold Damage",
+          "+20 to Intelligence",
+          "35% increased Mana Regeneration Rate",
+          "30% increased Freeze Buildup"
+        ],
+        "rarity": "UNIQUE",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "mods": [
+          "+40% to Cold Resistance",
+          "+45% increased Mana Regeneration Rate",
+          "+75 to maximum Mana",
+          "+20% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "budget": "authored",
+        "ilvl": 100
+      }
+    ]
+  },
+  "charms": {
+    "campaign-orb": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 14
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 23
+      }
+    ],
+    "campaign-infusion": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 33
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 33
+      }
+    ],
+    "campaign-tempest": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 41
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 41
+      }
+    ],
+    "campaign-prep": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 50
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 50
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 68
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 68
+      }
+    ],
+    "maps-conversion": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 79
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 79
+      }
+    ],
+    "maps-ailments": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 84
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 84
+      }
+    ],
+    "endgame-max": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 97
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 97
+      }
+    ],
+    "endgame-level100": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "mods": [
+          "Used when you become Frozen",
+          "Recover Life when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "mods": [
+          "Used when you become Stunned",
+          "Also grants Guard"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 100
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "mods": [
+          "Used when you become Ignited",
+          "Recover Mana when used"
+        ],
+        "rarity": "MAGIC",
+        "budget": "authored",
+        "ilvl": 100
+      }
+    ]
+  },
+  "guide": {
+    "summary": {
+      "text": "Spark is the main skill from the first zone to level 100. Orb of Storms adds chaining bolts and infusions, Frost Bomb supplies exposure, and Elemental Weakness with Mana Tempest multiplies damage. In maps, Call of the Brotherhood converts lightning to cold, Shaper of Storms keeps shock, and Cast on Elemental Ailment drops Comet. The build is not yet playtested.",
+      "facts": [
+        "Spark is Tier 1 and available at level 1; Orb of Storms is Tier 5 and needs level 14; Mana Remnants is Tier 4 and needs level 10.",
+        "Mana Remnants and Siphon Elements reserve 30 Spirit each; Cast on Elemental Ailment reserves 100 Spirit.",
+        "Call of the Brotherhood converts 100% of Lightning Damage to Cold Damage and requires level 32; take Shaper of Storms before equipping it.",
+        "Pinned data split: passive tree and ascendancy geometry from GGG’s official 1.0.0 export; gem and item facts from RePoE 1.0.0.2.4 (0.5.5.10 base); PoB2 export uses v0.25.0. Not yet playtested; no DPS measurement is claimed."
+      ]
+    },
+    "leveling": {
+      "text": "Open with Spark, Frost Bomb and Flame Wall. At 14 add Orb of Storms and Mana Remnants once the Act 1 Spirit quest is done. Take Elemental Weakness at 22 and the first trial for Constant Gale and Mana Regeneration. Add Mana Tempest, Magnified Area II and the second trial at 40. Finish the campaign near 50 with Arctic Armour, keeping reservations within your quest Spirit.",
+      "facts": [
+        "Spark, Frost Bomb and Flame Wall are Tier 1 gems available at level 1; Orb of Storms is Tier 5 at level 14; Mana Remnants is Tier 4 at level 10.",
+        "First trial gate is level 22; second trial gate is level 40. Elemental Weakness and Mana Tempest are Tier 7 and need level 22.",
+        "Levels 1–22 are inferred from pinned 1.0 gem rules and dated 1.0 references; the level-50 bridge is authored."
+      ]
+    },
+    "maps": {
+      "text": "By level 68 take Elemental Equilibrium and Siphon Elements, add Sigil of Power on weapon set 2, and finish the Spirit quests for 100 Spirit. At 79 complete the fourth trial for Shaper of Storms, equip Call of the Brotherhood and add Cast on Elemental Ailment with Comet; drop Arctic Armour to fit 160 Spirit. Keep extra fire damage on the staff to ignite. Cast Orb of Storms and Frost Bomb before every pack and pre-place orbs for bosses.",
+      "facts": [
+        "Elemental Equilibrium turns Orb of Storms' Lightning Infusion into Cold for Spark and Frost Bomb's Cold Infusion into Fire.",
+        "Call of the Brotherhood requires level 32 and converts 100% of Lightning Damage to Cold; Shaper of Storms lets converted cold hits contribute to shock chance.",
+        "Third trial gate is level 60 and fourth trial gate is level 75; no step spends more than eight ascendancy points.",
+        "Cast on Elemental Ailment needs level 58 and reserves 100 Spirit; Comet needs level 41.",
+        "Sigil of Power sits on weapon set 2 with a Chiming Staff and reserves no Spirit."
+      ]
+    },
+    "bossing": {
+      "text": "Pre-place two or three Orbs of Storms, then apply Frost Bomb, Elemental Weakness, Sigil of Power from weapon set 2 and Mana Tempest. Stand near the orbs to make them fire, keep Spark flowing so Freeze, Shock and Ignite feed Cast on Elemental Ailment, and step out of Mana Tempest once the burst is cast. Keep Mana Remnants and Siphon Elements active; if Spirit is short in early maps, drop Arctic Armour first, and delay Cast on Elemental Ailment until the 160 Spirit setup is ready. Archmage is an alternative endgame direction that reserves 100 Spirit and conflicts with the Cast on Elemental Ailment budget; use it only with a high-Spirit gear set and without the Comet trigger.",
+      "facts": [
+        "Boss order: Orbs of Storms, Frost Bomb, Elemental Weakness, Sigil of Power, Mana Tempest, then Spark to trigger Comet.",
+        "Cast on Elemental Ailment reserves 100 Spirit; Mana Remnants and Siphon Elements reserve 30 each; the target Spirit pool is 160.",
+        "Mana Tempest drains 1% of maximum Mana per second and lingers for 2 seconds after you leave.",
+        "Archmage and Cast on Elemental Ailment both reserve 100 Spirit; do not run both without enough Spirit gear.",
+        "The build is not yet playtested and no DPS measurement is claimed."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Initial Spark Stormweaver guide for Conquerors of Wraeclast 1.0.0: Spark remains the main skill from level 1 to 100 while Orb of Storms, Frost Bomb, Mana Remnants, Siphon Elements and Elemental Weakness carry the campaign and maps.",
+        "Maps add Elemental Equilibrium and Sigil of Power, then Call of the Brotherhood, Shaper of Storms and Cast on Elemental Ailment with Comet; the level-100 target is authored.",
+        "Pinned data split: passive and ascendancy geometry from GGG’s official 1.0.0 export; gem and item facts from RePoE 1.0.0.2.4 (0.5.5.10 base); PoB2 export uses v0.25.0. Not yet playtested; no DPS measurement is claimed.",
+        "Evidence note: supplied 1.0.0 Stormweaver references anchor levels 23, 33, 41, 68, 79, 84 and 97; levels 1–22, 14, 50 and 100 are inferred or authored. Public poe.ninja Time Machine labels for Conquerors of Wraeclast (hour-3, hour-6, hour-12, hour-18, day-1, day-2, day-3) were present, but the pages returned a client-rendered shell with no character rows in text view, so no snapshot characters were recorded. Dated public 1.0 references were read on 2026-12-14: poe2db.tw gem and item pages, poe2source.com/build-guides/spark-stormweaver, conquestcapped.com/guides/path-of-exile-2/spark-comet-stormweaver-build/ and guides.craftman.dev/poe2/1.0/builds/spark-comet-stormweaver/."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-14"
+}
