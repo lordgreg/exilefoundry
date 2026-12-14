@@ -100,8 +100,11 @@ export function assertFrozenBuilds(before, after) {
 }
 function frozenBuilds() {
   return Object.fromEntries(readdirSync(buildsDir).filter(name => name.endsWith('.json') && name !== 'index.json').sort().map(name => {
-    const { measurements, pipeline, seedHash, patch, tree, steps, stepPlans, ratings, filter } = read(`${buildsDir}/${name}`);
-    return [name, { measurements, pipeline, seedHash, patch, tree, steps, stepPlans, ratings, filter }];
+    // Only the derived gem catalogue metadata may change. Guard the entire
+    // remaining compiled guide, including gear, ascendancy, bandit/Pantheon,
+    // configuration, nested snapshots, ratings and future authored fields.
+    const { gemInfo, ...frozen } = read(`${buildsDir}/${name}`);
+    return [name, frozen];
   }));
 }
 
