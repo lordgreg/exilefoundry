@@ -32,7 +32,7 @@ Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `EST
 - **Path of Exile 1** is live for both build guides and build-specific loot filters.
 - **Path of Exile 2** is live for build guides and a beta filter builder. The
   guides use the official `1.0.0` passive tree, while gem and item facts stay
-  on the pinned RePoE `0.5.5.10` data until a 1.0 export exists. The filter
+  on the pinned RePoE `1.0.0.2.4` export. The filter
   builder compiles on the beta capability channel, where every rule whose
   client behaviour is not verified carries a visible assumption instead of
   silent confidence.

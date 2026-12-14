@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the guide gear fact table from the pinned RePoE PoE 2 0.5.5.10 export.
+ * Build the guide gear fact table from the pinned RePoE PoE 2 export.
  *
  *   node scripts/extract-poe2-items.mjs
  *   node scripts/extract-poe2-items.mjs --base /path/base_items.json --unique /path/uniques.json
@@ -84,6 +84,7 @@ function main() {
   let basePath = null;
   let uniquePath = null;
   for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === '--check') continue;
     if (args[index] === '--base') basePath = resolve(args[++index] ?? '');
     else if (args[index] === '--unique') uniquePath = resolve(args[++index] ?? '');
     else fail(`Unknown argument: ${args[index]}`);
@@ -99,7 +100,7 @@ function main() {
       gameVersion: PIN.dataExport.split('.').slice(0, 3).join('.'),
       source: {
         ...SOURCE,
-        scope: 'Every base item and unique item in the pinned 0.5.5.10 export.',
+        scope: `Every base item and unique item in the pinned RePoE ${PIN.dataExport} export.`,
       },
       bases: byName(baseItems, (record) => ({
         itemClass: record.item_class ?? null,

@@ -65,7 +65,7 @@ provenance: the guide must name dated creator archives (`poebuilds.cc`,
 automated ladder scraping, undocumented GGG endpoints, poe.ninja builds-API use,
 authenticated data, and popularity or "top 10" claims. Check that a source from
 another patch is not presented as proof for the pinned 1.0 tree or the RePoE
-0.5.5.10 gem and item facts. Flag wholesale replication of one external guide or character, particularly
+1.0.0.2.4 gem and item facts. Flag wholesale replication of one external guide or character, particularly
 copied prose and rare equipment examples, and starter steps that assume luxury
 gear or a recreated endgame tree. Do not penalize shared optimal skills, links,
 ascendancy choices, mandatory uniques or effective passive paths. The PoE 2

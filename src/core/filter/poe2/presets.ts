@@ -23,6 +23,9 @@ export interface Poe2BuildFilterFocus {
   id: string;
   /** The family the build belongs to; supplies its defence tags. */
   familyId?: string;
+  /** Optional reviewed overrides for authored build-specific gear focus. */
+  armourTags?: readonly string[];
+  shieldTags?: readonly string[];
   classesByPhase: Readonly<Record<PresetPhase, readonly string[]>>;
 }
 
@@ -63,8 +66,8 @@ function familyFocus(
     return {
       ...empty,
       weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
-      armourTags: family?.armourTags ?? [],
-      shieldTags: family?.shieldTags ?? [],
+      armourTags: buildFocus.armourTags ?? family?.armourTags ?? [],
+      shieldTags: buildFocus.shieldTags ?? family?.shieldTags ?? [],
       excludedBases: family?.excludedBases ?? [],
       excludedMagicBases: family?.excludedMagicBases ?? [],
       excludedClasses: family?.excludedClasses ?? [],
@@ -368,6 +371,7 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   ...ARMOUR_CLASSES,
   ...JEWELLERY_CLASSES,
   ...FLASK_CLASSES,
+  'Traps',
 ];
 
 const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {

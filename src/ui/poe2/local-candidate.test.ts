@@ -129,6 +129,58 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
+  it('keeps authored focuses for the new evidence guides', () => {
+    const compile = (buildId: string, phase: 'campaign' | 'maps' | 'endgame') =>
+      compileLocalPoe2Filter({
+        state: { mode: 'build', buildId, phase, strictness: 'maps' === phase ? 'strict' : 'soft' },
+        rules: [],
+      });
+    const ravenous = compile('ravenous-swarm-infernalist', 'maps');
+    expect(ravenous.ok).toBe(true);
+    if (ravenous.ok) {
+      expect(classValues(ravenous.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Sceptres', 'Crest Shields', 'Tower Shields']),
+      );
+      expect(classValues(ravenous.rules ?? [], 'Show')).not.toContain('Wands');
+    }
+    const herald = compile('herald-of-chayula-acolyte-of-chayula', 'maps');
+    expect(herald.ok).toBe(true);
+    if (herald.ok) {
+      expect(classValues(herald.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears', 'Bucklers']),
+      );
+    }
+    const assassinCampaign = compile('assassin-shroud', 'campaign');
+    const assassinMaps = compile('assassin-shroud', 'maps');
+    expect(assassinCampaign.ok).toBe(true);
+    expect(assassinMaps.ok).toBe(true);
+    if (assassinCampaign.ok && assassinMaps.ok) {
+      expect(classValues(assassinCampaign.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Daggers', 'Traps']),
+      );
+      expect(classValues(assassinMaps.rules ?? [], 'Show')).toContain('Daggers');
+      expect(classValues(assassinMaps.rules ?? [], 'Show')).not.toContain('Traps');
+      expect(
+        assassinMaps.evaluate({
+          className: 'Helmets', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 0, baseEnergyShield: 80,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({
+          className: 'Body Armours', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 400, baseEnergyShield: 0,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 80 }),
+      ).toMatchObject({ action: 'Hide' });
+      expect(
+        assassinCampaign.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 20 }),
+      ).toMatchObject({ action: 'Show' });
+    }
+  });
+
   it('hides off-focus weapons in the bow build filter', () => {
     const compiled = compileLocalPoe2Filter({
       state: {

@@ -17,10 +17,10 @@
  *
  * This step needs the pinned PoB 2 checkout and a LuaJIT with lua-utf8. It is
  * not part of `npm test` or the browser build. Use `pob:check:poe2` to verify
- * the live-generated browser code against the pinned PoB2 runtime. PoB 2 v0.25.0 sources use
- * compound assignment (`+=`), optional chaining (`?.`) and `continue`, so the
- * LuaJIT must parse them; LuaJIT 2.1.1784580905 (the upstream test image) does,
- * older 2.1 builds do not.
+ * the live-generated browser code against the pinned PoB2 runtime. The pinned
+ * PoB 2 sources use compound assignment (`+=`), optional chaining (`?.`) and
+ * `continue`, so the LuaJIT must parse them; LuaJIT 2.1.1784580905 (the
+ * upstream test image) does, older 2.1 builds do not.
  *
  * Usage:
  *   POB2_LUAJIT=/path/to/luajit POB2_LUA_CPATH=/path/to/lua/5.1 \
