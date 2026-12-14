@@ -703,7 +703,7 @@
                 "maximum Energy Shield",
                 "+ to Level of all Chaos Spell Skills"
               ],
-              "note": "No off-hand slot is modelled; keep the focus in the same weapon set as the wand."
+              "note": "Keep the focus in the same weapon set as the wand."
             },
             {
               "slot": "boots",
@@ -920,7 +920,7 @@
                 "+ to Level of all Chaos Spell Skills",
                 "cast speed"
               ],
-              "note": "Kept in the same weapon set as the wand; no specific off-hand item is listed here."
+              "note": "Kept in the same weapon set as the wand."
             },
             {
               "slot": "body armour",
@@ -1371,7 +1371,7 @@
                 "check": "equipment-requirement",
                 "context": "Chiming Staff in weapon set 2 grants Sigil of Power",
                 "status": "inferred",
-                "source": "Authored level-45 gear places a Chiming Staff in weapon set 2; the base grants Sigil of Power. The focus in set 1 is described in prose and not modelled.",
+                "source": "Authored level-45 gear places a Chiming Staff in weapon set 2; the base grants Sigil of Power. The focus in set 1 is authored in the Weapon 2 slot.",
                 "satisfied": true
               },
               {
@@ -2123,9 +2123,16 @@
         "Despair uses Focused Curse and Efficiency II so it lands through Whispers of Doom's doubled delay without tripling its mana cost; Temporal Chains is self-cast until Blasphemy is affordable at 70.",
         "The endgame tree refunds Night's Bite (hit damage) and Open Mind (mana regeneration) for the Withered Effect smalls and Wither Away, then adds Dark Entries and Patient Barrier at level 100."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Added the missing focus in the wand set and removed the old one-main-hand-slot notes."
+      ]
     }
   ],
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "gear": {
     "campaign-contagion": [
       {
@@ -2137,8 +2144,18 @@
         "mods": [
           "15% increased Spell Damage",
           "+8 to maximum Mana"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Twig Focus",
+        "mods": [
+          "+10 to maximum Energy Shield",
+          "+5 to maximum Mana"
         ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2232,8 +2249,18 @@
         "mods": [
           "25% increased Spell Damage",
           "+1 to Level of all Chaos Spell Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Woven Focus",
+        "mods": [
+          "+15 to maximum Energy Shield",
+          "+10 to maximum Mana"
         ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2330,8 +2357,18 @@
         "mods": [
           "+1 to Level of all Chaos Spell Skills",
           "25% increased Spell Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Engraved Focus",
+        "mods": [
+          "+25 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills"
         ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        "rarity": "MAGIC",
+        "ilvl": 19,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2431,8 +2468,19 @@
           "+1 to Level of all Chaos Spell Skills",
           "30% increased Spell Damage",
           "18% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Tonal Focus",
+        "mods": [
+          "+40 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills",
+          "10% increased Cast Speed"
         ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2536,8 +2584,20 @@
           "+1 to Level of all Chaos Spell Skills",
           "35% increased Spell Damage",
           "20% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Voodoo Focus",
+        "mods": [
+          "+55 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills",
+          "10% increased Cast Speed",
+          "+15% to Cold Resistance"
         ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        "rarity": "RARE",
+        "ilvl": 36,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2644,8 +2704,7 @@
           "+2 to Level of all Chaos Spell Skills",
           "40% increased Spell Damage",
           "20% increased Cast Speed"
-        ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        ]
       },
       {
         "slot": "Weapon 1 Swap",
@@ -2658,6 +2717,19 @@
           "60% increased Spell Damage"
         ],
         "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Wreath Focus",
+        "mods": [
+          "+75 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills",
+          "12% increased Cast Speed",
+          "+20% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2764,8 +2836,7 @@
           "+2 to Level of all Chaos Spell Skills",
           "45% increased Spell Damage",
           "22% increased Cast Speed"
-        ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        ]
       },
       {
         "slot": "Weapon 1 Swap",
@@ -2778,6 +2849,19 @@
           "70% increased Spell Damage"
         ],
         "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Druidic Focus",
+        "mods": [
+          "+100 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills",
+          "14% increased Cast Speed",
+          "+25% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2886,8 +2970,7 @@
           "+2 to Level of all Chaos Spell Skills",
           "50% increased Spell Damage",
           "25% increased Cast Speed"
-        ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        ]
       },
       {
         "slot": "Weapon 1 Swap",
@@ -2900,6 +2983,20 @@
           "80% increased Spell Damage"
         ],
         "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sacred Focus",
+        "mods": [
+          "+125 to maximum Energy Shield",
+          "+1 to Level of all Chaos Spell Skills",
+          "16% increased Cast Speed",
+          "+25% to Cold Resistance",
+          "+15% to Chaos Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -3010,8 +3107,7 @@
           "55% increased Spell Damage",
           "25% increased Cast Speed",
           "+30 to maximum Mana"
-        ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        ]
       },
       {
         "slot": "Weapon 1 Swap",
@@ -3024,6 +3120,20 @@
           "90% increased Spell Damage"
         ],
         "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sacred Focus",
+        "mods": [
+          "+145 to maximum Energy Shield",
+          "+2 to Level of all Chaos Spell Skills",
+          "18% increased Cast Speed",
+          "+28% to Cold Resistance",
+          "+18% to Chaos Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -3134,8 +3244,7 @@
           "+1 to Level of all Spell Skills",
           "70% increased Spell Damage",
           "30% increased Cast Speed"
-        ],
-        "note": "The focus in the other hand is described in prose: the model has one main-hand slot, so its maximum Energy Shield and spell levels are not in this item."
+        ]
       },
       {
         "slot": "Weapon 1 Swap",
@@ -3148,6 +3257,20 @@
           "100% increased Spell Damage"
         ],
         "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Sacred Focus",
+        "mods": [
+          "+180 to maximum Energy Shield",
+          "+2 to Level of all Chaos Spell Skills",
+          "20% increased Cast Speed",
+          "+30% to Cold Resistance",
+          "+25% to Chaos Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",

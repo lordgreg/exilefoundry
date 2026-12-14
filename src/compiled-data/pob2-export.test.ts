@@ -86,7 +86,7 @@ describe('published PoB 2 exports', () => {
     const dualSnapshot = poe2CanonicalCheckpoint(traps, dualDaggers.id);
     expect(dualSnapshot.gear.some((item) => item.slot === 'Weapon 1 Swap')).toBe(false);
     const spirit = POE2_GUIDES.find((guide) => guide.id === 'minion-army-spirit-walker')!;
-    expect(poe2CanonicalCheckpoint(spirit, 'maps-entry').gear.find((item) => item.slot === 'Weapon 2 Swap')?.base).toBe('Spiked Buckler');
+    expect(poe2CanonicalCheckpoint(spirit, 'maps-entry').gear.find((item) => item.slot === 'Weapon 2')?.base).toBe('Spiked Buckler');
     const arc = POE2_GUIDES.find((guide) => guide.id === 'arc-stormweaver')!;
     const exported = await generatePob2(arc);
     expect(exported.xml).toMatch(/<Slot name="Weapon 1 Swap" itemId="/);
