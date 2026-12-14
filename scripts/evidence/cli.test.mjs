@@ -1,3 +1,4 @@
+import { generatePob1 } from '../../src/core/builds/pob1-export.mjs';
 import { generatePob2 } from '../../src/core/poe2/pob2-export.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,7 +65,7 @@ test('both game formats and real authored guide comparison', () => {
 });
 test('repository PoB exports decode with active character level and gear coverage', async () => {
   for (const [game, code, expectedLevel] of [
-    ['poe1', readFileSync('public/builds/absolution-guardian.pob', 'utf8').trim(), 90],
+    ['poe1', (await generatePob1(read('src/generated/poe1/builds/absolution-guardian.json'))).code, 1],
     ['poe2', (await generatePob2(read('src/builds-poe2/minion-army-spirit-walker.json'))).code, 1],
   ]) {
     const id = 'test-' + randomUUID();
@@ -73,12 +74,16 @@ test('repository PoB exports decode with active character level and gear coverag
       run('import', game, id, code + '\n');
       const observed = read(local + '/analysis.json').cohorts[0].levels[0];
       assert.equal(observed.level, expectedLevel);
-      if (game === 'poe2') assert.equal(observed.representative.nodes.length, 0);
-      else {
-        assert.ok(observed.representative.nodes.length > 0);
-        assert.ok(observed.supports.length > 0);
+      if (game === 'poe2') {
+        assert.equal(observed.representative.nodes.length, 0);
+        assert.equal(observed.missingGear, 0);
+      } else {
+        // The level-1 opening is deliberately unallocated, with no authored
+        // equipment or skill snapshot before the first measured checkpoint.
+        assert.ok(observed.representative.nodes.length <= 1);
+        assert.equal(observed.supports.length, 0);
+        assert.equal(observed.missingGear, 1);
       }
-      assert.equal(observed.missingGear, 0);
     } finally { rmSync(local, { recursive: true, force: true }); }
   }
 });

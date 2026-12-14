@@ -647,7 +647,7 @@ function BuildGuideBody({ build }: { build: Build }) {
             </section>
           )}
 
-          {build.pob && <PathOfBuildingPanel buildId={build.id} pob={build.pob} />}
+          {build.measurements && <PathOfBuildingPanel buildId={build.id} poe1Build={build} />}
 
           <section aria-labelledby="filter">
             <h3

@@ -553,13 +553,14 @@ steps:
             note: Bench chaos resistance.
 
 ascendancyOrder:
-  - { node: headsman, lab: 1 }
+  # Headsman is behind Bane of Legends; the prerequisite must be allocated first.
+  - { node: bane-of-legends, lab: 1 }
   - { node: attack-damage-attack-speed, lab: 1 }
   - { node: brutal-fervour, lab: 2 }
   - { node: attack-damage-life-leech, lab: 2 }
   - { node: endless-hunger, lab: 3 }
   - { node: attack-damage-life-leech-b, lab: 3 }
-  - { node: bane-of-legends, lab: 4 }
+  - { node: headsman, lab: 4 }
   - { node: attack-damage-attack-speed-b, lab: 4 }
 
 bandit: kill-all

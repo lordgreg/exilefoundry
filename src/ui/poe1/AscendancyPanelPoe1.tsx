@@ -66,6 +66,7 @@ function OfficialAscendancyGraph({
   if (!topology?.nodes.length) return null;
   const bySkill = new Map(topology.nodes.map((node) => [node.id, node]));
   const selectedIds = new Set(selectedNodeIds.filter((id) => bySkill.has(id)));
+  const hasExactPath = selectedNodeIds.length > 0;
   const labBySkill = new Map<number, number>();
   const unresolved: string[] = [];
   const mapping = poe1AscendancyNodeIds.ascendancies as Record<string, Record<string, number>>;
@@ -76,20 +77,29 @@ function OfficialAscendancyGraph({
       ? undefined
       : topology.nodes.find((candidate) =>
         candidate.id === officialId && candidate.name === authored?.name);
-    if (node) {
+    if (hasExactPath) {
+      // An authored minor-node slug can map to a same-named node on another
+      // branch. Use the exact allocated node when it is unambiguous.
+      const candidates = topology.nodes.filter((candidate) =>
+        selectedIds.has(candidate.id) && candidate.name === authored?.name);
+      const allocated = node && selectedIds.has(node.id)
+        ? node
+        : candidates.length === 1 ? candidates[0] : undefined;
+      if (allocated) labBySkill.set(allocated.id, point.lab);
+    } else if (node) {
       selectedIds.add(node.id);
       labBySkill.set(node.id, point.lab);
     } else {
       unresolved.push(point.node);
     }
   }
-  // Light the root and the path to every authored notable. Measured path IDs
-  // are a subset of that path, but a step without a measurement would
-  // otherwise leave the chosen notables floating away from the start node.
+  // Exact checkpoint paths are authoritative. Duplicate-name minor nodes can
+  // otherwise light a second branch. Only infer paths for unmeasured steps.
   const startId = topology.startId
     ?? topology.nodes.find((node) => node.name === ascendancy.name)?.id;
   if (startId !== undefined) {
-    for (const id of ascendancyPathIds(topology.edges, startId, [...labBySkill.keys()])) {
+    if (hasExactPath) selectedIds.add(startId);
+    else for (const id of ascendancyPathIds(topology.edges, startId, [...labBySkill.keys()])) {
       selectedIds.add(id);
     }
   }
