@@ -400,6 +400,31 @@
           "additionalProperties": {
             "$ref": "#/$defs/passiveNodeIds"
           }
+        },
+        "attributeOverrides": {
+          "type": "object",
+          "description": "Per-step assignments for choice nodes named Attribute (+5 to Strength, Dexterity or Intelligence). Each listed node id must also appear in that step's checkpoint.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "strength": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              },
+              "dexterity": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              },
+              "intelligence": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
         }
       }
     },

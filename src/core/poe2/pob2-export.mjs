@@ -15,11 +15,15 @@ export function compactPob2Metadata(tree, gems, pin = metadata) {
         ascendancies: sorted(Object.fromEntries(Object.entries(value.ascendancies).map(([key, asc]) => [key, { ascendClassId: asc.ascendClassId }]))),
       }]))),
       nodes: sorted(Object.fromEntries(Object.entries(tree.nodes).map(([id, n]) => [id, { type: n.type, ascendancyName: n.ascendancyName }]))),
-      bases: sorted(tree.bases),
+      bases: sorted(Object.fromEntries(Object.entries(tree.bases).map(([name, base]) => [name, {
+        type: base.type,
+        ...(base.implicit ? { implicit: base.implicit } : {}),
+      }]))),
       uniques: sorted(tree.uniques),
     },
     gems: sorted(Object.fromEntries(Object.entries(gems).map(([name, records]) => [name, records.map(r => ({
-      id: r.id, variantId: r.variantId, skillId: r.skillId, support: r.support, meta: r.meta, naturalMaxLevel: r.naturalMaxLevel,
+      id: r.id, gameId: r.gameId, variantId: r.variantId, skillId: r.skillId, support: r.support, meta: r.meta,
+      naturalMaxLevel: r.naturalMaxLevel, levelRequirements: r.levelRequirements,
     }))]))),
   };
 }

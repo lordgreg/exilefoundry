@@ -103,6 +103,11 @@ export interface Poe2Guide {
     targets: string[];
     checkpoints?: Record<string, number[]>;
     ascendancyAllocations?: Record<string, number[]>;
+    attributeOverrides?: Record<string, {
+      strength?: number[];
+      dexterity?: number[];
+      intelligence?: number[];
+    }>;
   };
   gear?: Record<string, GearItem[]>;
   charms?: Record<string, GearItem[]>;

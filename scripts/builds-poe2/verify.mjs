@@ -531,6 +531,38 @@ function verifyGuide(guidePath) {
     }
   }
 
+  const attributeOverrides = guide.tree?.attributeOverrides ?? {};
+  for (const [stepId, choices] of Object.entries(attributeOverrides)) {
+    if (!checkpoints[stepId]) {
+      errors.push(`${idLabel}: attributeOverrides "${stepId}" has no matching tree checkpoint`);
+      continue;
+    }
+    const allocated = new Set((checkpoints[stepId] ?? []).map(Number));
+    const claimed = new Set();
+    for (const key of ['strength', 'dexterity', 'intelligence']) {
+      const ids = Array.isArray(choices?.[key]) ? choices[key] : [];
+      for (const raw of ids) {
+        const id = Number(raw);
+        if (!Number.isInteger(id) || !allocated.has(id)) {
+          errors.push(`${idLabel}: attributeOverrides "${stepId}" ${key} node ${raw} is not in the checkpoint`);
+          continue;
+        }
+        if (nodeById.get(id)?.name !== 'Attribute') {
+          errors.push(`${idLabel}: attributeOverrides "${stepId}" ${key} node ${id} is not an Attribute choice node`);
+        }
+        if (claimed.has(id)) {
+          errors.push(`${idLabel}: attributeOverrides "${stepId}" assigns node ${id} to more than one attribute`);
+        }
+        claimed.add(id);
+      }
+    }
+    const allocatedAttributes = [...allocated].filter((id) => nodeById.get(id)?.name === 'Attribute');
+    const unassigned = allocatedAttributes.filter((id) => !claimed.has(id));
+    if (unassigned.length > 0 && Object.values(choices ?? {}).some((ids) => Array.isArray(ids) && ids.length > 0)) {
+      warnings.push(`${idLabel}: attributeOverrides "${stepId}" leaves Attribute nodes unassigned: ${unassigned.join(', ')}`);
+    }
+  }
+
   if (start !== null && Object.keys(checkpoints).length > 0) {
     const ordered = Object.entries(checkpoints).sort(
       (a, b) => stepLevel(checkpoints, steps, a[0]) - stepLevel(checkpoints, steps, b[0]),
