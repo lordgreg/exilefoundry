@@ -50,6 +50,9 @@ describe('FolderSyncPanel', () => {
     const state = folder();
     const { host, button, onDownload } = mount(state);
     expect(button('Choose folder')?.className).toContain('bg-gold-400');
+    expect(button('Download .filter')?.className).toContain('border-ink-600');
+    expect(button('Download .filter')?.className).not.toContain('bg-gold-400');
+    expect(button('Download .filter')?.parentElement?.className).toContain('ml-auto');
     expect(button('Save to folder')).toBeUndefined();
     expect(host.querySelector('input')).toBeNull();
     expect(host.querySelector('[aria-label="Filters folder options"]')).toBeNull();
@@ -65,6 +68,12 @@ describe('FolderSyncPanel', () => {
     const { host, button, onClear } = mount(state);
     const menu = host.querySelector('summary[aria-label="Filters folder options"]')?.closest('details');
     expect(menu).toBeTruthy();
+    const download = button('Download .filter');
+    expect(download?.className).toContain('border-ink-600');
+    expect(download?.className).not.toContain('bg-gold-400');
+    expect(download?.parentElement).toBe(menu?.parentElement);
+    expect(download?.nextElementSibling).toBe(menu);
+    expect(menu?.parentElement?.className).toContain('justify-end');
     expect(menu?.className).toContain('relative');
     expect(menu?.className).not.toContain('open:basis-full');
     expect(menu?.querySelector('div')?.className).toContain('absolute right-0 top-full');

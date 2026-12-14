@@ -223,9 +223,11 @@ export default function FolderSyncPanel({
   const prominent = 'rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 disabled:opacity-40';
   const secondary = 'rounded-lg border border-ink-600 px-3 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 disabled:opacity-40';
 
+  const compactSecondary = 'inline-flex items-center gap-1.5 rounded border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 disabled:opacity-40';
+
   const download = (primary: boolean) => (
     <button type="button" onClick={() => onDownload(fileName)} disabled={downloadDisabled}
-      className={primary ? prominent : secondary}>
+      className={compact ? compactSecondary : primary ? prominent : secondary}>
       {downloadLabel}
     </button>
   );
@@ -255,43 +257,45 @@ export default function FolderSyncPanel({
             Grant access
           </button>
         )}
-        {download(!folder.supported || (connected && !needsAccess))}
         {save}
-        {connected && (
-          <details ref={optionsRef} className="relative ml-auto shrink-0"
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                event.preventDefault();
-                event.currentTarget.open = false;
-                event.currentTarget.querySelector('summary')?.focus();
-              }
-            }}>
-            <summary aria-label={`${title} options`}
-              className="ml-auto w-fit cursor-pointer list-none rounded-lg border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-300 hover:border-gold-400 hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 [&::-webkit-details-marker]:hidden">
-              Options <span aria-hidden>▾</span>
-            </summary>
-            <div className="absolute right-0 top-full z-30 mt-1 flex w-max min-w-[10rem] max-w-[calc(100vw-2.5rem)] flex-col gap-1 rounded-lg border border-ink-600 bg-ink-900 p-1.5 text-xs shadow-xl
-              [&_button]:break-words [&_button]:text-left [&_button]:whitespace-normal"
-              onClick={(event) => {
-                if (!(event.target instanceof Element) || !event.target.closest('button:not(:disabled)')) return;
-                const disclosure = event.currentTarget.closest('details');
-                if (disclosure) {
-                  disclosure.open = false;
-                  disclosure.querySelector('summary')?.focus();
+        <div className="ml-auto flex max-w-full shrink-0 items-center justify-end gap-2">
+          {download(false)}
+          {connected && (
+            <details ref={optionsRef} className="relative shrink-0"
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector('summary')?.focus();
                 }
               }}>
-              <button type="button" onClick={() => void folder.choose()} disabled={folder.busy}
-                className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Change folder</button>
-              {testNeeded && (
-                <button type="button" onClick={() => void folder.test()} disabled={folder.busy}
-                  className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Test access</button>
-              )}
-              <button type="button" onClick={() => void folder.forget()} disabled={folder.busy}
-                className="rounded px-2 py-1.5 text-zinc-300 hover:bg-ink-800 disabled:opacity-40">Forget</button>
-              {extraActions}
-            </div>
-          </details>
-        )}
+              <summary aria-label={`${title} options`}
+                className="ml-auto w-fit cursor-pointer list-none rounded border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 [&::-webkit-details-marker]:hidden">
+                Options <span aria-hidden>▾</span>
+              </summary>
+              <div className="absolute right-0 top-full z-30 mt-1 flex w-max min-w-[10rem] max-w-[calc(100vw-2.5rem)] flex-col gap-1 rounded-lg border border-ink-600 bg-ink-900 p-1.5 text-xs shadow-xl
+                [&_button]:break-words [&_button]:text-left [&_button]:whitespace-normal"
+                onClick={(event) => {
+                  if (!(event.target instanceof Element) || !event.target.closest('button:not(:disabled)')) return;
+                  const disclosure = event.currentTarget.closest('details');
+                  if (disclosure) {
+                    disclosure.open = false;
+                    disclosure.querySelector('summary')?.focus();
+                  }
+                }}>
+                <button type="button" onClick={() => void folder.choose()} disabled={folder.busy}
+                  className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Change folder</button>
+                {testNeeded && (
+                  <button type="button" onClick={() => void folder.test()} disabled={folder.busy}
+                    className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Test access</button>
+                )}
+                <button type="button" onClick={() => void folder.forget()} disabled={folder.busy}
+                  className="rounded px-2 py-1.5 text-zinc-300 hover:bg-ink-800 disabled:opacity-40">Forget</button>
+                {extraActions}
+              </div>
+            </details>
+          )}
+        </div>
       </div>
       {!folder.supported && (
         <details className="mt-1 text-[11px] text-zinc-400">
