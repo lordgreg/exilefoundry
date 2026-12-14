@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ThemeId } from '../../core/filter/themes.ts';
 import type { GameId } from '../../core/games/types.ts';
 import type { FilterFileInfo } from '../../sync/file-system.ts';
@@ -90,23 +91,32 @@ const STORED_BADGE_GLYPH: Record<StoredFilterStatus, string> = {
   problem: '!',
 };
 
-/** A saved-filter count on a selection card; the colour is the worst status. */
-function StoredFilterBadge({ counts }: { counts?: StoredFilterCounts }) {
-  const status = storedFilterStatus(counts);
-  if (!counts || !status) return null;
+/** Shared saved-file status vocabulary for filter cards and guide files. */
+export function StoredFileBadge({ status, children, title }: {
+  status: StoredFilterStatus;
+  children?: ReactNode;
+  title?: string;
+}) {
   return (
     <span
-      title={describeStoredCounts(counts)}
-      aria-label={describeStoredCounts(counts)}
+      title={title}
+      aria-label={title}
       className={cx(
         'inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium leading-none',
         STORED_BADGE_STYLE[status],
       )}
     >
       <span aria-hidden="true">{STORED_BADGE_GLYPH[status]}</span>
-      {counts.total}
+      {children}
     </span>
   );
+}
+
+/** A saved-filter count on a selection card; the colour is the worst status. */
+function StoredFilterBadge({ counts }: { counts?: StoredFilterCounts }) {
+  const status = storedFilterStatus(counts);
+  if (!counts || !status) return null;
+  return <StoredFileBadge status={status} title={describeStoredCounts(counts)}>{counts.total}</StoredFileBadge>;
 }
 
 function StoredFilterLegend({ summary }: { summary: StoredFilterSummary }) {

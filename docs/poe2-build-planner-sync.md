@@ -25,8 +25,8 @@ remembers each folder independently, so connecting one never changes the other.
 3. Choose **Choose folder**.
 4. Select the `BuildPlanner` folder inside your Path of Exile 2 documents
    directory.
-5. Choose **Grant access** if the browser asks.
-6. Choose **Test access** and wait for **read/write OK**.
+5. Click **Permission needed** if the browser requires renewed access.
+6. After selecting a folder or granting access, wait for **read/write OK**.
 
 | Platform | BuildPlanner folder |
 |---|---|
@@ -43,19 +43,20 @@ first.
 
 ## Write the first copy
 
-Choose **Save to BuildPlanner folder**. ExileFoundry validates the generated
-file name and JSON one more time before writing, then:
+Click the **Not saved locally** status in the Build Planner row. ExileFoundry
+validates the generated file name and JSON one more time before writing, then:
 
 - writes `exilefoundry-<guide-id>.build`,
 - keeps the previous contents as `.build.bak` when a file already existed,
 - stores a snapshot with the file name and a hash of the exact text it wrote.
 
-After that, the button changes to **Update in folder** when the guide on screen
-produces different content from the copy last written.
+The status is **Up to date** once the saved file matches the guide, or **Update
+required** when the generated content differs. Click the status to write the
+current export. ExileFoundry always uses the generated file name, so it can
+reliably match the file to the guide.
 
-You can also **Download .build** or **Copy JSON** instead of writing to the
-folder. Those paths do not create or update a snapshot, so they never enable an
-automatic rewrite.
+**Download .build** saves a separate copy through the browser. Downloads do not
+create or update a snapshot, so they never enable an automatic rewrite.
 
 ## When the file is updated automatically
 
@@ -97,10 +98,10 @@ on screen until you close it, so the reason is not missed.
 
 | Popup detail | Meaning | What to do |
 |---|---|---|
-| **Grant folder write access… the sync retries automatically** | The folder is connected but the browser has not granted write permission. | Choose **Grant access**. The automatic update retries after the permission changes. |
-| **The file changed outside ExileFoundry…** | The bytes no longer match the snapshot, so replacing it could lose your edit. | Inspect the file, then use **Update in folder** when you are ready. |
-| **The previous file is no longer in the folder…** | It was moved, renamed, or deleted. | Save the file again from the Build Planner section. |
-| **The existing file was kept** after a write error | The folder could not be written, or the write could not be verified. | Run **Test access**, fix the folder permissions, then save again. |
+| **Grant folder write access… the sync retries automatically** | The folder is connected but the browser has not granted write permission. | Click **Permission needed**. The automatic update retries after the permission changes. |
+| **The file changed outside ExileFoundry…** | The bytes no longer match the snapshot, so replacing it could lose your edit. | Inspect the file, then click **Needs attention** when you are ready and confirm the replacement if prompted. |
+| **The previous file is no longer in the folder…** | It was moved, renamed, or deleted. | Click **Not saved locally** to save the generated file again. |
+| **The existing file was kept** after a write error | The folder could not be written, or the write could not be verified. | Fix the folder permissions, use **Test access** if shown, then save again. |
 
 When no snapshot exists, the automatic update stays silent. That is deliberate:
 ExileFoundry does not create a Build Planner file just because a guide page was
@@ -109,23 +110,24 @@ opened. The first copy always needs an explicit save.
 ## Updating after a guide changes
 
 Guides are authored and updated over time. When a newer guide revision produces
-different content, use **Update in folder**, or let the verified automatic
+different content, click **Update required**, or let the verified automatic
 update run while the page is open. Both paths keep the previous file as `.bak`.
 
-If you keep your own copy, compare the `.build` file's content before replacing
-it. The Build Planner section has a **Show the file** detail with the exact JSON
-ExileFoundry generated.
+If you keep your own copy, use **Download .build** and compare its content before
+replacing it. A modified or untracked file is not overwritten automatically.
+You can use **Clear local .build** in the folder actions to remove a saved file
+that still matches ExileFoundry's snapshot; the folder and backups are kept.
 
 ## Troubleshooting
 
 | What you see | Likely cause | Fix |
 |---|---|---|
 | **not connected** | No BuildPlanner folder handle is stored, or you forgot the folder. | Choose the folder again. |
-| **permission needed** | The browser kept the handle but the write grant expired. | Choose **Grant access**, then **Test access**. |
-| **permission granted** but no read/write proof | The folder was restored without testing it. | Choose **Test access**. |
-| **read only** | The operating system blocks writes to the Path of Exile 2 folder. | Fix the folder permissions on your OS, then test again. |
+| **permission needed** | The browser kept the handle but the write grant expired. | Click **Permission needed** to grant access again. |
+| **permission granted** | The remembered folder's browser permission is still granted. | No action is needed; verified automatic sync runs when applicable. |
+| **read only** | The operating system blocks writes to the Path of Exile 2 folder. | Fix the folder permissions on your OS, then use **Test access** if shown. |
 | The game does not show the build | The chosen folder may not be the game's `BuildPlanner` folder, or the file name is unexpected. | Check the Windows or Linux path above, then save the file again. |
-| **Build Planner sync failed** | The file changed outside ExileFoundry, was removed, or the write failed. | Use **Update in folder** or **Save to BuildPlanner folder** after checking the folder. |
+| **Build Planner sync failed** | The file changed outside ExileFoundry, was removed, or the write failed. | Check the folder, then click the displayed file status to save or update. |
 
 ## Browser and privacy limits
 

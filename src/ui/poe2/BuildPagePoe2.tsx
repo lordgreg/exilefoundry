@@ -10,8 +10,7 @@ import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
 import FeedbackPanel from '../FeedbackPanel.tsx';
-import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
-import BuildPlannerExport from '../build/BuildPlannerExport.tsx';
+import BuildFilesPanel from '../build/BuildFilesPanel.tsx';
 import PassiveTreePoe2 from './PassiveTreePoe2.tsx';
 import GemsPoe2 from './GemsPoe2.tsx';
 import QuickStart from '../build/QuickStart.tsx';
@@ -39,7 +38,6 @@ import { guideChips, titleCase } from './guide-chips.ts';
 import { allocatedAscendancyAwards } from './poe2-ascendancy.ts';
 import { usePoe2AscendancyIds } from './poe2-tree-geometry.ts';
 import { poe2TrialMilestone } from './poe2-trials.ts';
-import type { Poe2Phase, Poe2Strictness } from './candidate-state.ts';
 import { JsonLd } from '../seo/JsonLd.tsx';
 import { truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
@@ -53,31 +51,9 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'gear', label: 'Gear', nested: true },
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
-  { id: 'pob', label: 'Path of Building' },
-  { id: 'build-planner', label: 'Build Planner' },
-  { id: 'filter', label: 'Filter' },
+  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
-
-/** The guide maps onto the builder's phase and strictness ids, not labels. */
-const FILTER_LINKS: readonly {
-  label: string;
-  phase: Poe2Phase;
-  strictness: Poe2Strictness;
-}[] = [
-  { label: 'Campaign · Soft', phase: 'campaign', strictness: 'soft' },
-  { label: 'Maps · Strict', phase: 'maps', strictness: 'strict' },
-  { label: 'Endgame · Strict', phase: 'endgame', strictness: 'strict' },
-  { label: 'Endgame · Uber', phase: 'endgame', strictness: 'uber' },
-];
-
-function filterHref(
-  buildId: string,
-  phase: Poe2Phase,
-  strictness: Poe2Strictness,
-): string {
-  return `./filter.html?game=poe2#mode=build&build=${encodeURIComponent(buildId)}&phase=${phase}&strictness=${strictness}`;
-}
 
 export function parsePoe2GuideHash(hash: string): {
   buildId: string | null;
@@ -450,41 +426,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         )}
       </section>
 
-      <PathOfBuildingPanel
+      <BuildFilesPanel
         buildId={guide.id}
-        poe2Guide={guide}
         game="poe2"
+        poe2Guide={guide}
+        recommendedPhase={currentStepView?.root ?? 'leveling'}
       />
-
-      <BuildPlannerExport guide={guide} />
-
-      <section id="filter" aria-labelledby="filter-title">
-        <h2
-          id="filter-title"
-          className="text-lg font-semibold tracking-tight text-white"
-        >
-          Filter
-        </h2>
-        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The filter is generated from this guide&apos;s build data, not from a
-          family tag: the bases, gems and phases are the ones shown above. Pick
-          the phase that matches where you are.
-        </p>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {FILTER_LINKS.map((entry) => (
-            <a
-              key={entry.label}
-              href={filterHref(guide.id, entry.phase, entry.strictness)}
-              className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
-            >
-              {entry.label}
-              <span className="mt-0.5 block text-[10px] text-zinc-400">
-                open in the filter builder
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
 
       {guide.changelog && guide.changelog.length > 0 && (
         <BuildChangelog changelog={guide.changelog} />

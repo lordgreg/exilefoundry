@@ -156,36 +156,41 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Beidats Will');
   });
 
-  it('offers the shared Path of Building block and a separate Build Planner section', () => {
+  it('offers Path of Building and the native Build Planner in the shared files panel', () => {
     const guide = renderGuide();
     expect(guide).toContain('id="pob"');
     expect(guide).toContain('Path of Building');
-    expect(guide).toContain('Generate PoB2 code');
-    expect(guide).toContain('href="#build-planner"');
+    expect(guide).toContain('Copy Code');
+    expect(guide).not.toContain('Download .xml');
+    expect(guide).not.toContain('Choose PoB folder');
+    expect(guide).not.toContain('Clear local XML');
+    expect(guide).toContain('href="#build-files"');
     expect(guide).toContain('id="build-planner"');
     expect(guide).toContain('Build Planner');
     expect(guide).toContain('Download .build');
+    expect(guide).not.toContain('Build Planner details');
+    expect(guide).not.toContain('Rename file');
+    expect(guide).not.toContain('Copy JSON');
+    expect(guide).not.toContain('Save to folder');
     expect(guide).not.toContain('No PoB2 share code is published');
   });
 
-  it('links the generated filter into the PoE 2 builder', () => {
+  it('offers the recommended filter and common local sync from the guide', () => {
     const guide = renderGuide();
-    // Contents nav entry and its scroll target.
-    expect(guide).toContain('href="#filter"');
+    expect(guide).toContain('href="#build-files"');
+    expect(guide).toContain('id="build-files"');
     expect(guide).toContain('id="filter"');
     expect(guide).toContain('aria-labelledby="filter-title"');
-
-    // `renderToStaticMarkup` escapes the `&` separators in the href.
-    const filterHref = (phase: string, strictness: string) =>
-      `href="./filter.html?game=poe2#mode=build&amp;build=minion-army-infernalist&amp;phase=${phase}&amp;strictness=${strictness}"`;
-    expect(guide).toContain(filterHref('campaign', 'soft'));
-    expect(guide).toContain(filterHref('maps', 'strict'));
-    expect(guide).toContain(filterHref('endgame', 'strict'));
-    expect(guide).toContain(filterHref('endgame', 'uber'));
-    expect(guide).toContain('Campaign · Soft');
-    expect(guide).toContain('Maps · Strict');
-    expect(guide).toContain('Endgame · Strict');
-    expect(guide).toContain('Endgame · Uber');
+    expect(guide).toContain('Recommended loot filter');
+    expect(guide).toContain('Download .filter');
+    expect(guide).toContain('Advanced filter customization');
+    expect(guide).toContain('mode=build&amp;build=minion-army-infernalist&amp;phase=campaign&amp;strictness=soft');
+    expect(guide).not.toContain('Keep my locally saved build files updated');
+    expect(guide).not.toContain('Sync all files for this guide');
+    expect(guide).toContain('How folder connections work');
+    expect(guide.indexOf('id="build-files"')).toBeGreaterThan(guide.indexOf('id="introduction"'));
+    expect(guide.indexOf('id="build-files"')).toBeLessThan(guide.indexOf('id="changelog"'));
+    expect(guide.match(/id="filter"/g)).toHaveLength(1);
   });
 
   it('keeps charm item levels inside the authored progression window', () => {
