@@ -14,7 +14,7 @@
       "Blood Magic": "Lifetap",
       "Fleeting Remnants II": "Harmonic Remnants II",
       "Interlude III": "Remnant Potency III",
-      "Morrigan's Insight": "Mórrigan's Insight"
+      "Morrigan's Insight": "M\u00f3rrigan's Insight"
     }
   },
   "gems": {
@@ -210,6 +210,29 @@
           "buff",
           "persistent",
           "lightning"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Arctic Armour": [
+      {
+        "name": "Arctic Armour",
+        "id": "Metadata/Items/Gems/SkillGemArcticArmour",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "buff",
+          "spell",
+          "persistent",
+          "sustained",
+          "cold",
+          "stages"
         ],
         "requirements": {
           "strength": 0,
@@ -893,6 +916,24 @@
         }
       }
     ],
+    "Cold Mastery": [
+      {
+        "name": "Cold Mastery",
+        "id": "Metadata/Items/Gems/SupportGemColdMastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "cold"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Combat Frenzy": [
       {
         "name": "Combat Frenzy",
@@ -908,6 +949,24 @@
         "requirements": {
           "strength": 0,
           "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Compressed Duration II": [
+      {
+        "name": "Compressed Duration II",
+        "id": "Metadata/Items/Gems/SupportGemFastForwardTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "duration"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -1481,6 +1540,29 @@
         }
       }
     ],
+    "Ember Fusillade": [
+      {
+        "name": "Ember Fusillade",
+        "id": "Metadata/Items/Gems/SkillGemEmberFusillade",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "projectile",
+          "area",
+          "fire",
+          "duration",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Embitter": [
       {
         "name": "Embitter",
@@ -1623,6 +1705,24 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Expanse": [
+      {
+        "name": "Expanse",
+        "id": "Metadata/Items/Gem/SupportGemExpanse",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -2226,6 +2326,24 @@
       {
         "name": "Harmonic Remnants I",
         "id": "Metadata/Items/Gem/SupportGemDissipate",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "remnant"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Harmonic Remnants II": [
+      {
+        "name": "Harmonic Remnants II",
+        "id": "Metadata/Items/Gem/SupportGemDissipateTwo",
         "kind": "support",
         "gemType": "Support",
         "colour": "blue",
@@ -2865,6 +2983,24 @@
         }
       }
     ],
+    "Lightning Mastery": [
+      {
+        "name": "Lightning Mastery",
+        "id": "Metadata/Items/Gems/SupportGemLightningMastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "lightning"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Lightning Spear": [
       {
         "name": "Lightning Spear",
@@ -2884,6 +3020,30 @@
           "strength": 0,
           "dexterity": 100,
           "intelligence": 0
+        }
+      }
+    ],
+    "Living Lightning II": [
+      {
+        "name": "Living Lightning II",
+        "id": "Metadata/Items/Gem/SupportGemLivingLightningTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "attack",
+          "trigger",
+          "melee",
+          "lightning",
+          "duration",
+          "chaining"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -3270,6 +3430,25 @@
         "colour": "blue",
         "attribute": "Intelligence",
         "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Mysticism II": [
+      {
+        "name": "Mysticism II",
+        "id": "Metadata/Items/Gem/SupportGemMysticismTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "buff",
+          "persistent"
+        ],
         "requirements": {
           "strength": 0,
           "dexterity": 0,
@@ -4426,6 +4605,43 @@
         }
       }
     ],
+    "Spell Cascade": [
+      {
+        "name": "Spell Cascade",
+        "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Spell Echo": [
+      {
+        "name": "Spell Echo",
+        "id": "Metadata/Items/Gems/SupportGemSpellEcho",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Steadfast I": [
       {
         "name": "Steadfast I",
@@ -4862,6 +5078,26 @@
         }
       }
     ],
+    "Vilenta's Propulsion": [
+      {
+        "name": "Vilenta's Propulsion",
+        "id": "Metadata/Items/Gems/SupportGemVilentasPropulsion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "lineage",
+          "spell",
+          "projectile"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Vine Arrow": [
       {
         "name": "Vine Arrow",
@@ -5145,6 +5381,24 @@
           "strength": 50,
           "dexterity": 50,
           "intelligence": 0
+        }
+      }
+    ],
+    "Zenith II": [
+      {
+        "name": "Zenith II",
+        "id": "Metadata/Items/Gem/SupportGemZenithTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ]

@@ -33,6 +33,7 @@ const reviewedClasses = new Set(getPoe2Registry().classes);
 const AUTHORED_BUILD_CLASSES: Readonly<Record<string, readonly string[]>> = {
   'entangle-oracle': ['Staves'],
   'charged-slash-master-of-arms': ['One Hand Swords', 'Two Hand Swords'],
+  'orb-of-storms-stormweaver': ['Staves'],
 };
 
 function authoredClasses(buildId: string): readonly string[] {
