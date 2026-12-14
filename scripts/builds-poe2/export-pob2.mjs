@@ -147,6 +147,26 @@ function closure(targets, start, allowed, adjacency) {
   return { nodes, dropped };
 }
 
+/**
+ * Export a connected authored checkpoint verbatim. The normal closure adds a
+ * shortest path to every target, which can add nodes the guide did not author
+ * when the authored tree is connected but takes a different branch; a guide
+ * with reviewed connected checkpoints opts into exact export instead.
+ */
+function exactTargets(targets, allowed) {
+  const nodes = new Set();
+  const dropped = [];
+  for (const target of targets) {
+    const verdict = allowed(target);
+    if (!verdict.ok) {
+      dropped.push({ id: target, reason: verdict.reason });
+      continue;
+    }
+    nodes.add(target);
+  }
+  return { nodes, dropped };
+}
+
 export function buildSkillGroups(step, gemsByName) {
   const skills = [];
   const warnings = [];
@@ -225,35 +245,31 @@ function buildStep(guide, step, tree, gemsByName) {
   const nodeById = (id) => tree.nodes[String(id)];
 
   const normalTargets = (guide.tree.checkpoints?.[step.id] ?? []).map(Number);
-  const normal = closure(
-    normalTargets,
-    characterClass.startNodeId,
-    (id) => {
-      const node = nodeById(id);
-      if (!node) return { ok: false, reason: 'unknown' };
-      if (node.type === 'OnlyImage') return { ok: false, reason: 'only-image' };
-      if (node.type === 'ClassStart' || node.type === 'AscendClassStart') {
-        return { ok: false, reason: 'start' };
-      }
-      return node.ascendancyName ? { ok: false, reason: 'ascendancy' } : { ok: true };
-    },
-    adjacency,
-  );
+  const normalAllowed = (id) => {
+    const node = nodeById(id);
+    if (!node) return { ok: false, reason: 'unknown' };
+    if (node.type === 'OnlyImage') return { ok: false, reason: 'only-image' };
+    if (node.type === 'ClassStart' || node.type === 'AscendClassStart') {
+      return { ok: false, reason: 'start' };
+    }
+    return node.ascendancyName ? { ok: false, reason: 'ascendancy' } : { ok: true };
+  };
+  const normal = guide.tree.exactCheckpoints === true
+    ? exactTargets(normalTargets, normalAllowed)
+    : closure(normalTargets, characterClass.startNodeId, normalAllowed, adjacency);
 
   const ascendancyTargets = (guide.tree.ascendancyAllocations?.[step.id] ?? []).map(Number);
-  const ascended = closure(
-    ascendancyTargets,
-    ascendancy.startNodeId,
-    (id) => {
-      const node = nodeById(id);
-      if (!node) return { ok: false, reason: 'unknown' };
-      if (node.type === 'AscendClassStart') return { ok: false, reason: 'start' };
-      return node.ascendancyName === guide.ascendancy
-        ? { ok: true }
-        : { ok: false, reason: 'wrong-ascendancy' };
-    },
-    adjacency,
-  );
+  const ascendancyAllowed = (id) => {
+    const node = nodeById(id);
+    if (!node) return { ok: false, reason: 'unknown' };
+    if (node.type === 'AscendClassStart') return { ok: false, reason: 'start' };
+    return node.ascendancyName === guide.ascendancy
+      ? { ok: true }
+      : { ok: false, reason: 'wrong-ascendancy' };
+  };
+  const ascended = guide.tree.exactCheckpoints === true
+    ? exactTargets(ascendancyTargets, ascendancyAllowed)
+    : closure(ascendancyTargets, ascendancy.startNodeId, ascendancyAllowed, adjacency);
 
   const dropped = [...normal.dropped, ...ascended.dropped];
   const fatal = dropped.filter((entry) => entry.reason !== 'only-image' && entry.reason !== 'start');

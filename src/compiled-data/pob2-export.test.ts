@@ -46,6 +46,21 @@ describe('published PoB 2 exports', () => {
       for (const id of guide.tree.ascendancyAllocations?.[pob.checkpoint] ?? []) {
         expect(nodes, `${guide.id} is missing ascendancy node ${id}`).toContain(id);
       }
+
+      if (guide.tree.exactCheckpoints) {
+        const specs = [...xml.matchAll(/<Spec [^>]*nodes="([^"]*)"/g)];
+        for (const [index, step] of steps.entries()) {
+          const exported = new Set(
+            (specs[index]?.[1] ?? '').split(',').filter(Boolean).map(Number),
+          );
+          const authored = new Set([
+            ...(guide.tree.checkpoints?.[step.id] ?? []),
+            ...(guide.tree.ascendancyAllocations?.[step.id] ?? []),
+          ]);
+          const extra = [...exported].filter((id) => !authored.has(id));
+          expect(extra, `${guide.id} ${step.id} exports extra passive nodes`).toEqual([]);
+        }
+      }
     }
   });
 

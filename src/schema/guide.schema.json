@@ -381,6 +381,10 @@
             }
           }
         },
+        "exactCheckpoints": {
+          "type": "boolean",
+          "description": "Export the authored PoE 2 passive checkpoints verbatim (minus the class start) instead of adding shortest-path connector nodes. Enable only when every checkpoint is connected and reviewed."
+        },
         "checkpoints": {
           "type": "object",
           "description": "PoE 2 per-step normal passive allocations, keyed by stable step id. A level-1 step is empty because level 1 grants no passive point.",
