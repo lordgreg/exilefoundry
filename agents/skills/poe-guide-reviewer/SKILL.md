@@ -35,7 +35,7 @@ Apply the [shared gameplay correctness contract](../references/gameplay-correctn
 
 ## Inputs
 
-Read the authored YAML in `src/builds-poe1/`, its compiled JSON and bound PoB
+Read the authored YAML in `src/builds-poe1/`, its compiled JSON and source PoB
 evidence if available, the [generator's guide contract](../poe-build-generator/SKILL.md),
 and the cited patch and acquisition sources. Use the
 [shared evidence sources](../references/sources.md) and require dated external
@@ -113,6 +113,22 @@ BLOCKED. No scraping, unsupported API use or bulk extraction.
 - Quote the step id in every finding.
 - If a fact cannot be checked against the pinned data, mark it `UNVERIFIED`, not
   pass.
+
+### On-demand Path of Building delivery
+
+Verify that `public/builds/<id>.webp` exists at 1400 × 788, the guide contains no
+embedded export code or redundant generated hash, and the browser-generated
+PoB1 export opens at level 1 with its first tree, skill and item sets active.
+If the authored guide starts later, verify that the empty level-1 opening state
+has not replaced or altered the first real checkpoint. Compare each actual
+checkpoint against the exported allocations (including masteries and
+ascendancy), equipped items/flasks, gem/support socket groups and supported
+bandit and Pantheon choices. Run `npm run pob:check:poe1` with the pinned importer to distinguish unsupported
+or normalized PoB fields from defects in serialization. Flag missing authored
+gear, altered node IDs, incorrect levels or selector order; never accept
+invented items, links or connector nodes. The global PoB character level must
+be adjusted when inspecting later checkpoint sets. A successful import does
+not establish performance or prove gameplay feasibility.
 
 ## Handoff
 

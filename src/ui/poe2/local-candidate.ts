@@ -29,10 +29,15 @@ import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
 const LOCAL_BUILD_ID = 'entangle-oracle';
 const reviewedClasses = new Set(getPoe2Registry().classes);
-// The authored guide is a caster Druid that casts Entangle from a staff.
-const authoredBuildClasses = ['Staves'].filter(
-  (name) => reviewedClasses.has(name),
-);
+// Authored builds whose gear focus is narrower than their family's.
+const AUTHORED_BUILD_CLASSES: Readonly<Record<string, readonly string[]>> = {
+  'entangle-oracle': ['Staves'],
+  'charged-slash-master-of-arms': ['One Hand Swords', 'Two Hand Swords'],
+};
+
+function authoredClasses(buildId: string): readonly string[] {
+  return (AUTHORED_BUILD_CLASSES[buildId] ?? []).filter((name) => reviewedClasses.has(name));
+}
 
 function familyClasses(familyId: string): readonly string[] {
   const focus = POE2_FAMILY_GEAR_FOCUS[familyId];
@@ -43,9 +48,8 @@ function familyClasses(familyId: string): readonly string[] {
 }
 
 function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFocus {
-  const classes = build.id === LOCAL_BUILD_ID
-    ? authoredBuildClasses
-    : familyClasses(build.familyId);
+  const authored = authoredClasses(build.id);
+  const classes = authored.length > 0 ? authored : familyClasses(build.familyId);
   return {
     id: build.id,
     familyId: build.familyId,

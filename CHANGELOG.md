@@ -2,6 +2,17 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## Unreleased
+
+Cumulative pull-request previews
+
+- **Multiple PRs can share the preview.** `dev-preview` rebuilds from current
+  `develop`, merges eligible labelled PRs in ascending PR-number order, and
+  skips conflicts with actionable, deduplicated comments. The combined preview
+  is validated before publication, preserving the last good deployment on
+  validation failure. Its banner lists the deployed SHA, included PRs and
+  conflicting PRs on one horizontally scrollable line.
+
 ## 1.1.0 — 2026-12-12
 
 Feedback moves to Discord, and a new tagline

@@ -89,6 +89,26 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
+  it('narrows the Charged Slash filter to swords instead of every melee weapon', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'charged-slash-master-of-arms',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    const shown = classValues(compiled.rules ?? [], 'Show');
+    expect(shown).toEqual(expect.arrayContaining(['One Hand Swords', 'Two Hand Swords']));
+    expect(shown).not.toContain('Two Hand Maces');
+    expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Two Hand Maces', 'Tower Shields']),
+    );
+  });
+
   it('hides off-focus weapons in the bow build filter', () => {
     const compiled = compileLocalPoe2Filter({
       state: {

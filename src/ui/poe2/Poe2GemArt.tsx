@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import type { Poe2GemColour, Poe2GemFact, Poe2GemKind } from '../../core/data/poe2-gems.ts';
 import { poe2GemColourHex } from '../../core/data/poe2-gems.ts';
+import ItemArtwork from '../assets/ItemArtwork.tsx';
+import { gemArtFallbackKey, type GemArtRole } from '../assets/item-art-fallback.ts';
 
 type GlyphKind =
   | 'chaos'
@@ -135,7 +137,15 @@ const GLYPHS: Record<GlyphKind, ReactNode> = {
   diamond: <path d="M32 14l17 18-17 18-17-18z" />,
 };
 
-/** Original inline-SVG stand-in for a PoE 2 gem; never game artwork. */
+/** Classify the resolved source variant, not the authored role or gem name. */
+export function poe2GemArtRole(fact: Poe2GemFact | undefined, kind: Poe2GemKind): GemArtRole {
+  if ((fact?.kind ?? kind) === 'support') return 'support';
+  const type = fact?.gemType.toLowerCase();
+  if (type === 'meta' || fact?.tags.some((tag) => tag.toLowerCase() === 'meta')) return 'meta';
+  return type === 'spirit' ? 'spirit' : 'skill';
+}
+
+/** Exact official gem source first, then original shared AI archetype and SVG. */
 export default function Poe2GemArt({
   fact,
   name,
@@ -157,37 +167,50 @@ export default function Poe2GemArt({
   const deep = DEEP_COLOURS[gemColour];
   const glyph = GLYPHS[glyphFor(fact, name)];
   const support = gemKind === 'support';
+  const artRole = poe2GemArtRole(fact, gemKind);
+  const lastResort = (
+    <svg data-original-gem-glyph="true" viewBox="0 0 64 64" className="block h-full w-full overflow-visible" focusable="false">
+      <ellipse cx="32" cy="58" rx={support ? 14 : 16} ry={support ? 3.5 : 4} fill="#000" opacity="0.45" />
+      {support ? (
+        <>
+          <path d="M32 3l25 15v28L32 61 7 46V18z" fill={hex} opacity="0.16" />
+          <path d="M32 5l23 14v26L32 59 9 45V19z" fill="#14120e" stroke="#d9b26a" strokeOpacity="0.62" strokeWidth="2" />
+          <path d="M32 11l17 10v22L32 53 15 43V21z" fill={deep} stroke={hex} strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M32 11v42M15 21l17 10 17-10M15 43l17-12 17 12" fill="none" stroke={hex} strokeOpacity="0.38" strokeWidth="1" />
+          <path d="M20 21l8-6 4 9z" fill="#fff" opacity="0.18" />
+        </>
+      ) : (
+        <>
+          <circle cx="32" cy="32" r="29" fill={hex} opacity="0.17" />
+          <circle cx="32" cy="32" r="25" fill="#14120e" stroke="#d9b26a" strokeOpacity="0.65" strokeWidth="2" />
+          <circle cx="32" cy="32" r="24" fill={deep} stroke={hex} strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M32 8c-6 8-9 16-9 24s3 16 9 24M32 8c6 8 9 16 9 24s-3 16-9 24M8 32h48" fill="none" stroke={hex} strokeOpacity="0.38" strokeWidth="1" />
+          <path d="M19 20c4-5 9-8 15-8 2 0 4 .3 6 .9-7 2-13 7-16 13-2-2-4-4-5-5.9z" fill="#fff" opacity="0.2" />
+        </>
+      )}
+      <g fill="none" stroke="rgba(255,255,255,.82)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        {glyph}
+      </g>
+    </svg>
+  );
+  // Colour remains tied to pinned gem metadata independently of the artwork;
+  // official images may have different geometry or monochrome details.
   return (
     <span
-      className={`inline-grid shrink-0 place-items-center ${className}`}
-      style={{ width: size, height: size }}
+      className={`relative inline-grid shrink-0 place-items-center ${support ? 'rounded-md' : 'rounded-full'} ${className}`}
+      style={{ width: size, height: size, boxShadow: `inset 0 0 0 1px ${hex}55` }}
       aria-hidden="true"
       data-gem-colour={gemColour}
       data-gem-kind={gemKind}
+      data-gem-art-role={artRole}
     >
-      <svg viewBox="0 0 64 64" className="block h-full w-full overflow-visible" focusable="false">
-        <ellipse cx="32" cy="58" rx={support ? 14 : 16} ry={support ? 3.5 : 4} fill="#000" opacity="0.45" />
-        {support ? (
-          <>
-            <path d="M32 3l25 15v28L32 61 7 46V18z" fill={hex} opacity="0.16" />
-            <path d="M32 5l23 14v26L32 59 9 45V19z" fill="#14120e" stroke="#d9b26a" strokeOpacity="0.62" strokeWidth="2" />
-            <path d="M32 11l17 10v22L32 53 15 43V21z" fill={deep} stroke={hex} strokeOpacity="0.55" strokeWidth="1.2" />
-            <path d="M32 11v42M15 21l17 10 17-10M15 43l17-12 17 12" fill="none" stroke={hex} strokeOpacity="0.38" strokeWidth="1" />
-            <path d="M20 21l8-6 4 9z" fill="#fff" opacity="0.18" />
-          </>
-        ) : (
-          <>
-            <circle cx="32" cy="32" r="29" fill={hex} opacity="0.17" />
-            <circle cx="32" cy="32" r="25" fill="#14120e" stroke="#d9b26a" strokeOpacity="0.65" strokeWidth="2" />
-            <circle cx="32" cy="32" r="24" fill={deep} stroke={hex} strokeOpacity="0.55" strokeWidth="1.2" />
-            <path d="M32 8c-6 8-9 16-9 24s3 16 9 24M32 8c6 8 9 16 9 24s-3 16-9 24M8 32h48" fill="none" stroke={hex} strokeOpacity="0.38" strokeWidth="1" />
-            <path d="M19 20c4-5 9-8 15-8 2 0 4 .3 6 .9-7 2-13 7-16 13-2-2-4-4-5-5.9z" fill="#fff" opacity="0.2" />
-          </>
-        )}
-        <g fill="none" stroke="rgba(255,255,255,.82)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          {glyph}
-        </g>
-      </svg>
+      <ItemArtwork game="poe2" kind="gem" name={name}
+        officialName={fact?.id ?? null}
+        fallbackKey={gemArtFallbackKey(artRole)}
+        compactLabel
+        className="absolute inset-[1px] flex items-center justify-center"
+        lastResort={lastResort}
+      />
     </span>
   );
 }

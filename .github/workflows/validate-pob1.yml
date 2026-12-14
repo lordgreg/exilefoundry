@@ -1,0 +1,67 @@
+name: Validate PoE 1 PoB import
+
+# The actual pinned PoB1 importer is a specialist check, not an online
+# requirement for the browser or npm test. CI selects it on changed guides,
+# compiler/serializer inputs and shared changes; promotion checks always run it.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      POB_REF: v2.69.0
+      POB_SHA: 5606cc64fa9f15694e69001a52b90aa968d01a86
+      LUAJIT_SHA: 2460b3ff93a1c955de3d62cfc825de7d68dc272e
+      UTF8_SHA: a845c5b7f89995b7e1f10e34608fd2fa37ea9d87
+      POB1_SOURCE: .cache/pob
+      POB1_LUAJIT: .cache/pob1-runtime/luajit/src/luajit
+      POB1_LUA_CPATH: .cache/pob1-runtime/utf8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/pob
+            .cache/pob1-runtime
+          key: pob1-${{ runner.os }}-${{ runner.arch }}-${{ env.POB_SHA }}-${{ env.LUAJIT_SHA }}-${{ env.UTF8_SHA }}
+      - name: Fetch and verify pinned PoB1 and native Lua dependencies
+        run: |
+          set -euo pipefail
+          if [ ! -d .cache/pob/.git ]; then
+            mkdir -p .cache
+            git clone --depth 1 --branch "$POB_REF" https://github.com/PathOfBuildingCommunity/PathOfBuilding.git .cache/pob
+          fi
+          test "$(git -C .cache/pob rev-parse HEAD)" = "$POB_SHA"
+          fetch_pin() {
+            local repository="$1" revision="$2" target="$3"
+            if [ ! -d "$target/.git" ]; then
+              mkdir -p "$target"
+              git -C "$target" init
+              git -C "$target" remote add origin "$repository"
+              git -C "$target" fetch --depth 1 origin "$revision"
+              git -C "$target" checkout --detach FETCH_HEAD
+            fi
+            test "$(git -C "$target" rev-parse HEAD)" = "$revision"
+          }
+          fetch_pin https://github.com/LuaJIT/LuaJIT.git "$LUAJIT_SHA" .cache/pob1-runtime/luajit
+          fetch_pin https://github.com/starwing/luautf8.git "$UTF8_SHA" .cache/pob1-runtime/utf8
+          # Recent PoB uses syntax unsupported by distro LuaJIT, so use the
+          # pinned upstream compiler rather than patching PoB's source.
+          make -C .cache/pob1-runtime/luajit -j2
+          gcc -O2 -shared -fPIC -I.cache/pob1-runtime/luajit/src \
+            .cache/pob1-runtime/utf8/lutf8lib.c -o .cache/pob1-runtime/utf8/lua-utf8.so
+      - name: Verify the pinned metadata and browser-generated codes
+        run: |
+          npm run pob:metadata:refresh:poe1 -- "$POB1_SOURCE" "$POB1_LUAJIT" --check
+          npm run pob:check:poe1
