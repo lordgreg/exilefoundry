@@ -95,8 +95,12 @@ export function buildSkillGroups(step, gemsByName) {
     };
     const push = (main, supportsForGroup) => {
       const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';
+      // PoB2 SkillsTab.lua loads set1/set2 attributes on socket groups.
+      // Leave unspecified assignments to its normal default/reconciliation behavior.
+      const sets = group.weaponSets?.length
+        ? ` set1="${group.weaponSets.includes(1)}" set2="${group.weaponSets.includes(2)}"` : '';
       skills.push(
-        `<Skill${label} mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
+        `<Skill${label}${sets} mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">${gemXml(main, false)}${supportsForGroup
           .map((entry) => gemXml(entry, Boolean(entry.record.support)))
           .join('')}</Skill>`,
       );
@@ -165,10 +169,9 @@ function buildItemSets(guide, built, tree) {
         continue;
       }
       const rarity = item.rarity ?? 'RARE';
-      const offhand = ['Shield', 'Focus', 'Quiver', 'Buckler'].includes(metadata.type);
-      const explicitSwap = /weapon set 2/i.test(item.note ?? '');
-      const slot = item.slot === 'Weapon 2' && (explicitSwap || !offhand)
-        ? (offhand ? 'Weapon 2 Swap' : 'Weapon 1 Swap') : item.slot;
+      // Authored slot is canonical; a one-handed Weapon 2 may be a genuine
+      // offhand (e.g. dual daggers), never infer a swap from the base type.
+      const slot = item.slot;
       const raw = [`Rarity: ${rarity}`,
         ...(rarity === 'RARE' ? ['Authored target', base] : rarity === 'UNIQUE' ? [item.base, base] : [base]),
         ...(item.ilvl ? [`Item Level: ${item.ilvl}`] : []),

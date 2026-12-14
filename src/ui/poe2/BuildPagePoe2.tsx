@@ -390,6 +390,12 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
               note="authored gear"
               showFlasks={false}
               game="poe2"
+              weaponSkills={stepData?.gems?.flatMap(group => {
+                const main = group.gems[0];
+                return group.weaponSets?.length && main
+                  ? [{ name: typeof main === 'string' ? main : main.name, sets: group.weaponSets }]
+                  : [];
+              })}
             />
           ) : (
             <p className="rounded-lg border border-ink-700 bg-ink-900/30 p-3 text-xs text-zinc-400">

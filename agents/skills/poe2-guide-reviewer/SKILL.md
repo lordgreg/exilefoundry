@@ -157,3 +157,8 @@ passives, gems or inventory hints disagree with the step the page shows.
 Review once, read-only. Do not regenerate, repair, add PoE 1 ratings, or
 promote the build. The generator owner fixes material findings and rechecks
 affected evidence. Leave publication to the owner.
+
+### Weapon sets
+
+Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
+For skill groups, set `weaponSets: [1]`, `[2]` or `[1, 2]` only when the assignment is explicitly supported. Omit unknown assignments rather than guessing. Verify gem compatibility and persistent Spirit reservations separately for each set.

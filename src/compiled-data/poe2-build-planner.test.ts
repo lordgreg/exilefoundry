@@ -34,6 +34,15 @@ describe('PoE 2 Build Planner export', () => {
     }
   });
 
+  it('keeps canonical weapon set slots and skill assignment interval notes', () => {
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'arc-stormweaver')!;
+    const exported = buildPoe2BuildPlannerFile(guide);
+    expect(exported.document.inventory_slots.some((item) => item.inventory_id === 'Weapon2')).toBe(true);
+    expect(exported.document.skills.some((skill) => skill.additional_text?.includes('Weapon set II'))).toBe(true);
+    const spirit = buildPoe2BuildPlannerFile(POE2_GUIDES.find((entry) => entry.id === 'minion-army-spirit-walker')!);
+    expect(spirit.document.inventory_slots.some((item) => item.inventory_id === 'Offhand2')).toBe(true);
+  });
+
   it('encodes the whole guide as level intervals, not one selected step', () => {
     const guide = POE2_GUIDES.find((entry) => entry.id === 'arc-stormweaver')!;
     const exported = buildPoe2BuildPlannerFile(guide);

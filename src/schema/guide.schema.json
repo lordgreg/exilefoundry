@@ -550,7 +550,8 @@
         "properties": {
           "slot": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Weapon 1 and Weapon 2 are set I main and offhand; Weapon 1 Swap and Weapon 2 Swap are set II main and offhand."
           },
           "base": {
             "type": "string",
@@ -926,7 +927,18 @@
       "properties": {
         "slot": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "PoB equipment slot for the gem group; use Weapon 1 Swap or Weapon 2 Swap for set II weapon sockets."
+        },
+        "weaponSets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [1, 2]
+          },
+          "description": "PoE2 skill activation sets; omit when the assignment is unknown."
         },
         "gems": {
           "type": "array",

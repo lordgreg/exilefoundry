@@ -21,6 +21,11 @@ interface ResolvedLink {
   fact?: Poe2GemFact;
 }
 
+function weaponSetLabel(group: SkillGroup): string | undefined {
+  if (!group.weaponSets?.length) return undefined;
+  return `Set ${group.weaponSets.map(set => set === 1 ? 'I' : 'II').join(' + ')}`;
+}
+
 function guideGem(gem: SkillGroup['gems'][number]): GuideGem {
   return typeof gem === 'string' ? { name: gem } : gem;
 }
@@ -269,6 +274,7 @@ function BoardView({
                   <span className="rounded border border-ink-600 bg-ink-800/40 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.14em] text-zinc-400">
                     {group.slot}
                   </span>
+                  {weaponSetLabel(group) && <span className="rounded border border-[#5b4a28] px-1.5 py-0.5 text-[10px] text-gold-400">{weaponSetLabel(group)}</span>}
                   <h4 className="text-base font-semibold leading-tight">
                     <GemTrigger
                       link={main}
@@ -321,6 +327,7 @@ function TableView({ groups }: { groups: SkillGroup[] }) {
               >
                 <td className="whitespace-nowrap py-2 pr-4 text-[11px] text-zinc-400">
                   {group.slot}
+                  {weaponSetLabel(group) && <span className="block text-gold-400">{weaponSetLabel(group)}</span>}
                 </td>
                 <td className="py-2">
                   <div className="flex flex-wrap items-center gap-1.5">

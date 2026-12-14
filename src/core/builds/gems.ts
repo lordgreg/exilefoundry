@@ -52,6 +52,8 @@ const SLOT_FALLBACK: Record<string, number> = {
   Shield: 3,
   'Weapon 1': 3,
   'Weapon 2': 3,
+  'Weapon 1 Swap': 3,
+  'Weapon 2 Swap': 3,
   'Ring 2': 1,
 };
 

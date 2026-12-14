@@ -234,6 +234,7 @@ export interface GearImplicit {
 }
 
 export interface GearItem {
+  /** PoB slot name: Weapon 1/Weapon 2 for set I main/offhand; Weapon 1 Swap/Weapon 2 Swap for set II. */
   slot: string;
   base: string;
   mods: string[];
@@ -262,6 +263,7 @@ export interface GemLink {
 }
 
 export interface GemGroup {
+  /** Exact equipped slot name, including Swap suffix for weapon set II sockets. */
   slot: string;
   gems: GemLink[];
 }
@@ -291,6 +293,8 @@ export interface BuildPipelineInfo {
 
 export interface SkillGroup {
   slot: string;
+  /** Explicit PoE2 skill activation sets; absent when not authored. */
+  weaponSets?: (1 | 2)[];
   gems: (string | { name: string; maxLevel?: number; note?: string; variant?: string; skillPart?: number; skillPartCalcs?: number })[];
 }
 

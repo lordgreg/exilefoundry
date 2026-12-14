@@ -9,7 +9,7 @@ const node = (tag, attrs = {}, contents = '') => '<' + tag + Object.entries(attr
 const slotNames = { Shield: 'Weapon 2', ring: 'Ring 2' };
 const slotName = (slot) => slotNames[slot] ?? slot;
 const bases = new Map(baseTypes.items.map((base) => [base.name, base]));
-const validSlots = new Set(['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Belt', 'Amulet', 'Ring 1', 'Ring 2']);
+const validSlots = new Set(['Weapon 1', 'Weapon 2', 'Weapon 1 Swap', 'Weapon 2 Swap', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Belt', 'Amulet', 'Ring 1', 'Ring 2']);
 const banditChoice = { 'kill-all': 'None', oak: 'Oak', kraityn: 'Kraityn', alira: 'Alira' };
 const pantheonChoice = (id) => !id ? 'None' : id === 'brineking' ? 'TheBrineKing' : id[0].toUpperCase() + id.slice(1);
 

@@ -66,7 +66,7 @@ describe('published PoB 2 exports', () => {
         for (const [, , id] of slots) expect(items.get(id)).toBeDefined();
         for (const target of equipment) {
           const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-          const rendered = slots.map(([, , id]) => items.get(id) ?? '');
+          const rendered = slots.filter(([, slot]) => slot === target.slot).map(([, , id]) => items.get(id) ?? '');
           const name = escape(target.base.replace(/^(Rare|Magic|Normal) /i, ''));
           const equipped = rendered.some((raw) => raw.includes(name) && target.mods.every((mod) => raw.includes(escape(mod))));
           if (!equipped) expect(xml).toContain(escape(`Gear target ${target.slot}: ${target.base}`));
@@ -76,6 +76,21 @@ describe('published PoB 2 exports', () => {
         expect(nodes, `${guide.id} is missing ascendancy node ${id}`).toContain(id);
       }
     }
+  });
+
+  it('preserves actual offhands, swaps, and native skill assignments', async () => {
+    const traps = POE2_GUIDES.find((guide) => guide.id === 'infiltrator-traps')!;
+    const dualDaggers = poe2OrderedSteps(traps).find((step) =>
+      poe2CanonicalCheckpoint(traps, step.id).gear.some((item) => item.slot === 'Weapon 2'))!;
+    const dualSnapshot = poe2CanonicalCheckpoint(traps, dualDaggers.id);
+    expect(dualSnapshot.gear.some((item) => item.slot === 'Weapon 1 Swap')).toBe(false);
+    const spirit = POE2_GUIDES.find((guide) => guide.id === 'minion-army-spirit-walker')!;
+    expect(poe2CanonicalCheckpoint(spirit, 'maps-entry').gear.find((item) => item.slot === 'Weapon 2 Swap')?.base).toBe('Spiked Buckler');
+    const arc = POE2_GUIDES.find((guide) => guide.id === 'arc-stormweaver')!;
+    const exported = await generatePob2(arc);
+    expect(exported.xml).toMatch(/<Slot name="Weapon 1 Swap" itemId="/);
+    expect(exported.xml).toContain('label="Sigil (Weapon Set 2)" set1="false" set2="true"');
+    expect(exported.xml).toContain('label="Main" set1="true" set2="false"');
   });
 
   it('a guide edit immediately changes the exported XML without stored code', async () => {

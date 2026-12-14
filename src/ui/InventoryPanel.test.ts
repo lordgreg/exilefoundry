@@ -154,6 +154,22 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(withoutRequirements).not.toContain('requires');
   });
 
+  it('renders only authored set I by default with two synchronized switch controls and no demo equipment', () => {
+    const gear = [
+      ['Weapon 1', 'Rusted Sword'], ['Weapon 2', 'Splintered Tower Shield'],
+      ['Weapon 1 Swap', 'Short Bow'], ['Weapon 2 Swap', 'Broadhead Arrow Quiver'],
+      ['Helmet', 'Iron Hat'],
+    ].map(([slot, base]) => ({ slot: slot!, base: base!, mods: [], budget: 'authored', ilvl: 1 }));
+    const markup = renderToStaticMarkup(createElement(InventoryPanel, { gear }));
+    expect(markup).toContain('Rusted Sword');
+    expect(markup).toContain('Splintered Tower Shield');
+    expect(markup).toContain('Iron Hat');
+    expect(markup).not.toContain('Short Bow');
+    expect(markup).not.toContain('Demo configuration');
+    expect(markup.match(/aria-label="Switch to weapon set 1" aria-pressed="true"/g)).toHaveLength(2);
+    expect(markup.match(/aria-label="Switch to weapon set 2" aria-pressed="false"/g)).toHaveLength(2);
+  });
+
   it('keeps the PoE 1 sheet structure, flasks and jewels', () => {
     const markup = renderToStaticMarkup(createElement(InventoryPanel, {
       gear: [

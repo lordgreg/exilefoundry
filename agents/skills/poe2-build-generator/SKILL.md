@@ -225,3 +225,8 @@ the Build Planner/`build-planner:check:poe2` result, checks completed and
 evidence still needed. Use `poe2-guide-reviewer` once and fix material findings.
 Never verify or publish without owner authorization, valid pinned evidence and
 permitted asset provenance.
+
+### Weapon sets
+
+Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
+For skill groups, set `weaponSets: [1]`, `[2]` or `[1, 2]` only when the assignment is explicitly supported. Omit unknown assignments rather than guessing. Verify gem compatibility and persistent Spirit reservations separately for each set.

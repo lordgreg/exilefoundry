@@ -5,14 +5,13 @@ import type { GearItem } from '../core/builds/types.ts';
  * the sides, helmet and amulet at the top, body in the middle, rings beside it,
  * gloves/belt/boots below. The `slot` values are PoB's names; in particular a
  * shield or quiver is `Weapon 2`, never `Shield` (PoB drops a slot it does not
- * know, which is how the summoner's shield once vanished from the page). PoE 2
- * also uses `Weapon 2` for the second weapon set, so the label stays neutral.
+ * know, which is how the summoner's shield once vanished from the page). Both games use explicit Swap suffixes for the second set.
  */
 export const INVENTORY_SLOTS = [
-  { area: 'weapon', slot: 'Weapon 1', label: 'Weapon', tall: true },
+  { area: 'weapon', slot: 'Weapon 1', label: 'Main hand', tall: true },
   { area: 'helmet', slot: 'Helmet', label: 'Helmet' },
   { area: 'amulet', slot: 'Amulet', label: 'Amulet' },
-  { area: 'offhand', slot: 'Weapon 2', label: 'Weapon 2', tall: true },
+  { area: 'offhand', slot: 'Weapon 2', label: 'Off hand', tall: true },
   { area: 'ring1', slot: 'Ring 1', label: 'Ring' },
   { area: 'body', slot: 'Body Armour', label: 'Body Armour', tall: true },
   { area: 'ring2', slot: 'Ring 2', label: 'Ring' },
@@ -31,6 +30,11 @@ export const INVENTORY_AREAS = `
 `;
 
 export const FLASK_COUNT = 5;
+
+/** PoB's four canonical slots; a weapon set is not a single hand. */
+export function weaponSetSlots(set: 1 | 2): readonly [string, string] {
+  return set === 1 ? ['Weapon 1', 'Weapon 2'] : ['Weapon 1 Swap', 'Weapon 2 Swap'];
+}
 
 export function inventoryArea(slot: string): string | undefined {
   return INVENTORY_SLOTS.find((entry) => entry.slot === slot)?.area;
