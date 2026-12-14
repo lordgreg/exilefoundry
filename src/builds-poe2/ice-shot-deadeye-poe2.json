@@ -9,10 +9,10 @@
   "ascendancyId": "deadeye",
   "family": "bow",
   "mainSkill": "Ice Shot",
-  "summary": "Freeze packs with Ice Shot and Herald of Ice, then finish bosses with charged Snipe. Cold damage, freeze buildup and additional arrows drive this bow build.",
+  "summary": "Freeze packs with Ice Shot's fixed shards and Herald of Ice, then finish bosses with a perfectly timed Snipe. Cold damage, evasion and additional arrows drive this bow build.",
   "pros": [
     {
-      "text": "Freeze protects against packs",
+      "text": "Freezes and shatters clear packs safely",
       "weight": 3
     },
     {
@@ -24,17 +24,17 @@
       "weight": 3
     },
     {
-      "text": "Additional arrows expand coverage",
+      "text": "Ghost Dance and Wind Dancer layer evasion",
       "weight": 2
     },
     {
-      "text": "Snipe exploits frozen targets",
+      "text": "Endless Munitions adds another arrow",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Snipe requires timing and freeze",
+      "text": "Snipe requires freeze and perfect timing",
       "weight": 3
     },
     {
@@ -42,15 +42,15 @@
       "weight": 3
     },
     {
-      "text": "Shard count cannot increase",
+      "text": "Ice Shot shard count is fixed at seven",
       "weight": 3
     },
     {
-      "text": "Needs frequent bow upgrades",
+      "text": "Spirit is tight for Herald, Mirage and defences",
       "weight": 2
     },
     {
-      "text": "Ice Shot unlocks later",
+      "text": "Needs bow upgrades and optional endgame uniques",
       "weight": 2
     }
   ],
@@ -667,23 +667,29 @@
           "id": "campaign-start",
           "level": 1,
           "label": "Bow Shot and Escape Shot",
-          "summary": "Level 1 has no passive points and two usable buttons: Bow Shot, which costs no mana, and Escape Shot, which freezes and vaults. Ice Shot is a mid-campaign skill, so the first act is about staying alive, banking the resistance rewards and keeping a bow that is worth upgrading, not about shards.",
+          "summary": "Level 1 has no passive points. Start with Bow Shot, which costs no mana, and Escape Shot, which freezes and vaults. Ice Shot becomes available at level 14 from a Tier 5 gem, so the first act is about survival, resistance rewards and a bow worth upgrading.",
           "main": "Bow Shot",
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Bow Shot"
               ]
             },
             {
               "slot": "Freeze and movement",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Escape Shot"
               ]
             }
           ],
-          "watch": "The tree is empty here because level 1 has no points. Keep the first five points for the Projectile Damage cluster beside the Ranger start; no cold or freeze notable is within ten points, so a detour would cost the whole first act.",
+          "watch": "The tree is empty at level 1 because no passive point is granted. Keep the first five points for the Projectile Damage cluster beside the Ranger start; no cold or freeze notable is close enough to justify a detour.",
           "goals": [
             "Buy a plain bow from the Act 1 vendor and keep the free quiver.",
             "Keep Escape Shot on a comfortable key; it is the only defensive button you have.",
@@ -706,7 +712,68 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "no persistent Spirit reservation",
+                "status": "validated",
+                "source": "No persistent skill is listed in this step; Spirit is not reserved.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Bow Shot and Escape Shot are bow attacks; Frost Bomb is not used yet",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. Bow Shot is the default bow attack (PoB2 PlayerDefaultBow); Escape Shot requires a bow; authored gear has Crude Bow in Weapon 1."
+              },
+              {
+                "check": "target",
+                "context": "no targeted minion prerequisite in this step",
+                "status": "validated",
+                "source": "No minion or Pain Offering skill is linked; Bow Shot and Escape Shot target enemies with no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "no support gems at level 1; one active skill per group",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. Both groups are single active skills.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "starting skills; no uncut gem or unique required",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. Bow Shot is the level-1 default attack; Escape Shot is available from the start of the Ranger campaign. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "single-gem groups; no supports",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bow and quiver from level 1",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; empty level-1 checkpoint is legal.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-act1",
@@ -717,6 +784,9 @@
           "gems": [
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Stormcaller Arrow",
                 "Rapid Attacks I"
@@ -724,6 +794,9 @@
             },
             {
               "slot": "Clear and freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Escape Shot"
               ]
@@ -735,10 +808,10 @@
               ]
             }
           ],
-          "watch": "Stormcaller Arrow is a placeholder that is dropped at 14, so it gets one cheap support and nothing more. The five points here are the Projectile Damage wheel plus Honed Instincts because that is the whole budget, not a damage plan.",
+          "watch": "Stormcaller Arrow is a placeholder dropped at 14, so it gets one cheap support and nothing more. The five points here are the Projectile Damage wheel plus Honed Instincts because that is the whole budget, not a damage plan.",
           "goals": [
             "Take the Act 1 resistance rewards instead of damage.",
-            "Bank the Act 1 Spirit reward; it pays for Herald of Ice later.",
+            "Bank the Act 1 Spirit reward; it pays for Herald of Ice at 31.",
             "Keep life and resistances on every armour piece you equip."
           ],
           "lookFor": [
@@ -763,32 +836,115 @@
             "from": 1,
             "skill": "Stormcaller Arrow"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "no persistent Spirit reservation",
+                "status": "validated",
+                "source": "No persistent skill is listed in this step; Spirit is not reserved.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Stormcaller Arrow and Escape Shot are bow attacks; Frost Bomb is a spell",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. Stormcaller Arrow and Escape Shot require a bow (Pinned RePoE/PoB2 weapon requirements); Frost Bomb is an Intelligence spell with no weapon requirement; authored Weapon 1 is Warden Bow."
+              },
+              {
+                "check": "target",
+                "context": "no targeted minion prerequisite in this step",
+                "status": "validated",
+                "source": "No minion or Pain Offering skill is linked; Frost Bomb and arrows target enemies.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Rapid Attacks I supports the Stormcaller Arrow attack",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. Rapid Attacks I is an Attack support; Stormcaller Arrow is an attack.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "early skill and support gems; no unique required",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. Frost Bomb, Stormcaller Arrow, Escape Shot and Rapid Attacks I are available from early uncut gems/vendor progression; levels 1-30 have no exact-level supplied reference, so this checkpoint is inferred. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "one support on one active skill; single gems elsewhere",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bow, quiver and early attributes from authored gear",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; five level-6 nodes add cleanly.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-salvo",
           "level": 14,
-          "label": "Freezing Salvo and Snipe",
-          "summary": "Freezing Salvo is the campaign freeze button and Snipe is the payoff: fire Salvo into a rare, wait for the freeze, then hold Snipe. Cold Penetration on the Salvo link is what makes the freeze land on a resistant rare.",
-          "main": "Freezing Salvo",
+          "label": "Ice Shot and Freezing Salvo",
+          "summary": "At 14 Ice Shot becomes your clear skill and Freezing Salvo freezes rares for Snipe. Ice Shot fires seven fixed shards, so scale cold damage, attack speed and freeze buildup rather than shard count. Keep Escape Shot for movement and Frost Bomb for exposure.",
+          "main": "Ice Shot",
           "gems": [
             {
-              "slot": "Freeze",
+              "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Ice Shot",
+                "Elemental Armament I",
+                "Rapid Attacks I",
+                "Ice Bite I"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Freezing Salvo",
-                "Elemental Penetration",
+                "Elemental Armament I",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Snipe",
+                "Concentrated Area",
                 "Elemental Armament I"
               ]
             },
             {
-              "slot": "Boss payoff",
-              "gems": [
-                "Snipe",
-                "Longshot I"
-              ]
-            },
-            {
-              "slot": "Clear",
+              "slot": "Clear and movement",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Escape Shot",
                 "Rapid Attacks I"
@@ -801,9 +957,9 @@
               ]
             }
           ],
-          "watch": "Snipe only pays out against a frozen enemy, so the loop is freeze first and Snipe second. If the freeze does not land on a rare, cast Salvo again instead of forcing the Snipe.",
+          "watch": "Ice Shot is available at 14 from a Tier 5 skill gem; its impact fires seven shards and the shard count cannot be modified. Freeze with Freezing Salvo, then release Snipe on the frozen target. Minimum links are Ice Shot + Rapid Attacks I and Freezing Salvo + Concentrated Area; add the other supports as sockets and uncut supports arrive.",
           "goals": [
-            "Learn the Snipe timing out of combat before using it on a boss.",
+            "Learn the Snipe Perfect Timing window out of combat before using it on a boss.",
             "Cap fire and cold resistance before adding damage.",
             "Keep a Sapphire Charm in the first charm slot."
           ],
@@ -812,7 +968,6 @@
               "slot": "bow",
               "mods": [
                 "added cold damage",
-                "critical hit chance",
                 "attack speed"
               ]
             },
@@ -827,59 +982,147 @@
           "band": "leveling",
           "trigger": {
             "from": 6,
-            "skill": "Freezing Salvo"
+            "skill": "Ice Shot"
           },
-          "act": 1
+          "act": 1,
+          "switchWhen": "Switch to Ice Shot at level 14 once an Uncut Skill Gem engraves it; keep Freezing Salvo and Snipe on the bar for freeze and boss bursts.",
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "no persistent Spirit reservation",
+                "status": "validated",
+                "source": "No persistent skill is listed in this step; Spirit is not reserved.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Ice Shot, Freezing Salvo, Snipe and Escape Shot require a bow; Frost Bomb is a spell",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Ice_Shot (Tier 5, level 14, requires Bows); https://poe2db.tw/us/Freezing_Salvo (Tier 3, level 6, requires Bows); https://poe2db.tw/us/Snipe (Tier 3, level 6, requires Bows). Frost Bomb is an Intelligence spell."
+              },
+              {
+                "check": "target",
+                "context": "Snipe payoff requires a frozen target; Freezing Salvo and Ice Shot build freeze",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Snipe (Consume Freeze enhances the explosion; never freezes) and https://poe2db.tw/us/Freezing_Salvo (freeze buildup) plus https://poe2db.tw/us/Ice_Shot (25% more Freeze Buildup); no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "attack and area supports match their linked active skills",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. Elemental Armament I and Rapid Attacks I support attacks; Concentrated Area supports area skills; Ice Bite I supports damaging skills that freeze. All four supports are Tier 1/2 pinned data.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Ice Shot Tier 5 level 14; Snipe and Freezing Salvo Tier 3 level 6; Tier 1/2 supports; no unique required",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Ice_Shot (Tier 5, requires Level 14); https://poe2db.tw/us/Freezing_Salvo (Tier 3, requires Level 6); https://poe2db.tw/us/Snipe (Tier 3, requires Level 6); pinned PoB2 v0.25.0 places Elemental Armament I, Ice Bite I and Rapid Attacks I at Tier 1, Elemental Armament II and Short Fuse I at Tier 2 (item level 16), and Concentrated Area at Tier 1. Tiers are gates, not guarantees. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-4 gems; minimum functioning links named",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bow, quiver and early attributes from authored gear",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 17 level-14 nodes add cleanly.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-iceshot",
           "level": 31,
-          "label": "Ice Shot arrives",
-          "summary": "Switch to Ice Shot at 31. Its impact releases seven fixed shards; scale cold damage, freeze buildup and weapon damage instead of shard count. Take Gathering Winds at the first trial.",
-          "switchWhen": "Aim for the Lv 31 checkpoint. Switch once an Uncut Skill Gem lets you engrave Ice Shot.",
+          "label": "Freezing Mark, Herald of Ice and the first trial",
+          "summary": "At 31 add Ice-Tipped Arrows, Freezing Mark on set II, Herald of Ice and the first trial's Gathering Winds. Upgrade the Ice Shot link toward Elemental Armament II, Ice Bite and Rapid Attacks. Freezing Mark makes the target easier to freeze and grants extra cold damage when the mark activates.",
           "main": "Ice Shot",
           "gems": [
             {
-              "slot": "Main",
+              "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Frost Nexus"
+                "Ice Bite I",
+                "Rapid Attacks I"
               ]
             },
             {
-              "slot": "Explosions",
-              "gems": [
-                "Ice-Tipped Arrows",
-                "Blindside"
-              ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Ice"
-              ]
-            },
-            {
-              "slot": "Boss",
+              "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot I"
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
-              "slot": "Freeze",
+              "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Freezing Salvo"
+                "Ice-Tipped Arrows",
+                "Short Fuse I",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Herald of Ice",
+              "gems": [
+                "Herald of Ice",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Freezing Mark (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Freezing Mark"
               ]
             }
           ],
-          "watch": "Ice Shot is a bow attack, so the whole damage loadout lives on the bow weapon set. The seven shards are fixed in 1.0: additional projectiles and Tornado Shot change how many arrows you fire, not how many shards each impact bursts into, so do not build around shard multiplication.",
+          "watch": "Ice Shot is already available from level 14; this checkpoint adds the Tier 9 Ice-Tipped Arrows gem, Freezing Mark on weapon set 2 and Herald of Ice. Empower your next repeatable bow attacks with Ice-Tipped Arrows before Ice Shot on packs. Minimum links are Ice Shot + Rapid Attacks I, Snipe + Concentrated Area and Freezing Mark alone; add Eternal Mark, Prolonged Duration II, Magnified Area II and Elemental Focus as their Tier 3 supports drop. Cast Freezing Mark by hand before freezing a rare or boss.",
           "goals": [
             "Take Gathering Winds at the first trial.",
             "Add 20% quality to Ice Shot as soon as a Gemcutter’s Prism appears.",
-            "Take Hail and Essence of the Mountain for the cold damage they add to empowered attacks."
+            "Take Hail and Essence of the Mountain for the cold damage they add to empowered attacks.",
+            "Cast Freezing Mark from weapon set 2 before freezing a rare or boss."
           ],
           "lookFor": [
             {
@@ -902,64 +1145,185 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Ice Shot"
+            "skill": "Ice-Tipped Arrows"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 31: Act 1 +30 quest + authored Lunar Amulet +30 = 60 available; Herald of Ice 30 required. Act 3 and Interlude are not assumed complete at level 31.",
+                "available": 60,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 31: Act 1 +30 quest + authored Lunar Amulet +30 = 60 available; Herald of Ice 30 required. Act 3 and Interlude are not assumed complete at level 31.",
+                "available": 60,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "bow attacks on set 1; Freezing Mark on set 2; Herald of Ice needs a non-Herald attack shatter",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Ice_Shot, https://poe2db.tw/us/Snipe, https://poe2db.tw/us/Freezing_Salvo, https://poe2db.tw/us/Freezing_Mark (requires Level 22, Dex/Int), https://poe2db.tw/us/Herald_of_Ice (requires Any Martial Weapon, shatter trigger) and https://poe2db.tw/us/Freezing_Salvo. Ice-Tipped Arrows readies the active bow and empowers repeatable bow attacks; it cannot empower sustained skills."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark marks one target and activates when that target is frozen; Snipe requires a frozen target",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark (Limit 1 Marked target; activates when Frozen); https://poe2db.tw/us/Snipe (Consume Freeze); no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Elemental Armament II supports attacks, Concentrated Area supports areas, Short Fuse I supports detonating skills",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. At this level Elemental Focus is deliberately absent from Ice Shot and Herald of Ice is not yet linked to Elemental Focus.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Ice Shot Tier 5 level 14; Ice-Tipped Arrows Tier 9 level 31; Freezing Mark Tier 7 level 22; Herald of Ice Tier 4 level 10; Tier 1/2 supports",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Ice_Shot (Tier 5, level 14); https://poe2db.tw/us/Ice-Tipped_Arrows (Tier 9, requires Level 31, requires Bows or Spears); https://poe2db.tw/us/Freezing_Mark (Tier 7, requires Level 22); https://poe2db.tw/us/Herald_of_Ice (Tier 4, requires Level 10, 30 Spirit); pinned PoB2 v0.25.0: Elemental Armament II and Short Fuse I Tier 2 (item level 16), Elemental Armament I, Ice Bite I, Rapid Attacks I and Concentrated Area Tier 1. Tiers are gates, not guarantees. The earliest supplied observation is level 35; this level-31 checkpoint is an inferred bridge. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-4 gems including the active skill",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bow, quiver, 24 Dex/Int for Freezing Mark and support attributes",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; Gathering Winds is awarded at the level-22 first trial",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; ascendancy allocation [30,3987] first appears at level 31 and meets the level-22 trial gate.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-entry",
           "level": 45,
-          "label": "Snipe links and Freezing Mark",
-          "summary": "Mapping adds three things: a five-link Ice Shot, the second weapon set for Freezing Mark, and Charged Shots on Snipe. Freezing Mark is socketed on the second weapon set and cast by hand, because this guide spends its ascendancy points on Endless Munitions instead of Called Shots, and a self-cast mark never overwrites itself. Mirage Deadeye is the second trial award and repeats your Ice Shot for free.",
+          "label": "Five-link Ice Shot, Mirage Deadeye and Freezing Mark",
+          "summary": "Late campaign adds the five-link Ice Shot, four-link Snipe, Eternal Mark on set II and Mirage Deadeye at the second trial. Socket Ice Shot into Mirage Deadeye so firing a projectile attack triggers a clone. Keep Freezing Mark on set II; damage skills stay on the bow set.",
           "main": "Ice Shot",
           "gems": [
             {
               "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Concentrated Area",
-                "Frost Nexus"
+                "Ice Bite II",
+                "Rapid Attacks II",
+                "Fork"
               ]
             },
             {
               "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot II",
-                "Charged Shots I"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Elemental Focus"
               ]
             },
             {
               "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice-Tipped Arrows",
-                "Blindside"
+                "Elemental Armament II",
+                "Short Fuse I",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mirage Deadeye (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mirage Deadeye",
+                "Ice Shot",
+                "Elemental Armament II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Mark (second set)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Freezing Mark",
-                "Mark of Siphoning II",
-                "Charged Mark"
+                "Eternal Mark",
+                "Prolonged Duration II"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Herald of Ice",
               "gems": [
                 "Herald of Ice",
-                "Wind Dancer",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Combat Frenzy",
+              "gems": [
                 "Combat Frenzy"
               ]
             }
           ],
-          "watch": "Every damage skill stays on the bow set and Freezing Mark lives on the second set, or the mark overwrites itself. Weapon 2 in the gear row is the quiver, not the mark set. Concentrated Area is a single-target trade: take it off for open layouts.",
+          "watch": "Every damage skill stays on the bow set and Freezing Mark lives on the second set, or the mark overwrites itself. Weapon 2 in the gear row is the quiver, not the mark set. Mirage Deadeye is a meta skill: socket Ice Shot into it and firing an attack triggers the clone. Eternal Mark keeps Freezing Mark from consuming on first activation; Charged Mark waits for its Tier 5 gem. Minimum links are Ice Shot + Rapid Attacks I, Snipe + Concentrated Area and Freezing Mark alone; add the listed supports as sockets and uncut gems arrive. Drop Wind Dancer or Combat Frenzy before Herald of Ice if Spirit is short.",
           "goals": [
             "Cap all three elemental resistances at 75% before buying damage.",
-            "Take Mirage Deadeye at the second trial.",
-            "Add Piercing Ice and Locked On: 15% cold penetration plus a generic accuracy and rare-damage bonus."
+            "Take Mirage Deadeye at the second trial and socket Ice Shot into it.",
+            "Add Piercing Ice and Locked On: 15% cold penetration plus a generic accuracy and rare-damage bonus.",
+            "Keep Elemental Focus on Snipe and Herald of Ice, never on Ice Shot."
           ],
           "lookFor": [
             {
@@ -982,9 +1346,78 @@
           "band": "leveling",
           "trigger": {
             "from": 31,
-            "skill": "Freezing Mark"
+            "skill": "Mirage Deadeye"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 45 Act 3: Act 1 +30 + Act 3 +30 quest + authored Lament Amulet +40 = 100 available; Herald of Ice 30 + Wind Dancer 30 + Combat Frenzy 30 = 90 required.",
+                "available": 100,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 45 Act 3: Act 1 +30 + Act 3 +30 quest + authored Lament Amulet +40 = 100 available; Herald of Ice 30 + Wind Dancer 30 + Combat Frenzy 30 = 90 required.",
+                "available": 100,
+                "required": 90
+              },
+              {
+                "check": "skill-dependency",
+                "context": "bow attacks require the bow set; Mirage Deadeye requires socketed Ice Shot; Freezing Mark is cast on set 2",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Mirage_Deadeye (meta skill; firing a Projectile Attack triggers a Mirage using Socketed Projectile Attacks) and https://poe2db.tw/us/Freezing_Mark; Herald of Ice requires a shattered enemy from a non-Herald attack; Wind Dancer requires Any Martial Weapon and grants evasion stages that trigger Gale Force when hit; Combat Frenzy gains a Frenzy Charge on Freeze, Electrocute or Pin."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark activates on a frozen target; Snipe requires a frozen target; no minion prerequisite",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark (marks one target); https://poe2db.tw/us/Snipe (Consume Freeze); no Pain Offering or minion skill is linked.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Elemental Focus is on Snipe and Herald of Ice only; Eternal Mark and Prolonged Duration II support Freezing Mark",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. https://poe2db.tw/us/Elemental_Focus (supported skills cannot inflict elemental ailments, so it is excluded from Ice Shot); https://poe2db.tw/us/Eternal_Mark (supports Mark skills); https://poe2db.tw/us/Magnified_Area_II (area support).",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier 3/4 supports and the level-40 Mirage Deadeye award; inferred bridge between level 31 and observed 35-60 imports",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Freezing_Mark (Tier 7, level 22); https://poe2db.tw/us/Mirage_Deadeye (granted by the Deadeye second trial at level 40); pinned PoB2 v0.25.0: Ice Bite II, Fork, Magnified Area II, Eternal Mark and Prolonged Duration II Tier 3 (item level 33), Rapid Attacks II Tier 4 (item level 45), Elemental Focus Tier 3 (item level 33). Tiers are gates, not guarantees; no exact-level reference exists at level 45. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-5 gems including the active skill; minimum links named in watch",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bow and quiver on set 1; item attributes cover gem Dex/Int/Str weights",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; Mirage Deadeye is taken at the level-40 second trial",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; ascendancy allocation [30,3987,39723,5817] first appears at level 45 and meets the level-40 trial gate.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -993,59 +1426,113 @@
         {
           "id": "maps-mirage",
           "level": 62,
-          "label": "Mirage Archer and Beastial Skin",
-          "summary": "A Tier 7 Spirit gem unlocks Mirage Archer, which repeats your Ice Shot for free, and Beastial Skin doubles the evasion on your chest. The third trial is the connector pair on the way to Endless Munitions: Projectile Speed and the Projectile Proximity Specialisation notable.",
+          "label": "Beastial Skin and the third trial",
+          "summary": "Beastial Skin doubles the evasion on your chest and the third trial adds Projectile Speed plus Projectile Proximity Specialisation on the way to Endless Munitions. Upgrade the Ice Shot, Snipe and mark links. Projected Mirage's 60 Spirit does not fit yet; keep Herald of Ice, Wind Dancer and Combat Frenzy.",
           "main": "Ice Shot",
           "gems": [
             {
               "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Concentrated Area",
-                "Ice Bite II"
+                "Ice Bite II",
+                "Rapid Attacks II",
+                "Fork"
               ]
             },
             {
               "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot II",
-                "Charged Shots I",
-                "Elemental Penetration"
+                "Concentrated Area",
+                "Window of Opportunity II",
+                "Elemental Armament II",
+                "Elemental Focus"
               ]
             },
             {
               "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice-Tipped Arrows",
-                "Blindside"
+                "Elemental Armament II",
+                "Short Fuse I",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Mirage Deadeye (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mirage Deadeye",
+                "Ice Shot",
+                "Elemental Armament II",
+                "Rapid Attacks II",
+                "Deliberation"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Mark (second set)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Freezing Mark",
-                "Mark of Siphoning II",
-                "Charged Mark"
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II",
+                "Mark of Siphoning II"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Herald of Ice",
               "gems": [
                 "Herald of Ice",
-                "Wind Dancer",
-                "Combat Frenzy",
-                "Projected Mirage"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Combat Frenzy",
+              "gems": [
+                "Combat Frenzy"
               ]
             }
           ],
-          "watch": "Mirage Archer needs a Tier 7 Spirit gem and enough Spirit. Drop Wind Dancer first if short, not Herald of Ice. Projectile Proximity Specialisation is the path to Endless Munitions.",
+          "watch": "Projected Mirage reserves 60 Spirit and does not fit the Spirit budget before the Interlude reward; keep the three current reservations and add it only at the endgame target. The third trial takes Projectile Speed and Projectile Proximity Specialisation; Beastial Skin doubles chest evasion. Socket Ice Shot into Mirage Deadeye and keep Freezing Mark on set II; Charged Mark triggers Shocked Ground when the mark activates. Minimum Snipe link is Snipe + Concentrated Area; Window of Opportunity II needs a Tier 5 uncut support.",
           "goals": [
-            "Buy or find a Tier 7 Spirit gem before anything else.",
             "Take Projectile Speed and Projectile Proximity Specialisation at the third trial.",
-            "Take Beastial Skin, Enhanced Reflexes and The Wild Cat so Deflect scales off the same evasion."
+            "Take Beastial Skin, Enhanced Reflexes and The Wild Cat so Deflect scales off the same evasion.",
+            "Add Charged Mark and Mark of Siphoning II to Freezing Mark on set II.",
+            "Keep a hybrid evasion/energy-shield helmet for Ghost Dance later."
           ],
           "lookFor": [
             {
@@ -1063,77 +1550,208 @@
                 "levels to projectile skills",
                 "attributes"
               ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added cold damage to attacks",
+                "attack speed"
+              ],
+              "note": "Asphyxia's Wrath is an optional upgrade; keep the rare quiver until it fits."
             }
           ],
           "band": "maps",
           "trigger": {
             "from": 45,
-            "skill": "Mirage Archer"
+            "skill": "Charged Mark"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 62: Act 1 +30 + Act 3 +30 quest + authored Absent Amulet +50 = 110 available; Interlude +40 is not assumed before its level 64 band. Herald of Ice 30 + Wind Dancer 30 + Combat Frenzy 30 = 90 required; Projected Mirage's extra 60 does not fit.",
+                "available": 110,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 62: Act 1 +30 + Act 3 +30 quest + authored Absent Amulet +50 = 110 available; Interlude +40 is not assumed before its level 64 band. Herald of Ice 30 + Wind Dancer 30 + Combat Frenzy 30 = 90 required; Projected Mirage's extra 60 does not fit.",
+                "available": 110,
+                "required": 90
+              },
+              {
+                "check": "skill-dependency",
+                "context": "meta Mirage Deadeye socketed with Ice Shot; Freezing Mark with mark supports on set 2",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Mirage_Deadeye (socketed Projectile Attacks; triggers on firing a Projectile Attack); https://poe2db.tw/us/Charged_Mark (mark support triggers Shocked Ground when the Mark activates); https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Herald_of_Ice; https://poe2db.tw/us/Wind_Dancer; https://poe2db.tw/us/Combat_Frenzy."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark is limited to one marked target and activates on Freeze; Charged Mark is triggered by that activation; Snipe requires a frozen target",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Charged_Mark; https://poe2db.tw/us/Snipe; no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Window of Opportunity II supports channelling Snipe; Elemental Focus stays off Ice Shot; Charged Mark and Eternal Mark support Freezing Mark",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. https://poe2db.tw/us/Window_of_Opportunity_II (supports Channelling skills with Perfect Timing; supports Snipe); https://poe2db.tw/us/Charged_Mark (supports Mark skills); https://poe2db.tw/us/Mark_of_Siphoning_II (supports Mark skills); https://poe2db.tw/us/Elemental_Focus.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier 3-5 supports; Charged Mark and Window of Opportunity II unlock at Tier 5; Projected Mirage Tier 8 is deferred",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Charged_Mark (Tier 5, item level 55); https://poe2db.tw/us/Window_of_Opportunity_II (Tier 5, item level 55); https://poe2db.tw/us/Mark_of_Siphoning_II (Tier 4, item level 45); https://poe2db.tw/us/Eternal_Mark (Tier 3, item level 33); https://poe2db.tw/us/Magnified_Area_II (Tier 3, item level 33); https://poe2db.tw/us/Elemental_Focus (Tier 3, item level 33); https://poe2db.tw/us/Projected_Mirage (Tier 8, level 26, 60 Spirit; not yet fitted); pinned PoB2 v0.25.0: Deliberation Tier 3 (item level 33). Tiers are gates, not guarantees; observed level 56-60 imports show these links, while level 62 is an inferred bridge and level 80-83 imports average slightly later upgrades. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-5 gems including the active skill; minimum links named in watch",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "attributes and Spirit from authored gear; body armour evasion for Beastial Skin",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step; third trial award appears at level 62 after the level-60 gate",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; ascendancy allocation [30,3987,39723,5817,61461,42416] first appears at level 62 and meets the level-60 trial gate.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-crit",
           "level": 78,
-          "label": "Critical strike swap",
-          "summary": "The fourth trial is Endless Munitions: one extra arrow, which is a second full burst of seven shards and the only multiplier left on Ice Shot now that the shard count is fixed. The crit swap happens in the same window, because the bow finally carries critical chance and the tree has Death from Afar, Preemptive Strike and Moment of Truth to spend it on.",
+          "label": "Critical strike swap and six-link Ice Shot",
+          "summary": "The fourth trial is Endless Munitions: one extra arrow, a second full burst of seven shards, and the only projectile multiplier left now that shard count is fixed. The crit swap lands here because the bow finally carries critical chance and the tree has Death from Afar, Preemptive Strike and Moment of Truth. Finish the mark link and add Cold Attunement and Deadly Herald.",
           "main": "Ice Shot",
           "gems": [
             {
               "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Concentrated Area",
                 "Ice Bite II",
-                "Inexorable Critical"
+                "Rapid Attacks II",
+                "Fork",
+                "Cold Attunement"
               ]
             },
             {
               "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Elemental Penetration"
+                "Concentrated Area",
+                "Window of Opportunity II",
+                "Elemental Armament II",
+                "Elemental Focus"
               ]
             },
             {
               "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice-Tipped Arrows",
-                "Blindside"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Short Fuse I",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Mirage Deadeye (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mirage Deadeye",
+                "Ice Shot",
+                "Deliberation",
+                "Rapid Attacks II",
+                "Elemental Armament II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Mark (second set)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Freezing Mark",
-                "Mark of Siphoning II",
-                "Charged Mark"
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II",
+                "Mark of Siphoning II"
               ]
             },
             {
               "slot": "Herald of Ice",
               "gems": [
                 "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement",
                 "Deadly Herald"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Combat Frenzy",
               "gems": [
                 "Combat Frenzy",
-                "Projected Mirage"
+                "Charge Profusion II"
               ]
             }
           ],
-          "watch": "Do not swap to crit before the bow carries critical chance; a crit tree on a plain bow is a damage loss. Freeze duration is a defensive stat here, so re-apply the freeze instead of standing in the open. Keep Elemental Armament at II until you have read the tier’s downside.",
+          "watch": "Do not swap to crit before the bow carries critical chance; a crit tree on a plain bow is a damage loss. Elemental Focus belongs on Snipe and Herald of Ice, never on Ice Shot: Ice Shot must freeze. Freeze duration is defensive, so re-apply the freeze instead of standing in the open. Herald of Ice with Deadly Herald, Wind Dancer and Combat Frenzy reserve 110 of the 150 available Spirit; keep Charge Profusion II on Combat Frenzy only if its Tier 5 support is available.",
           "goals": [
             "Reach 75% critical chance on Ice Shot before adding critical damage.",
             "Keep a source of accuracy; Death from Afar only pays at range and misses cost more on a crit tree.",
-            "Add quality to Freezing Mark before Herald of Ice."
+            "Add quality to Freezing Mark before Herald of Ice.",
+            "Upgrade the quiver only when it beats the rare quiver on damage and accuracy; Asphyxia's Wrath is optional."
           ],
           "lookFor": [
             {
@@ -1151,6 +1769,15 @@
                 "projectile damage",
                 "attack speed"
               ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added cold damage to attacks",
+                "critical hit chance",
+                "attack speed"
+              ],
+              "note": "Asphyxia's Wrath is an optional upgrade; keep the rare quiver until it beats it."
             }
           ],
           "band": "maps",
@@ -1158,7 +1785,76 @@
             "from": 62,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 78: Act 1 +30 + Act 3 +30 + Interlude +40 quest + authored Portent Amulet +50 = 150 available; Herald of Ice 30 + Deadly Herald 20 + Wind Dancer 30 + Combat Frenzy 30 = 110 required.",
+                "available": 150,
+                "required": 110
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 78: Act 1 +30 + Act 3 +30 + Interlude +40 quest + authored Portent Amulet +50 = 150 available; Herald of Ice 30 + Deadly Herald 20 + Wind Dancer 30 + Combat Frenzy 30 = 110 required.",
+                "available": 150,
+                "required": 110
+              },
+              {
+                "check": "skill-dependency",
+                "context": "bow attacks on set 1; meta Mirage Deadeye socketed with Ice Shot; mark on set 2; Combat Frenzy charges need Freeze",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Mirage_Deadeye; https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Charged_Mark; https://poe2db.tw/us/Herald_of_Ice; https://poe2db.tw/us/Deadly_Herald (supports Herald skills); https://poe2db.tw/us/Combat_Frenzy; https://poe2db.tw/us/Charge_Profusion_II (supports skills that generate charges)."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark activates on Freeze and Charged Mark triggers from it; Snipe requires a frozen target; Combat Frenzy gains charges from Freeze",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Charged_Mark; https://poe2db.tw/us/Snipe; https://poe2db.tw/us/Combat_Frenzy; no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Cold Attunement supports Ice Shot and Herald of Ice; Elemental Focus stays off Ice Shot; Cooldown Recovery II supports Mirage Deadeye",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. https://poe2db.tw/us/Cold_Attunement (supports any skill that Hits; adds cold and reduces fire/lightning damage); https://poe2db.tw/us/Elemental_Focus; https://poe2db.tw/us/Charge_Profusion_II; https://poe2db.tw/us/Deadly_Herald (+20 Spirit on supported Herald).",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier 3-5 supports; Ice Shot 6-link and Snipe 5-link; inferred bridge below the level-80 observations",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Cold_Attunement (Tier 1); https://poe2db.tw/us/Window_of_Opportunity_II (Tier 5, item level 55); https://poe2db.tw/us/Elemental_Focus (Tier 3, item level 33); https://poe2db.tw/us/Charged_Mark (Tier 5, item level 55); pinned PoB2 v0.25.0: Longshot II Tier 3 (item level 33), Cooldown Recovery II Tier 4 (item level 45), Charge Profusion II Tier 5 (item level 55), Deliberation Tier 3 (item level 33). Tiers are gates, not guarantees. Observed level 80-83 imports show the 5-link Ice Shot, 5-link Snipe and mark links; this level-78 checkpoint is an inferred bridge. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-6 gems including the active skill; add supports only as sockets and uncut gems arrive",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "critical-chance bow, attributes and amulet Spirit from authored gear",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no tree respec; Endless Munitions is taken at the fourth trial",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; ascendancy allocation [30,3987,39723,5817,61461,42416,46854,12033] first appears at level 78 and meets the level-75 trial gate.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1167,65 +1863,130 @@
         {
           "id": "endgame-mirage",
           "level": 85,
-          "label": "Herald damage and freeze scaling",
-          "summary": "Biting Frost, Coming Calamity and Deep Freeze finish the cold scaling, and the evasion wheel plus Deflection keeps the shell alive. With Endless Munitions online every Ice Shot is two bursts of seven shards, so freeze duration and cold penetration are worth more than another projectile-speed point.",
+          "label": "Ghost Dance, Wind Dancer and freeze scaling",
+          "summary": "Biting Frost, Coming Calamity and Deep Freeze finish the cold scaling, while Ghost Dance with Cooldown Recovery II and Wind Dancer with Knockback and Maim layer evasion and recovery on the endgame shell. Endless Munitions already gives every Ice Shot two bursts of seven shards. Keep a hybrid evasion/energy-shield helmet so Ghost Dance has a pool to refill.",
           "main": "Ice Shot",
           "gems": [
             {
               "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Concentrated Area",
                 "Ice Bite II",
-                "Inexorable Critical"
+                "Rapid Attacks II",
+                "Fork",
+                "Cold Attunement"
               ]
             },
             {
               "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Elemental Penetration"
+                "Concentrated Area",
+                "Window of Opportunity II",
+                "Elemental Armament II",
+                "Elemental Focus",
+                "Close Combat II"
               ]
             },
             {
               "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice-Tipped Arrows",
-                "Blindside"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Short Fuse I",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Mirage Deadeye (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mirage Deadeye",
+                "Ice Shot",
+                "Deliberation",
+                "Rapid Attacks II",
+                "Elemental Armament II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Mark (second set)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Freezing Mark",
-                "Mark of Siphoning II",
-                "Charged Mark"
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II",
+                "Mark of Siphoning II"
               ]
             },
             {
               "slot": "Herald of Ice",
               "gems": [
                 "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement",
                 "Deadly Herald"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Ghost Dance",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Knockback",
+                "Maim"
+              ]
+            },
+            {
+              "slot": "Combat Frenzy",
               "gems": [
                 "Combat Frenzy",
-                "Projected Mirage"
+                "Charge Profusion II"
               ]
             }
           ],
-          "watch": "Coming Calamity only pays while Herald of Ice is on, so do not reserve it away for a second Spirit skill. Deflection is a percentage of evasion: upgrading the chest before the bow is usually the cheaper defensive point here.",
+          "watch": "Coming Calamity only pays while Herald of Ice is on, so do not reserve it away. Spirit is tight: Herald of Ice with Deadly Herald, Ghost Dance, Wind Dancer and Combat Frenzy reserve 140 of the 160 Spirit from quests and the level-85 amulet. Drop Wind Dancer or Combat Frenzy before Herald of Ice if you are short. Ghost Dance only refills Energy Shield, so keep the hybrid evasion/energy-shield helmet. Knockback needs a little Strength; take an Attribute node or Strength on a ring if it shows red.",
           "goals": [
             "Take Biting Frost, Coming Calamity and Deep Freeze; freeze scaling is damage and defence at once.",
             "Finish the evasion and Deflection wheel so The Wild Cat and Staunch Deflection both pay.",
-            "Roll a chest with high evasion before buying another damage mod."
+            "Roll a chest with high evasion before buying another damage mod.",
+            "Equip a hybrid evasion/energy-shield helmet so Ghost Dance can refill Energy Shield.",
+            "Take Ghost Dance + Cooldown Recovery II and Wind Dancer + Knockback + Maim within 160 Spirit; cover Knockback's Strength if needed."
           ],
           "lookFor": [
             {
@@ -1240,81 +2001,229 @@
               "slot": "helmet",
               "mods": [
                 "evasion",
+                "energy shield",
                 "life",
                 "cold resistance"
               ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added cold damage to attacks",
+                "attack speed"
+              ],
+              "note": "Asphyxia's Wrath is an optional upgrade; Cadiro's Gambit becomes an option from level 66 with a rare quiver fallback."
             }
           ],
           "band": "endgame",
           "trigger": {
             "from": 78,
-            "skill": "Inexorable Critical II"
+            "skill": "Ghost Dance"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 85: 100 quest + authored Portent Amulet +60 = 160 available; Herald of Ice 30 + Deadly Herald 20 + Ghost Dance 30 + Wind Dancer 30 + Combat Frenzy 30 = 140 required, leaving 20 spare.",
+                "available": 160,
+                "required": 140
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 85: 100 quest + authored Portent Amulet +60 = 160 available; Herald of Ice 30 + Deadly Herald 20 + Ghost Dance 30 + Wind Dancer 30 + Combat Frenzy 30 = 140 required, leaving 20 spare.",
+                "available": 160,
+                "required": 140
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Ghost Dance needs Energy Shield and Evasion; Wind Dancer needs a martial weapon; bow attacks on set 1; mark on set 2",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Ghost_Dance (30 Spirit; consumes a Ghost Shroud to recover Energy Shield based on Evasion; regenerates Energy Shield after losing a Shroud; requires Dex/Int); https://poe2db.tw/us/Wind_Dancer (30 Spirit; Any Martial Weapon; Gale Force on hit); https://poe2db.tw/us/Herald_of_Ice; https://poe2db.tw/us/Mirage_Deadeye; https://poe2db.tw/us/Freezing_Mark."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark activates on Freeze; Snipe requires a frozen target; no minion prerequisite",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Charged_Mark; https://poe2db.tw/us/Snipe; no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Close Combat II supports Snipe; Cooldown Recovery II supports Ghost Dance and Mirage Deadeye; Maim and Knockback support Wind Dancer",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. https://poe2db.tw/us/Close_Combat_II (supports attacks that hit, scaling within 1-3.5m; supports Snipe); https://poe2db.tw/us/Cooldown_Recovery_II (supports skills with cooldowns; supports Ghost Dance and Projected Mirage); https://poe2db.tw/us/Maim (supports attacks that hit); https://poe2db.tw/us/Wind_Dancer lists Maim as a recommended support; https://poe2db.tw/us/Elemental_Focus.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier 2-5 supports; Ghost Dance Tier 4 Spirit gem; Close Combat II Tier 5; inferred bridge at level 85",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Ghost_Dance (Tier 4, level 10, 30 Spirit); https://poe2db.tw/us/Cooldown_Recovery_II (Tier 4, item level 45); https://poe2db.tw/us/Maim (Tier 2, item level 16); https://poe2db.tw/us/Close_Combat_II (Tier 5, item level 55); pinned PoB2 v0.25.0 confirms Knockback Tier 3 and Cold Attunement Tier 1. Tiers are gates, not guarantees. Observed level 80-92 imports support these links; level 85 is an inferred bridge. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-6 gems including the active or meta skill; add supports only as sockets and uncut gems arrive",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "hybrid evasion/energy-shield helmet and authored +Energy Shield; small Strength for Knockback; amulet Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 12 level-85 nodes add cleanly and the eight-point ascendancy is unchanged.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The endgame target is Ice Shot on a perfect cold bow, a six-link Snipe and enough evasion for Deflection to matter. Shattering and Exposed to the Cosmos are the last two notables: freeze buildup, chill duration and cold penetration against exposed enemies. The very last point buys Quiver Effect, which still scales the quiver’s remaining bonuses after the 1.0 damage cut. Nothing here chases a shard count, because the seven shards cannot be raised.",
+          "summary": "The level-100 target is Ice Shot on a near-perfect cold bow, a six-link Snipe with Close Combat II, and Projected Mirage socketed with its own Ice Shot link. Drop Deadly Herald and Combat Frenzy to fit Projected Mirage's 60 Spirit alongside Herald of Ice, Ghost Dance and Wind Dancer. Shattering and Exposed to the Cosmos finish freeze, chill and cold penetration; Quiver Effect is the last point. Cadiro's Gambit and Yoke of Suffering are optional endgame uniques, not requirements.",
           "main": "Ice Shot",
           "gems": [
             {
               "slot": "Main (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice Shot",
                 "Elemental Armament II",
-                "Elemental Penetration",
-                "Concentrated Area",
                 "Ice Bite II",
-                "Inexorable Critical"
+                "Rapid Attacks II",
+                "Fork",
+                "Cold Attunement"
               ]
             },
             {
               "slot": "Boss (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Snipe",
-                "Longshot II",
-                "Charged Shots II",
-                "Elemental Penetration"
+                "Concentrated Area",
+                "Window of Opportunity II",
+                "Elemental Armament II",
+                "Elemental Focus",
+                "Close Combat II"
               ]
             },
             {
               "slot": "Explosions (bow set)",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Ice-Tipped Arrows",
-                "Blindside"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Short Fuse I",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Mirage Deadeye (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mirage Deadeye",
+                "Ice Shot",
+                "Deliberation",
+                "Rapid Attacks II",
+                "Elemental Armament II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Projected Mirage (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Ice Shot",
+                "Deliberation",
+                "Rapid Attacks II",
+                "Elemental Armament II",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Freeze (bow set)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Freezing Salvo",
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Mark (second set)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Freezing Mark",
-                "Mark of Siphoning II",
-                "Charged Mark"
+                "Charged Mark",
+                "Eternal Mark",
+                "Prolonged Duration II",
+                "Mark of Siphoning II"
               ]
             },
             {
               "slot": "Herald of Ice",
               "gems": [
                 "Herald of Ice",
-                "Deadly Herald"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Ghost Dance",
               "gems": [
-                "Combat Frenzy",
-                "Projected Mirage"
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Knockback",
+                "Maim"
               ]
             }
           ],
-          "watch": "Finish freeze, cold penetration and Quiver Effect. Endless Munitions is already your projectile multiplier; Ice Shot’s shard count stays fixed at seven.",
+          "watch": "Swap out Deadly Herald and Combat Frenzy when Projected Mirage enters: Herald of Ice, Ghost Dance, Wind Dancer and Projected Mirage reserve 150 of the 160 Spirit from quests and the level-100 amulet. Projected Mirage triggers a Mirage on dodge roll using its socketed Ice Shot; Mirage Deadeye triggers when you fire a projectile attack. If the Tier 8 Spirit gem is not available yet, keep the level-85 setup and links until you have it and the 60 Spirit spare. Cadiro's Gambit and Yoke of Suffering are optional; Yoke has no Spirit, so keep the rare Spirit amulet unless you move that Spirit to other gear or drop a reservation.",
           "goals": [
             "Finish the tree with Shattering and Exposed to the Cosmos.",
             "Spend the last point on Quiver Effect: the quiver’s remaining bonuses still scale after 1.0 reduced quiver damage.",
             "Instill the last two jewel sockets with critical chance and projectile damage.",
-            "Settle the bow, quiver and chest before spending on jewels; 1.0 reduced weapon damage, so a bad bow costs more than a bad jewel."
+            "Settle the bow, quiver and chest before spending on jewels; 1.0 reduced weapon damage, so a bad bow costs more than a bad jewel.",
+            "Add Projected Mirage with Ice Shot, Deliberation, Rapid Attacks II, Elemental Armament II and Cooldown Recovery II; drop Deadly Herald and Combat Frenzy to stay within Spirit."
           ],
           "lookFor": [
             {
@@ -1333,6 +2242,25 @@
                 "evasion",
                 "resistance"
               ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "Cadiro's Gambit",
+                "added cold damage to attacks",
+                "attack speed"
+              ],
+              "note": "Cadiro's Gambit (Primed Quiver, level 66) is an optional endgame unique; keep the rare Visceral Quiver while it gives better damage, accuracy and critical chance."
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Yoke of Suffering",
+                "+Spirit",
+                "levels to projectile skills",
+                "critical damage bonus"
+              ],
+              "note": "Yoke of Suffering has no Spirit; keep the rare Spirit amulet until you can move 30-60 Spirit elsewhere or drop a reservation."
             }
           ],
           "band": "endgame",
@@ -1340,7 +2268,76 @@
             "from": 85,
             "slot": "jewel"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 100: 100 quest + authored Portent Amulet +60 = 160 available; Herald of Ice 30 + Ghost Dance 30 + Wind Dancer 30 + Projected Mirage 60 = 150 required after dropping Deadly Herald (20) and Combat Frenzy (30).",
+                "available": 160,
+                "required": 150
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4/PoB2 v0.25.0 Spirit costs: Herald of Ice 30 (spiritReservationFlat 30), Deadly Herald +20, Wind Dancer 30, Combat Frenzy 30, Ghost Dance 30, Projected Mirage/Mirage Archer 60; pinned quest rewards src/presets/poe2/quest-rewards.yaml: Act 1 Freythorn +30 Spirit, Act 3 The Azak Bog +30 Spirit (band 44-50), Interlude Kriar Village +40 Spirit (level 64+). Level 100: 100 quest + authored Portent Amulet +60 = 160 available; Herald of Ice 30 + Ghost Dance 30 + Wind Dancer 30 + Projected Mirage 60 = 150 required after dropping Deadly Herald (20) and Combat Frenzy (30).",
+                "available": 160,
+                "required": 150
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Projected Mirage needs a socketed projectile attack and triggers on dodge roll; Mirage Deadeye triggers on firing a projectile attack; Ghost Dance needs Energy Shield",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Projected_Mirage (60 Spirit; dodge roll triggers a Mirage using Socketed Projectile Attacks; meta gem); https://poe2db.tw/us/Mirage_Deadeye (meta skill; triggers on firing a Projectile Attack); https://poe2db.tw/us/Ghost_Dance; https://poe2db.tw/us/Wind_Dancer; https://poe2db.tw/us/Freezing_Mark."
+              },
+              {
+                "check": "target",
+                "context": "Freezing Mark activates on Freeze; Snipe requires a frozen target; no minion prerequisite",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Freezing_Mark; https://poe2db.tw/us/Charged_Mark; https://poe2db.tw/us/Snipe; no minion prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Projected Mirage carries its own Ice Shot link with Deliberation, Rapid Attacks II, Elemental Armament II and Cooldown Recovery II; Elemental Focus stays off Ice Shot",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags/roles and pinned PoB2 v0.25.0 gem table; each link has one active skill (or meta skill with socketed active) plus supports, maximum five supports per skill. 1.0-only names used by this guide are listed in src/core/data/poe2-gem-exceptions.json: Elemental Focus (https://poe2db.tw/us/Elemental_Focus), Window of Opportunity II (https://poe2db.tw/us/Window_of_Opportunity_II), Maim (https://poe2db.tw/us/Maim), Mirage Deadeye (https://poe2db.tw/us/Mirage_Deadeye), plus Cold Attunement, Eternal Mark, Knockback, Freeze, Pounce and Projected Mirage. Pinned PoB2 v0.25.0 still names Projected Mirage as Mirage Archer, so the on-demand PoB export omits that meta gem while keeping its socketed Ice Shot link; Elemental Penetration and Inexorable Critical were removed from Ice Shot because the pinned table cannot resolve those 1.0 names. https://poe2db.tw/us/Projected_Mirage (meta gem sockets Projectile Attacks; Cooldown Recovery II supports its 10s Mirage cooldown); https://poe2db.tw/us/Cooldown_Recovery_II; https://poe2db.tw/us/Elemental_Focus; https://poe2db.tw/us/Maim; pinned PoB2 v0.25.0 lists Projected Mirage under its previous name Mirage Archer (variantId MirageArcher, skillId MetaMirageArcherPlayer), so the on-demand PoB export omits the meta gem name but keeps its socketed Ice Shot and supports; the Build Planner resolves Projected Mirage from RePoE id SkillGemMirageArcher.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "level-100 target; Projected Mirage Tier 8 and optional uniques; no level-100 observations",
+                "status": "inferred",
+                "source": "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.25.0 metadata. https://poe2db.tw/us/Projected_Mirage (Tier 8, level 26, 60 Spirit); https://poe2db.tw/us/Cooldown_Recovery_II (Tier 4, item level 45); https://poe2db.tw/us/Close_Combat_II (Tier 5, item level 55); https://poe2db.tw/us/Window_of_Opportunity_II (Tier 5, item level 55); https://poe2db.tw/us/Elemental_Focus (Tier 3, item level 33); https://poe2db.tw/us/Maim (Tier 2, item level 16); https://poe2db.tw/us/Cadiros_Gambit (Primed Quiver, requires Level 66); https://poe2db.tw/us/Yoke_of_Suffering (Bloodstone Amulet, requires Level 18); https://poe2db.tw/us/Asphyxias_Wrath (Broadhead Quiver, requires Level 1). Tiers are gates, not guarantees; observed imports stop at level 97, so level 100 is an inferred target. Historical progression check 2026-12-14: manual public poe.ninja views (https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye&skills=Ice+Shot and ?timemachine=hour-18 / day-1) returned only the page shell with no rendered snapshot data in this client; /poe2/builds/time-machine returned 404. Hour 3/6/12/18, Day 1 and later windows were not readable and are not claimed inspected. Supplied 1.0.0 imports cover levels 35-39, 56-60, 80-83, 87-92 and 94-97 with unknown snapshot/mode metadata; levels 1-34 and 98-100 are inferred.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target links are 2-6 gems including the active or meta skill; add supports and the meta gem only when sockets and gems are available",
+                "status": "inferred",
+                "source": "PoE2 allows one active skill plus up to five supports; gem sockets grow with investment. This step lists target links, not acquired support gems or actual socket counts. Minimum functioning links are named in step prose; add supports only as sockets and uncut support gems arrive.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "hybrid evasion/energy-shield helmet, authored attributes and amulet Spirit; optional uniques do not solve Spirit",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights, pinned PoB2 v0.25.0 weapon requirements and authored gear attributes; the tree carries multiple +5 to any Attribute nodes. Exact attribute totals are not measured here; any-Attribute points cover small support requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; 15 level-100 nodes add cleanly on the unchanged eight-point ascendancy.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1365,41 +2362,41 @@
   ],
   "guide": {
     "summary": {
-      "text": "Start with the early bow skills until Ice Shot unlocks. Its impact produces seven fixed shards; invest in cold damage and attack speed rather than shard count. Freezing Salvo builds freeze for Snipe, while Endless Munitions adds another arrow. Keep your distance and use Freezing Mark on the second weapon set.",
+      "text": "Freeze packs with Ice Shot's fixed seven shards and Herald of Ice, then apply Freezing Mark and release a perfectly timed Snipe on the frozen boss. Cold Attunement, bow upgrades and Endless Munitions scale cold damage; Ghost Dance, Wind Dancer and Deflection layer evasion. Treat endgame uniques as optional.",
       "facts": [
-        "The tree is a single connected 1.0.0 allocation: 24 campaign quest points plus level, spent to the budget at every campaign step and to all 123 points at level 100.",
-        "In 1.0 Ice Shot bursts into seven shards and the count is unmodifiable. No projectile, Tornado Shot or Barrage interaction raises it, so this guide takes no shard-count scaling.",
-        "Switch to Ice Shot at the level-31 checkpoint; use the starter skills until then.",
-        "Ascendancy order is Gathering Winds, Mirage Deadeye, the Projectile Proximity Specialisation connector, then Endless Munitions. The extra arrow is the last damage multiplier left once the shard count is fixed.",
-        "No unique is required for the campaign.",
-        "The 0.5.5 Glacial Lance spear shell is not carried over; its 1.0 gem facts are uncertain and it was never a bow-set skill."
+        "Pinned data split: passive tree geometry from GGG's official 1.0.0 export; gem and item facts from RePoE 1.0.0.2.4 and PoB2 v0.25.0.",
+        "Ice Shot is a Tier 5 skill gem available at level 14; its impact fires seven shards at all levels and the shard count cannot be modified.",
+        "Damage skills stay on the bow weapon set; Freezing Mark is cast on weapon set 2.",
+        "Spirit priorities are Herald of Ice, then Wind Dancer and Combat Frenzy; add Ghost Dance and Projected Mirage as Spirit allows.",
+        "No unique is required for the campaign; Asphyxia's Wrath, Cadiro's Gambit and Yoke of Suffering are optional upgrades.",
+        "Not yet playtested; no DPS measurement is claimed."
       ]
     },
     "leveling": {
-      "text": "Begin with Bow Shot, Escape Shot and Stormcaller Arrow. Use Frost Bomb for exposure. At 14 switch single target to Freezing Salvo and Snipe; Ice Shot becomes clear at 31. Collect resistance rewards and bank Act 1 Spirit for Herald of Ice. Prioritize cold damage, freeze buildup and weapon upgrades.",
+      "text": "Start with Bow Shot, Escape Shot and Stormcaller Arrow, then add Frost Bomb for exposure. At 14 switch the main skill to Ice Shot and keep Freezing Salvo and Snipe for freeze and boss bursts. Take Freezing Mark at 31, bank Act 1 Spirit for Herald of Ice and add Wind Dancer and Combat Frenzy as Spirit allows. Cap resistances and upgrade the bow first.",
       "facts": [
-        "Escape Shot is the freeze and the movement skill before level 14.",
-        "Stormcaller Arrow is replaced, so it gets no Tier 3 support.",
-        "Ice Shot is not available before a high-tier skill gem and the 1.0 shard count does not scale.",
-        "Level 1 has an empty tree; the first points go into the Projectile Damage cluster beside the Ranger start."
+        "Ice Shot is a Tier 5 skill gem available at level 14; Freezing Salvo and Snipe are Tier 3 gems available from level 6.",
+        "Freezing Mark is a Tier 7 skill gem requiring level 22 and is added at the level-31 checkpoint.",
+        "Level 1 has an empty tree; the first five points go into the Projectile Damage cluster beside the Ranger start.",
+        "Damage skills stay on the bow weapon set; Freezing Mark lives on the second set."
       ]
     },
     "maps": {
-      "text": "Add a fifth Ice Shot link and use set II for Freezing Mark. Mirage Deadeye is the second award, the third prepares Endless Munitions and the fourth grants the second arrow. Upgrade the evasion chest for Beastial Skin and Deflection before chasing bow damage. Delay critical scaling until the bow has critical chance. Herald of Ice with Deadly Herald handles shatters.",
+      "text": "Add the five-link Ice Shot and the four-link Snipe before upgrading their supports to the endgame links. Keep Freezing Mark, Eternal Mark, Prolonged Duration II and Charged Mark on set II. Take Mirage Deadeye at the second trial and socket Ice Shot into its meta link; the third prepares Endless Munitions and the fourth grants another arrow. Upgrade the evasion chest and add Ghost Dance once Spirit and a hybrid energy-shield helmet support it.",
       "facts": [
-        "Damage skills live on the bow set; Freezing Mark lives on the second set.",
-        "Beastial Skin doubles body armour evasion, so upgrade the chest first.",
-        "Critical strike is not worth it before the bow has critical chance.",
-        "The fourth trial award, Endless Munitions, is the only projectile multiplier in the build because the shard count is fixed."
+        "Mirage Deadeye is granted by the second trial and is a meta skill; socket Ice Shot and its supports into it.",
+        "Deflection scales with evasion; Beastial Skin doubles body armour evasion.",
+        "Critical strike scaling waits for a bow with critical chance.",
+        "Projected Mirage reserves 60 Spirit and is deferred to the level-100 target; Combat Frenzy is the Spirit cut when it enters."
       ]
     },
     "bossing": {
-      "text": "Apply Freezing Mark, freeze with Ice Shot or Freezing Salvo and release Charged Snipe once the boss is frozen. Repeat the freeze rather than standing in the open. Endless Munitions adds a second arrow with another seven-shard burst. Mirage Archer and Mirage Deadeye supply additional hits; keep moving instead of facetanking.",
+      "text": "Apply Freezing Mark from set II, freeze the boss with Ice Shot or Freezing Salvo, then release Snipe inside the Perfect Timing window while the target is frozen. Keep the mark refreshed and re-apply freeze instead of tanking. Ghost Dance, Wind Dancer and Deflection protect you between bursts; Mirage Deadeye triggers when you fire an attack, while Projected Mirage triggers on dodge roll.",
       "facts": [
-        "Boss order: Freezing Mark, Ice Shot until frozen, then Snipe; Freezing Salvo is the backup freeze.",
-        "Freeze is the defensive layer, so re-apply it instead of tanking.",
-        "Snipe is only worth casting on a frozen target.",
-        "Shard count is fixed at seven, so boss damage comes from arrows, cold penetration and freeze uptime, not shard scaling."
+        "Boss order: Freezing Mark, Ice Shot or Freezing Salvo to freeze, then Snipe during Perfect Timing.",
+        "Snipe deals its bonus only when released at Perfect Timing against a frozen target; repeat the freeze if it misses.",
+        "Freeze and evasion are the defensive layers; do not facetank damage over time.",
+        "Ice Shot's seven shards are fixed; boss damage comes from arrows, cold damage and freeze uptime."
       ]
     }
   },
@@ -1432,9 +2429,21 @@
         "Updated passive routes for the new league.",
         "Filled the level-100 budget with Quiver Effect, the one remaining point adjacent to the finished allocation."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Updated Ice Shot links to Elemental Armament II, Ice Bite II, Rapid Attacks II, Fork and Cold Attunement, and Snipe links to Concentrated Area, Window of Opportunity II, Elemental Armament II, Elemental Focus and Close Combat II.",
+        "Added Ghost Dance with Cooldown Recovery II, Wind Dancer with Knockback and Maim, Combat Frenzy with Charge Profusion II, and a socketed Projected Mirage level-100 swap.",
+        "Reworked Freezing Mark links with Eternal Mark, Prolonged Duration II, Charged Mark and Mark of Siphoning II; switched to Ice Shot at level 14 and socketed Ice Shot into the Mirage Deadeye meta link.",
+        "Added Asphyxia's Wrath, Cadiro's Gambit and Yoke of Suffering as optional upgrades with rare fallbacks.",
+        "Replaced the cover art.",
+        "Kept endgame uniques optional and made the level-100 target legal within the authored Spirit budget."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "gear": {
     "campaign-start": [
       {
@@ -2223,7 +3232,8 @@
           "+115 to maximum Life",
           "+48% to Cold Resistance",
           "+48% to Fire Resistance",
-          "400 to Evasion Rating"
+          "400 to Evasion Rating",
+          "+120 to maximum Energy Shield"
         ]
       },
       {
@@ -2350,7 +3360,8 @@
           "+125 to maximum Life",
           "+50% to Cold Resistance",
           "+50% to Fire Resistance",
-          "500 to Evasion Rating"
+          "500 to Evasion Rating",
+          "+150 to maximum Energy Shield"
         ]
       },
       {
