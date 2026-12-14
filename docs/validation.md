@@ -66,6 +66,22 @@ allocations of two points per trial, the trial level gates, gear slots and
 gem-link sizes against the pinned 1.0.0 tree geometry. It is not a Path of
 Building measurement and does not prove damage, life or Spirit.
 
+### PoB1 export round-trip
+
+Run `npm run pob:check:poe1` with the pinned Path of Building Community Fork
+v2.69.0 checkout (commit `5606cc64fa9f15694e69001a52b90aa968d01a86`). The
+runtime verifier uses `POB1_SOURCE` (default `.cache/pob`), LuaJIT via
+`POB1_LUAJIT` and the optional `POB1_LUA_CPATH` directory containing
+`lua-utf8.so`. It exercises the live-generated export, not a stored paste.
+Check the level-1 opening state and all authored checkpoints against the
+canonical snapshots. Compare actual allocated node IDs and masteries separately
+from displayed point totals, as well as character level, ascendancy, equipment,
+flasks, skills/supports and supported configuration choices. Record any
+unsupported or normalized importer values rather than changing the author's
+setup to force equality. Existing frozen measurements and patch provenance
+remain separate source evidence. A successful round-trip is an export integrity
+check, not a numerical performance floor or evidence of gameplay.
+
 ### Optional PoB 2 numerical check
 
 The cached PoB 2 fork at `.cache/poe2-spike/upstream` has a headless wrapper that

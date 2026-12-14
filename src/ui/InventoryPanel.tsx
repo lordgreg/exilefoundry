@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { FlaskChoice, GearItem, UniqueRef } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
 import Tooltip from './Tooltip.tsx';
@@ -299,6 +299,85 @@ export function InventorySlotCell({
   );
 }
 
+function WeaponInventoryPrototype({
+  game, shared, children,
+}: {
+  game: InventoryGame;
+  shared: ReactNode;
+  children?: ReactNode;
+}) {
+  const [example, setExample] = useState('bow');
+  const [active, setActive] = useState(0);
+  const sword = game === 'poe2' ? 'Broadsword' : 'Rusted Sword';
+  const shield = game === 'poe2' ? 'Blazon Crest Shield' : 'Splintered Tower Shield';
+  const bow = game === 'poe2' ? 'Crude Bow' : 'Short Bow';
+  const quiver = game === 'poe2' ? 'Broadhead Quiver' : 'Broadhead Arrow Quiver';
+  const maul = game === 'poe2' ? 'Oak Greathammer' : 'Driftwood Maul';
+  const item = (base: string, offhand = false): InventoryDisplayItem => ({
+    slot: offhand ? 'Weapon 2' : 'Weapon 1', base, mods: [], rarity: 'NORMAL',
+  });
+  const sets: { main: InventoryDisplayItem; off?: InventoryDisplayItem; blocked?: boolean; shared?: boolean; skills: string[] }[] =
+    example === 'bow' ? [
+      { main: item(sword), off: item(shield, true), skills: ['Melee attack'] },
+      { main: item(bow), off: item(quiver, true), skills: ['Lightning Arrow'] },
+    ] : example === 'dual' ? [
+      { main: item(sword), off: item(sword, true), skills: ['Dual-wield attack'] },
+      { main: item(maul), blocked: true, skills: ['Slam'] },
+    ] : example === 'shared' ? [
+      { main: item(sword), off: item(shield, true), shared: true, skills: ['Melee attack'] },
+      { main: item(sword), shared: true, skills: ['Utility attack'] },
+    ] : [
+      { main: item(maul), blocked: true, skills: ['Slam'] },
+      { main: item(sword), skills: ['Melee attack'] },
+    ];
+  const set = sets[active]!;
+  return (
+    <div className="space-y-3">
+      <div className="rounded border border-[#5b4a28] bg-[#090c12]/80 p-3">
+        <p className="text-xs font-semibold text-gold-400">Weapon set preview · demo equipment</p>
+        <p className="mt-1 text-xs text-zinc-400">Weapons and skill assignments are illustrative, not guide recommendations. Shared equipment is from the current checkpoint.</p>
+        <label className="mt-2 flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+          Demo configuration
+          <select className="rounded border border-ink-700 bg-[#11161e] p-1 text-zinc-200" value={example} onChange={event => setExample(event.target.value)}>
+            <option value="bow">Sword/shield + bow/quiver</option>
+            <option value="dual">Dual wield + two-handed</option>
+            <option value="shared">Shared main hand + empty off hand</option>
+            <option value="empty">Two-handed + empty off hand</option>
+          </select>
+        </label>
+      </div>
+      <div className="space-y-2 rounded-lg border border-[#5b4a28] bg-[#11161e] p-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
+          {[0, 1].map(hand => (
+            <div key={hand} className={hand === 0 ? 'min-w-0 sm:col-start-1 sm:row-start-1' : 'min-w-0 sm:col-start-3 sm:row-start-1'}>
+              <div className="mb-1 flex justify-center gap-1" role="group" aria-label={hand === 0 ? 'Main hand weapon set' : 'Off hand weapon set'}>
+                {[0, 1].map(index => (
+                  <button key={index} type="button" aria-label={`Switch to weapon set ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)}
+                    className={`h-7 w-8 rounded-sm border text-xs font-semibold focus-visible:outline focus-visible:outline-gold-400 ${active === index ? 'border-gold-400 bg-[#302718] text-gold-400' : 'border-ink-700 text-zinc-400'}`}>
+                    {index === 0 ? 'I' : 'II'}
+                  </button>
+                ))}
+              </div>
+              {hand === 1 && set.blocked ? (
+                <div className="flex min-h-[10rem] items-center justify-center rounded border border-dashed border-ink-700 p-2 text-center text-xs text-zinc-400">Off hand occupied by two-handed weapon</div>
+              ) : (
+                <InventorySlotCell entry={{ slot: hand === 0 ? 'Weapon 1' : 'Weapon 2', label: hand === 0 ? (set.shared ? 'Main hand · shared' : 'Main hand') : 'Off hand', tall: true }}
+                  item={hand === 0 ? set.main : set.off} game={game} annotation="Demo item — not guide gear" />
+              )}
+            </div>
+          ))}
+          <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">{shared}</div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-ink-700 pt-2 text-xs text-zinc-400" aria-live="polite">
+          <span className="text-gold-400">Weapon set {active === 0 ? 'I' : 'II'}</span>
+          <span>Demo skills: {set.skills.join(', ')}</span>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /**
  * The dark inventory sheet around a grid of slots. PoE 1 passes its budget gear;
  * the measured PoE 2 guide passes decoded equipment with no budget band.
@@ -328,7 +407,7 @@ export function InventorySheet({
 }) {
   const slotKey = mobileAreas ? normalizeSlotName : (name: string) => name;
   const bySlot = new Map(items.map((item) => [slotKey(item.slot), item]));
-  return (
+  const original = (
     <div className={mobileAreas ? 'min-w-0' : 'overflow-x-auto md:overflow-visible'}>
       <div
         className={`${mobileAreas ? '' : 'min-w-[640px] '}rounded-lg border border-[#5b4a28] p-3 shadow-[0_18px_50px_rgba(0,0,0,0.45)]`}
@@ -372,6 +451,26 @@ export function InventorySheet({
       </div>
     </div>
   );
+  // Deliberately restricted to the preview alias and local development.
+  // Never infer set membership from the legacy PoE2 Weapon 2 slot.
+  if (typeof window === 'undefined' || !(
+    window.location.hostname === 'preview.exilefoundry.app' || import.meta.env.DEV
+  ) || !slots.some(entry => entry.slot === 'Weapon 1')) return original;
+
+  const shared = (
+    <section className="min-w-0 rounded border border-[#5b4a28] p-2" aria-label="Shared equipment">
+      <h4 className="mb-2 text-xs uppercase tracking-widest text-gold-400">Shared equipment · current checkpoint</h4>
+      <div className="grid grid-cols-3 gap-2"
+        style={{ gridTemplateAreas: '". helmet amulet" "ring1 body ring2" "gloves belt boots"' }}>
+        {slots.filter(entry => entry.slot !== 'Weapon 1' && entry.slot !== 'Weapon 2').map(entry => (
+          <InventorySlotCell key={entry.slot} entry={{ ...entry, compact: false }}
+            item={bySlot.get(slotKey(entry.slot))} uniqueName={uniqueNames?.get(entry.slot)} annotation={annotation} game={game} />
+        ))}
+      </div>
+    </section>
+  );
+  return <WeaponInventoryPrototype game={game} shared={shared}>{children}</WeaponInventoryPrototype>;
+
 }
 
 function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {

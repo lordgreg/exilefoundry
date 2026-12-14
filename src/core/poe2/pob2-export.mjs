@@ -1,3 +1,4 @@
+import { encodePobXml } from '../builds/pob-code.mjs';
 import { buildXml } from './pob2-serializer.mjs';
 import metadata from '../../generated/poe2/pob2-metadata.json' with { type: 'json' };
 import knownDifferences from '../../generated/poe2/pob2-known-import-differences.json' with { type: 'json' };
@@ -26,11 +27,6 @@ export function compactPob2Metadata(tree, gems) {
 /** Native zlib-compatible deflate; no network, Node polyfills or PoB runtime. */
 export async function generatePob2(guide) {
   const result = buildXml(guide, metadata.tree, metadata.gems, knownDifferences, metadata.ref);
-  const bytes = new TextEncoder().encode(result.xml);
-  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
-  const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
-  let binary = '';
-  for (const byte of compressed) binary += String.fromCharCode(byte);
-  const code = btoa(binary).replaceAll('+', '-').replaceAll('/', '_');
+  const code = await encodePobXml(result.xml);
   return { ...result, code, ref: metadata.ref, checkpoint: result.steps[0].id };
 }
