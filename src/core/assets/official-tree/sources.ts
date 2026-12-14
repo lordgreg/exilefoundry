@@ -1,3 +1,5 @@
+import pins from './pins.json' with { type: 'json' };
+
 /**
  * Pinned official GGG tree exports approved by the owner for public fan-content
  * display under issue #265.
@@ -66,17 +68,9 @@ export const officialTreeSources: readonly OfficialTreeSource[] = Object.freeze(
     kind: 'passive',
     title: 'Path of Exile 1 passive skill tree',
     repository: 'https://github.com/grindinggear/skilltree-export',
-    tag: '3.30.0',
-    commit: '550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3',
-    patch: '3.30.0',
+    ...pins['poe1-passive'],
     dataFile: 'data.json',
     assetMode: 'individual-files',
-    sourceFiles: [
-      { path: 'data.json', sha256: '9686b969bbd744a77f13eeadc57bb71be5032b0ed22be1ee4dbf2025649ccab0' },
-      { path: 'alternate.json', sha256: '58678ca257da55792bdef2601a0087e9d626b96d8ae742c151dbae3077cbaa2d' },
-      { path: 'ruthless.json', sha256: '472417a63d8337d26f5708bdac9eee9a04e5fab9a2ecb8ed04a17a04ea4b6b52' },
-      { path: 'ruthless-alternate.json', sha256: '9104f1496c314467b1494b5edfd16cc73e30beff10dc4a00fbedbc4b581c7d67' },
-    ],
     categories: {
       present: [
         'passive-tree-data',
@@ -102,17 +96,9 @@ export const officialTreeSources: readonly OfficialTreeSource[] = Object.freeze(
     kind: 'atlas',
     title: 'Path of Exile 1 Atlas skill tree',
     repository: 'https://github.com/grindinggear/atlastree-export',
-    tag: '3.30.0',
-    commit: 'd225501d7a3e52c991309116473908c284075e89',
-    patch: '3.30.0',
+    ...pins['poe1-atlas'],
     dataFile: 'data.json',
     assetMode: 'individual-files',
-    sourceFiles: [
-      { path: 'data.json', sha256: '15b995acbfca86dc81f9cef35b8ca231f5eee8c2b0cb29473b15b0388b62896f' },
-      { path: 'league.json', sha256: '13974deba78fd99d65679346caa45a865461fbaf3c3bcdc24b2cbc7b7dac6dfe' },
-      { path: 'ruthless.json', sha256: '4dc8e707da02fc5039671e8ec490ed5315ce8a384f5024cf6a4d08bc70142559' },
-      { path: 'ruthless-league.json', sha256: '8febfece08bccfea3982e67811ccd3badb2dacf5b1d48753bff4d9a5a8e52fa4' },
-    ],
     categories: {
       present: [
         'atlas-tree-data',
@@ -134,14 +120,9 @@ export const officialTreeSources: readonly OfficialTreeSource[] = Object.freeze(
     kind: 'passive',
     title: 'Path of Exile 2 passive skill tree',
     repository: 'https://github.com/grindinggear/poe2-skilltree-export',
-    tag: '1.0.0',
-    commit: '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
-    patch: '1.0.0',
+    ...pins['poe2-passive'],
     dataFile: 'data.json',
     assetMode: 'spritesheet-pairs',
-    sourceFiles: [
-      { path: 'data.json', sha256: '765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966' },
-    ],
     categories: {
       present: [
         'passive-tree-data',

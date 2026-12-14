@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
+import { createMarketReport, fetchMarketRequest, finishMarketRequests, priorSnapshot, recordMarketRequest, recordSnapshot, recordMarketFailure, writeMarketReport } from './economy-report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'src/generated/poe2/economy.json');
@@ -107,7 +108,7 @@ export function cachePath(cacheDirectory, endpoint) {
   return resolve(cacheDirectory, `${key}.json`);
 }
 
-export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch } = {}) {
+export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch, report } = {}) {
   return async (path) => {
     const cacheFile = cachePath(cacheDirectory, path);
     const cache = await readFile(cacheFile, 'utf8').then(JSON.parse).catch(() => null);
@@ -124,15 +125,20 @@ export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch 
     });
     if (response.status === 304) {
       if (!validCache) throw new Error(`${path}: HTTP 304 without a valid matching cache entry`);
+      recordMarketRequest(report, path, 'revalidated', { body: cache.body, baseline: cache.body,
+        cacheStoredAt: cache.storedAt ?? null, baselineStoredAt: cache.storedAt ?? null });
       return cache.body;
     }
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
     const body = await response.json();
     validateResponse(path, body);
     const etag = response.headers.get('etag');
+    const storedAt = etag ? new Date().toISOString() : null;
     if (etag) {
-      await atomicWrite(cacheFile, JSON.stringify({ endpoint: path, etag, body }));
+      await atomicWrite(cacheFile, JSON.stringify({ endpoint: path, etag, body, storedAt }));
     }
+    recordMarketRequest(report, path, 'fresh', { body, baseline: validCache ? cache.body : undefined,
+      cacheStoredAt: storedAt, baselineStoredAt: validCache ? cache.storedAt ?? null : null });
     return body;
   };
 }
@@ -197,27 +203,43 @@ async function resolveLeague(leagues, leagueId, leagueConfigPath) {
   return matches[0];
 }
 
-export async function refresh({ leagueId, leagueConfigPath = LEAGUE_CONFIG, outputPath, fetchJson = createCachedFetcher(), fetchedAt = new Date().toISOString() }) {
-  const leagues = validateLeagues(await fetchJson('/leagues'));
-  const league = await resolveLeague(leagues, leagueId, leagueConfigPath);
-  const query = `?league=${encodeURIComponent(league.id)}&type=Currency`;
-  const payload = await fetchJson(`/exchange/current/overview${query}`);
-  const snapshot = buildSnapshot(league, payload, fetchedAt, await loadRegistryNames());
+export async function refresh({ leagueId, leagueConfigPath = LEAGUE_CONFIG, outputPath, report = createMarketReport('poe2'), fetchJson = createCachedFetcher({ report }), fetchedAt = new Date().toISOString() }) {
+  const previous = await priorSnapshot(report, outputPath);
+  try {
+    const leagues = await fetchMarketRequest(report, fetchJson, '/leagues', validateResponse);
+    const league = await resolveLeague(leagues, leagueId, leagueConfigPath);
+    report.league = { id: league.id, name: league.name };
+    const query = `?league=${encodeURIComponent(league.id)}&type=Currency`;
+    const payload = await fetchMarketRequest(report, fetchJson, `/exchange/current/overview${query}`, validateResponse);
+    const snapshot = buildSnapshot(league, payload, fetchedAt, await loadRegistryNames());
 
-  // Preserve the last successful snapshot when the league and valuations match.
-  const previous = await readFile(outputPath, 'utf8').then(JSON.parse).catch(() => null);
-  if (previous?.league?.id === league.id &&
-      previous?.league?.name === league.name &&
-      JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers) &&
-      JSON.stringify(previous.coverage) === JSON.stringify(snapshot.coverage)) {
-    return { changed: false, snapshot: previous };
+    // Preserve the last successful snapshot when the league and valuations match.
+    if (previous?.league?.id === league.id &&
+        previous?.league?.name === league.name &&
+        JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers) &&
+        JSON.stringify(previous.coverage) === JSON.stringify(snapshot.coverage)) {
+      recordSnapshot(report, previous, previous, false);
+      finishMarketRequests(report, true);
+      return { changed: false, snapshot: previous, report };
+    }
+    await atomicWrite(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
+    recordSnapshot(report, previous, snapshot, true);
+    finishMarketRequests(report, true);
+    return { changed: true, snapshot, report };
+  } catch (error) {
+    recordMarketFailure(report, error);
+    throw error;
   }
-  await atomicWrite(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
-  return { changed: true, snapshot };
 }
 
 async function main() {
-  const result = await refresh({ leagueId: LEAGUE_ID, outputPath: OUT });
+  const report = createMarketReport('poe2');
+  let result;
+  try {
+    result = await refresh({ leagueId: LEAGUE_ID, outputPath: OUT, report });
+  } finally {
+    await writeMarketReport(report);
+  }
   if (!result.changed) {
     console.log('No tier changes; PoE 2 snapshot left untouched.');
     return;

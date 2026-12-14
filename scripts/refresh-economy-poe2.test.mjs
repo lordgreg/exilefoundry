@@ -193,3 +193,65 @@ test('corrupt cache is ignored and cannot authorize a 304 replay', async () => {
     assert.equal(conditional, false);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('reports prices and tier changes separately, without changing unchanged snapshot bytes', async () => {
+  const directory = await mkdtemp(join(process.cwd(), '.cache/poe2-market-report-'));
+  const outputPath = join(directory, 'economy.json');
+  const { createMarketReport, writeMarketReport } = await import('./economy-report.mjs');
+  async function run(payload, { cache = false, fail = false, fetchedAt = '2026-01-02T00:00:00Z' } = {}) {
+    const report = createMarketReport('poe2');
+    const fetchJson = createCachedFetcher({
+      cacheDirectory: directory, report,
+      fetchImpl: async (url) => {
+        if (url.endsWith('/leagues')) return new Response(JSON.stringify(leagues), { status: 200, headers: { etag: '"league"' } });
+        if (fail) return new Response(null, { status: 503 });
+        if (cache) return new Response(null, { status: 304 });
+        return new Response(JSON.stringify(payload), { status: 200, headers: { etag: '"prices"' } });
+      },
+    });
+    const options = { leagueId: leagues[0].id, outputPath, fetchJson, report, fetchedAt };
+    if (fail) {
+      await assert.rejects(refresh(options), /HTTP 503/);
+      return report;
+    }
+    return (await refresh(options)).report;
+  }
+  try {
+    const initial = await run(fixture);
+    assert.deepEqual(initial.league, leagues[0]);
+    assert.equal(initial.pricesRetrieved, 2);
+    assert.equal(initial.changedPrices, null);
+    assert.equal(initial.changedTiers, null);
+    assert.equal(initial.snapshotDisposition, 'updated');
+    const bytes = await readFile(outputPath);
+    const repriced = structuredClone(fixture);
+    repriced.lines[1].primaryValue = 0.3;
+    const changed = await run(repriced, { fetchedAt: '2026-01-03T00:00:00Z' });
+    assert.equal(changed.changedPrices, 1);
+    assert.equal(changed.changedTiers, 0);
+    assert.equal(changed.snapshotDisposition, 'retained');
+    assert.deepEqual(await readFile(outputPath), bytes);
+    const cached = await run(repriced, { cache: true });
+    assert.equal(cached.freshness, 'mixed');
+    assert.equal(cached.changedPrices, 0);
+    assert.equal(cached.changedTiers, 0);
+    assert.equal(cached.requests.at(-1).status, 'revalidated');
+    repriced.lines[1].primaryValue = 0.01;
+    const tierChanged = await run(repriced, { fetchedAt: '2026-01-04T00:00:00Z' });
+    assert.equal(tierChanged.changedPrices, 1);
+    assert.equal(tierChanged.changedTiers, 1);
+    assert.equal(tierChanged.snapshotDisposition, 'updated');
+    const newBytes = await readFile(outputPath);
+    assert.notDeepEqual(newBytes, bytes);
+    const failed = await run(repriced, { fail: true });
+    assert.equal(failed.freshness, 'failed');
+    assert.equal(failed.pricesRetrieved, null);
+    assert.equal(failed.changedTiers, null);
+    assert.equal(failed.snapshotDisposition, 'retained-on-failure');
+    assert.equal(failed.snapshotFetchedAt, tierChanged.snapshotFetchedAt);
+    assert.deepEqual(await readFile(outputPath), newBytes);
+    const reportPath = join(directory, 'report.json');
+    await writeMarketReport(failed, reportPath);
+    assert.deepEqual(JSON.parse(await readFile(reportPath, 'utf8')), failed);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

@@ -67,11 +67,28 @@ jobs:
         with:
           path: |
             .cache/official-assets
+            .cache/official-sources
+            .cache/upstream-blobs
             .cache/poe1-icons
             .cache/poe2-icons
-          key: upstream-assets-${{ hashFiles('src/core/assets/official-tree/sources.ts', 'src/generated/poe1/icons.json', 'src/generated/poe2/icons.json') }}
+          key: upstream-assets-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            upstream-assets-
       - run: npm ci
+      # Restore pinned repositories before source transactions so candidate
+      # validation can reuse objects and native runtimes. Save a new key even
+      # when pins move during this run; ignored caches are never published.
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/pob
+            .cache/poe2-spike/upstream
+            .cache/pob1-runtime
+          key: upstream-runtimes-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            upstream-runtimes-${{ runner.os }}-${{ runner.arch }}-
       - name: Prepare the rolling automation branch
+        id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
         run: node --experimental-strip-types scripts/ci/sync-upstream.mjs --prepare
@@ -80,20 +97,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node --experimental-strip-types scripts/ci/sync-upstream.mjs --generate
-      - if: steps.generate.outputs.changed == 'true'
-        uses: actions/cache@v5
-        with:
-          path: |
-            .cache/pob
-            .cache/poe2-spike/upstream
-            .cache/pob1-runtime
-          key: upstream-runtimes-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/core/builds/pob1-metadata.json', 'src/generated/poe2/pob2-metadata.json', 'scripts/ci/setup-pob-runtimes.sh') }}
       - name: Validate every guide, generated artifact and full site build
+        id: build
         if: steps.generate.outputs.changed == 'true'
         run: |
           npm run build
           node scripts/ci/verify-generated.mjs
       - name: Validate all on-demand exports with pinned headless PoB runtimes
+        id: pob
         if: steps.generate.outputs.changed == 'true'
         run: |
           bash scripts/ci/setup-pob-runtimes.sh both
@@ -101,15 +112,17 @@ jobs:
           npm run pob:check:poe1
           npm run pob:check:poe2
       - name: Package the exact validated commits for the isolated publisher
+        id: package
         if: steps.generate.outputs.changed == 'true'
         run: |
           set -euo pipefail
           test -z "$(git status --porcelain --untracked-files=all)"
-          printf '\nFull candidate validation: tests, production build and both pinned PoB importers **passed**.\n' | tee -a "$RUNNER_TEMP/upstream-body.md" >> "$GITHUB_STEP_SUMMARY"
+          printf '\nFull candidate validation: tests, production build and both pinned PoB importers **passed**.\n' >> "$RUNNER_TEMP/upstream-body.md"
           git bundle create "$RUNNER_TEMP/upstream.bundle" HEAD ^"${BASE_SHA}"
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
       - if: steps.generate.outputs.changed == 'true'
+        id: upload
         uses: actions/upload-artifact@v7
         with:
           name: validated-upstream
@@ -119,6 +132,19 @@ jobs:
             ${{ runner.temp }}/upstream-body.md
           if-no-files-found: error
           retention-days: 1
+      - name: Summarize synchronization and validation
+        if: always()
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          GENERATE_OUTCOME: ${{ steps.generate.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          POB_OUTCOME: ${{ steps.pob.outcome }}
+          PACKAGE_OUTCOME: ${{ steps.package.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+        run: |
+          if ! node --experimental-strip-types scripts/ci/sync-upstream.mjs --summary; then
+            printf '## Upstream synchronization\n\nDetailed report unavailable; preparation: %s; generation: %s; build: %s; PoB: %s; package: %s; upload: %s.\n' "$PREPARE_OUTCOME" "$GENERATE_OUTCOME" "$BUILD_OUTCOME" "$POB_OUTCOME" "$PACKAGE_OUTCOME" "$UPLOAD_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   publish:
     needs: generate
@@ -160,9 +186,33 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - name: Create or update the single bot PR
+        id: publish
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           AUTOMATION_CI_TRIGGER: ${{ steps.app-token.outputs.token && 'pull_request' || 'workflow_dispatch' }}
         run: |
           gh auth setup-git
           node --experimental-strip-types "$RUNNER_TEMP/trusted-base/scripts/ci/sync-upstream.mjs" --publish
+      - name: Summarize publication
+        if: always()
+        env:
+          APP_CONFIGURED: ${{ vars.EXILEFOUNDRY_APP_CLIENT_ID != '' }}
+          APP_OUTCOME: ${{ steps.app-token.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          PR_URL: ${{ steps.publish.outputs.pr_url }}
+        run: |
+          {
+            echo '## Upstream publication'
+            echo
+            printf '| Step | Outcome |\n|---|---|\n'
+            if [ "$APP_CONFIGURED" = true ]; then
+              printf '| GitHub App authentication | %s |\n' "$APP_OUTCOME"
+            else
+              echo '| GitHub App authentication | Not configured (workflow-token fallback) |'
+            fi
+            printf '| Publish rolling PR / trigger CI | %s |\n' "$PUBLISH_OUTCOME"
+            if [[ "$PR_URL" =~ ^https://github\.com/lordgreg/exilefoundry/pull/[0-9]+$ ]]; then
+              printf '\n[View automation PR](%s)\n' "$PR_URL"
+            fi
+            echo 'No automatic merge; PR CI and owner review remain separate.'
+          } >> "$GITHUB_STEP_SUMMARY"

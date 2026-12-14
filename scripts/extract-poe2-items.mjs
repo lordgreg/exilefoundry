@@ -14,7 +14,8 @@ import { readFile } from 'node:fs/promises';
 import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import { fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import PIN from '../src/core/data/poe2-facts-pin.json' with { type: 'json' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/items.json');
@@ -34,7 +35,7 @@ function fail(message) {
 }
 
 async function readSource(path, expectedHash, fallbackPath) {
-  if (!path) return fetchPinnedJson(fallbackPath, expectedHash);
+  if (!path) return fetchPinnedJson(fallbackPath, expectedHash, PIN.dataCommit);
   const bytes = await readFile(path);
   const digest = createHash('sha256').update(bytes).digest('hex');
   if (digest !== expectedHash) {

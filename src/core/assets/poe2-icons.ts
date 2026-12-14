@@ -7,7 +7,8 @@ import {
 
 export const POE2_ICON_URL_PREFIX = '/__poe2-icons/';
 export const POE2_ICON_CACHE_DIR = '.cache/poe2-icons';
-export const POE2_ICON_COMMIT = '9f756c1867074254dee86eeb2b1c000653d588ba';
+import factsPin from '../data/poe2-facts-pin.json' with { type: 'json' };
+export const POE2_ICON_COMMIT = factsPin.dataCommit;
 export const POE2_ICON_CDN_ROOT = `https://raw.githubusercontent.com/repoe-fork/poe2/${POE2_ICON_COMMIT}/data/`;
 
 export function parsePoe2IconManifest(value: unknown): Poe1IconManifest {

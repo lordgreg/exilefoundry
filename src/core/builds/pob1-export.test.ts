@@ -1,3 +1,4 @@
+import metadata from './pob1-metadata.json';
 import { inflateSync } from 'node:zlib';
 import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
@@ -13,13 +14,24 @@ function parseXml(xml: string) {
 }
 
 describe('PoE1 browser PoB exports', () => {
+  it('uses the live runtime pin without rewriting historical measurement provenance', async () => {
+    const historical = structuredClone(guides[0]);
+    historical.pipeline!.pobRef = 'v0.0.1';
+    const original = JSON.stringify(historical);
+    const result = await generatePob1(historical);
+    expect(result.ref).toBe(metadata.ref);
+    expect(JSON.stringify(historical)).toBe(original);
+    historical.pipeline!.treeVersion = 'unsupported';
+    await expect(generatePob1(historical)).rejects.toThrow(/tree version/);
+  });
+
   it('round-trips every authored checkpoint with synchronized sets and an empty level-1 opening', async () => {
     expect(guides.length).toBeGreaterThan(0);
     for (const build of guides) {
       const result = await generatePob1(build);
       const xml = inflateSync(Buffer.from(result.code, 'base64url')).toString('utf8');
       expect(xml).toBe(result.xml);
-      expect(result.ref).toBe(build.pipeline?.pobRef);
+      expect(result.ref).toBe(metadata.ref);
       const source = build.steps!.flatMap(root => root.sub).filter(step => build.measurements?.[step.id]);
       const openingAdded = build.measurements![source[0].id].level !== 1;
       const offset = Number(openingAdded);

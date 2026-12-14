@@ -4,11 +4,11 @@ import metadata from '../../generated/poe2/pob2-metadata.json' with { type: 'jso
 import knownDifferences from '../../generated/poe2/pob2-known-import-differences.json' with { type: 'json' };
 
 /** Pin only the identifiers and classifications the serializer needs, not upstream artwork or Lua. */
-export function compactPob2Metadata(tree, gems) {
+export function compactPob2Metadata(tree, gems, pin = metadata) {
   const sorted = (entries) => Object.fromEntries(Object.entries(entries).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0));
   return {
-    ref: 'v0.25.0',
-    commit: '9a094f80853e72e5ca4a71530363dd5ea478dcb0',
+    ref: pin.ref,
+    commit: pin.commit,
     tree: {
       classes: sorted(Object.fromEntries(Object.entries(tree.classes).map(([name, value]) => [name, {
         classId: value.classId, integerId: value.integerId,

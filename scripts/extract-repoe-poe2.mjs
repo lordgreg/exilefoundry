@@ -157,8 +157,8 @@ export function maintenanceCatalogue({ baseItems, itemClasses }) {
   };
 }
 
-async function fetchPinned(path, expectedHash) {
-  const response = await fetch(`${ROOT}/${PIN.dataCommit}/${path}`, {
+async function fetchPinned(path, expectedHash, commit = PIN.dataCommit) {
+  const response = await fetch(`${ROOT}/${commit}/${path}`, {
     signal: AbortSignal.timeout(30_000),
   });
   if (!response.ok) fail(`Source request failed (${response.status}): ${path}`);
@@ -168,8 +168,8 @@ async function fetchPinned(path, expectedHash) {
   return bytes.toString('utf8');
 }
 
-export async function fetchPinnedJson(path, expectedHash) {
-  const text = await fetchPinned(path, expectedHash);
+export async function fetchPinnedJson(path, expectedHash, commit = PIN.dataCommit) {
+  const text = await fetchPinned(path, expectedHash, commit);
   try { return JSON.parse(text); }
   catch { fail(`Invalid JSON source: ${path}`); }
 }
