@@ -31,6 +31,8 @@ interface GearFocus {
   offhandClasses: readonly string[];
   armourTags: readonly string[];
   shieldTags: readonly string[];
+  /** Bases hidden at normal, magic and rare rarity; uniques stay visible. */
+  excludedBases: readonly string[];
   /** Bases hidden at normal and magic rarity, kept at rare (PoE 1 parity). */
   excludedMagicBases: readonly string[];
   /** Classes hidden at normal, magic and rare; unique drops stay visible. */
@@ -46,6 +48,7 @@ function familyFocus(
     offhandClasses: [],
     armourTags: [],
     shieldTags: [],
+    excludedBases: [],
     excludedMagicBases: [],
     excludedClasses: [],
   };
@@ -62,6 +65,7 @@ function familyFocus(
       weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
       armourTags: family?.armourTags ?? [],
       shieldTags: family?.shieldTags ?? [],
+      excludedBases: family?.excludedBases ?? [],
       excludedMagicBases: family?.excludedMagicBases ?? [],
       excludedClasses: family?.excludedClasses ?? [],
     };
@@ -81,6 +85,7 @@ function familyFocus(
     offhandClasses: family.gearFocus.offhandClasses ?? [],
     armourTags: family.armourTags ?? [],
     shieldTags: family.shieldTags ?? [],
+    excludedBases: family.excludedBases,
     excludedMagicBases: family.excludedMagicBases,
     excludedClasses: family.excludedClasses,
   };
@@ -648,11 +653,29 @@ function gearDefenceHides(classes: readonly string[]): Poe2Rule[] {
   }));
 }
 
+function excludedBaseRules(focus: GearFocus): Poe2Rule[] {
+  const rules: Poe2Rule[] = [];
+  for (const baseType of focus.excludedBases) {
+    for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+      rules.push({
+        action: 'Hide',
+        conditions: [
+          { condition: 'BaseType', operator: '==', value: baseType },
+          { condition: 'Rarity', operator: '==', value: rarity },
+        ],
+        styles: [],
+      });
+    }
+  }
+  return rules;
+}
+
 /**
  * PoE 1 parity for `excludedMagicBases`: hide the normal and magic drops of a
  * base the build cannot use, but keep the rare, which can still roll the mods
- * the build wants. For the minion family these are the sceptre bases whose
- * fixed granted skill is not a minion skill.
+ * the build wants. For the minion family these are the sceptre and wand bases
+ * whose fixed granted skill is not a minion skill, except the bases hidden at
+ * every rarity by `excludedBases`.
  */
 function excludedMagicBaseRules(focus: GearFocus): Poe2Rule[] {
   const rules: Poe2Rule[] = [];
@@ -726,6 +749,7 @@ export function buildPoe2Preset(
   rules.push(...waystoneTierRules(selection));
   pushPriority('waystones');
   pushPriority('quest-items');
+  rules.push(...excludedBaseRules(focus));
   rules.push(...excludedMagicBaseRules(focus));
   rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
   rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
