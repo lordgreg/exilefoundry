@@ -9,52 +9,48 @@
   "ascendancyId": "infernalist",
   "family": "minion",
   "mainSkill": "Skeletal Arsonist",
-  "summary": "A Witch that never fights alone: Volcano ignites, a Skeletal Sniper Command detonates in Act 1, Skeletal Arsonists take over from Act 2, Vaal Guard spectres from Act 3, and in 1.0 the Infernalist adds a Demon Magus that casts the spells you socket into it.",
+  "summary": "Ignite and detonate enemies with skeleton commands, then grow an army of Arsonists or Vaal Guard spectres. Infernalist adds a Demon Magus and hybrid defensive layers.",
   "pros": [
     {
-      "text": "Minions tank and deal the damage, so gear is mostly defence",
+      "text": "Minions tank and deal damage",
       "weight": 3
     },
     {
-      "text": "No required unique to reach maps",
+      "text": "No required unique for maps",
       "weight": 3
     },
     {
-      "text": "Sceptre minion levels scale the whole army at once",
+      "text": "Minion gem levels scale the army",
       "weight": 3
     },
     {
-      "text": "Vassal of K'Tash adds a second caster from spare spell gems",
+      "text": "Demon Magus adds another caster",
       "weight": 2
     },
     {
-      "text": "Energy Shield, Armour and block give a real defensive layer",
-      "weight": 2
-    },
-    {
-      "text": "Spectre swap is optional, so a weak PC can stay on Arsonists",
+      "text": "Spectre swap is optional",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Two to four summons and commands per pack, not a one-button build",
+      "text": "Several summons and commands per pack",
       "weight": 3
     },
     {
-      "text": "Vaal Guard spectres are a known performance problem",
+      "text": "Vaal Guards can hurt performance",
       "weight": 3
     },
     {
-      "text": "Minion AI leaves you waiting on damage in open arenas",
+      "text": "Minion AI can delay damage",
       "weight": 2
     },
     {
-      "text": "Beidat's Will reserves a third of your life for Spirit",
+      "text": "Beidat’s Will reserves one-third of life",
       "weight": 2
     },
     {
-      "text": "Altered Flesh turns physical, cold and lightning into fire",
+      "text": "Altered Flesh shifts incoming damage to fire",
       "weight": 2
     }
   ],
@@ -627,7 +623,6 @@
             }
           ],
           "watch": "The Sniper's Command is the damage, not its auto-attack: hold the gas arrow until Volcano has ignited something. The Rattling Sceptre you buy in Act 1 already summons Skeletal Warriors, so do not spend Spirit on more of them. The tree is trimmed to the legal budget here; the next step adds the Energy Shield passives beside the Witch start, because no minion notable is closer than ten points.",
-          "reason": "Authored from the two cited 0.5.5 references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint for level 1 and nothing is measured. Gem behaviour is 0.5.5 data, because no 1.0 gem export exists.",
           "goals": [
             "Buy Skeletal Sniper and Volcano before the first pack, then a sceptre from the Act 1 vendor.",
             "Put the first points into Energy Shield beside the Witch start; no minion notable is closer than ten points.",
@@ -702,8 +697,7 @@
               ]
             }
           ],
-          "watch": "Right-click the Raging Spirits icon once in the skills panel. Without the buff enabled Volcano summons nothing and the whole single-target plan silently fails. The Spirit reward is 0.5.5 quest data and the 1.0 campaign reward table is UNKNOWN at the pin: if the reward has moved, take the first Spirit grant that unlocks Raging Spirits and keep the plan.",
-          "reason": "Re-authored from the Act 1 notes of both references; the Spirit reward and the buff toggle are stated by the Maxroll source and recorded as 0.5.5 quest data, not as a measured checkpoint.",
+          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Take the first Spirit reward that allows the buff.",
           "goals": [
             "Bank the Act 1 Spirit reward for Raging Spirits, not for a second Skeletal Warrior.",
             "Take Pure Energy and Dampening Shield so the Energy Shield pool is real before Act 2.",
@@ -745,7 +739,7 @@
           "id": "campaign-arsonist",
           "level": 14,
           "label": "Skeletal Arsonists and splash",
-          "summary": "Act 2's uncut supports buy Minion Splash I and Infernal Legion I, which is the point where the Arsonists become an army instead of a novelty. Swap the Snipers out once four Arsonists fit; Enfolding Dawn brings that moment forward, but it stays optional: its 1.0 availability is UNKNOWN at the pin, so treat the body slot as a rare Energy Shield chest until one drops.",
+          "summary": "Add Minion Splash I and Infernal Legion I. Switch from Snipers only once four Arsonists fit. Enfolding Dawn is optional; use rare Energy Shield armour with Spirit otherwise.",
           "switchWhen": "At the Lv 14 Act 2 checkpoint: swap only once four Skeletal Arsonists fit and Minion Splash I with Infernal Legion I are socketed.",
           "main": "Skeletal Arsonist",
           "gems": [
@@ -786,8 +780,7 @@
               ]
             }
           ],
-          "watch": "Do not swap on the first Arsonist gem. Under four Arsonists the Sniper Command still kills rares faster, which is exactly why both references delay the swap. Enfolding Dawn is an optional unique and not a requirement: a rare Energy Shield chest with Spirit is the fallback. The tree is trimmed to the legal budget here; later steps add Necrotised Flesh.",
-          "reason": "Authored from the Act 2 sections of both references; the Arsonist count gate is stated by the Maxroll source and the level is an authored boundary.",
+          "watch": "Do not swap too early: keep Sniper Commands for rares until four Arsonists fit.",
           "goals": [
             "Spend the first Lesser Jeweller's Orb on the Arsonist and the second on Raging Spirits.",
             "Take Emboldening Lead, then Necrotised Flesh so the army survives Act 3.",
@@ -878,7 +871,6 @@
             }
           ],
           "watch": "Blasphemy is what makes the curse free to keep up. Without it you are recasting Elemental Weakness by hand on every pack and losing the Offering window on bosses. The tree is trimmed to the legal budget here; later steps add Growing Swarm, Relentless Fallen and Restless Dead.",
-          "reason": "Authored from the Act 4-6 rotation of the Maxroll reference and the curse and Cleric setup of the LugoHQ reference; not measured. The trial level is the 1.0 gate, not a recommendation.",
           "goals": [
             "Take Crystalline Flesh, Growing Swarm, Relentless Fallen and Restless Dead in that order.",
             "Cap fire, cold and lightning resistance before buying any damage gear.",
@@ -920,7 +912,7 @@
           "id": "maps-spectre",
           "level": 31,
           "label": "Demon Magus, spectres and the Hound",
-          "summary": "At the end of Act 3 in Utzaal you can replace the Arsonists with Vaal Guard spectres, which was the largest damage jump in 0.5.5 and is UNKNOWN at 1.0. The first trial buys Vassal of K'Tash, the new 1.0 notable whose Demon Magus is a reviving minion that casts the spells you socket into it, deals 15% more damage per different socketed skill and pays half of your spell cost. The second trial at level 40 buys Loyal Hellhound: in 1.0 the Hound is no longer a Companion and gains a Command that charges a target and explodes for fire damage, so it is a fire minion with a cooldown, not a tank.",
+          "summary": "In Utzaal, optionally bind Vaal Guard bombers. Take Vassal of K’Tash for Demon Magus, a reviving minion that casts socketed spells. At the second trial take Loyal Hellhound, whose Command charges and explodes rather than acting as a companion tank.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -978,8 +970,7 @@
               ]
             }
           ],
-          "watch": "Three different monsters are called Vaal Guard, and the Spirit cost does not separate them: the melee and bomber versions both sit at 50 in the 0.5.5 source table, which is UNKNOWN at 1.0. Bind by animation: watch one attack, then take the bomber that plants and lobs a bomb. If the spectre does not fit the Spirit pool, keep the Arsonists with the same supports and lose nothing but damage. The tower shield is modelled in Weapon 2 because the snapshot has one main-hand slot: in game it is the second weapon set, the same sceptre plus the shield, and its block only counts while that set is active. The granted Demon Magus shows a level 52 requirement in the 1.0 skill data, so if it cannot be summoned yet the points still buy a permanent minion that arrives at level 52, and the Arsonists carry the damage until then; its Spirit cost and socket rules are UNKNOWN at the pin.",
-          "reason": "Authored from the Utzaal spectre section of the Maxroll reference and the 1.0.0 Infernalist node data for Vassal of K'Tash and Loyal Hellhound. Spectre stats are UNKNOWN at 1.0, and whether a weapon-set swap that changes Spirit drops bound minions is UNKNOWN: test it before binding anything to the shield set.",
+          "watch": "Identify the Vaal Guard bomber by its bomb-throwing animation, not its name or Spirit cost. Keep Arsonists if the spectre cannot fit. Shield block applies only on the sceptre-and-shield set. Demon Magus may need level 52; keep Arsonists until it can be summoned and check its Spirit cost and socket rules.",
           "goals": [
             "Bind the bomb Vaal Guard, then confirm the Spirit reservation before adding anything else.",
             "Run the first trial for Vassal of K'Tash and socket a fire spell into the Demon Magus.",
@@ -1095,7 +1086,6 @@
             }
           ],
           "watch": "Altered Flesh is deliberately not taken yet: the third trial refunds the Hound to pay for it, so do not buy chaos resistance for a chaos conversion the 1.0 node no longer has. If Loyalty turns out not to apply to the 1.0 Hound, which is no longer a Companion, swap that socket for Minion Mastery and keep the rest of the link.",
-          "reason": "Authored from the Altered Flesh and FAQ sections of the Maxroll reference and the gear targets of the LugoHQ reference, then re-checked against the 1.0.0 tree, which moves Altered Flesh's conversion to fire. The resistance thresholds are the source's advice, not a measurement.",
           "goals": [
             "Reach 75% fire, cold and lightning resistance before buying any damage roll.",
             "Put Gemcutter's Prisms into the spectre and Arsonist gems, in that order.",
@@ -1142,7 +1132,7 @@
           "id": "maps-atlas",
           "level": 62,
           "label": "Altered Flesh, Beidat's Will and the third trial",
-          "summary": "The third trial is a rebuild, not an addition: refund Loyal Hellhound and spend the six points on Altered Flesh and Beidat's Will. Altered Flesh in 1.0 turns 15% of physical, 20% of cold and 20% of lightning damage taken into fire, so fire resistance and a Dousing Charm now carry your defence. Beidat's Will reserves a third of your life for +1 Spirit per 25 maximum Life, and that reservation decides how many spectres you field. A Skeletal Storm Mage squad adds shock and Lightning Exposure, and the sceptre granted Malice keeps Critical Weakness on everything in the presence.",
+          "summary": "Refund Loyal Hellhound for Altered Flesh and Beidat’s Will. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat’s Will reserves a third of life for +1 Spirit per 25 maximum Life. Add Skeletal Storm Mages for shock and exposure; sceptre-granted Malice applies Critical Weakness.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1208,8 +1198,7 @@
               ]
             }
           ],
-          "watch": "Beidat's Will reserves 33% of life in 1.0, not the 25% the 0.5.5 references describe: do not take it with a small life pool and uncapped fire resistance. Altered Flesh no longer sends any damage to chaos, so chaos resistance is general safety here rather than the requirement the old plan made it. Muster only pays when the army is varied: Arsonists, a Cleric, Storm Mages and the spectres are four different reviving types.",
-          "reason": "Authored from the summary, ascendancy and gear sections of both references, then corrected against the 1.0.0 Infernalist nodes: Altered Flesh converts to fire at 15/20/20% and Beidat's Will reserves 33% of life. The Storm Mage shock package and Malice are stated by the LugoHQ reference; none of it is measured.",
+          "watch": "Beidat’s Will reserves 33% of life. Do not take it with a small life pool and uncapped fire resistance. Altered Flesh shifts damage to fire; keep chaos resistance for general safety. Muster rewards varied reviving minions.",
           "goals": [
             "Run the third trial and refund the Hellhound before spending the two new points.",
             "Take Altered Flesh, then Beidat's Will, and only then add the Storm Mage shock package.",
@@ -1323,7 +1312,6 @@
             }
           ],
           "watch": "Raise Shield is only worth a slot while the tower shield is in the active weapon set, and the second set carries the shield instead of a second sceptre. Swap sets deliberately, not by accident. Re-taking the Hound costs two points and loses nothing: the fourth trial repeats a notable the third trial refunded.",
-          "reason": "Authored defence plan from both references plus the 1.0.0 ascendancy order. The block and Energy Shield numbers are not measured, and the tower-shield set split is not described by either source.",
           "goals": [
             "Take Melding, Heavy Buffer and the block cluster before any further minion damage.",
             "Hold 75% fire resistance with two life reservations active.",
@@ -1433,8 +1421,7 @@
               ]
             }
           ],
-          "watch": "Minion Mastery on Bind Spectre is an authored guess that the spectre skill has a gem level; if the link stays at the same spectre level, put Elemental Army in that socket instead. At this budget the choice is spectre count or Energy Shield, not both: every extra spectre is Spirit that cannot go into the chest's Energy Shield. Genesis ring and belt minion modifiers are 1.0 content but their exact tiers are UNKNOWN here, so craft one slot at a time and test it.",
-          "reason": "Authored level-100 target from both references and the 1.0.0 tree. The Genesis Tree minion modifiers are announced in the 1.0 patch notes but their values are UNKNOWN and not measured in PoB 2.",
+          "watch": "If Minion Mastery does not increase Bind Spectre’s level, use Elemental Army instead. More spectres cost Spirit that could otherwise go toward Energy Shield gear. Check Genesis minion modifier tiers before crafting.",
           "goals": [
             "Finish the block and minion-life cluster with Defender's Resolve and Holy Protector.",
             "Push Bind Spectre and the spectre supports to 20% quality before buying another damage roll.",
@@ -1500,15 +1487,13 @@
   ],
   "guide": {
     "summary": {
-      "text": "This is a Witch minion army on the 1.0 Infernalist. Act 1 is Volcano plus a Skeletal Sniper Command; Act 2 replaces the Snipers with Skeletal Arsonists once four of them fit; the end of Act 3 swaps the army for Vaal Guard spectres bound with Bind Spectre. The ascendancy changed for Conquerors of Wraeclast: the first trial takes Vassal of K'Tash, the new notable that grants the Demon Magus, a reviving minion that casts socketed spells; the second takes Loyal Hellhound, whose Hound is no longer a Companion and now has a charge-and-explode Command; the third refunds the Hound to pay for Altered Flesh and Beidat's Will; the fourth re-takes the Hound. Your own defence is Energy Shield, Energy Shield recovery and block behind a tower shield, with a Dousing Charm because 1.0 lets any elemental damage ignite you. Two public 0.5.5 references agree on the army and the defence: Helm Breaker's Maxroll guide at https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide and LugoHQ's Infernalist league starter at https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe, both 0.5.5 Forbidden Rites read on 2026-12-07. The 1.0 ascendancy facts come from the official 1.0.0 passive-tree export and its node data at https://poe2db.tw/us/Vassal_of_KTash, read 2026-12-11. The tree is 1.0.0, gem and item facts are RePoE 0.5.5.10, and every number below is authored, not measured.",
+      "text": "Start with Volcano and Skeletal Sniper gas arrows before switching to Skeletal Arsonists. Vaal Guard spectres can take over later, but stay with Arsonists if performance suffers. Vassal of K’Tash adds a Demon Magus using socketed spells. Seek minion levels on a sceptre and improve Energy Shield, armour and block.",
       "facts": [
-        "Two independent 0.5.5 references agree on the minion army, the Hound and an Energy Shield and block defence.",
-        "The 1.0.0 Infernalist adds Vassal of K'Tash (Demon Magus) and Loyal Pack, removes Bringer of Flame, Grinning Immolation and Seething Body, turns Altered Flesh into fire conversion and raises the Beidat reservations to 33% of life.",
-        "Skeletal Arsonists are the stable main minion from Act 2; spectres are the optional swap and their 1.0 behaviour is UNKNOWN at the pinned gem data."
+        "The 1.0.0 Infernalist adds Vassal of K'Tash (Demon Magus) and Loyal Pack, removes Bringer of Flame, Grinning Immolation and Seething Body, turns Altered Flesh into fire conversion and raises the Beidat reservations to 33% of life."
       ]
     },
     "leveling": {
-      "text": "Level as a two-button summoner. Volcano first so the target is ignited, then the Skeletal Sniper Command so the gas arrow detonates on it; Unearth on the corpses adds bone constructs for free. Take the King in the Mists Spirit reward for Raging Spirits and enable the buff in the skills panel, or Volcano will not summon anything. Act 2's uncut supports go into Minion Splash I and Infernal Legion I, and you swap to Skeletal Arsonists when four of them fit, not on the first gem. Act 3 keeps the Cleric, Blasphemy and Pain Offering layer. At the end of Act 3 the damage moves to bound Vaal Guard spectres; bind only the bomber and keep the Arsonists with the same supports as the fallback. Run the first trial when that swap is ready for Vassal of K'Tash, and the second at level 40 for Loyal Hellhound. Resistances first, minion levels second, life third; the tree is an authored allocation over the pinned 1.0 tree.",
+      "text": "Ignite with Volcano, then Command the Skeletal Sniper’s gas arrow; use Unearth on corpses. Take Act 1 Spirit for Raging Spirits and enable it in the Skills panel. Add Minion Splash I and Infernal Legion I, then switch to Arsonists when four fit. Add Cleric, Blasphemy and Pain Offering. Bind Vaal Guard bombers near the end of Act 3 or keep Arsonists. Take Vassal of K’Tash when ready and Loyal Hellhound at 40.",
       "facts": [
         "Volcano ignites, the Sniper Command detonates, Unearth adds constructs.",
         "Raging Spirits must be enabled in the skills panel, and the Spirit reward is 0.5.5 quest data.",
@@ -1516,20 +1501,19 @@
       ]
     },
     "maps": {
-      "text": "Utzaal is where the army stops needing you. Bind the bomb Vaal Guard spectre there and keep the Arsonists as the fallback if the burning ground destroys your frame rate; the Maxroll guide is explicit that this is a performance decision, not a power one, and both the spectre and its cost are 0.5.5 data that is UNKNOWN at 1.0. The third trial is the rebuild: refund Loyal Hellhound, take Altered Flesh and Beidat's Will. Altered Flesh now converts physical, cold and lightning damage to fire instead of chaos, so fire resistance, maximum fire resistance and the Dousing Charm are the defensive buy order, and Beidat's Will reserves a third of your life for Spirit rather than the quarter the 0.5.5 sources describe. The fourth trial re-takes the Hound. Buy Spirit before damage on every sceptre upgrade, and treat the Demon Magus as a second caster whose socket rules and Spirit cost are UNKNOWN until a 1.0 gem export exists.",
+      "text": "Bind the Vaal Guard bomber in Utzaal or keep Arsonists if spectres reduce performance. Refund Loyal Hellhound at the third trial for Altered Flesh and Beidat’s Will, then re-take it at the fourth. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat’s Will reserves one-third of life. Buy Spirit before damage and check Demon Magus socket and reservation rules.",
       "facts": [
-        "Bind the Vaal Guard bomber by its throw animation; the Spirit cost is 0.5.5 source data and does not separate it from the melee version.",
+        "Bind the Vaal Guard bomber by its throw animation, not its name or Spirit cost.",
         "Altered Flesh converts 15% of physical taken and 20% of cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
-        "Beidat's Will reserves 33% of life for Spirit, up from the 25% in the 0.5.5 references.",
         "The third trial refunds Loyal Hellhound; the fourth re-takes it, so the final eight points hold one Hound."
       ]
     },
     "bossing": {
-      "text": "The boss rotation is summon, curse, offer, command. Cast Volcano until ten Raging Spirits are up, keep the Demon Magus on the boss, apply Frost Bomb and Elemental Weakness, drop Pain Offering, then let the spectres and Arsonists work while you refresh Volcano and the Command. Send the Hound in with its 1.0 Command for the explosion rather than leaving it to auto-attack, and expect it to die: it is no longer a Companion with a defensive link. Minion AI is the real limit on single target, so fight in enclosed rooms where the army cannot spread. Anything about 1.0 spectre behaviour, the Demon Magus's Spirit cost and socket rules, Genesis minion modifier values or the Wasps min-max variant that is not written here is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://mobalytics.gg/poe-2/profile/lugohq-yt-k9kns3/builds/7908df9e-2ea3-4777-b4cd-b040bff735fe (LugoHQ, 0.5.5 The Forbidden Rites, read 2026-12-07); 1.0 ascendancy and tree facts from the official 1.0.0 export and https://poe2db.tw/us/Vassal_of_KTash (read 2026-12-11).",
+      "text": "Build ten Raging Spirits with Volcano, position Demon Magus on the boss, apply Frost Bomb and Elemental Weakness, then use Pain Offering. Refresh Volcano and Commands while the army attacks. Command the Hellhound explosion and expect it to die. Keep enemies within range of the minions; confined arenas help the army stay together.",
       "facts": [
         "Volcano to ten spirits, then curse, Offering and Command.",
         "The 1.0 Hound is a fire cooldown with a Command, not a Companion tank.",
-        "0.5.5-only spectre, Demon Magus and Genesis details are UNKNOWN at 1.0."
+        "0.5.5-only spectre, Demon Magus and Genesis details are uncertain at 1.0."
       ]
     }
   },
@@ -1538,16 +1522,14 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from Helm Breaker (Maxroll) and LugoHQ (Mobalytics via poebuilds.cc) 0.5.5 Infernalist minion references.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
-        "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+        "Initial guide.",
+        "Nine steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
       "season": "forbidden-rites",
       "date": "2026-12-08",
       "notes": [
-        "Restored the two 0.5.5 reference URLs in the summary and the bossing sources with author and read date.",
         "Moved maps-spectre into the leveling root: the Vaal Guard swap is Act 3 campaign content, not a maps step.",
         "Reworded the spectre goals so At your Command is attributed to the level 45 tree and identified the Vaal Guard bomber by animation instead of Spirit cost.",
         "Clarified that Weapon 2 models the tower shield on the second weapon set and that Enfolding Dawn is aspirational.",
@@ -1558,18 +1540,16 @@
       "season": "forbidden-rites",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+        "Updated passive routes for the new league."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0. The Infernalist order is now Vassal of K'Tash (Demon Magus) → Loyal Hellhound → Altered Flesh and Beidat's Will at the third trial, refunding the Hound → Loyal Hellhound again at the fourth.",
+        "Updated for Conquerors of Wraeclast.",
         "Corrected the ascendancy advice against the 1.0.0 tree and node data: Altered Flesh converts physical, cold and lightning damage to fire (15/20/20%) instead of chaos, and the Beidat notables reserve 33% of life rather than 25%.",
-        "Recorded the 1.0 Hound rework, added the Demon Magus to the loadout from the first trial, and marked the Demon Magus socket rules, Spirit cost, Vaal Guard spectre behaviour and 1.0 unique availability as UNKNOWN with fallbacks.",
-        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+        "Recorded the 1.0 Hound rework, added the Demon Magus to the loadout from the first trial, and marked the Demon Magus socket rules, Spirit cost, Vaal Guard spectre behaviour and 1.0 unique availability as uncertain with fallbacks."
       ]
     }
   ],

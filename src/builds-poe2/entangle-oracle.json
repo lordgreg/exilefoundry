@@ -9,48 +9,48 @@
   "ascendancyId": "oracle",
   "family": "caster",
   "mainSkill": "Entangle",
-  "summary": "A Druid Oracle that plants a vine field with Entangle and sets it off by casting Thunderstorm over the vines: the storm makes them Overgrown, Accelerated Growth turns that into nature explosions, and Thrashing Vines slams whatever survives. Wildsurge Incantation multiplies every Storm and Plant spell and Entwined Realities is what pays for the tree that reaches it.",
+  "summary": "Cover the ground with Entangle vines and Thunderstorm, then trigger Overgrown explosions. Thrashing Vines adds single-target pressure while Wildsurge Incantation powers your plant and storm spells.",
   "pros": [
     {
-      "text": "Entangle covers a screen on its own and Thunderstorm is one extra button for both clear and bosses",
+      "text": "Wide vine coverage",
       "weight": 3
     },
     {
-      "text": "No unique item is required at any step, including the level-100 target",
+      "text": "No required unique",
       "weight": 3
     },
     {
-      "text": "Wildsurge Incantation doubles the value of the same spell damage, cast speed and gem levels",
+      "text": "Wildsurge boosts plant and storm spells",
       "weight": 3
     },
     {
-      "text": "Staff and amulet gem levels are the whole damage scaling, so upgrades are easy to read",
+      "text": "Simple staff and amulet upgrades",
       "weight": 2
     },
     {
-      "text": "Energy Shield behind a hybrid armour base is a real defensive layer without blocking or dodge timing",
+      "text": "Hybrid Energy Shield defence",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Wildsurge Incantation takes 75% of the duration of the vines and the storm, so the field has to be re-cast constantly",
+      "text": "Short spell duration requires frequent recasts",
       "weight": 3
     },
     {
-      "text": "Mana is the binding constraint: two duration spells, a curse and a storm all cost mana at once",
+      "text": "Mana-intensive rotation",
       "weight": 3
     },
     {
-      "text": "Everything is ground-targeted, so a lazy cast wastes the fissure and the storm",
+      "text": "Ground targeting needs precision",
       "weight": 2
     },
     {
-      "text": "The Druid tree is an attribute corridor, so many points buy requirements before they buy damage",
+      "text": "Heavy early attribute investment",
       "weight": 2
     },
     {
-      "text": "The Entwined Realities shortcut has no radius data in the pinned export and must be checked in game",
+      "text": "Entwined Realities radius needs checking",
       "weight": 2
     }
   ],
@@ -744,8 +744,7 @@
               ]
             }
           ],
-          "watch": "Entangle and Thunderstorm are both in the pinned 0.5.5.10 gem data, which lists 50 Strength and 50 Intelligence for each of them. The any-attribute passives beside the Druid start are how a hybrid pays for that pair, so take them before the first damage wheel. Grim Pillars is not on the list: no step in this guide uses a totem.",
-          "reason": "Level 1 has no passive point and no PoB2 checkpoint, so this step exists to start the reader on the skill the guide is built around, not to record a measured tree.",
+          "watch": "Entangle and Thunderstorm each need 50 Strength and Intelligence. Take the nearby attribute passives before damage. No totem is needed.",
           "goals": [
             "Take Entangle first and Thunderstorm second from the early uncut skill gems.",
             "Pick up the attribute passives before anything else; both spells want 50 Strength and 50 Intelligence.",
@@ -809,8 +808,7 @@
               ]
             }
           ],
-          "watch": "Every point here is a requirement payment. The pinned support gems ask for 100 of a single attribute, so the any-attribute nodes are the support budget as much as the requirement budget; spend them where the next support asks. Do not detour for a damage notable yet, the corridor has to reach Wildsurge Incantation before it pays for itself.",
-          "reason": "Authored early route over the 1.0.0 export; no PoB2 checkpoint exists at level 7 and support requirements at 1.0 are UNKNOWN beyond the pinned 0.5.5.10 data.",
+          "watch": "Supports require 100 of an attribute. Allocate travel attributes to meet the next support rather than detouring from Wildsurge Incantation.",
           "goals": [
             "Take the attribute passives in a straight line; the corridor continues to the keystone.",
             "Put Mana Remnants on the bar and keep it there for the whole campaign.",
@@ -879,8 +877,7 @@
               ]
             }
           ],
-          "watch": "Wildsurge cuts duration so hard that the vine field usually expires before it reaches its limit, which is the trade the keystone is named for: fewer vines alive, each one much stronger. Prolonged Duration I goes on before Accelerated Growth because the plant support does nothing until a storm has made the vines Overgrown. The 0.5.5 references describe the same interaction; the 1.0 numbers are not in the pinned data.",
-          "reason": "Keystone text is read from the official 1.0.0 tree export; the cast feel and the vine-limit interaction come from the cited 0.5.5 references and are authored, not measured.",
+          "watch": "Wildsurge shortens vine duration by 75%. Add Prolonged Duration I before Accelerated Growth, which requires vines made Overgrown by Thunderstorm.",
           "goals": [
             "Allocate Wildsurge Incantation before any other keystone on the Druid side.",
             "Add Prolonged Duration I to the vines immediately after the keystone.",
@@ -962,7 +959,6 @@
             }
           ],
           "watch": "Accelerated Growth is only worth the socket once a storm has made the vines Overgrown; casting it on a fresh field does nothing. Thrashing Vines joins the bar here: it is the plant skill that slams a boss while you keep casting, and it inherits the Wildsurge multiplier, but it spreads too slowly to replace Entangle on clear. The first award must carry a notable, so The Unseen Path is paired with its own passive point.",
-          "reason": "Authored area plan over the 1.0.0 export plus the Oracle node text from the cited ascendancy reference; the trial gate is a repository rule, not a measured checkpoint.",
           "goals": [
             "Run the first trial at level 22 and take The Unseen Path.",
             "Add Thrashing Vines for rares and bosses before the second trial.",
@@ -1054,7 +1050,6 @@
             }
           ],
           "watch": "Blasphemy plus Temporal Chains keeps the curse free, which matters because Wildsurge Incantation already cut your mana costs and you want the pool for the storm. Nothing is refunded to reach this branch: the two halves of the tree are joined through the attribute web, and the checkpoints keep that join in place.",
-          "reason": "Authored from the plant and curse sections of the cited leveling reference and mapped onto the pinned 1.0.0 export and pinned gem names; not measured.",
           "goals": [
             "Take Lasting Incantations before the next lightning node.",
             "Put Temporal Chains under Blasphemy so the boss is slowed before the first vine lands.",
@@ -1148,8 +1143,7 @@
               ]
             }
           ],
-          "watch": "Entwined Realities is the reason the area cluster is named rather than assumed: any non-keystone passive inside the medium radius of Wildsurge Incantation can be taken without its connector. The pinned export carries no radius data, so which nodes qualify at 1.0 is UNKNOWN; check it in game and take those first. The checkpoint keeps the connector points because a saved tree has to be one connected allocation, so in game you may drop the two Area Damage passives and spend them on the next lightning node instead.",
-          "reason": "Authored over the 1.0.0 export with the Entwined Realities text; the radius set is not encoded in the export and is not measured.",
+          "watch": "Entwined Realities allows nearby non-keystone passives to be allocated without connectors. Check the medium radius in game; if eligible, exchange the two Area Damage connector points for the next lightning node.",
           "goals": [
             "Run the second trial at level 40 and take Entwined Realities.",
             "Check in game which notables sit in medium radius of Wildsurge Incantation before spending the connector points.",
@@ -1249,7 +1243,6 @@
             }
           ],
           "watch": "This is the first step at the campaign-end level, so the tree is a full maps allocation rather than an Act 4 one. Nothing here is refunded later: the storm limb is permanent. If Interlude areas are still open, the points arrive as those levels do and the order does not change.",
-          "reason": "Authored maps route over the 1.0.0 export; the guide records no measured damage, life or Spirit figures.",
           "goals": [
             "Take Electrifying Nature before Breath of Lightning; the shock duration is what keeps the storm relevant.",
             "Finish six links on the storm before adding a second six-link on Entangle.",
@@ -1348,7 +1341,6 @@
             }
           ],
           "watch": "The third award is two points and a notable, so Fateful Vision is paired with its Spell Damage passive. Align Fate is a skill the ascendancy grants, not a passive, so put it on the bar and read the vision before assuming a damage gain. The Energy Shield passives only pay off with an Energy Shield body armour; a life chest leaves them nearly dead.",
-          "reason": "Authored from the Oracle ascendancy text and the defensive half of the cited references; no numeric checkpoint exists.",
           "goals": [
             "Run the third trial at level 60 and take Fateful Vision.",
             "Swap to an Energy Shield body armour before allocating Heavy Buffer.",
@@ -1448,7 +1440,6 @@
             }
           ],
           "watch": "The fourth trial can be an area-75 Djinn Barya or a ten-room Ultimatum; both award the same two points. The Lesser Harm makes enemy hits Unlucky and their critical chance Unlucky, which does not replace armour or Energy Shield, it stops the one-shot that ends a stationary caster. Ruin has a 10% reduced area of effect cost, so it is taken after Magnified Area, never before it.",
-          "reason": "Authored defensive plan over the 1.0.0 export; the trial recommendation and the ascendancy values are read from the pinned tree and repository rules, not measured.",
           "goals": [
             "Run the fourth trial at level 75 and take The Lesser Harm.",
             "Reach 75% elemental and 60% chaos resistance with the Energy Shield chest equipped.",
@@ -1553,7 +1544,6 @@
             }
           ],
           "watch": "Prolonged Duration III wants 100 Strength, which the attribute corridor already supplies; if it does not fit yet, keep Prolonged Duration II and spend the Strength elsewhere. Deadly Herald on Herald of Thunder is a small lightning gain, not a second damage engine, so it is the last gem quality target.",
-          "reason": "Authored endgame route over the 1.0.0 export; the duration arithmetic is authored from the tree text and no step is a PoB measurement.",
           "goals": [
             "Take Tides of Change as the first endgame notable.",
             "Push Entangle and Thunderstorm to 20% quality before buying another damage roll.",
@@ -1654,8 +1644,7 @@
               ]
             }
           ],
-          "watch": "Brain Storm is the last notable because it is the smallest of the three: Pure Power and Electric Amplification come first. Everything the 0.5.5 references say about uniques is UNKNOWN at 1.0 and none of it is required here; a sceptre and focus pair is legal for these spells if the focus beats the staff on Energy Shield and cast speed, but the tree and the gem levels assume a staff.",
-          "reason": "Authored level-100 target over the 1.0.0 export. No PoB2 code has been generated for this guide yet and no number in the step is measured.",
+          "watch": "Prioritize Pure Power and Electric Amplification before Brain Storm. A sceptre and focus are an alternative if they outperform the staff for Energy Shield and cast speed; keep spell levels in mind.",
           "goals": [
             "Finish Pure Power, Electric Amplification and Brain Storm in that order.",
             "Finish 20% quality on both six-links before buying the last staff roll.",
@@ -1718,36 +1707,33 @@
   ],
   "guide": {
     "summary": {
-      "text": "This is a Druid Oracle built on two skills: Entangle plants a vine field that slows and keeps hitting, and Thunderstorm cast over that field makes the vines Overgrown, which is what Accelerated Growth turns into nature explosions. Thrashing Vines is the single-target plant, Temporal Chains under Blasphemy slows a boss before the first vine lands, and the whole kit runs on a staff with spell levels and cast speed. Wildsurge Incantation gives every Storm and Plant spell 50% more damage, 50% less cost and 75% less duration; Lasting Incantations, Chronomancy and Tides of Change buy the duration back. Entwined Realities is the second award and the reason the area cluster near the keystone is worth naming. Two 0.5.5-era references agree on the shell: Velyna's Maxroll Entangle Oracle guide at https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide and DEADRABB1T's Exiled Ascendants leveling guide at https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants, both read on 2026-12-11, plus the Mobalytics Oracle ascendancy overview at https://mobalytics.gg/poe-2/guides/oracle for the node text. They are dated editorial references from earlier patches, not 1.0 proof. The passive tree and ascendancy graph are the official 1.0.0 export; gem and item facts are RePoE 0.5.5.10, and every number in this guide is authored rather than measured.",
+      "text": "Cast Entangle through the enemy pack, then place Thunderstorm over the vines. Accelerated Growth turns Overgrown vines into explosions. Wildsurge Incantation provides 50% more damage and lower costs but cuts duration by 75%, so invest in duration and refresh often. A staff with spell levels and cast speed is the main damage upgrade.",
       "facts": [
-        "Two 0.5.5-era references agree on Entangle plus Thunderstorm with Accelerated Growth, Thrashing Vines for single target and a staff for gem levels.",
-        "The tree and ascendancy graph are the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
         "Wildsurge Incantation is the only keystone allocated, and Entwined Realities is the second oracle award.",
         "No step uses a totem: Grim Pillars was nerfed on damage and cast time, from eight pillars to five, and totems now pay its cost and cooldowns."
       ]
     },
     "leveling": {
-      "text": "Entangle is the first skill and stays the main skill, so there is no mid-campaign swap to learn. The early tree is an attribute corridor because the pinned gem data lists 50 Strength and 50 Intelligence for both Entangle and Thunderstorm, and the supports behind them ask for 100 of one attribute; the any-attribute passives pay both bills. The corridor runs straight to Wildsurge Incantation at level 14, and duration is the first support afterwards because the keystone removes three quarters of it. Level as a two-button caster: Entangle through the pack, Thunderstorm on top of the vines. Thrashing Vines joins the level-28 step for rares and bosses, the first trial at 22 buys The Unseen Path, the second at 40 buys Entwined Realities, and the area and spell spine fill in behind them. No totem step survives: Grim Pillars lost damage, cast time went to 1.0 seconds, the pillar count fell from eight to five, and totems now pay its cost and cooldowns.",
+      "text": "Start with Entangle and add Thunderstorm over your vines. Meet 50 Strength and Intelligence for the two skills and the higher support requirements using attribute passives. Take Wildsurge Incantation at 14 and prioritize duration. Thrashing Vines joins at 28 for rares. Take The Unseen Path at the first trial and Entwined Realities at the second. No totem switch is needed.",
       "facts": [
-        "Entangle and Thunderstorm are both pinned gems with 50 Strength and 50 Intelligence requirements.",
         "Wildsurge Incantation is allocated at level 14 and costs 75% of the duration of both spells.",
         "The Unseen Path is the level-22 award; Entwined Realities is the level-40 award."
       ]
     },
     "maps": {
-      "text": "The maps tree turns to the storm: Electrifying Nature, Breath of Lightning and the small lightning passives, because the storm is what makes the vines Overgrown. The third trial at 60 buys Fateful Vision, the fourth at 75 buys The Lesser Harm, and the Energy Shield shell arrives between them with Dampening Shield, Rapid Recharge, Pure Energy, Heavy Buffer and Devoted Protector. Mana is the real constraint: two duration spells, a curse aura and a storm all draw on the pool, so Mana Remnants stays on the bar and Clarity I is the last aura added. Entwined Realities is checked here rather than trusted: the pinned export has no radius data, so which non-keystone passives sit in medium radius of Wildsurge Incantation is UNKNOWN until you look at the tree in game.",
+      "text": "Build storm damage first, then Energy Shield and recharge. Take Fateful Vision at 60 and The Lesser Harm at 75. Keep Mana Remnants and add Clarity I last; cast vines, storm and curse only as mana allows. Check which passives Entwined Realities reaches in the actual tree before spending around Wildsurge Incantation.",
       "facts": [
         "The storm limb is taken before the Energy Shield shell because the storm drives Overgrown.",
         "The third and fourth awards are Fateful Vision and The Lesser Harm at levels 60 and 75.",
-        "Entwined Realities radius membership is not encoded in the pinned export and is UNKNOWN."
+        "Check the Entwined Realities radius in game before taking disconnected passives."
       ]
     },
     "bossing": {
-      "text": "The boss rotation is curse, plant, storm, slam. Cast Temporal Chains before the boss activates, put two or three Entangle casts through the arena so the vines cover the ground it will walk on, then cast Thunderstorm over the vines so they turn Overgrown and Accelerated Growth detonates them. Thrashing Vines follows for the persistent slam damage while you refresh the field, and Align Fate from Fateful Vision is used before the burst window rather than during it. Stay at staff range: the ground-targeted vines mean almost every boss mechanic can be dodged without leaving the damage. What the 0.5.5 references describe about explosion timing, the vine limit and unique-item variants is UNKNOWN at 1.0, and nothing here is a simulated DPS figure. Sources: https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide (Velyna, Maxroll, 0.5.5-era, read 2026-12-11) and https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants (DEADRABB1T, Exiled Ascendants, 0.5.5 Return of the Ancients, read 2026-12-11).",
+      "text": "Apply Temporal Chains, place two or three Entangle fields along the boss’s path, then Thunderstorm over the vines. Accelerated Growth detonates Overgrown vines; use Thrashing Vines while refreshing the field. Cast Align Fate before the burst. Stay at staff range and dodge while the ground-targeted spells deal damage.",
       "facts": [
         "Curse, then Entangle, then Thunderstorm over the vines, then Thrashing Vines.",
         "Align Fate is used before the burst window, not during it.",
-        "0.5.5 timing, vine limits and unique variants are UNKNOWN at 1.0."
+        "0.5.5 timing, vine limits and unique variants are uncertain at 1.0."
       ]
     }
   },
@@ -1757,10 +1743,7 @@
       "date": "2026-12-11",
       "notes": [
         "Initial 1.0 guide replacing grim-pillars-spell-totem-oracle: Entangle and Thunderstorm with Thrashing Vines, no totem steps.",
-        "Authored from Velyna (Maxroll), DEADRABB1T (Exiled Ascendants) and the Mobalytics Oracle overview; all 0.5.5-era and labelled as such.",
-        "Tree, keystone and ascendancy nodes read from the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
-        "Eleven steps across leveling, maps and endgame with full loadouts, charm sets and one connected allocation.",
-        "PoB2 block is a placeholder for central regeneration; no code has been generated for this guide."
+        "Eleven steps across leveling, maps and endgame with full loadouts, charm sets and one connected allocation."
       ]
     }
   ],

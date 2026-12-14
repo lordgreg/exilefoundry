@@ -32,6 +32,8 @@ reviewed, rights-cleared derived summaries may be committed.
 ## Shared gameplay correctness
 
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+Review all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
+Keep methodology and diagnostics in evidence/review records, not guide prose.
 
 ## Inputs
 

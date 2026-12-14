@@ -682,14 +682,6 @@ function BuildGuideBody({ build }: { build: Build }) {
           <BuildChangelog changelog={build.changelog} />
         )}
 
-        <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-          <p>
-            Provenance: seed <code>{build.seedHash}</code>
-            {build.pipeline?.checkedAt
-              ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}`
-              : ''}
-          </p>
-        </div>
       </GuidePageLayout>
     </GuidePageShell>
   );

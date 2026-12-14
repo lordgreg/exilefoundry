@@ -9,53 +9,49 @@
   "ascendancyId": "lich",
   "family": "caster",
   "mainSkill": "Essence Drain",
-  "summary": "A Witch Lich that clears with Essence Drain and Contagion: the projectile leaves a chaos damage over time debuff, and when a Contagion-afflicted enemy dies it spreads that debuff, any curses on the target and any other chaos damage over time debuffs to everything nearby. Each spread also makes Contagion's own damage over time deal 100% more damage, up to 300%. Curse first, then Contagion, then Essence Drain is the whole clear loop. Dark Effigy is the single-target answer: one totem with an eight-second duration that only bombards enemies already carrying a chaos DoT. Despair lowers chaos resistance by 41-49% but lands 1.5 seconds after the cast, and Withering Presence keeps Withered stacks rolling. The Lich shell is Eldritch Empowerment, Soulless Form, Eternal Life and Crystalline Phylactery in that order: sacrifice Energy Shield per spell for more damage, regenerate mana from life while part of the damage taken bypasses Energy Shield, freeze the life total while any Energy Shield remains, and finally double one socketed jewel. Defence is a large Energy Shield pool with Faster Start of Energy Shield Recharge, and the build takes no critical nodes or critical supports. It runs no skeletal or spectre army; the only minion is the optional Ravenous Swarm, three to five untargetable insects that poison and break armour within four metres for 30 Spirit. The direction agrees with havoc616's Maxroll Essence Drain Lich guide at https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (The Forbidden Rites 0.5.5, updated 2026-09-04, read 2026-12-11) and with DEADRABB1T's 1.0 ED Contagion Lich league starter indexed at https://poebuilds.cc/poe2/build/M1UwQt3jCCs (1.0 Conquerors of Wraeclast, read 2026-12-11; its Mobalytics page refuses automated readers, so it is used for variant direction only). Eighteen supplied 1.0 Witch Lich exports at levels 29-94 with unknown snapshot metadata were read as observed configurations, not as a leveling path. The passive tree is the official 1.0.0 export, gem and item facts stay RePoE 0.5.5.10, and no step is a PoB measurement.",
+  "summary": "Spread chaos damage through packs with Contagion and Essence Drain, then use Dark Effigy against bosses. The Lich spends Energy Shield for damage and protects life with recharge.",
   "pros": [
     {
-      "text": "Two-button clear: Contagion spreads a chaos DoT that Essence Drain keeps refreshing",
+      "text": "Two-debuff spreading clear",
       "weight": 3
     },
     {
-      "text": "No required unique to reach maps; a wand, a focus and Energy Shield rares are enough",
+      "text": "No required campaign unique",
       "weight": 3
     },
     {
-      "text": "Energy Shield with Faster Start of Energy Shield Recharge is the whole defensive plan",
+      "text": "Energy Shield recharge defence",
       "weight": 3
     },
     {
-      "text": "Damage over time ignores evasion and block, so the build does not need accuracy or crit",
+      "text": "No accuracy or critical scaling needed",
       "weight": 2
     },
     {
-      "text": "Dark Effigy turns the single-target problem into one more button",
+      "text": "Dark Effigy adds single-target pressure",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Damage is a debuff: kill speed depends on uptime, not on a burst window",
+      "text": "Damage takes time to accumulate",
       "weight": 3
     },
     {
-      "text": "Eldritch Empowerment spends Energy Shield, so a broken pool is also a damage loss",
+      "text": "Casting consumes Energy Shield",
       "weight": 3
     },
     {
-      "text": "Soulless Form removes inherent mana regeneration and makes mana a life-based resource",
+      "text": "Life-based mana regeneration",
       "weight": 2
     },
     {
-      "text": "Dark Effigy only fires at enemies that already carry a chaos DoT",
+      "text": "Dark Effigy requires active chaos debuffs",
       "weight": 2
     },
     {
-      "text": "Spirit is the real budget: Blasphemy costs 60 for one curse, and Withering Presence, Convalescence and Ravenous Swarm cost 30 each",
+      "text": "Several buffs compete for Spirit",
       "weight": 3
-    },
-    {
-      "text": "Curses land 1.5 seconds after the cast; Whispers of Doom doubles that, and only Focused Curse halves it back",
-      "weight": 2
     }
   ],
   "ratings": {
@@ -676,7 +672,7 @@
           "id": "campaign-contagion",
           "level": 1,
           "label": "Contagion before Essence Drain",
-          "summary": "A Witch starts with Contagion: it afflicts one enemy with a chaos damage over time debuff, and when that enemy dies while affected it spreads itself, any curses on it and any other chaos damage over time debuffs to everything nearby; each spread also makes Contagion's own debuff deal 100% more damage, up to 300%. Essence Drain needs character level 6, so the opener is one damage button for the first areas; Unearth's short-lived bone constructs join at 7. Contagion and Essence Drain can both be cast while moving, which is why the build never stops.",
+          "summary": "Start with Contagion. On death, an afflicted enemy spreads Contagion, curses and other chaos DoTs to nearby enemies; each spread boosts its damage by 100%, up to 300%. Essence Drain unlocks at 6 and Unearth at 7. Cast both DoTs while moving.",
           "main": "Contagion",
           "gems": [
             {
@@ -687,8 +683,7 @@
               ]
             }
           ],
-          "watch": "Cast Contagion into the pack and keep moving; it afflicts a single enemy, and the spread only happens when that enemy dies, so finish it rather than walking away. Unearth arrives at level 7 as a body and a corpse tool, not as damage. The tree is empty at level 1 and the first point at level 2 goes into the Energy Shield cluster beside the Witch start, because Eldritch Empowerment later pays for damage with Energy Shield. Socket Magnified Area I only once your first uncut support gem drops; a level-1 character has no support to put in it yet.",
-          "reason": "Authored from the pinned RePoE 0.5.5.10 gem list and poe2db 1.0 skill text: Contagion is tier 1, spreads itself, curses and other chaos DoTs on death and gains 100% more damage per spread up to 300%; Unearth is tier 1. Passive direction comes from the pinned 1.0.0 tree export. Nothing here is a PoB measurement.",
+          "watch": "Finish the Contagion target so its death spreads the debuff. Use Unearth for bodies and corpse utility. Spend the first passive point on Energy Shield to prepare Eldritch Empowerment. Add Magnified Area I only after acquiring an uncut support gem.",
           "goals": [
             "Pick Contagion from your first uncut skill gem; it is the only damage you need at level 1.",
             "Spend the first point at level 2 on the Energy Shield cluster next to the Witch start.",
@@ -794,7 +789,6 @@
             }
           ],
           "watch": "The order matters: Contagion only spreads chaos DoTs that are already on the target when it dies, so put Essence Drain on the same enemy rather than a neighbour. Chain I is a clear support, not a boss support; the 30% less hit damage is irrelevant because the damage is the debuff. Considered Casting and Swift Affliction II are item level 16 and 33 supports and do not exist yet.",
-          "reason": "Authored from the pinned RePoE 0.5.5.10 list and poe2db skill text: Essence Drain tier 3 with a level-6 character requirement, Chain I tier 1, Rapid Casting I tier 1. The level-6 swap also matches the Maxroll leveling section cited by the previous revision; no PoB2 measurement exists for this step.",
           "goals": [
             "Level Essence Drain and Contagion together; Essence Drain is the skill that kills rares.",
             "Take Rapid Recharge before any chaos damage node.",
@@ -912,7 +906,6 @@
             }
           ],
           "watch": "Withering Presence is 30 Spirit, so with one +30 campaign reward you cannot also run Convalescence: choose the damage aura now and add the defensive cooldown at 32. Keep the pool comfortably above the Energy Shield that Eldritch Empowerment will later sacrifice per cast. Unleash seals Contagion casts and repeats them, which is what turns a single spread into a pack clear.",
-          "reason": "Authored from the pinned 1.0.0 tree export and poe2db 1.0 gem text: Withering Presence level 10 and 30 Spirit, Unleash tier 1 and repeatable-spell only, Arcane Surge tier 1. Spirit comes from the pinned quest-rewards data (+30 Act 1). Not measured.",
           "goals": [
             "Hold both energy shield clusters and Rapid Recharge before taking chaos damage.",
             "Reserve the first 30 Spirit on Withering Presence; do not add Convalescence until a second Spirit source.",
@@ -927,7 +920,7 @@
                 "+ to Level of all Chaos Spell Skills",
                 "cast speed"
               ],
-              "note": "Kept in the same weapon set as the wand; no off-hand item is authored in this snapshot."
+              "note": "Kept in the same weapon set as the wand; no specific off-hand item is listed here."
             },
             {
               "slot": "body armour",
@@ -1027,7 +1020,6 @@
             }
           ],
           "watch": "The trial is gated at level 22, so run it as soon as the level is reached. Eldritch Empowerment only pays when the 5% sacrifice was fully made, so keep Energy Shield above zero; a broken pool is also a damage loss. The tree ends this step on Spiral into Insanity; the Armour and Energy Shield smalls and Spiral into Depression are next, and they are the only armour the build takes.",
-          "reason": "Authored from the pinned Lich ascendancy data (Eldritch Empowerment: 5% Energy Shield sacrifice, 30% more damage when fully paid) and poe2db Considered Casting (tier 2, item level 16). Node choices come from the pinned 1.0.0 tree export. Nothing is measured.",
           "goals": [
             "Run the first trial at level 22 and take Eldritch Empowerment.",
             "Finish Spiral into Insanity, then take the Armour and Energy Shield smalls toward Spiral into Depression.",
@@ -1111,7 +1103,7 @@
           "id": "campaign-curse",
           "level": 32,
           "label": "Despair, Dark Effigy and Convalescence",
-          "summary": "Despair and Dark Effigy are level-31 skills, and this is the step where the build stops being two spells. Despair lowers chaos resistance by 41-49%, but its curse lands 1.5 seconds after the cast and costs 89 mana at gem level 9; Focused Curse halves the delay. Dark Effigy is one totem with an eight-second duration that only bombards enemies already carrying a chaos DoT. Convalescence joins as soon as a second +30 Spirit source — the Act 3 reward or a Spirit amulet — can pay for it alongside Withering Presence, and it is the button that restarts Energy Shield recharge.",
+          "summary": "Add Despair and Dark Effigy at 31. Despair lowers chaos resistance by 41–49%, takes 1.5 seconds to land and costs 89 mana at gem level 9; Focused Curse halves the delay. Dark Effigy lasts eight seconds and only attacks afflicted targets. Add Convalescence after another 30 Spirit.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1159,7 +1151,6 @@
             }
           ],
           "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Despair's activation delay and mana cost are why it goes down first, from range, before the DoTs. Only one curse can be on a target until Whispers of Doom at 45, so Temporal Chains waits: Despair is the curse that pays. Blasphemy is not taken yet because it costs 60 Spirit for a single curse and this level cannot afford it.",
-          "reason": "Authored from poe2db 1.0 gem text: Despair tier 9 and level 31, 1.5 s activation delay, -41 to -49% chaos resistance, 89 mana at gem level 9; Dark Effigy level 31, one totem, eight-second duration, targets chaos DoT debuffs only; Convalescence level 10 and 30 Spirit; Blasphemy 60 Spirit per curse with 41-47% less curse magnitude. Gem names and attributes are pinned by RePoE 0.5.5.10 and the tiers and levels come from the poe2db pages. The 29/35/42/49 observed exports already run Contagion + Unleash, Chain I/II, Considered Casting, Swift Affliction II and Despair + Focused Curse; the guide runs behind those links only where the support slot or tier is not yet available. No step is measured.",
           "goals": [
             "Take Despair, Dark Effigy and Convalescence in that order.",
             "Finish Spiral into Mania for the cast speed and chaos resistance.",
@@ -1249,7 +1240,7 @@
           "id": "campaign-soulless",
           "level": 45,
           "label": "Soulless Form and Whispers of Doom",
-          "summary": "The second trial is Soulless Form: mana regeneration derived from 6% of maximum life, no inherent mana regeneration, and 10% of damage taken bypassing Energy Shield. Whispers of Doom is the keystone that allows a second curse, so Temporal Chains can be self-cast beside Despair; it also doubles curse activation delay, so Temporal Chains takes three seconds and Despair is back at 1.5 seconds because Focused Curse halves the doubled delay. Swift Affliction II is available from item-level-33 areas late in the campaign and joins here once the fourth support slot is open; Rapid Casting II (item level 45) also unlocks here. Night's Bite on the path is only a hit-damage node that is refunded at 85.",
+          "summary": "Soulless Form regenerates mana from 6% maximum life, removes inherent mana regeneration and makes 10% of damage bypass Energy Shield. Whispers of Doom allows two curses but doubles their delay. Add Temporal Chains, Swift Affliction II (item level 33, fourth socket) and Rapid Casting II (45). Refund Night’s Bite later at 85.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1306,14 +1297,15 @@
             },
             {
               "slot": "Power",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power"
               ]
             }
           ],
           "watch": "Soulless Form makes mana a life-based resource: keep a mana flask, watch the Despair and Temporal Chains mana costs (89 and 76 at their lowest gem levels, and higher as the gems level) and do not reserve the last of your mana. Whispers of Doom doubles the delay: Temporal Chains takes three seconds to land, while Focused Curse keeps Despair at 1.5 seconds, so cast curses before the pack reaches you. Do not move Temporal Chains into Blasphemy yet: 60 Spirit is not available at this level.",
-          "reason": "Authored from the pinned Lich tree (Soulless Form, Whispers of Doom: additional curse and doubled activation delay) and poe2db gem tiers (Swift Affliction II tier 3, Rapid Casting II tier 4). The second-curse plan is the same shape as the 1.0 references, which run a self-cast Despair and a Temporal Chains curse together; the 42 and 49 exports already pair Despair + Focused Curse with Blasphemy Temporal Chains or Cursed Ground.",
           "goals": [
             "Run the second trial at level 40 and take Soulless Form.",
             "Allocate Whispers of Doom, then keep Despair and Temporal Chains self-cast.",
@@ -1408,7 +1400,7 @@
           "id": "maps-entry",
           "level": 58,
           "label": "Void, Lingering Horror and the first recharge cluster",
-          "summary": "Maps open with the damage skeleton finished: Void makes cursed enemies lose chaos resistance, Lingering Horror adds chaos damage and skill effect duration, and the recharge cluster behind Essence Infusion and Soul Bloom starts to fill in. Heightened Curse arrives at item level 55; Heightened (140% cost) and Focused Curse (120%) make Despair expensive, and Efficiency II (40% less cost) brings the combined multiplier back to about 101% of the base cost. Chaos Mastery also unlocks here but goes on Dark Effigy first: Essence Drain already holds four supports, and its fifth slot needs a Perfect Jeweller's Orb. A Chiming Staff in the second weapon set supplies Sigil of Power for bosses, and Ravenous Swarm adds three to five untargetable swarms that poison and break armour within four metres.",
+          "summary": "Take Void, Lingering Horror and Energy Shield recharge. Heightened Curse (item level 55) adds 140% mana cost; with Focused Curse (120%) use Efficiency II for roughly base cost. Add Chaos Mastery to Dark Effigy first; Essence Drain needs a Perfect Jeweller’s Orb for its fifth support. Set II’s Chiming Staff supplies Sigil of Power. Ravenous Swarm summons three to five swarms that poison and break armour within four metres.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1474,14 +1466,15 @@
             },
             {
               "slot": "Power",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power"
               ]
             }
           ],
-          "watch": "Sigil of Power needs the Chiming Staff equipped in weapon set 2: it is a ground sigil, so place it, stand in it and spend mana for up to four stages, then swap back. Convalescence must be active in both weapon sets or the staff swap turns it off. Blink is not taken: 60 Spirit and a slot in both sets is too much for a movement skill that does no damage. Each skill gem needs its own orb: a Greater Jeweller's Orb for Essence Drain's four supports, and a Lesser each for the three-support Contagion, Despair and Dark Effigy links. The fifth Essence Drain support (Chaos Mastery) waits for a Perfect orb at 85. If Spirit is short, Ravenous Swarm is the first reservation to drop, not Convalescence.",
-          "reason": "Authored from poe2db item levels (Chaos Mastery and Heightened Curse tier 5 at item level 55, Magnified Area II and Efficiency II tiers 3/4) and the 1.0 reference shape, which runs Chaos Mastery and Heightened Curse only in maps. The 4-support Essence Drain matches the observed level-69/70/71 links; the 5-support form appears at 85. The passive allocation is mapped to the pinned 1.0.0 tree geometry. The PoB2 code is generated by the pinned v0.25.0 runtime; no step is a damage measurement.",
+          "watch": "Place Sigil of Power using Chiming Staff in set II, stand inside and spend mana for stages, then swap back. Keep Convalescence active in both sets. Skip 60-Spirit Blink. Use a Greater Jeweller’s Orb on Essence Drain and a Lesser each on Contagion, Despair and Dark Effigy. Perfect Orb opens Essence Drain’s fifth support at 85. Drop Ravenous Swarm first if Spirit is short.",
           "goals": [
             "Take Void before any further spell damage.",
             "Buy a Chiming Staff for weapon set 2 and put Sigil of Power on the bar.",
@@ -1574,7 +1567,7 @@
           "id": "maps-es",
           "level": 70,
           "label": "Melding, Pure Chaos and the Spirit budget",
-          "summary": "The Atlas step is the Energy Shield step: Essence Infusion, Soul Bloom, Melding and Pure Chaos, with Faster Start of Energy Shield Recharge on every small in between. The campaign supplies 100 Spirit and the authored gear another 93, so Blasphemy can finally carry Temporal Chains as an aura while Despair stays self-cast — 60 Spirit for one curse, and 41-47% less curse magnitude. Ravenous Swarm is the last 30 Spirit; Convalescence keeps the recharge button.",
+          "summary": "Build Energy Shield and faster recharge through Essence Infusion, Soul Bloom, Melding and Pure Chaos. Aim for 193 Spirit to run Blasphemy with Temporal Chains, self-cast Despair, Ravenous Swarm and Convalescence.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1642,14 +1635,15 @@
             },
             {
               "slot": "Power",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power"
               ]
             }
           ],
-          "watch": "Blasphemy's curses have 41-47% less magnitude, so aura Temporal Chains is a slow and a debuff-extender, not a damage multiplier; the self-cast Despair is the curse that adds damage. Melding is a large maximum Energy Shield multiplier with a maximum Mana penalty, and Soulless Form already removes inherent mana regeneration, so keep a mana flask and never reserve below it. Essence Drain stays at four supports here; the fifth (Chaos Mastery) needs a Perfect Jeweller's Orb at 85. If Spirit is tight, drop Ravenous Swarm first; without the authored Spirit rolls on body, amulet and ring, even that is not enough for a 60-Spirit Blasphemy, so either Convalescence or Blasphemy must go. Keep Convalescence if you are dying to burst, Blasphemy if you need the slow.",
-          "reason": "Authored from poe2db 1.0 reservation costs (Blasphemy 60 per curse, 41-47% less magnitude; Ravenous Swarm 30 Spirit; Convalescence 30 Spirit) and the pinned quest Spirit rewards, plus the 1.0 reference shape in which the Despair curse is self-cast. The Energy Shield plan follows the pinned tree. Element values are not measured.",
+          "watch": "Aura Temporal Chains has 41–47% less magnitude; self-cast Despair for damage. Keep a mana flask because Melding lowers maximum mana and Soulless Form removes inherent regeneration. Add Chaos Mastery to Essence Drain only after a Perfect Jeweller’s Orb at 85. Drop Ravenous Swarm first if Spirit is tight, then choose Convalescence for burst survival or Blasphemy for slowing enemies.",
           "goals": [
             "Finish the recharge cluster and Melding before buying damage gear.",
             "Move Temporal Chains into Blasphemy only when the Spirit budget reaches 150.",
@@ -1745,7 +1739,7 @@
           "id": "endgame-es",
           "level": 85,
           "label": "Eternal Life and Crystalline Phylactery",
-          "summary": "Eternal Life and Crystalline Phylactery finish the ascendancy: life cannot change while any Energy Shield remains, and the phylactery doubles one socketed jewel. The tree refunds Night's Bite (spell hits, which the damage over time does not use) and Open Mind (mana regeneration, which Soulless Form replaces) and spends the eighteen points gained here on the recharge and Energy Shield cluster, Heavy Buffer, the two Withered Effect smalls and Wither Away: unwithered enemies are Withered for eight seconds when they enter your Presence, and Withered magnitude is 20% higher. A Perfect Jeweller's Orb opens the fifth Essence Drain slot for Chaos Mastery.",
+          "summary": "Finish Eternal Life and Crystalline Phylactery, which protect life while Energy Shield remains and double a socketed jewel. Refund Night’s Bite and Open Mind; invest the eighteen points in recharge, Energy Shield, Heavy Buffer and Withered Effect. Wither Away applies Withered for eight seconds to nearby unwithered enemies and improves magnitude by 20%. Add Chaos Mastery using a Perfect Jeweller’s Orb.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -1814,14 +1808,15 @@
             },
             {
               "slot": "Power",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power"
               ]
             }
           ],
-          "watch": "Crystalline Phylactery doubles the effect of the socketed jewel, so a maximum Energy Shield jewel is worth twice its roll; no specific jewel is required. With Eternal Life, damage that bypasses Energy Shield is the only thing that can move your life bar, so chaos resistance stays a real stat. Crystalline Phylactery also adds 50% more mana cost while you have no Energy Shield. The two refunds cost gold at 1.0 prices that the pinned data does not record; they can be deferred until the Wither Away path is affordable.",
-          "reason": "Authored from the pinned Lich ascendancy data and the 18 supplied 1.0 Witch Lich exports: Wither Away appears in 9 of 10 level-85-plus exports, Night's Bite in none and Open Mind in one; Devoted Protector is not taken by any observed level-85-plus export either. The refunds and the Wither Away path are checked by the structural verifier; they are not a PoB damage measurement.",
+          "watch": "Crystalline Phylactery doubles the socketed jewel’s effect but adds 50% more mana cost without Energy Shield. Keep chaos resistance because damage bypassing Energy Shield can still move life under Eternal Life. Defer the two refunds until the Wither Away route is affordable.",
           "goals": [
             "Run the fourth trial at level 75 and take Crystalline Phylactery.",
             "Refund Night's Bite and Open Mind, then take the Withered Effect smalls and Wither Away.",
@@ -1973,14 +1968,15 @@
             },
             {
               "slot": "Power",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power"
               ]
             }
           ],
-          "watch": "Quality on the main links is damage uptime and curse effect, and it is cheaper than another damage roll. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge is your limiter, keep the three points in recharge smalls instead and take Dark Entries alone. The Intelligence path to Patient Barrier is a minority choice in the observations; the notable itself is universal, so take the three points if the pool is the limiter. Do not trade Energy Shield for spell damage at this budget: Eldritch Empowerment pays a slice of the pool on every cast and the pool is the defence.",
-          "reason": "Authored level-100 target from the 18 supplied 1.0 Witch Lich exports: Dark Entries and Patient Barrier each appear in all 10 level-85-plus exports; the path costs are checked against the pinned tree; the Intelligence route to Patient Barrier appears in only 2 of the 10 observed level-85-plus exports while the notable appears in all 10. The exact 1.0 quality values and rare affix ranges are UNKNOWN at the pinned data and are not measured.",
+          "watch": "Add quality for damage uptime and curse effect. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge limits survival, keep its three points in recharge smalls and take Dark Entries alone. Do not trade Energy Shield for spell damage: Eldritch Empowerment spends it on each cast.",
           "goals": [
             "Take Dark Entries for +1 to all chaos skills before any further spell damage.",
             "Take Patient Barrier only if the Energy Shield pool, not the recharge start, is the limiter.",
@@ -2077,16 +2073,15 @@
   ],
   "guide": {
     "summary": {
-      "text": "Essence Drain and Contagion are a two-debuff clear engine: Contagion spreads itself and every other chaos DoT on the target when it dies, and each spread makes its own debuff up to 300% stronger. Dark Effigy is the boss totem and only fires at targets that already carry a chaos DoT; Despair is the damage curse and Temporal Chains is the defensive one. The Lich shell (Eldritch Empowerment, Soulless Form, Eternal Life, Crystalline Phylactery) turns Energy Shield into both the damage resource and the life buffer, and the build never scales critical hits. The guide is pinned to the official 1.0.0 tree, RePoE 0.5.5.10 gem and item facts and PoB2 v0.25.0 share codes; it is not a damage measurement.",
+      "text": "Apply Despair before Contagion and Essence Drain so dying enemies spread the curses and both debuffs. Contagion grows stronger with each spread, up to 300% more damage. Dark Effigy only attacks targets already carrying a chaos debuff. Eldritch Empowerment and the later Lich passives make Energy Shield and mana management essential.",
       "facts": [
         "Contagion spreads on death and carries curses and other chaos DoTs with it, which is why the curse goes down before the DoTs.",
         "From maps, Despair is self-cast and Blasphemy carries Temporal Chains; the aura curse has 41-47% less magnitude and costs 60 Spirit.",
-        "The build reserves Spirit for Withering Presence (30), Convalescence (30), Ravenous Swarm (30) and Blasphemy (60 for one curse).",
-        "No step is a PoB damage measurement; the pinned tree export and gem data define legality, not performance."
+        "The build reserves Spirit for Withering Presence (30), Convalescence (30), Ravenous Swarm (30) and Blasphemy (60 for one curse)."
       ]
     },
     "leveling": {
-      "text": "Level 1 is Contagion, not Essence Drain: the projectile gem needs character level 6. Keep Unearth as a body until Essence Drain arrives, then cast Contagion first and Essence Drain into the same enemy so the death spread carries both debuffs. Chain I and Rapid Casting I are the first supports; Unleash is also tier 1 and joins once a second support gem drops, and Considered Casting waits for item level 16. Supports are socketed into the skill gem: a fresh gem has two support slots, and Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five, so each step's links assume that orb tier. The first passives are the Energy Shield smalls beside the Witch start with Rapid Recharge, because Eldritch Empowerment only pays out while there is Energy Shield to sacrifice. Withering Presence needs character level 10 and 30 Spirit, so it starts with the Act 1 Spirit reward; Convalescence waits for a second +30 Spirit source — the Act 3 reward or a Spirit amulet — at 32. Despair and Dark Effigy need level 31. Whispers of Doom at 45 allows the second curse, and it doubles activation delay, so curses are cast before the pack arrives. Blasphemy is not affordable during the campaign at 60 Spirit per curse.",
+      "text": "Start with Contagion and Unearth until Essence Drain at 6. Apply both debuffs to the same target. Use Chain I, Rapid Casting I and Unleash as support gems become available; Considered Casting needs item level 16. Jeweller’s Orbs unlock additional support sockets. Activate Withering Presence at 10 with 30 Spirit, then Convalescence once another 30 Spirit is available. Despair and Dark Effigy arrive at 31; Whispers of Doom at 45 adds a curse but doubles its delay. Save Blasphemy for maps.",
       "facts": [
         "Contagion first, Essence Drain second: the spread happens when the affected enemy dies and copies both debuffs.",
         "Withering Presence is level 10 and 30 Spirit; it cannot be part of the level-1 or level-7 loadout.",
@@ -2094,7 +2089,7 @@
       ]
     },
     "maps": {
-      "text": "The Atlas plan is one long Energy Shield upgrade. Void is the next damage notable because cursed enemies lose chaos resistance; the recharge cluster after it, Essence Infusion, Soul Bloom and Melding, is the real defence, because Eldritch Empowerment takes a slice of maximum Energy Shield per cast and the pool has to refill between packs. Item level 55 brings Heightened Curse on Despair and Chaos Mastery on Dark Effigy; Essence Drain gains its own level from Chaos Mastery only when the fifth support slot opens at 85. Heightened makes Despair cost 140% mana and Efficiency II pays most of it back. Spirit is the budget: 100 from the campaign plus the authored gear reaches 193 at 70, which pays for Withering Presence, Convalescence, Ravenous Swarm and a 60-Spirit Blasphemy aura with 43 spare. Eternal Life can be taken with the second award at 40 if you choose it over Soulless Form; in this order it comes with the third trial at 60 and is shown in the level-70 tree. Drop Ravenous Swarm before Convalescence if the budget is short.",
+      "text": "Invest in Void for cursed enemies, then Energy Shield and recharge to sustain Eldritch Empowerment. Heightened Curse and Chaos Mastery need item level 55; add Chaos Mastery to Essence Drain once its fifth support slot opens at 85. At 70, aim for 193 Spirit to reserve the three 30-Spirit buffs and 60-Spirit Blasphemy. Drop Ravenous Swarm before Convalescence if short. Eternal Life comes after the third trial in this route.",
       "facts": [
         "Void only pays on cursed enemies: Despair goes down first on every rare.",
         "Blasphemy costs 60 Spirit for one curse and its curse has 41-47% less magnitude.",
@@ -2102,12 +2097,11 @@
       ]
     },
     "bossing": {
-      "text": "Open with Despair from range: it lands 1.5 seconds after the cast, and Focused Curse keeps it at 1.5 seconds even after Whispers of Doom doubles the base delay, so cast it before the boss reaches you. Then Contagion on the target and Essence Drain into the same enemy so both DoTs are up; when an add dies, Contagion carries the curses and both DoTs into the pack. Drop Dark Effigy after a chaos DoT is applied, not before: the totem only fires at afflicted enemies and lasts eight seconds. On a boss, place Sigil of Power from the Chiming Staff in weapon set 2, stand in it and spend mana for up to four stages, then swap back. Refresh Essence Drain every few seconds: its debuff is four seconds base and 10% shorter with Swift Affliction II, so re-apply it before it falls off, and keep Temporal Chains on the boss. Convalescence is a 30-second cooldown that instantly starts Energy Shield recharge and stops it being interrupted, so it is the button to press when the pool breaks, not passive regeneration; keep it active in both weapon sets. Atziri's Disdain (Gold Circlet) appears at levels 70, 85, 86, 87, 88 and 93, and Duskblight with Midnight Braid appears at 70; the pin records only their item class, not their 1.0 modifiers, so they stay optional. Sources: poe2db gem and reservation pages read 2026-12-13; https://maxroll.gg/poe2/build-guides/essence-drain-lich-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-11); https://poebuilds.cc/poe2/build/M1UwQt3jCCs (DEADRABB1T, 1.0 Conquerors of Wraeclast, read 2026-12-11); and the 18 supplied 1.0 Witch Lich exports analysed offline (unknown snapshot metadata).",
+      "text": "Cast Despair before the boss reaches you. Focused Curse keeps the delay at 1.5 seconds after Whispers of Doom. Apply Contagion and Essence Drain before placing eight-second Dark Effigy. Use Sigil of Power from set II’s Chiming Staff, spend mana to build its stages, then swap back. Refresh Essence Drain before its four-second base duration ends. Maintain Temporal Chains and use Convalescence when Energy Shield breaks; keep it active in both sets.",
       "facts": [
         "Despair first, then Contagion, then Essence Drain: the effigy needs an existing chaos DoT and the boss needs the curse.",
         "Sigil of Power needs the Chiming Staff in weapon set 2 and the caster standing in the sigil.",
-        "Convalescence must be active in both weapon sets or the staff swap disables it.",
-        "The 1.0 modifiers of the observed optional uniques are UNKNOWN at the pinned item data."
+        "Convalescence must be active in both weapon sets or the staff swap disables it."
       ]
     }
   },
@@ -2117,15 +2111,14 @@
       "date": "2026-12-11",
       "notes": [
         "New guide for 1.0 Conquerors of Wraeclast: Essence Drain and Contagion on a Witch Lich, with Dark Effigy for single target and Despair for chaos resistance.",
-        "Ten steps across leveling, maps and endgame, with the 1.0.0 tree export, authored Energy Shield gear and the four-trial ascendancy order.",
-        "Gem and item facts stay on RePoE 0.5.5.10; the PoB2 export is generated centrally and is not committed here yet."
+        "Ten steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-13",
       "notes": [
-        "Re-checked against 18 supplied 1.0 Witch Lich exports and the 1.0 gem data: support acquisition now respects item-level tiers instead of using tier-5 supports from level 7.",
+        "Updated support gem acquisition to respect item-level requirements.",
         "Spirit is a real ledger: Withering Presence and Convalescence at 30 each, Blasphemy at 60 for one curse, Ravenous Swarm at 30, and Blink removed because 60 Spirit bought no damage.",
         "Despair uses Focused Curse and Efficiency II so it lands through Whispers of Doom's doubled delay without tripling its mana cost; Temporal Chains is self-cast until Blasphemy is affordable at 70.",
         "The endgame tree refunds Night's Bite (hit damage) and Open Mind (mana regeneration) for the Withered Effect smalls and Wither Away, then adds Dark Entries and Patient Barrier at level 100."

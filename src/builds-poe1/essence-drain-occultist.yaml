@@ -10,23 +10,21 @@ family: caster
 mainSkill: Essence Drain
 dad: true
 summary: >-
-  Chaos damage over time on the Occultist shell. Essence Drain and Contagion
-  spread through a pack, Wither and Despair amplify the damage, and the build
-  spends most of its time moving. No required unique.
-
+  Spread chaos damage over time through packs with Essence Drain and Contagion. Wither and
+  Despair amplify damage while you reposition, without requiring any unique equipment.
 pros:
   - { weight: 3, text: "Damage while moving" }
-  - { weight: 3, text: "No required unique" }
-  - { weight: 2, text: "Contagion pack clear" }
+  - { weight: 3, text: "No required uniques" }
+  - { weight: 2, text: "Contagion spreads through packs" }
   - { weight: 2, text: "Strong boss curses" }
-  - { weight: 1, text: "Safe caster" }
+  - { weight: 1, text: "Ranged caster" }
 
 cons:
   - { weight: 3, text: "Delayed damage" }
   - { weight: 3, text: "Needs Wither uptime" }
-  - { weight: 2, text: "Slow clear" }
-  - { weight: 2, text: "Hard to cap chaos res" }
-  - { weight: 1, text: "Wants a six-link" }
+  - { weight: 2, text: "Slower clear" }
+  - { weight: 2, text: "Chaos resistance can be difficult to cap" }
+  - { weight: 1, text: "Needs a six-link" }
 
 ratings:
   tankiness: 5
@@ -73,10 +71,10 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
-            note: Spells are expensive early.
+            note: "Use for early spell costs."
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
@@ -178,8 +176,8 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Swift Affliction replaces Faster Casting in the four-link, and Wither
-          comes online. The fifth link waits for 68 and the sixth for red maps.
+          Swift Affliction replaces Faster Casting in the four-link, and Wither becomes
+          available. Add the fifth link at 68 and the sixth in red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -216,11 +214,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Essence Drain, Efficacy, Controlled Destruction, Swift
-            Affliction.
-          - Gems new at 38 are Wither.
-          - Essence Drain keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Essence Drain, Efficacy, Controlled Destruction, Swift Affliction."
+          - "Add at 38: Wither."
+          - "Keep Essence Drain's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -535,22 +531,24 @@ uniques:
 guide:
   summary:
     text: >-
-      Essence Drain Occultist is a chaos damage-over-time build. The damage keeps working
-      while you move, and no unique is required.
+      Apply Contagion to a group and land Essence Drain so the damage can spread. Against
+      tougher targets, maintain Wither and Despair, then move while the damage ticks.
+      Prioritise gem links, chaos damage over time multiplier, life and resistances.
+      Dexterity can limit early gem levels, so follow the listed caps until your gear
+      supplies enough attributes.
     facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair Essence Drain
-      with Contagion and keep it at the step's listed gem level until your Dexterity can
-      support the next upgrade. Add the DoT supports as they unlock.
+      Start with Freezing Pulse until Essence Drain unlocks. Pair it with Contagion and add
+      damage-over-time supports. Keep the listed gem caps until Dexterity allows upgrades.
     facts: []
   maps:
     text: >-
-      Spread Contagion, keep Wither on the rare, and cap the resistances.
+      Spread Contagion, keep Wither on tougher enemies and cap resistances.
     facts: []
   bossing:
     text: >-
-      Apply Despair and Wither before the burst, then keep moving while the DoT works.
+      Apply Despair and Wither before Essence Drain, then move while damage ticks.
     facts: []
 changelog:
   - season: covens

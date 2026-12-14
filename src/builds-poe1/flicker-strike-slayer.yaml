@@ -9,23 +9,21 @@ ascendancyId: slayer
 family: melee
 mainSkill: Flicker Strike
 summary: >-
-  Flicker Strike on the Slayer shell. The build spends frenzy charges to
-  teleport-strike through a pack, and Blood Rage plus Slayer leech keep the
-  charges and life coming back. No required unique.
-
+  Teleport from enemy to enemy with Flicker Strike, spending frenzy charges on consecutive
+  attacks. Blood Rage and Slayer leech support the melee loop without required uniques.
 pros:
-  - { weight: 3, text: "Fast, hands-off clear" }
-  - { weight: 3, text: "No required unique" }
-  - { weight: 2, text: "Forgiving boss leech" }
-  - { weight: 2, text: "Easy frenzy charges" }
-  - { weight: 1, text: "Fun high mobility" }
+  - { weight: 3, text: "Fast, low-input clear" }
+  - { weight: 3, text: "No required uniques" }
+  - { weight: 2, text: "Slayer leech sustains attacks" }
+  - { weight: 2, text: "Accessible frenzy charges" }
+  - { weight: 1, text: "High mobility" }
 
 cons:
-  - { weight: 3, text: "Teleports into danger" }
-  - { weight: 3, text: "Frenzy downtime stops it" }
-  - { weight: 2, text: "Needs the chain" }
+  - { weight: 3, text: "Can teleport into danger" }
+  - { weight: 3, text: "Charge downtime stops attacks" }
+  - { weight: 2, text: "Needs uninterrupted chains" }
   - { weight: 2, text: "Melee range" }
-  - { weight: 1, text: "Mana issues while leveling" }
+  - { weight: 1, text: "Early mana costs" }
 
 ratings:
   tankiness: 5
@@ -83,7 +81,7 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
             note: Slam attacks are mana-hungry.
@@ -98,8 +96,7 @@ steps:
         gemQuality: 0
         enemyLevel: 13
         goals:
-          - "Physical damage is the whole build: upgrade the weapon whenever a
-            higher-DPS base drops."
+          - "Replace the weapon when a higher physical-DPS one drops."
           - Use Flicker Strike as soon as it is available; do not chase attack
             speed over raw damage.
         lookFor:
@@ -117,7 +114,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence while leveling.
+            note: "Prioritise movement speed to dodge attacks."
         crafting:
           - slot: Weapon
             mods:
@@ -198,9 +195,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Close Combat in the four-link. Cast when Damage
-          Taken with Immortal Call comes online; the fifth link waits for 68 and
-          the sixth for red maps.
+          Multistrike replaces Close Combat in the four-link. Cast when Damage Taken with
+          Immortal Call becomes available; the fifth link waits for 68 and the sixth for red
+          maps.
         gems:
           - slot: Body Armour
             gems:
@@ -242,11 +239,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Flicker Strike, Melee Splash, Melee Physical Damage,
-            Multistrike.
-          - Gems new at 38 are Cast when Damage Taken, Immortal Call.
-          - Flicker Strike keeps this link until 68, and the 42 points stay on the
-            notables already chosen.
+          - "Level 38 body links: Flicker Strike, Melee Splash, Melee Physical Damage, Multistrike."
+          - "Add at 38: Cast when Damage Taken, Immortal Call."
+          - "Keep Flicker Strike's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -320,8 +315,7 @@ steps:
         goals:
           - Six-link Flicker Strike and reach 2,000 life; cap elemental
             resistances.
-          - Take the labs when they unlock; the ascendancy is a large defence
-            step.
+          - "Complete each Labyrinth as it unlocks for stronger defences."
         lookFor:
           - slot: Body Armour
             mods:
@@ -460,7 +454,7 @@ steps:
         enemyLevel: 83
         goals:
           - Six-link, 20% quality gems, 4,500 life and 6,000 max hit.
-          - Do not stand in the hit; the build is not a tank even with armour.
+          - "Dodge dangerous hits even with armour."
         lookFor:
           - slot: Weapon
             mods:
@@ -576,21 +570,24 @@ uniques:
 guide:
   summary:
     text: >-
-      Flicker Strike Slayer is a fast melee build. Blood Rage and Slayer leech keep the frenzy
-      chain alive, and no unique is required.
+      Keep Blood Rage active and build enough frenzy charges to sustain Flicker Strike. The
+      setup clears quickly when enemies are plentiful, but the chain can stall against a
+      lone target. Upgrade physical weapon damage and attack speed, cap resistances, and
+      keep an alternative frenzy source for bosses. Teleporting can put you in danger, so do
+      not rely on leech alone.
     facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with Double Strike until Flicker Strike and Blood Rage are available.
+      Use Double Strike until Flicker Strike and Blood Rage are available.
     facts: []
   maps:
     text: >-
-      Keep Blood Rage up, cap the resistances, and let the filter hide the rest.
+      Maintain Blood Rage and cap elemental resistances.
     facts: []
   bossing:
     text: >-
-      Keep a frenzy source for the boss and use the Slayer leech window instead of standing
-      still.
+      Keep a frenzy source for bosses and use leech while attacking; do not stand still in
+      danger.
     facts: []
 changelog:
   - season: covens

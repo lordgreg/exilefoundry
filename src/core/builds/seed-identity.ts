@@ -26,11 +26,27 @@ function mechanicsInput(
   };
 }
 
+/**
+ * The compiler also uses mechanicsOf to carry catalogue copy into the output.
+ * That copy is not part of snapshot identity: changing a description or
+ * trade-off must not discard frozen gameplay data.
+ */
+function snapshotMechanics(seed: Record<string, unknown>): Record<string, unknown> {
+  const mechanics = mechanicsOf(seed);
+  for (const key of ['summary', 'pros', 'cons']) delete mechanics[key];
+  if (mechanics.steps && typeof mechanics.steps === 'object') {
+    for (const root of Object.values(mechanics.steps as Record<string, { sub?: Record<string, unknown>[] }>)) {
+      for (const step of root.sub ?? []) delete step.switchWhen;
+    }
+  }
+  return mechanics;
+}
+
 /** The hash a seed compiles with today. */
 export function seedHashFor(
   seed: Record<string, unknown>,
   gearProfiles: Record<string, unknown>,
   budgets: unknown,
 ): string {
-  return contentHash12(mechanicsInput(mechanicsOf(seed), gearProfiles, budgets));
+  return contentHash12(mechanicsInput(snapshotMechanics(seed), gearProfiles, budgets));
 }
