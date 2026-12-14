@@ -9,24 +9,21 @@ ascendancyId: elementalist
 family: caster
 mainSkill: Ice Nova
 summary: >-
-  Ice Nova is a self-cast cold nova: the Elementalist shell turns every hit into
-  chill and freeze, so packs stop moving before they reach you. The build is a
-  straightforward crit caster with no required unique, and the same sceptre and
-  spirit shield carry it from white maps to pinnacle.
-
+  Cast Ice Nova around yourself to chill and freeze nearby enemies. A rare sceptre and
+  spirit shield support critical strikes, with no required unique gear.
 pros:
-  - { weight: 3, text: "Freeze and chill defence" }
-  - { weight: 3, text: "No required unique" }
+  - { weight: 3, text: "Chill and freeze for defence" }
+  - { weight: 3, text: "No required uniques" }
   - { weight: 2, text: "Simple aiming" }
-  - { weight: 2, text: "Gear slots for defences" }
-  - { weight: 1, text: "Easy spell pivot" }
+  - { weight: 2, text: "Flexible defensive gear" }
+  - { weight: 1, text: "Easy cold spell pivot" }
 
 cons:
-  - { weight: 3, text: "Must stand in the pack" }
-  - { weight: 3, text: "Slow vs cold bosses" }
-  - { weight: 2, text: "Expensive crit gear" }
-  - { weight: 2, text: "Mana hungry" }
-  - { weight: 1, text: "No elemental reflect" }
+  - { weight: 3, text: "Must approach enemies" }
+  - { weight: 3, text: "Slower against cold-resistant bosses" }
+  - { weight: 2, text: "Costly critical strike gear" }
+  - { weight: 2, text: "High mana costs" }
+  - { weight: 1, text: "Avoid elemental reflect" }
 
 ratings:
   tankiness: 5
@@ -75,10 +72,10 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
-            note: Spells are expensive early.
+            note: "Use for early spell costs."
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
@@ -107,7 +104,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence.
+            note: "Prioritise movement speed."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -145,7 +142,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-28
         budget: early
         points: 30
@@ -187,11 +184,10 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Spell Echo and Increased Critical Strikes replace Controlled
-          Destruction and Faster Casting in the four-link. Keep Clarity at its
-          listed cap; Added Cold Damage is capped while the early-budget
-          dexterity is short. The fifth link waits for 68 and the sixth for red
-          maps.
+          Spell Echo and Increased Critical Strikes replace Controlled Destruction and
+          Faster Casting in the four-link. Keep Clarity at its listed cap; Added Cold Damage
+          is capped while the early-budget dexterity is short. Add the fifth link at 68 and
+          the sixth in red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -225,7 +221,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-38
         budget: early
         labs: 0
@@ -233,10 +229,8 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Ice Nova, Added Cold Damage, Spell Echo, Increased
-            Critical Strikes.
-          - Ice Nova keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Ice Nova, Added Cold Damage, Spell Echo, Increased Critical Strikes."
+          - "Keep Ice Nova's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -393,7 +387,7 @@ steps:
             note: Phasing out of the pack.
           - slot: utility
             name: Amethyst Flask
-            note: Chaos resistance for pinnacle bosses.
+            note: "Use against pinnacle chaos damage."
         band: maps-early
         budget: ssf-start
         points: 90
@@ -588,22 +582,25 @@ uniques:
 guide:
   summary:
     text: >-
-      Critical strikes and the Elementalist cold package carry the build, and no unique is
-      required.
+      Freeze is your first line of defence, not immunity to hits. Move close enough to hit
+      the pack, then reposition during the freeze. Scale critical strikes, cold damage and
+      exposure while improving life and resistances. Hatred and Herald of Ice are the
+      reserved skills; use a mana flask to sustain repeated casts rather than adding
+      Determination.
     facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level with Freezing Pulse, then switch to Ice Nova as soon as it unlocks.
+      Start with Freezing Pulse, then switch to Ice Nova once it unlocks.
     facts: []
   maps:
     text: >-
-      Step into the pack, cast once, and keep moving while the freeze buys the next cast.
+      Step into a pack, cast and reposition while enemies are frozen.
     facts: []
   bossing:
     text: >-
-      Keep the boss chilled, recast Frost Bomb for exposure, and burst inside the freeze
-      window. The setup reserves Hatred and Herald of Ice; do not add Determination. Use the
-      mana flask for repeated casts and pause when recovery falls behind.
+      Keep the boss chilled and refresh Frost Bomb for exposure. Burst in safe windows.
+      Reserve Hatred and Herald of Ice; do not add Determination. Use the mana flask and
+      pause when recovery falls behind.
     facts: []
 changelog:
   - season: covens

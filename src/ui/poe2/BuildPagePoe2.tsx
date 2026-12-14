@@ -239,9 +239,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           />
           <BuildUpdated changelog={guide.changelog} />
           {chips.length > 0 && <BuildChips chips={chips} />}
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            {guide.summary}
-          </p>
           {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
         </header>
       }
@@ -347,10 +344,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           Passive Tree
         </h2>
         <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-          Pinned 1.0.0 tree geometry with this step&apos;s normal allocations
-          highlighted. The level-1 step previews the opening route until the
-          first checkpoint; the full node and respec notes are in the Maps play
-          notes below.
+          Highlighted nodes show the selected checkpoint&apos;s allocations.
         </p>
         <div className="mt-3">
           <PassiveTreePoe2
@@ -524,9 +518,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       )}
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-        Passive tree: the official PoE 2 1.0.0 export. Gems and items: RePoE
-        0.5.5.10 until a 1.0 export exists. Share codes: PoB2 v0.25.0. Schema
-        validation is not proof of correctness.
+        Passive tree: Grinding Gear Games. Gem and item data: RePoE.
       </p>
     </GuidePageLayout>
   );

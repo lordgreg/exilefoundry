@@ -9,52 +9,48 @@
   "ascendancyId": "warbringer",
   "family": "melee",
   "mainSkill": "Shield Wall",
-  "summary": "A Warrior that fights behind its own wall: Shield Wall plants a line of earthen segments, and your own Slams, Warcries and Shield Charge shatter them for the explosion, which deals 100% more damage when your own skills destroy it. Ahn's Citadel re-lays that wall along a fissure, Kaom's Madness turns Sunder into a wide nest of fissures, and Fortifying Cry triggers Shield Wave off the same shield armour that scales Shield Wall. Warbringer then breaks armour with Anvil's Weight and doubles down with Imploding Impacts, while Jade Heritage and the armour-applies-to-elemental cluster carry the defence. Everything is authored against the pinned 1.0.0 passive tree; gem and item facts are RePoE 0.5.5.10 and no number here is measured.",
+  "summary": "Create walls with a tower shield and shatter them using slams and warcries. Shield armour scales your damage as well as defence, while Warbringer improves armour break.",
   "pros": [
     {
-      "text": "Shield armour is both the defence and the damage: Shield Wall and Shield Wave both add physical damage per 15 armour on the shield",
+      "text": "Shield armour scales damage and defence",
       "weight": 3
     },
     {
-      "text": "One tower shield, life and resistances is the whole gear requirement; no unique is mandatory",
+      "text": "No mandatory unique",
       "weight": 3
     },
     {
-      "text": "Warcry detonation clears a screen without another damage link, so the wall is cheap to keep updated",
+      "text": "Warcries detonate walls",
       "weight": 2
     },
     {
-      "text": "Armour break plus Imploding Impacts gives the build a real single-target payoff at the top end",
+      "text": "Armour break helps single target",
       "weight": 2
     },
     {
-      "text": "Answered Call summons Ancestral Spirits off a totem during the campaign, when the wall alone is thin",
-      "weight": 2
-    },
-    {
-      "text": "Cheap to start: a rare one-hand mace and the highest armour tower shield you can find",
+      "text": "Affordable rare mace and shield",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Very-late scaling is weak: the wall explosion is flat off-hand physical damage, so it needs armour and gem levels to keep up",
+      "text": "Late scaling needs armour and gem levels",
       "weight": 3
     },
     {
-      "text": "Both warcries, the wall and the fissure slam make the rotation busy in a pack",
+      "text": "Several skills per pack",
       "weight": 2
     },
     {
-      "text": "Shield Wall and Fortifying Cry both require an Armoured Shield, so there is no two-hand swap",
+      "text": "Armoured shield is mandatory",
       "weight": 3
     },
     {
-      "text": "Kaom's Madness costs 20% damage, 20% skill speed and 30% area on the linked Sunder",
+      "text": "Kaom’s Madness has damage and speed penalties",
       "weight": 2
     },
     {
-      "text": "Answered Call is refunded at the fourth trial, so the totem layer is temporary by design",
+      "text": "Campaign totem layer is temporary",
       "weight": 2
     }
   ],
@@ -735,7 +731,6 @@
             }
           ],
           "watch": "Level 1 grants no passive point, so the checkpoint is empty on purpose and the first point goes in at level 2. Keep the tower shield even while it is a white item: the wall skills will not socket without an Armoured Shield, and the off-hand armour is a direct damage stat for Shield Wall later on. Do not level Infernal Cry past the socket you can support; its empowered attacks are a bonus this early, not the clear.",
-          "reason": "Authored leveling opener from the Warrior archetype both references describe and the pinned RePoE 0.5.5.10 gem requirements; there is no PoB2 checkpoint at level 1 and nothing is measured.",
           "goals": [
             "Equip any tower shield before the first pack; the shield is the build, not the mace.",
             "Spend the level-2 point on Melee Damage, then walk the attribute chain toward Brutal.",
@@ -808,7 +803,6 @@
             }
           ],
           "watch": "Shield Charge is a travel skill, not a damage skill: use it to enter a pack, then warcry so the empowered swings carry the fight. If the mana bar empties, drop the Raging Cry socket before the Herald of Ash reservation, because the Spirit reservation is what keeps the clear honest in Act 1. The five points here are the shortest legal run to Brutal: one Melee Damage node, three attribute nodes and the notable itself.",
-          "reason": "Authored transition: the warcry-plus-shield-charge pattern is the archetype both references open with, mapped onto the pinned 1.0.0 Warrior start. Normal points at level 6 are five, so the checkpoint holds five nodes and ends on the nearest damage notable.",
           "goals": [
             "Run Shield Charge into every pack before the first warcry, not after it.",
             "Take Melee Damage, then the attribute chain that ends on Brutal.",
@@ -886,7 +880,6 @@
             }
           ],
           "watch": "Armour Demolisher I is there for the break, not for the damage number: it is what lets the level-22 wall and the level-31 Sunder find a target that is already broken. Smash only pays on heavy-stunned enemies, so keep the stun buildup from Brutal and do not skip the attribute nodes that carry Strength. Keep the belt at two charm slots from here on.",
-          "reason": "Authored: Smash and Reverberating Impact are the nearest damage and armour-break notables on the pinned 1.0.0 tree, and the armour-break support choice follows the Sunder and Anvil's Weight interactions. Not measured.",
           "goals": [
             "Take Smash, then Reverberating Impact.",
             "Put Armour Demolisher I on the slam that hits first in every pack.",
@@ -928,7 +921,7 @@
           "id": "campaign-shieldwall",
           "level": 22,
           "label": "Shield Wall and Answered Call",
-          "summary": "Shield Wall unlocks at level 22 and becomes the main skill: ram the shield into the ground, then shatter the segments with your own warcry, slam or Shield Charge so they explode for 100% more damage. The first trial award goes into Answered Call, which raises the totem limit and triggers Ancestral Spirits when you summon a totem, so a single totem adds pressure while the wall is being rebuilt. The wall and Shield Wave both add physical damage per 15 armour on the equipped shield, so a higher-armour Barricade base is a damage upgrade as well as a defensive one.",
+          "summary": "Shield Wall unlocks at 22. Break it with your own warcry, slam or Shield Charge for 100% more explosion damage. Take Answered Call for Ancestral Spirits from totems. Shield Wall and Shield Wave gain damage per 15 shield armour; upgrade to a high-armour Barricade shield.",
           "switchWhen": "At the Lv 22 checkpoint, switch once you can use Shield Wall. Plant it, then shatter it with Shield Charge, a slam or a warcry.",
           "main": "Shield Wall",
           "gems": [
@@ -969,7 +962,6 @@
             }
           ],
           "watch": "Only your own skills get the doubled explosion, so never let enemies chew through the wall: place it, then break it yourself within a second. The limit is two active walls with a six-second duration, so a wall that is not shattered is wasted mana. Fortifying Cry is still four levels away; until then Shield Charge and Infernal Cry are the detonators. Run the first trial as soon as it opens and take Answered Call first, because the campaign is where the Ancestral Spirits totem actually earns its slot.",
-          "reason": "Shield Wall requirements and its shatter rules are pinned RePoE 0.5.5.10 gem data cross-checked against the 1.0 skill page; the 1.0 change to a one-second base attack time is stated as a 1.0 fact. The Answered Call text is the 1.0.0 ascendancy node. Nothing is measured.",
           "goals": [
             "Finish the first trial and take Answered Call before buying any wall support.",
             "Keep one totem down so Ancestral Spirits keeps triggering while the wall is rebuilt.",
@@ -1060,7 +1052,6 @@
             }
           ],
           "watch": "Sunder cannot break armour itself, so the order is wall or mace hit until the armour bar is empty, then Sunder, then the Shield Wave from Fortifying Cry. Fortifying Cry has an eight-second cooldown that can be paid with an Endurance Charge; this guide does not build charge generation, so treat the bypass as a bonus and plan around the cooldown. Both the wall and Shield Wave are off-hand physical damage, so a stronger mace does less for them than a higher-armour shield does.",
-          "reason": "Sunder and Fortifying Cry requirements, the Sundered Armour interaction and the Shield Wave armour scaling are pinned gem facts checked against the 1.0 skill pages; the level-31 Sunder requirement is the 1.0 value. Not measured.",
           "goals": [
             "Bind Fortifying Cry and Infernal Cry to the weapon set that holds the shield.",
             "Take Sturdy Metal and Reverberating Impact before any fire notable.",
@@ -1103,7 +1094,7 @@
           "id": "campaign-guard",
           "level": 45,
           "label": "Warcaller's Bellow and the second award",
-          "summary": "The second trial buys Warcaller's Bellow: warcries now explode corpses for a quarter of their life as physical damage and, more importantly, warcries no longer expend their cooldown. That turns every pack into a wall-plus-warcry loop and makes the corpse explosion a real clear tool in the Interlude. Burn Away, Burning Strikes and Battle-hardened land on the tree in the same stretch: Burning Strikes converts 12% of physical damage to extra fire, which is what keeps Infernal Cry's empowered swings relevant, and Battle-hardened blunts critical hits while adding armour. Fortress II and Skittering Stone II come online on the wall, Scavenged Plating adds armour from Spirit, and the shield starts carrying armour-applies-to-elemental alongside life.",
+          "summary": "Warcaller’s Bellow removes warcry cooldown costs and explodes corpses for 25% of life. Add Burn Away, Burning Strikes (12% physical as extra fire) and Battle-hardened. Support Shield Wall with Fortress II and Skittering Stone II, add Scavenged Plating and buy a shield with life and elemental armour.",
           "main": "Shield Wall",
           "gems": [
             {
@@ -1154,7 +1145,6 @@
             }
           ],
           "watch": "Warcaller's Bellow removes the cooldown cost but not the animation, so do not stand in the wall while warcrying; the wall is what you break, not what you hide behind. The corpse explosion is physical, which means the armour break from Sunder also raises it. If survivability is the problem in Act 4 and the Interlude, buy armour and life on the body armour before the third award.",
-          "reason": "The Warcaller's Bellow text is the 1.0.0 ascendancy node; the wall and warcry behaviour is pinned 0.5.5.10 gem data. The step is authored around the level-40 trial gate and is not measured.",
           "goals": [
             "Run the second trial and take Warcaller's Bellow.",
             "Keep both warcries on the shield set so the corpse explosion and the wall share one empowerment.",
@@ -1254,7 +1244,6 @@
             }
           ],
           "watch": "Anvil's Weight breaks armour from every hit, but only hits that land count, so accuracy and attack speed matter more than a bigger tooltip. The break also feeds Sunder's Sundered Armour, which is the single-target plan until Imploding Impacts. Do not socket Ahn's Citadel at level 62: the gem is level 65, and a red socket is wasted until then.",
-          "reason": "Anvil's Weight is the 1.0.0 ascendancy node; the 10%-of-hit-damage break and the lineage support levels are pinned gem facts. Everything is authored against the 1.0.0 tree and nothing is measured.",
           "goals": [
             "Run the third trial at level 60 or later and take Anvil's Weight.",
             "Buy Ahn's Citadel and Kaom's Madness now, socket them at 65.",
@@ -1353,7 +1342,6 @@
             }
           ],
           "watch": "Ahn's Citadel changes the wall into a fissure line, so aim it down a lane instead of across one. Kaom's Madness is a clear tool: if a boss is the problem, swap it for a damage support and keep the fissure. Both lineage supports are drop-only and account-bound to the league they dropped in, so a fresh character should price them before planning around them; the fallback is the same loadout without either support.",
-          "reason": "Lineage effects and their drop sources are the 1.0 gem pages, cross-checked against the pinned extract, which contains both names. The 20%/20%/30% penalties are stated 1.0 values, not measured output.",
           "goals": [
             "Socket Ahn's Citadel on Shield Wall and Kaom's Madness on Sunder at level 65.",
             "Take Bolstering Yell, Admonisher and Devoted Protector in that order.",
@@ -1401,7 +1389,7 @@
           "id": "endgame-imploding",
           "level": 90,
           "label": "Imploding Impacts, Jade Heritage and the refund",
-          "summary": "The fourth trial is a rebuild. Answered Call and its Totem Life connector are refunded, and the four points buy Imploding Impacts and Jade Heritage plus the two nodes that reach them. Imploding Impacts makes fully broken armour increase all damage taken from hits and lets the break go below zero, which is exactly what Anvil's Weight and Sunder have been building towards; Jade Heritage adds a Jade stack every second and the Encase in Jade skill, which is the defensive half the build lacked. The tree also starts the armour-applies-to-elemental and shield block cluster.",
+          "summary": "Refund Answered Call and its connector for Imploding Impacts and Jade Heritage. Imploding Impacts makes fully broken armour amplify hits and allows negative armour. Jade Heritage adds Jade stacks and Encase in Jade for defence. Start the elemental armour and shield block clusters.",
           "main": "Shield Wall",
           "gems": [
             {
@@ -1457,7 +1445,6 @@
             }
           ],
           "watch": "Refund the totem pair before spending the new points, or the trial will not fit eight. Imploding Impacts only pays on a target that is fully broken, so the rotation is Sunder until the bar is empty, then the wall and the warcries; on trash the corpse explosion from Warcaller's Bellow is faster. Jade Heritage is a slow stack, so do not judge it from one pack. The ascendancy is final from here.",
-          "reason": "Imploding Impacts and Jade Heritage texts are the 1.0.0 ascendancy nodes, and the refund is authored against the pinned Warbringer topology, which cannot hold all five notables in eight points. Not measured.",
           "goals": [
             "Refund Answered Call and Totem Life, then take Imploding Impacts and Jade Heritage.",
             "Take Pile On, Vigilance and the shield block nodes before more warcry points.",
@@ -1559,8 +1546,7 @@
               ]
             }
           ],
-          "watch": "This is a different character from the starter loadout, not a bigger version of it: the wall is the same skill, but the damage now comes from a fully broken target and a max-armour shield rather than from raw mace damage. Thrillsteel's current rolls and its 1.0 availability are UNKNOWN at the pin, so do not buy it blind. The last two points are passive, not ascendancy; the eight ascendancy points are fixed from level 90.",
-          "reason": "Authored level-100 target: the armour-applies-to-elemental and block notables are the pinned 1.0.0 nodes, and Thrillsteel is a pinned 0.5.5.10 unique whose 1.0 values are UNKNOWN. Nothing is measured and no damage number is claimed.",
+          "watch": "Endgame damage comes from fully broken armour and a high-armour shield, not raw mace damage. Check Thrillsteel’s rolls before buying. The last two points are normal passives; the ascendancy is complete at 90.",
           "goals": [
             "Finish Prism Guard, Towering Shield, Heatproof and Voll's Protection.",
             "Quality Shield Wall and Ahn's Citadel before buying another damage roll; quality raises the shatter damage.",
@@ -1629,18 +1615,16 @@
   ],
   "guide": {
     "summary": {
-      "text": "Shield Wall Warbringer is a Warrior that fights around a wall it breaks itself. Shield Wall plants segments that explode when your own Slams, Warcries or Shield Charge shatter them, and your skills get 100% more damage out of that explosion than an enemy would; in 1.0 the skill attacks in one second instead of 1.25, which is what makes the place-and-break loop playable. Ahn's Citadel lays the wall along a fissure with 65% more length, and Kaom's Madness gives the Sunder fissure three extra branches for the price of 20% damage, 20% skill speed and 30% area. Fortifying Cry is the third leg: it grants Guard and triggers Shield Wave off shield attacks, and both Shield Wall and Shield Wave add physical damage per 15 armour on the equipped shield, so a max-armour tower shield is simultaneously the defence and the damage stat. Warbringer supplies the payoff: Anvil's Weight breaks armour equal to 10% of the hit, Imploding Impacts makes fully broken armour raise all damage taken, and Jade Heritage plus the armour-applies-to-elemental cluster keep you standing while the wall does the work. The guide is authored from two independent 1.0 references that agree on the archetype: the Maxroll Shield Wall Warbringer guide at https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide (read 2026-12-11) and the Warrior build index at https://www.poebuilds.cc/poe2/warrior, with every skill number re-read from https://poe2db.tw/us/Shield_Wall and https://poe2db.tw/us/Kaoms_Madness (read 2026-12-11). The passive tree is the official 1.0.0 export; gems and items are RePoE 0.5.5.10; nothing in this guide is a measurement.",
+      "text": "Your own skills deal 100% more damage when breaking Shield Wall segments. Use Shield Charge or warcries to detonate them and Sunder for fissures against tougher targets. Ahn’s Citadel reshapes your wall, while Fortifying Cry triggers Shield Wave. Later ascendancy choices focus on armour break and Jade Heritage.",
       "facts": [
-        "Pinned data: official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items. The 1.0 tuning of Shield Wall and Sunder is quoted from the 1.0 skill pages, not from the pin.",
         "Shield Wall requires level 22 and an Armoured Shield, and deals 100% more damage when your own skills destroy the segments; quality adds more of the same shatter damage.",
         "Both Shield Wall and Shield Wave add physical damage per 15 armour on the equipped shield, so shield armour is the damage stat.",
         "Ahn's Citadel and Kaom's Madness are level-65 lineage supports; Ahn's re-lays walls along a fissure, Kaom's adds three fissures to Sunder with 20% less damage, 20% less skill speed and 30% less area.",
-        "The Warbringer tree cannot hold all five authored notables in eight points, so Answered Call and its connector are refunded at the fourth trial.",
-        "No unique is required; Thrillsteel is optional and its 1.0 values are UNKNOWN at the pin."
+        "No unique is required; Thrillsteel is optional and its 1.0 values are uncertain in game."
       ]
     },
     "leveling": {
-      "text": "Level as a mace Warrior with a tower shield in the off hand, because Shield Wall and Fortifying Cry will not socket without an Armoured Shield. Rolling Slam carries Acts 1 and 2, Shield Charge is the movement and the first wall-breaker, and Infernal Cry empowers melee attacks with extra fire damage. Shield Wall arrives at 22 together with the first trial; take Answered Call then, because the Ancestral Spirits totem is the only extra body the campaign gives you. At 31 the real rotation appears: break armour with the slam, Sunder for the Sundered Armour payoff, Fortifying Cry for Guard and Shield Wave, and Infernal Cry to shatter whatever wall is still standing. The second award at 40 is Warcaller's Bellow, which removes the warcry cooldown cost and adds the corpse explosion. Resistances first, armour and life second, weapon damage third: the wall and Shield Wave barely notice a better mace, and they notice a better shield immediately.",
+      "text": "Use Rolling Slam, Shield Charge and Infernal Cry with an armoured shield. At 22 add Shield Wall and Answered Call for Ancestral Spirits. At 31 break armour with the slam, then use Sunder, Fortifying Cry and Infernal Cry to shatter remaining walls. Take Warcaller’s Bellow at the second trial. Prioritize resistances, life and shield armour before mace damage.",
       "facts": [
         "Level 1 has no passive point, so the first checkpoint is empty and the first allocation happens at level 2.",
         "Shield Wall unlocks at 22 and needs the Armoured Shield tag; keep a tower shield equipped from level 1.",
@@ -1649,7 +1633,7 @@
       ]
     },
     "maps": {
-      "text": "Maps open with the third trial and Anvil's Weight, which is the first reliable armour break the build owns, and with a real shield: a Goldworked or Blacksteel tower shield carrying life, block chance and the elemental armour modifier. Both lineage supports are bought at 62 and socketed at 65, because their gem level is 65 and the sockets are wasted before that. Ahn's Citadel turns the wall into a lane-length fissure, which is a clear upgrade; Kaom's Madness turns Sunder into a wide fissure nest, which is a clear-speed tool with a real single-target cost, so keep a damage support in the stash for invitations. The tree spends maps finishing the warcry cluster, then Devoted Protector and the first armour-applies-to-elemental nodes, which is where the elemental mitigation of a pure armour build actually starts.",
+      "text": "Take Anvil’s Weight at the third trial and upgrade to a Goldworked or Blacksteel tower shield. Equip Ahn’s Citadel and Kaom’s Madness from level 65: the former extends the wall down a lane, the latter spreads Sunder but sacrifices single-target damage. Keep a damage support for invitations. Finish the warcry cluster and armour-applies-to-elemental nodes.",
       "facts": [
         "Anvil's Weight breaks armour equal to 10% of the hit damage, so attack speed and accuracy outrank tooltip damage.",
         "Ahn's Citadel and Kaom's Madness are level 65 and drop-only; the fallback is the same loadout without either support.",
@@ -1658,12 +1642,12 @@
       ]
     },
     "bossing": {
-      "text": "The boss rotation is break, wall, shatter. Open with Sunder until the armour bar is empty, place Shield Wall beside the target and break it with Fortifying Cry or Shield Charge, then repeat while both warcries are live; Warcaller's Bellow means the warcry itself never sits on cooldown, so the corpse explosion only matters on adds. Imploding Impacts is the reason the break is first: a fully broken boss takes more damage from every hit, and Anvil's Weight keeps the break topped up. Fortifying Cry's Guard is the only defensive button in the kit, so use it before a slam wind-up rather than after. The honest limits are real: the wall explosion is flat off-hand physical damage, so pinnacle bosses outscale it, and this guide claims no damage number for it. Anything about 1.0 line-of-sight behaviour for a fissure-length wall, the exact Jade stack cap or Thrillsteel's 1.0 rolls is UNKNOWN at the pinned data. Sources: https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide (read 2026-12-11), https://www.poebuilds.cc/poe2/warrior (read 2026-12-11), https://poe2db.tw/us/Shield_Wall and https://poe2db.tw/us/Kaoms_Madness (read 2026-12-11).",
+      "text": "Break armour, place Shield Wall beside the boss and shatter with Fortifying Cry or Shield Charge. Maintain armour break with Anvil’s Weight and Imploding Impacts. Use Guard from Fortifying Cry before a slam wind-up. Warcaller’s Bellow removes warcry cooldown costs and corpse explosions help with adds. Late bosses need more shield armour and gem levels.",
       "facts": [
         "Break the armour first, then place the wall; Imploding Impacts pays on fully broken targets.",
         "Fortifying Cry is the only Guard source and Shield Wave is triggered by shield attacks that deal damage.",
         "The wall explosion scales from off-hand physical damage and shield armour, so the build has weak very-late scaling.",
-        "Jade stack cap and Thrillsteel's 1.0 rolls are UNKNOWN at the pin."
+        "Jade stack cap and Thrillsteel's 1.0 rolls are uncertain in game."
       ]
     }
   },
@@ -1672,10 +1656,9 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Maxroll Shield Wall Warbringer guide and the poebuilds.cc Warrior index, with skill numbers re-read from the 1.0 poe2db pages for Shield Wall, Sunder, Fortifying Cry, Ahn's Citadel and Kaom's Madness.",
-        "Authored the Warbringer order Answered Call, Warcaller's Bellow, Anvil's Weight, then Imploding Impacts and Jade Heritage at the fourth trial; the Answered Call pair is refunded because the pinned 1.0.0 topology cannot hold five notables in eight points.",
-        "Built ten steps over three roots on the official 1.0.0 passive tree, ending on a level-100 armour-applies-to-elemental and block target distinct from the starter gear.",
-        "Marked Thrillsteel, the Jade stack cap and fissure-length wall behaviour UNKNOWN with fallbacks. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+        "Initial guide.",
+        "Updated the Warbringer order Answered Call, Warcaller's Bellow, Anvil's Weight, then Imploding Impacts and Jade Heritage at the fourth trial; the Answered Call pair is refunded because the fifth notable does not fit the eight-point budget.",
+        "Built ten steps over three roots on the official 1.0.0 passive tree, ending on a level-100 armour-applies-to-elemental and block target distinct from the starter gear."
       ]
     }
   ],

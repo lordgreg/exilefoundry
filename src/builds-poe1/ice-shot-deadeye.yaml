@@ -9,23 +9,21 @@ ascendancyId: deadeye
 family: bow
 mainSkill: Ice Shot
 summary: >-
-  Cold bow build with the same league-start shell as Lightning Arrow. Ice Shot
-  converts physical damage to cold, freezes the first pack, and turns a rare bow
-  into the main damage slot. No required unique.
-
+  Freeze packs from range with Ice Shot and scale physical-to-cold bow damage. A rare bow
+  and quiver carry the build through maps without required uniques.
 pros:
-  - { weight: 3, text: "Fast freeze clear" }
-  - { weight: 3, text: "No required unique" }
-  - { weight: 2, text: "Freeze is defence" }
+  - { weight: 3, text: "Fast freezing clear" }
+  - { weight: 3, text: "No required uniques" }
+  - { weight: 2, text: "Freeze slows incoming threats" }
   - { weight: 2, text: "Scales into red maps" }
-  - { weight: 1, text: "Safe ranged play" }
+  - { weight: 1, text: "Ranged attacks" }
 
 cons:
   - { weight: 3, text: "Evasion can fail" }
-  - { weight: 3, text: "Needs single-target investment" }
-  - { weight: 2, text: "Expensive crit gear" }
-  - { weight: 2, text: "Cold penetration costs" }
-  - { weight: 1, text: "Mana issues while leveling" }
+  - { weight: 3, text: "Needs boss damage investment" }
+  - { weight: 2, text: "Costly critical strike gear" }
+  - { weight: 2, text: "Needs cold penetration" }
+  - { weight: 1, text: "Early mana costs" }
 
 ratings:
   tankiness: 4
@@ -37,24 +35,26 @@ ratings:
 guide:
   summary:
     text: >-
-      Ice Shot Deadeye is a cold bow build. Freeze is the defensive layer, the rare bow is the
-      damage slot, and no unique is required.
+      Start with a physical bow and add attack speed, cold damage and critical strikes as
+      upgrades become available. Chilling and freezing enemies create room to reposition,
+      while evasion helps against the hits that get through. Neither replaces good
+      positioning. Cap elemental resistances, follow the Clarity and Precision level caps,
+      and keep a mana flask for long fights.
     facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Ice Shot and added cold, then add the critical supports as they unlock. Keep
-      Clarity and Precision at their listed levels and keep the mana flask equipped.
+      Level with Ice Shot and Added Cold Damage, adding critical strike supports later. Keep
+      the listed Clarity and Precision caps and a mana flask.
     facts: []
   maps:
     text: >-
-      Freeze the first pack, keep the bow current, and cap the elemental resistances.
+      Freeze packs, upgrade the bow and cap elemental resistances.
     facts: []
   bossing:
     text: >-
-      Keep the mark up and fire from outside the boss's slam range; the freeze is a bonus, not
-      a plan. The setup keeps Grace and Herald of Ice. Fire in bursts and use the mana flask;
-      damage drops when you cannot keep firing.
+      Keep the mark active and stay outside slam range. Run Grace and Herald of Ice, fire in
+      bursts and use the mana flask. Do not rely on freeze against bosses.
     facts: []
 gearProfile: bow
 
@@ -174,7 +174,7 @@ steps:
             note: Lucky crits, from level 27.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
@@ -219,10 +219,10 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Elemental Damage with Attacks replaces Faster Attacks in the
-          four-link. Grace and Flame Dash come online; the campaign caps hold
-          Elemental Damage with Attacks and Flame Dash inside the early-budget
-          attributes. The fifth link waits for 68 and the sixth for red maps.
+          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and
+          Flame Dash become available; keep Elemental Damage with Attacks and Flame Dash at
+          their listed levels until you have the attributes. Add the fifth link at 68 and
+          the sixth in red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -258,7 +258,7 @@ steps:
             note: Lucky crits, from level 27.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
@@ -269,11 +269,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Ice Shot, Added Cold Damage, Elemental Damage with
-            Attacks, Increased Critical Strikes.
-          - Gems new at 38 are Flame Dash.
-          - Ice Shot keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Ice Shot, Added Cold Damage, Elemental Damage with Attacks, Increased Critical Strikes."
+          - "Add at 38: Flame Dash."
+          - "Keep Ice Shot's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:

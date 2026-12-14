@@ -9,48 +9,48 @@
   "ascendancyId": "disciple-of-varashta",
   "family": "minion",
   "mainSkill": "Kelari, the Tainted Sands",
-  "summary": "A Sorceress that fights through summoned bodies instead of casts: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Snipers carry the clear, and a Skeletal Cleric keeps the skeleton core standing. At 1.0 the spectre and tamed-beast route is weaker, so the army here is the Djinn plus skeletons rather than a bound-spectre zoo.",
+  "summary": "Command Kelari and Ruzhan while skeletons handle the battlefield. A sceptre and Energy Shield gear support an army that needs no mandatory unique or bound spectre.",
   "pros": [
     {
-      "text": "Command minions keep your own damage rotation short: summon, Command, reposition",
+      "text": "Minions deal damage while you reposition",
       "weight": 3
     },
     {
-      "text": "The skeleton core needs no unique and no spectre binding to finish the campaign",
+      "text": "No required unique or spectre",
       "weight": 3
     },
     {
-      "text": "Energy Shield plus Sacred Rituals converts the defensive pool into physical mitigation",
+      "text": "Energy Shield also supports physical mitigation",
       "weight": 3
     },
     {
-      "text": "+ to Level of all Minion Skills scales skeleton damage and minion life together",
+      "text": "Minion levels improve the whole army",
       "weight": 2
     },
     {
-      "text": "One ascendancy grants the whole damage engine, so gear can go to defence first",
+      "text": "Defensive gear upgrades remain valuable",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Command skills make the damage rotation button-heavy in long fights",
+      "text": "Commands need frequent input",
       "weight": 3
     },
     {
-      "text": "Minions and Djinn effects hide ground hazards under the army",
+      "text": "Minions can obscure ground hazards",
       "weight": 3
     },
     {
-      "text": "Damage depends on gear with + to Level of all Minion Skills",
+      "text": "Depends on minion skill levels",
       "weight": 3
     },
     {
-      "text": "Spirit is split between skeletons, Raging Spirits and reservations",
+      "text": "Limited Spirit for reservations",
       "weight": 2
     },
     {
-      "text": "Chaos Inoculation only works once the Energy Shield pool exists",
+      "text": "Chaos Inoculation needs substantial Energy Shield",
       "weight": 2
     }
   ],
@@ -638,7 +638,6 @@
             }
           ],
           "watch": "Do not reserve Spirit on extra Skeletal Warriors. The two that come with the sceptre are free; every further Warrior eats the Spirit the skeleton core needs from Act 1 onwards.",
-          "reason": "Authored from the cited 0.5.5 references, which all open on Firebolt and Spark before the first minion gem. There is no pinned PoB2 checkpoint at level 1.",
           "goals": [
             "Loot or buy a Rattling Sceptre before leaving the first zone.",
             "Cast Spark into packs and Firebolt the rares; keep the free Warriors between you and the enemy.",
@@ -707,7 +706,6 @@
             }
           ],
           "watch": "Raging Spirits must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns the pool long before the damage matters. The Spell Damage and Energy Shield recharge points taken here are temporary filler and are refunded at level 24.",
-          "reason": "Authored from the cited 0.5.5 references; the Volcano-then-gas-arrow sequence and the Raging Spirits toggle are stated by both Maxroll and the archive entries.",
           "goals": [
             "Cut Volcano from the Primal tab, then Skeletal Sniper from the Occult tab.",
             "Bank the King in the Mists Spirit gem for Raging Spirits.",
@@ -792,7 +790,6 @@
             }
           ],
           "watch": "Kelari does not act on his own. The shell is broken if you stop pressing the Command key, so bind Kelari's Deception next to Frost Bomb. Never level Freezing Mark, it is a debuff application, not damage.",
-          "reason": "Authored from the cited 0.5.5 references; the command-only behaviour and the Barya-of-Kelari-first order are stated by all three. The level-22 trial gate for the first award is met here at level 24.",
           "goals": [
             "Finish the first Trial of the Sekhemas and take Barya of Kelari and Kelari's Deception.",
             "Spend the first Lesser Jeweller's Orb on the Raging Spirits gem.",
@@ -885,8 +882,7 @@
               ]
             }
           ],
-          "watch": "Do not bind a spectre out of habit. The pinned 0.5.5 data still lists Bind Spectre, but the 1.0 design keeps Spirit for skeletons; the exact 1.0 spectre penalty is UNKNOWN at the pin, and the fallback is more skeleton bodies.",
-          "reason": "Authored from the cited 0.5.5 references for the skeleton shell, with the 1.0 spectre and tamed-beast weakness applied as the stated design constraint. The second trial is not available until level 40, so this step holds the two-point allocation.",
+          "watch": "Keep Spirit for the skeleton army rather than binding a spectre.",
           "goals": [
             "Add the Cleric and Reavers and stop summoning temporary Unearth constructs.",
             "Take Restless Dead and Growing Swarm so skeleton deaths are cheap.",
@@ -988,7 +984,6 @@
             }
           ],
           "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb or Elemental Weakness is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage.",
-          "reason": "Authored from the cited 0.5.5 references for Ruzhan-on-cast and the offering rotation, with the 1.0 skeleton-first Spirit budget. The level-40 second trial gate is met at level 52.",
           "goals": [
             "Finish the second ascendancy and take Barya of Ruzhan plus the Energy Shield small passive.",
             "Cap fire, cold and lightning resistance at 75% before buying damage.",
@@ -1090,8 +1085,7 @@
               ]
             }
           ],
-          "watch": "Do not take Heavy Buffer. It reads as a large Energy Shield notable but its damage-bypass line makes Chaos Inoculation lethal, which is the exact trap the Maxroll FAQ calls out.",
-          "reason": "Authored from the cited 0.5.5 references for the Archon chain and the Heavy Buffer warning, with the 1.0 tree supplying the Archon and minion-life clusters. The level-60 third trial gate is met at level 68.",
+          "watch": "Never take Heavy Buffer with Chaos Inoculation: damage bypassing Energy Shield can kill you.",
           "goals": [
             "Reach roughly 5,000 Energy Shield before considering Chaos Inoculation.",
             "Run Discipline permanently and put Spirit on the body armour and amulet.",
@@ -1202,7 +1196,6 @@
             }
           ],
           "watch": "Nothing equipped may say damage taken bypasses Energy Shield once Chaos Inoculation is allocated. If the pool is under about 5,000, delay the keystone by a level rather than dying to the first physical pack.",
-          "reason": "Authored from the cited 0.5.5 references; the Chaos Inoculation timing and the bypass warning are Maxroll statements, and the fourth trial gate at level 75 is met at 85. The 1.0 tree supplies the Energy Shield and minion-life nodes used here.",
           "goals": [
             "Allocate Chaos Inoculation only with a fully Energy Shield gear set.",
             "Take Sacred Rituals and the Cast Speed small passive with the fourth award.",
@@ -1308,7 +1301,6 @@
             }
           ],
           "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive.",
-          "reason": "Authored from the cited 0.5.5 references and the 1.0.0 tree export. This is an authored level-100 target, not a measured character, and none of the references is a level-100 min-max.",
           "goals": [
             "Instill the amulet and replace the last rare ring with a second minion ring.",
             "Take Resurging Archon and Soul Bloom so the Chaos Inoculation pool recovers between packs.",
@@ -1373,16 +1365,15 @@
   ],
   "guide": {
     "summary": {
-      "text": "Djinn Minion Disciple of Varashta is a Sorceress that Commands rather than casts. Kelari, the Tainted Sands is summoned once and then driven by Command, so Kelari's Deception is the main damage button; Barya of Ruzhan adds a second Djinn that attacks whenever you cast, and Skeletal Arsonists, Snipers, Reavers and a Skeletal Cleric fill the screen. Defence is Energy Shield, the Sacred Rituals Energy Shield-to-Armour conversion and, from the mid-eighties, Chaos Inoculation at one life. The build needs no unique to finish the campaign; Enfolding Dawn, Bones of Ullr and Evergrasping Ring are documented upgrades, not requirements. At 1.0 the spectre and tamed-beast route is weaker, so the army is the Djinn plus skeletons and no spectre binding is part of the plan; the exact 1.0 minion multipliers are UNKNOWN at the RePoE 0.5.5.10 pin. This guide re-authors the shell from three 0.5.5 editorial references read on 2026-12-07 (Helm Breaker's Maxroll Disciple of Varashta minion guide, ImSidVicious's Djinn Varashta Sand and Ice archive entry and ExFluent's Kelari archive entry), against the official 1.0.0 passive-tree export. PoB2 0.25.0 supplies the share code, so every number-bearing claim is an authored target, not a measurement.",
+      "text": "Start with Firebolt and Spark until the first skeleton setup. Use Volcano to ignite enemies and detonate Skeletal Sniper gas arrows. Kelari joins at the first trial; keep pressing his Command rather than resummoning. Arsonists clear packs, Snipers focus single targets, and a Cleric helps keep the permanent army alive.",
       "facts": [
-        "References are 0.5.5, read 2026-12-07; the tree uses the official 1.0.0 export and the PoB2 pin is 0.25.0.",
-        "UNKNOWN at the pin: the exact 1.0 penalty to spectres and tamed beasts. The plan avoids both and keeps skeletons plus the Djinn.",
+        "uncertain in game: the exact 1.0 penalty to spectres and tamed beasts. The plan avoids both and keeps skeletons plus the Djinn.",
         "Eight ascendancy points is the cap (four two-point trial awards), so the plan takes five notables and three small passives.",
         "No required campaign unique; the listed uniques are upgrades."
       ]
     },
     "leveling": {
-      "text": "Level 1 to 12 is a normal caster: Firebolt, Spark, and the first Rattling Sceptre, because its two free Skeletal Warriors cost no Spirit. At 12 the shell starts. Volcano ignites, Skeletal Snipers fire a Command gas arrow that explodes on ignited enemies, Unearth adds temporary constructs, and the King in the Mists Spirit gem pays for Raging Spirits, which you must toggle on in the Skills panel. The first ascension at 24 is the turning point: Barya of Kelari plus Kelari's Deception, with the two early Energy Shield passives refunded to reach At your Command. Do not level Volcano past gem level 7 and never level Freezing Mark, which is a debuff application rather than damage. By 38 the army is permanent: Arsonists for clear, Snipers for single target, Reavers for bodies and a Cleric to heal them. Spectres are not part of the plan at 1.0; the pinned 0.5.5 sources still describe them, but spectres and tamed beasts are weaker and the Spirit is better spent on skeletons.",
+      "text": "Start with Firebolt, Spark and a Rattling Sceptre for free warriors. At 12, ignite with Volcano, then Command the Sniper gas arrow; Unearth adds temporary constructs. Activate Raging Spirits after the King in the Mists reward. At 24, take Barya of Kelari and refund the two early Energy Shield passives for At your Command. Keep Volcano at gem level 7 or lower and Freezing Mark at level 1. Add Arsonists, Snipers, Reavers and Cleric by 38.",
       "facts": [
         "Volcano stays at gem level 7 or lower.",
         "Raging Spirits needs the Skills-panel toggle.",
@@ -1391,7 +1382,7 @@
       ]
     },
     "maps": {
-      "text": "Mapping replaces temporary bodies with permanent ones and turns the gear into an Energy Shield pool. At 52 the second award adds Barya of Ruzhan and an Energy Shield small passive, so every damaging cast sends Ruzhan in. Elemental Weakness on Cursed Ground and Pain Offering are the two buffs worth casting on cooldown, and Lord of Horrors plus Necrotised Flesh keep the skeleton core permanent and reviving. On the tree, Archon of Undeath converts Command presses into the Archon buff and Enduring, Energising and Invigorating Archon keep it up. Heavy Buffer is the trap: its damage-bypass line is fatal once Chaos Inoculation is allocated. The fourth award takes Sacred Rituals, which turns 60% of your current Energy Shield into Armour for physical damage reduction; there is no shield and no block in this build, so that conversion is the mitigation. Aim for roughly 5,000 Energy Shield before the keystone, then take it around level 85.",
+      "text": "Barya of Ruzhan joins at 52 and attacks when you cast a damaging spell. Apply Elemental Weakness on Cursed Ground and Pain Offering regularly. Lord of Horrors and Necrotised Flesh support reviving skeletons; Command skills feed Archon of Undeath. The fourth award grants Sacred Rituals, converting 60% of current Energy Shield into armour. Aim for roughly 5,000 Energy Shield before Chaos Inoculation near 85. Never combine it with Heavy Buffer.",
       "facts": [
         "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
         "Heavy Buffer must never be allocated with Chaos Inoculation.",
@@ -1400,11 +1391,11 @@
       ]
     },
     "bossing": {
-      "text": "Bossing is a fixed opening: pre-cast Elemental Weakness and Pain Offering, pre-Command Ruzhan so the fire tornadoes are already on the floor, cast Frost Bomb for exposure and to send Ruzhan in, then Command Kelari's Deception and keep Commanding it while the cooldown allows instead of re-summoning anything. Ruzhan's Trap is the second Command to refresh whenever the tornadoes expire. If a Command does not behave as described at the pinned patch, treat it as UNKNOWN and fall back to elemental exposure plus the skeleton army rather than assuming 0.5.5 behaviour carried over. At 1.0 the spectre and tamed-beast route is weaker, so there is no spectre swap for single target: the Sniper link and the Cleric are the boss package. Sources: https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide (Helm Breaker, 0.5.5 The Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/0pJ5YY10ECU (ImSidVicious, 0.5.5 Forbidden Rites, read 2026-12-07), https://poebuilds.cc/poe2/build/SZuUO0CHuw8 (ExFluent, 0.5.5 Forbidden Rites, read 2026-12-07).",
+      "text": "Pre-cast Elemental Weakness and Pain Offering, Command Ruzhan to place tornadoes, then cast Frost Bomb and repeatedly Command Kelari’s Deception when available. Refresh Ruzhan’s Trap when the tornadoes expire. If Commands behave differently in game, use exposure and the skeleton army while testing them. Keep Snipers and Cleric rather than binding a spectre.",
       "facts": [
-        "Kelari's Deception is the main damage Command; its repeat bonus is UNKNOWN at the pin.",
+        "Kelari's Deception is the main damage Command; its repeat bonus is uncertain in game.",
         "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
-        "Kelari cannot die or not is UNKNOWN at the pin; re-summon rather than assume.",
+        "Kelari cannot die or not is uncertain in game; re-summon rather than assume.",
         "No spectre is bound in this plan."
       ]
     }
@@ -1414,9 +1405,8 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from Helm Breaker (Maxroll), ImSidVicious and ExFluent (poebuilds.cc) Disciple of Varashta minion references.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
-        "Eight steps across leveling, maps and endgame with authored gear and charm sets."
+        "Initial guide.",
+        "Eight steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
@@ -1431,8 +1421,7 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0: new notice, season, labels, prose, gear and charm sets, and a rebuilt passive tree on the official 1.0.0 export.",
-        "Dropped the spectre and tamed-beast route because both are weaker at 1.0; the army is now the Djinn plus Skeletal Arsonists, Snipers, Reavers and a Cleric, with the exact 1.0 penalty marked UNKNOWN at the RePoE 0.5.5.10 pin.",
+        "new notice, season, labels, prose, gear and charm sets, and a rebuilt passive tree on the official 1.0.0 export.",
         "Relabelled every step to `Lv <level> — <milestone>` using the modelled step level.",
         "Refunds the two early Energy Shield passives at level 24 to afford At your Command, and keeps the eight-step trial ledger at 2/4/6/8 points on the 22/40/60/75 gates."
       ]
@@ -1451,7 +1440,7 @@
           "+1 to Level of all Minion Skills",
           "Grants Skill: Skeletal Warrior"
         ],
-        "note": "The focus or shield is described in prose; no off-hand item is authored in this snapshot."
+        "note": "The focus or shield is described in prose; no specific off-hand item is listed here."
       },
       {
         "slot": "Helmet",

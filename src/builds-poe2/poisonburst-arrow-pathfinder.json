@@ -9,48 +9,48 @@
   "ascendancyId": "pathfinder",
   "family": "bow",
   "mainSkill": "Poisonburst Arrow",
-  "summary": "A poison bow Ranger whose poison chance comes from the skills, not the tree: Poisonburst Arrow bursts poison onto the pack, Herald of Plague spreads every poison you apply, Plague Bearer banks 6% of the damage and applies Necrotic, and Toxic Growth pustules carry the boss.",
+  "summary": "Fire poison arrows into packs and spread their damage with Herald of Plague. Pathfinder doubles poison capacity, while Toxic Growth and Plague Bearer help against bosses.",
   "pros": [
     {
-      "text": "Poison from the first pack: Poisonburst Arrow carries its own poison chance",
+      "text": "Poison from the first pack",
       "weight": 3
     },
     {
-      "text": "Herald of Plague spreads every poison, so clear is one button",
+      "text": "Herald spreads poisons",
       "weight": 3
     },
     {
-      "text": "Plague Bearer turns a long fight into a burst once it has stored damage",
+      "text": "Plague Bearer stores damage",
       "weight": 3
     },
     {
-      "text": "No unique is required to reach maps",
+      "text": "No required unique for maps",
       "weight": 2
     },
     {
-      "text": "Evasion, Ghost Dance and Spectral Ward give a bow character real mitigation",
+      "text": "Evasion and Ghost Dance defence",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Overwhelming Toxicity halves poison duration, so poison uptime is attack speed",
+      "text": "Short poison duration needs frequent hits",
       "weight": 3
     },
     {
-      "text": "Mana is the binding constraint until mana gained per enemy killed",
+      "text": "Mana sustain limits attacks",
       "weight": 3
     },
     {
-      "text": "An elemental bow does almost nothing; poison wants a physical bow",
+      "text": "Needs physical bow damage",
       "weight": 2
     },
     {
-      "text": "The energy shield pool is thin and only exists behind Ghost Dance",
+      "text": "Small Energy Shield pool",
       "weight": 2
     },
     {
-      "text": "Plague Bearer timing and cost are 1.0 unknowns against the pinned gem data",
+      "text": "Plague Bearer timing and cost uncertain",
       "weight": 2
     }
   ],
@@ -712,7 +712,6 @@
             }
           ],
           "watch": "Poison chance comes from the skill, not the tree: in 1.0 there is no poison-chance wheel to buy, so do not go looking for one and do not swap to a lightning skill to \"level faster\". Fire the burst at the ground in front of a pack rather than at the first body, so the burst covers the whole group. The tree is empty here because level 1 has no passive point.",
-          "reason": "Authored from the two cited 0.5.5 references (poison bow, Herald of Plague, Plague Bearer) and the 1.0 poison rules: poison chance is innate to the skill and poison lasts 4 s. Nothing here is measured; gem facts are RePoE 0.5.5.10 and Plague Bearer is flagged UNKNOWN below.",
           "goals": [
             "Buy Poisonburst Arrow, Gas Arrow and Despair before the first pack.",
             "Keep the burst aimed at the ground so it covers more than one enemy.",
@@ -774,7 +773,6 @@
             }
           ],
           "watch": "Take the two projectile-damage smalls and both attack-speed smalls on the way; the notable is the payoff, not the reason to skip the travel nodes. Do not take the accuracy wheel yet, and do not path toward an elemental bow plan: poison magnitude is set by the physical hit, so an elemental bow is a dead end from here on.",
-          "reason": "Authored from the leveling sections of the Maxroll and poebuilds.cc references, mapped onto the pinned 1.0.0 tree. The five-node path is the shortest route to Honed Instincts from the Ranger start and fits the level-6 budget exactly.",
           "goals": [
             "Take the four smalls and Honed Instincts in that order.",
             "Keep a physical bow in the weapon slot; sell elemental bows.",
@@ -849,7 +847,6 @@
             }
           ],
           "watch": "Spend the Act 1 Spirit reward (+30 from the King in the Mists) on Herald of Plague, not on a second herald: in 1.0 Herald of Plague spreads every poison you apply, so it is the clear skill as much as the burst is. The two attribute nodes on the way are not wasted; Poisonburst Arrow and Gas Arrow are dexterity gems and their requirements rise with every gem level.",
-          "reason": "Authored from the poison-wheel advice shared by both references and re-checked against the 1.0.0 geometry, where Crippling Toxins still carries 25% increased Magnitude of Poison. The Spirit reward is 0.5.5 quest data from src/presets/poe2/quest-rewards.yaml.",
           "goals": [
             "Reach Crippling Toxins, then take the two Poison Damage smalls behind it.",
             "Put the first 30 Spirit into Herald of Plague.",
@@ -931,7 +928,6 @@
             }
           ],
           "watch": "Overwhelming Toxicity doubles the poisons a target can hold and halves poison duration, so the four-second poison becomes two seconds. That is still the strongest first award for this build, but it changes the play: keep shooting instead of waiting, because a two-second poison that is not refreshed is a poison you lost. Low Tolerance only pays on the first application, so open with the burst, not with Gas Arrow.",
-          "reason": "Authored from the ascendancy sections of both references and corrected against the 1.0.0 node data: Overwhelming Toxicity is double poison count with 50% less duration, which the pinned export states directly. The trial is the 1.0 gate at level 22, not a recommendation.",
           "goals": [
             "Take Lasting Toxins, then Low Tolerance, in that order.",
             "Run the first trial and take Poison Effect plus Overwhelming Toxicity.",
@@ -1024,8 +1020,7 @@
               ]
             }
           ],
-          "watch": "Plague Bearer is a 1.0 skill: it stores 6% of the poison damage you deal and applies Necrotic, but the pinned RePoE 0.5.5.10 gem data does not describe it, so its Spirit cost, storage cap and detonation rules are UNKNOWN here. Fallback: drop it and keep Herald of Plague plus Ghost Dance, which is the whole clear engine anyway. Plague Bearer wants the longest poison you can keep up, which is why Lasting Toxins and Escalating Toxins come before it.",
-          "reason": "Authored from the maps and gear sections of both references and re-pathed on the 1.0.0 export. Plague Bearer, its 6% storage and the Necrotic application are 1.0 facts recorded as UNKNOWN against the pinned 0.5.5 gem data, with a fallback that keeps the build playable.",
+          "watch": "Plague Bearer stores 6% of poison damage and applies Necrotic. Check its Spirit cost, storage cap and detonation. Drop it if it does not fit; keep Herald of Plague and Ghost Dance. Prioritize poison duration.",
           "goals": [
             "Cap fire, cold and lightning resistance before buying another damage roll.",
             "Add Plague Bearer and watch whether its stored damage survives a pack transition.",
@@ -1121,7 +1116,6 @@
             }
           ],
           "watch": "Mindful Awareness is evasion and energy shield together, not an energy shield build: the pool is small and it exists to give Ghost Dance something to restore. Do not buy energy shield gear yet; the body armour stays evasion because Spectral Ward in the next step converts body-armour evasion into energy shield. Runs on three reservations now (Herald of Plague, Ghost Dance, Wind Dancer), so Spirit on the amulet is a real upgrade.",
-          "reason": "Authored from the defensive sections of both references and the 1.0.0 evasion and energy-shield notables. Relentless Pursuit and Running Assault are the 1.0 Pathfinder answer to the movement penalty of a bow attack, which neither 0.5.5 source could describe.",
           "goals": [
             "Take Feel no Pain, Freedom of Movement, Escape Velocity and Catlike Agility before Mindful Awareness.",
             "Run the third trial for Skill Speed and Relentless Pursuit.",
@@ -1231,7 +1225,6 @@
             }
           ],
           "watch": "Spectral Ward reads item evasion on the body armour, so a hybrid chest with energy shield instead of evasion is a downgrade even if its tooltip armour numbers look better. Energy shield recharge only starts after a delay, so this pool is a buffer between fights and a Ghost Dance target, not a replacement for evasion. Running Assault removes the heavy stun while sprinting; do not read it as immunity to stuns.",
-          "reason": "Authored from the gear and FAQ sections of both references and corrected for 1.0: Spectral Ward and the recharge notables are the 1.0.0 versions, and Running Assault is 40% less movement-speed penalty rather than the 30% in the older ascendancy text.",
           "goals": [
             "Equip an evasion body armour with the highest item evasion you can buy.",
             "Take Spectral Ward, Flow Like Water, Pure Energy and Rapid Recharge in that order.",
@@ -1345,7 +1338,6 @@
             }
           ],
           "watch": "The energy shield pool is deliberately small: about a sixth of your effective health, so it absorbs one hit and recharges behind Ghost Dance. Do not chase it with a pure energy shield chest, because that removes the evasion Spectral Ward converts and the Ghost Dance recovery it feeds. This step does not take a critical-hit cluster: poison damage over time does not crit, so critical chance only helps the hit that applies the poison.",
-          "reason": "Authored from the endgame sections of both references, with the 1.0 correction that this build takes no critical scaling: the 1.0 tree removes the crit wheel the old plan bought and poison duration and magnitude are the real multipliers.",
           "goals": [
             "Finish Shadow Dancing, Insightfulness and the energy-shield delay smalls.",
             "Quality Poisonburst Arrow and Herald of Plague to 20% before buying another damage roll.",
@@ -1454,8 +1446,7 @@
               ]
             }
           ],
-          "watch": "At this budget the choice is mana sustainability or a fourth damage small, not both: a six-link Poisonburst Arrow drains mana faster than Clarity restores it, so Efficient Killing and the mana-on-kill ring are the upgrade, not a luxury. Quick Fingers is a Surpassing chance, so it is clear speed and Plague Bearer fill, not a guaranteed second arrow. Do not buy a Voltaxic Rift or a Plaguefinger blind: the references disagree on whether either beats a high physical rare bow, and their 1.0 values are UNKNOWN at the pin.",
-          "reason": "Authored level-100 target from both references and the 1.0.0 tree. It is a different character from the starter loadout, not a bigger version of it: poison chance still comes from the skill, and nothing here is measured.",
+          "watch": "Efficient Killing and a mana-on-kill ring help sustain the six-link. Quick Fingers adds a chance at extra clear, not a guaranteed arrow. Compare Voltaxic Rift or Plaguefinger against a high-physical rare bow before buying.",
           "goals": [
             "Take Efficient Killing and Siphon, then Quick Fingers and Mystic Stance.",
             "Buy mana gained per enemy killed on one ring before any other suffix.",
@@ -1518,16 +1509,15 @@
   ],
   "guide": {
     "summary": {
-      "text": "Poisonburst Arrow Pathfinder is the poison bow Ranger of Conquerors of Wraeclast. Poisonburst Arrow fires a burst of poison, Herald of Plague spreads every poison you apply to the pack, and Plague Bearer stores 6% of the poison damage you deal and applies Necrotic, so a pack clear pays for the next single-target window. Gas Arrow and Toxic Growth carry the boss: the cloud keeps poison rolling and the pustules store what you put on them and detonate. The 1.0 change that matters most is that poison chance is not on the passive tree, so nothing here paths to a poison-chance wheel: the chance comes from Poisonburst Arrow, Gas Arrow and Toxic Growth themselves, and every passive is magnitude, duration, projectile damage, attack speed or defence. Base poison lasts four seconds; Overwhelming Toxicity doubles the number of poisons a target can hold and halves that duration, so the build plays as a fast re-application loop rather than a single big hit. Defence is evasion with Ghost Dance and Wind Dancer, a small energy shield pool from Mindful Awareness and Spectral Ward, and the Pathfinder answer to the bow movement penalty. The leveling and item plan is re-authored from Crouching_Tuna's Maxroll guide and DeathKing's poebuilds.cc entry, both 0.5.5 Forbidden Rites read on 2026-12-07; the passive tree and ascendancy are the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and every number in this guide is authored, not measured.",
+      "text": "Poisonburst Arrow supplies its own poison chance, so buy physical bow damage and poison magnitude rather than chance to poison. Overwhelming Toxicity doubles the poison limit but halves duration, making attack speed essential. Evasion, Ghost Dance and Spectral Ward protect you as you keep moving and reapply poison.",
       "facts": [
         "Poison chance is not on the 1.0 passive tree; Poisonburst Arrow, Gas Arrow and Toxic Growth carry their own chance to poison.",
         "Base poison duration is four seconds. Overwhelming Toxicity doubles the poison limit and halves the duration to two seconds.",
-        "Herald of Plague spreads all poisons in 1.0; Plague Bearer stores 6% of poison damage and applies Necrotic.",
-        "Two independent 0.5.5 references agree on the skill package; the tree, ascendancy and 1.0 mechanics come from the official 1.0.0 export."
+        "Herald of Plague spreads all poisons in 1.0; Plague Bearer stores 6% of poison damage and applies Necrotic."
       ]
     },
     "leveling": {
-      "text": "Level as poison from the first pack, not as lightning and not as an elemental bow. Poisonburst Arrow poisons on its own chance, so the tree can spend every point on projectile damage, attack speed and poison magnitude; Gas Arrow covers the rare that survives the burst, Despair cuts chaos resistance, and Fork doubles the number of bodies a single shot can poison. Put the first points into the projectile-damage and attack-speed smalls and then Honed Instincts, because attack speed is poison uptime under a four-second poison. The Act 1 Spirit reward belongs to Herald of Plague, which in 1.0 spreads every poison you apply. Crippling Toxins, Lasting Toxins and Low Tolerance are the three poison notables of Acts 1 and 2; Low Tolerance only pays on targets that are not poisoned yet, so open with the burst. Buy physical bows and physical quivers only: poison magnitude is set by the physical hit, and an elemental bow wastes the whole plan. Run the first trial at 22 for Poison Effect and Overwhelming Toxicity, then keep shooting, because a two-second poison that is not refreshed is damage you lost.",
+      "text": "Start with Poisonburst Arrow and a physical bow; Gas Arrow handles survivors and Despair lowers chaos resistance. Add Fork and Herald of Plague after Act 1 Spirit. Take projectile speed, attack speed and poison magnitude through Honed Instincts, Crippling Toxins, Lasting Toxins and Low Tolerance. Open on unpoisoned enemies to benefit from Low Tolerance. At 22 take Overwhelming Toxicity and keep attacking to refresh shortened poisons.",
       "facts": [
         "The campaign is poison from level 1; poison chance comes from the skill, not the tree.",
         "Poison magnitude is set by the physical hit, so physical bows and quivers are the only upgrades that matter.",
@@ -1536,7 +1526,7 @@
       ]
     },
     "maps": {
-      "text": "Mapping is one button and a walk. Poisonburst Arrow covers the pack, Herald of Plague copies the poison onto anything the burst missed, Bursting Plague turns the deaths into bursts and Plague Bearer banks 6% of the damage for the next rare. Against anything that survives, fire Gas Arrow to keep a cloud down and place Toxic Growth: the pustules store the poison you apply and detonate. Despair is a pre-cast on rares and bosses, not a mapping button. The defensive turn happens at map entry: the tree finishes Leeching Toxins and the projectile-damage notables, then buys the evasion half (Feel no Pain, Freedom of Movement, Escape Velocity, Catlike Agility, Mindful Awareness) before the energy shield half (Spectral Ward, Flow Like Water, Pure Energy, Rapid Recharge). The second trial is the defensive award: Sustainable Practices makes 60% of your evasion rating also grant elemental damage reduction, which is the reason the tree buys evasion before energy shield and the reason the Dousing Charm stays in the belt. Spectral Ward reads item evasion on the body armour and turns it into energy shield, so the chest stays evasion; Ghost Dance restores that shield and Wind Dancer turns the evasion into mitigation. Mana is the real failure case: one mana-on-kill ring and Clarity II carry the build until Efficient Killing. Plague Bearer is 1.0 content and its Spirit cost and caps are UNKNOWN at the pinned gem data, so if it does not fit, drop it and keep the Herald.",
+      "text": "Clear with Poisonburst Arrow, Herald of Plague and Bursting Plague. Use Gas Arrow and Toxic Growth for survivors, Plague Bearer for stored damage and Despair on rares. Finish recovery and evasion nodes before Energy Shield. Sustainable Practices lets 60% of evasion grant elemental reduction. Keep an evasion chest for Spectral Ward, Ghost Dance and Wind Dancer. Use mana-on-kill and Clarity II until Efficient Killing. Drop Plague Bearer if its reservation does not fit.",
       "facts": [
         "Herald of Plague plus Bursting Plague is the clear engine; Plague Bearer is the single-target bank.",
         "Spectral Ward converts body-armour evasion into energy shield, so never replace the evasion chest with a pure energy shield one.",
@@ -1546,11 +1536,11 @@
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence. Cast Despair, place Gas Arrow so the cloud sits under the boss, then fire Poisonburst Arrow into the cloud to stack poison while Toxic Growth pustules store the application. Keep shooting: with Overwhelming Toxicity the poison is a two-second effect, so the damage is in re-application, not in one cast. Plague Bearer is the burst button once it has stored 6% of your poison damage, and its Necrotic application is the 1.0 payoff that makes a long fight pay out. Herald of Plague does nothing extra on a single target, which is why the boss bar is Gas Arrow, Toxic Growth, Despair and Plague Bearer rather than the clear link. Two 1.0 unknowns stay open and are marked as such: Plague Bearer's storage cap, Spirit cost and detonation rules, and whether the 1.0 supports that read \"poison\" behave the same as the pinned 0.5.5.10 text; the safe core is Deadly Poison, Bursting Plague and Fork, and anything else is a test. Sources: https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder (Crouching_Tuna, 0.5.5 The Forbidden Rites, read 2026-12-07) and https://poebuilds.cc/poe2/build/KSD-cVuZWfk (DeathKing, 0.5.5 The Forbidden Rites, read 2026-12-07); 1.0 ascendancy and poison rules from the official 1.0.0 passive-tree export and https://poe2db.tw/us/Overwhelming_Toxicity (read 2026-12-11).",
+      "text": "Apply Despair, place Gas Arrow beneath the boss and fire Poisonburst Arrow while Toxic Growth pustules store poison. Keep attacking to refresh the two-second poison duration. Use Plague Bearer after storing damage; verify its cap and detonation in game. Herald of Plague does not help against a lone target. Deadly Poison, Bursting Plague and Fork are the fallback links.",
       "facts": [
         "Boss order: Despair, Gas Arrow cloud, Poisonburst Arrow, Toxic Growth, Plague Bearer burst.",
         "Poison is a two-second effect under Overwhelming Toxicity, so re-application is the damage.",
-        "Plague Bearer storage, Spirit cost and detonation, and any 1.0-only support behaviour, are UNKNOWN at the pinned 0.5.5.10 gem data."
+        "Check Plague Bearer’s Spirit cost, storage cap and detonation; keep Herald of Plague if it does not fit."
       ]
     }
   },
@@ -1559,17 +1549,15 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from Crouching_Tuna (Maxroll) and DeathKing (poebuilds.cc) Poisonburst Arrow Pathfinder references.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
-        "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+        "Initial guide.",
+        "Nine steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
       "season": "forbidden-rites",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
+        "Updated passive routes for the new league.",
         "Dropped the critical-chance nodes the 1.0 tree removes (21779, 40760, 57204) and replaced Prolonged Duration III with Prolonged Duration II, the highest duration support in the 1.0 gem table."
       ]
     },
@@ -1577,12 +1565,11 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0: poison from level 1 on Poisonburst Arrow, with poison chance taken from the skills because the 1.0 tree has no poison-chance passive.",
+        "poison from level 1 on Poisonburst Arrow, with poison chance taken from the skills because the 1.0 tree has no poison-chance passive.",
         "Rebuilt all nine passive checkpoints on the official 1.0.0 tree: the poison magnitude and duration wheel, the projectile-damage and attack-speed notables, then evasion, Spectral Ward and the energy shield recharge cluster, with every step inside its level budget.",
         "Replaced the critical-hit endgame plan with mana sustain and Quick Fingers: poison damage over time does not crit, and the 1.0 tree removes the crit wheel the old plan bought.",
         "Ascendancy is Overwhelming Toxicity, Sustainable Practices, Relentless Pursuit and Running Assault, each a two-point award with its notable on a connected path from the Pathfinder start.",
-        "Added Plague Bearer as a 1.0 skill with a fallback, and recorded the 1.0 rules used here: four-second poison, doubled poison limit with half duration, and Herald of Plague spreading every poison.",
-        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+        "Added Plague Bearer as a 1.0 skill with a fallback, and recorded the 1.0 rules used here: four-second poison, doubled poison limit with half duration, and Herald of Plague spreading every poison."
       ]
     }
   ],

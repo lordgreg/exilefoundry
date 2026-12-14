@@ -78,7 +78,8 @@ describe('PoE 2 guide route', () => {
     expect(guide?.id).toBe('minion-army-infernalist');
     expect(guide?.name).toBe('Minion Army Infernalist');
     expect(guide?.tree.targets.length).toBeGreaterThan(0);
-    expect(guide?.guide.leveling.text).toContain('two-button summoner');
+    expect(guide?.guide.leveling.text).toContain('Volcano');
+    expect(guide?.guide.leveling.text).toContain('Skeletal Sniper');
     expect(guide?.guide.maps.text).toContain('Altered Flesh');
     expect(guide?.guide.maps.text).not.toContain('Bandits');
     expect(guide?.guide.maps.text).not.toContain('Pantheon');

@@ -9,48 +9,48 @@
   "ascendancyId": "infiltrator",
   "family": "hybrid",
   "mainSkill": "Dart Traps",
-  "summary": "A Shadow Infiltrator built on the ascendancy's trap engine: Target: The Lord's Labyrinth grants Dart Traps and triggers them when a Hazard detonates, while the tree takes trap cooldown, rearm, trap limit, extraction and impale. Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice are the observed utility package: exposure, freeze, resistance stripping and shatter. Levels 34, 55 and 76 are anchored to exact-level 1.0 exports; levels 1-22, 52, 64 and 90-100 are inferred. The local exports contain no trap gem and no trap tool, and PoB2 0.25.0 has no trap gem entry, so Dart Traps damage and the exact trigger are UNVERIFIED; poe2db's 1.0 trap gems are the verified fallback if a separate Hazard is required. Sources: the owner-supplied offline PoB2 exports (read 2026-12-13); poe2db 1.0 trap gem pages (read 2026-12-13); the official 1.0.0 tree export at https://github.com/grindinggear/poe2-skilltree-export; RePoE PoE 2 0.5.5.10 at https://github.com/repoe-fork/poe2; PoB2 v0.25.0 at https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2. No public guide or ladder scrape was used.",
+  "summary": "Build around the Infiltrator’s Dart Traps, trap cooldown and impale nodes. Cold exposure, curses and Freezing Mark support the damage while evasion and Energy Shield provide defence.",
   "pros": [
     {
-      "text": "Dart Traps comes from the first trial; the ascendancy grants it, so the engine needs no unique and no gem, though its trigger is unverified in the pinned table.",
+      "text": "First trial grants Dart Traps",
       "weight": 3
     },
     {
-      "text": "The observed tree stacks trap cooldown, rearm and extraction, so one set of points serves clear and single target.",
+      "text": "Shared cooldown and rearm scaling",
       "weight": 3
     },
     {
-      "text": "Frost Bomb and Freezing Mark are low-button utility skills: place, mark, curse and move.",
+      "text": "Simple cold utility",
       "weight": 2
     },
     {
-      "text": "Evasion and energy shield with Ghost Dance and Wind Dancer give the late build a real defensive layer.",
+      "text": "Evasion and Energy Shield defence",
       "weight": 2
     },
     {
-      "text": "No mandatory unique; the endgame amulet's +2 trap levels is the first luxury, not a requirement.",
+      "text": "No mandatory unique",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "PoB2 v0.25.0 has no trap gem entry, so the code cannot measure Dart Traps damage or cooldown.",
+      "text": "Trap activation needs in-game confirmation",
       "weight": 3
     },
     {
-      "text": "Levels 1-21 are a plain quarterstaff character; the trap build does not exist before the first trial at 22.",
+      "text": "Early campaign uses quarterstaff attacks",
       "weight": 3
     },
     {
-      "text": "Dart Traps damage and the exact trigger are not in the pinned data; the trigger is UNVERIFIED.",
+      "text": "Trap damage and cooldown uncertain",
       "weight": 2
     },
     {
-      "text": "Spirit is tight: Herald of Ice, Ghost Dance and Wind Dancer compete for the 100 quest Spirit.",
+      "text": "Tight Spirit budget",
       "weight": 2
     },
     {
-      "text": "The 1.0 trap gems named in other guides are not used here; adding them is unverified and not exported.",
+      "text": "PoB export cannot include trap skills",
       "weight": 2
     }
   ],
@@ -61,7 +61,7 @@
     "cost": 7,
     "leveling": 5
   },
-  "notice": "Authored from 19 local 1.0 Infiltrator exports (levels 34-94; no level 1-20 or 95-100 sample). Levels 34, 55 and 76 are exact-level anchors; levels 1, 10, 22, 52, 64, 90 and 100 are inferred. The tree and ascendancy are the pinned official 1.0.0 export; gem and item facts are RePoE 0.5.5.10 plus poe2db 1.0 for the trap gems; the PoB2 code is v0.25.0 and cannot contain a trap gem because that table has none. Structurally validated, not measured or playtested.",
+  "notice": "Confirm Dart Traps activates reliably before switching away from the quarterstaff fallback. PoB cannot include trap skills.",
   "tree": {
     "targets": [
       "increased Trap Damage",
@@ -807,8 +807,7 @@
               ]
             }
           ],
-          "watch": "The evidence begins at level 34, so this starter is inferred, not observed. Killing Palm needs a quarterstaff; its Dexterity/Intelligence requirement rises with gem level (the pinned table records the level-20 value, 50/50), so take the early +5 attribute smalls. The pinned PoB2 0.25.0 table has no 1.0 trap entry, so this guide does not list a trap gem at level 1; the trap engine starts at the first trial.",
-          "reason": "Inferred starter: the owner-supplied evidence has no level 1-20 sample. Killing Palm and Whirling Assault are the playable quarterstaff skills; the trap engine is not available until the first trial at 22.",
+          "watch": "Killing Palm needs a quarterstaff; Dexterity and Intelligence requirements increase with gem level (50 each at level 20). Take the early attribute nodes. Dart Traps starts at the first trial.",
           "goals": [
             "Use the default quarterstaff attack until Killing Palm is equipped.",
             "Buy a Wrapped or Long Quarterstaff and keep it current.",
@@ -858,7 +857,6 @@
             }
           ],
           "watch": "This is the last step before the trap engine. Keep the quarterstaff updated and do not path into the trap wheel yet: the first 25 points are the attack package that carries levels 1-21, and the trap nodes start after the first trial.",
-          "reason": "The first nine points follow the observed level-34 route; the level-10 cut is inferred from that route because the evidence starts at 34.",
           "goals": [
             "Keep the Dexterity and Intelligence requirements of Whirling Assault and Killing Palm met as the gems level.",
             "Take the attack damage and skill speed smalls before any defence.",
@@ -919,8 +917,7 @@
               ]
             }
           ],
-          "watch": "Dart Traps cannot be linked like a gem in PoB2 0.25.0; the code shows the utility skills and the ascendancy node instead. In game, put Dart Traps on the bar. The ascendancy text does not say whether Dart Traps counts as its own Hazard; that is UNVERIFIED. If your client requires a separate Hazard, equip a Basket Trap and Freezing Trap (poe2db: level 1, 7 mana, 6 s cooldown) and keep Whirling Assault as the clear until the trap tool is equipped. Herald of Ice takes the first 30 Spirit from the Act 1 reward.",
-          "reason": "The first trial is a level-22 gate and every compatible export allocates Target: The Lord's Labyrinth plus Hazard Damage. The trap skill is granted, so its damage is not in the pinned gem data.",
+          "watch": "Put Dart Traps on the bar. If it requires a separate Hazard, equip a Basket Trap and Freezing Trap (level 1, 7 mana, 6-second cooldown). Keep Whirling Assault as clear until the trap tool and trigger are ready.",
           "goals": [
             "Clear the Trial of the Sekhemas at 22.",
             "Take Target: The Lord's Labyrinth and Hazard Damage.",
@@ -949,7 +946,7 @@
           "act": 3,
           "band": "leveling",
           "label": "Trap cooldown, rearm and the cold utility",
-          "summary": "At 34 the cold package is online: Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice. The tree takes the trap cooldown and rearm smalls, Engineering Enigma, Specialty Sapper and Catalytic Trigger; the level-34 export is the first exact-level anchor.",
+          "summary": "Add Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice. Take trap cooldown and rearm nodes, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
           "main": "Dart Traps",
           "gems": [
             {
@@ -988,8 +985,7 @@
               ]
             }
           ],
-          "watch": "Frost Bomb applies exposure, Freezing Mark adds freeze buildup, Elemental Weakness strips resistance and Herald of Ice spreads the shatter; none of them is the trap. Dart Traps is the intended damage, and the cooldown and rearm nodes keep it available once the trigger is confirmed. Frost Bomb and Elemental Weakness need 100 Intelligence; the attribute smalls on the way are not optional. This is the point to swap the quarterstaff for the two daggers and drop Whirling Assault, which cannot be used with them. If Dart Traps needs a separate Hazard, a trap tool and Freezing Trap are the poe2db-verified fallback.",
-          "reason": "Exact level-34 anchor: the cold package and the trap cooldown/rearm wheel are observed in the two level-34 exports. Frost Bomb is exposure, not a Hazard; the exact Dart Traps trigger is UNVERIFIED.",
+          "watch": "Frost Bomb applies exposure, Freezing Mark builds freeze and Elemental Weakness lowers resistance; none triggers Dart Traps. Meet 100 Intelligence for Frost Bomb and Elemental Weakness. Swap the quarterstaff for daggers only once the traps work; daggers cannot use Whirling Assault. If a separate Hazard is needed, equip a trap tool with Freezing Trap.",
           "goals": [
             "Equip Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice.",
             "Take Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
@@ -1009,7 +1005,7 @@
               "mods": [
                 "trap tool"
               ],
-              "note": "Only if Dart Traps needs a separate Hazard; the observed 34+ gear is daggers."
+              "note": "Only if Dart Traps needs a separate Hazard; otherwise use daggers."
             },
             {
               "slot": "body",
@@ -1078,7 +1074,6 @@
             }
           ],
           "watch": "The second trial at 40 is Expert Planning: +1 cooldown use and 30% cooldown recovery on non-instant skills with cooldowns. The maps tree now spends on impale and extraction; do not skip Maligaro's Workshop at 60, because the chaos area damage on extraction is the first real single-target jump. The 67-point tree assumes all Act 1-4 weapon-set rows; drop the last attack or attribute smalls if you skipped one.",
-          "reason": "The second-trial award is observed in six-point and eight-point exports. The level-34 exports already show four ascendancy points, but the repository's pinned trial gate requires level 40 for the second award, so the second pair is shown at level 52; if your client awards it earlier, take it as soon as the game allows. The 52 cut is inferred between the exact 34 and 55 anchors.",
           "goals": [
             "Take Expert Planning and Cooldown Recovery Rate at the second trial.",
             "Add the impale and extraction smalls before the next cold notable.",
@@ -1109,7 +1104,7 @@
           "act": 5,
           "band": "maps",
           "label": "First maps upgrade and the exact 55 anchor",
-          "summary": "The level-55 exports keep the cold package and add Thunderstorm for the single-target window. The tree has the trap cooldown, rearm and extraction smalls; the build is fully online before the third trial.",
+          "summary": "Keep the cold utility and add optional Thunderstorm for bosses. Finish the trap cooldown, rearm and extraction nodes before the third trial.",
           "main": "Dart Traps",
           "gems": [
             {
@@ -1155,8 +1150,7 @@
               ]
             }
           ],
-          "watch": "Thunderstorm is an observed level-55 option, not a second main skill: it gives the boss window a lightning button while Frost Bomb is recharging. The 78-94 exports switch to Despair and Ravenous Swarm, or to a bow; those are different variants and are not part of this guide.",
-          "reason": "Exact level-55 anchor: both level-55 exports keep Frost Bomb, Freezing Mark, Herald of Ice and Elemental Weakness and add Thunderstorm. The tree and gear are observed; the gem's exact 1.0 stats are not pinned.",
+          "watch": "Thunderstorm fills gaps while Frost Bomb recharges; it is not the main skill. Stay with the cold trap setup.",
           "goals": [
             "Keep the four cold buttons and add Thunderstorm only for the boss window.",
             "Finish the trap rearm and extraction smalls.",
@@ -1234,7 +1228,6 @@
             }
           ],
           "watch": "Maligaro's Workshop is why the extraction smalls matter: every extracted impale now adds chaos area damage. Keep the impale count up with the trap hits before you extract. The third trial is gated at 60, so the level-64 step is the first legal six-point state.",
-          "reason": "The third-trial award is observed in the six-point exports; the level-64 cut is inferred between the exact 55 and 76 anchors.",
           "goals": [
             "Take Impale Effect and Target: Maligaro's Workshop at 60.",
             "Keep maximum impales and extraction chance together.",
@@ -1265,7 +1258,7 @@
           "act": 5,
           "band": "maps",
           "label": "Fourth trial, The Grand Heist and the full trap shell",
-          "summary": "The fourth trial at 75 takes the second Impale Effect and The Grand Heist; the notable in the award list is The Grand Heist, and the second Impale Effect is the small passive beside it. The level-76 export is the last exact-level anchor: 4 trap cooldown, 3 rearm, 3 extraction and 2 maximum-impale smalls, plus Clever Construction, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
+          "summary": "Take The Grand Heist and the second Impale Effect at the fourth trial, then finish the trap cooldown, rearm, extraction and maximum-impale clusters.",
           "main": "Dart Traps",
           "gems": [
             {
@@ -1311,12 +1304,11 @@
               ]
             }
           ],
-          "watch": "The Grand Heist holds traps in stasis and pulses to detonate and rearm them; the pinned node has no stat text, so the exact behaviour is UNVERIFIED. The tree is the last exact-level sample and already carries the full trap and cold wheel. From here the guide is an inferred extension.",
-          "reason": "Exact level-76 anchor: the tree, ascendancy and gear bases match the 76 export. The fourth-trial node has no stats in the pinned tree; its effect is UNVERIFIED.",
+          "watch": "The Grand Heist holds traps in stasis and pulses to detonate and rearm them. Test its activation before relying on it.",
           "goals": [
             "Take The Grand Heist and the second Impale Effect at 75.",
             "Finish the cold and extraction notables before the level-90 defence.",
-            "Do not add trap gems that the pinned data cannot represent."
+            "Confirm trap activation before switching from the fallback."
           ],
           "lookFor": [
             {
@@ -1348,7 +1340,7 @@
           "act": 5,
           "band": "endgame",
           "label": "Evasion/ES, Ghost Dance and Wind Dancer",
-          "summary": "The level-87 and 90 exports add Ghost Dance, Wind Dancer and the evasion/ES smalls. The damage tree is already complete; the last 20 points are defence, ES delay and the physical/impale smalls.",
+          "summary": "Add Ghost Dance, Wind Dancer and evasion/Energy Shield. Spend the remaining points on defence, recharge delay and physical/impale nodes.",
           "main": "Dart Traps",
           "gems": [
             {
@@ -1412,8 +1404,7 @@
               ]
             }
           ],
-          "watch": "Ghost Dance and Wind Dancer are the defensive layer the late exports use. Herald of Ice (30), Ghost Dance (30) and Wind Dancer (30) fit the 100 Spirit from the campaign rewards; the exact 1.0 reservation is not in the pinned extract, so check it in game before adding Clarity.",
-          "reason": "The level-87 and 90 exports are observed for Ghost Dance, Wind Dancer and the evasion/ES clusters; the level-90 cut is inferred from those exports. Spirit costs are UNVERIFIED.",
+          "watch": "Herald of Ice, Ghost Dance and Wind Dancer target 90 of the 100 campaign Spirit. Check actual reservation before adding Clarity.",
           "goals": [
             "Add Ghost Dance and Wind Dancer only after the Spirit rewards.",
             "Take the evasion/ES smalls and Spectral Ward; Mindful Awareness is in the level-100 finish.",
@@ -1511,8 +1502,7 @@
               ]
             }
           ],
-          "watch": "The min-max target is a level-100 tree with 123 normal points and 8 ascendancy points. The trap's own damage is still unverified: PoB2 0.25.0 has no trap gem and the pinned RePoE extract has no trap stats. The guide does not claim a DPS or kill time. The filter and gear target +2 trap levels, evasion/ES, life and resistances.",
-          "reason": "Level-100 min-max is inferred from the level-87/90/94 exports plus the observed endgame rares. No level-95-100 export exists; the final ten points and the +2 trap-level amulet are a target, not a measured result.",
+          "watch": "Trap damage and cooldown still need in-game confirmation. Prioritize +2 trap levels, evasion/Energy Shield, life and resistances.",
           "goals": [
             "Buy or craft a +2 trap-level amulet before any other luxury.",
             "Finish the ES delay and evasion/ES smalls.",
@@ -1573,43 +1563,31 @@
   ],
   "guide": {
     "summary": {
-      "text": "An Infiltrator trap build. Target: The Lord's Labyrinth grants Dart Traps and triggers them when a Hazard detonates; the passive tree invests in trap cooldown, rearm, trap limit, extraction and impale, and the first trial puts the trap engine online. Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice are the observed utility package: exposure, freeze buildup, resistance stripping and shatter. The 19 owner-supplied 1.0 exports contain no trap gem and wear daggers rather than a trap tool, and the pinned PoB2 0.25.0 gem table has no trap entry, so the trap's own damage and the exact trigger are UNVERIFIED. poe2db lists the 1.0 trap gems (Shrapnel, Freezing, Concussive, Cluster) with a Traps weapon requirement; that is the verified fallback if Dart Traps needs a separate Hazard. Levels 34, 55 and 76 are exact-level anchors; levels 1-22 and 90-100 are inferred. The passive tree and ascendancy are the official 1.0.0 export; gem and item facts are RePoE 0.5.5.10; the PoB2 code is v0.25.0.",
+      "text": "Dart Traps comes from the first trial. Its exact activation remains uncertain, so keep the quarterstaff fallback until you can trigger it reliably with a Hazard. Frost Bomb applies exposure but is not a Hazard. Later passives improve cooldown, rearm and impale extraction; use Ghost Dance and Wind Dancer as Spirit allows.",
       "facts": [
-        "19 local 1.0 Infiltrator exports: six cold-package samples at levels 34-76 and thirteen later samples at 78-94; no level 1-20 or 95-100 sample.",
-        "Every compatible export allocates Target: The Lord's Labyrinth, Hazard Damage, Expert Planning and Cooldown Recovery Rate. Frost Bomb is not a Hazard in the 1.0 poe2db tag list (AoE, Cold, Duration, Orb, Remnant); it is exposure utility, not the trap trigger.",
         "The level-76 tree carries four trap cooldown, three rearm, three extraction and two maximum-impale smalls plus Clever Construction, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
-        "PoB2 v0.25.0 and RePoE 0.5.5.10 contain no 1.0 trap gem entry, so Dart Traps damage, cooldown and reservation are UNVERIFIED. poe2db 1.0 lists Shrapnel Trap (level 1, 0 mana, 3 s cooldown, impale), Freezing Trap (level 1, 7 mana, 6 s cooldown, extracts impale), Concussive Trap (level 6) and Cluster Trap (level 52); all require a Traps weapon.",
-        "The 19 local exports wear daggers and no trap tool, so the trap gems are absent from the imported codes; the trap loadout is inferred from the ascendancy, the tree and poe2db, not observed.",
-        "No playtest or in-game measurement was performed."
+        "Dart Traps activation and damage need testing. Shrapnel and Freezing Trap require a trap tool."
       ]
     },
     "leveling": {
-      "text": "Levels 1-21 are a quarterstaff character, not a trap character. The evidence begins at 34, so the starter is inferred. Use Killing Palm from the first uncut gem and add Whirling Assault at 6 for packs; keep both gems levelled while their Dexterity and Intelligence requirements rise. The first nine points are attack damage and skill speed, Flow Like Water, Flow State and Essence of the Storm. The next points take the +5 attribute smalls that let a Shadow reach the 100 Intelligence for Frost Bomb and Elemental Weakness. Run the first trial at 22 and take Target: The Lord's Labyrinth and Hazard Damage: Dart Traps is granted, not itemised, and from here the traps are the damage. At 34 the cold package comes online: Frost Bomb, Freezing Mark, Elemental Weakness, Herald of Ice and the trap cooldown/rearm wheel. The weapon switches from the leveling quarterstaff to the two daggers the 34+ exports wear; keep Whirling Assault until Frost Bomb is equipped and the Intelligence requirement is met, then drop it because the daggers cannot use it. The second trial at 40 takes Cooldown Recovery Rate and Expert Planning. Every checkpoint assumes the campaign weapon-set rows, 24 normal points in total by the Interlude; the 24 weapon-set points themselves are not shown in the normal checkpoints, so spend them on the same trap/attribute smalls or on movement and defence for the swap set. If you skip an optional row such as Kingsmarch, drop the last filler smalls on the current route until you earn it; never spend above the level budget. Do not buy trap gems from another guide: the pinned PoB2 table has none and the evidence does not show any.",
+      "text": "Use Killing Palm from the first uncut gem and Whirling Assault at 6. Build attack speed and attributes, aiming for 100 Intelligence for Frost Bomb and Elemental Weakness. At the first trial, take Target: The Lord’s Labyrinth and Hazard Damage. Confirm Dart Traps can trigger before leaving the quarterstaff fallback. At 34 add cold utility and switch to daggers only when ready; daggers cannot use Whirling Assault. Take Expert Planning at the second trial. If skipping campaign rewards, leave the corresponding points unspent.",
       "facts": [
-        "Evidence begins at level 34; the level 1-21 starter is inferred from the Shadow dagger identity and the level-1-34 tree.",
-        "Killing Palm and Whirling Assault are Dexterity/Intelligence quarterstaff gems in the pinned RePoE data; their requirements scale from 4 at gem level 1.",
         "Frost Bomb and Elemental Weakness require 100 Intelligence; the tree carries twenty +5 attribute smalls by level 76.",
-        "Dart Traps is granted by Target: The Lord's Labyrinth at the first trial; it is not a gem in the pinned table.",
         "The tree spends the exact level budget at 22 and 34, and at 52, 55, 64, 90 and 100; every checkpoint assumes the campaign weapon-set rows. The first trial is at 22 and the second at 40."
       ]
     },
     "maps": {
-      "text": "Maps are one trap throw and a walk. Frost Bomb applies exposure, Freezing Mark goes on the rare, Elemental Weakness lands before the first hit and Herald of Ice spreads the shatter; the traps are the intended damage and their detonations are the ascendancy trigger while you keep moving. Until the trigger is confirmed, Whirling Assault is the fallback clear. The 52-76 tree adds the impale and extraction wheel: Maligaro's Workshop at the third trial makes extracted impales spectral and adds chaos area damage, and The Grand Heist at the fourth trial is the trap-stasis totem. The exact level-55 export keeps Thunderstorm for the single-target window; it is optional, not a second main skill. Do not follow the 78-94 exports into Despair and Ravenous Swarm or the bow Gas Arrow: they share the ascendancy but are different variants. The maps tree is the level-76 exact-level anchor. The 52, 64, 76 and 90 trees are at their exact budget; they assume every weapon-set row earned by that level. A skipped row means removing filler smalls, not running a larger tree. Gear is evasion and energy shield with life and resistances, two daggers, and trap levels on the amulet; the filter's hybrid family keeps the daggers and quarterstaff visible; the Shadow family is the fallback if you equip a trap tool.",
+      "text": "Apply Frost Bomb, Freezing Mark and Elemental Weakness before trap damage. Keep the quarterstaff fallback if Dart Traps cannot trigger; a separate Hazard may require a trap tool. At 60, Maligaro’s Workshop adds chaos area damage to impale extraction; at 75, The Grand Heist adds its trap totem. Thunderstorm is optional. Buy evasion/Energy Shield gear, life, resistances and trap levels on the amulet. Keep weapon-set points separate.",
       "facts": [
-        "Exact-level anchors at 55 and 76; levels 52, 64 and 90 are inferred.",
-        "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop; the fourth at 75 takes Impale Effect and The Grand Heist.",
-        "The 78-94 exports switch to Despair/Ravenous Swarm, bow Gas Arrow, Shred or Pounce; those are different variants and are not used.",
-        "The level-76 export wears evasion/energy-shield body armour, life and resistance rares and two daggers.",
-        "The endgame amulet in the level-90 export has +2 to Level of all Trap Skills."
+        "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop; the fourth at 75 takes Impale Effect and The Grand Heist."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed sequence once the trap engine is active: Elemental Weakness first, Frost Bomb under the boss, Freezing Mark on cooldown, then keep the trap uptime while the traps extract impales. If the trigger is not confirmed, keep the cold utility and the quarterstaff attack and treat the trap tree as the target. Maligaro's Workshop turns each extraction into chaos area damage; The Grand Heist holds the traps and pulses them. Herald of Ice is clear, not single target; do not spend Spirit on a second herald before Ghost Dance and Wind Dancer. Thunderstorm is the optional lightning window if the trap cooldown is down. The trap's own cooldown, damage and reservation are UNVERIFIED: PoB2 0.25.0 has no trap gem and the pinned RePoE extract has no trap stats. The guide therefore does not claim a DPS number, a kill time or a boss threshold. The first upgrades are +2 trap levels on the amulet, trap cooldown and rearm, cold penetration and the evasion/energy-shield cluster; the last points are the physical/impale smalls and energy-shield delay.",
+      "text": "Apply Elemental Weakness, Frost Bomb and Freezing Mark, then maintain trap uptime. Frost Bomb is exposure, not a Hazard trigger. If Dart Traps does not trigger, use the quarterstaff fallback until the trap setup works. Prioritize Ghost Dance and Wind Dancer over a second Herald when Spirit is short. Use Thunderstorm optionally during cooldown gaps.",
       "facts": [
-        "Rotation: Elemental Weakness, Frost Bomb, Freezing Mark, Herald of Ice; the traps are the intended damage and their Hazard detonations are the ascendancy trigger. The trigger is UNVERIFIED until tested.",
+        "Rotation: Elemental Weakness, Frost Bomb, Freezing Mark, Herald of Ice; the traps are the intended damage and their Hazard detonations are the ascendancy trigger. The trigger is unconfirmed until tested.",
         "Maligaro's Workshop is the third-trial payoff; The Grand Heist is the fourth-trial trap totem.",
-        "No DPS, kill time or boss threshold is claimed; trap damage is UNVERIFIED in the pinned PoB2 0.25.0.",
-        "Spirit: Herald of Ice, Ghost Dance and Wind Dancer compete for the 100 quest Spirit; exact costs are UNVERIFIED."
+        "Spirit: Herald of Ice, Ghost Dance and Wind Dancer compete for the 100 quest Spirit; exact costs are unconfirmed."
       ]
     }
   },
@@ -1618,9 +1596,6 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-13",
       "notes": [
-        "Initial guide authored from 19 owner-supplied Infiltrator PoB2 exports and the pinned 1.0.0 passive tree.",
-        "Levels 34, 55 and 76 are anchored to exact-level exports; the level 1-22 starter and level 90-100 defence are inferred.",
-        "PoB2 v0.25.0 has no trap gem data, so the code models the observed utility package and the ascendancy-granted Dart Traps; poe2db 1.0 supplies the trap-gem facts.",
         "Cover art supplied by the owner and cropped to the 1400x788 guide key art."
       ]
     }
@@ -1900,7 +1875,7 @@
           "12% increased Attack Speed",
           "+8 to Dexterity"
         ],
-        "note": "Observed 34+ gear; use a Basket Trap only for the poe2db trap-tool fallback."
+        "note": "Use a Basket Trap only if a separate Hazard is needed."
       },
       {
         "slot": "Weapon 2",

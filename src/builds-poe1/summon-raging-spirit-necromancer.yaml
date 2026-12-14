@@ -9,25 +9,22 @@ ascendancyId: necromancer
 family: minion
 mainSkill: Summon Raging Spirit
 summary: >-
-  League-start minion build that trades skeletons for a swarm of raging spirits.
-  The spirits are temporary, aggressive and scale with minion damage, so the
-  same budget caster gear that proves the skeleton build proves this one. No
-  required unique.
-
+  Summon temporary raging spirits that actively seek enemies while you reposition. Minion
+  gem levels and affordable rare caster gear carry the damage without required uniques.
 dad: true
 
 pros:
-  - { weight: 3, text: "No required unique" }
+  - { weight: 3, text: "No required uniques" }
   - { weight: 3, text: "Spirits seek enemies" }
   - { weight: 2, text: "High damage uptime" }
-  - { weight: 2, text: "Shared caster gear" }
-  - { weight: 1, text: "Strong boss setup" }
+  - { weight: 2, text: "Accessible caster gear" }
+  - { weight: 1, text: "Strong boss preparation" }
 
 cons:
   - { weight: 3, text: "Spirits expire" }
-  - { weight: 3, text: "Fragile without minions" }
-  - { weight: 2, text: "Slow clear" }
-  - { weight: 2, text: "Many gem slots" }
+  - { weight: 3, text: "No minion body-blocking" }
+  - { weight: 2, text: "Slower clear" }
+  - { weight: 2, text: "Many gem sockets" }
   - { weight: 1, text: "Clunky early leveling" }
 
 ratings:
@@ -40,25 +37,24 @@ ratings:
 guide:
   summary:
     text: >-
-      Summon Raging Spirit Necromancer is a league-start minion build. The spirits seek
-      enemies on their own, the caster gear is shared with the skeleton build, and no unique
-      is required.
+      Keep casting often enough to maintain an active swarm, then use Flesh Offering to
+      improve the spirits' attacks. Spirits cannot body-block or taunt enemies, so keep
+      moving and cap your own resistances. A mana flask supports the repeated casts early
+      on. Refresh minions before a boss damage window and after phase changes.
     facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-26T00:00:00Z" }
   leveling:
     text: >-
-      Level with raging spirits and a minion damage support; they are available early and keep
-      moving while you do. A mana flask covers the repeated casts.
+      Start with raging spirits and a minion damage support. Keep the mana flask for
+      repeated summons.
     facts: []
   maps:
     text: >-
-      The spirits cannot body-block - enemies pass through them and they cannot taunt - so treat them as ranged damage, cap elemental resistances, and let the filter
-      hide the rest.
+      Spirits do not body-block or taunt. Keep moving and cap elemental resistances.
     facts: []
   bossing:
     text: >-
-      Refresh the swarm before the burst, keep Flesh Offering up, and recast after every phase
-      change.
+      Refresh the swarm before bursts and after phase changes; keep Flesh Offering active.
     facts: []
 minionCount: 10
 
@@ -100,7 +96,7 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
             note: Spirits are expensive early.
@@ -117,7 +113,7 @@ steps:
         goals:
           - Level with Summon Raging Spirit; life and a 3-link matter more than
             minion damage in Act 1.
-          - Keep the weapon current, but do not spend currency on a rare yet.
+          - "Upgrade dropped weapons; save currency for later."
         lookFor:
           - slot: Weapon
             mods:
@@ -133,7 +129,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence while leveling.
+            note: "Prioritise movement speed to dodge attacks."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -180,8 +176,7 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - Swap to Summon Raging Spirit and add Minion Damage; the minions
-            start carrying packs.
+          - "Swap to Summon Raging Spirit and add Minion Damage; let minions handle packs."
           - Keep Flesh Offering and Desecrate for the offering buff.
         lookFor:
           - slot: Weapon
@@ -194,12 +189,12 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Jewels
             mods:
               - Minion Damage
               - Minion Life
-            note: Any minion jewel is useful.
+            note: "Look for minion damage or life."
         crafting:
           - slot: Weapon
             mods:
@@ -213,9 +208,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Multistrike replaces Minion Speed in the four-link. Generosity,
-          Desecrate and Cast when Damage Taken with Immortal Call come online;
-          the fifth link waits for 68 and the sixth for red maps.
+          Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast
+          when Damage Taken with Immortal Call become available; the fifth link waits for 68
+          and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -260,11 +255,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Summon Raging Spirit, Minion Damage, Melee Physical
-            Damage, Multistrike.
-          - Gems new at 38 are Generosity, Cast when Damage Taken, Immortal Call.
-          - Summon Raging Spirit keeps this link until 68, and the 42 points stay on the
-            notables already chosen.
+          - "Level 38 body links: Summon Raging Spirit, Minion Damage, Melee Physical Damage, Multistrike."
+          - "Add at 38: Generosity, Cast when Damage Taken, Immortal Call."
+          - "Keep Summon Raging Spirit's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -276,12 +269,12 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Jewels
             mods:
               - Minion Damage
               - Minion Life
-            note: Any minion jewel is useful.
+            note: "Look for minion damage or life."
         crafting:
           - slot: Weapon
             mods:
@@ -344,8 +337,7 @@ steps:
         goals:
           - Six-link Summon Raging Spirit and reach 2,000 life; cap elemental
             resistances first.
-          - The 6-link is the largest damage step; do not skip it for a rare
-            chest.
+          - "Prioritise six links over better chest modifiers."
         lookFor:
           - slot: Body Armour
             mods:
@@ -428,7 +420,7 @@ steps:
         gemQuality: 0
         enemyLevel: 75
         goals:
-          - A 5-link clears white maps; start saving for the 6-link body.
+          - "Use a 5-link in white maps; save for six links."
           - Cap resistances and reach 3,000 life before red maps.
         lookFor:
           - slot: Weapon
@@ -495,9 +487,8 @@ steps:
         gemQuality: 20
         enemyLevel: 83
         goals:
-          - Six-link the main skill and move to 20% quality gems from this step.
-          - Reach 4,500 life and 6,000 physical max hit; the minions do not tank
-            for you.
+          - "Six-link the main skill and upgrade gems to 20% quality."
+          - "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
         lookFor:
           - slot: Weapon
             mods:
@@ -510,7 +501,7 @@ steps:
               - 6-link
               - Life
               - Elemental resistances
-            note: The 6-link is the red-map damage gate.
+            note: "Get six links before red maps."
           - slot: Jewels
             mods:
               - Minion Damage

@@ -9,56 +9,48 @@
   "ascendancyId": "titan",
   "family": "melee",
   "mainSkill": "Boneshatter",
-  "summary": "A mace Warrior that primes a pack with a Slam and then detonates it with Boneshatter. In 1.0 every Slam attacks at 100% of its base attack speed, so Leap Slam is a fast primer rather than a wind-up, and Boneshatter grants an Endurance Charge whenever its shockwave stuns — the mitigation arrives with the damage. Armour break lasts 15 seconds and removes 25% of the target's armour, so one broken rare stays broken for the pack. Titan turns the same swings into armour, life and small-passive scaling, and the endgame spine is a tower shield, block and the Endurance charges the detonator keeps paying out.",
+  "summary": "Prime enemies for stun with a mace slam, then detonate the pack with Boneshatter. Endurance Charges, armour and a tower shield provide the defensive backbone.",
   "pros": [
     {
-      "text": "Boneshatter clears a whole primed pack in one swing",
+      "text": "Explosive pack clear",
       "weight": 3
     },
     {
-      "text": "The detonator hands out Endurance Charges in 1.0",
+      "text": "Generates Endurance Charges",
       "weight": 3
     },
     {
-      "text": "No required unique for the campaign or early maps",
+      "text": "No required campaign unique",
       "weight": 3
     },
     {
-      "text": "One mace, one shield and two warcries is the whole loadout",
+      "text": "Simple rare gear upgrades",
       "weight": 2
     },
     {
-      "text": "Armour break holds for 15 seconds, so a rare stays broken",
-      "weight": 2
-    },
-    {
-      "text": "Rares are the upgrade path, so trade stays cheap",
+      "text": "Long armour-break window",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Nothing dies until it is primed; the loop needs a primer first",
+      "text": "Needs a primed target",
       "weight": 3
     },
     {
-      "text": "Slow boss telegraphs still punish a missed dodge roll",
+      "text": "Slow attacks require careful dodges",
       "weight": 3
     },
     {
-      "text": "Giant's Blood triples weapon attribute requirements",
+      "text": "Giant’s Blood triples weapon attribute requirements",
       "weight": 2
     },
     {
-      "text": "Open arenas and spread packs waste the shockwave",
+      "text": "Spread enemies reduce clear",
       "weight": 2
     },
     {
-      "text": "Colossal Capacity spends an ascendancy award on inventory slots",
-      "weight": 2
-    },
-    {
-      "text": "Single target leans on a weapon swap to Hammer of the Gods",
+      "text": "Boss swap needs comparable spare maces",
       "weight": 2
     }
   ],
@@ -629,7 +621,6 @@
             }
           ],
           "watch": "Read the glowing orb that marks an enemy Primed for Stun before you spend the detonator; a Boneshatter on an unprimed target is a wasted swing and most of your mana. 1.0 runs every Slam at 100% of its base attack speed, so attack speed on the level-1 mace buys very little — physical damage on the weapon and life on the armour carry the act.",
-          "reason": "The prime-then-detonate loop is stated by both 0.5.5 references and every gem name is a pinned RePoE 0.5.5.10 name; the 1.0 Slam speed and the Endurance charge are patch facts, not measurements. Level 1 has no passive point, so the checkpoint is empty by rule.",
           "goals": [
             "Learn to read the Primed for Stun marker before pressing Boneshatter.",
             "Buy the highest physical damage two-hand mace the Act 1 vendor offers.",
@@ -699,7 +690,6 @@
             }
           ],
           "watch": "Leap Slam only primes reliably when the landing overlaps the enemy; aim at their feet instead of their chest, then roll out of the landing animation before you press Boneshatter. Enable Herald of Ash with the Act 1 Spirit reward first — the gem does nothing until it is switched on.",
-          "reason": "Both 0.5.5 references use Leap Slam as the campaign primer and name the animation cancel; gem names are pinned RePoE 0.5.5.10 and no PoB2 import exists for this step.",
           "goals": [
             "Enable Herald of Ash with the Act 1 Spirit reward.",
             "Take Brutal on the tree for stun buildup and melee damage.",
@@ -770,7 +760,6 @@
             }
           ],
           "watch": "Holy Descent is the only recovery this build has before leech, so do not drop it for a damage support on the primer. Impact Force also carries a Surpassing chance for a self-cast Slam to cause an Aftershock, which is the first aftershock source in the build; it pays out on Leap Slam, not on Boneshatter.",
-          "reason": "Holy Descent and armour recovery are consistent across both 0.5.5 references; the node picks and the tree route are authored against the pinned 1.0.0 tree and nothing here is measured.",
           "goals": [
             "Take Impact Force and the Warrior stun-buildup connectors.",
             "Keep a rare body armour with armour and life as soon as it drops.",
@@ -834,7 +823,9 @@
             },
             {
               "slot": "Warcry",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry"
@@ -849,7 +840,6 @@
             }
           ],
           "watch": "Set Seismic Cry and Infernal Cry to Weapon Set 2 and everything else to Weapon Set 1. If the warcries sit on the same set as Leap Slam they overwrite each other's empowerment and the Earthshatter burst disappears. The level-22 checkpoint also refunds the area connectors it borrowed at 14; they return at 31, so do not read the respec as a loss.",
-          "reason": "The warcry weapon-set split and the Earthshatter plus Seismic Cry sequence are stated by the Maxroll reference; the Titan leveling note from the second reference agrees on warcry timing. The respec into the mace cluster is authored against the pinned 1.0.0 topology and is not measured.",
           "goals": [
             "Finish the first Trial of the Sekhemas at level 22 and take Stone Skin.",
             "Bind Seismic Cry and Infernal Cry to Weapon Set 2.",
@@ -915,7 +905,9 @@
             },
             {
               "slot": "Warcry",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry"
@@ -930,7 +922,6 @@
             }
           ],
           "watch": "Shockwaves only pays out if you stunned with a two-hand melee weapon recently, so it is dead weight on a weapon set that holds a one-hand mace. Cap fire, cold and lightning first; an armour node is worth nothing against a resistance hole, and armour break does nothing for a target you cannot survive.",
-          "reason": "Both 0.5.5 references say to cap resistances before damage and treat armour as the primary mitigation; Shockwaves and Sturdy Metal are authored picks under the pinned 1.0.0 geometry. The armour-break window is a 1.0 patch fact.",
           "goals": [
             "Reach 75% in all three elemental resistances.",
             "Buy a six-slot body armour with the highest armour value you can afford.",
@@ -977,12 +968,14 @@
           "id": "maps-shield",
           "level": 45,
           "label": "Giant's Blood, a tower shield and the second trial",
-          "summary": "Giant's Blood lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the defensive layer the campaign never had. The second trial award buys Colossal Capacity and Hulking Form and refunds Stone Skin, because the pinned Titan topology puts Hulking Form behind Colossal Capacity. Hammer of the Gods moves to Weapon Set 2 for rares and bosses.",
+          "summary": "Take Giant’s Blood to equip a two-handed mace alongside a tower shield. Refund Stone Skin for Colossal Capacity and Hulking Form; equip Hammer of the Gods on set II for rares and bosses.",
           "main": "Boneshatter",
           "gems": [
             {
               "slot": "Detonator (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Boneshatter",
                 "Brutality II",
@@ -993,7 +986,9 @@
             },
             {
               "slot": "Primer and movement (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam",
                 "Magnified Area II",
@@ -1002,7 +997,9 @@
             },
             {
               "slot": "Spikes (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Earthshatter",
                 "Seismic Cry"
@@ -1010,7 +1007,9 @@
             },
             {
               "slot": "Warcry (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry"
@@ -1018,7 +1017,9 @@
             },
             {
               "slot": "Hammer (Weapon Set 2)",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Hammer of the Gods"
               ]
@@ -1032,7 +1033,6 @@
             }
           ],
           "watch": "Giant's Blood triples the attribute requirements of the mace and halves the life Strength gives you. Do not allocate it until the strength is already on gear and on the tree, and prefer a mace with reduced attribute requirements over a higher damage one you cannot equip. Defender's Resolve comes with this path; its 'Heavy Stun buildup empties 50% faster' fights the stun loop and is the first notable refunded at level 85.",
-          "reason": "Giant's Blood with a shield, the Colossal Capacity path into Hulking Form and the Hammer of the Gods weapon set are all stated by the Maxroll reference; the second reference independently runs a one-hand mace with a tower shield on Titan. The respec away from Stone Skin is forced by the pinned Titan topology, and nothing is measured.",
           "goals": [
             "Only take Giant's Blood once the mace requirement is already met.",
             "Respec Stone Skin into Colossal Capacity and Hulking Form at the second trial.",
@@ -1086,7 +1086,9 @@
           "gems": [
             {
               "slot": "Detonator (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Boneshatter",
                 "Brutality II",
@@ -1097,7 +1099,9 @@
             },
             {
               "slot": "Primer and movement (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam",
                 "Magnified Area II",
@@ -1107,7 +1111,9 @@
             },
             {
               "slot": "Spikes (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Earthshatter",
                 "Seismic Cry"
@@ -1115,7 +1121,9 @@
             },
             {
               "slot": "Warcry (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry"
@@ -1123,7 +1131,9 @@
             },
             {
               "slot": "Hammer (Weapon Set 2)",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Hammer of the Gods",
                 "Tireless"
@@ -1138,7 +1148,6 @@
             }
           ],
           "watch": "Aftershock chance belongs to the Slam opener, not to Boneshatter itself. If you are short on links, keep the armour-break support on the detonator and the aftershock sources on Leap Slam; reversing that wastes both. Molten Fissure is not a replacement here: its 1.0 aftershocks are 70% weaker, so the fissure variant loses to the Earthshatter spike slot.",
-          "reason": "The ascendancy order follows the first three awards named by the Maxroll reference; the aftershock and jagged-ground clusters are authored routes through the pinned 1.0.0 tree. The 70% weaker Molten Fissure aftershock is a 1.0 patch fact; nothing in the step is measured.",
           "goals": [
             "Take Mysterious Lineage as the third award.",
             "Finish Aftershocks, Behemoth and the jagged-ground nodes.",
@@ -1182,7 +1191,9 @@
           "gems": [
             {
               "slot": "Detonator (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Boneshatter",
                 "Brutality II",
@@ -1193,7 +1204,9 @@
             },
             {
               "slot": "Primer and movement (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam",
                 "Magnified Area II",
@@ -1203,7 +1216,9 @@
             },
             {
               "slot": "Spikes (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Earthshatter",
                 "Seismic Cry"
@@ -1211,7 +1226,9 @@
             },
             {
               "slot": "Warcry (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry",
@@ -1220,7 +1237,9 @@
             },
             {
               "slot": "Hammer (Weapon Set 2)",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Hammer of the Gods"
               ]
@@ -1241,7 +1260,6 @@
             }
           ],
           "watch": "The refund is the point of the step: Defender's Resolve makes heavy stun buildup empty 50% faster, which is the opposite of what a Boneshatter loop wants. Drop Stun Threshold, Block and Defender's Resolve, take Endurance and both Endurance Charge Duration nodes, and keep the block you already have on the shield. Berserk drains life whenever rage is not being spent, so it is only safe with both Vitality tiers and Holy Descent running.",
-          "reason": "The Endurance package is an authored response to the 1.0 Boneshatter charge gain and to the pinned Defender's Resolve text, which the tree export spells out as faster heavy-stun buildup decay. The exchange is equal-cost and legal in the 1.0.0 tree; no source measures it and no PoB2 checkpoint exists.",
           "goals": [
             "Refund Defender's Resolve, the Stun Threshold node and the Block node before it.",
             "Take Endurance and both Endurance Charge Duration nodes.",
@@ -1282,7 +1300,9 @@
           "gems": [
             {
               "slot": "Detonator (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Boneshatter",
                 "Brutality II",
@@ -1293,7 +1313,9 @@
             },
             {
               "slot": "Primer and movement (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam",
                 "Magnified Area II",
@@ -1303,7 +1325,9 @@
             },
             {
               "slot": "Spikes (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Earthshatter",
                 "Seismic Cry"
@@ -1311,7 +1335,9 @@
             },
             {
               "slot": "Warcry (Weapon Set 1)",
-              "weaponSets": [1],
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
                 "Raging Cry"
@@ -1319,7 +1345,9 @@
             },
             {
               "slot": "Hammer (Weapon Set 2)",
-              "weaponSets": [2],
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Hammer of the Gods",
                 "Tireless"
@@ -1340,7 +1368,6 @@
             }
           ],
           "watch": "The last points are defensive on purpose. Moving them into damage is only correct once the mace carries melee levels and block is already high without them, and the Endurance package stays worth more than a second damage wheel because the detonator keeps refreshing it. Re-check the mace's attribute requirement before every Giant's Blood-era weapon swap.",
-          "reason": "This is an authored level-100 target under the pinned 1.0.0 tree; no source provides a measured level-100 character and nothing here is imported from PoB2.",
           "goals": [
             "Finish Towering Shield, Unstoppable Barrier and Voll's Protection.",
             "Get armour applying to elemental damage before any further damage node.",
@@ -1399,37 +1426,33 @@
   ],
   "guide": {
     "summary": {
-      "text": "Boneshatter Titan is a mace Warrior that primes a pack with a Slam and then detonates it. In 1.0 every Slam attacks at 100% of its base attack speed, so Leap Slam is a fast primer instead of a wind-up; Boneshatter's shockwave carries the damage and grants an Endurance Charge whenever it stuns. Armour break lasts 15 seconds and removes 25% of the target's armour, so a broken rare stays broken for the rest of the pack. Titan supplies the bulk, first Stone Skin in the campaign and then Hulking Form and Mysterious Lineage, while the endgame spine is a tower shield, block, armour and the Endurance charges the detonator keeps paying out. Molten Fissure is not used anywhere in this guide: its 1.0 aftershocks are 70% weaker, so a fissure variant does not pay for a link. Everything here is authored against the pinned 1.0.0 tree export; gem and item facts are still RePoE 0.5.5.10.",
+      "text": "Leap Slam becomes your opener once available. Aim for tightly grouped enemies and detonate a primed target instead of swinging blindly. Armour break lasts 15 seconds and lowers enemy armour by 25%. For tougher enemies, use Earthshatter spikes and warcries; Hammer of the Gods is an optional weapon-swap payoff.",
       "facts": [
-        "Pinned data: official 1.0.0 passive-tree export, RePoE 0.5.5.10 gems and items, PoB2 0.25.0 share codes. Every editorial reference is 0.5.5, so none of its numbers are a repository measurement.",
-        "1.0 fact: Slam skills are normalised to 100% of their base attack speed. The leveling plan assumes that speed; it is not a measured DPS figure.",
         "1.0 fact: Boneshatter grants an Endurance Charge when it stuns. The Endurance notable at level 85 raises the cap and the duration; it does not create the charge.",
-        "1.0 fact: armour break lasts 15 seconds and reduces the target's armour by 25%. Armour Break supports are taken for that window, not for a measured damage gain.",
         "1.0 fact: Molten Fissure aftershocks deal 70% less damage, so this guide keeps the Earthshatter spike slot and authors no fissure variant.",
-        "No unique is required to finish the campaign. Jarngreipr is optional and its 1.0 availability is UNKNOWN with rare gloves as the fallback."
+        "No unique is required to finish the campaign. Jarngreipr is optional and its 1.0 availability is uncertain with rare gloves as the fallback."
       ]
     },
     "leveling": {
-      "text": "Level as a normal mace Warrior and treat Boneshatter as the payoff, not the opener. Until Leap Slam exists, Rolling Slam's first hit is the primer and Mace Strike covers the gap between packs. Take the Act 1 Spirit reward so Herald of Ash can run, take Holy Descent on Leap Slam so every landing leaves Consecrated Ground, and take the level-22 trial award into Stone Skin because armour is the cheapest defence on this side of the tree. At 22 the tree also refunds its temporary area points into the mace cluster and re-adds them at 31; both moves are part of one route, not a change of plan. Resistances come before damage on gear at every checkpoint, the sources agree on that, and by the Interlude you want a two-hand mace with physical damage, added physical damage and melee levels plus a spare one-hander for the later Hammer of the Gods set.",
+      "text": "Prime with Rolling Slam until Leap Slam unlocks, then use Boneshatter on the primed target. Mace Strike fills gaps. Collect Act 1 Spirit for Herald of Ash and link Holy Descent to Leap Slam for recovery. Take Stone Skin at the first trial. At 22, move temporary area points into mace damage; restore them at 31. Upgrade resistances, life, armour and physical mace damage.",
       "facts": [
         "Rolling Slam until Leap Slam, then Leap Slam is the only primer.",
-        "Stone Skin is the level-22 award and is refunded at 45 for the Colossal Capacity path into Hulking Form, which the pinned topology forces.",
         "Mace Strike is the default attack and gets no support slot.",
         "Armour and life on gear before damage; resistances before both."
       ]
     },
     "maps": {
-      "text": "Maps begin with two chores: cap fire, cold and lightning at 75%, and buy the highest armour body armour you can afford, because body armour is where most physical reduction comes from. Shockwaves and Sturdy Metal convert that armour and the two-hand stuns into area and mitigation, and Armour Break II or III goes on the detonator so one 15-second, 25% break covers the pack. Take Giant's Blood only when the mace requirement is already met; it lets the two-hand mace sit in Weapon 1 with a tower shield in the off-hand, which is the blocking layer both references run on this archetype. The second award refunds Stone Skin for Colossal Capacity and Hulking Form, the third is Mysterious Lineage. Defender's Resolve arrives with the shield path but its 'Heavy Stun buildup empties 50% faster' works against the stun loop, so it is refunded at 85 for the Endurance package.",
+      "text": "Cap elemental resistances at 75% and upgrade body armour. Use Armour Break II or III to sustain a 15-second break. Take Giant’s Blood only after meeting triple weapon requirements; pair the two-hander with a tower shield. Refund Stone Skin for Colossal Capacity and Hulking Form at the second award, then take Mysterious Lineage. Refund Defender’s Resolve at 85 for Endurance Charge nodes.",
       "facts": [
         "Giant's Blood triples martial weapon attribute requirements and halves the life Strength grants.",
         "Block and armour, not evasion, are the defensive layers.",
-        "Hulking Form sits behind Colossal Capacity in the pinned Titan topology, so the level-45 respec away from Stone Skin is structural.",
+        "Refund Stone Skin at 45 to reach Hulking Form through Colossal Capacity.",
         "Armour break holds for 15 seconds at 25%, so one application covers a pack and a boss window.",
         "Defender's Resolve is allocated at 45 and refunded at 85 because its faster heavy-stun decay fights the Boneshatter loop."
       ]
     },
     "bossing": {
-      "text": "Single target is a fixed order: pre-stack Earthshatter spikes on the boss before it activates, detonate them with Seismic Cry to force the first heavy stun, then apply the armour break with Boneshatter and only afterwards swap to an Infernal Cry-empowered Hammer of the Gods. The break lands first because it lasts 15 seconds and the hammer window is short. The Maxroll reference is explicit that the swap is only worth doing with two spare maces of similar quality to the main weapon, so with one good mace skip the swap and keep Earthshatter cycling. While clearing, the loop is Leap Slam into the pack, dodge roll out of the landing, Boneshatter the primed target, dodge roll again; the Endurance Charges that shockwave stuns generate are the mitigation that makes the second roll affordable. Sources: https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide (Cptn Garbage, 0.5.5 Forbidden Rites, updated 2026-09-04), https://mobalytics.gg/poe-2/profile/carnarius/builds/0-5-shield-wall-armor-stack-titan (Carnarius, 0.5.5 Forbidden Rites, updated 2026-09-25) and https://poebuilds.cc/poe2/build/To6robxf8xw (Bajheera, 0.5.5 Boneshatter and Shield Wall Titan). All three were read 2026-12-07 and are used as dated editorial references, not as 1.0 measurements.",
+      "text": "Pre-stack Earthshatter spikes, detonate with Seismic Cry for heavy stun, apply armour break with Boneshatter, then use Infernal Cry and Hammer of the Gods on the swap. Only swap with two comparable spare maces; otherwise continue Earthshatter. For packs, Leap Slam in, dodge, detonate the primed target and dodge again.",
       "facts": [
         "Boss order: Earthshatter spikes, Seismic Cry, armour-broken Boneshatter, then Hammer of the Gods on the swap.",
         "Only weapon swap with two comparable spare maces.",
@@ -1443,10 +1466,9 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from Cptn Garbage (Maxroll), Carnarius (Mobalytics) and Bajheera (poebuilds.cc) 0.5.5 Titan references.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
-        "Requested crossbow variant recorded as UNKNOWN: Boneshatter requires a mace, so the guide authors the documented mace Titan with an explicit fallback.",
-        "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+        "Initial guide.",
+        "Requested crossbow variant recorded as uncertain: Boneshatter requires a mace, so the guide authors the documented mace Titan with an explicit fallback.",
+        "Nine steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
@@ -1455,7 +1477,7 @@
       "notes": [
         "Added the tower shield to Weapon 2 from level 45 and clarified that Hammer of the Gods sits on a second weapon set.",
         "Documented the forced Stone Skin to Colossal Capacity respec, the inventory-slot trade and the Defender's Resolve downside.",
-        "Softened the Crushing Impacts rule to a Maxroll report with an UNKNOWN priming penalty, and corrected the Sturdy Metal and Aftershocks wording.",
+        "Clarified the uncertain Crushing Impacts priming penalty and corrected Sturdy Metal and Aftershocks.",
         "Aligned the campaign charm counts with the belt slots and removed the level-85 tree overshoot."
       ]
     },
@@ -1463,18 +1485,16 @@
       "season": "forbidden-rites",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+        "Updated passive routes for the new league."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0: Boneshatter now grants an Endurance Charge on stun, armour break lasts 15 seconds at 25%, and every Slam attacks at 100% of base attack speed, so the primer loop and the gear advice are rewritten around those facts.",
-        "Rebuilt the passive tree against the official 1.0.0 export: at level 85 the Defender's Resolve block trio is refunded for Endurance and two Endurance Charge Duration nodes, an equal-cost swap that stops fighting the heavy-stun loop.",
-        "Dropped the Shockwave Totem slot and kept Earthshatter as the spike tool; the guide authors no Molten Fissure variant because its 1.0 aftershocks are 70% weaker.",
-        "Step labels now carry the modelled level. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+        "Boneshatter now grants an Endurance Charge on stun, armour break lasts 15 seconds at 25%, and every Slam attacks at 100% of base attack speed, so the primer loop and the gear advice are rewritten around those facts.",
+        "At level 85, refund Defender’s Resolve for Endurance and two Endurance Charge Duration nodes.",
+        "Dropped the Shockwave Totem slot and kept Earthshatter as the spike tool; the guide authors no Molten Fissure variant because its 1.0 aftershocks are 70% weaker."
       ]
     }
   ],
