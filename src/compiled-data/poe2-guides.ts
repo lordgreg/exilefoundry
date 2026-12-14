@@ -14,6 +14,7 @@ import stormblastBoltsTactician from '../builds-poe2/stormblast-bolts-tactician.
 import trinityCycloneMasterAtArms from '../builds-poe2/trinity-cyclone-master-at-arms.json';
 import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import chargedSlashMasterOfArms from '../builds-poe2/charged-slash-master-of-arms.json';
+import infiltratorTraps from '../builds-poe2/infiltrator-traps.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -125,6 +126,7 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   trinityCycloneMasterAtArms as unknown as Poe2Guide,
   shieldWallWarbringer as unknown as Poe2Guide,
   chargedSlashMasterOfArms as unknown as Poe2Guide,
+  infiltratorTraps as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
