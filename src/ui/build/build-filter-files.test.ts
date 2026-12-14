@@ -3,7 +3,7 @@ import { BUILDS } from '../../compiled-data/builds.ts';
 import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
 import { compileLocalPoe2Filter, POE2_LOCAL_BUILDS } from '../poe2/local-candidate.ts';
 import {
-  filterBelongsToGuide, generatePoe1BuildFilter, poe1BuildFilterState,
+  filterBelongsToGuide, filterNeedsContentCheck, generatePoe1BuildFilter, poe1BuildFilterState,
   poe2BuildFilterState, recommendedFilterPhase, recommendedStrictness,
 } from './build-filter-files.ts';
 
@@ -32,6 +32,8 @@ describe('inline build filters', () => {
     expect(new URLSearchParams(file.selection!).get('build')).toBe(id);
     expect(new URLSearchParams(file.selection!).get('strictness')).toBe('uber');
     expect(filterBelongsToGuide(file, 'poe1', id)).toBe(true);
+    expect(filterNeedsContentCheck(file, 'poe1', file.presetVersion!)).toBe(true);
+    expect(filterNeedsContentCheck({...file, formatVersion: file.formatVersion! + 1}, 'poe1', file.presetVersion!)).toBe(false);
     expect(filterBelongsToGuide(file, 'poe2', id)).toBe(false);
     expect(filterBelongsToGuide(file, 'poe1', 'other')).toBe(false);
     expect(filterBelongsToGuide({ ...file, ambiguous: true }, 'poe1', id)).toBe(false);
@@ -48,6 +50,8 @@ describe('inline build filters', () => {
       const file = info(compiled.artifact.fileName, compiled.artifact.text);
       expect(file.name).toMatch(/maps-strict\.filter$/);
       expect(filterBelongsToGuide(file, 'poe2', id)).toBe(true);
+      expect(filterNeedsContentCheck(file, 'poe2', file.presetVersion!)).toBe(true);
+      expect(filterNeedsContentCheck({...file, formatVersion: file.formatVersion! + 1}, 'poe2', file.presetVersion!)).toBe(false);
       expect(filterBelongsToGuide(file, 'poe1', id)).toBe(false);
       expect(filterBelongsToGuide({ ...file, name: 'foreign.filter' }, 'poe2', id)).toBe(false);
       expect(filterBelongsToGuide({ ...file, selection: 'mode=family&family=minion' }, 'poe2', id)).toBe(false);

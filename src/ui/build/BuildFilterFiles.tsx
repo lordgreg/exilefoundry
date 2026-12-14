@@ -5,7 +5,6 @@ import { FILTER_PREFIX, POE2_FILTER_PREFIX } from '../../core/site.ts';
 import { filterUpdateKind, parseFilterHeader, readFilterText, sameFileName, type FilterFileInfo } from '../../sync/file-system.ts';
 import { loadWriteSnapshot } from '../../sync/handles.ts';
 import { hashText } from '../../sync/snapshot.ts';
-import { FILTER_FORMAT_VERSION } from '../../core/filter/version.ts';
 import { poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { APP_VERSION } from '../../version.ts';
 import { downloadFilter } from '../download.ts';
@@ -18,7 +17,7 @@ import { useFiltersFolder } from '../save/useFiltersFolder.ts';
 import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import FolderSyncPanel, { type FolderSyncState } from '../save/FolderSyncPanel.tsx';
 import type { SyncNotice } from '../save/SyncToast.tsx';
-import { filterBelongsToGuide, generatePoe1BuildFilter, poe1BuildFilterState, poe2BuildFilterState, recommendedFilterPhase, recommendedStrictness, type GuidePhase } from './build-filter-files.ts';
+import { filterBelongsToGuide, filterNeedsContentCheck, generatePoe1BuildFilter, poe1BuildFilterState, poe2BuildFilterState, recommendedFilterPhase, recommendedStrictness, type GuidePhase } from './build-filter-files.ts';
 
 interface Props {
   game: 'poe1' | 'poe2';
@@ -86,9 +85,7 @@ function useBuildFilterSync({
   const pending = owned.filter((file) => filterUpdateKind(file, APP_VERSION, presetVersion));
   // A build profile can change without a new app or global preset version.
   // Check same-version snapshots as well; never downgrade a newer release.
-  const candidates = owned.filter((file) => pending.includes(file) ||
-    (file.appVersion === APP_VERSION && file.presetVersion === presetVersion &&
-      file.formatVersion === FILTER_FORMAT_VERSION));
+  const candidates = owned.filter((file) => filterNeedsContentCheck(file, game, presetVersion));
   useEffect(() => {
     if (lastFolder.current !== folder.handle) {
       lastFolder.current = folder.handle;
