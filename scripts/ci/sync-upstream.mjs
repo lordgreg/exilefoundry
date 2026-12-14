@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BOT_EMAIL, findNonBotCommits, parseCommitLines, unexpectedPaths } from './propose-refresh.mjs';
+import { BOT_EMAIL, findNonBotCommits, parseCommitLines, shouldDispatchCI, unexpectedPaths } from './propose-refresh.mjs';
 import { sources } from './upstream-sources.mjs';
 
 const base = 'develop';
@@ -115,7 +115,7 @@ export function reportBody(reports, commits) {
     '',
     'Validation: source changes are isolated, path-checked and committed independently. Failed source transactions are rolled back. Publication requires successful full build/tests and pinned PoB1/PoB2 export checks on the combined result.',
     'Authored guides, manually reviewed approvals and game configurations are not rewritten. Review-required source movements are reported without changing their approved pins.',
-    'CI is dispatched explicitly on the rolling branch after publication.',
+    'CI runs automatically with the GitHub App; otherwise it is dispatched explicitly on the rolling branch after publication.',
   ].join('\n') + '\n';
 }
 async function generate() {
@@ -152,7 +152,8 @@ function publish() {
   if (state.head !== state.remote) git('push', 'origin', `HEAD:refs/heads/${branch}`);
   if (state.pr) command('gh', ['pr', 'edit', String(state.pr), '--title', title, '--body-file', bodyPath()]);
   else command('gh', ['pr', 'create', '--base', base, '--head', branch, '--title', title, '--body-file', bodyPath()]);
-  command('gh', ['workflow', 'run', 'ci.yml', '--ref', branch]);
+  if (shouldDispatchCI()) command('gh', ['workflow', 'run', 'ci.yml', '--ref', branch]);
+  else console.log('GitHub App publication triggers pull-request CI automatically.');
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
