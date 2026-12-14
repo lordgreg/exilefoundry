@@ -16,6 +16,10 @@ import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import chargedSlashMasterOfArms from '../builds-poe2/charged-slash-master-of-arms.json';
 import infiltratorTraps from '../builds-poe2/infiltrator-traps.json';
 import orbOfStormsStormweaver from '../builds-poe2/orb-of-storms-stormweaver.json';
+import ravenousSwarmInfernalist from '../builds-poe2/ravenous-swarm-infernalist.json';
+import sparkStormweaver from '../builds-poe2/spark-stormweaver.json';
+import assassinShroud from '../builds-poe2/assassin-shroud.json';
+import heraldOfChayulaAcolyteOfChayula from '../builds-poe2/herald-of-chayula-acolyte-of-chayula.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings } from '../core/builds/ratings.ts';
 import type {
@@ -129,6 +133,10 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   chargedSlashMasterOfArms as unknown as Poe2Guide,
   infiltratorTraps as unknown as Poe2Guide,
   orbOfStormsStormweaver as unknown as Poe2Guide,
+  ravenousSwarmInfernalist as unknown as Poe2Guide,
+  sparkStormweaver as unknown as Poe2Guide,
+  assassinShroud as unknown as Poe2Guide,
+  heraldOfChayulaAcolyteOfChayula as unknown as Poe2Guide,
 ];
 
 export function getPoe2Guide(id: string): Poe2Guide | undefined {

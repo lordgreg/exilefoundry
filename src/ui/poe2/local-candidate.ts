@@ -34,6 +34,9 @@ const AUTHORED_BUILD_CLASSES: Readonly<Record<string, readonly string[]>> = {
   'entangle-oracle': ['Staves'],
   'charged-slash-master-of-arms': ['One Hand Swords', 'Two Hand Swords'],
   'orb-of-storms-stormweaver': ['Staves'],
+  'spark-stormweaver': ['Staves'],
+  'assassin-shroud': ['Daggers', 'Traps'],
+  'herald-of-chayula-acolyte-of-chayula': ['Quarterstaves', 'One Hand Maces', 'Two Hand Maces', 'Spears'],
 };
 
 function authoredClasses(buildId: string): readonly string[] {
