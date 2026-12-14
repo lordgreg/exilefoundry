@@ -9,48 +9,48 @@
   "ascendancyId": "stormweaver",
   "family": "caster",
   "mainSkill": "Arc",
-  "summary": "A Sorceress that clears with Arc and pays for it from a mana pool: Orb of Storms supplies the Lightning Infusion, Mana Tempest and Sigil of Power supply the multipliers, and Archmage converts maximum mana into lightning damage while an energy shield pool carries the defence to Chaos Inoculation. 1.0 halves the infusion to 100% more and leaves no cheap critical scaling, so the plan scales mana, shock and cast speed.",
+  "summary": "Chain Arc through packs, amplify lightning with Orb of Storms, and turn maximum mana into damage and protection. Energy Shield supports the eventual Chaos Inoculation switch.",
   "pros": [
     {
-      "text": "Screen-wide clear from chained Arc bursts",
+      "text": "Wide chaining clear",
       "weight": 3
     },
     {
-      "text": "No required unique to finish the campaign or reach maps",
+      "text": "No required campaign unique",
       "weight": 3
     },
     {
-      "text": "Mana gear is cheap compared with crit gear",
+      "text": "Affordable mana-based gear",
       "weight": 2
     },
     {
-      "text": "Every maximum Mana roll is both a damage and a Force of Will buffer roll",
+      "text": "Mana improves damage and mitigation",
       "weight": 2
     },
     {
-      "text": "Chaos Inoculation removes chaos damage and bleeding at the Atlas stage",
+      "text": "Chaos Inoculation for endgame defence",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Boss damage is a five-button combo, not one button",
+      "text": "Multi-skill boss rotation",
       "weight": 3
     },
     {
-      "text": "Mana sustain is the real limit until Archmage and Mana Remnants",
+      "text": "Mana sustain limits casting",
       "weight": 3
     },
     {
-      "text": "1.0 halves Lightning Infused to 100% more, so an uninfused Arc is weaker than 0.5.5 guides imply",
+      "text": "Arc needs Lightning Infusion",
       "weight": 2
     },
     {
-      "text": "Chaos Inoculation is fragile until the shield pool is large",
+      "text": "Requires substantial Energy Shield before Chaos Inoculation",
       "weight": 2
     },
     {
-      "text": "Two weapon sets must be assigned correctly so Sigil of Power sits in the right set",
+      "text": "Weapon-set assignments matter",
       "weight": 2
     }
   ],
@@ -618,7 +618,7 @@
           "id": "campaign-spark",
           "level": 1,
           "label": "Spark, Frost Bomb and Flame Wall",
-          "summary": "A Sorceress starts as a Spark character, not an Arc one. Spark clears packs, Frost Bomb and Flame Wall open on rares and bosses, and nothing here assumes Arc, a Spirit reservation or an ascendancy. The 0.5.5 Maxroll progression does not put Arc in the bar until level 14, so the first act is a different build that happens to share a class.",
+          "summary": "Start with Spark for packs and Frost Bomb plus Flame Wall for rares and bosses. Arc unlocks at 14; no Spirit reservation or ascendancy is needed yet.",
           "main": "Spark",
           "gems": [
             {
@@ -642,8 +642,7 @@
               ]
             }
           ],
-          "watch": "Buy the highest spell damage caster weapon the Act 1 vendor offers and do not socket a support you cannot pay for: mana, not damage, is the Act 1 limit. The tree is trimmed to the legal budget here; the next step adds cast speed and the first Energy Shield notables.",
-          "reason": "Authored from the 0.5.5 Maxroll and Mobalytics leveling progressions; no 1.0 measurement exists and gem behaviour is pinned RePoE 0.5.5.10.",
+          "watch": "Buy the highest spell damage caster weapon the Act 1 vendor offers and do not socket a support you cannot pay for: mana, not damage, is the Act 1 limit. Take cast speed and Energy Shield next.",
           "goals": [
             "Take the spell damage path to Raw Power; the four smalls are the only damage the start offers.",
             "Bank the Act 1 Spirit reward from the King in the Mists instead of reserving it immediately.",
@@ -712,7 +711,6 @@
             }
           ],
           "watch": "Overabundance I raises the orb limit so two orbs overlap on a boss. Casting from outside the orb wastes the cast; the extra zaps only happen inside it. The tree adds cast speed and the Energy Shield notables next, because the Sorceress start has no shock cluster within the level-14 budget.",
-          "reason": "Authored; the level-6 Orb of Storms gate is stated by the Maxroll reference and the Mobalytics Act 1 setup uses the same orb-plus-Spark loop.",
           "goals": [
             "Buy a second caster weapon for the debuff links and keep it on the other weapon set.",
             "Take Practiced Signs and the cast speed smalls before the next damage cluster.",
@@ -745,7 +743,7 @@
           "id": "campaign-arc",
           "level": 14,
           "label": "Arc replaces Spark",
-          "summary": "At 14 Arc becomes the clear skill: cast Orb of Storms first, then Arc. The orb is the engine because a consumed Lightning Infusion is a large more-damage multiplier, but 1.0 puts it at 100% more, half the 200% that 0.5.5 guides describe, so the infused Arc is no longer a free boss delete. Without an infusion Arc is still a chain that clears white packs.",
+          "summary": "Switch to Arc at 14. Place Orb of Storms first, then consume Lightning Infusion with Arc for 100% more damage. Uninfused Arc can clear ordinary packs.",
           "switchWhen": "Around the Lv 14 checkpoint, switch once you can use Arc. Cast Orb of Storms first, then Arc.",
           "main": "Arc",
           "gems": [
@@ -776,7 +774,6 @@
             }
           ],
           "watch": "Two orbs before the boss spawns, then Arc. Do not open with Arc on a fresh pack: without an infusion you are paying full mana for a fraction of the damage. The 1.0 tree's critical nodes are not worth points in a build that never crits, so do not detour into the crit spoke on the way to the shock nodes.",
-          "reason": "Authored from the 0.5.5 Maxroll skill progression and the Mobalytics Arc support set; the 100% Lightning Infused value is the 1.0 change and the chain count is not re-measured here.",
           "goals": [
             "Level Arc and Orb of Storms together; do not let the orb gem fall behind.",
             "Swap the Act 1 staff for anything with + to Level of all Lightning Skills.",
@@ -855,8 +852,7 @@
               ]
             }
           ],
-          "watch": "Cursed Ground lets you pre-cast Elemental Weakness before the boss is attackable. If mana collapses, drop Mana Tempest rather than Arc: the tempest is the optional half of the combo. The exact 1.0 mana-per-second cost is UNKNOWN against the 0.5.5.10 gem pin, so keep two mana flasks and pick up every Mana Remnant.",
-          "reason": "Authored from the 0.5.5 Maxroll level-22 rotation and the Mobalytics support set. Mana Tempest's per-second cost is 0.5.5 wording; its 1.0 value is UNKNOWN.",
+          "watch": "Pre-cast Elemental Weakness with Cursed Ground. If mana runs dry, drop Mana Tempest rather than Arc. Carry two mana flasks and collect Mana Remnants.",
           "goals": [
             "Take Shocking Limit and the Shock Effect and Mana Regeneration smalls before the mana clusters.",
             "Finish the Trial of the Sekhemas once the Act 2 boss is down; the first trial gate is level 22.",
@@ -889,11 +885,14 @@
           "id": "campaign-trial",
           "level": 31,
           "label": "Constant Gale and Sigil of Power",
-          "summary": "Constant Gale is the first ascendancy award: you have Arcane Surge permanently, which is cast speed and mana regeneration for the whole game. Sigil of Power is a skill gem in the pinned data, so socket it in Weapon Set 2 instead of hunting a staff that grants it; it only climbs while you spend mana inside its radius. This step also takes Alternating Current, the first notable that pays shock magnitude and mana regeneration together.",
+          "summary": "Constant Gale grants permanent Arcane Surge for cast speed and mana regeneration. Socket Sigil of Power in weapon set II and spend mana inside its radius. Take Alternating Current for shock magnitude and mana regeneration.",
           "main": "Arc",
           "gems": [
             {
               "slot": "Main",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Arc",
                 "Rapid Casting II",
@@ -920,10 +919,13 @@
             },
             {
               "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 {
                   "name": "Sigil of Power",
-                  "note": "Skill gem in the pinned RePoE 0.5.5.10 data; no staff grant is assumed."
+                  "note": "Socket this skill gem on weapon set II; no staff grant is needed."
                 }
               ]
             },
@@ -945,7 +947,6 @@
             }
           ],
           "watch": "Long Fuse II slows Frost Bomb's pulse but the exposure lands harder, which is the intended trade. The Sigil is worth casting only on rares and bosses; on trash it costs more mana than it returns. Take Constant Gale, then plan the Trial of Chaos for level 40.",
-          "reason": "Authored from the Maxroll ascendancy order and its Sigil of Power rotation; the pinned gem data confirms Sigil of Power as a skill gem. No measured 1.0 checkpoint exists.",
           "goals": [
             "Take Constant Gale as the first ascendancy award.",
             "Put Sigil of Power in Weapon Set 2 as a gem and keep a caster staff there for the stats.",
@@ -988,6 +989,9 @@
           "gems": [
             {
               "slot": "Main",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Arc",
                 "Rapid Casting II",
@@ -1014,10 +1018,13 @@
             },
             {
               "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 {
                   "name": "Sigil of Power",
-                  "note": "Skill gem in the pinned RePoE 0.5.5.10 data; no staff grant is assumed."
+                  "note": "Socket this skill gem on weapon set II; no staff grant is needed."
                 }
               ]
             },
@@ -1038,7 +1045,6 @@
             }
           ],
           "watch": "Do not equip Archmage the moment it drops: without the Spirit on body and amulet you cannot reserve it and you lose a slot for nothing. Mana Remnants is what keeps the tempest and the sigil affordable. Arcane Intensity on the tree turns the pool itself into spell damage, so a ring with maximum Mana is now a damage item, not filler.",
-          "reason": "Authored from the Maxroll post-campaign Spirit requirement and its ascendancy order; the Spirit numbers are the 0.5.5 reference, not a 1.0 measurement.",
           "goals": [
             "Cap fire, cold and lightning resistance before buying any damage mod.",
             "Take Strike Twice at the level-40 trial and keep buying shock magnitude on the tree.",
@@ -1081,11 +1087,14 @@
           "id": "maps-atlas",
           "level": 70,
           "label": "Chaos Inoculation and the shield pool",
-          "summary": "Chaos Inoculation is the Atlas transition: maximum life becomes 1, chaos damage and bleeding stop mattering, and the energy shield pool has to carry every hit. It is worth taking only after the shield is comfortably larger than the life you give up; the exact breakpoint is not measured here and is UNKNOWN, so respec out if the character starts dying to ordinary hits. The third trial, at level 60, is where Force of Will goes: 20% of damage is taken from mana before life and Arcane Surge scales with missing mana.",
+          "summary": "Switch to Chaos Inoculation only when your Energy Shield pool can comfortably replace life; respec out if ordinary hits kill you. Force of Will from the third trial diverts 20% of damage to mana before life and scales Arcane Surge with missing mana.",
           "main": "Arc",
           "gems": [
             {
               "slot": "Main",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Arc",
                 "Rapid Casting II",
@@ -1112,10 +1121,13 @@
             },
             {
               "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 {
                   "name": "Sigil of Power",
-                  "note": "Skill gem in the pinned RePoE 0.5.5.10 data; no staff grant is assumed."
+                  "note": "Socket this skill gem on weapon set II; no staff grant is needed."
                 }
               ]
             },
@@ -1139,8 +1151,7 @@
               ]
             }
           ],
-          "watch": "Siphon Elements is the automation layer: it can spawn an Elemental Infusion remnant when you freeze, shock or ignite, which reduces how often you have to wait for an orb to expire. Its exact 1.0 trigger behaviour is UNKNOWN at the pinned data; fall back to Orb of Storms expiry if no remnants appear. Take Force of Will at the level-60 trial when your mana pool can carry the split.",
-          "reason": "Authored from the Maxroll Atlas transition to Chaos Inoculation; the shield threshold is authored guidance and explicitly unmeasured.",
+          "watch": "If Siphon Elements does not spawn infusion remnants on ailments, wait for Orb of Storms to expire. Take Force of Will only once your mana pool can handle the split.",
           "goals": [
             "Reach Chaos Inoculation only with a shield pool you trust.",
             "Take Force of Will at the third trial (level 60) for the mana-before-life split and the Arcane Surge scaling.",
@@ -1191,6 +1202,9 @@
           "gems": [
             {
               "slot": "Main",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Arc",
                 "Rapid Casting II",
@@ -1217,6 +1231,9 @@
             },
             {
               "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power",
                 "Prolonged Duration II"
@@ -1241,7 +1258,6 @@
             }
           ],
           "watch": "The Elemental Archon proc is the reason the tree spends four points on Archon duration and effect; if the 1.0 proc does not fire on mana spend for you, Elemental Weakness on Cursed Ground is the fallback trigger. Take Storm's Recollection at the level-75 trial so Mana Remnants reappear and can be collected from further away. The tree takes no critical nodes: 1.0 gives this build no critical scaling worth its points.",
-          "reason": "Authored from the Maxroll endgame outline and the official 1.0.0 tree; the exact Archon proc is UNKNOWN at the pinned data and the fallback is named.",
           "goals": [
             "Take Storm's Recollection at the fourth trial (level 75).",
             "Take Archon of the Storm and keep Elemental Weakness on Cursed Ground as the fallback proc.",
@@ -1289,6 +1305,9 @@
           "gems": [
             {
               "slot": "Main",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Arc",
                 "Rapid Casting II",
@@ -1315,6 +1334,9 @@
             },
             {
               "slot": "Sigil (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Sigil of Power",
                 "Prolonged Duration II"
@@ -1338,8 +1360,7 @@
               ]
             }
           ],
-          "watch": "This is an authored target, not a measured level-100 character. The shock and mana passives are finished well before 100; the last levels are jewels and a staff with real lightning levels, and buying a worse staff for a higher listed dps number is the usual mistake. With 1.0 Lightning Infused at 100% more, shock magnitude and cast speed are worth more per point than a second damage multiplier you cannot keep up.",
-          "reason": "Authored min-max target from the cited references; no PoB2 measurement exists at the pinned patch and none is claimed.",
+          "watch": "Finish jewels and buy a staff with lightning gem levels. With Lightning Infused at 100% more damage, prioritize reliable shock magnitude, cast speed and mana over a burst multiplier you cannot sustain.",
           "goals": [
             "Push 20% quality on Arc, Orb of Storms and Archmage with Gemcutter's Prisms.",
             "Buy shock magnitude and maximum mana on jewels instead of raw spell damage.",
@@ -1400,44 +1421,26 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvs9ToFQ11bs1tMx_SU7cW-l0uie1-as4M6ndmymIhCSMSYADgHZ0tw-xT7hPsnUOQIqUpViynEx3hzcuSQSBg3O-8_eBsp79x-eyIDdMaS7F5SgY-yPCRCZzLpaXo79-_OVsOvqPH588e0_N6t3ip5oXcCX88Qkhz_AdueHs9o3M2eXo44eXL0ckK6jWb2nJLkdXUmVMMa1HJFtRRTPD1Gt2w4rntZH2ngUtNBsRQ9WSmb81Yvh_D0akpFxcyeyamV-VrKvLUTAiVGdM5C86SxipyltGb5gakQLmvhwlyegcBXxlWKkJzQy_YfD6ipnLUTr68ckz947wHKc13BTscvT6hgTk__7nf8lVRdW1R35RUhvykyznhIqc_FLQkpFPtChGpNbsimVS5J8YraTAme1ezremD7vTpzj9OzUnckFQdk3mbCEVs2seM3HUkzvGmZ-rjChWFTRj-vgZ4-6MYYgzvqGCko-srJg2qIWXBSuZMLQgnxi9Fmjdw5dIuktEVtsvpNCGCkN-pQXDNa74khegovfyFgx7-Pxpd_4kaZSyKunSTm1WjJSwp0rKo-w46c488a3kKyo1eSVkVhfUcCnaJfSKsyI_epFpd5HpRnwpQBswMYLGKgle_aDJB5bJomAZrH_MWrMefny7I3RPfFdycVbSz_fMSMizc3QzfHl1zYui8Th8s3G55u2Dfe5HOwUp6By8_EXBqLJR4vlmvRe0yDTOv3UBP2OCzguWX46Mqtnox2e_spJkshYGr95Qxakwr_LLkXMdQUt2VbGs_cBFmGBE_lnTgpv15cgfEQ0LtLe9L-gaQGsX-7WQc1oEbkmyZCUMfMMMzamhVnfnv8IfFPNXVrql-rKef0HYD7Ti-QuqDRfLq7qqpDJd0fEycdfJq_s3YafoznrqlnZKeGeDdviWma-4WBbMJYivZW4EHWCuq7cNEu9VWXv_qYrqCHK4_d_QpeALzvLnitEdAGivExhwOAJ68566s91CHoaBV0vBDftqxocQY7N6x_idXH-f8Zv7Tzb-RpC9ejlvwuh2RD2uzPgNxdJ0iKXfKpb2APG1zP1Ozd8tmiU2mtta-x7jdyY5VV89eQ4HwiuRKUY1e81LbnYg4d0NU3Rei5yKjB2OhN60p25tt4y_w7y6DwZDXn2svPqF7McYhJIPrBRUGL1jn3-hqpSCZ6QZc_hWt2c_PUXukfb3VEjsRftvopA4kFbY0uwbysXX0utzlXU1im8b-MV7dPlcZadqEdc5qXL4eCu_UDycUD3gxI9YQHTmO2SrL6QwCjiH_GemjaqRetgRODbjSGfgodveucqpRv2y6EepQPOcKfaFYnEzpjH6EVvvz_4I294j7u-1ctzr-UPp-Iil44B_i_-f2bxeLP7VZfJezP9r6-T30jBhXn6upK4V2wEEO4A0Iw5FQX_eU7e2R8rvsx24twp86FHQb6MsDP2hLBzKwqEsfMS0uHfLLiDUstbwUu5iTbkGaLuRh-52e-JTN7tX0N9rCbw3yg0l8FACP3oJ3M3-Xwv-sEa7RLey6i59H_o7k5xeTXXkORwZLxcLnnEmsvUOSGwuHo77zT2n7miHaIfvyz0GwkW-u5Kx1wkMOKKO2cz6CFXMbhEPQ_iLWumvRg63tfLmqakOJnY8U3UfzO9MeDI07kp4RDAE3b1cLFi2K9z_hfHlyjABYdAq-cAguJn15PC3Q8Ajt5fDc4gtsHphHi8Te_2ozbk5H2V32_L9nqiNvTAfqI3Hozbu7fof9HTm0PIPLf_Q8v8B24Ch5R9a_tNa_q2wt9X1n9L2nxT39oo6eP3Q_A_N_3fZ_Nui9t_sd1wIFMThv3-1J6JhrXcL9-Wmjgq3vvZ0H9i785z8pHRPpoEwGQiTgTAZCJPvnDDZu83XUix_gS9G7kyFcJXA5SMSYTPjI6TBXcIdzwUd-U3agQUaWKCBBfoD9oMDCzSwQAML9L15_cACPTILtOUEXSLowUzQSfDfLeHABw180MAHDXzQwAcdnBXfw38t00AofMWGF9vura7XfXZA64sjH6H_dSv-VvQCubn5JvidYmFz4ZBq4bG-oN4X6XjW5eH_ZWwgYAYCZiBg_oCt2EDADATMQMB8b14_EDADATMQMAMBMxAwAwEzEDADATMQMI9KwHxjRV3xaiWFi0-6n2LgCtlcuj_HdKc6Pcv0BTuesTr5X9YPxNVAXA3E1R-whR2Iq4G4Goir783rB-JqIK4G4mogrvYRV_u_OqJkIcWS5T_XinaKqS10tMNIM-4QkOyb_BGw8kW5B95u4O0G3u64f6q75fDb_1f3lH-se5Kj75X1t8IyDTTlQFMONOVumvLAX7scyMiBjBzIyD8gLTGQkQMZOZCR35vXD2TkQEYOZORARg5k5EBGDmTkQEYOZORARg5k5EBGfnMykhD3TuPrj4oxQq1mcEvpCAjLimVdlhI5Svy5ZY9s_gUgPknZ_Vlpoxj7G5hDistR8Hd_RLKCav3Kfp3YvhaGKUEL9xnVGRP5i2YUWkobptY2M-jL0YgImTN4cX5XsBQF6zX1ZM4WUjH349BfV6RgkiRePIlmXjCN_YkXTKdx4oVhHMy8OJilcDFJEi8Jgmm8S_79v2r9DQQPwyT24tCP7BZm8TTxZmkcekGcpumOLYWzxA-9cJbOEi_yozj1Ih-2F6WRHzYbDidR6sUR_o2nkwAm9ydOEfEsDH2rDi-JZqnvJWkYpF7qp9Nkl4KO-MHHb6CxYBqm22qbpkHa010SRw_UYJTGk5kXpZPJ1ItmfjTxotl0mu7XbDoFoB2g3ySdRYmXTCaBv1_Xh_7MxjdVdOTHQUfb8TTxvSQKYm8S-4k3TVJngek0nXTN4AdJep8xokkae-EsmgU9w4Szqe_3zZMkfvSIRvLjdMtU6Wyy12DJbDJLrNm8NJ5MZ7uMd___xfymZgunycTaLgqTwIv9ZOasGCepM-VkknrxNJx2jJpM_MhLJ_Ee8wZx0LdxFDSW9qNp6AXRJJ56QRylUd_26Sz2ewgIZn4ce6Efz2Z9NCRJMvHCqY9o8H1w2TD2D0NJMJtMvCj0ARlhMIu9KApnoRfFfjL1ojgKJ_ciKUk3ePLD2RaqIlBgD1t-FHtxmkBEuouzKY7soC2eRcnEi2eTZOYlfjybeok_BbTdRWGSptNdWJzMwqmXzKI07OMyiKKpl4bpZLIfo0f9F5GvDNcg9R4VskHicBvGqQNvFM-OR3CQTuDvdBLtR7OtOL6M6SBJ_UdEdhrHp-F7EsJrh_LQj_tY96Mg8mJ_hoi3uI8mm5LCn0y2fCCNNp4Ayj7MH_zI3-kVYZS0vpEEYeshARj5CD8BiydpksZekk7j-DDP8aeTaeM_QQxg-rIXPeSbTX9IZ5rOJslBHuXHfb8K4-nUC8JZmNzrY9F00njaxIe7Dve3eJZMG6-bxFH8dXwvitPoGA-cROB70zBIjvLGINn45BS88at7ZjCd7fTPaDrteWk8m83So3zVj5NH8dhglvb9NpiFwX3eu_-Bn2_vo1GU9hw1Dq23RoCFf5HLAtB2OS5A42j3TWJ_uu3EcXy8K0czf_KtHdpPt9wadnGQc09mk-_KxYMwgr8xfNJ19zidTB_q9FNA1PGuH0dpGwAAjW0YANYNqDZ89UKKBV861s2-uWLIOsLldkDzwGDzMSHPXomqNkTU5Zypy1GSWC7ycsQEK9cYUuxincHaKC6Wl6O3UrDe8Ff6J6l1M_7Zebuolda-xddvpWH6RyCpsLi4ZfSGKYximRT_rJmSSp_JxdmtogzClCE3_jhMxv6TJ9s3cU0ouZIqY4ppTcyKGpIVjCpNbrlZIRMGVUxF15ospCLcEFkbKHPoppcdb1F-XGMRxMSSC3YB9yy4Yppwo4m8FSRbUS7gwam5LIwmtysmyFrWJANZOT7DgWMVzXmtUYAC5LXTvoazMrz9lVjUEJ6t3FQQDh_gEUwGutB1yfSYvBIkGPtuc_bT3A6Fe7mGsP8nUgJLmVPo1j2yooUt5EK4hHf642SckGXNc6ZJznSm-Jx5REscJ9WcaAM0eEmNYUqTOSBDEjx0VSSX9bxwG5jXvMjJfA17ZMViTK64WBaMGKqWgDGwyYJ_ZjnR7J81Exm7IOZWwhq6x_cy9zsl3g7-zduiibweaeeBIAL0NN5wFKZWQpOSfuZlXVrrcmEkYZ-NoqRo1W6VZNlmgA6s8Qm2bifAzhFIaICGnYE298AP5DA1Jj-zBewL9yrIS8HUck2uNu2mVTkTuSbU3O1Qx2hQhwkhSbZitCKZ4oZntCA6owUIishgmMidobgmVUEFMfTa3am4sTkZ9wN3Mo1794heyeyalHCeZurcbhghqiuGCNKG0XxMPrAzWpuVhEegFkqWZEVvZJYG6Q-avKGf4fFLsu14iCPY28qYSl-cn5d24Hi5PK8kC88RJGcWbudUZWd6c_dZ56JH_sYFzzk2Fv_1EZaEY4u14ZnGVfEIBLRxd8l2oFv1zC17d8FmkrObzWKoD7CsYTl5w65rjAbMzjDOMsKEUevugt2rnV2ev6_e_febepW-LrOnaLGKas1vrOXsMlhZUXiciCpmPQ6f76EFQGHsoy8o48ExDd7BDSvJgmYQRhgcN5EP7L18ad14HPikFoYXhCKS7M2EfebaaA_vfy9_CokNm008q7hAGLEbptZEG1YhfhvTw11CmhXommtSMgq-mY-fPHnttPfEVZnESBJEMMid4QhpwFYX9r2LwF842iGyYgLgrahiTuB-CP6H5AJ9By1HUkIhqlQ0u8Z7mSKKmhVT4Ghi4594MDa2YV8pDu5FDRyLNJSQjV3Ziool00SvaMUuMPgtuNoKKwZOCw44KXArefsuS0F6zw-QjAoyZ6RS7AzccUw-rphdnxgFiIAddjYfhk-t61sPULWAVETowuD-GXmeGRKSudQ2CNjg0OPdPXK74tkKTFYxVVIBP1X1XGVUMHJVqyUbb4VbG8VRnQhJLhoIwUMeLQjhJBEx1X0Oi2SgEWaFhGkaTAtJXqx4CQC7MnSxIEsFAsJSGrPaGPVt8VTwBfMa6CqmZQ2hGtIsRLcluyDXjFU2WjdiotKoU5vNyAJyP6b-RjUbHluxJUDJkoZCGoopzh34wSjBPpsGWllRQy9krZXRsqJ8CaUAy64ryYXR6NkAxtahikJmdnIXya2r23gOe6Qkk9UalM44otnu8gdNKoqO-NQ562YZCN6QVqC-WNRwbM2WtCDzOofc67QMCQFUp9iiFjn68BtaafhTgfa1ocq4EgnpnopDHrGTXDiNL5jCHLdQtGS6cxSgiWAsh3noHIqpP6d-m3XdTDRTgMa5zCHglbK26qdlXTDTAePtak3MSmqGBYIupNGInjX5czOTyN0o5m4ntNCS3MKZfiepWwyg5fWDa4JOeLQAgdQHmYIozMeKLAt5Y9N-gwsYY33f-RM01UJzsyY0zzXYqyiawRVTtknvCgTgkJXFfvughNUONYhyfTcObbkrXSykygHAY3JlFL9m5OMtzzBfgupQMWex7yJMVRttVQ41AsYoKdoKjhoSJn8iBUSvTfnAaLZq60XMbPN6rZ03NYPmGKEFeV4gs4DfnHlRKwXxponBV1iXWE6B6JIWhW6KEdjQvF7DXdvVkHW856agmhhFQcOu_L1TXl20-oUgQnIlK405y4PIL3W3ApwXDsvayMoVv1wsvVZaZou7zllCG98sUlbchXCzUkyvZJFjuNG33GRNMgVnbxIqWTFl1-aa_PXtf7599-ntU4hwwOy45oQbwhdEqpwLapfQ1mkJwBwmXct6vFW-9kydNqa22SD0_wTj3MaxykPsuWAHeho_eQIdHOT5HQV9U8o3gUtXtLRlfT9x41MHeTeIYl6COYyh2TVA1KXZTnkACvtSN9AE0CVm0Pt6A-eMTSvm-hsNle4CTNR-0sn6JIMcTbR9Kro9QcJ1zIqr_GkTqFZY1ClGbqUyK9t32SpErIm2mrPhBds4zPBtC8c2HdxWH8hywqxL7OzoNHQhysrfa__sHimZ11BA3HKRy1sMHnek60gla-O61HE_tLh866oRhK-R6EG2zbVhESqQXK09MmcZhZ-D5AY8S0FNBWkXzNlmWfgAk9amNR7vPG6olMx0x_hujK1zNrOgbuSiF0Nt2c0-08ygomGqjnuh-g4pzZrt06KASAZVUe-JrB-sGRVfLl2NBLmodeK-K7DPFVfr7Tk3prPJfkx-luhTtjSlVhDXQZxhnN0OhRcoxZJbRoFrd6uAEG7NjrUaViVNIGvLxx0t4r7G8AoF1BcnN3nEe7SmzTumGyPjJ0-uoM-RKmfqyRk5-OEzeybWoZZcyYT1rOtyVlTRzED4wZAorGcJyMCdNgiblsObIZuUpNZNX9S0ZDZrYJ2MxZiHgmCNpJhm6sZVmgpr0LbftKnJkj9NM18puYRNwfhcMpuegNyzQdNGbapci2mr6SBuc78NDjRzmSHnCywVGwQj9bGiFTYxBkoMLIzticPYGuG-B-12XK5FgaXKpicck58hLkHh2r0VNsWEZlbxlhYxtBt-NnGrob6kKNaO5LuHzRuTTzCAG-vetst5OLtHCmqYerppvIX1VezO20HckDUzTnd7H_KzH2O7CxfnLJOlkwqhaGvkC7uxvnLvdL8fnWJ6VGirNro3i7mSjJICsgGmnzNXdJR1YXhVcHAYIBcxTkMdyrHibFPeA9jLrmax2mpoS0oWWKhCCZKzghk2Jp-4WUGZ1VgERHY3WgaUWoK3zyavuHGIcmY4_FHCg8dZIoEYuWTYDUIdHrrasrkTWoqmfNUd7SPMqwILReg40PVswrdlHO6hYJ1E6rqh1im0xLpTbxcTLgoB_9JyB7RW1LXCWDdt-nQOzpbB58ZqsMQC1IY0knN2l-_AJNqSHo9AdzRBDPt3cCVnswMfSdwxqFcXddm8W6ryC1Tqit6wHqeyUVex7vS8nUxLGyv0mIimerpdyYKRJS2PZGdaUkbL7BrqdwhjfYam026tIMoDgCBKLhbWZkjMgNqf4okJRMes4OX8PhBtouTHNoqhda2RdnSFXkevjoKxIuCRzS4K-67CGodxVr732UV7ucVTS-a0dywhKfLNg2RtqscuEVKV1diGP8jwoNwyKrgOpnEXgTtHTS6oUN0lLzp8hU3lGNEhtaMZd7MomzAhEEotFdPcCZWA_TAJrGAU20D3RYJ2zS3CwCG9aYQA37Zf7NEIHy1RuXDNt-tmaaEYBWEt8-V63YuHMQ1bJFGXc9iGxQNZB4eXY54j3DPSKW2bndgiIho8PBYPsaIY5S1h1iEjXplNA2jotT1KKtadEOpmgWgky4VU4Hdrm7MdpY7WBqHB1aHVIHXV7bLmilHHSB7AbyCOOxQHX9zxKyyv87XrOHvUR0OvcJXbjOF1qkDfsxiBRft8CHjxxRbzAYai10zspkC6NJ4N4a5bsn7NkR3Buxx0HvDw3N4bXMw9uP9dQzzoNsGNy9B-sVEVtW7PX4kC54KYVJTQj_CyZDmnhhXrsT3HtP8SxK1tc3f_fFMx2-o7QmrhIh_mBXQCeysclYK668qV4IoZXBmyRO6-xLuBt7uruYCfsx5FiHQ_dDu1EC0fuJA1onwLFZMEUbFL_xdwnmYpVsWgS6HKcTo25Gmn8I7FaOfQhmfXLIdNIYAWsDpUare0m-LbbKNrbdpSsoAiDKskaewmcUvNflx1v--BLvz0YxuD4cqGn2vPrPUK2GaEazfW2xLX26r6HdpXlmGi2IB2q4CG59zNslsT7eHRM9Bs3qkHWwqvCWCcZa7b_Qe7helQ6N0Jf4Nxa3V8KGTBF4Yx0VAl0MQIrlfkr2KOFAoGA90ATGzOfmj-D5pBamjFvnNW7jV4dBDEgr3nBQ6UcOEDvUWPG5O33V69OWTsWhzLKcVK2bSLmSwrJUuu3XtGFXRIWDlpQrOMVQbPb97LnzDeQ_Jc4jf7OtETDeJqrgzOfmwxLcVB5dCYXCFXfefo2nP21swQfHaGlfjaQCynUL5Ke2plWNWcVGkHSHhCMbc2BYcvJbRfeSMpfvkQSVRZcmOQMG468rbyX4Jrdk-oHd5tfWs7kjbpWOEErfRKmvGzc_uQ0ZNn5--pWb1b_ATUBBfL8Mf_Bzp-jA0=",
-    "codeHash": "37239441ca2903bba5c6de2059bd5d92683ed276a0fb9540c5e28ee9eb86b17d",
-    "steps": [
-      "campaign-spark",
-      "campaign-orb",
-      "campaign-arc",
-      "campaign-tempest",
-      "campaign-trial",
-      "maps-entry",
-      "maps-atlas",
-      "endgame-archon",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "Arc Stormweaver is a Sorceress that clears with Arc and pays for it out of a mana pool. Orb of Storms is the engine: it fires its own chaining bolts when you cast inside its radius and leaves the Lightning Infusion that an infused Arc consumes. In 1.0 that consumed infusion is 100% more damage, half the 200% that 0.5.5 guides describe, so the orb still matters but no longer doubles the build by itself. Single target is a fixed sequence: two orbs, Frost Bomb exposure, Elemental Weakness, Sigil of Power, Mana Tempest, then Arc. Archmage turns maximum mana into extra lightning damage and Force of Will turns the same pool into a damage buffer. Defence is an Energy Shield pool that ends at Chaos Inoculation. 1.0 leaves no cheap critical scaling on the tree, so this plan takes no crit nodes and scales mana, shock magnitude and cast speed instead. Re-authored from havoc616's Maxroll Arc Stormweaver guide at https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide, VinidictionYT's Mobalytics Arc leveling guide at https://mobalytics.gg/poe-2/builds/arc-stormweaver-leveling-vinidiction and a dated Mekuna poebuilds.cc entry at https://poebuilds.cc/poe2/build/PpOZMuh6Lmc; the passive tree and ascendancy are the official 1.0.0 export, gem and item facts remain RePoE 0.5.5.10 until a 1.0 export exists, and PoB2 0.25.0 is the pin, so every step is authored and nothing is measured.",
+      "text": "Open packs with Orb of Storms before casting Arc. Spark covers the first thirteen levels. Against bosses, combine two orbs with exposure, a curse, Sigil of Power and Mana Tempest. Archmage rewards maximum mana, so improve mana sustain and shock magnitude rather than chasing critical strikes.",
       "facts": [
         "The 1.0 Lightning Infused effect is 100% more damage; the 200% figure in 0.5.5 guides no longer applies.",
         "The 1.0.0 tree has no cheap critical scaling for this build, so the plan spends its points on mana, shock magnitude, cast speed and Energy Shield.",
-        "Archmage reserves Spirit: about +60 across body and amulet, or about +51 with a 20% quality Archmage, per the 0.5.5 reference.",
-        "No unique is required; Archon of the Storm's 1.0 proc and Siphon Elements' 1.0 trigger are UNKNOWN at the pinned data."
+        "Archmage reserves Spirit: about +60 across body and amulet, or about +51 with a 20% quality Archmage; check your actual reservation.",
+        "No unique is required for the campaign."
       ]
     },
     "leveling": {
-      "text": "Level 1 to 13 is Spark, not Arc: Spark clears, Frost Bomb and Flame Wall open on rares, and Orb of Storms joins at level 6 as a pack opener rather than a damage skill. Arc arrives at 14 and the build changes shape: orb first, then Arc. At 22 Mana Tempest and Elemental Weakness arrive, and Elemental Weakness on Cursed Ground can be pre-cast. The first trial opens at level 22; this guide runs it after the Act 2 boss and takes Constant Gale, which is permanent Arcane Surge. Sigil of Power is a skill gem in the pinned 0.5.5.10 data, so Weapon Set 2 carries it as a gem and no Chiming Staff grant is assumed. Mana, not life, is the resource you manage: keep the skill gems at a level you can pay for and take the mana regeneration notables before the next damage cluster. The campaign checkpoints are an authored allocation on the 1.0.0 tree, not a copy of either source's pathing; every checkpoint spends its full legal budget and no node is refunded.",
+      "text": "Use Spark through level 13, with Frost Bomb and Flame Wall for rares. Add Orb of Storms at 6 and Arc at 14. Mana Tempest and Elemental Weakness arrive at 22; pre-cast the curse with Cursed Ground. Complete the first trial for Constant Gale after the Act 2 boss. Reserve set II for Sigil of Power. Keep gem levels affordable and prioritize mana regeneration.",
       "facts": [
-        "Weapon 1 and Weapon 2 are the two weapon sets, not a main hand and an off-hand: the snapshot models one caster weapon per set and no off-hand item.",
         "Arc does not exist before level 14 in the 0.5.5 progression; the first act is a Spark act.",
         "Two orbs before a boss, and stand inside them, or the extra zaps never happen.",
         "The first trial gate is level 22; Constant Gale is the award, and the Trial of Chaos is saved for level 40."
       ]
     },
     "maps": {
-      "text": "Mapping starts with the Spirit budget: the reference frames Archmage as needing about +60 maximum Spirit across body armour and amulet, which is why those two slots carry +Spirit and why the amulet also wants lightning skill levels. Archmage turns maximum mana into extra lightning damage, so every mana roll on a ring or glove is a damage roll, and Arcane Intensity adds spell damage per 100 maximum mana on top. Mana Remnants is what keeps Mana Tempest and Sigil of Power affordable. Strike Twice at the level-40 trial puts two shocks on one target at 25% less magnitude each, so the tree buys the magnitude back on Alternating Current and the Shock Effect smalls instead of buying critical scaling. The Atlas transition is Chaos Inoculation: maximum life drops to 1, chaos damage and bleeding stop mattering, and the energy shield pool carries every hit. The threshold for switching is not measured here and is UNKNOWN; respec out of it if ordinary hits start killing you. Force of Will at the level-60 trial takes 20% of damage from mana before life.",
+      "text": "Fit Archmage only once body armour and amulet provide enough Spirit (roughly +60, or +51 with 20% quality). Mana Remnants supports the burst skills. Strike Twice adds two shocks at lower magnitude; improve shock effect rather than critical strikes. Take Chaos Inoculation only when your shield pool survives ordinary hits; revert if necessary. Force of Will adds mana-based mitigation.",
       "facts": [
         "Archmage needs the Spirit on body and amulet before it can be equipped.",
         "Chaos Inoculation is a shield-pool decision, not a level decision.",
@@ -1446,12 +1449,12 @@
       ]
     },
     "bossing": {
-      "text": "Single target is a sequence, not a spam: two Orb of Storms placed before the boss is attackable, then Frost Bomb for exposure, Elemental Weakness on the ground, Sigil of Power, Mana Tempest, and Arc inside the orbs. Refresh the orbs first, the curse second and the sigil third; those three are worth more than any single extra Arc cast. In 1.0 the consumed Lightning Infused effect is 100% more damage, so a refreshed infusion inside a burst window is worth more than an extra Arc outside it. Mana Tempest is the first thing to drop when mana runs dry, because it charges you for the mana you spend inside it. Archon of the Storm procs Elemental Archon after you spend 100% of maximum mana; the exact 1.0 proc is UNKNOWN, so Elemental Weakness on Cursed Ground is the fallback. Siphon Elements' 1.0 trigger is also UNKNOWN; Orb of Storms expiry is the fallback infusion source. Do not build around passive-tree critical scaling: 1.0 gives this build none worth the points, and this guide scales mana, shock and cast speed instead. Sources: https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide , https://mobalytics.gg/poe-2/builds/arc-stormweaver-leveling-vinidiction , https://poebuilds.cc/poe2/build/PpOZMuh6Lmc .",
+      "text": "Place two Orb of Storms before the boss activates, then Frost Bomb, Elemental Weakness, Sigil of Power, Mana Tempest and Arc. Stand inside the orbs and refresh them before the curse and sigil. Drop Mana Tempest first if mana runs dry. If Archon of the Storm or Siphon Elements fails to trigger, retain self-applied curse and orb expiry for infusions.",
       "facts": [
         "Boss order: two orbs, Frost Bomb, curse, sigil, tempest, Arc.",
         "The 1.0 Lightning Infused multiplier is 100% more, not the 200% in 0.5.5 guides.",
         "The build takes no passive-tree critical nodes and scales mana, shock and cast speed.",
-        "Archon of the Storm's proc and Siphon Elements' trigger are UNKNOWN; Elemental Weakness and orb expiry are the fallbacks."
+        "Archon of the Storm's proc and Siphon Elements' trigger are uncertain; Elemental Weakness and orb expiry are the fallbacks."
       ]
     }
   },
@@ -1460,10 +1463,9 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from havoc616 (Maxroll, 0.5.5), VinidictionYT (Mobalytics) and a dated Mekuna poebuilds.cc pointer.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored and nothing is measured.",
-        "Nine steps across leveling, maps and endgame with per-step gear, charms and ascendancy allocations.",
-        "The damage plan avoids passive-tree critical chance; the reported 1.0 crit removal is recorded as UNKNOWN rather than relied on."
+        "Initial guide.",
+        "Nine steps across leveling, maps and endgame with gear and charm recommendations.",
+        "The damage plan avoids passive-tree critical chance; the reported 1.0 crit removal is recorded as uncertain rather than relied on."
       ]
     },
     {
@@ -1472,25 +1474,22 @@
       "notes": [
         "Rebuilt the ascendancy path to exactly eight points: Constant Gale, Strike Twice, Force of Will and Storm's Recollection, one notable per two-point award and no crit nodes. Multiplying Squalls sits four points down the crit spoke, which this build does not buy.",
         "Corrected the award timing to the area-60+ third trial and the area-75+ fourth trial, and moved the wand-or-staff gear fact off the two-handed-only wording.",
-        "Marked the Chiming Staff Sigil of Power grant as a Maxroll report with the pinned base text UNKNOWN, and gave the Act 1 belts a charm slot so every equipped charm has a home."
+        "Clarified Sigil of Power and added charm slots to early belts."
       ]
     },
     {
       "season": "forbidden-rites",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened."
+        "Updated passive routes for the new league."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0: Lightning Infused is 100% more, half the 0.5.5 value, and the damage plan scales mana, shock magnitude and cast speed instead of critical scaling.",
-        "Rebuilt the passive tree on the 1.0.0 export as one monotonic allocation: spell damage, cast speed, Energy Shield, the shock clusters, Arcane Intensity, Chaos Inoculation, the Archon cluster and Unbound Forces. Every checkpoint spends its exact legal budget (0/5/17/25/38/70/93/108/123) and no node is refunded and re-taken.",
-        "Corrected the Sigil of Power gear advice: it is a skill gem in the pinned data and is socketed in Weapon Set 2, so the unverified Chiming Staff grant and the unverified lineage-support uniques are gone.",
-        "Step labels now carry the modelled level, and the trial advice follows the 22/40/60/75 gates. The PoB2 code, Build Planner map and cover art are left for central regeneration."
+        "Lightning Infused is 100% more, half the 0.5.5 value, and the damage plan scales mana, shock magnitude and cast speed instead of critical scaling.",
+        "Updated mana, shock, Energy Shield and Chaos Inoculation progression without a respec."
       ]
     }
   ],
@@ -1581,7 +1580,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Bone Wand",
         "mods": [
           "20% increased Spell Damage",
@@ -1690,7 +1689,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+1 to Level of all Spell Skills",
@@ -1801,7 +1800,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+1 to Level of all Spell Skills",
@@ -1915,7 +1914,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+1 to Level of all Spell Skills",
@@ -2029,7 +2028,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+1 to Level of all Spell Skills",
@@ -2146,7 +2145,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+2 to Level of all Spell Skills",
@@ -2263,7 +2262,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+2 to Level of all Spell Skills",
@@ -2383,7 +2382,7 @@
         "budget": "authored"
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Voltaic Staff",
         "mods": [
           "+2 to Level of all Spell Skills",

@@ -32,10 +32,12 @@ reviewed, rights-cleared derived summaries may be committed.
 ## Shared gameplay correctness
 
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+Review all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
+Keep methodology and diagnostics in evidence/review records, not guide prose.
 
 ## Inputs
 
-Read the authored YAML in `src/builds-poe1/`, its compiled JSON and bound PoB
+Read the authored YAML in `src/builds-poe1/`, its compiled JSON and source PoB
 evidence if available, the [generator's guide contract](../poe-build-generator/SKILL.md),
 and the cited patch and acquisition sources. Use the
 [shared evidence sources](../references/sources.md) and require dated external
@@ -114,8 +116,38 @@ BLOCKED. No scraping, unsupported API use or bulk extraction.
 - If a fact cannot be checked against the pinned data, mark it `UNVERIFIED`, not
   pass.
 
+### On-demand Path of Building delivery
+
+Verify that `public/builds/<id>.webp` exists at 1400 × 788, the guide contains no
+embedded export code or redundant generated hash, and the browser-generated
+PoB1 export opens at level 1 with its first tree, skill and item sets active.
+If the authored guide starts later, verify that the empty level-1 opening state
+has not replaced or altered the first real checkpoint. Compare each actual
+checkpoint against the exported allocations (including masteries and
+ascendancy), equipped items/flasks, gem/support socket groups and supported
+bandit and Pantheon choices. Run `npm run pob:check:poe1` with the pinned importer to distinguish unsupported
+or normalized PoB fields from defects in serialization. Flag missing authored
+gear, altered node IDs, incorrect levels or selector order; never accept
+invented items, links or connector nodes. The global PoB character level must
+be adjusted when inspecting later checkpoint sets. A successful import does
+not establish performance or prove gameplay feasibility.
+
 ## Handoff
 
 Review once, read-only. Do not repair the build, change ratings, or run a
 command that rewrites artifacts in the shared checkout. The author fixes
 material findings and rechecks affected evidence; the owner decides publication.
+
+### Weapon sets
+
+Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
+
+### Upstream synchronization
+
+Use the committed pins on the guide revision, not an upstream head or pending
+automation PR. The centralized [upstream synchronization workflow](../../../docs/upstream-synchronization.md)
+proposes independently validated deterministic data and runtime-pin changes;
+it does not refresh authored builds or replace historical measurement or
+client-probe evidence. Treat review-required movements and failed checks as
+review work. A successful current-runtime import check is not a new gameplay
+measurement and does not change the original evidence's provenance.

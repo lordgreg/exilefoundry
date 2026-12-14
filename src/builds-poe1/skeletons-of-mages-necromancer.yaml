@@ -10,28 +10,23 @@ family: minion
 mainSkill: Summon Skeletons of Mages
 gearProfile: minion-mages
 summary: >-
-  The mage skeletons cast projectile spells from range, so clear starts where
-  the melee skeleton build is still walking to the pack. Bone Offering and
-  Mistress of Sacrifice turn the offering into a defensive layer for the
-  character, and the Covens bodyguard viscera puts hits on the minions first.
-  Level on plain skeletons, take the transfigured gem from the Divine Font, and
-  no unique is required.
-
+  Summon ranged skeleton mages to clear packs with projectiles. Bone Offering supports your
+  block, while ordinary skeletons handle leveling until you acquire the transfigured gem.
 dad: true
 
 pros:
-  - { weight: 3, text: "Ranged minions clear on their own" }
-  - { weight: 3, text: "Block shell from Bone Offering" }
+  - { weight: 3, text: "Ranged minions clear independently" }
+  - { weight: 3, text: "Bone Offering block" }
   - { weight: 2, text: "No required uniques" }
-  - { weight: 2, text: "Minions take the hits" }
-  - { weight: 1, text: "Same tree as the skeleton guide" }
+  - { weight: 2, text: "Bodyguard viscera redirects hits" }
+  - { weight: 1, text: "Shared skeleton tree" }
 
 cons:
   - { weight: 3, text: "Needs the transfigured gem" }
-  - { weight: 3, text: "Random mage element resists damage scaling" }
-  - { weight: 2, text: "Minion AI" }
-  - { weight: 2, text: "Offering needs corpses" }
-  - { weight: 1, text: "Expensive endgame links" }
+  - { weight: 3, text: "Random mage elements complicate scaling" }
+  - { weight: 2, text: "Relies on minion AI" }
+  - { weight: 2, text: "Offering requires corpses" }
+  - { weight: 1, text: "Costly endgame links" }
 
 ratings:
   tankiness: 7
@@ -43,24 +38,27 @@ ratings:
 guide:
   summary:
     text: >-
-      Skeletons of Mages Necromancer summons ranged casters instead of melee skeletons, so the
-      pack dies before it reaches you.
+      Unlike melee skeletons, these minions cast spells, so use spell-compatible minion
+      supports rather than attack-speed links. Mistress of Sacrifice shares Bone Offering's
+      block with you; keep corpses available. The Covens bodyguard viscera redirects hits to
+      minions. No unique is required, but you need the mage gem from the Divine Font before
+      the switch.
     facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-29T00:00:00Z" }
   leveling:
     text: >-
-      Level on plain Summon Skeletons: the transfigured gem is a Divine Font reward, so the
-      mage link only exists after the first Labyrinth.
+      Level with ordinary Summon Skeletons until the Divine Font in the Normal Labyrinth
+      supplies the transfigured mage gem.
     facts: []
   maps:
     text: >-
-      Recask the mages at the edge of the pack, keep Bone Offering up, and let the projectiles
-      do the walking.
+      Recast mages at the pack's edge, maintain Bone Offering and let their projectiles
+      clear.
     facts: []
   bossing:
     text: >-
-      Put the mages on the boss, keep a corpse under Bone Offering, and refresh before the
-      burst window rather than after it.
+      Summon mages on the boss, keep corpses available for Bone Offering and refresh before
+      the burst window.
     facts: []
 minionCount: 7
 
@@ -124,7 +122,7 @@ steps:
         goals:
           - Level with Raise Zombie and plain Summon Skeletons; the mage gem is
             a Divine Font reward and does not exist yet.
-          - Life and a 3-link matter more than minion damage in Act 1.
+          - "Prioritise life and a 3-link in Act 1."
         lookFor:
           - slot: Weapon
             mods:
@@ -140,7 +138,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence while leveling.
+            note: "Prioritise movement speed to dodge attacks."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -184,7 +182,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-28
         budget: early
         points: 30
@@ -208,12 +206,12 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Jewels
             mods:
               - Minion Damage
               - Minion Life
-            note: Any minion jewel is useful.
+            note: "Look for minion damage or life."
         crafting:
           - slot: Weapon
             mods:
@@ -274,18 +272,16 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-38
         budget: early
         gemLevelCap: 20
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Summon Skeletons of Mages, Minion Damage, Elemental
-            Army, Elemental Focus.
-          - Gems new at 38 are Bone Offering, Minion Life.
-          - Summon Skeletons of Mages keeps this link until 68, and the 42 points stay on
-            the notables already chosen.
+          - "Level 38 body links: Summon Skeletons of Mages, Minion Damage, Elemental Army, Elemental Focus."
+          - "Add at 38: Bone Offering, Minion Life."
+          - "Keep Summon Skeletons of Mages's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -297,12 +293,12 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Jewels
             mods:
               - Minion Damage
               - Minion Life
-            note: Any minion jewel is useful.
+            note: "Look for minion damage or life."
         crafting:
           - slot: Weapon
             mods:
@@ -541,7 +537,7 @@ steps:
               - 6-link
               - Life
               - Elemental resistances
-            note: The 6-link is the red-map damage gate.
+            note: "Get six links before red maps."
           - slot: Jewels
             mods:
               - Minion Damage
@@ -617,9 +613,7 @@ steps:
         goals:
           - Cap chaos resistance at 75% and reach 5,000 life before pinnacle
             bosses.
-          - Use 21/20 Summon Skeletons of Mages with Awakened Minion Damage and
-            a +1 minion-gems amulet; Minion Speed and Elemental Focus are the
-            measured boss slots.
+          - "Use 21/20 Summon Skeletons of Mages, Awakened Minion Damage and a +1 minion-gems amulet. Keep Minion Speed and Elemental Focus for bosses."
         lookFor:
           - slot: Weapon
             mods:

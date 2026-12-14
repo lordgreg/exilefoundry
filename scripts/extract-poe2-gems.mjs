@@ -14,7 +14,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import { fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import PIN from '../src/core/data/poe2-facts-pin.json' with { type: 'json' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/gems.json');
@@ -176,7 +177,7 @@ async function readSource(path) {
     }
     return JSON.parse(bytes.toString('utf8'));
   }
-  return fetchPinnedJson(SOURCE.path, SOURCE.sha256);
+  return fetchPinnedJson(SOURCE.path, SOURCE.sha256, PIN.dataCommit);
 }
 
 async function main() {

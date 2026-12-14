@@ -9,24 +9,21 @@ ascendancyId: deadeye
 family: bow
 mainSkill: Lightning Arrow
 summary: >-
-  League-start bow build. One skill in the body armour, a physical bow with
-  attack speed, and gem levels carry the damage: nothing here needs a unique, so
-  the same gear works on day one of a solo league. It is the second build the
-  pipeline proves, and the first that is not a minion one.
-
+  Clear packs at range with Lightning Arrow and a rare physical bow. Added lightning and
+  critical strikes scale damage, making this a fast starter without required uniques.
 pros:
   - { weight: 3, text: "Fast ranged clear" }
   - { weight: 3, text: "Strong league starter" }
-  - { weight: 2, text: "Scales hard into maps" }
-  - { weight: 2, text: "Safe ranged play" }
-  - { weight: 1, text: "Easy bow upgrades" }
+  - { weight: 2, text: "Scales into maps" }
+  - { weight: 2, text: "Damage from range" }
+  - { weight: 1, text: "Straightforward bow upgrades" }
 
 cons:
   - { weight: 3, text: "Evasion can fail" }
-  - { weight: 3, text: "Needs single-target investment" }
-  - { weight: 2, text: "Expensive crit gear" }
-  - { weight: 2, text: "Physical burst kills" }
-  - { weight: 1, text: "Mana issues while leveling" }
+  - { weight: 3, text: "Needs boss damage investment" }
+  - { weight: 2, text: "Costly critical strike gear" }
+  - { weight: 2, text: "Vulnerable to physical burst" }
+  - { weight: 1, text: "Early mana costs" }
 
 ratings:
   tankiness: 4
@@ -38,25 +35,26 @@ ratings:
 guide:
   summary:
     text: >-
-      Lightning Arrow Deadeye is a fast bow build. A rare bow, added lightning and critical
-      strikes carry the damage; no unique is required.
+      Upgrade the bow and quiver before chasing expensive critical strike gear. Keep enemies
+      at range, use the mark against bosses and cap elemental resistances; evasion does not
+      prevent every hit. Mana sustain matters throughout progression. Follow the listed
+      Precision cap, retain the mana flask and make the later aura change when the red-map
+      setup is ready.
     facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Split Arrow until Lightning Arrow unlocks, then add added lightning and the
-      critical supports as they unlock. Keep the mana flask and follow the listed Precision
-      cap through white maps.
+      Start with Split Arrow, then switch to Lightning Arrow and add lightning and critical
+      strike supports. Keep the mana flask and the listed Precision cap through white maps.
     facts: []
   maps:
     text: >-
-      Keep the bow current, cap the elemental resistances, and let the filter hide the rest.
+      Upgrade the bow and cap elemental resistances. Keep enemies at range.
     facts: []
   bossing:
     text: >-
-      Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee.
-      At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask
-      equipped and pause between bursts when charges run out.
+      Keep the mark active and stay outside slam range. Drop Grace in red maps for higher-
+      level Precision. Retain the mana flask and pause between bursts when charges run out.
     facts: []
 gearProfile: bow
 
@@ -181,7 +179,7 @@ steps:
             note: Lucky crits, from level 27.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
@@ -226,10 +224,10 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Elemental Damage with Attacks replaces Faster Attacks in the
-          four-link. Grace and Flame Dash come online; the campaign caps hold
-          Elemental Damage with Attacks and Flame Dash inside the early-budget
-          attributes. The fifth link waits for 68 and the sixth for red maps.
+          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and
+          Flame Dash become available; keep Elemental Damage with Attacks and Flame Dash at
+          their listed levels until you have the attributes. Add the fifth link at 68 and
+          the sixth in red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -267,7 +265,7 @@ steps:
             note: Lucky crits, from level 27.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance from level 18.
@@ -278,10 +276,8 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Lightning Arrow, Added Lightning Damage, Elemental
-            Damage with Attacks, Increased Critical Strikes.
-          - Lightning Arrow keeps this link until 68, and the 42 points stay on the
-            notables already chosen.
+          - "Level 38 body links: Lightning Arrow, Added Lightning Damage, Elemental Damage with Attacks, Increased Critical Strikes."
+          - "Keep Lightning Arrow's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:

@@ -6,15 +6,15 @@
   "ascendancyId": "elementalist",
   "family": "caster",
   "mainSkill": "Ice Nova",
-  "summary": "Ice Nova is a self-cast cold nova: the Elementalist shell turns every hit into chill and freeze, so packs stop moving before they reach you. The build is a straightforward crit caster with no required unique, and the same sceptre and spirit shield carry it from white maps to pinnacle.",
+  "summary": "Cast Ice Nova around yourself to chill and freeze nearby enemies. A rare sceptre and spirit shield support critical strikes, with no required unique gear.",
   "pros": [
     {
       "weight": 3,
-      "text": "Freeze and chill defence"
+      "text": "Chill and freeze for defence"
     },
     {
       "weight": 3,
-      "text": "No required unique"
+      "text": "No required uniques"
     },
     {
       "weight": 2,
@@ -22,33 +22,33 @@
     },
     {
       "weight": 2,
-      "text": "Gear slots for defences"
+      "text": "Flexible defensive gear"
     },
     {
       "weight": 1,
-      "text": "Easy spell pivot"
+      "text": "Easy cold spell pivot"
     }
   ],
   "cons": [
     {
       "weight": 3,
-      "text": "Must stand in the pack"
+      "text": "Must approach enemies"
     },
     {
       "weight": 3,
-      "text": "Slow vs cold bosses"
+      "text": "Slower against cold-resistant bosses"
     },
     {
       "weight": 2,
-      "text": "Expensive crit gear"
+      "text": "Costly critical strike gear"
     },
     {
       "weight": 2,
-      "text": "Mana hungry"
+      "text": "High mana costs"
     },
     {
       "weight": 1,
-      "text": "No elemental reflect"
+      "text": "Avoid elemental reflect"
     }
   ],
   "gearProfile": "cold-spell",
@@ -1246,6 +1246,49 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [],
+      "leveling-38-68": [
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
+      ],
+      "maps-white": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
+      ],
+      "maps-red": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
+      ],
+      "endgame-pinnacle": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
+      ]
     }
   },
   "steps": [
@@ -1293,12 +1336,12 @@
             {
               "slot": "life",
               "name": "Medium Life Flask",
-              "note": "Small until level 3."
+              "note": "Use a Small Life Flask until level 3."
             },
             {
               "slot": "mana",
               "name": "Small Mana Flask",
-              "note": "Spells are expensive early."
+              "note": "Use for early spell costs."
             },
             {
               "slot": "utility",
@@ -1340,7 +1383,7 @@
                 "Movement speed",
                 "Life"
               ],
-              "note": "Movement speed is defence."
+              "note": "Prioritise movement speed."
             }
           ],
           "root": "leveling",
@@ -1409,7 +1452,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-28",
@@ -1472,7 +1515,7 @@
           },
           "points": 42,
           "measure": true,
-          "watch": "Spell Echo and Increased Critical Strikes replace Controlled Destruction and Faster Casting in the four-link. Keep Clarity at its listed cap; Added Cold Damage is capped while the early-budget dexterity is short. The fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Spell Echo and Increased Critical Strikes replace Controlled Destruction and Faster Casting in the four-link. Keep Clarity at its listed cap; Added Cold Damage is capped while the early-budget dexterity is short. Add the fifth link at 68 and the sixth in red maps.",
           "gems": [
             {
               "slot": "Body Armour",
@@ -1530,7 +1573,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-38",
@@ -1540,8 +1583,8 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "At 38 the body link is Ice Nova, Added Cold Damage, Spell Echo, Increased Critical Strikes.",
-            "Ice Nova keeps this link until 68, and the 42 points stay on the notables already chosen."
+            "Level 38 body links: Ice Nova, Added Cold Damage, Spell Echo, Increased Critical Strikes.",
+            "Keep Ice Nova's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1806,7 +1849,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "maps-early",
@@ -1940,7 +1983,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "maps-red",
@@ -2080,7 +2123,7 @@
             {
               "slot": "utility",
               "name": "Amethyst Flask",
-              "note": "Chaos resistance for pinnacle bosses."
+              "note": "Use against pinnacle chaos damage."
             }
           ],
           "band": "pinnacle",
@@ -2480,7 +2523,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3004,7 +3048,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3663,7 +3708,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-38-68": {
       "level": 68,
@@ -4790,6 +4836,14 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
       ]
     },
     "maps-white": {
@@ -6064,6 +6118,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
       ]
     },
     "maps-red": {
@@ -7638,6 +7702,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
       ]
     },
     "endgame-pinnacle": {
@@ -9305,25 +9379,20 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance for pinnacle bosses."
         }
+      ],
+      "ascendancyNodeIds": [
+        4917,
+        6052,
+        12475,
+        19595,
+        37114,
+        40810,
+        57197,
+        61259
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXVtzosravl7-ii6rdtX-ajShG2hgdjK7EnOcMUeTzMrcrCLSak8QHGg1ztX6D-sfrl_yVQMawLbFGU-ZvW4ShYZ-D08_7wGEvf--dF0wIEFIfW-_DHeUMiBe03eo194v39-dVM3yfz-U9q5t1rlqHfapy_d8KO1FH4FLBsTdL1tKGTA7aBP2MD6T-odSBk3XDsNLu0v2y58pa3bKwA6bxHNqr9uPXdIlHrNdGrIy6NrUa_jNZ8JOA7_f2y_DMniyPYey_fKl75Ey6Nke6xDfu7C_-sGp7-yX3b5nBzRM7aJesqsd9Fnnue-WwYCS4YXvkP1y7aBea5Q_lH77be_atUckaDCbgZDZbL9c87tP1CPO0XWjDAa22yf7ZUtHEO9gRcWKpZhmeVd86J3PbPcHjqvTFpkcg3VkzBp47JGgPWp0KHGdyQEQI1Uq0fHZ9WSwamqKumOahoUNU5kp0XVnFNKm7V7YL7Tb755Rdmc_E-91TlVXZ0p5QgNyS8LImcl4Q581uOa7TuHBddruMI967eKn79h-mBs921wXtmfX_PSJZ1qID733AhKSYEBenYEMPOuIRo-kB-5YBtSQqUd_44P2dqMV9aG0dxcQAuwmowPS6JHmfhmXP5T2-EfAAkJSK0wdL7FzZ7-sZhYX36KUgec7JNwva6plVExLMysQK0itIIgNs4IMrFsVFZqGXlERgkpFxbqGKqqhY6uia5pmVHQDIcz_Yq0MGGUu2S_XBwBWIYrW0G9797f16MNvHcZ64fvd3eFwuNOzWcdvkRfqkp2m393t2WFIB6QaPlPXrXI1dg8ODg4O2xcHtc4xOx_c3gfdYb11fmkpPq4-h2ctyqrDg4OD_WiS3WSWvV1uh581B1RUWNGgqVUiwxiWaibWgRpSKlBVFCuxFLSwqlcQVBU4sRpS1LHtFIT0rAVVQ9crqoYxzFhTNbABK6qFNbOiaZauVzRTxaiimYZhTtu6ghXVMisYqkjJ2F2tInNJhj87uDk7Pmnf1m_N2vngJvSO6rd39cu7y4dG336-DGvq423skOunDvp8NejVD59HxNY-VZ8GV9-qlFU_qcZRYPSr52tylGqacm8ZhqpXoGEiOPacoms46z9o6T_gRYxVTeRLiLA69qiBdJj1q4oMwUqq6KamoLSPKxhq0Kpg1bCstL-RVVWX5e9PE39_b54Nz6lVGzUv2MnJrfLZuatf3ty4F_Dhk_7w0u0dPR0wdPz76KjlfDpCmuN-DfD16cT_x4NA72vPxvdvAz-4ObMiHDyf9wd9Q_s6wH88q6vEA-SegwY2KtBE3DM6TmFE07llDaxVDAhRHjKWauIKVDRLqUBFN_QxhpDGP8dIUk1Tr0BN0Y0K1BWsjbGFDT4mjTDTxHoFWrqlZ9GmmDqaYE5VlQnyzIhLIvzpCv-LDU3JYBGZhq5VkAUtMS41wxqjUzVMdYxRHfHPumlpObxCmEOtYfEzx9hVVIwrmmJCZYxjqBmookHLtGZiWrOQrnFkQzWLbx1FKIdWHutIGyNeNw2sTnCPdGsa_RWsWgZOrwHVquJlrYH79s3ZYf3iVB82ydFz--bz4TE7_vJoPx0Ozs8uh60DWlc-fvL9KnWv6x-Hw_73-u3lVwXhu-Dx5tGJ1krj6eSCKqPv98cfb52TC3gPP94H7kP9ofmlo3U7Ssydh41m2xqvodqLdv3U_oOcfXn07r4e2VcD37Sfr781hl8uPPe0amsfUd9D3zp1fH7QO_g86Br0LuLY8LD73VJvzqzWtYrUKChq2t3zef9zHVeNQaNaPTeqA_3yD8-fWnO_7cWpdBibLPkWraVooXGIlAFlpMu_6klONz0wwkZqYJIX8TX9ev71LnDNghxlGgeTPn-9R2fdolUPLbzSta-b-jwGMKGlpHgAFWMDbPG9i3KCbin455gBYl2tYGiq2itL8PGcKypYV9RMdmoqS6KLxwMhXdxd3n4ZnOCbPG149dFX_OneDL2jmnHBjtH13VPvinUOO8rD2e0X-DG8H9XjUHui3H9_uLt3G_2He_bw0j2jX9xb3zmNQu_w3ju_djonZltVG-2QHCHtWu2gzx8VbYi-BvgKP2bo46HeC9qe_c0JetY3v1GlB59uTgK9r14H0zSCuvXWkxOF7K-dqxuqPw4Co2_V49B99GA-BpxOnqrka7XWPjhYhFIiZL8yhaHNopQc94xruLVRCsRGIV5BqlLBKkfjKhhG1xRdwjMGtpbINjqv-6Y5xzBMcx7zIC3inIR_NGVxFsKWZi2PixDWOCNhBRfjJcXESMJOmqnLOAqaq2Mqa1lM9TRMMdWJedU4PHw8bii3bucCnnTN33uHnc-nl82CjNU26_enZ7f3zol3797KE54v9190Nmau8OtZOvH5WH3R6mdtcyRmsJPPN9W4qLh_0u_73X7N-dbLJELdrq1V80z28s24Vp2DFjT_eBw4PTpJjFCwdEbjDPDKUxacRWg55rNQQeaz1IJZlzWTSyPgpQbqsweamanx1pOupuEtZF5dh0L-1aD6P8jCGvoRLobQnMvI_PyL8LLGx2fYGS6Fo_GSONopxtFf6p1eeGq2m-ph1Jh7_kabg0_Xfu9uNGpe1MORcvdoXfafMToasklR-nCSyi4Pz-5_v727fLhs3OOHNXI1ugy-4kHXaFb7H69MHOBPw9On0yC0qpPss65-eRRx9smZS6uDvjGcFLVD2Dr9VL1r6egPz_-jHdW3CxW4We6GcCYn58gbwpmknGNvCGeyco6-IZTQcoa_IcQFCRxCQ8rgu_xKAmdyDsVwfEmBf2kQNr6skHwF1Ikutk21-OMRgHj2k0uc_TIL-qQMQtdn--VD3xmBg6Dr94P40t3B6xT8bLFsp6QL2rHEF4TZjs3s3XNGuuHuKf8TjT4l3ZOAkO_Ua1_33ZDPwDcveIxnd5NLJuMdINmTXKfUy-Bb33YpG0XBKvnMZzkiLbvvsnJeUYFWuwup1ej3en7ADhyHOPx615Hdtdtz9YsPOiXdqeNedYx2Ab4PjHcmaqKlqbkX6yGHwWdi93wPwGVgwA_Zod99Kuz_yfi07_2QgXhrYhBtvQY5I26XsJ83R821A8pGBY0xGf1qismmxA5wvXY49H0WLgkVTy71nheBRXJADhfJ1qXjYmE-CJq2Rxr9YBEuSB-T4oFoM0i2L53pXj29Ow4W-biBRJco1xY4zpvk0h_YBbExGf1qwPMmAfG2_60wgTemZs33WOC7LnGOSMiCfpNR3yus7IyjU7Q3GQAyIxK91Y3pfWKHjAQ1O2TUaxfW9_WoDJ1FW8HkZEtX7heJ_eb6vb26gLU8ZQp5d3y32c_69sxmAb__qZAxxoNfDTHesvT09n8mE1tWRnpGAtt1rlrnzaIlWuaIlEujzcBvgWjHCvP0mVmLKrrR5g1nLRsguk1kLZtTs9Ejrnvc7PiFFbzou4w2c4E7Og2Iz7N0NlhUp3OvGRA7JE4toFxUt8EC-kzCwirOPkEKquMxYDwITEaN7yD_J23Jpi1Q-ZXyliVq84YTl1UU5W8_6Bv_pHOLJS6a6O7IN5y4wOWR_1ZnLnADSF996rK5fGxbcpcN4pfD7Jp4hAX2gi203HHp5pnrgMy-sZrL6xf-KjnaBhy_whxtzTn4duZo67bCG0nSNgH1t52l6VN3pL_hFA1toBr9J0VbUoq2QedtS4q2TSZYEMczj5caIH9H0Jr7L9ufu20CEavL3dbt3-3M3dZthTeSu20C6m8id5O49tT1B2QJ966N63Q7ZJ87xItpOXmeStFa3Q7ZVfbIlJnskIFhh3gJ44NkxObuZDrvdv2A2W7Ndt2iGWjmkFRcS7aDeMcK73CZmcXjqV9r_SpZPPqF0_hNKrqmPH7NWm1lIr9pG2w8k1-zAdbZbV6mnr9iybIu16-pZlmHh99A0bIOM7zFqmVdaF9p2bIO5_6Cdcu6fL_ywmU1K31m6WJM_Yj5LZcuS1xI2126bFDRFZYuG9Rqa0qXbbLBRkqXDRpgraXLuoP-GyhdNuH6FZYu6_bwlpYu6zbDWyldNoH2f0qXf0qX1ZUuKwFDunSJP4fJ8-8fKBmC777f_T26xsM_PU4-1cfXgaLH5o-HfyjtRWomz7nhn18fc8O_JY-4-VC6jXD-HlwcnJ7XSo0Rf2tESHnmMowCaekooC029H0HfLY9pxQdHE36HkBUuolVfw-U0nm359ImZSH_oir_AnSSBMVJcIyQSGl-lrQkSCpJJ2K60ln_KaAhqNGg6RJWVJJ3SAfMB934BQ6Av2JCKIIqFeHJd0alB9t2wS1p2y61JdMnjx96Dw6rh9XDH5NGk0rTjtih1PCDJglIAGK2KGwRiP7FheCvpwDxKyFsrymWQ59jFZ-lxIgecfIzfoF6GjUX_iB6HQqIXhghFA_LxSMuK9U6NvXAIf-4ZMQY0sntbp-jtOYHtgsO4i8LOmjylo95XjKlkgTUa8PSeeB74JZ67WWbwZo7OfqByRMTRHXFHO2hIpXAb7U6nLnuhrQNGj0aUAbiFHLZloByQnVpi4CWa4fPpQvi0ORM4CTaUlAU4bRy9uzanp1M2-jargv4G1uWMKucMPuM8lMlE9_0afM5pO6ABEuYWU6O8-OWps-cT58dt7IhLdWuEgspZ875IU0i5DusTOHxHRevIKnDObQpjXVZubKxbiraCQRFGY6PX-Q0Xo9CYeU0WyAULmpJGK32I_LCCJ9VLJWccucGxgVlQsqCgRHKWTmKjHVisw6XLh8bV2EwJCfpJFpeeaMXUbBcUCKhAHJyjoPk3dCvNpjvkelg9YPrsXAMR3IWj-PoD8qXyFIkmCI5rY-D6SMZSmLpMtwlJ_lULD2ltsdmhVKJJMJZ5aydCqWnAbH5I6dmBNNF55UzcjaYHnQJ64xCtoRp5dy6SAxfdGY5f25HDEdyEt1oDFflfLpdMVyVc--GYrgqZ9yNx3B1Tkti7TFclXPy6mO4KqfnjcdwVU7j64rhqpzW1xbDVTnJryiGq3LWXlkM1-SMvKoYrsm5dYUxXE_D7Pbg9jgz8VcyJC6ApZr_ZLsMfORfM7MZKDsFTtOjpC2YjtoQzgz17_g-5vNg8sQ7-Nk7EUB0s0bPpSQQ62bO1w29Ud00JNMtSb2uevx8TdJjAcmrNgEJzKEE6zNF1mZmXrzTl9rDLyjNjomaKpN9zGy1Du1yup7NbjIt3pmCUKCJU7Px9iK0rGky2ednk6uWOWlzynMATZcpIU87cwrk886pzFOgUxZG2cxzrFfhcK1hmS4FstKNoEjKunOTVpnISHb55R1KZOQvEhcJX9zsUm6VXbRZmr1n6SIU15KJOyfplUocr7dzjxHXpW0SSSbRQmjgRaCjKzJN5mbPy0Z7YcDocJ7c0qz6R-We4seF5ZYXmKn894gOqEdmJcAyBYTzygvHVAZ8ZruuP-SLXZwCLzyzvELMJqOnge1RthSF5XVhPge2A_Z9GbMuqWm36LyGNI9423m3IU0v3nberUsDyXbn3VgaOrY778bS8PFG8m4sLdreVt6NpUXclubdWMq6byHvxvLSbdvybiytzt5S3o2lJdv25t1YWqhtb96N5R3gleXdhrwDnMq7jxkJPHvmrVgLT7xID3h5abchr29WlHYbi9x4tsS025KmEXPTbnObU1NLml3MTbu3WzdpthHrpr5V3QqUgtpb1a1AKai_Vd2kuU2sG36juhlS3eaVuWaKldFKy9x3PO3m6caC6kmTueKVsEzRVdUwhjShm18Jz5YZlS6oR30vBB17QMC_kVpF-v_NhmX2XhieBd2SkASD6MfD4LjVok1KvOaI_5ow_jHU-kptQ9qnkZfaOQtNl9rZYhuV_g2tKlIyliKtFmkyrvlVq0V4mh2W3v0b8neQ_1-kFb-J_9iNisRIjLF6Yhv9cOleyFimtDFUoJYvgimH2K4IU2O-Mv8Fmh0uM5eX_3IxIGGY47TloafBAuK1WUdsD2mWOLdNILOGKekSZBdUVM_ckjbxSPxzfBDYLH_bXr7PIDLQIvW6Ke9QSdoLS6PChcSVpoVz2gtSidfdXjClSWDcXoji7VSFvuwYVPwHa9LcLu4sLFfkn24qmPKrPYWbCjIFhPPKb-Yr3lRYeGL53XtFmwoLTytv3hRsKiw6q7Wkm_cWnRfCApW3rKuAs3MYs1MuXCxDzlUC6CcqAQgLlN6ytsJ2K1eg9pb1FbZbuQLFt6yxsN3KFai-ZZ2F7VauwF25stbCNitnSXVLWgsPPnXErQU8m5vN2b8Z0me3FvRZrQX1h1oLlrQ8X6C1IFEUy6pBqIgSKL1wJmpJK-cC_YWZgk_1F8wqsiT9BfQD_QWZ9tMZr9gq7zRlfs0MFWnRPKfDgBftMPC6WSvSYdCrEM_tMIisJAVVYqlZZU4Rc0lr6iI9hgK4SnoMU7iaEJdSoMmwDAiJTTDn9o95bQWJAaDsd2nZhTSjr6DKzjD54dL0_QsSYIiNIE0npR0GCSMu5rRZ2ogFlqaI83oMMpnjdZPtMcj0EK--xZSZW7PPbDMszfpL1EaaA0o7ED-qzXSsWJ428iZB8eaERDfxxPImwQLdiYVnXqRPIGlPLDrvnKcNFe1PLDztIrd4yBoUxScePzsbpp-dza9ClEE_JA3S9D0nftpq9Gy5lu2GJHk6YcP1WfQcvfTzWCmLH943eaBfatT4YZbjMUgwJvNU7vFAVTBw_PDE8RhNeDKfpYbooiHETUmEBSNi1n4dYwjGcP5Ia2_OGoNex1iCMYkdU6OgIhgWeTxjbVhOngKYPItw1jHpM6OCx6ipY1TRMTGg4qcapjGFMphSq8j8WVCJnJxHFRS6WQQrKHJ3HldQ5O8csKDI31lkQZG789BCImfnsYVESysPLiRaW9PoQqKVNYUupC2OLqQvji6ECx6jpY4xFkGkmkYksqrqzyISiTw_xXMi34uJTgSAPCJVEQByiFSF3JpBpCryfR6RqmjF5RGpilZcHpGqaLFNI1IVLbcpRHK_LYpI1VockZqyOCI1IRfPQqSWRqRqVfHPIlIrtvI1kffzwNXEQVUAXE0EgakQLYJADriakG4zwNVEay4PXE205vLA1WfybcpSumi5TSFSLxpN02cWRlM5IvWiXJxCpF6Ui_XUMUIunoXi_Kvffw7CerHUCIu8l4cwFpOlAMJYtHDyEMaiZZODMBaummyeKVoueQhj0XLJQxjPTEfTlhKtmCkI46IEmTqzUZQgUxA2iiarKQgbRZdXCsLGQslq_r2nPwdho1i0M0Tey0PYEGaXIggbooWTh7ApWjY5CJvCVZOBsClaLnkIm6LlMlUszcwxUpYyRStmCsJm0QwyfWZhBimHsFk0_0hB2Cy6vFIQtoTLaxaE8--_-jkIWyJsTkPYKpIBW4UzYH7ZpEBRphTIgXk_fW5ZphTJgnmPdz6OefN0PpB5U7JIRa8UhWXm3EVxma7plaLATIGZd8gWRjMUtynScI5f3PChtFfzvRZtR7vPvV5_fE7ike4o6nKVgdfvPpHglWSmBx4P7DB-h1Ey1DCTpGFvdzzB3qXPSPhh_P611ytiNGSgCmr-gHghUHdUZUcplcTDusQO-wEJgaXvoGdgMxBEfdFeCGzPARBaO2a0uUc9z266ZOf1qnEYvzQrGsg6JHviJu8m9-zmM3_rRtMOglE05qlPXacSHeL5oO_Rb30CaAgC8q1PA-LslEqRjXhXO_oAhpR1wElAyHcOx-u-G5IKP5UHwiFlzU50oWGsmx2C0Pc9_p8y0Pdcv_kc7oC7DgEtGnCxOqT53POpl1Jd1bS4Bc2lMlTgRFfL_hPJG0Yk9DoWY7RTKl3YvbB0kLLVRLW8QeNzVYBqaoqWXNikA_I6H1R11QC9ziiMbNq1X0CHsh3QYKQHqMf86NzckBXAX94GfK9JYgM-E9IDXX_A7TLsUJdEQ1vcVFyaUSyWR15YdOROqXTohyG37HXizFdpE0fH4sY213WELKHIGFlYIPInLk9kCT8MQbNDXZc4FRCQSO7XN02Blh8A8tLz-dSxKk997hzqhdTJaDGknuMPYwcmsjogJKzfA0F0wZyEIH7RUXSazCt-_gMcH3g-A7bjgCPCSNClXnRZcAfch_E0rxcAIqEC0uOP3HMie8XA7tn9kMSvkAlI0x-QYARatuuG4Il0qMcBex34YeldjNHYQpHuwCGt-MoXuPQnAE8wX3oHGrTbcwmwo9slSu_AKbGD6PU6YSRLcjQ_87EdjkAYXcnt0YHPSqWa74WlKrjohwzwCy8OoN4EKKUqaLj-EAzCeBVydxA-_PilR7yQ-7LJb81oEzvgJ-E26PS9djAqVbmoZHJlPSAtlzRZqRSh8WkEQkZ6Jd4S_fvPvyB6n1uX0R717z__Qub7yZosRf2qv__8SzXfg9fXDUZ2mv0mPu4K124SUPM9FvgcSeCIhCzoN6MLu_zoEzvkj0fkN7ZwERILtPx-UOVvAEsAmbwqiXMYZSHg5BQ5uPcfMPVmR85ETbvX43frTBYUsQN3VH3qO23CgDO-FYAPDTt-wMbs0mIdwKcFQ5smLsTmhBtD-sI6CcZiztgpRW2Tv__8C-esZSrZ71b-O379vrcbB4HS3u61zTpXrUPOQtRrfyj9P4Rn2YE=",
-    "codeHash": "17ee61e8275a1eae041289c0515a9ae0cadf5f0bf53a971664df987327d04b5e",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9568,7 +9637,7 @@
             "Movement speed",
             "Life"
           ],
-          "note": "Movement speed is defence."
+          "note": "Prioritise movement speed."
         }
       ]
     },
@@ -9616,8 +9685,8 @@
     },
     "leveling-28-38": {
       "goals": [
-        "At 38 the body link is Ice Nova, Added Cold Damage, Spell Echo, Increased Critical Strikes.",
-        "Ice Nova keeps this link until 68, and the 42 points stay on the notables already chosen."
+        "Level 38 body links: Ice Nova, Added Cold Damage, Spell Echo, Increased Critical Strikes.",
+        "Keep Ice Nova's links until level 68 and retain the 42-point tree."
       ],
       "lookFor": [
         {
@@ -10220,10 +10289,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "782232b77c51",
+  "seedHash": "92c5d477ce0c",
   "guide": {
     "summary": {
-      "text": "Critical strikes and the Elementalist cold package carry the build, and no unique is required.",
+      "text": "Freeze is your first line of defence, not immunity to hits. Move close enough to hit the pack, then reposition during the freeze. Scale critical strikes, cold damage and exposure while improving life and resistances. Hatred and Herald of Ice are the reserved skills; use a mana flask to sustain repeated casts rather than adding Determination.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [
@@ -10233,21 +10302,21 @@
       "factsHash": "d779f559813a7720"
     },
     "leveling": {
-      "text": "Level with Freezing Pulse, then switch to Ice Nova as soon as it unlocks.",
+      "text": "Start with Freezing Pulse, then switch to Ice Nova once it unlocks.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "Step into the pack, cast once, and keep moving while the freeze buys the next cast.",
+      "text": "Step into a pack, cast and reposition while enemies are frozen.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],
       "factsHash": "4f53cda18c2baa0c"
     },
     "bossing": {
-      "text": "Keep the boss chilled, recast Frost Bomb for exposure, and burst inside the freeze window. The setup reserves Hatred and Herald of Ice; do not add Determination. Use the mana flask for repeated casts and pause when recovery falls behind.",
+      "text": "Keep the boss chilled and refresh Frost Bomb for exposure. Burst in safe windows. Reserve Hatred and Herald of Ice; do not add Determination. Use the mana flask and pause when recovery falls behind.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [],

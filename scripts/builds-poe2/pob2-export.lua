@@ -48,7 +48,19 @@ if mode == "tree" then
 			ascendancies = ascendancies,
 		}
 	end
-	print("POBJSON " .. json.encode({ classes = classes, nodes = nodes }))
+	local bases, uniques = {}, {}
+	for name, list in pairs(data.itemBasesByName) do
+		bases[name] = { type = list[1].type }
+	end
+	for _, list in pairs(data.uniques) do
+		for _, raw in ipairs(list) do
+			if type(raw) == "string" then
+				local name, base = raw:match("^%s*([^\n]+)\n([^\n]+)")
+				if name and bases[base] then uniques[name] = base end
+			end
+		end
+	end
+	print("POBJSON " .. json.encode({ classes = classes, nodes = nodes, bases = bases, uniques = uniques }))
 	return
 end
 
@@ -110,6 +122,17 @@ if mode == "verify" then
 		end
 		return groups
 	end
+	local itemSets = {}
+	for _, id in ipairs(build.itemsTab.itemSetOrderList) do
+		local slots = {}
+		for slot, entry in pairs(build.itemsTab.itemSets[id]) do
+			if type(entry) == "table" and entry.selItemId and entry.selItemId > 0 then
+				local item = build.itemsTab.items[entry.selItemId]
+				slots[slot] = item and item.baseName or false
+			end
+		end
+		itemSets[#itemSets + 1] = { id = id, slots = slots }
+	end
 	local specs = {}
 	for _, spec in ipairs(build.treeTab.specList) do
 		specs[#specs + 1] = specSummary(spec)
@@ -129,6 +152,8 @@ if mode == "verify" then
 		level = build.characterLevel,
 		activeSpec = build.treeTab.activeSpec,
 		activeSkillSet = build.skillsTab.activeSkillSetId,
+        activeItemSet = build.itemsTab.activeItemSetId,
+        itemSets = itemSets,
 		nodes = specSummary(build.spec).nodes,
 		groups = groupSummary(build.skillsTab.socketGroupList),
 		specs = specs,

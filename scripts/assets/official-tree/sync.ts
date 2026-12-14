@@ -26,6 +26,7 @@ export interface SyncOptions {
   readonly checkOnly: boolean;
   /** Skip the network and clones when every pinned manifest is installed. */
   readonly ensureOnly?: boolean;
+  readonly sourceId?: string;
 }
 
 async function git(args: readonly string[]): Promise<void> {
@@ -54,13 +55,15 @@ async function clonePinned(source: (typeof officialTreeSources)[number], target:
  * The import itself re-checks origin, tag, commit and a clean worktree.
  */
 export async function syncOfficialTreeSources(options: SyncOptions): Promise<OfficialTreeImportReport> {
+  const selected = officialTreeSources.filter(source => !options.sourceId || source.id === options.sourceId);
+  if (!selected.length) throw new Error('Unknown official source');
   if (options.ensureOnly) {
-    const installed = await installedReport(options.cacheRoot);
+    const installed = await installedReport(options.cacheRoot, selected);
     if (installed) return installed;
   }
   const sourcePaths: Record<string, string> = {};
   const clones = resolve(options.cacheRoot, '..', 'official-sources');
-  for (const source of officialTreeSources) {
+  for (const source of selected) {
     const target = join(clones, source.id);
     try {
       await access(target);
@@ -72,7 +75,7 @@ export async function syncOfficialTreeSources(options: SyncOptions): Promise<Off
     sourcePaths[source.id] = target;
   }
   return importOfficialTreeSources({
-    sources: officialTreeSources,
+    sources: selected,
     sourcePaths,
     cacheRoot: options.cacheRoot,
     checkOnly: options.checkOnly,
@@ -82,9 +85,10 @@ export async function syncOfficialTreeSources(options: SyncOptions): Promise<Off
 /** A report for an already complete and validated import, or null. */
 async function installedReport(
   cacheRoot: string,
+  selected: typeof officialTreeSources,
 ): Promise<OfficialTreeImportReport | null> {
   const sources = [];
-  for (const source of officialTreeSources) {
+  for (const source of selected) {
     try {
       const manifest = await readInstalledManifest(cacheRoot, source);
       sources.push({

@@ -82,7 +82,7 @@ export function resolvePoe1IconRefs(
   return resolved.sort((a, b) => comparePoe1IconRefs(a, b));
 }
 
-function resolveRef(ref: Poe1IconRef, index: RepoeIconIndex): ResolvedPoe1Icon | null {
+export function resolveRef(ref: Poe1IconRef, index: RepoeIconIndex): ResolvedPoe1Icon | null {
   if (ref.kind === 'unique') {
     const unique = index.uniques.get(ref.name);
     return unique?.artPath

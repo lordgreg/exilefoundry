@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/lordgreg/exilefoundry/src/schema/guide.schema.json",
   "title": "Guide",
-  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`.",
+  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`. Path of Building codes are generated from checkpoints and never stored in guides.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -381,10 +381,6 @@
             }
           }
         },
-        "exactCheckpoints": {
-          "type": "boolean",
-          "description": "Export the authored PoE 2 passive checkpoints verbatim (minus the class start) instead of adding shortest-path connector nodes. Enable only when every checkpoint is connected and reviewed."
-        },
         "checkpoints": {
           "type": "object",
           "description": "PoE 2 per-step normal passive allocations, keyed by stable step id. A level-1 step is empty because level 1 grants no passive point.",
@@ -512,42 +508,6 @@
       "type": "string",
       "format": "date"
     },
-    "pob": {
-      "type": "object",
-      "description": "An exported Path of Building code for the published guide. Required for PoE 2 seeds.",
-      "additionalProperties": false,
-      "required": [
-        "ref",
-        "checkpoint",
-        "code",
-        "codeHash",
-        "steps"
-      ],
-      "properties": {
-        "ref": {
-          "type": "string",
-          "minLength": 1
-        },
-        "checkpoint": {
-          "type": "string",
-          "minLength": 1
-        },
-        "code": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codeHash": {
-          "type": "string",
-          "minLength": 1
-        },
-        "steps": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -590,7 +550,8 @@
         "properties": {
           "slot": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Weapon 1 and Weapon 2 are set I main and offhand; Weapon 1 Swap and Weapon 2 Swap are set II main and offhand."
           },
           "base": {
             "type": "string",
@@ -966,7 +927,18 @@
       "properties": {
         "slot": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "PoB equipment slot for the gem group; use Weapon 1 Swap or Weapon 2 Swap for set II weapon sockets."
+        },
+        "weaponSets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [1, 2]
+          },
+          "description": "PoE2 skill activation sets; omit when the assignment is unknown."
         },
         "gems": {
           "type": "array",
@@ -1003,6 +975,12 @@
                     "minimum": 0,
                     "maximum": 20,
                     "description": "PoB skill part for a multi-part skill, e.g. 2 for the Storm Burst explosion."
+                  },
+                  "skillPartCalcs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "Explicit PoB calculation part, when different from the default selected part."
                   },
                   "note": {
                     "type": "string",
@@ -1293,7 +1271,6 @@
           "steps",
           "tree",
           "ascendancyOrder",
-          "pob",
           "guide",
           "updatedAt"
         ],

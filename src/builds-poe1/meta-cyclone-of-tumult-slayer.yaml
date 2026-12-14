@@ -8,32 +8,29 @@ class: Duelist
 ascendancyId: slayer
 family: melee
 mainSkill: Cyclone of Tumult
-summary: "Cyclone of Tumult Slayer: a staff crit cyclone with Unwavering Stance
-  and an armour pool instead of a block shell. The trade version uses The
-  Stampede as its one core unique; Mageblood and Headhunter are optional min-max
-  items. Level with Ground Slam, swap to Cyclone after the first lab, and change to the transfigured gem once it is available."
+summary: "Spin through enemies with a critical-strike staff Cyclone. Armour, life and stun immunity support melee uptime, with The Stampede as the trade build's core unique."
 pros:
   - weight: 3
     text: Fast staff clear
   - weight: 3
-    text: Strong crit scaling
+    text: "Strong critical strike scaling"
   - weight: 2
     text: Armour and stun immunity
   - weight: 2
     text: One core unique
   - weight: 1
-    text: League-start friendly
+    text: "League-start progression"
 cons:
   - weight: 3
-    text: Staff and crit are expensive
+    text: "Costly staff and critical strike gear"
   - weight: 3
-    text: Melee uptime
+    text: "Requires melee uptime"
   - weight: 2
-    text: Armour needs gear
+    text: "Armour needs investment"
   - weight: 2
-    text: Mageblood is optional
+    text: "Luxury upgrades are costly"
   - weight: 1
-    text: Reflect and no-leech maps
+    text: "Avoid reflect and no-leech maps"
 ratings:
   tankiness: 7
   singleTarget: 8
@@ -43,24 +40,25 @@ ratings:
 guide:
   summary:
     text: >-
-      The staff crit cyclone layers Unwavering Stance and an armour pool; it has no block,
-      because Versatile Combatant is a Gladiator ascendancy notable and a Slayer cannot take
-      it. The Stampede is the core unique, while Mageblood and Headhunter are optional.
+      Unwavering Stance prevents stuns, but this setup does not rely on block. Prioritise
+      physical staff damage, critical strikes and armour, then switch to Cyclone of Tumult
+      once the transfigured gem is available. Lifetap pays the channel cost with life, so
+      keep hitting for leech. Mageblood and Headhunter are optional upgrades, not
+      prerequisites.
     facts: [ mainSkill, ascendancyId, uniques.core ]
   leveling:
     text: >-
-      Level with Ground Slam, then Cyclone after the first lab.
+      Level with Ground Slam and switch to Cyclone after the first Labyrinth.
     facts: []
   maps:
     text: >-
-      Keep the staff current, run the armour flask and keep Unwavering Stance allocated.
+      Upgrade the staff, keep the armour flask active and allocate Unwavering Stance.
     facts: []
   bossing:
     text: >-
-      Use the bossing link and keep the staff crit window up. Frostblink is capped below its
-      maximum level to stay inside the same budget. Lifetap pays the channel cost with life.
-      Keep striking enemies so leech covers the cost, and release the channel when there is
-      nothing to hit. The mana pool is left for utility skills.
+      Use the boss links and maintain staff critical strikes. Keep Frostblink at its listed
+      cap. Lifetap spends life to channel; hit enemies for leech and stop spinning when
+      nothing is in reach. Save mana for utility skills.
     facts: []
 gearProfile: cyclone-staff
 filter:
@@ -149,7 +147,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence.
+            note: "Prioritise movement speed."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -266,11 +264,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Cyclone, Melee Physical Damage, Pulverise, Shockwave.
-          - Gems new at 38 are Autoexertion, General's Cry, Sunder, Desecrate, Purity of
-            Elements, Blood Rage.
-          - Cyclone keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Cyclone, Melee Physical Damage, Pulverise, Shockwave."
+          - "Add at 38: Autoexertion, General's Cry, Sunder, Desecrate, Purity of Elements, Blood Rage."
+          - "Keep Cyclone's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:

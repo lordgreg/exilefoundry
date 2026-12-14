@@ -103,6 +103,8 @@ export interface BuildIndexEntry {
   seedHash: string;
   /** Differentiators for the catalogue: SSF, playstyle, defence. */
   chips?: BuildChip[];
+  /** Small discovery projection derived from the compiled guide, not authored separately. */
+  wizard?: { firstStepId: string; tags: string[]; tradeoff?: string };
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
   medal?: BuildMedal;
@@ -234,6 +236,7 @@ export interface GearImplicit {
 }
 
 export interface GearItem {
+  /** PoB slot name: Weapon 1/Weapon 2 for set I main/offhand; Weapon 1 Swap/Weapon 2 Swap for set II. */
   slot: string;
   base: string;
   mods: string[];
@@ -242,6 +245,8 @@ export interface GearItem {
   budget: string;
   ilvl: number;
   rarity?: 'NORMAL' | 'MAGIC' | 'RARE' | 'UNIQUE';
+  /** Original unique item definition (variant/implicit metadata) retained as source evidence. */
+  pobItemText?: string;
   /** Authored caveat or sourcing note shown with the item hint. */
   note?: string;
 }
@@ -250,12 +255,17 @@ export interface GemLink {
   name: string;
   level: number;
   quality?: number;
+  /** Exact PoB variant and selected skill part, when authored. */
+  variant?: string;
+  skillPart?: number;
+  skillPartCalcs?: number;
   /** A cap the seed imposes; the UI warns when the gem should not be levelled. */
   maxLevel?: number;
   note?: string;
 }
 
 export interface GemGroup {
+  /** Exact equipped slot name, including Swap suffix for weapon set II sockets. */
   slot: string;
   gems: GemLink[];
 }
@@ -285,7 +295,9 @@ export interface BuildPipelineInfo {
 
 export interface SkillGroup {
   slot: string;
-  gems: (string | { name: string; maxLevel?: number; note?: string })[];
+  /** Explicit PoE2 skill activation sets; absent when not authored. */
+  weaponSets?: (1 | 2)[];
+  gems: (string | { name: string; maxLevel?: number; note?: string; variant?: string; skillPart?: number; skillPartCalcs?: number })[];
 }
 
 export interface FlaskChoice {
@@ -349,19 +361,6 @@ export interface Build extends BuildIndexEntry {
   measurements?: Record<string, CheckpointMeasurement>;
   tree?: BuildTree;
   pipeline?: BuildPipelineInfo;
-  /**
-   * The published Path of Building code (D19). It is a frozen export of the
-   * selected step's tree, gear and skills; the app never generates it.
-   */
-  pob?: {
-    ref: string;
-    checkpoint: string;
-    code: string;
-    /** Full SHA-256 of local code; public-link hashes can lag. */
-    codeHash: string;
-    /** Measured step ids included as tree, item and skill sets. */
-    steps?: string[];
-  };
   pros: BuildTradeoff[];
   cons: BuildTradeoff[];
   leveling: { swaps?: LevelingSwap[]; brackets: LevelingBracket[] };

@@ -9,24 +9,22 @@ ascendancyId: inquisitor
 family: melee
 mainSkill: Smite of Divine Judgement
 summary: >-
-  Smite of Divine Judgement is a lightning melee strike that calls a second bolt
-  down on nearby enemies, so one swing hits the pack and the rare behind it. The
-  Inquisitor critical package ignores elemental resistances, and the build needs
-  no unique.
-
+  Strike enemies with lightning and let a second bolt hit nearby targets. Inquisitor
+  critical strikes bypass elemental resistance, with no unique equipment needed for the
+  build.
 pros:
-  - { weight: 3, text: "Hits target and nearby" }
-  - { weight: 3, text: "Ignores elemental res" }
-  - { weight: 2, text: "No required unique" }
-  - { weight: 2, text: "Two-hander and consecration" }
+  - { weight: 3, text: "Hits nearby targets" }
+  - { weight: 3, text: "Critical strikes ignore elemental resistance" }
+  - { weight: 2, text: "No required uniques" }
+  - { weight: 2, text: "Two-hander and Consecrated Ground" }
   - { weight: 1, text: "Shared lightning gear" }
 
 cons:
   - { weight: 3, text: "Melee range" }
-  - { weight: 3, text: "Needs crit package" }
-  - { weight: 2, text: "No elemental reflect" }
-  - { weight: 2, text: "Mana issues while leveling" }
-  - { weight: 1, text: "Wants a six-link" }
+  - { weight: 3, text: "Needs critical strike investment" }
+  - { weight: 2, text: "Avoid elemental reflect" }
+  - { weight: 2, text: "Early mana costs" }
+  - { weight: 1, text: "Needs a six-link" }
 
 ratings:
   tankiness: 5
@@ -72,7 +70,7 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
             note: Attacks are mana-hungry before leech.
@@ -104,7 +102,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence.
+            note: "Prioritise movement speed."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -139,7 +137,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-28
         budget: early
         points: 30
@@ -176,9 +174,8 @@ steps:
         points: 42
         measure: true
         watch: >-
-          The four-link is unchanged at 38. Determination and Cast when Damage
-          Taken with Immortal Call come online; the fifth link waits for 68 and
-          the sixth for red maps.
+          Keep the four-link at 38. Determination and Cast when Damage Taken with Immortal
+          Call become available; the fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
@@ -216,7 +213,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-38
         budget: early
         labs: 0
@@ -225,9 +222,8 @@ steps:
         enemyLevel: 28
         goals:
           - The body link is unchanged at 38.
-          - Gems new at 38 are Determination, Cast when Damage Taken, Immortal Call.
-          - Static Strike keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Add at 38: Determination, Cast when Damage Taken, Immortal Call."
+          - "Keep Static Strike's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -379,7 +375,7 @@ steps:
             note: Phasing out of the pack.
           - slot: utility
             name: Amethyst Flask
-            note: Chaos resistance for pinnacle bosses.
+            note: "Use against pinnacle chaos damage."
         band: maps-early
         budget: ssf-start
         points: 90
@@ -573,25 +569,27 @@ uniques:
 guide:
   summary:
     text: >-
-      The Inquisitor critical package ignores elemental resistances, and the build needs no
-      unique.
+      Static Strike handles the campaign until you obtain the transfigured Smite gem.
+      Ancestral Call and Shockwave give the early attack area coverage. Later, scale
+      critical strikes and lightning damage while keeping Consecrated Ground and War Banner
+      active. The two-handed setup lacks a shield, so position carefully and retain your
+      mana flask for sustained attacks.
     facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Static Strike carries the whole campaign. Smite of Divine Judgement is a transfigured
-      gem, so it only arrives from the Divine Font in the Merciless Labyrinth or from trade
-      after the campaign; Shockwave carries the area damage and Ancestral Call covers the
-      campaign.
+      Static Strike, Shockwave and Ancestral Call carry the campaign. Obtain Smite of Divine
+      Judgement from the Merciless Labyrinth Divine Font or trade after the campaign.
     facts: []
   maps:
     text: >-
-      Smite into the pack from the edge of the group and let the second bolt finish the stragglers; the two-hander has no shield, so positioning is the defence.
+      Attack from the pack's edge and let the second bolt hit nearby enemies. Without a
+      shield, positioning matters.
     facts: []
   bossing:
     text: >-
-      Stand in your Consecrated Ground, keep War Banner down, and strike on cooldown. Keep
-      Clarity at its listed cap and the mana flask equipped. Each strike is paid for, and
-      regeneration alone does not cover repeated attacks at full speed.
+      Stand in Consecrated Ground when safe, keep War Banner down and strike repeatedly.
+      Keep Clarity at the listed cap and the mana flask equipped: regeneration alone cannot
+      sustain full attack speed.
     facts: []
 changelog:
   - season: covens

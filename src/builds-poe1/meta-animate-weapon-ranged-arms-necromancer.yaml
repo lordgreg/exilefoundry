@@ -8,23 +8,18 @@ class: Witch
 ascendancyId: necromancer
 family: minion
 mainSkill: Animate Weapon of Ranged Arms
-summary: "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line
-  of animated bows, supported by spectres and an Animate Guardian. The trade
-  version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is
-  pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block
-  shell, and levels with Absolution until the transfigured weapon gem is
-  available."
+summary: "Command animated bows that stack poison from range while spectres and an Animate Guardian support them. The trade version adds unique gear and a defensive block setup."
 pros:
   - weight: 3
-    text: Weapons fire while you move
+    text: "Weapons attack while you move"
   - weight: 3
-    text: Poison scales without your gear
+    text: "Poison scales through minions"
   - weight: 2
     text: Spectres and Animate Guardian buffs
   - weight: 2
-    text: Block-capped Necromancer shell
+    text: "Strong Necromancer block"
   - weight: 1
-    text: Cheap guide uniques before pinnacle
+    text: "Accessible early uniques"
 cons:
   - weight: 3
     text: Needs ranged weapons on the ground
@@ -33,9 +28,9 @@ cons:
   - weight: 2
     text: Animate Guardian can die
   - weight: 2
-    text: Poison needs ramp
+    text: "Poison takes time to ramp"
   - weight: 1
-    text: Wealthy pinnacle uniques
+    text: "Costly pinnacle uniques"
 ratings:
   tankiness: 7
   singleTarget: 7
@@ -82,10 +77,10 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
-            note: Spells are expensive early.
+            note: "Use for early spell costs."
           - slot: utility
             name: Quicksilver Flask
             note: Act 2 quest reward.
@@ -115,7 +110,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence.
+            note: "Prioritise movement speed."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -185,7 +180,7 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Body Armour
             mods:
               - 4-link
@@ -244,10 +239,8 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Absolution, Physical to Lightning, Spell Echo, Minion
-            Damage.
-          - Absolution keeps this link until 68, and the 30 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Absolution, Physical to Lightning, Spell Echo, Minion Damage."
+          - "Keep Absolution's links until level 68 and retain the 30-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -259,7 +252,7 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Body Armour
             mods:
               - 4-link
@@ -602,26 +595,26 @@ uniques:
 guide:
   summary:
     text: >-
-      The animated bows poison from range while you position; The Covenant and Darkness
-      Enthroned carry the trade shell, and Ashes of the Stars is the pinnacle amulet. Bone
-      Offering, Mistress of Sacrifice and the spectres keep the swarm alive.
+      The Covenant and Darkness Enthroned support map damage, while Ashes of the Stars is a
+      pinnacle upgrade. Bone Offering and Mistress of Sacrifice provide block. Start on
+      campaign minion skills and change to the ranged transfigured gem only when available.
+      Maintain enough weapons and spectres, and protect the Animate Guardian during
+      dangerous bosses.
     facts: [ mainSkill, ascendancyId, uniques.core ]
   leveling:
     text: >-
-      Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle
-      campaign and the spectre/offering package stays alive. Look for Strength on jewellery
-      before switching to Absolution, then on the belt before maps. Use Herald of Purity
-      without supports in the Absolution steps to leave room to cast.
+      Start with Summon Raging Spirit and Raise Zombie, then switch to Absolution with the
+      spectre/offering setup. Get Strength from jewellery before Absolution and the belt
+      before maps. Run Herald of Purity without supports to leave mana for casts.
     facts: []
   maps:
     text: >-
-      Keep Bone Offering and the spectres up, and recast the bows only when the old ones
-      expire.
+      Maintain Bone Offering and spectres, and replace expiring bows.
     facts: []
   bossing:
     text: >-
-      Stack the bows before the burst, refresh the offering, and keep the Animate Guardian out
-      of the first slam.
+      Build your bow army before the boss burst, refresh Bone Offering and protect the
+      Animate Guardian from the first slam.
     facts: []
 changelog:
   - season: covens

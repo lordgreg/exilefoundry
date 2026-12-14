@@ -12,8 +12,6 @@
  *   node --experimental-strip-types scripts/builds-poe2/verify.mjs
  *   node --experimental-strip-types scripts/builds-poe2/verify.mjs --guide src/builds-poe2/<id>.json
  */
-import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -42,6 +40,8 @@ const CAMPAIGN_END_LEVEL = 52;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
+  'Weapon 1 Swap',
+  'Weapon 2 Swap',
   'Helmet',
   'Body Armour',
   'Gloves',
@@ -461,6 +461,11 @@ function verifyGuide(guidePath) {
       errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
     } else {
       for (const group of step.gems) {
+        const sets = group?.weaponSets;
+        if (sets !== undefined && (!Array.isArray(sets) || sets.length === 0
+          || sets.some((set) => set !== 1 && set !== 2) || new Set(sets).size !== sets.length)) {
+          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has invalid weaponSets (expected [1], [2], or [1, 2])`);
+        }
         const gems = group?.gems;
         if (!Array.isArray(gems) || gems.length === 0) {
           errors.push(`${idLabel}: step "${step.id}" has an empty gem group`);
@@ -578,45 +583,7 @@ function verifyGuide(guidePath) {
     if (!Array.isArray(charms)) errors.push(`${idLabel}: charm checkpoint "${checkpoint}" is not an array`);
   }
 
-  if (guide.pob) {
-    if (!stepIds.has(guide.pob.checkpoint)) {
-      errors.push(`${idLabel}: PoB checkpoint "${guide.pob.checkpoint}" has no matching step`);
-    }
-    if (!guide.pob.code) errors.push(`${idLabel}: PoB block has no code`);
-    else {
-      const digest = createHash('sha256').update(guide.pob.code).digest('hex');
-      if (digest !== guide.pob.codeHash) errors.push(`${idLabel}: PoB codeHash does not match code`);
-      try {
-        const xml = inflateSync(Buffer.from(guide.pob.code, 'base64url'), { maxOutputLength: 16 * 1024 * 1024 }).toString('utf8');
-        const specs = [...xml.matchAll(/<Spec\s[^>]*\bnodes="([^"]*)"[^>]*>/g)];
-        for (const [index, id] of (guide.pob.steps ?? []).entries()) {
-          if (!specs[index]) continue;
-          const exported = new Set(specs[index][1].split(',').map(Number));
-          const missing = [...(checkpoints[id] ?? []), ...(guide.tree?.ascendancyAllocations?.[id] ?? [])].filter(node => Number(node) !== start && !exported.has(Number(node)));
-          const expectedAsc = guide.tree?.ascendancyAllocations?.[id] ?? [];
-          const extraAsc = [...exported].filter(node => nodeById.get(node)?.ascendancyName && !expectedAsc.includes(node));
-          if (extraAsc.length) warnings.push(`${idLabel}: PoB step "${id}" retains ${extraAsc.length} extra ascendancy nodes; regenerate and verify the pinned export`);
-          if (missing.length) warnings.push(`${idLabel}: PoB step "${id}" omits ${missing.length} authored nodes; regenerate and verify the pinned export`);
-        }
-      } catch {
-        errors.push(`${idLabel}: PoB code cannot be decoded`);
-      }
-    }
-    if (!/^[a-f0-9]{64}$/i.test(guide.pob.codeHash ?? '')) {
-      errors.push(`${idLabel}: PoB codeHash is not a 64-character hex digest`);
-    }
-    if (!Array.isArray(guide.pob.steps) || guide.pob.steps.length !== stepIds.size) {
-      errors.push(`${idLabel}: PoB steps must list every authored step`);
-    } else {
-      for (const id of stepIds) {
-        if (!guide.pob.steps.includes(id)) {
-          errors.push(`${idLabel}: PoB steps is missing "${id}"`);
-        }
-      }
-    }
-  } else {
-    errors.push(`${idLabel}: no PoB block; every published PoE 2 guide needs one`);
-  }
+  if (Object.hasOwn(guide, 'pob')) errors.push(`${idLabel}: remove embedded PoB block; PoB2 is generated on demand`);
 
   const prose = Object.values(guide.guide ?? {})
     .map((section) => section?.text ?? '')

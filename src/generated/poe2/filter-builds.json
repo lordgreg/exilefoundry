@@ -12,7 +12,7 @@
       "className": "Sorceress",
       "ascendancy": "Stormweaver",
       "mainSkill": "Arc",
-      "summary": "A Sorceress that clears with Arc and pays for it from a mana pool: Orb of Storms supplies the Lightning Infusion, Mana Tempest and Sigil of Power supply the multipliers, and Archmage converts maximum mana into lightning damage while an energy shield pool carries the defence to Chaos Inoculation. 1.0 halves the infusion to 100% more and leaves no cheap critical scaling, so the plan scales mana, shock and cast speed.",
+      "summary": "Chain Arc through packs, amplify lightning with Orb of Storms, and turn maximum mana into damage and protection.",
       "familyId": "caster"
     },
     {
@@ -21,7 +21,16 @@
       "className": "Warrior",
       "ascendancy": "Titan",
       "mainSkill": "Boneshatter",
-      "summary": "A mace Warrior that primes a pack with a Slam and then detonates it with Boneshatter.",
+      "summary": "Prime enemies for stun with a mace slam, then detonate the pack with Boneshatter.",
+      "familyId": "melee"
+    },
+    {
+      "id": "charged-slash-master-of-arms",
+      "name": "Charged Slash Master of Arms",
+      "className": "Duelist",
+      "ascendancy": "Master at Arms",
+      "mainSkill": "Charged Slash",
+      "summary": "Fight with lightning-infused sword strikes from level one.",
       "familyId": "melee"
     },
     {
@@ -30,7 +39,7 @@
       "className": "Sorceress",
       "ascendancy": "Disciple of Varashta",
       "mainSkill": "Kelari, the Tainted Sands",
-      "summary": "A Sorceress that fights through summoned bodies instead of casts: Kelari, the Tainted Sands is summoned and then Commanded, Skeletal Arsonists and Snipers carry the clear, and a Skeletal Cleric keeps the skeleton core standing.",
+      "summary": "Command Kelari and Ruzhan while skeletons handle the battlefield.",
       "familyId": "minion"
     },
     {
@@ -39,7 +48,7 @@
       "className": "Druid",
       "ascendancy": "Oracle",
       "mainSkill": "Entangle",
-      "summary": "A Druid Oracle that plants a vine field with Entangle and sets it off by casting Thunderstorm over the vines: the storm makes them Overgrown, Accelerated Growth turns that into nature explosions, and Thrashing Vines slams whatever survives.",
+      "summary": "Cover the ground with Entangle vines and Thunderstorm, then trigger Overgrown explosions.",
       "familyId": "caster"
     },
     {
@@ -48,7 +57,7 @@
       "className": "Witch",
       "ascendancy": "Lich",
       "mainSkill": "Essence Drain",
-      "summary": "A Witch Lich that clears with one Contagion and one Essence Drain: the projectile leaves a chaos damage over time debuff and Contagion copies it to everything nearby.",
+      "summary": "Spread chaos damage through packs with Contagion and Essence Drain, then use Dark Effigy against bosses.",
       "familyId": "caster"
     },
     {
@@ -57,8 +66,17 @@
       "className": "Ranger",
       "ascendancy": "Deadeye",
       "mainSkill": "Ice Shot",
-      "summary": "A bow Deadeye that freezes the screen with Ice Shot and finishes frozen bosses with a charged Snipe.",
+      "summary": "Freeze packs with Ice Shot and Herald of Ice, then finish bosses with charged Snipe.",
       "familyId": "bow"
+    },
+    {
+      "id": "infiltrator-traps",
+      "name": "Infiltrator Traps",
+      "className": "Shadow",
+      "ascendancy": "Infiltrator",
+      "mainSkill": "Dart Traps",
+      "summary": "Build around the Infiltrator’s Dart Traps, trap cooldown and impale nodes.",
+      "familyId": "hybrid"
     },
     {
       "id": "lightning-spear-amazon",
@@ -66,7 +84,7 @@
       "className": "Huntress",
       "ascendancy": "Amazon",
       "mainSkill": "Lightning Spear",
-      "summary": "A spear Huntress that clears with Lightning Spear and kills bosses with lodged Storm Lances detonated by Explosive Spear.",
+      "summary": "Clear with Lightning Spear and detonate lodged Storm Lances against bosses.",
       "familyId": "hybrid"
     },
     {
@@ -75,7 +93,7 @@
       "className": "Witch",
       "ascendancy": "Infernalist",
       "mainSkill": "Skeletal Arsonist",
-      "summary": "A Witch that never fights alone: Volcano ignites, a Skeletal Sniper Command detonates in Act 1, Skeletal Arsonists take over from Act 2, Vaal Guard spectres from Act 3, and in 1.0 the Infernalist adds a Demon Magus that casts the spells you socket into it.",
+      "summary": "Ignite and detonate enemies with skeleton commands, then grow an army of Arsonists or Vaal Guard spectres.",
       "familyId": "minion"
     },
     {
@@ -84,7 +102,7 @@
       "className": "Huntress",
       "ascendancy": "Spirit Walker",
       "mainSkill": "Wild Protector",
-      "summary": "A Huntress Spirit Walker whose damage comes from companions, not from the bow she levels with.",
+      "summary": "Level with a bow, then respec into a Spirit Walker army of tamed beasts and a free bear.",
       "familyId": "minion"
     },
     {
@@ -93,7 +111,7 @@
       "className": "Sorceress",
       "ascendancy": "Stormweaver",
       "mainSkill": "Orb of Storms",
-      "summary": "An Orb of Storms Stormweaver: the orb is the engine, Ember Fusillade carries the campaign, and Spark takes over the map clear while the orb still fires and feeds Infusions.",
+      "summary": "An Orb of Storms Stormweaver: the orb powers Ember Fusillade in the campaign and Spark in maps, then Elemental Equilibrium and Chaos Inoculation carry the endgame.",
       "familyId": "caster"
     },
     {
@@ -102,7 +120,7 @@
       "className": "Mercenary",
       "ascendancy": "Witchhunter",
       "mainSkill": "Permafrost Bolts",
-      "summary": "A crossbow Mercenary that freezes with Permafrost Bolts and cashes the freeze in with Fragmentation Rounds.",
+      "summary": "Freeze enemies with Permafrost Bolts and shatter them with Fragmentation Rounds.",
       "familyId": "hybrid"
     },
     {
@@ -111,7 +129,7 @@
       "className": "Ranger",
       "ascendancy": "Pathfinder",
       "mainSkill": "Poisonburst Arrow",
-      "summary": "A poison bow Ranger whose poison chance comes from the skills, not the tree: Poisonburst Arrow bursts poison onto the pack, Herald of Plague spreads every poison you apply, Plague Bearer banks 6% of the damage and applies Necrotic, and Toxic Growth pustules carry the boss.",
+      "summary": "Fire poison arrows into packs and spread their damage with Herald of Plague.",
       "familyId": "bow"
     },
     {
@@ -120,7 +138,7 @@
       "className": "Warrior",
       "ascendancy": "Warbringer",
       "mainSkill": "Shield Wall",
-      "summary": "A Warrior that fights behind its own wall: Shield Wall plants a line of earthen segments, and your own Slams, Warcries and Shield Charge shatter them for the explosion, which deals 100% more damage when your own skills destroy it.",
+      "summary": "Create walls with a tower shield and shatter them using slams and warcries.",
       "familyId": "melee"
     },
     {
@@ -129,7 +147,7 @@
       "className": "Mercenary",
       "ascendancy": "Tactician",
       "mainSkill": "Stormblast Bolts",
-      "summary": "A crossbow Mercenary that shoots one kind of bolt to clear and stacks another in the boss.",
+      "summary": "Clear packs with chaining Galvanic Rounds, then plant and detonate Stormblast Bolts for bosses.",
       "familyId": "hybrid"
     },
     {
@@ -138,7 +156,7 @@
       "className": "Duelist",
       "ascendancy": "Master at Arms",
       "mainSkill": "Cyclone",
-      "summary": "A Duelist that spins: Cyclone on a one-hand sword and shield for clear, Worldcutter on a two-hand axe for single target, with Trinity balancing three elements, Herald of Blood adding the physical layer, and the Echoing Strikes package repeating the hits.",
+      "summary": "Spin through packs with a sword and shield, then swap to a two-handed axe for Worldcutter.",
       "familyId": "melee"
     },
     {
@@ -147,7 +165,7 @@
       "className": "Monk",
       "ascendancy": "Martial Artist",
       "mainSkill": "Whirling Assault",
-      "summary": "A quarterstaff Monk that commits to one slow Whirling Assault, duplicates it with the 1.0 Hollow Form, and turns the bell cluster into guaranteed critical hits.",
+      "summary": "Spin a quarterstaff through enemies and your Hollow Focus bells.",
       "familyId": "melee"
     }
   ]

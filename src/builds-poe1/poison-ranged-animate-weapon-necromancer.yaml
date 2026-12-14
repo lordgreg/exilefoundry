@@ -9,24 +9,22 @@ ascendancyId: necromancer
 family: minion
 mainSkill: Animate Weapon of Ranged Arms
 summary: >-
-  Animate Weapon of Ranged Arms turns dropped ranged weapons into a poison
-  firing line: each animated bow keeps shooting while you move, and the
-  Necromancer shell keeps the swarm alive. The build needs no unique, only
-  weapons on the ground and a Necromancer to command them.
-
+  Animate ranged weapons into a poison firing line that keeps attacking while you
+  reposition. Necromancer minion support carries the build without requiring any unique
+  item.
 pros:
-  - { weight: 3, text: "Weapons fire while you move" }
-  - { weight: 3, text: "Poison keeps ticking" }
-  - { weight: 2, text: "Minion scaling, not gear" }
-  - { weight: 2, text: "No required unique" }
-  - { weight: 1, text: "Safer than melee minions" }
+  - { weight: 3, text: "Weapons attack while you move" }
+  - { weight: 3, text: "Poison ticks between casts" }
+  - { weight: 2, text: "Minion damage scaling" }
+  - { weight: 2, text: "No required uniques" }
+  - { weight: 1, text: "Minions fire from range" }
 
 cons:
   - { weight: 3, text: "Needs ranged weapons" }
   - { weight: 3, text: "Weapons expire" }
-  - { weight: 2, text: "Poison needs ramp" }
-  - { weight: 2, text: "Minion AI" }
-  - { weight: 1, text: "Slow clear" }
+  - { weight: 2, text: "Poison needs time to ramp" }
+  - { weight: 2, text: "Relies on minion AI" }
+  - { weight: 1, text: "Slower clear" }
 
 ratings:
   tankiness: 6
@@ -77,7 +75,7 @@ steps:
         flasks:
           - slot: life
             name: Medium Life Flask
-            note: Small until level 3.
+            note: "Use a Small Life Flask until level 3."
           - slot: mana
             name: Small Mana Flask
             note: Animating is expensive early.
@@ -110,7 +108,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence.
+            note: "Prioritise movement speed."
       - id: leveling-12-28
         level: 28
         act: 3
@@ -149,7 +147,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-28
         budget: early
         points: 30
@@ -171,7 +169,7 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Body Armour
             mods:
               - 4-link
@@ -190,9 +188,9 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Vile Toxins replaces Minion Speed in the four-link. Cast when Damage
-          Taken with Immortal Call comes online; the fifth link waits for 68 and
-          the sixth for red maps.
+          Vile Toxins replaces Minion Speed in the four-link. Cast when Damage Taken with
+          Immortal Call becomes available; the fifth link waits for 68 and the sixth for red
+          maps.
         gems:
           - slot: Body Armour
             gems:
@@ -231,7 +229,7 @@ steps:
             note: Chaos resistance from level 18.
           - slot: utility
             name: Quicksilver Flask
-            note: Movement, not damage.
+            note: "Use for movement."
         band: until-38
         budget: early
         labs: 0
@@ -239,11 +237,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Animate Weapon, Minion Damage, Chance to Poison, Vile
-            Toxins.
-          - Gems new at 38 are Cast when Damage Taken, Immortal Call.
-          - Animate Weapon keeps this link until 68, and the 42 points stay on the
-            notables already chosen.
+          - "Level 38 body links: Animate Weapon, Minion Damage, Chance to Poison, Vile Toxins."
+          - "Add at 38: Cast when Damage Taken, Immortal Call."
+          - "Keep Animate Weapon's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -254,7 +250,7 @@ steps:
             mods:
               - Life
               - Elemental resistances
-            note: Stay defensive; the minions do the damage.
+            note: "Prioritise life and resistances."
           - slot: Body Armour
             mods:
               - 4-link
@@ -480,7 +476,7 @@ steps:
             note: Phasing through your own minions.
           - slot: utility
             name: Amethyst Flask
-            note: Chaos resistance for pinnacle bosses.
+            note: "Use against pinnacle chaos damage."
         band: maps-red
         budget: ssf-week1
         points: 105
@@ -581,23 +577,26 @@ uniques:
 guide:
   summary:
     text: >-
-      The animated bows poison from range while you position, and the build needs no unique.
+      Poison damage builds as the animated bows land consecutive hits, so maintain a full
+      swarm and replace expiring minions. Start with melee Animate Weapon until you can
+      obtain the ranged transfigured version. Follow the early Dexterity caps, then improve
+      minion gem levels and poison supports. Bosses need preparation because weapons expire
+      and poison takes time to ramp.
     facts: [ mainSkill, ascendancyId ]
   leveling:
     text: >-
-      Level the melee Animate Weapon through the campaign and into white maps. Keep it at the
-      gem level shown in each campaign step until you have the Dexterity for the next upgrade.
-      Animate Weapon of Ranged Arms is transfigured, so it only arrives from the Divine Font
-      or from trade, and the guide recommends the swap only then.
+      Use melee Animate Weapon through the campaign and into white maps. Follow the listed
+      gem caps until Dexterity permits upgrades. Switch only after obtaining Animate Weapon
+      of Ranged Arms from the Divine Font or trade.
     facts: []
   maps:
     text: >-
-      Animate the first pack's bows, then keep the swarm moving with Flesh Offering.
+      Animate the first available bows and keep Flesh Offering active.
     facts: []
   bossing:
     text: >-
-      Stack the bows before the burst, refresh Flesh Offering, and recast Animate Weapon when
-      the oldest ones expire.
+      Build the bow army before the burst, refresh Flesh Offering and replace expiring
+      weapons.
     facts: []
 changelog:
   - season: covens

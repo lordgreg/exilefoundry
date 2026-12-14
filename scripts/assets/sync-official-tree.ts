@@ -7,11 +7,13 @@ function parseArguments(argv: readonly string[]): {
   checkOnly: boolean;
   ensureOnly: boolean;
   help: boolean;
+  sourceId: string | undefined;
 } {
   let cacheRoot: string | null = null;
   let checkOnly = false;
   let ensureOnly = false;
   let help = false;
+  let sourceId: string | undefined;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index]!;
     if (argument === '--help' || argument === '-h') {
@@ -20,6 +22,9 @@ function parseArguments(argv: readonly string[]): {
       checkOnly = true;
     } else if (argument === '--ensure') {
       ensureOnly = true;
+    } else if (argument === '--source') {
+      sourceId = argv[++index];
+      if (!sourceId) throw new Error('--source requires a source id');
     } else if (argument === '--cache-root') {
       cacheRoot = argv[index + 1] ?? null;
       if (!cacheRoot) throw new Error('--cache-root requires a value');
@@ -31,7 +36,7 @@ function parseArguments(argv: readonly string[]): {
     }
   }
   if (checkOnly && ensureOnly) throw new Error('--check and --ensure are mutually exclusive');
-  return { cacheRoot, checkOnly, ensureOnly, help };
+  return { cacheRoot, checkOnly, ensureOnly, help, sourceId };
 }
 
 async function main(): Promise<void> {
@@ -46,6 +51,7 @@ async function main(): Promise<void> {
     cacheRoot,
     checkOnly: args.checkOnly,
     ensureOnly: args.ensureOnly,
+    ...(args.sourceId ? { sourceId: args.sourceId } : {}),
   });
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 }

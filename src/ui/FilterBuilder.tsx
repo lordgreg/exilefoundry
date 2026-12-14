@@ -8,14 +8,17 @@ import {
 import {
   filterUpdateKind,
   isOwnedFilterFile,
-  sameFileName,
+  parseFilterHeader,
+  readFilterText,
+  ensurePermission,
   type FilterFileInfo,
 } from '../sync/file-system.ts';
-import { autoBuildName } from '../core/filter/name.ts';
+import { autoBuildName, buildFileName } from '../core/filter/name.ts';
+import { loadWriteSnapshot } from '../sync/handles.ts';
+import { hashText } from '../sync/snapshot.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
   FILTER_PREFIX,
-  SITE_NAME,
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
@@ -155,15 +158,14 @@ function FilterPageBody({
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
-  const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
   const [storedRevision, setStoredRevision] = useState(0);
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
   const folder = useFiltersFolder();
-  const outdatedNoticeRef = useRef<string | null>(null);
-  const filenameNoticeRef = useRef<string | null>(null);
+  const outdatedNoticeRef = useRef(new Set<string>());
+  const syncingRef = useRef(false);
   /** The build arrived from a share code in this session. */
   const importedRef = useRef<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
@@ -221,7 +223,9 @@ function FilterPageBody({
     [state, customRules, isStart],
   );
 
-  const resolvedFileName = fileNameOverride ?? filter?.fileName ?? '';
+  const resolvedFileName = isStart ? '' : buildFileName({
+    selection: asSelected(state), phase: state.phase, strictness: state.strictness,
+  });
 
   useEffect(() => {
     if (!dirty) return;
@@ -323,7 +327,7 @@ function FilterPageBody({
     setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
     setActiveBuildId(null);
-    setFileNameOverride(null);
+
     setNotice('Started a new filter.');
   };
 
@@ -339,11 +343,12 @@ function FilterPageBody({
     reset();
     setAdvancedResetKey((key) => key + 1);
     importedRef.current = null;
-    setFileNameOverride(null);
+
     setNotice('Reverted to the last saved state.');
   };
 
-  const download = async (fileName = resolvedFileName) => {
+  const download = async () => {
+    const fileName = resolvedFileName;
     if (!filter) return;
     if (folder.handle) {
       const result = await folder.write(fileName, filter.text, {
@@ -370,110 +375,46 @@ function FilterPageBody({
     commit(state, customRules);
   };
 
-  // An outdated file is rewritten only when the stored snapshot proves the
-  // builder still holds the build that wrote it and the file is untouched.
-  // Otherwise the user checks the build and saves it explicitly.
+  // Legacy custom names remain registered only as update targets; a new
+  // download or save always uses the canonical generated filename.
   useEffect(() => {
-    const clearSyncError = () => {
-      setSyncNotice((current) => (current?.kind === 'error' ? null : current));
-    };
-    if (!filter) return;
-    if (!folder.handle) {
-      clearSyncError();
-      return;
-    }
-    const existing = folder.files.find((file) =>
-      sameFileName(file.name, resolvedFileName),
-    );
-    if (!existing) {
-      clearSyncError();
-      return;
-    }
-
-    const updateKind = filterUpdateKind(existing, APP_VERSION, PRESET_VERSION);
-    if (!updateKind) {
-      clearSyncError();
-      return;
-    }
-
-    // Permission and the write probe re-arm the attempt: granting access, or
-    // fixing folder permissions and testing again, must retry the rewrite.
-    const key = `${resolvedFileName}:${existing.presetVersion ?? 'legacy'}:${existing.appVersion ?? 'legacy'}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
-    if (outdatedNoticeRef.current === key) return;
-    outdatedNoticeRef.current = key;
-
+    if (!filter || !folder.handle || syncingRef.current || folder.busy) return;
     const selection = asSelected(state);
-    void folder
-      .autoWrite({
-        fileName: resolvedFileName,
-        text: filter.text,
-        selection,
-        rules: customRules,
-        dirty,
-        imported: importedRef.current === ruleKey(selection),
-      })
-      .then((result) => {
-        if (result.ok) {
-          markSavedBuildsCurrent(state);
-          setSyncNotice({
-            kind: 'success',
-            title: 'Filter synced',
-            detail: `${resolvedFileName} in ${folder.handle?.name} was updated with ${
-              updateKind === 'presets' ? 'the latest presets' : 'the latest version'
-            }.`,
-          });
-          return;
-        }
-        setSyncNotice({
-          kind: 'error',
-          title: 'Filter sync failed',
-          detail: result.reason === 'write-failed'
-            ? `Could not write ${resolvedFileName} in ${folder.handle?.name}. Check the folder's write access, then try again; the old file is kept.`
-            : `${resolvedFileName} in ${folder.handle?.name} was made with ${
-                updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
-              }. Check the build, then Save to update it; the old file is kept as .bak.`,
-        });
-      })
-      .catch(() => {
-        setSyncNotice({
-          kind: 'error',
-          title: 'Filter sync failed',
-          detail: `Could not update ${resolvedFileName}. Check the build, then Save to update it.`,
-        });
+    const selectionHash = parseFilterHeader(filter.text).selection;
+    const targets = folder.files.filter((file) => isOwnedFilterFile(file) &&
+      file.selection === selectionHash && Boolean(filterUpdateKind(file, APP_VERSION, PRESET_VERSION)))
+      .filter((file) => {
+        const key = `${folder.handle?.name}:${file.name}:${file.modified}:${file.presetVersion}:${file.appVersion}:${folder.permission}:${folder.probe}:${dirty}:${hashText(filter.text)}`;
+        if (outdatedNoticeRef.current.has(key)) return false;
+        outdatedNoticeRef.current.add(key);
+        return true;
       });
-  }, [
-    filter?.text,
-    resolvedFileName,
-    folder.files,
-    folder.handle,
-    folder.permission,
-    folder.probe,
-    folder.autoWrite,
-    state,
-    customRules,
-    dirty,
-  ]);
-
-  useEffect(() => {
-    if (!filter) return;
-    if (!folder.handle || folder.files.length === 0) return;
-    if (folder.files.some((file) => file.name === resolvedFileName)) return;
-
-    const base = resolvedFileName.replace(/\.filter$/, '');
-    const old = folder.files.find(
-      (file) =>
-        file.name.startsWith(`${base}-`) &&
-        /-\d+\.\d+\.\d+\.filter$/.test(file.name),
-    );
-    if (!old) return;
-
-    const key = `${resolvedFileName}:${old.name}`;
-    if (filenameNoticeRef.current === key) return;
-    filenameNoticeRef.current = key;
-    setNotice(
-      `Filename changed. Download once to create ${resolvedFileName}, then select it in-game.`,
-    );
-  }, [resolvedFileName, folder.files, folder.handle]);
+    if (!targets.length) return;
+    syncingRef.current = true;
+    void (async () => {
+      const updated: string[] = [];
+      const failed: string[] = [];
+      for (const file of targets) {
+        try {
+          const result = await folder.autoWrite({
+            fileName: file.name, text: filter.text, selection, rules: customRules,
+            dirty, imported: importedRef.current === ruleKey(selection),
+          });
+          (result.ok ? updated : failed).push(file.name);
+        } catch { failed.push(file.name); }
+      }
+      syncingRef.current = false;
+      if (updated.length) markSavedBuildsCurrent(state);
+      if (failed.length) setSyncNotice({
+        kind: 'error', title: 'Filter sync failed',
+        detail: `${failed.join(', ')} left untouched. Check the build, then use Update on the saved file.`,
+      });
+      else setSyncNotice({
+        kind: 'success', title: 'Filter synced',
+        detail: `${updated.join(', ')} updated with the latest presets/version.`,
+      });
+    })();
+  }, [filter, folder, state, customRules, dirty]);
 
   const loadBuild = (build: SavedBuild) => {
     if (isRetiredPresetState(build.state)) {
@@ -498,7 +439,7 @@ function FilterPageBody({
     ]);
     importedRef.current = null;
     setActiveBuildId(build.id);
-    setFileNameOverride(null);
+
   };
 
   /** Loads an ExileFoundry file from the connected folder back into the builder. */
@@ -535,7 +476,47 @@ function FilterPageBody({
     load(loaded, rules, [`Loaded ${file.name}.`, ...notices]);
     importedRef.current = null;
     setActiveBuildId(null);
-    setFileNameOverride(file.name);
+
+  };
+
+  /** Update the exact saved file, not the filename of the editable builder. */
+  const updateFolderFile = async (file: FilterFileInfo) => {
+    if (!folder.handle || !file.selection || !isOwnedFilterFile(file) ||
+        !isPoe1SelectionHash(file.selection) || isRetiredPresetHash(file.selection)) return;
+    try {
+      if (await ensurePermission(folder.handle, false) !== 'granted') {
+        setNotice('Grant folder access before updating the saved filter.');
+        return;
+      }
+      const current = await readFilterText(folder.handle, file.name);
+      const header = current === null ? null : parseFilterHeader(current);
+      if (!header || !isOwnedFilterFile({ ...header, name: file.name }) ||
+          header.selection !== file.selection) {
+        setNotice(`${file.name} was moved or changed and was not updated.`);
+        return;
+      }
+      const parsed = parseWizardHash(`#${file.selection}`);
+      const snapshot = await loadWriteSnapshot(file.name);
+      const savedState = snapshot ? { ...parsed, ...snapshot.selection } as WizardState : parsed;
+      const matchesSnapshot = Boolean(snapshot && wizardHash(savedState) === file.selection);
+      const loaded = matchesSnapshot ? savedState : parsed;
+      const savedRules = matchesSnapshot && snapshot ? snapshot.rules : loadCustomRulesWithNotices(ruleKey(loaded)).rules;
+      if (!window.confirm(`Update ${file.name} with the current presets? The old file is kept as a backup.`)) return;
+      const generated = poe1.generate({
+        selection: asSelected(loaded), phase: loaded.phase, strictness: loaded.strictness,
+        theme: loaded.theme, sections: loaded.sections, version: APP_VERSION,
+        customRules: savedRules, buildName: loaded.name,
+      });
+      if (await readFilterText(folder.handle, file.name) !== current) {
+        setNotice(`${file.name} changed and was not updated.`);
+        return;
+      }
+      const result = await folder.write(file.name, generated.text, {
+        confirmOverwrite: true, source: { selection: asSelected(loaded), rules: savedRules },
+      });
+      setNotice(result.message);
+      if (result.ok) markSavedBuildsCurrent(loaded);
+    } catch { setNotice(`Could not update ${file.name}. The previous filter was kept.`); }
   };
 
   const importSequence = useRef(0);
@@ -597,7 +578,7 @@ function FilterPageBody({
       load(importedState, rules, messages);
       importedRef.current = key;
       setActiveBuildId(null);
-      setFileNameOverride(null);
+
       return null;
     } catch (error) {
       return error instanceof Error ? error.message : 'Could not read that code';
@@ -790,7 +771,7 @@ function FilterPageBody({
               state={state}
               customRules={customRules}
               fileName={resolvedFileName}
-              autoFileName={filter.fileName}
+              autoFileName={resolvedFileName}
               fileNamePrefix={FILTER_PREFIX}
               text={filter.text}
               appVersion={APP_VERSION}
@@ -800,9 +781,9 @@ function FilterPageBody({
               activeBuildId={activeBuildId}
               folder={folder}
               onNameChange={(name) => update({ name })}
-              onFileNameChange={setFileNameOverride}
               onLoad={loadBuild}
               onLoadFile={loadFile}
+              onUpdateFile={(file) => void updateFolderFile(file)}
               onSaved={(build) => {
                 setActiveBuildId(build.id);
                 setStoredRevision((revision) => revision + 1);

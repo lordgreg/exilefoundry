@@ -9,48 +9,48 @@
   "ascendancyId": "oracle",
   "family": "caster",
   "mainSkill": "Entangle",
-  "summary": "A Druid Oracle that plants a vine field with Entangle and sets it off by casting Thunderstorm over the vines: the storm makes them Overgrown, Accelerated Growth turns that into nature explosions, and Thrashing Vines slams whatever survives. Wildsurge Incantation multiplies every Storm and Plant spell and Entwined Realities is what pays for the tree that reaches it.",
+  "summary": "Cover the ground with Entangle vines and Thunderstorm, then trigger Overgrown explosions. Thrashing Vines adds single-target pressure while Wildsurge Incantation powers your plant and storm spells.",
   "pros": [
     {
-      "text": "Entangle covers a screen on its own and Thunderstorm is one extra button for both clear and bosses",
+      "text": "Wide vine coverage",
       "weight": 3
     },
     {
-      "text": "No unique item is required at any step, including the level-100 target",
+      "text": "No required unique",
       "weight": 3
     },
     {
-      "text": "Wildsurge Incantation doubles the value of the same spell damage, cast speed and gem levels",
+      "text": "Wildsurge boosts plant and storm spells",
       "weight": 3
     },
     {
-      "text": "Staff and amulet gem levels are the whole damage scaling, so upgrades are easy to read",
+      "text": "Simple staff and amulet upgrades",
       "weight": 2
     },
     {
-      "text": "Energy Shield behind a hybrid armour base is a real defensive layer without blocking or dodge timing",
+      "text": "Hybrid Energy Shield defence",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Wildsurge Incantation takes 75% of the duration of the vines and the storm, so the field has to be re-cast constantly",
+      "text": "Short spell duration requires frequent recasts",
       "weight": 3
     },
     {
-      "text": "Mana is the binding constraint: two duration spells, a curse and a storm all cost mana at once",
+      "text": "Mana-intensive rotation",
       "weight": 3
     },
     {
-      "text": "Everything is ground-targeted, so a lazy cast wastes the fissure and the storm",
+      "text": "Ground targeting needs precision",
       "weight": 2
     },
     {
-      "text": "The Druid tree is an attribute corridor, so many points buy requirements before they buy damage",
+      "text": "Heavy early attribute investment",
       "weight": 2
     },
     {
-      "text": "The Entwined Realities shortcut has no radius data in the pinned export and must be checked in game",
+      "text": "Entwined Realities radius needs checking",
       "weight": 2
     }
   ],
@@ -744,8 +744,7 @@
               ]
             }
           ],
-          "watch": "Entangle and Thunderstorm are both in the pinned 0.5.5.10 gem data, which lists 50 Strength and 50 Intelligence for each of them. The any-attribute passives beside the Druid start are how a hybrid pays for that pair, so take them before the first damage wheel. Grim Pillars is not on the list: no step in this guide uses a totem.",
-          "reason": "Level 1 has no passive point and no PoB2 checkpoint, so this step exists to start the reader on the skill the guide is built around, not to record a measured tree.",
+          "watch": "Entangle and Thunderstorm each need 50 Strength and Intelligence. Take the nearby attribute passives before damage. No totem is needed.",
           "goals": [
             "Take Entangle first and Thunderstorm second from the early uncut skill gems.",
             "Pick up the attribute passives before anything else; both spells want 50 Strength and 50 Intelligence.",
@@ -809,8 +808,7 @@
               ]
             }
           ],
-          "watch": "Every point here is a requirement payment. The pinned support gems ask for 100 of a single attribute, so the any-attribute nodes are the support budget as much as the requirement budget; spend them where the next support asks. Do not detour for a damage notable yet, the corridor has to reach Wildsurge Incantation before it pays for itself.",
-          "reason": "Authored early route over the 1.0.0 export; no PoB2 checkpoint exists at level 7 and support requirements at 1.0 are UNKNOWN beyond the pinned 0.5.5.10 data.",
+          "watch": "Supports require 100 of an attribute. Allocate travel attributes to meet the next support rather than detouring from Wildsurge Incantation.",
           "goals": [
             "Take the attribute passives in a straight line; the corridor continues to the keystone.",
             "Put Mana Remnants on the bar and keep it there for the whole campaign.",
@@ -879,8 +877,7 @@
               ]
             }
           ],
-          "watch": "Wildsurge cuts duration so hard that the vine field usually expires before it reaches its limit, which is the trade the keystone is named for: fewer vines alive, each one much stronger. Prolonged Duration I goes on before Accelerated Growth because the plant support does nothing until a storm has made the vines Overgrown. The 0.5.5 references describe the same interaction; the 1.0 numbers are not in the pinned data.",
-          "reason": "Keystone text is read from the official 1.0.0 tree export; the cast feel and the vine-limit interaction come from the cited 0.5.5 references and are authored, not measured.",
+          "watch": "Wildsurge shortens vine duration by 75%. Add Prolonged Duration I before Accelerated Growth, which requires vines made Overgrown by Thunderstorm.",
           "goals": [
             "Allocate Wildsurge Incantation before any other keystone on the Druid side.",
             "Add Prolonged Duration I to the vines immediately after the keystone.",
@@ -962,7 +959,6 @@
             }
           ],
           "watch": "Accelerated Growth is only worth the socket once a storm has made the vines Overgrown; casting it on a fresh field does nothing. Thrashing Vines joins the bar here: it is the plant skill that slams a boss while you keep casting, and it inherits the Wildsurge multiplier, but it spreads too slowly to replace Entangle on clear. The first award must carry a notable, so The Unseen Path is paired with its own passive point.",
-          "reason": "Authored area plan over the 1.0.0 export plus the Oracle node text from the cited ascendancy reference; the trial gate is a repository rule, not a measured checkpoint.",
           "goals": [
             "Run the first trial at level 22 and take The Unseen Path.",
             "Add Thrashing Vines for rares and bosses before the second trial.",
@@ -1054,7 +1050,6 @@
             }
           ],
           "watch": "Blasphemy plus Temporal Chains keeps the curse free, which matters because Wildsurge Incantation already cut your mana costs and you want the pool for the storm. Nothing is refunded to reach this branch: the two halves of the tree are joined through the attribute web, and the checkpoints keep that join in place.",
-          "reason": "Authored from the plant and curse sections of the cited leveling reference and mapped onto the pinned 1.0.0 export and pinned gem names; not measured.",
           "goals": [
             "Take Lasting Incantations before the next lightning node.",
             "Put Temporal Chains under Blasphemy so the boss is slowed before the first vine lands.",
@@ -1148,8 +1143,7 @@
               ]
             }
           ],
-          "watch": "Entwined Realities is the reason the area cluster is named rather than assumed: any non-keystone passive inside the medium radius of Wildsurge Incantation can be taken without its connector. The pinned export carries no radius data, so which nodes qualify at 1.0 is UNKNOWN; check it in game and take those first. The checkpoint keeps the connector points because a saved tree has to be one connected allocation, so in game you may drop the two Area Damage passives and spend them on the next lightning node instead.",
-          "reason": "Authored over the 1.0.0 export with the Entwined Realities text; the radius set is not encoded in the export and is not measured.",
+          "watch": "Entwined Realities allows nearby non-keystone passives to be allocated without connectors. Check the medium radius in game; if eligible, exchange the two Area Damage connector points for the next lightning node.",
           "goals": [
             "Run the second trial at level 40 and take Entwined Realities.",
             "Check in game which notables sit in medium radius of Wildsurge Incantation before spending the connector points.",
@@ -1249,7 +1243,6 @@
             }
           ],
           "watch": "This is the first step at the campaign-end level, so the tree is a full maps allocation rather than an Act 4 one. Nothing here is refunded later: the storm limb is permanent. If Interlude areas are still open, the points arrive as those levels do and the order does not change.",
-          "reason": "Authored maps route over the 1.0.0 export; the guide records no measured damage, life or Spirit figures.",
           "goals": [
             "Take Electrifying Nature before Breath of Lightning; the shock duration is what keeps the storm relevant.",
             "Finish six links on the storm before adding a second six-link on Entangle.",
@@ -1348,7 +1341,6 @@
             }
           ],
           "watch": "The third award is two points and a notable, so Fateful Vision is paired with its Spell Damage passive. Align Fate is a skill the ascendancy grants, not a passive, so put it on the bar and read the vision before assuming a damage gain. The Energy Shield passives only pay off with an Energy Shield body armour; a life chest leaves them nearly dead.",
-          "reason": "Authored from the Oracle ascendancy text and the defensive half of the cited references; no numeric checkpoint exists.",
           "goals": [
             "Run the third trial at level 60 and take Fateful Vision.",
             "Swap to an Energy Shield body armour before allocating Heavy Buffer.",
@@ -1448,7 +1440,6 @@
             }
           ],
           "watch": "The fourth trial can be an area-75 Djinn Barya or a ten-room Ultimatum; both award the same two points. The Lesser Harm makes enemy hits Unlucky and their critical chance Unlucky, which does not replace armour or Energy Shield, it stops the one-shot that ends a stationary caster. Ruin has a 10% reduced area of effect cost, so it is taken after Magnified Area, never before it.",
-          "reason": "Authored defensive plan over the 1.0.0 export; the trial recommendation and the ascendancy values are read from the pinned tree and repository rules, not measured.",
           "goals": [
             "Run the fourth trial at level 75 and take The Lesser Harm.",
             "Reach 75% elemental and 60% chaos resistance with the Energy Shield chest equipped.",
@@ -1553,7 +1544,6 @@
             }
           ],
           "watch": "Prolonged Duration III wants 100 Strength, which the attribute corridor already supplies; if it does not fit yet, keep Prolonged Duration II and spend the Strength elsewhere. Deadly Herald on Herald of Thunder is a small lightning gain, not a second damage engine, so it is the last gem quality target.",
-          "reason": "Authored endgame route over the 1.0.0 export; the duration arithmetic is authored from the tree text and no step is a PoB measurement.",
           "goals": [
             "Take Tides of Change as the first endgame notable.",
             "Push Entangle and Thunderstorm to 20% quality before buying another damage roll.",
@@ -1654,8 +1644,7 @@
               ]
             }
           ],
-          "watch": "Brain Storm is the last notable because it is the smallest of the three: Pure Power and Electric Amplification come first. Everything the 0.5.5 references say about uniques is UNKNOWN at 1.0 and none of it is required here; a sceptre and focus pair is legal for these spells if the focus beats the staff on Energy Shield and cast speed, but the tree and the gem levels assume a staff.",
-          "reason": "Authored level-100 target over the 1.0.0 export. No PoB2 code has been generated for this guide yet and no number in the step is measured.",
+          "watch": "Prioritize Pure Power and Electric Amplification before Brain Storm. A sceptre and focus are an alternative if they outperform the staff for Energy Shield and cast speed; keep spell levels in mind.",
           "goals": [
             "Finish Pure Power, Electric Amplification and Brain Storm in that order.",
             "Finish 20% quality on both six-links before buying the last staff roll.",
@@ -1716,57 +1705,35 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXdty27iWffdXoFTVc85U0TKvouTEfSq3Tqemc6k4p_vxFExCEsYkoAZAKzpP8xHzhfMlU3sDpCiZiqXITqfbfEnZIghs7OvaC1D89B-fy4LcMKW5FBeDYOgPCBOZzLmYXQz--emn0_HgHz-ePP1Azfz99HnFC3gS_nhCyFP8jdxwtnwrc3Yx-PTx1asByQqq9TtasovBS1XxfECyOVU0M0z9wm5Y8awy0o6f0kKzATFUzZj5tRbB_1cwICXl4lJm18y8VrJaXAyCAaE6YyJ_sZ7-vaJZwQakgGkvBkk4OEO53hhWakIzw28Y_HzJzMUgHfx48tT9RniOMxpuCnYx-OWGBOT__ud_ySthqJgVjEyVLImZMzLlShvybynYgFSaXbJMivw3RhdS4Kx2C2dbU4ftqVOc-tOcEWqM4leVYSSTSvFcqkMmjTbkjXHW33iR60rNGHkjMioMNVyKQyaN25OGY5z0I1tUBdiCUJG3tGAUp8UhkyftyaMRTv4L1YaLWVtejet8pDmnBflJquwgXY_ai8SJ3YHkBU76SpglFywnHxktuOFMHzJ12p46Ca2LFCwzik9XsIl31FSKNWrSRqqSFLy8OmSVcXuVkV3luWLUzImckl_4bG4ELFavYuZc5YcbY7Lhk4nzd6ZmK3I556zI19aWlTLzw1cI_PYSY7vEJ54zDRt5MadittZV0ezra2Ih2Axe37e-BXkAfyu5OC3p5zumJOTpGeYK_PHymhdFnTbwl3XeqH_9qsTxo32dFPQK0tSvXIAbQoZ7tl7rBS0yjXNvPcDPmKBXBcsvBkZVMOFrVpJMVsLg0xuqOBXmTX4xqAUZEEFLdrlgWfszlyiDAfm9gnhYXQz8AdGwTPvlDwVdMVWv-rqQV7QI3NpkxkoY-5YZmlNDrQLPXsM_KO9rVq4X3JT77MendsyWRi4hbh5KI5_mlciZ0naNtVY2P79DM-3Bx2pnc-H9NPRW3rCSCfNQSnpecHH9kWmmblwJWSsKn92poe0ZjtXSbYl2auqsjs7tQN2_DH93IZr2IbojRHdp5g8PUSroQykI5v7ISkGF0W0Fwedk_eAODbVnOVZDmxL92ZLYLg19j0lsf9j_3SWxIP7jsthOyT8oWUgxY_nLSqHeLqvFQirT3kkzhtSDyJs7K-CuiY_d5G6B_2ype6c_9Ln7ThX1yftOFX2P2ftwfuW7y-Kh32fxb5rFd5vr86KQmt-w10ouzbxjy8-yjBVMUcNyYgfduWE3y9bcR9t0h6h_tpK10_m_Ycn6QmmZCT7lLH-mGO3whuY5gQF7OL-bY2Pe44tNl5D7b_JZnrO8YUFf0pLOWMde1zzpM2Mq4WrVfvvtWuLYbX9R7D2jgCOlaI9HHi4aFNVzLmau0LTjwT0h7tHdIdGe6vig2BTsz4bkdqqpR3J3quh7RHJff5jVI7oe0T0iRLdzsy-kMEoWBctfMm1Ule2w8nocaQ3cd9udqxy7-S-L3oPaHtT2oLYHtfcAar-UPDMmDBaCHZHRHoLBcUDK3Jj7HrJlt6z7uciLSsG1sAdyDVYupKLFiznlYtM13BNSP7rTNTamOto1tgTb3zWeF1Qv5qxcbSLt5sO70bYbejzMbtbsu7W-W_sju7VDbwX2PdoxPdqnpbyrTTu2T8Ml7rtVa03ad2t74PAtO29D8WOw-FH23Slr35z2zel9NqePom_rU0KTEjTPmWL5C8vzdqcDN4a4QQekgs3Z7yEN7BC378z7zvzQzvyRY8CemOiJiZ6Y6ImJeycmjvhOYc9R9PWp5yged0PySDiKvifraZmelumzYJ8Celqmp2V62NvTMj0tU1wMnlXqwWiZn5miRf5-6jBIWzf2EfwnNs3Du3S0NduxmrolXM_RPCBHc8z_yNSTNH216kmax92e9CTN4-rQepKmJ2n6LPhIUsAXO0WmTSUrjb1Zx44_cg2O7Ubuu9vtie-jc-wUtCekekKqJ6TuB-I_HhjYc3KPhZPb7exg7VfTKctMh4v_zAA9MfjCjXOLPZ17PevRLt0hYE859pTjd0M5fuX_zt6zjT3d9ugbzUeCsx5hr93TbT3d1tNtjzoF9HRbT7f1dFuPgx4pzO_JtZ5c68m1nlzrybUjyLVj_zBhz7I91vLb95c9uvzLt9g9y9azbD3L9qhTQM-y9Sxbz7L1OOiRwvyeZetZtp5le4Qs2859vWQ0L1Z2At3hEPY5sQP29YaNSY_dXLeEPY_4kDxisPG3uH3f_hEw2An-VnJxWtLPPV_4aIFE3yn3OPkvTxb0fGHPF_Z84aNOAT1f2POFPV_Y46BHCvN7vrDnC3u-sOcL_4J84W6HL6jiZtVVvOyT_f8Us3vhaA_fkqjnPu-V-yTE_abx50-KMUKtVnAz6QD40QXL2pyo--KyZQPJVMnSfmmZK23Iv6VgA2IUY78ypbkUF4PgX_6AZAXV-o0jWO0vwjAlaFF_SHXGRP6iGQc20oaplU1w-mIwIELmDH44uy1Wam98zhmhxih-VRm2vt350AJFfhx4gR8kIy-IxkniJVE0GXnJJJ0k3iiOUr9L5CBGmX_jRa4rNWPkjcioMM5-DyxyEEeRd0vuIEnHoRdMwtj3In-STrw4TqPIi0dRMvbi0Sgce3GaJIkXT6JR5CVBMI7r3UajSXrXnsOx_TutbFEVsLX1d97RfexX3r_d3pMkDbxRGsde4PvhpNZFEMZjLwiiKOnQSzAJ09QLg2Q09sJwEk-8cOz7IUw4iZ3WojCAn9NR2GgwTsfw7zgNvTiZhJ06HUc-ajZJnX7jySQae4nvg5atrsMomGxqPJlE0V16j0b2IMN2_W1P02iCjzTntCA_SZU9fPwGQRx5ayOMfH9sjTAaT8ZdlgjTNPWCKIyiTXukSZBuWCWYjNOowzbheJL4XjgZJZ12CpNJet_W8kfh6C6bjX34ZBykfm2_wB-lu624x185_sa2swF0pwFtKH3ZjGkaBPdnzHDiJ14UBWPfGTaajMcjL_atYfcw8mgynnhxGkz8-zP4aBIlXpKmgd9lfD8cTe5ygcP-ntQfG8nj2B_tF87xKIkP8oZRMKp9IppEvheOwknwBf8YjcIuL7H-kcThaE8vieDnnb7S8pLxKAoexlfG4SQ5xGMO_N-tv7HLxHEy8uI0HXWmkl0etCufxKDpP8yb2jkn9pPxpmelIE80GSXHetmtjPTgvhaloy6PC6JovNvv9v8vjh7a5dAFGrcLwyS2vheFcehFcRx5sT_ayxXH8TjyJqM43HRKPwr9L7hmOIm9IEpHky03TWC8c1Yws3PZZBzBzxMY33bfdJJGXU7sp8F4y5VH4L5th078SVi7dRq3nDuJ48bF4yj0wkkCnx_q7k6V6PRxFES1648iQMYbAeBH6UYYRJMJOPRRwRD56VZIJOPgyMCAfR0SHqPoK4Lk8G8qfnfB8pVxcm8REo_G9xcnx0dIEAedIKMdITY2knScbkaIi41bURGOg6-JjfuNithPvm1s7L5998fGQJgE3VUjCuLd0TAGjxuPw2ArLqKgs4qk0WjvGDkyUsajpBMc7R8vI6gELmrSdJx0xc54kiZeOPH9yX3EURROuqMpnESHxFQU-ftGVpLETXyNg8mRURZPxgfFWuqPuyIunYTj7rgbhftFXzhKU28UjUfROhKBFwYyGH96IcWUzxwvbH-5ZMiJw-NmQHOD1n1MyNM3YlEZIqryiqmLQRJanvxiwAQrVxjVdrHWYG0UF7OLwTvkkVvD3-jnUut6_NOzZlErrf0Vf34nDdM_NgT1e0WzgmEiyaT4vWJKKn0qp6dLRRkkCkNu_GGYDP2Tk09zrgnXhJKXquJ5_e5VxQtDpCBmKS2Fr8_XDPiigL-pTSi54QJ4TIC5Zk4N0YVcWnbtmrGFJnNugHzz8KP27TKSgRTyhin7op2jpNdMIwqAiTV5f8PUTMml8MhyzrM5CLqE4bcP14mplNCECyOJsOQAswffUugh2bpaAhMhb4AXXk7thRe7LY9snT0TlJo056n1JsmV1JpcsalUrMXnokoKKnLtNZhmOZcFI9fcEFUJDWqlRBs6nZIlN3OiFwxOcsA7rPJQOXrBWD7s5srJjN8wTdgNUyuClxTxvQ-wATdd4v9AShAtx3ttHn5QMK1JJrXB4WniPsndfwr-pJMt9ciLuZJCllRkK2vJLex2Va1wn_U85Ipm18MOrq7RO8ukyAldUrVukBSjGjwODjTgllxWVFCsiGBU4afXbKWNFAzdQEIzJWjJxWxIPi0l8YfJMDllihLFpkwxkTFN6AwOeNyses6K4pz8yoqVoH_T5C39DHdByHbgzCqew6EKmRuz0OdnZ6UdOJzNzhaShWcQHfkpDtNnzL19KvHt09ZD3NrLV89efnz2_Hnw6W-avPrM4TrMMyzMGERodlD5rVUZjqXN0GEmS7t-_U4tQg6hW69vg9MjV9LMQac5bD_0w9FpEJ4GgUcWRWWt8BaO3FaGZ7reeb1YtsLYvOFsuaGH5gWnitPwzIlgFydTaU0FqIIY9tlA6LEVGJTkGK4s50ZCD9w2Ex6pMaoKzhRZUJPNmfaIkIYEQ58slJRTnIgsqIarLIiGULstiWeKLua4Ekggp1OewTLB0B_6kAykMk_gYBHf44aVZEozSGOKkY_sg3xlXWgY-DZybXTZXE44uBDXzkqQMCszl3DBUVEzt2lMkJJRXSmWD09OfnE2Omm8y_m-TROYU3EZbejKPoETWvvAI1rCRwrfEpKUPD_NaLmgfCaIXtIFMZIUjCph9QK6W1mtgGyi40iQXLGMVtpqZ8EFBCZoA85XScG10STxyaVRTMzMHEVLfAKQsij4DOyE1kW3ava0ndfXOU_bA2zIkHNuPysJ1dc4CSBbOSUQy42gT2zki9XpWnZnbk0WdGVXvoJSZPfcbAyTqjaKQusIiunOmdTYYCNBbMVs0tWmZazghE4NU5Cg9IbmmiSkWClvsFyB1n-vqDJMYVbkZugQPIU6YZby9KoyRgpM7Ey1KqmZK1nN5tYmNLv2NqskJC65gDmboni7lv23hCqFvTMsehqOiTZsgYpWVDFbU6BaQVBtnTyCVsIQMrhGpf5TaMYE-UDN3NtI1YbEvh12O62vrY6JG70ai5BeWIBQFBBALU8YkneSGAlBiLLqSt2Aoc_Ja8VL8oEXBVWaFFCq6gKGVdHwkpElE2hnSA5WPrexBb5nrzCQKUhgM0vtGFN-w5ywsDaE1hJ9i5tWXcykLHK5FHp4cvKWLvTJJwzOhbYBZpGGkeuTh_Ouwwnvi_yzLinU_Obz2tO9DWezXlCjnp3wyMZDi9IGc42cuX6ihk2rgvzKAQt5bS6SGqAsG9v_wrRmivxM23G8SWZiCSVUKYzKK2aW4C0Y2whlXtJywXBD9gWPfKQLDq6SzQFkeeQDQDM7qUd-ZvRmRZ5X0ylTtliyGwlV4oOShmVGqiF5SwWtI1QxWgCmxWAX5hzhaRPG6HPgjCSDa2KEVso6I3WKBJXnii5rQLCQ0qZaXOMjKwWWZJuR3ZgraiVr7gPVsiCOtkvA9wh2wZ1szrJrlhNM5u1aYRTAm_y8nY9tlSJziklf0ZxXGhM0SmkxsJDitElCTYLU3ECIlSznVVm_Kac7UiHX5J_v_uvd-9_ekUoYXpCVrEgh5TW4BB6PYCURZEZLNjw5gUYEahl4CcJeJdczobK9Gj27MqALWg7x8v8tPN2CzDgXtlnUgO9DPwQmRRQBIjSJEoJfb6RLqpigrk66gMhcQ8HITMkKqzxZQvJZ0uKaOOe3WXgrz9bv2XnspCuM9HWUoRt0dB45M1KA_C6zbefnqSywY6ix0QJYHG0gh4GWXH4D6xYMDaHYVDE9d6kaowiXLqD4QzjbrLYZ2GCJSrN8Q70V5PklF7lcbvheXkHPiYXq0tAVWN32Iwrw_HlLha43YrlTTckAXBQl5EoLkNCGJcS34BnJKOR5kssc_voR5ARZQd2lN7AgNgm43SH5be58DVFXGw3mTGeKXzFCr-Dlpo-D5I_dZG0pOPHlNmdXgv9esVOEde7emm67OUUoaRUppEHz1PiKEs3LqkCbvvxwSaZ8Vik2JJeyUhnUpKP7gL_bnsOrWw5v3a14FqOvAfp_ooz30gSQv6-bD-927-GkIB8ZOrpDGc9Exhk-3RZseHJyCcVaqpypk1Oy19U4HPDMsQtywWz_W79xTihZzFeaZ7SwGcQhB0snMJGDeaZcA6wmmaJL7JXokq7sYhAvoC_wMKadkzZcRENFWK-DV9Fprf0xxjMFwCgfkme83MgvJc_zAvoIEJFm14QLbbCdmtZZEjpTpg0poSIxtVm7rSjQXCwtwyG4i2moXrNZwZQGGGRlATcsCpmhE66YWc_lMGtdFOoOaCG5MENrhS_dBGweOXTLP9tXrWi0GWfbLbrORowVNhHMV1eK54SqUlbKXcJpYwLs9a4YfMvKbY8q41JtN5yHHElNg2vgJesfOIfzQyxBUJM0Kfi1g23cWE25tJ_NGYUvPBHwByOJpobr6QprSOKfJT5R7PeKK7wbq8Fs8O2X4Va9n0m2Ue4xLzSmvI0wAEPwNYIgU0T1NrNSMi2gy1EMUK-GFOsi5QtXHxsbNUZDx5eie_h5N-UDiZN2ED-Iaxv2B4MFCmDN_gzJe9Fqa7CG6iZAvVvl7BaV57S6hoy4oGK5_XZNB3xtOtkS7IA6XEqF4IMWhev0Fc8wO9fK95paj205-7xu1VqjWp07JHRl2wvGsfbRPG-NlMqhCms_Z6d9rms29kIftRnE7mzt60t2ZdnIbT7rnFxihsNvgsopsWcxHjoafma_iLqGdnhZsREHUETo_0C4yIAwY3WrhUu44LWY91rI7PrUUnGftjZgE3HTEYeh7RGrVbsTBola_IpNG08sD4Jq5drWCOghx8Pt_rEGysjynUPo2lXhM8s3nUpRrOwJFHEBZfPAgirTzgNet1mp1lUJ70IC0MTQayac7G20g1c8c_K-MpkEOIt2PuR6aGNvBoEzp8W0Fg6sjF6FiW_d8553T1wbz45sWStIfnCUEEN3aHk95tFm-tO8yzvassIaTRvOy1Je8YJrx8sCJqkWw_WfpawJWYN5GAJQzSqmbTfXmX0wDm0evoJiaWARlnNqWLGyrMkWUdIyhcv2TOS1Butc4Mxy933P9XOjKHhO0Ci0HQOo6sSlQnwghfMgHNw6UsDO0lIEMCNms3YJ37hkiCzUnAIHKV3DYZGy9X9HlzRduI2v2IdsYz13B4eyI67iBDBCV8fX1e0hNq9RxDqlW0y-flLDcqj-QrDMmhX2ubNd3LCoWadzCD2k4gG8WYbDasOa86C7m1tQBRkXJzSi_w7eBVLUqwLLOy3qzAkzrxmX7XSKSblLoNpj1qRMK0Dxr6cqoucSSDqMyS56x6EIW50MW0BxzVhLrdClLTzniJhRrTYVo0B6b7E-qNnStnMILuwbbhVsgQAyfRVpVGdcq-xFQbM6NR52fXL3WMiLwYZCF0ww0yrU21M1AVOTV-sBC8rV-S0yy8bwTCGOWzfILhZpyRy9CJBU7-Sz9qKuLNxSwFZANbnkM9Fi6xpIYxlXIRuPscwmeDMch-p1dtlGlVNM39DQAJI19myAF0UN8ve9XNiEUc6mTGCzsEnb4XZ38nDebRJuFxkIHOYGwf-EfKx4E6k18OHihmkDMWqD71aytrmnfcqIZ1T4zWVuK4YLct3uozYwH-UFrgDx4PBOWyeNZ-0kPDf6CVSds1P7UAwUBB2pJfLhYBf7sk6DHXzRrXs4RBGkpRbg6wYKG_Us5wqeUqGXUHt3nIl4X5LG2RUIFotwAOxa3np3dnXzcbWGwtjlusyFlW0KzYMjPhFBgwqvADbaBgRLEsvbuV9zsIYDq200iPSqm_vWER1ZQBv2uYYamA9gwbol23XbqokgbJQMHDfU8Hezj8cahJH0QS7rBiOoG7CSfuZlVd4qKF5dfjLyrFwUfMrdLvF19tko2noH4eH4h3butAp4jl2obQWzQtYtSG0_GwT2SAj2BlmMZuC1eKRoNjuxViK8YgZGAU-lEbZnkDiY3uVCEGfEnf8i1te2mdH88yl8R9M6BRXb2YMZu15GFws4R2XAilJgAJteH8Op7uExq1qeD49vhycnH-RzdB7wmxl-g7S1Tdw6aAE4auAoGvbpUGAyJJdLbrL6mG59BO25WIS9SGUPleFnIx2AA6rRdStPavTJMAzw0p-FYnj6VMqcwQdOavzCK1I0suTGIK9bl_jGx2dwM6J9Fu0ustgTA8vn1EfSTjhBF3oujdVdWB84CLhAdHJgV3RO4OvC__F7Jc2TNQb7sHZT-6gmrnheIw532IECGPjKrjW3rrc6PNmrEXjY9Q9ykIcV5TA89rCy7I1C2mJ8UBLRUL7uO9-8efPt5fjrquNgrPE9y3P_Zvre1LMTeXwP696_-v-I7T49s7diT56eARn5fvocuC8uZuGP_w9QbIqh",
-    "codeHash": "f0952ae08b9741bdc1d63ffbad6b716a136f2b01092542bf8dd2b43cde04f4c8",
-    "steps": [
-      "campaign-start",
-      "campaign-attributes",
-      "campaign-wildsurge",
-      "campaign-area",
-      "campaign-duration",
-      "campaign-repulsion",
-      "maps-entry",
-      "maps-lightning",
-      "endgame-es",
-      "endgame-tides",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "This is a Druid Oracle built on two skills: Entangle plants a vine field that slows and keeps hitting, and Thunderstorm cast over that field makes the vines Overgrown, which is what Accelerated Growth turns into nature explosions. Thrashing Vines is the single-target plant, Temporal Chains under Blasphemy slows a boss before the first vine lands, and the whole kit runs on a staff with spell levels and cast speed. Wildsurge Incantation gives every Storm and Plant spell 50% more damage, 50% less cost and 75% less duration; Lasting Incantations, Chronomancy and Tides of Change buy the duration back. Entwined Realities is the second award and the reason the area cluster near the keystone is worth naming. Two 0.5.5-era references agree on the shell: Velyna's Maxroll Entangle Oracle guide at https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide and DEADRABB1T's Exiled Ascendants leveling guide at https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants, both read on 2026-12-11, plus the Mobalytics Oracle ascendancy overview at https://mobalytics.gg/poe-2/guides/oracle for the node text. They are dated editorial references from earlier patches, not 1.0 proof. The passive tree and ascendancy graph are the official 1.0.0 export; gem and item facts are RePoE 0.5.5.10, and every number in this guide is authored rather than measured.",
+      "text": "Cast Entangle through the enemy pack, then place Thunderstorm over the vines. Accelerated Growth turns Overgrown vines into explosions. Wildsurge Incantation provides 50% more damage and lower costs but cuts duration by 75%, so invest in duration and refresh often. A staff with spell levels and cast speed is the main damage upgrade.",
       "facts": [
-        "Two 0.5.5-era references agree on Entangle plus Thunderstorm with Accelerated Growth, Thrashing Vines for single target and a staff for gem levels.",
-        "The tree and ascendancy graph are the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
         "Wildsurge Incantation is the only keystone allocated, and Entwined Realities is the second oracle award.",
         "No step uses a totem: Grim Pillars was nerfed on damage and cast time, from eight pillars to five, and totems now pay its cost and cooldowns."
       ]
     },
     "leveling": {
-      "text": "Entangle is the first skill and stays the main skill, so there is no mid-campaign swap to learn. The early tree is an attribute corridor because the pinned gem data lists 50 Strength and 50 Intelligence for both Entangle and Thunderstorm, and the supports behind them ask for 100 of one attribute; the any-attribute passives pay both bills. The corridor runs straight to Wildsurge Incantation at level 14, and duration is the first support afterwards because the keystone removes three quarters of it. Level as a two-button caster: Entangle through the pack, Thunderstorm on top of the vines. Thrashing Vines joins the level-28 step for rares and bosses, the first trial at 22 buys The Unseen Path, the second at 40 buys Entwined Realities, and the area and spell spine fill in behind them. No totem step survives: Grim Pillars lost damage, cast time went to 1.0 seconds, the pillar count fell from eight to five, and totems now pay its cost and cooldowns.",
+      "text": "Start with Entangle and add Thunderstorm over your vines. Meet 50 Strength and Intelligence for the two skills and the higher support requirements using attribute passives. Take Wildsurge Incantation at 14 and prioritize duration. Thrashing Vines joins at 28 for rares. Take The Unseen Path at the first trial and Entwined Realities at the second. No totem switch is needed.",
       "facts": [
-        "Entangle and Thunderstorm are both pinned gems with 50 Strength and 50 Intelligence requirements.",
         "Wildsurge Incantation is allocated at level 14 and costs 75% of the duration of both spells.",
         "The Unseen Path is the level-22 award; Entwined Realities is the level-40 award."
       ]
     },
     "maps": {
-      "text": "The maps tree turns to the storm: Electrifying Nature, Breath of Lightning and the small lightning passives, because the storm is what makes the vines Overgrown. The third trial at 60 buys Fateful Vision, the fourth at 75 buys The Lesser Harm, and the Energy Shield shell arrives between them with Dampening Shield, Rapid Recharge, Pure Energy, Heavy Buffer and Devoted Protector. Mana is the real constraint: two duration spells, a curse aura and a storm all draw on the pool, so Mana Remnants stays on the bar and Clarity I is the last aura added. Entwined Realities is checked here rather than trusted: the pinned export has no radius data, so which non-keystone passives sit in medium radius of Wildsurge Incantation is UNKNOWN until you look at the tree in game.",
+      "text": "Build storm damage first, then Energy Shield and recharge. Take Fateful Vision at 60 and The Lesser Harm at 75. Keep Mana Remnants and add Clarity I last; cast vines, storm and curse only as mana allows. Check which passives Entwined Realities reaches in the actual tree before spending around Wildsurge Incantation.",
       "facts": [
         "The storm limb is taken before the Energy Shield shell because the storm drives Overgrown.",
         "The third and fourth awards are Fateful Vision and The Lesser Harm at levels 60 and 75.",
-        "Entwined Realities radius membership is not encoded in the pinned export and is UNKNOWN."
+        "Check the Entwined Realities radius in game before taking disconnected passives."
       ]
     },
     "bossing": {
-      "text": "The boss rotation is curse, plant, storm, slam. Cast Temporal Chains before the boss activates, put two or three Entangle casts through the arena so the vines cover the ground it will walk on, then cast Thunderstorm over the vines so they turn Overgrown and Accelerated Growth detonates them. Thrashing Vines follows for the persistent slam damage while you refresh the field, and Align Fate from Fateful Vision is used before the burst window rather than during it. Stay at staff range: the ground-targeted vines mean almost every boss mechanic can be dodged without leaving the damage. What the 0.5.5 references describe about explosion timing, the vine limit and unique-item variants is UNKNOWN at 1.0, and nothing here is a simulated DPS figure. Sources: https://maxroll.gg/poe2/build-guides/entangle-oracle-build-guide (Velyna, Maxroll, 0.5.5-era, read 2026-12-11) and https://exiledascendants.com/poe2/leveling-guides/druid-oracle-plants (DEADRABB1T, Exiled Ascendants, 0.5.5 Return of the Ancients, read 2026-12-11).",
+      "text": "Apply Temporal Chains, place two or three Entangle fields along the boss’s path, then Thunderstorm over the vines. Accelerated Growth detonates Overgrown vines; use Thrashing Vines while refreshing the field. Cast Align Fate before the burst. Stay at staff range and dodge while the ground-targeted spells deal damage.",
       "facts": [
         "Curse, then Entangle, then Thunderstorm over the vines, then Thrashing Vines.",
         "Align Fate is used before the burst window, not during it.",
-        "0.5.5 timing, vine limits and unique variants are UNKNOWN at 1.0."
+        "0.5.5 timing, vine limits and unique variants are uncertain at 1.0."
       ]
     }
   },
@@ -1776,10 +1743,7 @@
       "date": "2026-12-11",
       "notes": [
         "Initial 1.0 guide replacing grim-pillars-spell-totem-oracle: Entangle and Thunderstorm with Thrashing Vines, no totem steps.",
-        "Authored from Velyna (Maxroll), DEADRABB1T (Exiled Ascendants) and the Mobalytics Oracle overview; all 0.5.5-era and labelled as such.",
-        "Tree, keystone and ascendancy nodes read from the official 1.0.0 export; gem and item facts stay on RePoE 0.5.5.10.",
-        "Eleven steps across leveling, maps and endgame with full loadouts, charm sets and one connected allocation.",
-        "PoB2 block is a placeholder for central regeneration; no code has been generated for this guide."
+        "Eleven steps across leveling, maps and endgame with full loadouts, charm sets and one connected allocation."
       ]
     }
   ],

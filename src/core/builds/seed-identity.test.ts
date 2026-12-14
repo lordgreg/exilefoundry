@@ -32,6 +32,26 @@ describe('seed identity', () => {
     expect(seedHashFor(seed, profileDefs, budgets)).toBe(manual);
   });
 
+  it('keeps frozen snapshot identity when catalogue copy and switch instructions change', () => {
+    const seed = {
+      id: 'fixture',
+      summary: 'Old description',
+      pros: [{ text: 'Old advantage', weight: 2 }],
+      cons: [{ text: 'Old drawback', weight: 1 }],
+      steps: { leveling: { sub: [{ id: 'start', level: 1, main: 'Arc', switchWhen: 'Old switch advice' }] } },
+    };
+    const edited = {
+      ...seed,
+      summary: 'Short description',
+      pros: [{ text: 'Short advantage', weight: 2 }],
+      cons: [{ text: 'Short drawback', weight: 1 }],
+      steps: { leveling: { sub: [{ id: 'start', level: 1, main: 'Arc', switchWhen: 'New switch advice' }] } },
+    };
+    expect(seedHashFor(edited, profileDefs, budgets)).toBe(seedHashFor(seed, profileDefs, budgets));
+    expect(seedHashFor({ ...edited, steps: { leveling: { sub: [{ id: 'start', level: 2, main: 'Arc' }] } } }, profileDefs, budgets))
+      .not.toBe(seedHashFor(seed, profileDefs, budgets));
+  });
+
   it('matches every compiled seedHash, so signing cannot compare against another recipe', () => {
     const files = readdirSync(seedsDir).filter((name) => name.endsWith('.yaml'));
     expect(files.length).toBeGreaterThan(0);

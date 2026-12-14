@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { GameId } from '../core/games/types.ts';
 import { DISCORD_URL, REPO_URL, SITE_NAME } from '../core/site.ts';
 import { APP_VERSION } from '../version.ts';
@@ -22,6 +23,64 @@ const FILTER_TOOLS: { id: FilterTool; label: string }[] = [
   { id: 'demo', label: 'Loot simulator' },
   { id: 'tests', label: 'Behaviour audit' },
 ];
+
+const GAMES = [
+  { id: 'poe1', name: 'Path of Exile 1', short: 'PoE 1' },
+  { id: 'poe2', name: 'Path of Exile 2', short: 'PoE 2' },
+] as const;
+
+const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400';
+
+function GameLogo({ id, short, selected }: {
+  id: GameId;
+  short: string;
+  selected: boolean;
+}) {
+  const [unavailable, setUnavailable] = useState(false);
+  return unavailable ? <span className="flex h-11 w-24 items-center justify-center font-medium">{short}</span> : (
+    <img
+      src={`/assets/game-logos/${id}.png`}
+      alt=""
+      width={96}
+      height={44}
+      className={`h-11 w-24 object-contain transition-opacity ${selected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
+      onError={() => setUnavailable(true)}
+    />
+  );
+}
+
+function GameSelector({
+  game,
+  selectGame,
+}: {
+  game: GameId;
+  selectGame: (game: GameId) => void;
+}) {
+  return (
+    <nav aria-label="Game selection" className="ml-auto flex shrink-0 items-center gap-1.5 text-xs">
+      {GAMES.map(({ id, name, short }) => {
+        const selected = game === id;
+        const className = selected
+          ? 'border-gold-400/70 bg-gold-400/10 text-gold-300'
+          : 'border-ink-700 bg-ink-900 text-zinc-400 hover:bg-ink-800 hover:text-zinc-100';
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={selected}
+            data-game={id}
+            aria-label={name}
+            title={name}
+            onClick={() => selectGame(id)}
+            className={`group flex min-h-11 cursor-pointer items-center justify-center rounded-md border px-1.5 transition-colors ${FOCUS} ${className}`}
+          >
+            <GameLogo id={id} short={short} selected={selected} />
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
 
 /**
  * One header for every page. It carries the product name, the page nav and the
@@ -71,30 +130,7 @@ export default function SiteHeader({
             </span>
           </a>
 
-          <nav
-            aria-label="Game selection"
-            className="ml-auto flex flex-wrap items-center gap-1 rounded-lg border border-ink-700 bg-ink-900/70 p-1 text-xs"
-          >
-            {(['poe1', 'poe2'] as const).map((id) => {
-              const selected = game === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={selected}
-                  data-game={id}
-                  onClick={() => selectGame(id)}
-                  className={
-                    selected
-                      ? 'rounded-md bg-gold-400/15 px-3 py-2 font-medium text-gold-200'
-                      : 'rounded-md px-3 py-2 text-zinc-400 transition-colors hover:bg-ink-800 hover:text-white'
-                  }
-                >
-                  {id === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2'}
-                </button>
-              );
-            })}
-          </nav>
+          <GameSelector game={game} selectGame={selectGame} />
         </div>
 
         <nav
@@ -104,10 +140,10 @@ export default function SiteHeader({
           <a
             href={buildsHref}
             aria-current={
-              active === 'builds' || active === 'build' ? 'page' : undefined
+              active === 'builds' || active === 'build' || active === 'find-my-build' ? 'page' : undefined
             }
             className={
-              active === 'builds' || active === 'build'
+              active === 'builds' || active === 'build' || active === 'find-my-build'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
                 : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }

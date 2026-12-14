@@ -5,29 +5,29 @@ import {
 } from '../../../compiled-data/poe2-build-planner.ts';
 import type { Poe2Guide } from '../../../compiled-data/poe2-guides.ts';
 import { hashText } from '../../../sync/snapshot.ts';
+import type { ManagedBuildStatus } from '../../../sync/build-files.ts';
+import { loadBuildPlannerWriteSnapshot } from '../../../sync/handles.ts';
 import type { BuildPlannerSyncReason } from '../../../sync/build-planner-sync.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
 import type { SyncNotice } from '../../save/SyncToast.tsx';
-import { copyText, downloadFilter } from '../../download.ts';
+import { downloadFilter } from '../../download.ts';
 
-export type BuildPlannerPreview =
+type BuildPlannerArtifact =
   | { ok: true; value: BuildPlannerExport }
   | { ok: false; error: string };
 
 export interface BuildPlannerExportState {
-  preview: BuildPlannerPreview;
+  available: boolean;
+  error: string | null;
   folder: ReturnType<typeof usePoe2BuildPlannerFolder>;
   status: string | null;
   fileName: string;
-  autoFileName: string;
-  setFileName: (name: string | null) => void;
-  copied: boolean;
-  changedSinceWrite: boolean;
+  fileStatus: ManagedBuildStatus | 'checking';
+  clear: () => Promise<void>;
   autoSync: SyncNotice | null;
   dismissAutoSync: () => void;
-  download: (fileName?: string) => void;
-  copyJson: () => Promise<void>;
-  write: (fileName?: string) => Promise<void>;
+  download: () => void;
+  write: () => Promise<void>;
 }
 
 /** A resolved sync clears its stale failure; a success notice is left alone. */
@@ -51,14 +51,15 @@ function syncFailure(reason: BuildPlannerSyncReason): string {
 }
 
 /**
- * One export for every design variant: build the whole-guide file, download
- * it, and keep the BuildPlanner folder state. The variants only choose how to
- * show this.
+ * Build the canonical whole-guide file, download it, and keep the verified
+ * BuildPlanner folder state.
  */
 export function useBuildPlannerExport(
   guide: Poe2Guide,
+  autoUpdate = true,
+  syncRequest = 0,
 ): BuildPlannerExportState {
-  const preview = useMemo<BuildPlannerPreview>(() => {
+  const preview = useMemo<BuildPlannerArtifact>(() => {
     try {
       return { ok: true, value: buildPoe2BuildPlannerFile(guide) };
     } catch (error) {
@@ -71,55 +72,74 @@ export function useBuildPlannerExport(
 
   const folder = usePoe2BuildPlannerFolder();
   const [status, setStatus] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
-  const [written, setWritten] = useState<{ fileName: string; hash: string } | null>(null);
+  const [fileStatus, setFileStatus] = useState<ManagedBuildStatus | 'checking'>('checking');
   const [autoSync, setAutoSync] = useState<SyncNotice | null>(null);
   const autoSyncKey = useRef<string | null>(null);
+  const lastManualSync = useRef(0);
 
-  const autoFileName = preview.ok ? preview.value.fileName : '';
-  const fileName = fileNameOverride ?? autoFileName;
+  const fileName = preview.ok ? preview.value.fileName : '';
   const currentHash = preview.ok ? hashText(preview.value.text) : '';
-  const writtenForCurrent = preview.ok && written?.fileName === fileName;
-  const changedSinceWrite =
-    writtenForCurrent && written !== null && written.hash !== currentHash;
 
-  // A different guide is a different artifact; an override from the previous
-  // guide must not silently rename this one.
   useEffect(() => {
-    setFileNameOverride(null);
-  }, [guide.id]);
+    let active = true;
+    if (!preview.ok || !folder.handle || folder.permission !== 'granted') {
+      setFileStatus('not-saved');
+      return;
+    }
+    setFileStatus('checking');
+    void folder.check(fileName, preview.value.text).then((value) => {
+      if (active) setFileStatus(value);
+    });
+    return () => { active = false; };
+  }, [preview, fileName, folder.handle, folder.permission, folder.files, folder.check]);
+
+  const listed = folder.files.some((file) => file.name === fileName);
 
   // Mirrors the filter rewrite: only a file ExileFoundry wrote before is
   // replaced, and only while it still matches the stored snapshot.
   useEffect(() => {
     // Wait until restore has resolved the handle's permission. A later Grant
     // access, or a successful Test access, changes the key and retries.
-    if (!preview.ok || !folder.handle || folder.permission === 'unknown') return;
+    const manual = syncRequest !== lastManualSync.current;
+    if (!autoUpdate && !manual) {
+      autoSyncKey.current = null;
+      return;
+    }
+    if (!preview.ok || !folder.handle) {
+      if (manual) {
+        lastManualSync.current = syncRequest;
+        setAutoSync(!preview.ok
+          ? { kind: 'error', title: 'Build Planner unavailable', detail: preview.error }
+          : { kind: 'success', title: 'Build Planner not connected', detail: 'No local .build file to check.' });
+      }
+      return;
+    }
+    if (folder.permission === 'unknown' || folder.busy) return;
     const value = preview.value;
-    const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}:${folder.probe ?? 'unprobed'}`;
+    const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}:${folder.probe ?? 'unprobed'}:${listed}:${syncRequest}`;
     if (autoSyncKey.current === key) return;
     autoSyncKey.current = key;
+    lastManualSync.current = syncRequest;
 
-    // An export written before snapshots existed is still ours when its link
-    // points at this guide. That lets the file update on open, like the filter.
-    const verifyText = (text: string): boolean => {
-      try {
-        const parsed = JSON.parse(text) as { link?: unknown };
-        return parsed.link === value.document.link;
-      } catch {
-        return false;
+    // Existing names and links do not prove that the local file is unmodified.
+    // Only the previous-write snapshot is accepted for unattended sync.
+    void (async () => {
+      // A connected folder can contain unrelated guides. A missing file with
+      // no snapshot has never been saved here and must not raise a sync error.
+      if (!listed && !(await loadBuildPlannerWriteSnapshot(fileName, 'poe2'))) return;
+      return folder.autoWrite(fileName, value.text);
+    })().then((result) => {
+      if (!result) {
+        if (manual) setAutoSync({ kind: 'success', title: 'Build Planner not saved', detail: 'No local .build file for this guide to check.' });
+        return;
       }
-    };
-
-    void folder.autoWrite(fileName, value.text, verifyText).then((result) => {
       if (result.ok) {
         if (!result.wrote) {
           // The recheck proved the file is current; the earlier failure is gone.
-          setAutoSync(dismissSyncError);
+          if (manual) setAutoSync({ kind: 'success', title: 'Build Planner is current', detail: fileName });
+          else setAutoSync(dismissSyncError);
           return;
         }
-        setWritten({ fileName, hash: currentHash });
         setStatus(`Updated ${fileName} in ${folder.handle?.name}.`);
         setAutoSync({
           kind: 'success',
@@ -131,7 +151,8 @@ export function useBuildPlannerExport(
       // No file was written by this site yet: the user has not opted into sync.
       // A stale permission failure must not outlive the recheck.
       if (result.reason === 'no-snapshot') {
-        setAutoSync(dismissSyncError);
+        if (manual) setAutoSync({ kind: 'error', title: 'Build Planner file not managed', detail: 'The existing file was left untouched.' });
+        else setAutoSync(dismissSyncError);
         return;
       }
       setAutoSync({
@@ -154,52 +175,53 @@ export function useBuildPlannerExport(
     folder.permission,
     folder.probe,
     folder.autoWrite,
+    folder.busy,
+    listed,
+    autoUpdate,
+    syncRequest,
   ]);
 
-  const download = (name = fileName) => {
+  const download = () => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    downloadFilter(name, preview.value.text);
-    setStatus(`Downloaded ${name}.`);
+    downloadFilter(fileName, preview.value.text);
+    setStatus(`Downloaded ${fileName}.`);
   };
 
-  const copyJson = async () => {
-    if (!preview.ok) return;
-    setCopied(false);
-    const ok = await copyText(preview.value.text);
-    setCopied(ok);
-    setStatus(ok ? 'Copied the .build JSON.' : 'Copy failed.');
-  };
-
-  const write = async (name = fileName) => {
+  const write = async () => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    const result = await folder.write(name, preview.value.text);
+    const result = await folder.write(fileName, preview.value.text);
     setStatus(result.message);
     if (result.ok) {
-      setWritten({ fileName: name, hash: currentHash });
       // The user resolved it by hand; the automatic failure is no longer true.
       setAutoSync(dismissSyncError);
     }
   };
 
+  const clear = async () => {
+    if (!preview.ok || (fileStatus !== 'current' && fileStatus !== 'outdated')) return;
+    if (!window.confirm(`Remove ${fileName} from the connected BuildPlanner folder? Existing backups will be kept.`)) return;
+    const result = await folder.clear(fileName, preview.value.text);
+    setStatus(result.message);
+    if (result.ok) setAutoSync(null);
+  };
+
   return {
-    preview,
+    available: preview.ok,
+    error: preview.ok ? null : preview.error,
     folder,
     status,
     fileName,
-    autoFileName,
-    setFileName: setFileNameOverride,
-    copied,
-    changedSinceWrite,
+    fileStatus,
+    clear,
     autoSync,
     dismissAutoSync: () => setAutoSync(null),
     download,
-    copyJson,
     write,
   };
 }

@@ -27,7 +27,7 @@ import BuildChips from '../build/BuildChips.tsx';
 import BuildChangelog from '../build/BuildChangelog.tsx';
 import BuildUpdated from '../build/BuildUpdated.tsx';
 import { ascendancySelectionForStep } from '../build/ascendancy-selection.ts';
-import PathOfBuildingPanel from '../build/PathOfBuildingPanel.tsx';
+import BuildFilesPanel from '../build/BuildFilesPanel.tsx';
 import QuickStart from '../build/QuickStart.tsx';
 import SkillSwitch from '../build/SkillSwitch.tsx';
 import StepPicker from '../build/StepPicker.tsx';
@@ -100,8 +100,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pantheon', label: 'Pantheon & Bandits', nested: true },
   { id: 'wickerman', label: 'Wickerman', nested: true },
-  { id: 'pob', label: 'Path of Building' },
-  { id: 'filter', label: 'Filter' },
+  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
 
@@ -229,13 +228,6 @@ function BuildGuideBody({ build }: { build: Build }) {
       ? comparisonChoice.measurementKey
       : null,
   );
-  const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
-  const filterLinks = [
-    { label: 'Leveling · Soft', href: `${builderHash}` },
-    { label: 'Early maps · Strict', href: `#mode=build&build=${build.id}&phase=leveling&strictness=strict` },
-    { label: 'Endgame · Strict', href: `#mode=build&build=${build.id}&phase=endgame&strictness=strict` },
-    { label: 'Bossing · Uber', href: `#mode=build&build=${build.id}&phase=endgame&strictness=uber` },
-  ];
   const showFlasks = measurement?.flasks ?? build.flasks?.[flaskStep(current, step)];
   const showGemQuality =
     build.gemQualityFrom === 'leveling' ||
@@ -646,50 +638,19 @@ function BuildGuideBody({ build }: { build: Build }) {
               </div>
             </section>
           )}
-
-          {build.pob && <PathOfBuildingPanel buildId={build.id} pob={build.pob} />}
-
-          <section aria-labelledby="filter">
-            <h3
-              id="filter"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
-            >
-              Filter
-            </h3>
-            <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-              The filter is generated from this build object, not from a family tag:
-              the bases, gems and tiers are the ones shown above. Pick the phase
-              that matches where you are.
-            </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {filterLinks.map((entry) => (
-                <a
-                  key={entry.label}
-                  href={`./filter.html${entry.href}`}
-                  className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/60 hover:text-gold-200"
-                >
-                  {entry.label}
-                  <span className="mt-0.5 block text-[10px] text-zinc-400">
-                    open in the filter builder
-                  </span>
-                </a>
-              ))}
-            </div>
-          </section>
         </section>
+
+        <BuildFilesPanel
+          buildId={build.id}
+          game="poe1"
+          poe1Build={build.measurements ? build : undefined}
+          recommendedPhase={current?.root ?? 'leveling'}
+        />
 
         {build.changelog && build.changelog.length > 0 && (
           <BuildChangelog changelog={build.changelog} />
         )}
 
-        <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-400">
-          <p>
-            Provenance: seed <code>{build.seedHash}</code>
-            {build.pipeline?.checkedAt
-              ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}`
-              : ''}
-          </p>
-        </div>
       </GuidePageLayout>
     </GuidePageShell>
   );
