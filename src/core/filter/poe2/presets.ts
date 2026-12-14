@@ -371,6 +371,7 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   ...ARMOUR_CLASSES,
   ...JEWELLERY_CLASSES,
   ...FLASK_CLASSES,
+  'Traps',
 ];
 
 const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {

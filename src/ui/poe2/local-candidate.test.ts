@@ -160,6 +160,24 @@ describe('local PoE 2 filter candidate', () => {
       );
       expect(classValues(assassinMaps.rules ?? [], 'Show')).toContain('Daggers');
       expect(classValues(assassinMaps.rules ?? [], 'Show')).not.toContain('Traps');
+      expect(
+        assassinMaps.evaluate({
+          className: 'Helmets', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 0, baseEnergyShield: 80,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({
+          className: 'Body Armours', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 400, baseEnergyShield: 0,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 80 }),
+      ).toMatchObject({ action: 'Hide' });
+      expect(
+        assassinCampaign.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 20 }),
+      ).toMatchObject({ action: 'Show' });
     }
   });
 

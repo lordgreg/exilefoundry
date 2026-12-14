@@ -62,7 +62,10 @@ interface AuthoredBuildOverride {
 }
 
 const AUTHORED_BUILD_OVERRIDES: Readonly<Record<string, AuthoredBuildOverride>> = {
-  'assassin-shroud': { familyId: 'shadow' },
+  'assassin-shroud': {
+    familyId: 'shadow',
+    armourTags: ['int_armour', 'dex_armour', 'dex_int_armour'],
+  },
   'herald-of-chayula-acolyte-of-chayula': {
     armourTags: ['str_int_armour', 'dex_int_armour', 'str_dex_armour'],
   },
