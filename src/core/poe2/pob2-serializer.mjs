@@ -1,7 +1,7 @@
 import { poe2OrderedSteps as orderedSteps, poe2CanonicalCheckpoint } from './guide-checkpoints.ts';
 
 const GEM_ALIASES = {
-  'Bind Spectre': 'Spectre: {0}',
+  'Bind Spectre': 'Summon Spectre',
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
