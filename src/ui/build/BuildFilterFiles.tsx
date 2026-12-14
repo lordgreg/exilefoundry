@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { STRICTNESS_LABELS_PUBLIC, STRICTNESS_ORDER, type Phase, type Strictness } from '../../core/filter/presets.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import { FILTER_PREFIX, POE2_FILTER_PREFIX } from '../../core/site.ts';
-import { filterUpdateKind, parseFilterHeader, readFilterText, sameFileName, type FilterFileInfo } from '../../sync/file-system.ts';
+import { backupName, filterUpdateKind, isOwnedFilterFile, parseFilterHeader, readFilterText, sameFileName, type FilterFileInfo } from '../../sync/file-system.ts';
 import { loadWriteSnapshot } from '../../sync/handles.ts';
 import { hashText } from '../../sync/snapshot.ts';
 import { poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { APP_VERSION } from '../../version.ts';
 import { downloadFilter } from '../download.ts';
+import { StoredFileBadge } from '../filter/FilterSelectionControls.tsx';
 import { asSelected, parseWizardHash, wizardHash, type WizardState } from '../wizard-state.ts';
 import { encodePoe2CandidateHash, type Poe2Phase } from '../poe2/candidate-state.ts';
 import { compileLocalPoe2Filter, POE2_LOCAL_BUILDS, POE2_LOCAL_CATALOGUE_IDS, POE2_PRESET_VERSION } from '../poe2/local-candidate.ts';
@@ -49,7 +50,7 @@ function FilterControls<P extends Phase | Poe2Phase>({ phases, choice, recommend
   const style = 'mt-1 w-full min-w-0 rounded border border-ink-600 bg-ink-900/60 px-2 py-1.5 text-xs text-zinc-200';
   return (
     <>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-2 grid max-w-md grid-cols-2 gap-2">
         <label className="min-w-0 text-[11px] text-zinc-400">
           Progression
           <select className={style} value={choice.phase} onChange={(event) => choice.setPhase(event.target.value as P)}>
@@ -63,8 +64,8 @@ function FilterControls<P extends Phase | Poe2Phase>({ phases, choice, recommend
           </select>
         </label>
       </div>
-      <p className="mt-1 flex flex-wrap items-baseline gap-x-1 text-[10px] text-gold-300"><span>For this checkpoint: {PHASE_LABELS[recommended.phase]} · {STRICTNESS_LABELS_PUBLIC[recommended.strictness]}</span>
-        <button type="button" className="underline underline-offset-2" onClick={() => { choice.setPhase(undefined); choice.setStrictness(undefined); }}>Use recommendation</button>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-1 text-[10px] text-zinc-400"><span>For this checkpoint: {PHASE_LABELS[recommended.phase]} · {STRICTNESS_LABELS_PUBLIC[recommended.strictness]}</span>
+        <button type="button" className="text-gold-300 underline underline-offset-2" onClick={() => { choice.setPhase(undefined); choice.setStrictness(undefined); }}>Use recommendation</button>
       </p>
     </>
   );
@@ -81,6 +82,7 @@ function useBuildFilterSync({
   const lastFolder = useRef(folder.handle);
   const lastManual = useRef(syncRequest);
   const running = useRef(false);
+  const [failed, setFailed] = useState<Set<string>>(new Set());
   const owned = folder.files.filter((file) => filterBelongsToGuide(file, game, buildId));
   const pending = owned.filter((file) => filterUpdateKind(file, APP_VERSION, presetVersion));
   // A build profile can change without a new app or global preset version.
@@ -90,6 +92,7 @@ function useBuildFilterSync({
     if (lastFolder.current !== folder.handle) {
       lastFolder.current = folder.handle;
       attempted.current.clear();
+      setFailed(new Set());
     }
     const manual = syncRequest !== lastManual.current;
     if (running.current || folder.busy) return;
@@ -123,6 +126,12 @@ function useBuildFilterSync({
         }
       }
       running.current = false;
+      setFailed((recent) => {
+        const next = new Set(recent);
+        for (const file of targets) next.delete(key(file));
+        for (const file of targets) if (skipped.includes(file.name)) next.add(key(file));
+        return next;
+      });
       if (skipped.length) {
         onNotice({ kind: 'error', title: 'Some filters could not be synced', detail: `${updated.length} updated. Left untouched: ${skipped.join(', ')}. Check the original filters on the Filter page.` });
       } else if (updated.length) {
@@ -132,25 +141,67 @@ function useBuildFilterSync({
       }
     })();
   }, [autoUpdate, syncRequest, folder.handle, folder.permission, folder.busy, folder.files, candidates, updateFile, onNotice]);
-  return { owned, pending };
+  const problems = owned.filter((file) => failed.has(`${file.name}:${file.appVersion}:${file.presetVersion}:${file.modified}`));
+  return { owned, pending, problems };
 }
 
-function FilterStatus({ fileName, owned, pending, folder }: {
+function FilterStatus({ fileName, owned, pending, problems, folder }: {
   fileName: string;
   owned: FilterFileInfo[];
   pending: FilterFileInfo[];
+  problems: FilterFileInfo[];
   folder: FolderSyncState;
 }) {
   const saved = owned.find((file) => sameFileName(file.name, fileName));
   return (
-    <div className="mt-3 rounded border border-ink-700 bg-ink-950/40 p-2 text-[11px]">
-      <p className="break-all font-mono text-zinc-300">{fileName}</p>
-      <p className="mt-1 text-zinc-400" role="status">
-        {!folder.handle ? 'Not linked · Download or connect a folder' : folder.permission !== 'granted' ? 'Permission needed' : !saved ? 'Selected filter not saved locally' : pending.includes(saved) ? 'Update available' : 'Saved locally · No update needed'}
-        {owned.length > 0 && ` · ${owned.length} build filter${owned.length === 1 ? '' : 's'} in folder`}
-      </p>
+    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+      <span className="min-w-0 break-all font-mono text-zinc-300">{fileName}</span>
+      <span className="flex flex-wrap items-center gap-1.5" role="status">
+        {!folder.handle ? <span className="text-zinc-500">Not saved locally</span> :
+          folder.permission !== 'granted' ? <StoredFileBadge status="problem">Permission needed</StoredFileBadge> :
+          !saved ? <span className="text-zinc-500">Not saved locally</span> :
+          problems.includes(saved) ? <StoredFileBadge status="problem">Needs attention</StoredFileBadge> :
+          pending.includes(saved) ? <StoredFileBadge status="outdated">Update available</StoredFileBadge> :
+          <StoredFileBadge status="current">Saved locally</StoredFileBadge>}
+        {owned.length > 0 && <span className="text-zinc-500">{owned.length} guide filter{owned.length === 1 ? '' : 's'} in folder</span>}
+      </span>
     </div>
   );
+}
+
+function ClearGuideFilters({ game, buildId, folder, files, onStatus }: {
+  game: Props['game'];
+  buildId: string;
+  folder: Omit<FolderSyncState, 'files'> & { remove: (names: string[]) => Promise<void> };
+  files: FilterFileInfo[];
+  onStatus: (message: string) => void;
+}) {
+  if (!folder.handle || !files.length) return null;
+  async function clear() {
+    const handle = folder.handle;
+    if (!handle || !window.confirm(`Remove these ${files.length} filters for this guide from ${handle.name}, including their ExileFoundry-owned .bak copies?\n\n${files.map((file) => file.name).join('\n')}`)) return;
+    try {
+      // The listing can be stale. Re-check the build identity of the target
+      // and its backup before giving the names to the existing folder remover.
+      const names: string[] = [];
+      for (const file of files) {
+        const current = await readFilterText(handle, file.name);
+        if (!current || !filterBelongsToGuide({ ...file, ...parseFilterHeader(current) }, game, buildId)) continue;
+        const backup = await readFilterText(handle, backupName(file.name));
+        if (backup !== null) {
+          const info = { ...file, ...parseFilterHeader(backup) };
+          if (isOwnedFilterFile(info, game) && !filterBelongsToGuide(info, game, buildId)) continue;
+        }
+        names.push(file.name);
+      }
+      if (names.length) await folder.remove(names);
+      onStatus(names.length < files.length ? 'Some filters were left untouched because their guide or backup no longer matched.' : '');
+    } catch {
+      onStatus('Could not clear local filters. Check folder access.');
+    }
+  }
+  return <button type="button" disabled={folder.busy || folder.permission !== 'granted'} onClick={() => void clear()}
+    className="rounded border border-ink-600 px-2 py-1 text-[11px] text-red-300 hover:border-red-400/50 disabled:opacity-40">Clear local files</button>;
 }
 
 async function confirmFilterReplacement(handle: FileSystemDirectoryHandle | null, fileName: string, text: string) {
@@ -192,13 +243,15 @@ function Poe1Files(props: Props) {
     } catch { setNotice('Could not write the filter. Check folder access.'); }
   };
   return <>
-    <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} />
     <FilterStatus fileName={filter.fileName} folder={folder} {...sync} />
-    <FolderSyncPanel title="Filters folder" folder={folder} fileName={filter.fileName} autoFileName={filter.fileName} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
+    <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} />
+    <FolderSyncPanel compact title="Filters folder" folder={folder} fileName={filter.fileName} autoFileName={filter.fileName} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel="Download .filter" onDownload={() => downloadFilter(filter.fileName, filter.text)} writeLabel="Save to folder" onWrite={() => void write(filter.fileName)}
-      className="mt-3" />
+      className="mt-2" extraActions={<>
+        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={folder} files={sync.owned} onStatus={setNotice} />
+        <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(state)}`}>Advanced filter customization</a>
+      </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
-    <a className="mt-3 inline-block text-xs text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(state)}`}>Advanced filter customization</a>
   </>;
 }
 
@@ -237,20 +290,21 @@ function Poe2Files(props: Props) {
     } catch { setNotice('Could not write the filter. Check folder access.'); }
   };
   return <>
-    <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} />
     <FilterStatus fileName={artifact.fileName} folder={folder} {...sync} />
-    <FolderSyncPanel title="Filters folder" folder={folder} fileName={artifact.fileName} autoFileName={artifact.fileName} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
+    <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} />
+    <FolderSyncPanel compact title="Filters folder" folder={folder} fileName={artifact.fileName} autoFileName={artifact.fileName} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel="Download .filter" onDownload={() => setNotice(downloadValidatedPoe2Artifact(artifact).message)} writeLabel="Save to folder" onWrite={() => void write(artifact.fileName)}
-      permissionHint={poe2PermissionHint(folder.platform)} className="mt-3" />
+      permissionHint={poe2PermissionHint(folder.platform)} className="mt-2" extraActions={<>
+        <ClearGuideFilters game={props.game} buildId={props.buildId} folder={folder} files={sync.owned} onStatus={setNotice} />
+        <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(state)}`}>Advanced filter customization</a>
+      </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
-    <a className="mt-3 inline-block text-xs text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(state)}`}>Advanced filter customization</a>
   </>;
 }
 
 export default function BuildFilterFiles(props: Props) {
   return <section id="filter" aria-labelledby="filter-title" className="min-w-0">
-    <h3 id="filter-title" className="text-lg font-semibold tracking-tight text-white">Recommended loot filter</h3>
-    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">Prioritizes equipment and currency using this build’s filter profile. Change the progression and visibility below, or customize advanced rules separately.</p>
+    <h3 id="filter-title" className="text-sm font-semibold tracking-tight text-white">Recommended loot filter</h3>
     {props.game === 'poe2' ? <Poe2Files key={props.buildId} {...props} /> : <Poe1Files key={props.buildId} {...props} />}
   </section>;
 }

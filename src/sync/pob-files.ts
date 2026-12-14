@@ -1,6 +1,6 @@
 import type { GameId } from '../core/games/types.ts';
 import { readTextFile, withFileLock } from './file-system.ts';
-import { loadPobWriteSnapshot, savePobWriteSnapshot } from './handles.ts';
+import { clearWriteSnapshot, loadDirectoryHandle, loadPobWriteSnapshot, savePobWriteSnapshot } from './handles.ts';
 import type { BuildPlannerSnapshotStore, BuildPlannerSyncFiles } from './build-planner-sync.ts';
 
 export function pobFileName(game: GameId, buildId: string): string {
@@ -89,4 +89,53 @@ export async function syncPobInFolder(
     load: (name) => loadPobWriteSnapshot(name, game),
     save: (snapshot) => savePobWriteSnapshot(snapshot, game),
   }, { fileName, xml, explicitSave });
+}
+
+export type PobClearResult =
+  | { ok: true }
+  | { ok: false; reason: 'missing-file' | 'untracked-file' | 'file-changed' | 'remove-failed' };
+
+/** A confirmed, managed-only deletion shares the same lock with all XML writes. */
+export async function clearPobFile(
+  files: Pick<BuildPlannerSyncFiles, 'readText'> & { remove(name: string): Promise<void> },
+  store: Pick<BuildPlannerSnapshotStore, 'load'> & { clear(name: string): Promise<void> },
+  fileName: string,
+): Promise<PobClearResult> {
+  return withFileLock(fileName, async () => {
+    try {
+      const snapshot = await store.load(fileName);
+      if (!snapshot) return { ok: false, reason: 'untracked-file' };
+      const current = await files.readText(fileName);
+      if (current === null) return { ok: false, reason: 'missing-file' };
+      if (await pobTextHash(current) !== snapshot.textHash
+          || await files.readText(fileName) !== current) {
+        return { ok: false, reason: 'file-changed' };
+      }
+      await files.remove(fileName);
+      await store.clear(fileName);
+      return { ok: true };
+    } catch {
+      return { ok: false, reason: 'remove-failed' };
+    }
+  });
+}
+
+export async function clearPobInFolder(
+  folder: FileSystemDirectoryHandle,
+  game: GameId,
+  buildId: string,
+): Promise<PobClearResult> {
+  return clearPobFile({
+    readText: (name) => readTextFile(folder, name),
+    remove: (name) => folder.removeEntry(name),
+  }, {
+    load: async (name) => {
+      // Another tab may have forgotten or changed the folder. Its snapshot
+      // must not authorize deleting files in our now-disconnected directory.
+      const remembered = await loadDirectoryHandle(game, 'pob');
+      if (!remembered || !await folder.isSameEntry(remembered)) return null;
+      return loadPobWriteSnapshot(name, game);
+    },
+    clear: (name) => clearWriteSnapshot(name, game, 'pob'),
+  }, pobFileName(game, buildId));
 }

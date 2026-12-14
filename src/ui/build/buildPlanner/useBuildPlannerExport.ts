@@ -5,6 +5,7 @@ import {
 } from '../../../compiled-data/poe2-build-planner.ts';
 import type { Poe2Guide } from '../../../compiled-data/poe2-guides.ts';
 import { hashText } from '../../../sync/snapshot.ts';
+import type { ManagedBuildStatus } from '../../../sync/build-files.ts';
 import { loadBuildPlannerWriteSnapshot } from '../../../sync/handles.ts';
 import type { BuildPlannerSyncReason } from '../../../sync/build-planner-sync.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
@@ -24,6 +25,8 @@ export interface BuildPlannerExportState {
   setFileName: (name: string | null) => void;
   copied: boolean;
   changedSinceWrite: boolean;
+  fileStatus: ManagedBuildStatus | 'checking';
+  clear: () => Promise<void>;
   autoSync: SyncNotice | null;
   dismissAutoSync: () => void;
   download: (fileName?: string) => void;
@@ -76,7 +79,7 @@ export function useBuildPlannerExport(
   const [status, setStatus] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
-  const [written, setWritten] = useState<{ fileName: string; hash: string } | null>(null);
+  const [fileStatus, setFileStatus] = useState<ManagedBuildStatus | 'checking'>('checking');
   const [autoSync, setAutoSync] = useState<SyncNotice | null>(null);
   const autoSyncKey = useRef<string | null>(null);
   const lastManualSync = useRef(0);
@@ -84,9 +87,20 @@ export function useBuildPlannerExport(
   const autoFileName = preview.ok ? preview.value.fileName : '';
   const fileName = fileNameOverride ?? autoFileName;
   const currentHash = preview.ok ? hashText(preview.value.text) : '';
-  const writtenForCurrent = preview.ok && written?.fileName === fileName;
-  const changedSinceWrite =
-    writtenForCurrent && written !== null && written.hash !== currentHash;
+  const changedSinceWrite = fileStatus === 'outdated';
+
+  useEffect(() => {
+    let active = true;
+    if (!preview.ok || !folder.handle || folder.permission !== 'granted') {
+      setFileStatus('not-saved');
+      return;
+    }
+    setFileStatus('checking');
+    void folder.check(fileName, preview.value.text).then((value) => {
+      if (active) setFileStatus(value);
+    });
+    return () => { active = false; };
+  }, [preview, fileName, folder.handle, folder.permission, folder.files, folder.check]);
 
   // A different guide is a different artifact; an override from the previous
   // guide must not silently rename this one.
@@ -115,29 +129,20 @@ export function useBuildPlannerExport(
       }
       return;
     }
-    if (folder.permission === 'unknown') return;
+    if (folder.permission === 'unknown' || folder.busy) return;
     const value = preview.value;
     const key = `${fileName}:${currentHash}:${folder.handle.name}:${folder.permission}:${folder.probe ?? 'unprobed'}:${listed}:${syncRequest}`;
     if (autoSyncKey.current === key) return;
     autoSyncKey.current = key;
     lastManualSync.current = syncRequest;
 
-    // An export written before snapshots existed is still ours when its link
-    // points at this guide. That lets the file update on open, like the filter.
-    const verifyText = (text: string): boolean => {
-      try {
-        const parsed = JSON.parse(text) as { link?: unknown };
-        return parsed.link === value.document.link;
-      } catch {
-        return false;
-      }
-    };
-
+    // Existing names and links do not prove that the local file is unmodified.
+    // Only the previous-write snapshot is accepted for unattended sync.
     void (async () => {
       // A connected folder can contain unrelated guides. A missing file with
       // no snapshot has never been saved here and must not raise a sync error.
       if (!listed && !(await loadBuildPlannerWriteSnapshot(fileName, 'poe2'))) return;
-      return folder.autoWrite(fileName, value.text, verifyText);
+      return folder.autoWrite(fileName, value.text);
     })().then((result) => {
       if (!result) {
         if (manual) setAutoSync({ kind: 'success', title: 'Build Planner not saved', detail: 'No local .build file for this guide to check.' });
@@ -150,7 +155,6 @@ export function useBuildPlannerExport(
           else setAutoSync(dismissSyncError);
           return;
         }
-        setWritten({ fileName, hash: currentHash });
         setStatus(`Updated ${fileName} in ${folder.handle?.name}.`);
         setAutoSync({
           kind: 'success',
@@ -186,6 +190,7 @@ export function useBuildPlannerExport(
     folder.permission,
     folder.probe,
     folder.autoWrite,
+    folder.busy,
     listed,
     autoUpdate,
     syncRequest,
@@ -216,10 +221,17 @@ export function useBuildPlannerExport(
     const result = await folder.write(name, preview.value.text);
     setStatus(result.message);
     if (result.ok) {
-      setWritten({ fileName: name, hash: currentHash });
       // The user resolved it by hand; the automatic failure is no longer true.
       setAutoSync(dismissSyncError);
     }
+  };
+
+  const clear = async () => {
+    if (!preview.ok || (fileStatus !== 'current' && fileStatus !== 'outdated')) return;
+    if (!window.confirm(`Remove ${fileName} from the connected BuildPlanner folder? Existing backups will be kept.`)) return;
+    const result = await folder.clear(fileName, preview.value.text);
+    setStatus(result.message);
+    if (result.ok) setAutoSync(null);
   };
 
   return {
@@ -231,6 +243,8 @@ export function useBuildPlannerExport(
     setFileName: setFileNameOverride,
     copied,
     changedSinceWrite,
+    fileStatus,
+    clear,
     autoSync,
     dismissAutoSync: () => setAutoSync(null),
     download,

@@ -1,4 +1,6 @@
 import { SITE_NAME, SITE_ORIGIN } from '../core/site.ts';
+import { hashText } from './snapshot.ts';
+import type { BuildPlannerWriteSnapshot } from './build-planner-sync.ts';
 import {
   backupName,
   ForeignBackupError,
@@ -102,11 +104,17 @@ export async function writeBuildFile(
   handle: FileSystemDirectoryHandle,
   fileName: string,
   text: string,
+  expectedPrevious?: string | null,
 ): Promise<{ backup: string | null }> {
   return withFileLock(fileName, async () => {
     const checked = validateBuildArtifact(fileName, text);
     if (!checked.ok) {
       throw new Error(`${fileName} failed Build Planner validation (${checked.reason}).`);
+    }
+
+    if (expectedPrevious !== undefined &&
+        await readTextFile(handle, fileName) !== expectedPrevious) {
+      throw new Error(`${fileName} changed; not overwritten.`);
     }
 
     let backup: string | null = null;
@@ -160,5 +168,46 @@ export async function writeBuildFile(
       throw error;
     }
     return { backup };
+  });
+}
+
+export type ManagedBuildStatus = 'not-saved' | 'current' | 'outdated' | 'problem';
+
+/** A filename and ownership marker are not enough: only a matching saved
+ * snapshot for this guide is considered managed. */
+export function managedBuildStatus(
+  fileName: string,
+  current: string | null,
+  expected: string,
+  snapshot: BuildPlannerWriteSnapshot | null,
+): ManagedBuildStatus {
+  if (current === null) return 'not-saved';
+  const header = parseBuildFile(current);
+  const targetHeader = parseBuildFile(expected);
+  if (!header || !targetHeader || !isOwnedBuildFile({ fileName, ...header }) ||
+      header.link !== targetHeader.link || !snapshot || snapshot.fileName !== fileName ||
+      snapshot.textHash !== hashText(current)) return 'problem';
+  return current === expected ? 'current' : 'outdated';
+}
+
+/** Delete only the selected .build file, never a backup, and recheck both
+ * ownership and the previous-write snapshot under the same lock as writes. */
+export async function removeManagedBuildFile(
+  handle: FileSystemDirectoryHandle,
+  fileName: string,
+  expected: string,
+  loadSnapshot: () => Promise<BuildPlannerWriteSnapshot | null>,
+  clearSnapshot: () => Promise<void>,
+): Promise<void> {
+  return withFileLock(fileName, async () => {
+    const snapshot = await loadSnapshot();
+    const current = await readTextFile(handle, fileName);
+    const status = managedBuildStatus(fileName, current, expected, snapshot);
+    if ((status !== 'current' && status !== 'outdated') ||
+        await readTextFile(handle, fileName) !== current) {
+      throw new Error(`${fileName} is missing, untracked or was changed; not removed.`);
+    }
+    await handle.removeEntry(fileName);
+    await clearSnapshot();
   });
 }

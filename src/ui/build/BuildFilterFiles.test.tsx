@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BUILDS } from '../../compiled-data/builds.ts';
-import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
+import { backupName, parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
 import { snapshotFor } from '../../sync/snapshot.ts';
 import { FILTER_FORMAT_VERSION } from '../../core/filter/version.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
@@ -63,5 +63,55 @@ describe('BuildFilterFiles sync', () => {
     expect(autoWrite).toHaveBeenCalledWith(expect.objectContaining({ fileName: files[0]!.name, selection: states[0] }));
     expect(autoWrite).toHaveBeenCalledWith(expect.objectContaining({ fileName: files[1]!.name, selection: states[1] }));
     expect(onNotice).toHaveBeenCalledWith(expect.objectContaining({ kind: 'success' }));
+  });
+
+  it('confirms named current-guide files and leaves unrelated and mismatched-backup filters untouched', async () => {
+    const id = BUILDS[0]!.id;
+    const artifacts = [
+      generatePoe1BuildFilter(poe1BuildFilterState(id, 'leveling', 'soft')!),
+      generatePoe1BuildFilter(poe1BuildFilterState(id, 'endgame', 'uber')!),
+      generatePoe1BuildFilter(poe1BuildFilterState(BUILDS[1]!.id, 'leveling', 'soft')!),
+    ];
+    const files: FilterFileInfo[] = artifacts.map((artifact) => ({
+      name: artifact.fileName, ...parseFilterHeader(artifact.text), size: artifact.text.length, modified: 0,
+    }));
+    const disk = new Map(artifacts.map((artifact) => [artifact.fileName, artifact.text]));
+    disk.set(backupName(artifacts[1]!.fileName), artifacts[2]!.text);
+    const remove = vi.fn(async (_names: string[]) => undefined);
+    const handle = {
+      name: 'Path of Exile',
+      getFileHandle: async (name: string) => {
+        if (!disk.has(name)) throw new DOMException('Missing', 'NotFoundError');
+        return { getFile: async () => new File([disk.get(name)!], name) };
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    mocks.folder = {
+      supported: true, platform: 'linux', handle, permission: 'granted', files,
+      status: null, probe: 'ok', busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined,
+      write: async () => ({ ok: true, message: 'written' }),
+      autoWrite: async () => ({ ok: true }), remove, forget: async () => undefined,
+    };
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+    const confirm = vi.fn((_message: string) => false);
+    vi.stubGlobal('confirm', confirm);
+    cleanup.push(() => vi.unstubAllGlobals());
+    await act(async () => {
+      root.render(<BuildFilterFiles game="poe1" buildId={id} recommendedPhase="leveling" autoUpdate={false} syncRequest={0} onNotice={() => undefined} />);
+    });
+    const button = [...host.querySelectorAll('button')].find((item) => item.textContent === 'Clear local files')!;
+    await act(async () => { button.click(); });
+    expect(remove).not.toHaveBeenCalled();
+    const text = confirm.mock.calls[0]![0];
+    expect(text).toContain(artifacts[0]!.fileName);
+    expect(text).toContain(artifacts[1]!.fileName);
+    expect(text).not.toContain(artifacts[2]!.fileName);
+    confirm.mockReturnValue(true);
+    await act(async () => { button.click(); });
+    expect(remove).toHaveBeenCalledWith([artifacts[0]!.fileName]);
+    expect(host.textContent).toContain('Some filters were left untouched');
   });
 });

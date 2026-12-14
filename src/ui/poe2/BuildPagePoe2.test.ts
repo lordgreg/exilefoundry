@@ -160,7 +160,7 @@ describe('PoE 2 guide route', () => {
     const guide = renderGuide();
     expect(guide).toContain('id="pob"');
     expect(guide).toContain('Path of Building');
-    expect(guide).toContain('Generate PoB2 code');
+    expect(guide).toContain('Copy full PoB2 code');
     expect(guide).toContain('href="#build-files"');
     expect(guide).toContain('id="build-planner"');
     expect(guide).toContain('Build Planner');
@@ -178,8 +178,11 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('Download .filter');
     expect(guide).toContain('Advanced filter customization');
     expect(guide).toContain('mode=build&amp;build=minion-army-infernalist&amp;phase=campaign&amp;strictness=soft');
-    expect(guide).toContain('Keep my locally saved build files updated');
-    expect(guide.indexOf('id="build-files"')).toBeLessThan(guide.indexOf('id="introduction"'));
+    expect(guide).not.toContain('Keep my locally saved build files updated');
+    expect(guide).not.toContain('Sync all files for this guide');
+    expect(guide).toContain('How folder connections work');
+    expect(guide.indexOf('id="build-files"')).toBeGreaterThan(guide.indexOf('id="introduction"'));
+    expect(guide.indexOf('id="build-files"')).toBeLessThan(guide.indexOf('id="changelog"'));
     expect(guide.match(/id="filter"/g)).toHaveLength(1);
   });
 

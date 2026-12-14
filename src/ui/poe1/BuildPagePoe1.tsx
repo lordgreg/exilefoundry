@@ -92,7 +92,6 @@ function flaskStep(
 }
 
 const SECTIONS: readonly GuideSection[] = [
-  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'introduction', label: 'Introduction' },
   { id: 'guide', label: 'Guide' },
   { id: 'tree', label: 'Passive Tree', nested: true },
@@ -101,6 +100,7 @@ const SECTIONS: readonly GuideSection[] = [
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'pantheon', label: 'Pantheon & Bandits', nested: true },
   { id: 'wickerman', label: 'Wickerman', nested: true },
+  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
 
@@ -303,12 +303,6 @@ function BuildGuideBody({ build }: { build: Build }) {
           </header>
         }
       >
-        <BuildFilesPanel
-          buildId={build.id}
-          game="poe1"
-          poe1Build={build.measurements ? build : undefined}
-          recommendedPhase={current?.root ?? 'leveling'}
-        />
         <BuildIntroduction
           build={build}
           notice={build.notice}
@@ -645,6 +639,13 @@ function BuildGuideBody({ build }: { build: Build }) {
             </section>
           )}
         </section>
+
+        <BuildFilesPanel
+          buildId={build.id}
+          game="poe1"
+          poe1Build={build.measurements ? build : undefined}
+          recommendedPhase={current?.root ?? 'leveling'}
+        />
 
         {build.changelog && build.changelog.length > 0 && (
           <BuildChangelog changelog={build.changelog} />

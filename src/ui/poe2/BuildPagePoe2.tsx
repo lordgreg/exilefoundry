@@ -46,13 +46,13 @@ import { SITE_ORIGIN } from '../../core/site.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
-  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'introduction', label: 'Introduction' },
   { id: 'guide', label: 'Guide' },
   { id: 'tree', label: 'Passive Tree', nested: true },
   { id: 'gear', label: 'Gear', nested: true },
   { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
+  { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
 ];
 
@@ -220,12 +220,6 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       }
     >
 
-      <BuildFilesPanel
-        buildId={guide.id}
-        game="poe2"
-        poe2Guide={guide}
-        recommendedPhase={currentStepView?.root ?? 'leveling'}
-      />
       <BuildIntroduction
         build={introduction}
         notice={guide.notice}
@@ -458,6 +452,13 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           </ol>
         )}
       </section>
+
+      <BuildFilesPanel
+        buildId={guide.id}
+        game="poe2"
+        poe2Guide={guide}
+        recommendedPhase={currentStepView?.root ?? 'leveling'}
+      />
 
       {guide.changelog && guide.changelog.length > 0 && (
         <BuildChangelog changelog={guide.changelog} />
