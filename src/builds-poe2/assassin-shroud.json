@@ -915,7 +915,7 @@
           "label": "Dagger, trap and first uncut gems",
           "main": "Shroud",
           "summary": "Start with Dagger Stab, dual starter daggers and the Shrapnel Trap granted by your Basket Trap. Cut Shroud, Viper Strike, Ethereal Knives and optionally Contagion from your first level-1 uncut gems; the tree has no points at level 1.",
-          "watch": "Shroud needs a dagger and enters Stealth; killing an enemy while not in Stealth resets its cooldown when no uses remain. Since the 1.0 hotfix Shroud cannot kill with hits or inflict damaging ailments, so use it for Stealth, Blind and movement, not damage. Keep the two Glass Shanks on weapon set 1 and Shrapnel Trap on the Basket Trap (drop level 1) in weapon set 2; switch to Clay Trap at level 5 or 6 once you meet its level 5, 9 Dexterity and 9 Intelligence requirement. If no level-1 uncut gem has dropped yet, keep using Dagger Stab and Shrapnel Trap; Contagion is only for poison spread after the first uncut gem. Fresh gems have two support sockets; no Jeweller's Orb is needed here.",
+          "watch": "Shroud needs a dagger and enters Stealth; killing an enemy while not in Stealth resets its cooldown when no uses remain. Since the 1.0 hotfix Shroud cannot kill with hits or inflict damaging ailments, so use it for Stealth, Blind and movement, not damage. Keep the two Glass Shanks on weapon set 1 and Shrapnel Trap on the Basket Trap (drop level 1) in weapon set 2; switch to Clay Trap at level 5 or 6 once you meet its level 5, 9 Dexterity and 9 Intelligence requirement. If no level-1 uncut gem has dropped yet, keep using Dagger Stab and Shrapnel Trap; Contagion is only for poison spread after the first uncut gem. Fresh gems have two support sockets; no Jeweller's Orb is needed here. Act 1 has no resistance penalty; starter gear has 0/0/0 fire/cold/lightning resistance (not capped).",
           "reason": "Start with the free dagger, off-hand dagger and trap before the first level-1 uncut gems.",
           "goals": [
             "Equip Glass Shanks in Weapon 1 and Weapon 2 and a Basket Trap in the weapon-swap slot.",
@@ -1050,9 +1050,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 0/0/0",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 0/0/0; Act 1 penalty 0% -> effective 0/0/0 fire/cold/lightning (not capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (no elemental-resistance base implicit on these bases) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -1073,7 +1073,7 @@
           "label": "Blade of Night clear",
           "main": "Shroud",
           "summary": "Blade of Night arrives at level 6 from an Uncut Skill Gem (Level 3) and becomes the pack clear. Open from Stealth so it dashes and applies Engulfed in Darkness; use Viper Strike for the Ambush poison burst and Ethereal Knives for ranged Impales.",
-          "watch": "Fresh gems have two support sockets, so every link here uses at most two supports; no Jeweller's Orb is required. Keep Shroud + Conceal and Viper Strike + Escalating Poison as the minimum links; add the other supports only as Tier 1 uncut supports drop. Shroud needs a dagger, so stay on dagger set 1 and swap to the trap tool on set 2 only to place Shrapnel Trap. Switch the Basket Trap for a Clay Trap (drop level 5; requires level 5, 9 Dexterity and 9 Intelligence) now that you are level 6. Blade of Night needs Dexterity/Intelligence 9; Flow Like Water and gear cover the requirements. Crone Knife requires level 6.",
+          "watch": "Fresh gems have two support sockets, so every link here uses at most two supports; no Jeweller's Orb is required. Keep Shroud + Conceal and Viper Strike + Escalating Poison as the minimum links; add the other supports only as Tier 1 uncut supports drop. Shroud needs a dagger, so stay on dagger set 1 and swap to the trap tool on set 2 only to place Shrapnel Trap. Switch the Basket Trap for a Clay Trap (drop level 5; requires level 5, 9 Dexterity and 9 Intelligence) now that you are level 6. Blade of Night needs Dexterity/Intelligence 9; Flow Like Water and gear cover the requirements. Crone Knife requires level 6. Act 1 has no resistance penalty; this gear has 0/0/0 fire/cold/lightning resistance (not capped; Beira's quest adds +10% cold).",
           "reason": "Blade of Night at level 6 gives a pack clearer and applies Engulfed in Darkness.",
           "trigger": {
             "from": 1,
@@ -1231,9 +1231,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 0/0/0",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 0/0/0; Act 1 penalty 0% -> effective 0/0/0 fire/cold/lightning (not capped; Beira quest adds +10% cold when done)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (no elemental-resistance base implicit on these bases) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -1254,7 +1254,7 @@
           "label": "Shadow Assault and Ghost Dance",
           "main": "Shroud",
           "summary": "Shadow Assault arrives at level 14 for rares and bosses; use Crescendo I so the Final Strike repeats and your Shades dash through the target. Ghost Dance comes from the first Tier 4 Spirit gem and reserves 30 Spirit for Evasion-based Energy Shield recovery.",
-          "watch": "Complete the Act 1 Freythorn quest for +30 Spirit before relying on Ghost Dance, and complete Crowbell in the Hunting Grounds and Una's Lute in the Ogham Farmlands for the four normal quest points used by this tree. Fresh gems have two support sockets; every link here uses at most two supports and no Jeweller's Orb is needed. Minimum links are Shroud + Conceal, Blade of Night + Magnified Area I, Viper Strike + Escalating Poison, Ethereal Knives + Brutality I, and Shadow Assault + Crescendo I. Shadow Assault and Blade of Night need daggers; keep both on dagger set 1. Resistances are not capped yet; add fire and lightning suffixes as they drop. Simple Dagger requires level 12; keep a Crone Knife in the off hand until then.",
+          "watch": "Complete the Act 1 Freythorn quest for +30 Spirit before relying on Ghost Dance, and complete Crowbell in the Hunting Grounds and Una's Lute in the Ogham Farmlands for the four normal quest points used by this tree. Fresh gems have two support sockets; every link here uses at most two supports and no Jeweller's Orb is needed. Minimum links are Shroud + Conceal, Blade of Night + Magnified Area I, Viper Strike + Escalating Poison, Ethereal Knives + Brutality I, and Shadow Assault + Crescendo I. Shadow Assault and Blade of Night need daggers; keep both on dagger set 1. In Act 1 there is no resistance penalty; with Beira's +10% cold quest reward this gear is 26/23/26% effective fire/cold/lightning (not capped), so add fire and lightning suffixes as they drop. Simple Dagger requires level 12; keep a Crone Knife in the off hand until then.",
           "reason": "Shadow Assault at level 14 adds the boss finisher, and Ghost Dance spends the first 30 Spirit on defence.",
           "trigger": {
             "from": 6,
@@ -1432,9 +1432,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 26/13/26 fire/cold/lightning (not capped)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 26/13/26; Beira +10 cold -> raw 26/23/26; Act 1 penalty 0% -> 26/23/26 fire/cold/lightning after penalty (not capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (no elemental-resistance base implicit on these bases) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -1455,7 +1455,7 @@
           "label": "First trial and poison layers",
           "main": "Shroud",
           "summary": "Take the first trial at level 22 for Critical Hits against Unique Targets and Reaper’s Touch. The tree follows the level-22 dagger shape: attack damage, Flow Like Water, Essence of the Storm, Concussive Attack, Mystic Stance and Eye for Trouble.",
-          "watch": "Reaper’s Touch grants 1 Reaper’s Touch per Power of slain Rare or Unique enemies and 15% more damage against Rare and Unique enemies; pair it with Critical Hits against Unique Targets for boss damage. All gems stay within two support sockets, so no Jeweller’s Orb is required; the minimum links are Shroud + Conceal, Blade of Night + Magnified Area I, Viper Strike + Escalating Poison, Ethereal Knives + Brutality I, and Shadow Assault + Crescendo I. Leave the shock and attribute points in place until the map respec; they keep early dagger hits reliable. Resistances are still below the 75% cap; add fire and lightning suffixes on rings and armour before Act 3. Skinning Knife requires level 16 and Dexterity/Intelligence 19; keep an attribute roll on gear or the tree. Do not add a second Spirit reservation before The Azak Bog in Act 3.",
+          "watch": "Reaper’s Touch grants 1 Reaper’s Touch per Power of slain Rare or Unique enemies and 15% more damage against Rare and Unique enemies; pair it with Critical Hits against Unique Targets for boss damage. All gems stay within two support sockets, so no Jeweller’s Orb is required; the minimum links are Shroud + Conceal, Blade of Night + Magnified Area I, Viper Strike + Escalating Poison, Ethereal Knives + Brutality I, and Shadow Assault + Crescendo I. Leave the shock and attribute points in place until the map respec; they keep early dagger hits reliable. In Act 2 the -10% penalty applies; explicit gear, Beira and Garukhan resistance quests, and the Sapphire Ring cold implicit (+20% minimum) give 16/72/13% effective fire/cold/lightning, still below the 75% cap; add fire and lightning suffixes on rings and armour before Act 3. Skinning Knife requires level 16 and Dexterity/Intelligence 19; keep an attribute roll on gear or the tree. Do not add a second Spirit reservation before The Azak Bog in Act 3.",
           "reason": "The first trial and level-22 passive tree push single-target damage for early rares and bosses.",
           "trigger": {
             "from": 14
@@ -1623,9 +1623,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 26/52/13 fire/cold/lightning (not capped)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 26/52/13; Beira/Garukhan +10 cold/lightning and Sapphire Ring implicit minimum +20 cold -> raw 26/82/23; Act 2 penalty -10% -> 16/72/13 fire/cold/lightning after penalty (not capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Sapphire Ring +20 cold) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -1646,7 +1646,7 @@
           "label": "Tier-3 supports and the poison shell",
           "main": "Shroud",
           "summary": "At item level 33, upgrade Blade of Night with Magnified Area II and Close Combat I, and Viper Strike with Brutality II. Ethereal Knives adds Deliberation and Shadow Assault adds Close Combat I; the tree pushes toward A Debt to Darkness and more Impale and Ambush damage.",
-          "watch": "These three-support links need a Lesser Jeweller’s Orb, which raises a fresh gem’s two support sockets to three (drop level 25, available from around Act 2/3; trade for one if it has not dropped). Until you have one, keep the level-22 two-support links: Shroud + Conceal, Blade of Night + Magnified Area I + Rapid Attacks I, Viper Strike + Escalating Poison + Corrosion, Ethereal Knives + Brutality I + Rapid Attacks I, and Shadow Assault + Crescendo I + Rapid Attacks I. Act 1 Crowbell and Una’s Lute plus Act 2 Keth (Kabala) and Deshar (Final Letter) supply the eight normal passive points used by this tree; the separate weapon-set points are unspent. Obsidian Dagger requires level 33 and Dexterity/Intelligence 34; the rare gear targets explicitly cap fire, cold and lightning resistance at 75%, so keep them capped when swapping pieces. Take the Act 3 Azak Bog Spirit reward now but keep Ghost Dance alone until level 44.",
+          "watch": "These three-support links need a Lesser Jeweller’s Orb, which raises a fresh gem’s two support sockets to three (drop level 25, available from around Act 2/3; trade for one if it has not dropped). Until you have one, keep the level-22 two-support links: Shroud + Conceal, Blade of Night + Magnified Area I + Rapid Attacks I, Viper Strike + Escalating Poison + Corrosion, Ethereal Knives + Brutality I + Rapid Attacks I, and Shadow Assault + Crescendo I + Rapid Attacks I. Act 1 Crowbell and Una’s Lute plus Act 2 Keth (Kabala) and Deshar (Final Letter) supply the eight normal passive points used by this tree; the separate weapon-set points are unspent. Obsidian Dagger requires level 33 and Dexterity/Intelligence 34; in Act 3 the -20% penalty applies; explicit gear, the Beira/Garukhan/Blackjaw resistance quests, and the Sapphire Ring cold implicit (+20% minimum) give 76/96/76% after the Act 3 penalty before the 75% cap, so all three are capped, so keep all three capped when swapping pieces. Take the Act 3 Azak Bog Spirit reward now but keep Ghost Dance alone until level 44.",
           "reason": "Tier 3 uncut supports arrive at item level 33; add stronger supports only after a Lesser Jeweller’s Orb opens the third socket.",
           "trigger": {
             "from": 22,
@@ -1655,7 +1655,7 @@
           "goals": [
             "Get a Lesser Jeweller’s Orb or trade for one, then upgrade to the three-support links shown here.",
             "Equip an Obsidian Dagger at level 33 and keep a second dagger with added physical damage.",
-            "Clear The Azak Bog for +30 Spirit and collect the Act 1-2 passive-point quests; keep resistances capped at 75%."
+            "Clear The Azak Bog for +30 Spirit, collect the Act 1-2 passive-point quests, and keep fire, cold and lightning capped at 75% in Act 3 with the resistance quests and Sapphire Ring implicit."
           ],
           "lookFor": [
             {
@@ -1823,9 +1823,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 86/86/86 fire/cold/lightning (capped)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 86/86/86; Beira/Garukhan/Blackjaw +10 each and Sapphire Ring implicit minimum +20 cold -> raw 96/116/96; Act 3 penalty -20% -> 76/96/76 fire/cold/lightning after penalty before the 75% cap (all capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Sapphire Ring +20 cold) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -1845,8 +1845,8 @@
           "band": "leveling",
           "label": "Second trial and Herald of Plague",
           "main": "Shroud",
-          "summary": "Take the second trial at level 40 for Reduced Enemy Detection Range and Into the Shadows. With 60 Spirit from Act 1 and Act 3, add Herald of Plague (Tier 8, level 26; cut from an Uncut Spirit Gem (Level 8) or a Lament Amulet) so kills spread poison; keep Contagion and the level-33 links until Herald is socketed, then drop Contagion. Gear caps all three elemental resistances at 75%.",
-          "watch": "Herald of Plague requires level 26, 48 Dexterity and 30 Spirit; cut it from an Uncut Spirit Gem (Level 8) or use a Lament Amulet. It is assigned to dagger weapon set 1, while weapon set 2 holds the trap tool and keeps Ghost Dance only, so set 1 reserves 60 Spirit and set 2 reserves 30. If you have not completed The Azak Bog or have not found the Spirit gem yet, keep the level-33 setup with Contagion and Ghost Dance until Herald is ready. Into the Shadows grants its triggered Stealth skill when you are hit, which buys a second Ambush. All links stay within three support sockets (Lesser Jeweller’s Orb); ten normal passive points stay unspent until the map respec. Act 3 Mighty Silverfist and Aggorat’s Sacrificial Heart supply the Act 3 quest points included in the level-44 budget; the 45-node tree leaves 10 of its 55 available normal points unspent until the map respec. The rare gear targets explicitly cap fire, cold and lightning at 75%.",
+          "summary": "Take the second trial at level 40 for Reduced Enemy Detection Range and Into the Shadows. With 60 Spirit from Act 1 and Act 3, add Herald of Plague (Tier 8, level 26; cut from an Uncut Spirit Gem (Level 8) or a Lament Amulet) so kills spread poison; keep Contagion and the level-33 links until Herald is socketed, then drop Contagion. Act 4's -30% penalty leaves this gear at 82/79/59% after the penalty fire/cold/lightning with the resistance quests and Sapphire Ring implicit; lightning is not capped.",
+          "watch": "Herald of Plague requires level 26, 48 Dexterity and 30 Spirit; cut it from an Uncut Spirit Gem (Level 8) or use a Lament Amulet. It is assigned to dagger weapon set 1, while weapon set 2 holds the trap tool and keeps Ghost Dance only, so set 1 reserves 60 Spirit and set 2 reserves 30. If you have not completed The Azak Bog or have not found the Spirit gem yet, keep the level-33 setup with Contagion and Ghost Dance until Herald is ready. Into the Shadows grants its triggered Stealth skill when you are hit, which buys a second Ambush. All links stay within three support sockets (Lesser Jeweller’s Orb); ten normal passive points stay unspent until the map respec. Act 3 Mighty Silverfist and Aggorat’s Sacrificial Heart supply the Act 3 quest points included in the level-44 budget; the 45-node tree leaves 10 of its 55 available normal points unspent until the map respec. In Act 4 the -30% penalty applies; explicit gear, the three resistance quest rewards and the Sapphire Ring cold implicit (+20% minimum) give 82/79/59% after the penalty; fire and cold reach the 75% cap, but lightning is not; add lightning resistance before maps.",
           "reason": "The second trial at 40 adds a defensive Stealth trigger; Herald of Plague starts poison spread once 60 Spirit and the level-26 Spirit gem are ready.",
           "trigger": {
             "from": 33,
@@ -1855,7 +1855,7 @@
           "goals": [
             "Complete the second trial and allocate Reduced Enemy Detection Range and Into the Shadows.",
             "Cut Herald of Plague from an Uncut Spirit Gem (Level 8) or a Lament Amulet and link Chaos Mastery; keep Contagion until it is socketed.",
-            "Replace the main hand with a Bloodletting Dagger at level 39 and keep fire, cold and lightning resistance capped at 75%."
+            "Replace the main hand with a Bloodletting Dagger at level 39, keep fire and cold resistance capped, and add lightning resistance: this snapshot is 82/79/59% after the Act 4 penalty (lightning not capped)."
           ],
           "lookFor": [
             {
@@ -2031,9 +2031,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 102/79/79 fire/cold/lightning (capped)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 102/79/79; quests +10 each and Sapphire Ring implicit minimum +20 cold -> raw 112/109/89; Act 4 penalty -30% -> 82/79/59 fire/cold/lightning after penalty (fire and cold capped at 75%; lightning not capped, 16% short)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Sapphire Ring +20 cold) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -2057,8 +2057,8 @@
           "band": "maps",
           "label": "Maps, Eclipse and the poison-impale tree",
           "main": "Shroud",
-          "summary": "Eclipse unlocks at level 52: at 100 Glory every attack counts as from Stealth and Shades stop expiring, while Darkness drains faster. Switch the tree to the 69-point poison, Impale, dagger and Evasion/Energy Shield map tree and drop the trap tool for dual daggers in both sets. Four-support links need a Greater Jeweller’s Orb.",
-          "watch": "Use gold at the passive tree to refund 12 early leveling points—three Ambush Damage smalls, three Impale Magnitude smalls, three Surpassing Extraction Chance smalls, Eye for Trouble and two Attribute smalls—and allocate the 36 new map nodes to reach the 69-point tree; no passive refunds are needed after this step. Finish Act 4's Journey's End quest (kill Captain Hartlin, free Freya) and Halls of the Dead quest (kill Yama the White) for the four normal points in the 69-point tree. Eclipse is a variant switch: some Assassins stay on the poison/Impale links and skip Eclipse, while this guide adds Eclipse at 52 for sustained Stealth attacks. On a lone boss, before the third trial build Glory mainly with Conceal on Shroud (10 Darkness per Stealth); Blade of Night remnants come from Engulfed enemies that die or are immobilised, so do not rely on Blade of Night alone. After level 60 Dark Fortune adds 3 Darkness per second. Drop Shrapnel Trap and the trap tool, equip four daggers, and add Whispers of the Damned (a Tier 5 warcry available from level 14 that links enemies and empowers attacks without breaking Stealth). Greater Jeweller’s Orb (drop level 45) opens the fourth support socket; trade for one or keep the level-44 three-support links until it drops. At level 54 you have 60 Spirit until the Interlude reward. The rare gear targets explicitly cap fire, cold and lightning resistance at 75%.",
+          "summary": "Eclipse unlocks at level 52: at 100 Glory every attack counts as from Stealth and Shades stop expiring, while Darkness drains faster. Switch the tree to the 69-point poison, Impale, dagger and Evasion/Energy Shield map tree and drop the trap tool for dual daggers in both sets. Four-support links need a Greater Jeweller's Orb. The snapshot is not resistance-capped in area 54-59 (54/74/54% fire/cold/lightning after the penalty).",
+          "watch": "Use gold at the passive tree to refund 12 early leveling points—three Ambush Damage smalls, three Impale Magnitude smalls, three Surpassing Extraction Chance smalls, Eye for Trouble and two Attribute smalls—and allocate the 36 new map nodes to reach the 69-point tree; no passive refunds are needed after this step. Finish Act 4's Journey's End quest (kill Captain Hartlin, free Freya) and Halls of the Dead quest (kill Yama the White) for the four normal points in the 69-point tree. Eclipse is a variant switch: some Assassins stay on the poison/Impale links and skip Eclipse, while this guide adds Eclipse at 52 for sustained Stealth attacks. On a lone boss, before the third trial build Glory mainly with Conceal on Shroud (10 Darkness per Stealth); Blade of Night remnants come from Engulfed enemies that die or are immobilised, so do not rely on Blade of Night alone. After level 60 Dark Fortune adds 3 Darkness per second. Drop Shrapnel Trap and the trap tool, equip four daggers, and add Whispers of the Damned (a Tier 5 warcry available from level 14 that links enemies and empowers attacks without breaking Stealth). Greater Jeweller’s Orb (drop level 45) opens the fourth support socket; trade for one or keep the level-44 three-support links until it drops. At level 54 you have 60 Spirit until the Interlude reward. In area 54-59 the -40% penalty applies; explicit gear, the three resistance quest rewards and the Sapphire Ring cold implicit (+20% minimum) give 54/74/54% after the penalty. None are capped, so upgrade fire, cold and lightning resistance for maps.",
           "reason": "At 52 Eclipse unlocks; level 54 is the first map checkpoint with the poison, Impale and Evasion/Energy Shield tree and dual daggers in both sets.",
           "trigger": {
             "from": 44,
@@ -2067,7 +2067,7 @@
           "goals": [
             "Cut Eclipse from an Uncut Skill Gem (Level 13) and link Glorious Carnage and Efficiency II.",
             "Refund the 12 early leveling points, allocate the 69-point map tree, and finish Act 4's Captain Hartlin/free Freya and Yama the White quests for its passive points; equip daggers in both weapon sets.",
-            "Get a Greater Jeweller’s Orb or trade for one, add Deadly Poison II and Rapid Attacks II, and cut Whispers of the Damned (Uncut Skill Gem Level 5) when ready; cap all three elemental resistances at 75%."
+            "Get a Greater Jeweller's Orb or trade for one, add Deadly Poison II and Rapid Attacks II, and cut Whispers of the Damned (Uncut Skill Gem Level 5) when ready; upgrade resistances, since this snapshot is 54/74/54% after the area penalty (not capped)."
           ],
           "lookFor": [
             {
@@ -2263,9 +2263,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 84/84/84 fire/cold/lightning (capped; Prismatic/Sapphire implicits add more)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 84/84/84; quests +10 each and Sapphire Ring implicit minimum +20 cold -> raw 94/114/94; area 54-59 penalty -40% -> 54/74/54 fire/cold/lightning after penalty (not capped; snapshot has Sapphire Ring only)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Sapphire Ring +20 cold) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -2285,8 +2285,8 @@
           "band": "maps",
           "label": "Interlude Spirit, Wind Dancer and Close Combat II",
           "main": "Shroud",
-          "summary": "Complete the level-60 third trial for Movement Speed while Stealthed and Dark Fortune, and finish the Interlude Kriar Village quest for +40 Spirit; the 100 Spirit pool supports Ghost Dance, Herald of Plague and Wind Dancer. Upgrade Blade of Night and Shadow Assault to Close Combat II at item level 55 and extend the tree to 87 points.",
-          "watch": "Before level 64, complete the third trial at level 60 for Movement Speed while Stealthed and Dark Fortune. Dark Fortune regenerates 3 Darkness per second (and Darkness remnants grant 5 Shadowcloak), which feeds Eclipse Glory and Stealth recovery; Movement Speed while Stealthed helps Shroud positioning. Most Shroud references take Soul Collector, First Blood, Darkness Effect or Ambush Damage here instead; take this stealth/Darkness branch if you use Eclipse, or switch if you skip it. Wind Dancer needs any martial weapon and comes from an Uncut Spirit Gem (Level 4); if the Interlude Kriar Village Spirit quest is not done or no Level 4 Uncut Spirit Gem has dropped, leave Wind Dancer off and keep the 60 Spirit setup. All links stay within four support sockets (Greater Jeweller’s Orb; no Perfect orb is needed yet); keep Close Combat I on Blade of Night and Magnified Area I/Close Combat I on Shadow Assault until item level 55 supports drop. Close Combat II is a Tier 5 support from Uncut Support Gem (Level 5); swap Swift Affliction II and Deadly Poison II into the four-support Viper Strike link as those Tier 3/4 supports arrive. Interlude passive-point quests—Oswin in Wolvenhold, Akthi and Anundr at the Khari Crossing, the Abominable Yeti in Howling Caves and completing all Interludes in Kingsmarch—supply the eight normal points used by the 87-point tree; the separate 24 weapon-set points remain unspent. Rare gear explicitly caps fire, cold and lightning at 75%.",
+          "summary": "Complete the level-60 third trial for Movement Speed while Stealthed and Dark Fortune, and finish the Interlude Kriar Village quest for +40 Spirit; the 100 Spirit pool supports Ghost Dance, Herald of Plague and Wind Dancer. Upgrade Blade of Night and Shadow Assault to Close Combat II at item level 55 and extend the tree to 87 points. The snapshot is not resistance-capped in area 60-64 (59/79/59% fire/cold/lightning after the penalty).",
+          "watch": "Before level 64, complete the third trial at level 60 for Movement Speed while Stealthed and Dark Fortune. Dark Fortune regenerates 3 Darkness per second (and Darkness remnants grant 5 Shadowcloak), which feeds Eclipse Glory and Stealth recovery; Movement Speed while Stealthed helps Shroud positioning. Most Shroud references take Soul Collector, First Blood, Darkness Effect or Ambush Damage here instead; take this stealth/Darkness branch if you use Eclipse, or switch if you skip it. Wind Dancer needs any martial weapon and comes from an Uncut Spirit Gem (Level 4); if the Interlude Kriar Village Spirit quest is not done or no Level 4 Uncut Spirit Gem has dropped, leave Wind Dancer off and keep the 60 Spirit setup. All links stay within four support sockets (Greater Jeweller’s Orb; no Perfect orb is needed yet); keep Close Combat I on Blade of Night and Magnified Area I/Close Combat I on Shadow Assault until item level 55 supports drop. Close Combat II is a Tier 5 support from Uncut Support Gem (Level 5); swap Swift Affliction II and Deadly Poison II into the four-support Viper Strike link as those Tier 3/4 supports arrive. Interlude passive-point quests—Oswin in Wolvenhold, Akthi and Anundr at the Khari Crossing, the Abominable Yeti in Howling Caves and completing all Interludes in Kingsmarch—supply the eight normal points used by the 87-point tree; the separate 24 weapon-set points remain unspent. In area 60-64 the -50% penalty applies; explicit gear, the three resistance quest rewards and the Sapphire Ring cold implicit (+20% minimum) give 59/79/59% after the penalty; only cold reaches the 75% cap; upgrade fire and lightning resistance.",
           "reason": "At 60 the third trial adds Dark Fortune for Eclipse and Stealth; the Interlude gives the Spirit for Wind Dancer at 64.",
           "trigger": {
             "from": 54,
@@ -2295,7 +2295,7 @@
           "goals": [
             "Complete the third trial at level 60 and allocate Movement Speed while Stealthed and Dark Fortune.",
             "Complete the Interlude Kriar Village quest for +40 Spirit and cut Wind Dancer from an Uncut Spirit Gem (Level 4); keep the 60 Spirit links until then.",
-            "Upgrade Blade of Night and Shadow Assault to Close Combat II at item level 55 and finish all Interlude passive-point quests."
+            "Upgrade Blade of Night and Shadow Assault to Close Combat II at item level 55, finish all Interlude passive-point quests, and upgrade fire and lightning resistance (the snapshot is 59/79/59% after the area penalty, not capped)."
           ],
           "lookFor": [
             {
@@ -2500,9 +2500,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 99/99/99 fire/cold/lightning (capped)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 99/99/99; quests +10 each and Sapphire Ring implicit minimum +20 cold -> raw 109/129/109; area 60-64 penalty -50% -> 59/79/59 fire/cold/lightning after penalty (cold capped at 75%; fire and lightning not capped, 16% short)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Sapphire Ring +20 cold) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -2522,15 +2522,15 @@
           "band": "maps",
           "label": "Fourth trial and the full Assassin path",
           "main": "Shroud",
-          "summary": "Take the fourth trial at level 75 for Damage against Unique Targets and Prospero’s Blade, completing the eight-point Assassin allocation. Upgrade to a Cinquedea at level 65; a Perfect Jeweller’s Orb opens the fifth support socket for Viper Strike (Close Combat II) and Ethereal Knives (optional Fork). The tree grows to 98 points.",
-          "watch": "Prospero’s Blade is utility (Soul Contracts and Prospero’s Coins from unique bosses) rather than a damage multiplier; the earlier Reaper’s Touch, Into the Shadows and Dark Fortune points carry the build. Perfect Jeweller’s Orb (drop level 65) raises a gem to five support sockets; trade for one or keep the four-support links from level 64 until it drops. Fork is a Tier 3 support (item level 33) that has been available since level 33; adding it at 75 is an optional spare-socket priority, not a level gate. Viper Strike gains Close Combat II as its fifth support once the Perfect orb is socketed. Cinquedea requires level 65 and Dexterity/Intelligence 63. Swap to Sleek Jacket, War Wraps and Quickslip Shoes when their base requirements are met; the rare gear targets explicitly cap fire, cold and lightning at 75%.",
+          "summary": "Take the fourth trial at level 75 for Damage against Unique Targets and Prospero’s Blade, completing the eight-point Assassin allocation. Upgrade to a Cinquedea at level 65; a Perfect Jeweller’s Orb opens the fifth support socket for Viper Strike (Close Combat II) and Ethereal Knives (optional Fork). The tree grows to 98 points. With a guaranteed Prismatic Ring implicit and the quest rewards, the gear is capped after the area-65+ -60% penalty.",
+          "watch": "Prospero’s Blade is utility (Soul Contracts and Prospero’s Coins from unique bosses) rather than a damage multiplier; the earlier Reaper’s Touch, Into the Shadows and Dark Fortune points carry the build. Perfect Jeweller’s Orb (drop level 65) raises a gem to five support sockets; trade for one or keep the four-support links from level 64 until it drops. Fork is a Tier 3 support (item level 33) that has been available since level 33; adding it at 75 is an optional spare-socket priority, not a level gate. Viper Strike gains Close Combat II as its fifth support once the Perfect orb is socketed. Cinquedea requires level 65 and Dexterity/Intelligence 63. Swap to Sleek Jacket, War Wraps and Quickslip Shoes when their base requirements are met; in area 65+ the -60% penalty requires at least 135% raw resistance; explicit gear 129% + 10% resistance quests + guaranteed Prismatic Ring implicit 7% = 146% raw each, or 86% before the 75% cap, so all three are capped.",
           "reason": "The fourth trial at 75 finishes the Assassin points; a Perfect Jeweller’s Orb adds the fifth support socket and Cinquedea upgrades the main hand.",
           "trigger": {
             "from": 64
           },
           "goals": [
             "Complete the fourth trial and allocate Damage against Unique Targets and Prospero’s Blade.",
-            "Equip a Cinquedea in the main hand and upgrade body armour, gloves and boots while keeping 75% fire, cold and lightning resistance.",
+            "Equip a Cinquedea in the main hand and upgrade body armour, gloves and boots while keeping fire, cold and lightning capped at 75% after the area-65+ penalty.",
             "Get a Perfect Jeweller’s Orb or trade for one, add Close Combat II to Viper Strike and optionally Fork to Ethereal Knives; keep four-support links until then."
           ],
           "lookFor": [
@@ -2740,9 +2740,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 114/114/114 fire/cold/lightning (capped; Prismatic Ring implicit adds more)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 129/129/129; quests +10 each and Prismatic Ring implicit minimum +7 all -> raw 146/146/146; area 65+ penalty -60% -> 86/86/86 after penalty before the 75% cap (guaranteed capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Prismatic Ring +7 all) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -2763,7 +2763,7 @@
           "label": "Level-87 poison and Impale scaling",
           "main": "Shroud",
           "summary": "Extend the tree to 110 points, picking up Shimmering, Stylebender, Escape Velocity and Freedom of Movement for Energy Shield, Evasion and physical damage. Upgrade rare daggers and armour and add a third charm slot on the belt.",
-          "watch": "The third charm slot needs a belt with three charm slots; keep two charms until you own one. The tree extends the map path without refunds. Check Dexterity and Intelligence after replacing daggers; both Parrying Dagger and Cinquedea scale with them. All links stay within five support sockets (Perfect Jeweller’s Orb); keep four-support fallbacks until you have the orbs. The rare gear targets explicitly cap fire, cold and lightning at 75%; keep them capped when replacing pieces. Herald of Plague reservation efficiency is not yet allocated in this tree, so the three 30 Spirit buffs use 90 of 100 quest Spirit.",
+          "watch": "The third charm slot needs a belt with three charm slots; keep two charms until you own one. The tree extends the map path without refunds. Check Dexterity and Intelligence after replacing daggers; both Parrying Dagger and Cinquedea scale with them. All links stay within five support sockets (Perfect Jeweller’s Orb); keep four-support fallbacks until you have the orbs. In area 65+ the snapshot has 129% explicit fire/cold/lightning + 10% resistance quests + guaranteed Prismatic Ring implicit 7% = 146% raw each; after the -60% penalty that is 86% before the 75% cap, so keep them capped when replacing pieces. Herald of Plague reservation efficiency is not yet allocated in this tree, so the three 30 Spirit buffs use 90 of 100 quest Spirit.",
           "reason": "Level 87 adds the last map passives for Evasion, Energy Shield and physical damage before endgame gear.",
           "trigger": {
             "from": 75
@@ -2771,7 +2771,7 @@
           "goals": [
             "Add the level-86 to level-87 nodes for Evasion, Energy Shield and physical damage.",
             "Upgrade both dagger sets with added physical damage and attack speed.",
-            "Add a third charm slot on the belt, keep a Thawing Charm, and keep elemental resistances capped at 75%."
+            "Add a third charm slot on the belt, keep a Thawing Charm, and keep fire, cold and lightning resistance capped at 75% after the area penalty."
           ],
           "lookFor": [
             {
@@ -2986,9 +2986,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 114/114/114 fire/cold/lightning (capped; Prismatic Ring implicit adds more)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 129/129/129; quests +10 each and Prismatic Ring implicit minimum +7 all -> raw 146/146/146; area 65+ penalty -60% -> 86/86/86 after penalty before the 75% cap (guaranteed capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Prismatic Ring +7 all) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -3012,15 +3012,15 @@
           "band": "endgame",
           "label": "Level-93 Shroud tree and full links",
           "main": "Shroud",
-          "summary": "The level-93 checkpoint uses a 116-point normal passive tree based on Shroud poison/Impale nodes, including Festering Wounds, Shuriken, Escalating Toxins, Crippling Toxins, Leeching Toxins, Lasting Toxins, Spectral Ward and Mindful Awareness; no jewel sockets are allocated. Viper Strike runs six gems (five supports) and Blade of Night five gems (four supports); the other links stay within five support sockets. The rare gear targets cap fire, cold and lightning resistance at 75%.",
-          "watch": "This is an authored gear and socket target, not a measured character. The endgame loop is Shroud into Stealth, Blade of Night on packs, Ethereal Knives to stack Impales, Viper Strike to poison and extract them, and Eclipse once Glory reaches 100. On a lone boss, generate Glory with Conceal on Shroud (10 Darkness per Stealth) and Dark Fortune (3 Darkness per second); Blade of Night remnants come from Engulfed enemies that die or are immobilised, so do not rely on Blade of Night alone for boss Glory. When Glory is not ready, keep the Blade of Night, Ethereal Knives and Viper Strike rotation. If you do not have a Perfect Jeweller’s Orb yet, keep the four-support level-64 links; Viper Strike’s fifth support and Fork require the orb or trade. The tree allocates Herald Reservation smalls and Fate Finding, giving 32% increased Herald reservation efficiency: Herald of Plague costs about 23 Spirit instead of 30, so Ghost Dance 30 + Herald ~23 + Wind Dancer 30 uses about 83 of 100 Spirit. Herald and Wind Dancer need martial weapons, satisfied by the daggers in both sets. No jewel sockets are allocated; the two points go to Ambush Damage and Impale Magnitude smalls. The tree lists normal passives only; 24 weapon-set passive points are unspent and can go to dagger/attack nodes for the active set.",
+          "summary": "The level-93 checkpoint uses a 116-point normal passive tree based on Shroud poison/Impale nodes, including Festering Wounds, Shuriken, Escalating Toxins, Crippling Toxins, Leeching Toxins, Lasting Toxins, Spectral Ward and Mindful Awareness; no jewel sockets are allocated. Viper Strike runs six gems (five supports) and Blade of Night five gems (four supports); the other links stay within five support sockets. The rare gear targets cap fire, cold and lightning after the area-65+ -60% penalty: 129% explicit + 10% quests + guaranteed Prismatic Ring implicit 7% = 146% raw each.",
+          "watch": "This is an authored gear and socket target, not a measured character. The endgame loop is Shroud into Stealth, Blade of Night on packs, Ethereal Knives to stack Impales, Viper Strike to poison and extract them, and Eclipse once Glory reaches 100. On a lone boss, generate Glory with Conceal on Shroud (10 Darkness per Stealth) and Dark Fortune (3 Darkness per second); Blade of Night remnants come from Engulfed enemies that die or are immobilised, so do not rely on Blade of Night alone for boss Glory. When Glory is not ready, keep the Blade of Night, Ethereal Knives and Viper Strike rotation. If you do not have a Perfect Jeweller’s Orb yet, keep the four-support level-64 links; Viper Strike’s fifth support and Fork require the orb or trade. The tree allocates Herald Reservation smalls and Fate Finding, giving 32% increased Herald reservation efficiency: Herald of Plague costs about 23 Spirit instead of 30, so Ghost Dance 30 + Herald ~23 + Wind Dancer 30 uses about 83 of 100 Spirit. Herald and Wind Dancer need martial weapons, satisfied by the daggers in both sets. No jewel sockets are allocated; the two points go to Ambush Damage and Impale Magnitude smalls. The tree lists normal passives only; 24 weapon-set passive points are unspent and can go to dagger/attack nodes for the active set. The gear's 129% explicit fire/cold/lightning + 10% resistance quests + guaranteed Prismatic Ring implicit 7% = 146% raw each; after the -60% area penalty that is 86% before the 75% cap, so all three are capped.",
           "reason": "Level 93 completes the 116-point normal tree and the five-support Viper Strike and Ethereal Knives links; no jewel sockets are allocated.",
           "trigger": {
             "from": 87
           },
           "goals": [
             "Complete the 116-point normal tree and keep all four dagger slots upgraded; the guide tree lists normal passives only, leaving your 24 weapon-set points unspent for optional dagger and attack nodes.",
-            "Cap elemental resistances at 75% and keep Energy Shield and Evasion on body armour and boots.",
+            "Keep fire, cold and lightning resistance capped at 75% after the area-65+ penalty, and keep Energy Shield and Evasion on body armour and boots.",
             "Use Eclipse when Glory reaches 100; otherwise keep the Blade of Night, Ethereal Knives and Viper Strike rotation."
           ],
           "lookFor": [
@@ -3228,9 +3228,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 114/114/114 fire/cold/lightning (capped; Prismatic Ring implicit adds more)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 129/129/129; quests +10 each and Prismatic Ring implicit minimum +7 all -> raw 146/146/146; area 65+ penalty -60% -> 86/86/86 after penalty before the 75% cap (guaranteed capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Prismatic Ring +7 all) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -3251,7 +3251,7 @@
           "label": "Level-100 min-max target",
           "main": "Shroud",
           "gemQuality": 20,
-          "summary": "The level-100 target adds seven connected normal nodes to the level-93 tree—another Impale Magnitude small, attack speed, dagger speed, projectile damage after a melee hit, an attribute small, physical damage and poison duration—maxing the 123-point budget with no jewel sockets. Gear upgrades to four higher-roll rare daggers and higher rare rolls on the same Sleek Jacket, Feathered Tiara, War Wraps and Quickslip Shoes; explicit modifiers keep 75% fire, cold and lightning resistance.",
+          "summary": "The level-100 target adds seven connected normal nodes to the level-93 tree—another Impale Magnitude small, attack speed, dagger speed, projectile damage after a melee hit, an attribute small, physical damage and poison duration—maxing the 123-point budget with no jewel sockets. Gear upgrades to four higher-roll rare daggers and higher rare rolls on the same Sleek Jacket, Feathered Tiara, War Wraps and Quickslip Shoes; explicit modifiers give 129% fire/cold/lightning, so with 10% resistance quests and the guaranteed Prismatic Ring implicit (+7% all) the gear is capped after the area-65+ -60% penalty.",
           "watch": "The seven added nodes are connected to the existing tree and need no refunds. Keep the level-93 setup until each upgrade is equipped and affordable; use the level-93 rolls as the budget fallback. When Glory is not ready or you cannot stay in Stealth, keep the Blade of Night, Ethereal Knives and Viper Strike rotation; the damage comes from Viper Strike poison and Impale extraction, not Shroud itself. The PoB export opens on the level-1 checkpoint; switch sets to inspect later steps. The tree lists normal passives only; 24 weapon-set passive points remain unspent. Level-100 gear is authored; no measured character is claimed.",
           "reason": "The level-100 target adds seven connected normal passives and upgraded rare rolls on top of the level-93 gear.",
           "trigger": {
@@ -3259,7 +3259,7 @@
           },
           "goals": [
             "Add the seven connected level-100 nodes and keep the 123-point budget legal.",
-            "Upgrade to four rare daggers and keep fire, cold and lightning resistance capped at 75% with Energy Shield and Evasion gear.",
+            "Upgrade to four rare daggers and keep fire, cold and lightning resistance capped at 75% after the area-65+ penalty with Energy Shield and Evasion gear.",
             "Use Eclipse when Glory is full; otherwise keep Shroud, Blade of Night, Ethereal Knives and Viper Strike."
           ],
           "lookFor": [
@@ -3467,9 +3467,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance total 129/129/129 fire/cold/lightning (capped; Prismatic Ring implicit adds more)",
+                "context": "gem attributes, base levels and authored gear attributes; explicit gear resistance 129/129/129; quests +10 each and Prismatic Ring implicit minimum +7 all -> raw 146/146/146; area 65+ penalty -60% -> 86/86/86 after penalty before the 75% cap (guaranteed capped)",
                 "status": "inferred",
-                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases.",
+                "source": "Dagger bases require Dexterity/Intelligence; support gems add +5 Strength, Dexterity or Intelligence; authored tree has +5 any Attribute nodes and gear supplies attributes. Keep Dexterity and Intelligence at least at the dagger and skill-gem requirements before equipping upgrades. Every authored affix was checked against pinned PoB2 v0.25.0 ModItem.lua for valid slot weights, affix level <= item level and roll range; magic items use at most one prefix and one suffix, rares at most three of each. Belt charm slots come from the base implicit, not an affix. Item base requirement levels and drop levels were checked against pinned PoB2 v0.25.0 base data and RePoE items. Sources: https://poe2db.tw/us/Shadow (Strength 7, Dexterity 11, Intelligence 11); pinned RePoE 1.0.0.2.4 gem requirements in src/generated/poe2/gems.json; pinned item base drop levels in src/generated/poe2/items.json; pinned PoB2 v0.25.0 ModItem.lua and Bases. Elemental resistance calculation: explicit authored mods + guaranteed quest bonuses (Beira +10% cold, Garukhan +10% lightning, Blackjaw +10% fire) + guaranteed minimum base implicit (Prismatic Ring +7 all) minus 1.0 penalties (Act 2 -10%, Act 3 -20%, Act 4 -30%, area 54-59 -40%, area 60-64 -50%, area 65+ -60%), capped at 75%. Quest bonuses are pinned in src/presets/poe2/quest-rewards.yaml; implicit ranges are pinned in PoB2 v0.25.0 Bases/ring.lua.",
                 "satisfied": true
               },
               {
@@ -3570,7 +3570,7 @@
       "date": "2026-12-14",
       "notes": [
         "Initial 1.0.0 Conquerors of Wraeclast guide: Shroud dagger Assassin with Viper Strike, Ethereal Knives, Blade of Night and Eclipse.",
-        "Leveling-to-endgame checkpoints from level 1 to a level-100 target, with rare gear affixes checked against pinned PoB2 v0.25.0 ModItem.lua (slot weights, affix level <= item level, roll ranges), an eight-point Assassin allocation, and per-step support-socket limits for fresh gems and Lesser/Greater/Perfect Jeweller's Orbs (drop levels 25/45/65).",
+        "Leveling-to-endgame checkpoints from level 1 to a level-100 target, with rare gear affixes checked against pinned PoB2 v0.25.0 ModItem.lua (slot weights, affix level <= item level, roll ranges), an eight-point Assassin allocation, and per-step support-socket limits for fresh gems and Lesser/Greater/Perfect Jeweller's Orbs (drop levels 25/45/65). Elemental resistance values now include 1.0 act/area penalties, guaranteed campaign resistance quest rewards and guaranteed minimum base implicits: Act 3 is capped (76/96/76% effective); Act 4 (82/79/59%), area 54-59 (54/74/54%) and area 60-64 (59/79/59%) are explicitly not capped; maps-trials (75), maps-shadow (87), endgame-shroud (93) and endgame-minmax (100) are guaranteed capped at 75% (146% raw each after explicit mods, quests and Prismatic Ring minimum implicit, -60% area penalty = 86 before cap).",
         "Evidence record (cohort selection bias): 69 supplied imports inspected offline; only 10/69 use Shroud, all at levels 93, 94 or 97; 0/58 profiles below level 93 use Shroud; the supplied set is a selected cohort rather than a random or complete ladder sample; mode, variant, snapshot and character metadata are unknown and no same-character progression exists.",
         "Historical progression: manual public poe.ninja Time Machine inspection for Conquerors of Wraeclast Shadow/Assassin was attempted for hour-3, hour-6, hour-12, hour-18, day-1 and later windows, but the public page is a client-rendered shell and returned Cloudflare security verification; every attempted window was absent/inaccessible, no Time Machine window was inspectable, and no scraping, API calls or fabricated values were used.",
         "Dated editorial references read 2026-12-14: Gamingcy (2026-12-13, patch 1.0.0 after Hotfix 4), Guides Factory (2026-12-14, launch plan, not observed gameplay), 9SKY (2026-12-12, patch 1.0.0); these are launch plans and editorial summaries, not measured 1.0 performance. Mobalytics was Cloudflare-blocked and not read.",
@@ -3993,7 +3993,7 @@
           "+34 to maximum Life",
           "+13% to Fire Resistance"
         ],
-        "note": "Sapphire Ring implicit adds Cold Resistance."
+        "note": "Sapphire Ring implicit grants +(20-30)% Cold Resistance (guaranteed minimum +20)."
       }
     ],
     "campaign-act3": [
@@ -4134,7 +4134,7 @@
           "+18% to Fire Resistance",
           "+18% to Cold Resistance"
         ],
-        "note": "Sapphire Ring implicit adds Cold Resistance."
+        "note": "Sapphire Ring implicit grants +(20-30)% Cold Resistance (guaranteed minimum +20)."
       }
     ],
     "campaign-act4": [
@@ -4277,7 +4277,7 @@
           "+23% to Fire Resistance",
           "+22 to Dexterity"
         ],
-        "note": "Sapphire Ring implicit adds Cold Resistance."
+        "note": "Sapphire Ring implicit grants +(20-30)% Cold Resistance (guaranteed minimum +20)."
       }
     ],
     "maps-entry": [
@@ -4436,7 +4436,8 @@
           "+109 to maximum Life",
           "+22 to Dexterity",
           "+22 to Intelligence"
-        ]
+        ],
+        "note": "Sapphire Ring implicit grants +(20-30)% Cold Resistance (guaranteed minimum +20)."
       }
     ],
     "maps-wind": [
@@ -4595,7 +4596,8 @@
           "+109 to maximum Life",
           "+26 to Dexterity",
           "+26 to Intelligence"
-        ]
+        ],
+        "note": "Sapphire Ring implicit grants +(20-30)% Cold Resistance (guaranteed minimum +20)."
       }
     ],
     "maps-trials": [
@@ -4753,9 +4755,10 @@
         "mods": [
           "+109 to maximum Life",
           "+32 to Dexterity",
-          "+32 to Intelligence"
+          "+32 to Intelligence",
+          "+15% to all Elemental Resistances"
         ],
-        "note": "Prismatic Ring implicit adds all Elemental Resistances."
+        "note": "Prismatic Ring implicit grants +(7-10)% to all Elemental Resistances (guaranteed minimum +7)."
       }
     ],
     "maps-shadow": [
@@ -4913,9 +4916,10 @@
         "mods": [
           "+109 to maximum Life",
           "+32 to Dexterity",
-          "+32 to Intelligence"
+          "+32 to Intelligence",
+          "+15% to all Elemental Resistances"
         ],
-        "note": "Prismatic Ring implicit adds all Elemental Resistances."
+        "note": "Prismatic Ring implicit grants +(7-10)% to all Elemental Resistances (guaranteed minimum +7)."
       }
     ],
     "endgame-shroud": [
@@ -5073,9 +5077,10 @@
         "mods": [
           "+109 to maximum Life",
           "+32 to Dexterity",
-          "+32 to Intelligence"
+          "+32 to Intelligence",
+          "+15% to all Elemental Resistances"
         ],
-        "note": "Prismatic Ring implicit adds all Elemental Resistances."
+        "note": "Prismatic Ring implicit grants +(7-10)% to all Elemental Resistances (guaranteed minimum +7)."
       }
     ],
     "endgame-minmax": [
@@ -5235,7 +5240,7 @@
           "+32 to Dexterity",
           "+32 to Intelligence"
         ],
-        "note": "Prismatic Ring implicit adds all Elemental Resistances."
+        "note": "Prismatic Ring implicit grants +(7-10)% to all Elemental Resistances (guaranteed minimum +7)."
       }
     ]
   },
