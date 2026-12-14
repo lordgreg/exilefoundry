@@ -29,8 +29,8 @@ test('rejects duplicate, invalid, partial, and mismatched source data', () => {
   for (const payload of cases) assert.throws(() => validateOverview(payload));
 });
 
-test('requires a league selection and finds it by membership, never registry order', async () => {
-  await assert.rejects(refresh({ outputPath: '/does/not/matter', fetchJson: async () => leagues }), /Set POE2_LEAGUE/);
+test('explicit override finds exact ID by membership, never registry order', async () => {
+  await assert.rejects(refresh({ leagueId: 'forbidden-rites', outputPath: '/does/not/matter', fetchJson: async () => leagues }), /Override PoE 2 league not returned/);
   await assert.rejects(refresh({
     leagueId: 'Forbidden Rites',
     outputPath: '/does/not/matter',
@@ -59,6 +59,64 @@ test('requires a league selection and finds it by membership, never registry ord
     assert.equal(repeat.changed, false);
     assert.deepEqual(await readFile(outputPath), original);
     assert.equal((await stat(outputPath)).mtimeMs, originalMtime);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('automatically follows committed league config through a league transition', async () => {
+  const directory = await mkdtemp(join(process.cwd(), '.cache/poe2-economy-'));
+  const leagueConfigPath = join(directory, 'league.yaml');
+  const outputPath = join(directory, 'economy.json');
+  const configure = slug => writeFile(leagueConfigPath, `schemaVersion: 1\ngame: poe2\nleague: ${slug}\n`);
+  const registry = [
+    { id: 'Standard', name: 'Standard' },
+    { id: 'Hardcore Forbidden Rites', name: 'Hardcore Forbidden Rites' },
+    { id: 'Forbidden Rites', name: 'Forbidden Rites' },
+    { id: 'new-league-id', name: 'Conquerors of Wraeclast' },
+  ];
+  const calls = [];
+  const fetchJson = async path => {
+    calls.push(path);
+    return path === '/leagues' ? registry : fixture;
+  };
+  try {
+    await configure('forbidden-rites');
+    const first = await refresh({ leagueConfigPath, outputPath, fetchJson });
+    assert.equal(first.snapshot.league.id, 'Forbidden Rites');
+    assert.match(calls.at(-1), /league=Forbidden%20Rites/);
+    await configure('conquerors-of-wraeclast');
+    const next = await refresh({ leagueId: '', leagueConfigPath, outputPath, fetchJson });
+    assert.equal(next.changed, true);
+    assert.deepEqual(next.snapshot.league, registry[3]);
+    assert.match(calls.at(-1), /league=new-league-id/);
+    assert.equal((await refresh({ leagueConfigPath, outputPath, fetchJson })).changed, false);
+    // The override is exact and takes precedence even if config cannot be read.
+    const manual = await refresh({ leagueId: 'Forbidden Rites', leagueConfigPath: join(directory, 'missing.yaml'), outputPath, fetchJson });
+    assert.equal(manual.snapshot.league.id, 'Forbidden Rites');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('missing or ambiguous default league and invalid config preserve last good bytes', async () => {
+  const directory = await mkdtemp(join(process.cwd(), '.cache/poe2-economy-'));
+  const leagueConfigPath = join(directory, 'league.yaml');
+  const outputPath = join(directory, 'economy.json');
+  const previous = JSON.stringify(buildSnapshot(leagues[0], fixture, '2026-01-01T00:00:00Z'));
+  try {
+    await writeFile(outputPath, previous);
+    await writeFile(leagueConfigPath, 'schemaVersion: 1\ngame: poe2\nleague: conquerors-of-wraeclast\n');
+    for (const [registry, count] of [
+      [leagues, 0],
+      [[{ id: 'first', name: 'Conquerors of Wraeclast' }, { id: 'second', name: 'Conquerors-of-Wraeclast' }], 2],
+    ]) {
+      const fetchJson = async path => {
+        assert.equal(path, '/leagues'); // Never use the wrong market endpoint.
+        return registry;
+      };
+      await assert.rejects(refresh({ leagueConfigPath, outputPath, fetchJson }), new RegExp(`found ${count}`));
+      assert.equal(await readFile(outputPath, 'utf8'), previous);
+    }
+    await writeFile(leagueConfigPath, 'schemaVersion: 1\ngame: poe1\nleague: conquerors-of-wraeclast\n');
+    await assert.rejects(refresh({ leagueConfigPath, outputPath, fetchJson: async () => leagues }), /Invalid PoE 2 league configuration/);
+    assert.equal(await readFile(outputPath, 'utf8'), previous);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 

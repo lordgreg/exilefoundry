@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       league:
-        description: "PoE 2 poe.ninja league id (overrides vars.POE2_LEAGUE)"
+        description: "Optional exact PoE 2 poe.ninja league ID (defaults to league.yaml)"
         required: false
         type: string
 
@@ -30,7 +30,7 @@ jobs:
       changed: ${{ steps.generate.outputs.changed }}
       base: ${{ steps.base.outputs.sha }}
     env:
-      POE2_LEAGUE: ${{ inputs.league || vars.POE2_LEAGUE }}
+      POE2_LEAGUE: ${{ inputs.league }}
       POB1_SOURCE: ${{ github.workspace }}/.cache/pob
       POB1_LUAJIT: ${{ github.workspace }}/.cache/pob1-runtime/luajit/src/luajit
       POB1_LUA_CPATH: ${{ github.workspace }}/.cache/pob1-runtime/utf8

@@ -10,10 +10,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
+import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'src/generated/poe2/economy.json');
 const REGISTRY = resolve(ROOT, 'src/core/data/poe2-registry.json');
+const LEAGUE_CONFIG = resolve(ROOT, 'src/presets/poe2/league.yaml');
 const BASE = 'https://poe.ninja/poe2/api/economy';
 const CACHE = resolve(ROOT, '.cache/poe2-economy');
 const LEAGUE_ID = process.env.POE2_LEAGUE;
@@ -169,18 +171,43 @@ export async function atomicWrite(path, contents) {
   }
 }
 
-export async function refresh({ leagueId, outputPath, fetchJson = createCachedFetcher(), fetchedAt = new Date().toISOString() }) {
-  if (typeof leagueId !== 'string' || !leagueId.trim()) throw new Error('Set POE2_LEAGUE to an exact PoE 2 league ID');
+// Match the slug convention used by refresh-league-poe2.mjs. Never use
+// poe.ninja registry order: Standard, Hardcore and other leagues may coexist.
+const leagueSlug = (value) => value.trim().replace(/\s+league$/i, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+async function resolveLeague(leagues, leagueId, leagueConfigPath) {
+  // A nonempty override remains an exact, case-sensitive provider ID.
+  if (typeof leagueId === 'string' && leagueId.trim()) {
+    const league = leagues.find((entry) => entry.id === leagueId.trim());
+    if (!league) throw new Error(`Override PoE 2 league not returned: ${leagueId}`);
+    return league;
+  }
+
+  const config = parse(await readFile(leagueConfigPath, 'utf8'));
+  if (config?.schemaVersion !== 1 || config.game !== 'poe2' ||
+      typeof config.league !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(config.league)) {
+    throw new Error('Invalid PoE 2 league configuration');
+  }
+  const matches = leagues.filter(({ id, name }) =>
+    leagueSlug(id) === config.league || leagueSlug(name) === config.league);
+  if (matches.length !== 1) {
+    throw new Error(`Expected one poe.ninja match for configured PoE 2 league "${config.league}", found ${matches.length}`);
+  }
+  return matches[0];
+}
+
+export async function refresh({ leagueId, leagueConfigPath = LEAGUE_CONFIG, outputPath, fetchJson = createCachedFetcher(), fetchedAt = new Date().toISOString() }) {
   const leagues = validateLeagues(await fetchJson('/leagues'));
-  const league = leagues.find((entry) => entry.id === leagueId);
-  if (!league) throw new Error(`Configured PoE 2 league not returned: ${leagueId}`);
+  const league = await resolveLeague(leagues, leagueId, leagueConfigPath);
   const query = `?league=${encodeURIComponent(league.id)}&type=Currency`;
   const payload = await fetchJson(`/exchange/current/overview${query}`);
   const snapshot = buildSnapshot(league, payload, fetchedAt, await loadRegistryNames());
 
-  // No response cache: no verified upstream ETag contract has been established.
+  // Preserve the last successful snapshot when the league and valuations match.
   const previous = await readFile(outputPath, 'utf8').then(JSON.parse).catch(() => null);
   if (previous?.league?.id === league.id &&
+      previous?.league?.name === league.name &&
       JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers) &&
       JSON.stringify(previous.coverage) === JSON.stringify(snapshot.coverage)) {
     return { changed: false, snapshot: previous };
