@@ -173,3 +173,7 @@ trade-offs and unresolved gaps. Use `poe-guide-reviewer` for one independent
 review; fix material findings and recheck affected data. Keep drafts isolated.
 Only the owner authorizes publication; preserve asset provenance, patch pinning
 and evidence integrity.
+
+### Weapon sets
+
+Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.

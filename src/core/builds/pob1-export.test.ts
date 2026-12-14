@@ -113,6 +113,39 @@ describe('PoE1 browser PoB exports', () => {
     }
   });
 
+  it('equips explicitly authored swap weapons, retaining the primary set and distinct socket groups', async () => {
+    const build = structuredClone(guides[0]);
+    const step = build.steps!.flatMap(root => root.sub).find(entry => build.measurements?.[entry.id])!;
+    const snapshot = build.measurements![step.id];
+    const main = snapshot.gear!.find(item => item.slot === 'Weapon 1')!;
+    const gem = snapshot.gems!.flatMap(group => group.gems)[0]!;
+    snapshot.gear!.push(
+      { slot: 'Weapon 1 Swap', base: 'Convoking Wand', ilvl: 68, budget: main.budget, rarity: 'NORMAL', mods: [] },
+      { slot: 'Weapon 2 Swap', base: 'Chiming Spirit Shield', ilvl: 68, budget: main.budget, rarity: 'NORMAL', mods: [] },
+    );
+    snapshot.gems!.push(
+      { slot: 'Weapon 1 Swap', gems: [gem] },
+      { slot: 'Weapon 2 Swap', gems: [gem] },
+    );
+    const result = await generatePob1(build);
+    const doc = parseXml(result.xml);
+    const index = result.steps.findIndex(entry => entry.id === step.id);
+    const itemSet = doc.querySelectorAll('Items ItemSet')[index];
+    const pool = new Map(Array.from(doc.querySelectorAll('Items Item')).map(item => [item.getAttribute('id'), item.textContent?.trim() ?? '']));
+    const slots = new Map(Array.from(itemSet.querySelectorAll('Slot')).map(slot => [slot.getAttribute('name'), pool.get(slot.getAttribute('itemId'))]));
+    expect(itemSet.getAttribute('useSecondWeaponSet')).toBe('false');
+    expect(slots.get('Weapon 1')).toContain(main.base);
+    expect(slots.get('Weapon 1 Swap')).toContain('Convoking Wand');
+    expect(slots.get('Weapon 2 Swap')).toContain('Chiming Spirit Shield');
+    expect(slots.get('Weapon 1 Swap')).toContain('Sockets: ');
+    expect(slots.get('Weapon 2 Swap')).toContain('Sockets: ');
+    expect(result.warnings.some(warning => warning.includes('Swap: no PoB equipment slot'))).toBe(false);
+    const skillSet = doc.querySelectorAll('Skills SkillSet')[index];
+    for (const slot of ['Weapon 1 Swap', 'Weapon 2 Swap']) {
+      expect(skillSet.querySelector(`Skill[slot="${slot}"] Gem`)?.getAttribute('nameSpec')).toBe(gem.name);
+    }
+  });
+
   it('reflects an edited canonical checkpoint without regenerating stored codes', async () => {
     const build = structuredClone(guides[0]);
     const before = await generatePob1(build);

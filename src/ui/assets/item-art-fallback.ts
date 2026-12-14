@@ -110,7 +110,7 @@ export function officialItemArtMatchesSlot(game: GameId, item: FallbackItem): bo
 /** Return undefined when even an archetype cannot be established; never silently show a wand/ring. */
 export function itemArtFallbackKey(game: GameId, item: FallbackItem): ItemArtKey | undefined {
   const base = normalizedItemBase(item.base);
-  const isOffhand = item.slot === 'Weapon 2';
+  const isOffhand = item.slot === 'Weapon 2' || item.slot === 'Weapon 2 Swap';
   // Use exact base metadata ahead of any authored category fallback.
   const poe1Fact = game === 'poe1' ? POE1_BASES.get(base) : undefined;
   const poe2Fact = game === 'poe2' ? poe2ArtworkFact(item) : undefined;

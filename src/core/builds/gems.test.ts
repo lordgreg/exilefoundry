@@ -92,5 +92,8 @@ describe('socketLimit', () => {
   it('falls back to the slot when the base is unknown', () => {
     expect(socketLimit('Body Armour', undefined)).toBe(6);
     expect(socketLimit('Weapon 1', 'Not A Real Base')).toBe(3);
+    expect(socketLimit('Weapon 1 Swap')).toBe(3);
+    expect(socketLimit('Weapon 2 Swap')).toBe(3);
+    expect(socketLimit('Weapon 1 Swap', 'Karui Chopper')).toBe(6);
   });
 });

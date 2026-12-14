@@ -40,6 +40,8 @@ const CAMPAIGN_END_LEVEL = 52;
 const KNOWN_SLOTS = new Set([
   'Weapon 1',
   'Weapon 2',
+  'Weapon 1 Swap',
+  'Weapon 2 Swap',
   'Helmet',
   'Body Armour',
   'Gloves',
@@ -459,6 +461,11 @@ function verifyGuide(guidePath) {
       errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
     } else {
       for (const group of step.gems) {
+        const sets = group?.weaponSets;
+        if (sets !== undefined && (!Array.isArray(sets) || sets.length === 0
+          || sets.some((set) => set !== 1 && set !== 2) || new Set(sets).size !== sets.length)) {
+          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has invalid weaponSets (expected [1], [2], or [1, 2])`);
+        }
         const gems = group?.gems;
         if (!Array.isArray(gems) || gems.length === 0) {
           errors.push(`${idLabel}: step "${step.id}" has an empty gem group`);
