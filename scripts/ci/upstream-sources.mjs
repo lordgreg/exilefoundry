@@ -169,7 +169,6 @@ function marketAdapter(game) {
     dirs: poe1 ? goldens : [],
     async run() {
       const before = digest(path);
-      if (!poe1 && !process.env.POE2_LEAGUE?.trim()) return { before, after: before, status: 'skipped', detail: 'No PoE2 league configured' };
       run(`economy:refresh:${game}`);
       const after = digest(path);
       if (before === after) return { before, after, status: 'unchanged' };

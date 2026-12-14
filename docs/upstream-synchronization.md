@@ -55,8 +55,13 @@ does not by itself establish compatibility with the current league or game.
 - PoB1 and PoB2: detect releases, retain the approved runtime pins while
   checking on-demand import compatibility. Guide evidence, patch facts and
   reviewed importer differences cannot be upgraded automatically.
-- Market: refresh PoE1 and PoE2 independently. PoE2 still requires the
-  configured `POE2_LEAGUE` variable or manual league override.
+- Market: refresh PoE1 and PoE2 independently. PoE2 defaults to
+  `src/presets/poe2/league.yaml`, resolving its slug to exactly one poe.ninja
+  league ID/name, never relying on API order. No GitHub repository variable is
+  required. Manual dispatch accepts an optional exact league ID; local runs
+  may explicitly override with `POE2_LEAGUE`. Scheduled runs ignore any
+  legacy repository variable. Missing or ambiguous matches fail the source
+  safely and retain the last valid economy snapshot.
 
 A reviewer can adopt a review-required movement in a separate reviewed data
 migration, regenerate the affected artefacts, verify guide compatibility and
