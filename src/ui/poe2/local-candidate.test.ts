@@ -89,6 +89,26 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
+  it('keeps the Orb of Storms Stormweaver filter on staves', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'orb-of-storms-stormweaver',
+        phase: 'maps',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(classValues(compiled.rules ?? [], 'Show')).toContain('Staves');
+    expect(classValues(compiled.rules ?? [], 'Show')).not.toContain('Wands');
+    expect(classValues(compiled.rules ?? [], 'Show')).not.toContain('Foci');
+    expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Wands', 'Foci']),
+    );
+  });
+
   it('hides off-focus weapons in the bow build filter', () => {
     const compiled = compileLocalPoe2Filter({
       state: {

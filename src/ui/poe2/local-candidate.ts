@@ -29,10 +29,13 @@ import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
 const LOCAL_BUILD_ID = 'entangle-oracle';
 const reviewedClasses = new Set(getPoe2Registry().classes);
-// The authored guide is a caster Druid that casts Entangle from a staff.
-const authoredBuildClasses = ['Staves'].filter(
-  (name) => reviewedClasses.has(name),
-);
+// Authored builds whose gear plan is narrower than their catalogue family.
+// The Druid casts Entangle from a staff; the Orb of Storms Stormweaver uses
+// staves in every campaign and endgame checkpoint, never a wand or focus.
+const AUTHORED_BUILD_CLASSES: Readonly<Record<string, readonly string[]>> = {
+  'entangle-oracle': ['Staves'],
+  'orb-of-storms-stormweaver': ['Staves'],
+};
 
 function familyClasses(familyId: string): readonly string[] {
   const focus = POE2_FAMILY_GEAR_FOCUS[familyId];
@@ -43,8 +46,9 @@ function familyClasses(familyId: string): readonly string[] {
 }
 
 function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFocus {
-  const classes = build.id === LOCAL_BUILD_ID
-    ? authoredBuildClasses
+  const authored = AUTHORED_BUILD_CLASSES[build.id];
+  const classes = authored
+    ? authored.filter((name) => reviewedClasses.has(name))
     : familyClasses(build.familyId);
   return {
     id: build.id,
