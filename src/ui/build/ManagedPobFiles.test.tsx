@@ -37,6 +37,7 @@ describe('compact PoB clipboard row', () => {
       expect(mocks.generatePoe2).not.toHaveBeenCalled();
       expect(host.textContent).toContain('Path of Building');
       expect(host.querySelectorAll('button')).toHaveLength(1);
+      expect(host.querySelector('button')?.textContent?.trim()).toBe('Copy Code');
       expect(host.textContent).not.toMatch(/\.xml|Download|Choose folder|Save to folder|Clear local/);
       const button = () => host.querySelector('button')!;
       await act(async () => { button().click(); });

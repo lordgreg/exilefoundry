@@ -73,7 +73,7 @@ function PobClipboardRow({ game, poe1Build, poe2Guide }: Props) {
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
               <rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3" />
             </svg>
-            {busy ? 'Generating…' : copied ? 'Copied' : `Copy full ${label} code`}
+            {busy ? 'Generating…' : copied ? 'Copied' : 'Copy Code'}
           </button>
         )}
       </div>

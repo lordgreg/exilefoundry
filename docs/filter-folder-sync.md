@@ -33,7 +33,7 @@ folder handle, not a full path, and asks for permission again when it needs to.
 2. Scroll to **Save build and filters folder**.
 3. Choose **Choose folder** and select the folder the game reads.
 4. If the browser asks, choose **Grant access**.
-5. Choose **Test access** and wait for **read/write OK**.
+5. The connection is checked automatically. If the folder changes or write access needs attention, use **Test access** in the folder options to retry.
 
 The panel also shows the detected OS and browser, because the folder path and
 the write permission differ per platform. The browser hides the full path, so

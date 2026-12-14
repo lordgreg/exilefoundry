@@ -10,28 +10,24 @@ import { loadBuildPlannerWriteSnapshot } from '../../../sync/handles.ts';
 import type { BuildPlannerSyncReason } from '../../../sync/build-planner-sync.ts';
 import { usePoe2BuildPlannerFolder } from '../../save/usePoe2BuildPlannerFolder.ts';
 import type { SyncNotice } from '../../save/SyncToast.tsx';
-import { copyText, downloadFilter } from '../../download.ts';
+import { downloadFilter } from '../../download.ts';
 
-export type BuildPlannerPreview =
+type BuildPlannerArtifact =
   | { ok: true; value: BuildPlannerExport }
   | { ok: false; error: string };
 
 export interface BuildPlannerExportState {
-  preview: BuildPlannerPreview;
+  available: boolean;
+  error: string | null;
   folder: ReturnType<typeof usePoe2BuildPlannerFolder>;
   status: string | null;
   fileName: string;
-  autoFileName: string;
-  setFileName: (name: string | null) => void;
-  copied: boolean;
-  changedSinceWrite: boolean;
   fileStatus: ManagedBuildStatus | 'checking';
   clear: () => Promise<void>;
   autoSync: SyncNotice | null;
   dismissAutoSync: () => void;
-  download: (fileName?: string) => void;
-  copyJson: () => Promise<void>;
-  write: (fileName?: string) => Promise<void>;
+  download: () => void;
+  write: () => Promise<void>;
 }
 
 /** A resolved sync clears its stale failure; a success notice is left alone. */
@@ -55,16 +51,15 @@ function syncFailure(reason: BuildPlannerSyncReason): string {
 }
 
 /**
- * One export for every design variant: build the whole-guide file, download
- * it, and keep the BuildPlanner folder state. The variants only choose how to
- * show this.
+ * Build the canonical whole-guide file, download it, and keep the verified
+ * BuildPlanner folder state.
  */
 export function useBuildPlannerExport(
   guide: Poe2Guide,
   autoUpdate = true,
   syncRequest = 0,
 ): BuildPlannerExportState {
-  const preview = useMemo<BuildPlannerPreview>(() => {
+  const preview = useMemo<BuildPlannerArtifact>(() => {
     try {
       return { ok: true, value: buildPoe2BuildPlannerFile(guide) };
     } catch (error) {
@@ -77,17 +72,13 @@ export function useBuildPlannerExport(
 
   const folder = usePoe2BuildPlannerFolder();
   const [status, setStatus] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [fileNameOverride, setFileNameOverride] = useState<string | null>(null);
   const [fileStatus, setFileStatus] = useState<ManagedBuildStatus | 'checking'>('checking');
   const [autoSync, setAutoSync] = useState<SyncNotice | null>(null);
   const autoSyncKey = useRef<string | null>(null);
   const lastManualSync = useRef(0);
 
-  const autoFileName = preview.ok ? preview.value.fileName : '';
-  const fileName = fileNameOverride ?? autoFileName;
+  const fileName = preview.ok ? preview.value.fileName : '';
   const currentHash = preview.ok ? hashText(preview.value.text) : '';
-  const changedSinceWrite = fileStatus === 'outdated';
 
   useEffect(() => {
     let active = true;
@@ -101,12 +92,6 @@ export function useBuildPlannerExport(
     });
     return () => { active = false; };
   }, [preview, fileName, folder.handle, folder.permission, folder.files, folder.check]);
-
-  // A different guide is a different artifact; an override from the previous
-  // guide must not silently rename this one.
-  useEffect(() => {
-    setFileNameOverride(null);
-  }, [guide.id]);
 
   const listed = folder.files.some((file) => file.name === fileName);
 
@@ -196,29 +181,21 @@ export function useBuildPlannerExport(
     syncRequest,
   ]);
 
-  const download = (name = fileName) => {
+  const download = () => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    downloadFilter(name, preview.value.text);
-    setStatus(`Downloaded ${name}.`);
+    downloadFilter(fileName, preview.value.text);
+    setStatus(`Downloaded ${fileName}.`);
   };
 
-  const copyJson = async () => {
-    if (!preview.ok) return;
-    setCopied(false);
-    const ok = await copyText(preview.value.text);
-    setCopied(ok);
-    setStatus(ok ? 'Copied the .build JSON.' : 'Copy failed.');
-  };
-
-  const write = async (name = fileName) => {
+  const write = async () => {
     if (!preview.ok) {
       setStatus(preview.error);
       return;
     }
-    const result = await folder.write(name, preview.value.text);
+    const result = await folder.write(fileName, preview.value.text);
     setStatus(result.message);
     if (result.ok) {
       // The user resolved it by hand; the automatic failure is no longer true.
@@ -235,20 +212,16 @@ export function useBuildPlannerExport(
   };
 
   return {
-    preview,
+    available: preview.ok,
+    error: preview.ok ? null : preview.error,
     folder,
     status,
     fileName,
-    autoFileName,
-    setFileName: setFileNameOverride,
-    copied,
-    changedSinceWrite,
     fileStatus,
     clear,
     autoSync,
     dismissAutoSync: () => setAutoSync(null),
     download,
-    copyJson,
     write,
   };
 }

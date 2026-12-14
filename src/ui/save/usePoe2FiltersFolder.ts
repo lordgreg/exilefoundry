@@ -181,7 +181,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
           return;
         }
         setStatus(
-          `Restored the Path of Exile 2 folder ${stored.name}. Choose Test access to prove writing.`,
+          `Restored the Path of Exile 2 folder ${stored.name}. Browser write permission granted.`,
         );
         try {
           const listed = await listFilterFiles(stored);

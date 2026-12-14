@@ -4,11 +4,12 @@ import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import { FILTER_PREFIX, POE2_FILTER_PREFIX } from '../../core/site.ts';
 import { backupName, filterUpdateKind, isOwnedFilterFile, parseFilterHeader, readFilterText, sameFileName, type FilterFileInfo } from '../../sync/file-system.ts';
 import { loadWriteSnapshot } from '../../sync/handles.ts';
-import { hashText } from '../../sync/snapshot.ts';
+import { hashText, headerMatchesSnapshot, type WriteSnapshot } from '../../sync/snapshot.ts';
 import { poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { APP_VERSION } from '../../version.ts';
 import { downloadFilter } from '../download.ts';
 import { StoredFileBadge } from '../filter/FilterSelectionControls.tsx';
+import ManagedFileStatus, { type ManagedFileStatusKind } from './ManagedFileStatus.tsx';
 import { asSelected, parseWizardHash, wizardHash, type WizardState } from '../wizard-state.ts';
 import { encodePoe2CandidateHash, type Poe2Phase } from '../poe2/candidate-state.ts';
 import { compileLocalPoe2Filter, POE2_LOCAL_BUILDS, POE2_LOCAL_CATALOGUE_IDS, POE2_PRESET_VERSION } from '../poe2/local-candidate.ts';
@@ -164,12 +165,97 @@ function useBuildFilterSync({
   return { owned, pending, problems, checking };
 }
 
-function FilterStatus({ fileName, owned, pending, problems, folder }: {
+type ManagedStatus = ManagedFileStatusKind;
+type FilterArtifact = { fileName: string; text: string };
+
+function regeneratePoe1Original(buildId: string, selection: string, snapshot: WriteSnapshot) {
+  const saved = snapshot.selection as Partial<WizardState>;
+  if (saved.mode !== 'build' || saved.buildId !== buildId) return null;
+  // The snapshot includes exact section choices and custom rules; the old
+  // header proves that the phase, strictness, name and theme still match.
+  const state = { ...parseWizardHash(selection), ...saved, mode: 'build' as const };
+  return wizardHash(state) === selection ? generatePoe1BuildFilter(state, snapshot.rules) : null;
+}
+
+function regeneratePoe2Original(buildId: string, selection: string, text: string) {
+  if (!POE2_LOCAL_CATALOGUE_IDS) return null;
+  const metadata = parsePoe2FilterMetadata(text, { ...POE2_LOCAL_CATALOGUE_IDS, builds: POE2_LOCAL_BUILDS.map((build) => build.id) });
+  if (!metadata || encodePoe2CandidateHash(metadata.state).slice(1) !== selection || metadata.state.mode !== 'build' || metadata.state.buildId !== buildId) return null;
+  const generated = compileLocalPoe2Filter({ state: metadata.state, rules: metadata.rules });
+  return generated.ok ? generated.artifact : null;
+}
+
+async function inspectSelectedFilter(
+  game: Props['game'], buildId: string, handle: FileSystemDirectoryHandle, file: FilterArtifact,
+): Promise<ManagedStatus> {
+  const text = await readFilterText(handle, file.fileName);
+  if (text === null) return 'missing';
+  if (text === file.text) return 'current';
+  const header = parseFilterHeader(text);
+  const local = { ...header, name: file.fileName, modified: 0, size: text.length };
+  if (!filterBelongsToGuide(local, game, buildId) || !header.selection) return 'problem';
+  // A reused name may have belonged to a different phase, strictness or theme.
+  if (header.selection !== parseFilterHeader(file.text).selection) return 'problem';
+  const snapshot = await loadWriteSnapshot(file.fileName, game);
+  if (!snapshot || hashText(text) !== snapshot.textHash || !headerMatchesSnapshot(snapshot, header)) return 'problem';
+  const presetVersion = game === 'poe2' ? POE2_PRESET_VERSION : PRESET_VERSION;
+  if (!filterNeedsContentCheck(local, game, presetVersion)) return 'problem';
+  const generated = game === 'poe1'
+    ? regeneratePoe1Original(buildId, header.selection, snapshot)
+    : regeneratePoe2Original(buildId, header.selection, text);
+  if (!generated) return 'problem';
+  return generated.text === text ? 'current' : 'outdated';
+}
+
+function useSelectedFilterStatus(
+  game: Props['game'], buildId: string, files: FilterArtifact[], folder: FolderSyncState, busy: boolean,
+) {
+  const [results, setResults] = useState<{ handle: FileSystemDirectoryHandle; files: FilterArtifact[]; listed: FolderSyncState['files']; statuses: Map<string, ManagedStatus> }>();
+  useEffect(() => {
+    if (!folder.handle || folder.permission !== 'granted' || busy || !files.length) {
+      setResults(undefined);
+      return;
+    }
+    let active = true;
+    setResults(undefined);
+    const handle = folder.handle;
+    Promise.all(files.map(async (file): Promise<[string, ManagedStatus]> => {
+      try { return [file.fileName, await inspectSelectedFilter(game, buildId, handle, file)]; }
+      catch { return [file.fileName, 'problem']; }
+    })).then((entries) => {
+      if (active) setResults({ handle, files, listed: folder.files, statuses: new Map(entries) });
+    });
+    return () => { active = false; };
+  }, [game, buildId, files, folder.handle, folder.permission, folder.files, busy]);
+  const statuses = !busy && results?.handle === folder.handle && results.files === files && results.listed === folder.files
+    ? results.statuses : new Map<string, ManagedStatus>();
+  const status: ManagedStatus = !files.length ? 'unavailable' : busy ? 'checking' : !folder.handle ? 'disconnected'
+    : folder.permission !== 'granted' ? 'permission'
+    : statuses.size !== files.length ? 'checking'
+    : [...statuses.values()].includes('problem') ? 'problem'
+    : [...statuses.values()].includes('outdated') ? 'outdated'
+    : [...statuses.values()].includes('missing') ? 'missing' : 'current';
+  return { status, statuses };
+}
+
+function FilterRowHeader({ status, enabled, locked, folder, onDownload, onSave }: {
+  status: ManagedStatus; enabled: boolean; locked: boolean; folder: FolderSyncState; onDownload: () => void; onSave: () => void;
+}) {
+  const action = !folder.handle ? onDownload : folder.permission !== 'granted' ? folder.grant : onSave;
+  const actionLabel = !folder.handle ? 'Download selected filters' : folder.permission !== 'granted' ? 'Grant filters folder access' : 'Save selected filters to folder';
+  return <div className="flex items-start justify-between gap-2">
+    <h3 id="filter-title" className="text-sm font-semibold tracking-tight text-white">Recommended loot filter</h3>
+    <ManagedFileStatus status={enabled ? status : 'unavailable'} onAction={() => void action()} actionLabel={actionLabel} disabled={!enabled || locked || status === 'checking'} />
+  </div>;
+}
+
+function FilterStatus({ fileName, owned, pending, problems, folder, verified }: {
   fileName: string;
   owned: FilterFileInfo[];
   pending: FilterFileInfo[];
   problems: FilterFileInfo[];
   folder: FolderSyncState;
+  verified?: ManagedStatus;
 }) {
   const saved = owned.find((file) => sameFileName(file.name, fileName));
   return (
@@ -178,6 +264,11 @@ function FilterStatus({ fileName, owned, pending, problems, folder }: {
       <span className="flex flex-wrap items-center gap-1.5" role="status">
         {!folder.handle ? <span className="text-zinc-500">Not saved locally</span> :
           folder.permission !== 'granted' ? <StoredFileBadge status="problem">Permission needed</StoredFileBadge> :
+          verified === 'checking' ? <span className="text-zinc-500">Checking…</span> :
+          verified === 'current' ? <StoredFileBadge status="current">Saved locally</StoredFileBadge> :
+          verified === 'outdated' ? <StoredFileBadge status="outdated">Update available</StoredFileBadge> :
+          verified === 'problem' ? <StoredFileBadge status="problem">Needs attention</StoredFileBadge> :
+          verified === 'missing' ? <span className="text-zinc-500">Not saved locally</span> :
           !saved ? <span className="text-zinc-500">Not saved locally</span> :
           problems.includes(saved) ? <StoredFileBadge status="problem">Needs attention</StoredFileBadge> :
           pending.includes(saved) ? <StoredFileBadge status="outdated">Update available</StoredFileBadge> :
@@ -187,15 +278,16 @@ function FilterStatus({ fileName, owned, pending, problems, folder }: {
   );
 }
 
-function FilterFileList({ names, sync, folder }: {
+function FilterFileList({ names, sync, folder, statuses }: {
   names: string[];
   sync: ReturnType<typeof useBuildFilterSync>;
+  statuses: Map<string, ManagedStatus>;
   folder: FolderSyncState;
 }) {
   const otherSaved = sync.owned.filter((file) => !names.some((name) => sameFileName(file.name, name)));
   return <div className="mt-2">
     {names.length ? <ul aria-label="Selected filter files" className="space-y-1">
-      {names.map((name) => <li key={name}><FilterStatus fileName={name} folder={folder} {...sync} /></li>)}
+      {names.map((name) => <li key={name}><FilterStatus fileName={name} folder={folder} verified={statuses.get(name) ?? 'checking'} {...sync} /></li>)}
     </ul> : <p className="text-[11px] text-zinc-500">Select at least one progression phase to download or save.</p>}
     {otherSaved.length > 0 && <details className="mt-1 text-[11px] text-zinc-500">
       <summary className="cursor-pointer">Other saved filters for this guide ({otherSaved.length})</summary>
@@ -301,15 +393,17 @@ function Poe1Files(props: Props) {
     ...props, folder: { ...folder, busy: folder.busy || batch.busy }, presetVersion: PRESET_VERSION,
     updateFile: async (file) => {
       const snapshot = await loadWriteSnapshot(file.name);
-      if (!snapshot || snapshot.selection.mode !== 'build' || snapshot.selection.buildId !== props.buildId || !file.selection) return filterUpdateKind(file, APP_VERSION, PRESET_VERSION) ? 'skipped' : 'current';
-      const parsed = parseWizardHash(file.selection);
-      const saved = snapshot.selection as Partial<WizardState>;
-      // The exact state from the writing snapshot may include section choices;
-      // the header is authoritative for the old phase, strictness and theme.
-      const state = { ...parsed, ...saved, mode: 'build' as const };
-      if (wizardHash(state) !== file.selection) return 'skipped';
-      const generated = generatePoe1BuildFilter(state, snapshot.rules);
-      if (hashText(generated.text) === snapshot.textHash) return 'current';
+      if (!folder.handle || !file.selection) return 'skipped';
+      if (!snapshot) {
+        const text = await readFilterText(folder.handle, file.name);
+        return text === generatePoe1BuildFilter(parseWizardHash(file.selection)).text ? 'current' : 'skipped';
+      }
+      const generated = regeneratePoe1Original(props.buildId, file.selection, snapshot);
+      if (!generated) return 'skipped';
+      if (hashText(generated.text) === snapshot.textHash) {
+        const text = await readFilterText(folder.handle, file.name);
+        return text === generated.text ? 'current' : 'skipped';
+      }
       return (await folder.autoWrite({ fileName: file.name, text: generated.text, selection: snapshot.selection, rules: snapshot.rules, dirty: false, imported: false })).ok ? 'updated' : 'skipped';
     },
   });
@@ -318,17 +412,21 @@ function Poe1Files(props: Props) {
   const locked = folder.busy || batch.busy || sync.checking;
   const uiFolder = { ...folder, busy: locked };
   const enabled = files.length > 0 && files.length === choice.phases.length;
+  const { status, statuses } = useSelectedFilterStatus(props.game, props.buildId, files, folder, locked);
+  const download = () => { for (const file of files) downloadFilter(file.fileName, file.text); if (files.length > 1) setNotice('Multiple downloads requested. Your browser may ask you to allow them.'); };
+  const save = () => void batch.save(files);
   return <>
+    <FilterRowHeader status={status} enabled={enabled} locked={locked} folder={folder} onDownload={download} onSave={save} />
     <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
-    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} statuses={statuses} />
     {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no build-specific filter for the selected phase.</p>}
-    <FolderSyncPanel compact title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
+    <FolderSyncPanel compact statusActionsOnly title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}
-      onDownload={() => { for (const file of files) downloadFilter(file.fileName, file.text); if (files.length > 1) setNotice('Multiple downloads requested. Your browser may ask you to allow them.'); }}
-      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={() => void batch.save(files)}
+      onDownload={download}
+      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={save}
       className="mt-2" extraActions={<>
         <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
-        {advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
+      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;
@@ -350,15 +448,14 @@ function Poe2Files(props: Props) {
     updateFile: async (file) => {
       if (!folder.handle || !POE2_LOCAL_CATALOGUE_IDS || !file.selection) return 'skipped';
       const snapshot = await loadWriteSnapshot(file.name, 'poe2');
-      if (!snapshot) return filterUpdateKind(file, APP_VERSION, POE2_PRESET_VERSION) ? 'skipped' : 'current';
+
       const text = await readFilterText(folder.handle, file.name);
-      if (text === null || parseFilterHeader(text).selection !== file.selection || hashText(text) !== snapshot.textHash) return 'skipped';
-      const metadata = parsePoe2FilterMetadata(text, { ...POE2_LOCAL_CATALOGUE_IDS, builds: POE2_LOCAL_BUILDS.map((build) => build.id) });
-      if (!metadata || encodePoe2CandidateHash(metadata.state).slice(1) !== file.selection || metadata.state.mode !== 'build' || metadata.state.buildId !== props.buildId) return 'skipped';
-      const generated = compileLocalPoe2Filter({ state: metadata.state, rules: metadata.rules });
-      if (!generated.ok) return 'skipped';
-      if (hashText(generated.artifact.text) === snapshot.textHash) return 'current';
-      const result = await folder.autoWrite({ artifact: { ...generated.artifact, fileName: file.name }, selection: file.selection, dirty: false, checkContent: true });
+      if (text === null || parseFilterHeader(text).selection !== file.selection || (snapshot && hashText(text) !== snapshot.textHash)) return 'skipped';
+      const generated = regeneratePoe2Original(props.buildId, file.selection, text);
+      if (!generated) return 'skipped';
+      if (generated.text === text) return 'current';
+      if (!snapshot) return 'skipped';
+      const result = await folder.autoWrite({ artifact: { ...generated, fileName: file.name }, selection: file.selection, dirty: false, checkContent: true });
       return result.ok ? 'updated' : result.reason === 'up-to-date' ? 'current' : 'skipped';
     },
   });
@@ -367,22 +464,26 @@ function Poe2Files(props: Props) {
   const locked = folder.busy || batch.busy || sync.checking;
   const uiFolder = { ...folder, busy: locked };
   const enabled = files.length > 0 && files.length === choice.phases.length;
+  const { status, statuses } = useSelectedFilterStatus(props.game, props.buildId, files, folder, locked);
+  const download = () => {
+    const results = files.map((file) => downloadValidatedPoe2Artifact(file));
+    const failed = results.filter((result) => !result.ok);
+    setNotice(failed.length ? failed.map((result) => result.message).join(' · ') :
+      files.length > 1 ? 'Multiple downloads requested. Your browser may ask you to allow them.' : results[0]?.message ?? '');
+  };
+  const save = () => void batch.save(files);
   return <>
+    <FilterRowHeader status={status} enabled={enabled} locked={locked} folder={folder} onDownload={download} onSave={save} />
     <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
-    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} statuses={statuses} />
     {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no validated build-specific filter for the selected phase.</p>}
-    <FolderSyncPanel compact title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
+    <FolderSyncPanel compact statusActionsOnly title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}
-      onDownload={() => {
-        const results = files.map((file) => downloadValidatedPoe2Artifact(file));
-        const failed = results.filter((result) => !result.ok);
-        setNotice(failed.length ? failed.map((result) => result.message).join(' · ') :
-          files.length > 1 ? 'Multiple downloads requested. Your browser may ask you to allow them.' : results[0]?.message ?? '');
-      }}
-      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={() => void batch.save(files)}
+      onDownload={download}
+      writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={save}
       permissionHint={poe2PermissionHint(folder.platform)} className="mt-2" extraActions={<>
         <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
-        {advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
+      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;
@@ -390,7 +491,6 @@ function Poe2Files(props: Props) {
 
 export default function BuildFilterFiles(props: Props) {
   return <section id="filter" aria-labelledby="filter-title" className="min-w-0">
-    <h3 id="filter-title" className="text-sm font-semibold tracking-tight text-white">Recommended loot filter</h3>
     {props.game === 'poe2' ? <Poe2Files key={props.buildId} {...props} /> : <Poe1Files key={props.buildId} {...props} />}
   </section>;
 }

@@ -5,8 +5,7 @@ import { FILTER_PREFIX } from '../../core/site.ts';
 import { poe2BuildPlannerPermissionHint } from '../../sync/platform.ts';
 import FolderSyncPanel from '../save/FolderSyncPanel.tsx';
 import SyncToast from '../save/SyncToast.tsx';
-import { StoredFileBadge } from '../filter/FilterSelectionControls.tsx';
-import { BuildPlannerStats, BuildPlannerStatus } from './buildPlanner/shared.tsx';
+import ManagedFileStatus from './ManagedFileStatus.tsx';
 import { useBuildPlannerExport } from './buildPlanner/useBuildPlannerExport.ts';
 
 /** Native PoE 2 export: the whole guide as the game's .build file. */
@@ -22,8 +21,17 @@ export default function BuildPlannerExport({
   useEffect(() => {
     if (state.autoSync && onNotice) onNotice(state.autoSync);
   }, [state.autoSync, onNotice]);
-  const { preview, folder, fileStatus } = state;
+  const { available, folder, fileStatus } = state;
   const managed = fileStatus === 'current' || fileStatus === 'outdated';
+  const displayStatus = !available ? 'unavailable'
+    : !folder.handle ? 'disconnected'
+    : folder.permission !== 'granted' ? 'permission'
+    : fileStatus === 'not-saved' ? 'missing'
+    : fileStatus;
+  const actionLabel = displayStatus === 'disconnected' ? 'Download .build'
+    : displayStatus === 'permission' ? 'Grant access'
+    : displayStatus === 'missing' ? 'Save to folder'
+    : 'Update in folder';
 
   return (
     <section
@@ -35,16 +43,16 @@ export default function BuildPlannerExport({
         <h3 id="build-planner-title" className="text-sm font-semibold text-white">
           Build Planner
         </h3>
-        <span className="text-[11px] text-zinc-400" role="status">
-          {!preview.ok ? <StoredFileBadge status="problem">Unavailable</StoredFileBadge>
-            : !folder.handle ? 'Not connected'
-            : folder.permission !== 'granted' ? <StoredFileBadge status="problem">Permission needed</StoredFileBadge>
-            : fileStatus === 'checking' ? 'Checking…'
-            : fileStatus === 'not-saved' ? 'Not saved locally'
-            : fileStatus === 'problem' ? <StoredFileBadge status="problem">Changed or untracked</StoredFileBadge>
-            : fileStatus === 'outdated' ? <StoredFileBadge status="outdated">Update available</StoredFileBadge>
-            : <StoredFileBadge status="current">Up to date</StoredFileBadge>}
-        </span>
+        <ManagedFileStatus
+          status={displayStatus}
+          actionLabel={actionLabel}
+          disabled={!available || displayStatus === 'checking' || folder.busy}
+          onAction={() => {
+            if (displayStatus === 'disconnected') state.download();
+            else if (displayStatus === 'permission') void folder.grant();
+            else void state.write();
+          }}
+        />
       </div>
       <p className="mt-1 break-all font-mono text-[11px] text-zinc-300">{state.fileName}</p>
       <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
@@ -52,48 +60,27 @@ export default function BuildPlannerExport({
       </p>
       <FolderSyncPanel
         compact
+        statusActionsOnly
         title="BuildPlanner folder"
         folder={folder}
         fileName={state.fileName}
-        autoFileName={state.autoFileName}
+        autoFileName={state.fileName}
         fileNamePrefix={FILTER_PREFIX}
         fileNameSuffix=".build"
-        onFileNameChange={state.setFileName}
         downloadLabel="Download .build"
         onDownload={state.download}
-        downloadDisabled={!preview.ok}
-        writeLabel={state.changedSinceWrite ? 'Update in folder' : 'Save to folder'}
-        onWrite={state.write}
-        writeDisabled={!preview.ok}
+        downloadDisabled={!available}
         permissionHint={poe2BuildPlannerPermissionHint(folder.platform)}
         extraActions={managed && folder.permission === 'granted' ? (
           <button type="button" onClick={() => void state.clear()} disabled={folder.busy}
-            className="rounded border border-ink-700 px-2.5 py-1 text-[11px] text-zinc-400 hover:border-red-400/50 hover:text-red-200 disabled:opacity-40">
+            className="w-full rounded px-2.5 py-1 text-left text-[11px] text-red-300 hover:bg-ink-800 disabled:opacity-40">
             Clear local .build
           </button>
         ) : undefined}
         className="mt-2"
       />
-      <BuildPlannerStatus status={state.status} />
-      {preview.ok && (
-        <details className="mt-2 min-w-0">
-          <summary className="cursor-pointer text-[11px] text-zinc-400 hover:text-zinc-200">
-            Build Planner details
-          </summary>
-          <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
-            The game highlights passives, ascendancy points, gems and gear for your level; it does not change your character.
-          </p>
-          <BuildPlannerStats preview={preview} className="mt-2" />
-          <button type="button" onClick={() => void state.copyJson()}
-            className="mt-2 rounded border border-ink-700 px-2.5 py-1 text-[11px] text-zinc-400 hover:text-zinc-200">
-            {state.copied ? 'Copied' : 'Copy JSON'}
-          </button>
-          <pre className="mt-2 max-h-56 w-full min-w-0 max-w-full overflow-auto rounded border border-ink-800 bg-ink-950/70 p-2 font-mono text-[10px] leading-snug text-zinc-500">
-            {preview.value.text}
-          </pre>
-        </details>
-      )}
-      {!preview.ok && <BuildPlannerStatus status={preview.error} />}
+      {state.status && <p role="status" className="mt-2 break-words text-[11px] leading-relaxed text-zinc-400">{state.status}</p>}
+      {state.error && <p role="alert" className="mt-2 break-words text-[11px] leading-relaxed text-zinc-400">{state.error}</p>}
       {!onNotice && <SyncToast notice={state.autoSync} onDismiss={state.dismissAutoSync} />}
     </section>
   );

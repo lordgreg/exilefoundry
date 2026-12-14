@@ -149,7 +149,7 @@ export function usePoe2BuildPlannerFolder(): Poe2BuildPlannerFolder {
           return;
         }
         setStatus(
-          `Restored the BuildPlanner folder ${stored.name}. Choose Test access to prove writing.`,
+          `Restored the BuildPlanner folder ${stored.name}. Browser write permission granted.`,
         );
         await refreshFiles(stored);
       } catch {

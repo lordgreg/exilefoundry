@@ -160,7 +160,7 @@ describe('PoE 2 guide route', () => {
     const guide = renderGuide();
     expect(guide).toContain('id="pob"');
     expect(guide).toContain('Path of Building');
-    expect(guide).toContain('Copy full PoB2 code');
+    expect(guide).toContain('Copy Code');
     expect(guide).not.toContain('Download .xml');
     expect(guide).not.toContain('Choose PoB folder');
     expect(guide).not.toContain('Clear local XML');
@@ -168,6 +168,10 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('id="build-planner"');
     expect(guide).toContain('Build Planner');
     expect(guide).toContain('Download .build');
+    expect(guide).not.toContain('Build Planner details');
+    expect(guide).not.toContain('Rename file');
+    expect(guide).not.toContain('Copy JSON');
+    expect(guide).not.toContain('Save to folder');
     expect(guide).not.toContain('No PoB2 share code is published');
   });
 
