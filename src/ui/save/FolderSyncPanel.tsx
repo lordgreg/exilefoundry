@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   BRAVE_FILE_ACCESS_FLAG,
   LINUX_WRITE_COMMAND,
@@ -205,6 +205,16 @@ export default function FolderSyncPanel({
     (file) => file.name.toLowerCase() === fileName.toLowerCase(),
   );
   const connected = folder.supported && folder.handle !== null;
+  const optionsRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!compact || !connected) return;
+    const dismissOutside = (event: PointerEvent) => {
+      const options = optionsRef.current;
+      if (options?.open && !options.contains(event.target as Node)) options.open = false;
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [compact, connected]);
   const needsAccess = connected && folder.permission !== 'granted';
   // Choosing or granting a directory already runs a probe. Retry only when
   // access needs attention; an unchanged restored folder can have no probe.
@@ -248,7 +258,7 @@ export default function FolderSyncPanel({
         {download(!folder.supported || (connected && !needsAccess))}
         {save}
         {connected && (
-          <details className="ml-auto min-w-0 open:basis-full"
+          <details ref={optionsRef} className="relative ml-auto shrink-0"
             onKeyDown={(event) => {
               if (event.key === 'Escape') {
                 event.preventDefault();
@@ -260,7 +270,7 @@ export default function FolderSyncPanel({
               className="ml-auto w-fit cursor-pointer list-none rounded-lg border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-300 hover:border-gold-400 hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 [&::-webkit-details-marker]:hidden">
               Options <span aria-hidden>▾</span>
             </summary>
-            <div className="ml-auto mt-1 flex w-max min-w-[10rem] max-w-full flex-col gap-1 rounded-lg border border-ink-600 bg-ink-900 p-1.5 text-xs
+            <div className="absolute right-0 top-full z-30 mt-1 flex w-max min-w-[10rem] max-w-[calc(100vw-2.5rem)] flex-col gap-1 rounded-lg border border-ink-600 bg-ink-900 p-1.5 text-xs shadow-xl
               [&_button]:break-words [&_button]:text-left [&_button]:whitespace-normal"
               onClick={(event) => {
                 if (!(event.target instanceof Element) || !event.target.closest('button:not(:disabled)')) return;

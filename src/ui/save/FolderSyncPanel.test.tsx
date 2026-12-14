@@ -65,6 +65,9 @@ describe('FolderSyncPanel', () => {
     const { host, button, onClear } = mount(state);
     const menu = host.querySelector('summary[aria-label="Filters folder options"]')?.closest('details');
     expect(menu).toBeTruthy();
+    expect(menu?.className).toContain('relative');
+    expect(menu?.className).not.toContain('open:basis-full');
+    expect(menu?.querySelector('div')?.className).toContain('absolute right-0 top-full');
     expect(button('Change folder')?.closest('details')).toBe(menu);
     expect(button('Forget')?.closest('details')).toBe(menu);
     expect(button('Clear local')?.closest('details')).toBe(menu);
@@ -74,6 +77,13 @@ describe('FolderSyncPanel', () => {
     act(() => button('Clear local')?.click());
     expect(onClear).toHaveBeenCalledOnce();
     expect(menu!.open).toBe(false);
+    menu!.open = true;
+    act(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+    expect(menu!.open).toBe(false);
+    menu!.open = true;
+    act(() => menu!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    expect(menu!.open).toBe(false);
+    expect(document.activeElement).toBe(menu!.querySelector('summary'));
   });
 
   it('exposes Test access only for failed or denied access and promotes Grant access', () => {

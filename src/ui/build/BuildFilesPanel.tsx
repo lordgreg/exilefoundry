@@ -51,7 +51,7 @@ export default function BuildFilesPanel({
         </h2>
         <a href="/docs/usage.html#build-loot-filter-files" className="text-xs text-gold-300 underline underline-offset-2">How folder connections work</a>
       </div>
-      <div className="overflow-hidden rounded-xl border border-ink-700 bg-ink-900/40">
+      <div className="rounded-xl border border-ink-700 bg-ink-900/40">
         <div className="divide-y divide-ink-700">
           <div className={ROW}>
             <ManagedPobFiles
@@ -70,7 +70,7 @@ export default function BuildFilesPanel({
             />
           </div>
         </div>
-        <div className="border-t border-ink-700 bg-ink-950/60 px-3 py-2.5 text-[11px] leading-relaxed text-zinc-400 sm:px-4">
+        <div className="rounded-b-xl border-t border-ink-700 bg-ink-950/60 px-3 py-2.5 text-[11px] leading-relaxed text-zinc-400 sm:px-4">
           Saved files update automatically when you open this guide and the browser has folder write access.
           Downloads are not managed. Forgetting a folder keeps your files.
         </div>
