@@ -46,8 +46,8 @@ async function loadLogo(logo: Logo): Promise<Buffer> {
   return body;
 }
 
-/** Only preview/dev needs these temporary designs; production bundles neither. */
-export function gameLogosPlugin(reviewBuild: boolean): Plugin {
+/** Serve verified logos in local development and bundle them in every deployment. */
+export function gameLogosPlugin(): Plugin {
   let building = false;
   return {
     name: 'exilefoundry-game-logos',
@@ -70,7 +70,7 @@ export function gameLogosPlugin(reviewBuild: boolean): Plugin {
       });
     },
     async buildStart() {
-      if (!building || !reviewBuild) return;
+      if (!building) return;
       await Promise.all(LOGOS.map(async logo => {
         try {
           const body = await loadLogo(logo);

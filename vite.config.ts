@@ -181,7 +181,7 @@ export default defineConfig({
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
     poe2ItemIconsPlugin,
-    gameLogosPlugin(deployEnv !== 'production'),
+    gameLogosPlugin(),
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
