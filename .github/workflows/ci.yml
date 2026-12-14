@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       builds: ${{ steps.filter.outputs.builds }}
+      poe2_builds: ${{ steps.filter.outputs.poe2_builds }}
       meta: ${{ steps.filter.outputs.meta }}
       assets: ${{ steps.filter.outputs.assets }}
       promotion: ${{ steps.filter.outputs.promotion }}
@@ -104,12 +105,20 @@ jobs:
     permissions:
       contents: read
 
+  poe2-pob:
+    name: Validate PoE 2 share-code import
+    needs: changes
+    if: needs.changes.outputs.poe2_builds == 'true'
+    uses: ./.github/workflows/validate-pob2.yml
+    permissions:
+      contents: read
+
   required:
     # This is the stable branch-protection check. It succeeds only when every
     # selected specialist job succeeded (or was deliberately skipped).
     name: Required validation
     if: always()
-    needs: [changes, validate, assets, poe1-pob]
+    needs: [changes, validate, assets, poe1-pob, poe2-pob]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -119,6 +128,8 @@ jobs:
           VALIDATE: ${{ needs.validate.result }}
           ASSETS: ${{ needs.assets.result }}
           POB1: ${{ needs.poe1-pob.result }}
+          POB2: ${{ needs.poe2-pob.result }}
+          POB2_SELECTED: ${{ needs.changes.outputs.poe2_builds }}
           POB1_SELECTED: ${{ needs.changes.outputs.builds }}
           ASSETS_SELECTED: ${{ needs.changes.outputs.assets }}
         run: |
@@ -145,5 +156,6 @@ jobs:
           check_always changes "$CHANGES"
           check_always validate "$VALIDATE"
           check_selected poe1-pob "$POB1" "$POB1_SELECTED"
+          check_selected poe2-pob "$POB2" "$POB2_SELECTED"
           check_selected assets "$ASSETS" "$ASSETS_SELECTED"
           exit "$failed"

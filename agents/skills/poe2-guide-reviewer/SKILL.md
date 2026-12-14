@@ -162,3 +162,12 @@ affected evidence. Leave publication to the owner.
 
 Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
 For skill groups, set `weaponSets: [1]`, `[2]` or `[1, 2]` only when the assignment is explicitly supported. Omit unknown assignments rather than guessing. Verify gem compatibility and persistent Spirit reservations separately for each set.
+
+### Upstream synchronization
+
+Use the committed pins on the guide revision, not an upstream head or pending
+automation PR. The centralized [upstream synchronization workflow](../../../docs/upstream-synchronization.md)
+reports newer sources and proposes deterministic data changes; it does not
+refresh authored builds, approve new game-client evidence, or certify an
+unreviewed PoB runtime. Treat review-required movements and failed checks as
+review work, never as validation of a guide against the newer release.

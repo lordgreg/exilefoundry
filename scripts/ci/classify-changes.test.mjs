@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyChangedFiles } from './classify-changes.mjs';
 
-const all = { builds: true, meta: true, assets: true, promotion: false };
-const none = { builds: false, meta: false, assets: false, promotion: false };
+const all = { builds: true, poe2_builds: true, meta: true, assets: true, promotion: false };
+const none = { builds: false, poe2_builds: false, meta: false, assets: false, promotion: false };
 
 test('documentation-only changes keep core CI only', () => {
   assert.deepEqual(classifyChangedFiles([
@@ -51,4 +51,16 @@ test('promotion and dispatch runs are always comprehensive', () => {
 
 test('an empty changed-file list is not comprehensive', () => {
   assert.deepEqual(classifyChangedFiles([]), none);
+});
+
+test('PoE 2 guides, exporter metadata and importer scripts select real import validation', () => {
+  for (const file of [
+    'src/builds-poe2/arc-stormweaver.json',
+    'src/generated/poe2/pob2-metadata.json',
+    'src/generated/poe2/pob2-known-import-differences.json',
+    'scripts/builds-poe2/export-pob2.mjs',
+  ]) {
+    assert.equal(classifyChangedFiles([file]).poe2_builds, true, file);
+  }
+  assert.deepEqual(classifyChangedFiles(['scripts/ci/setup-pob-runtimes.sh']), all);
 });

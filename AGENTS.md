@@ -135,11 +135,12 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog and announces it in the community Discord when `DISCORD_ANNOUNCEMENTS_WEBHOOK` is set. |
-| `refresh-assets.yml` | 02:17 UTC daily, manual | Checks upstream export metadata and updates the single `automation/refresh-assets` PR against `develop`; never fetches asset bytes. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
-| `refresh-economy.yml` | 04:23 UTC daily, manual | Refreshes poe.ninja economy tiers for PoE 1 and PoE 2 independently and updates `automation/refresh-economy`. |
+| `refresh-economy.yml` | 04:23 UTC daily, manual | Central upstream synchronization: checks RePoE, GGG exports, PoB and both economy sources; proposes one rolling PR against `develop` with source-specific commits. |
 | `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
+
+The upstream sync preserves approved pins where a manual client, licensing or guide-evidence review is required. See [upstream synchronization](docs/upstream-synchronization.md).
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
 and dispatch `ci.yml` on their own branch because `GITHUB_TOKEN` pushes do not
