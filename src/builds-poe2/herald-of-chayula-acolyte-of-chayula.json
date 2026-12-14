@@ -9,14 +9,14 @@
   "ascendancyId": "acolyte-of-chayula",
   "family": "melee",
   "mainSkill": "Herald of Chayula",
-  "summary": "An Acolyte of Chayula that turns non-Herald attack hits into Decay and chaos explosions with Herald of Chayula. Level with cold quarterstaff skills, add Into the Breach remnants, swap to a two-handed mace and spear in maps, and finish level 100 with Archon of Chayula, Mind Over Matter and two The Hammer of Faith.",
+  "summary": "An Acolyte of Chayula that turns non-Herald attack hits into Decay and chaos explosions with Herald of Chayula. Level with cold quarterstaff skills and Herald of Ice, swap to a mace and spear in maps, and finish with Archon of Chayula, Mind Over Matter and two The Hammer of Faith.",
   "pros": [
     {
       "text": "Herald of Chayula turns non-Herald attack hits into Decay and chaos explosions",
       "weight": 3
     },
     {
-      "text": "Into the Breach gives Flames of Chayula remnant leech and pickup bonuses while leveling",
+      "text": "Herald of Chayula and Dreamer's Wrath are granted by the ascendancy, not uncut gems",
       "weight": 3
     },
     {
@@ -54,7 +54,7 @@
       "weight": 2
     },
     {
-      "text": "Herald of Chayula Spirit cost and granted-skill details are not in the pinned data",
+      "text": "Herald of Chayula numeric Spirit cost is unverified; one reservation setup is active at a time",
       "weight": 2
     }
   ],
@@ -1626,11 +1626,11 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step; Herald of Ice is the only active persistent Spirit reservation",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30.",
                 "available": 30,
-                "required": 30
+                "required": 30,
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Active alone in this step."
               },
               {
                 "check": "skill-dependency",
@@ -1691,8 +1691,8 @@
           "band": "leveling",
           "label": "Storm Wave and the first trial",
           "main": "Storm Wave",
-          "summary": "Storm Wave unlocks at 22 and clears long lines with your quarterstaff. At the first trial take Waking Dream for Into the Breach; Flames of Chayula grant leech and improved remnant effect when collected.",
-          "watch": "Storm Wave is a Tier 7 uncut skill gem requiring character level 22; keep Glacial Cascade and Frozen Locus for single targets and crystal detonation. Into the Breach is granted by Waking Dream; pick up Flames of Chayula to strengthen remnants and recover life and mana. Herald of Ice remains your Spirit reservation in this step, and Frost Bomb is capped at gem level 7.",
+          "summary": "Storm Wave unlocks at 22 and clears long lines with your quarterstaff. At the first trial take Waking Dream; Herald of Ice remains your active 30-Spirit reservation, while Into the Breach is an optional Flames fallback whose Spirit cost is not listed in current exports.",
+          "watch": "Storm Wave is a Tier 7 uncut skill gem requiring character level 22; keep Glacial Cascade and Frozen Locus for single targets and crystal detonation. Waking Dream grants Into the Breach, but its numeric Spirit cost is absent from pinned PoB2, current PoE2DB and 1.0.0 game-file exports; keep Into the Breach inactive by default. If you prefer Flames of Chayula leech and remnants, deactivate Herald of Ice first and swap Into the Breach in alone only after the Skills panel confirms it fits your 30 Spirit; never enable both without confirming the combined cost. Frost Bomb is capped at gem level 7.",
           "reason": "Take the level-22 trial award Waking Dream and add Storm Wave for longer clear.",
           "trigger": {
             "from": 14,
@@ -1700,8 +1700,8 @@
           },
           "goals": [
             "Take Storm Wave and the Waking Dream two-point award at the level-22 trial.",
-            "Keep Herald of Ice and Magnified Area I running within the 30 Act 1 Spirit.",
-            "Collect Flames of Chayula while clearing so Into the Breach sustains life and mana.",
+            "Keep Herald of Ice and Magnified Area I running within the 30 Act 1 Spirit as the default.",
+            "Keep Into the Breach banked as a standalone swap for Herald of Ice; do not activate both unless the Skills panel confirms the combined Spirit cost.",
             "Assign 1 Dexterity and 5 Intelligence Attribute nodes (running totals 5 Strength, 3 Dexterity, 10 Intelligence)."
           ],
           "lookFor": [
@@ -1792,15 +1792,6 @@
                 },
                 "Magnified Area I"
               ]
-            },
-            {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 7
-                }
-              ]
             }
           ],
           "gameplay": {
@@ -1808,11 +1799,17 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step; Herald of Ice is the only active persistent Spirit reservation",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30.",
                 "available": 30,
-                "required": 30
+                "required": 30,
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Active alone in this step."
+              },
+              {
+                "check": "reservation",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN (HasReservation tag but no numeric value in available exports). Use it only as a standalone swap for Herald of Ice after confirming the Skills panel cost; never enable both without confirming the combined total.",
+                "status": "unknown",
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
               },
               {
                 "check": "skill-dependency",
@@ -1871,17 +1868,16 @@
           "level": 35,
           "act": 3,
           "band": "leveling",
-          "label": "Harmonic Remnants II and chaos scaling",
+          "label": "Chaos scaling and optional remnants",
           "main": "Storm Wave",
-          "summary": "Harmonic Remnants II lets you pick up Flames of Chayula from much further away. Keep Storm Wave and Glacial Cascade for clear while the passive tree adds the first chaos and Decay nodes that Herald of Chayula will use.",
-          "watch": "Harmonic Remnants II is a Tier 3 support (item level 33) and supports Into the Breach; if it has not dropped yet, use Harmonic Remnants I or leave Into the Breach unsupported. Keep the quarterstaff cold package through Act 3; the level-40 second trial unlocks Herald of the Dreamer on the next step. Frost Bomb is capped at gem level 9 and your attributes cover the level-33 quarterstaff and boots.",
+          "summary": "Keep Storm Wave and Glacial Cascade for clear while the passive tree adds the first chaos and Decay nodes that Herald of Chayula will use. Bank Harmonic Remnants II for the optional Into the Breach fallback; it is not active while Herald of Ice uses your 30 Spirit.",
+          "watch": "Harmonic Remnants II is a Tier 3 support (item level 33) for the optional Into the Breach setup; keep it banked until the Skills panel confirms Into the Breach and the rest of your reservations fit together. Keep the quarterstaff cold package through Act 3; the level-40 second trial unlocks Herald of the Dreamer on the next step. Frost Bomb is capped at gem level 9 and your attributes cover the level-33 quarterstaff and boots.",
           "reason": "Add Harmonic Remnants II and the first chaos and Decay nodes while keeping the cold quarterstaff links until level 40.",
           "trigger": {
-            "from": 22,
-            "support": "Harmonic Remnants II"
+            "from": 22
           },
           "goals": [
-            "Socket Harmonic Remnants II into Into the Breach for longer remnant pickup range.",
+            "Bank Harmonic Remnants II for the optional Into the Breach fallback; do not activate it alongside Herald of Ice without confirming the combined Spirit cost.",
             "Take Tenfold Attacks and Killer Instinct for attack speed and full-life damage.",
             "Keep resistances close to capped and upgrade the quarterstaff before Act 3 bosses.",
             "Assign 4 Strength and 1 Dexterity Attribute nodes (running totals 9 Strength, 4 Dexterity, 10 Intelligence)."
@@ -1975,16 +1971,6 @@
                 },
                 "Magnified Area I"
               ]
-            },
-            {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 9
-                },
-                "Harmonic Remnants II"
-              ]
             }
           ],
           "gameplay": {
@@ -1992,11 +1978,17 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step; Herald of Ice is the only active persistent Spirit reservation",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30.",
                 "available": 30,
-                "required": 30
+                "required": 30,
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Active alone in this step."
+              },
+              {
+                "check": "reservation",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Keep Harmonic Remnants II banked for the optional Into the Breach fallback; do not enable it with Herald of Ice unless the Skills panel confirms the combined cost.",
+                "status": "unknown",
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
               },
               {
                 "check": "skill-dependency",
@@ -2057,22 +2049,20 @@
           "band": "leveling",
           "label": "Herald of the Dreamer and Herald of Chayula",
           "main": "Herald of Chayula",
-          "summary": "At the level-40 trial take Herald of the Dreamer and activate Herald of Chayula. It turns non-Herald attack hits into Decay, and attack killing blows on Decayed enemies explode for chaos damage.",
-          "watch": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer, not cut from uncut gems; they live in your Skills panel and are not spammable attacks. Keep Storm Wave and Glacial Cascade hitting to apply Decay, and bind Dreamer's Wrath to its own key for living rares or bosses with Decay. The current PoB2 data does not show a Spirit cost for Herald of Chayula or Dreamer's Wrath: check your Skills panel, and keep Herald of Ice running only while your Spirit allows it. Frost Bomb is capped at gem level 10 here.",
+          "summary": "At the level-40 trial take Herald of the Dreamer and activate Herald of Chayula alone on your 30 campaign Spirit. It turns non-Herald attack hits into Decay, and attack killing blows on Decayed enemies explode for chaos damage.",
+          "watch": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer, not cut from uncut gems; they live in your Skills panel and Dreamer's Wrath is not a spammable attack. Keep Storm Wave and Glacial Cascade hitting to apply Decay, and bind Dreamer's Wrath to its own key for living rares or bosses with Decay. Herald of Chayula's numeric Spirit reservation is UNKNOWN: official 1.0 notes call it a Reservation Skill, current PoE2DB and 1.0 game-file exports tag it HasReservation but list no numeric cost, and pinned PoB2/RePoE omit it. Activate Herald of Chayula alone on your 30 campaign Spirit; do not also enable Herald of Ice or Into the Breach unless your Skills panel confirms the combined total fits. If Herald of Chayula cannot be activated within 30 Spirit, keep Herald of Ice alone as the verified 30-Spirit fallback. Frost Bomb is capped at gem level 10 here.",
           "reason": "Take Herald of the Dreamer at the level-40 trial and start layering Herald of Chayula onto your cold attacks.",
           "trigger": {
             "from": 35,
             "skill": "Herald of Chayula"
           },
           "goals": [
-            "Take Herald of the Dreamer as the second trial pair and activate Herald of Chayula.",
+            "Take Herald of the Dreamer as the second trial pair and activate Herald of Chayula alone.",
             "Apply Decay with Storm Wave and Glacial Cascade, then use Dreamer's Wrath on living rares.",
+            "Keep Herald of Ice alone (30 verified Spirit) as the fallback if Herald of Chayula cannot fit; do not run Herald of Ice or Into the Breach simultaneously with Herald of Chayula until the Skills panel confirms the total.",
             "Keep your cold quarterstaff setup until you have a spear and mace ready in maps.",
             "Bind Dreamer's Wrath to its own key and use it on living Decayed rares.",
-            "Bind Dreamer's Wrath to its own key and use it on living Decayed rares.",
-            "Bind Dreamer's Wrath to its own key and use it on living Decayed rares.",
-            "Assign 2 Strength Attribute nodes (running totals 11 Strength, 4 Dexterity, 10 Intelligence).",
-            "Bind Dreamer's Wrath to its own key and use it on living Decayed rares."
+            "Assign 2 Strength Attribute nodes (running totals 11 Strength, 4 Dexterity, 10 Intelligence)."
           ],
           "lookFor": [
             {
@@ -2164,26 +2154,6 @@
                   "maxLevel": 11
                 }
               ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                {
-                  "name": "Herald of Ice",
-                  "maxLevel": 11
-                },
-                "Magnified Area I"
-              ]
-            },
-            {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 11
-                },
-                "Harmonic Remnants II"
-              ]
             }
           ],
           "gameplay": {
@@ -2191,23 +2161,21 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available at this step",
-                "status": "validated",
-                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30.",
-                "available": 30,
-                "required": 30
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in this step; 30 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not also enable Herald of Ice (30) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback: keep Herald of Ice alone (verified 30 Spirit) and leave Herald of Chayula inactive until its cost fits.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula and Dreamer's Wrath Spirit cost not in pinned data; external pages tag Herald of Chayula as HasReservation without a numeric cost",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula and Dreamer's Wrath; external poe2db.tw/us/Herald_of_Chayula and poe2skills.com/skill/herald-of-chayula checked 2026-12-14 show no numeric Spirit cost; OutputLag (2026-12-11) says Embrace the Night removes Spirit and costs heralds/Herald of Chayula. Handle in game via Skills panel."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -2267,7 +2235,7 @@
           "label": "Maps: Herald links and supported Entangle",
           "main": "Herald of Chayula",
           "summary": "The level-57 checkpoint keeps the quarterstaff shell while you add Profanity, Chaos Attunement and a supported Entangle. Herald of Chayula is now the main skill identity, with Storm Wave and Glacial Cascade supplying the attack hits.",
-          "watch": "Profanity is a Tier 1 support and Chaos Attunement is Tier 3 (item level 33); add them as sockets open and uncut support gems drop. Keep the Herald link to Herald of Chayula alone until supports arrive; the listed four-gem group is the target. Storm Wave and Glacial Cascade stay on weapon set I; Frost Bomb is capped at gem level 10 and Herald of Ice stays only while your Spirit panel allows it. The guide leaves all 24 weapon-set passive points unspent; spend them only on weapon-set-specific nodes if you want extra attack or defence.",
+          "watch": "Profanity is a Tier 1 support and Chaos Attunement is Tier 3 (item level 33); add them as sockets open and uncut support gems drop. Keep the Herald link to Herald of Chayula alone until supports arrive; the listed four-gem group is the target. Storm Wave and Glacial Cascade stay on weapon set I; Frost Bomb is capped at gem level 10. Herald of Chayula is the only active persistent Spirit reservation here; its numeric cost is UNKNOWN, so do not also enable Herald of Ice or Into the Breach. If Herald of Chayula does not fit your 60 campaign Spirit, use Herald of Ice alone (30 verified) as the fallback or leave Herald of Chayula inactive until you add Spirit. The guide leaves all 24 weapon-set passive points unspent; spend them only on weapon-set-specific nodes if you want extra attack or defence.",
           "reason": "Use this checkpoint to finish the quarterstaff maps setup and add the first Herald supports before the mace-and-spear swap.",
           "trigger": {
             "from": 42,
@@ -2385,26 +2353,6 @@
                 },
                 "Prolonged Duration I"
               ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                {
-                  "name": "Herald of Ice",
-                  "maxLevel": 13
-                },
-                "Magnified Area I"
-              ]
-            },
-            {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 13
-                },
-                "Harmonic Remnants II"
-              ]
             }
           ],
           "gameplay": {
@@ -2412,23 +2360,21 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 60 campaign Spirit available at this step",
-                "status": "validated",
-                "source": "Pinned src/presets/poe2/quest-rewards.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30.",
-                "available": 60,
-                "required": 30
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in this step; 60 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not also enable Herald of Ice (30) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback: swap to Herald of Ice alone (verified 30 Spirit) or leave persistent reservations off until Herald fits.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula and Dreamer's Wrath Spirit cost not in pinned data; external pages tag Herald of Chayula as HasReservation without a numeric cost",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula and Dreamer's Wrath; external poe2db.tw/us/Herald_of_Chayula and poe2skills.com/skill/herald-of-chayula checked 2026-12-14 show no numeric Spirit cost; OutputLag (2026-12-11) says Embrace the Night removes Spirit and costs heralds/Herald of Chayula. Handle in game via Skills panel."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -2597,16 +2543,6 @@
               ]
             },
             {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 16
-                },
-                "Harmonic Remnants II"
-              ]
-            },
-            {
               "slot": "Movement",
               "weaponSets": [
                 2
@@ -2625,15 +2561,21 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Chayula and Dreamer's Wrath Spirit cost not in pinned data; Herald of Ice is dropped permanently and Eternal Rage is not yet enabled",
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in this step; 100 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not also enable Into the Breach (unknown) or Eternal Rage (100) unless the Skills panel confirms the combined total. Fallback: leave Herald of Chayula inactive and run the attack/Archon core without a persistent Spirit reservation, or use Eternal Rage alone (100 verified Spirit).",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula; external poe2db/poe2skills checked 2026-12-14 show HasReservation but no numeric cost; campaign has 100 Spirit from Act 1/3/5 pinned quest rewards. Check the Skills panel in game."
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
+              },
+              {
+                "check": "reservation",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
+                "status": "unknown",
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -2693,24 +2635,21 @@
           "level": 75,
           "act": 5,
           "band": "maps",
-          "label": "Archon of Chayula and Eternal Rage",
+          "label": "Archon of Chayula and Herald core",
           "main": "Herald of Chayula",
-          "summary": "The fourth trial at 75 grants Archon of Chayula: build Glory with chaos damage, then activate it for 20% more physical and chaos damage and recurring Chayula's Will tornados. Add Eternal Rage for 100 Spirit so Rageforged II has Rage to spend on Archon.",
-          "watch": "Eternal Rage reserves 100 Spirit and must be active in both weapon sets; the Act 1, Act 3 and Act 5 rewards give 100 Spirit, so do not add another Spirit skill without checking your Skills panel. If Herald of Chayula also reserves Spirit in game, prioritize Herald and drop Eternal Rage or extra Herald links until you gain more Spirit. Archon needs 100 Glory from chaos hits or chaos damage over time before you press it; it lasts briefly, so save it for rares and boss windows. Minimum Herald link is Herald of Chayula + Profanity + Chaos Attunement; the six-gem group is the target. Keep Despair at gem level 12 and Thunderous Leap at gem level 14 here.",
-          "reason": "Take Archon of Chayula at the level-75 trial and switch on Eternal Rage for the 100-Spirit reservation.",
+          "summary": "The fourth trial at 75 grants Archon of Chayula: build Glory with chaos damage, then activate it for 20% more physical and chaos damage and recurring Chayula's Will tornados. Herald of Chayula stays your single active persistent Spirit reservation by default; Eternal Rage is an optional 100-Spirit alternative, not active alongside Herald until its cost is verified.",
+          "watch": "Herald of Chayula's numeric Spirit reservation is UNKNOWN: official 1.0 notes call it a Reservation Skill, current PoE2DB and 1.0 game-file exports tag it HasReservation but list no numeric cost, and pinned PoB2/RePoE omit it. Keep Herald of Chayula as the only active persistent Spirit reservation by default. Eternal Rage reserves 100 Spirit and is deliberately inactive: with 100 campaign Spirit it cannot coexist with any positive Herald reservation. If you choose Eternal Rage, disable Herald of Chayula and Into the Breach and run Eternal Rage alone; if the Skills panel shows Herald fits with 100 or you add enough Spirit, test enabling both only after confirming the total. Archon needs 100 Glory from chaos hits or chaos damage over time before you press it; it lasts briefly, so save it for rares and boss windows. Minimum Herald link is Herald of Chayula + Profanity + Chaos Attunement; the six-gem group is the target. Keep Despair at gem level 12 and Thunderous Leap at gem level 14 here.",
+          "reason": "Take Archon of Chayula at the level-75 trial and keep Herald of Chayula as the single active Spirit reservation; Eternal Rage is an optional alternative.",
           "trigger": {
             "from": 67,
             "skill": "Archon of Chayula"
           },
           "goals": [
             "Take Archon of Chayula as the fourth trial pair and add it to your bar.",
-            "Add Eternal Rage and keep it active in both weapon sets within the 100 campaign Spirit.",
-            "Finish the six-gem Herald of Chayula link and add Abundant Remnants II and Remnant Potency to Into the Breach.",
-            "Check the Skills panel for Herald's Spirit cost before enabling both Herald and Eternal Rage.",
-            "Check the Skills panel for Herald's Spirit cost before enabling both Herald and Eternal Rage.",
-            "Check the Skills panel for Herald's Spirit cost before enabling both Herald and Eternal Rage.",
-            "Assign 4 Strength and 1 Dexterity Attribute nodes (running totals 22 Strength, 11 Dexterity, 11 Intelligence).",
-            "Check the Skills panel for Herald's Spirit cost before enabling both Herald and Eternal Rage."
+            "Keep Herald of Chayula as your only active persistent Spirit reservation; do not also enable Eternal Rage or Into the Breach unless the Skills panel confirms the combined cost fits.",
+            "Finish the six-gem Herald of Chayula link.",
+            "If you prefer Eternal Rage (100 verified Spirit), disable Herald of Chayula first and run the attack/Archon core with Eternal Rage alone.",
+            "Assign 4 Strength and 1 Dexterity Attribute nodes (running totals 22 Strength, 11 Dexterity, 11 Intelligence)."
           ],
           "lookFor": [
             {
@@ -2828,18 +2767,6 @@
               ]
             },
             {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 17
-                },
-                "Harmonic Remnants II",
-                "Abundant Remnants II",
-                "Remnant Potency"
-              ]
-            },
-            {
               "slot": "Movement",
               "weaponSets": [
                 2
@@ -2853,19 +2780,6 @@
                 "Rapid Attacks II",
                 "Holy Descent"
               ]
-            },
-            {
-              "slot": "Buff",
-              "weaponSets": [
-                1,
-                2
-              ],
-              "gems": [
-                {
-                  "name": "Eternal Rage",
-                  "maxLevel": 17
-                }
-              ]
             }
           ],
           "gameplay": {
@@ -2873,23 +2787,29 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Eternal Rage reserves 100 Spirit; campaign rewards give 100 Spirit",
-                "status": "validated",
-                "source": "Pinned PoB2 Skills/act_str.lua Eternal Rage spiritReservationFlat 100 (ReserveInAllSets) and pinned src/presets/poe2/quest-rewards.yaml Act 1 +30, Act 3 +30, Act 5 +40 = 100 Spirit.",
-                "available": 100,
-                "required": 100
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in the default loadout; 100 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not combine it with Eternal Rage (100) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback A: leave Herald of Chayula inactive and run Eternal Rage alone (100 verified Spirit). Fallback B: leave all persistent Spirit reservations inactive and run the attack/Archon core; enable only combinations the Skills panel proves fit.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula reservation cost is unknown and may compete with Eternal Rage's 100 Spirit",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula; external poe2db/poe2skills checked 2026-12-14 tag it HasReservation without numeric cost; OutputLag/N3BST4R 1.0 guides (checked 2026-12-14) treat Herald of Chayula as a Spirit herald. If it reserves more than 0 Spirit, drop Eternal Rage or extra Herald supports."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
+              },
+              {
+                "check": "reservation",
+                "context": "Eternal Rage reserves 100 Spirit and is an optional alternative reservation, intentionally inactive in the default loadout while Herald of Chayula is active; enable it alone only after confirming the Skills panel cost or after disabling Herald of Chayula.",
+                "status": "validated",
+                "available": 100,
+                "required": 100,
+                "source": "Pinned PoB2 Skills/act_str.lua EternalRagePlayer: spiritReservationFlat 100 at every level, Persistent/OngoingSkill/HasReservation/ReserveInAllSets; pinned src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30, Act 5 +40 = 100 campaign Spirit. Used only as an inactive fallback configuration; do not enable it alongside Herald of Chayula unless the Skills panel confirms the combined reservation fits."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -2955,16 +2875,16 @@
           "band": "endgame",
           "label": "Full chaos links and Archon duration",
           "main": "Herald of Chayula",
-          "summary": "Finish the six-gem Mace Strike, five-gem Entangle and five-gem Despair links, then add Rageforged II and Rigwald's Ferocity to Archon of Chayula. Archon duration nodes and the six-gem Herald link turn Decay and chaos explosions into the main clear and boss payoff.",
-          "watch": "Rageforged II only pays when you have Rage, so keep Eternal Rage active in both weapon sets and activate Archon after a Mace Strike sequence. Rigwald's Ferocity is a Lineage support: use Rapid Attacks II or another compatible attack support until it drops or is traded; Vorana's Siege arrives at level 96. Add the Mace Strike supports as sockets open; the minimum Mace link is Mace Strike + Rapid Attacks II + Chaos Attunement. Seismic Upheaval trades 40% less damage and 20% less speed on Entangle for two extra fissures; skip it if you want faster single-target slows. Keep Despair at gem level 12 and Thunderous Leap at gem level 14 here until level 100 attributes.",
-          "reason": "Complete the Mace Strike, Entangle and Despair links and add Rageforged II and Rigwald's Ferocity to Archon of Chayula.",
+          "summary": "Finish the six-gem Mace Strike, five-gem Entangle and five-gem Despair links, then link Chaos Mastery and Rigwald's Ferocity to Archon of Chayula. Archon duration nodes and the six-gem Herald link turn Decay and chaos explosions into the main clear and boss payoff.",
+          "watch": "Chaos Mastery replaces Rageforged II in the default Herald-only setup because Rageforged II needs Rage that Eternal Rage would supply only in the optional alternative configuration; if you choose Eternal Rage alone, you may swap Chaos Mastery back to Rageforged II. Rigwald's Ferocity is a Lineage support: use Rapid Attacks II or another compatible attack support until it drops or is traded; Vorana's Siege arrives at level 96. Add the Mace Strike supports as sockets open; the minimum Mace link is Mace Strike + Rapid Attacks II + Chaos Attunement. Seismic Upheaval trades 40% less damage and 20% less speed on Entangle for two extra fissures; skip it if you want faster single-target slows. Keep Herald of Chayula as your single active persistent Spirit reservation; do not enable Eternal Rage or Into the Breach simultaneously unless the Skills panel confirms the total. Keep Despair at gem level 12 and Thunderous Leap at gem level 14 here until level 100 attributes.",
+          "reason": "Complete the Mace Strike, Entangle and Despair links and add Chaos Mastery and Rigwald's Ferocity to Archon of Chayula.",
           "trigger": {
             "from": 75,
             "support": "Rageforged II"
           },
           "goals": [
             "Complete the six-gem Mace Strike link and the five-gem Entangle and Despair links.",
-            "Add Rageforged II and Rigwald's Ferocity to Archon of Chayula.",
+            "Add Chaos Mastery and Rigwald's Ferocity to Archon of Chayula.",
             "Raise Energy Shield and armour on the body, helmet and boots before adding luxury uniques.",
             "Assign 4 Strength and 1 Intelligence Attribute nodes (running totals 26 Strength, 11 Dexterity, 12 Intelligence)."
           ],
@@ -3017,7 +2937,7 @@
                   "maxLevel": 19
                 },
                 "Prolonged Duration II",
-                "Rageforged II",
+                "Chaos Mastery",
                 "Rigwald's Ferocity",
                 "Execute III"
               ]
@@ -3091,18 +3011,6 @@
               ]
             },
             {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 19
-                },
-                "Harmonic Remnants II",
-                "Abundant Remnants II",
-                "Remnant Potency"
-              ]
-            },
-            {
               "slot": "Movement",
               "weaponSets": [
                 2
@@ -3117,19 +3025,6 @@
                 "Holy Descent",
                 "Efficiency II"
               ]
-            },
-            {
-              "slot": "Buff",
-              "weaponSets": [
-                1,
-                2
-              ],
-              "gems": [
-                {
-                  "name": "Eternal Rage",
-                  "maxLevel": 19
-                }
-              ]
             }
           ],
           "gameplay": {
@@ -3137,23 +3032,29 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Eternal Rage reserves 100 Spirit; campaign rewards give 100 Spirit",
-                "status": "validated",
-                "source": "Pinned PoB2 Skills/act_str.lua Eternal Rage spiritReservationFlat 100 (ReserveInAllSets) and pinned src/presets/poe2/quest-rewards.yaml Act 1 +30, Act 3 +30, Act 5 +40 = 100 Spirit.",
-                "available": 100,
-                "required": 100
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in the default loadout; 100 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not combine it with Eternal Rage (100) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback A: leave Herald of Chayula inactive and run Eternal Rage alone (100 verified Spirit). Fallback B: leave all persistent Spirit reservations inactive and run the attack/Archon core; enable only combinations the Skills panel proves fit.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula reservation cost is unknown and may compete with Eternal Rage's 100 Spirit",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula; external poe2db/poe2skills checked 2026-12-14 tag it HasReservation without numeric cost; OutputLag/N3BST4R 1.0 guides (checked 2026-12-14) treat Herald of Chayula as a Spirit herald. If it reserves more than 0 Spirit, drop Eternal Rage or extra Herald supports."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
+              },
+              {
+                "check": "reservation",
+                "context": "Eternal Rage reserves 100 Spirit and is an optional alternative reservation, intentionally inactive in the default loadout while Herald of Chayula is active; enable it alone only after confirming the Skills panel cost or after disabling Herald of Chayula.",
+                "status": "validated",
+                "available": 100,
+                "required": 100,
+                "source": "Pinned PoB2 Skills/act_str.lua EternalRagePlayer: spiritReservationFlat 100 at every level, Persistent/OngoingSkill/HasReservation/ReserveInAllSets; pinned src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30, Act 5 +40 = 100 campaign Spirit. Used only as an inactive fallback configuration; do not enable it alongside Herald of Chayula unless the Skills panel confirms the combined reservation fits."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -3216,7 +3117,7 @@
           "label": "Completed chaos core",
           "main": "Herald of Chayula",
           "summary": "The level-96 target completes Vorana's Siege on Archon of Chayula and keeps the full Herald, Mace Strike, Entangle and Despair links. The tree has every core notable except Mind Over Matter and Giant's Blood, which wait for the level-100 attribute and mana package.",
-          "watch": "Keep a single rare two-handed mace on weapon set I and the spear on weapon set II until level 100; Giant's Blood is not allocated yet, so do not equip two two-handed maces. Vorana's Siege is a Medved drop or trade item; use Magnified Area II or Concentrated Area as an affordable fallback if you cannot obtain it. Keep Eternal Rage active in both weapon sets and add mana leech on gloves before taking Mind Over Matter. Keep Despair at gem level 12 and Thunderous Leap at gem level 16 here; level-100 Astramentis raises your attributes for the final setup.",
+          "watch": "Keep a single rare two-handed mace on weapon set I and the spear on weapon set II until level 100; Giant's Blood is not allocated yet, so do not equip two two-handed maces. Vorana's Siege is a Medved drop or trade item; use Magnified Area II or Concentrated Area as an affordable fallback if you cannot obtain it. Herald of Chayula stays your single active persistent Spirit reservation; Eternal Rage (100 Spirit) and Into the Breach (numeric cost unknown) are inactive alternatives and must not be combined with Herald unless the Skills panel confirms the total. Add mana leech on gloves before taking Mind Over Matter. Keep Despair at gem level 12 and Thunderous Leap at gem level 16 here; level-100 Astramentis raises your attributes for the final setup.",
           "reason": "Finish the level-96 Herald, Archon, Mace Strike, Entangle and Despair core; leave Mind Over Matter and Giant's Blood for level 100.",
           "trigger": {
             "from": 84,
@@ -3278,7 +3179,7 @@
                   "maxLevel": 20
                 },
                 "Prolonged Duration II",
-                "Rageforged II",
+                "Chaos Mastery",
                 "Rigwald's Ferocity",
                 "Execute III",
                 "Vorana's Siege"
@@ -3353,18 +3254,6 @@
               ]
             },
             {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 20
-                },
-                "Harmonic Remnants II",
-                "Abundant Remnants II",
-                "Remnant Potency"
-              ]
-            },
-            {
               "slot": "Movement",
               "weaponSets": [
                 2
@@ -3379,19 +3268,6 @@
                 "Holy Descent",
                 "Efficiency II"
               ]
-            },
-            {
-              "slot": "Buff",
-              "weaponSets": [
-                1,
-                2
-              ],
-              "gems": [
-                {
-                  "name": "Eternal Rage",
-                  "maxLevel": 20
-                }
-              ]
             }
           ],
           "gameplay": {
@@ -3399,23 +3275,29 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Eternal Rage reserves 100 Spirit; campaign rewards give 100 Spirit",
-                "status": "validated",
-                "source": "Pinned PoB2 Skills/act_str.lua Eternal Rage spiritReservationFlat 100 (ReserveInAllSets) and pinned src/presets/poe2/quest-rewards.yaml Act 1 +30, Act 3 +30, Act 5 +40 = 100 Spirit.",
-                "available": 100,
-                "required": 100
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in the default loadout; 100 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not combine it with Eternal Rage (100) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback A: leave Herald of Chayula inactive and run Eternal Rage alone (100 verified Spirit). Fallback B: leave all persistent Spirit reservations inactive and run the attack/Archon core; enable only combinations the Skills panel proves fit.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula reservation cost is unknown and may compete with Eternal Rage's 100 Spirit",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula; external poe2db/poe2skills checked 2026-12-14 tag it HasReservation without numeric cost; OutputLag/N3BST4R 1.0 guides (checked 2026-12-14) treat Herald of Chayula as a Spirit herald. If it reserves more than 0 Spirit, drop Eternal Rage or extra Herald supports."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
+              },
+              {
+                "check": "reservation",
+                "context": "Eternal Rage reserves 100 Spirit and is an optional alternative reservation, intentionally inactive in the default loadout while Herald of Chayula is active; enable it alone only after confirming the Skills panel cost or after disabling Herald of Chayula.",
+                "status": "validated",
+                "available": 100,
+                "required": 100,
+                "source": "Pinned PoB2 Skills/act_str.lua EternalRagePlayer: spiritReservationFlat 100 at every level, Persistent/OngoingSkill/HasReservation/ReserveInAllSets; pinned src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30, Act 5 +40 = 100 campaign Spirit. Used only as an inactive fallback configuration; do not enable it alongside Herald of Chayula unless the Skills panel confirms the combined reservation fits."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -3478,7 +3360,7 @@
           "label": "Giant's Blood and dual maces",
           "main": "Herald of Chayula",
           "summary": "At level 100 add Mind Over Matter and Giant's Blood, equip two The Hammer of Faith Giant Mauls with Giant's Blood, and wear Astramentis to cover the tripled Strength requirement. The same Herald, Archon, Mace Strike, Entangle and Despair links remain, now backed by a deep mana pool and two maces.",
-          "watch": "• Requirements: The Hammer of Faith is a Giant Maul with 114 base Strength; Giant's Blood triples martial weapon requirements to 342 Strength. With Astramentis (+106 all Attributes), the helmet (+30 Strength), Spaghettification (+13 all), Flow Like Water (+5 Dexterity/Intelligence) and Tenfold Attacks (+10 Strength), fixed attributes before choices are 166 Strength / 135 Dexterity / 135 Intelligence. The 60 Attribute nodes add 300 distributable points and are assigned 36 Strength / 12 Dexterity / 12 Intelligence, for final totals of 346 Strength, 195 Dexterity and 195 Intelligence.\n• Fallback: if you cannot afford Astramentis or reach 342 Strength, do not allocate Giant's Blood; stay at the level-96 tree with one rare two-handed mace until Strength reaches 342. A rare Giant Maul also needs 342 Strength while Giant's Blood is allocated. For a rare-amulet fallback, use a rare amulet with +30 Strength and +30 Dexterity (the level-96 rare Solar Amulet is legal) and assign the 60 Attribute nodes 51 Strength / 4 Dexterity / 5 Intelligence: final attributes become 345 Strength / 79 Dexterity / 54 Intelligence, which meets the Giant's Blood 342 Strength and Saintly Crown 54 Intelligence requirements. Swap Desert Buckler for a Coiled Buckler (73 Dexterity required) and cap Despair at gem level 8, Entangle at level 13 and Thunderous Leap at level 11.\n• Spirit: Eternal Rage uses the 100 campaign Spirit. Herald of Chayula is a reservation skill in 1.0 but the current data does not list a numeric Spirit cost; check the Skills panel and drop Eternal Rage or extra Herald links if you run short.\n• Defences: Giant's Blood halves inherent Life from Strength, so keep maximum Life rolls. Mind Over Matter diverts all damage to mana before life and halves mana recovery; keep mana leech, maximum Mana and a mana flask before taking it.\n• Exports: PoB2 and the Build Planner omit several 1.0-only gems (currently Herald of Chayula, Profanity, Abundant Remnants II, Malignant Growth, Seismic Upheaval and Remnant Potency); verify those links in game. Herald of Chayula and Dreamer's Wrath come from Herald of the Dreamer and are not cut gems.",
+          "watch": "• Requirements: The Hammer of Faith is a Giant Maul with 114 base Strength; Giant's Blood triples martial weapon requirements to 342 Strength. With Astramentis (+106 all Attributes), the helmet (+30 Strength), Spaghettification (+13 all), Flow Like Water (+5 Dexterity/Intelligence) and Tenfold Attacks (+10 Strength), fixed attributes before choices are 166 Strength / 135 Dexterity / 135 Intelligence. The 60 Attribute nodes add 300 distributable points and are assigned 36 Strength / 12 Dexterity / 12 Intelligence, for final totals of 346 Strength, 195 Dexterity and 195 Intelligence.\n• Fallback: if you cannot afford Astramentis or reach 342 Strength, do not allocate Giant's Blood; stay at the level-96 tree with one rare two-handed mace until Strength reaches 342. A rare Giant Maul also needs 342 Strength while Giant's Blood is allocated. For a rare-amulet fallback, use a rare amulet with +30 Strength and +30 Dexterity (the level-96 rare Solar Amulet is legal) and assign the 60 Attribute nodes 51 Strength / 4 Dexterity / 5 Intelligence: final attributes become 345 Strength / 79 Dexterity / 54 Intelligence, which meets the Giant's Blood 342 Strength and Saintly Crown 54 Intelligence requirements. Swap Desert Buckler for a Coiled Buckler (73 Dexterity required) and cap Despair at gem level 8, Entangle at level 13 and Thunderous Leap at level 11.\n• Spirit: Herald of Chayula is the only active persistent Spirit reservation in the default loadout, and its numeric Spirit cost is UNKNOWN: official 1.0 notes call it a Reservation Skill, current PoE2DB and 1.0 game-file exports tag it HasReservation but list no numeric value, and pinned PoB2/RePoE omit it. Eternal Rage reserves 100 Spirit and is intentionally inactive: 100 campaign Spirit cannot cover Eternal Rage plus any positive Herald reservation. For a fallback, disable Herald of Chayula and Into the Breach and run Eternal Rage alone (100 verified Spirit) with the attack/Archon core; only enable combinations the in-game Skills panel proves fit. Into the Breach also has no numeric Spirit value in available exports, so treat its cost as UNKNOWN rather than zero.\n• Defences: Giant's Blood halves inherent Life from Strength, so keep maximum Life rolls. Mind Over Matter diverts all damage to mana before life and halves mana recovery; keep mana leech, maximum Mana and a mana flask before taking it.\n• Exports: PoB2 and the Build Planner omit several 1.0-only gems (currently Herald of Chayula, Profanity, Abundant Remnants II, Malignant Growth, Seismic Upheaval and Remnant Potency); verify those links in game. Herald of Chayula and Dreamer's Wrath come from Herald of the Dreamer and are not cut gems.",
           "reason": "Equip the dual-mace Giant's Blood package once Strength reaches 342 and mana leech and maximum Mana support Mind Over Matter.",
           "trigger": {
             "from": 96,
@@ -3540,7 +3422,7 @@
                   "maxLevel": 20
                 },
                 "Prolonged Duration II",
-                "Rageforged II",
+                "Chaos Mastery",
                 "Rigwald's Ferocity",
                 "Execute III",
                 "Vorana's Siege"
@@ -3614,18 +3496,6 @@
               ]
             },
             {
-              "slot": "Remnants",
-              "gems": [
-                {
-                  "name": "Into the Breach",
-                  "maxLevel": 20
-                },
-                "Harmonic Remnants II",
-                "Abundant Remnants II",
-                "Remnant Potency"
-              ]
-            },
-            {
               "slot": "Movement",
               "weaponSets": [
                 2
@@ -3639,19 +3509,6 @@
                 "Holy Descent",
                 "Efficiency II"
               ]
-            },
-            {
-              "slot": "Buff",
-              "weaponSets": [
-                1,
-                2
-              ],
-              "gems": [
-                {
-                  "name": "Eternal Rage",
-                  "maxLevel": 20
-                }
-              ]
             }
           ],
           "gameplay": {
@@ -3659,23 +3516,29 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Eternal Rage reserves 100 Spirit; campaign rewards give 100 Spirit",
-                "status": "validated",
-                "source": "Pinned PoB2 Skills/act_str.lua Eternal Rage spiritReservationFlat 100 (ReserveInAllSets) and pinned src/presets/poe2/quest-rewards.yaml Act 1 +30, Act 3 +30, Act 5 +40 = 100 Spirit.",
-                "available": 100,
-                "required": 100
+                "context": "Herald of Chayula is the only active persistent Spirit reservation in the default loadout; 100 campaign Spirit available; its numeric Spirit cost is UNKNOWN. Do not combine it with Eternal Rage (100) or Into the Breach (unknown) unless the Skills panel confirms the combined total. Fallback A: leave Herald of Chayula inactive and run Eternal Rage alone (100 verified Spirit). Fallback B: leave all persistent Spirit reservations inactive and run the attack/Archon core; enable only combinations the Skills panel proves fit.",
+                "status": "unknown",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims."
               },
               {
                 "check": "reservation",
-                "context": "Herald of Chayula reservation cost is unknown and may compete with Eternal Rage's 100 Spirit",
+                "context": "Into the Breach is inactive by default; its numeric Spirit cost is UNKNOWN. Use it only as a standalone swap after confirming the Skills panel cost.",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0/RePoE lack Herald of Chayula; external poe2db/poe2skills checked 2026-12-14 tag it HasReservation without numeric cost; OutputLag/N3BST4R 1.0 guides (checked 2026-12-14) treat Herald of Chayula as a Spirit herald. If it reserves more than 0 Spirit, drop Eternal Rage or extra Herald supports."
+                "source": "Pinned PoB2 Skills/other.lua tags IntoTheBreachPlayer as Persistent/HasReservation with no flat Spirit cost; current poe2db.tw/us/Into_the_Breach (checked 2026-12-14) lists no numeric Reservation; vaal.tools raw 1.0.0 game-file export shows gem_type spirit, HasReservation keyword and no numeric Spirit reservation stat; the official 0.3.0 patch note says the Spirit cost of Into the Breach is affected by socketed Supports, so its numeric cost is UNKNOWN and must not be assumed zero."
+              },
+              {
+                "check": "reservation",
+                "context": "Eternal Rage reserves 100 Spirit and is an optional alternative reservation, intentionally inactive in the default loadout while Herald of Chayula is active; enable it alone only after confirming the Skills panel cost or after disabling Herald of Chayula.",
+                "status": "validated",
+                "available": 100,
+                "required": 100,
+                "source": "Pinned PoB2 Skills/act_str.lua EternalRagePlayer: spiritReservationFlat 100 at every level, Persistent/OngoingSkill/HasReservation/ReserveInAllSets; pinned src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30, Act 5 +40 = 100 campaign Spirit. Used only as an inactive fallback configuration; do not enable it alongside Herald of Chayula unless the Skills panel confirms the combined reservation fits."
               },
               {
                 "check": "skill-dependency",
-                "context": "Herald of Chayula is granted by Herald of the Dreamer; external 1.0 tooltips say non-Herald Attack Hits inflict Decay and attack killing blows on Decayed targets explode; Dreamer's Wrath is granted alongside it",
-                "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; mechanics absent from pinned PoB2 v0.25.0/RePoE; external poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, poe2skills.com/skill/herald-of-chayula and OutputLag Monk guide (updated 2026-12-11) checked 2026-12-14.",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer; verified 1.0 mechanics: non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies explode, and Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; numeric Spirit reservation remains UNKNOWN.",
+                "status": "validated",
+                "source": "Official Path of Exile 2 1.0.0 patch notes (Acolyte of Chayula / Herald of the Dreamer): grants the Herald of Chayula Reservation Skill and Dreamer's Wrath; non-Herald Attack Hits inflict Decay, Attack Killing Blows on Decayed enemies Consume Decay to create Chaos explosions, and Dreamer's Wrath causes Herald explosions on living Decayed targets. Current poe2db.tw/us/Herald_of_Chayula and poe2db.tw/us/Herald_of_the_Dreamer (checked 2026-12-14) confirm: Herald of Chayula is a Persistent Herald Buff, Level 1-20, Crit 7%, requires Any Martial Weapon, Non-Herald Attack Hits inflict (4-108) Decay, Attack Killing Blows on targets with Decay cause an Explosion (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath causes Herald to Explode on a living Decayed target and chain further explosions up to 20 times; both skills are managed in the Skills Panel. vaal.tools raw 1.0.0 game-file export confirms gem_type spirit, HasReservation/Persistent/Herald keywords, granted_effect_id 447 and mechanics stats, but contains no numeric Spirit reservation stat. Local 1.0.0 passive-tree export node 34817 (Herald of the Dreamer) grants Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE 0.5.5.10. Numeric Spirit reservation is UNKNOWN; do not infer zero from imported character profiles or secondary wiki claims.",
                 "satisfied": true
               },
               {
@@ -5391,45 +5254,46 @@
   },
   "guide": {
     "summary": {
-      "text": "This guide covers the rare endgame mace-and-spear Herald of Chayula variant, not the bow or cold Acolyte setups that dominate the observed cohort. Level as a cold quarterstaff Monk until the level-40 trial grants Herald of Chayula, then let non-Herald attack hits spread Decay and explode on attack killing blows. Into the Breach supplies Flames of Chayula for leech and remnant bonuses. In maps, swap between a two-handed mace and a spear, add Archon of Chayula, and finish at level 100 with Giant's Blood and two The Hammer of Faith.",
+      "text": "Level with cold quarterstaff skills and Herald of Ice, then take Herald of the Dreamer at the second trial and activate Herald of Chayula as your single persistent Spirit reservation. In maps swap between a two-handed mace and a spear, add Archon of Chayula and finish at level 100 with Mind Over Matter, Giant's Blood and two The Hammer of Faith.",
       "facts": [
-        "Scope: rare Herald of Chayula endgame variant with Archon of Chayula, Into the Breach, mace/spear swap and remnants. Evidence cohort: 70 imported Conquerors of Wraeclast 1.0.0 Monk / Acolyte of Chayula profiles, levels 35-98, metadata all unknown; no same-character progression, no level 1-20 profiles and no level 100 profile.",
+        "Scope: rare Herald of Chayula endgame variant with Archon of Chayula, mace/spear swap and authored attribute caps. Into the Breach and Eternal Rage are documented as conditional fallback configurations, not simultaneous reservations with Herald of Chayula. Evidence cohort: 70 imported Conquerors of Wraeclast 1.0.0 Monk / Acolyte of Chayula profiles, levels 35-98, metadata all unknown; no same-character progression, no level 1-20 profiles and no level 100 profile.",
         "Cohort counts: Herald of Chayula active in 10/70 profiles (20 placements, two per profile, all levels 95-96); 2/10 of those carry the full Herald/Archon/Mace+Spear/Entangle/Despair/Thunderous kit; 60/70 have no active Herald of Chayula; Into the Breach 66/70; Harmonic Remnants II 55/70 (57/70 including Harmonic Remnants I); Waking Dream 66/70; Lucid Dreaming 57/70; Herald of the Dreamer 44/70; Archon of Chayula 12/70; 7/10 Herald profiles use Archon of Chayula and 3/10 use Chayula's Gift.",
         "Other variants: dominant bow/cold Acolyte (Freezing Mark 46/70, Herald of Ice 42/70, Bow Shot 35/70, Ice Shot/Snipe/Barrage 30/70 each). Selection rationale: the guide follows the endgame Herald of Chayula identity and the rare mace/spear variant rather than the majority bow/cold ladder builds.",
         "Manual poe.ninja Time Machine attempts on 2026-12-14: https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte%20of%20Chayula&timemachine=latest, =day-2, =day-1, =hour-18, =hour-12, =hour-6, =hour-3. Each returned only the client-rendered navigation shell; historical snapshots were inaccessible and no profile data was read. No scraping or API use. Cohort is static imported profiles only; levels 1-34 and 100 are inferred.",
-        "External 1.0 checks on 2026-12-14: poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, /Archon_of_Chayula; poe2skills.com/skill/herald-of-chayula; OutputLag Monk guide (updated 2026-12-11); ConquestCapped Monk Leveling (updated 2026-12-12); N3BST4R Chayula build (updated 2026-12-12). Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0 and RePoE, so their facts are marked inferred or unknown.",
+        "External 1.0 checks on 2026-12-14: official 1.0.0 patch notes (Herald of the Dreamer); current poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, /Into_the_Breach, /Archon_of_Chayula; ExileDB Herald of Chayula; vaal.tools 1.0.0 raw game-file export; OutputLag Monk guide (2026-12-11); ConquestCapped Monk Leveling (2026-12-12); N3BST4R Chayula build (2026-12-12). Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0/RePoE; current PoE2DB/game-file data confirm its mechanics and HasReservation tag but list no numeric Spirit reservation. Numeric Spirit costs for Herald of Chayula and Into the Breach remain UNKNOWN; secondary Fextralife wiki lists 30 Spirit for Herald of Chayula but this is not corroborated by current PoE2DB or the raw 1.0.0 game-file extract.",
+        "Spirit ledger: leveling Act 1-3 uses only Herald of Ice (30 Spirit verified). From level 42 Herald of Chayula is the only active persistent reservation; its numeric Spirit cost is UNKNOWN. Eternal Rage (100 Spirit verified) and Into the Breach (numeric cost UNKNOWN) are inactive alternative/fallback configurations, never claimed simultaneous with Herald of Chayula. Imported profiles cannot prove a zero Spirit cost.",
         "Artwork provenance: derived from supplied source image; source PNG not committed and provenance not independently verified. Not an extracted game asset."
       ]
     },
     "leveling": {
-      "text": "Open with Killing Palm and Entangle from the Act 1 rewards, then add Glacial Cascade, Frozen Locus, Tempest Bell, Frost Bomb and Herald of Ice. Storm Wave arrives at 22 with the first trial: take Waking Dream for Into the Breach. At the level-40 trial take Herald of the Dreamer and activate Herald of Chayula; non-Herald attack hits inflict Decay and attack killing blows on Decayed enemies explode. Assign the Attribute nodes as listed at each step: Dexterity and Intelligence carry the cold skills and early gear, while Strength builds toward maps gear and Giant's Blood. Gem levels are capped to the character level and to the attributes shown in each step. Keep the old links until new sockets and uncut supports are ready.",
+      "text": "Open with Killing Palm and Entangle from the Act 1 rewards, then add Glacial Cascade, Frozen Locus, Tempest Bell, Frost Bomb and Herald of Ice (30 Spirit). Storm Wave arrives at 22 with the first trial: take Waking Dream; Into the Breach is an optional Flames setup whose numeric Spirit cost is not listed in available 1.0 data, so keep Herald of Ice as the active reservation and leave Into the Breach inactive unless the Skills panel confirms it fits alone. At the level-40 trial take Herald of the Dreamer and switch from Herald of Ice to Herald of Chayula alone; Herald of Chayula's numeric Spirit reservation is UNKNOWN, so do not enable Herald of Ice or Into the Breach alongside it without checking the Skills panel. If Herald of Chayula cannot fit within 30 Spirit, keep Herald of Ice alone (30 verified) as the fallback. Assign the Attribute nodes as listed at each step: Dexterity and Intelligence carry the cold skills and early gear, while Strength builds toward maps gear and Giant's Blood. Gem levels are capped to the character level and to the attributes shown in each step. Keep the old links until new sockets and uncut supports are ready.",
       "facts": [
         "Level 1 has no passive points; the first point is spent at level 2. Monk starts with 7 Strength, 11 Dexterity and 11 Intelligence (OutputLag Monk guide, updated 2026-12-11, checked 2026-12-14; pinned tree/PoB2 class data).",
         "Killing Palm is Tier 1 and requires a quarterstaff; Entangle is a spell and the Clearfell chest reward (pinned RePoE/PoB2 gem data; poe2db pages checked 2026-12-14).",
         "Glacial Cascade's final spike detonates Frozen Locus and consumes Freeze for more damage (OutputLag Monk guide 2026-12-11; ConquestCapped Monk Leveling updated 2026-12-12).",
-        "Storm Wave is Tier 7 and requires level 22; the first trial at 22 grants Waking Dream and Into the Breach (pinned PoB2 Gems.lua Tier 7 and tree-geometry nodes 50098; trial gates pinned by scripts/builds-poe2/verify.mjs).",
-        "The level-40 second trial grants Herald of the Dreamer and Herald of Chayula; Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2/RePoE, so mechanics and Spirit cost are inferred/unknown from external 1.0 pages checked 2026-12-14.",
+        "Storm Wave is Tier 7 and requires level 22; the first trial at 22 grants Waking Dream and Into the Breach (pinned PoB2 Gems.lua Tier 7 and tree-geometry nodes 50098; trial gates pinned by scripts/builds-poe2/verify.mjs). Into the Breach is tagged HasReservation in pinned PoB2 and its 0.3.0 patch note references a Spirit cost affected by supports, but no numeric cost is present in current exports, so it is inactive by default and not assumed zero-cost.",
+        "The level-40 second trial grants Herald of the Dreamer, which grants Herald of Chayula and Dreamer's Wrath. Official 1.0.0 patch notes and current PoE2DB/game-file data verify the granted skills and Decay/explosion mechanics; they do not list a numeric Spirit reservation for Herald of Chayula. Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2 v0.25.0/RePoE, so the numeric Spirit cost remains UNKNOWN and is checked in the in-game Skills panel.",
         "Attribute nodes are +5 to one chosen attribute, not +5 to all three. Per-step cumulative Strength/Dexterity/Intelligence choices: L14 5/2/5, L22 5/3/10, L35 9/4/10, L42 11/4/10. The final L100 mapping of node IDs is 36 Strength / 12 Dexterity / 12 Intelligence."
       ]
     },
     "maps": {
-      "text": "At 57 keep the quarterstaff shell while you add Profanity and Chaos Attunement to Herald of Chayula and smooth out resistances. At 67 switch to a rare two-handed mace with Mace Strike and a spear on weapon set II for Spear Throw and Spear Stab; drop Herald of Ice permanently. Take Lucid Dreaming at the third trial. At 75 take Archon of Chayula and Eternal Rage, then cap resistances and mana before adding more chaos damage. The guide leaves all 24 weapon-set passive points unspent; spend them only if you want weapon-set-specific attack or defence nodes. Gear snapshots are authored self-found or trade targets: replace any rare with a dropped or vendored base carrying life, capped resistances and the listed weapon and attribute requirements; endgame uniques are aspirational upgrades with rare fallbacks. Carry a life flask, a mana flask and two utility flasks for freeze, chill or curse coverage.",
+      "text": "At 57 keep the quarterstaff shell while you add Profanity and Chaos Attunement to Herald of Chayula and smooth out resistances; leave Herald of Ice and Into the Breach inactive so Herald of Chayula is the only persistent Spirit reservation. At 67 switch to a rare two-handed mace with Mace Strike and a spear on weapon set II for Spear Throw and Spear Stab; drop Herald of Ice permanently. Take Lucid Dreaming at the third trial. At 75 take Archon of Chayula and keep Herald of Chayula as the single active Spirit reservation; Eternal Rage (100 Spirit) and Into the Breach (numeric cost unknown) are inactive alternatives and must not be combined with Herald of Chayula without a Skills panel check. Cap resistances and mana before adding more chaos damage. The guide leaves all 24 weapon-set passive points unspent; spend them only if you want weapon-set-specific attack or defence nodes. Gear snapshots are authored self-found or trade targets: replace any rare with a dropped or vendored base carrying life, capped resistances and the listed weapon and attribute requirements; endgame uniques are aspirational upgrades with rare fallbacks. Carry a life flask, a mana flask and two utility flasks for freeze, chill or curse coverage.",
       "facts": [
         "The connected 1.0 tree spends the same 123 normal points from level 1 to 100 with no passive respec; 24 weapon-set passive points remain unspent.",
         "Attribute nodes are choice nodes (+5 to one attribute). Cumulative assignments: L57 13 Strength / 9 Dexterity / 10 Intelligence, L67 18/10/11, L75 22/11/11, L84 26/11/12, L96 34/12/12, L100 36/12/12.",
         "Mace Strike requires a mace; Spear Throw and Spear Stab require a spear (pinned PoB2 Gems.lua weaponRequirements). Mace Strike uses weapon set I and spear skills use weapon set II. The spear set carries a rare buckler in Weapon 2 Swap (pinned PoB2 Bases.lua Buckler class).",
-        "Eternal Rage reserves 100 Spirit and must be active in both weapon sets (pinned PoB2 Skills/act_str.lua); the campaign gives 100 Spirit from Act 1, Act 3 and Act 5 rewards (pinned src/presets/poe2/quest-rewards.yaml). Herald of Chayula is tagged as a reservation skill externally but its numeric Spirit cost is absent from pinned data (UNVERIFIED).",
-        "Into the Breach and Archon of Chayula have no flat Spirit cost in pinned PoB2 skill data; Archon grants 20% more physical and chaos damage and Chayula's Will tornados (pinned PoB2 Skills/other.lua). Herald of Chayula mechanics, Decay/explosion behaviour and Dreamer's Wrath are external-only (poe2db/poe2skills/OutputLag checked 2026-12-14) and marked inferred/unknown.",
+        "Eternal Rage reserves 100 Spirit and must be active in both weapon sets (pinned PoB2 Skills/act_str.lua); the campaign gives 100 Spirit from Act 1, Act 3 and Act 5 rewards (pinned src/presets/poe2/quest-rewards.yaml). Eternal Rage is inactive in the default loadout: with 100 base Spirit it cannot coexist with any positive Herald of Chayula reservation, so use it only as an alternative with Herald of Chayula disabled or after confirming extra Spirit in the Skills panel.",
+        "Archon of Chayula has no Spirit reservation in pinned PoB2 (Skills/other.lua; 100 Glory, 20% more physical and chaos damage, Chayula's Will tornados every 3s). Into the Breach is tagged HasReservation in pinned PoB2 and its 0.3.0 patch note references a Spirit cost affected by supports, but pinned PoB2, RePoE, current PoE2DB and vaal.tools 1.0.0 raw game files list no numeric value, so its cost is UNKNOWN and not assumed zero. Herald of Chayula and Dreamer's Wrath mechanics are verified from official 1.0.0 patch notes, current PoE2DB and vaal.tools 1.0.0 raw game files (non-Herald Attack Hits inflict 4-108 Decay by level, killing blows on Decayed targets cause Chaos explosions, Dreamer's Wrath chains explosions up to 20 times); numeric Spirit reservation for Herald of Chayula is UNKNOWN.",
         "Gear is authored as self-found/trade rares with exact slot- and ilvl-legal mods from pinned PoB2 ModItem.lua; base implicits are not listed as explicit mods. Endgame The Hammer of Faith, Astramentis and The Mutable Star are target uniques with rare fallbacks."
       ]
     },
     "bossing": {
-      "text": "Curse the boss with Despair, place Entangle, and keep Herald of Chayula, Into the Breach and Eternal Rage active. Hit with Mace Strike to apply Decay and build Glory; activate Archon of Chayula at full Glory for 20% more physical and chaos damage. Use Dreamer's Wrath, granted by Herald of the Dreamer and bound to its own key in the Skills panel, on a living Decayed target to chain explosions up to 20 times. Refresh Decay instead of waiting for the damage over time, and use Thunderous Leap to leave danger. Carry a life flask, a mana flask and charm coverage; before Mind Over Matter keep mana leech and maximum Mana online. PoB2 and the Build Planner may omit 1.0-only gems absent from their tables (currently Herald of Chayula, Profanity, Abundant Remnants II, Malignant Growth, Seismic Upheaval and Remnant Potency); check the export notes and keep those links in game.",
+      "text": "Curse the boss with Despair, place Entangle, and keep Herald of Chayula active as your single persistent Spirit reservation; leave Into the Breach and Eternal Rage inactive by default unless the Skills panel confirms a combined setup fits. Hit with Mace Strike to apply Decay and build Glory; activate Archon of Chayula at full Glory for 20% more physical and chaos damage. Use Dreamer's Wrath, granted by Herald of the Dreamer and bound to its own key in the Skills panel, on a living Decayed target to chain explosions up to 20 times. Refresh Decay instead of waiting for the damage over time, and use Thunderous Leap to leave danger. Carry a life flask, a mana flask and charm coverage; before Mind Over Matter keep mana leech and maximum Mana online. PoB2 and the Build Planner may omit 1.0-only gems absent from their tables (currently Herald of Chayula, Profanity, Abundant Remnants II, Malignant Growth, Seismic Upheaval and Remnant Potency); check the export notes and keep those links in game.",
       "facts": [
         "Despair lowers chaos resistance; Entangle slows and creates fissures (poe2db and ConquestCapped/N3BST4R 1.0 references checked 2026-12-14).",
         "Archon of Chayula needs 100 Glory and grants 20% more physical and chaos damage plus Chayula's Will tornados every 3 seconds (pinned PoB2 Skills/other.lua); activate it for burst windows, not as a permanent aura.",
-        "Herald of Chayula is granted by Herald of the Dreamer and inflicts Decay on non-Herald Attack Hits; killing blows on Decayed targets explode and Dreamer's Wrath can trigger explosions on living targets up to 20 times (external poe2db/poe2skills/OutputLag 1.0 pages checked 2026-12-14; absent from pinned PoB2/RePoE, UNVERIFIED in pinned data).",
-        "Dreamer's Wrath is granted alongside Herald of Chayula by Herald of the Dreamer; bind it to its own key in the Skills panel. Its cost is not listed in pinned data or on the checked poe2db page; treat cost as unknown and verify in the Skills panel.",
+        "Herald of Chayula is granted by Herald of the Dreamer; verified 1.0 mechanics are non-Herald Attack Hits inflict (4-108) Decay by gem level, Attack Killing Blows on targets with Decay cause Chaos explosions (1 Chaos damage per Decay Consumed, not based on weapon damage, 2m radius), and Dreamer's Wrath explodes a living Decayed target and chains further explosions up to 20 times (official 1.0.0 patch notes; current PoE2DB; vaal.tools 1.0.0 raw game files; checked 2026-12-14). Numeric Spirit reservation remains UNKNOWN. If Herald of Chayula will not activate, run Eternal Rage alone (100 verified Spirit) or leave persistent reservations off with the attack/Archon core.",
+        "Dreamer's Wrath is granted alongside Herald of Chayula by Herald of the Dreamer; bind it to its own key in the Skills panel. Current PoE2DB/game-file data verify its explosion/chain behavior but list no resource cost or cooldown; treat its cost as UNKNOWN and verify in the Skills panel rather than assuming zero.",
         "Use a mana flask and physical attack mana leech before relying on Mind Over Matter; Giant's Blood halves inherent Life from Strength (pinned tree node 32349).",
         "Pinned PoB2 v0.25.0 has no record for Herald of Chayula, Dreamer's Wrath, Profanity, Abundant Remnants II, Malignant Growth, Seismic Upheaval or Remnant Potency; export notes list omitted lines and the guide keeps the intended links documented."
       ]
@@ -5454,6 +5318,16 @@
         "Gear mods re-authored against pinned PoB2 v0.25.0 ModItem.lua: base/affix levels aligned to each step ilvl, unsupported Archon duration and >110% defence mods removed, base implicits removed from explicit mod lists, maps-herald helmet changed from level-70 Saintly Crown to level-65 Archon Crown, and all rare mods checked for slot weights and rolls.",
         "Evidence record: 70 imported 1.0.0 Acolyte profiles, levels 35-98, metadata unknown; Herald of Chayula active in 10/70 (all 95-96, two placements each = 20 placements; full Archon/Mace+Spear/Entangle/Despair/Thunderous kit in 2/10); 60/70 no active Herald; dominant bow/cold variants; no same-character progression and no levels 1-20 or 100. Manual poe.ninja Time Machine checks on 2026-12-14 for latest/day-2/day-1/hour-18/hour-12/hour-6/hour-3 returned only the client-rendered navigation shell, so historical snapshots were inaccessible. Pre-35 progression uses pinned data plus OutputLag (2026-12-11), ConquestCapped (2026-12-12), N3BST4R (2026-12-12), poe2db and poe2skills (2026-12-14).",
         "Herald of Chayula and Dreamer's Wrath are absent from pinned PoB2/RePoE; mechanics and Spirit cost are marked inferred/unknown and external 1.0 pages were checked 2026-12-14. The earlier zero-Spirit claim from Embrace the Night profiles was removed: those same profiles list Eternal Rage, which cannot be active when Embrace the Night sets Spirit to zero, so exported skill lists do not prove a zero Spirit cost. Archon of Chayula and Into the Breach are present in pinned PoB2 skill data. Ratings lowered to unmeasured conservative values; artwork unchanged, supplied source provenance not independently verified and source PNG not committed."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Spirit ledger corrected after PR review: the default active loadout uses one persistent Spirit reservation per step. Herald of Ice is the verified 30-Spirit campaign reservation through level 35; Herald of Chayula is the only active persistent reservation from level 42 onward. Herald of Ice at L42/L57 and Into the Breach at L22-L100 are removed from active gem groups, and Eternal Rage (100 Spirit) is removed from active endgame groups; all remain documented as fallback/alternative configurations.",
+        "Herald of Chayula and Dreamer's Wrath checked against the official 1.0.0 patch notes, current PoE2DB/ExileDB records and vaal.tools raw 1.0.0 game-file export: mechanics are verified (Herald of the Dreamer grants both skills; Any Martial Weapon; non-Herald Attack Hits inflict 4-108 Decay by level; Attack Killing Blows on Decayed targets cause Chaos explosions; Dreamer's Wrath explodes a living Decayed target and chains up to 20 times; Skills Panel management). Numeric Spirit reservation for Herald of Chayula remains UNKNOWN in all available exports; a secondary Fextralife wiki claim of 30 Spirit is not corroborated by current PoE2DB or raw game files and is not used as proof. Into the Breach is also tagged HasReservation with no numeric value in available exports (0.3.0 patch note confirms a Spirit cost exists), so it is treated as UNKNOWN, not zero.",
+        "Rageforged II is replaced by Chaos Mastery in the default endgame Archon link because Eternal Rage is inactive by default; if you choose the Eternal Rage-only fallback, swap Rageforged II back in. 70 supplied profiles (10 with Herald of Chayula, 5 of those also listing Eternal Rage, metadata unknown) are not used to infer a zero Spirit cost.",
+        "Approval still requires a verified numeric Spirit reservation for Herald of Chayula (and its interaction with reservation efficiency/Spirit gear) from a patch-matched authoritative game-data or in-game Skills panel source; until then the guide stays explicitly UNKNOWN on that point."
       ]
     }
   ],
