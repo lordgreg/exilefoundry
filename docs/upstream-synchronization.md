@@ -24,8 +24,9 @@ checks before the write-enabled publisher receives it.
 
 The publisher checks that `develop`, the rolling head and open PR have not
 changed since preparation, then uses a normal fast-forward push and creates
-or updates the single PR targeting `develop`. It dispatches `ci.yml` explicitly
-because pushes made with the workflow token do not automatically trigger CI.
+or updates the single PR targeting `develop`. The ExileFoundry GitHub App
+publication triggers normal pull-request CI without approval or duplicate
+dispatch. The legacy workflow token fallback explicitly dispatches `ci.yml`.
 The original `automation/refresh-economy` PR is reused; if a closed PR left an
 obsolete branch, a new bot branch is created instead of overwriting history.
 Conflicts or non-bot commits block publication. If a legacy asset PR is still
@@ -66,3 +67,28 @@ does not by itself establish compatibility with the current league or game.
 A reviewer can adopt a review-required movement in a separate reviewed data
 migration, regenerate the affected artefacts, verify guide compatibility and
 update the pins. Never change the evidence solely to make validation pass.
+
+## GitHub App setup
+
+Register a private GitHub App (webhook inactive), install it only on
+`lordgreg/exilefoundry` and grant repository Contents: read/write and Pull
+requests: read/write (Metadata: read is automatic). No Actions write,
+administration, workflow-file write or branch-protection bypass permission is
+required for the App. Keep its credentials in GitHub Actions settings:
+
+- Repository variable `EXILEFOUNDRY_APP_CLIENT_ID`: the App's client ID.
+- Repository secret `EXILEFOUNDRY_APP_PRIVATE_KEY`: the complete generated PEM.
+
+Both upstream synchronization and feedback use a short-lived token scoped to
+the current repository, with the two explicit permissions. They mint it only
+after generation/validation and use it for **both** git push and PR API
+operations. Commit identity remains the existing automation identity, so the
+rolling branch history guard continues to protect existing bot PRs. Neither
+publisher merges PRs.
+
+Until the client ID is configured, publication retains the legacy workflow
+token and explicit CI dispatch. Once configured, a token creation failure fails
+publication rather than silently falling back. Do not commit the PEM or share
+it in chat. Keep branch protection unchanged and never give the App merge or
+ruleset bypass privileges. The new workflow definitions need to reach the
+default branch before the scheduled runs use this configuration.

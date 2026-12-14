@@ -143,8 +143,9 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 The upstream sync preserves approved pins where a manual client, licensing or guide-evidence review is required. See [upstream synchronization](docs/upstream-synchronization.md).
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
-and dispatch `ci.yml` on their own branch because `GITHUB_TOKEN` pushes do not
-trigger workflows. Scheduled workflows only start once their definitions are on
+and use a repository-scoped GitHub App token for publication when configured.
+The legacy token fallback explicitly dispatches `ci.yml`; App publication
+triggers normal PR CI. Scheduled workflows only start once their definitions are on
 the default branch.
 
 ## What this is

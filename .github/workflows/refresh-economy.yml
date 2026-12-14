@@ -134,6 +134,7 @@ jobs:
         with:
           ref: ${{ needs.generate.outputs.base }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -149,7 +150,19 @@ jobs:
           git bundle verify "$RUNNER_TEMP/upstream.bundle"
           git fetch "$RUNNER_TEMP/upstream.bundle" HEAD
           git checkout --detach FETCH_HEAD
-      - name: Create or update the single bot PR and dispatch CI
+      - name: Mint repository-scoped ExileFoundry App token
+        if: vars.EXILEFOUNDRY_APP_CLIENT_ID != ''
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.EXILEFOUNDRY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.EXILEFOUNDRY_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Create or update the single bot PR
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: node --experimental-strip-types "$RUNNER_TEMP/trusted-base/scripts/ci/sync-upstream.mjs" --publish
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          AUTOMATION_CI_TRIGGER: ${{ steps.app-token.outputs.token && 'pull_request' || 'workflow_dispatch' }}
+        run: |
+          gh auth setup-git
+          node --experimental-strip-types "$RUNNER_TEMP/trusted-base/scripts/ci/sync-upstream.mjs" --publish

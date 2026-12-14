@@ -13,6 +13,7 @@ import {
   parseAllowlist,
   parseCommitLines,
   unexpectedPaths,
+  shouldDispatchCI,
 } from './propose-refresh.mjs';
 
 test('normalizeRepoPath strips leading and trailing separators', () => {
@@ -116,4 +117,12 @@ test('findNonBotCommits returns every human or mixed-authored commit', () => {
     findNonBotCommits(commits).map((commit) => commit.hash),
     ['bbb', 'ccc'],
   );
+});
+
+
+test('GitHub App publication never dispatches duplicate CI; legacy mode does', () => {
+  assert.equal(shouldDispatchCI('pull_request'), false);
+  assert.equal(shouldDispatchCI('workflow_dispatch'), true);
+  assert.equal(shouldDispatchCI(''), true);
+  assert.throws(() => shouldDispatchCI('unexpected'), /Invalid automation CI trigger/);
 });

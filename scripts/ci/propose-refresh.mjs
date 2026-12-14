@@ -7,8 +7,8 @@
  * this helper. The helper keeps one branch per category, merges the latest
  * `develop` into it, and pushes only when the freshly produced output differs.
  *
- * Pushes made with `GITHUB_TOKEN` do not trigger workflows, so a successful
- * push explicitly dispatches `ci.yml` on the branch.
+ * GitHub App-authenticated publication triggers normal pull-request CI.
+ * The compatibility path using GITHUB_TOKEN explicitly dispatches CI.
  *
  * Usage:
  *   node scripts/ci/propose-refresh.mjs \
@@ -25,6 +25,13 @@ import { copyFile, cp, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+// This flag is set only by publisher workflows after minting the App token.
+export function shouldDispatchCI(mode = process.env.AUTOMATION_CI_TRIGGER) {
+  if (!mode || mode === 'workflow_dispatch') return true;
+  if (mode === 'pull_request') return false;
+  throw new Error(`Invalid automation CI trigger: ${mode}`);
+}
 
 export const BOT_EMAIL = '41898282+github-actions[bot]@users.noreply.github.com';
 export const AUTOMATION_BRANCH_PREFIX = 'automation/refresh-';
@@ -447,9 +454,12 @@ async function propose(options) {
 
     findOrCreatePullRequest({ branch, title, bodyFile });
 
-    // GITHUB_TOKEN pushes do not trigger workflows; dispatch CI explicitly.
-    run('gh', ['workflow', 'run', CI_WORKFLOW, '--ref', branch]);
-    console.log(`propose-refresh: dispatched ${CI_WORKFLOW} on ${branch}.`);
+    if (shouldDispatchCI()) {
+      run('gh', ['workflow', 'run', CI_WORKFLOW, '--ref', branch]);
+      console.log(`propose-refresh: dispatched ${CI_WORKFLOW} on ${branch}.`);
+    } else {
+      console.log('propose-refresh: GitHub App publication triggers pull-request CI automatically.');
+    }
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }

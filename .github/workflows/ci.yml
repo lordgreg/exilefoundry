@@ -5,9 +5,8 @@ name: CI
 # documentation. Specialist validation is selected by changed paths on develop
 # PRs and is always comprehensive for promotion PRs targeting master.
 #
-# Automated refresh branches dispatch this workflow explicitly after a bot push
-# (GITHUB_TOKEN pushes do not trigger workflows). A dispatch validates every
-# category conservatively.
+# App-authenticated refresh PRs trigger normal PR CI. The legacy token fallback
+# explicitly dispatches this workflow; dispatches validate every category.
 
 on:
   pull_request:
