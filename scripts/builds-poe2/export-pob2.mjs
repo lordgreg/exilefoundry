@@ -41,8 +41,7 @@ export { buildSkillGroups } from '../../src/core/poe2/pob2-serializer.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILDS = resolve(ROOT, 'src/builds-poe2');
 const HELPER = resolve(ROOT, 'scripts/builds-poe2/pob2-export.lua');
-// PoB2 release v0.25.0 (2026-12-11) is the first release that ships the PoE 2
-// 1.0 tree. The tag points at commit `9a094f80`.
+// The runtime pin may advance only after validating frozen authored checkpoints.
 const METADATA = join(ROOT, 'src/generated/poe2/pob2-metadata.json');
 // Reviewed importer differences for this pin. Never silently accept new losses.
 const KNOWN_IMPORT_DIFFERENCES = JSON.parse(readFileSync(join(ROOT, 'src/generated/poe2/pob2-known-import-differences.json'), 'utf8'));
@@ -67,7 +66,9 @@ async function main() {
   const source = resolve(args.source ?? process.env.POB2_SOURCE ?? join(ROOT, '.cache/poe2-spike/upstream'));
   const sourceSrc = join(source, 'src');
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8' }).trim();
-  if (sourceCommit !== '9a094f80853e72e5ca4a71530363dd5ea478dcb0') throw new Error('PoB2 source does not match pinned v0.25.0 commit');
+  const pin = JSON.parse(readFileSync(METADATA, 'utf8'));
+  const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8' }).trim();
+  if (sourceCommit !== pin.commit || git('rev-parse', pin.ref + '^{commit}') !== sourceCommit || git('status', '--porcelain', '--untracked-files=no')) throw new Error('PoB2 source does not match clean pinned tag and commit');
   const luajit = args.luajit ?? process.env.POB2_LUAJIT ?? 'luajit';
   const luaCpath = args.luaCpath ?? process.env.POB2_LUA_CPATH ?? '';
   for (const file of ['HeadlessWrapper.lua', 'Data/Gems.lua']) {
@@ -76,7 +77,7 @@ async function main() {
     } catch {
       throw new Error(
         `PoB 2 source not found at ${source} (missing ${file}). ` +
-          'Check out the pinned v0.25.0 tree at .cache/poe2-spike/upstream or pass --source.',
+          `Check out the pinned ${pin.ref} tree at .cache/poe2-spike/upstream or pass --source.`,
       );
     }
   }

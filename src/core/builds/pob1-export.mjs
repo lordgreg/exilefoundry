@@ -132,8 +132,8 @@ function configSet(build, step, index) {
 
 /** Serialize only the canonical snapshots, plus pinned PoB identifiers and the empty opening. */
 export function buildPob1Xml(build) {
-  if (build.pipeline?.pobRef !== metadata.ref || build.pipeline?.treeVersion !== metadata.treeVersion) {
-    throw new Error(`${build.id}: PoB metadata must be refreshed for ${build.pipeline?.pobRef}/${build.pipeline?.treeVersion}`);
+  if (build.pipeline?.treeVersion !== metadata.treeVersion) {
+    throw new Error(`${build.id}: PoB runtime metadata must support frozen guide tree version ${build.pipeline?.treeVersion}`);
   }
   const cls = metadata.classes[build.class];
   const asc = cls?.ascendancies[build.ascendancyId];

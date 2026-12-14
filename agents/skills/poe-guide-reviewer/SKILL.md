@@ -146,7 +146,8 @@ Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/
 
 Use the committed pins on the guide revision, not an upstream head or pending
 automation PR. The centralized [upstream synchronization workflow](../../../docs/upstream-synchronization.md)
-reports newer sources and proposes deterministic data changes; it does not
-refresh authored builds, approve new game-client evidence, or certify an
-unreviewed PoB runtime. Treat review-required movements and failed checks as
-review work, never as validation of a guide against the newer release.
+proposes independently validated deterministic data and runtime-pin changes;
+it does not refresh authored builds or replace historical measurement or
+client-probe evidence. Treat review-required movements and failed checks as
+review work. A successful current-runtime import check is not a new gameplay
+measurement and does not change the original evidence's provenance.

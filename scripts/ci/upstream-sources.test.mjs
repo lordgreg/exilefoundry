@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assertFrozenBuilds, latestHead, latestRelease, repoe1ArtInputs, requireCommit, sources, writeReviewSignal } from './upstream-sources.mjs';
+import { assertFrozenBuilds, assertPlannerCoverage, officialScopeMatches, reviewedRePoEInputsMatch, newerStableTag, latestHead, latestRelease, repoe1ArtInputs, requireCommit, sources, writeReviewSignal } from './upstream-sources.mjs';
 
 const oldSha = 'a'.repeat(40);
 const newSha = 'b'.repeat(40);
@@ -79,4 +79,31 @@ test('RePoE artwork dependencies are compared using immutable raw file ids', asy
   assert.deepEqual(await repoe1ArtInputs(oldSha, github), [oldSha, newSha]);
   assert.deepEqual(calls, ['/repos/repoe-fork/repoe-fork.github.io/contents/data?ref=' + oldSha]);
   await assert.rejects(() => repoe1ArtInputs(oldSha, { get: async () => ({ body: [] }) }), /full Git commit SHA/);
+});
+
+test('candidate stable releases cannot downgrade, retag or select prereleases', () => {
+  assert.ok(newerStableTag('v2.69.0', 'v2.70.0'));
+  assert.ok(newerStableTag('3.30.0', '3.30.1'));
+  for (const tag of ['v2.69.0', 'v2.68.9', 'v2.70.0-rc1', 'main']) {
+    assert.equal(newerStableTag('v2.69.0', tag), false);
+  }
+});
+test('RePoE2 facts may change independently without restamping reviewed inputs', () => {
+  const reviewed = { dataExport: '1.0.0', exportedVersionSha256: 'aaa', baseItemsSha256: 'bbb', itemClassesSha256: 'ccc' };
+  assert.ok(reviewedRePoEInputsMatch({ ...reviewed, dataCommit: newSha, skillGemsSha256: 'new' }, reviewed));
+  for (const field of Object.keys(reviewed)) {
+    assert.equal(reviewedRePoEInputsMatch({ ...reviewed, [field]: 'changed' }, reviewed), false);
+  }
+});
+test('planner candidate cannot lose mapped guide IDs or gem roles', () => {
+  const before = { passives: { x: 42 }, ascendancies: {}, gems: { Spark: { skill: 'spark', support: 'support' } } };
+  assert.doesNotThrow(() => assertPlannerCoverage(before, structuredClone(before)));
+  assert.throws(() => assertPlannerCoverage(before, { ...before, passives: {} }), /lost/);
+  assert.throws(() => assertPlannerCoverage(before, { ...before, gems: { Spark: { skill: 'spark' } } }), /lost/);
+});
+test('official asset candidates cannot widen inventory or change licensing notice', () => {
+  const before = { notice: 'abc', assets: [{ path: 'one.png', mode: '100644', type: 'blob' }] };
+  assert.ok(officialScopeMatches(before, structuredClone(before)));
+  assert.equal(officialScopeMatches(before, { ...before, notice: 'new' }), false);
+  assert.equal(officialScopeMatches(before, { ...before, assets: [...before.assets, { path: 'new.png', mode: '100644', type: 'blob' }] }), false);
 });

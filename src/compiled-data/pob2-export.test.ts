@@ -1,3 +1,4 @@
+import metadata from '../generated/poe2/pob2-metadata.json';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { generatePob2 } from '../core/poe2/pob2-export.mjs';
@@ -26,7 +27,7 @@ describe('published PoB 2 exports', () => {
       expect(pob.steps.map(step => step.id)).toEqual(stepIds);
       expect(pob.checkpoint).toBe(stepIds[0]);
       expect(steps[0].level).toBe(1);
-      expect(pob.ref).toBe('v0.25.0');
+      expect(pob.ref).toBe(metadata.ref);
 
       const xml = inflateSync(Buffer.from(pob.code, 'base64url')).toString('utf8');
       expect(xml).toBe(pob.xml);

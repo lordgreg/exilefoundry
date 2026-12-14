@@ -15,35 +15,10 @@ import {
 describe('pinned official tree sources', () => {
   it('pins exactly the three reviewed exports', () => {
     expect(officialTreeSourceIds).toEqual(['poe1-passive', 'poe1-atlas', 'poe2-passive']);
-    expect(officialTreeSources.map((source) => ({
-      game: source.game,
-      kind: source.kind,
-      patch: source.patch,
-      tag: source.tag,
-      commit: source.commit,
-    }))).toEqual([
-      {
-        game: 'poe1',
-        kind: 'passive',
-        patch: '3.30.0',
-        tag: '3.30.0',
-        commit: '550fb34ae7fca9ec4d760a2ac845bb2ba1032ec3',
-      },
-      {
-        game: 'poe1',
-        kind: 'atlas',
-        patch: '3.30.0',
-        tag: '3.30.0',
-        commit: 'd225501d7a3e52c991309116473908c284075e89',
-      },
-      {
-        game: 'poe2',
-        kind: 'passive',
-        patch: '1.0.0',
-        tag: '1.0.0',
-        commit: '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
-      },
-    ]);
+    for (const source of officialTreeSources) {
+      expect(source.commit).toMatch(/^[a-f0-9]{40}$/);
+      expect(source.tag).toMatch(/^\d+\.\d+\.\d+$/);
+    }
   });
 
   it('keeps game-specific repositories and exact source file hashes', () => {

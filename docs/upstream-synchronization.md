@@ -19,8 +19,13 @@ Only changed allowlisted paths are committed, one commit per source per run.
 A failure rolls back that source's tracked and untracked changes, retains
 ignored download caches, and reports the failure. Authored guide YAML,
 manual review decisions and gameplay configurations are not automation output.
-The combined snapshot must pass the full build and both pinned PoB importer
-checks before the write-enabled publisher receives it.
+Each changed data transaction is staged, allowlist-checked and must pass the
+complete local test suite before committing; non-market candidates also run
+both pinned PoB importers. Validators may not modify staged or authored files.
+Review-signal-only commits do not execute candidate data. The combined snapshot
+must pass the full build and both pinned PoB importer checks independently before
+the write-enabled publisher receives it. An individual compatibility failure
+rolls back only that candidate, allowing independent sources to continue.
 
 The publisher checks that `develop`, the rolling head and open PR have not
 changed since preparation, then uses a normal fast-forward push and creates
@@ -35,9 +40,18 @@ a PR or changes the default branch.
 
 No changes means no new PR or commit. An already pending proposal is retained
 and revalidated. The PR table shows detected versions, actual changes, review
-requirements and source failures. An entirely empty run reports in the Actions
-summary. A failed combined validation leaves the existing remote proposal
-untouched.
+requirements and source failures. Every run writes a native Actions job summary with one row per source, previous
+and discovered versions, duration, path counts, changed paths, validation and
+rollback details (including not-checked sources if generation stops). Market
+rows include the resolved league, validated price counts, comparable price
+changes and added/removed price keys, changed tiers, freshness and snapshot
+disposition. Price comparisons use the prior validated endpoint cache, not the
+committed tier snapshot. Unknown or incomparable values are shown as —, not
+zero. A 304 revalidation is distinct from a fresh response; endpoint timestamps
+make cache age visible. Actual combined validation outcomes and publication
+status (App authentication, PR link) appear in the generation and publisher job
+summaries. No-change runs do not claim skipped validation succeeded. A failed
+combined validation leaves the existing remote proposal untouched.
 
 ## Source policy
 
@@ -48,14 +62,21 @@ does not by itself establish compatibility with the current league or game.
 
 - RePoE: regenerate dependent PoE1 data and verify the full suite before
   proposing the new snapshot.
-- RePoE2: detect upstream movement; preserve the reviewed registry and its
-  associated client-probe evidence until the new version is reviewed.
-- Official GGG exports (PoE1 skill tree and atlas, PoE2 skill tree):
-  refresh upstream metadata; adoption requires the existing licensing and
-  manifest review process. See [asset licensing](ASSET-LICENSING.md).
-- PoB1 and PoB2: detect releases, retain the approved runtime pins while
-  checking on-demand import compatibility. Guide evidence, patch facts and
-  reviewed importer differences cannot be upgraded automatically.
+- RePoE2: advance the separate live facts pin and regenerate gems, items,
+  icons and the shared planner if the reviewed export version, base items and
+  item classes are byte-identical. An altered registry input needs current-client
+  filter probes; the original registry provenance is never restamped.
+- Official GGG exports (PoE1 skill tree and atlas, PoE2 skill tree): adopt a
+  newer stable immutable release if its existing approved artwork inventory
+  and notice cover the candidate. Verify source hashes and import assets.
+  Passive root-data changes remain gated because frozen guide/tree gameplay
+  compatibility has not been established by an artwork import. Atlas data can
+  advance independently. See [asset licensing](ASSET-LICENSING.md).
+- PoB1 and PoB2: advance newer stable runtime pins, regenerate compact browser
+  metadata (and PoB2 gem inputs/shared planner), then check all exports using
+  the exact pinned runtimes. Historical measurement provenance, frozen guide
+  evidence and reviewed importer differences remain unchanged. Retags,
+  downgrades and incompatible runtime candidates are not adopted.
 - Market: refresh PoE1 and PoE2 independently. PoE2 defaults to
   `src/presets/poe2/league.yaml`, resolving its slug to exactly one poe.ninja
   league ID/name, never relying on API order. No GitHub repository variable is

@@ -107,8 +107,12 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
   // image during refresh. PoE 1's mutable CDN is queried on every refresh.
   const previous = new Map<string, Poe1IconEntry>();
   if (IS_POE2 && existsSync(MANIFEST_PATH)) {
-    const manifest = parseManifest(JSON.parse(await readFile(MANIFEST_PATH, 'utf8')));
-    for (const entry of Object.values(manifest.icons)) previous.set(entry.artPath, entry);
+    const manifest = parsePoe1IconManifest(JSON.parse(await readFile(MANIFEST_PATH, 'utf8')));
+    // An older immutable pin is legitimate during candidate adoption. Never
+    // reuse its pixel hashes as evidence for the newly pinned commit.
+    if (manifest.source === CDN_ROOT) {
+      for (const entry of Object.values(manifest.icons)) previous.set(entry.artPath, entry);
+    }
   }
   const files = assignFileNames([...byArtPath.keys()].sort(), previous);
   const downloads = await mapLimit([...byArtPath.keys()].sort(), CONCURRENCY, async (artPath) => {
@@ -302,8 +306,8 @@ async function loadSourceMetadata(): Promise<[unknown, unknown]> {
     const load = async (kind: 'bases' | 'uniques', path: string): Promise<unknown> => {
       const file = items.source.files[kind];
       if (file.path !== `data/${path}`) throw new Error(`Invalid PoE 2 pinned metadata path: ${file.path}`);
-      const response = await fetchWithRetry(`${CDN_ROOT}${path}`);
-      const body = Buffer.from(await response.arrayBuffer());
+      const local = kind === 'bases' ? process.env.UPSTREAM_POE2_BASE_ITEMS : process.env.UPSTREAM_POE2_UNIQUES;
+      const body = local ? await readFile(local) : Buffer.from(await (await fetchWithRetry(`${CDN_ROOT}${path}`)).arrayBuffer());
       if (sha256(body) !== file.sha256) throw new Error(`PoE 2 metadata checksum mismatch for ${path}`);
       return JSON.parse(body.toString('utf8'));
     };

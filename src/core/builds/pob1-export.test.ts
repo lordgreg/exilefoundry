@@ -1,3 +1,4 @@
+import metadata from './pob1-metadata.json';
 import { inflateSync } from 'node:zlib';
 import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +20,7 @@ describe('PoE1 browser PoB exports', () => {
       const result = await generatePob1(build);
       const xml = inflateSync(Buffer.from(result.code, 'base64url')).toString('utf8');
       expect(xml).toBe(result.xml);
-      expect(result.ref).toBe(build.pipeline?.pobRef);
+      expect(result.ref).toBe(metadata.ref);
       const source = build.steps!.flatMap(root => root.sub).filter(step => build.measurements?.[step.id]);
       const openingAdded = build.measurements![source[0].id].level !== 1;
       const offset = Number(openingAdded);

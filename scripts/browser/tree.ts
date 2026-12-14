@@ -1,3 +1,4 @@
+import { requireOfficialTreeSource } from '../../src/core/assets/official-tree/sources.ts';
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
@@ -73,8 +74,8 @@ async function run() {
     source?: { tag?: string; commit?: string; sha256?: string };
   }).source;
   assert(
-    poe2Source?.tag === '1.0.0' &&
-      poe2Source.commit === '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18' &&
+    poe2Source?.tag === requireOfficialTreeSource('poe2-passive').tag &&
+      poe2Source.commit === requireOfficialTreeSource('poe2-passive').commit &&
       poe2Source.sha256 === '765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966',
     'Committed PoE 2 tree no longer matches the pinned poe2-skilltree-export 1.0.0 data',
   );

@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { assertSourcePaths, reportBody, runSource } from './sync-upstream.mjs';
+import { assertSourcePaths, reportBody, runSource, runSummary } from './sync-upstream.mjs';
 
 test('allowlists prevent a generator from touching authored files or lookalike paths', () => {
   const source = { paths: ['pin.json'], dirs: ['generated'] };
@@ -42,6 +42,23 @@ test('one commit per successful source, no empty commit, failed source rolls bac
     assert.equal(readFileSync('pin.json', 'utf8'), 'new');
     assert.equal(readFileSync('authored.yaml', 'utf8'), 'keep');
     assert.equal(existsSync('stray.json'), false);
+    const incompatible = await runSource({ id: 'candidate', paths: ['pin.json'], run: ({ observe }) => {
+      observe({ before: 'new', after: 'incompatible' });
+      writeFileSync('pin.json', 'incompatible');
+      return { status: 'updated' };
+    } }, { validate: () => { throw new Error('PoB import failed'); } });
+    assert.equal(incompatible.before, 'new');
+    assert.equal(incompatible.after, 'incompatible');
+    assert.equal(incompatible.validation, 'failed');
+    assert.match(incompatible.status, /rolled back/);
+    assert.deepEqual(incompatible.attemptedFiles, ['pin.json']);
+    assert.equal(readFileSync('pin.json', 'utf8'), 'new');
+    const mutatingValidation = await runSource({ id: 'candidate', paths: ['pin.json'], run: () => {
+      writeFileSync('pin.json', 'candidate');
+    } }, { validate: () => writeFileSync('authored.yaml', 'silently rewritten') });
+    assert.match(mutatingValidation.detail, /validation changed/);
+    assert.equal(readFileSync('authored.yaml', 'utf8'), 'keep');
+    assert.equal(readFileSync('pin.json', 'utf8'), 'new');
     const unchanged = await runSource({ id: 'three', paths: ['pin.json'], run: () => ({ status: 'unchanged' }) });
     assert.equal(unchanged.commit, undefined);
     const thrown = await runSource({ id: 'four', paths: ['pin.json'], run: () => {
@@ -110,4 +127,22 @@ test('prepare retains bot-only pending PR and publisher refuses a stale develop 
     assert.throws(() => phase('--publish'), /Remote advanced/);
     assert.equal(gitAt(remote, 'rev-parse', 'refs/heads/automation/refresh-economy'), pending);
   } finally { rmSync(temp, { recursive: true, force: true }); }
+});
+
+
+test('summary distinguishes no-change, unavailable market metrics, skipped validation and rollback', () => {
+  const body = runSummary([
+    { id: 'repoe2', status: 'not checked' },
+    { id: 'market-poe1', status: 'unchanged', durationMs: 1200, market: {
+      league: { id: 'test', name: 'Test' }, pricesRetrieved: 10, changedPrices: null, changedTiers: 0,
+      freshness: 'revalidated', snapshotDisposition: 'retained', requests: [{ endpoint: 'currency', status: 'revalidated', pricesRetrieved: 10, changedPrices: null }],
+    } },
+    { id: 'market-poe2', status: 'failed (rolled back)', market: { snapshotDisposition: 'updated' } },
+  ], [], { Build: 'skipped', PoB: 'skipped' }, false);
+  assert.match(body, /not checked: 1/);
+  assert.match(body, /1\.2 s/);
+  assert.match(body, /Test \(test\) \| 10 \| — \| — \/ — \| 0 \| revalidated \| retained/);
+  assert.match(body, /rolled back/);
+  assert.match(body, /Build \| skipped/);
+  assert.match(body, /No candidate diff/);
 });

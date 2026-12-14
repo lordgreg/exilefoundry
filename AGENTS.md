@@ -140,7 +140,11 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
 
-The upstream sync preserves approved pins where a manual client, licensing or guide-evidence review is required. See [upstream synchronization](docs/upstream-synchronization.md).
+The upstream sync tests candidate pin upgrades in isolated source transactions,
+retaining approved pins only where client, licensing or frozen evidence
+compatibility cannot be established. Run outcomes and market freshness appear
+in the native Actions summary, including no-change/failed runs. See
+[upstream synchronization](docs/upstream-synchronization.md).
 
 Refresh workflows keep the last known good data on failure, never auto-merge,
 and use a repository-scoped GitHub App token for publication when configured.

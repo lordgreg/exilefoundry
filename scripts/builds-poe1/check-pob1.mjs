@@ -14,7 +14,7 @@ import { Window } from 'happy-dom';
 import { generatePob1 } from '../../src/core/builds/pob1-export.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const PIN = '5606cc64fa9f15694e69001a52b90aa968d01a86'; // v2.69.0
+const PIN = JSON.parse(readFileSync(join(ROOT, 'src/core/builds/pob1-metadata.json'), 'utf8'));
 const BUILDS = join(ROOT, 'src/generated/poe1/builds');
 const WORK = join(ROOT, '.cache/pob1-check');
 const LUA = join(ROOT, 'scripts/builds-poe1/pob1-runtime.lua');
@@ -23,7 +23,9 @@ const onlyBuild = flags.find(arg => arg.startsWith('--build='))?.split('=')[1];
 if (flags.some(arg => arg !== '--check' && !arg.startsWith('--build='))) throw new Error('Use --build=<id> to verify one build');
 const source = resolve(process.env.POB1_SOURCE ?? join(ROOT, '.cache/pob'));
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: source, encoding: 'utf8' }).trim();
-assert.equal(head, PIN, 'PoB1 source must be pinned v2.69.0');
+assert.equal(head, PIN.commit, 'PoB1 source must match the browser metadata pin');
+assert.equal(execFileSync('git', ['rev-parse', PIN.ref + '^{commit}'], { cwd: source, encoding: 'utf8' }).trim(), head);
+assert.equal(execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { cwd: source, encoding: 'utf8' }).trim(), '');
 const luaCpath = process.env.POB1_LUA_CPATH;
 const env = {
   ...process.env,
