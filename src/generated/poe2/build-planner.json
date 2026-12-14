@@ -12,9 +12,9 @@
     },
     "gems": {
       "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0",
+      "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
       "path": "src/Data/Gems.lua",
-      "sha256": "28649ca509d1356fc44be7c020611c09bd189e385e6908955ae92d8855cf5ff6"
+      "sha256": "d9c7d090de75bb19af9b77a2aaf2ad89e5de6c36653a6e8fac894710013b702b"
     },
     "gemFallback": {
       "repository": "repoe-fork/poe2",
@@ -24,24 +24,7 @@
     },
     "scope": "Only ids referenced by src/builds-poe2/*.json.",
     "missingPassives": [],
-    "unresolvedGems": {
-      "Blade of Night": "not-in-pinned-table",
-      "Conceal": "not-in-pinned-table",
-      "Dagger Stab": "not-in-pinned-table",
-      "Dart Traps": "not-in-pinned-table",
-      "Eclipse": "not-in-pinned-table",
-      "Ethereal Knives": "not-in-pinned-table",
-      "Glorious Carnage": "not-in-pinned-table",
-      "Herald of Chayula": "not-in-pinned-table",
-      "Malignant Growth": "not-in-pinned-table",
-      "Profanity": "not-in-pinned-table",
-      "Seismic Upheaval": "not-in-pinned-table",
-      "Shadow Assault": "not-in-pinned-table",
-      "Shrapnel Trap": "not-in-pinned-table",
-      "Shroud": "not-in-pinned-table",
-      "Viper Strike": "not-in-pinned-table",
-      "Whispers of the Damned": "not-in-pinned-table"
-    }
+    "unresolvedGems": {}
   },
   "ascendancies": {
     "Druid/Oracle": "Druid1",
@@ -1728,6 +1711,9 @@
     "Biting Frost II": {
       "support": "Metadata/Items/Gems/SupportGemBitingFrostTwo"
     },
+    "Blade of Night": {
+      "skill": "Metadata/Items/Gems/SkillGemBladeOfNight"
+    },
     "Blasphemy": {
       "skill": "Metadata/Items/Gems/SkillGemBlasphemy"
     },
@@ -1821,9 +1807,6 @@
     "Cold Mastery": {
       "support": "Metadata/Items/Gems/SupportGemColdMastery"
     },
-    "Cold Penetration": {
-      "support": "Metadata/Items/Gems/SupportGemColdPenetration"
-    },
     "Combat Frenzy": {
       "skill": "Metadata/Items/Gem/SkillGemCombatFrenzy"
     },
@@ -1841,6 +1824,9 @@
     },
     "Compressed Duration II": {
       "support": "Metadata/Items/Gems/SupportGemFastForwardTwo"
+    },
+    "Conceal": {
+      "support": "Metadata/Items/Gem/SupportGemConceal"
     },
     "Concentrated Area": {
       "support": "Metadata/Items/Gems/SupportGemConcentratedEffect"
@@ -1881,11 +1867,17 @@
     "Cyclone": {
       "skill": "Metadata/Items/Gem/SkillGemCyclone"
     },
+    "Dagger Stab": {
+      "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultDagger"
+    },
     "Danse Macabre": {
       "support": "Metadata/Items/Gem/SupportGemDanseMacabre"
     },
     "Dark Effigy": {
       "skill": "Metadata/Items/Gem/SkillGemDarkEffigy"
+    },
+    "Dart Traps": {
+      "skill": "Metadata/Items/Gems/SkillGemAscendancyDartTraps"
     },
     "Deadly Herald": {
       "support": "Metadata/Items/Gems/SupportGemDeadlyHeralds"
@@ -1916,6 +1908,9 @@
     },
     "Echoing Strikes": {
       "skill": "Metadata/Items/Gems/SkillGemEchoingStrikes"
+    },
+    "Eclipse": {
+      "skill": "Metadata/Items/Gems/SkillGemEclipse"
     },
     "Efficiency I": {
       "support": "Metadata/Items/Gems/SupportGemInspiration"
@@ -1970,6 +1965,9 @@
     },
     "Eternal Rage": {
       "skill": "Metadata/Items/Gems/SkillGemEternalRage"
+    },
+    "Ethereal Knives": {
+      "skill": "Metadata/Items/Gems/SkillGemEtherealKnives"
     },
     "Execute III": {
       "support": "Metadata/Items/Gems/SupportGemExecuteThree"
@@ -2058,6 +2056,9 @@
     "Glacial Cascade": {
       "skill": "Metadata/Items/Gems/SkillGemGlacialCascade"
     },
+    "Glorious Carnage": {
+      "support": "Metadata/Items/Gems/SupportGemGloriousCarnage"
+    },
     "Hammer of the Gods": {
       "skill": "Metadata/Items/Gem/SkillGemHammerOfTheGods"
     },
@@ -2084,6 +2085,9 @@
     },
     "Herald of Blood": {
       "skill": "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+    },
+    "Herald of Chayula": {
+      "skill": "Metadata/Items/Gem/SkillGemHeraldOfChayula"
     },
     "Herald of Ice": {
       "skill": "Metadata/Items/Gems/SkillGemHeraldOfIce"
@@ -2208,6 +2212,9 @@
     "Malice": {
       "skill": "Metadata/Items/Gem/SkillGemMalice"
     },
+    "Malignant Growth": {
+      "support": "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo"
+    },
     "Mana Remnants": {
       "skill": "Metadata/Items/Gem/SkillGemManaRemnants"
     },
@@ -2307,6 +2314,9 @@
     "Pounce": {
       "skill": "Metadata/Items/Gems/SkillGemWolfPounce"
     },
+    "Profanity": {
+      "support": "Metadata/Items/Gem/SupportGemProfanity"
+    },
     "Projected Mirage": {
       "skill": "Metadata/Items/Gem/SkillGemMirageArcher"
     },
@@ -2397,6 +2407,12 @@
     "Seismic Cry": {
       "skill": "Metadata/Items/Gems/SkillGemSeismicCry"
     },
+    "Seismic Upheaval": {
+      "support": "Metadata/Items/Gem/SupportGemUpheavalTwo"
+    },
+    "Shadow Assault": {
+      "skill": "Metadata/Items/Gem/SkillGemShadowAssault"
+    },
     "Shield Charge": {
       "skill": "Metadata/Items/Gems/SkillGemShieldCharge"
     },
@@ -2414,6 +2430,12 @@
     },
     "Short Fuse II": {
       "support": "Metadata/Items/Gem/SupportGemExpediteTwo"
+    },
+    "Shrapnel Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemShrapnelTrap"
+    },
+    "Shroud": {
+      "skill": "Metadata/Items/Gems/SkillGemShroud"
     },
     "Sigil of Power": {
       "skill": "Metadata/Items/Gems/SkillGemSigilOfPower"
@@ -2536,6 +2558,9 @@
     "Vine Arrow": {
       "skill": "Metadata/Items/Gem/SkillGemVineArrow"
     },
+    "Viper Strike": {
+      "skill": "Metadata/Items/Gems/SkillGemViperStrike"
+    },
     "Vitality I": {
       "support": "Metadata/Items/Gems/SupportGemVitality"
     },
@@ -2562,6 +2587,9 @@
     },
     "Whirling Assault": {
       "skill": "Metadata/Items/Gems/SkillGemWhirlingAssault"
+    },
+    "Whispers of the Damned": {
+      "skill": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned"
     },
     "Wild Protector": {
       "skill": "Metadata/Items/Gem/SkillGemWildProtector"

@@ -30,8 +30,8 @@ account-free, with no runtime network calls.
 - **Path of Exile 1:** live — build guides and build-specific
   filters.
 - **Path of Exile 2:** live — 13 build guides and a beta filter builder. The
-  passive tree is the official `1.0.0` export; gems and items stay on the
-  pinned RePoE `0.5.5.10` data until a 1.0 export exists.
+  passive tree is the official `1.0.0` export; gems and items use the pinned
+  RePoE `1.0.0.2.4` export.
 - **Guide data:** each guide links the Path of Building code for its selected
   step; methods, limits and ratings are in the documentation.
 - **Licence:** [MIT](https://exilefoundry.app/docs/licence.html).

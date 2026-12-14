@@ -1164,7 +1164,7 @@
                 "check": "equipment-requirement",
                 "context": "No Attribute nodes are allocated; the character starts at 7 Strength / 7 Dexterity / 15 Intelligence. Level-1 Bone Blast and Skeletal Warrior have no pinned PoB2 attribute threshold (poe2db lists 4 Int for Bone Blast); no equipped base requires attributes; the Rattling Sceptre is item level 1.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime: 7 Str / 7 Dex / 15 Int; https://poe2db.tw/us/Bone_Blast level 1 requirement (4 Int); poe2db Rattling Sceptre requires level 1; pinned RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1; support gems are level 1 with 0 attribute requirements.",
+                "source": "PoB2 v0.25.0 headless runtime: 7 Str / 7 Dex / 15 Int; https://poe2db.tw/us/Bone_Blast level 1 requirement (4 Int); poe2db Rattling Sceptre requires level 1; pinned RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1; support gems are level 1 with 0 attribute requirements.",
                 "satisfied": true
               },
               {
@@ -1302,7 +1302,7 @@
                 "check": "equipment-requirement",
                 "context": "No Attribute nodes are allocated; totals are 7 Strength / 20 Dexterity / 25 Intelligence. Level-4 active gems (Ravenous Swarm, Raging Spirits, Flame Wall, Skeletal Warrior) require 21 Int; no equipped base requires attributes; support gems are level 1 with 0 attribute requirements.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights (Int) and base_items dropLevel; pinned PoB2 v0.25.0 headless runtime with 0 Attribute nodes: 7 Str / 20 Dex / 25 Int against 21 Int for level-4 active gems; authored sceptre base drop level 1 and armour pieces low-level bases; support gems level 1 require 0 attributes.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights (Int) and base_items dropLevel; PoB2 v0.25.0 headless runtime with 0 Attribute nodes: 7 Str / 20 Dex / 25 Int against 21 Int for level-4 active gems; authored sceptre base drop level 1 and armour pieces low-level bases; support gems level 1 require 0 attributes.",
                 "satisfied": true
               },
               {
@@ -1471,7 +1471,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan: 5 Strength / 0 Dexterity / 3 Intelligence choices from the 8 Attribute nodes; totals 32 Strength / 15 Dexterity / 68 Intelligence. Level-7 active gems require 41 Int; Effigial Tower Shield requires 32 Str; Horned Crown requires 10 Str and 10 Int; Stitched Gloves require 22 Int; Wrapped Sandals require 17 Int; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with Attribute choices 5 Str / 0 Dex / 3 Int: 32 Str / 15 Dex / 68 Int; active-gem requirement 41 Int via CalcTools.getGemStatRequirement; base requirements: Effigial Tower Shield 32 Str, Horned Crown 10 Str/10 Int, Stitched Gloves 22 Int, Wrapped Sandals 17 Int; authored gear bases have drop level at or below 22; rare body fallback needs the same level-16 +30-33 Spirit affix tier; Enfolding Dawn is a body-armour unique with its all-resistance range conflict marked UNVERIFIED separately.",
+                "source": "PoB2 v0.25.0 headless runtime with Attribute choices 5 Str / 0 Dex / 3 Int: 32 Str / 15 Dex / 68 Int; active-gem requirement 41 Int via CalcTools.getGemStatRequirement; base requirements: Effigial Tower Shield 32 Str, Horned Crown 10 Str/10 Int, Stitched Gloves 22 Int, Wrapped Sandals 17 Int; authored gear bases have drop level at or below 22; rare body fallback needs the same level-16 +30-33 Spirit affix tier; Enfolding Dawn is a body-armour unique with its all-resistance range conflict marked UNVERIFIED separately.",
                 "satisfied": true
               },
               {
@@ -1485,14 +1485,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -1679,7 +1679,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 62 Strength / 17 Dexterity / 75 Intelligence. Level-9 active gems require 57 Int; Shrine Sceptre's granted Purity of Fire requires 19 Str and 45 Int; the Heraldric Tower Shield requires 48 Str; Shrine Sceptre requires 17 Str and 38 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires an armoured shield.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 62 Str / 17 Dex / 75 Int; level-9 active gems 57 Int; Shrine Sceptre-granted level-9 Purity of Fire 19 Str/45 Int; Heraldric Tower Shield 48 Str; Shrine Sceptre 17 Str/38 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Heraldric Tower Shield.",
+                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 62 Str / 17 Dex / 75 Int; level-9 active gems 57 Int; Shrine Sceptre-granted level-9 Purity of Fire 19 Str/45 Int; Heraldric Tower Shield 48 Str; Shrine Sceptre 17 Str/38 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Heraldric Tower Shield.",
                 "satisfied": true
               },
               {
@@ -1693,14 +1693,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -1893,7 +1893,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan unchanged from level 33: cumulative 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 77 Strength / 37 Dexterity / 75 Intelligence. Level-11 active gems require 74 Int; Devotional Sceptre requires 26 Str and 63 Int; Heraldric Tower Shield requires 48 Str; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Heraldric Tower Shield.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 77 Str / 37 Dex / 75 Int; level-11 active gems 74 Int; Devotional Sceptre 26 Str/63 Int; Heraldric Tower Shield 48 Str; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield.",
+                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 77 Str / 37 Dex / 75 Int; level-11 active gems 74 Int; Devotional Sceptre 26 Str/63 Int; Heraldric Tower Shield 48 Str; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield.",
                 "satisfied": true
               },
               {
@@ -1907,14 +1907,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2127,7 +2127,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 12 Strength / 0 Dexterity / 12 Intelligence choices from 24 Attribute nodes; totals 87 Strength / 22 Dexterity / 120 Intelligence. Level-13 active gems require 92 Int; Crucible Tower Shield requires 64 Str; Jade Tiara requires 71 Int; Devotional Sceptre requires 26 Str and 63 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Crucible Tower Shield.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 12 Str / 0 Dex / 12 Int Attribute choices: 87 Str / 22 Dex / 120 Int; level-13 active gems 92 Int; item base requirements: Crucible Tower Shield 64 Str, Jade Tiara 71 Int, Devotional Sceptre 26 Str/63 Int, Kalguuran Cuffs 32 Str/32 Int, Bones of Ullr 23 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Crucible Tower Shield.",
+                "source": "PoB2 v0.25.0 headless runtime with 12 Str / 0 Dex / 12 Int Attribute choices: 87 Str / 22 Dex / 120 Int; level-13 active gems 92 Int; item base requirements: Crucible Tower Shield 64 Str, Jade Tiara 71 Int, Devotional Sceptre 26 Str/63 Int, Kalguuran Cuffs 32 Str/32 Int, Bones of Ullr 23 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Crucible Tower Shield.",
                 "satisfied": true
               },
               {
@@ -2141,14 +2141,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2369,7 +2369,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; totals 118 Strength / 63 Dexterity / 166 Intelligence. Level-17 active gems require 126 Int; Hallowed Sceptre requires 114 Int; Jade Tiara requires 71 Int; Prism Guardian requires 27 Str and 27 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian requires level 65 and grants Raise Shield.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices: 118 Str / 63 Dex / 166 Int; level-17 active gems 126 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (level 65, Grants Skill: Raise Shield); Jade Tiara 71 Int; Kalguuran Cuffs 32 Str/32 Int; Bones of Ullr 23 Int.",
+                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices: 118 Str / 63 Dex / 166 Int; level-17 active gems 126 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (level 65, Grants Skill: Raise Shield); Jade Tiara 71 Int; Kalguuran Cuffs 32 Str/32 Int; Bones of Ullr 23 Int.",
                 "satisfied": true
               },
               {
@@ -2383,14 +2383,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2614,7 +2614,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan unchanged from level 73: cumulative 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; Insightfulness's 6% increased Intelligence lifts totals to 120 Strength / 50 Dexterity / 194 Intelligence. Level-19 active gems require 147 Int; Hallowed Sceptre requires 114 Int; Prism Guardian requires 27 Str and 27 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian grants Raise Shield and requires an armoured shield.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 120 Str / 50 Dex / 194 Int; level-19 active gems 147 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (Grants Skill: Raise Shield).",
+                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 120 Str / 50 Dex / 194 Int; level-19 active gems 147 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (Grants Skill: Raise Shield).",
                 "satisfied": true
               },
               {
@@ -2628,14 +2628,14 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2851,7 +2851,7 @@
                 "check": "acquisition",
                 "context": "all gem names exist in the pinned RePoE 1.0.0.2.4 export or existing exception list; level-20 minion gems need character level 90; Prism Guardian needs level 65 and Evergrasping Ring and Bones of Ullr are uniques",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. PoB2 v0.25.0 omits the granted Demon Magus gem; see its separate UNVERIFIED fact.",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. Pinned PoB2 v0.26.0 includes the granted Demon Magus gem; see its separate UNVERIFIED level, Spirit and socket fact.",
                 "satisfied": true
               },
               {
@@ -2865,7 +2865,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 16 Strength / 0 Dexterity / 15 Intelligence choices from 31 Attribute nodes; Insightfulness lifts totals to 133 Strength / 53 Dexterity / 192 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 16 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 133 Str / 53 Dex / 192 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "source": "PoB2 v0.25.0 headless runtime with 16 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 133 Str / 53 Dex / 192 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
                 "satisfied": true
               },
               {
@@ -2879,7 +2879,7 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               }
             ]
@@ -3092,7 +3092,7 @@
                 "check": "acquisition",
                 "context": "all gem names exist in the pinned RePoE 1.0.0.2.4 export or existing exception list; level-20 minion gems need character level 90; Prism Guardian needs level 65 and Evergrasping Ring and Bones of Ullr are uniques",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. PoB2 v0.25.0 omits the granted Demon Magus gem; see its separate UNVERIFIED fact.",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. Pinned PoB2 v0.26.0 includes the granted Demon Magus gem; see its separate UNVERIFIED level, Spirit and socket fact.",
                 "satisfied": true
               },
               {
@@ -3106,7 +3106,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 18 Strength / 0 Dexterity / 15 Intelligence choices from 33 Attribute nodes; Insightfulness lifts totals to 149 Strength / 54 Dexterity / 204 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; no equipped base requires Dexterity; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.25.0 headless runtime with 18 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 149 Str / 54 Dex / 204 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "source": "PoB2 v0.25.0 headless runtime with 18 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 149 Str / 54 Dex / 204 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
                 "satisfied": true
               },
               {
@@ -3120,7 +3120,7 @@
                 "check": "skill-dependency",
                 "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
                 "status": "unknown",
-                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), but pinned PoB2 v0.25.0 has no Demon Magus mod or runtime data; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
                 "satisfied": true
               }
             ]
@@ -3137,7 +3137,7 @@
         "Required character level / pinned base drop level: Ravenous Swarm 10/10, Raging Spirits 10/11, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53.",
         "Vassal of K'Tash grants the Demon Magus, but the Demon Magus is UNVERIFIED in 1.0: it may require level 52, and its Spirit cost and socket rules are unknown; fallback is to drop the Magus group and cast Bonestorm yourself. Loyal Hellhound grants Summon Infernal Hound; Altered Flesh converts 15% physical and 20% cold/lightning damage taken to fire.",
         "Beidat's Will reserves 33% of maximum life and grants +1 Spirit per 25 maximum life.",
-        "The PoB2 export does not include the granted Demon Magus gem; keep its socketed spells optional until the 1.0 rules are verified.",
+        "The PoB2 export includes the granted Demon Magus gem, but its 1.0 level, Spirit and socket rules remain unverified; keep its socketed spells optional until verified.",
         "Dated 1.0 reference routes were checked 2026-12-14 at https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/.",
         "Not yet playtested; no damage or tick measurement is claimed."
       ]
@@ -3173,7 +3173,7 @@
         "Impale on spectres is extracted by other minions' hits on poisoned targets.",
         "Spectre Spirit cost from pinned PoB2: Plague Harvester and Gargantuan Wasp 84; grenade Vaal Guard 50 (other Vaal Guard variants 53/62); start with one bound attacker and add copies only as Spirit allows.",
         "Skeletal Storm Mage Command strikes fallen (dead) Skeletons, not living ones; keep a supply of dead Skeletons or the Command is unavailable when none have died.",
-        "Not yet playtested; the PoB2 export omits the granted Demon Magus gem, and Demon Magus 1.0 level, Spirit and socket rules are UNVERIFIED with a non-Magus fallback."
+        "Not yet playtested; the PoB2 export includes the granted Demon Magus gem, but Demon Magus 1.0 level, Spirit and socket rules are UNVERIFIED with a non-Magus fallback."
       ]
     }
   },
@@ -3185,7 +3185,7 @@
         "Initial guide for Conquerors of Wraeclast 1.0.0, authored from 59 owner-supplied Infernalist exports (levels 25-95; league conquerors-of-wraeclast, patch 1.0.0, metadata unknown) and dated 1.0 Minion Infernalist references (ConquestCapped, 2026-12-14; helmbreaker/Maxroll route summary via Craftman, 2026-12-14).",
         "Selected the minion variant (47 profiles) over the Demon Form variant (12 profiles); observed anchors at levels 25-95 inform the endgame core: six-gem Ravenous Swarm, Skeletal Warrior/Cleric/Storm Mage, bound attack spectres, Summon Infernal Hound, Raging Spirits, Pain Offering, Elemental Weakness, Raise Shield, Convalescence, Demon Magus, Enfolding Dawn, Prism Guardian, Bones of Ullr and Evergrasping Ring. No supplied export exists below level 25 or at 96-100; levels 1-20, 57, 100, the campaign tree route and early gear are inferred; the core is not copied wholesale.",
         "Historical poe.ninja Time Machine inspection: the public Conquerors of Wraeclast build page lists snapshot labels hour-3, hour-6, hour-12, hour-18, day-1, day-2 and day-3, but the page is client-rendered; manual text fetches returned only navigation HTML with no rendered character or browser data, so no Time Machine window was inspected and no historical ladder observation is claimed. No API, scraping or authenticated data used. A Mobalytics leveling page returned HTTP 403 and was not read.",
-        "Pinned data split: official 1.0.0 passive-tree geometry (poe2-skilltree-export), RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.25.0 export; no PoE 1 fallback data. No new gem exceptions were required: every new gem name exists in the pinned RePoE export or existing exception list.",
+        "Pinned data split: official 1.0.0 passive-tree geometry (poe2-skilltree-export), RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.26.0 export; no PoE 1 fallback data. Every new gem name exists in the pinned RePoE export.",
         "Ten playable steps (5 leveling, 3 maps, 2 endgame), nested respec-free passive tree to 123 points at level 100, eight ascendancy points with Altered Flesh/Beidat's Will, authored rare/unique gear, structured gameplay facts, cover art and PoB2/Build Planner checks."
       ]
     },
@@ -3193,7 +3193,7 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-14",
       "notes": [
-        "Review follow-up on 2026-12-14: corrected charm slots (one charm at level 10, two at 22-33, three from 45 onward matched to Has 3 Charm Slots), legalized all rare gear modifiers against pinned PoB2 v0.25.0 ModItem.lua (affix levels, roll ranges, slot weights, base implicits), recorded Enfolding Dawn resistance text at pinned +(5-15)% while marking the pinned-vs-observed range conflict UNVERIFIED, removed illegal ring Spirit modifiers, and recomputed every Spirit ledger with pinned Spectres.lua (Plague Harvester/Gargantuan Wasp 84; grenade Vaal Guard 50; other Vaal Guard variants 53/62) and PoB2 CalcDefence rounding (round(base / (1 + efficiency/100))). Level 10 has 130 available; level 33 has 260; level 88 has 395; level 94 has 340 available / 263 required with Lord of Horrors +12% and Gigantic Following -25% net -13%; level 100 has 360 available / 263 required for one 84-cost spectre and exactly 360 for two, all excluding the unverified Demon Magus Spirit cost.",
+        "Review follow-up on 2026-12-14: corrected charm slots (one charm at level 10, two at 22-33, three from 45 onward matched to Has 3 Charm Slots), legalized all rare gear modifiers against PoB2 v0.25.0 ModItem.lua (affix levels, roll ranges, slot weights, base implicits), recorded Enfolding Dawn resistance text at pinned +(5-15)% while marking the pinned-vs-observed range conflict UNVERIFIED, removed illegal ring Spirit modifiers, and recomputed every Spirit ledger with pinned Spectres.lua (Plague Harvester/Gargantuan Wasp 84; grenade Vaal Guard 50; other Vaal Guard variants 53/62) and PoB2 CalcDefence rounding (round(base / (1 + efficiency/100))). Level 10 has 130 available; level 33 has 260; level 88 has 395; level 94 has 340 available / 263 required with Lord of Horrors +12% and Gigantic Following -25% net -13%; level 100 has 360 available / 263 required for one 84-cost spectre and exactly 360 for two, all excluding the unverified Demon Magus Spirit cost.",
         "Clarified that Loyal Pack needs two extra ascendancy points (Minion Revive Speed and Loyal Pack) after Loyal Hellhound and is not a straight swap for the Hound; it displaces another two-point branch. Documented Gigantic Following as a size-only notable with 25% reduced minion reservation efficiency, not a damage or reservation benefit, and made refunding it the first Spirit-saving move; added the level-57 rare-body fallback (+47-50 Spirit, 242-245 available versus 201 required and 235 with an 84-cost spectre at top roll).",
         "Separated required character levels from pinned RePoE base drop levels in prose and facts: Ravenous Swarm 10/10, Raging Spirits 10/11 with a level-10 wait-for-drop-or-level-11 fallback, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53. Fixed the Storm Mage fallen/dead-Skeleton and Sniper gas-cloud ignition wording, reconciled step copy with gear/tree changes, rewrote reason fields in player-facing terms, and narrowed observed-link claims to exact Swarm and Impale Spectre combinations versus assembled observed support sets.",
         "Demon Magus stays in loadouts from level 22 onward but is explicitly UNVERIFIED (status unknown in structured facts) at every checkpoint with a non-Magus fallback (drop the Magus group and cast Bonestorm yourself), citing sibling src/builds-poe2/minion-army-infernalist.json (may require level 52; Spirit cost and socket rules unknown) and the dated ConquestCapped 2026-12-14 reference.",
@@ -3206,7 +3206,7 @@
         "poe.ninja Time Machine window day-1: not inspected (no rendered data); no observation claimed.",
         "poe.ninja Time Machine window day-2: not inspected (no rendered data); no observation claimed.",
         "poe.ninja Time Machine window day-3: not inspected (no rendered data); no observation claimed.",
-        "Pinned data split remains official 1.0.0 tree geometry, RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.25.0 runtime; no PoE 1 fallback data and no new gem exceptions were required."
+        "Pinned data split remains official 1.0.0 tree geometry, RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.26.0 runtime; no PoE 1 fallback data and every used gem name exists in the pinned RePoE export."
       ]
     },
     {
@@ -3214,7 +3214,7 @@
       "date": "2026-12-14",
       "notes": [
         "Resolved Attribute choice nodes with a fixed per-node Strength/Intelligence assignment (no Dexterity requirement on any equipped base or active gem): Strength [1433,3041,4140,11672,11679,15782,15885,18407,19240,22419,23382,31238,34058,35896,39886,40783,47168,59376]; Dexterity []; Intelligence [29148,30979,34840,39037,44495,44733,46358,47555,48552,50104,53697,56935,57710,59093,61042]. Cumulative choices (Strength/Dexterity/Intelligence) are L22 5/0/3, L33 8/0/8, L45 8/0/8, L57 12/0/12, L73 15/0/15, L88 15/0/15, L94 16/0/15 and L100 18/0/15; pinned PoB2 headless runtime totals are L1 7/7/15, L10 7/20/25, L22 32/15/68, L33 62/17/75, L45 77/37/75, L57 87/22/120, L73 118/63/166, L88 120/50/194, L94 133/53/192 and L100 149/54/204. Active-gem and gear/base requirements are met at every step (for example 75 Int against the L45 floor of 74; 192 Int at L94 and 204 Int at L100 against the level-20 floor of 157; 133/149 Str against the 32 Str shield/glove bases); level-1 support gems require 0 attributes in pinned PoB2. Attribute allocation instructions and exact equipment-requirement totals were added to the affected steps; the integrator supplies the per-step tree.attributeOverrides subsets from this mapping.",
-        "Removed duplicate Has 2/3 Charm Slots entries from explicit belt mods (the belt bases already carry Has (1-3) Charm Slot) and recorded the rolled slot count in each belt note. Moved the ConquestCapped source URL sentence out of guide.leveling.text into structured facts/changelog. Marked the Enfolding Dawn resistance range conflict UNVERIFIED in item notes and structured facts: pinned PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "Removed duplicate Has 2/3 Charm Slots entries from explicit belt mods (the belt bases already carry Has (1-3) Charm Slot) and recorded the rolled slot count in each belt note. Moved the ConquestCapped source URL sentence out of guide.leveling.text into structured facts/changelog. Marked the Enfolding Dawn resistance range conflict UNVERIFIED in item notes and structured facts: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances while dated poe2db/observed 1.0 data reports +(10-20)%."
       ]
     }
   ],
@@ -3454,7 +3454,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3579,7 +3579,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3706,7 +3706,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3837,7 +3837,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3972,7 +3972,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -4109,7 +4109,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: pinned PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",

@@ -36,12 +36,12 @@ interface ItemData {
 
 export const POE2_ITEM_DATA = itemData as ItemData;
 
-/** Resolve an authored base-type name against the pinned 0.5.5 item data. */
+/** Resolve an authored base-type name against the pinned RePoE item data. */
 export function poe2BaseItem(name: string): Poe2BaseItemFact | undefined {
   return POE2_ITEM_DATA.bases[name];
 }
 
-/** Resolve an authored unique item name against the pinned 0.5.5 item data. */
+/** Resolve an authored unique item name against the pinned RePoE item data. */
 export function poe2UniqueItem(name: string): Poe2UniqueItemFact | undefined {
   return POE2_ITEM_DATA.uniques[name];
 }

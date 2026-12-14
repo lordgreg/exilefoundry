@@ -294,7 +294,7 @@ function guideNotes(guide, built, activeIndex, ref) {
     .join('\n\n');
 }
 
-export function buildXml(guide, tree, gemsByName, knownDifferences = {}, ref = 'v0.25.0') {
+export function buildXml(guide, tree, gemsByName, knownDifferences = {}, ref = 'v0.26.0') {
   const steps = orderedSteps(guide);
   const activeIndex = 0;
   if (steps.length === 0 || steps[0].level !== 1) throw new Error(`${guide.id}: no checkpoint step`);

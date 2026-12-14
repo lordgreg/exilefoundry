@@ -1,8 +1,10 @@
 # PoE 2 filter probes
 
 These are reproducible fixtures, not confirmed valid filters. The target
-validation reference is Steam build 26744644 (client tag 0.5.5h), paired with
-pinned RePoE export 0.5.5.10; the pairing is not a proven release equivalence.
+validation evidence was collected on Steam build 26744644 (client tag 0.5.5h),
+paired with the then-pinned RePoE export 0.5.5.10; the pairing is not a proven
+release equivalence, and current game data uses the separate pin in
+`src/core/data/poe2-facts-pin.json`.
 The 2026-12-01 manual run is recorded in
 [`../filter-syntax.md`](../filter-syntax.md).
 The `bp57-*` exact-name probes and their 2026-12-02 load results are recorded

@@ -25,7 +25,7 @@ const BUILDS = resolve(ROOT, 'src/builds-poe2');
 const QUEST_REWARDS = resolve(ROOT, 'src/presets/poe2/quest-rewards.yaml');
 /** Act -> the level PoB 2 uses for that act's quest rewards (Interlude = 5). */
 const QUEST_ACT_LEVELS = { 1: 12, 2: 28, 3: 44, 4: 51, 5: 64 };
-/** In PoE 2 0.5.5 every weapon-set award also carries two normal points. */
+/** In PoE 2 1.0 every weapon-set award also carries two normal points. */
 const WEAPON_SET_POINTS = 'Weapon Set Passive Skill Points';
 /** Ascendancy labs unlock two points at each trial, gated by character level. */
 const ASCENDANCY_TRIAL_GATES = [
@@ -112,7 +112,7 @@ export function buildQuestPointLevels(pointsByAct, actLevels = QUEST_ACT_LEVELS)
 let questPointLevels;
 /**
  * The committed quest-reward data, read once. Every weapon-set award carries
- * two normal passive points in PoE 2 0.5.5.
+ * two normal passive points in PoE 2 1.0.
  */
 export function loadQuestPointLevels(file = QUEST_REWARDS) {
   if (file === QUEST_REWARDS && questPointLevels) return questPointLevels;

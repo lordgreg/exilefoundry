@@ -9,8 +9,8 @@ interface GuideStep {
 }
 
 /**
- * Dynamic tamed companions and 1.0-only gems have no record in the pinned
- * RePoE 1.0.0.2.4 export. They are listed in one reviewed exception file so the
+ * Dynamic tamed companions have no distinct record in the pinned RePoE
+ * 1.0.0.2.4 export. They are listed in one reviewed exception file so the
  * coverage test still catches every other unknown or misspelled name.
  */
 function exceptionNames(): Set<string> {
@@ -48,6 +48,21 @@ describe('PoE 2 gem metadata', () => {
       if (exceptions.has(name)) continue;
       expect(poe2GemFact(name, role), `${name} (${role})`).toBeDefined();
     }
+  });
+
+  it('keeps exceptions limited to dynamic companion names', () => {
+    for (const name of exceptionNames()) {
+      expect(name.startsWith('Companion: '), name).toBe(true);
+    }
+  });
+
+  it('resolves 1.0 gems that must not be hidden by exceptions', () => {
+    expect(poe2GemFact('Herald of Chayula', 'main')).toMatchObject({
+      id: 'Metadata/Items/Gem/SkillGemHeraldOfChayula',
+      kind: 'skill',
+    });
+    expect(poe2GemFact('Shroud', 'main')?.id).toBe('Metadata/Items/Gems/SkillGemShroud');
+    expect(poe2GemFact('Viper Strike', 'main')?.id).toBe('Metadata/Items/Gems/SkillGemViperStrike');
   });
 
   it('resolves the role-specific variant', () => {
