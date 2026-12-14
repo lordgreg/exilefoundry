@@ -140,10 +140,10 @@ export default function SiteHeader({
           <a
             href={buildsHref}
             aria-current={
-              active === 'builds' || active === 'build' ? 'page' : undefined
+              active === 'builds' || active === 'build' || active === 'find-my-build' ? 'page' : undefined
             }
             className={
-              active === 'builds' || active === 'build'
+              active === 'builds' || active === 'build' || active === 'find-my-build'
                 ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
                 : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
             }

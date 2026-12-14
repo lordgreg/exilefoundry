@@ -103,6 +103,8 @@ export interface BuildIndexEntry {
   seedHash: string;
   /** Differentiators for the catalogue: SSF, playstyle, defence. */
   chips?: BuildChip[];
+  /** Small discovery projection derived from the compiled guide, not authored separately. */
+  wizard?: { firstStepId: string; tags: string[]; tradeoff?: string };
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
   medal?: BuildMedal;

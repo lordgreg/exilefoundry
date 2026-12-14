@@ -3,6 +3,7 @@ import type { GameId } from '../core/games/types.ts';
 export type SitePage =
   | 'filter'
   | 'builds'
+  | 'find-my-build'
   | 'build'
   | 'demo'
   | 'changelog'
@@ -20,8 +21,18 @@ export function buildsPageHref(game: GameId): string {
   return `./builds.html?game=${game}`;
 }
 
+/** The bare legacy wizard URL originally meant PoE 2. */
+export function findMyBuildGame(search: string): GameId {
+  return new URLSearchParams(search).get('game') === 'poe1' ? 'poe1' : 'poe2';
+}
+
+export function findMyBuildHref(game: GameId): string {
+  return `./find-my-build.html?game=${game}`;
+}
+
 /** Selecting another game starts at that game's matching tool or catalogue. */
 export function gameSelectionDestination(game: GameId, active: SitePage): string {
+  if (active === 'find-my-build') return findMyBuildHref(game);
   if (game === 'poe1') {
     if (active === 'filter') return './filter.html';
     if (active === 'demo') return './filter-simulator.html';
