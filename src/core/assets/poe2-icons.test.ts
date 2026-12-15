@@ -48,7 +48,7 @@ describe('PoE 2 item artwork', () => {
     expect(poe2IconUrl('gem', skill.id!)).toBeUndefined();
     expect(poe2IconUrl('gem', link.id!)).toBe('/__poe2-icons/explosivegrowthsupportgem.png');
     expect(poe2IconUrl('gem', poe2GemFact('Arc', 'main')!.id!)).toBe('/__poe2-icons/arcskillgem.png');
-    expect(poe2IconUrl('gem', poe2GemFact('Archmage', 'main')!.id!)).toBe('/__poe2-icons/archmageskillgem.png');
+    expect(poe2IconUrl('gem', poe2GemFact('Spark', 'main')!.id!)).toBe('/__poe2-icons/sparkskillgem.png');
     expect(poe2IconUrl('gem', 'Accelerated Growth')).toBeUndefined();
     const manifest = parsePoe2IconManifest(data);
     const knownIds = new Set(Object.values(POE2_GEM_DATA.gems).flatMap((facts) => facts.map((fact) => fact.id)));
